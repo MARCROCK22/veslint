@@ -4,6 +4,9 @@ const fs = require('node:fs');
 
 class Position {
   constructor(line, character) {
+    // As the editor's.
+    if (line < 0) throw new Error('illegal argument: line must be non-negative');
+    if (character < 0) throw new Error('illegal argument: character must be non-negative');
     this.line = line;
     this.character = character;
   }

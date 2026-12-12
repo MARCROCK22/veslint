@@ -6,7 +6,8 @@
     "veslint": "bin/veslint.js"
   },
   "files": [
-    "bin"
+    "bin",
+    "schema.json"
   ],
   "optionalDependencies": {
     "@marcrock22/veslint-darwin-arm64": "0.50.0",

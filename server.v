@@ -498,7 +498,7 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 			}
 		}
 	}
-	if selected.len == 0 {
+	if selected.len == 0 && !loaded.lints_none(files) {
 		return ServerAnswer{
 			id:     id
 			code:   2
@@ -507,6 +507,9 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 	}
 	if ignored.len > 0 {
 		errors.writeln(ignored_rules_warning(ignored))
+	}
+	if loaded.warning != '' {
+		errors.writeln(loaded.warning)
 	}
 	lint_configs := []rules.LintConfig{len: loaded.configs.len, init: loaded.lint_config(index)}
 	mut project_override := ''

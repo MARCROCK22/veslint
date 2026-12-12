@@ -13,7 +13,7 @@ const path = require('node:path');
 const { runVeslint, findConfig, isTypeScriptPath } = require('./lib/runner');
 const { ConfigCache } = require('./lib/configCache');
 const { VeslintServer, ServerError } = require('./lib/server');
-const { parseOutput, parseStderr, ruleDocumentation, disableNextLineRules } = require('./lib/parse');
+const { isFileNote, parseOutput, parseStderr, ruleDocumentation, disableNextLineRules } = require('./lib/parse');
 const updater = require('./lib/updater');
 
 const selector = [
@@ -153,10 +153,11 @@ function setStatus(icon, tooltip) {
 
 /**
  * The range of a problem: from where it starts to where it ends, as ESLint's; without an end (or
- * with an empty range), the word where it starts.
+ * with an empty range), the word where it starts. A problem of the whole file is at 0:0 (a file in
+ * no project): it is shown at the start, and a `Position` takes no negative numbers.
  */
 function problemRange(document, problem) {
-  const start = document.validatePosition(new vscode.Position(problem.line - 1, problem.column - 1));
+  const start = document.validatePosition(new vscode.Position(Math.max(problem.line - 1, 0), Math.max(problem.column - 1, 0)));
   if (problem.endLine != null) {
     const end = document.validatePosition(new vscode.Position(problem.endLine - 1, problem.endColumn - 1));
     if (end.isAfter(start)) return new vscode.Range(start, end);
@@ -412,7 +413,8 @@ async function lintNow(document, controller) {
     if (running.get(key) === controller) running.delete(key);
     if (result.cancelled) return;
     const seconds = ((Date.now() - started) / 1000).toFixed(2);
-    output.appendLine(`${path.relative(folder, file)}: ${result.problems.length} problems in ${seconds} s (${path.basename(config)})`);
+    const problemCount = result.problems.filter(problem => !isFileNote(problem)).length;
+    output.appendLine(`${path.relative(folder, file)}: ${problemCount} problems in ${seconds} s (${path.basename(config)})`);
     for (const warning of result.warnings) output.appendLine(`  warning: ${warning}`);
     if (result.errors.length > 0) {
       for (const error of result.errors) output.appendLine(`  error: ${error}`);
@@ -421,16 +423,21 @@ async function lintNow(document, controller) {
       return;
     }
     // Only the problems of this file: the paths veslint prints are relative to the folder.
-    const mine = result.problems.filter(problem => path.resolve(folder, problem.path) === file);
+    const all = result.problems.filter(problem => path.resolve(folder, problem.path) === file);
+    // ESLint's warning about a file it does not lint (ignored, or without configuration) is not a
+    // problem of the text: as in the ESLint extension, only the status says it.
+    const notLinted = all.find(isFileNote);
+    const mine = all.filter(problem => !isFileNote(problem));
+    const done = icon => (notLinted ? setStatus('circle-slash', notLinted.message) : setStatus(icon, result.summary || `${mine.length} problems`));
     if (document.version !== version || document.isClosed) {
       // The text changed while it was linted: the lint of the new text will show its problems, and
       // until then the last ones stay.
-      setStatus('check', result.summary || `${mine.length} problems`);
+      done('check');
       return;
     }
     linted.set(key, { version, problems: mine });
     diagnostics.set(document.uri, mine.map(problem => toDiagnostic(document, problem, options.severity)));
-    setStatus(mine.length > 0 ? 'warning' : 'check', result.summary || `${mine.length} problems`);
+    done(mine.length > 0 ? 'warning' : 'check');
   };
   // A veslint without the server mode runs once for each lint, one at a time.
   if (unsupported.has(binary)) {

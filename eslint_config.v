@@ -1,5 +1,6 @@
 module main
 
+import globs
 import json2
 import os
 import rules
@@ -704,6 +705,14 @@ struct LoadedConfig {
 	// The files (absolute paths) allowDefaultProject matches (`defaultProject` in the resolved
 	// JSON).
 	default_project map[string]bool
+	// What to say of a configuration that is taken with a part of it left out.
+	warning string
+}
+
+// lints_none tells whether ESLint lints none of `files` (they are ignored, or no configuration is
+// for them): there are no rules then, and the result is ESLint's message for each one.
+fn (l &LoadedConfig) lints_none(files []string) bool {
+	return files.len > 0 && files.all(os.abs_path(it) in l.file_notes)
 }
 
 // service_patterns are the allowDefaultProject patterns of the project service typescript-eslint
@@ -827,9 +836,21 @@ fn load_config_resolving(path string, files []string, lookup bool, reuse bool, m
 		return loaded_from_resolved(text, path, os.dir(os.abs_path(path)), files)!
 	}
 	setup := load_config(path)!
+	mut ignores := globs.new_ignores(json_ignores(root.as_map(), path)!) or {
+		return error('${path}: `ignores`: ${err.msg()}')
+	}
+	base_dir := os.dir(os.abs_path(path))
 	mut file_config := map[string]int{}
+	mut file_notes := map[string]string{}
 	for file in files {
-		file_config[os.abs_path(file)] = 0
+		abs := os.abs_path(file)
+		if relative := relative_to(base_dir, abs) {
+			if ignores.ignores(relative) {
+				file_notes[abs] = json_ignored_note
+				continue
+			}
+		}
+		file_config[abs] = 0
 	}
 	linter := (root.as_map()['linterOptions'] or { json2.Any(map[string]json2.Any{}) }).as_map()
 	// No ESLint reads such a file: its sections count as those of a configuration object do in
@@ -882,7 +903,49 @@ fn load_config_resolving(path string, files []string, lookup bool, reuse bool, m
 			},
 		]
 		file_config: file_config
+		file_notes:  file_notes
+		warning:     unread_sections_warning(path, root.as_map())
 	}
+}
+
+// json_ignored_note is the message for a file the `ignores` of a JSON configuration ignores: ESLint's,
+// without the options of its command line.
+const json_ignored_note = 'File ignored because of a matching ignore pattern.'
+
+// json_ignores reads the `ignores` of a JSON with a `rules` section: patterns as those of an
+// eslint.config.* file, relative to the directory of the JSON. A file outside it is not ignored.
+fn json_ignores(root map[string]json2.Any, path string) ![]string {
+	given := root['ignores'] or { return []string{} }
+	if given !is []json2.Any || given.as_array().any(it !is string) {
+		return error('${path}: `ignores` must be a list of patterns (strings)')
+	}
+	return given.as_array().map(it.str())
+}
+
+// relative_to is the path of a file from a directory above it, with `/`; none for a file that is not
+// under it. Both are absolute.
+fn relative_to(dir string, file string) ?string {
+	base := if dir.ends_with(os.path_separator) { dir } else { dir + os.path_separator }
+	if !file.starts_with(base) {
+		return none
+	}
+	return portable_relative(file[base.len..])
+}
+
+// json_config_sections are the sections of a JSON with a `rules` section: the ones veslint reads, the
+// `$schema` of the editor, and the rest of what `eslint --print-config` prints.
+const json_config_sections = ['\$schema', 'rules', 'ignores', 'languageOptions', 'linterOptions',
+	'settings', 'plugins', 'language', 'processor']
+
+// unread_sections_warning names the sections of such a JSON that veslint does not read (`files`, or a
+// name with a mistake, as `ignore`), which would seem to work; '' when there are none.
+fn unread_sections_warning(path string, root map[string]json2.Any) string {
+	unread := root.keys().filter(it !in json_config_sections)
+	if unread.len == 0 {
+		return ''
+	}
+	names := unread.map('`' + tsv_field(it) + '`').join(', ')
+	return 'warning: ${path}: veslint does not read ${names}: a JSON configuration has `rules`, `ignores`, `languageOptions`, `linterOptions` and `settings`, for every file of the run'
 }
 
 // resolve_with_bun runs the resolver with bun. `eslint` is resolved from the directory of the

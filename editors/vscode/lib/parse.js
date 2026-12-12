@@ -80,6 +80,14 @@ function parseOutput(stdout) {
 }
 
 /**
+ * Whether a problem is ESLint's warning about a file it does not lint (`File ignored because …`),
+ * which is at 0:0. The other problems of a whole file are errors (`fatal`).
+ */
+function isFileNote(problem) {
+  return problem.rule === 'eslint' && problem.messageId === 'warning' && problem.line === 0;
+}
+
+/**
  * What veslint says on standard error: `warning: ...` lines, the summary (`N problems in M
  * files`) and, when it could not lint, `veslint: <reason>`.
  */
@@ -132,4 +140,4 @@ function disableNextLineRules(text) {
   return { rules, end: match[1].length + list.trimEnd().length };
 }
 
-module.exports = { parseLine, parseOutput, parseStderr, unescapeField, ruleDocumentation, disableNextLineRules };
+module.exports = { isFileNote, parseLine, parseOutput, parseStderr, unescapeField, ruleDocumentation, disableNextLineRules };
