@@ -170,6 +170,9 @@ fn main() {
 	if opts.ignored.len > 0 {
 		eprintln(ignored_rules_warning(opts.ignored))
 	}
+	if opts.loaded.warning != '' {
+		eprintln(opts.loaded.warning)
+	}
 	problems := run(opts, timeout) or {
 		eprintln('veslint: ${err.msg()}')
 		exit(1)
@@ -377,11 +380,11 @@ fn parse_args(args []string) !Options {
 				}
 			}
 		}
-		if opts.rules.len == 0 && !opts.print_config {
+		if opts.rules.len == 0 && !opts.print_config && !opts.loaded.lints_none(opts.files) {
 			return error('${config}: does not enable any veslint rule (${rules.names.join(', ')})')
 		}
 	}
-	if opts.summary && opts.rules.len == 0 {
+	if opts.summary && opts.rules.len == 0 && !opts.loaded.lints_none(opts.files) {
 		return error('--summary needs rules: --rule, --config, or a directory with an ESLint configuration')
 	}
 	return opts
@@ -429,7 +432,7 @@ fn timeout_from_env() !time.Duration {
 // run returns how many errors the rules found, which decide the exit code (always 0 in type
 // mode).
 fn run(opts Options, timeout time.Duration) !int {
-	if opts.rules.len > 0 {
+	if opts.rules.len > 0 || opts.loaded.lints_none(opts.files) {
 		return run_rules(opts, timeout)!
 	}
 	total := time.new_stopwatch()

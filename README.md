@@ -196,8 +196,14 @@ Environment variables: `VESLINT_CPUS` (how many CPUs veslint and the compiler us
 - **A JSON with a `rules` section**, like the output of `eslint --print-config`:
 
   ```json
-  {"rules": {"@typescript-eslint/no-floating-promises": "error", "eqeqeq": ["warn", "smart"]}}
+  {
+    "$schema": "./node_modules/@marcrock22/veslint/schema.json",
+    "ignores": ["dist/", "src/generated/", "**/*.gen.ts"],
+    "rules": {"@typescript-eslint/no-floating-promises": "error", "eqeqeq": ["warn", "smart"]}
+  }
   ```
+
+  `ignores` has the patterns of an `eslint.config.*`, relative to the folder of the JSON, and needs neither `bun` nor ESLint. Everything else is for every file of the run: rules per folder (`files`) need an `eslint.config.*`, and veslint warns about a section it does not read. With `$schema`, editors complete and check the rules and their options, and show what each rule does; without the npm package, use `https://unpkg.com/@marcrock22/veslint/schema.json`.
 
 Rule options are validated like ESLint validates them, with the same error messages. Rules veslint does not have are skipped with a warning that names them.
 

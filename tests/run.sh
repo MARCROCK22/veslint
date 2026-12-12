@@ -312,6 +312,100 @@ else
 	ko "--config with a resolved ESLint configuration (code $code)"
 	cat "$TMP/config.err"
 fi
+# A run whose files ESLint does not lint, ignored or without a configuration: its warning for each
+# one and code 0, as ESLint's, also with no rules at all and from the server (which then lints the
+# other files).
+python3 - tests/config/resolved.json "$TMP/ignored-all.json" "$PWD/tests/config" << 'PY'
+import json, os, sys
+config = json.load(open(sys.argv[1]))
+files = [f for f in config['files'] if 'message' in f]
+for f in files:
+    f['path'] = os.path.join(sys.argv[3], f['path'])
+json.dump({**config, 'configs': [], 'files': files}, open(sys.argv[2], 'w'))
+PY
+ignored_files=(ignored/a.ts skipped.gen.ts)
+grep -E '^(ignored/a|skipped\.gen)\.ts:' tests/config/expected.txt > "$TMP/ignored.expected"
+for ignored_config in resolved.json "$TMP/ignored-all.json"; do
+	code=0
+	(cd tests/config && ../../veslint --config "$ignored_config" "${ignored_files[@]}") > "$TMP/ignored.out" 2> "$TMP/ignored.err" || code=$?
+	printf '%s\n' '{"id": 1, "config": "'"$ignored_config"'", "files": ["ignored/a.ts", "skipped.gen.ts"]}' \
+		'{"id": 2, "config": "resolved.json", "files": ["base.ts"]}' > "$TMP/ignored.jsonl"
+	if [[ $code -eq 0 && $(wc -l < "$TMP/ignored.expected") -eq 2 ]] && diff -u "$TMP/ignored.expected" "$TMP/ignored.out" &&
+		diff -u <(echo '2 problems in 2 files (2 of them warnings)') <(tail -n 1 "$TMP/ignored.err") &&
+		(cd tests/config && ../../veslint --config "$ignored_config" --summary "${ignored_files[@]}" 2> /dev/null) | grep -q '^eslint  *2  *0  *2  *2$' &&
+		python3 tests/server_client.py ./veslint tests/config "$TMP/ignored.jsonl" > "$TMP/ignored-server.out" &&
+		python3 - "$TMP/ignored-server.out" "$TMP/ignored.out" "$TMP/ignored.err" << 'PY'
+import json, sys
+ignored, linted = (json.loads(line) for line in open(sys.argv[1]))
+same = (ignored['code'], ignored['stdout'], ignored['stderr']) == (0, open(sys.argv[2]).read(), open(sys.argv[3]).read())
+sys.exit(0 if same and linted['code'] == 1 and 'no-floating-promises' in linted['stdout'] else 1)
+PY
+	then
+		ok "--config with only files ESLint ignores ($(basename "$ignored_config")): its warnings and code 0, also from the server"
+	else
+		ko "--config with only files ESLint ignores ($(basename "$ignored_config"), code $code)"
+		cut -c1-300 "$TMP/ignored.err"
+	fi
+done
+# A JSON with a `rules` section: its `ignores` (patterns relative to its folder, as ESLint matches
+# them: globs/), its `$schema`, which is for the editor, and a warning for what veslint does not read.
+json=$TMP/json-config
+mkdir -p "$json/src/generated/deep" "$json/src/lib" "$json/dist"
+echo '{}' > "$json/tsconfig.json"
+for file in src/a src/lib/b.gen src/lib/c src/generated/d src/generated/deep/e dist/f; do
+	printf 'debugger;\n' > "$json/$file.ts"
+done
+printf '{"$schema": "x", "ignores": ["src/generated/", "./dist", "**/*.gen.ts", "!src/generated/d.ts"], "rules": {"no-debugger": "error"}}' > "$json/veslint.json"
+printf '{"$schema": "x", "ignore": ["src/a.ts"], "files": [], "settings": {}, "rules": {"no-debugger": "error"}}' > "$json/unread.json"
+printf '{"ignores": "dist", "rules": {"no-debugger": "error"}}' > "$json/wrong.json"
+printf '%s\n' '{"id": 1, "config": "veslint.json", "files": ["src/generated/d.ts"]}' '{"id": 2, "config": "veslint.json", "files": ["src/a.ts"]}' > "$json/requests.jsonl"
+note='File ignored because of a matching ignore pattern.'
+problem=$'1:1\tno-debugger\tunexpected\tUnexpected \'debugger\' statement.'
+# json_case EXPECTED-CODE EXPECTED-STDOUT DIRECTORY ARGUMENTS...
+json_case() {
+	local code=0 want=$1 out=$2 dir=$3
+	shift 3
+	(cd "$json/$dir" && "$ROOT/veslint" "$@") > "$TMP/json.out" 2> "$TMP/json.err" || code=$?
+	if [[ $code -ne $want ]] || ! diff -u <(printf '%s' "$out") "$TMP/json.out"; then
+		echo "$dir: veslint $* (code $code)"
+		cut -c1-300 "$TMP/json.err"
+		json_ok=0
+	fi
+}
+json_ok=1
+json_case 1 "src/a.ts:$problem"$'\n'"src/lib/c.ts:$problem"$'\n' . --config veslint.json .
+json_case 1 "a.ts:$problem"$'\n'"lib/c.ts:$problem"$'\n' src --config ../veslint.json .
+json_case 0 "src/generated/d.ts:0:0"$'\teslint\twarning\t'"$note"$'\twarning\n' . --config veslint.json src/generated/d.ts
+json_case 2 '' . --config veslint.json dist
+grep -q 'all of the files matching the glob pattern "dist" are ignored' "$TMP/json.err" || json_ok=0
+if [[ $json_ok -eq 1 ]] && python3 tests/server_client.py ./veslint "$json" "$json/requests.jsonl" > "$TMP/json-server.out" &&
+	[[ $(grep -c "\"code\": 0, \"stdout\": \"src/generated/d.ts:0:0.*$note" "$TMP/json-server.out") -eq 1 && $(grep -c '"code": 1, "stdout": "src/a.ts:1:1' "$TMP/json-server.out") -eq 1 ]]; then
+	ok "--config with a JSON that has \`ignores\`: those files are not linted, also from the server"
+else
+	ko "--config with a JSON that has \`ignores\`"
+	cut -c1-300 "$TMP/json-server.out"
+fi
+json_ok=1
+json_case 1 "dist/f.ts:$problem"$'\n'"src/a.ts:$problem"$'\n' . --config unread.json dist/f.ts src/a.ts
+grep -qF 'warning: unread.json: veslint does not read `ignore`, `files`: a JSON configuration has ' "$TMP/json.err" || json_ok=0
+json_case 2 '' . --config wrong.json .
+grep -qF 'wrong.json: `ignores` must be a list of patterns (strings)' "$TMP/json.err" || json_ok=0
+if [[ $json_ok -eq 1 ]]; then
+	ok "--config with a JSON: a warning for the sections veslint does not read, and an error for an \`ignores\` that is not a list"
+else
+	ko "--config with a JSON with other sections or a wrong \`ignores\`"
+	cat "$TMP/json.err"
+fi
+# The JSON schema of such a JSON (npm/veslint/schema.json): its rules are veslint's, and it says of
+# the options what ESLint says.
+if command -v node > /dev/null && [[ -d build/eval/spider-byte/node_modules/ajv ]]; then
+	if node tests/config_schema_check.mjs > "$TMP/config-schema.out" 2>&1; then
+		ok "the JSON schema of the configurations: $(cat "$TMP/config-schema.out")"
+	else
+		ko "the JSON schema of the configurations"
+		cat "$TMP/config-schema.out"
+	fi
+fi
 # A resolved configuration saved by veslint 0.38 or older (resolved-0.38.json: no `typescriptEslint`
 # key) still has typescript-eslint's rules.
 code=0

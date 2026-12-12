@@ -251,6 +251,32 @@ test('each problem has the severity of its level, as in ESLint, unless veslint.s
   }
 });
 
+test('a file ESLint does not lint has no problems, only a status; a problem of the whole file is at its start', { skip: !built }, async t => {
+  const { state, TextDocument, activate } = loadExtension(t);
+  state.folder = fixture;
+  state.settings = { path: binary, config: 'resolved.json' };
+  const document = new TextDocument(path.join(fixture, 'ignored/a.ts'));
+  state.documents.push(document);
+  activate();
+  await state.commands['veslint.lintOpenFiles']();
+  assert.deepEqual(state.diagnostics.get(document.uri.toString()), []);
+  assert.equal(state.status.text, '$(circle-slash) veslint');
+  assert.match(state.status.tooltip, /^File ignored because of a matching ignore pattern/);
+
+  const projects = path.join(root, 'tests/projects');
+  const other = loadExtension(t);
+  other.state.folder = projects;
+  other.state.settings = { path: binary, config: 'resolved.json' };
+  const outside = new other.TextDocument(path.join(projects, 'project/b.ts'));
+  other.state.documents.push(outside);
+  other.activate();
+  await other.state.commands['veslint.lintOpenFiles']();
+  const shown = other.state.diagnostics.get(outside.uri.toString());
+  assert.equal(shown.length, 1);
+  assert.match(shown[0].message, /^Parsing error: /);
+  assert.deepEqual([shown[0].range.start.line, shown[0].range.start.character], [0, 0]);
+});
+
 test('the unsaved text of a file is seen by the files that import it, until it is saved or reverted', { skip: !built }, async t => {
   const project = fs.mkdtempSync(path.join(os.tmpdir(), 'veslint-project-'));
   fs.cpSync(path.join(root, 'tests/server/project'), project, { recursive: true });
