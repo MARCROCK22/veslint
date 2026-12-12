@@ -2,6 +2,14 @@
 
 Each version is a release on GitHub with the veslint binaries (Linux x64, macOS arm64 and x64, Windows x64) and the VS Code extension. The section of a version is the text of its release.
 
+## 0.51.0
+
+- **`ignores` in a JSON configuration** (#49): a `veslint.config.json` can leave files out, with the patterns of an ESLint configuration (`"ignores": ["src/generated", "**/*.test.ts"]`), relative to the folder of the JSON. Until now a JSON had no way to do it, and veslint linted those files without a word.
+- **A warning for what veslint does not read in a JSON configuration** (#49): a section such as `ignore` or `files` was dropped in silence; the warning now names it.
+- **A JSON schema** (#49) for the JSON configuration, in the npm package: with `"$schema": "./node_modules/@marcrock22/veslint/schema.json"` an editor completes and checks the rules and their options.
+- **Only ignored files** (#49): when ESLint's configuration ignores every file given, veslint prints ESLint's `File ignored…` warning for each one and ends with code 0, as ESLint does, instead of failing with "does not enable any veslint rule". In VS Code such a file has no problems, and the status bar says why.
+- **VS Code:** a problem of a whole file, such as `… was not found by the project service`, is shown at the start of the file.
+
 ## 0.50.0
 
 - **macOS** (#44, by socram03): veslint for macOS on Apple silicon (`darwin-arm64`) and Intel (`darwin-x64`), as `veslint-<version>-darwin-<arch>.tar.gz` on the release, the npm packages `@marcrock22/veslint-darwin-arm64` and `-darwin-x64` (installed by `@marcrock22/veslint`), and the VS Code extension's `veslint: Update veslint`. A file given through a symlinked directory where its tsconfig is not, or the other way round (on macOS `/var` is `/private/var`), is linted with its types.
