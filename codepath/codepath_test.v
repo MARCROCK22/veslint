@@ -73,3 +73,31 @@ fn test_walker_skip_and_break() {
 	assert first == an.code_paths[0].initial_segment
 	assert b.next() == none
 }
+
+// react_final_segments are the final segments of the first function of the source, for ESLint and
+// for eslint-plugin-react-hooks (react.v).
+fn react_final_segments(src string) ([]string, []string) {
+	t, an := analyze_ts(src)
+	mut analyzer := new_react_analyzer(&t)
+	mut finals := []string{}
+	for step in t.steps() {
+		for ev in analyzer.step(step) {
+			assert ev.kind in [.code_path_start, .code_path_end, .segment_start, .segment_end]
+			if ev.kind == .code_path_end && ev.code_path == 1 {
+				live := analyzer.analysis()
+				finals = live.code_paths[1].final_segments.map(live.segment_id(it))
+			}
+		}
+	}
+	return an.code_paths[1].final_segments.map(an.segment_id(it)), finals
+}
+
+fn test_react_analyzer() {
+	// A generator is left at a `yield` for ESLint, and not for the plugin.
+	eslint, react := react_final_segments('function* f(a) { yield a; a(); }')
+	assert eslint == ['s2_1', 's2_2']
+	assert react == ['s2_1']
+	// Everything else is the same.
+	same, same_react := react_final_segments('function f(a) { if (a && b) return 1; a ?? b; }')
+	assert same == same_react
+}

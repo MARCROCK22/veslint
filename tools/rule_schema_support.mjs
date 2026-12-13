@@ -50,7 +50,10 @@ const jsonTypes = ['array', 'boolean', 'integer', 'null', 'number', 'object', 's
 const supported = new Set(['type', 'enum', 'const', 'maximum', 'minimum', 'properties', 'additionalProperties', 'required', 'items',
   'additionalItems', 'minItems', 'maxItems', 'uniqueItems', 'minLength', 'maxLength', 'pattern', 'minProperties',
   'maxProperties', 'oneOf', 'anyOf', 'allOf', 'not', '$ref', 'patternProperties', 'exclusiveMinimum', 'exclusiveMaximum']);
-const annotations = new Set(['description', 'title', '$defs', 'definitions']);
+const annotations = new Set(['description', 'title', '$defs', 'definitions',
+  // Not a keyword: react-hooks/exhaustive-deps has this option beside `properties` too, and ajv
+  // ignores it there.
+  'enableDangerousAutofixThisMayCauseInfiniteLoops']);
 
 // checkSchema throws for a schema rules/json_schema.v would not validate like ajv: an unknown
 // keyword, a `$ref` that is not a pointer into the same schema, or an unknown type. `default` (ESLint's
