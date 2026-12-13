@@ -6438,7 +6438,7 @@ fn (mut c Checker) parsing_error(abs_path string) []Finding {
 	if diagnostics.len <= c.syntax_baseline {
 		return []
 	}
-	first := first_parse_diagnostic(diagnostics, offsets.utf16_offsets(c.src, [c.src.len])[0])
+	first := diagnostics[0]
 	return [Finding{
 		stmt:             c.position_at(c.file_offset_of_ts_unit(first.pos))
 		rule:             problem_rule
@@ -6449,23 +6449,14 @@ fn (mut c Checker) parsing_error(abs_path string) []Finding {
 }
 
 // ts_syntax_error is ESLint's fatal problem for a TypeScript file its parser rejects: the first
-// syntactic diagnostic of the file's text (typescript-estree throws it), parsed under the file's
-// name (its extension decides .tsx, .mts…), at its line and 0-based column. Nothing when
-// TypeScript finds no error.
+// error of the file's text (tsgo.syntax_errors), at its line and 0-based column. Nothing when there
+// is none.
 fn (mut c Checker) ts_syntax_error(abs_path string) []Finding {
-	// tsgo's transpileModule gives no diagnostics for a declaration file's name: the parser reads
-	// `x.d.ts` as `x.ts` but for ambient rules the checker reports.
-	mut name := os.base(abs_path)
-	for ext in ['.ts', '.mts', '.cts'] {
-		if name.to_lower().ends_with('.d' + ext) {
-			name = 'file' + ext
-		}
-	}
-	diagnostics := c.client.transpile_diagnostics(c.src, name) or { return [] }
+	diagnostics := tsgo.syntax_errors(c.src, abs_path.to_lower().ends_with('.tsx'))
 	if diagnostics.len == 0 {
 		return []
 	}
-	first := first_parse_diagnostic(diagnostics, offsets.utf16_offsets(c.src, [c.src.len])[0])
+	first := diagnostics[0]
 	return [
 		Finding{
 			stmt:             c.position_at(c.file_offset_of_ts_unit(first.pos))
@@ -6475,25 +6466,6 @@ fn (mut c Checker) ts_syntax_error(abs_path string) []Finding {
 			column_from_zero: true
 		},
 	]
-}
-
-// first_parse_diagnostic is the first of TypeScript's syntactic diagnostics in the order its
-// parser reported them, which typescript-estree throws, from tsgo's, which are ordered by
-// position: that a JSX element (17008) or fragment (17014) has no closing tag, or that JSX
-// expressions must have one parent element (2657), is reported once what follows is parsed, so
-// after the errors inside, but before those at the end of the code (`units`, its length in
-// UTF-16), where the parser looks for the closing tag (`'</' expected.`).
-fn first_parse_diagnostic(diagnostics []tsgo.Diagnostic, units int) tsgo.Diagnostic {
-	for d in diagnostics {
-		if d.code in [17008, 17014, 2657] {
-			continue
-		}
-		if d.pos >= units && diagnostics[0].code in [17008, 17014, 2657] {
-			break
-		}
-		return d
-	}
-	return diagnostics[0]
 }
 
 // parse_program is the file whose program's AST the converter may convert (program_file), none

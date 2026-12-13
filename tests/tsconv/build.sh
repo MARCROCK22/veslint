@@ -32,6 +32,7 @@ chmod u+w "$out/parser.go"
 cat > "$out/overlay.json" <<JSON
 {"Replace": {"$module/internal/parser/veslint_convert.go": "$root/tsgo/inproc/convert.go",
 "$module/internal/parser/veslint_convert_kinds.go": "$root/tsgo/inproc/convert_kinds.go",
+"$module/internal/parser/veslint_convert_checks.go": "$root/tsgo/inproc/convert_checks.go",
 "$module/internal/parser/parser.go": "$out/parser.go"}}
 JSON
 cd "$out/mod"

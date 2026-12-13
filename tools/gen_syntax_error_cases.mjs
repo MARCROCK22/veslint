@@ -1,0 +1,63 @@
+// Generates tests/syntax_error_cases.json for tsgo/syntax_errors_test.v: the error
+// @typescript-eslint/typescript-estree throws for each code below (ESLint's "Parsing error"), from the
+// ones installed by tests/eval_spider_byte.sh in build/eval: TypeScript's first parse diagnostic, in
+// the order its parser reports them, or else the first of typescript-estree's own checks, in the
+// order it converts the tree. `message` is null for a code it takes, `pos` in UTF-16 units.
+// Dev-time only: run `node tools/gen_syntax_error_cases.mjs`.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const root = path.resolve(import.meta.dirname, '..');
+const modules = path.join(root, 'build/eval/spider-byte/node_modules');
+const require = createRequire(path.join(modules, 'eslint/package.json'));
+const { parse } = require('@typescript-eslint/typescript-estree');
+const version = name => JSON.parse(fs.readFileSync(path.join(modules, name, 'package.json'), 'utf8')).version;
+
+// Each on its own, as .ts; those of `tsx` as .tsx.
+const ts = [
+  // TypeScript's parser: an error reported once what follows was read comes after the errors inside.
+  'let a = ;', 'f("x', 'f(a "x', 'let = 1; const', 'class A { x: }', 'if (a { b }', 'a = `${b', 'function f( { }', '1_; 0x;', 'export type = { a: 1 }', 'let é = 1; let 😀 = 2;', '/* é😀 */ let a = ;',
+  // check-syntax-errors.ts
+  'switch (a) { default: b; case 1: break; default: }', 'switch (a) { default: b; }', 'function f() { throw\n a; }', 'try {} catch (e = 1) {}', 'try {} catch ({ a = 1 }) {}', 'try {} catch (e: unknown) {}',
+  'declare function f() {}', 'declare async function f();', 'declare function* f();', 'function* f();', 'function f(); function f() {}', 'declare function f(): void;',
+  'let a!: number = 1;', 'let a!;', 'let { a }!: any;', 'let a!: number;', 'const a!: number;', 'declare let a!: number;', 'for (using a in b) {}', 'for (await using a in b) {}', 'using a;', 'for (using a;;) {}', 'using { a } = b;', 'await using [a] = b;', 'using a = b;', 'for (using a of b) {}',
+  'declare let a = 1;', 'declare var a: number = 1;', 'declare const a = 1;', 'declare const a: number = 1;', 'let;', 'var;', '({ a?: 1 });', '({ a!: 1 });', '({ async a });', '({ a? });', '({ a! });', '({ a = 1 });', '({ a = 1 } = b);',
+  'abstract class A { abstract a = 1; }', "class A { 'constructor' = 1; }", "class A { ['constructor'] = 1; }", 'class A { static constructor() {} }', 'class A { a!; }', 'class A { a!: number = 1; }', 'abstract class A { abstract a!: number; }', 'class A { a!: number; }',
+  'a?.b`c`;', 'a?.b.c`d`;', '(a?.b)`c`;', 'class A { #a; b() { return #a in this; } }', 'class A { #a; b() { return this in #a; } }', 'class A { #a; b() { return #a + 1; } }', 'class A { #a; b() { return 1 + #a; } }',
+  'type A = { [K in B]: C; d: E };', 'type A = { [K in B]: C };', 'interface A { a = 1; }', 'type A = { a: number = 1 };', 'enum A { [b] = 1 }', "enum A { ['b'] = 1 }", 'enum A { 1 = 2 }', 'enum A { 1n }', "enum A { 'b' = 2 }", 'import a = require(b);', "import a = require('b');", 'import type a = b.c;', "import type a = require('b');",
+  '1++;', '--a?.b;', 'a?.b++;', '(a as any)++;', '++(a!);', 'f()--;', '-f();',
+  "import type a, { b } from 'c';", "import type a, * as b from 'c';", "import type a from 'c';", "import a, { b } from 'c';", "import defer { a } from 'b';", "import defer a from 'b';", "import defer * as a from 'b';", 'import a from b;', 'import a from `b`;', "import { a } from 'b' with { c: d };", "import { a } from 'b' with { c: 'd' };", "export { a } from 'b' with { c: 1 };", 'export * from b;', 'export { a } from b;', 'export { a };', "export { 'a' };", "export { 'a' as b };", "export { 'a' as b } from 'c';", "export { a as 'b' };",
+  'import();', "import('a', b);", "import('a', b, c);", "import.defer('a');", 'import.defer;', 'import.meta;', 'import.meta.a;', 'import.a;', 'new.target;', 'function f() { new.target; }',
+  'class {}', 'export class {}', 'export default class {}', 'class A extends {}', 'class A extends B, C {}', 'class A extends B extends C {}', 'class A implements B extends C {}', 'class A implements B implements C {}', 'class A implements {}', 'class A implements B, C.D<E> {}', 'class A implements B() {}', 'class A implements B?.C {}', 'class A extends B() {}', 'const a = class extends B, C {};',
+  'interface A implements B {}', 'interface A extends {}', 'interface A extends B extends C {}', 'interface A extends B() {}', 'interface A extends B?.C {}', 'interface A extends B, C<D> {}',
+  'abstract class A { abstract a() {} }', "abstract class A { abstract 'a b'() {} }", 'abstract class A { abstract /* c */ a() {} }', 'abstract class A { abstract get a() { return 1; } }', 'abstract class A { abstract set a(b) {} }', 'abstract class A { abstract a(); abstract get b(); }', 'interface A { get a(): number; set a(b) }',
+  '({ a(); });', '({ get a() });', '({ set a(b), c });', '({ a() } = b);', 'for ({ a() } of b) {}', 'declare global;', 'declare global {}', 'namespace a;', 'namespace a.b;', 'namespace a.b {}', "declare module 'a';", 'module a;',
+  'for (const a, b of c) {}', 'for (let a, b in c) {}', 'for (let a = 1 of b) {}', 'for (let a = 1 in b) {}', 'for (var a = 1 in b) {}', 'for (let a: number of b) {}', 'for (let a: number in b) {}', 'for (f() of b) {}', 'for (1 in b) {}', 'for (a?.b of c) {}', 'for (a.b of c) {}', 'for ([a] of b) {}', 'for ({ a } in b) {}', 'for (a! of b) {}', 'for (const of b) {}',
+  // check-modifiers.ts
+  '@a function f() {}', '@a enum B {}', '@a interface B {}', '@a class B {}', 'const a = @b class {};', 'class A { @b c(); c() {} }', 'class A { @b c() {} }', 'class A { @b constructor() {} }', 'class A { constructor(@b c) {} }', 'function f(@a b) {}', 'class A { c(@b this: D) {} }', 'class A { c(@b d) {} }', 'const a = class { c(@b d) {} };', 'class A { get c(@b d) {} }', 'class A { set c(@b d) {} }', 'class A { @b c; }', 'const a = class { @b c; };', 'abstract class A { @b abstract c; }', 'abstract class A { @b abstract c(); }', 'class A { @b static {} }', 'class A { @b [c: string]: D }',
+  'interface A { public a: B; }', 'interface A { static a(): B; }', 'interface A { readonly a: B; }', 'interface A { readonly a(): B; }', 'interface A { public [a: string]: B; }', 'class A { static [a: string]: B; }', 'class A { public [a: string]: B; }', 'class A { readonly [a: string]: B; }', 'type A<public B> = B;', 'type A<in B> = B;', 'interface A<in out B> {}', 'class A<const B> {}', 'function f<in A>() {}', 'function f<const A>() {}', 'type A = <in B>() => B;', 'class A { in a; }', 'class A { readonly a() {} }', 'readonly class A {}', 'class A { readonly a; }',
+  'class A { declare a() {} }', 'class A { declare a; }', 'class A { declare constructor(); }', 'declare using a = b;', 'declare await using a = b;', 'abstract function f() {}', 'abstract interface A {}', 'abstract let a;', 'class A { abstract constructor() {} }', 'type A = abstract new () => B;', 'abstract export class A {}', 'export abstract class A {}', 'static class A {}', 'public function f() {}', 'namespace A { private let a; }', 'private a;', 'class A { accessor a() {} }', 'class A { accessor a; }', 'accessor class A {}', 'async class A {}', 'async let a;', 'class A { async a; }', 'class A { async get a() {} }', 'async enum A {}', 'async function f() {}',
+  'function f(static a) {}', 'class A { constructor(export a) {} }', 'class A { constructor(declare a) {} }', 'class A { constructor(async a) {} }', 'class A { public private a; }', 'class A { private a; protected public b() {} }', 'class A { constructor(public private a) {} }', 'class A { constructor(public a); }', 'class A { constructor(public a) {} }', 'class A { b(readonly a) {} }', 'function f(override a) {}', 'class A { constructor(public ...a) {} }', 'class A { constructor(private { a }) {} }', 'class A { constructor(readonly [a]) {} }', 'class A { constructor(public a = (b) => b) {} }', 'class A { constructor(a = (public b) => b) {} }', '({ public a: 1 });', '({ declare a: 1 });', '({ async a() {} });', '({ async get a() {} });', '({ static a() {} });', '({ readonly a });', '({ export a() {} });',
+  // convert.ts
+  'f<>();', 'new A<>();', 'f<>`a`;', 'let a: B<>;', 'let a: typeof b<>;', "let a: import('b').c<>;", 'class A extends B<> {}', 'class A implements B<> {}', 'a<>;', 'function f<>() {}', 'class A<> {}', 'interface A<> {}', 'type A<> = B;', 'let a: <>() => void;', 'let a: new <>() => void;', 'class A { b<>() {} }', 'interface A { b<>(): void }', 'interface A { <>(): void }', 'interface A { new <>(): void }', 'const a = <>() => 1;', 'let a: ?string;', 'let a: string?;', 'let a: *;', 'let a: !string;',
+  // The order of the conversion.
+  'f<>(1++);', '1++; 2++;', 'if (1++) 2++; else 3++;', 'while (1++) 2++;', 'for (1++; 2++; 3++) 4++;', 'for (a of 1++) 2++;', 'function f(a = 1++): B<> { 2++; }', 'function f<>(a = 1++) {}', 'function f<A = B<>>(a: C<>): D<> {}', 'class A<B = C<>> extends D<> { e = 1++; }', 'class A extends f(1++)<> { [2++] = 3++; }', '1++ ? 2++ : 3++;', 'try { 1++; } catch { 2++; } finally { 3++; }', 'try {} catch { 2++; } finally { 3++; }', 'switch (1++) { case 2++: 3++; }', 'a[1++] = 2++;', 'new (f(1++))<>(2++);', 'f(1++)(2++);', 'f(1++)`${2++}`;', 'with (1++) 2++;', 'enum A { b = 1++ }', 'let a: B<> = 1++;', '<A<>>1++;', '1++ as A<>;', 'type A = B<> extends C<> ? D<> : E<>;', 'type A = B<>[C<>];', 'type A = { [K in B<> as C<>]: D<> };', 'interface A extends B<> { c: D<> }', "import('a' + 1++, 2++);", 'a: 1++;', 'class A { [1++]() { 2++; } }', '({ [1++]() { 2++; } });', '({ a: 1++, b: { c() } });', '[{ a() }] = b;', '[{ a() }];', '({ a: { b() } } = c);', '({ ...{ a() } } = b);', 'namespace a.b { 1++ }', '@a(1++) class B { c = 2++; }', 'class A { @b(1++) c(d = 2++) { 3++; } }', 'class A { constructor(@b(1++) c = 2++) {} }', 'class A { @b(1++) [2++]: C<> = 3++; }',
+];
+const tsx = [
+  '<a>', '<a><b></a>', '<><b>', '<a b={1++}>{2++}</a>;', '<a>{1++}</a>;', '<a.#b />;', '<a.#b></a.#b>;', 'class A { #b; c() { return <this.#b />; } }', '<a<> />;', '<a<> b={1++}></a>;', '<a b={1++} {...f(2++)} />;', '<a:b />;', '<a /><b />', 'const a = <T>(b: T) => b;', 'const a = <T,>(b: T) => b;', '<a>{', '<a b= />', '<a>é</b>',
+];
+
+const check = (code, jsx) => {
+  try {
+    parse(code, { jsx, filePath: jsx ? 'a.tsx' : 'a.ts', range: true, loc: true, sourceType: 'module', setExternalModuleIndicator: () => {}, suppressDeprecatedPropertyWarnings: true });
+    return [code, jsx, null, 0];
+  } catch (error) {
+    if (error.location === undefined) throw error;
+    return [code, jsx, error.message, error.location.start.offset];
+  }
+};
+const cases = [...ts.map(code => check(code, false)), ...tsx.map(code => check(code, true))];
+const file = path.join(root, 'tests/syntax_error_cases.json');
+fs.writeFileSync(file, `{"versions":${JSON.stringify({ '@typescript-eslint/typescript-estree': version('@typescript-eslint/typescript-estree'), typescript: version('typescript') })},\n"cases":[\n${cases.map(entry => JSON.stringify(entry)).join(',\n')}\n]}\n`);
+console.log(`${cases.length} cases, ${cases.filter(entry => entry[2] !== null).length} of them errors, ${new Set(cases.map(entry => entry[2])).size - 1} messages`);
