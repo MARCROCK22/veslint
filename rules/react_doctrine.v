@@ -3,8 +3,7 @@ module rules
 // Port of isExplicitComponent (lib/util/componentUtil.js of eslint-plugin-react 7.37.5): a class or a
 // function whose JSDoc comment has `@extends React.Component`, as doctrine 2.1.0 reads the comment
 // and as @eslint/compat finds it (ESLint 10 has no getJSDocComment). A type in braces before that
-// tag which doctrine cannot parse ends its reading: here that is only an empty one, or braces that are
-// not balanced.
+// tag which doctrine cannot parse ends its reading (rules/react_doctrine_types.v).
 
 // rea_explicit_components are the nodes that are explicit components.
 fn (f &ReaFile) rea_explicit_components() map[int]bool {
@@ -47,7 +46,9 @@ fn (f &ReaFile) jsdoc_comment(node int) ?SourceToken {
 
 	if rea_typ(t, parent) !in [.call_expression, .new_expression] {
 		for parent >= 0 && f.tokens.comments_before(t.nodes[parent].start).len == 0
-			&& rea_typ(t, parent) !in [.function_declaration, .function_expression, .arrow_function_expression, .ts_declare_function, .ts_empty_body_function_expression, .ts_function_type, .method_definition, .property] {
+			&& rea_typ(t, parent) !in [.function_declaration, .function_expression,
+				.arrow_function_expression, .ts_declare_function, .ts_empty_body_function_expression,
+				.ts_function_type, .method_definition, .property] {
 			parent = t.nodes[parent].parent
 		}
 		if parent >= 0 && rea_typ(t, parent) !in [.function_declaration, .program] {
@@ -127,9 +128,9 @@ struct ReaDoctrine {
 	source []rune
 mut:
 	index  int
-	title  string // in lower case
-	last   int    // where the tag ends
-	typ    string // of its type, when it is a name; ' ' for another type, '' for none
+	title  string     // in lower case
+	last   int        // where the tag ends
+	typ    ReaDocType // of its type, .invalid for none
 	name   string
 	thrown bool // the parser throws an exception
 }
@@ -166,7 +167,7 @@ fn rea_doctrine_extends(comment []rune) []string {
 			d.index++
 		}
 		d.title = title.to_lower()
-		d.typ = ''
+		d.typ = .invalid
 		d.name = ''
 		parsed := title != '' && d.tag()
 		if d.thrown {
@@ -242,8 +243,7 @@ fn (mut d ReaDoctrine) tag() bool {
 					d.thrown = true
 					return false
 				}
-				(d.typ != ' ' || d.source[..d.index].string().all_after_last('{').contains('|'))
-					&& d.rest() == ''
+				d.typ in [.name, .union_] && d.rest() == ''
 			} else {
 				d.parse_name(true) && d.rest() == ''
 			}
@@ -280,15 +280,15 @@ fn (mut d ReaDoctrine) other_tag() bool {
 	if is_param {
 		named := d.parse_name(true)
 		if !named {
-			if d.title in ['property', 'prop'] || d.typ in ['', ' '] {
+			if d.title in ['property', 'prop'] || d.typ != .name {
 				return false
 			}
-			d.typ = ''
+			d.typ = .invalid
 		}
 	} else if d.title in ['const', 'constant'] {
 		d.parse_name(false)
 	}
-	return !(is_param && d.typ == '' && d.rest().starts_with('['))
+	return !(is_param && d.typ == .invalid && d.rest().starts_with('['))
 }
 
 // has_no_type: something that is not a type in braces follows `at`.
@@ -327,13 +327,13 @@ fn (mut d ReaDoctrine) parse_type() bool {
 		}
 		text << r
 	}
-	typ := js_trim(text.string())
-	if depth != 0 || typ == '' {
+	if depth != 0 {
 		return false
 	}
-	is_name := rea_is_doctrine_name_start(typ.runes()[0])
-		&& typ.runes().all(rea_is_doctrine_name_part(it) || it in [`.`, `/`, `#`, `~`, `-`, `:`])
-	d.typ = if is_name { typ } else { ' ' }
+	d.typ = rea_doc_type(text, d.title in ['param', 'argument', 'arg', 'property', 'prop'])
+	if d.typ == .invalid {
+		return false
+	}
 	return true
 }
 
