@@ -75,6 +75,12 @@ tests/rules/@stylistic/indent/offset-ternary/cases.ts:24:1	@stylistic/indent	wro
 tests/rules/@stylistic/indent/outer-iife-0/cases.ts:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 0 spaces but found 2.	fix	28	30		end	3	3
 tests/rules/@stylistic/indent/outer-iife-off/cases.ts:7:1	@stylistic/indent	wrongIndentation	Expected indentation of 2 spaces but found 6.	fix	87	93	  	end	7	7
 tests/rules/@stylistic/indent/static-block/cases.ts:4:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	40	44	      	end	4	5
+tests/rules/@stylistic/indent/svelte-generics/cases.svelte:6:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 4.	fix	308	313	    	end	6	6
+tests/rules/@stylistic/indent/svelte-generics/cases.svelte:8:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 8.	fix	345	353	      	end	8	9
+tests/rules/@stylistic/indent/svelte-generics/cases.svelte:10:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 6.	fix	366	373	    	end	10	8
+tests/rules/@stylistic/indent/svelte-generics/cases.svelte:11:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	389	393	        	end	11	5
+tests/rules/@stylistic/indent/svelte-generics/cases.svelte:12:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 6.	fix	401	407	        	end	12	7
+tests/rules/@stylistic/indent/svelte-generics/cases.svelte:14:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 6.	fix	415	421	        	end	14	7
 tests/rules/@stylistic/indent/svelte/cases.svelte:8:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	189	193	      	end	8	5
 tests/rules/@stylistic/indent/svelte/cases.svelte:9:1	@stylistic/indent	wrongIndentation	Expected indentation of 10 spaces but found 8.	fix	213	221	          	end	9	9
 tests/rules/@stylistic/indent/svelte/cases.svelte:10:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	233	237	      	end	10	5
