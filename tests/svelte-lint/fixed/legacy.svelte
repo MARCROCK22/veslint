@@ -9,13 +9,13 @@
 
 	$: doubled = clicks * 2;
 	$: if (clicks > 3) {
-		console.log("many");
+	    console.log("many");
 	}
 	$: ({length} = $items);
 
 	function handle () {
-		clicks += 1;
-		$written = clicks;
+	    clicks += 1;
+	    $written = clicks;
 	}
 </script>
 

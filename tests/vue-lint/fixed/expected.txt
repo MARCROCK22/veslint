@@ -182,6 +182,7 @@ types.vue:4:8	@typescript-eslint/explicit-function-return-type	missingReturnType
 types.vue:4:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	4	22
 types.vue:9:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	9	24
 unicode.vue:10:14	no-misleading-character-class	surrogatePairWithoutUFlag	Unexpected surrogate pair in character class. Use 'u' flag.	suggestion	suggestUnicodeFlag	Add unicode 'u' flag to regex.	194	194	u	end	10	16
+unicode.vue:10:14	regexp/no-misleading-unicode-character	characterClass	The character(s) '👍' are all represented using multiple char codes. Use the `u` flag.	suggestion	fixCharacterClass	Move the character(s) '👍' outside the character class.	189	193	👍	end	10	16
 unicode.vue:10:7	@typescript-eslint/no-unused-vars	unusedVar	're' is assigned a value but never used.	end	10	9
 unicode.vue:1:1	vue/multi-word-component-names	unexpected	Component name "unicode" should always be multi-word.
 unicode.vue:2:13	vue/no-bare-strings-in-template	unexpectedInAttr	Unexpected non-translated string used in `title`.	end	2	23
