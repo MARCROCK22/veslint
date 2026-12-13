@@ -430,8 +430,10 @@ def check(case, messages, findings, outputs, last_output=False):
                 continue
             if 'messageId' in expected and found['messageId'] != expected['messageId']:
                 problems.append(f'error {i}: messageId {found["messageId"]}, expected {expected["messageId"]}')
-            if 'message' in expected and found['message'] != expected['message']:
-                problems.append(f'error {i}: message {found["message"]!r}, expected {expected["message"]!r}')
+            # Half of a surrogate pair is printed as U+FFFD (tests/eslint_lines.py).
+            wanted = re.sub('[\ud800-\udfff]', '\ufffd', expected.get('message') or '')
+            if 'message' in expected and found['message'] != wanted:
+                problems.append(f'error {i}: message {found["message"]!r}, expected {wanted!r}')
             if 'data' in expected and expected.get('messageId') in messages:
                 wanted = interpolate(messages[expected['messageId']], expected['data'])
                 if found['message'] != wanted:
