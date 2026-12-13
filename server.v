@@ -999,6 +999,14 @@ fn (mut s Server) snapshot_for(tsconfigs []string, lazy bool) ! {
 	if opened.len == 0 && s.changes.is_empty() {
 		return
 	}
+	$if windows {
+		// tsgo compares a created file, whose drive it writes in lower case, with the patterns of
+		// the `include` of a tsconfig, whose drive is as given (`D:/`): a created file did not
+		// enter the project. A changed tsconfig finds its files again.
+		if s.changes.created.len > 0 {
+			s.changes.changed << s.open_projects
+		}
+	}
 	previous := s.snap.snapshot
 	s.forget_asts(s.changes)
 	s.snap = s.client.update_snapshot_files(s.snap, opened, s.changes)!

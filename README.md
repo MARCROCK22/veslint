@@ -326,7 +326,7 @@ The extension shows the problems of the TypeScript files you open and type, unde
 
 Requirements:
 
-- [V](https://github.com/vlang/v) at commit `841595141fbb` (the release workflow builds it from the vlang/vc commit `45add16eb714`).
+- [V](https://github.com/vlang/v) at commit `841595141fbb` with [`patches/v.patch`](patches/v.patch) (`tools/build-v.sh` builds it, from the vlang/vc commit `45add16eb714`).
 - GCC (on macOS, the clang of Xcode's command line tools), `make`, `git`, `patch` and `npm`. npm only downloads two pinned binaries: TypeScript 7.1.0-beta and the tree-sitter 0.24.4 CLI.
 - [Go](https://go.dev) 1.27 (with cgo): TypeScript is linked into veslint, built from the Go sources of the commit of TypeScript 7.1.0-beta (`tsgo/inproc/build.sh` fetches them into `build/upstream/typescript-go`). At run time veslint needs nothing else; `VESLINT_TSGO=process` runs the `tsc --api` binary of the npm package instead, over a pipe.
 
