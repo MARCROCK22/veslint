@@ -129,7 +129,7 @@ jobs:
         run: tests/oracles/setup.sh
       - name: V tests
         shell: bash
-        run: vendor/v/v.exe -cc gcc test .
+        run: vendor/v/v.exe -cc gcc test $(git ls-files '*_test.v')
       - name: Tests
         if: success() || failure()
         shell: bash

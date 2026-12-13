@@ -135,8 +135,11 @@ veslint: $(LIBS) $(TSGO) $(SOURCES) tsgo/inproc/veslint_tsgo.h $(V_BIN)
 run: veslint
 	./veslint app.ts
 
+# Not `v test .`: a V in vendor/ brings its own tests.
+TESTS = $(shell git ls-files -co --exclude-standard '*_test.v')
+
 test: veslint
-	@start=$$(date +%s); VFLAGS="$$VFLAGS $(TEST_VFLAGS)" $(V) test . && echo "time   v test: $$(( $$(date +%s) - start )) s"
+	@start=$$(date +%s); VFLAGS="$$VFLAGS $(TEST_VFLAGS)" $(V) test $(TESTS) && echo "time   v test: $$(( $$(date +%s) - start )) s"
 	VFLAGS="$$VFLAGS $(TEST_VFLAGS)" V=$(V) tests/run.sh
 
 bench: veslint
