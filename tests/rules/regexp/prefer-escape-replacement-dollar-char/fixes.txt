@@ -1,0 +1,8 @@
+tests/rules/regexp/prefer-escape-replacement-dollar-char/cases.ts:2:40	regexp/prefer-escape-replacement-dollar-char	unexpected	Unexpected replacement `$` character without escaping. Use `$$` instead.	end	2	41
+tests/rules/regexp/prefer-escape-replacement-dollar-char/cases.ts:3:44	regexp/prefer-escape-replacement-dollar-char	unexpected	Unexpected replacement `$` character without escaping. Use `$$` instead.	end	3	45
+tests/rules/regexp/prefer-escape-replacement-dollar-char/cases.ts:3:47	regexp/prefer-escape-replacement-dollar-char	unexpected	Unexpected replacement `$` character without escaping. Use `$$` instead.	end	3	48
+tests/rules/regexp/prefer-escape-replacement-dollar-char/cases.ts:3:50	regexp/prefer-escape-replacement-dollar-char	unexpected	Unexpected replacement `$` character without escaping. Use `$$` instead.	end	3	51
+tests/rules/regexp/prefer-escape-replacement-dollar-char/cases.ts:5:25	regexp/prefer-escape-replacement-dollar-char	unexpected	Unexpected replacement `$` character without escaping. Use `$$` instead.	end	5	26
+tests/rules/regexp/prefer-escape-replacement-dollar-char/cases.ts:5:41	regexp/prefer-escape-replacement-dollar-char	unexpected	Unexpected replacement `$` character without escaping. Use `$$` instead.	end	5	42
+tests/rules/regexp/prefer-escape-replacement-dollar-char/cases.ts:7:51	regexp/prefer-escape-replacement-dollar-char	unexpected	Unexpected replacement `$` character without escaping. Use `$$` instead.	end	7	55
+tests/rules/regexp/prefer-escape-replacement-dollar-char/cases.ts:8:43	regexp/prefer-escape-replacement-dollar-char	unexpected	Unexpected replacement `$` character without escaping. Use `$$` instead.	end	8	44

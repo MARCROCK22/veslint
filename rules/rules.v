@@ -866,6 +866,29 @@ pub const regexp_no_legacy_features = 'regexp/no-legacy-features'
 pub const regexp_no_useless_dollar_replacements = 'regexp/no-useless-dollar-replacements'
 pub const regexp_grapheme_string_literal = 'regexp/grapheme-string-literal'
 pub const stylistic_indent = '@stylistic/indent'
+pub const regexp_no_useless_escape = 'regexp/no-useless-escape'
+pub const regexp_no_useless_range = 'regexp/no-useless-range'
+pub const regexp_no_useless_string_literal = 'regexp/no-useless-string-literal'
+pub const regexp_no_useless_two_nums_quantifier = 'regexp/no-useless-two-nums-quantifier'
+pub const regexp_prefer_named_backreference = 'regexp/prefer-named-backreference'
+pub const regexp_prefer_named_capture_group = 'regexp/prefer-named-capture-group'
+pub const regexp_prefer_plus_quantifier = 'regexp/prefer-plus-quantifier'
+pub const regexp_prefer_question_quantifier = 'regexp/prefer-question-quantifier'
+pub const regexp_prefer_star_quantifier = 'regexp/prefer-star-quantifier'
+pub const regexp_prefer_unicode_codepoint_escapes = 'regexp/prefer-unicode-codepoint-escapes'
+pub const regexp_sort_flags = 'regexp/sort-flags'
+pub const regexp_strict = 'regexp/strict'
+pub const regexp_no_misleading_unicode_character = 'regexp/no-misleading-unicode-character'
+pub const regexp_no_useless_non_capturing_group = 'regexp/no-useless-non-capturing-group'
+pub const regexp_prefer_quantifier = 'regexp/prefer-quantifier'
+pub const regexp_prefer_range = 'regexp/prefer-range'
+pub const regexp_unicode_escape = 'regexp/unicode-escape'
+pub const regexp_unicode_property = 'regexp/unicode-property'
+pub const regexp_prefer_escape_replacement_dollar_char = 'regexp/prefer-escape-replacement-dollar-char'
+pub const regexp_prefer_regexp_exec = 'regexp/prefer-regexp-exec'
+pub const regexp_prefer_regexp_test = 'regexp/prefer-regexp-test'
+pub const regexp_prefer_named_replacement = 'regexp/prefer-named-replacement'
+pub const regexp_prefer_result_array_groups = 'regexp/prefer-result-array-groups'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1129,7 +1152,16 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	regexp_hexadecimal_escape, regexp_letter_case, regexp_no_lazy_ends, regexp_no_obscure_range,
 	regexp_no_trivially_nested_quantifier, regexp_no_invisible_character,
 	regexp_no_useless_character_class, regexp_no_missing_g_flag, regexp_no_legacy_features,
-	regexp_no_useless_dollar_replacements, regexp_grapheme_string_literal, stylistic_indent]
+	regexp_no_useless_dollar_replacements, regexp_grapheme_string_literal, stylistic_indent,
+	regexp_no_useless_escape, regexp_no_useless_range, regexp_no_useless_string_literal,
+	regexp_no_useless_two_nums_quantifier, regexp_prefer_named_backreference,
+	regexp_prefer_named_capture_group, regexp_prefer_plus_quantifier,
+	regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
+	regexp_prefer_unicode_codepoint_escapes, regexp_sort_flags, regexp_strict,
+	regexp_no_misleading_unicode_character, regexp_no_useless_non_capturing_group,
+	regexp_prefer_quantifier, regexp_prefer_range, regexp_unicode_escape, regexp_unicode_property,
+	regexp_prefer_escape_replacement_dollar_char, regexp_prefer_regexp_exec, regexp_prefer_regexp_test,
+	regexp_prefer_named_replacement, regexp_prefer_result_array_groups]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1353,7 +1385,14 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	regexp_control_character_escape, regexp_no_extra_lookaround_assertions, regexp_no_octal,
 	regexp_no_standalone_backslash, regexp_hexadecimal_escape, regexp_letter_case, regexp_no_lazy_ends,
 	regexp_no_obscure_range, regexp_no_trivially_nested_quantifier, regexp_no_invisible_character,
-	regexp_no_useless_character_class, regexp_grapheme_string_literal, stylistic_indent]
+	regexp_no_useless_character_class, regexp_grapheme_string_literal, stylistic_indent,
+	regexp_no_useless_escape, regexp_no_useless_range, regexp_no_useless_string_literal,
+	regexp_no_useless_two_nums_quantifier, regexp_prefer_named_backreference,
+	regexp_prefer_named_capture_group, regexp_prefer_plus_quantifier,
+	regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
+	regexp_prefer_unicode_codepoint_escapes, regexp_sort_flags, regexp_strict,
+	regexp_no_misleading_unicode_character, regexp_no_useless_non_capturing_group,
+	regexp_prefer_quantifier, regexp_prefer_range, regexp_unicode_escape, regexp_unicode_property]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2229,6 +2268,29 @@ pub const default_options = {
 	regexp_no_useless_dollar_replacements:               '[]'
 	regexp_grapheme_string_literal:                      '[]'
 	stylistic_indent:                                    '[4,{"SwitchCase":1,"VariableDeclarator":1,"outerIIFEBody":1,"assignmentOperator":1,"FunctionDeclaration":{"parameters":1,"body":1,"returnType":1},"FunctionExpression":{"parameters":1,"body":1,"returnType":1},"StaticBlock":{"body":1},"CallExpression":{"arguments":1},"MemberExpression":1,"ArrayExpression":1,"ObjectExpression":1,"ImportDeclaration":1,"flatTernaryExpressions":false,"offsetTernaryExpressions":false,"ignoredNodes":[],"ignoreComments":false,"tabLength":4}]'
+	regexp_no_useless_escape:                            '[]'
+	regexp_no_useless_range:                             '[]'
+	regexp_no_useless_string_literal:                    '[]'
+	regexp_no_useless_two_nums_quantifier:               '[]'
+	regexp_prefer_named_backreference:                   '[]'
+	regexp_prefer_named_capture_group:                   '[]'
+	regexp_prefer_plus_quantifier:                       '[]'
+	regexp_prefer_question_quantifier:                   '[]'
+	regexp_prefer_star_quantifier:                       '[]'
+	regexp_prefer_unicode_codepoint_escapes:             '[]'
+	regexp_sort_flags:                                   '[]'
+	regexp_strict:                                       '[]'
+	regexp_no_misleading_unicode_character:              '[]'
+	regexp_no_useless_non_capturing_group:               '[]'
+	regexp_prefer_quantifier:                            '[]'
+	regexp_prefer_range:                                 '[]'
+	regexp_unicode_escape:                               '[]'
+	regexp_unicode_property:                             '[]'
+	regexp_prefer_escape_replacement_dollar_char:        '[]'
+	regexp_prefer_regexp_exec:                           '[]'
+	regexp_prefer_regexp_test:                           '[]'
+	regexp_prefer_named_replacement:                     '[]'
+	regexp_prefer_result_array_groups:                   '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3290,6 +3352,31 @@ pub fn message(rule string, finding Finding) string {
 		regexp_no_useless_dollar_replacements { regexp_no_useless_dollar_replacements_messages }
 		regexp_grapheme_string_literal { regexp_grapheme_string_literal_messages }
 		stylistic_indent { sti_messages }
+		regexp_no_useless_escape { regexp_no_useless_escape_messages }
+		regexp_no_useless_range { regexp_no_useless_range_messages }
+		regexp_no_useless_string_literal { regexp_no_useless_string_literal_messages }
+		regexp_no_useless_two_nums_quantifier { regexp_no_useless_two_nums_quantifier_messages }
+		regexp_prefer_named_backreference { regexp_prefer_named_backreference_messages }
+		regexp_prefer_named_capture_group { regexp_prefer_named_capture_group_messages }
+		regexp_prefer_plus_quantifier { regexp_prefer_plus_quantifier_messages }
+		regexp_prefer_question_quantifier { regexp_prefer_question_quantifier_messages }
+		regexp_prefer_star_quantifier { regexp_prefer_star_quantifier_messages }
+		regexp_prefer_unicode_codepoint_escapes { regexp_prefer_unicode_codepoint_escapes_messages }
+		regexp_sort_flags { regexp_sort_flags_messages }
+		regexp_strict { regexp_strict_messages }
+		regexp_no_misleading_unicode_character { regexp_no_misleading_unicode_character_messages }
+		regexp_no_useless_non_capturing_group { regexp_no_useless_non_capturing_group_messages }
+		regexp_prefer_quantifier { regexp_prefer_quantifier_messages }
+		regexp_prefer_range { regexp_prefer_range_messages }
+		regexp_unicode_escape { regexp_unicode_escape_messages }
+		regexp_unicode_property { regexp_unicode_property_messages }
+		regexp_prefer_escape_replacement_dollar_char {
+			regexp_prefer_escape_replacement_dollar_char_messages
+		}
+		regexp_prefer_regexp_exec { regexp_prefer_regexp_exec_messages }
+		regexp_prefer_regexp_test { regexp_prefer_regexp_test_messages }
+		regexp_prefer_named_replacement { regexp_prefer_named_replacement_messages }
+		regexp_prefer_result_array_groups { regexp_prefer_result_array_groups_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6158,6 +6245,75 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		stylistic_indent {
 			return c.lint_stylistic_indent(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_escape {
+			return c.lint_regexp_no_useless_escape(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_range {
+			return c.lint_regexp_no_useless_range(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_string_literal {
+			return c.lint_regexp_no_useless_string_literal(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_two_nums_quantifier {
+			return c.lint_regexp_no_useless_two_nums_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_named_backreference {
+			return c.lint_regexp_prefer_named_backreference(root, abs_path, mut stats)!
+		}
+		regexp_prefer_named_capture_group {
+			return c.lint_regexp_prefer_named_capture_group(root, abs_path, mut stats)!
+		}
+		regexp_prefer_plus_quantifier {
+			return c.lint_regexp_prefer_plus_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_question_quantifier {
+			return c.lint_regexp_prefer_question_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_star_quantifier {
+			return c.lint_regexp_prefer_star_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_unicode_codepoint_escapes {
+			return c.lint_regexp_prefer_unicode_codepoint_escapes(root, abs_path, mut stats)!
+		}
+		regexp_sort_flags {
+			return c.lint_regexp_sort_flags(root, abs_path, mut stats)!
+		}
+		regexp_strict {
+			return c.lint_regexp_strict(root, abs_path, mut stats)!
+		}
+		regexp_no_misleading_unicode_character {
+			return c.lint_regexp_no_misleading_unicode_character(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_non_capturing_group {
+			return c.lint_regexp_no_useless_non_capturing_group(root, abs_path, mut stats)!
+		}
+		regexp_prefer_quantifier {
+			return c.lint_regexp_prefer_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_range {
+			return c.lint_regexp_prefer_range(root, abs_path, mut stats)!
+		}
+		regexp_unicode_escape {
+			return c.lint_regexp_unicode_escape(root, abs_path, mut stats)!
+		}
+		regexp_unicode_property {
+			return c.lint_regexp_unicode_property(root, abs_path, mut stats)!
+		}
+		regexp_prefer_escape_replacement_dollar_char {
+			return c.lint_regexp_prefer_escape_replacement_dollar_char(root, abs_path, mut stats)!
+		}
+		regexp_prefer_regexp_exec {
+			return c.lint_regexp_prefer_regexp_exec(root, abs_path, mut stats)!
+		}
+		regexp_prefer_regexp_test {
+			return c.lint_regexp_prefer_regexp_test(root, abs_path, mut stats)!
+		}
+		regexp_prefer_named_replacement {
+			return c.lint_regexp_prefer_named_replacement(root, abs_path, mut stats)!
+		}
+		regexp_prefer_result_array_groups {
+			return c.lint_regexp_prefer_result_array_groups(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

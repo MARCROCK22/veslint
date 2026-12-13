@@ -1874,6 +1874,47 @@ veslint	svelte/no-unused-svelte-ignore/i26	<style lang="postcss">: postcss with 
 # esTreeNodeToTSNodeMap (usedTS), maybeString is isString, and `s` is `any`: not reported.
 eslint	regexp/no-missing-g-flag/i9	maybeString is isString with typescript-eslint's parser; `s` is undeclared
 veslint	regexp/no-missing-g-flag/i9	maybeString is isString with typescript-eslint's parser; `s` is undeclared
+# regexp/prefer-named-replacement and regexp/prefer-result-array-groups with strictTypes: false on an
+# undeclared `unknown`: the same.
+eslint	regexp/prefer-named-replacement/i4	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+veslint	regexp/prefer-named-replacement/i4	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+eslint	regexp/prefer-named-replacement/i5	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+veslint	regexp/prefer-named-replacement/i5	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+eslint	regexp/prefer-result-array-groups/i7	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+veslint	regexp/prefer-result-array-groups/i7	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+eslint	regexp/prefer-result-array-groups/i9	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+veslint	regexp/prefer-result-array-groups/i9	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+# regexp/prefer-regexp-exec: `a + b` of undeclared variables is a string for the type tracker's own inference
+# (espree, the test) and `any` for TypeScript. regexp/prefer-regexp-test: the type of the pattern is in a JSDoc
+# comment, which TypeScript does not read in a .ts file.
+eslint	regexp/prefer-regexp-exec/i2	`a + b` of undeclared variables is `any` for TypeScript
+veslint	regexp/prefer-regexp-exec/i2	`a + b` of undeclared variables is `any` for TypeScript
+eslint	regexp/prefer-regexp-test/i6	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+veslint	regexp/prefer-regexp-test/i6	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+# regexp/prefer-result-array-groups: with espree (the test) the fix writes `groups`; with a program the array
+# is a RegExpMatchArray or a RegExpExecArray and the fix writes `groups!`.
+eslint	regexp/prefer-result-array-groups/i0	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i0	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i1	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i1	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i2	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i2	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i3	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i3	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i5	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i5	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i6	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i6	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i8	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i8	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i15	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i15	with a program the fix writes `groups!`
+# regexp/no-misleading-unicode-character: the code has a lone surrogate (a JavaScript string of the test), which
+# a UTF-8 file cannot hold.
+veslint	regexp/no-misleading-unicode-character/v10	the code has a lone surrogate, which a UTF-8 file cannot hold
+veslint	regexp/no-misleading-unicode-character/v11	the code has a lone surrogate, which a UTF-8 file cannot hold
+veslint	regexp/no-misleading-unicode-character/v12	the code has a lone surrogate, which a UTF-8 file cannot hold
+veslint	regexp/no-misleading-unicode-character/v13	the code has a lone surrogate, which a UTF-8 file cannot hold
 # @stylistic/indent: a closing fragment written as `<` and `/>` (`<\n/>`, `< /* c */ />`), which espree
 # reads as `</>`, is a syntax error for TypeScript ("Identifier expected").
 eslint	indent._js_/v507	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)

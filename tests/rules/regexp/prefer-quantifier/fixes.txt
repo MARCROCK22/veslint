@@ -1,0 +1,32 @@
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:4:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{4}' instead.	fix	83	87	:{4}	end	4	24
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:5:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.	fix	109	111	 {2}	end	5	22
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:6:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	134	144	\\p{L}{2}	end	6	30
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:8:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	194	198	\\w{2}	end	8	24
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:8:24	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	198	202	\\W{2}	end	8	28
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:8:28	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.	fix	202	208	\\s{3}	end	8	34
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:9:23	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{4}' instead.	fix	233	237	a{4}	end	9	27
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:9:28	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.	fix	238	244	\\d{3}	end	9	34
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:10:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.	fix	268	270	é{2}	end	10	22
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:11:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{3}' instead.	fix	293	299	\\x61{3}	end	11	27
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:12:32	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.	fix	333	342	\\\\d{3}	end	12	41
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:14:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	412	444	\\p{Script=Greek}{2}	end	14	53
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:14:53	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	444	454	\\P{L}{2}	end	14	63
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:15:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.	fix	478	482	👍{2}	end	15	25
+tests/rules/regexp/prefer-quantifier/cases.ts:2:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	32	36	\\d{2}	end	2	24
+tests/rules/regexp/prefer-quantifier/cases.ts:3:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{3}' instead.	fix	58	61	a{3}	end	3	23
+tests/rules/regexp/prefer-quantifier/cases.ts:4:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{4}' instead.	fix	83	87	:{4}	end	4	24
+tests/rules/regexp/prefer-quantifier/cases.ts:5:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.	fix	109	111	 {2}	end	5	22
+tests/rules/regexp/prefer-quantifier/cases.ts:6:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	134	144	\\p{L}{2}	end	6	30
+tests/rules/regexp/prefer-quantifier/cases.ts:7:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same any characters. Use '{3}' instead.	fix	167	170	.{3}	end	7	23
+tests/rules/regexp/prefer-quantifier/cases.ts:8:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	194	198	\\w{2}	end	8	24
+tests/rules/regexp/prefer-quantifier/cases.ts:8:24	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	198	202	\\W{2}	end	8	28
+tests/rules/regexp/prefer-quantifier/cases.ts:8:28	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.	fix	202	208	\\s{3}	end	8	34
+tests/rules/regexp/prefer-quantifier/cases.ts:9:23	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{4}' instead.	fix	233	237	a{4}	end	9	27
+tests/rules/regexp/prefer-quantifier/cases.ts:9:28	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.	fix	238	244	\\d{3}	end	9	34
+tests/rules/regexp/prefer-quantifier/cases.ts:10:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.	fix	268	270	é{2}	end	10	22
+tests/rules/regexp/prefer-quantifier/cases.ts:11:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{3}' instead.	fix	293	299	\\x61{3}	end	11	27
+tests/rules/regexp/prefer-quantifier/cases.ts:12:32	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.	fix	333	342	\\\\d{3}	end	12	41
+tests/rules/regexp/prefer-quantifier/cases.ts:13:31	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	end	13	44
+tests/rules/regexp/prefer-quantifier/cases.ts:14:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	412	444	\\p{Script=Greek}{2}	end	14	53
+tests/rules/regexp/prefer-quantifier/cases.ts:14:53	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.	fix	444	454	\\P{L}{2}	end	14	63
+tests/rules/regexp/prefer-quantifier/cases.ts:15:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.	fix	478	482	👍{2}	end	15	25

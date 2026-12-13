@@ -1,0 +1,17 @@
+tests/rules/regexp/no-useless-range/cases.ts:2:21	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:3:21	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:4:21	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:5:21	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:6:21	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:7:21	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:8:23	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:9:25	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:10:22	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:10:25	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:11:23	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:11:30	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:12:22	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:13:33	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:14:33	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:15:38	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.
+tests/rules/regexp/no-useless-range/cases.ts:16:22	regexp/no-useless-range	unexpected	Unexpected unnecessary character ranges. The hyphen is unnecessary.

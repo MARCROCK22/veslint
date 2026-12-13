@@ -1,0 +1,40 @@
+tests/rules/regexp/strict/cases.ts:2:20	regexp/strict	invalidControlEscape	Invalid or incomplete control escape sequence. Either use a valid control escape sequence or escaping the standalone backslash.	end	2	21
+tests/rules/regexp/strict/cases.ts:2:23	regexp/strict	invalidControlEscape	Invalid or incomplete control escape sequence. Either use a valid control escape sequence or escaping the standalone backslash.	end	2	24
+tests/rules/regexp/strict/cases.ts:3:21	regexp/strict	invalidControlEscape	Invalid or incomplete control escape sequence. Either use a valid control escape sequence or escaping the standalone backslash.	end	3	22
+tests/rules/regexp/strict/cases.ts:4:20	regexp/strict	incompleteEscapeSequence	Incomplete escape sequence '\\u'. Either use a valid escape sequence or remove the useless escaping.	end	4	22
+tests/rules/regexp/strict/cases.ts:4:26	regexp/strict	incompleteEscapeSequence	Incomplete escape sequence '\\x'. Either use a valid escape sequence or remove the useless escaping.	end	4	28
+tests/rules/regexp/strict/cases.ts:4:29	regexp/strict	incompleteEscapeSequence	Incomplete escape sequence '\\u'. Either use a valid escape sequence or remove the useless escaping.	end	4	31
+tests/rules/regexp/strict/cases.ts:5:20	regexp/strict	invalidPropertyEscape	Invalid property escape sequence '\\p'. Either use a valid property escape sequence or remove the useless escaping.	end	5	22
+tests/rules/regexp/strict/cases.ts:5:22	regexp/strict	unescapedSourceCharacter	Unescaped source character '{'.	fix	124	125	\\{	end	5	23
+tests/rules/regexp/strict/cases.ts:5:24	regexp/strict	unescapedSourceCharacter	Unescaped source character '}'.	fix	126	127	\\}	end	5	25
+tests/rules/regexp/strict/cases.ts:5:25	regexp/strict	invalidPropertyEscape	Invalid property escape sequence '\\P'. Either use a valid property escape sequence or remove the useless escaping.	end	5	27
+tests/rules/regexp/strict/cases.ts:6:20	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\012'. Use a hexadecimal escape instead.	suggestion	hexEscapeSuggestion	Replace the octal escape with a hexadecimal escape.	151	155	\\x0a	end	6	24
+tests/rules/regexp/strict/cases.ts:6:24	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\34'. Use a hexadecimal escape instead.	suggestion	hexEscapeSuggestion	Replace the octal escape with a hexadecimal escape.	155	158	\\x1c	end	6	27
+tests/rules/regexp/strict/cases.ts:6:28	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\07'. Use a hexadecimal escape instead.	suggestion	hexEscapeSuggestion	Replace the octal escape with a hexadecimal escape.	159	162	\\x07	end	6	31
+tests/rules/regexp/strict/cases.ts:7:20	regexp/strict	incompleteBackreference	Incomplete backreference '\\k'. Either use a valid backreference or remove the useless escaping.	end	7	22
+tests/rules/regexp/strict/cases.ts:8:20	regexp/strict	unescapedSourceCharacter	Unescaped source character '{'.	fix	213	214	\\{	end	8	21
+tests/rules/regexp/strict/cases.ts:8:21	regexp/strict	unescapedSourceCharacter	Unescaped source character '}'.	fix	214	215	\\}	end	8	22
+tests/rules/regexp/strict/cases.ts:8:22	regexp/strict	unescapedSourceCharacter	Unescaped source character ']'.	fix	215	216	\\]	end	8	23
+tests/rules/regexp/strict/cases.ts:9:21	regexp/strict	unescapedSourceCharacter	Unescaped source character '{'.	fix	239	240	\\{	end	9	22
+tests/rules/regexp/strict/cases.ts:9:24	regexp/strict	unescapedSourceCharacter	Unescaped source character '}'.	fix	242	243	\\}	end	9	25
+tests/rules/regexp/strict/cases.ts:10:20	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	265	267	-	end	10	22
+tests/rules/regexp/strict/cases.ts:10:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	267	269	g	end	10	24
+tests/rules/regexp/strict/cases.ts:10:24	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	269	271	;	end	10	26
+tests/rules/regexp/strict/cases.ts:10:26	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	271	273	"	end	10	28
+tests/rules/regexp/strict/cases.ts:11:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	297	299	g	end	11	24
+tests/rules/regexp/strict/cases.ts:12:22	regexp/strict	invalidRange	Invalid character class range. A character set cannot be the minimum or maximum of a character class range. Either escape the `-` or fix the character class range.	end	12	24
+tests/rules/regexp/strict/cases.ts:12:30	regexp/strict	invalidRange	Invalid character class range. A character set cannot be the minimum or maximum of a character class range. Either escape the `-` or fix the character class range.	end	12	32
+tests/rules/regexp/strict/cases.ts:14:21	regexp/strict	quantifiedAssertion	Assertion are not allowed to be quantified directly.	fix	393	399	(?:(?!a))+	end	14	27
+tests/rules/regexp/strict/cases.ts:14:27	regexp/strict	quantifiedAssertion	Assertion are not allowed to be quantified directly.	fix	399	406	(?:(?=b))*?	end	14	34
+tests/rules/regexp/strict/cases.ts:15:21	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	429	431	8	end	15	23
+tests/rules/regexp/strict/cases.ts:15:23	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	431	433	9	end	15	25
+tests/rules/regexp/strict/cases.ts:16:24	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\2'. Use a hexadecimal escape instead.	suggestion	hexEscapeSuggestion	Replace the octal escape with a hexadecimal escape.	459	461	\\x02	end	16	26
+tests/rules/regexp/strict/cases.ts:17:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	485	487	k	end	17	24
+tests/rules/regexp/strict/cases.ts:18:21	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	511	513	é	end	18	23
+tests/rules/regexp/strict/cases.ts:19:32	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\012'. Use a hexadecimal escape instead.	suggestion	hexEscapeSuggestion	Replace the octal escape with a hexadecimal escape.	547	552	\\\\x0a	end	19	37
+tests/rules/regexp/strict/cases.ts:20:32	regexp/strict	unescapedSourceCharacter	Unescaped source character '}'.	fix	587	588	\\\\}	end	20	33
+tests/rules/regexp/strict/cases.ts:21:32	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\2'. Use a hexadecimal escape instead.	suggestion	hexEscapeSuggestion	Replace the octal escape with a hexadecimal escape.	630	633	\\\\x02	end	21	35
+tests/rules/regexp/strict/cases.ts:22:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	658	660	8	end	22	24
+tests/rules/regexp/strict/cases.ts:23:22	regexp/strict	invalidRange	Invalid character class range. A character set cannot be the minimum or maximum of a character class range. Either escape the `-` or fix the character class range.	end	23	24
+tests/rules/regexp/strict/cases.ts:24:22	regexp/strict	invalidRange	Invalid character class range. A character set cannot be the minimum or maximum of a character class range. Either escape the `-` or fix the character class range.	end	24	24
+tests/rules/regexp/strict/cases.ts:25:24	regexp/strict	invalidRange	Invalid character class range. A character set cannot be the minimum or maximum of a character class range. Either escape the `-` or fix the character class range.	end	25	26

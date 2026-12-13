@@ -1,0 +1,1 @@
+tests/rules/regexp/prefer-unicode-codepoint-escapes/cases.ts:5:31	regexp/prefer-unicode-codepoint-escapes	disallowSurrogatePair	Use Unicode codepoint escapes instead of Unicode escapes using surrogate pairs.

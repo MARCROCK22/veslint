@@ -1,0 +1,31 @@
+// Reported.
+export const a1 = /\a/;
+export const a2 = /\"\'\%\ \#\;\:\@\!\~\`\=\,\<\>\&/;
+export const a3 = /\-/;
+export const a4 = /[\$\.\*\+\?\{\}\|\(\)\/\[]/;
+export const a5 = /[a\^]/;
+export const a6 = /[\q\u\x\k\p\P]/;
+export const a7 = /\u\x\p\P\q/;
+export const a8 = /[^\^]/v;
+export const a9 = /[\&]/v;
+export const a10 = /[a\&\!b]/v;
+export const a11 = /[[a\&]--\&]/v;
+export const a12 = /[\q{\&\&|\^}]/v;
+export const a13 = /\é[\é]/;
+export const a16 = /(?<n>a)\_\k<n>/;
+export const b1 = new RegExp('\\a[\\$]');
+export const b2 = new RegExp("\\'\\\"");
+export const b3 = new RegExp('\\-' + '\\_', 'i');
+// Not reported.
+export const c1 = /\\\/\^\.\$\*\+\?\[\]\{\}\|\(\)/;
+export const c2 = /[\^\]\\\-]/;
+export const c3 = /[\&&]/v;
+export const c4 = /[&\&]/v;
+export const c5 = /[^^\^]/v;
+export const c6 = /[_^\^]/v;
+export const c7 = /[\/\[\]\{\}\|\(\)\-\\]/v;
+export const c8 = /[\!!]/v;
+export const c9 = /\d\w\s\b\B\n\t\0\x41A\cA/;
+export const c10 = /\k/;
+export const c11 = /x\{\2\}/;
+export const c12 = /\c/;

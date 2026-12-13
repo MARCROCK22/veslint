@@ -1,0 +1,32 @@
+// Reported.
+export const a1 = /\c5\c/;
+export const a2 = /[\c]/;
+export const a3 = /\u000;\xf\u{42}/;
+export const a4 = /\p{H}\P/;
+export const a5 = /\012\34[\07]/;
+export const a6 = /\k<foo/;
+export const a7 = /{}]/;
+export const a8 = /a{,1}/;
+export const a9 = /\-\g\;\"/;
+export const a10 = /[\g\-\*]/;
+export const a11 = /[\w-a][a-\w]/;
+export const a12 = /[a-b-\d]/;
+export const a13 = /(?!a)+(?=b)*?/;
+export const a14 = /\8\9/;
+export const a15 = /(a)\2/;
+export const a16 = /[\k]/;
+export const a18 = /\é/;
+export const a19 = new RegExp('\\012');
+export const a20 = new RegExp('}' + '\;');
+export const a21 = new RegExp('\\2');
+export const a22 = /[\8]/;
+export const a23 = /[\w-\d]/;
+export const a24 = /[\w--]/;
+export const a25 = /[--\w]/;
+// Not reported.
+export const b1 = /\0\x41A\cA\//;
+export const b2 = /[\w-]/;
+export const b3 = /\p{L}/u;
+export const b5 = /(?<a>b)\k<a>/;
+export const b6 = /a{1,2}\{\}\]/;
+export const b7 = /(?<=a)b(?<!c)/;

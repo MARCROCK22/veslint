@@ -1,0 +1,8 @@
+tests/rules/regexp/prefer-plus-quantifier/cases.ts:2:21	regexp/prefer-plus-quantifier	unexpected	Unexpected quantifier '{1,}'. Use '+' instead.
+tests/rules/regexp/prefer-plus-quantifier/cases.ts:3:21	regexp/prefer-plus-quantifier	unexpected	Unexpected quantifier '{1,}'. Use '+' instead.
+tests/rules/regexp/prefer-plus-quantifier/cases.ts:4:26	regexp/prefer-plus-quantifier	unexpected	Unexpected quantifier '{1,}'. Use '+' instead.
+tests/rules/regexp/prefer-plus-quantifier/cases.ts:4:35	regexp/prefer-plus-quantifier	unexpected	Unexpected quantifier '{1,}'. Use '+' instead.
+tests/rules/regexp/prefer-plus-quantifier/cases.ts:5:32	regexp/prefer-plus-quantifier	unexpected	Unexpected quantifier '{1,}'. Use '+' instead.
+tests/rules/regexp/prefer-plus-quantifier/cases.ts:6:37	regexp/prefer-plus-quantifier	unexpected	Unexpected quantifier '{1,}'. Use '+' instead.
+tests/rules/regexp/prefer-plus-quantifier/cases.ts:7:34	regexp/prefer-plus-quantifier	unexpected	Unexpected quantifier '{1,}'. Use '+' instead.
+tests/rules/regexp/prefer-plus-quantifier/cases.ts:8:17	regexp/prefer-plus-quantifier	unexpected	Unexpected quantifier '{1,}'. Use '+' instead.
