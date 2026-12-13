@@ -1,0 +1,15 @@
+tests/rules/react/boolean-prop-naming/message/cases.tsx:4:23	react/boolean-prop-naming	error	a: a is not ^is[A-Z]([A-Za-z0-9]?)+
+tests/rules/react/boolean-prop-naming/message/cases.tsx:4:42	react/boolean-prop-naming	error	b: b is not ^is[A-Z]([A-Za-z0-9]?)+
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:5:23	react/boolean-prop-naming	patternMismatch	Prop name `something` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:5:72	react/boolean-prop-naming	patternMismatch	Prop name `b` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:5:102	react/boolean-prop-naming	patternMismatch	Prop name `undefined` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:5:146	react/boolean-prop-naming	patternMismatch	Prop name `nested` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:9:17	react/boolean-prop-naming	patternMismatch	Prop name `a` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:10:50	react/boolean-prop-naming	patternMismatch	Prop name `a` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:10:69	react/boolean-prop-naming	patternMismatch	Prop name `b` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:11:12	react/boolean-prop-naming	patternMismatch	Prop name `a` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:11:12	react/boolean-prop-naming	patternMismatch	Prop name `a` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:11:38	react/boolean-prop-naming	patternMismatch	Prop name `c` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:11:38	react/boolean-prop-naming	patternMismatch	Prop name `c` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:13:16	react/boolean-prop-naming	patternMismatch	Prop name `a` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`
+tests/rules/react/boolean-prop-naming/rule/cases.tsx:15:28	react/boolean-prop-naming	patternMismatch	Prop name `a` doesn’t match rule `^(is|has)[A-Z]([A-Za-z0-9]?)+`

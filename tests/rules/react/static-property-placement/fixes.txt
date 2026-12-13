@@ -1,0 +1,10 @@
+tests/rules/react/static-property-placement/assignment/cases.tsx:4:2	react/static-property-placement	declareOutsideClass	'propTypes' should be declared outside the class body.	end	4	24
+tests/rules/react/static-property-placement/assignment/cases.tsx:5:2	react/static-property-placement	declareOutsideClass	'defaultProps' should be declared outside the class body.	end	5	42
+tests/rules/react/static-property-placement/cases.tsx:5:2	react/static-property-placement	notStaticClassProp	'propTypes' should be declared as a static class property.	end	5	39
+tests/rules/react/static-property-placement/cases.tsx:6:2	react/static-property-placement	notStaticClassProp	'defaultProps' should be declared as a static class property.	end	6	42
+tests/rules/react/static-property-placement/cases.tsx:11:1	react/static-property-placement	notStaticClassProp	'childContextTypes' should be declared as a static class property.	end	11	20
+tests/rules/react/static-property-placement/cases.tsx:13:1	react/static-property-placement	notStaticClassProp	'propTypes' should be declared as a static class property.	end	13	12
+tests/rules/react/static-property-placement/cases.tsx:14:1	react/static-property-placement	notStaticClassProp	'displayName' should be declared as a static class property.	end	14	14
+tests/rules/react/static-property-placement/getter/cases.tsx:4:2	react/static-property-placement	notGetterClassFunc	'propTypes' should be declared as a static getter class function.	end	4	24
+tests/rules/react/static-property-placement/getter/cases.tsx:5:2	react/static-property-placement	declareOutsideClass	'displayName' should be declared outside the class body.	end	5	27
+tests/rules/react/static-property-placement/getter/cases.tsx:10:1	react/static-property-placement	notGetterClassFunc	'childContextTypes' should be declared as a static getter class function.	end	10	20

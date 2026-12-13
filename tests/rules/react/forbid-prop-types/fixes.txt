@@ -1,0 +1,16 @@
+tests/rules/react/forbid-prop-types/cases.tsx:8:23	react/forbid-prop-types	forbiddenPropType	Prop type "any" is forbidden	end	8	39
+tests/rules/react/forbid-prop-types/cases.tsx:8:41	react/forbid-prop-types	forbiddenPropType	Prop type "array" is forbidden	end	8	70
+tests/rules/react/forbid-prop-types/cases.tsx:8:72	react/forbid-prop-types	forbiddenPropType	Prop type "object" is forbidden	end	8	91
+tests/rules/react/forbid-prop-types/cases.tsx:8:93	react/forbid-prop-types	forbiddenPropType	Prop type "any" is forbidden	end	8	115
+tests/rules/react/forbid-prop-types/cases.tsx:8:117	react/forbid-prop-types	forbiddenPropType	Prop type "any" is forbidden	end	8	123
+tests/rules/react/forbid-prop-types/cases.tsx:8:154	react/forbid-prop-types	forbiddenPropType	Prop type "any" is forbidden	end	8	170
+tests/rules/react/forbid-prop-types/cases.tsx:8:175	react/forbid-prop-types	forbiddenPropType	Prop type "object" is forbidden	end	8	213
+tests/rules/react/forbid-prop-types/cases.tsx:8:258	react/forbid-prop-types	forbiddenPropType	Prop type "any" is forbidden	end	8	278
+tests/rules/react/forbid-prop-types/cases.tsx:13:17	react/forbid-prop-types	forbiddenPropType	Prop type "any" is forbidden	end	13	33
+tests/rules/react/forbid-prop-types/cases.tsx:13:46	react/forbid-prop-types	forbiddenPropType	Prop type "object" is forbidden	end	13	65
+tests/rules/react/forbid-prop-types/cases.tsx:14:50	react/forbid-prop-types	forbiddenPropType	Prop type "array" is forbidden	end	14	68
+tests/rules/react/forbid-prop-types/cases.tsx:15:18	react/forbid-prop-types	forbiddenPropType	Prop type "any" is forbidden	end	15	34
+tests/rules/react/forbid-prop-types/options/cases.tsx:5:41	react/forbid-prop-types	forbiddenPropType	Prop type "string" is forbidden	end	5	60
+tests/rules/react/forbid-prop-types/options/cases.tsx:5:62	react/forbid-prop-types	forbiddenPropType	Prop type "instanceOf" is forbidden	end	5	90
+tests/rules/react/forbid-prop-types/options/cases.tsx:6:26	react/forbid-prop-types	forbiddenPropType	Prop type "string" is forbidden	end	6	45
+tests/rules/react/forbid-prop-types/options/cases.tsx:7:31	react/forbid-prop-types	forbiddenPropType	Prop type "string" is forbidden	end	7	61

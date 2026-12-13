@@ -1,0 +1,17 @@
+tests/rules/react/jsx-no-bind/arrows/cases.tsx:4:21	react/jsx-no-bind	bindCall	JSX props should not use .bind()
+tests/rules/react/jsx-no-bind/arrows/cases.tsx:4:37	react/jsx-no-bind	func	JSX props should not use functions
+tests/rules/react/jsx-no-bind/cases.tsx:11:9	react/jsx-no-bind	bindCall	JSX props should not use .bind()
+tests/rules/react/jsx-no-bind/cases.tsx:12:9	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions
+tests/rules/react/jsx-no-bind/cases.tsx:13:9	react/jsx-no-bind	func	JSX props should not use functions
+tests/rules/react/jsx-no-bind/cases.tsx:14:9	react/jsx-no-bind	bindCall	JSX props should not use .bind()
+tests/rules/react/jsx-no-bind/cases.tsx:15:10	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions
+tests/rules/react/jsx-no-bind/cases.tsx:16:10	react/jsx-no-bind	func	JSX props should not use functions
+tests/rules/react/jsx-no-bind/cases.tsx:17:10	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions
+tests/rules/react/jsx-no-bind/cases.tsx:18:10	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions
+tests/rules/react/jsx-no-bind/cases.tsx:19:10	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions
+tests/rules/react/jsx-no-bind/cases.tsx:20:10	react/jsx-no-bind	bindCall	JSX props should not use .bind()
+tests/rules/react/jsx-no-bind/cases.tsx:26:15	react/jsx-no-bind	func	JSX props should not use functions
+tests/rules/react/jsx-no-bind/cases.tsx:26:34	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions
+tests/rules/react/jsx-no-bind/functions/cases.tsx:4:8	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions
+tests/rules/react/jsx-no-bind/functions/cases.tsx:4:56	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions
+tests/rules/react/jsx-no-bind/functions/cases.tsx:5:7	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions

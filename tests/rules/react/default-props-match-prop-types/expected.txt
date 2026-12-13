@@ -1,0 +1,10 @@
+tests/rules/react/default-props-match-prop-types/cases.tsx:6:33	react/default-props-match-prop-types	requiredHasDefault	defaultProp "b" defined for isRequired propType.
+tests/rules/react/default-props-match-prop-types/cases.tsx:6:40	react/default-props-match-prop-types	defaultHasNoType	defaultProp "c" has no corresponding propTypes declaration.
+tests/rules/react/default-props-match-prop-types/cases.tsx:6:47	react/default-props-match-prop-types	defaultHasNoType	defaultProp "d-e" has no corresponding propTypes declaration.
+tests/rules/react/default-props-match-prop-types/cases.tsx:11:20	react/default-props-match-prop-types	requiredHasDefault	defaultProp "a" defined for isRequired propType.
+tests/rules/react/default-props-match-prop-types/cases.tsx:11:27	react/default-props-match-prop-types	defaultHasNoType	defaultProp "z" has no corresponding propTypes declaration.
+tests/rules/react/default-props-match-prop-types/cases.tsx:14:31	react/default-props-match-prop-types	defaultHasNoType	defaultProp "b" has no corresponding propTypes declaration.
+tests/rules/react/default-props-match-prop-types/cases.tsx:19:20	react/default-props-match-prop-types	requiredHasDefault	defaultProp "a" defined for isRequired propType.
+tests/rules/react/default-props-match-prop-types/cases.tsx:19:34	react/default-props-match-prop-types	defaultHasNoType	defaultProp "c" has no corresponding propTypes declaration.
+tests/rules/react/default-props-match-prop-types/cases.tsx:23:26	react/default-props-match-prop-types	defaultHasNoType	defaultProp "b" has no corresponding propTypes declaration.
+tests/rules/react/default-props-match-prop-types/required/cases.tsx:5:33	react/default-props-match-prop-types	defaultHasNoType	defaultProp "b" has no corresponding propTypes declaration.

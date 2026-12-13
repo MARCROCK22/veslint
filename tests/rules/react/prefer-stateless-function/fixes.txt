@@ -1,0 +1,6 @@
+tests/rules/react/prefer-stateless-function/cases.tsx:4:8	react/prefer-stateless-function	componentShouldBePure	Component should be written as a pure function	end	4	90
+tests/rules/react/prefer-stateless-function/cases.tsx:5:8	react/prefer-stateless-function	componentShouldBePure	Component should be written as a pure function	end	5	76
+tests/rules/react/prefer-stateless-function/cases.tsx:6:8	react/prefer-stateless-function	componentShouldBePure	Component should be written as a pure function	end	6	158
+tests/rules/react/prefer-stateless-function/cases.tsx:7:8	react/prefer-stateless-function	componentShouldBePure	Component should be written as a pure function	end	7	135
+tests/rules/react/prefer-stateless-function/cases.tsx:8:18	react/prefer-stateless-function	componentShouldBePure	Component should be written as a pure function	end	8	75
+tests/rules/react/prefer-stateless-function/pure/cases.tsx:5:8	react/prefer-stateless-function	componentShouldBePure	Component should be written as a pure function	end	5	72

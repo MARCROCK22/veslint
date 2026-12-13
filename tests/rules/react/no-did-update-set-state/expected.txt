@@ -1,0 +1,3 @@
+tests/rules/react/no-did-update-set-state/cases.tsx:3:56	react/no-did-update-set-state	noSetState	Do not use setState in componentDidUpdate
+tests/rules/react/no-did-update-set-state/cases.tsx:4:43	react/no-did-update-set-state	noSetState	Do not use setState in componentDidUpdate
+tests/rules/react/no-did-update-set-state/in-functions/cases.tsx:3:70	react/no-did-update-set-state	noSetState	Do not use setState in componentDidUpdate

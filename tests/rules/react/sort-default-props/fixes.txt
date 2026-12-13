@@ -1,0 +1,7 @@
+tests/rules/react/sort-default-props/case/cases.tsx:3:38	react/sort-default-props	propsNotSorted	Default prop types declarations should be sorted alphabetically	end	3	42
+tests/rules/react/sort-default-props/cases.tsx:4:72	react/sort-default-props	propsNotSorted	Default prop types declarations should be sorted alphabetically	end	4	76
+tests/rules/react/sort-default-props/cases.tsx:4:78	react/sort-default-props	propsNotSorted	Default prop types declarations should be sorted alphabetically	end	4	82
+tests/rules/react/sort-default-props/cases.tsx:4:84	react/sort-default-props	propsNotSorted	Default prop types declarations should be sorted alphabetically	end	4	92
+tests/rules/react/sort-default-props/cases.tsx:6:41	react/sort-default-props	propsNotSorted	Default prop types declarations should be sorted alphabetically	end	6	45
+tests/rules/react/sort-default-props/cases.tsx:7:24	react/sort-default-props	propsNotSorted	Default prop types declarations should be sorted alphabetically	end	7	28
+tests/rules/react/sort-default-props/cases.tsx:9:75	react/sort-default-props	propsNotSorted	Default prop types declarations should be sorted alphabetically	end	9	79

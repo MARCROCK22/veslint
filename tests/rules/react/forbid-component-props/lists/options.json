@@ -1,0 +1,1 @@
+[{ "forbid": ["id", { "propName": "className", "allowedFor": ["Foo"], "allowedForPatterns": ["*Icon", "this.*"] }, { "propName": "style", "disallowedFor": ["Foo"], "disallowedForPatterns": ["S[vw]*"], "message": "No style" }, { "propNamePattern": "data-*", "allowedFor": ["Foo"], "message": "No data" }, { "propNamePattern": "on*", "disallowedForPatterns": ["Foo.*"] }] }]

@@ -1,0 +1,5 @@
+tests/rules/react/no-set-state/cases.tsx:5:8	react/no-set-state	noSetState	Do not use setState	end	5	21
+tests/rules/react/no-set-state/cases.tsx:5:37	react/no-set-state	noSetState	Do not use setState	end	5	50
+tests/rules/react/no-set-state/cases.tsx:6:12	react/no-set-state	noSetState	Do not use setState	end	6	25
+tests/rules/react/no-set-state/cases.tsx:7:40	react/no-set-state	noSetState	Do not use setState	end	7	53
+tests/rules/react/no-set-state/cases.tsx:9:43	react/no-set-state	noSetState	Do not use setState	end	9	56

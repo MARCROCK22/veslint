@@ -1,0 +1,16 @@
+tests/rules/react/no-typos/cases.tsx:6:9	react/no-typos	typoStaticClassProp	Typo in static class property declaration	end	6	18
+tests/rules/react/no-typos/cases.tsx:7:9	react/no-typos	typoStaticClassProp	Typo in static class property declaration	end	7	18
+tests/rules/react/no-typos/cases.tsx:8:9	react/no-typos	typoStaticClassProp	Typo in static class property declaration	end	8	21
+tests/rules/react/no-typos/cases.tsx:9:9	react/no-typos	typoStaticClassProp	Typo in static class property declaration	end	9	21
+tests/rules/react/no-typos/cases.tsx:10:9	react/no-typos	typoStaticClassProp	Typo in static class property declaration	end	10	26
+tests/rules/react/no-typos/cases.tsx:11:36	react/no-typos	typoPropType	Typo in declared prop type: String	end	11	42
+tests/rules/react/no-typos/cases.tsx:11:64	react/no-typos	typoPropTypeChain	Typo in prop type chain qualifier: isrequired	end	11	74
+tests/rules/react/no-typos/cases.tsx:11:110	react/no-typos	typoPropType	Typo in declared prop type: Bool	end	11	114
+tests/rules/react/no-typos/cases.tsx:11:193	react/no-typos	typoPropType	Typo in declared prop type: Func	end	11	197
+tests/rules/react/no-typos/cases.tsx:12:2	react/no-typos	staticLifecycleMethod	Lifecycle method should be static: getderivedstatefromprops	end	12	31
+tests/rules/react/no-typos/cases.tsx:12:2	react/no-typos	typoLifecycleMethod	Typo in component lifecycle method declaration: getderivedstatefromprops should be getDerivedStateFromProps	end	12	31
+tests/rules/react/no-typos/cases.tsx:13:2	react/no-typos	typoLifecycleMethod	Typo in component lifecycle method declaration: ComponentDidMount should be componentDidMount	end	13	24
+tests/rules/react/no-typos/cases.tsx:14:2	react/no-typos	typoLifecycleMethod	Typo in component lifecycle method declaration: shouldComponentupdate should be shouldComponentUpdate	end	14	28
+tests/rules/react/no-typos/cases.tsx:16:2	react/no-typos	typoLifecycleMethod	Typo in component lifecycle method declaration: Render should be render	end	16	13
+tests/rules/react/no-typos/cases.tsx:19:3	react/no-typos	typoStaticClassProp	Typo in static class property declaration	end	19	12
+tests/rules/react/no-typos/cases.tsx:21:3	react/no-typos	typoStaticClassProp	Typo in static class property declaration	end	21	12

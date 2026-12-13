@@ -1,0 +1,11 @@
+tests/rules/react/no-unused-prop-types/cases.tsx:5:44	react/no-unused-prop-types	unusedPropType	'b' PropType is defined but prop is never used
+tests/rules/react/no-unused-prop-types/cases.tsx:5:131	react/no-unused-prop-types	unusedPropType	'list' PropType is defined but prop is never used
+tests/rules/react/no-unused-prop-types/cases.tsx:9:38	react/no-unused-prop-types	unusedPropType	'b-c' PropType is defined but prop is never used
+tests/rules/react/no-unused-prop-types/cases.tsx:9:63	react/no-unused-prop-types	unusedPropType	'd' PropType is defined but prop is never used
+tests/rules/react/no-unused-prop-types/cases.tsx:10:23	react/no-unused-prop-types	unusedPropType	'unused' PropType is defined but prop is never used
+tests/rules/react/no-unused-prop-types/cases.tsx:12:27	react/no-unused-prop-types	unusedPropType	'b' PropType is defined but prop is never used
+tests/rules/react/no-unused-prop-types/cases.tsx:14:50	react/no-unused-prop-types	unusedPropType	'z' PropType is defined but prop is never used
+tests/rules/react/no-unused-prop-types/cases.tsx:16:85	react/no-unused-prop-types	unusedPropType	'none' PropType is defined but prop is never used
+tests/rules/react/no-unused-prop-types/options/cases.tsx:4:38	react/no-unused-prop-types	unusedPropType	'a.b' PropType is defined but prop is never used
+tests/rules/react/no-unused-prop-types/options/cases.tsx:4:89	react/no-unused-prop-types	unusedPropType	'c' PropType is defined but prop is never used
+tests/rules/react/no-unused-prop-types/options/cases.tsx:4:125	react/no-unused-prop-types	unusedPropType	'e' PropType is defined but prop is never used

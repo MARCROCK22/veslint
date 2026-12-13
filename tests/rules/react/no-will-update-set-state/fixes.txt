@@ -1,0 +1,3 @@
+tests/rules/react/no-will-update-set-state/cases.tsx:3:57	react/no-will-update-set-state	noSetState	Do not use setState in componentWillUpdate	end	3	70
+tests/rules/react/no-will-update-set-state/cases.tsx:3:137	react/no-will-update-set-state	noSetState	Do not use setState in UNSAFE_componentWillUpdate	end	3	150
+tests/rules/react/no-will-update-set-state/in-functions/cases.tsx:3:78	react/no-will-update-set-state	noSetState	Do not use setState in UNSAFE_componentWillUpdate	end	3	91

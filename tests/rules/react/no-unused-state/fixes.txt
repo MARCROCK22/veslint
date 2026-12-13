@@ -1,0 +1,9 @@
+tests/rules/react/no-unused-state/cases.tsx:5:24	react/no-unused-state	unusedStateField	Unused state field: 'c-d'	end	5	32
+tests/rules/react/no-unused-state/cases.tsx:5:34	react/no-unused-state	unusedStateField	Unused state field: 'e'	end	5	42
+tests/rules/react/no-unused-state/cases.tsx:5:44	react/no-unused-state	unusedStateField	Unused state field: '5'	end	5	48
+tests/rules/react/no-unused-state/cases.tsx:5:58	react/no-unused-state	unusedStateField	Unused state field: 'f'	end	5	64
+tests/rules/react/no-unused-state/cases.tsx:6:24	react/no-unused-state	unusedStateField	Unused state field: 'g'	end	6	28
+tests/rules/react/no-unused-state/cases.tsx:6:68	react/no-unused-state	unusedStateField	Unused state field: 'h'	end	6	74
+tests/rules/react/no-unused-state/cases.tsx:10:69	react/no-unused-state	unusedStateField	Unused state field: 'c'	end	10	73
+tests/rules/react/no-unused-state/cases.tsx:14:72	react/no-unused-state	unusedStateField	Unused state field: 'b'	end	14	76
+tests/rules/react/no-unused-state/cases.tsx:16:24	react/no-unused-state	unusedStateField	Unused state field: 'c'	end	16	28

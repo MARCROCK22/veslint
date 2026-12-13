@@ -1,0 +1,19 @@
+tests/rules/react/destructuring-assignment/cases.tsx:4:50	react/destructuring-assignment	useDestructAssignment	Must use destructuring props assignment
+tests/rules/react/destructuring-assignment/cases.tsx:4:60	react/destructuring-assignment	useDestructAssignment	Must use destructuring props assignment
+tests/rules/react/destructuring-assignment/cases.tsx:4:71	react/destructuring-assignment	useDestructAssignment	Must use destructuring props assignment
+tests/rules/react/destructuring-assignment/cases.tsx:5:54	react/destructuring-assignment	useDestructAssignment	Must use destructuring context assignment
+tests/rules/react/destructuring-assignment/cases.tsx:7:10	react/destructuring-assignment	useDestructAssignment	Must use destructuring props assignment
+tests/rules/react/destructuring-assignment/cases.tsx:8:15	react/destructuring-assignment	useDestructAssignment	Must use destructuring context assignment
+tests/rules/react/destructuring-assignment/cases.tsx:9:26	react/destructuring-assignment	useDestructAssignment	Must use destructuring props assignment
+tests/rules/react/destructuring-assignment/cases.tsx:9:40	react/destructuring-assignment	useDestructAssignment	Must use destructuring state assignment
+tests/rules/react/destructuring-assignment/cases.tsx:9:54	react/destructuring-assignment	useDestructAssignment	Must use destructuring props assignment
+tests/rules/react/destructuring-assignment/never/cases.tsx:3:18	react/destructuring-assignment	noDestructPropsInSFCArg	Must never use destructuring props assignment in SFC argument
+tests/rules/react/destructuring-assignment/never/cases.tsx:4:42	react/destructuring-assignment	noDestructAssignment	Must never use destructuring props assignment
+tests/rules/react/destructuring-assignment/never/cases.tsx:5:18	react/destructuring-assignment	noDestructContextInSFCArg	Must never use destructuring context assignment in SFC argument
+tests/rules/react/destructuring-assignment/never/cases.tsx:7:25	react/destructuring-assignment	noDestructAssignment	Must never use destructuring props assignment
+tests/rules/react/destructuring-assignment/never/cases.tsx:8:19	react/destructuring-assignment	noDestructAssignment	Must never use destructuring props assignment
+tests/rules/react/destructuring-assignment/never/cases.tsx:8:39	react/destructuring-assignment	noDestructAssignment	Must never use destructuring state assignment
+tests/rules/react/destructuring-assignment/never/cases.tsx:8:59	react/destructuring-assignment	noDestructAssignment	Must never use destructuring context assignment
+tests/rules/react/destructuring-assignment/signature/cases.tsx:3:39	react/destructuring-assignment	destructureInSignature	Must destructure props in the function signature.
+tests/rules/react/destructuring-assignment/signature/cases.tsx:5:52	react/destructuring-assignment	destructureInSignature	Must destructure props in the function signature.
+tests/rules/react/destructuring-assignment/signature/cases.tsx:8:26	react/destructuring-assignment	useDestructAssignment	Must use destructuring props assignment

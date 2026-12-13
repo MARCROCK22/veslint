@@ -1,0 +1,4 @@
+tests/rules/react/state-in-constructor/cases.tsx:3:42	react/state-in-constructor	stateInitConstructor	State initialization should be in a constructor	end	3	53
+tests/rules/react/state-in-constructor/cases.tsx:5:46	react/state-in-constructor	stateInitConstructor	State initialization should be in a constructor	end	5	57
+tests/rules/react/state-in-constructor/never/cases.tsx:3:82	react/state-in-constructor	stateInitClassProp	State initialization should be in a class property	end	3	97
+tests/rules/react/state-in-constructor/never/cases.tsx:3:117	react/state-in-constructor	stateInitClassProp	State initialization should be in a class property	end	3	138

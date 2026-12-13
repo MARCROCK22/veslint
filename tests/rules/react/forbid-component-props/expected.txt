@@ -1,0 +1,15 @@
+tests/rules/react/forbid-component-props/cases.tsx:5:7	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components
+tests/rules/react/forbid-component-props/cases.tsx:6:7	react/forbid-component-props	propIsForbidden	Prop "style" is forbidden on Components
+tests/rules/react/forbid-component-props/cases.tsx:6:25	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components
+tests/rules/react/forbid-component-props/cases.tsx:7:11	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components
+tests/rules/react/forbid-component-props/cases.tsx:8:12	react/forbid-component-props	propIsForbidden	Prop "style" is forbidden on Components
+tests/rules/react/forbid-component-props/cases.tsx:11:11	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components
+tests/rules/react/forbid-component-props/lists/cases.tsx:4:7	react/forbid-component-props	propIsForbidden	Prop "id" is forbidden on Components
+tests/rules/react/forbid-component-props/lists/cases.tsx:4:28	react/forbid-component-props	error	No style
+tests/rules/react/forbid-component-props/lists/cases.tsx:5:7	react/forbid-component-props	propIsForbidden	Prop "id" is forbidden on Components
+tests/rules/react/forbid-component-props/lists/cases.tsx:5:14	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components
+tests/rules/react/forbid-component-props/lists/cases.tsx:5:39	react/forbid-component-props	error	No data
+tests/rules/react/forbid-component-props/lists/cases.tsx:7:7	react/forbid-component-props	error	No style
+tests/rules/react/forbid-component-props/lists/cases.tsx:7:18	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components
+tests/rules/react/forbid-component-props/lists/cases.tsx:8:11	react/forbid-component-props	propIsForbidden	Prop "onClick" is forbidden on Components
+tests/rules/react/forbid-component-props/lists/cases.tsx:8:25	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components

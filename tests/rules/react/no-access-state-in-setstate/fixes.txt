@@ -1,0 +1,7 @@
+tests/rules/react/no-access-state-in-setstate/cases.tsx:5:28	react/no-access-state-in-setstate	useCallback	Use callback in setState when referencing the previous state.	end	5	38
+tests/rules/react/no-access-state-in-setstate/cases.tsx:7:19	react/no-access-state-in-setstate	useCallback	Use callback in setState when referencing the previous state.	end	7	29
+tests/rules/react/no-access-state-in-setstate/cases.tsx:8:19	react/no-access-state-in-setstate	useCallback	Use callback in setState when referencing the previous state.	end	8	29
+tests/rules/react/no-access-state-in-setstate/cases.tsx:9:18	react/no-access-state-in-setstate	useCallback	Use callback in setState when referencing the previous state.	end	9	28
+tests/rules/react/no-access-state-in-setstate/cases.tsx:11:23	react/no-access-state-in-setstate	useCallback	Use callback in setState when referencing the previous state.	end	11	33
+tests/rules/react/no-access-state-in-setstate/cases.tsx:12:17	react/no-access-state-in-setstate	useCallback	Use callback in setState when referencing the previous state.	end	12	22
+tests/rules/react/no-access-state-in-setstate/cases.tsx:14:74	react/no-access-state-in-setstate	useCallback	Use callback in setState when referencing the previous state.	end	14	84

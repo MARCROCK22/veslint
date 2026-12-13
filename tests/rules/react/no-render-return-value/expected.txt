@@ -1,0 +1,5 @@
+tests/rules/react/no-render-return-value/cases.tsx:4:18	react/no-render-return-value	noReturnValue	Do not depend on the return value from ReactDOM.render
+tests/rules/react/no-render-return-value/cases.tsx:5:23	react/no-render-return-value	noReturnValue	Do not depend on the return value from ReactDOM.render
+tests/rules/react/no-render-return-value/cases.tsx:6:24	react/no-render-return-value	noReturnValue	Do not depend on the return value from ReactDOM.render
+tests/rules/react/no-render-return-value/cases.tsx:7:30	react/no-render-return-value	noReturnValue	Do not depend on the return value from ReactDOM.render
+tests/rules/react/no-render-return-value/cases.tsx:8:12	react/no-render-return-value	noReturnValue	Do not depend on the return value from ReactDOM.render
