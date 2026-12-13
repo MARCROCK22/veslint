@@ -39,9 +39,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
-      # tests/run.sh needs bash 4.3.
+      # tests/run.sh needs bash 4.3 and `timeout`.
       - if: runner.os == 'macOS'
-        run: brew install bash
+        run: brew install bash coreutils
       - name: veslint
         run: make veslint V=vendor/v/v
       - name: ESLint and the plugins of the tests
