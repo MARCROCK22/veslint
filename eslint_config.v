@@ -1,6 +1,5 @@
 module main
 
-import globs
 import json2
 import os
 import rules
@@ -835,117 +834,7 @@ fn load_config_resolving(path string, files []string, lookup bool, reuse bool, m
 	if root is map[string]json2.Any && 'configs' in root && 'files' in root {
 		return loaded_from_resolved(text, path, os.dir(os.abs_path(path)), files)!
 	}
-	setup := load_config(path)!
-	mut ignores := globs.new_ignores(json_ignores(root.as_map(), path)!) or {
-		return error('${path}: `ignores`: ${err.msg()}')
-	}
-	base_dir := os.dir(os.abs_path(path))
-	mut file_config := map[string]int{}
-	mut file_notes := map[string]string{}
-	for file in files {
-		abs := os.abs_path(file)
-		if relative := relative_to(base_dir, abs) {
-			if ignores.ignores(relative) {
-				file_notes[abs] = json_ignored_note
-				continue
-			}
-		}
-		file_config[abs] = 0
-	}
-	linter := (root.as_map()['linterOptions'] or { json2.Any(map[string]json2.Any{}) }).as_map()
-	// No ESLint reads such a file: its sections count as those of a configuration object do in
-	// ESLint, whose `--print-config` prints them normalized. The value of each rule is normalized
-	// the same way (a number for the severity, and the options over the default ones of the rule,
-	// which veslint has for the rules of ESLint and of typescript-eslint): what a configuration
-	// comment is compared with.
-	section := (root.as_map()['rules'] or { json2.Any(map[string]json2.Any{}) }).as_map()
-	mut all_rules := map[string]json2.Any{}
-	for key, value in section {
-		id, normalized := rules.normalized_rule_config(key, value)
-		// A ported rule under its bare name, unless it is there with the prefix too.
-		if id == key || id !in section {
-			all_rules[id] = normalized
-		}
-	}
-	// The output of `eslint --print-config` lists the plugins of the configuration, each as its
-	// namespace, or as `namespace:name@version`.
-	mut plugins := []string{}
-	if listed := root.as_map()['plugins'] {
-		if listed is []json2.Any {
-			plugins = listed.map(it.str().all_before(':'))
-		}
-	}
-	// veslint gets the types of such a configuration as the project service does.
-	typing := type_options(root.as_map(), os.getwd(), .implicit)
-	return LoadedConfig{
-		configs:     [
-			ConfigEntry{
-				setup:                 setup
-				types:                 typing.types
-				tsconfig_root:         typing.root
-				allow_default_project: typing.allow_default_project
-				default_project:       typing.default_project
-				default_project_limit: typing.default_project_limit
-				language:              language_options(root.as_map())
-				plugins:               plugins
-				project_programs:      uses_project_programs(root.as_map())
-				service_program_root:  single_run_program_root(root.as_map(), os.getwd())
-				projects:              named_projects_of(root.as_map(), tsconfig_root_dir(root.as_map()))
-				report_unused:         linter_severity(linter['reportUnusedDisableDirectives'] or {
-					json2.Any(i64(1))
-				})
-				no_inline_config:      (linter['noInlineConfig'] or { json2.Any(false) }).bool()
-				report_unused_inline:  linter_severity(linter['reportUnusedInlineConfigs'] or {
-					json2.Any(i64(0))
-				})
-				all_rules:             all_rules
-				settings:              config_settings(root.as_map())
-			},
-		]
-		file_config: file_config
-		file_notes:  file_notes
-		warning:     unread_sections_warning(path, root.as_map())
-	}
-}
-
-// json_ignored_note is the message for a file the `ignores` of a JSON configuration ignores: ESLint's,
-// without the options of its command line.
-const json_ignored_note = 'File ignored because of a matching ignore pattern.'
-
-// json_ignores reads the `ignores` of a JSON with a `rules` section: patterns as those of an
-// eslint.config.* file, relative to the directory of the JSON. A file outside it is not ignored.
-fn json_ignores(root map[string]json2.Any, path string) ![]string {
-	given := root['ignores'] or { return []string{} }
-	if given !is []json2.Any || given.as_array().any(it !is string) {
-		return error('${path}: `ignores` must be a list of patterns (strings)')
-	}
-	return given.as_array().map(it.str())
-}
-
-// relative_to is the path of a file from a directory above it, with `/`; none for a file that is not
-// under it. Both are absolute.
-fn relative_to(dir string, file string) ?string {
-	base := if dir.ends_with(os.path_separator) { dir } else { dir + os.path_separator }
-	if !file.starts_with(base) {
-		return none
-	}
-	return portable_relative(file[base.len..])
-}
-
-// json_config_sections are the sections of a JSON with a `rules` section: the ones veslint reads, the
-// `$schema` of the editor, and the rest of what `eslint --print-config` prints.
-const json_config_sections = ['\$schema', 'rules', 'ignores', 'languageOptions', 'linterOptions',
-	'settings', 'plugins', 'language', 'processor']
-
-// unread_sections_warning names the sections of such a JSON that veslint does not read (`files`, or a
-// name with a mistake, as `ignore`), which would seem to work; '' when there are none.
-fn unread_sections_warning(path string, root map[string]json2.Any) string {
-	unread := root.keys().filter(it !in json_config_sections)
-	if unread.len == 0 {
-		return ''
-	}
-	names := unread.map('`' + tsv_field(it) + '`').join(', ')
-	return 'warning: ${path}: veslint does not read ${names}: a JSON configuration has `rules`, `ignores`, `languageOptions`, `linterOptions` and `settings`, for every file of the run'
+	return json_configuration(root, path, files)!
 }
 
 // resolve_with_bun runs the resolver with bun. `eslint` is resolved from the directory of the
