@@ -8,6 +8,27 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#if defined(__linux__) && !defined(__GLIBC__)
+// musl gives the functions of .init_array no arguments, and Go's there reads argc and argv
+// (golang/go#13492): tsgo/inproc/build.sh takes it out of .init_array, and this calls it. The
+// kernel puts argc, argv and the environment one after the other, each list ended by a NULL.
+extern char** environ;
+#ifdef __aarch64__
+extern void _rt0_arm64_linux_lib(int argc, char** argv);
+#define veslint_go_start _rt0_arm64_linux_lib
+#else
+extern void _rt0_amd64_linux_lib(int argc, char** argv);
+#define veslint_go_start _rt0_amd64_linux_lib
+#endif
+__attribute__((constructor)) static void veslint_tsgo_start(void) {
+	long argc = 1;
+	while (*(long*)(environ - 2 - argc) != argc) {
+		argc++;
+	}
+	veslint_go_start((int)argc, environ - 1 - argc);
+}
+#endif
+
 extern long long veslint_tsgo_open(char* cwd, size_t cwd_len, char* lib, size_t lib_len, char* callbacks,
 	size_t callbacks_len, char** err, size_t* err_len);
 extern int veslint_tsgo_request(long long handle, int worker, char* method, size_t method_len, char* payload,

@@ -3,6 +3,7 @@ module rules
 import json2
 import os
 import svelte
+import tsgo
 
 // The document side of the svelte/* rules: what eslint-plugin-svelte 3.24.1's rules get from
 // ESLint's traversal of svelte-eslint-parser 1.10.1's AST and from src/utils, on the
@@ -521,7 +522,7 @@ fn sv_package_jsons(path string) []string {
 		if os.is_file(candidate) {
 			out << candidate
 		}
-		parent := os.dir(dir)
+		parent := tsgo.parent_dir(dir)
 		if parent == dir || parent == '' {
 			break
 		}
@@ -569,7 +570,7 @@ fn sv_kit_version(path string) string {
 			}
 			break
 		}
-		parent := os.dir(dir)
+		parent := tsgo.parent_dir(dir)
 		if parent == dir || parent == '' {
 			break
 		}

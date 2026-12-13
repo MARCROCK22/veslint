@@ -139,6 +139,13 @@ pub fn path_key(path string) string {
 	return path
 }
 
+// parent_dir is the directory a directory is in, and the root of a drive for itself, as `/`: the one
+// of `C:\Users` is `C:`, of which os.dir gives `.`, the current directory, and a search for a file up
+// from a directory would go on there.
+pub fn parent_dir(dir string) string {
+	return if dir.len == 2 && dir[1] == `:` { dir } else { os.dir(dir) }
+}
+
 // missing_binary_error explains why the compiler is not at `bin`: the dependencies are not
 // installed, or typescript has no package for this machine.
 fn missing_binary_error(bin string, host Host) IError {

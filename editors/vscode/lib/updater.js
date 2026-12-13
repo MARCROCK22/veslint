@@ -14,10 +14,17 @@ const path = require('node:path');
 const repository = 'MARCROCK22/veslint';
 const latestUrl = `https://api.github.com/repos/${repository}/releases/latest`;
 
+/** Whether this is a Linux with musl (Alpine), where Node.js has no version of glibc. */
+let musl;
+function isMusl() {
+  return musl ??= process.platform === 'linux' && !process.report.getReport().header.glibcVersionRuntime;
+}
+
 /** The package of a release for a platform and an architecture; null if there is none. */
-function platformPackage(platform = process.platform, arch = process.arch) {
-  if (platform === 'linux' && arch === 'x64') return { suffix: 'linux-x64', extension: '.tar.gz', executable: 'veslint' };
-  if (platform === 'darwin' && (arch === 'arm64' || arch === 'x64')) return { suffix: `darwin-${arch}`, extension: '.tar.gz', executable: 'veslint' };
+function platformPackage(platform = process.platform, arch = process.arch, withMusl = isMusl()) {
+  if ((platform === 'linux' || platform === 'darwin') && (arch === 'arm64' || arch === 'x64')) {
+    return { suffix: `${platform}-${arch}${platform === 'linux' && withMusl ? '-musl' : ''}`, extension: '.tar.gz', executable: 'veslint' };
+  }
   if (platform === 'win32' && arch === 'x64') return { suffix: 'win32-x64', extension: '.zip', executable: 'veslint.exe' };
   return null;
 }

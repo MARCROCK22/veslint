@@ -1,0 +1,42 @@
+name: Toolchain
+description: >
+  What `make veslint` needs on Linux and macOS: Node.js, Go and, in vendor/v, the V the project is
+  built with.
+inputs:
+  cache:
+    description: Whether V, and TypeScript's archive built from its Go sources, come from the cache of an earlier run.
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    # TypeScript is linked into veslint (tsgo/inproc), built from its Go sources.
+    - uses: actions/setup-go@v5
+      with:
+        go-version: 1.27.4
+        cache: false
+    - id: platform
+      shell: bash
+      run: echo "name=$(uname -s)-$(uname -m)" >> "$GITHUB_OUTPUT"
+    - id: v
+      if: inputs.cache == 'true'
+      uses: actions/cache@v4
+      with:
+        path: vendor/v
+        key: v-${{ steps.platform.outputs.name }}-${{ hashFiles('tools/build-v.sh') }}
+    - name: V
+      if: steps.v.outputs.cache-hit != 'true'
+      shell: bash
+      run: tools/build-v.sh vendor/v
+    - id: archive
+      if: inputs.cache == 'true'
+      uses: actions/cache@v4
+      with:
+        path: tsgo/inproc/out/libveslint_tsgo.a
+        key: tsgo-${{ steps.platform.outputs.name }}-${{ hashFiles('tsgo/inproc/*') }}
+    # make compares dates, and the checkout's are newer.
+    - if: steps.archive.outputs.cache-hit == 'true'
+      shell: bash
+      run: touch tsgo/inproc/out/libveslint_tsgo.a

@@ -13,11 +13,15 @@ TS_LTO   := -flto
 AR_LTO   := ar
 SHA256   := shasum -a 256
 else
-PLATFORM := linux-x64
+PLATFORM := linux-$(if $(filter aarch64 arm64,$(shell uname -m)),arm64,x64)
 CC_V     := gcc
 TS_LTO   := -flto -ffat-lto-objects
 AR_LTO   := gcc-ar
 SHA256   := sha256sum
+endif
+# With musl (Alpine; tools/build-musl.sh) the binary is static.
+ifneq ($(findstring musl,$(shell $(CC_V) -dumpmachine)),)
+STATIC_VFLAGS := -d use_bundled_libgc -cflags -static
 endif
 TSGO     := node_modules/@typescript/typescript-$(PLATFORM)/lib/tsc
 TS_CLI   := node_modules/.bin/tree-sitter
@@ -126,13 +130,16 @@ build: veslint
 # 16.1 s, recharts 4.39 -> 4.31 s, zod 2.41 -> 2.38 s (median of 3 alternated runs, minipc, the
 # same memory). V's flag does nothing outside Linux and macOS.
 veslint: $(LIBS) $(TSGO) $(SOURCES) tsgo/inproc/veslint_tsgo.h $(V_BIN)
-	$(V) -prod -d gc_parallel_mark -cc $(CC_V) -cflags -DLARGE_CONFIG=1 -o veslint .
+	$(V) -prod -d gc_parallel_mark -cc $(CC_V) -cflags -DLARGE_CONFIG=1 $(STATIC_VFLAGS) -o veslint .
 
 run: veslint
 	./veslint app.ts
 
+# Not `v test .`: a V in vendor/ brings its own tests.
+TESTS = $(shell git ls-files -co --exclude-standard '*_test.v')
+
 test: veslint
-	@start=$$(date +%s); VFLAGS="$$VFLAGS $(TEST_VFLAGS)" $(V) test . && echo "time   v test: $$(( $$(date +%s) - start )) s"
+	@start=$$(date +%s); VFLAGS="$$VFLAGS $(TEST_VFLAGS)" $(V) test $(TESTS) && echo "time   v test: $$(( $$(date +%s) - start )) s"
 	VFLAGS="$$VFLAGS $(TEST_VFLAGS)" V=$(V) tests/run.sh
 
 bench: veslint
