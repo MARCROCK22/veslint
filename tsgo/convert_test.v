@@ -192,6 +192,31 @@ fn test_convert_reads_top_level_await_by_source_type() {
 	assert script_rows.row(2).symbol == call_expression
 }
 
+// The converter keeps nothing of a text once it returned: the collector of `--server` gives memory
+// back to the system, and the scanner's cache of numbers had parts of the last text, which the next
+// text with the same number was compared with (a crash). Here the first text is unmapped.
+fn test_convert_keeps_nothing_of_a_text() {
+	$if !windows {
+		C.veslint_tsgo_convert_languages()
+		text := 'a(1, 23, 0x45, 6n, 1_000, "\\x41\\u0042");\n'
+		size := uint(64 * 1024)
+		page := unsafe {
+			C.mmap(0, size, C.PROT_READ | C.PROT_WRITE, C.MAP_ANONYMOUS | C.MAP_PRIVATE, -1, 0)
+		}
+		assert page != unsafe { voidptr(-1) }
+		unsafe { vmemcpy(page, text.str, text.len) }
+		mut first := convert(unsafe { tos(page, text.len) }, false, false)
+		C.munmap(page, size)
+		mut second := convert(text, false, false)
+		defer {
+			first.free()
+			second.free()
+		}
+		assert first.status == .rows
+		assert converted_rows(second) == converted_rows(first)
+	}
+}
+
 // convert_in converts the program's AST of a file when it is the one a parse of the text gives, and
 // parses the text otherwise: the rows are convert's in every case. a.ts is a module; b.ts has no
 // import or export, so the program reads it as a script while ESLint's default sourceType makes it

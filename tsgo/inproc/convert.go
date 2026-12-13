@@ -250,11 +250,15 @@ func (c *VeslintConverter) SameParse(file *ast.SourceFile, text string) bool {
 
 // forget drops what the converter holds of the last file: its AST and text (a converter waits in a
 // pool between files, and the AST of a large file is tens of megabytes that Go's collector would
-// count as live), and, with Grow, the rows, which are the caller's.
+// count as live), and, with Grow, the rows, which are the caller's. The scanner is reset, not only
+// given another text: it caches the numbers it read by their text, parts of the file's, and a later
+// file with a number in the cache would compare it with memory veslint has freed (a crash of
+// `--server`, whose collector gives its memory back to the system).
 func (c *VeslintConverter) forget() {
 	c.file = nil
 	c.text = ""
-	c.sc.SetText("")
+	c.sc.Reset()
+	c.sc.SetSkipTrivia(false)
 	if c.Grow != nil {
 		c.rows = nil
 	}

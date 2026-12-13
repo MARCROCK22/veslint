@@ -6398,6 +6398,15 @@ pub fn new_checker(client &Client, snapshot int, project string, options Compile
 	return checker
 }
 
+// dispose empties a checker that lints no file any more. Its users keep no pointer to it, but the
+// collector may see one where there is none: what clang leaves in the padding of a struct is what the
+// stack had there, often the address of a checker, and TypeScript's types, which the client keeps,
+// are copied with it. A checker kept that way kept every cache, AST and scope of its project: on macOS
+// a lint of 3,000 files in 500 projects had 7 GB alive.
+pub fn (mut c Checker) dispose() {
+	unsafe { vmemset(c, 0, int(sizeof(Checker))) }
+}
+
 // defer_snapshot marks a checker made from the parsed tsconfig alone, before any snapshot: it
 // makes one the first time something needs the program (make_snapshot).
 pub fn (mut c Checker) defer_snapshot(tsconfig string) {

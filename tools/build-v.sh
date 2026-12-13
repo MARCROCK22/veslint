@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 # Builds the V veslint is built with in DIR (vendor/v by default), from its sources: a commit of
-# github.com/vlang/v and the commit of github.com/vlang/vc generated from it (also in
-# build-windows.ps1).
+# github.com/vlang/v, with patches/v.patch, and the commit of github.com/vlang/vc generated from it
+# (also in build-windows.ps1).
 set -euo pipefail
 v_commit=841595141fbb045527fd0ac986e8b6cb8aee5bcb
 vc_commit=45add16eb714cb4bd00acff989cd40b28185fc1f
 dir=${1:-vendor/v}
+patch=$(cd "$(dirname "$0")/.." && pwd)/patches/v.patch
 git init -q "$dir"
 git -C "$dir" fetch -q --depth 1 https://github.com/vlang/v "$v_commit"
 git -C "$dir" checkout -q FETCH_HEAD
+git -C "$dir" apply "$patch"
 git init -q "$dir/vc"
 git -C "$dir/vc" fetch -q --depth 1 https://github.com/vlang/vc "$vc_commit"
 git -C "$dir/vc" checkout -q FETCH_HEAD

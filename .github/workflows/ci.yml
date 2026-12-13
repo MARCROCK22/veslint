@@ -39,9 +39,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
-      # tests/run.sh needs bash 4.3.
+      # tests/run.sh needs bash 4.3 and `timeout`.
       - if: runner.os == 'macOS'
-        run: brew install bash
+        run: brew install bash coreutils
       - name: veslint
         run: make veslint V=vendor/v/v
       - name: ESLint and the plugins of the tests
@@ -120,7 +120,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: vendor/v
-          key: v-windows-${{ hashFiles('build-windows.ps1') }}
+          key: v-windows-${{ hashFiles('build-windows.ps1', 'patches/v.patch') }}
       - uses: actions/cache@v4
         id: archive
         with:
