@@ -1,0 +1,26 @@
+tests/rules/regexp/simplify-set-operations/cases.ts:2:21	regexp/simplify-set-operations	toSubtraction	This expression can be converted to the subtraction.
+tests/rules/regexp/simplify-set-operations/cases.ts:3:21	regexp/simplify-set-operations	toSubtraction	This expression can be converted to the subtraction.
+tests/rules/regexp/simplify-set-operations/cases.ts:4:21	regexp/simplify-set-operations	toIntersection	This expression can be converted to the intersection.
+tests/rules/regexp/simplify-set-operations/cases.ts:5:20	regexp/simplify-set-operations	toNegationOfDisjunction	This character class can be converted to the negation of a disjunction using De Morgan's laws.
+tests/rules/regexp/simplify-set-operations/cases.ts:6:20	regexp/simplify-set-operations	toNegationOfDisjunction	This character class can be converted to the negation of a disjunction using De Morgan's laws.
+tests/rules/regexp/simplify-set-operations/cases.ts:7:20	regexp/simplify-set-operations	toNegationOfConjunction	This character class can be converted to the negation of a conjunction using De Morgan's laws.
+tests/rules/regexp/simplify-set-operations/cases.ts:8:20	regexp/simplify-set-operations	toNegationOfConjunction	This character class can be converted to the negation of a conjunction using De Morgan's laws.
+tests/rules/regexp/simplify-set-operations/cases.ts:9:20	regexp/simplify-set-operations	toNegationOfDisjunction	This character class can be converted to the negation of a disjunction using De Morgan's laws.
+tests/rules/regexp/simplify-set-operations/cases.ts:10:21	regexp/simplify-set-operations	toNegationOfDisjunction	This expression can be converted to the negation of a disjunction using De Morgan's laws.
+tests/rules/regexp/simplify-set-operations/cases.ts:11:22	regexp/simplify-set-operations	toNegationOfDisjunction	This expression can be converted to the negation of a disjunction using De Morgan's laws.
+tests/rules/regexp/simplify-set-operations/cases.ts:12:22	regexp/simplify-set-operations	toSubtraction	This expression can be converted to the subtraction.
+tests/rules/regexp/simplify-set-operations/cases.ts:13:23	regexp/simplify-set-operations	toSubtraction	This expression can be converted to the subtraction.
+tests/rules/regexp/simplify-set-operations/cases.ts:14:22	regexp/simplify-set-operations	toIntersection	This expression can be converted to the intersection.
+tests/rules/regexp/simplify-set-operations/cases.ts:15:22	regexp/simplify-set-operations	toIntersection	This expression can be converted to the intersection.
+tests/rules/regexp/simplify-set-operations/cases.ts:16:22	regexp/simplify-set-operations	toIntersection	This expression can be converted to the intersection.
+tests/rules/regexp/simplify-set-operations/cases.ts:16:22	regexp/simplify-set-operations	toIntersection	This expression can be converted to the intersection.
+tests/rules/regexp/simplify-set-operations/cases.ts:17:22	regexp/simplify-set-operations	toIntersection	This expression can be converted to the intersection.
+tests/rules/regexp/simplify-set-operations/cases.ts:18:22	regexp/simplify-set-operations	toSubtraction	This expression can be converted to the subtraction.
+tests/rules/regexp/simplify-set-operations/cases.ts:19:22	regexp/simplify-set-operations	toSubtraction	This expression can be converted to the subtraction.
+tests/rules/regexp/simplify-set-operations/cases.ts:20:21	regexp/simplify-set-operations	toNegationOfConjunction	This character class can be converted to the negation of a conjunction using De Morgan's laws.
+tests/rules/regexp/simplify-set-operations/cases.ts:21:22	regexp/simplify-set-operations	toIntersection	This expression can be converted to the intersection.
+tests/rules/regexp/simplify-set-operations/cases.ts:22:21	regexp/simplify-set-operations	toNegationOfDisjunction	This character class can be converted to the negation of a disjunction using De Morgan's laws.
+tests/rules/regexp/simplify-set-operations/cases.ts:23:22	regexp/simplify-set-operations	toSubtraction	This expression can be converted to the subtraction.
+tests/rules/regexp/simplify-set-operations/cases.ts:24:23	regexp/simplify-set-operations	toSubtraction	This expression can be converted to the subtraction.
+tests/rules/regexp/simplify-set-operations/cases.ts:25:33	regexp/simplify-set-operations	toSubtraction	This expression can be converted to the subtraction.
+tests/rules/regexp/simplify-set-operations/cases.ts:26:21	regexp/simplify-set-operations	toNegationOfDisjunction	This character class can be converted to the negation of a disjunction using De Morgan's laws.

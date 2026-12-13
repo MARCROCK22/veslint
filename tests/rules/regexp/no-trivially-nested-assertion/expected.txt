@@ -1,0 +1,12 @@
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:2:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:4:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:5:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:6:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:7:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:8:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:9:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:10:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:12:21	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:12:24	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:13:32	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:19:23	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.

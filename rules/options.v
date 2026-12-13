@@ -422,6 +422,14 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		regexp_unicode_property { rxup_options(options)! }
 		regexp_prefer_named_replacement { rxpnr_options(options)! }
 		regexp_prefer_result_array_groups { rxprag_options(options)! }
+		regexp_match_any { rxma_options(options)! }
+		regexp_no_super_linear_backtracking { rxslb_options(options)! }
+		regexp_no_super_linear_move { rxslm_options(options)! }
+		regexp_no_unused_capturing_group { rxucg_options(options)! }
+		regexp_prefer_d { rxpd_options(options)! }
+		regexp_no_misleading_capturing_group { rxmcg_options(options)! }
+		regexp_sort_character_class_elements { rxscc_options(options)! }
+		regexp_prefer_character_class { rxpcc_options(options)! }
 		else { return false }
 	}
 	return true

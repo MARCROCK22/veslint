@@ -33,7 +33,7 @@ fn (f &Fixer) replace(nodes []int, replacement string) string {
 		end = math.max(end, f.a.node(i).end)
 	}
 	ast := f.a.ast
-	pattern := ast.nodes[ast.nodes[ast.root].pattern]
+	pattern := ast.nodes[pattern_of(f.a)]
 	return ast.slice(pattern.start, start) + replacement + ast.slice(end, pattern.end)
 }
 

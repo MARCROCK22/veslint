@@ -49,22 +49,52 @@ fn (p &Printer) check(node &Node) ! {
 	if !p.flags.ignore_case {
 		return
 	}
-	varying := p.env.case_varying()
-	ascii := p.env.empty().union_ranges([CharRange{0x41, 0x5a}, CharRange{0x61, 0x7a}])
+	if ignore_case_flag(sets, p.env) == .forbidden {
+		return error('Incompatible flags: The i flag is forbidden to create a literal but required by the flags options.')
+	}
+}
+
+// IgnoreCaseFlag is GetIgnoreCaseFlagResult.
+enum IgnoreCaseFlag {
+	dont_care
+	beneficial
+	forbidden
+}
+
+// ignore_case_flag is getIgnoreCaseFlag: what the `i` flag does to the literal of the sets, `env` with
+// that flag.
+fn ignore_case_flag(sets []&CharSet, env &CharEnv) IgnoreCaseFlag {
+	varying := env.case_varying()
+	ascii := env.empty().union_ranges([CharRange{0x41, 0x5a}, CharRange{0x61, 0x7a}])
 	non_ascii := varying.without(ascii)
+	mut beneficial := false
 	for set in sets {
 		if set.is_disjoint_with(varying) || set.is_superset_of(varying) {
 			continue
 		}
-		if !p.flags.is_unicode()
-			&& (((set.is_disjoint_with(p.env.word) || set.is_superset_of(p.env.word))
-				&& set.is_disjoint_with(non_ascii)) || set.is_superset_of(non_ascii)) {
+		if !env.unicode && (((set.is_disjoint_with(env.word) || set.is_superset_of(env.word))
+			&& set.is_disjoint_with(non_ascii)) || set.is_superset_of(non_ascii)) {
 			continue
 		}
-		if !set.equals(p.env.with_case_varying_characters(set)) {
-			return error('Incompatible flags: The i flag is forbidden to create a literal but required by the flags options.')
+		beneficial = true
+		if !set.equals(env.with_case_varying_characters(set)) {
+			return .forbidden
 		}
 	}
+	return if beneficial { .beneficial } else { .dont_care }
+}
+
+// to_source_without_flags is `JS.toLiteral(node).source`: the library chooses the flags. The node has
+// no assertions.
+pub fn to_source_without_flags(node &Node, mut tables Tables) !string {
+	mut sets := []&CharSet{}
+	collect_sets(node, mut sets)
+	unicode := sets.len > 0 && sets[0].maximum == max_unicode
+	env := tables.env(Flags{ unicode: unicode, ignore_case: true })
+	return to_source(node, Flags{
+		unicode:     unicode
+		ignore_case: sets.len > 0 && ignore_case_flag(sets, env) == .beneficial
+	}, mut tables)!
 }
 
 fn collect_sets(node &Node, mut sets []&CharSet) {

@@ -1,0 +1,22 @@
+tests/rules/regexp/prefer-d/cases.ts:2:20	regexp/prefer-d	unexpected	Unexpected character class '[0-9]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:3:20	regexp/prefer-d	unexpected	Unexpected character class '[^0-9]'. Use '\\D' instead.
+tests/rules/regexp/prefer-d/cases.ts:4:20	regexp/prefer-d	unexpected	Unexpected character class '[0-9]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:5:20	regexp/prefer-d	unexpected	Unexpected character class '[0123456789]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:6:20	regexp/prefer-d	unexpected	Unexpected character class '[[0-9]]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:6:21	regexp/prefer-d	unexpected	Unexpected character class '[0-9]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:8:20	regexp/prefer-d	unexpected	Unexpected character class '[\\w&&[0-9]]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:8:25	regexp/prefer-d	unexpected	Unexpected character class '[0-9]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:9:20	regexp/prefer-d	unexpected	Unexpected character class '[^\\D]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:10:20	regexp/prefer-d	unexpected	Unexpected character class '[\\p{Nd}&&[0-9]]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:10:29	regexp/prefer-d	unexpected	Unexpected character class '[0-9]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:11:32	regexp/prefer-d	unexpected	Unexpected character class '[0-9]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:12:21	regexp/prefer-d	unexpected	Unexpected character class '[0-9]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/cases.ts:12:28	regexp/prefer-d	unexpected	Unexpected character class '[\\d]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/d/cases.ts:2:21	regexp/prefer-d	unexpected	Unexpected character class range '0-9'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/d/cases.ts:3:22	regexp/prefer-d	unexpected	Unexpected character class range '0-9'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/d/cases.ts:4:21	regexp/prefer-d	unexpected	Unexpected character class range '\\x30-\\x39'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/d/cases.ts:5:33	regexp/prefer-d	unexpected	Unexpected character class range '0-9'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/range/cases.ts:2:21	regexp/prefer-d	unexpected	Unexpected character set '\\d'. Use '0-9' instead.
+tests/rules/regexp/prefer-d/range/cases.ts:3:22	regexp/prefer-d	unexpected	Unexpected character class '[0-9\\d]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/range/cases.ts:4:20	regexp/prefer-d	unexpected	Unexpected character class '[\\d]'. Use '\\d' instead.
+tests/rules/regexp/prefer-d/range/cases.ts:7:20	regexp/prefer-d	unexpected	Unexpected character class '[\\D\\s]'. Use '\\D' instead.

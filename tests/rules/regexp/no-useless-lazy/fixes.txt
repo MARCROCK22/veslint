@@ -1,0 +1,8 @@
+tests/rules/regexp/no-useless-lazy/cases.ts:2:24	regexp/no-useless-lazy	constant	Unexpected non-greedy constant quantifier.	fix	36	37		end	2	25
+tests/rules/regexp/no-useless-lazy/cases.ts:3:26	regexp/no-useless-lazy	constant	Unexpected non-greedy constant quantifier.	fix	65	66		end	3	27
+tests/rules/regexp/no-useless-lazy/cases.ts:4:22	regexp/no-useless-lazy	possessive	Unexpected non-greedy constant quantifier. The quantifier is effectively possessive, so it doesn't matter whether it is greedy or not.	fix	91	92		end	4	23
+tests/rules/regexp/no-useless-lazy/cases.ts:5:31	regexp/no-useless-lazy	possessive	Unexpected non-greedy constant quantifier. The quantifier is effectively possessive, so it doesn't matter whether it is greedy or not.	fix	127	128		end	5	32
+tests/rules/regexp/no-useless-lazy/cases.ts:6:22	regexp/no-useless-lazy	possessive	Unexpected non-greedy constant quantifier. The quantifier is effectively possessive, so it doesn't matter whether it is greedy or not.	fix	153	154		end	6	23
+tests/rules/regexp/no-useless-lazy/cases.ts:7:27	regexp/no-useless-lazy	possessive	Unexpected non-greedy constant quantifier. The quantifier is effectively possessive, so it doesn't matter whether it is greedy or not.	fix	184	185		end	7	28
+tests/rules/regexp/no-useless-lazy/cases.ts:9:32	regexp/no-useless-lazy	possessive	Unexpected non-greedy constant quantifier. The quantifier is effectively possessive, so it doesn't matter whether it is greedy or not.	fix	255	256		end	9	33
+tests/rules/regexp/no-useless-lazy/cases.ts:10:33	regexp/no-useless-lazy	possessive	Unexpected non-greedy constant quantifier. The quantifier is effectively possessive, so it doesn't matter whether it is greedy or not.	fix	293	294		end	10	34

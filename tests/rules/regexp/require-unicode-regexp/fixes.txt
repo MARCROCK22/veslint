@@ -1,0 +1,39 @@
+tests/rules/regexp/require-unicode-regexp/cases.ts:2:21	regexp/require-unicode-regexp	require	Use the 'u' flag.	fix	31	34	/a/u	end	2	22
+tests/rules/regexp/require-unicode-regexp/cases.ts:3:22	regexp/require-unicode-regexp	require	Use the 'u' flag.	fix	54	61	/a/gimyu	end	3	26
+tests/rules/regexp/require-unicode-regexp/cases.ts:4:26	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	4	27
+tests/rules/regexp/require-unicode-regexp/cases.ts:5:24	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	5	25
+tests/rules/regexp/require-unicode-regexp/cases.ts:6:22	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	6	23
+tests/rules/regexp/require-unicode-regexp/cases.ts:7:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	7	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:8:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	8	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:9:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	9	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:10:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	fix	234	239	/\\bx/u	end	10	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:11:27	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	11	28
+tests/rules/regexp/require-unicode-regexp/cases.ts:12:22	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	12	23
+tests/rules/regexp/require-unicode-regexp/cases.ts:13:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	13	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:14:26	regexp/require-unicode-regexp	require	Use the 'u' flag.	fix	338	345	/a.*b/su	end	14	27
+tests/rules/regexp/require-unicode-regexp/cases.ts:15:30	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	15	31
+tests/rules/regexp/require-unicode-regexp/cases.ts:16:29	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	16	30
+tests/rules/regexp/require-unicode-regexp/cases.ts:17:29	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	17	30
+tests/rules/regexp/require-unicode-regexp/cases.ts:18:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	fix	460	464	/👍/u	end	18	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:19:25	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	19	26
+tests/rules/regexp/require-unicode-regexp/cases.ts:20:24	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	20	25
+tests/rules/regexp/require-unicode-regexp/cases.ts:21:24	regexp/require-unicode-regexp	require	Use the 'u' flag.	fix	538	543	/👍a/u	end	21	25
+tests/rules/regexp/require-unicode-regexp/cases.ts:22:26	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	22	27
+tests/rules/regexp/require-unicode-regexp/cases.ts:23:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	23	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:24:25	regexp/require-unicode-regexp	require	Use the 'u' flag.	fix	617	623	/\\n\\t/u	end	24	26
+tests/rules/regexp/require-unicode-regexp/cases.ts:25:27	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	25	28
+tests/rules/regexp/require-unicode-regexp/cases.ts:26:28	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	26	29
+tests/rules/regexp/require-unicode-regexp/cases.ts:27:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	27	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:28:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	28	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:29:27	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	29	28
+tests/rules/regexp/require-unicode-regexp/cases.ts:30:20	regexp/require-unicode-regexp	require	Use the 'u' flag.	fix	794	797	a', "u")	end	30	35
+tests/rules/regexp/require-unicode-regexp/cases.ts:31:37	regexp/require-unicode-regexp	require	Use the 'u' flag.	fix	830	836	a', 'gu	end	31	38
+tests/rules/regexp/require-unicode-regexp/cases.ts:32:39	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	32	40
+tests/rules/regexp/require-unicode-regexp/cases.ts:33:20	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	33	36
+tests/rules/regexp/require-unicode-regexp/cases.ts:34:36	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	34	37
+tests/rules/regexp/require-unicode-regexp/cases.ts:35:33	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	35	34
+tests/rules/regexp/require-unicode-regexp/cases.ts:36:27	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	36	28
+tests/rules/regexp/require-unicode-regexp/cases.ts:37:25	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	37	26
+tests/rules/regexp/require-unicode-regexp/cases.ts:38:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	38	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:39:23	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	39	24
+tests/rules/regexp/require-unicode-regexp/cases.ts:40:27	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	40	28

@@ -1,0 +1,14 @@
+tests/rules/regexp/use-ignore-case/cases.ts:2:28	regexp/use-ignore-case	unexpected	The character class(es) '[a-zA-Z]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:3:32	regexp/use-ignore-case	unexpected	The character class(es) '[aA]', '[a-zA-Z]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:4:25	regexp/use-ignore-case	unexpected	The character class(es) '[aA]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:5:32	regexp/use-ignore-case	unexpected	The character class(es) '[a-zA-Z\\d]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:6:32	regexp/use-ignore-case	unexpected	The character class(es) '[0-9a-fA-F]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:7:41	regexp/use-ignore-case	unexpected	The character class(es) '[xX]', '[a-fA-F0-9]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:8:38	regexp/use-ignore-case	unexpected	The character class(es) '[\\q{ab|aB|Ab|AB}]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:10:19	regexp/use-ignore-case	unexpected	The character class(es) '[a-zA-Z]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:11:44	regexp/use-ignore-case	unexpected	The character class(es) '[a-zA-Z]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:12:27	regexp/use-ignore-case	unexpected	The character class(es) '[aAa]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:13:29	regexp/use-ignore-case	unexpected	The character class(es) '[bB]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:14:45	regexp/use-ignore-case	unexpected	The character class(es) '[a-zA-Z_$]', '[a-zA-Z0-9_$]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:17:24	regexp/use-ignore-case	unexpected	The character class(es) '[aA]' can be simplified using the `i` flag.
+tests/rules/regexp/use-ignore-case/cases.ts:18:37	regexp/use-ignore-case	unexpected	The character class(es) '[aA]' can be simplified using the `i` flag.

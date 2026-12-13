@@ -2,6 +2,7 @@ module rules
 
 import estree
 import offsets
+import regexp_ast
 import regexpp
 import treesitter { Ident }
 
@@ -123,6 +124,9 @@ struct RxRegExp {
 	// The pattern, parsed (literal and source), and the error of one that does not parse.
 	ast   regexpp.Ast
 	error regexpp.SyntaxError
+mut:
+	// Its place in the list of the file.
+	index int
 }
 
 // visited tells whether a rule's visitor gets the regular expression: regexpp's parser rejected it
@@ -136,6 +140,8 @@ struct RxFile {
 mut:
 	built   bool
 	regexps []RxRegExp
+	// The analysis of the patterns that a rule asked for, by index (rx_analysis).
+	analyses map[int]&regexp_ast.Analysis
 }
 
 // rx_regexps are the regular expressions of the file, in the order the shared visitor of
@@ -222,6 +228,9 @@ fn (mut c Checker) rx_regexps(root C.vt_node, abs_path string) []RxRegExp {
 		regex := t.prop(step.node, .regex) or { continue }
 		source := rx_pattern_source_from_literal(t, step.node)
 		out << rx_verify(step.node, step.node, step.node, source, regex.str2, true, true, .literal)
+	}
+	for i in 0 .. out.len {
+		out[i].index = i
 	}
 	c.rx_file.regexps = out
 	return out

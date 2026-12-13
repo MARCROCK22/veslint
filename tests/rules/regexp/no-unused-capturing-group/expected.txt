@@ -1,0 +1,21 @@
+tests/rules/regexp/no-unused-capturing-group/cases.ts:2:41	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 1 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:2:49	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 2 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:2:57	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 3 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:3:57	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 3 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:4:57	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 3 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:5:20	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group 'y' is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:5:32	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group 'm' is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:6:40	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 1 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:7:20	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 1 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:8:16	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group 'y' is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:10:31	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 1 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:11:20	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 1 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:11:22	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 2 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/cases.ts:11:31	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 3 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/fixable/cases.ts:2:41	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 1 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/fixable/cases.ts:2:49	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 2 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/fixable/cases.ts:2:57	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 3 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/fixable/cases.ts:3:20	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 1 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/fixable/cases.ts:3:22	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 2 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/fixable/cases.ts:4:31	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 1 is defined but never used.
+tests/rules/regexp/no-unused-capturing-group/fixable/cases.ts:4:35	regexp/no-unused-capturing-group	unusedCapturingGroup	Capturing group number 2 is defined but never used.

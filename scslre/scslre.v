@@ -56,6 +56,12 @@ mut:
 	selves map[u64]bool
 }
 
+// pattern_of is the pattern: the AST is the one of a pattern or of a literal.
+fn pattern_of(a &regexp_ast.Analysis) int {
+	root := a.ast.root
+	return if a.kind(root) == .pattern { root } else { a.node(root).pattern }
+}
+
 // analyse gives the reports in the order of the library. Its flags have no caches, so each call to
 // regexp-ast-analysis has its own.
 pub fn analyse(a &regexp_ast.Analysis, options Options) []Report {
@@ -366,7 +372,7 @@ fn (mut s Analyser) moves() {
 		}
 		return state
 	}, -1)
-	pattern := s.a.node(s.a.ast.root).pattern
+	pattern := pattern_of(s.a)
 	for alternative in s.a.node(pattern).alternatives {
 		elements := s.a.node(alternative).elements
 		if elements.len > 0 {
