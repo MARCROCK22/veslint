@@ -1,0 +1,25 @@
+name: musl try
+on:
+  push:
+    branches: [musl-try]
+jobs:
+  musl:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-22.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: tools/build-musl.sh
+      - run: |
+          ./veslint app.ts | diff - tests/expected/app.txt
+          file veslint; ls -la veslint
+          docker run --rm -v "$PWD:/w" -w /w alpine ./veslint app.ts | diff - tests/expected/app.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: musl-${{ matrix.runner }}
+          path: veslint
