@@ -906,6 +906,21 @@ pub const react_no_deprecated = 'react/no-deprecated'
 pub const react_no_unused_state = 'react/no-unused-state'
 pub const react_no_unused_class_component_methods = 'react/no-unused-class-component-methods'
 pub const react_no_access_state_in_setstate = 'react/no-access-state-in-setstate'
+pub const react_no_unsafe = 'react/no-unsafe'
+pub const react_no_did_mount_set_state = 'react/no-did-mount-set-state'
+pub const react_no_did_update_set_state = 'react/no-did-update-set-state'
+pub const react_no_will_update_set_state = 'react/no-will-update-set-state'
+pub const react_no_redundant_should_component_update = 'react/no-redundant-should-component-update'
+pub const react_state_in_constructor = 'react/state-in-constructor'
+pub const react_sort_prop_types = 'react/sort-prop-types'
+pub const react_sort_default_props = 'react/sort-default-props'
+pub const react_jsx_sort_default_props = 'react/jsx-sort-default-props'
+pub const react_no_is_mounted = 'react/no-is-mounted'
+pub const react_no_string_refs = 'react/no-string-refs'
+pub const react_forward_ref_uses_ref = 'react/forward-ref-uses-ref'
+pub const react_no_find_dom_node = 'react/no-find-dom-node'
+pub const react_no_render_return_value = 'react/no-render-return-value'
+pub const react_checked_requires_onchange_or_readonly = 'react/checked-requires-onchange-or-readonly'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1182,7 +1197,13 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_boolean_prop_naming, react_sort_comp, react_no_this_in_sfc,
 	react_no_unstable_nested_components, react_prefer_es6_class, react_no_multi_comp,
 	react_no_set_state, react_jsx_no_bind, react_jsx_no_script_url, react_no_deprecated,
-	react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate]
+	react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate,
+	react_no_unsafe, react_no_did_mount_set_state, react_no_did_update_set_state,
+	react_no_will_update_set_state, react_no_redundant_should_component_update,
+	react_state_in_constructor, react_sort_prop_types, react_sort_default_props,
+	react_jsx_sort_default_props, react_no_is_mounted, react_no_string_refs,
+	react_forward_ref_uses_ref, react_no_find_dom_node, react_no_render_return_value,
+	react_checked_requires_onchange_or_readonly]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1419,7 +1440,13 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_boolean_prop_naming, react_sort_comp, react_no_this_in_sfc,
 	react_no_unstable_nested_components, react_prefer_es6_class, react_no_multi_comp,
 	react_no_set_state, react_jsx_no_bind, react_jsx_no_script_url, react_no_deprecated,
-	react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate]
+	react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate,
+	react_no_unsafe, react_no_did_mount_set_state, react_no_did_update_set_state,
+	react_no_will_update_set_state, react_no_redundant_should_component_update,
+	react_state_in_constructor, react_sort_prop_types, react_sort_default_props,
+	react_jsx_sort_default_props, react_no_is_mounted, react_no_string_refs,
+	react_forward_ref_uses_ref, react_no_find_dom_node, react_no_render_return_value,
+	react_checked_requires_onchange_or_readonly]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2335,6 +2362,21 @@ pub const default_options = {
 	react_no_unused_state:                               '[]'
 	react_no_unused_class_component_methods:             '[]'
 	react_no_access_state_in_setstate:                   '[]'
+	react_no_unsafe:                                     '[]'
+	react_no_did_mount_set_state:                        '[]'
+	react_no_did_update_set_state:                       '[]'
+	react_no_will_update_set_state:                      '[]'
+	react_no_redundant_should_component_update:          '[]'
+	react_state_in_constructor:                          '[]'
+	react_sort_prop_types:                               '[]'
+	react_sort_default_props:                            '[]'
+	react_jsx_sort_default_props:                        '[]'
+	react_no_is_mounted:                                 '[]'
+	react_no_string_refs:                                '[]'
+	react_forward_ref_uses_ref:                          '[]'
+	react_no_find_dom_node:                              '[]'
+	react_no_render_return_value:                        '[]'
+	react_checked_requires_onchange_or_readonly:         '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3436,6 +3478,21 @@ pub fn message(rule string, finding Finding) string {
 		react_no_unused_state { rnus_messages }
 		react_no_unused_class_component_methods { rnuc_messages }
 		react_no_access_state_in_setstate { rnas_messages }
+		react_no_unsafe { rnsf_messages }
+		react_no_did_mount_set_state { rnds_messages }
+		react_no_did_update_set_state { rndu_messages }
+		react_no_will_update_set_state { rnwu_messages }
+		react_no_redundant_should_component_update { rnrs_messages }
+		react_state_in_constructor { rsic_messages }
+		react_sort_prop_types { rspt_messages }
+		react_sort_default_props { rsdp_messages }
+		react_jsx_sort_default_props { rjsd_messages }
+		react_no_is_mounted { rnim_messages }
+		react_no_string_refs { rnsr_messages }
+		react_forward_ref_uses_ref { rfru_messages }
+		react_no_find_dom_node { rnfd_messages }
+		react_no_render_return_value { rnrr_messages }
+		react_checked_requires_onchange_or_readonly { rcro_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6424,6 +6481,51 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		react_no_access_state_in_setstate {
 			return c.lint_react_no_access_state_in_setstate(root, abs_path, mut stats)!
+		}
+		react_no_unsafe {
+			return c.lint_react_no_unsafe(root, abs_path, mut stats)!
+		}
+		react_no_did_mount_set_state {
+			return c.lint_react_no_did_mount_set_state(root, abs_path, mut stats)!
+		}
+		react_no_did_update_set_state {
+			return c.lint_react_no_did_update_set_state(root, abs_path, mut stats)!
+		}
+		react_no_will_update_set_state {
+			return c.lint_react_no_will_update_set_state(root, abs_path, mut stats)!
+		}
+		react_no_redundant_should_component_update {
+			return c.lint_react_no_redundant_should_component_update(root, abs_path, mut stats)!
+		}
+		react_state_in_constructor {
+			return c.lint_react_state_in_constructor(root, abs_path, mut stats)!
+		}
+		react_sort_prop_types {
+			return c.lint_react_sort_prop_types(root, abs_path, mut stats)!
+		}
+		react_sort_default_props {
+			return c.lint_react_sort_default_props(root, abs_path, mut stats)!
+		}
+		react_jsx_sort_default_props {
+			return c.lint_react_jsx_sort_default_props(root, abs_path, mut stats)!
+		}
+		react_no_is_mounted {
+			return c.lint_react_no_is_mounted(root, abs_path, mut stats)!
+		}
+		react_no_string_refs {
+			return c.lint_react_no_string_refs(root, abs_path, mut stats)!
+		}
+		react_forward_ref_uses_ref {
+			return c.lint_react_forward_ref_uses_ref(root, abs_path, mut stats)!
+		}
+		react_no_find_dom_node {
+			return c.lint_react_no_find_dom_node(root, abs_path, mut stats)!
+		}
+		react_no_render_return_value {
+			return c.lint_react_no_render_return_value(root, abs_path, mut stats)!
+		}
+		react_checked_requires_onchange_or_readonly {
+			return c.lint_react_checked_requires_onchange_or_readonly(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

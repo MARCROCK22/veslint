@@ -440,6 +440,16 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_no_multi_comp { rnmc_check_options(options)! }
 		react_jsx_no_bind { rjnb_check_options(options)! }
 		react_jsx_no_script_url { rjsu_check_options(options)! }
+		react_no_unsafe { rnsf_check_options(options)! }
+		react_no_did_mount_set_state { rnds_check_options(options)! }
+		react_no_did_update_set_state { rndu_check_options(options)! }
+		react_no_will_update_set_state { rnwu_check_options(options)! }
+		react_state_in_constructor { rsic_check_options(options)! }
+		react_sort_prop_types { rspt_check_options(options)! }
+		react_sort_default_props { rsdp_check_options(options)! }
+		react_jsx_sort_default_props { rjsd_check_options(options)! }
+		react_no_string_refs { rnsr_check_options(options)! }
+		react_checked_requires_onchange_or_readonly { rcro_check_options(options)! }
 		else { return false }
 	}
 	return true
