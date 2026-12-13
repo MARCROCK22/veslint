@@ -97,19 +97,19 @@ fn (mut c Checker) lint_regexp_prefer_lookaround(root C.vt_node, abs_path string
 		mut end_number := -1
 		for k, group in rx_capturing_groups(ast) {
 			name := '<${ast.nodes[group].name}'
-			names := if ast.nodes[group].has_name { ['#${k + 1}', name] } else { ['#${k + 1}'] }
-			if replacements[0].start_ref() in names {
+			refs := if ast.nodes[group].has_name { ['#${k + 1}', name] } else { ['#${k + 1}'] }
+			if replacements[0].start_ref() in refs {
 				start_count++
-				start_group = if start_count > 1 || replacements.any(rxpl_uses(it, it.start, names)) {
+				start_group = if start_count > 1 || replacements.any(rxpl_uses(it, it.start, refs)) {
 					-1
 				} else {
 					group
 				}
 			}
-			if replacements[0].end_ref() in names {
+			if replacements[0].end_ref() in refs {
 				end_number = k + 1
 				end_count++
-				end_group = if end_count > 1 || replacements.any(rxpl_uses(it, it.end, names)) {
+				end_group = if end_count > 1 || replacements.any(rxpl_uses(it, it.end, refs)) {
 					-1
 				} else {
 					group

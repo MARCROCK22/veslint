@@ -194,7 +194,7 @@ fn (mut s RxsaSorter) sorted_words(alternatives []int) []int {
 		if words != 0 {
 			return words
 		}
-		sets := rxsa_compare_prefixes(prefixes[a], prefixes[b])
+		sets := rxsa_compare_prefixes(prefixes[a] or { [] }, prefixes[b] or { [] })
 		if sets != 0 {
 			return sets
 		}
