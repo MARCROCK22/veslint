@@ -15,6 +15,8 @@ import unicorn from '../../build/eval/spider-byte/node_modules/eslint-plugin-uni
 import stylistic from '../../build/eval/spider-byte/node_modules/@stylistic/eslint-plugin/dist/index.js';
 import perfectionist from '../../build/upstream/perfectionist-deps/node_modules/eslint-plugin-perfectionist/dist/index.js';
 import marcrock from '../../build/eval/spider-byte/node_modules/@marcrock22/eslint/dist/rules/_.js';
+// eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y (build/upstream/react-plugins).
+import { reactPlugins } from '../rules/react_plugins.mjs';
 
 const require = createRequire(import.meta.url);
 const svelteParser = require('../../build/upstream/svelte-deps/node_modules/svelte-eslint-parser');
@@ -47,7 +49,7 @@ export default [
       parser: svelteParser,
       parserOptions: { parser: tseslint.parser, ...types, tsconfigRootDir: process.cwd(), extraFileExtensions: ['.svelte'] },
     },
-    plugins: { '@typescript-eslint': tseslint.plugin, '@stylistic': stylistic, perfectionist, marcrock, promise, regexp, seyfert, unicorn, vue, '@eslint-community/eslint-comments': eslintComments },
+    plugins: { '@typescript-eslint': tseslint.plugin, '@stylistic': stylistic, perfectionist, marcrock, promise, regexp, seyfert, unicorn, vue, '@eslint-community/eslint-comments': eslintComments, ...reactPlugins },
     rules: Object.fromEntries(ported.map(rule => [rule, required[rule] ? ['error', ...required[rule]] : 'error'])),
   },
 ];

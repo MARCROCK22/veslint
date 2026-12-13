@@ -1924,6 +1924,12 @@ mapfile -t promise_upstream < <([[ -d tests/rules/promise ]] && upstream_rules_o
 # The rules of eslint-plugin-regexp (tests/rules/regexp/<rule>/upstream.json, from
 # tests/lib/rules/<rule>.ts of v3.3.3 and its snapshots), the same way.
 mapfile -t regexp_upstream < <([[ -d tests/rules/regexp ]] && upstream_rules_of regexp)
+# The rules of the React plugins (tests/rules/{react,react-hooks,jsx-a11y}/<rule>/upstream.json, from
+# eslint-plugin-react v7.37.5, eslint-plugin-react-hooks 7.1.1 and eslint-plugin-jsx-a11y v6.10.2),
+# the same way.
+mapfile -t react_upstream < <([[ -d tests/rules/react ]] && upstream_rules_of react)
+mapfile -t react_hooks_upstream < <([[ -d tests/rules/react-hooks ]] && upstream_rules_of react-hooks)
+mapfile -t jsx_a11y_upstream < <([[ -d tests/rules/jsx-a11y ]] && upstream_rules_of jsx-a11y)
 if tests/upstream/setup.sh "$TMP/upstream" 2> "$TMP/upstream-setup.err"; then
 	upstream_check "typescript-eslint's own tests" "$TMP/upstream" "$TMP/upstream-configs" "${typescript_eslint_upstream[@]}"
 	[[ ${#core_upstream[@]} -eq 0 ]] ||
@@ -1942,6 +1948,12 @@ if tests/upstream/setup.sh "$TMP/upstream" 2> "$TMP/upstream-setup.err"; then
 		upstream_check "eslint-plugin-promise's own tests" "$TMP/upstream" "$TMP/upstream-promise-configs" "${promise_upstream[@]}"
 	[[ ${#regexp_upstream[@]} -eq 0 ]] ||
 		upstream_check "eslint-plugin-regexp's own tests" "$TMP/upstream" "$TMP/upstream-regexp-configs" "${regexp_upstream[@]}"
+	[[ ${#react_upstream[@]} -eq 0 ]] ||
+		upstream_check "eslint-plugin-react's own tests" "$TMP/upstream" "$TMP/upstream-react-configs" "${react_upstream[@]}"
+	[[ ${#react_hooks_upstream[@]} -eq 0 ]] ||
+		upstream_check "eslint-plugin-react-hooks' own tests" "$TMP/upstream" "$TMP/upstream-react-hooks-configs" "${react_hooks_upstream[@]}"
+	[[ ${#jsx_a11y_upstream[@]} -eq 0 ]] ||
+		upstream_check "eslint-plugin-jsx-a11y's own tests" "$TMP/upstream" "$TMP/upstream-jsx-a11y-configs" "${jsx_a11y_upstream[@]}"
 else
 	echo "skip   typescript-eslint's own tests: $(cat "$TMP/upstream-setup.err")"
 fi
