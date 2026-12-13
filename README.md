@@ -211,7 +211,7 @@ Directive comments work as in ESLint 10: `eslint-disable`, `eslint-enable`, `esl
 
 ## Rules
 
-veslint has **853 rules**, each with all its options, fixes and suggestions:
+veslint has **903 rules**, each with all its options, fixes and suggestions:
 
 <details>
 <summary><b>ESLint 10.15.0</b>: 139 rules</summary>
@@ -277,9 +277,9 @@ veslint has **853 rules**, each with all its options, fixes and suggestions:
 </details>
 
 <details>
-<summary><b>eslint-plugin-react 7.37.5</b>: 2 rules</summary>
+<summary><b>eslint-plugin-react 7.37.5</b>: 52 rules</summary>
 
-`react/jsx-key`, `react/jsx-no-target-blank`
+`react/boolean-prop-naming`, `react/checked-requires-onchange-or-readonly`, `react/default-props-match-prop-types`, `react/destructuring-assignment`, `react/display-name`, `react/forbid-component-props`, `react/forbid-foreign-prop-types`, `react/forbid-prop-types`, `react/forward-ref-uses-ref`, `react/function-component-definition`, `react/hook-use-state`, `react/jsx-key`, `react/jsx-no-bind`, `react/jsx-no-constructed-context-values`, `react/jsx-no-script-url`, `react/jsx-no-target-blank`, `react/jsx-sort-default-props`, `react/no-access-state-in-setstate`, `react/no-arrow-function-lifecycle`, `react/no-deprecated`, `react/no-did-mount-set-state`, `react/no-did-update-set-state`, `react/no-direct-mutation-state`, `react/no-find-dom-node`, `react/no-is-mounted`, `react/no-multi-comp`, `react/no-object-type-as-default-prop`, `react/no-redundant-should-component-update`, `react/no-render-return-value`, `react/no-set-state`, `react/no-string-refs`, `react/no-this-in-sfc`, `react/no-typos`, `react/no-unsafe`, `react/no-unstable-nested-components`, `react/no-unused-class-component-methods`, `react/no-unused-prop-types`, `react/no-unused-state`, `react/no-will-update-set-state`, `react/prefer-es6-class`, `react/prefer-exact-props`, `react/prefer-read-only-props`, `react/prefer-stateless-function`, `react/prop-types`, `react/require-default-props`, `react/require-optimization`, `react/require-render-return`, `react/sort-comp`, `react/sort-default-props`, `react/sort-prop-types`, `react/state-in-constructor`, `react/static-property-placement`
 
 </details>
 
@@ -326,7 +326,7 @@ What each version added is in the [changelog](CHANGELOG.md).
 
 ### How it is checked
 
-Every rule passes all the cases of its own upstream tests, linted as TypeScript: 29,862 cases of typescript-eslint, 14,092 of ESLint, 14,962 of eslint-plugin-unicorn, 11,063 of @stylistic/eslint-plugin, 3,278 of eslint-plugin-perfectionist, 204 of @eslint-community/eslint-plugin-eslint-comments, 522 of eslint-plugin-promise, 572 of eslint-plugin-regexp, 427 of eslint-plugin-react-hooks (the ones in Flow are left out), 170 of eslint-plugin-react, 164 of eslint-plugin-jsx-a11y, 459 of @slipher/eslint-plugin, 206 of @marcrock22/eslintcf, 10,085 of eslint-plugin-vue and 1,090 of eslint-plugin-svelte (their JavaScript cases with `lang="ts"`, with what ESLint gives for them). On fixtures of its own, every rule gives exactly what ESLint gives: problems, messages, positions, fixes and suggestions. The rules are also compared with ESLint on real projects (a Discord bot, zod, recharts and the TypeScript compiler).
+Every rule passes all the cases of its own upstream tests, linted as TypeScript: 29,862 cases of typescript-eslint, 14,092 of ESLint, 14,962 of eslint-plugin-unicorn, 11,063 of @stylistic/eslint-plugin, 3,278 of eslint-plugin-perfectionist, 204 of @eslint-community/eslint-plugin-eslint-comments, 522 of eslint-plugin-promise, 572 of eslint-plugin-regexp, 427 of eslint-plugin-react-hooks and 3,237 of eslint-plugin-react (the ones in Flow are left out), 164 of eslint-plugin-jsx-a11y, 459 of @slipher/eslint-plugin, 206 of @marcrock22/eslintcf, 10,085 of eslint-plugin-vue and 1,090 of eslint-plugin-svelte (their JavaScript cases with `lang="ts"`, with what ESLint gives for them). On fixtures of its own, every rule gives exactly what ESLint gives: problems, messages, positions, fixes and suggestions. The rules are also compared with ESLint on real projects (a Discord bot, zod, recharts and the TypeScript compiler).
 
 ## VS Code extension
 

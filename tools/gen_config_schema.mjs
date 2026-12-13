@@ -79,7 +79,7 @@ const rules = {};
 for (const id of portedRules(root)) {
   const [, owner, name] = pluginOf(id, plugins);
   const rule = owner.rules[name];
-  let options = asDraft7(Config.getRuleOptionsSchema(rule));
+  let options = asDraft7(Config.getRuleOptionsSchema(rule) ?? {});
   if (JSON.stringify(options).includes('"$ref":')) {
     // The schema of the options stays whole, for its references.
     const key = id.replace(/[^\w-]+/g, '-').replace(/^-/, '');

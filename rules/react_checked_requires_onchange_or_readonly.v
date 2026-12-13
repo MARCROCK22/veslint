@@ -14,15 +14,24 @@ const rcro_messages = {
 const rcro_option_names = ['ignoreMissingProperties', 'ignoreExclusiveCheckedAttribute']
 
 fn rcro_check_options(options []json2.Any) ! {
-	o := option_object(react_checked_requires_onchange_or_readonly, options, rcro_option_names)!
+	o := rcro_options(options)!
 	for name in rcro_option_names {
 		o.bool_value(name)!
 	}
 }
 
+// rcro_options reads the options. The schema takes what is no object too, which says nothing.
+fn rcro_options(options []json2.Any) !OptionObject {
+	given := if options.len > 0 && options[0] is map[string]json2.Any {
+		options
+	} else {
+		[]json2.Any{}
+	}
+	return option_object(react_checked_requires_onchange_or_readonly, given, rcro_option_names)!
+}
+
 fn (mut c Checker) lint_react_checked_requires_onchange_or_readonly(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
-	o := option_object(react_checked_requires_onchange_or_readonly, c.rule_options(react_checked_requires_onchange_or_readonly),
-		rcro_option_names)!
+	o := rcro_options(c.rule_options(react_checked_requires_onchange_or_readonly))!
 	ignore_missing := o.bool_value('ignoreMissingProperties')!
 	ignore_exclusive := o.bool_value('ignoreExclusiveCheckedAttribute')!
 	f := c.rea_file(root, abs_path) or { return [] }

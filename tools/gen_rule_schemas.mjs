@@ -34,10 +34,8 @@ for (const id of portedRules(root)) {
   if (!rule) {
     throw new Error(`${namespace} has no rule ${name}`);
   }
-  const schema = Config.getRuleOptionsSchema(rule);
-  if (schema === null) {
-    throw new Error(`${name}: \`schema: false\` (no validation) is not supported`);
-  }
+  // `schema: false` takes any options: so does an empty schema.
+  const schema = Config.getRuleOptionsSchema(rule) ?? {};
   // A wrapper rule of eslint-plugin-vue has the meta of the rule of ESLint core it wraps (where
   // @stylistic/eslint-plugin does not resolve, as here), whose schema has `default`s ajv fills in
   // (useDefaults) and rules/json_schema.v does not: they only add what is valid, and the rule's
