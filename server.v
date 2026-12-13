@@ -1007,12 +1007,17 @@ fn (mut s Server) snapshot_for(tsconfigs []string, lazy bool) ! {
 	if opened.len == 0 && s.changes.is_empty() {
 		return
 	}
-	$if windows {
-		// tsgo compares a created file, whose drive it writes in lower case, with the patterns of
-		// the `include` of a tsconfig, whose drive is as given (`D:/`): a created file did not
-		// enter the project. A changed tsconfig finds its files again.
-		if s.changes.created.len > 0 {
-			s.changes.changed << s.open_projects
+	$if windows || macos {
+		// tsgo compares the name of a created file, case by case, with the patterns of the
+		// `include` of a tsconfig, whose directory is as it was given (`D:/`), while it writes the
+		// drive of a created file in lower case: the file did not enter the project. A directory it
+		// compares without the case, and one that was created has the files of the project listed
+		// again.
+		for path in s.changes.created.clone() {
+			dir := os.dir(path)
+			if dir !in s.changes.created {
+				s.changes.created << dir
+			}
 		}
 	}
 	previous := s.snap.snapshot
