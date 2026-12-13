@@ -415,6 +415,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		regexp_no_legacy_features { rxnlf_options(options)! }
 		stylistic_indent { sti_options(options)! }
 		react_hooks_rules_of_hooks { rhr_check_options(options)! }
+		react_hooks_exhaustive_deps { rhe_check_options(options)! }
 		else { return false }
 	}
 	return true
@@ -459,10 +460,12 @@ pub fn effective_options(name string, options []json2.Any) ![]json2.Any {
 		}
 	}
 	// So have those of eslint-plugin-svelte, @eslint-community/eslint-plugin-eslint-comments,
-	// eslint-plugin-promise and eslint-plugin-regexp.
+	// eslint-plugin-promise, eslint-plugin-regexp, eslint-plugin-react, eslint-plugin-react-hooks and
+	// eslint-plugin-jsx-a11y.
 	if name.starts_with('perfectionist/') || name.starts_with('vue/') || name.starts_with('svelte/')
 		|| name.starts_with('@eslint-community/eslint-comments/') || name.starts_with('promise/')
-		|| name.starts_with('regexp/') {
+		|| name.starts_with('regexp/') || name.starts_with('react/')
+		|| name.starts_with('react-hooks/') || name.starts_with('jsx-a11y/') {
 		check_options(name, options) or { return error('`${name}`: ${err.msg()}') }
 		return options
 	}
