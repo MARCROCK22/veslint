@@ -24,7 +24,7 @@ export const a23 = /[\w-\d]/;
 export const a24 = /[\w--]/;
 export const a25 = /[--\w]/;
 // Not reported.
-export const b1 = /\0\x41A\cA\//;
+export const b1 = /\0\x41\u0041\cA\//;
 export const b2 = /[\w-]/;
 export const b3 = /\p{L}/u;
 export const b5 = /(?<a>b)\k<a>/;

@@ -21,7 +21,7 @@ export const a18 = /[\u{1f468}‍👩]/u;
 export const b1 = /👍+/;
 export const b2 = /👨‍👩‍👦+/u;
 export const b3 = /❇️{2}/;
-export const b4 = /ab́👶🏻*?/u;
+export const b4 = /ab\u0301👶🏻*?/u;
 export const b5 = /é?/;
 export const b6 = /🇯🇵{2,3}/u;
 // From strings.
@@ -37,9 +37,9 @@ export const c8 = new RegExp(/👍+/.source, 'i');
 // Not reported.
 export const d1 = /👍+/u;
 export const d2 = /[👎]/v;
-export const d3 = /[👍]/;
+export const d3 = /[\ud83d\udc4d]/;
 export const d4 = /[é]/;
 export const d5 = /(?:👨‍👩‍👦)+/u;
 export const d6 = /[\r\n]/;
 export const d7 = /[\q{👶🏻}]/v;
-export const d8 = /👍+/;
+export const d8 = /\ud83d\udc4d+/;
