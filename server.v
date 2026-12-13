@@ -298,7 +298,7 @@ fn (mut s Server) stop() {
 	}
 	s.open_projects = []
 	s.projects = map[string]string{}
-	s.checkers = map[string]&rules.Checker{}
+	s.dispose_checkers()
 	s.asts = map[string]&rules.DeclarationAsts{}
 	s.changes = tsgo.FileChangeSet{}
 	s.typed = false
@@ -310,6 +310,14 @@ fn (mut s Server) drop_checkers() ! {
 		if made := checker.made_snapshot() {
 			s.client.release_snapshot(made)!
 		}
+	}
+	s.dispose_checkers()
+}
+
+// dispose_checkers empties the checkers and forgets them (rules.Checker.dispose).
+fn (mut s Server) dispose_checkers() {
+	for _, mut checker in s.checkers {
+		checker.dispose()
 	}
 	s.checkers = map[string]&rules.Checker{}
 }
@@ -952,7 +960,7 @@ fn (mut s Server) snapshot_for(tsconfigs []string, lazy bool) ! {
 			s.client.create_snapshot(s.open_projects)!
 		}
 		s.projects = map_projects(s.open_projects, s.snap)!
-		s.checkers = map[string]&rules.Checker{}
+		s.dispose_checkers()
 		s.asts = map[string]&rules.DeclarationAsts{}
 		s.changes = tsgo.FileChangeSet{}
 		return
@@ -1012,7 +1020,7 @@ fn (mut s Server) snapshot_for(tsconfigs []string, lazy bool) ! {
 	s.snap = s.client.update_snapshot_files(s.snap, opened, s.changes)!
 	s.changes = tsgo.FileChangeSet{}
 	s.projects = map_projects(s.open_projects, s.snap)!
-	s.checkers = map[string]&rules.Checker{}
+	s.dispose_checkers()
 	if previous != s.snap.snapshot {
 		s.client.release_snapshot(previous)!
 	}
