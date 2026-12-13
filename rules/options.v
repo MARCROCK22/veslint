@@ -416,6 +416,9 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		stylistic_indent { sti_options(options)! }
 		react_hooks_rules_of_hooks { rhr_check_options(options)! }
 		react_hooks_exhaustive_deps { rhe_check_options(options)! }
+		react_jsx_key { rjk_check_options(options)! }
+		react_jsx_no_target_blank { rtb_check_options(options)! }
+		jsx_a11y_alt_text { jalt_check_options(options)! }
 		else { return false }
 	}
 	return true
