@@ -30,7 +30,6 @@ import { ESLint } from 'eslint';
 import { builtinRules } from 'eslint/use-at-your-own-risk';
 import fs from 'node:fs';
 import path from 'node:path';
-import tsgo
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const [, cwd, configPath, listPath, mode, inputsPath] = process.argv;
