@@ -62,9 +62,11 @@ fn rscm_options(options []json2.Any) ![]RscmGroup {
 
 // rscm_group reads a name; `/…/flags` in it is a regular expression.
 fn rscm_group(name string) !RscmGroup {
-	start := name.index('/') or { return RscmGroup{
-		name: name
-	} }
+	start := name.index('/') or {
+		return RscmGroup{
+			name: name
+		}
+	}
 	end := name.last_index('/') or { start }
 	if end == start || name[start..end].contains_any('\n\r') {
 		return RscmGroup{
@@ -84,12 +86,15 @@ fn rscm_group(name string) !RscmGroup {
 	}
 }
 
-// rscm_name is getPropertyName.
+// rscm_name is getPropertyName: '' for a spread, `undefined` for a key that has no name.
 fn rscm_name(t &estree.EsTree, node int) string {
 	return match t.string_of(node, .kind) or { '' } {
 		'get' { 'getter functions' }
 		'set' { 'setter functions' }
-		else { rea_property_name(t, node) }
+		else {
+			name_node := rea_name_node(t, node)
+			if name_node < 0 { '' } else { rea_name_or_undefined(t, name_node) }
+		}
 	}
 }
 
@@ -128,14 +133,10 @@ fn rscm_places(t &estree.EsTree, node int, order []RscmGroup) []int {
 			}
 			else {
 				if group.regex != unsafe { nil } {
-					matched, at, _, _ := group.regex.exec(utf16_units(if name == '' {
-						'undefined'
-					} else {
-						name
-					}), 0) or { false, 0, 0, []int{} }
+					matched, at, _, _ := group.regex.exec(utf16_units(name), 0) or { false, 0, 0, []int{} }
 					matched && (!group.sticky || at == 0)
 				} else {
-					name != '' && group.name == name
+					group.name == name
 				}
 			}
 		}
@@ -241,14 +242,12 @@ fn (mut c Checker) lint_react_sort_comp(root C.vt_node, abs_path string, mut sta
 	mut findings := []Finding{}
 	for key in keys {
 		error := s.errors[key] or { continue }
-		name_a := rscm_name(t, error.node)
-		name_b := rscm_name(t, error.ref_node)
 		findings << Finding{
 			stmt:       c.es_tree_position(t, error.node)
 			message_id: 'unsortedProps'
 			data:       {
-				'propA':    if name_a == '' { 'undefined' } else { name_a }
-				'propB':    if name_b == '' { 'undefined' } else { name_b }
+				'propA':    rscm_name(t, error.node)
+				'propB':    rscm_name(t, error.ref_node)
 				'position': if key < error.ref_place { 'before' } else { 'after' }
 			}
 		}
