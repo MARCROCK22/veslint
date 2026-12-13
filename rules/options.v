@@ -419,6 +419,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_jsx_key { rjk_check_options(options)! }
 		react_jsx_no_target_blank { rtb_check_options(options)! }
 		jsx_a11y_alt_text { jalt_check_options(options)! }
+		react_default_props_match_prop_types { rdpm_check_options(options)! }
+		react_forbid_foreign_prop_types { rffp_check_options(options)! }
 		else { return false }
 	}
 	return true

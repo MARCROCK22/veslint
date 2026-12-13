@@ -871,6 +871,13 @@ pub const react_hooks_exhaustive_deps = 'react-hooks/exhaustive-deps'
 pub const react_jsx_key = 'react/jsx-key'
 pub const react_jsx_no_target_blank = 'react/jsx-no-target-blank'
 pub const jsx_a11y_alt_text = 'jsx-a11y/alt-text'
+pub const react_no_object_type_as_default_prop = 'react/no-object-type-as-default-prop'
+pub const react_require_render_return = 'react/require-render-return'
+pub const react_default_props_match_prop_types = 'react/default-props-match-prop-types'
+pub const react_prefer_read_only_props = 'react/prefer-read-only-props'
+pub const react_forbid_foreign_prop_types = 'react/forbid-foreign-prop-types'
+pub const react_no_arrow_function_lifecycle = 'react/no-arrow-function-lifecycle'
+pub const react_no_direct_mutation_state = 'react/no-direct-mutation-state'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1136,7 +1143,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	regexp_no_useless_character_class, regexp_no_missing_g_flag, regexp_no_legacy_features,
 	regexp_no_useless_dollar_replacements, regexp_grapheme_string_literal, stylistic_indent,
 	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
-	jsx_a11y_alt_text]
+	jsx_a11y_alt_text, react_no_object_type_as_default_prop, react_require_render_return,
+	react_default_props_match_prop_types, react_prefer_read_only_props,
+	react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1362,7 +1371,9 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	regexp_no_obscure_range, regexp_no_trivially_nested_quantifier, regexp_no_invisible_character,
 	regexp_no_useless_character_class, regexp_grapheme_string_literal, stylistic_indent,
 	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
-	jsx_a11y_alt_text]
+	jsx_a11y_alt_text, react_no_object_type_as_default_prop, react_require_render_return,
+	react_default_props_match_prop_types, react_prefer_read_only_props,
+	react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2243,6 +2254,13 @@ pub const default_options = {
 	react_jsx_key:                                       '[]'
 	react_jsx_no_target_blank:                           '[]'
 	jsx_a11y_alt_text:                                   '[]'
+	react_no_object_type_as_default_prop:                '[]'
+	react_require_render_return:                         '[]'
+	react_default_props_match_prop_types:                '[]'
+	react_prefer_read_only_props:                        '[]'
+	react_forbid_foreign_prop_types:                     '[]'
+	react_no_arrow_function_lifecycle:                   '[]'
+	react_no_direct_mutation_state:                      '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3309,6 +3327,13 @@ pub fn message(rule string, finding Finding) string {
 		react_jsx_key { rjk_messages }
 		react_jsx_no_target_blank { rtb_messages }
 		jsx_a11y_alt_text { jalt_messages }
+		react_no_object_type_as_default_prop { rnot_messages }
+		react_require_render_return { rrrr_messages }
+		react_default_props_match_prop_types { rdpm_messages }
+		react_prefer_read_only_props { rpro_messages }
+		react_forbid_foreign_prop_types { rffp_messages }
+		react_no_arrow_function_lifecycle { rnaf_messages }
+		react_no_direct_mutation_state { rndm_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6193,6 +6218,27 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		jsx_a11y_alt_text {
 			return c.lint_jsx_a11y_alt_text(root, abs_path, mut stats)!
 		}
+		react_no_object_type_as_default_prop {
+			return c.lint_react_no_object_type_as_default_prop(root, abs_path, mut stats)!
+		}
+		react_require_render_return {
+			return c.lint_react_require_render_return(root, abs_path, mut stats)!
+		}
+		react_default_props_match_prop_types {
+			return c.lint_react_default_props_match_prop_types(root, abs_path, mut stats)!
+		}
+		react_prefer_read_only_props {
+			return c.lint_react_prefer_read_only_props(root, abs_path, mut stats)!
+		}
+		react_forbid_foreign_prop_types {
+			return c.lint_react_forbid_foreign_prop_types(root, abs_path, mut stats)!
+		}
+		react_no_arrow_function_lifecycle {
+			return c.lint_react_no_arrow_function_lifecycle(root, abs_path, mut stats)!
+		}
+		react_no_direct_mutation_state {
+			return c.lint_react_no_direct_mutation_state(root, abs_path, mut stats)!
+		}
 		else { return error('unknown rule: ${rule}') }
 	}
 }
@@ -6336,7 +6382,11 @@ mut:
 	// file_es_by_ts is the ESTree node of each tree-sitter node of the file (see es_index_of).
 	file_es_by_ts map[u64]int
 	// rx_file holds the regular expressions of the file for the `regexp/*` rules (regexp_utils.v).
-	rx_file               RxFile
+	rx_file RxFile
+	// file_rea is what the `react/*` rules share of the file (react_file.v), built on first use;
+	// rea_versions are the versions of React installed for each folder.
+	file_rea              &ReaFile = unsafe { nil }
+	rea_versions          map[string]string
 	file_code_paths       codepath.Analysis
 	file_code_paths_built bool
 	// no-deprecated: the reason of the first @deprecated tag of each symbol, or ndep_not_deprecated;
