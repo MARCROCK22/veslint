@@ -223,7 +223,7 @@ fn test_lib_and_target_of_a_project() {
 	snap := c.create_snapshot([with_lib, with_target]) or { panic(err) }
 	assert snap.projects.len == 2
 	for project in snap.projects {
-		if project.config_file_name == with_lib {
+		if project.config_file_name == with_lib.replace('\\', '/') {
 			assert project.compiler_options().lib_names() == ['es2020', 'dom.iterable']
 			assert project.compiler_options().jsx_factory or { '' } == 'h.create'
 			assert project.compiler_options().jsx_fragment_factory or { '' } == 'Frag'

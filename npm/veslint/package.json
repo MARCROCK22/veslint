@@ -12,7 +12,10 @@
   "optionalDependencies": {
     "@marcrock22/veslint-darwin-arm64": "0.51.0",
     "@marcrock22/veslint-darwin-x64": "0.51.0",
+    "@marcrock22/veslint-linux-arm64": "0.51.0",
+    "@marcrock22/veslint-linux-arm64-musl": "0.51.0",
     "@marcrock22/veslint-linux-x64": "0.51.0",
+    "@marcrock22/veslint-linux-x64-musl": "0.51.0",
     "@marcrock22/veslint-win32-x64": "0.51.0"
   },
   "keywords": [

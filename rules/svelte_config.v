@@ -7,6 +7,7 @@ import svelte
 import sync
 import treesitter
 import tsparse
+import tsgo
 
 // svelte.config.js as svelte-eslint-parser 1.10.1 reads it (src/svelte-config/): without running
 // it. From the linted file's directory up (the root excluded), the first `svelte.config.js` is
@@ -120,7 +121,7 @@ fn svcfg_find(path string) ?string {
 	// path.resolve: absolute, symbolic links kept.
 	mut dir := os.abs_path(if path != '' && os.exists(path) { os.dir(path) } else { os.getwd() })
 	for {
-		parent := os.dir(dir)
+		parent := tsgo.parent_dir(dir)
 		if parent == dir || dir == '' {
 			return none
 		}

@@ -8,6 +8,7 @@ import treesitter { Ident, root_node, token_ends }
 import vue
 import json2
 import time
+import tsgo
 
 // The wrapper rules of eslint-plugin-vue 10.12.1 (`vue/<rule>`: lib/utils/index.ts's wrapCoreRule
 // and wrapStylisticOrCoreRule): a rule of ESLint core or of ESLint Stylistic run on the
@@ -134,7 +135,7 @@ fn vue_wrap_find_stylistic(from string) int {
 				return 1
 			}
 		}
-		parent := os.dir(dir)
+		parent := tsgo.parent_dir(dir)
 		if parent == dir || parent == '' {
 			return -1
 		}

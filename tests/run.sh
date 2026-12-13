@@ -22,6 +22,27 @@ export VESLINT_CONFIG_CACHE=0
 # skipped; see internals.md, "Windows".
 windows=0
 case $(uname -s) in MINGW* | MSYS* | CYGWIN*) windows=1 ;; esac
+if [[ $windows -eq 1 ]]; then
+	# As Windows programs read them (D:/a/veslint): these paths go in JSON and JavaScript too, where
+	# MSYS does not convert them as it does the arguments.
+	ROOT=$(cygpath -m "$ROOT")
+	TMP=$(cygpath -m "$TMP")
+	# Python reads and writes UTF-8 and ends lines with \n, as everywhere else.
+	export PYTHONUTF8=1
+	python3() {
+		command python3 "$@" | tr -d '\r'
+		return "${PIPESTATUS[0]}"
+	}
+fi
+# slashes writes the paths at the start of the lines of stdin with /: Windows prints the files of a
+# directory with \.
+slashes() {
+	if [[ $windows -eq 1 ]]; then
+		sed -E ':again; s|^([^:\t]*)\\|\1/|; t again'
+	else
+		cat
+	fi
+}
 # veslint restricts its CPUs on Linux only (cpu_limit_linux.c.v).
 linux=0
 [[ $(uname -s) != Linux ]] || linux=1
@@ -218,6 +239,13 @@ if ! tests/rules/seyfert/setup.sh 2> "$TMP/seyfert-setup.err"; then
 	mapfile -t rule_dirs < <(printf '%s\n' "${rule_dirs[@]}" | grep -v '^tests/rules/seyfert/')
 	echo "skip   the fixtures of the seyfert/* rules: $(cat "$TMP/seyfert-setup.err")"
 fi
+# postcss_paths RULE FILE: the messages of svelte/valid-style-parse have the path of the file as
+# PostCSS writes it, with \ (escaped in the output) on Windows: with / in FILE.
+postcss_paths() {
+	if [[ $windows -eq 1 && $1 == svelte/valid-style-parse ]]; then
+		sed -i 's|\\\\|/|g' "$2"
+	fi
+}
 check_rule() { # directory of the rule
 	local dir=$1 rule out code cases
 	rule=${dir#tests/rules/}
@@ -225,6 +253,7 @@ check_rule() { # directory of the rule
 	mapfile -t cases < <(find "$dir" -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte | sorted)
 	code=0
 	lint_cases "$rule" "${cases[@]}" || code=$?
+	postcss_paths "$rule" "$TMP/$out.out"
 	# A rule whose findings TypeScript does not allow in a file (no-octal) has none: code 0.
 	if { [[ $code -eq 1 ]] || [[ $code -eq 0 && ! -s $dir/expected.txt ]]; } &&
 		diff -u "$dir/expected.txt" "$TMP/$out.out"; then
@@ -238,6 +267,7 @@ check_rule() { # directory of the rule
 		extra_args=(--fixes)
 		lint_cases "$rule" "${cases[@]}" || code=$?
 		extra_args=()
+		postcss_paths "$rule" "$TMP/$out.out"
 		if [[ $code -eq 1 ]] && diff -u "$dir/fixes.txt" "$TMP/$out.out"; then
 			ok "rule $rule: fixes and suggestions"
 		else
@@ -366,7 +396,7 @@ json_case() {
 	local code=0 want=$1 out=$2 dir=$3
 	shift 3
 	(cd "$json/$dir" && "$ROOT/veslint" "$@") > "$TMP/json.out" 2> "$TMP/json.err" || code=$?
-	if [[ $code -ne $want ]] || ! diff -u <(printf '%s' "$out") "$TMP/json.out"; then
+	if [[ $code -ne $want ]] || ! diff -u <(printf '%s' "$out") <(slashes < "$TMP/json.out"); then
 		echo "$dir: veslint $* (code $code)"
 		cut -c1-300 "$TMP/json.err"
 		json_ok=0
@@ -448,7 +478,8 @@ fi
 # The JSON schema of such a JSON (npm/veslint/schema.json): its rules are veslint's, and it says of
 # the options what ESLint says.
 if command -v node > /dev/null && [[ -d build/eval/spider-byte/node_modules/ajv ]]; then
-	if node tests/config_schema_check.mjs > "$TMP/config-schema.out" 2>&1; then
+	# In a thread for its stack: ajv recurses more than Windows gives node.
+	if node -e "new (require('node:worker_threads').Worker)('./tests/config_schema_check.mjs', { resourceLimits: { stackSizeMb: 32 } }).on('exit', code => process.exitCode = code)" > "$TMP/config-schema.out" 2>&1; then
 		ok "the JSON schema of the configurations: $(cat "$TMP/config-schema.out")"
 	else
 		ko "the JSON schema of the configurations"
@@ -775,7 +806,7 @@ expect_usage_error() { # description expected_text arguments...
 	shift 2
 	local code=0
 	./veslint "$@" > /dev/null 2> "$TMP/usage.err" || code=$?
-	if [[ $code -eq 2 ]] && grep -qF -- "$needle" "$TMP/usage.err"; then
+	if [[ $code -eq 2 ]] && tr '\\' / < "$TMP/usage.err" | grep -qF -- "$needle"; then
 		ok "$desc"
 	else
 		ko "$desc (code $code)"
@@ -802,7 +833,7 @@ fi
 grep -v '^ignored/a\.ts:\|^skipped\.gen\.ts:' tests/config/expected.txt > "$TMP/dir-expected.txt"
 code=0
 (cd tests/config && ../../veslint --config resolved.json --fixes .) > "$TMP/dir.out" 2> "$TMP/dir.err" || code=$?
-if [[ $code -eq 1 ]] && diff -u "$TMP/dir-expected.txt" "$TMP/dir.out"; then
+if [[ $code -eq 1 ]] && diff -u "$TMP/dir-expected.txt" <(slashes < "$TMP/dir.out"); then
 	ok "a directory with --config: the files the configuration lints ($(wc -l < "$TMP/dir-expected.txt") lines)"
 else
 	ko "a directory with --config (code $code)"
@@ -811,7 +842,7 @@ fi
 if command -v bun > /dev/null && [[ -d build/eval/spider-byte/node_modules/eslint ]]; then
 	code=0
 	(cd tests/config && VESLINT_ESLINT_DIR=../../build/eval/spider-byte ../../veslint --fixes .) > "$TMP/dir-bun.out" 2> "$TMP/dir-bun.err" || code=$?
-	if [[ $code -eq 1 ]] && diff -u "$TMP/dir-expected.txt" "$TMP/dir-bun.out"; then
+	if [[ $code -eq 1 ]] && diff -u "$TMP/dir-expected.txt" <(slashes < "$TMP/dir-bun.out"); then
 		ok "a directory without --config: the closest eslint.config.mjs, through bun"
 	else
 		ko "a directory without --config, through bun (code $code)"
@@ -821,7 +852,7 @@ if command -v bun > /dev/null && [[ -d build/eval/spider-byte/node_modules/eslin
 	# `== null` be), and only its own directive comments can be unused: --fix leaves the others.
 	mkdir -p "$TMP/rule-config"
 	cat > "$TMP/rule-config/eslint.config.mjs" <<-EOF
-		import tseslint from '$PWD/build/eval/spider-byte/node_modules/typescript-eslint/dist/index.js';
+		import tseslint from '$ROOT/build/eval/spider-byte/node_modules/typescript-eslint/dist/index.js';
 		export default [{
 		  files: ['**/*.ts'],
 		  languageOptions: { parser: tseslint.parser },
@@ -857,7 +888,7 @@ if command -v bun > /dev/null && [[ -d build/eval/spider-byte/node_modules/eslin
 	# included, is ESLint's "Definition for rule … was not found" (not an unused directive).
 	mkdir -p "$TMP/no-plugin"
 	cat > "$TMP/no-plugin/eslint.config.mjs" <<-EOF
-		import tseslint from '$PWD/build/eval/spider-byte/node_modules/typescript-eslint/dist/index.js';
+		import tseslint from '$ROOT/build/eval/spider-byte/node_modules/typescript-eslint/dist/index.js';
 		export default [{ files: ['**/*.ts'], languageOptions: { parser: tseslint.parser }, rules: { 'no-var': 'error' } }];
 	EOF
 	cat > "$TMP/no-plugin/a.ts" <<-'EOF'
@@ -882,8 +913,15 @@ if command -v bun > /dev/null && [[ -d build/eval/spider-byte/node_modules/eslin
 	# VESLINT_CONFIG_CACHE=0 turns it off.
 	cache_project="$TMP/cache-project"
 	mkdir -p "$cache_project/node_modules" "$cache_project/src" "$TMP/failing-bun"
-	printf '#!/bin/sh\necho "the bun of the test ran" >&2\nexit 3\n' > "$TMP/failing-bun/bun"
-	chmod +x "$TMP/failing-bun/bun"
+	if [[ $windows -eq 1 ]]; then
+		printf "fn main() {\n\teprintln('the bun of the test ran')\n\texit(3)\n}\n" > "$TMP/failing-bun/bun.v"
+		"$V" -cc gcc -o "$TMP/failing-bun/bun.exe" "$TMP/failing-bun/bun.v" > /dev/null
+		failing_bun=$(cygpath -u "$TMP/failing-bun")
+	else
+		printf '#!/bin/sh\necho "the bun of the test ran" >&2\nexit 3\n' > "$TMP/failing-bun/bun"
+		chmod +x "$TMP/failing-bun/bun"
+		failing_bun=$TMP/failing-bun
+	fi
 	cat > "$cache_project/eslint.config.mjs" <<-'EOF'
 		import fs from 'node:fs';
 		import severity from './severity.mjs';
@@ -898,7 +936,7 @@ if command -v bun > /dev/null && [[ -d build/eval/spider-byte/node_modules/eslin
 	resolved() {
 		local mode=$1 path=$PATH cache=1
 		shift
-		[[ $mode == bun ]] || path="$TMP/failing-bun:$PATH"
+		[[ $mode == bun ]] || path="$failing_bun:$PATH"
 		[[ $mode != uncached ]] || cache=0
 		(cd "$cache_project" && PATH="$path" VESLINT_CONFIG_CACHE=$cache VESLINT_ESLINT_DIR="$ROOT/build/eval/spider-byte" \
 			"$ROOT/veslint" --print-config "$@" 2>&1) | python3 -I -c '
@@ -951,7 +989,7 @@ print(json.dumps(resolved["configs"][entry["config"]]["rules"], sort_keys=True))
 	printf '%s\n' '{"id": 1, "config": "eslint.config.mjs", "files": ["src/b.ts"]}' \
 		'{"id": 2, "config": "eslint.config.mjs", "files": ["src/b.ts", "src/a.ts"]}' \
 		'{"id": 3, "config": "eslint.config.mjs", "files": ["src/c.ts"]}' > "$TMP/cache-server.jsonl"
-	(cd "$cache_project" && PATH="$TMP/failing-bun:$PATH" VESLINT_CONFIG_CACHE=1 VESLINT_ESLINT_DIR="$ROOT/build/eval/spider-byte" \
+	(cd "$cache_project" && PATH="$failing_bun:$PATH" VESLINT_CONFIG_CACHE=1 VESLINT_ESLINT_DIR="$ROOT/build/eval/spider-byte" \
 		python3 "$ROOT/tests/server_client.py" "$ROOT/veslint" . "$TMP/cache-server.jsonl") > "$TMP/cache-server.out" 2>&1
 	subset_cli() { (cd "$cache_project" && VESLINT_CONFIG_CACHE=0 VESLINT_ESLINT_DIR="$ROOT/build/eval/spider-byte" "$ROOT/veslint" --config eslint.config.mjs --fixes "$@" 2>&1); }
 	subset_answer() { python3 -I -c 'import json, sys; a = json.loads(open(sys.argv[1]).readlines()[int(sys.argv[2])]); print(a["stdout"] + a["stderr"], end="")' "$TMP/cache-server.out" "$1"; }
