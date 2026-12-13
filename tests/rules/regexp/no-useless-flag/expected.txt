@@ -1,0 +1,44 @@
+tests/rules/regexp/no-useless-flag/cases.ts:4:23	regexp/no-useless-flag	uselessIgnoreCaseFlag	The 'i' flag is unnecessary because the pattern only contains case-invariant characters.
+tests/rules/regexp/no-useless-flag/cases.ts:8:26	regexp/no-useless-flag	uselessIgnoreCaseFlag	The 'i' flag is unnecessary because the pattern only contains case-invariant characters.
+tests/rules/regexp/no-useless-flag/cases.ts:13:22	regexp/no-useless-flag	uselessMultilineFlag	The 'm' flag is unnecessary because the pattern does not contain start (^) or end ($) assertions.
+tests/rules/regexp/no-useless-flag/cases.ts:16:22	regexp/no-useless-flag	uselessDotAllFlag	The 's' flag is unnecessary because the pattern does not contain dots (.).
+tests/rules/regexp/no-useless-flag/cases.ts:18:27	regexp/no-useless-flag	uselessDotAllFlag	The 's' flag is unnecessary because the pattern does not contain dots (.).
+tests/rules/regexp/no-useless-flag/cases.ts:18:28	regexp/no-useless-flag	uselessMultilineFlag	The 'm' flag is unnecessary because the pattern does not contain start (^) or end ($) assertions.
+tests/rules/regexp/no-useless-flag/cases.ts:18:29	regexp/no-useless-flag	uselessIgnoreCaseFlag	The 'i' flag is unnecessary because the pattern only contains case-invariant characters.
+tests/rules/regexp/no-useless-flag/cases.ts:19:38	regexp/no-useless-flag	uselessIgnoreCaseFlag	The 'i' flag is unnecessary because the pattern only contains case-invariant characters.
+tests/rules/regexp/no-useless-flag/cases.ts:20:38	regexp/no-useless-flag	uselessMultilineFlag	The 'm' flag is unnecessary because the pattern does not contain start (^) or end ($) assertions.
+tests/rules/regexp/no-useless-flag/cases.ts:20:39	regexp/no-useless-flag	uselessIgnoreCaseFlag	The 'i' flag is unnecessary because the pattern only contains case-invariant characters.
+tests/rules/regexp/no-useless-flag/cases.ts:23:34	regexp/no-useless-flag	uselessIgnoreCaseFlag	The 'i' flag is unnecessary because the pattern only contains case-invariant characters.
+tests/rules/regexp/no-useless-flag/cases.ts:24:34	regexp/no-useless-flag	uselessFlagsOwned	The flags of this RegExp literal are useless because only the source of the regex is used.
+tests/rules/regexp/no-useless-flag/cases.ts:26:35	regexp/no-useless-flag	uselessFlagsOwned	The flags of this RegExp literal are useless because only the source of the regex is used.
+tests/rules/regexp/no-useless-flag/cases.ts:28:37	regexp/no-useless-flag	uselessMultilineFlag	The 'm' flag is unnecessary because the pattern does not contain start (^) or end ($) assertions.
+tests/rules/regexp/no-useless-flag/cases.ts:30:33	regexp/no-useless-flag	uselessGlobalFlagForSplit	The 'g' flag is unnecessary because 'String.prototype.split' ignores the 'g' flag.
+tests/rules/regexp/no-useless-flag/cases.ts:31:34	regexp/no-useless-flag	uselessGlobalFlagForSearch	The 'g' flag is unnecessary because 'String.prototype.search' ignores the 'g' flag.
+tests/rules/regexp/no-useless-flag/cases.ts:32:22	regexp/no-useless-flag	uselessGlobalFlagForTest	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.test'.
+tests/rules/regexp/no-useless-flag/cases.ts:33:22	regexp/no-useless-flag	uselessGlobalFlagForExec	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.exec'.
+tests/rules/regexp/no-useless-flag/cases.ts:40:18	regexp/no-useless-flag	uselessGlobalFlagForSplit	The 'g' flag is unnecessary because 'String.prototype.split' ignores the 'g' flag.
+tests/rules/regexp/no-useless-flag/cases.ts:43:18	regexp/no-useless-flag	uselessGlobalFlag	The 'g' flag is unnecessary because the regex does not use global search.
+tests/rules/regexp/no-useless-flag/cases.ts:46:22	regexp/no-useless-flag	uselessGlobalFlag	The 'g' flag is unnecessary because the regex does not use global search.
+tests/rules/regexp/no-useless-flag/cases.ts:55:42	regexp/no-useless-flag	uselessGlobalFlagForTest	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.test'.
+tests/rules/regexp/no-useless-flag/cases.ts:58:42	regexp/no-useless-flag	uselessGlobalFlagForTest	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.test'.
+tests/rules/regexp/no-useless-flag/cases.ts:59:26	regexp/no-useless-flag	uselessGlobalFlagForTest	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.test'.
+tests/rules/regexp/no-useless-flag/cases.ts:60:51	regexp/no-useless-flag	uselessGlobalFlagForExec	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.exec'.
+tests/rules/regexp/no-useless-flag/cases.ts:64:17	regexp/no-useless-flag	uselessGlobalFlagForTest	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.test'.
+tests/rules/regexp/no-useless-flag/cases.ts:66:19	regexp/no-useless-flag	uselessGlobalFlagForTest	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.test'.
+tests/rules/regexp/no-useless-flag/cases.ts:66:48	regexp/no-useless-flag	uselessGlobalFlagForTest	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.test'.
+tests/rules/regexp/no-useless-flag/cases.ts:67:22	regexp/no-useless-flag	uselessGlobalFlagForTest	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.test'.
+tests/rules/regexp/no-useless-flag/cases.ts:67:65	regexp/no-useless-flag	uselessGlobalFlagForTest	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.test'.
+tests/rules/regexp/no-useless-flag/cases.ts:67:94	regexp/no-useless-flag	uselessGlobalFlagForExec	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.exec'.
+tests/rules/regexp/no-useless-flag/cases.ts:67:112	regexp/no-useless-flag	uselessGlobalFlagForExec	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.exec'.
+tests/rules/regexp/no-useless-flag/cases.ts:71:40	regexp/no-useless-flag	uselessGlobalFlagForTest	The 'g' flag is unnecessary because the regex is used only once in 'RegExp.prototype.test'.
+tests/rules/regexp/no-useless-flag/cases.ts:72:31	regexp/no-useless-flag	uselessGlobalFlagForSplit	The 'g' flag is unnecessary because 'String.prototype.split' ignores the 'g' flag.
+tests/rules/regexp/no-useless-flag/cases.ts:74:35	regexp/no-useless-flag	uselessGlobalFlagForSplit	The 'g' flag is unnecessary because 'String.prototype.split' ignores the 'g' flag.
+tests/rules/regexp/no-useless-flag/cases.ts:85:33	regexp/no-useless-flag	uselessStickyFlag	The 'y' flag is unnecessary because 'String.prototype.split' ignores the 'y' flag.
+tests/rules/regexp/no-useless-flag/cases.ts:88:19	regexp/no-useless-flag	uselessGlobalFlagForSplit	The 'g' flag is unnecessary because 'String.prototype.split' ignores the 'g' flag.
+tests/rules/regexp/no-useless-flag/cases.ts:88:20	regexp/no-useless-flag	uselessStickyFlag	The 'y' flag is unnecessary because 'String.prototype.split' ignores the 'y' flag.
+tests/rules/regexp/no-useless-flag/cases.ts:94:37	regexp/no-useless-flag	uselessGlobalFlagForSplit	The 'g' flag is unnecessary because 'String.prototype.split' ignores the 'g' flag.
+tests/rules/regexp/no-useless-flag/cases.ts:94:37	regexp/no-useless-flag	uselessStickyFlag	The 'y' flag is unnecessary because 'String.prototype.split' ignores the 'y' flag.
+tests/rules/regexp/no-useless-flag/ignore/cases.ts:3:24	regexp/no-useless-flag	uselessMultilineFlag	The 'm' flag is unnecessary because the pattern does not contain start (^) or end ($) assertions.
+tests/rules/regexp/no-useless-flag/ignore/cases.ts:4:23	regexp/no-useless-flag	uselessDotAllFlag	The 's' flag is unnecessary because the pattern does not contain dots (.).
+tests/rules/regexp/no-useless-flag/ignore/cases.ts:6:34	regexp/no-useless-flag	uselessStickyFlag	The 'y' flag is unnecessary because 'String.prototype.split' ignores the 'y' flag.
+tests/rules/regexp/no-useless-flag/ignore/cases.ts:7:33	regexp/no-useless-flag	uselessFlagsOwned	The flags of this RegExp literal are useless because only the source of the regex is used.

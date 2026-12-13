@@ -72,8 +72,7 @@ fn (c &Checker) rxma_fix(t &estree.EsTree, re &RxRegExp, node int, preference st
 		}
 		range := c.rx_replace_range(t, &re.source, rx_node_range(&re.ast, node))?
 		end := t.nodes[re.node].end
-		return c.rx_fix_merged([?Fix(rx_replace_fix(range, '.')),
-			?Fix(fix_replace_range(range.end, end, c.src[range.end..end]))])
+		return c.rx_fix_merged([?Fix(rx_replace_fix(range, '.')), ?Fix(fix_replace_range(range.end, end, c.src[range.end..end]))])
 	}
 	if n.kind == .character_class && preference.starts_with('[') {
 		return c.rx_fix_replace_node(t, re, RxRange{n.start + 1, n.end - 1}, preference[1..preference.len - 1])

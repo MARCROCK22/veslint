@@ -1884,6 +1884,18 @@ eslint	regexp/prefer-result-array-groups/i7	maybeString is isString with typescr
 veslint	regexp/prefer-result-array-groups/i7	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
 eslint	regexp/prefer-result-array-groups/i9	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
 veslint	regexp/prefer-result-array-groups/i9	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+# regexp/no-useless-flag and regexp/prefer-lookaround with strictTypes: false on undeclared variables and on a
+# parameter without type: the same (`str`, `maybeStr`).
+eslint	regexp/no-useless-flag/i16	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+veslint	regexp/no-useless-flag/i16	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+eslint	regexp/no-useless-flag/i17	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+veslint	regexp/no-useless-flag/i17	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+eslint	regexp/no-useless-flag/i22	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+veslint	regexp/no-useless-flag/i22	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+eslint	regexp/prefer-lookaround/i10	maybeString is isString with typescript-eslint's parser; `str` is undeclared
+veslint	regexp/prefer-lookaround/i10	maybeString is isString with typescript-eslint's parser; `str` is undeclared
+eslint	regexp/prefer-lookaround/i11	maybeString is isString with typescript-eslint's parser; `str` is undeclared
+veslint	regexp/prefer-lookaround/i11	maybeString is isString with typescript-eslint's parser; `str` is undeclared
 # regexp/prefer-regexp-exec: `a + b` of undeclared variables is a string for the type tracker's own inference
 # (espree, the test) and `any` for TypeScript. regexp/prefer-regexp-test: the type of the pattern is in a JSDoc
 # comment, which TypeScript does not read in a .ts file.

@@ -1,0 +1,63 @@
+tests/rules/regexp/no-useless-assertions/cases.ts:2:21	regexp/no-useless-assertions	alwaysRejectByChar	'^' will always reject because it is preceded by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:3:21	regexp/no-useless-assertions	alwaysRejectByChar	'$' will always reject because it is followed by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:4:21	regexp/no-useless-assertions	alwaysAcceptByChar	'^' will always accept because it is never preceded by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:5:20	regexp/no-useless-assertions	alwaysAcceptByChar	'$' will always accept because it is never followed by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:6:22	regexp/no-useless-assertions	alwaysAcceptByLineTerminator	'^' will always accept because it is preceded by a line-terminator character.
+tests/rules/regexp/no-useless-assertions/cases.ts:7:21	regexp/no-useless-assertions	alwaysRejectByNonLineTerminator	'^' will always reject because it is preceded by a non-line-terminator character.
+tests/rules/regexp/no-useless-assertions/cases.ts:8:21	regexp/no-useless-assertions	alwaysAcceptByLineTerminator	'$' will always accept because it is followed by a line-terminator character.
+tests/rules/regexp/no-useless-assertions/cases.ts:12:25	regexp/no-useless-assertions	alwaysRejectByChar	'$' will always reject because it is followed by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:13:24	regexp/no-useless-assertions	alwaysRejectByChar	'$' will always reject because it is followed by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:14:27	regexp/no-useless-assertions	alwaysRejectByChar	'^' will always reject because it is preceded by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:15:27	regexp/no-useless-assertions	alwaysRejectByChar	'^' will always reject because it is preceded by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:17:21	regexp/no-useless-assertions	alwaysRejectByChar	'$' will always reject because it is followed by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:18:25	regexp/no-useless-assertions	alwaysRejectByChar	'$' will always reject because it is followed by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:19:23	regexp/no-useless-assertions	alwaysRejectByChar	'$' will always reject because it is followed by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:20:21	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=$b)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:20:24	regexp/no-useless-assertions	alwaysRejectByChar	'$' will always reject because it is followed by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:21:21	regexp/no-useless-assertions	alwaysForNegativeLookaround	The negative lookahead '(?!$b)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:21:24	regexp/no-useless-assertions	alwaysRejectByChar	'$' will always reject because it is followed by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:22:21	regexp/no-useless-assertions	alwaysForNegativeLookaround	The negative lookbehind '(?<!b^)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:22:26	regexp/no-useless-assertions	alwaysRejectByChar	'^' will always reject because it is preceded by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:23:28	regexp/no-useless-assertions	alwaysRejectByChar	'$' will always reject because it is followed by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:25:25	regexp/no-useless-assertions	alwaysAcceptOrRejectPrecededByWordFollowedByNonWord	'\\b' will always accept because it is preceded by a word character and followed by a non-word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:26:21	regexp/no-useless-assertions	alwaysAcceptOrRejectPrecededByWordFollowedByWord	'\\b' will always reject because it is preceded by a word character and followed by a word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:27:21	regexp/no-useless-assertions	alwaysAcceptOrRejectPrecededByWordFollowedByWord	'\\B' will always accept because it is preceded by a word character and followed by a word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:28:21	regexp/no-useless-assertions	alwaysAcceptOrRejectFollowedByNonWord	'\\b' will always reject because it is preceded by a non-word character and followed by a non-word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:29:21	regexp/no-useless-assertions	alwaysAcceptOrRejectFollowedByNonWord	'\\B' will always accept because it is preceded by a non-word character and followed by a non-word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:30:21	regexp/no-useless-assertions	alwaysAcceptOrRejectPrecededByWordFollowedByNonWord	'\\b' will always accept because it is preceded by a word character and followed by a non-word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:31:21	regexp/no-useless-assertions	alwaysAcceptOrRejectPrecededByWordFollowedByNonWord	'\\B' will always reject because it is preceded by a word character and followed by a non-word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:32:21	regexp/no-useless-assertions	alwaysAcceptOrRejectFollowedByWord	'\\b' will always accept because it is preceded by a non-word character and followed by a word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:33:21	regexp/no-useless-assertions	alwaysAcceptOrRejectFollowedByWord	'\\B' will always reject because it is preceded by a non-word character and followed by a word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:36:23	regexp/no-useless-assertions	alwaysAcceptOrRejectPrecededByWordFollowedByWord	'\\B' will always accept because it is preceded by a word character and followed by a word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:36:25	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=\\w)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:37:25	regexp/no-useless-assertions	alwaysAcceptOrRejectPrecededByWordFollowedByWord	'\\b' will always reject because it is preceded by a word character and followed by a word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:39:22	regexp/no-useless-assertions	alwaysAcceptOrRejectPrecededByWordFollowedByWord	'\\b' will always reject because it is preceded by a word character and followed by a word character.
+tests/rules/regexp/no-useless-assertions/cases.ts:41:21	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=b)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:42:21	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=a)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:43:21	regexp/no-useless-assertions	alwaysForNegativeLookaround	The negative lookahead '(?!a)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:44:21	regexp/no-useless-assertions	alwaysForNegativeLookaround	The negative lookahead '(?!b)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:45:21	regexp/no-useless-assertions	alwaysForLookaround	The lookbehind '(?<=a)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:46:21	regexp/no-useless-assertions	alwaysForNegativeLookaround	The negative lookbehind '(?<!a)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:47:20	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=\\w)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:48:20	regexp/no-useless-assertions	alwaysForNegativeLookaround	The negative lookahead '(?!\\w)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:50:21	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=$)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:55:24	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=a)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:56:24	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=a)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:57:27	regexp/no-useless-assertions	alwaysRejectByChar	'^' will always reject because it is preceded by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:59:29	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=a)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:60:21	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=a|b|c)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:62:21	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=A)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:63:28	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=\\S)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:64:21	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=\\S)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:65:21	regexp/no-useless-assertions	alwaysForNegativeLookaround	The negative lookahead '(?!\\s)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:65:21	regexp/no-useless-assertions	alwaysForNegativeLookaround	The negative lookahead '(?!\\s)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:65:27	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=\\s)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:66:21	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=a)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:67:26	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=a|b)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:68:21	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=a)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:68:21	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=a)' will always accept.
+tests/rules/regexp/no-useless-assertions/cases.ts:68:26	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=(?=a)b)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:68:29	regexp/no-useless-assertions	alwaysForLookaround	The lookahead '(?=a)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:69:21	regexp/no-useless-assertions	alwaysForNegativeLookaround	The negative lookahead '(?!$)' will always reject.
+tests/rules/regexp/no-useless-assertions/cases.ts:70:25	regexp/no-useless-assertions	alwaysAcceptByChar	'^' will always accept because it is never preceded by a character.
+tests/rules/regexp/no-useless-assertions/cases.ts:71:10	regexp/no-useless-assertions	alwaysRejectByChar	'^' will always reject because it is preceded by a character.

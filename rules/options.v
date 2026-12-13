@@ -430,6 +430,10 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		regexp_no_misleading_capturing_group { rxmcg_options(options)! }
 		regexp_sort_character_class_elements { rxscc_options(options)! }
 		regexp_prefer_character_class { rxpcc_options(options)! }
+		regexp_no_dupe_disjunctions { rxndd_options(options)! }
+		regexp_optimal_quantifier_concatenation { rxoqc_options(options)! }
+		regexp_prefer_lookaround { rxpl_options(options)! }
+		regexp_no_useless_flag { rxnuf_options(options)! }
 		else { return false }
 	}
 	return true

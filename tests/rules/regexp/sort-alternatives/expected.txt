@@ -1,0 +1,35 @@
+tests/rules/regexp/sort-alternatives/cases.ts:2:20	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:3:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:4:21	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:5:28	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:6:25	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:8:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:9:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:10:25	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:13:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:14:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:16:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:16:29	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:17:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:18:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:18:29	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:19:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:20:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:21:31	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:23:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:25:25	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:26:27	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:27:27	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:29:25	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:30:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:31:25	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:33:28	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:37:24	regexp/sort-alternatives	sort	The string alternatives can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:38:24	regexp/sort-alternatives	sort	The string alternatives can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:39:24	regexp/sort-alternatives	sort	The string alternatives can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:41:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:41:27	regexp/sort-alternatives	sort	The string alternatives can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:41:42	regexp/sort-alternatives	sort	The string alternatives can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:42:8	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:43:12	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.
+tests/rules/regexp/sort-alternatives/cases.ts:47:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.

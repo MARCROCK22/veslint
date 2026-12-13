@@ -1,0 +1,35 @@
+tests/rules/regexp/sort-alternatives/cases.ts:2:20	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	29	34	a|b|c	end	2	25
+tests/rules/regexp/sort-alternatives/cases.ts:3:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	56	71	(?:css|html|js)	end	3	34
+tests/rules/regexp/sort-alternatives/cases.ts:4:21	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	93	106	(bar|baz|foo)	end	4	32
+tests/rules/regexp/sort-alternatives/cases.ts:5:28	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	128	148	(?<name>bar|baz|foo)	end	5	39
+tests/rules/regexp/sort-alternatives/cases.ts:6:25	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	174	213	(?:do|else|for|foreach|if|return|while)	end	6	60
+tests/rules/regexp/sort-alternatives/cases.ts:8:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	278	287	(?:a|b|C)	end	8	28
+tests/rules/regexp/sort-alternatives/cases.ts:9:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	310	321	(?:A|B|a|b)	end	9	30
+tests/rules/regexp/sort-alternatives/cases.ts:10:25	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	347	358	(?:A|a|B|b)	end	10	32
+tests/rules/regexp/sort-alternatives/cases.ts:13:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	501	531	(?:aa?|a{2,3}b|[ab]c|ba|b[ab])	end	13	52
+tests/rules/regexp/sort-alternatives/cases.ts:14:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	558	581	(?:aa|a(?!b)c|b(?=\\w)a)	end	14	45
+tests/rules/regexp/sort-alternatives/cases.ts:16:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	652	666	(?:a|(?:c|b)a)	end	16	36
+tests/rules/regexp/sort-alternatives/cases.ts:16:29	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	655	662	(?:b|c)	end	16	32
+tests/rules/regexp/sort-alternatives/cases.ts:17:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	693	704	(?:a|b|(c))	end	17	33
+tests/rules/regexp/sort-alternatives/cases.ts:18:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	731	748	(?:a|(?:z|y)?b|x)	end	18	37
+tests/rules/regexp/sort-alternatives/cases.ts:18:29	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	734	741	(?:y|z)	end	18	32
+tests/rules/regexp/sort-alternatives/cases.ts:19:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	775	788	(?:a|(?:)b|c)	end	19	35
+tests/rules/regexp/sort-alternatives/cases.ts:20:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	815	828	(?:a|ab|\\x62)	end	20	35
+tests/rules/regexp/sort-alternatives/cases.ts:21:31	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	853	872	(?:b|a|\\d|bb|c|d|e)	end	21	39
+tests/rules/regexp/sort-alternatives/cases.ts:23:26	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	935	948	(?:K|k|S|s|ſ)	end	23	35
+tests/rules/regexp/sort-alternatives/cases.ts:25:25	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	988	1004	(?:1|2|9|10|100)	end	25	33
+tests/rules/regexp/sort-alternatives/cases.ts:26:27	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	1030	1047	(?:1|2|3|10|20|a)	end	26	38
+tests/rules/regexp/sort-alternatives/cases.ts:27:27	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	1073	1086	(?:0|01|2|10)	end	27	34
+tests/rules/regexp/sort-alternatives/cases.ts:29:25	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	1140	1156	(?:3|5|12|40|5a)	end	29	37
+tests/rules/regexp/sort-alternatives/cases.ts:30:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	1180	1187	(?:1|2)	end	30	26
+tests/rules/regexp/sort-alternatives/cases.ts:31:25	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	1212	1240	(?:2|3|99999999999999999999)	end	31	49
+tests/rules/regexp/sort-alternatives/cases.ts:33:28	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	1293	1312	(?:\\s|a|b|c|\\d|b|a)	end	33	33
+tests/rules/regexp/sort-alternatives/cases.ts:37:24	regexp/sort-alternatives	sort	The string alternatives can be sorted without affecting the regex.	fix	1440	1458	\\q{blue|green|red}	end	37	38
+tests/rules/regexp/sort-alternatives/cases.ts:38:24	regexp/sort-alternatives	sort	The string alternatives can be sorted without affecting the regex.	fix	1483	1495	\\q{1|9|10|a}	end	38	30
+tests/rules/regexp/sort-alternatives/cases.ts:39:24	regexp/sort-alternatives	sort	The string alternatives can be sorted without affecting the regex.	fix	1520	1527	\\q{a|b}	end	39	27
+tests/rules/regexp/sort-alternatives/cases.ts:41:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	1602	1631	(?:aa|[\\q{ab|a}]|[\\q{bc|a}]b)	end	41	48
+tests/rules/regexp/sort-alternatives/cases.ts:41:27	regexp/sort-alternatives	sort	The string alternatives can be sorted without affecting the regex.	fix	1606	1614	\\q{a|bc}	end	41	31
+tests/rules/regexp/sort-alternatives/cases.ts:41:42	regexp/sort-alternatives	sort	The string alternatives can be sorted without affecting the regex.	fix	1621	1629	\\q{a|ab}	end	41	46
+tests/rules/regexp/sort-alternatives/cases.ts:42:8	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	end	42	24
+tests/rules/regexp/sort-alternatives/cases.ts:43:12	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	1671	1680	(?:a|b|c)	end	43	17
+tests/rules/regexp/sort-alternatives/cases.ts:47:23	regexp/sort-alternatives	sort	The alternatives of this group can be sorted without affecting the regex.	fix	1781	1793	(?:a(?:a)|b)	end	47	31

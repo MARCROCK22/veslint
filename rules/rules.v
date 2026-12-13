@@ -921,6 +921,12 @@ pub const regexp_require_unicode_regexp = 'regexp/require-unicode-regexp'
 pub const regexp_sort_character_class_elements = 'regexp/sort-character-class-elements'
 pub const regexp_simplify_set_operations = 'regexp/simplify-set-operations'
 pub const regexp_prefer_character_class = 'regexp/prefer-character-class'
+pub const regexp_no_dupe_disjunctions = 'regexp/no-dupe-disjunctions'
+pub const regexp_no_useless_assertions = 'regexp/no-useless-assertions'
+pub const regexp_optimal_quantifier_concatenation = 'regexp/optimal-quantifier-concatenation'
+pub const regexp_sort_alternatives = 'regexp/sort-alternatives'
+pub const regexp_prefer_lookaround = 'regexp/prefer-lookaround'
+pub const regexp_no_useless_flag = 'regexp/no-useless-flag'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1205,7 +1211,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	regexp_prefer_set_operation, regexp_prefer_w, regexp_require_unicode_sets_regexp,
 	regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class,
 	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
-	regexp_simplify_set_operations, regexp_prefer_character_class]
+	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
+	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives,
+	regexp_prefer_lookaround, regexp_no_useless_flag]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1448,7 +1456,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	regexp_prefer_set_operation, regexp_prefer_w, regexp_require_unicode_sets_regexp,
 	regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class,
 	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
-	regexp_simplify_set_operations, regexp_prefer_character_class]
+	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
+	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2378,6 +2387,12 @@ pub const default_options = {
 	regexp_sort_character_class_elements:                '[]'
 	regexp_simplify_set_operations:                      '[]'
 	regexp_prefer_character_class:                       '[]'
+	regexp_no_dupe_disjunctions:                         '[]'
+	regexp_no_useless_assertions:                        '[]'
+	regexp_optimal_quantifier_concatenation:             '[]'
+	regexp_sort_alternatives:                            '[]'
+	regexp_prefer_lookaround:                            '[]'
+	regexp_no_useless_flag:                              '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3499,6 +3514,12 @@ pub fn message(rule string, finding Finding) string {
 		regexp_sort_character_class_elements { regexp_sort_character_class_elements_messages }
 		regexp_simplify_set_operations { regexp_simplify_set_operations_messages }
 		regexp_prefer_character_class { regexp_prefer_character_class_messages }
+		regexp_no_dupe_disjunctions { regexp_no_dupe_disjunctions_messages }
+		regexp_no_useless_assertions { regexp_no_useless_assertions_messages }
+		regexp_optimal_quantifier_concatenation { regexp_optimal_quantifier_concatenation_messages }
+		regexp_sort_alternatives { regexp_sort_alternatives_messages }
+		regexp_prefer_lookaround { regexp_prefer_lookaround_messages }
+		regexp_no_useless_flag { regexp_no_useless_flag_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6529,6 +6550,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		regexp_prefer_character_class {
 			return c.lint_regexp_prefer_character_class(root, abs_path, mut stats)!
+		}
+		regexp_no_dupe_disjunctions {
+			return c.lint_regexp_no_dupe_disjunctions(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_assertions {
+			return c.lint_regexp_no_useless_assertions(root, abs_path, mut stats)!
+		}
+		regexp_optimal_quantifier_concatenation {
+			return c.lint_regexp_optimal_quantifier_concatenation(root, abs_path, mut stats)!
+		}
+		regexp_sort_alternatives {
+			return c.lint_regexp_sort_alternatives(root, abs_path, mut stats)!
+		}
+		regexp_prefer_lookaround {
+			return c.lint_regexp_prefer_lookaround(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_flag {
+			return c.lint_regexp_no_useless_flag(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
