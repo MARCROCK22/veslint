@@ -10,12 +10,6 @@ const rndm_messages = {
 	'noDirectMutation': 'Do not mutate state directly. Use setState().'
 }
 
-@[heap]
-struct RndmMutations {
-mut:
-	nodes []int
-}
-
 // rndm_outer_member is getOuterMemberExpression.
 fn rndm_outer_member(t &estree.EsTree, start int) int {
 	mut node := start
@@ -29,7 +23,7 @@ fn (mut c Checker) lint_react_no_direct_mutation_state(root C.vt_node, abs_path 
 	f := c.rea_file(root, abs_path) or { return [] }
 	sw := time.new_stopwatch()
 	t := f.t
-	mut mutations := map[int]&RndmMutations{}
+	mut mutations := map[int]&ReaNodeList{}
 	mut d := new_rea_detect(f, [])
 	for step in t.steps() {
 		d.step(step)
@@ -69,11 +63,7 @@ fn (mut c Checker) lint_react_no_direct_mutation_state(root C.vt_node, abs_path 
 				if mutated < 0 {
 					continue
 				}
-				mut list := mutations[component.index] or { &RndmMutations{} }
-				list.nodes << mutated
-				if target := d.closest(node) {
-					mutations[target.index] = list
-				}
+				d.add_to_component(mut mutations, component.node, node, mutated)
 			}
 			else {}
 		}

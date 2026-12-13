@@ -893,6 +893,19 @@ pub const react_function_component_definition = 'react/function-component-defini
 pub const react_forbid_prop_types = 'react/forbid-prop-types'
 pub const react_destructuring_assignment = 'react/destructuring-assignment'
 pub const react_prefer_stateless_function = 'react/prefer-stateless-function'
+pub const react_boolean_prop_naming = 'react/boolean-prop-naming'
+pub const react_sort_comp = 'react/sort-comp'
+pub const react_no_this_in_sfc = 'react/no-this-in-sfc'
+pub const react_no_unstable_nested_components = 'react/no-unstable-nested-components'
+pub const react_prefer_es6_class = 'react/prefer-es6-class'
+pub const react_no_multi_comp = 'react/no-multi-comp'
+pub const react_no_set_state = 'react/no-set-state'
+pub const react_jsx_no_bind = 'react/jsx-no-bind'
+pub const react_jsx_no_script_url = 'react/jsx-no-script-url'
+pub const react_no_deprecated = 'react/no-deprecated'
+pub const react_no_unused_state = 'react/no-unused-state'
+pub const react_no_unused_class_component_methods = 'react/no-unused-class-component-methods'
+pub const react_no_access_state_in_setstate = 'react/no-access-state-in-setstate'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1165,7 +1178,11 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_require_default_props, react_static_property_placement, react_hook_use_state,
 	react_forbid_component_props, react_require_optimization, react_no_typos,
 	react_jsx_no_constructed_context_values, react_display_name, react_function_component_definition,
-	react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function]
+	react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function,
+	react_boolean_prop_naming, react_sort_comp, react_no_this_in_sfc,
+	react_no_unstable_nested_components, react_prefer_es6_class, react_no_multi_comp,
+	react_no_set_state, react_jsx_no_bind, react_jsx_no_script_url, react_no_deprecated,
+	react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1398,7 +1415,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_require_default_props, react_static_property_placement, react_hook_use_state,
 	react_forbid_component_props, react_require_optimization, react_no_typos,
 	react_jsx_no_constructed_context_values, react_display_name, react_function_component_definition,
-	react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function]
+	react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function,
+	react_boolean_prop_naming, react_sort_comp, react_no_this_in_sfc,
+	react_no_unstable_nested_components, react_prefer_es6_class, react_no_multi_comp,
+	react_no_set_state, react_jsx_no_bind, react_jsx_no_script_url, react_no_deprecated,
+	react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2301,6 +2322,19 @@ pub const default_options = {
 	react_forbid_prop_types:                             '[]'
 	react_destructuring_assignment:                      '[]'
 	react_prefer_stateless_function:                     '[]'
+	react_boolean_prop_naming:                           '[]'
+	react_sort_comp:                                     '[]'
+	react_no_this_in_sfc:                                '[]'
+	react_no_unstable_nested_components:                 '[]'
+	react_prefer_es6_class:                              '[]'
+	react_no_multi_comp:                                 '[]'
+	react_no_set_state:                                  '[]'
+	react_jsx_no_bind:                                   '[]'
+	react_jsx_no_script_url:                             '[]'
+	react_no_deprecated:                                 '[]'
+	react_no_unused_state:                               '[]'
+	react_no_unused_class_component_methods:             '[]'
+	react_no_access_state_in_setstate:                   '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3389,6 +3423,19 @@ pub fn message(rule string, finding Finding) string {
 		react_forbid_prop_types { rfpt_messages }
 		react_destructuring_assignment { rdas_messages }
 		react_prefer_stateless_function { rpsf_messages }
+		react_boolean_prop_naming { rbpn_messages }
+		react_sort_comp { rscm_messages }
+		react_no_this_in_sfc { rnts_messages }
+		react_no_unstable_nested_components { rnun_messages }
+		react_prefer_es6_class { rpec_messages }
+		react_no_multi_comp { rnmc_messages }
+		react_no_set_state { rnss_messages }
+		react_jsx_no_bind { rjnb_messages }
+		react_jsx_no_script_url { rjsu_messages }
+		react_no_deprecated { rnde_messages }
+		react_no_unused_state { rnus_messages }
+		react_no_unused_class_component_methods { rnuc_messages }
+		react_no_access_state_in_setstate { rnas_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6338,6 +6385,45 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		react_prefer_stateless_function {
 			return c.lint_react_prefer_stateless_function(root, abs_path, mut stats)!
+		}
+		react_boolean_prop_naming {
+			return c.lint_react_boolean_prop_naming(root, abs_path, mut stats)!
+		}
+		react_sort_comp {
+			return c.lint_react_sort_comp(root, abs_path, mut stats)!
+		}
+		react_no_this_in_sfc {
+			return c.lint_react_no_this_in_sfc(root, abs_path, mut stats)!
+		}
+		react_no_unstable_nested_components {
+			return c.lint_react_no_unstable_nested_components(root, abs_path, mut stats)!
+		}
+		react_prefer_es6_class {
+			return c.lint_react_prefer_es6_class(root, abs_path, mut stats)!
+		}
+		react_no_multi_comp {
+			return c.lint_react_no_multi_comp(root, abs_path, mut stats)!
+		}
+		react_no_set_state {
+			return c.lint_react_no_set_state(root, abs_path, mut stats)!
+		}
+		react_jsx_no_bind {
+			return c.lint_react_jsx_no_bind(root, abs_path, mut stats)!
+		}
+		react_jsx_no_script_url {
+			return c.lint_react_jsx_no_script_url(root, abs_path, mut stats)!
+		}
+		react_no_deprecated {
+			return c.lint_react_no_deprecated(root, abs_path, mut stats)!
+		}
+		react_no_unused_state {
+			return c.lint_react_no_unused_state(root, abs_path, mut stats)!
+		}
+		react_no_unused_class_component_methods {
+			return c.lint_react_no_unused_class_component_methods(root, abs_path, mut stats)!
+		}
+		react_no_access_state_in_setstate {
+			return c.lint_react_no_access_state_in_setstate(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

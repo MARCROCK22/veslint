@@ -912,3 +912,46 @@ fn rea_globs(patterns []string) ![]ReaGlob {
 fn rea_typ(t &estree.EsTree, node int) estree.NodeType {
 	return if node < 0 { unsafe { estree.NodeType(-1) } } else { t.typ(node) }
 }
+
+// rea_static_name is the getName of no-unused-state and no-unused-class-component-methods: the name
+// of an identifier, the value of a literal or the text of a template; none for null.
+fn rea_static_name(t &estree.EsTree, node int) ?string {
+	match rea_typ(t, node) {
+		.identifier {
+			return rh_name(t, node)
+		}
+		.literal {
+			return rea_value_text(t, node) or { 'null' }
+		}
+		.template_literal {
+			if (t.list(node, .expressions) or { []int{} }).len > 0 {
+				return none
+			}
+			quasis := t.list(node, .quasis) or { return none }
+			value := t.get(quasis[0], .value)
+			return if value is estree.TemplateValue { value.raw } else { none }
+		}
+		else {
+			return none
+		}
+	}
+}
+
+// rea_is_static_key: a literal, a template without expressions, or an identifier that is not
+// computed.
+fn rea_is_static_key(t &estree.EsTree, node int, key int) bool {
+	return match rea_typ(t, key) {
+		.literal { true }
+		.template_literal { (t.list(key, .expressions) or { []int{} }).len == 0 }
+		.identifier { !(t.flag(node, .computed) or { false }) }
+		else { false }
+	}
+}
+
+fn rea_is_static_member(t &estree.EsTree, node int) bool {
+	return t.flag(node, .static_) or { false }
+}
+
+fn rea_is_this(t &estree.EsTree, node int) bool {
+	return rh_is(t, rea_unwrap_as(t, node), .this_expression)
+}

@@ -433,6 +433,13 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_forbid_prop_types { rfpt_check_options(options)! }
 		react_destructuring_assignment { rdas_check_options(options)! }
 		react_prefer_stateless_function { rpsf_check_options(options)! }
+		react_boolean_prop_naming { rbpn_check_options(options)! }
+		react_sort_comp { rscm_check_options(options)! }
+		react_no_unstable_nested_components { rnun_check_options(options)! }
+		react_prefer_es6_class { rpec_check_options(options)! }
+		react_no_multi_comp { rnmc_check_options(options)! }
+		react_jsx_no_bind { rjnb_check_options(options)! }
+		react_jsx_no_script_url { rjsu_check_options(options)! }
 		else { return false }
 	}
 	return true
