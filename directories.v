@@ -1,6 +1,7 @@
 module main
 
 import os
+import tsgo
 
 // Directories on the command line (`veslint .`, `veslint src`): veslint lists the TypeScript, Vue
 // and Svelte files under each one as ESLint walks a directory, and ESLint's configuration then drops the
@@ -62,7 +63,7 @@ fn find_flat_config(from string) ?string {
 				return path
 			}
 		}
-		parent := os.dir(dir)
+		parent := tsgo.parent_dir(dir)
 		if parent == dir || parent == '' {
 			return none
 		}

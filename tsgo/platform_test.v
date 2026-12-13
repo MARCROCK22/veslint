@@ -209,6 +209,17 @@ fn test_this_machine() {
 
 // The compiler is in the `node_modules` of the executable's directory or in the closest one above
 // it, as npm installs it for the package @marcrock22/veslint-<platform>-<arch>.
+fn test_parent_dir() {
+	assert parent_dir('/a/b') == '/a'
+	assert parent_dir('/a') == '/'
+	assert parent_dir('/') == '/'
+	assert parent_dir('a') == '.'
+	assert parent_dir('C:') == 'C:'
+	$if windows {
+		assert parent_dir('C:\\Users') == 'C:'
+	}
+}
+
 fn test_binary_path_from() {
 	root := os.join_path(os.vtmp_dir(), 'veslint_binary_path_${os.getpid()}')
 	defer {

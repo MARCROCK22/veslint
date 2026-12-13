@@ -269,7 +269,7 @@ fn ancestor_tsconfig(tsconfig string, root string, anywhere bool) string {
 		if os.file_name(directory) == 'node_modules' {
 			return ''
 		}
-		parent := os.dir(directory)
+		parent := tsgo.parent_dir(directory)
 		if parent == directory || parent == '' {
 			return ''
 		}

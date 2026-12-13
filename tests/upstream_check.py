@@ -542,7 +542,7 @@ def main():
             checked.add(key)
             runner.start_case(case)
             code, file, out, stderr = runner.lint(rule, case, case['code'])
-            if code > 1:
+            if code > 1 or stderr.startswith('veslint: '):
                 problems = [f'veslint exited with {code}: {stderr.strip()}']
                 findings = []
             else:
