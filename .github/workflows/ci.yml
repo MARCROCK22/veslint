@@ -1,0 +1,126 @@
+name: CI
+
+# On a pull request and on main: veslint built as a release is, and all its tests (the V tests,
+# tests/run.sh and the VS Code extension's), on every platform veslint is released for. What
+# tests/run.sh compares with (ESLint, the plugins' fixtures) is installed by tests/oracles/setup.sh.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  V_C_ERROR_BUG_REPORT_DISABLED: 1
+
+jobs:
+  unix:
+    name: ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux-x64, runner: ubuntu-22.04 }
+          - { platform: linux-arm64, runner: ubuntu-22.04-arm }
+          - { platform: darwin-arm64, runner: macos-15 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/toolchain
+        with:
+          cache: 'true'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      # tests/run.sh needs bash 4.3.
+      - if: runner.os == 'macOS'
+        run: brew install bash
+      - name: veslint
+        run: make veslint V=vendor/v/v
+      - name: ESLint and the plugins of the tests
+        run: tests/oracles/setup.sh
+      - name: Tests
+        run: make test V=vendor/v/v
+      - name: VS Code extension
+        if: success() || failure()
+        working-directory: editors/vscode
+        run: npm test
+
+  # The generated grammar, which the Windows build takes from Linux.
+  grammar:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: make build/tree-sitter-typescript/tsx/src/parser.c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grammar
+          path: build/tree-sitter-typescript
+          retention-days: 1
+
+  windows:
+    name: win32-x64
+    needs: grammar
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      # ln -s makes symbolic links, not copies.
+      MSYS: winsymlinks:nativestrict
+    steps:
+      - run: git config --global core.symlinks true
+        shell: bash
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: msys2/setup-msys2@v2
+        id: msys2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 1.27.4
+          cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: gcc in PATH
+        shell: pwsh
+        run: Add-Content $env:GITHUB_PATH "${{ steps.msys2.outputs.msys2-location }}\ucrt64\bin"
+      - uses: actions/download-artifact@v4
+        with:
+          name: grammar
+          path: build/tree-sitter-typescript
+      - uses: actions/cache@v4
+        with:
+          path: vendor/v
+          key: v-windows-${{ hashFiles('build-windows.ps1') }}
+      - name: veslint.exe
+        shell: pwsh
+        run: ./build-windows.ps1
+      - name: ESLint and the plugins of the tests
+        shell: bash
+        run: tests/oracles/setup.sh
+      - name: V tests
+        shell: bash
+        run: vendor/v/v.exe -cc gcc test .
+      - name: Tests
+        if: success() || failure()
+        shell: bash
+        run: V=vendor/v/v.exe tests/run.sh
+      - name: VS Code extension
+        if: success() || failure()
+        working-directory: editors/vscode
+        shell: bash
+        run: npm test

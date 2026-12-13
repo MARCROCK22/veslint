@@ -1,0 +1,70 @@
+name: Toolchain
+description: >
+  What `make veslint` needs on Linux and macOS: Node.js, Go and, in vendor/v, the V the project is
+  built with. A container without glibc (Alpine) brings its own Node.js and Go.
+inputs:
+  cache:
+    description: Whether V, and TypeScript's archive built from its Go sources, come from the cache of an earlier run.
+    default: 'false'
+  system-tools:
+    description: Whether Node.js and Go are the ones the job has already.
+    default: 'false'
+  v-commit:
+    description: The commit of github.com/vlang/v (also in build-windows.ps1).
+    default: 841595141fbb045527fd0ac986e8b6cb8aee5bcb
+  vc-commit:
+    description: The commit of github.com/vlang/vc generated from it (also in build-windows.ps1).
+    default: 45add16eb714cb4bd00acff989cd40b28185fc1f
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      if: inputs.system-tools != 'true'
+      with:
+        node-version: 22
+    # TypeScript is linked into veslint (tsgo/inproc), built from its Go sources.
+    - uses: actions/setup-go@v5
+      if: inputs.system-tools != 'true'
+      with:
+        go-version: 1.27.4
+        cache: false
+    - id: platform
+      shell: bash
+      run: |
+        libc=$([[ -e /etc/alpine-release ]] && echo -musl || true)
+        echo "name=$(uname -s)-$(uname -m)$libc" >> "$GITHUB_OUTPUT"
+    - id: v
+      if: inputs.cache == 'true'
+      uses: actions/cache@v4
+      with:
+        path: vendor/v
+        key: v-${{ steps.platform.outputs.name }}-${{ inputs.v-commit }}
+    - name: V
+      if: steps.v.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        V_COMMIT: ${{ inputs.v-commit }}
+        VC_COMMIT: ${{ inputs.vc-commit }}
+      run: |
+        git init -q vendor/v
+        git -C vendor/v fetch -q --depth 1 https://github.com/vlang/v "$V_COMMIT"
+        git -C vendor/v checkout -q FETCH_HEAD
+        git init -q vendor/v/vc
+        git -C vendor/v/vc fetch -q --depth 1 https://github.com/vlang/vc "$VC_COMMIT"
+        git -C vendor/v/vc checkout -q FETCH_HEAD
+        cd vendor/v
+        # As V's GNUmakefile does, with the vc commit pinned.
+        sh ./cmd/tools/vc_compat.sh ./vc/v.c cc -DCUSTOM_DEFINE_v1_fallback -std=c99 -w -o v1 -- -lm -lpthread
+        ./v1 -no-parallel -o v2 -gc none cmd/v
+        ./v2 -nocache -o v -gc none cmd/v
+        rm v1 v2
+    - id: archive
+      if: inputs.cache == 'true'
+      uses: actions/cache@v4
+      with:
+        path: tsgo/inproc/out/libveslint_tsgo.a
+        key: tsgo-${{ steps.platform.outputs.name }}-${{ hashFiles('tsgo/inproc/*') }}
+    # make compares dates, and the checkout's are newer.
+    - if: steps.archive.outputs.cache-hit == 'true'
+      shell: bash
+      run: touch tsgo/inproc/out/libveslint_tsgo.a

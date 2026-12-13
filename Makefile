@@ -13,7 +13,7 @@ TS_LTO   := -flto
 AR_LTO   := ar
 SHA256   := shasum -a 256
 else
-PLATFORM := linux-x64
+PLATFORM := linux-$(if $(filter aarch64 arm64,$(shell uname -m)),arm64,x64)
 CC_V     := gcc
 TS_LTO   := -flto -ffat-lto-objects
 AR_LTO   := gcc-ar
