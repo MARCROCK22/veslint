@@ -44,7 +44,7 @@ fn rea_is_display_name(t &estree.EsTree, node int) bool {
 	if node < 0 {
 		return false
 	}
-	return match t.typ(node) {
+	return match rea_typ(t, node) {
 		.property_definition { rh_name(t, rh_child(t, node, .key)) == 'displayName' }
 		.identifier { rh_name(t, node) == 'displayName' }
 		.literal { rea_string_value(t, node) or { '' } == 'displayName' }
@@ -92,7 +92,7 @@ fn (f &ReaFile) is_annotated_props(node int) bool {
 	if params.len == 0 {
 		return false
 	}
-	param := if f.t.typ(params[0]) == .assignment_pattern {
+	param := if rea_typ(f.t, params[0]) == .assignment_pattern {
 		rh_child(f.t, params[0], .left)
 	} else {
 		params[0]
@@ -100,7 +100,7 @@ fn (f &ReaFile) is_annotated_props(node int) bool {
 	if rh_child(f.t, param, .type_annotation) < 0 {
 		return false
 	}
-	return f.t.typ(param) == .object_pattern || 'props' in f.first_token_values(param)
+	return rea_typ(f.t, param) == .object_pattern || 'props' in f.first_token_values(param)
 }
 
 // --- propTypes.js ---
@@ -117,7 +117,7 @@ fn rea_annotation_of(t &estree.EsTree, node int) int {
 
 // props_class is ClassDeclaration, and ClassExpression, which waits for the end.
 fn (mut d ReaDetect) props_class(node int) {
-	if d.t.typ(node) == .class_expression {
+	if rea_typ(d.t, node) == .class_expression {
 		d.class_expressions << node
 		return
 	}
@@ -191,7 +191,7 @@ fn (mut d ReaDetect) props_method(node int) {
 	}
 	statements := rea_statements(t, rh_child(t, node, .value)) or { return }
 	for i := statements.len - 1; i >= 0; i-- {
-		if t.typ(statements[i]) == .return_statement {
+		if rea_typ(t, statements[i]) == .return_statement {
 			d.declare_props(node, rea_prop(t, statements[i], .argument), node)
 			return
 		}
@@ -221,7 +221,7 @@ fn (mut d ReaDetect) mark_declared(node int, prop_types int, root int) ! {
 	if prop_types == -1 {
 		ignore = true
 	} else if prop_types >= 0 {
-		match t.typ(prop_types) {
+		match rea_typ(t, prop_types) {
 			.object_expression {
 				for property in t.list(prop_types, .properties) or { []int{} } {
 					value := rh_child(t, property, .value)
@@ -296,7 +296,7 @@ fn (mut d ReaDetect) declare_member(prop_types int, root int, declared &ReaProps
 	mut node := prop_types
 	mut current := unsafe { declared }
 	for node >= 0 && t.nodes[node].parent >= 0
-		&& t.typ(t.nodes[node].parent) != .assignment_expression
+		&& rea_typ(t, t.nodes[node].parent) != .assignment_expression
 		&& rh_child(t, node, .property) >= 0 && current != unsafe { nil } {
 		name := rh_name(t, rh_child(t, node, .property))
 		if prop := current.items[name] {
@@ -337,8 +337,8 @@ fn (mut d ReaDetect) declare_member(prop_types int, root int, declared &ReaProps
 	// A propType used inside of another propType is not a usage: the component is still validated.
 	mut at := node
 	for at >= 0 {
-		if (t.typ(at) == .assignment_expression && rea_is_prop_types(t, rh_child(t, at, .left)))
-			|| (t.typ(at) in [.property_definition, .property] && rea_is_prop_types(t, at)) {
+		if (rea_typ(t, at) == .assignment_expression && rea_is_prop_types(t, rh_child(t, at, .left)))
+			|| (rea_typ(t, at) in [.property_definition, .property] && rea_is_prop_types(t, at)) {
 			return ignore
 		}
 		at = t.nodes[at].parent
@@ -402,7 +402,7 @@ fn (mut d ReaDetect) declaration(node int, parent_name string, root int) !&ReaPr
 	name := rh_name(t, rh_child(t, rh_child(t, value, .callee), .property))
 	match name {
 		'shape', 'exact' {
-			if t.typ(argument) != .object_expression {
+			if rea_typ(t, argument) != .object_expression {
 				return &ReaProp{}
 			}
 			mut children := &ReaProps{}
@@ -489,7 +489,7 @@ fn (mut d ReaDetect) props_function(node int, root int) {
 		return
 	}
 	// https://github.com/jsx-eslint/eslint-plugin-react/issues/2784
-	if t.typ(node) == .arrow_function_expression && rea_is_inside_class_body(t, node) {
+	if rea_typ(t, node) == .arrow_function_expression && rea_is_inside_class_body(t, node) {
 		return
 	}
 	if !d.f.returns_jsx_or_null(node, false) || (rh_is(t, parent, .variable_declarator)
@@ -501,7 +501,7 @@ fn (mut d ReaDetect) props_function(node int, root int) {
 		return
 	}
 	annotation := rh_child(t, sibling_annotation, .type_annotation)
-	if annotation >= 0 && t.typ(annotation) != .ts_type_reference
+	if annotation >= 0 && rea_typ(t, annotation) != .ts_type_reference
 		&& rea_type_arguments(t, annotation) < 0 {
 		return
 	}
@@ -525,7 +525,7 @@ fn (mut d ReaDetect) props_function(node int, root int) {
 fn rea_is_inside_class_body(t &estree.EsTree, node int) bool {
 	mut parent := t.nodes[node].parent
 	for parent >= 0 {
-		if t.typ(parent) == .class_body {
+		if rea_typ(t, parent) == .class_body {
 			return true
 		}
 		parent = t.nodes[parent].parent
@@ -567,11 +567,11 @@ fn (mut d ReaDetect) declare_type(node int, mut declared ReaProps, root int) !bo
 		}
 	}
 	for member in r.found {
-		if t.typ(member) !in [.ts_property_signature, .ts_method_signature] {
+		if rea_typ(t, member) !in [.ts_property_signature, .ts_method_signature] {
 			continue
 		}
 		key := rh_child(t, member, .key)
-		name := if t.typ(key) == .literal {
+		name := if rea_typ(t, key) == .literal {
 			if t.prop(key, .value) or { estree.Prop{} }.kind == .number {
 				t.string_of(key, .raw) or { '' }
 			} else {
@@ -596,7 +596,7 @@ fn (mut d ReaDetect) visit_type(node int, mut r ReaTypeDeclaration) ! {
 	if node < 0 {
 		return
 	}
-	match t.typ(node) {
+	match rea_typ(t, node) {
 		.ts_type_annotation, .ts_type_alias_declaration {
 			d.visit_type(rh_child(t, node, .type_annotation), mut r)!
 		}
@@ -640,7 +640,7 @@ fn rea_end_type_name(t &estree.EsTree, node int, side estree.Key) string {
 fn (mut d ReaDetect) search_type(node int, mut r ReaTypeDeclaration) ! {
 	t := d.t
 	mut name := ''
-	if t.typ(node) == .ts_type_reference {
+	if rea_typ(t, node) == .ts_type_reference {
 		type_name := rh_child(t, node, .type_name)
 		name = rh_name(t, type_name)
 		leftmost := rea_end_type_name(t, type_name, .left)
@@ -687,20 +687,20 @@ fn (mut d ReaDetect) search_type(node int, mut r ReaTypeDeclaration) ! {
 	mut found := false
 	for statement in t.list(t.root, .body) or { []int{} } {
 		mut declaration := statement
-		if t.typ(statement) == .export_named_declaration {
+		if rea_typ(t, statement) == .export_named_declaration {
 			declaration = rh_child(t, statement, .declaration)
 			if rh_is(t, declaration, .ts_type_alias_declaration)
 				&& t.string_of(statement, .export_kind) or { '' } != 'type' {
 				continue
 			}
 		}
-		if declaration < 0 || t.typ(declaration) !in [.ts_interface_declaration,
+		if declaration < 0 || rea_typ(t, declaration) !in [.ts_interface_declaration,
 			.ts_type_alias_declaration]
 			|| rh_name(t, rh_child(t, declaration, .id)) != name {
 			continue
 		}
 		found = true
-		if t.typ(declaration) == .ts_interface_declaration {
+		if rea_typ(t, declaration) == .ts_interface_declaration {
 			r.found << t.list(rh_child(t, declaration, .body), .body) or { []int{} }
 		} else {
 			d.visit_type(rh_child(t, declaration, .type_annotation), mut r)!
@@ -723,14 +723,14 @@ fn (mut d ReaDetect) return_type(node int, mut r ReaTypeDeclaration) ! {
 		return
 	}
 	mut returned := params[0]
-	if t.typ(returned) == .ts_type_reference {
+	if rea_typ(t, returned) == .ts_type_reference {
 		returned = rh_child(t, returned, .type_name)
 	}
 	if rh_is(t, returned, .ts_type_query) {
 		name := rh_name(t, rh_child(t, returned, .expr_name))
 		mut functions := []int{}
 		for statement in t.list(t.root, .body) or { []int{} } {
-			if t.typ(statement) != .variable_declaration {
+			if rea_typ(t, statement) != .variable_declaration {
 				continue
 			}
 			declarations := t.list(statement, .declarations) or { []int{} }
@@ -825,7 +825,7 @@ fn (d &ReaDetect) add_defaults(mut component ReaComponent, object int) {
 	}
 	component.touch()
 	properties := d.t.list(object, .properties) or { []int{} }
-	if properties.any(d.t.typ(it) == .spread_element) {
+	if properties.any(rea_typ(d.t, it) == .spread_element) {
 		component.unresolved_defaults = true
 		return
 	}
@@ -857,7 +857,7 @@ fn (mut d ReaDetect) defaults_member(node int) {
 	}
 	mut component := d.related_component(node) or { return }
 	parent := t.nodes[node].parent
-	if t.typ(parent) == .assignment_expression {
+	if rea_typ(t, parent) == .assignment_expression {
 		object := d.default_value(rh_child(t, parent, .right))
 		if !rh_is(t, object, .object_expression) {
 			d.set_unresolved_defaults(component.node)
@@ -873,7 +873,7 @@ fn (mut d ReaDetect) defaults_member(node int) {
 	}
 	// MyComponent.defaultProps.baz = …
 	grandparent := t.nodes[parent].parent
-	if t.typ(parent) == .member_expression && rh_is(t, grandparent, .assignment_expression) {
+	if rea_typ(t, parent) == .member_expression && rh_is(t, grandparent, .assignment_expression) {
 		if component.unresolved_defaults {
 			return
 		}
@@ -931,7 +931,7 @@ fn (mut d ReaDetect) defaults_object(node int) {
 	}
 	mut component := d.get(node) or { return }
 	for property in t.list(node, .properties) or { []int{} } {
-		if t.typ(property) == .spread_element || !rea_is_default_props(t, property)
+		if rea_typ(t, property) == .spread_element || !rea_is_default_props(t, property)
 			|| !rh_is(t, rh_child(t, property, .value), .function_expression) {
 			continue
 		}

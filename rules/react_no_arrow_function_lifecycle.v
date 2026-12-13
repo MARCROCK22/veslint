@@ -15,7 +15,7 @@ fn (f &ReaFile) rnaf_fix(node int) Fix {
 	value := rh_child(t, node, .value)
 	body := rh_child(t, value, .body)
 	params := (t.list(value, .params) or { []int{} }).map(rh_name(t, it)).join(', ')
-	head := match t.typ(node) {
+	head := match rea_typ(t, node) {
 		.property { ': function(${params}) ' }
 		.property_definition { '(${params}) ' }
 		else { 'null' }
@@ -23,7 +23,7 @@ fn (f &ReaFile) rnaf_fix(node int) Fix {
 	start := t.nodes[rh_child(t, node, .key)].end
 	body_start := t.nodes[body].start
 	body_end := t.nodes[body].end
-	if t.typ(body) == .block_statement {
+	if rea_typ(t, body) == .block_statement {
 		return Fix{
 			start: start
 			end:   body_start
@@ -33,7 +33,7 @@ fn (f &ReaFile) rnaf_fix(node int) Fix {
 	before := f.tokens.comments_before(body_start)
 	after := f.tokens.comments_after(body_end)
 	mut end := if after.len > 0 { after.last().end } else { body_end }
-	if t.typ(body) == .object_expression {
+	if rea_typ(t, body) == .object_expression {
 		// to account for a wrapped end paren
 		end++
 	}

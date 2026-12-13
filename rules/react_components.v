@@ -46,6 +46,14 @@ fn (p &ReaProps) names() []string {
 	return rea_object_keys(p.items.keys())
 }
 
+fn (p &ReaProps) values() []&ReaProp {
+	mut out := []&ReaProp{}
+	for name in p.names() {
+		out << p.items[name] or { continue }
+	}
+	return out
+}
+
 // rea_object_keys puts the keys of an object in JavaScript's order.
 fn rea_object_keys(keys []string) []string {
 	mut indexes := keys.filter(is_array_index_key(it))
@@ -125,7 +133,7 @@ fn new_rea_detect(f &ReaFile, custom_validators []string) &ReaDetect {
 // step runs the instructions of Components.detect on a node.
 fn (mut d ReaDetect) step(step estree.Step) {
 	node := step.node
-	typ := d.t.typ(node)
+	typ := rea_typ(d.t, node)
 	if step.leave {
 		match typ {
 			.function_declaration, .arrow_function_expression, .function_expression {
@@ -181,7 +189,7 @@ fn (mut d ReaDetect) step(step estree.Step) {
 		.this_expression {
 			// Ban functions accessing a property on a ThisExpression.
 			component := d.parent_stateless_component(node)
-			if component >= 0 && d.t.typ(component) in [.function_declaration, .function_expression,
+			if component >= 0 && rea_typ(d.t, component) in [.function_declaration, .function_expression,
 				.arrow_function_expression]
 				&& rh_child(d.t, d.t.nodes[node].parent, .property) >= 0 {
 				d.add(node, 0)
@@ -222,7 +230,7 @@ fn (mut d ReaDetect) step(step estree.Step) {
 fn (mut d ReaDetect) react_import(node int) {
 	for specifier in d.t.list(node, .specifiers) or { []int{} } {
 		local := rh_name(d.t, rh_child(d.t, specifier, .local))
-		match d.t.typ(specifier) {
+		match rea_typ(d.t, specifier) {
 			.import_default_specifier {
 				d.generic_imports[local] = true
 				d.default_imports << specifier
@@ -335,7 +343,7 @@ fn (mut d ReaDetect) list() []&ReaComponent {
 		}
 		mut node := d.t.nodes[item.node].parent
 		mut found := ?&ReaComponent(none)
-		for node >= 0 && d.t.typ(node) != .decorator {
+		for node >= 0 && rea_typ(d.t, node) != .decorator {
 			if component := d.get(node) {
 				found = component
 				break
@@ -405,7 +413,7 @@ fn (mut d ReaDetect) wraps_component(node int) bool {
 			child = rea_jsx_name(t, body)
 		} else if rh_is(t, body, .block_statement) {
 			for statement in t.list(body, .body) or { []int{} } {
-				if t.typ(statement) == .return_statement {
+				if rea_typ(t, statement) == .return_statement {
 					child = rea_jsx_name(t, rh_child(t, statement, .argument))
 					break
 				}
@@ -416,9 +424,9 @@ fn (mut d ReaDetect) wraps_component(node int) bool {
 	mut found := false
 	for component in d.list() {
 		parent := t.nodes[component.node].parent
-		name := if t.typ(component.node) == .class_declaration {
+		name := if rea_typ(t, component.node) == .class_declaration {
 			rh_name(t, rh_child(t, component.node, .id))
-		} else if t.typ(component.node) == .arrow_function_expression
+		} else if rea_typ(t, component.node) == .arrow_function_expression
 			&& rh_is(t, parent, .variable_declarator) {
 			rh_name(t, rh_child(t, parent, .id))
 		} else {
@@ -480,7 +488,7 @@ fn (mut d ReaDetect) parent_stateless_component(node int) int {
 // stateless_component is getStatelessComponent: the function when it is a component, or the call
 // that wraps it (`React.memo(…)`); -1 for none.
 fn (mut d ReaDetect) stateless_component(node int) int {
-	if d.t.typ(node) !in [.function_declaration, .function_expression, .arrow_function_expression] {
+	if rea_typ(d.t, node) !in [.function_declaration, .function_expression, .arrow_function_expression] {
 		return -1
 	}
 	if known := d.stateless[node] {
@@ -505,7 +513,7 @@ fn (mut d ReaDetect) find_stateless_component(node int) int {
 	t := d.t
 	parent := t.nodes[node].parent
 	id := rh_child(t, node, .id)
-	if t.typ(node) == .function_declaration {
+	if rea_typ(t, node) == .function_declaration {
 		return if (id < 0 || rea_is_capitalized(rh_name(t, id)))
 			&& d.f.returns_jsx_or_null(node, false) {
 			node
@@ -519,7 +527,7 @@ fn (mut d ReaDetect) find_stateless_component(node int) int {
 	is_module_exports := is_property_assignment
 		&& rh_name(t, rh_child(t, left, .object)) == 'module'
 		&& rh_name(t, rh_child(t, left, .property)) == 'exports'
-	parent_type := t.typ(parent)
+	parent_type := rea_typ(t, parent)
 	if parent_type == .export_default_declaration {
 		return if d.f.is_returning_jsx(node, false) { node } else { -1 }
 	}
@@ -604,7 +612,7 @@ fn (mut d ReaDetect) find_stateless_component(node int) int {
 // is_allowed_position is isInAllowedPositionForComponent.
 fn (d &ReaDetect) is_allowed_position(node int) bool {
 	parent := d.t.nodes[node].parent
-	return match d.t.typ(parent) {
+	return match rea_typ(d.t, parent) {
 		.variable_declarator, .assignment_expression, .property, .return_statement,
 		.export_default_declaration, .arrow_function_expression {
 			true
@@ -671,11 +679,11 @@ fn (mut d ReaDetect) related_component(node int) ?&ReaComponent {
 		if d.f.text(id) != component_name {
 			continue
 		}
-		if t.typ(id) == .member_expression {
+		if rea_typ(t, id) == .member_expression {
 			component = rh_child(t, parent, .right)
 		} else if rh_is(t, parent, .variable_declarator) {
 			init := rh_child(t, parent, .init)
-			if init >= 0 && t.typ(init) != .identifier {
+			if init >= 0 && rea_typ(t, init) != .identifier {
 				component = init
 			}
 		}
@@ -782,20 +790,25 @@ fn rea_expected_hook(t &estree.EsTree, imports []int, name string) string {
 	return hook
 }
 
-// rea_components is components.list() at the end of the file, for the rules that only read that: the
-// detection is made once per file for the rules without customValidators. None when ESLint throws.
-fn (mut c Checker) rea_components(root C.vt_node, abs_path string, custom_validators []string) ?[]&ReaComponent {
+// rea_detected is the detection of the whole file, for the rules that only read it at the end: it is
+// made once per file for the rules without customValidators. None when ESLint throws.
+fn (mut c Checker) rea_detected(root C.vt_node, abs_path string, custom_validators []string) ?&ReaDetect {
 	mut f := c.rea_file(root, abs_path)?
-	if f.detected != unsafe { nil } && custom_validators.len == 0 {
-		mut d := f.detected
-		return if d.failed { none } else { d.list() }
+	mut d := f.detected
+	if d == unsafe { nil } || custom_validators.len > 0 {
+		d = new_rea_detect(f, custom_validators)
+		for step in f.t.steps() {
+			d.step(step)
+		}
+		if custom_validators.len == 0 {
+			f.detected = d
+		}
 	}
-	mut d := new_rea_detect(f, custom_validators)
-	for step in f.t.steps() {
-		d.step(step)
-	}
-	if custom_validators.len == 0 {
-		f.detected = d
-	}
-	return if d.failed { none } else { d.list() }
+	return if d.failed { none } else { d }
+}
+
+// rea_components is components.list() at the end of the file.
+fn (mut c Checker) rea_components(root C.vt_node, abs_path string, custom_validators []string) ?[]&ReaComponent {
+	mut d := c.rea_detected(root, abs_path, custom_validators)?
+	return d.list()
 }

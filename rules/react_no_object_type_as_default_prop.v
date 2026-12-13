@@ -12,13 +12,13 @@ const rnot_messages = {
 
 // rnot_forbidden_type is what the value is called in the message, '' for an allowed one.
 fn rnot_forbidden_type(t &estree.EsTree, value int) string {
-	return match t.typ(value) {
+	return match rea_typ(t, value) {
 		.literal {
 			if t.prop(value, .regex) != none { 'regex literal' } else { '' }
 		}
 		.call_expression {
 			callee := rh_child(t, value, .callee)
-			if t.typ(callee) == .identifier && rh_name(t, callee) == 'Symbol' {
+			if rea_typ(t, callee) == .identifier && rh_name(t, callee) == 'Symbol' {
 				'Symbol literal'
 			} else {
 				''
@@ -58,12 +58,12 @@ fn (mut c Checker) lint_react_no_object_type_as_default_prop(root C.vt_node, abs
 	for component in c.rea_components(root, abs_path, []) or { return [] } {
 		stats.checked++
 		params := t.list(component.node, .params) or { continue }
-		if params.len == 0 || t.typ(params[0]) != .object_pattern {
+		if params.len == 0 || rea_typ(t, params[0]) != .object_pattern {
 			continue
 		}
 		for prop in t.list(params[0], .properties) or { []int{} } {
 			value := rh_child(t, prop, .value)
-			if t.typ(prop) != .property || !rh_is(t, value, .assignment_pattern) {
+			if rea_typ(t, prop) != .property || !rh_is(t, value, .assignment_pattern) {
 				continue
 			}
 			forbidden := rnot_forbidden_type(t, rh_child(t, value, .right))

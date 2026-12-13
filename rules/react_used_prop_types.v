@@ -104,7 +104,7 @@ fn (d &ReaDetect) is_life_cycle_method(node int) bool {
 fn (d &ReaDetect) is_in_life_cycle_method(node int) bool {
 	mut at := node
 	for at >= 0 {
-		if d.t.typ(at) in [.method_definition, .property] && d.is_life_cycle_method(at) {
+		if rea_typ(d.t, at) in [.method_definition, .property] && d.is_life_cycle_method(at) {
 			return true
 		}
 		at = d.t.nodes[at].parent
@@ -185,14 +185,14 @@ fn (d &ReaDetect) is_props_member(node int) bool {
 fn (d &ReaDetect) member_name(node int) string {
 	t := d.t
 	property := rh_child(t, node, .property)
-	if property < 0 || t.typ(property) == .member_expression {
+	if property < 0 || rea_typ(t, property) == .member_expression {
 		return ''
 	}
 	computed := t.flag(node, .computed) or { false }
-	if t.typ(property) == .identifier && !computed {
+	if rea_typ(t, property) == .identifier && !computed {
 		return rh_name(t, property)
 	}
-	if t.typ(property) == .literal {
+	if rea_typ(t, property) == .literal {
 		value := t.get(property, .value)
 		// Accept computed properties that are literal strings
 		if value is string {
@@ -224,7 +224,7 @@ fn (mut d ReaDetect) mark_used(node int, parent_names []string) {
 	defer {
 		d.marking--
 	}
-	match t.typ(node) {
+	match rea_typ(t, node) {
 		.member_expression {
 			name = d.member_name(node)
 			if name != '' {
@@ -236,10 +236,10 @@ fn (mut d ReaDetect) mark_used(node int, parent_names []string) {
 				}
 				if rh_is(t, parent, .variable_declarator) {
 					id := rh_child(t, parent, .id)
-					if t.typ(id) == .object_pattern {
+					if rea_typ(t, id) == .object_pattern {
 						// Handle the destructuring part of `const {foo} = props.a.b`
 						d.mark_used(id, all_names)
-					} else if t.typ(id) == .identifier {
+					} else if rea_typ(t, id) == .identifier {
 						// const a = props.a
 						d.variables.set(rh_name(t, id), all_names)
 					}
@@ -304,7 +304,7 @@ fn (mut d ReaDetect) mark_used(node int, parent_names []string) {
 				ignore = true
 				break
 			}
-			if rea_key_is_falsy(t, property) || t.typ(property) != .property {
+			if rea_key_is_falsy(t, property) || rea_typ(t, property) != .property {
 				break
 			}
 			prop_name := rea_key_value(t, property) or { break }
@@ -374,15 +374,15 @@ fn (mut d ReaDetect) used_declarator(node int) {
 	id := rh_child(t, node, .id)
 	is_this_props := rea_is_this_props(t, init)
 	// let props = this.props
-	if is_this_props && t.typ(id) == .identifier && d.f.in_class_component(node) {
+	if is_this_props && rea_typ(t, id) == .identifier && d.f.in_class_component(node) {
 		d.variables.set(rh_name(t, id), [])
 	}
 	// Only handles destructuring
-	if t.typ(id) != .object_pattern || init < 0 {
+	if rea_typ(t, id) != .object_pattern || init < 0 {
 		return
 	}
 	// let {props: {firstname}} = this
-	if t.typ(init) == .this_expression {
+	if rea_typ(t, init) == .this_expression {
 		for property in t.list(id, .properties) or { []int{} } {
 			key := rh_child(t, property, .key)
 			if key < 0 || (rh_name(t, key) != 'props'

@@ -34,7 +34,7 @@ fn (mut c Checker) lint_react_no_direct_mutation_state(root C.vt_node, abs_path 
 	for step in t.steps() {
 		d.step(step)
 		node := step.node
-		match t.typ(node) {
+		match rea_typ(t, node) {
 			.method_definition {
 				if t.string_of(node, .kind) or { '' } == 'constructor' {
 					d.mark(node, 'inConstructor', !step.leave)
@@ -53,7 +53,7 @@ fn (mut c Checker) lint_react_no_direct_mutation_state(root C.vt_node, abs_path 
 					continue
 				}
 				mut mutated := -1
-				if t.typ(node) == .assignment_expression {
+				if rea_typ(t, node) == .assignment_expression {
 					left := rh_child(t, node, .left)
 					if rh_child(t, left, .object) >= 0
 						&& rea_is_this_member(t, rndm_outer_member(t, left), 'state') {
@@ -62,7 +62,7 @@ fn (mut c Checker) lint_react_no_direct_mutation_state(root C.vt_node, abs_path 
 				} else {
 					argument := rh_child(t, node, .argument)
 					item := rndm_outer_member(t, argument)
-					if t.typ(argument) == .member_expression && rea_is_this_member(t, item, 'state') {
+					if rea_typ(t, argument) == .member_expression && rea_is_this_member(t, item, 'state') {
 						mutated = item
 					}
 				}

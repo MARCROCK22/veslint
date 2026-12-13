@@ -1,5 +1,7 @@
 module rules
 
+import globs
+import jsregexp
 import estree
 import json2
 import os
@@ -33,6 +35,7 @@ struct ReaFile {
 	blocks        []int         // the ESTree block of each scope
 	scopes        map[int][]int // the scopes each ESTree node creates, in order
 mut:
+	explicit    map[int]bool // the components of `@extends React.Component` (react_doctrine.v)
 	returns_jsx map[int]bool // isReturningJSX, by node and flags
 	detected    &ReaDetect = unsafe { nil } // the components of the file (rea_components)
 }
@@ -110,6 +113,7 @@ fn (mut c Checker) rea_file(root C.vt_node, abs_path string) ?&ReaFile {
 		blocks:        blocks
 		scopes:        scopes
 	}
+	c.file_rea.explicit = c.file_rea.rea_explicit_components()
 	return c.file_rea
 }
 
@@ -293,10 +297,10 @@ fn (f &ReaFile) def_node(def ScopeDefinition) int {
 		return f.node_of(def.node)
 	}
 	mut node := f.t.nodes[name].parent
-	for def.kind == .variable && node >= 0 && f.t.typ(node) != .variable_declarator {
+	for def.kind == .variable && node >= 0 && rea_typ(f.t, node) != .variable_declarator {
 		node = f.t.nodes[node].parent
 	}
-	for def.kind == .catch_clause && node >= 0 && f.t.typ(node) != .catch_clause {
+	for def.kind == .catch_clause && node >= 0 && rea_typ(f.t, node) != .catch_clause {
 		node = f.t.nodes[node].parent
 	}
 	return node
@@ -472,7 +476,7 @@ fn rea_key_value(t &estree.EsTree, node int) ?string {
 	if key < 0 {
 		return none
 	}
-	if t.typ(key) == .identifier {
+	if rea_typ(t, key) == .identifier {
 		return rh_name(t, key)
 	}
 	return rea_value_text(t, key)
@@ -501,7 +505,7 @@ fn rea_key_is_falsy(t &estree.EsTree, node int) bool {
 	if key < 0 {
 		key = rh_child(t, node, .argument)
 	}
-	return t.typ(key) == .literal && t.prop(key, .value) or { return false }.kind != .string
+	return rea_typ(t, key) == .literal && t.prop(key, .value) or { return false }.kind != .string
 		&& text in ['0', 'false']
 }
 
@@ -529,10 +533,10 @@ fn rea_return_statement(t &estree.EsTree, node int) int {
 
 fn rea_last_return(t &estree.EsTree, statements []int) int {
 	for i := statements.len - 1; i >= 0; i-- {
-		if t.typ(statements[i]) == .return_statement {
+		if rea_typ(t, statements[i]) == .return_statement {
 			return statements[i]
 		}
-		if t.typ(statements[i]) == .switch_statement {
+		if rea_typ(t, statements[i]) == .switch_statement {
 			cases := t.list(statements[i], .cases) or { []int{} }
 			if cases.len > 0 {
 				return rea_last_return(t, t.list(cases.last(), .consequent) or { []int{} })
@@ -549,7 +553,7 @@ fn rea_returns(t &estree.EsTree, node int) []int {
 	if node < 0 {
 		return []
 	}
-	match t.typ(node) {
+	match rea_typ(t, node) {
 		.return_statement {
 			return [rea_prop(t, node, .argument)]
 		}
@@ -560,7 +564,7 @@ fn rea_returns(t &estree.EsTree, node int) []int {
 	}
 
 	body := rh_child(t, node, .body)
-	if t.typ(node) == .arrow_function_expression && t.flag(node, .expression) or { false } {
+	if rea_typ(t, node) == .arrow_function_expression && t.flag(node, .expression) or { false } {
 		return [body]
 	}
 	if body < 0 {
@@ -570,7 +574,7 @@ fn rea_returns(t &estree.EsTree, node int) []int {
 	mut stack := [body]
 	for stack.len > 0 {
 		at := stack.pop()
-		match t.typ(at) {
+		match rea_typ(t, at) {
 			.return_statement {
 				out << rea_prop(t, at, .argument)
 			}
@@ -637,7 +641,7 @@ fn (f &ReaFile) is_create_element(node int) bool {
 	if callee < 0 {
 		return false
 	}
-	if t.typ(callee) == .member_expression
+	if rea_typ(t, callee) == .member_expression
 		&& rh_name(t, rh_child(t, callee, .property)) == 'createElement'
 		&& rh_name(t, rh_child(t, callee, .object)) == f.pragma {
 		return true
@@ -651,7 +655,7 @@ fn (f &ReaFile) is_jsx_value(node int, strict bool, ignore_null bool) bool {
 	if node < 0 {
 		return false
 	}
-	match t.typ(node) {
+	match rea_typ(t, node) {
 		.conditional_expression {
 			first := f.is_jsx_value(rh_child(t, node, .consequent), strict, ignore_null)
 			if first != strict {
@@ -718,7 +722,7 @@ fn rea_returns_only_null(t &estree.EsTree, node int) bool {
 			if at < 0 {
 				continue
 			}
-			if t.typ(at) == .conditional_expression {
+			if rea_typ(t, at) == .conditional_expression {
 				if rea_is_null_literal(t, rh_child(t, at, .consequent))
 					&& rea_is_null_literal(t, rh_child(t, at, .alternate)) {
 					found = true
@@ -727,7 +731,7 @@ fn rea_returns_only_null(t &estree.EsTree, node int) bool {
 				}
 			} else if rea_is_null_literal(t, at) {
 				found = true
-			} else if t.typ(at) != .literal {
+			} else if rea_typ(t, at) != .literal {
 				return false
 			}
 		}
@@ -748,26 +752,29 @@ fn (f &ReaFile) is_es5_component(node int) bool {
 	if callee < 0 {
 		return false
 	}
-	if t.typ(callee) == .member_expression {
+	if rea_typ(t, callee) == .member_expression {
 		return rh_name(t, rh_child(t, callee, .object)) == f.pragma
 			&& rh_name(t, rh_child(t, callee, .property)) == f.create_class
 	}
-	return t.typ(callee) == .identifier && rh_name(t, callee) == f.create_class
+	return rea_typ(t, callee) == .identifier && rh_name(t, callee) == f.create_class
 }
 
 // is_es6_component is isES6Component: a class that extends `Component` or `PureComponent`, alone or
-// of the pragma.
+// of the pragma, or that says so in its JSDoc comment.
 fn (f &ReaFile) is_es6_component(node int) bool {
 	t := f.t
+	if f.explicit[node] {
+		return true
+	}
 	super_class := rh_child(t, node, .super_class)
 	if super_class < 0 {
 		return false
 	}
-	if t.typ(super_class) == .member_expression {
+	if rea_typ(t, super_class) == .member_expression {
 		return rh_name(t, rh_child(t, super_class, .object)) == f.pragma
 			&& rh_name(t, rh_child(t, super_class, .property)) in ['Component', 'PureComponent']
 	}
-	return t.typ(super_class) == .identifier
+	return rea_typ(t, super_class) == .identifier
 		&& rh_name(t, super_class) in ['Component', 'PureComponent']
 }
 
@@ -839,3 +846,69 @@ const rea_instance_methods = ['getDefaultProps', 'getInitialState', 'getChildCon
 	'componentWillUpdate', 'UNSAFE_componentWillUpdate', 'getSnapshotBeforeUpdate',
 	'componentDidUpdate', 'componentDidCatch', 'componentWillUnmount', 'render']
 const rea_static_methods = ['getDerivedStateFromProps']
+
+// rea_is_function_like is isFunctionLike.
+fn rea_is_function_like(t &estree.EsTree, node int) bool {
+	return node >= 0 && rea_typ(t, node) in [.function_declaration, .function_expression, .arrow_function_expression]
+}
+
+// in_class_declaration: one of the scopes around the node is made by a class declaration
+// (isContextInClass and isFunctionInClass).
+fn (f &ReaFile) in_class_declaration(node int) bool {
+	mut scope := f.scope_of(node)
+	for scope >= 0 {
+		if rh_is(f.t, f.blocks[scope], .class_declaration) {
+			return true
+		}
+		scope = f.upper(scope)
+	}
+	return false
+}
+
+// rea_starts_lower is `name[0] !== name[0].toUpperCase()`.
+fn rea_starts_lower(name string) bool {
+	if name == '' || name[0] < 0x80 {
+		return name != '' && name[0] >= `a` && name[0] <= `z`
+	}
+	first := utf16_units(name)[..1]
+	return jsregexp.js_to_upper(first) != first
+}
+
+// ReaGlob is a pattern of minimatch 3.1.5 without options, for texts without `/`.
+struct ReaGlob {
+	comment bool
+	negated bool
+	glob    globs.Glob
+}
+
+fn new_rea_glob(pattern string) !ReaGlob {
+	text := pattern.trim_space()
+	if pattern.starts_with('#') || text.starts_with('#') {
+		return ReaGlob{
+			comment: true
+		}
+	}
+	plain := text.trim_left('!')
+	return ReaGlob{
+		negated: (text.len - plain.len) % 2 == 1
+		glob:    globs.new_glob(plain)!
+	}
+}
+
+fn (g ReaGlob) matches(text string) bool {
+	return !g.comment && g.glob.matches(text) != g.negated
+}
+
+fn rea_globs(patterns []string) ![]ReaGlob {
+	mut out := []ReaGlob{}
+	for pattern in patterns {
+		out << new_rea_glob(pattern)!
+	}
+	return out
+}
+
+// rea_typ is the type of a node, and one that is equal to none for no node.
+@[inline]
+fn rea_typ(t &estree.EsTree, node int) estree.NodeType {
+	return if node < 0 { unsafe { estree.NodeType(-1) } } else { t.typ(node) }
+}

@@ -27,10 +27,10 @@ fn rffp_is_allowed(t &estree.EsTree, node int) bool {
 	mut property := -1
 	mut parent := t.nodes[node].parent
 	for parent >= 0 {
-		if assignment < 0 && t.typ(parent) == .assignment_expression {
+		if assignment < 0 && rea_typ(t, parent) == .assignment_expression {
 			assignment = parent
 		}
-		if property < 0 && t.typ(parent) == .property_definition {
+		if property < 0 && rea_typ(t, parent) == .property_definition {
 			property = parent
 		}
 		parent = t.nodes[parent].parent
@@ -50,20 +50,20 @@ fn (mut c Checker) lint_react_forbid_foreign_prop_types(root C.vt_node, abs_path
 		}
 		node := step.node
 		mut reported := -1
-		if t.typ(node) == .member_expression {
+		if rea_typ(t, node) == .member_expression {
 			property := rh_child(t, node, .property)
-			named := if t.typ(property) == .identifier {
+			named := if rea_typ(t, property) == .identifier {
 				!(t.flag(node, .computed) or { false }) && rh_name(t, property) == 'propTypes'
 			} else {
-				t.typ(property) == .literal && rea_string_value(t, property) or { '' } == 'propTypes'
+				rea_typ(t, property) == .literal && rea_string_value(t, property) or { '' } == 'propTypes'
 			}
 			if named && !rea_is_assignment_left(t, node)
 				&& !(allow_in_prop_types && rffp_is_allowed(t, node)) {
 				reported = property
 			}
-		} else if t.typ(node) == .object_pattern {
+		} else if rea_typ(t, node) == .object_pattern {
 			for property in t.list(node, .properties) or { []int{} } {
-				if t.typ(property) == .property
+				if rea_typ(t, property) == .property
 					&& rh_name(t, rh_child(t, property, .key)) == 'propTypes' {
 					reported = property
 					break

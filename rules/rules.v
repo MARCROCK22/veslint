@@ -878,6 +878,21 @@ pub const react_prefer_read_only_props = 'react/prefer-read-only-props'
 pub const react_forbid_foreign_prop_types = 'react/forbid-foreign-prop-types'
 pub const react_no_arrow_function_lifecycle = 'react/no-arrow-function-lifecycle'
 pub const react_no_direct_mutation_state = 'react/no-direct-mutation-state'
+pub const react_prop_types = 'react/prop-types'
+pub const react_no_unused_prop_types = 'react/no-unused-prop-types'
+pub const react_prefer_exact_props = 'react/prefer-exact-props'
+pub const react_require_default_props = 'react/require-default-props'
+pub const react_static_property_placement = 'react/static-property-placement'
+pub const react_hook_use_state = 'react/hook-use-state'
+pub const react_forbid_component_props = 'react/forbid-component-props'
+pub const react_require_optimization = 'react/require-optimization'
+pub const react_no_typos = 'react/no-typos'
+pub const react_jsx_no_constructed_context_values = 'react/jsx-no-constructed-context-values'
+pub const react_display_name = 'react/display-name'
+pub const react_function_component_definition = 'react/function-component-definition'
+pub const react_forbid_prop_types = 'react/forbid-prop-types'
+pub const react_destructuring_assignment = 'react/destructuring-assignment'
+pub const react_prefer_stateless_function = 'react/prefer-stateless-function'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1145,7 +1160,12 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
 	jsx_a11y_alt_text, react_no_object_type_as_default_prop, react_require_render_return,
 	react_default_props_match_prop_types, react_prefer_read_only_props,
-	react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state]
+	react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state,
+	react_prop_types, react_no_unused_prop_types, react_prefer_exact_props,
+	react_require_default_props, react_static_property_placement, react_hook_use_state,
+	react_forbid_component_props, react_require_optimization, react_no_typos,
+	react_jsx_no_constructed_context_values, react_display_name, react_function_component_definition,
+	react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1373,7 +1393,12 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
 	jsx_a11y_alt_text, react_no_object_type_as_default_prop, react_require_render_return,
 	react_default_props_match_prop_types, react_prefer_read_only_props,
-	react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state]
+	react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state,
+	react_prop_types, react_no_unused_prop_types, react_prefer_exact_props,
+	react_require_default_props, react_static_property_placement, react_hook_use_state,
+	react_forbid_component_props, react_require_optimization, react_no_typos,
+	react_jsx_no_constructed_context_values, react_display_name, react_function_component_definition,
+	react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2261,6 +2286,21 @@ pub const default_options = {
 	react_forbid_foreign_prop_types:                     '[]'
 	react_no_arrow_function_lifecycle:                   '[]'
 	react_no_direct_mutation_state:                      '[]'
+	react_prop_types:                                    '[]'
+	react_no_unused_prop_types:                          '[]'
+	react_prefer_exact_props:                            '[]'
+	react_require_default_props:                         '[]'
+	react_static_property_placement:                     '[]'
+	react_hook_use_state:                                '[]'
+	react_forbid_component_props:                        '[]'
+	react_require_optimization:                          '[]'
+	react_no_typos:                                      '[]'
+	react_jsx_no_constructed_context_values:             '[]'
+	react_display_name:                                  '[]'
+	react_function_component_definition:                 '[]'
+	react_forbid_prop_types:                             '[]'
+	react_destructuring_assignment:                      '[]'
+	react_prefer_stateless_function:                     '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3334,6 +3374,21 @@ pub fn message(rule string, finding Finding) string {
 		react_forbid_foreign_prop_types { rffp_messages }
 		react_no_arrow_function_lifecycle { rnaf_messages }
 		react_no_direct_mutation_state { rndm_messages }
+		react_prop_types { rpty_messages }
+		react_no_unused_prop_types { rnup_messages }
+		react_prefer_exact_props { rpep_messages }
+		react_require_default_props { rrdp_messages }
+		react_static_property_placement { rspp_messages }
+		react_hook_use_state { rhus_messages }
+		react_forbid_component_props { rfcp_messages }
+		react_require_optimization { rreo_messages }
+		react_no_typos { rnty_messages }
+		react_jsx_no_constructed_context_values { rjcc_messages }
+		react_display_name { rdnm_messages }
+		react_function_component_definition { rfcd_messages }
+		react_forbid_prop_types { rfpt_messages }
+		react_destructuring_assignment { rdas_messages }
+		react_prefer_stateless_function { rpsf_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6238,6 +6293,51 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		react_no_direct_mutation_state {
 			return c.lint_react_no_direct_mutation_state(root, abs_path, mut stats)!
+		}
+		react_prop_types {
+			return c.lint_react_prop_types(root, abs_path, mut stats)!
+		}
+		react_no_unused_prop_types {
+			return c.lint_react_no_unused_prop_types(root, abs_path, mut stats)!
+		}
+		react_prefer_exact_props {
+			return c.lint_react_prefer_exact_props(root, abs_path, mut stats)!
+		}
+		react_require_default_props {
+			return c.lint_react_require_default_props(root, abs_path, mut stats)!
+		}
+		react_static_property_placement {
+			return c.lint_react_static_property_placement(root, abs_path, mut stats)!
+		}
+		react_hook_use_state {
+			return c.lint_react_hook_use_state(root, abs_path, mut stats)!
+		}
+		react_forbid_component_props {
+			return c.lint_react_forbid_component_props(root, abs_path, mut stats)!
+		}
+		react_require_optimization {
+			return c.lint_react_require_optimization(root, abs_path, mut stats)!
+		}
+		react_no_typos {
+			return c.lint_react_no_typos(root, abs_path, mut stats)!
+		}
+		react_jsx_no_constructed_context_values {
+			return c.lint_react_jsx_no_constructed_context_values(root, abs_path, mut stats)!
+		}
+		react_display_name {
+			return c.lint_react_display_name(root, abs_path, mut stats)!
+		}
+		react_function_component_definition {
+			return c.lint_react_function_component_definition(root, abs_path, mut stats)!
+		}
+		react_forbid_prop_types {
+			return c.lint_react_forbid_prop_types(root, abs_path, mut stats)!
+		}
+		react_destructuring_assignment {
+			return c.lint_react_destructuring_assignment(root, abs_path, mut stats)!
+		}
+		react_prefer_stateless_function {
+			return c.lint_react_prefer_stateless_function(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

@@ -33,17 +33,17 @@ fn (mut c Checker) lint_react_require_render_return(root C.vt_node, abs_path str
 		if step.leave {
 			continue
 		}
-		if t.typ(node) == .return_statement {
+		if rea_typ(t, node) == .return_statement {
 			mut depth := 0
 			mut ancestor := t.nodes[node].parent
 			for ancestor >= 0 {
-				if rea_is_function_type(t.typ(ancestor)) {
+				if rea_is_function_type(rea_typ(t, ancestor)) {
 					depth++
 				}
 				if depth > 1 {
 					break
 				}
-				if t.typ(ancestor) in [.method_definition, .property, .property_definition,
+				if rea_typ(t, ancestor) in [.method_definition, .property, .property_definition,
 					.accessor_property, .ts_abstract_method_definition,
 					.ts_abstract_property_definition, .ts_abstract_accessor_property]
 					&& rea_property_name(t, ancestor) == 'render' {
@@ -51,7 +51,7 @@ fn (mut c Checker) lint_react_require_render_return(root C.vt_node, abs_path str
 				}
 				ancestor = t.nodes[ancestor].parent
 			}
-		} else if t.typ(node) == .arrow_function_expression && t.flag(node, .expression) or { true }
+		} else if rea_typ(t, node) == .arrow_function_expression && t.flag(node, .expression) or { true }
 			&& rea_property_name(t, t.nodes[node].parent) == 'render' {
 			d.mark(node, 'hasReturnStatement', true)
 		}

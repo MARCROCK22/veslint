@@ -421,6 +421,18 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		jsx_a11y_alt_text { jalt_check_options(options)! }
 		react_default_props_match_prop_types { rdpm_check_options(options)! }
 		react_forbid_foreign_prop_types { rffp_check_options(options)! }
+		react_prop_types { rpty_check_options(options)! }
+		react_no_unused_prop_types { rnup_check_options(options)! }
+		react_require_default_props { rrdp_check_options(options)! }
+		react_static_property_placement { rspp_check_options(options)! }
+		react_hook_use_state { rhus_check_options(options)! }
+		react_forbid_component_props { rfcp_check_options(options)! }
+		react_require_optimization { rreo_check_options(options)! }
+		react_display_name { rdnm_check_options(options)! }
+		react_function_component_definition { rfcd_check_options(options)! }
+		react_forbid_prop_types { rfpt_check_options(options)! }
+		react_destructuring_assignment { rdas_check_options(options)! }
+		react_prefer_stateless_function { rpsf_check_options(options)! }
 		else { return false }
 	}
 	return true
