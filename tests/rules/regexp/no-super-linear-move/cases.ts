@@ -14,6 +14,15 @@ export const a12 = /(?:a(?!b))+c/;
 export const t1 = 'a'.replace(/\s+$/, '');
 export const a14 = /(?:(?!x)\p{L})+-/u;
 export const a15 = /(?:a\b|b)+-/;
+// refa chooses the flags of the attack string.
+export const c1 = /(?!\d)\w+(?=\s*\()/;
+export const c2 = /(?!\d)\w+(?=\s*\()/i;
+export const c3 = /[A-Za-z][A-Za-z0-9]*(?=\()/;
+export const c4 = /[-_a-z\xA0-￿][-\w\xA0-￿]*(?=\s*:)/i;
+export const c5 = /[\wſ]*b/iu;
+export const c6 = /[\d.-]+(?=,)/;
+export const c7 = /[a-f\d]+(?=,)/;
+export const c8 = /(?!\d)[$\w]*(?=,)/v;
 // Not reported.
 export const b1 = /a*/;
 export const b2 = /a*b/y;

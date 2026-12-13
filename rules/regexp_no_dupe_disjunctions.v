@@ -92,8 +92,17 @@ enum RxnddRelation {
 struct RxnddAutomaton {
 	alternative int
 	partial     bool
+	// What it can start with, before anything is appended to it, and whether it accepts the empty string.
+	first &refa.CharSet
+	empty bool
 mut:
 	nfa &refa.Nfa
+}
+
+// starts_apart tells that the alternatives have no string in common because of their first
+// characters, without comparing the automata: a list of keywords has thousands of pairs.
+fn (x &RxnddAutomaton) starts_apart(other &RxnddAutomaton) bool {
+	return !(x.empty && other.empty) && x.first.is_disjoint_with(other.first)
 }
 
 // RxnddInfo is a FilterInfo.
@@ -243,7 +252,7 @@ fn (mut f RxnddFinder) find(alternatives []int, info RxnddInfo) ![]RxnddResult {
 		current := f.automaton_of(alternative)
 		mut overlapping := []RxnddAutomaton{}
 		for p in previous {
-			if !refa.is_disjoint_with(current.nfa, p.nfa)! {
+			if !current.starts_apart(p) && !refa.is_disjoint_with(current.nfa, p.nfa)! {
 				overlapping << p
 			}
 		}
@@ -343,16 +352,18 @@ fn (mut f RxnddFinder) find_prefixes(mut alternatives []RxnddAutomaton) ![]Rxndd
 
 // automaton_of ports toNFA.
 fn (mut f RxnddFinder) automaton_of(alternative int) RxnddAutomaton {
-	nfa, partial := f.try_automaton_of(alternative) or {
-		return RxnddAutomaton{
-			alternative: alternative
-			partial:     true
-			nfa:         refa.empty_nfa(f.parser.max_character)
-		}
+	mut nfa := refa.empty_nfa(f.parser.max_character)
+	mut partial := true
+	if made, is_partial := f.try_automaton_of(alternative) {
+		nfa = unsafe { made }
+		partial = is_partial
 	}
+	first, empty := nfa.first_characters()
 	return RxnddAutomaton{
 		alternative: alternative
 		partial:     partial
+		first:       first
+		empty:       empty
 		nfa:         nfa
 	}
 }

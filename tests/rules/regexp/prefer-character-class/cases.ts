@@ -39,6 +39,9 @@ export const a34 = new RegExp(
 export const a38 = /(?:a|a)/;
 export const a39 = /(?:a|b|a?|c|d|e)/;
 export const a40 = /a|(?:b|c|d)|e/;
+// The halves of a character, that are elements of their own without the `u` flag.
+export const c1 = /[竈󠄀豆]|[煉󠄁獄]/;
+export const c2 = /[👍]|a|[👎b]/;
 // Not reported.
 export const b1 = /a|b/;
 export const b2 = /(?:a|b)c/;

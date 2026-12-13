@@ -103,9 +103,11 @@ fn (c &Checker) rx_fix_remove_range(t &estree.EsTree, re &RxRegExp, range RxRang
 	return c.rx_fix_replace_node(t, re, range, '')
 }
 
-// rx_attack is the text of an attack string: the characters, repeated.
+// rx_attack is the text of an attack string: the characters, repeated. scslre writes them without the
+// flags of the pattern: refa takes the `i` flag when it is shorter with it.
 fn (mut c Checker) rx_attack(set &refa.CharSet, flags RxFlags) string {
-	source := c.rx_set_source(set, flags) or { '' }
+	mut tables := c.rx_tables()
+	source := refa.to_source_without_flags(refa.new_character_class(set), mut tables) or { '' }
 	return '/${source}+/${if flags.ignore_case { 'i' } else { '' }}'
 }
 

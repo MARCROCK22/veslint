@@ -652,6 +652,17 @@ fn (mut x Intersection) links(node int) ![]Link {
 	return links
 }
 
+// first_characters are the characters that the accepted words can start with, and whether the empty
+// word is accepted: two automata without a first character in common accept no word in common but
+// that one.
+pub fn (n &Nfa) first_characters() (&CharSet, bool) {
+	mut set := empty_set(n.maximum)
+	for _, out in n.nodes[n.initial].out {
+		set = set.union_with(out)
+	}
+	return set, n.initial in n.finals
+}
+
 // is_disjoint_with is isDisjointWith: no word is accepted by both.
 pub fn is_disjoint_with(left Automaton, right Automaton) !bool {
 	mut x := new_intersection(left, right, 10_000)!

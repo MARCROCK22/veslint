@@ -35,6 +35,8 @@ tests/rules/regexp/prefer-character-class/cases.ts:36:3	regexp/prefer-character-
 tests/rules/regexp/prefer-character-class/cases.ts:39:24	regexp/prefer-character-class	unexpected	Unexpected the disjunction of single element alternatives. Use character class '[...]' instead.
 tests/rules/regexp/prefer-character-class/cases.ts:40:24	regexp/prefer-character-class	unexpected	Unexpected the disjunction of single element alternatives. Use character class '[...]' instead.
 tests/rules/regexp/prefer-character-class/cases.ts:41:26	regexp/prefer-character-class	unexpected	Unexpected the disjunction of single element alternatives. Use character class '[...]' instead.
+tests/rules/regexp/prefer-character-class/cases.ts:43:20	regexp/prefer-character-class	unexpected	Unexpected the disjunction of single element alternatives. Use character class '[...]' instead.
+tests/rules/regexp/prefer-character-class/cases.ts:44:20	regexp/prefer-character-class	unexpected	Unexpected the disjunction of single element alternatives. Use character class '[...]' instead.
 tests/rules/regexp/prefer-character-class/many/cases.ts:2:20	regexp/prefer-character-class	unexpected	Unexpected the disjunction of single element alternatives. Use character class '[...]' instead.
 tests/rules/regexp/prefer-character-class/many/cases.ts:3:20	regexp/prefer-character-class	unexpected	Unexpected the disjunction of single element alternatives. Use character class '[...]' instead.
 tests/rules/regexp/prefer-character-class/many/cases.ts:4:20	regexp/prefer-character-class	unexpected	Unexpected the disjunction of single element alternatives. Use character class '[...]' instead.

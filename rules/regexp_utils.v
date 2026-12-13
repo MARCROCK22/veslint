@@ -328,6 +328,13 @@ fn rx_bytes_after_units(src string, from int, units int) int {
 	mut i := from
 	mut u := 0
 	for u < units && i < src.len {
+		// Eight ASCII characters at a time: a rule can report each character of a long pattern.
+		if u + 8 <= units && i + 8 <= src.len
+			&& unsafe { *&u64(src.str + i) } & 0x8080808080808080 == 0 {
+			i += 8
+			u += 8
+			continue
+		}
 		b := src[i]
 		size := if b < 0x80 {
 			1
@@ -625,10 +632,12 @@ fn rx_escape(kind RxReplaceKind, text string) string {
 
 // rx_replace_fix ports PatternReplaceRange#replace.
 // The halves of the characters the range splits are written again around the text: the result is
-// the one of ESLint's fix, whose range and text are the half's.
+// the one of ESLint's fix, whose range and text are the half's. The halves that the text has one after
+// the other, of elements a rule puts together, are one character.
 fn rx_replace_fix(range RxReplaceRange, text string) Fix {
 	escaped := rx_escape(range.kind, text)
-	if range.head == 0 && range.tail == 0 {
+	// 0xED starts a half in WTF-8.
+	if range.head == 0 && range.tail == 0 && !escaped.contains_u8(0xed) {
 		return fix_replace_range(range.start, range.end, escaped)
 	}
 	mut units := []u16{}
