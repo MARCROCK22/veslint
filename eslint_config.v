@@ -1038,11 +1038,11 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 	for item in (object['files'] or { json2.Any([]json2.Any{}) }).as_array() {
 		entry := item.as_map()
 		file_path := (entry['path'] or { json2.Any('') }).str()
-		by_path[if os.is_abs_path(file_path) {
+		by_path[os.abs_path(if os.is_abs_path(file_path) {
 			file_path
 		} else {
-			os.abs_path(os.join_path(base_dir, file_path))
-		}] = item
+			os.join_path(base_dir, file_path)
+		})] = item
 	}
 	mut file_config := map[string]int{}
 	mut file_notes := map[string]string{}

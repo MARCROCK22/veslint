@@ -10,6 +10,11 @@ import os
 import subprocess
 import sys
 
+# in_json is a path as a JSON string has it.
+def in_json(path):
+    return json.dumps(path, ensure_ascii=False)[1:-1]
+
+
 # The answers are compared byte for byte: `\n` also on Windows, where Python would write `\r\n`.
 sys.stdout.reconfigure(newline='\n')
 veslint, cwd, requests_file = sys.argv[1:4]
@@ -19,7 +24,7 @@ server = subprocess.Popen([os.path.abspath(veslint), '--server'], cwd=cwd, stdin
 for line in open(requests_file, encoding='utf-8'):
     if not line.strip():
         continue
-    line = line.replace('<cwd>', cwd)
+    line = line.replace('<cwd>', in_json(cwd))
     request = json.loads(line) if line.lstrip().startswith('{') else None
     if isinstance(request, dict) and 'write' in request:
         with open(request['write'], 'w', encoding='utf-8', newline='') as f:
@@ -30,7 +35,7 @@ for line in open(requests_file, encoding='utf-8'):
     answer = server.stdout.readline()
     if not answer:
         sys.exit(f'the server exited without answering: {server.stderr.read()}')
-    print(json.dumps(json.loads(answer), ensure_ascii=False).replace(cwd, '<cwd>'))
+    print(json.dumps(json.loads(answer), ensure_ascii=False).replace(in_json(cwd), '<cwd>'))
 server.stdin.close()
 code = server.wait(timeout=30)
 rest = server.stdout.read()
