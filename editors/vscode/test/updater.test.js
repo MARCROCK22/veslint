@@ -17,12 +17,14 @@ const binary = path.join(root, 'veslint');
 const linux = process.platform === 'linux' && process.arch === 'x64';
 
 test('the package of each platform', () => {
-  assert.deepEqual(updater.platformPackage('linux', 'x64'), { suffix: 'linux-x64', extension: '.tar.gz', executable: 'veslint' });
+  assert.deepEqual(updater.platformPackage('linux', 'x64', false), { suffix: 'linux-x64', extension: '.tar.gz', executable: 'veslint' });
   assert.deepEqual(updater.platformPackage('win32', 'x64'), { suffix: 'win32-x64', extension: '.zip', executable: 'veslint.exe' });
   assert.deepEqual(updater.platformPackage('darwin', 'arm64'), { suffix: 'darwin-arm64', extension: '.tar.gz', executable: 'veslint' });
   assert.deepEqual(updater.platformPackage('darwin', 'x64'), { suffix: 'darwin-x64', extension: '.tar.gz', executable: 'veslint' });
   assert.equal(updater.platformPackage('freebsd', 'x64'), null);
-  assert.equal(updater.platformPackage('linux', 'arm64'), null);
+  assert.equal(updater.platformPackage('linux', 'arm64', false).suffix, 'linux-arm64');
+  assert.equal(updater.platformPackage('linux', 'arm64', true).suffix, 'linux-arm64-musl');
+  assert.equal(updater.platformPackage('linux', 'ia32'), null);
 });
 
 test('versions: what --version prints, and their order', () => {

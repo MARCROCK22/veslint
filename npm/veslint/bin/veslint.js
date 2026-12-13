@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Runs the veslint binary of this platform, which npm installs with the optional dependency
-// @marcrock22/veslint-<platform>-<arch>, with the same arguments, stdio and exit code.
+// @marcrock22/veslint-<platform>-<arch> (with `-musl` on Alpine), with the same arguments, stdio and
+// exit code.
 'use strict';
 
 const { spawn } = require('node:child_process');
@@ -9,11 +10,25 @@ const path = require('node:path');
 const name = `@marcrock22/veslint-${process.platform}-${process.arch}`;
 const exe = process.platform === 'win32' ? 'veslint.exe' : 'veslint';
 
-let bin;
-try {
-	bin = path.join(path.dirname(require.resolve(`${name}/package.json`)), exe);
-} catch {
-	console.error(`veslint: the package ${name} is not installed. veslint runs on Linux x64 (glibc), macOS (arm64 and x64) and Windows x64; on those, install @marcrock22/veslint again without omitting its optional dependencies.`);
+function binaryOf(name) {
+	try {
+		return path.join(path.dirname(require.resolve(`${name}/package.json`)), exe);
+	} catch {
+		return undefined;
+	}
+}
+
+// With glibc and with musl: package managers install the one of the system, and the ones that do not
+// look at `libc`, both. The one for musl needs no library, so it runs anywhere.
+let bin = binaryOf(name);
+if (process.platform === 'linux') {
+	const static_ = binaryOf(`${name}-musl`);
+	if (static_ && (!bin || !process.report.getReport().header.glibcVersionRuntime)) {
+		bin = static_;
+	}
+}
+if (!bin) {
+	console.error(`veslint: the package ${name} is not installed. veslint runs on Linux and macOS (arm64 and x64) and Windows x64; on those, install @marcrock22/veslint again without omitting its optional dependencies.`);
 	process.exit(1);
 }
 

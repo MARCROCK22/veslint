@@ -53,6 +53,21 @@ jobs:
         working-directory: editors/vscode
         run: npm test
 
+  # The static binary of Linux with musl, run in Alpine.
+  musl:
+    name: linux-x64-musl
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: veslint
+        run: tools/build-musl.sh
+      - name: Check
+        run: docker run --rm -v "$PWD:/veslint" -w /veslint alpine:3.22 ./veslint app.ts | diff - tests/expected/app.txt
+
   # The generated grammar, which the Windows build takes from Linux.
   grammar:
     runs-on: ubuntu-22.04
