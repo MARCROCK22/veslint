@@ -4,6 +4,7 @@ import globs
 import json2
 import os
 import rules
+import tsgo
 
 // An ESLint configuration file (`eslint.config.js`, `.mjs`, `.cjs`, `.ts`…) is JavaScript, so
 // ESLint itself resolves it: veslint runs `bun` once, in the directory of the configuration, with
