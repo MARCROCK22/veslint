@@ -1,7 +1,9 @@
 // The oracle of the React Compiler port (react_compiler/): the compiler bundled in
 // eslint-plugin-react-hooks 7.1.1, loaded from its own file with two changes made in memory:
 // - `debugLogIRs` of the logger is ours, so the IR can be printed after every pass;
-// - the module also exports the internals the scripts here need (`__rcc`).
+// - the module also exports the internals the scripts here need (`__rcc`). `resetShapes` makes the ids
+//   of the types a file defines (`<generated_111>`) start again for every file; the counter is the
+//   process's.
 // PrintReactiveFunction is not in the bundle (nothing there prints reactive functions): it is taken
 // from the repository's TypeScript, with its types stripped, and bound to the bundle's functions.
 import fs from 'node:fs';
@@ -40,7 +42,7 @@ export const published = loadModule(bundle, (text) => text);
 
 const patched = loadModule(bundle, (text) => {
 	text = replaceOnce(text, 'options.logger = {\n        logEvent: (eventFilename, event) => {', 'options.logger = {\n        debugLogIRs: (value) => { var _a; (_a = module.exports.__rcc.onIR) === null || _a === void 0 ? void 0 : _a.call(null, value); },\n        logEvent: (eventFilename, event) => {');
-	return replaceOnce(text, 'module.exports = plugin;\n', `module.exports = plugin;\nmodule.exports.__rcc = { onIR: null, ${exported.map((n) => `${n}: typeof ${n} === 'undefined' ? undefined : ${n}`).join(', ')} };\n`);
+	return replaceOnce(text, 'module.exports = plugin;\n', `module.exports = plugin;\nconst __anonStart = nextAnonId;\nmodule.exports.__rcc = { onIR: null, resetShapes: () => { nextAnonId = __anonStart; }, ${exported.map((n) => `${n}: typeof ${n} === 'undefined' ? undefined : ${n}`).join(', ')} };\n`);
 });
 
 export const rcc = patched.__rcc;
@@ -129,6 +131,7 @@ export function compile(text, filename, mode, userOpts = {}) {
 	const sourceCode = sourceCodeOf(text, filename);
 	if (typeof sourceCode === 'string') return { skipped: sourceCode };
 	text = sourceCode.text;
+	rcc.resetShapes();
 	const bad = babelError(text, filename);
 	const out = [];
 	const tags = new Map();

@@ -1,0 +1,113 @@
+module main
+
+// The V side of tests/react-compiler/compare.mjs: runs react_compiler/ over files and prints what
+// tests/react-compiler/oracle.mjs prints for them.
+//
+//   react_compiler_dump dump <mode> <list>     mode: all or infer (see oracle_lib.mjs). The list has a
+//                                              `<path>\t<name ESLint gives the file>` per line. Prints
+//                                              `@@file <name>` and the dump of each
+//   react_compiler_dump babel <list>           the tree and the scopes, for babel_diff.mjs
+//   react_compiler_dump time <list> [<runs>]   the time of every file, without any text
+import os
+import time
+import offsets
+import treesitter
+import estree
+import tsgo
+import jsregexp
+import react_compiler
+
+fn read_source(path string) string {
+	raw := os.read_file(path) or { return '' }
+	text, _ := offsets.decode_utf8(raw)
+	src, _ := offsets.strip_bom(text)
+	return src
+}
+
+struct Parsers {
+	ts  treesitter.Parser
+	tsx treesitter.Parser
+}
+
+fn new_parsers() Parsers {
+	for tsx in [false, true] {
+		tables := treesitter.converter_tables(tsx)
+		tsgo.convert_language(tsx, tables.language, tables.symbol, tables.field)
+	}
+	return Parsers{
+		ts:  treesitter.new_parser() or { panic(err) }
+		tsx: treesitter.new_tsx_parser() or { panic(err) }
+	}
+}
+
+fn (p &Parsers) estree(src string, name string) !estree.EsTree {
+	parser := if name.ends_with('x') { &p.tsx } else { &p.ts }
+	converted := tsgo.convert(src, parser.is_tsx(), false)
+	if converted.status != .rows {
+		return error('not TypeScript: ${converted.status}')
+	}
+	tree := parser.adopt_rows(converted.rows, converted.count)!
+	defer {
+		treesitter.rows_free(tree)
+	}
+	return estree.convert_with(treesitter.root_node(tree), src, name.ends_with('x'), estree.Options{
+		module:       true
+		regexp_valid: fn (pattern string, flags string) bool {
+			return jsregexp.regexp_new(estree.utf16_units(pattern), flags) != none
+		}
+	})!
+}
+
+fn run(p &Parsers, path string, name string, options react_compiler.Options) !react_compiler.Result {
+	src := read_source(path)
+	t := p.estree(src, name)!
+	return react_compiler.run(react_compiler.new_program(&t, src, name, options)!)
+}
+
+fn main() {
+	if os.args.len < 3 {
+		eprintln('usage: react_compiler_dump dump|babel|time …')
+		exit(2)
+	}
+	parsers := new_parsers()
+	mut options := react_compiler.Options{
+		trace: os.args[1] == 'dump'
+	}
+	list := if os.args[1] == 'dump' { os.args[3] } else { os.args[2] }
+	if os.args[1] == 'dump' && os.args[2] == 'all' {
+		options.compilation_mode = .all
+		options.assume_react_code = true
+	}
+	for line in os.read_lines(list) or { panic(err) } {
+		path, name := line.split_once('\t') or { continue }
+		match os.args[1] {
+			'dump' {
+				println('@@file ${name}')
+				flush_stdout()
+				result := run(&parsers, path, name, options) or {
+					println('@@skipped ${err}')
+					continue
+				}
+				println(result.dump)
+			}
+			'babel' {
+				println('@@file ${name}')
+				flush_stdout()
+				src := read_source(path)
+				t := parsers.estree(src, name) or {
+					println('@@skipped ${err}')
+					continue
+				}
+				println(react_compiler.dump_babel(&t))
+			}
+			else {
+				runs := if os.args.len > 3 { os.args[3].int() } else { 1 }
+				start := time.now()
+				for _ in 0 .. runs {
+					run(&parsers, path, name, options) or { break }
+				}
+				println('${f64(time.since(start).microseconds()) / 1000 / runs:.2f}\t${name}')
+			}
+		}
+	}
+}

@@ -1,0 +1,111 @@
+module react_compiler
+
+// Port of Pipeline.ts: the passes a function goes through, in order.
+
+fn (mut c ProgramContext) new_environment(item FunctionToCompile) &Environment {
+	if isnil(c.default_shapes) {
+		c.default_shapes = default_shapes()
+	}
+	c.logged_errors = 0
+	if c.options.trace {
+		c.dump.write_string('@@fn ${c.compiled}\n')
+	}
+	c.compiled++
+	return &Environment{
+		fn_type:             item.fn_type
+		config:              &c.options.environment
+		parent_function:     item.func
+		program_context:     c
+		shapes:              c.default_shapes
+		last_pass:           'start'
+		context_identifiers: map[voidptr]bool{}
+	}
+}
+
+// compile compiles the function of the environment and gives the name of the result. The errors of the
+// passes are in env.errors; what a pass throws is the error here.
+fn (mut env Environment) compile() !string {
+	env.context_identifiers = find_context_identifiers(env.parent_function)!
+	mut hir := lower_function_to_hir(env.parent_function, mut env, unsafe { nil }, map[voidptr]SourceLocation{})!
+	env.log_hir('HIR', hir)
+	return hir.id
+}
+
+// log_hir notes that a pass ended and, with options.trace, writes its result as the oracle does: the
+// errors recorded since the last one, and the IR.
+fn (mut env Environment) log_hir(name string, func &HIRFunction) {
+	env.log_pass(name, fn [func] () string {
+		return print_function_with_outlined(func)
+	})
+}
+
+// log_reactive is log_hir for a reactive function.
+fn (mut env Environment) log_reactive(name string, func &ReactiveFunction) {
+	env.log_pass(name, fn [func] () string {
+		return print_reactive_function_with_outlined(func)
+	})
+}
+
+fn (mut env Environment) log_pass(name string, text fn () string) {
+	env.last_pass = name
+	mut c := env.program_context
+	if !c.options.trace {
+		return
+	}
+	if env.errors.len > c.logged_errors {
+		c.dump.write_string('@@errors ${name}\n')
+		for d in env.errors[c.logged_errors..] {
+			c.dump.write_string('{${c.diagnostic_json(d)}}\n')
+		}
+		c.logged_errors = env.errors.len
+	}
+	c.dump.write_string('@@pass ${name}\n')
+	c.dump.write_string(text())
+	c.dump.write_string('\n')
+}
+
+fn loc_json(loc SourceLocation) string {
+	if loc.is_generated() {
+		return 'null'
+	}
+	return '[${loc.start_line},${loc.start_column},${loc.end_line},${loc.end_column}]'
+}
+
+fn (mut c ProgramContext) diagnostic_json(d &Diagnostic) string {
+	if c.lines.len == 0 {
+		c.lines = split_lines(c.source)
+	}
+	mut suggestions := []string{}
+	for s in d.suggestions {
+		suggestions << '{"op":${int(s.op)},"range":[${utf16_len(c.source[..s.start])},${utf16_len(c.source[..s.end])}],"text":${json_string(s.text)},"description":${json_string(s.description)}}'
+	}
+	return '"category":"${d.category.text()}","loc":${loc_json(d.primary_location())},"message":${json_string(d.message(c.lines, c.filename))},"suggestions":[${suggestions.join(',')}]'
+}
+
+// dump_events writes the events as the oracle does, one JSON per line.
+fn (mut c ProgramContext) dump_events() {
+	c.dump.write_string('@@events\n')
+	for e in c.events {
+		c.dump.write_string(match e.kind {
+			.compile_error {
+				'{"kind":"CompileError","after":"${e.detail.after}",${c.diagnostic_json(e.detail)}}\n'
+			}
+			.compile_success {
+				'{"kind":"CompileSuccess","loc":${loc_json(e.loc)},"name":${if e.name == '' {
+					'null'
+				} else {
+					json_string(e.name)
+				}}}\n'
+			}
+			.compile_skip {
+				'{"kind":"CompileSkip","loc":${loc_json(e.loc)},"reason":${json_string(e.reason)}}\n'
+			}
+			.compile_unexpected_throw {
+				'{"kind":"CompileUnexpectedThrow","loc":${loc_json(e.loc)}}\n'
+			}
+			.pipeline_error {
+				'{"kind":"PipelineError","reason":${json_string(e.reason)}}\n'
+			}
+		})
+	}
+}
