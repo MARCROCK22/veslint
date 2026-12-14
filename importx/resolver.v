@@ -14,9 +14,13 @@ pub struct Modules {
 pub mut:
 	// The names of the `declare module '…'` of the declaration files, by path (no-duplicates).
 	declared map[string][]string
+	// facts are the facts of the modules, which the threads of a run share.
+	facts &FactsStore = unsafe { nil }
 mut:
 	files     &Files = &Files{}
 	resolvers map[string]&Resolver
+	graphs    map[string]&ModuleGraph
+	interop   map[string]bool
 }
 
 pub fn new_modules(category_for ExportsCategory) &Modules {
@@ -30,23 +34,59 @@ pub fn (mut m Modules) forget() {
 	m.files.forget()
 	m.resolvers.clear()
 	m.declared.clear()
+	m.graphs.clear()
+	m.interop.clear()
+	if m.facts != unsafe { nil } {
+		m.facts.forget()
+	}
 }
 
 // resolver is the Resolver of some settings in the directory ESLint runs in.
 pub fn (mut m Modules) resolver(settings map[string]json2.Any, cwd string) &Resolver {
+	own := own_settings(settings)
+	return m.resolver_of(own, settings_key(own, cwd), cwd)
+}
+
+// own_settings are the settings of the plugin.
+fn own_settings(settings map[string]json2.Any) map[string]json2.Any {
 	mut own := map[string]json2.Any{}
 	for key, value in settings {
 		if key.starts_with('import-x/') {
 			own[key] = value
 		}
 	}
-	key := cwd + '\0' + json2.encode(own)
+	return own
+}
+
+fn settings_key(own map[string]json2.Any, cwd string) string {
+	return if own.len == 0 { cwd } else { cwd + '\0' + json2.encode(own) }
+}
+
+fn (mut m Modules) resolver_of(own map[string]json2.Any, key string, cwd string) &Resolver {
 	if known := m.resolvers[key] {
 		return known
 	}
 	made := new_resolver(own, cwd, m.category_for, mut m.files)
 	m.resolvers[key] = made
 	return made
+}
+
+// graph gives what a rule asks of the modules of a file with some settings.
+pub fn (mut m Modules) graph(settings map[string]json2.Any, cwd string, given GraphSettings, file string) &ModuleGraph {
+	own := own_settings(settings)
+	base := settings_key(own, cwd)
+	key := '${base}\0${int(given.parser)}${int(given.jsx)}${given.tsconfigs.join('\0')}'
+	mut found := m.graphs[key] or {
+		made := new_graph(own, given, m.resolver_of(own, base, cwd), m.facts, m.es_module_interop(if given.tsconfigs.len == 0 {
+			[cwd]
+		} else {
+			given.tsconfigs
+		}))
+		m.graphs[key] = made
+		made
+	}
+	found.context_file = file
+	return found
 }
 
 // ResolverKind is what implements a resolver of the settings.
