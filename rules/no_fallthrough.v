@@ -115,7 +115,6 @@ fn (mut c Checker) lint_no_fallthrough(root C.vt_node, abs_path string, mut stat
 // nft_check reports the cases of the switch statements of the tree, from its code path events.
 fn (mut c Checker) nft_check(an &codepath.Analysis, t &estree.EsTree, opts NftOptions, mut stats Stats) []Finding {
 	mut findings := []Finding{}
-	tokens := c.source_tokens(t.nodes[t.root].ts)
 	mut previous := ?NftPreviousCase(none)
 	mut code_path_segments := [][]int{}
 	mut current := []int{}
@@ -145,9 +144,13 @@ fn (mut c Checker) nft_check(an &codepath.Analysis, t &estree.EsTree, opts NftOp
 				}
 				stats.checked++
 				if prev := previous {
-					if t.nodes[prev.node].parent == t.nodes[ev.node].parent {
-						comment := c.nft_fallthrough_comment(t, tokens, prev.node, ev.node,
-							opts.comment_pattern)
+					// The comment says something of these only (the tokens of the file are built on first
+					// use).
+					asks := prev.is_fallthrough
+						|| (opts.report_unused_fallthrough_comment && !prev.is_switch_exit_reachable)
+					if asks && t.nodes[prev.node].parent == t.nodes[ev.node].parent {
+						comment := c.nft_fallthrough_comment(t, c.source_tokens(t.nodes[t.root].ts),
+							prev.node, ev.node, opts.comment_pattern)
 						if prev.is_fallthrough && comment == none {
 							findings << Finding{
 								stmt:       c.es_tree_position(t, ev.node)
@@ -179,9 +182,10 @@ fn (mut c Checker) nft_check(an &codepath.Analysis, t &estree.EsTree, opts NftOp
 				consequent := t.list(node, .consequent) or { []int{} }
 				cases := t.list(t.nodes[node].parent, .cases) or { []int{} }
 				mut blank_lines := false
-				if !opts.allow_empty_case && consequent.len == 0 {
+				if !opts.allow_empty_case && consequent.len == 0
+					&& !nft_no_blank_line_after(c.src, t.nodes[node].end) {
 					// hasBlankLinesBetween(node, sourceCode.getTokenAfter(node))
-					if next := tokens.after(t.nodes[node].end, false) {
+					if next := c.source_tokens(t.nodes[t.root].ts).after(t.nodes[node].end, false) {
 						next_line, _ := t.line_column(next.start)
 						end_line, _ := t.line_column(t.nodes[node].end)
 						blank_lines = next_line > end_line + 1
@@ -271,6 +275,27 @@ fn (c &Checker) nft_fallthrough_comment(t &estree.EsTree, tokens &SourceTokens, 
 		return comments.last()
 	}
 	return none
+}
+
+// nft_no_blank_line_after tells from the text alone, without the tokens of the file (built on first
+// use), that the next token is on the line of `at` or on the next one. False where there is a
+// comment, or may be.
+fn nft_no_blank_line_after(src string, at int) bool {
+	mut lines := 0
+	for i in at .. src.len {
+		match src[i] {
+			` `, `\t` {}
+			`\n` { lines++ }
+			`\r` {
+				if i + 1 == src.len || src[i + 1] != `\n` {
+					return false
+				}
+			}
+			`/` { return false }
+			else { return lines < 2 && src[i] < 0x80 }
+		}
+	}
+	return false
 }
 
 // nft_is_fallthrough_comment ports isFallThroughComment on the value of the comment.

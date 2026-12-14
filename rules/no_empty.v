@@ -33,7 +33,7 @@ fn (mut c Checker) lint_no_empty(root C.vt_node, abs_path string, mut stats Stat
 			// No statement and no comment inside.
 			end := c.es_end(node)
 			if named_children(node).filter(node_kind(it) != 'comment').len > 0
-				|| c.source_tokens(root).comments_inside(node_start(node), end).len > 0 {
+				|| c.ne_has_comment(node_start(node), end) {
 				continue
 			}
 			parent := node_parent(node) or { continue }
@@ -61,7 +61,7 @@ fn (mut c Checker) lint_no_empty(root C.vt_node, abs_path string, mut stats Stat
 		body := node_field(node, 'body') or { continue }
 		body_end := c.es_end(body)
 		if named_children(body).filter(node_kind(it) != 'comment').len > 0
-			|| c.source_tokens(root).comments_inside(node_start(body), body_end).len > 0 {
+			|| c.ne_has_comment(node_start(body), body_end) {
 			continue
 		}
 		data := {
@@ -79,4 +79,10 @@ fn (mut c Checker) lint_no_empty(root C.vt_node, abs_path string, mut stats Stat
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// ne_has_comment: there is a comment in a block or the body of a switch without statements or cases
+// (from `start` to `end`), where a `/` can be nothing else.
+fn (c &Checker) ne_has_comment(start int, end int) bool {
+	return src_view(c.src, start, end).contains('/')
 }
