@@ -36,6 +36,19 @@ SVELTE_PACKAGE = 'build/upstream/svelte/packages/eslint-plugin-svelte'
 PLACEHOLDER = re.compile(r'\{\{([^{}]+?)\}\}')
 
 
+def placed(value, root, code=False):
+    """A value of the cases of eslint-plugin-import-x with the fixtures directory ROOT in place of
+    `<root>`: as a path of the system, and with `/` in the code (`\\` escapes in its strings)."""
+    if isinstance(value, dict):
+        return {k: placed(v, root, code or k in ('code', 'output')) for k, v in value.items()}
+    if isinstance(value, list):
+        return [placed(v, root, code) for v in value]
+    if not isinstance(value, str):
+        return value
+    sep = '/' if code else os.sep
+    return re.sub(r'<root>([\w./@-]*)', lambda m: root.replace(os.sep, sep) + m[1].replace('/', sep), value)
+
+
 def test_file_of(case_id):
     """The test file a case comes from: its id without the case and the run
     (`<file>[/r<n>]/<v|i><n>`)."""
@@ -535,12 +548,12 @@ def main():
         converted = vue or rule.startswith('svelte/')
         with open(os.path.join(ROOT, 'tests/rules', rule, 'upstream.ts.json' if converted else 'upstream.json'), encoding='utf-8') as f:
             text = f.read()
-        # The cases of eslint-plugin-import-x write the fixtures directory `<root>` (in JSON text), and
+        # The cases of eslint-plugin-import-x write the fixtures directory `<root>`, and
         # so do their lines (--lines).
         import_x = rule.startswith('import-x/')
-        if import_x:
-            text = re.sub(r'<root>[\w./@-]*', lambda m: json.dumps(runner.fixtures + m[0][len('<root>'):].replace('/', os.sep))[1:-1], text)
         data = json.loads(text)
+        if import_x:
+            data = placed(data, runner.fixtures)
         messages = data['messages']
         runner.defaults = data.get('languageOptions', {})
         cases = [c for c in data['cases'] if not c.get('skip')]
