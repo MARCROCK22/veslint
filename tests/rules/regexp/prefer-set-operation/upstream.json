@@ -1,0 +1,12 @@
+{"rule": "regexp/prefer-set-operation", "upstream": "eslint-plugin-regexp v3.3.3", "files": ["tests/lib/rules/prefer-set-operation.ts"],
+"messages": {"unexpected":"This lookaround can be combined with '{{char}}' using a set operation."},
+"cases": [
+{"id":"regexp/prefer-set-operation/v0","kind":"valid","code":"/a\\b/","file":"file.ts","tsconfig":"tsconfig.json","via":"project","languageOptions":{"ecmaVersion":"latest","sourceType":"module"}},
+{"id":"regexp/prefer-set-operation/v1","kind":"valid","code":"/a\\b/u","file":"file.ts","tsconfig":"tsconfig.json","via":"project","languageOptions":{"ecmaVersion":"latest","sourceType":"module"}},
+{"id":"regexp/prefer-set-operation/v2","kind":"valid","code":"/a\\b/v","file":"file.ts","tsconfig":"tsconfig.json","via":"project","languageOptions":{"ecmaVersion":"latest","sourceType":"module"}},
+{"id":"regexp/prefer-set-operation/v3","kind":"valid","code":"/(?!a)\\w/","file":"file.ts","tsconfig":"tsconfig.json","via":"project","languageOptions":{"ecmaVersion":"latest","sourceType":"module"}},
+{"id":"regexp/prefer-set-operation/v4","kind":"valid","code":"/(?!a)\\w/u","file":"file.ts","tsconfig":"tsconfig.json","via":"project","languageOptions":{"ecmaVersion":"latest","sourceType":"module"}},
+{"id":"regexp/prefer-set-operation/i0","kind":"invalid","code":"/(?!a)\\w/v","file":"file.ts","tsconfig":"tsconfig.json","via":"project","languageOptions":{"ecmaVersion":"latest","sourceType":"module"},"errors":[{"messageId":"unexpected","message":"This lookaround can be combined with '\\w' using a set operation.","line":1,"column":2,"endLine":1,"endColumn":7,"suggestions":[]}],"output":"/[\\w--a]/v"},
+{"id":"regexp/prefer-set-operation/i1","kind":"invalid","code":"/\\w(?<=\\d)/v","file":"file.ts","tsconfig":"tsconfig.json","via":"project","languageOptions":{"ecmaVersion":"latest","sourceType":"module"},"errors":[{"messageId":"unexpected","message":"This lookaround can be combined with '\\w' using a set operation.","line":1,"column":4,"endLine":1,"endColumn":11,"suggestions":[]}],"output":"/[\\w&&\\d]/v"},
+{"id":"regexp/prefer-set-operation/i2","kind":"invalid","code":"/(?!-)&/v","file":"file.ts","tsconfig":"tsconfig.json","via":"project","languageOptions":{"ecmaVersion":"latest","sourceType":"module"},"errors":[{"messageId":"unexpected","message":"This lookaround can be combined with '&' using a set operation.","line":1,"column":2,"endLine":1,"endColumn":7,"suggestions":[]}],"output":"/[\\&--\\-]/v"}
+]}

@@ -1,0 +1,29 @@
+// Reported.
+export const a1 = /[a-zA-Z]/;
+export const a2 = /[aA][a-zA-Z]/;
+export const a3 = /[aA]/v;
+export const a4 = /[a-zA-Z\d]+/g;
+export const a5 = /[0-9a-fA-F]/gm;
+export const a6 = /\b0[xX][a-fA-F0-9]+\b/;
+export const a7 = /[\q{ab|aB|Ab|AB}]/v;
+export const a8 = /[\q{ab|AB}[aA]]/v;
+export const a9 = new RegExp('[a-zA-Z]');
+export const a10 = new RegExp('[a-zA-Z]', 'g');
+export const a11 = /[aAa]/y;
+export const a12 = /([bB])\1/;
+export const a13 = /[a-zA-Z_$][a-zA-Z0-9_$]*/;
+export const a14 = /[\p{Lu}\p{Ll}]/u;
+export const a15 = /[a-zA-Zé]/;
+export const u1 = /[aA]/.test('a');
+export const u2 = 'a'.replace(/[aA]/g, '');
+// Not reported.
+export const b1 = /regexp/;
+export const b2 = /[aA]/i;
+export const b3 = /[a-z][A-Z]/;
+export const b4 = /[aA]x/;
+export const b5 = /[0-9]/;
+const flags = 'g';
+export const b7 = new RegExp('[aA]', flags + String(Math.random()));
+const part = /[aA]/;
+export const b9 = new RegExp(`${part.source}x`);
+export const b10 = /[a-z]/;

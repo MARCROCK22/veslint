@@ -1,0 +1,33 @@
+// Reported.
+export const a1 = /[acdb]/;
+export const a2 = /[b-da]/;
+export const a3 = /[_\s]/;
+export const a4 = /[\d\w]/;
+export const a5 = /[\p{L}\d]/u;
+export const a6 = /[\p{Lu}\p{Ll}]/u;
+export const a7 = /[\p{Script=Hiragana}\p{Script=Greek}]/u;
+export const a8 = /[\p{ASCII}\p{Alphabetic}\p{Any}]/u;
+export const a9 = /[a-]/;
+export const a10 = /[a^]/;
+export const a11 = /[b^-]/;
+export const a12 = /[ab-]/;
+export const a13 = /[zx-ya]/;
+export const a14 = /[-a+]/;
+export const a15 = /[\W\s]/;
+export const a16 = /[\q{b}a\q{a}]/v;
+export const a17 = /[[b]\q{a}a]/v;
+export const a18 = /[[b][a]]/v;
+export const a19 = /[\q{ab|c}\q{aa}]/v;
+export const a20 = /[\S\s]/;
+export const a21 = /[^b^]/;
+export const a23 = /[c\--a]/;
+export const a24 = /[yaxz]/;
+export const a25 = new RegExp('[ba\\s]');
+export const a26 = new RegExp('[b' + 'a]');
+export const a27 = /[a\-b^]/;
+export const a28 = /[b-]/;
+export const a29 = /[\w-a+]/;
+// Not reported.
+export const b1 = /[abcd]/;
+export const b2 = /[\s\w\d\p{L}a]/u;
+export const b3 = /[^a-z]/;

@@ -1,0 +1,64 @@
+tests/rules/regexp/prefer-range/all/cases.ts:2:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	56	60	a-d	end	2	25
+tests/rules/regexp/prefer-range/all/cases.ts:3:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-f' instead.	fix	84	90	a-f	end	3	27
+tests/rules/regexp/prefer-range/all/cases.ts:4:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'A-D' instead.	fix	114	118	A-D	end	4	25
+tests/rules/regexp/prefer-range/all/cases.ts:4:26	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	119	123	a-d	end	4	30
+tests/rules/regexp/prefer-range/all/cases.ts:4:31	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '0-3' instead.	fix	124	128	0-3	end	4	35
+tests/rules/regexp/prefer-range/all/cases.ts:6:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '1-4' instead.	fix	183	187	1-4	end	6	26
+tests/rules/regexp/prefer-range/all/cases.ts:7:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '\\x61-d' instead.	fix	212	219	\\x61-d	end	7	28
+tests/rules/regexp/prefer-range/all/cases.ts:8:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	254	258	a-d	end	8	36
+tests/rules/regexp/prefer-range/all/cases.ts:9:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	294	303	a-d' + '	end	9	34
+tests/rules/regexp/prefer-range/all/cases.ts:9:39	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	294	303	a-d' + '	end	9	41
+tests/rules/regexp/prefer-range/all/cases.ts:10:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	339	346	a-d	end	10	39
+tests/rules/regexp/prefer-range/all/cases.ts:11:23	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	373	377	a-d	end	11	27
+tests/rules/regexp/prefer-range/all/cases.ts:11:31	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'w-z' instead.	fix	381	385	w-z	end	11	35
+tests/rules/regexp/prefer-range/all/cases.ts:12:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '!-$' instead.	fix	412	416	!-$	end	12	26
+tests/rules/regexp/prefer-range/all/cases.ts:14:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'X-\\\\' instead.	fix	471	477	X-\\\\	end	14	28
+tests/rules/regexp/prefer-range/all/cases.ts:15:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '😀-😃' instead.	fix	509	517	😀-😃	end	15	30
+tests/rules/regexp/prefer-range/all/cases.ts:16:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-h' instead.	fix	543	549	a-h	end	16	28
+tests/rules/regexp/prefer-range/all/cases.ts:17:24	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'd-g' instead.	fix	577	581	d-g	end	17	28
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:2:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	56	60	a-d	end	2	25
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:3:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-f' instead.	fix	84	90	a-f	end	3	27
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:4:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'A-D' instead.	fix	114	118	A-D	end	4	25
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:4:26	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	119	123	a-d	end	4	30
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:4:31	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '0-3' instead.	fix	124	128	0-3	end	4	35
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:6:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '1-4' instead.	fix	183	187	1-4	end	6	26
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:7:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '\\x61-d' instead.	fix	212	219	\\x61-d	end	7	28
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:8:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	254	258	a-d	end	8	36
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:9:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	294	303	a-d' + '	end	9	34
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:9:39	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	294	303	a-d' + '	end	9	41
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:10:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	339	346	a-d	end	10	39
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:11:23	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	373	377	a-d	end	11	27
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:11:31	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'w-z' instead.	fix	381	385	w-z	end	11	35
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:16:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-h' instead.	fix	543	549	a-h	end	16	28
+tests/rules/regexp/prefer-range/alphanumeric/cases.ts:17:24	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'd-g' instead.	fix	577	581	d-g	end	17	28
+tests/rules/regexp/prefer-range/cases.ts:2:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	56	60	a-d	end	2	25
+tests/rules/regexp/prefer-range/cases.ts:3:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-f' instead.	fix	84	90	a-f	end	3	27
+tests/rules/regexp/prefer-range/cases.ts:4:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'A-D' instead.	fix	114	118	A-D	end	4	25
+tests/rules/regexp/prefer-range/cases.ts:4:26	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	119	123	a-d	end	4	30
+tests/rules/regexp/prefer-range/cases.ts:4:31	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '0-3' instead.	fix	124	128	0-3	end	4	35
+tests/rules/regexp/prefer-range/cases.ts:6:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '1-4' instead.	fix	183	187	1-4	end	6	26
+tests/rules/regexp/prefer-range/cases.ts:7:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '\\x61-d' instead.	fix	212	219	\\x61-d	end	7	28
+tests/rules/regexp/prefer-range/cases.ts:8:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	254	258	a-d	end	8	36
+tests/rules/regexp/prefer-range/cases.ts:9:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	294	303	a-d' + '	end	9	34
+tests/rules/regexp/prefer-range/cases.ts:9:39	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	294	303	a-d' + '	end	9	41
+tests/rules/regexp/prefer-range/cases.ts:10:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	339	346	a-d	end	10	39
+tests/rules/regexp/prefer-range/cases.ts:11:23	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	373	377	a-d	end	11	27
+tests/rules/regexp/prefer-range/cases.ts:11:31	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'w-z' instead.	fix	381	385	w-z	end	11	35
+tests/rules/regexp/prefer-range/cases.ts:16:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-h' instead.	fix	543	549	a-h	end	16	28
+tests/rules/regexp/prefer-range/cases.ts:17:24	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'd-g' instead.	fix	577	581	d-g	end	17	28
+tests/rules/regexp/prefer-range/ranges/cases.ts:2:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	56	60	a-d	end	2	25
+tests/rules/regexp/prefer-range/ranges/cases.ts:3:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-f' instead.	fix	84	90	a-f	end	3	27
+tests/rules/regexp/prefer-range/ranges/cases.ts:4:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'A-D' instead.	fix	114	118	A-D	end	4	25
+tests/rules/regexp/prefer-range/ranges/cases.ts:4:26	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	119	123	a-d	end	4	30
+tests/rules/regexp/prefer-range/ranges/cases.ts:4:31	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '0-3' instead.	fix	124	128	0-3	end	4	35
+tests/rules/regexp/prefer-range/ranges/cases.ts:6:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '1-4' instead.	fix	183	187	1-4	end	6	26
+tests/rules/regexp/prefer-range/ranges/cases.ts:7:21	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '\\x61-d' instead.	fix	212	219	\\x61-d	end	7	28
+tests/rules/regexp/prefer-range/ranges/cases.ts:8:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	254	258	a-d	end	8	36
+tests/rules/regexp/prefer-range/ranges/cases.ts:9:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	294	303	a-d' + '	end	9	34
+tests/rules/regexp/prefer-range/ranges/cases.ts:9:39	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	294	303	a-d' + '	end	9	41
+tests/rules/regexp/prefer-range/ranges/cases.ts:10:32	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	339	346	a-d	end	10	39
+tests/rules/regexp/prefer-range/ranges/cases.ts:11:23	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-d' instead.	fix	373	377	a-d	end	11	27
+tests/rules/regexp/prefer-range/ranges/cases.ts:11:31	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'w-z' instead.	fix	381	385	w-z	end	11	35
+tests/rules/regexp/prefer-range/ranges/cases.ts:15:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use '😀-😃' instead.	fix	509	517	😀-😃	end	15	30
+tests/rules/regexp/prefer-range/ranges/cases.ts:16:22	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'a-h' instead.	fix	543	549	a-h	end	16	28
+tests/rules/regexp/prefer-range/ranges/cases.ts:17:24	regexp/prefer-range	unexpected	Unexpected multiple adjacent characters. Use 'd-g' instead.	fix	577	581	d-g	end	17	28

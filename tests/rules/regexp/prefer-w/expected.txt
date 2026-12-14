@@ -1,0 +1,13 @@
+tests/rules/regexp/prefer-w/cases.ts:2:20	regexp/prefer-w	unexpected	Unexpected character class '[0-9a-zA-Z_]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:3:20	regexp/prefer-w	unexpected	Unexpected character class '[^0-9a-zA-Z_]'. Use '\\W' instead.
+tests/rules/regexp/prefer-w/cases.ts:4:20	regexp/prefer-w	unexpected	Unexpected character class '[0-9a-z_]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:5:20	regexp/prefer-w	unexpected	Unexpected character class '[0-9A-Z_]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:6:20	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-zA-Z_]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:7:20	regexp/prefer-w	unexpected	Unexpected character class ranges '[\\da-zA-Z_]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:8:20	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-z_]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:9:20	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-zA-Z_]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:10:20	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-z_]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:11:21	regexp/prefer-w	unexpected	Unexpected character class '[\\w]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:12:21	regexp/prefer-w	unexpected	Unexpected character class '[^\\W]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:13:32	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-zA-Z_]'. Use '\\w' instead.
+tests/rules/regexp/prefer-w/cases.ts:14:31	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-zA-Z_]'. Use '\\w' instead.

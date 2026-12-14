@@ -1,0 +1,7 @@
+tests/rules/regexp/no-empty-capturing-group/cases.ts:2:21	regexp/no-empty-capturing-group	unexpected	Unexpected capture empty.
+tests/rules/regexp/no-empty-capturing-group/cases.ts:3:20	regexp/no-empty-capturing-group	unexpected	Unexpected capture empty.
+tests/rules/regexp/no-empty-capturing-group/cases.ts:4:20	regexp/no-empty-capturing-group	unexpected	Unexpected capture empty.
+tests/rules/regexp/no-empty-capturing-group/cases.ts:5:20	regexp/no-empty-capturing-group	unexpected	Unexpected capture empty.
+tests/rules/regexp/no-empty-capturing-group/cases.ts:6:20	regexp/no-empty-capturing-group	unexpected	Unexpected capture empty.
+tests/rules/regexp/no-empty-capturing-group/cases.ts:7:31	regexp/no-empty-capturing-group	unexpected	Unexpected capture empty.
+tests/rules/regexp/no-empty-capturing-group/cases.ts:8:20	regexp/no-empty-capturing-group	unexpected	Unexpected capture empty.

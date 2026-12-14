@@ -311,6 +311,9 @@ unicode.vue:7:19	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix
 unicode.vue:7:5	@typescript-eslint/no-unused-vars	unusedVar	'unusedEmoji' is assigned a value but never used.	end	7	16
 unicode.vue:7:5	prefer-const	useConst	'unusedEmoji' is never reassigned. Use 'const' instead.	fix	142	165	const unusedEmoji = '😀';	end	7	16
 unicode.vue:8:14	no-misleading-character-class	surrogatePairWithoutUFlag	Unexpected surrogate pair in character class. Use 'u' flag.	suggestion	suggestUnicodeFlag	Add unicode 'u' flag to regex.	183	183	u	end	8	16
+unicode.vue:8:14	regexp/no-misleading-unicode-character	characterClass	The character(s) '👍' are all represented using multiple char codes. Use the `u` flag.	suggestion	fixCharacterClass	Move the character(s) '👍' outside the character class.	178	182	👍	end	8	16
+unicode.vue:8:17	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	8	18
+unicode.vue:8:17	regexp/require-unicode-sets-regexp	require	Use the 'v' flag.	end	8	18
 unicode.vue:8:7	@typescript-eslint/no-unused-vars	unusedVar	're' is assigned a value but never used.	end	8	9
 unicorn-not-typescript.vue:10:29	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	218	219	\n	end	10	30
 unicorn-not-typescript.vue:12:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	12	14

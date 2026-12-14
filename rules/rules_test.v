@@ -6,6 +6,7 @@ import treesitter { Parser, children, first_named_child, named_children, node_en
 import math
 import strconv
 import jsregexp
+import regexpp
 import crypto.sha1
 import tsgo { CompilerOptions }
 
@@ -3677,4 +3678,21 @@ fn test_order_sensitive_schemas_are_the_colliding_ones() {
 	}
 	colliding.sort()
 	assert colliding == order_sensitive_schemas
+}
+
+// Without the `u` flag a character outside the BMP is two characters of a pattern, so a fix can edit
+// one half of it: the range is the whole character, and the text has the other half.
+fn test_rx_fix_of_half_a_surrogate_pair() {
+	src := 'x\\👍y'
+	// `\` and the first half.
+	assert rx_bytes_after_units(src, 1, 2) == 6
+	assert rx_split_pair(src, 1, 2) == [u16(0xd83d), 0xdc4d]
+	// Between two characters.
+	assert rx_split_pair(src, 1, 1) == []
+	assert rx_split_pair(src, 1, 3) == []
+	assert rx_split_pair(src, 0, 0) == []
+	high := regexpp.utf16_to_wtf8([u16(0xd83d)])
+	fix := rx_replace_fix(RxReplaceRange{ start: 1, end: 6, kind: .regexp, tail: 0xdc4d }, high)
+	assert fix.text == '👍'
+	assert fix.start == 1 && fix.end == 6
 }

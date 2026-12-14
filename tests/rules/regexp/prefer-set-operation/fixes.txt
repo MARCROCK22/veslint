@@ -1,0 +1,10 @@
+tests/rules/regexp/prefer-set-operation/cases.ts:2:20	regexp/prefer-set-operation	unexpected	This lookaround can be combined with '\\w' using a set operation.	fix	32	39	[\\w--a]	end	2	25
+tests/rules/regexp/prefer-set-operation/cases.ts:3:22	regexp/prefer-set-operation	unexpected	This lookaround can be combined with '\\w' using a set operation.	fix	62	71	[\\w&&\\d]	end	3	29
+tests/rules/regexp/prefer-set-operation/cases.ts:4:20	regexp/prefer-set-operation	unexpected	This lookaround can be combined with '&' using a set operation.	fix	94	100	[\\&--\\-]	end	4	25
+tests/rules/regexp/prefer-set-operation/cases.ts:6:21	regexp/prefer-set-operation	unexpected	This lookaround can be combined with '&' using a set operation.	fix	156	163	[\\&--\\-]	end	6	27
+tests/rules/regexp/prefer-set-operation/cases.ts:7:21	regexp/prefer-set-operation	unexpected	This lookaround can be combined with 'b' using a set operation.	fix	186	206	[b--a](?!c)\\w(?<=d)	end	7	27
+tests/rules/regexp/prefer-set-operation/cases.ts:7:27	regexp/prefer-set-operation	unexpected	This lookaround can be combined with '\\w' using a set operation.	fix	186	206	b(?<!a)[\\w--c](?<=d)	end	7	32
+tests/rules/regexp/prefer-set-operation/cases.ts:7:34	regexp/prefer-set-operation	unexpected	This lookaround can be combined with '\\w' using a set operation.	fix	186	206	b(?<!a)(?!c)[\\w&&d]	end	7	40
+tests/rules/regexp/prefer-set-operation/cases.ts:8:31	regexp/prefer-set-operation	unexpected	This lookaround can be combined with '\\p{L}' using a set operation.	fix	240	255	[\\p{L}&&[a-z]]x	end	8	40
+tests/rules/regexp/prefer-set-operation/cases.ts:9:20	regexp/prefer-set-operation	unexpected	This lookaround can be combined with '[a\\q{bc}]' using a set operation.	fix	278	292	[[a\\q{bc}]--a]	end	9	25
+tests/rules/regexp/prefer-set-operation/cases.ts:10:31	regexp/prefer-set-operation	unexpected	This lookaround can be combined with '\\w' using a set operation.	fix	326	334	[\\\\w--a]	end	10	36

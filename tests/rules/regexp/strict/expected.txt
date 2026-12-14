@@ -1,0 +1,40 @@
+tests/rules/regexp/strict/cases.ts:2:20	regexp/strict	invalidControlEscape	Invalid or incomplete control escape sequence. Either use a valid control escape sequence or escaping the standalone backslash.
+tests/rules/regexp/strict/cases.ts:2:23	regexp/strict	invalidControlEscape	Invalid or incomplete control escape sequence. Either use a valid control escape sequence or escaping the standalone backslash.
+tests/rules/regexp/strict/cases.ts:3:21	regexp/strict	invalidControlEscape	Invalid or incomplete control escape sequence. Either use a valid control escape sequence or escaping the standalone backslash.
+tests/rules/regexp/strict/cases.ts:4:20	regexp/strict	incompleteEscapeSequence	Incomplete escape sequence '\\u'. Either use a valid escape sequence or remove the useless escaping.
+tests/rules/regexp/strict/cases.ts:4:26	regexp/strict	incompleteEscapeSequence	Incomplete escape sequence '\\x'. Either use a valid escape sequence or remove the useless escaping.
+tests/rules/regexp/strict/cases.ts:4:29	regexp/strict	incompleteEscapeSequence	Incomplete escape sequence '\\u'. Either use a valid escape sequence or remove the useless escaping.
+tests/rules/regexp/strict/cases.ts:5:20	regexp/strict	invalidPropertyEscape	Invalid property escape sequence '\\p'. Either use a valid property escape sequence or remove the useless escaping.
+tests/rules/regexp/strict/cases.ts:5:22	regexp/strict	unescapedSourceCharacter	Unescaped source character '{'.
+tests/rules/regexp/strict/cases.ts:5:24	regexp/strict	unescapedSourceCharacter	Unescaped source character '}'.
+tests/rules/regexp/strict/cases.ts:5:25	regexp/strict	invalidPropertyEscape	Invalid property escape sequence '\\P'. Either use a valid property escape sequence or remove the useless escaping.
+tests/rules/regexp/strict/cases.ts:6:20	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\012'. Use a hexadecimal escape instead.
+tests/rules/regexp/strict/cases.ts:6:24	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\34'. Use a hexadecimal escape instead.
+tests/rules/regexp/strict/cases.ts:6:28	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\07'. Use a hexadecimal escape instead.
+tests/rules/regexp/strict/cases.ts:7:20	regexp/strict	incompleteBackreference	Incomplete backreference '\\k'. Either use a valid backreference or remove the useless escaping.
+tests/rules/regexp/strict/cases.ts:8:20	regexp/strict	unescapedSourceCharacter	Unescaped source character '{'.
+tests/rules/regexp/strict/cases.ts:8:21	regexp/strict	unescapedSourceCharacter	Unescaped source character '}'.
+tests/rules/regexp/strict/cases.ts:8:22	regexp/strict	unescapedSourceCharacter	Unescaped source character ']'.
+tests/rules/regexp/strict/cases.ts:9:21	regexp/strict	unescapedSourceCharacter	Unescaped source character '{'.
+tests/rules/regexp/strict/cases.ts:9:24	regexp/strict	unescapedSourceCharacter	Unescaped source character '}'.
+tests/rules/regexp/strict/cases.ts:10:20	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.
+tests/rules/regexp/strict/cases.ts:10:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.
+tests/rules/regexp/strict/cases.ts:10:24	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.
+tests/rules/regexp/strict/cases.ts:10:26	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.
+tests/rules/regexp/strict/cases.ts:11:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.
+tests/rules/regexp/strict/cases.ts:12:22	regexp/strict	invalidRange	Invalid character class range. A character set cannot be the minimum or maximum of a character class range. Either escape the `-` or fix the character class range.
+tests/rules/regexp/strict/cases.ts:12:30	regexp/strict	invalidRange	Invalid character class range. A character set cannot be the minimum or maximum of a character class range. Either escape the `-` or fix the character class range.
+tests/rules/regexp/strict/cases.ts:14:21	regexp/strict	quantifiedAssertion	Assertion are not allowed to be quantified directly.
+tests/rules/regexp/strict/cases.ts:14:27	regexp/strict	quantifiedAssertion	Assertion are not allowed to be quantified directly.
+tests/rules/regexp/strict/cases.ts:15:21	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.
+tests/rules/regexp/strict/cases.ts:15:23	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.
+tests/rules/regexp/strict/cases.ts:16:24	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\2'. Use a hexadecimal escape instead.
+tests/rules/regexp/strict/cases.ts:17:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.
+tests/rules/regexp/strict/cases.ts:18:21	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.
+tests/rules/regexp/strict/cases.ts:19:32	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\012'. Use a hexadecimal escape instead.
+tests/rules/regexp/strict/cases.ts:20:32	regexp/strict	unescapedSourceCharacter	Unescaped source character '}'.
+tests/rules/regexp/strict/cases.ts:21:32	regexp/strict	octalEscape	Invalid legacy octal escape sequence '\\2'. Use a hexadecimal escape instead.
+tests/rules/regexp/strict/cases.ts:22:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.
+tests/rules/regexp/strict/cases.ts:23:22	regexp/strict	invalidRange	Invalid character class range. A character set cannot be the minimum or maximum of a character class range. Either escape the `-` or fix the character class range.
+tests/rules/regexp/strict/cases.ts:24:22	regexp/strict	invalidRange	Invalid character class range. A character set cannot be the minimum or maximum of a character class range. Either escape the `-` or fix the character class range.
+tests/rules/regexp/strict/cases.ts:25:24	regexp/strict	invalidRange	Invalid character class range. A character set cannot be the minimum or maximum of a character class range. Either escape the `-` or fix the character class range.

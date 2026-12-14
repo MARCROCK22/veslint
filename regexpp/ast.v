@@ -181,6 +181,11 @@ pub fn (a &Ast) raw(i int) string {
 	return utf16_to_wtf8(a.raw16(i))
 }
 
+// slice returns the text between two offsets.
+pub fn (a &Ast) slice(start int, end int) string {
+	return utf16_to_wtf8(a.source[start..end])
+}
+
 pub fn quantifier_is_infinite(max f64) bool {
 	return math.is_inf(max, 1)
 }

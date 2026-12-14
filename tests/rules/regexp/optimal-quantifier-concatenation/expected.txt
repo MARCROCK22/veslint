@@ -1,0 +1,54 @@
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:2:22	regexp/optimal-quantifier-concatenation	removeQuant	'a*' can be removed because it is already included by 'a*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:3:22	regexp/optimal-quantifier-concatenation	replaceQuant	'a+' can be replaced with 'a' because of 'a+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:4:22	regexp/optimal-quantifier-concatenation	replaceQuant	'a+?' can be replaced with 'a' because of 'a*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:5:20	regexp/optimal-quantifier-concatenation	replace	'a*?' and 'a+?' can be replaced with 'a+?'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:6:20	regexp/optimal-quantifier-concatenation	replace	'a{2,5}' and 'a{3,}' can be replaced with 'a{5,}'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:7:20	regexp/optimal-quantifier-concatenation	replace	'\\d+' and '\\w*' can be replaced with '\\d\\w*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:8:23	regexp/optimal-quantifier-concatenation	replaceQuant	'\\d+' can be replaced with '\\d' because of '\\w*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:9:23	regexp/optimal-quantifier-concatenation	replaceQuant	'\\d{4,}' can be replaced with '\\d{4}' because of '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:10:20	regexp/optimal-quantifier-concatenation	replace	'\\d{2,4}' and '\\w+' can be replaced with '\\d{2}\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:11:26	regexp/optimal-quantifier-concatenation	replaceQuant	'(?:a|b)+' can be replaced with '(?:a|b)' because of '[ab]*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:13:21	regexp/optimal-quantifier-concatenation	replace	'a?' and 'a?' can be replaced with 'a{0,2}'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:17:21	regexp/optimal-quantifier-concatenation	combine	'a{3}' and 'a+' can be combined into one quantifier 'a{4,}'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:18:21	regexp/optimal-quantifier-concatenation	combine	'a+' and 'a{3}' can be combined into one quantifier 'a{4,}'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:19:21	regexp/optimal-quantifier-concatenation	combine	'a' and 'a*' can be combined into one quantifier 'a+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:20:21	regexp/optimal-quantifier-concatenation	combine	'a+' and 'a' can be combined into one quantifier 'a{2,}'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:21:21	regexp/optimal-quantifier-concatenation	combine	'(?:a|b)+' and '[ab]' can be combined into one quantifier '(?:a|b){2,}'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:22:21	regexp/optimal-quantifier-concatenation	combine	'[ab]' and '(?:a|b)+' can be combined into one quantifier '(?:a|b){2,}'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:23:21	regexp/optimal-quantifier-concatenation	combine	'a{1,2}?' and 'a' can be combined into one quantifier 'a{2,3}?'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:24:27	regexp/optimal-quantifier-concatenation	removeQuant	'\\d*' can be removed because it is already included by '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:25:25	regexp/optimal-quantifier-concatenation	removeQuant	'\\d*' can be removed because it is already included by '\\w+'. This cannot be fixed automatically because it involves a capturing group.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:26:25	regexp/optimal-quantifier-concatenation	replaceQuant	'a+' can be replaced with 'a' because of 'a+'. This cannot be fixed automatically because it involves a capturing group.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:27:21	regexp/optimal-quantifier-concatenation	combine	'(a)' and 'a+' can be combined into one quantifier 'a{2,}'. This cannot be fixed automatically because it might change or remove a capturing group.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:28:21	regexp/optimal-quantifier-concatenation	combine	'(a)+' and 'a' can be combined into one quantifier '(a){2,}'. This cannot be fixed automatically because it might change or remove a capturing group.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:30:26	regexp/optimal-quantifier-concatenation	removeQuant	'a*' can be removed because it is already included by '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:31:26	regexp/optimal-quantifier-concatenation	replaceQuant	'a+' can be replaced with 'a' because of '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:32:26	regexp/optimal-quantifier-concatenation	replaceQuant	'a{2,5}' can be replaced with 'a{2}' because of '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:33:23	regexp/optimal-quantifier-concatenation	removeQuant	'(?:(?:a?)b)?' can be removed because it is already included by '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:33:29	regexp/optimal-quantifier-concatenation	removeQuant	'a?' can be removed because it is already included by '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:34:26	regexp/optimal-quantifier-concatenation	nestedRemove	'a*' can be removed because of '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:35:26	regexp/optimal-quantifier-concatenation	nestedReplace	'a{2,3}' can be replaced with 'a{2}' because of '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:36:25	regexp/optimal-quantifier-concatenation	nestedRemove	'(?:ca+)?' can be removed because of '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:37:24	regexp/optimal-quantifier-concatenation	replaceQuant	'a+' can be replaced with 'a' because of '\\w+'. This cannot be fixed automatically because it involves a capturing group.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:38:27	regexp/optimal-quantifier-concatenation	nestedRemove	'a*' can be removed because of '\\w+'. This cannot be fixed automatically because it might change or remove a capturing group.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:40:28	regexp/optimal-quantifier-concatenation	nestedReplace	'a+?' can be replaced with 'a' because of '\\w+?'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:42:27	regexp/optimal-quantifier-concatenation	removeQuant	'a*' can be removed because it is already included by 'a*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:43:23	regexp/optimal-quantifier-concatenation	removeQuant	'(?:a|b)?' can be removed because it is already included by '\\w*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:44:23	regexp/optimal-quantifier-concatenation	removeQuant	'(?:a|b)*' can be removed because it is already included by '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:46:25	regexp/optimal-quantifier-concatenation	removeQuant	'a*' can be removed because it is already included by '\\w+'. This cannot be fixed automatically because it involves a capturing group.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:47:23	regexp/optimal-quantifier-concatenation	removeQuant	'(a)?' can be removed because it is already included by '\\w*'. This cannot be fixed automatically because it removes a capturing group.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:48:23	regexp/optimal-quantifier-concatenation	replaceQuant	'(a)+' can be replaced with '(a)' because of '\\w*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:49:25	regexp/optimal-quantifier-concatenation	replaceQuant	'(?:a)+' can be replaced with '(?:a)' because of '\\w*'. This cannot be fixed automatically because it involves a capturing group.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:50:23	regexp/optimal-quantifier-concatenation	replaceQuant	'b{3,5}' can be replaced with 'b{3}' because of '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:52:28	regexp/optimal-quantifier-concatenation	removeQuant	'a*' can be removed because it is already included by '[\\s\\S]*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:53:28	regexp/optimal-quantifier-concatenation	nestedReplace	'\\w+' can be replaced with '\\w' because of '\\w*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:54:30	regexp/optimal-quantifier-concatenation	removeQuant	'a?' can be removed because it is already included by '(?:a*b*)+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:56:21	regexp/optimal-quantifier-concatenation	removeLeft	'\\s*' can be removed because it is already included by '(?:\\s|$)*'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:60:21	regexp/optimal-quantifier-concatenation	combine	'a{1000}' and 'a{2000,}' can be combined into one quantifier 'a{3000,}'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:62:18	regexp/optimal-quantifier-concatenation	replaceQuant	'\\d+' can be replaced with '\\d' because of '\\d+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:63:13	regexp/optimal-quantifier-concatenation	replaceQuant	'\\d+' can be replaced with '\\d' because of '\\d+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:66:23	regexp/optimal-quantifier-concatenation	removeQuant	'(?:ba)*' can be removed because it is already included by '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/cases.ts:68:20	regexp/optimal-quantifier-concatenation	combine	'a{2}' and 'a{3}' can be combined into one quantifier 'a{5}'.
+tests/rules/regexp/optimal-quantifier-concatenation/ignore/cases.ts:7:24	regexp/optimal-quantifier-concatenation	replaceQuant	'\\d+' can be replaced with '\\d' because of '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/ignore/cases.ts:8:24	regexp/optimal-quantifier-concatenation	removeQuant	'a?' can be removed because it is already included by '\\w+'.
+tests/rules/regexp/optimal-quantifier-concatenation/ignore/cases.ts:9:22	regexp/optimal-quantifier-concatenation	replaceQuant	'a+' can be replaced with 'a' because of 'a+'.
