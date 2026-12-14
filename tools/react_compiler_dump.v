@@ -43,7 +43,7 @@ fn new_parsers() Parsers {
 	}
 }
 
-fn (p &Parsers) estree(src string, name string) !estree.EsTree {
+fn (p &Parsers) estree(src string, name string) !(estree.EsTree, []react_compiler.Comment) {
 	parser := if name.ends_with('x') { &p.tsx } else { &p.ts }
 	converted := tsgo.convert(src, parser.is_tsx(), false)
 	if converted.status != .rows {
@@ -53,18 +53,47 @@ fn (p &Parsers) estree(src string, name string) !estree.EsTree {
 	defer {
 		treesitter.rows_free(tree)
 	}
-	return estree.convert_with(treesitter.root_node(tree), src, name.ends_with('x'), estree.Options{
+	root := treesitter.root_node(tree)
+	t := estree.convert_with(root, src, name.ends_with('x'), estree.Options{
 		module:       true
 		regexp_valid: fn (pattern string, flags string) bool {
 			return jsregexp.regexp_new(estree.utf16_units(pattern), flags) != none
 		}
 	})!
+	return t, comments_of(root, &t, src)
+}
+
+// comments_of are the comments of the file, as the rules give them (rules/react_compiler_rules.v).
+fn comments_of(root C.vt_node, t &estree.EsTree, src string) []react_compiler.Comment {
+	mut comments := []react_compiler.Comment{}
+	first, last := treesitter.flat_range(root)
+	for i in first .. last + 1 {
+		node := treesitter.flat_node(root, i)
+		if treesitter.node_kind(node) != 'comment' {
+			continue
+		}
+		start, end := treesitter.node_start(node), treesitter.node_end(node)
+		line, column := t.line_column(start)
+		end_line, end_column := t.line_column(end)
+		comments << react_compiler.Comment{
+			text: src[start + 2..end].trim_string_right('*/')
+			loc:  react_compiler.SourceLocation{
+				start_line:   line
+				start_column: column
+				end_line:     end_line
+				end_column:   end_column
+				start:        start
+				end:          end
+			}
+		}
+	}
+	return comments
 }
 
 fn run(p &Parsers, path string, name string, options react_compiler.Options) !react_compiler.Result {
 	src := read_source(path)
-	t := p.estree(src, name)!
-	result := react_compiler.lint(&t, src, name, options, [])
+	t, comments := p.estree(src, name)!
+	result := react_compiler.lint(&t, src, name, options, comments)
 	if result.skipped != '' {
 		return error(result.skipped)
 	}
@@ -105,7 +134,7 @@ fn main() {
 				println('@@file ${name}')
 				flush_stdout()
 				src := read_source(path)
-				t := parsers.estree(src, name) or {
+				t, _ := parsers.estree(src, name) or {
 					println('@@skipped ${err}')
 					continue
 				}

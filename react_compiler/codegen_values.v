@@ -452,7 +452,12 @@ fn (mut g Codegen) object_expression(value &InstructionValue) !&CodeNode {
 		mut reactive := build_reactive_function(method.lowered_func)!
 		prune_unused_labels(mut reactive)!
 		prune_unused_lvalues(reactive)!
-		properties << code_node(typ: .object_method, a: key, b: g.nested_function(reactive)!)
+		body := g.nested_function(reactive)!
+		// Upstream does not tell the builder that the key is computed, and it only takes these.
+		if key.typ !in [.identifier, .string_literal, .numeric_literal, .big_int_literal] {
+			return error('TypeError: Property key of ObjectMethod expected node to be of a type ["Identifier","StringLiteral","NumericLiteral","BigIntLiteral"] but instead got "${key.typ.name()}"')
+		}
+		properties << code_node(typ: .object_method, a: key, b: body)
 	}
 	return code_node(typ: .object_expression, list: properties)
 }

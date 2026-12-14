@@ -188,7 +188,7 @@ fn (mut c ProgramContext) dump_events() {
 				'{"kind":"CompileUnexpectedThrow","loc":${loc_json(e.loc)}}\n'
 			}
 			.pipeline_error {
-				'{"kind":"PipelineError","reason":${json_string(e.reason)}}\n'
+				'{"kind":"PipelineError","loc":${loc_json(e.loc)},"data":${json_string(e.reason)}}\n'
 			}
 		})
 	}

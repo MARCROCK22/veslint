@@ -41,7 +41,7 @@ const crashed = [];
 let got = new Map();
 function* dumps() {
 for (let left = files; left.length; ) {
-	const rest = left.slice(0, 100);
+	const rest = left.slice(0, 25);
 	got = new Map();
 	const input = path.join(work, 'list');
 	fs.writeFileSync(input, rest.map((f) => `${path.join(dir, f)}\t/fixtures/${lintName(f)}\n`).join(''));
