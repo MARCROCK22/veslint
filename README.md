@@ -199,11 +199,14 @@ Environment variables: `VESLINT_CPUS` (how many CPUs veslint and the compiler us
   {
     "$schema": "./node_modules/@marcrock22/veslint/schema.json",
     "ignores": ["dist/", "src/generated/", "**/*.gen.ts"],
-    "rules": {"@typescript-eslint/no-floating-promises": "error", "eqeqeq": ["warn", "smart"]}
+    "rules": {"@typescript-eslint/no-floating-promises": "error", "eqeqeq": ["warn", "smart"]},
+    "overrides": [
+      {"files": ["**/*.test.ts"], "rules": {"@typescript-eslint/no-floating-promises": "off"}}
+    ]
   }
   ```
 
-  `ignores` has the patterns of an `eslint.config.*`, relative to the folder of the JSON, and needs neither `bun` nor ESLint. Everything else is for every file of the run: rules per folder (`files`) need an `eslint.config.*`, and veslint warns about a section it does not read. With `$schema`, editors complete and check the rules and their options, and show what each rule does; without the npm package, use `https://unpkg.com/@marcrock22/veslint/schema.json`.
+  `ignores` has the patterns of an `eslint.config.*`, relative to the folder of the JSON, and needs neither `bun` nor ESLint. Each object of `overrides` has `rules`, `languageOptions`, `linterOptions` and `settings` for its `files` (without its `ignores`), merged over the rest in order, as the objects of an `eslint.config.*` are. veslint warns about a section it does not read. With `$schema`, editors complete and check the rules and their options, and show what each rule does; without the npm package, use `https://unpkg.com/@marcrock22/veslint/schema.json`.
 
 Rule options are validated like ESLint validates them, with the same error messages. Rules veslint does not have are skipped with a warning that names them.
 
