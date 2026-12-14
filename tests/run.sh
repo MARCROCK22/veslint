@@ -1315,7 +1315,7 @@ veslint_batched() {
 # (tests/import-x-lint/expected.txt, pinned by its pin.sh).
 code=0
 (cd tests/import-x-lint/project && ../../../veslint --config ../config.json --fixes outside src) > "$TMP/import-x.out" 2> "$TMP/import-x.err" || code=$?
-if [[ $code -eq 1 ]] && diff -u tests/import-x-lint/expected.txt <(sorted < "$TMP/import-x.out"); then
+if [[ $code -eq 1 ]] && diff -u tests/import-x-lint/expected.txt <(python3 tests/import-x-lint/rooted.py tests/import-x-lint/project < "$TMP/import-x.out" | sorted); then
 	ok "import-x on a project: ESLint's problems, fixes and suggestions ($(wc -l < tests/import-x-lint/expected.txt) lines)"
 else
 	ko "import-x on a project: not ESLint's problems (code $code)"

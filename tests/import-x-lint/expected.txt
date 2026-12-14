@@ -69,9 +69,9 @@ src/app.ts:2:19	import-x/no-internal-modules	noAllowed	Reaching to "./components
 src/app.ts:3:22	import-x/avoid-importing-barrel-files	avoidImport	The imported module "./api" is a barrel file, which leads to importing a module graph of at least 4 modules, which exceeds the maximum allowed size of 3 modules	end	3	29
 src/app.ts:3:8	import-x/avoid-namespace-import	avoidNamespace	Avoid namespace imports, it leads to unused imports and prevents treeshaking.	end	3	16
 src/app.ts:3:8	import-x/no-namespace	noNamespace	Unexpected namespace import.	fix	113	508	{ fetchUser as api_fetchUser, missing as api_missing, users } from './api';\nimport type { User } from './types';\nimport { type Role, Level } from './types';\nimport fetchUser from './api/user';\nimport { createClient, missing } from './api';\nimport legacy from './legacy.js';\nimport { old } from './old';\nimport * as barrel from './barrel';\nimport './side';\n\nconst level = Level.High;\nconsole.log(api_fetchUser, api_missing, users.list, users	end	3	16
-src/app.ts:4:27	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/types.ts' imported multiple times.	fix	143	198	type { User, Role } from './types';\nimport { Level	end	4	36
+src/app.ts:4:27	import-x/no-duplicates	duplicate	'<root>/src/types.ts' imported multiple times.	fix	143	198	type { User, Role } from './types';\nimport { Level	end	4	36
 src/app.ts:5:10	import-x/consistent-type-specifier-style	topLevel	Prefer using a top-level type-only import instead of inline type specifiers.	fix	182	216	 Level } from './types';\nimport type {Role} from './types';	end	5	19
-src/app.ts:5:34	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/types.ts' imported multiple times.	end	5	43
+src/app.ts:5:34	import-x/no-duplicates	duplicate	'<root>/src/types.ts' imported multiple times.	end	5	43
 src/app.ts:6:23	import-x/no-internal-modules	noAllowed	Reaching to "./api/user" is not allowed.	end	6	35
 src/app.ts:6:8	import-x/no-deprecated	deprecatedDesc	Deprecated: use the client	end	6	17
 src/app.ts:7:24	import-x/named	notFound	missing not found in './api'	end	7	31
@@ -122,6 +122,14 @@ src/components/Counter.vue:8:29	import-x/no-deprecated	deprecatedDesc	Deprecated
 src/components/Counter.vue:8:45	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'api'.	end	8	52
 src/components/Counter.vue:9:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	9	36
 src/components/Counter.vue:9:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	9	15
+src/components/Last.svelte:1:1	import-x/no-unused-modules	notFound	No exports found	end	4	10
+src/components/Last.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
+src/components/Last.svelte:2:25	import-x/no-duplicates	duplicate	'<root>/src/app.ts' imported multiple times.	fix	21	127	import { start, missing } from '../app'\n  	end	2	33
+src/components/Last.svelte:2:25	import-x/no-relative-parent-imports	noAllowed	Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `Last.svelte` to same directory as `../app` or consider making `../app` a package.	end	2	33
+src/components/Last.svelte:2:25	import-x/no-rename-default	error	Parse errors in imported module '../app': Parser must expose a `parse` or `parseForESLint` method (undefined:undefined)	end	2	33
+src/components/Last.svelte:3:27	import-x/no-duplicates	duplicate	'<root>/src/app.ts' imported multiple times.	end	3	35
+src/components/Last.svelte:3:27	import-x/no-relative-parent-imports	noAllowed	Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `Last.svelte` to same directory as `../app` or consider making `../app` a package.	end	3	35
+src/components/Last.svelte:3:27	import-x/no-rename-default	error	Parse errors in imported module '../app': Parser must expose a `parse` or `parseForESLint` method (undefined:undefined)	end	3	35
 src/components/Panel.svelte:10:22	import-x/no-relative-parent-imports	noAllowed	Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `Panel.svelte` to same directory as `../old` or consider making `../old` a package.	end	10	30
 src/components/Panel.svelte:10:22	import-x/no-rename-default	error	Parse errors in imported module '../old': Parser must expose a `parse` or `parseForESLint` method (undefined:undefined)	end	10	30
 src/components/Panel.svelte:11:26	import-x/no-relative-parent-imports	noAllowed	Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `Panel.svelte` to same directory as `../types` or consider making `../types` a package.	end	11	36
@@ -153,6 +161,46 @@ src/components/Panel.svelte:9:2	import-x/no-cycle	cycle	Dependency cycle detecte
 src/components/Panel.svelte:9:2	import-x/order	order	`./Counter.vue` import should occur after type import of `../types`	fix	193	338	\timport { old } from '../old';\n\timport { missing } from '../types';\n\timport type { User } from '../types';\n\timport Counter from './Counter.vue';\n	end	9	38
 src/components/Plain.vue:1:1	import-x/no-unused-modules	notFound	No exports found	end	1	1
 src/components/Plain.vue:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	1	1
+src/components/Scripts.svelte:14:29	import-x/no-duplicates	duplicate	'<root>/src/types.ts' imported multiple times.	end	14	39
+src/components/Scripts.svelte:14:29	import-x/no-relative-parent-imports	noAllowed	Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `Scripts.svelte` to same directory as `../types` or consider making `../types` a package.	end	14	39
+src/components/Scripts.svelte:14:29	import-x/no-rename-default	error	Parse errors in imported module '../types': Parser must expose a `parse` or `parseForESLint` method (undefined:undefined)	end	14	39
+src/components/Scripts.svelte:15:3	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "node:os"	end	15	28
+src/components/Scripts.svelte:15:3	import-x/order	order	`node:os` import should occur before type import of `../types`	fix	272	381	  import os from 'node:os';\n  // Not a header: the tag is before it.\n  import type { User } from '../types';\n	end	15	28
+src/components/Scripts.svelte:16:29	import-x/no-duplicates	duplicate	'<root>/src/types.ts' imported multiple times.	end	16	39
+src/components/Scripts.svelte:16:29	import-x/no-relative-parent-imports	noAllowed	Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `Scripts.svelte` to same directory as `../types` or consider making `../types` a package.	end	16	39
+src/components/Scripts.svelte:16:29	import-x/no-rename-default	error	Parse errors in imported module '../types': Parser must expose a `parse` or `parseForESLint` method (undefined:undefined)	end	16	39
+src/components/Scripts.svelte:16:3	import-x/consistent-type-specifier-style	topLevel	Prefer using a top-level type-only import instead of inline type specifiers.	fix	383	420	import type {Role} from '../types';	end	16	40
+src/components/Scripts.svelte:18:16	import-x/no-commonjs	import	Expected "import" instead of "require()"	end	18	23
+src/components/Scripts.svelte:18:16	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "node:path"	end	18	36
+src/components/Scripts.svelte:19:17	import-x/no-commonjs	import	Expected "import" instead of "require()"	end	19	24
+src/components/Scripts.svelte:1:1	import-x/no-unused-modules	notFound	No exports found	end	10	10
+src/components/Scripts.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	29	1
+src/components/Scripts.svelte:20:16	import-x/no-commonjs	import	Expected "import" instead of "require()"	end	20	23
+src/components/Scripts.svelte:20:16	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "node:zlib"	end	20	36
+src/components/Scripts.svelte:23:10	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	23	25
+src/components/Scripts.svelte:23:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	23	25
+src/components/Scripts.svelte:23:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	23	25
+src/components/Scripts.svelte:23:3	import-x/no-unused-modules	unused	exported declaration 'user' not used within other modules	end	23	25
+src/components/Scripts.svelte:24:10	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	25	27
+src/components/Scripts.svelte:24:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	25	27
+src/components/Scripts.svelte:24:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	25	27
+src/components/Scripts.svelte:24:3	import-x/no-unused-modules	unused	exported declaration 'role' not used within other modules	end	25	27
+src/components/Scripts.svelte:3:25	import-x/no-relative-parent-imports	noAllowed	Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `Scripts.svelte` to same directory as `../app` or consider making `../app` a package.	end	3	33
+src/components/Scripts.svelte:3:25	import-x/no-rename-default	error	Parse errors in imported module '../app': Parser must expose a `parse` or `parseForESLint` method (undefined:undefined)	end	3	33
+src/components/Scripts.svelte:4:3	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "node:fs"	end	4	28
+src/components/Scripts.svelte:4:3	import-x/order	order	`node:fs` import should occur before import of `../app`	fix	26	119	  import fs from 'node:fs';\n  // The header of the script.\n  import { start } from '../app';\n	end	4	28
+src/components/Scripts.svelte:6:3	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	6	18
+src/components/Scripts.svelte:6:3	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	6	18
+src/components/Scripts.svelte:7:12	import-x/no-unused-modules	unused	exported declaration 'shared' not used within other modules	end	7	18
+src/components/Scripts.svelte:7:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	7	21
+src/components/Scripts.svelte:7:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	7	21
+src/components/Scripts.svelte:8:12	import-x/no-unused-modules	unused	exported declaration 'again' not used within other modules	end	8	27
+src/components/Scripts.svelte:8:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	8	30
+src/components/Scripts.svelte:8:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	8	30
+src/components/Scripts.svelte:9:12	import-x/no-unused-modules	unused	exported declaration 'start' not used within other modules	end	9	17
+src/components/Scripts.svelte:9:19	import-x/no-unused-modules	unused	exported declaration 'fs' not used within other modules	end	9	21
+src/components/Scripts.svelte:9:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	9	24
+src/components/Scripts.svelte:9:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	9	24
 src/components/Setup.vue:10:1	import-x/first	order	Import in body of module; reorder to top.	end	10	36
 src/components/Setup.vue:10:1	import-x/imports-first	order	Import in body of module; reorder to top.	end	10	36
 src/components/Setup.vue:10:1	import-x/order	order	`../types` import should occur before import of `./Counter.vue`	fix	147	290	import { missing } from '../types';\nimport * as types from '../types';\nimport Counter from './Counter.vue';\nimport Other from './Counter.vue';\n	end	10	36
@@ -178,10 +226,10 @@ src/components/Setup.vue:7:1	import-x/imports-first	order	Import in body of modu
 src/components/Setup.vue:7:23	import-x/no-relative-parent-imports	noAllowed	Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `Setup.vue` to same directory as `../app` or consider making `../app` a package.	end	7	31
 src/components/Setup.vue:8:1	import-x/first	order	Import in body of module; reorder to top.	end	8	37
 src/components/Setup.vue:8:1	import-x/imports-first	order	Import in body of module; reorder to top.	end	8	37
-src/components/Setup.vue:8:21	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/components/Counter.vue' imported multiple times.	end	8	36
+src/components/Setup.vue:8:21	import-x/no-duplicates	duplicate	'<root>/src/components/Counter.vue' imported multiple times.	end	8	36
 src/components/Setup.vue:9:1	import-x/first	order	Import in body of module; reorder to top.	end	9	35
 src/components/Setup.vue:9:1	import-x/imports-first	order	Import in body of module; reorder to top.	end	9	35
-src/components/Setup.vue:9:19	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/components/Counter.vue' imported multiple times.	end	9	34
+src/components/Setup.vue:9:19	import-x/no-duplicates	duplicate	'<root>/src/components/Counter.vue' imported multiple times.	end	9	34
 src/components/index.ts:1:1	import-x/avoid-barrel-files	avoidBarrel	Avoid barrel files, they slow down performance, and cause large module graphs with modules that go unused.	end	5	1
 src/components/index.ts:1:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	1	68
 src/components/index.ts:1:10	import-x/no-unused-modules	unused	exported declaration 'Counter' not used within other modules	end	1	28
@@ -286,11 +334,11 @@ src/modules/types-only.ts:1:1	import-x/no-named-export	noAllowed	Named exports a
 src/modules/types-only.ts:2:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	2	31
 src/modules/types-only.ts:2:20	import-x/no-relative-parent-imports	noAllowed	Relative imports from parent directories are not allowed. Please either pass what you're importing through at runtime (dependency injection), move `types-only.ts` to same directory as `../types` or consider making `../types` a package.	end	2	30
 src/modules/uses-assign.ts:1:1	import-x/avoid-barrel-files	avoidBarrel	Avoid barrel files, they slow down performance, and cause large module graphs with modules that go unused.	end	7	1
-src/modules/uses-assign.ts:1:22	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/modules/assign.ts' imported multiple times.	fix	0	138	import Assigned, { value } from './assign';\nimport * as ns from './assign';\nimport required = require('./assign');\n	end	1	32
+src/modules/uses-assign.ts:1:22	import-x/no-duplicates	duplicate	'<root>/src/modules/assign.ts' imported multiple times.	fix	0	138	import Assigned, { value } from './assign';\nimport * as ns from './assign';\nimport required = require('./assign');\n	end	1	32
 src/modules/uses-assign.ts:2:8	import-x/avoid-namespace-import	avoidNamespace	Avoid namespace imports, it leads to unused imports and prevents treeshaking.	end	2	15
 src/modules/uses-assign.ts:2:8	import-x/no-namespace	noNamespace	Unexpected namespace import.	end	2	15
 src/modules/uses-assign.ts:4:10	import-x/named	notFound	value not found in './assign'	end	4	15
-src/modules/uses-assign.ts:4:23	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/modules/assign.ts' imported multiple times.	end	4	33
+src/modules/uses-assign.ts:4:23	import-x/no-duplicates	duplicate	'<root>/src/modules/assign.ts' imported multiple times.	end	4	33
 src/modules/uses-assign.ts:6:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	6	42
 src/modules/uses-assign.ts:6:10	import-x/no-unused-modules	unused	exported declaration 'Assigned' not used within other modules	end	6	18
 src/modules/uses-assign.ts:6:20	import-x/no-unused-modules	unused	exported declaration 'ns' not used within other modules	end	6	22
@@ -298,12 +346,12 @@ src/modules/uses-assign.ts:6:24	import-x/no-unused-modules	unused	exported decla
 src/modules/uses-assign.ts:6:34	import-x/no-unused-modules	unused	exported declaration 'value' not used within other modules	end	6	39
 src/modules/uses-broken.ts:1:19	import-x/namespace	error	Parse errors in imported module './broken': Expression expected. (1:17)	end	1	29
 src/modules/uses-broken.ts:1:19	import-x/no-deprecated	error	Parse errors in imported module './broken': Expression expected. (1:17)	end	1	29
-src/modules/uses-broken.ts:1:19	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/modules/broken.ts' imported multiple times.	fix	0	61	import broken, { a } from './broken';\n	end	1	29
+src/modules/uses-broken.ts:1:19	import-x/no-duplicates	duplicate	'<root>/src/modules/broken.ts' imported multiple times.	fix	0	61	import broken, { a } from './broken';\n	end	1	29
 src/modules/uses-broken.ts:1:19	import-x/no-rename-default	error	Parse errors in imported module './broken': Expression expected. (1:17)	end	1	29
 src/modules/uses-broken.ts:2:20	import-x/default	error	Parse errors in imported module './broken': Expression expected. (1:17)	end	2	30
 src/modules/uses-broken.ts:2:20	import-x/namespace	error	Parse errors in imported module './broken': Expression expected. (1:17)	end	2	30
 src/modules/uses-broken.ts:2:20	import-x/no-deprecated	error	Parse errors in imported module './broken': Expression expected. (1:17)	end	2	30
-src/modules/uses-broken.ts:2:20	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/modules/broken.ts' imported multiple times.	end	2	30
+src/modules/uses-broken.ts:2:20	import-x/no-duplicates	duplicate	'<root>/src/modules/broken.ts' imported multiple times.	end	2	30
 src/modules/uses-broken.ts:2:20	import-x/no-named-as-default	error	Parse errors in imported module './broken': Expression expected. (1:17)	end	2	30
 src/modules/uses-broken.ts:2:20	import-x/no-named-as-default-member	error	Parse errors in imported module './broken': Expression expected. (1:17)	end	2	30
 src/modules/uses-broken.ts:2:20	import-x/no-rename-default	error	Parse errors in imported module './broken': Expression expected. (1:17)	end	2	30
@@ -330,15 +378,15 @@ src/modules/uses-empty.ts:5:15	import-x/export	noNamed	No named exports found in
 src/modules/uses-empty.ts:7:1	import-x/no-anonymous-default-export	assign	Assign array to a variable before exporting as module default	end	7	50
 src/modules/uses-empty.ts:7:1	import-x/no-unused-modules	unused	exported declaration 'default' not used within other modules	end	7	50
 src/modules/uses-empty.ts:7:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	7	15
-src/modules/uses-icons.ts:1:19	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/modules/icons.tsx' imported multiple times.	end	1	28
+src/modules/uses-icons.ts:1:19	import-x/no-duplicates	duplicate	'<root>/src/modules/icons.tsx' imported multiple times.	end	1	28
 src/modules/uses-icons.ts:1:8	import-x/no-named-as-default	default	Using exported name 'Arrow' as identifier for default export.	end	1	13
 src/modules/uses-icons.ts:1:8	import-x/no-rename-default	renameDefault	Caution: `icons.tsx` has a default export `Icon`. This imports `Icon` as `Arrow`. Check if you meant to write `import Icon from './icons'` instead.	end	1	13
 src/modules/uses-icons.ts:2:17	import-x/no-deprecated	deprecatedDesc	Deprecated: use the other one	end	2	29
-src/modules/uses-icons.ts:2:37	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/modules/icons.tsx' imported multiple times.	end	2	46
+src/modules/uses-icons.ts:2:37	import-x/no-duplicates	duplicate	'<root>/src/modules/icons.tsx' imported multiple times.	end	2	46
 src/modules/uses-icons.ts:2:8	import-x/no-rename-default	renameDefault	Caution: `icons.tsx` has a default export `Icon`. This imports `Icon` as `Glyph`. Check if you meant to write `import Icon from './icons'` instead.	end	2	13
 src/modules/uses-icons.ts:3:10	import-x/no-rename-default	renameDefault	Caution: `icons.tsx` has a default export `Icon`. This imports `Icon` as `Third`. Check if you meant to write `import { default as Icon } from './icons'` instead.	end	3	26
 src/modules/uses-icons.ts:3:21	import-x/no-named-default	default	Use default import syntax to import 'Third'.	end	3	26
-src/modules/uses-icons.ts:3:34	import-x/no-duplicates	duplicate	'/home/colonix/projects/v/veslint-ws/agents/ix2/tree/tests/import-x-lint/project/src/modules/icons.tsx' imported multiple times.	end	3	43
+src/modules/uses-icons.ts:3:34	import-x/no-duplicates	duplicate	'<root>/src/modules/icons.tsx' imported multiple times.	end	3	43
 src/modules/uses-icons.ts:4:8	import-x/no-named-as-default	default	Using exported name 'Button' as identifier for default export.	end	4	14
 src/modules/uses-icons.ts:6:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	6	68
 src/modules/uses-icons.ts:6:1	import-x/no-unused-modules	unused	exported declaration 'all' not used within other modules	end	6	68

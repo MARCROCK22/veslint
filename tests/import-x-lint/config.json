@@ -21,7 +21,7 @@
     "import-x/max-dependencies": "error",
     "import-x/named": "error",
     "import-x/namespace": "error",
-    "import-x/newline-after-import": "error",
+    "import-x/newline-after-import": ["error", {"considerComments": true}],
     "import-x/no-absolute-path": "error",
     "import-x/no-amd": "error",
     "import-x/no-anonymous-default-export": "error",
