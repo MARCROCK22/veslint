@@ -982,6 +982,57 @@ pub const regexp_optimal_quantifier_concatenation = 'regexp/optimal-quantifier-c
 pub const regexp_sort_alternatives = 'regexp/sort-alternatives'
 pub const regexp_prefer_lookaround = 'regexp/prefer-lookaround'
 pub const regexp_no_useless_flag = 'regexp/no-useless-flag'
+pub const react_jsx_uses_react = 'react/jsx-uses-react'
+pub const react_jsx_uses_vars = 'react/jsx-uses-vars'
+pub const react_jsx_props_no_spread_multi = 'react/jsx-props-no-spread-multi'
+pub const react_react_in_jsx_scope = 'react/react-in-jsx-scope'
+pub const react_no_namespace = 'react/no-namespace'
+pub const react_jsx_no_comment_textnodes = 'react/jsx-no-comment-textnodes'
+pub const react_jsx_no_duplicate_props = 'react/jsx-no-duplicate-props'
+pub const react_jsx_first_prop_new_line = 'react/jsx-first-prop-new-line'
+pub const react_no_danger = 'react/no-danger'
+pub const react_jsx_space_before_closing = 'react/jsx-space-before-closing'
+pub const react_self_closing_comp = 'react/self-closing-comp'
+pub const react_jsx_equals_spacing = 'react/jsx-equals-spacing'
+pub const react_jsx_no_undef = 'react/jsx-no-undef'
+pub const react_jsx_child_element_spacing = 'react/jsx-child-element-spacing'
+pub const react_forbid_elements = 'react/forbid-elements'
+pub const react_jsx_filename_extension = 'react/jsx-filename-extension'
+pub const react_forbid_dom_props = 'react/forbid-dom-props'
+pub const react_no_children_prop = 'react/no-children-prop'
+pub const react_no_adjacent_inline_elements = 'react/no-adjacent-inline-elements'
+pub const react_jsx_closing_tag_location = 'react/jsx-closing-tag-location'
+pub const react_iframe_missing_sandbox = 'react/iframe-missing-sandbox'
+pub const react_jsx_props_no_multi_spaces = 'react/jsx-props-no-multi-spaces'
+pub const react_jsx_props_no_spreading = 'react/jsx-props-no-spreading'
+pub const react_style_prop_object = 'react/style-prop-object'
+pub const react_jsx_max_props_per_line = 'react/jsx-max-props-per-line'
+pub const react_no_danger_with_children = 'react/no-danger-with-children'
+pub const react_no_unescaped_entities = 'react/no-unescaped-entities'
+pub const react_jsx_max_depth = 'react/jsx-max-depth'
+pub const react_jsx_pascal_case = 'react/jsx-pascal-case'
+pub const react_void_dom_elements_no_children = 'react/void-dom-elements-no-children'
+pub const react_jsx_newline = 'react/jsx-newline'
+pub const react_jsx_boolean_value = 'react/jsx-boolean-value'
+pub const react_button_has_type = 'react/button-has-type'
+pub const react_jsx_curly_newline = 'react/jsx-curly-newline'
+pub const react_jsx_no_leaked_render = 'react/jsx-no-leaked-render'
+pub const react_jsx_handler_names = 'react/jsx-handler-names'
+pub const react_jsx_fragments = 'react/jsx-fragments'
+pub const react_jsx_indent_props = 'react/jsx-indent-props'
+pub const react_jsx_no_useless_fragment = 'react/jsx-no-useless-fragment'
+pub const react_jsx_one_expression_per_line = 'react/jsx-one-expression-per-line'
+pub const react_jsx_wrap_multilines = 'react/jsx-wrap-multilines'
+pub const react_jsx_closing_bracket_location = 'react/jsx-closing-bracket-location'
+pub const react_jsx_tag_spacing = 'react/jsx-tag-spacing'
+pub const react_jsx_curly_brace_presence = 'react/jsx-curly-brace-presence'
+pub const react_jsx_curly_spacing = 'react/jsx-curly-spacing'
+pub const react_jsx_indent = 'react/jsx-indent'
+pub const react_jsx_no_literals = 'react/jsx-no-literals'
+pub const react_jsx_sort_props = 'react/jsx-sort-props'
+pub const react_no_invalid_html_attribute = 'react/no-invalid-html-attribute'
+pub const react_no_unknown_property = 'react/no-unknown-property'
+pub const react_no_array_index_key = 'react/no-array-index-key'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1286,7 +1337,22 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
 	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
 	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives,
-	regexp_prefer_lookaround, regexp_no_useless_flag]
+	regexp_prefer_lookaround, regexp_no_useless_flag, react_jsx_uses_react, react_jsx_uses_vars,
+	react_jsx_props_no_spread_multi, react_react_in_jsx_scope, react_no_namespace,
+	react_jsx_no_comment_textnodes, react_jsx_no_duplicate_props, react_jsx_first_prop_new_line,
+	react_no_danger, react_jsx_space_before_closing, react_self_closing_comp, react_jsx_equals_spacing,
+	react_jsx_no_undef, react_jsx_child_element_spacing, react_forbid_elements,
+	react_jsx_filename_extension, react_forbid_dom_props, react_no_children_prop,
+	react_no_adjacent_inline_elements, react_jsx_closing_tag_location, react_iframe_missing_sandbox,
+	react_jsx_props_no_multi_spaces, react_jsx_props_no_spreading, react_style_prop_object,
+	react_jsx_max_props_per_line, react_no_danger_with_children, react_no_unescaped_entities,
+	react_jsx_max_depth, react_jsx_pascal_case, react_void_dom_elements_no_children, react_jsx_newline,
+	react_jsx_boolean_value, react_button_has_type, react_jsx_curly_newline,
+	react_jsx_no_leaked_render, react_jsx_handler_names, react_jsx_fragments, react_jsx_indent_props,
+	react_jsx_no_useless_fragment, react_jsx_one_expression_per_line, react_jsx_wrap_multilines,
+	react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence,
+	react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props,
+	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1548,7 +1614,23 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class,
 	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
 	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
-	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives]
+	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives,
+	react_jsx_uses_react, react_jsx_uses_vars, react_jsx_props_no_spread_multi,
+	react_react_in_jsx_scope, react_no_namespace, react_jsx_no_comment_textnodes,
+	react_jsx_no_duplicate_props, react_jsx_first_prop_new_line, react_no_danger,
+	react_jsx_space_before_closing, react_self_closing_comp, react_jsx_equals_spacing,
+	react_jsx_no_undef, react_jsx_child_element_spacing, react_forbid_elements,
+	react_jsx_filename_extension, react_forbid_dom_props, react_no_children_prop,
+	react_no_adjacent_inline_elements, react_jsx_closing_tag_location, react_iframe_missing_sandbox,
+	react_jsx_props_no_multi_spaces, react_jsx_props_no_spreading, react_style_prop_object,
+	react_jsx_max_props_per_line, react_no_danger_with_children, react_no_unescaped_entities,
+	react_jsx_max_depth, react_jsx_pascal_case, react_void_dom_elements_no_children, react_jsx_newline,
+	react_jsx_boolean_value, react_button_has_type, react_jsx_curly_newline,
+	react_jsx_no_leaked_render, react_jsx_handler_names, react_jsx_fragments, react_jsx_indent_props,
+	react_jsx_no_useless_fragment, react_jsx_one_expression_per_line, react_jsx_wrap_multilines,
+	react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence,
+	react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props,
+	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2539,6 +2621,57 @@ pub const default_options = {
 	regexp_sort_alternatives:                            '[]'
 	regexp_prefer_lookaround:                            '[]'
 	regexp_no_useless_flag:                              '[]'
+	react_jsx_uses_react:                                '[]'
+	react_jsx_uses_vars:                                 '[]'
+	react_jsx_props_no_spread_multi:                     '[]'
+	react_react_in_jsx_scope:                            '[]'
+	react_no_namespace:                                  '[]'
+	react_jsx_no_comment_textnodes:                      '[]'
+	react_jsx_no_duplicate_props:                        '[]'
+	react_jsx_first_prop_new_line:                       '[]'
+	react_no_danger:                                     '[]'
+	react_jsx_space_before_closing:                      '[]'
+	react_self_closing_comp:                             '[]'
+	react_jsx_equals_spacing:                            '[]'
+	react_jsx_no_undef:                                  '[]'
+	react_jsx_child_element_spacing:                     '[]'
+	react_forbid_elements:                               '[]'
+	react_jsx_filename_extension:                        '[]'
+	react_forbid_dom_props:                              '[]'
+	react_no_children_prop:                              '[]'
+	react_no_adjacent_inline_elements:                   '[]'
+	react_jsx_closing_tag_location:                      '[]'
+	react_iframe_missing_sandbox:                        '[]'
+	react_jsx_props_no_multi_spaces:                     '[]'
+	react_jsx_props_no_spreading:                        '[]'
+	react_style_prop_object:                             '[]'
+	react_jsx_max_props_per_line:                        '[]'
+	react_no_danger_with_children:                       '[]'
+	react_no_unescaped_entities:                         '[]'
+	react_jsx_max_depth:                                 '[]'
+	react_jsx_pascal_case:                               '[]'
+	react_void_dom_elements_no_children:                 '[]'
+	react_jsx_newline:                                   '[]'
+	react_jsx_boolean_value:                             '[]'
+	react_button_has_type:                               '[]'
+	react_jsx_curly_newline:                             '[]'
+	react_jsx_no_leaked_render:                          '[]'
+	react_jsx_handler_names:                             '[]'
+	react_jsx_fragments:                                 '[]'
+	react_jsx_indent_props:                              '[]'
+	react_jsx_no_useless_fragment:                       '[]'
+	react_jsx_one_expression_per_line:                   '[]'
+	react_jsx_wrap_multilines:                           '[]'
+	react_jsx_closing_bracket_location:                  '[]'
+	react_jsx_tag_spacing:                               '[]'
+	react_jsx_curly_brace_presence:                      '[]'
+	react_jsx_curly_spacing:                             '[]'
+	react_jsx_indent:                                    '[]'
+	react_jsx_no_literals:                               '[]'
+	react_jsx_sort_props:                                '[]'
+	react_no_invalid_html_attribute:                     '[]'
+	react_no_unknown_property:                           '[]'
+	react_no_array_index_key:                            '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3723,6 +3856,57 @@ pub fn message(rule string, finding Finding) string {
 		regexp_sort_alternatives { regexp_sort_alternatives_messages }
 		regexp_prefer_lookaround { regexp_prefer_lookaround_messages }
 		regexp_no_useless_flag { regexp_no_useless_flag_messages }
+		react_jsx_uses_react { rjux_messages }
+		react_jsx_uses_vars { rjux_messages }
+		react_jsx_props_no_spread_multi { rjsm_messages }
+		react_react_in_jsx_scope { rrjs_messages }
+		react_no_namespace { rnns_messages }
+		react_jsx_no_comment_textnodes { rjct_messages }
+		react_jsx_no_duplicate_props { rjdp_messages }
+		react_jsx_first_prop_new_line { rjfp_messages }
+		react_no_danger { rndg_messages }
+		react_jsx_space_before_closing { rjsb_messages }
+		react_self_closing_comp { rscc_messages }
+		react_jsx_equals_spacing { rjes_messages }
+		react_jsx_no_undef { rjud_messages }
+		react_jsx_child_element_spacing { rjce_messages }
+		react_forbid_elements { rfel_messages }
+		react_jsx_filename_extension { rjfe_messages }
+		react_forbid_dom_props { rfdp_messages }
+		react_no_children_prop { rncp_messages }
+		react_no_adjacent_inline_elements { rnai_messages }
+		react_jsx_closing_tag_location { rjcl_messages }
+		react_iframe_missing_sandbox { rims_messages }
+		react_jsx_props_no_multi_spaces { rjps_messages }
+		react_jsx_props_no_spreading { rjpn_messages }
+		react_style_prop_object { rspo_messages }
+		react_jsx_max_props_per_line { rjmp_messages }
+		react_no_danger_with_children { rndc_messages }
+		react_no_unescaped_entities { rnue_messages }
+		react_jsx_max_depth { rjmd_messages }
+		react_jsx_pascal_case { rjpc_messages }
+		react_void_dom_elements_no_children { rvde_messages }
+		react_jsx_newline { rjnl_messages }
+		react_jsx_boolean_value { rjbv_messages }
+		react_button_has_type { rbht_messages }
+		react_jsx_curly_newline { rjcn_messages }
+		react_jsx_no_leaked_render { rjlr_messages }
+		react_jsx_handler_names { rjhn_messages }
+		react_jsx_fragments { rjfg_messages }
+		react_jsx_indent_props { rjip_messages }
+		react_jsx_no_useless_fragment { rjuf_messages }
+		react_jsx_one_expression_per_line { rjoe_messages }
+		react_jsx_wrap_multilines { rjwm_messages }
+		react_jsx_closing_bracket_location { rjcb_messages }
+		react_jsx_tag_spacing { rjts_messages }
+		react_jsx_curly_brace_presence { rjcp_messages }
+		react_jsx_curly_spacing { rjcs_messages }
+		react_jsx_indent { rjin_messages }
+		react_jsx_no_literals { rjli_messages }
+		react_jsx_sort_props { rjso_messages }
+		react_no_invalid_html_attribute { rnih_messages }
+		react_no_unknown_property { rnuk_messages }
+		react_no_array_index_key { rnak_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6950,6 +7134,159 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		regexp_no_useless_flag {
 			return c.lint_regexp_no_useless_flag(root, abs_path, mut stats)!
+		}
+		react_jsx_uses_react {
+			return c.lint_react_jsx_uses(root, abs_path, mut stats)!
+		}
+		react_jsx_uses_vars {
+			return c.lint_react_jsx_uses(root, abs_path, mut stats)!
+		}
+		react_jsx_props_no_spread_multi {
+			return c.lint_react_jsx_props_no_spread_multi(root, abs_path, mut stats)!
+		}
+		react_react_in_jsx_scope {
+			return c.lint_react_react_in_jsx_scope(root, abs_path, mut stats)!
+		}
+		react_no_namespace {
+			return c.lint_react_no_namespace(root, abs_path, mut stats)!
+		}
+		react_jsx_no_comment_textnodes {
+			return c.lint_react_jsx_no_comment_textnodes(root, abs_path, mut stats)!
+		}
+		react_jsx_no_duplicate_props {
+			return c.lint_react_jsx_no_duplicate_props(root, abs_path, mut stats)!
+		}
+		react_jsx_first_prop_new_line {
+			return c.lint_react_jsx_first_prop_new_line(root, abs_path, mut stats)!
+		}
+		react_no_danger {
+			return c.lint_react_no_danger(root, abs_path, mut stats)!
+		}
+		react_jsx_space_before_closing {
+			return c.lint_react_jsx_space_before_closing(root, abs_path, mut stats)!
+		}
+		react_self_closing_comp {
+			return c.lint_react_self_closing_comp(root, abs_path, mut stats)!
+		}
+		react_jsx_equals_spacing {
+			return c.lint_react_jsx_equals_spacing(root, abs_path, mut stats)!
+		}
+		react_jsx_no_undef {
+			return c.lint_react_jsx_no_undef(root, abs_path, mut stats)!
+		}
+		react_jsx_child_element_spacing {
+			return c.lint_react_jsx_child_element_spacing(root, abs_path, mut stats)!
+		}
+		react_forbid_elements {
+			return c.lint_react_forbid_elements(root, abs_path, mut stats)!
+		}
+		react_jsx_filename_extension {
+			return c.lint_react_jsx_filename_extension(root, abs_path, mut stats)!
+		}
+		react_forbid_dom_props {
+			return c.lint_react_forbid_dom_props(root, abs_path, mut stats)!
+		}
+		react_no_children_prop {
+			return c.lint_react_no_children_prop(root, abs_path, mut stats)!
+		}
+		react_no_adjacent_inline_elements {
+			return c.lint_react_no_adjacent_inline_elements(root, abs_path, mut stats)!
+		}
+		react_jsx_closing_tag_location {
+			return c.lint_react_jsx_closing_tag_location(root, abs_path, mut stats)!
+		}
+		react_iframe_missing_sandbox {
+			return c.lint_react_iframe_missing_sandbox(root, abs_path, mut stats)!
+		}
+		react_jsx_props_no_multi_spaces {
+			return c.lint_react_jsx_props_no_multi_spaces(root, abs_path, mut stats)!
+		}
+		react_jsx_props_no_spreading {
+			return c.lint_react_jsx_props_no_spreading(root, abs_path, mut stats)!
+		}
+		react_style_prop_object {
+			return c.lint_react_style_prop_object(root, abs_path, mut stats)!
+		}
+		react_jsx_max_props_per_line {
+			return c.lint_react_jsx_max_props_per_line(root, abs_path, mut stats)!
+		}
+		react_no_danger_with_children {
+			return c.lint_react_no_danger_with_children(root, abs_path, mut stats)!
+		}
+		react_no_unescaped_entities {
+			return c.lint_react_no_unescaped_entities(root, abs_path, mut stats)!
+		}
+		react_jsx_max_depth {
+			return c.lint_react_jsx_max_depth(root, abs_path, mut stats)!
+		}
+		react_jsx_pascal_case {
+			return c.lint_react_jsx_pascal_case(root, abs_path, mut stats)!
+		}
+		react_void_dom_elements_no_children {
+			return c.lint_react_void_dom_elements_no_children(root, abs_path, mut stats)!
+		}
+		react_jsx_newline {
+			return c.lint_react_jsx_newline(root, abs_path, mut stats)!
+		}
+		react_jsx_boolean_value {
+			return c.lint_react_jsx_boolean_value(root, abs_path, mut stats)!
+		}
+		react_button_has_type {
+			return c.lint_react_button_has_type(root, abs_path, mut stats)!
+		}
+		react_jsx_curly_newline {
+			return c.lint_react_jsx_curly_newline(root, abs_path, mut stats)!
+		}
+		react_jsx_no_leaked_render {
+			return c.lint_react_jsx_no_leaked_render(root, abs_path, mut stats)!
+		}
+		react_jsx_handler_names {
+			return c.lint_react_jsx_handler_names(root, abs_path, mut stats)!
+		}
+		react_jsx_fragments {
+			return c.lint_react_jsx_fragments(root, abs_path, mut stats)!
+		}
+		react_jsx_indent_props {
+			return c.lint_react_jsx_indent_props(root, abs_path, mut stats)!
+		}
+		react_jsx_no_useless_fragment {
+			return c.lint_react_jsx_no_useless_fragment(root, abs_path, mut stats)!
+		}
+		react_jsx_one_expression_per_line {
+			return c.lint_react_jsx_one_expression_per_line(root, abs_path, mut stats)!
+		}
+		react_jsx_wrap_multilines {
+			return c.lint_react_jsx_wrap_multilines(root, abs_path, mut stats)!
+		}
+		react_jsx_closing_bracket_location {
+			return c.lint_react_jsx_closing_bracket_location(root, abs_path, mut stats)!
+		}
+		react_jsx_tag_spacing {
+			return c.lint_react_jsx_tag_spacing(root, abs_path, mut stats)!
+		}
+		react_jsx_curly_brace_presence {
+			return c.lint_react_jsx_curly_brace_presence(root, abs_path, mut stats)!
+		}
+		react_jsx_curly_spacing {
+			return c.lint_react_jsx_curly_spacing(root, abs_path, mut stats)!
+		}
+		react_jsx_indent {
+			return c.lint_react_jsx_indent(root, abs_path, mut stats)!
+		}
+		react_jsx_no_literals {
+			return c.lint_react_jsx_no_literals(root, abs_path, mut stats)!
+		}
+		react_jsx_sort_props {
+			return c.lint_react_jsx_sort_props(root, abs_path, mut stats)!
+		}
+		react_no_invalid_html_attribute {
+			return c.lint_react_no_invalid_html_attribute(root, abs_path, mut stats)!
+		}
+		react_no_unknown_property {
+			return c.lint_react_no_unknown_property(root, abs_path, mut stats)!
+		}
+		react_no_array_index_key {
+			return c.lint_react_no_array_index_key(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

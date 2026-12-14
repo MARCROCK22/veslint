@@ -1,0 +1,18 @@
+tests/rules/react/button-has-type/cases.tsx:4:24	react/button-has-type	missingType	Missing an explicit type attribute for button	end	4	45
+tests/rules/react/button-has-type/cases.tsx:6:22	react/button-has-type	invalidValue	"foo" is an invalid value for button type attribute	end	6	54
+tests/rules/react/button-has-type/cases.tsx:7:22	react/button-has-type	invalidValue	"" is an invalid value for button type attribute	end	7	51
+tests/rules/react/button-has-type/cases.tsx:8:21	react/button-has-type	invalidValue	"true" is an invalid value for button type attribute	end	8	47
+tests/rules/react/button-has-type/cases.tsx:9:39	react/button-has-type	complexType	The button type attribute must be specified by a static string or a trivial ternary expression	end	9	43
+tests/rules/react/button-has-type/cases.tsx:11:25	react/button-has-type	invalidValue	"menu" is an invalid value for button type attribute	end	11	60
+tests/rules/react/button-has-type/cases.tsx:12:36	react/button-has-type	complexType	The button type attribute must be specified by a static string or a trivial ternary expression	end	12	45
+tests/rules/react/button-has-type/cases.tsx:13:23	react/button-has-type	invalidValue	"other" is an invalid value for button type attribute	end	13	77
+tests/rules/react/button-has-type/cases.tsx:14:23	react/button-has-type	invalidValue	"b" is an invalid value for button type attribute	end	14	96
+tests/rules/react/button-has-type/cases.tsx:14:77	react/button-has-type	complexType	The button type attribute must be specified by a static string or a trivial ternary expression	end	14	81
+tests/rules/react/button-has-type/cases.tsx:16:23	react/button-has-type	invalidValue	"1" is an invalid value for button type attribute	end	16	53
+tests/rules/react/button-has-type/cases.tsx:17:23	react/button-has-type	invalidValue	"foo" is an invalid value for button type attribute	end	17	65
+tests/rules/react/button-has-type/cases.tsx:18:29	react/button-has-type	invalidValue	"foo" is an invalid value for button type attribute	end	18	89
+tests/rules/react/button-has-type/cases.tsx:20:21	react/button-has-type	invalidValue	"foo" is an invalid value for button type attribute	end	20	75
+tests/rules/react/button-has-type/cases.tsx:21:28	react/button-has-type	missingType	Missing an explicit type attribute for button	end	21	77
+tests/rules/react/button-has-type/cases.tsx:22:25	react/button-has-type	missingType	Missing an explicit type attribute for button	end	22	48
+tests/rules/react/button-has-type/options/cases.tsx:1:18	react/button-has-type	forbiddenValue	"reset" is an invalid value for button type attribute	end	1	52
+tests/rules/react/button-has-type/options/cases.tsx:3:18	react/button-has-type	forbiddenValue	"reset" is an invalid value for button type attribute	end	3	69

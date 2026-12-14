@@ -1,0 +1,28 @@
+tests/rules/react/no-invalid-html-attribute/cases.tsx:6:25	react/no-invalid-html-attribute	neverValid	“foo” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:7:25	react/no-invalid-html-attribute	notValidFor	“stylesheet” is not a valid “rel” attribute value for <a>.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:7:25	react/no-invalid-html-attribute	spaceDelimited	”rel“ attribute values should be space delimited.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:8:25	react/no-invalid-html-attribute	spaceDelimited	”rel“ attribute values should be space delimited.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:8:25	react/no-invalid-html-attribute	spaceDelimited	”rel“ attribute values should be space delimited.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:9:25	react/no-invalid-html-attribute	noEmpty	An empty “rel” attribute is meaningless.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:10:21	react/no-invalid-html-attribute	emptyIsMeaningless	An empty “rel” attribute is meaningless.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:11:26	react/no-invalid-html-attribute	onlyStrings	“rel” attribute only supports strings.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:12:26	react/no-invalid-html-attribute	neverValid	“foo” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:13:25	react/no-invalid-html-attribute	onlyStrings	“rel” attribute only supports strings.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:14:25	react/no-invalid-html-attribute	onlyStrings	“rel” attribute only supports strings.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:16:23	react/no-invalid-html-attribute	onlyMeaningfulFor	The ”rel“ attribute only has meaning on the tags: "<link>", "<a>", "<area>", "<form>"
+tests/rules/react/no-invalid-html-attribute/cases.tsx:19:28	react/no-invalid-html-attribute	notAlone	“shortcut” must be directly followed by “icon”.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:20:28	react/no-invalid-html-attribute	neverValid	“foo” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:20:28	react/no-invalid-html-attribute	notPaired	“shortcut” can not be directly followed by “foo” without “icon”.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:21:28	react/no-invalid-html-attribute	notAlone	“shortcut” must be directly followed by “icon”.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:21:28	react/no-invalid-html-attribute	spaceDelimited	”rel“ attribute values should be space delimited.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:22:25	react/no-invalid-html-attribute	spaceDelimited	”rel“ attribute values should be space delimited.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:22:25	react/no-invalid-html-attribute	spaceDelimited	”rel“ attribute values should be space delimited.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:24:50	react/no-invalid-html-attribute	neverValid	“foo” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:25:50	react/no-invalid-html-attribute	notValidFor	“'stylesheet'” is not a valid “rel” attribute value for <a>.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:26:58	react/no-invalid-html-attribute	neverValid	“foo” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:26:65	react/no-invalid-html-attribute	neverValid	“1” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:27:47	react/no-invalid-html-attribute	onlyMeaningfulFor	The ”rel“ attribute only has meaning on the tags: "<link>", "<a>", "<area>", "<form>"
+tests/rules/react/no-invalid-html-attribute/cases.tsx:28:45	react/no-invalid-html-attribute	noMethod	The ”rel“ attribute cannot be a method.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:30:50	react/no-invalid-html-attribute	neverValid	“/foo/” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:31:25	react/no-invalid-html-attribute	neverValid	“a-b” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:31:25	react/no-invalid-html-attribute	neverValid	“&” is never a valid “rel” attribute value.

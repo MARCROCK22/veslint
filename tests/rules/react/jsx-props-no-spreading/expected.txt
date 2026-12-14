@@ -1,0 +1,7 @@
+tests/rules/react/jsx-props-no-spreading/cases.tsx:3:23	react/jsx-props-no-spreading	noSpreading	Prop spreading is forbidden
+tests/rules/react/jsx-props-no-spreading/cases.tsx:4:23	react/jsx-props-no-spreading	noSpreading	Prop spreading is forbidden
+tests/rules/react/jsx-props-no-spreading/cases.tsx:5:28	react/jsx-props-no-spreading	noSpreading	Prop spreading is forbidden
+tests/rules/react/jsx-props-no-spreading/cases.tsx:6:23	react/jsx-props-no-spreading	noSpreading	Prop spreading is forbidden
+tests/rules/react/jsx-props-no-spreading/cases.tsx:7:23	react/jsx-props-no-spreading	noSpreading	Prop spreading is forbidden
+tests/rules/react/jsx-props-no-spreading/options/cases.tsx:7:23	react/jsx-props-no-spreading	noSpreading	Prop spreading is forbidden
+tests/rules/react/jsx-props-no-spreading/options/cases.tsx:8:25	react/jsx-props-no-spreading	noSpreading	Prop spreading is forbidden

@@ -1,0 +1,31 @@
+import React from 'react';
+
+declare const App: any;
+declare const value: string;
+export const a = <a rel="noopener noreferrer" />;
+export const b = <a rel="foo" />;
+export const c = <a rel="stylesheet  nofollow" />;
+export const d = <a rel=" tag " />;
+export const e = <a rel="" />;
+export const f = <a rel />;
+export const g = <a rel={1} />;
+export const h = <a rel={'foo'} />;
+export const i = <a rel={{}} />;
+export const j = <a rel={undefined} />;
+export const k = <a rel={value} />;
+export const l = <div rel="foo" />;
+export const m = <App rel="foo" />;
+export const n = <link rel="shortcut icon" />;
+export const o = <link rel="shortcut" />;
+export const p = <link rel="shortcut foo icon" />;
+export const q = <link rel="shortcut  stylesheet" />;
+export const r = <a rel="tag	nofollow
+noopener" />;
+export const s = React.createElement('a', { rel: 'foo' });
+export const t = React.createElement('a', { rel: 'stylesheet' });
+export const u = React.createElement('a', { rel: ['tag', 'foo', 1, value] });
+export const v = React.createElement('div', { rel: 'tag' });
+export const w = React.createElement('a', { rel() {} });
+export const x = React.createElement('a', { ['rel']: 'foo', ...{} });
+export const y = React.createElement('a', { rel: /foo/ });
+export const z = <a rel="a-b &amp; tag" />;

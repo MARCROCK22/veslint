@@ -1,0 +1,10 @@
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:5:19	eslint	fatal	Parsing error: JSX element 'App' has no corresponding closing tag.
+tests/rules/react/jsx-tag-spacing/cases.tsx:5:18	eslint	fatal	Parsing error: JSX element 'App' has no corresponding closing tag.
+tests/rules/react/jsx-tag-spacing/never/cases.tsx:3:26	react/jsx-tag-spacing	beforeCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/react/jsx-tag-spacing/never/cases.tsx:3:33	react/jsx-tag-spacing	beforeCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:2:26	react/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:4:6	react/jsx-tag-spacing	beforeSelfCloseNeedNewline	A newline is required before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:6:6	react/jsx-tag-spacing	beforeCloseNeedNewline	A newline is required before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:7:26	react/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:9:6	react/jsx-tag-spacing	beforeSelfCloseNeedNewline	A newline is required before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:10:18	react/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket

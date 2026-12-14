@@ -1,0 +1,14 @@
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:5:18	react/jsx-no-useless-fragment	NeedsMoreChildren	Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:7:18	react/jsx-no-useless-fragment	NeedsMoreChildren	Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:8:18	react/jsx-no-useless-fragment	NeedsMoreChildren	Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:10:21	react/jsx-no-useless-fragment	NeedsMoreChildren	Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:10:21	react/jsx-no-useless-fragment	ChildOfHtmlElement	Passing a fragment to an HTML element is useless.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:11:23	react/jsx-no-useless-fragment	NeedsMoreChildren	Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:14:18	react/jsx-no-useless-fragment	NeedsMoreChildren	Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:17:5	react/jsx-no-useless-fragment	ChildOfHtmlElement	Passing a fragment to an HTML element is useless.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:23:18	react/jsx-no-useless-fragment	NeedsMoreChildren	Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:23:20	react/jsx-no-useless-fragment	NeedsMoreChildren	Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:25:18	react/jsx-no-useless-fragment	NeedsMoreChildren	Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:26:23	react/jsx-no-useless-fragment	NeedsMoreChildren	Fragments should contain more than one child - otherwise, there’s no need for a Fragment at all.
+tests/rules/react/jsx-no-useless-fragment/cases.tsx:26:23	react/jsx-no-useless-fragment	ChildOfHtmlElement	Passing a fragment to an HTML element is useless.
+tests/rules/react/jsx-no-useless-fragment/options/cases.tsx:3:21	react/jsx-no-useless-fragment	ChildOfHtmlElement	Passing a fragment to an HTML element is useless.

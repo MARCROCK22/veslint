@@ -1,0 +1,18 @@
+tests/rules/react/jsx-no-literals/cases.tsx:2:23	react/jsx-no-literals	literalNotInJSXExpression	Missing JSX expression container around literal string: "text"
+tests/rules/react/jsx-no-literals/cases.tsx:6:5	react/jsx-no-literals	literalNotInJSXExpression	Missing JSX expression container around literal string: "one"
+tests/rules/react/jsx-no-literals/cases.tsx:8:23	react/jsx-no-literals	literalNotInJSXExpression	Missing JSX expression container around literal string: "two"
+tests/rules/react/jsx-no-literals/props/cases.tsx:2:57	react/jsx-no-literals	noStringsInJSX	Strings not allowed in JSX files: "text"
+tests/rules/react/jsx-no-literals/renamed/cases.tsx:6:33	react/jsx-no-literals	literalNotInJSXExpressionInElement	Missing JSX expression container around literal string: "b" in Link
+tests/rules/react/jsx-no-literals/renamed/cases.tsx:7:34	react/jsx-no-literals	noStringsInAttributesInElement	Strings not allowed in attributes: ""a"" in Nav.Item
+tests/rules/react/jsx-no-literals/renamed/cases.tsx:7:38	react/jsx-no-literals	literalNotInJSXExpressionInElement	Missing JSX expression container around literal string: "b" in Nav.Item
+tests/rules/react/jsx-no-literals/renamed/cases.tsx:7:42	react/jsx-no-literals	invalidPropValue	Invalid prop value: "title="c""
+tests/rules/react/jsx-no-literals/renamed/cases.tsx:7:52	react/jsx-no-literals	noStringsInJSX	Strings not allowed in JSX files: "d"
+tests/rules/react/jsx-no-literals/renamed/cases.tsx:10:21	react/jsx-no-literals	invalidPropValue	Invalid prop value: "title="a""
+tests/rules/react/jsx-no-literals/renamed/cases.tsx:10:31	react/jsx-no-literals	noStringsInJSX	Strings not allowed in JSX files: "text"
+tests/rules/react/jsx-no-literals/renamed/cases.tsx:10:37	react/jsx-no-literals	noStringsInJSX	Strings not allowed in JSX files: "`b`"
+tests/rules/react/jsx-no-literals/strings/cases.tsx:3:23	react/jsx-no-literals	noStringsInJSX	Strings not allowed in JSX files: "text"
+tests/rules/react/jsx-no-literals/strings/cases.tsx:5:33	react/jsx-no-literals	invalidPropValue	Invalid prop value: "bar="foo""
+tests/rules/react/jsx-no-literals/strings/cases.tsx:5:37	react/jsx-no-literals	noStringsInAttributes	Strings not allowed in attributes: ""foo""
+tests/rules/react/jsx-no-literals/strings/cases.tsx:5:60	react/jsx-no-literals	noStringsInAttributes	Strings not allowed in attributes: "`foo`"
+tests/rules/react/jsx-no-literals/strings/cases.tsx:5:68	react/jsx-no-literals	noStringsInJSX	Strings not allowed in JSX files: "`text`"
+tests/rules/react/jsx-no-literals/strings/cases.tsx:5:76	react/jsx-no-literals	noStringsInJSX	Strings not allowed in JSX files: "`${value}`"

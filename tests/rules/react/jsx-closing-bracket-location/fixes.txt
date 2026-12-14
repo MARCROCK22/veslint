@@ -1,0 +1,13 @@
+tests/rules/react/jsx-closing-bracket-location/after/cases.tsx:4:1	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be placed after the last prop	fix	51	54	/>
+tests/rules/react/jsx-closing-bracket-location/after/cases.tsx:7:1	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be placed after the last prop	fix	83	85	>
+tests/rules/react/jsx-closing-bracket-location/cases.tsx:3:1	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be placed after the last prop	fix	49	52	/>
+tests/rules/react/jsx-closing-bracket-location/cases.tsx:5:7	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be aligned with the opening tag (expected column 18 on the next line)	fix	81	84	\n                 />
+tests/rules/react/jsx-closing-bracket-location/cases.tsx:8:3	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be aligned with the opening tag (expected column 18)	fix	113	118	\n                 />
+tests/rules/react/jsx-closing-bracket-location/cases.tsx:11:1	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be aligned with the opening tag (expected column 18)	fix	147	150	\n                 />
+tests/rules/react/jsx-closing-bracket-location/cases.tsx:16:11	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be aligned with the opening tag (expected column 3 on the next line)	fix	227	228	\n  >
+tests/rules/react/jsx-closing-bracket-location/cases.tsx:21:1	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be placed after the opening tag	fix	271	274	 />
+tests/rules/react/jsx-closing-bracket-location/cases.tsx:25:5	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be aligned with the opening tag (expected column 18)	fix	309	315	\n                 >
+tests/rules/react/jsx-closing-bracket-location/object/cases.tsx:4:31	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be aligned with the line containing the opening tag (expected column 1)	fix	65	98	\n/>
+tests/rules/react/jsx-closing-bracket-location/object/cases.tsx:7:1	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be aligned with the last prop (expected column 3)	fix	142	144	\n  >
+tests/rules/react/jsx-closing-bracket-location/object/cases.tsx:11:6	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be aligned with the last prop (expected column 3 on the next line)	fix	190	191	\n\t\t>
+tests/rules/react/jsx-closing-bracket-location/off/cases.tsx:4:1	react/jsx-closing-bracket-location	bracketLocation	The closing bracket must be placed after the last prop	fix	51	54	/>

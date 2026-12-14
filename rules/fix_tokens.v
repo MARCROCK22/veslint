@@ -341,6 +341,12 @@ fn source_tokens_visit(node C.vt_node, src string, mut out []SourceToken) bool {
 		}
 		return false
 	}
+	if text[0] == `/` && text[text.len - 1] == `>` && node_kind(node) == '/>' {
+		// TypeScript allows white space in it: `<a / >`.
+		out << SourceToken{start, start + 1, .punctuator, node}
+		out << SourceToken{end - 1, end, .punctuator, node}
+		return false
+	}
 	out << SourceToken{start, end, if source_token_is_name(node, text) {
 		.identifier
 	} else {

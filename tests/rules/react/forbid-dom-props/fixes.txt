@@ -1,0 +1,5 @@
+tests/rules/react/forbid-dom-props/cases.tsx:2:23	react/forbid-dom-props	propIsForbidden	Prop "id" is forbidden on DOM Nodes	end	2	29
+tests/rules/react/forbid-dom-props/cases.tsx:4:24	react/forbid-dom-props	propIsForbidden	Prop "style" is forbidden on DOM Nodes	end	4	48
+tests/rules/react/forbid-dom-props/options/cases.tsx:1:30	react/forbid-dom-props	error	Use a class of the theme	end	1	43
+tests/rules/react/forbid-dom-props/options/cases.tsx:2:21	react/forbid-dom-props	propIsForbidden	Prop "id" is forbidden on DOM Nodes	end	2	27
+tests/rules/react/forbid-dom-props/options/cases.tsx:3:24	react/forbid-dom-props	error	Use a class of the theme	end	3	39

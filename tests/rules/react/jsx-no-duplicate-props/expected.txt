@@ -1,0 +1,4 @@
+tests/rules/react/jsx-no-duplicate-props/cases.tsx:2:27	react/jsx-no-duplicate-props	noDuplicateProps	No duplicate props allowed
+tests/rules/react/jsx-no-duplicate-props/cases.tsx:3:35	react/jsx-no-duplicate-props	noDuplicateProps	No duplicate props allowed
+tests/rules/react/jsx-no-duplicate-props/options/cases.tsx:2:27	react/jsx-no-duplicate-props	noDuplicateProps	No duplicate props allowed
+tests/rules/react/jsx-no-duplicate-props/options/cases.tsx:2:31	react/jsx-no-duplicate-props	noDuplicateProps	No duplicate props allowed

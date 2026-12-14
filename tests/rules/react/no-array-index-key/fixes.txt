@@ -1,0 +1,13 @@
+tests/rules/react/no-array-index-key/cases.tsx:5:51	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	5	52
+tests/rules/react/no-array-index-key/cases.tsx:6:51	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	6	64
+tests/rules/react/no-array-index-key/cases.tsx:6:51	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	6	64
+tests/rules/react/no-array-index-key/cases.tsx:7:51	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	7	58
+tests/rules/react/no-array-index-key/cases.tsx:8:51	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	8	63
+tests/rules/react/no-array-index-key/cases.tsx:9:58	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	9	59
+tests/rules/react/no-array-index-key/cases.tsx:11:70	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	11	71
+tests/rules/react/no-array-index-key/cases.tsx:12:73	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	12	74
+tests/rules/react/no-array-index-key/cases.tsx:13:71	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	13	72
+tests/rules/react/no-array-index-key/cases.tsx:14:67	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	14	68
+tests/rules/react/no-array-index-key/cases.tsx:15:52	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	15	53
+tests/rules/react/no-array-index-key/cases.tsx:17:67	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	17	68
+tests/rules/react/no-array-index-key/cases.tsx:19:20	react/no-array-index-key	noArrayIndex	Do not use Array index in keys	end	19	35

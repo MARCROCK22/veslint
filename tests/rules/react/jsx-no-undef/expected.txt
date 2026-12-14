@@ -1,0 +1,5 @@
+tests/rules/react/jsx-no-undef/cases.tsx:5:19	react/jsx-no-undef	undefined	'Missing' is not defined.
+tests/rules/react/jsx-no-undef/cases.tsx:6:19	react/jsx-no-undef	undefined	'Missing' is not defined.
+tests/rules/react/jsx-no-undef/cases.tsx:8:19	react/jsx-no-undef	undefined	'lower' is not defined.
+tests/rules/react/jsx-no-undef/cases.tsx:14:19	react/jsx-no-undef	undefined	'Array' is not defined.
+tests/rules/react/jsx-no-undef/globals/cases.tsx:1:19	react/jsx-no-undef	undefined	'Missing' is not defined.

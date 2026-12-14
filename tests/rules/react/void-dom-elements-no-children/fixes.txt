@@ -1,0 +1,6 @@
+tests/rules/react/void-dom-elements-no-children/cases.tsx:3:18	react/void-dom-elements-no-children	noChildrenInVoidEl	Void DOM element <br /> cannot receive children.	end	3	28
+tests/rules/react/void-dom-elements-no-children/cases.tsx:4:18	react/void-dom-elements-no-children	noChildrenInVoidEl	Void DOM element <img /> cannot receive children.	end	4	38
+tests/rules/react/void-dom-elements-no-children/cases.tsx:5:18	react/void-dom-elements-no-children	noChildrenInVoidEl	Void DOM element <img /> cannot receive children.	end	5	66
+tests/rules/react/void-dom-elements-no-children/cases.tsx:7:18	react/void-dom-elements-no-children	noChildrenInVoidEl	Void DOM element <br /> cannot receive children.	end	7	52
+tests/rules/react/void-dom-elements-no-children/cases.tsx:8:18	react/void-dom-elements-no-children	noChildrenInVoidEl	Void DOM element <br /> cannot receive children.	end	8	62
+tests/rules/react/void-dom-elements-no-children/cases.tsx:9:18	react/void-dom-elements-no-children	noChildrenInVoidEl	Void DOM element <img /> cannot receive children.	end	9	77

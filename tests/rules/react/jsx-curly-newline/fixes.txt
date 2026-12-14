@@ -1,0 +1,12 @@
+tests/rules/react/jsx-curly-newline/cases.tsx:4:1	react/jsx-curly-newline	unexpectedBefore	Unexpected newline before '}'.	fix	77	78		end	4	2
+tests/rules/react/jsx-curly-newline/cases.tsx:6:6	react/jsx-curly-newline	expectedBefore	Expected newline before '}'.	fix	116	116	\n	end	6	7
+tests/rules/react/jsx-curly-newline/cases.tsx:11:17	react/jsx-curly-newline	expectedBefore	Expected newline before '}'.	fix	208	208	\n	end	11	18
+tests/rules/react/jsx-curly-newline/cases.tsx:12:3	react/jsx-curly-newline	unexpectedBefore	Unexpected newline before '}'.	end	12	4
+tests/rules/react/jsx-curly-newline/never/cases.tsx:3:23	react/jsx-curly-newline	unexpectedAfter	Unexpected newline after '{'.	fix	74	77		end	3	24
+tests/rules/react/jsx-curly-newline/never/cases.tsx:5:1	react/jsx-curly-newline	unexpectedBefore	Unexpected newline before '}'.	fix	80	81		end	5	2
+tests/rules/react/jsx-curly-newline/never/cases.tsx:8:1	react/jsx-curly-newline	unexpectedBefore	Unexpected newline before '}'.	fix	135	136		end	8	2
+tests/rules/react/jsx-curly-newline/never/cases.tsx:9:27	react/jsx-curly-newline	unexpectedAfter	Unexpected newline after '{'.	end	9	28
+tests/rules/react/jsx-curly-newline/object/cases.tsx:3:28	react/jsx-curly-newline	unexpectedAfter	Unexpected newline after '{'.	fix	79	82		end	3	29
+tests/rules/react/jsx-curly-newline/object/cases.tsx:5:1	react/jsx-curly-newline	unexpectedBefore	Unexpected newline before '}'.	fix	85	86		end	5	2
+tests/rules/react/jsx-curly-newline/object/cases.tsx:6:23	react/jsx-curly-newline	expectedAfter	Expected newline after '{'.	fix	118	118	\n	end	6	24
+tests/rules/react/jsx-curly-newline/object/cases.tsx:7:6	react/jsx-curly-newline	expectedBefore	Expected newline before '}'.	fix	130	130	\n	end	7	7

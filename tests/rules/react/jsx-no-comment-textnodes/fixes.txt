@@ -1,0 +1,4 @@
+tests/rules/react/jsx-no-comment-textnodes/cases.tsx:1:23	react/jsx-no-comment-textnodes	putCommentInBraces	Comments inside children section of tag should be placed inside braces	end	1	29
+tests/rules/react/jsx-no-comment-textnodes/cases.tsx:2:23	react/jsx-no-comment-textnodes	putCommentInBraces	Comments inside children section of tag should be placed inside braces	end	2	32
+tests/rules/react/jsx-no-comment-textnodes/cases.tsx:5:8	react/jsx-no-comment-textnodes	putCommentInBraces	Comments inside children section of tag should be placed inside braces	end	9	3
+tests/rules/react/jsx-no-comment-textnodes/cases.tsx:12:20	react/jsx-no-comment-textnodes	putCommentInBraces	Comments inside children section of tag should be placed inside braces	end	12	24
