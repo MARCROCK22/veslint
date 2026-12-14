@@ -65,9 +65,9 @@ fn (mut c Checker) rea_method_set_state(rule string, method string, root C.vt_no
 	if method != 'componentWillUpdate' && modern && f.version != rea_latest_version {
 		return []
 	}
-	mut names := [method]
+	mut method_names := [method]
 	if method == 'componentWillUpdate' && modern {
-		names << 'UNSAFE_${method}'
+		method_names << 'UNSAFE_${method}'
 	}
 	sw := time.new_stopwatch()
 	t := f.t
@@ -91,7 +91,7 @@ fn (mut c Checker) rea_method_set_state(rule string, method string, root C.vt_no
 			if typ in [.property, .method_definition, .property_definition]
 				&& (in_functions || depth <= 1) {
 				name := rh_name(t, rh_child(t, at, .key))
-				if name in names {
+				if name in method_names {
 					findings << Finding{
 						stmt:       c.es_tree_position(t, callee)
 						message_id: 'noSetState'

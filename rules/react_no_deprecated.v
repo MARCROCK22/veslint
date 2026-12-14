@@ -112,11 +112,11 @@ fn (mut s RndeState) enter(node int) {
 			s.check(node, s.f.text(node))
 		}
 		.import_declaration {
-			names := rnde_modules[rea_string_value(t, rh_child(t, node, .source)) or { '' }] or {
+			reported_names := rnde_modules[rea_string_value(t, rh_child(t, node, .source)) or { '' }] or {
 				return
 			}
 			for specifier in t.list(node, .specifiers) or { []int{} } {
-				s.check(specifier, '${names[0]}.${rh_name(t, rh_child(t, specifier, .imported))}')
+				s.check(specifier, '${reported_names[0]}.${rh_name(t, rh_child(t, specifier, .imported))}')
 			}
 		}
 		.variable_declarator {

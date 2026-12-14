@@ -83,7 +83,7 @@ fn (mut c Checker) lint_react_jsx_no_bind(root C.vt_node, abs_path string, mut s
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	// The names of the functions of each block: `block violation name`.
-	mut names := map[string]bool{}
+	mut function_names := map[string]bool{}
 	for step in t.steps() {
 		if step.leave {
 			continue
@@ -94,7 +94,7 @@ fn (mut c Checker) lint_react_jsx_no_bind(root C.vt_node, abs_path string, mut s
 				block := rjnb_block(t, node)
 				violation := options.rjnb_violation(t, node)
 				if block >= 0 && violation != '' {
-					names['${block} ${violation} ${rh_name(t, rh_child(t, node, .id))}'] = true
+					function_names['${block} ${violation} ${rh_name(t, rh_child(t, node, .id))}'] = true
 				}
 			}
 			.variable_declarator {
@@ -102,7 +102,7 @@ fn (mut c Checker) lint_react_jsx_no_bind(root C.vt_node, abs_path string, mut s
 				violation := options.rjnb_violation(t, rh_child(t, node, .init))
 				if block >= 0 && violation != ''
 					&& t.string_of(t.nodes[node].parent, .kind) or { '' } == 'const' {
-					names['${block} ${violation} ${rh_name(t, rh_child(t, node, .id))}'] = true
+					function_names['${block} ${violation} ${rh_name(t, rh_child(t, node, .id))}'] = true
 				}
 			}
 			.jsx_attribute {
@@ -117,7 +117,7 @@ fn (mut c Checker) lint_react_jsx_no_bind(root C.vt_node, abs_path string, mut s
 					mut block := rjnb_block(t, node)
 					for block >= 0 && violation == '' {
 						for kind in ['arrowFunc', 'bindCall', 'func'] {
-							if names['${block} ${kind} ${rh_name(t, value)}'] {
+							if function_names['${block} ${kind} ${rh_name(t, value)}'] {
 								violation = kind
 								break
 							}

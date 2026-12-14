@@ -911,7 +911,12 @@ fn rea_globs(patterns []string) ![]ReaGlob {
 // rea_typ is the type of a node, and one that is equal to none for no node.
 @[inline]
 fn rea_typ(t &estree.EsTree, node int) estree.NodeType {
-	return if node < 0 { unsafe { estree.NodeType(-1) } } else { t.typ(node) }
+	if node < 0 {
+		// A value the enum does not have; through a variable, for V checks the constants.
+		no_type := u8(255)
+		return unsafe { estree.NodeType(no_type) }
+	}
+	return t.typ(node)
 }
 
 // rea_static_name is the getName of no-unused-state and no-unused-class-component-methods: the name

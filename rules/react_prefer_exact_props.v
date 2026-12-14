@@ -1,6 +1,5 @@
 module rules
 
-import estree
 import time
 
 // Port of the `react/prefer-exact-props` rule of eslint-plugin-react 7.37.5: the propTypes are given
@@ -34,12 +33,12 @@ fn (mut c Checker) lint_react_prefer_exact_props(root C.vt_node, abs_path string
 	}
 	sw := time.new_stopwatch()
 	t := f.t
-	names := wrappers.map(if it.object != '' && it.property != '' {
+	wrapper_names := wrappers.map(if it.object != '' && it.property != '' {
 		"'${it.object}.${it.property}'"
 	} else {
 		"'${it.property}'"
 	}).join(', ')
-	text := if wrappers.len > 1 { 'one of ${names}' } else { names }
+	text := if wrappers.len > 1 { 'one of ${wrapper_names}' } else { wrapper_names }
 	mut findings := []Finding{}
 	for step in t.steps() {
 		node := step.node

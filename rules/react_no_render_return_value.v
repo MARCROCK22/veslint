@@ -13,7 +13,7 @@ fn (mut c Checker) lint_react_no_render_return_value(root C.vt_node, abs_path st
 	f := c.rea_file(root, abs_path) or { return [] }
 	sw := time.new_stopwatch()
 	t := f.t
-	names := if f.version[0] == 0 && f.version[1] == 14 {
+	object_names := if f.version[0] == 0 && f.version[1] == 14 {
 		['React', 'ReactDOM']
 	} else if f.version[0] == 0 && f.version[1] == 13 {
 		['React']
@@ -29,7 +29,7 @@ fn (mut c Checker) lint_react_no_render_return_value(root C.vt_node, abs_path st
 		callee := rh_child(t, step.node, .callee)
 		object := rh_child(t, callee, .object)
 		if rea_typ(t, callee) != .member_expression || rea_typ(t, object) != .identifier
-			|| rh_name(t, object) !in names
+			|| rh_name(t, object) !in object_names
 			|| rh_name(t, rh_child(t, callee, .property)) != 'render' {
 			continue
 		}

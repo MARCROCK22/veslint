@@ -43,14 +43,14 @@ fn (mut c Checker) lint_react_checked_requires_onchange_or_readonly(root C.vt_no
 		if step.leave {
 			continue
 		}
-		mut names := []string{}
+		mut attribute_names := []string{}
 		typ := rea_typ(t, node)
 		if typ == .jsx_opening_element {
 			stats.checked++
 			if jau_element_type(t, node) != 'input' {
 				continue
 			}
-			names = (t.list(node, .attributes) or { []int{} }).map(rh_name(t, rh_child(t,
+			attribute_names = (t.list(node, .attributes) or { []int{} }).map(rh_name(t, rh_child(t,
 				it, .name)))
 		} else if typ == .call_expression {
 			stats.checked++
@@ -60,19 +60,19 @@ fn (mut c Checker) lint_react_checked_requires_onchange_or_readonly(root C.vt_no
 				|| !f.is_create_element(node) {
 				continue
 			}
-			names = (t.list(arguments[1], .properties) or { []int{} }).map(rh_name(t, rh_child(t,
+			attribute_names = (t.list(arguments[1], .properties) or { []int{} }).map(rh_name(t, rh_child(t,
 				it, .key)))
 		}
-		if 'checked' !in names {
+		if 'checked' !in attribute_names {
 			continue
 		}
-		if !ignore_exclusive && 'defaultChecked' in names {
+		if !ignore_exclusive && 'defaultChecked' in attribute_names {
 			findings << Finding{
 				stmt:       c.es_tree_position(t, node)
 				message_id: 'exclusiveCheckedAttribute'
 			}
 		}
-		if !ignore_missing && 'onChange' !in names && 'readOnly' !in names {
+		if !ignore_missing && 'onChange' !in attribute_names && 'readOnly' !in attribute_names {
 			findings << Finding{
 				stmt:       c.es_tree_position(t, node)
 				message_id: 'missingProperty'
