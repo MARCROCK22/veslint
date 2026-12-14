@@ -48,6 +48,22 @@ function asDraft7(schema) {
   return Object.fromEntries(Object.entries(out).map(([key, value]) => [key, asDraft7(value)]));
 }
 
+// withDefaultsInIf makes an `if` on the options of an object fail without the options whose default
+// it does not take: ESLint's ajv puts the defaults in first, an editor does not.
+function withDefaultsInIf(schema) {
+  if (Array.isArray(schema)) return schema.map(withDefaultsInIf);
+  if (typeof schema !== 'object' || schema === null) return schema;
+  const out = Object.fromEntries(Object.entries(schema).map(([key, value]) => [key, withDefaultsInIf(value)]));
+  if (out.if?.properties) {
+    const needed = Object.entries(out.if.properties).filter(([name, test]) => {
+      const initial = out.properties?.[name]?.default;
+      return initial !== undefined && 'const' in test && JSON.stringify(test.const) !== JSON.stringify(initial);
+    }).map(([name]) => name);
+    if (needed.length > 0) out.if = { ...out.if, required: [...new Set([...out.if.required ?? [], ...needed])] };
+  }
+  return out;
+}
+
 // afterSeverity is the schema of `[severity, ...options]` for the schema of `options`, always one of
 // a list; `resolve` gives the target of a `$ref`.
 function afterSeverity(schema, resolve) {
@@ -79,7 +95,7 @@ const rules = {};
 for (const id of portedRules(root)) {
   const [, owner, name] = pluginOf(id, plugins);
   const rule = owner.rules[name];
-  let options = asDraft7(Config.getRuleOptionsSchema(rule) ?? {});
+  let options = withDefaultsInIf(asDraft7(Config.getRuleOptionsSchema(rule) ?? {}));
   if (JSON.stringify(options).includes('"$ref":')) {
     // The schema of the options stays whole, for its references.
     const key = id.replace(/[^\w-]+/g, '-').replace(/^-/, '');
