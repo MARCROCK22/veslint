@@ -251,6 +251,10 @@ fn test_exhaustive_dependencies() {
 	assert d.suggestions.len == 1
 	assert src[d.suggestions[0].start..d.suggestions[0].end] == '[props.b.c.d, props.z]'
 	assert d.suggestions[0].text == '[props.z, props.a?.x, props.b.c]'
+	// hermes-parser's locations have no index: no suggestion and no hint.
+	hermes := lint_text(src.replace('<div>{a}</div>', 'a'), '/a.mts', Options{})
+	other := hermes.events.filter(it.kind == .compile_error)[0].detail
+	assert other.suggestions.len == 0 && other.details.len == 3
 	effect := 'useEffect(() => { props.f(); }, []); return <div />;'
 	assert errors_of(effect, '')!.len == 0
 	for mode, found in {
