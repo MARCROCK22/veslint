@@ -97,18 +97,41 @@ struct ValueSet {
 	items []int
 }
 
-fn (a &ValueSet) with_all(b &ValueSet) &ValueSet {
+// ValueMarks tells which values are in a set: the ones with the number of the last `mark`.
+@[heap]
+struct ValueMarks {
+mut:
+	items []int
+	last  int
+}
+
+fn (mut m ValueMarks) mark(values []int) {
+	m.last++
+	for v in values {
+		if v >= m.items.len {
+			mut items := []int{len: v + v / 2 + 16}
+			copy(mut items, m.items)
+			m.items = items
+		}
+		m.items[v] = m.last
+	}
+}
+
+@[inline]
+fn (m &ValueMarks) has(v int) bool {
+	return v < m.items.len && m.items[v] == m.last
+}
+
+// with_all is `a` with the values of `b` after its own, or `a` itself when it has them.
+fn (a &ValueSet) with_all(b &ValueSet, mut marks ValueMarks) &ValueSet {
 	if voidptr(a) == voidptr(b) {
 		return a
 	}
 	mut items := []int{}
-	if a.items.len > 24 && b.items.len > 24 {
-		mut known := map[int]bool{}
-		for v in a.items {
-			known[v] = true
-		}
+	if a.items.len > 24 && b.items.len > 2 {
+		marks.mark(a.items)
 		for v in b.items {
-			if v !in known {
+			if !marks.has(v) {
 				items << v
 			}
 		}
@@ -152,6 +175,7 @@ mut:
 	variables       []&VariablePage
 	owned_values    []bool // the pages only this state has
 	owned_variables []bool
+	marks           &ValueMarks // the same for every state of a function
 }
 
 fn (s &InferenceState) clone() &InferenceState {
@@ -160,6 +184,7 @@ fn (s &InferenceState) clone() &InferenceState {
 		variables:       s.variables.clone()
 		owned_values:    []bool{len: s.values.len}
 		owned_variables: []bool{len: s.variables.len}
+		marks:           s.marks
 	}
 }
 
@@ -225,6 +250,7 @@ fn (s &InferenceState) merge(other &InferenceState) &InferenceState {
 		return unsafe { nil }
 	}
 	mut next := unsafe { &InferenceState(nil) }
+	mut marks := s.marks
 	for at, theirs in other.values {
 		ours := if at < s.values.len { s.values[at] } else { unsafe { &ValuePage(nil) } }
 		if isnil(theirs) || voidptr(theirs) == voidptr(ours) {
@@ -262,7 +288,7 @@ fn (s &InferenceState) merge(other &InferenceState) &InferenceState {
 			}
 			mut merged := b
 			if !isnil(ours) && !isnil(ours.items[i]) {
-				merged = ours.items[i].with_all(b)
+				merged = ours.items[i].with_all(b, mut marks)
 				if voidptr(merged) == voidptr(ours.items[i]) {
 					continue
 				}
