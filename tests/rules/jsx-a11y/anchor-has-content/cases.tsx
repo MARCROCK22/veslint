@@ -1,0 +1,22 @@
+declare const foo: any;
+export const cases = [
+	<a />,
+	<a></a>,
+	<a>text</a>,
+	<a> </a>,
+	<a>{undefined}</a>,
+	<a>{foo}</a>,
+	<a>{null}</a>,
+	<a><TextWrapper /></a>,
+	<a><TextWrapper aria-hidden /></a>,
+	<a><TextWrapper aria-hidden={false} /></a>,
+	<a><input type="hidden" /></a>,
+	<a dangerouslySetInnerHTML={{ __html: 'foo' }} />,
+	<a children={foo} />,
+	<a title={foo} />,
+	<a aria-label={foo} />,
+	<a {...{ title: 'x' }} />,
+	<a><></></a>,
+	<Link />,
+	<b />,
+];

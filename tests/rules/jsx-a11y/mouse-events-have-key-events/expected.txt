@@ -1,0 +1,10 @@
+tests/rules/jsx-a11y/mouse-events-have-key-events/cases.tsx:4:7	jsx-a11y/mouse-events-have-key-events	error	onMouseOver must be accompanied by onFocus for accessibility.
+tests/rules/jsx-a11y/mouse-events-have-key-events/cases.tsx:5:7	jsx-a11y/mouse-events-have-key-events	error	onMouseOver must be accompanied by onFocus for accessibility.
+tests/rules/jsx-a11y/mouse-events-have-key-events/cases.tsx:6:7	jsx-a11y/mouse-events-have-key-events	error	onMouseOver must be accompanied by onFocus for accessibility.
+tests/rules/jsx-a11y/mouse-events-have-key-events/cases.tsx:9:7	jsx-a11y/mouse-events-have-key-events	error	onMouseOut must be accompanied by onBlur for accessibility.
+tests/rules/jsx-a11y/mouse-events-have-key-events/cases.tsx:11:7	jsx-a11y/mouse-events-have-key-events	error	onMouseOver must be accompanied by onFocus for accessibility.
+tests/rules/jsx-a11y/mouse-events-have-key-events/cases.tsx:11:25	jsx-a11y/mouse-events-have-key-events	error	onMouseOut must be accompanied by onBlur for accessibility.
+tests/rules/jsx-a11y/mouse-events-have-key-events/cases.tsx:12:7	jsx-a11y/mouse-events-have-key-events	error	onMouseOver must be accompanied by onFocus for accessibility.
+tests/rules/jsx-a11y/mouse-events-have-key-events/cases.tsx:13:13	jsx-a11y/mouse-events-have-key-events	error	onMouseOver must be accompanied by onFocus for accessibility.
+tests/rules/jsx-a11y/mouse-events-have-key-events/handlers/cases.tsx:3:25	jsx-a11y/mouse-events-have-key-events	error	onMouseEnter must be accompanied by onFocus for accessibility.
+tests/rules/jsx-a11y/mouse-events-have-key-events/handlers/cases.tsx:4:7	jsx-a11y/mouse-events-have-key-events	error	onMouseOver must be accompanied by onFocus for accessibility.

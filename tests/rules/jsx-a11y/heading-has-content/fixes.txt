@@ -1,0 +1,9 @@
+tests/rules/jsx-a11y/heading-has-content/cases.tsx:3:2	jsx-a11y/heading-has-content	error	Headings must have content and the content must be accessible by a screen reader.	end	3	8
+tests/rules/jsx-a11y/heading-has-content/cases.tsx:4:2	jsx-a11y/heading-has-content	error	Headings must have content and the content must be accessible by a screen reader.	end	4	6
+tests/rules/jsx-a11y/heading-has-content/cases.tsx:7:2	jsx-a11y/heading-has-content	error	Headings must have content and the content must be accessible by a screen reader.	end	7	6
+tests/rules/jsx-a11y/heading-has-content/cases.tsx:8:2	jsx-a11y/heading-has-content	error	Headings must have content and the content must be accessible by a screen reader.	end	8	6
+tests/rules/jsx-a11y/heading-has-content/cases.tsx:13:2	jsx-a11y/heading-has-content	error	Headings must have content and the content must be accessible by a screen reader.	end	13	28
+tests/rules/jsx-a11y/heading-has-content/cases.tsx:16:2	jsx-a11y/heading-has-content	error	Headings must have content and the content must be accessible by a screen reader.	end	16	6
+tests/rules/jsx-a11y/heading-has-content/components/cases.tsx:1:23	jsx-a11y/heading-has-content	error	Headings must have content and the content must be accessible by a screen reader.	end	1	34
+tests/rules/jsx-a11y/heading-has-content/components/cases.tsx:1:36	jsx-a11y/heading-has-content	error	Headings must have content and the content must be accessible by a screen reader.	end	1	43
+tests/rules/jsx-a11y/heading-has-content/components/cases.tsx:1:88	jsx-a11y/heading-has-content	error	Headings must have content and the content must be accessible by a screen reader.	end	1	94

@@ -1,0 +1,14 @@
+tests/rules/jsx-a11y/aria-props/cases.tsx:8:7	jsx-a11y/aria-props	error	aria-: This attribute is an invalid ARIA attribute.
+tests/rules/jsx-a11y/aria-props/cases.tsx:9:7	jsx-a11y/aria-props	error	aria-labeledby: This attribute is an invalid ARIA attribute. Did you mean to use aria-labelledby?
+tests/rules/jsx-a11y/aria-props/cases.tsx:10:7	jsx-a11y/aria-props	error	aria-skldjfaria-klajsd: This attribute is an invalid ARIA attribute.
+tests/rules/jsx-a11y/aria-props/cases.tsx:11:7	jsx-a11y/aria-props	error	aria-LABEL: This attribute is an invalid ARIA attribute. Did you mean to use aria-label,aria-level?
+tests/rules/jsx-a11y/aria-props/cases.tsx:12:7	jsx-a11y/aria-props	error	aria-vlauemin: This attribute is an invalid ARIA attribute. Did you mean to use aria-valuemin?
+tests/rules/jsx-a11y/aria-props/cases.tsx:13:7	jsx-a11y/aria-props	error	aria-row: This attribute is an invalid ARIA attribute.
+tests/rules/jsx-a11y/aria-props/cases.tsx:14:7	jsx-a11y/aria-props	error	aria-colount: This attribute is an invalid ARIA attribute. Did you mean to use aria-colcount?
+tests/rules/jsx-a11y/aria-props/cases.tsx:15:7	jsx-a11y/aria-props	error	aria-lable: This attribute is an invalid ARIA attribute. Did you mean to use aria-label?
+tests/rules/jsx-a11y/aria-props/cases.tsx:16:7	jsx-a11y/aria-props	error	aria-ownd: This attribute is an invalid ARIA attribute. Did you mean to use aria-owns?
+tests/rules/jsx-a11y/aria-props/cases.tsx:17:7	jsx-a11y/aria-props	error	aria-é: This attribute is an invalid ARIA attribute.
+tests/rules/jsx-a11y/aria-props/cases.tsx:18:7	jsx-a11y/aria-props	error	aria-foo:bar: This attribute is an invalid ARIA attribute.
+tests/rules/jsx-a11y/aria-props/cases.tsx:19:7	jsx-a11y/aria-props	error	aria-valuemix: This attribute is an invalid ARIA attribute. Did you mean to use aria-valuemax,aria-valuemin?
+tests/rules/jsx-a11y/aria-props/cases.tsx:19:25	jsx-a11y/aria-props	error	aria-valuemex: This attribute is an invalid ARIA attribute. Did you mean to use aria-valuemax,aria-valuemin?
+tests/rules/jsx-a11y/aria-props/cases.tsx:19:43	jsx-a11y/aria-props	error	aria-hid: This attribute is an invalid ARIA attribute.

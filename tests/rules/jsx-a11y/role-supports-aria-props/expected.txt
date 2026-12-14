@@ -1,0 +1,23 @@
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:7:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role link. This role is implicit on the element a.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:12:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-invalid is not supported by the role link. This role is implicit on the element area.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:13:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role link. This role is implicit on the element link.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:15:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role img. This role is implicit on the element img.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:17:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-expanded is not supported by the role toolbar. This role is implicit on the element menu.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:19:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role menuitem. This role is implicit on the element menuitem.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:21:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role button. This role is implicit on the element input.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:22:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-level is not supported by the role checkbox. This role is implicit on the element input.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:22:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-pressed is not supported by the role checkbox. This role is implicit on the element input.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:23:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role textbox. This role is implicit on the element input.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:24:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-selected is not supported by the role textbox. This role is implicit on the element input.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:25:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-expanded is not supported by the role document. This role is implicit on the element body.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:26:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role document. This role is implicit on the element body.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:27:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-level is not supported by the role option. This role is implicit on the element option.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:28:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role textbox. This role is implicit on the element textarea.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:29:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role button. This role is implicit on the element button.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:30:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role button.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:34:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-level is not supported by the role checkbox.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:35:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role range.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:36:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role heading.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:37:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-expanded is not supported by the role widget.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:40:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-expanded is not supported by the role list. This role is implicit on the element ul.
+tests/rules/jsx-a11y/role-supports-aria-props/cases.tsx:41:2	jsx-a11y/role-supports-aria-props	error	The attribute aria-checked is not supported by the role listitem. This role is implicit on the element li.

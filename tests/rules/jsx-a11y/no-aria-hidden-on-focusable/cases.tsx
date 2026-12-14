@@ -1,0 +1,21 @@
+declare const n: any;
+export const cases = [
+	<div aria-hidden="true" />,
+	<div aria-hidden="true" tabIndex="0" />,
+	<div aria-hidden tabIndex={0} />,
+	<div aria-hidden="true" tabIndex={-1} />,
+	<div aria-hidden="true" tabIndex={n} />,
+	<div aria-hidden="false" tabIndex={0} />,
+	<div onClick={() => void 0} aria-hidden="true" />,
+	<input aria-hidden="true" />,
+	<input aria-hidden="true" tabIndex={-1} />,
+	<input aria-hidden="true" tabIndex={n} />,
+	<a aria-hidden="true" />,
+	<a href="#" aria-hidden="true" />,
+	<button aria-hidden="true" tabIndex="-1" />,
+	<textarea aria-hidden={true} />,
+	<img aria-hidden="true" />,
+	<p tabIndex="0" aria-hidden={!false}>text</p>,
+	<Foo aria-hidden tabIndex={0} />,
+	<button aria-hidden="false" />,
+];

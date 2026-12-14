@@ -1,0 +1,21 @@
+declare const foo: any;
+export const cases = [
+	<img alt="foo" />,
+	<img alt="picture of me taking a photo of an image" />,
+	<img alt="Photo" />,
+	<img alt="photography" />,
+	<img alt="a	photo" />,
+	<img alt="photo," />,
+	<img aria-hidden alt="photo" />,
+	<img aria-hidden={false} alt="photo" />,
+	<img alt={`photo`} />,
+	<img alt={`picture ${foo}`} />,
+	<img alt={foo} />,
+	<img alt={'photo' + foo} />,
+	<img alt />,
+	<img alt="写真" />,
+	<img />,
+	<img {...{ alt: 'image' }} />,
+	<Image alt="photo" />,
+	<a alt="photo" />,
+];

@@ -1,0 +1,17 @@
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:4:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "slider" must have the following attributes defined: aria-valuenow
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:6:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "slider" must have the following attributes defined: aria-valuenow
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:8:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "checkbox" must have the following attributes defined: aria-checked
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:9:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "checkbox" must have the following attributes defined: aria-checked
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:10:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "checkbox" must have the following attributes defined: aria-checked
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:10:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "combobox" must have the following attributes defined: aria-controls,aria-expanded
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:11:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "checkbox" must have the following attributes defined: aria-checked
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:11:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "checkbox" must have the following attributes defined: aria-checked
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:13:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "combobox" must have the following attributes defined: aria-controls,aria-expanded
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:15:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "combobox" must have the following attributes defined: aria-controls,aria-expanded
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:16:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "scrollbar" must have the following attributes defined: aria-controls,aria-valuenow
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:17:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "heading" must have the following attributes defined: aria-level
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:18:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "option" must have the following attributes defined: aria-selected
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:23:7	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "heading" must have the following attributes defined: aria-level
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:25:25	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "switch" must have the following attributes defined: aria-checked
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:26:9	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "switch" must have the following attributes defined: aria-checked
+tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx:31:9	jsx-a11y/role-has-required-aria-props	error	Elements with the ARIA role "meter" must have the following attributes defined: aria-valuenow

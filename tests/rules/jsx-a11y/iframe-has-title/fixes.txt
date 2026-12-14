@@ -1,0 +1,8 @@
+tests/rules/jsx-a11y/iframe-has-title/cases.tsx:6:2	jsx-a11y/iframe-has-title	error	<iframe> elements must have a unique title property.	end	6	12
+tests/rules/jsx-a11y/iframe-has-title/cases.tsx:7:2	jsx-a11y/iframe-has-title	error	<iframe> elements must have a unique title property.	end	7	18
+tests/rules/jsx-a11y/iframe-has-title/cases.tsx:8:2	jsx-a11y/iframe-has-title	error	<iframe> elements must have a unique title property.	end	8	21
+tests/rules/jsx-a11y/iframe-has-title/cases.tsx:9:2	jsx-a11y/iframe-has-title	error	<iframe> elements must have a unique title property.	end	9	23
+tests/rules/jsx-a11y/iframe-has-title/cases.tsx:10:2	jsx-a11y/iframe-has-title	error	<iframe> elements must have a unique title property.	end	10	23
+tests/rules/jsx-a11y/iframe-has-title/cases.tsx:11:2	jsx-a11y/iframe-has-title	error	<iframe> elements must have a unique title property.	end	11	25
+tests/rules/jsx-a11y/iframe-has-title/cases.tsx:13:2	jsx-a11y/iframe-has-title	error	<iframe> elements must have a unique title property.	end	13	23
+tests/rules/jsx-a11y/iframe-has-title/cases.tsx:14:2	jsx-a11y/iframe-has-title	error	<iframe> elements must have a unique title property.	end	14	21
