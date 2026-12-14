@@ -1,7 +1,7 @@
 // import-x/no-unresolved: the modules of imports and exports that no resolver finds.
 import a from './files/a';
 import b from './files/missing';
-import c from './files/A.js';
+import c from './files/B.js';
 import fs from 'node:fs';
 import path from 'path';
 import type { D } from './files/missing-types';

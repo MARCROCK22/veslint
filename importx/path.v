@@ -228,9 +228,17 @@ pub fn posix_basename(path string) string {
 	return path.trim_right('/').all_after_last('/')
 }
 
-// posix_relative ports path.posix.relative; the paths are absolute.
+// posix_relative ports path.posix.relative; `to` is absolute, and so is `from`, as paths of the system:
+// one of Windows (`C:\a`) is a name of the current directory for path.posix, whose path has no drive.
 pub fn posix_relative(from string, to string) string {
-	a := normalize_names(from.split('/').filter(it != ''), true)
+	mut start := from
+	$if windows {
+		if !from.starts_with('/') {
+			cwd := os.getwd().replace('\\', '/')
+			start = cwd[cwd.index('/') or { 0 }..] + '/' + from
+		}
+	}
+	a := normalize_names(start.split('/').filter(it != ''), true)
 	b := normalize_names(to.split('/').filter(it != ''), true)
 	mut common := 0
 	for common < a.len && common < b.len && a[common] == b[common] {
