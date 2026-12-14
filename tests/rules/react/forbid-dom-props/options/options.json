@@ -1,0 +1,1 @@
+[{"forbid": [{"propName": "className", "disallowedFor": ["div", "span"], "message": "Use a class of the theme"}, {"propName": "id", "disallowedFor": ["p"]}]}]

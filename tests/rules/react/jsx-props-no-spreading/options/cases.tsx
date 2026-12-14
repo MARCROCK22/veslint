@@ -1,0 +1,10 @@
+declare const App: any;
+declare const Other: any;
+declare const ui: any;
+declare const props: any;
+export const a = <App {...props} />;
+export const b = <div {...props} />;
+export const c = <img {...props} />;
+export const d = <Other {...props} />;
+export const e = <Other {...{ a: 1 }} />;
+export const f = <ui.Item {...props} />;

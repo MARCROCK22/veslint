@@ -1,0 +1,3 @@
+tests/rules/react/jsx-pascal-case/cases.tsx:7:18	react/jsx-pascal-case	usePascalCase	Imported JSX component Test_Component must be in PascalCase
+tests/rules/react/jsx-pascal-case/cases.tsx:8:18	react/jsx-pascal-case	usePascalCase	Imported JSX component TEST must be in PascalCase
+tests/rules/react/jsx-pascal-case/namespace/cases.tsx:4:18	react/jsx-pascal-case	usePascalCase	Imported JSX component Ui_Kit must be in PascalCase

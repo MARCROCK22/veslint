@@ -1,0 +1,25 @@
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:2:27	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	50	55	{"bar"}	end	2	32
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:2:37	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	60	69	{"a \\"b\\" c"}	end	2	46
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:2:51	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	74	79	{"a\\\\b"}	end	2	56
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:2:57	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	80	84	{"text"}	end	2	61
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:4:12	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	end	5	3
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:5:4	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	128	152	\n    {"one "}&nbsp;{" two"}\n    	end	7	5
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:7:8	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	155	166	{"three &amp;"}	end	7	19
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:7:23	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	170	200	\n    &nbsp;\n    {"four \\"five\\""}\n  	end	10	3
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:13:38	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	282	284	{" b"}	end	13	40
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:3:27	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	79	86	"bar"	end	3	34
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:3:35	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	87	95	text	end	3	43
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:4:27	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	129	136	"bar"	end	4	34
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:4:35	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	137	145	text	end	4	43
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:5:27	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	179	187	'it"s'	end	5	35
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:5:40	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	192	200	"it's"	end	5	48
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:5:62	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	214	227	a "quote"	end	5	75
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:10:23	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	426	433	<b />	end	10	30
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:13:34	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	588	593	c	end	13	39
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:14:27	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	627	631	""	end	14	31
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:14:46	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	646	653	" a "	end	14	53
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:14:54	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	654	658		end	14	58
+tests/rules/react/jsx-curly-brace-presence/elements/cases.tsx:2:27	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	50	55	{<b />}	end	2	32
+tests/rules/react/jsx-curly-brace-presence/never/cases.tsx:2:27	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	50	55	{<b />}	end	2	32
+tests/rules/react/jsx-curly-brace-presence/never/cases.tsx:2:37	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	60	70	<b>a</b>	end	2	47
+tests/rules/react/jsx-curly-brace-presence/never/cases.tsx:2:65	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	88	93	a	end	2	70

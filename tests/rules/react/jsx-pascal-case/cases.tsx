@@ -1,0 +1,15 @@
+declare const ui: any;
+declare const Test_Component: any;
+declare const TEST: any;
+declare const T: any;
+declare const $: any;
+declare const App2: any;
+export const a = <Test_Component />;
+export const b = <TEST />;
+export const c = <T />;
+export const d = <$ />;
+export const e = <App2 />;
+export const f = <ui.Good_Bad />;
+export const g = <ui.item />;
+export const h = <Éa />;
+declare const Éa: any;

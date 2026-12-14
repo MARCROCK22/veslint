@@ -446,6 +446,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_no_will_update_set_state { rnwu_check_options(options)! }
 		react_state_in_constructor { rsic_check_options(options)! }
 		react_sort_prop_types { rspt_check_options(options)! }
+		react_jsx_handler_names { rjhn_check_options(options)! }
 		react_sort_default_props { rsdp_check_options(options)! }
 		react_jsx_sort_default_props { rjsd_check_options(options)! }
 		react_no_string_refs { rnsr_check_options(options)! }

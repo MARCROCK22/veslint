@@ -147,23 +147,6 @@ fn (f &ReaFile) rjcc_is_context(node int) bool {
 	return false
 }
 
-// rea_line is `node.loc.start.line`.
-fn rea_line(t &estree.EsTree, node int) int {
-	before := t.src[..t.nodes[node].start]
-	mut line := 1
-	for i := 0; i < before.len; i++ {
-		c := before[i]
-		if c == `\n` || (c == `\r` && !(i + 1 < t.src.len && t.src[i + 1] == `\n`))
-			|| (c == 0xe2 && i + 2 < before.len && before[i + 1] == 0x80 && before[i + 2] in [
-				u8(0xa8),
-				0xa9,
-			]) {
-			line++
-		}
-	}
-	return line
-}
-
 fn (mut c Checker) lint_react_jsx_no_constructed_context_values(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	f := c.rea_file(root, abs_path) or { return [] }
 	sw := time.new_stopwatch()
@@ -200,11 +183,11 @@ fn (mut c Checker) lint_react_jsx_no_constructed_context_values(root C.vt_node, 
 		mut id := 'defaultMsg'
 		mut data := {
 			'type':     found.typ
-			'nodeLine': rea_line(t, found.node).str()
+			'nodeLine': rea_start_line(t, found.node).str()
 		}
 		if found.usage >= 0 {
 			id = 'withIdentifierMsg'
-			data['usageLine'] = rea_line(t, found.usage).str()
+			data['usageLine'] = rea_start_line(t, found.usage).str()
 			data['variableName'] = rea_name_or_undefined(t, found.usage)
 		}
 		if found.typ in ['function expression', 'function declaration'] {

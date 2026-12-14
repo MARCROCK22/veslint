@@ -1,0 +1,2 @@
+tests/rules/react/no-namespace/cases.tsx:4:18	react/no-namespace	noNamespace	React component a:b must not be in a namespace, as React does not support them
+tests/rules/react/no-namespace/cases.tsx:7:18	react/no-namespace	noNamespace	React component a:b must not be in a namespace, as React does not support them

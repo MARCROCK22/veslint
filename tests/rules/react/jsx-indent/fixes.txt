@@ -1,0 +1,18 @@
+tests/rules/react/jsx-indent/cases.tsx:4:3	react/jsx-indent	wrongIndent	Expected indentation of 4 space characters but found 2.	fix	67	69	    	end	4	8
+tests/rules/react/jsx-indent/cases.tsx:5:5	react/jsx-indent	wrongIndent	Expected indentation of 6 space characters but found 4.	fix	75	79	      	end	5	12
+tests/rules/react/jsx-indent/cases.tsx:7:12	react/jsx-indent	wrongIndent	Expected indentation of 6 space characters but found 4.	fix	112	128	\n      text\n      	end	9	7
+tests/rules/react/jsx-indent/cases.tsx:11:9	react/jsx-indent	wrongIndent	Expected indentation of 2 space characters but found 8.	fix	141	149	  	end	11	15
+tests/rules/react/jsx-indent/cases.tsx:16:7	react/jsx-indent	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	206	212	    	end	16	13
+tests/rules/react/jsx-indent/cases.tsx:19:14	react/jsx-indent	wrongIndent	Expected indentation of 12 space characters but found 12.	fix	269	314	\n            text\n            more\n        	end	22	9
+tests/rules/react/jsx-indent/cases.tsx:19:14	react/jsx-indent	wrongIndent	Expected indentation of 12 space characters but found 14.	fix	269	314	\n            text\n            more\n        	end	22	9
+tests/rules/react/jsx-indent/cases.tsx:27:3	react/jsx-indent	wrongIndent	Expected indentation of 4 space characters but found 2.	fix	367	369	    	end	27	10
+tests/rules/react/jsx-indent/cases.tsx:30:5	react/jsx-indent	wrongIndent	Expected indentation of 4 space characters but found 12.	fix	435	455	\n    </App>;	end	32	20
+tests/rules/react/jsx-indent/cases.tsx:32:13	react/jsx-indent	wrongIndent	Expected indentation of 4 space characters but found 12.	fix	436	448	    	end	32	19
+tests/rules/react/jsx-indent/cases.tsx:35:5	react/jsx-indent	wrongIndent	Expected indentation of 4 space characters but found 8.	fix	534	545	\n    );	end	39	11
+tests/rules/react/jsx-indent/tab/cases.tsx:6:9	react/jsx-indent	wrongIndent	Expected indentation of 2 tab characters but found 0.	fix	84	92	\t\t	end	6	16
+tests/rules/react/jsx-indent/tab/cases.tsx:6:16	react/jsx-indent	wrongIndent	Expected indentation of 2 tab characters but found 2.	fix	99	116	\n\t\ttext\n\t\tmore\n\t	end	9	2
+tests/rules/react/jsx-indent/tab/cases.tsx:6:16	react/jsx-indent	wrongIndent	Expected indentation of 2 tab characters but found 3.	fix	99	116	\n\t\ttext\n\t\tmore\n\t	end	9	2
+tests/rules/react/jsx-indent/tab/cases.tsx:9:2	react/jsx-indent	wrongIndent	Expected indentation of 2 tab characters but found 1.	fix	115	116	\t\t	end	9	7
+tests/rules/react/jsx-indent/two/cases.tsx:6:7	react/jsx-indent	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	84	90	    	end	6	8
+tests/rules/react/jsx-indent/two/cases.tsx:10:7	react/jsx-indent	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	122	128	    	end	10	8
+tests/rules/react/jsx-indent/two/cases.tsx:15:5	react/jsx-indent	wrongIndent	Expected indentation of 6 space characters but found 4.	fix	174	178	      	end	15	12

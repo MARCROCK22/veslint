@@ -1,0 +1,8 @@
+tests/rules/react/jsx-first-prop-new-line/always/cases.tsx:2:23	react/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	45	46	\n	end	2	26
+tests/rules/react/jsx-first-prop-new-line/always/cases.tsx:3:31	react/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	83	84	\n	end	3	34
+tests/rules/react/jsx-first-prop-new-line/cases.tsx:2:23	react/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	45	46	\n	end	2	26
+tests/rules/react/jsx-first-prop-new-line/cases.tsx:8:23	react/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	153	154	\n	end	9	3
+tests/rules/react/jsx-first-prop-new-line/multi/cases.tsx:2:23	react/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	45	46	\n	end	3	3
+tests/rules/react/jsx-first-prop-new-line/never/cases.tsx:3:3	react/jsx-first-prop-new-line	propOnSameLine	Property should be placed on the same line as the component declaration	fix	45	48	 	end	3	6
+tests/rules/react/jsx-first-prop-new-line/props/cases.tsx:2:23	react/jsx-first-prop-new-line	propOnNewLine	Property should be placed on a new line	fix	45	46	\n	end	2	26
+tests/rules/react/jsx-first-prop-new-line/props/cases.tsx:4:3	react/jsx-first-prop-new-line	propOnSameLine	Property should be placed on the same line as the component declaration	fix	79	82	 	end	4	6

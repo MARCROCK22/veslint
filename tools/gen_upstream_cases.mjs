@@ -1477,6 +1477,7 @@ let reactPluginsCache;
 function reactExpectation(out, source) {
   reactPluginsCache ??= require(path.join(ROOT, 'tests/rules/react_plugins.mjs')).reactPlugins;
   const tested = out.rule ?? `${source.react}/${out.id.split('/')[1]}`;
+  const typescriptPlugin = requireDependency('@typescript-eslint/eslint-plugin');
   const config = [
     {
       files: ['**/*.ts', '**/*.tsx'],
@@ -1486,7 +1487,7 @@ function reactExpectation(out, source) {
         parserOptions: { ecmaVersion: out.languageOptions?.ecmaVersion ?? 'latest', sourceType: out.languageOptions?.sourceType ?? 'module', ...out.parserOptions },
       },
       linterOptions: { reportUnusedDisableDirectives: 0 },
-      plugins: reactPluginsCache,
+      plugins: { ...reactPluginsCache, '@typescript-eslint': typescriptPlugin },
       rules: { [tested]: ['error', ...(out.options ?? [])] },
       settings: out.settings ?? {},
     },
@@ -1498,7 +1499,7 @@ function reactExpectation(out, source) {
     return;
   }
   const outputs = fixPasses(reactLinter, out.code, config, out.file, messages, 1);
-  const ruleMessages = (tested.includes('/') ? reactPluginsCache[source.react].rules[tested.slice(source.react.length + 1)] : requireDependency('eslint/use-at-your-own-risk').builtinRules.get(tested)).meta?.messages ?? {};
+  const ruleMessages = (tested.startsWith('@typescript-eslint/') ? typescriptPlugin.rules[tested.slice('@typescript-eslint/'.length)] : tested.includes('/') ? reactPluginsCache[source.react].rules[tested.slice(source.react.length + 1)] : requireDependency('eslint/use-at-your-own-risk').builtinRules.get(tested)).meta?.messages ?? {};
   if (!check(out, messages, outputs, ruleMessages, false).length) return;
   out.expectation = 'eslint';
   out.kind = messages.length ? 'invalid' : 'valid';
@@ -1761,12 +1762,13 @@ for (const rule of rules.sort()) {
         return;
       }
       // jsx-uses-vars' tests and jsx-uses-react's run ESLint's no-unused-vars with the rule of the
-      // plugin on in a comment: those cases name the rule they run.
+      // plugin on in a comment: those cases name the rule they run, typescript-eslint's
+      // no-unused-vars, which is the one veslint has, with the expectation of ESLint.
       if (source.react && run.rule !== ruleObject) {
         if (run.rule !== requireDependency('eslint/use-at-your-own-risk').builtinRules.get(run.name) && run.rule !== reactTester.coreRule(run.name)) {
           throw new Error(`${rule}: ${stem} runs ${run.name}, a rule of its own`);
         }
-        run.tested = run.name;
+        run.tested = run.name === 'no-unused-vars' ? '@typescript-eslint/no-unused-vars' : run.name;
       } else if (source.react && run.name !== name) {
         console.log(`${rule}: ${stem} runs the rule as ${run.name}`);
       }

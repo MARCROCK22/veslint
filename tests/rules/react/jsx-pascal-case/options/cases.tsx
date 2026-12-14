@@ -1,0 +1,12 @@
+declare const Test_Component: any;
+declare const TEST: any;
+declare const _App: any;
+declare const _TEST_A: any;
+declare const App_B: any;
+declare const Foo_B: any;
+export const a = <Test_Component />;
+export const b = <TEST />;
+export const c = <_App />;
+export const d = <_TEST_A />;
+export const e = <App_B />;
+export const f = <Foo_B />;

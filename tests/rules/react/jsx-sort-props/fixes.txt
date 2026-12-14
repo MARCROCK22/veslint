@@ -1,0 +1,26 @@
+tests/rules/react/jsx-sort-props/cases.tsx:3:25	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	72	75	a b	end	3	26
+tests/rules/react/jsx-sort-props/cases.tsx:4:25	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	102	107	B a c	end	4	26
+tests/rules/react/jsx-sort-props/cases.tsx:5:40	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	134	152	b {...value} a c d	end	5	41
+tests/rules/react/jsx-sort-props/cases.tsx:6:37	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	179	194	b /* first */ a	end	6	38
+tests/rules/react/jsx-sort-props/cases.tsx:10:5	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	229	268	c="a"\n    b // why\n    // another\n    a	end	10	6
+tests/rules/react/jsx-sort-props/cases.tsx:12:5	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	229	268	c="a"\n    b // why\n    // another\n    a	end	12	6
+tests/rules/react/jsx-sort-props/cases.tsx:15:30	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	299	320	a:a a:b data-a data-b	end	15	36
+tests/rules/react/jsx-sort-props/cases.tsx:15:37	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	299	320	a:a a:b data-a data-b	end	15	40
+tests/rules/react/jsx-sort-props/cases.tsx:15:41	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	299	320	a:a a:b data-a data-b	end	15	44
+tests/rules/react/jsx-sort-props/cases.tsx:16:27	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	347	354	a b b c	end	16	28
+tests/rules/react/jsx-sort-props/cases.tsx:16:29	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	347	354	a b b c	end	16	30
+tests/rules/react/jsx-sort-props/empty/cases.tsx:2:23	react/jsx-sort-props	listIsEmpty	A customized reserved first list must not be empty	end	2	24
+tests/rules/react/jsx-sort-props/empty/cases.tsx:2:25	react/jsx-sort-props	listIsEmpty	A customized reserved first list must not be empty	end	2	26
+tests/rules/react/jsx-sort-props/first/cases.tsx:2:23	react/jsx-sort-props	listCallbacksLast	Callbacks must be listed after all other props	fix	46	74	key="a" c b="a" onChange={1}	end	2	31
+tests/rules/react/jsx-sort-props/first/cases.tsx:2:42	react/jsx-sort-props	listReservedPropsFirst	Reserved props must be listed before all other props	fix	46	74	key="a" c b="a" onChange={1}	end	2	45
+tests/rules/react/jsx-sort-props/first/cases.tsx:3:70	react/jsx-sort-props	listReservedPropsFirst	Reserved props must be listed before all other props	fix	101	164	dangerouslySetInnerHTML={{ __html: '' }} ref={null} a="a" B="b"	end	3	73
+tests/rules/react/jsx-sort-props/first/cases.tsx:3:81	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	101	164	dangerouslySetInnerHTML={{ __html: '' }} ref={null} a="a" B="b"	end	3	82
+tests/rules/react/jsx-sort-props/first/cases.tsx:7:5	react/jsx-sort-props	listMultilineLast	Multiline props must be listed after all other props	fix	272	341	open\n    a="a"\n    b={{\n      c: 1,\n    }}\n    onClick\n    onBlur={1}	end	7	6
+tests/rules/react/jsx-sort-props/first/cases.tsx:11:5	react/jsx-sort-props	listShorthandFirst	Shorthand props must be listed before all other props	fix	272	341	open\n    a="a"\n    b={{\n      c: 1,\n    }}\n    onClick\n    onBlur={1}	end	11	9
+tests/rules/react/jsx-sort-props/last/cases.tsx:2:23	react/jsx-sort-props	listShorthandLast	Shorthand props must be listed after all other props	fix	46	81	key="a" b="a" a="b" ref={null} open	end	2	27
+tests/rules/react/jsx-sort-props/last/cases.tsx:2:51	react/jsx-sort-props	listReservedPropsFirst	Reserved props must be listed before all other props	fix	46	81	key="a" b="a" a="b" ref={null} open	end	2	54
+tests/rules/react/jsx-sort-props/last/cases.tsx:6:5	react/jsx-sort-props	listMultilineFirst	Multiline props must be listed before all other props	fix	116	158	a={{\n      c: 1,\n    }}\n    b="a"\n    open	end	6	6
+tests/rules/react/jsx-sort-props/locale/cases.tsx:3:25	react/jsx-sort-props	sortPropsByAlpha	Props should be sorted alphabetically	fix	78	81	a B	end	3	26
+tests/rules/react/jsx-sort-props/reserved/cases.tsx:2:23	react/jsx-sort-props	noUnreservedProps	A customized reserved first list must only contain a subset of React reserved props. Remove: id,class	end	2	24
+tests/rules/react/jsx-sort-props/reserved/cases.tsx:2:25	react/jsx-sort-props	noUnreservedProps	A customized reserved first list must only contain a subset of React reserved props. Remove: id,class	end	2	26
+tests/rules/react/jsx-sort-props/reserved/cases.tsx:2:35	react/jsx-sort-props	noUnreservedProps	A customized reserved first list must only contain a subset of React reserved props. Remove: id,class	end	2	36

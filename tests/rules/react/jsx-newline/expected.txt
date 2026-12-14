@@ -1,0 +1,9 @@
+tests/rules/react/jsx-newline/cases.tsx:4:5	react/jsx-newline	require	JSX element should start in a new line
+tests/rules/react/jsx-newline/cases.tsx:8:5	react/jsx-newline	require	JSX element should start in a new line
+tests/rules/react/jsx-newline/cases.tsx:9:5	react/jsx-newline	require	JSX element should start in a new line
+tests/rules/react/jsx-newline/multilines/cases.tsx:5:5	react/jsx-newline	prevent	JSX element should not start in a new line
+tests/rules/react/jsx-newline/multilines/cases.tsx:6:5	react/jsx-newline	allowMultilines	Multiline JSX elements should start in a new line
+tests/rules/react/jsx-newline/multilines/cases.tsx:9:5	react/jsx-newline	allowMultilines	Multiline JSX elements should start in a new line
+tests/rules/react/jsx-newline/multilines/cases.tsx:11:5	react/jsx-newline	prevent	JSX element should not start in a new line
+tests/rules/react/jsx-newline/prevent/cases.tsx:5:5	react/jsx-newline	prevent	JSX element should not start in a new line
+tests/rules/react/jsx-newline/prevent/cases.tsx:10:5	react/jsx-newline	prevent	JSX element should not start in a new line

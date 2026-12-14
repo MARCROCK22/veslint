@@ -1,0 +1,10 @@
+tests/rules/react/no-unescaped-entities/cases.tsx:1:25	react/no-unescaped-entities	unescapedEntityAlts	`'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.
+tests/rules/react/no-unescaped-entities/cases.tsx:1:28	react/no-unescaped-entities	unescapedEntityAlts	`"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.
+tests/rules/react/no-unescaped-entities/cases.tsx:1:35	react/no-unescaped-entities	unescapedEntityAlts	`"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.
+tests/rules/react/no-unescaped-entities/cases.tsx:5:9	react/no-unescaped-entities	unescapedEntityAlts	`'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.
+tests/rules/react/no-unescaped-entities/cases.tsx:6:9	react/no-unescaped-entities	unescapedEntityAlts	`"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`.
+tests/rules/react/no-unescaped-entities/options/cases.tsx:1:25	react/no-unescaped-entities	unescapedEntityAlts	`'` can be escaped with `&apos;`.
+tests/rules/react/no-unescaped-entities/options/cases.tsx:1:28	react/no-unescaped-entities	unescapedEntity	HTML entity, `"` , must be escaped.
+tests/rules/react/no-unescaped-entities/options/cases.tsx:1:35	react/no-unescaped-entities	unescapedEntity	HTML entity, `"` , must be escaped.
+tests/rules/react/no-unescaped-entities/options/cases.tsx:1:37	react/no-unescaped-entities	unescapedEntity	HTML entity, `é` , must be escaped.
+tests/rules/react/no-unescaped-entities/options/cases.tsx:1:42	react/no-unescaped-entities	unescapedEntity	HTML entity, `é` , must be escaped.

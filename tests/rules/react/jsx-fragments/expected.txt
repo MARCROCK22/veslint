@@ -1,0 +1,7 @@
+tests/rules/react/jsx-fragments/cases.tsx:6:18	react/jsx-fragments	preferFragment	Prefer fragment shorthand over React.Fragment
+tests/rules/react/jsx-fragments/cases.tsx:7:18	react/jsx-fragments	preferFragment	Prefer fragment shorthand over React.Fragment
+tests/rules/react/jsx-fragments/cases.tsx:8:18	react/jsx-fragments	preferFragment	Prefer fragment shorthand over React.Fragment
+tests/rules/react/jsx-fragments/cases.tsx:11:18	react/jsx-fragments	preferFragment	Prefer fragment shorthand over React.Fragment
+tests/rules/react/jsx-fragments/cases.tsx:12:18	react/jsx-fragments	preferFragment	Prefer fragment shorthand over React.Fragment
+tests/rules/react/jsx-fragments/element/cases.tsx:5:18	react/jsx-fragments	preferPragma	Prefer React.Fragment over fragment shorthand
+tests/rules/react/jsx-fragments/element/cases.tsx:6:18	react/jsx-fragments	preferPragma	Prefer React.Fragment over fragment shorthand

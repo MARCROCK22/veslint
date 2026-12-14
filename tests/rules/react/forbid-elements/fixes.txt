@@ -1,0 +1,6 @@
+tests/rules/react/forbid-elements/basic/cases.tsx:5:19	react/forbid-elements	forbiddenElement	<button> is forbidden	end	5	25
+tests/rules/react/forbid-elements/basic/cases.tsx:6:19	react/forbid-elements	forbiddenElement	<Modal> is forbidden	end	6	24
+tests/rules/react/forbid-elements/basic/cases.tsx:7:19	react/forbid-elements	forbiddenElement_message	<Dialog.Item> is forbidden, use <Item> instead	end	7	30
+tests/rules/react/forbid-elements/basic/cases.tsx:9:38	react/forbid-elements	forbiddenElement	<button> is forbidden	end	9	46
+tests/rules/react/forbid-elements/basic/cases.tsx:10:38	react/forbid-elements	forbiddenElement	<Modal> is forbidden	end	10	43
+tests/rules/react/forbid-elements/basic/cases.tsx:11:38	react/forbid-elements	forbiddenElement_message	<Dialog.Item> is forbidden, use <Item> instead	end	11	49

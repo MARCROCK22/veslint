@@ -1,0 +1,8 @@
+tests/rules/react/jsx-props-no-multi-spaces/cases.tsx:2:24	react/jsx-props-no-multi-spaces	onlyOneSpace	Expected only one space between “App” and “foo”
+tests/rules/react/jsx-props-no-multi-spaces/cases.tsx:3:29	react/jsx-props-no-multi-spaces	onlyOneSpace	Expected only one space between “foo” and “bar”
+tests/rules/react/jsx-props-no-multi-spaces/cases.tsx:3:38	react/jsx-props-no-multi-spaces	onlyOneSpace	Expected only one space between “bar” and “baz”
+tests/rules/react/jsx-props-no-multi-spaces/cases.tsx:8:5	react/jsx-props-no-multi-spaces	noLineGap	Expected no line gap between “foo” and “bar”
+tests/rules/react/jsx-props-no-multi-spaces/cases.tsx:11:5	react/jsx-props-no-multi-spaces	noLineGap	Expected no line gap between “bar” and “baz”
+tests/rules/react/jsx-props-no-multi-spaces/cases.tsx:14:32	react/jsx-props-no-multi-spaces	onlyOneSpace	Expected only one space between “App” and “foo”
+tests/rules/react/jsx-props-no-multi-spaces/cases.tsx:14:37	react/jsx-props-no-multi-spaces	onlyOneSpace	Expected only one space between “foo” and “{}”
+tests/rules/react/jsx-props-no-multi-spaces/cases.tsx:15:36	react/jsx-props-no-multi-spaces	onlyOneSpace	Expected only one space between “foo” and “bar”

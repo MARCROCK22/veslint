@@ -1,0 +1,6 @@
+tests/rules/react/self-closing-comp/cases.tsx:2:18	react/self-closing-comp	notSelfClosing	Empty components are self-closing	fix	45	52	 />	end	2	23
+tests/rules/react/self-closing-comp/cases.tsx:3:18	react/self-closing-comp	notSelfClosing	Empty components are self-closing	fix	75	82	 />	end	3	23
+tests/rules/react/self-closing-comp/cases.tsx:5:18	react/self-closing-comp	notSelfClosing	Empty components are self-closing	fix	136	144	 />	end	5	23
+tests/rules/react/self-closing-comp/cases.tsx:7:18	react/self-closing-comp	notSelfClosing	Empty components are self-closing	fix	180	192	 />	end	7	36
+tests/rules/react/self-closing-comp/cases.tsx:9:18	react/self-closing-comp	notSelfClosing	Empty components are self-closing	fix	250	257	 />	end	9	23
+tests/rules/react/self-closing-comp/options/cases.tsx:2:18	react/self-closing-comp	notSelfClosing	Empty components are self-closing	fix	45	52	 />	end	2	23

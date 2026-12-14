@@ -1,0 +1,8 @@
+tests/rules/react/no-danger-with-children/cases.tsx:6:18	react/no-danger-with-children	dangerWithChildren	Only set one of `children` or `props.dangerouslySetInnerHTML`	end	6	61
+tests/rules/react/no-danger-with-children/cases.tsx:7:18	react/no-danger-with-children	dangerWithChildren	Only set one of `children` or `props.dangerouslySetInnerHTML`	end	7	69
+tests/rules/react/no-danger-with-children/cases.tsx:8:18	react/no-danger-with-children	dangerWithChildren	Only set one of `children` or `props.dangerouslySetInnerHTML`	end	8	41
+tests/rules/react/no-danger-with-children/cases.tsx:9:18	react/no-danger-with-children	dangerWithChildren	Only set one of `children` or `props.dangerouslySetInnerHTML`	end	9	35
+tests/rules/react/no-danger-with-children/cases.tsx:12:18	react/no-danger-with-children	dangerWithChildren	Only set one of `children` or `props.dangerouslySetInnerHTML`	end	12	84
+tests/rules/react/no-danger-with-children/cases.tsx:13:18	react/no-danger-with-children	dangerWithChildren	Only set one of `children` or `props.dangerouslySetInnerHTML`	end	13	94
+tests/rules/react/no-danger-with-children/cases.tsx:14:18	react/no-danger-with-children	dangerWithChildren	Only set one of `children` or `props.dangerouslySetInnerHTML`	end	14	56
+tests/rules/react/no-danger-with-children/cases.tsx:16:18	react/no-danger-with-children	dangerWithChildren	Only set one of `children` or `props.dangerouslySetInnerHTML`	end	16	71

@@ -1,0 +1,3 @@
+tests/rules/react/no-adjacent-inline-elements/cases.tsx:3:18	react/no-adjacent-inline-elements	inlineElement	Child elements which render as inline HTML elements should be separated by a space or wrapped in block level elements.
+tests/rules/react/no-adjacent-inline-elements/cases.tsx:6:18	react/no-adjacent-inline-elements	inlineElement	Child elements which render as inline HTML elements should be separated by a space or wrapped in block level elements.
+tests/rules/react/no-adjacent-inline-elements/cases.tsx:7:18	react/no-adjacent-inline-elements	inlineElement	Child elements which render as inline HTML elements should be separated by a space or wrapped in block level elements.
