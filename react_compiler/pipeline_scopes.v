@@ -70,4 +70,5 @@ fn (mut env Environment) compile_scopes(mut hir HIRFunction) ! {
 		|| env.config.validate_preserve_existing_memoization_guarantees {
 		validate_preserved_manual_memoization(reactive)!
 	}
+	check_codegen(reactive, fbt_operands)!
 }

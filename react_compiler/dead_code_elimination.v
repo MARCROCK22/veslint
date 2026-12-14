@@ -169,7 +169,8 @@ fn (r &ReferencedIdentifiers) is_pruneable_value(value &InstructionValue) bool {
 		}
 		.debugger, .call_expression, .method_call, .await, .computed_delete, .computed_store,
 		.property_delete, .property_store, .store_global, .new_expression, .unsupported_node,
-		.tagged_template_expression, .get_iterator, .next_property_of, .iterator_next, .load_context,
+		.tagged_template_expression, .get_iterator, .next_property_of, .iterator_next,
+		.load_context,
 		.declare_context, .store_context, .start_memoize, .finish_memoize {
 			false
 		}

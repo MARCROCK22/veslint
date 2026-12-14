@@ -47,7 +47,8 @@ fn lower_with_mutation_aliasing(mut func HIRFunction) ! {
 				captured[effect.value.identifier.id] = true
 			}
 			.impure, .render, .mutate_frozen, .mutate_global, .create_function, .create, .freeze,
-			.immutable_capture {}
+			.immutable_capture {
+			}
 		}
 	}
 	for mut operand in func.context {
