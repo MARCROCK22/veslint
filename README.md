@@ -12,7 +12,7 @@ veslint lints TypeScript with ESLint's rules, without ESLint. It parses the code
 
 - **Same results as ESLint.** The rules of ESLint, typescript-eslint, eslint-plugin-unicorn, @stylistic/eslint-plugin, eslint-plugin-perfectionist, @eslint-community/eslint-plugin-eslint-comments, eslint-plugin-promise, eslint-plugin-regexp, eslint-plugin-import-x, eslint-plugin-react, eslint-plugin-react-hooks, eslint-plugin-jsx-a11y and @slipher/eslint-plugin are ported to V. They report the same problems, with the same messages, positions, fixes and suggestions.
 - **Your ESLint configuration.** veslint reads `eslint.config.*`, the directive comments (`// eslint-disable-next-line`, `/* eslint rule: … */`, `/* global */`) and rule options. A rule it does not have yet is skipped with a warning.
-- **Fast.** 7 to 15 times faster than ESLint on whole projects with the same results, and faster than ESLint and oxlint at re-linting a file with type-aware rules as you type (see [Speed](#speed)).
+- **Fast.** 7 to 18 times faster than ESLint on whole projects with the same results, and faster than ESLint and oxlint at re-linting a file with type-aware rules as you type (see [Speed](#speed)).
 - **An editor extension** for VS Code shows the problems as you type, with quick fixes.
 
 ## Speed
@@ -21,9 +21,9 @@ veslint lints TypeScript with ESLint's rules, without ESLint. It parses the code
 
 ![The 23 type-aware rules of recommendedTypeChecked, in the editor](docs/bench/editor-typed.svg)
 
-- **Against ESLint** (with typescript-eslint), veslint reports exactly the same problems, 7 to 19 times faster on whole projects, with less memory in every case.
-- **In the editor**, with type-aware rules, veslint is faster than ESLint and oxlint on every project measured, at re-linting a file after an edit and at its first lint; Biome has 3 of the 23 rules, so it is left out. Without types, its first lint of a file is the fastest on every project, and re-linting a file after an edit is the fastest on zod and level with oxlint on the TypeScript compiler (109 ms and 110 ms).
-- **On the command line**, veslint is faster than oxlint with no-floating-promises on every project and with the 23 type-aware rules on zod and recharts; oxlint is faster without types and with the type-aware rules on the TypeScript compiler. Without types veslint is faster than Biome on zod and the TypeScript compiler, and Biome on recharts. Neither reports the same problems as ESLint: the charts and the table say how many of ESLint's problems each one finds.
+- **Against ESLint** (with typescript-eslint), veslint reports exactly the same problems, 7 to 18 times faster on whole projects, with less memory in every case.
+- **In the editor**, with type-aware rules, veslint is faster than ESLint and oxlint on every project measured, at re-linting a file after an edit and at its first lint; Biome has 3 of the 23 rules, so it is left out. Without types, its first lint of a file is the fastest on every project, and re-linting a file after an edit is the fastest on zod and level with oxlint on the TypeScript compiler (108 ms and 106 ms).
+- **On the command line**, veslint is faster than oxlint with no-floating-promises on every project. With the 23 type-aware rules it is faster on recharts, level on zod (1.76 s and 1.80 s) and slower on the TypeScript compiler, and without types oxlint is faster on every project. Without types veslint is faster than Biome on zod and the TypeScript compiler, and Biome on recharts. Neither reports the same problems as ESLint: the charts and the table say how many of ESLint's problems each one finds.
 
 <details>
 <summary>The other charts: <code>no-floating-promises</code> alone, and rules without types</summary>
@@ -43,56 +43,56 @@ veslint lints TypeScript with ESLint's rules, without ESLint. It parses the code
 
 | Project | Tool | Time | CPU time | Memory | Problems | Same as ESLint | Editor: first lint | Editor: after an edit |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| zod | ESLint | 4.2 s ± 0.03 s | 8.3 s | 467 MiB | 972 | — | 1559 ms | 333 ms |
-| zod | **veslint** | 0.28 s ± 0.00 s | 0.85 s | 143 MiB | 972 | 972 of 972 | 66 ms | 41 ms |
-| zod | oxlint | 0.09 s ± 0.00 s | 0.15 s | 118 MiB | 924 | 895 of 972 | 157 ms | 101 ms |
-| zod | Biome | 0.42 s ± 0.00 s | 0.89 s | 206 MiB | 941 | 887 of 972 | 157 ms | 352 ms |
-| recharts | ESLint | 4.3 s ± 0.04 s | 8.8 s | 462 MiB | 380 | — | 1141 ms | 134 ms |
-| recharts | **veslint** | 0.31 s ± 0.00 s | 1.00 s | 149 MiB | 380 | 380 of 380 | 45 ms | 21 ms |
-| recharts | oxlint | 0.08 s ± 0.00 s | 0.15 s | 114 MiB | 362 | 331 of 380 | 110 ms | 3.3 ms |
-| recharts | Biome | 0.27 s ± 0.00 s | 0.78 s | 136 MiB | 375 | 362 of 380 | 134 ms | 305 ms |
-| TypeScript compiler | ESLint | 24 s ± 0.40 s | 43 s | 1,222 MiB | 1,330 | — | 2028 ms | 670 ms |
-| TypeScript compiler | **veslint** | 1.7 s ± 0.02 s | 6.1 s | 352 MiB | 1,330 | 1,330 of 1,330 | 153 ms | 109 ms |
-| TypeScript compiler | oxlint | 0.36 s ± 0.02 s | 0.80 s | 199 MiB | 1,012 | 957 of 1,330 | 184 ms | 110 ms |
-| TypeScript compiler | Biome | 1.9 s ± 0.01 s | 5.9 s | 513 MiB | 1,288 | 879 of 1,330 | 521 ms | 399 ms |
+| zod | ESLint | 4.1 s ± 0.06 s | 8.1 s | 460 MiB | 972 | — | 1583 ms | 327 ms |
+| zod | **veslint** | 0.26 s ± 0.00 s | 0.81 s | 141 MiB | 972 | 972 of 972 | 64 ms | 39 ms |
+| zod | oxlint | 0.08 s ± 0.00 s | 0.15 s | 124 MiB | 924 | 895 of 972 | 150 ms | 104 ms |
+| zod | Biome | 0.43 s ± 0.01 s | 0.89 s | 209 MiB | 941 | 887 of 972 | 156 ms | 352 ms |
+| recharts | ESLint | 4.3 s ± 0.12 s | 8.7 s | 459 MiB | 380 | — | 1143 ms | 132 ms |
+| recharts | **veslint** | 0.30 s ± 0.00 s | 0.96 s | 152 MiB | 380 | 380 of 380 | 46 ms | 19 ms |
+| recharts | oxlint | 0.08 s ± 0.00 s | 0.15 s | 112 MiB | 362 | 331 of 380 | 101 ms | 3.2 ms |
+| recharts | Biome | 0.27 s ± 0.00 s | 0.77 s | 133 MiB | 375 | 362 of 380 | 133 ms | 305 ms |
+| TypeScript compiler | ESLint | 24 s ± 0.27 s | 43 s | 1,555 MiB | 1,330 | — | 2009 ms | 632 ms |
+| TypeScript compiler | **veslint** | 1.7 s ± 0.02 s | 5.9 s | 371 MiB | 1,330 | 1,330 of 1,330 | 147 ms | 108 ms |
+| TypeScript compiler | oxlint | 0.38 s ± 0.00 s | 0.78 s | 188 MiB | 1,012 | 957 of 1,330 | 179 ms | 106 ms |
+| TypeScript compiler | Biome | 1.9 s ± 0.01 s | 6.0 s | 513 MiB | 1,288 | 879 of 1,330 | 519 ms | 405 ms |
 
 **no-floating-promises**
 
 | Project | Tool | Time | CPU time | Memory | Problems | Same as ESLint | Editor: first lint | Editor: after an edit |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| zod | ESLint | 6.2 s ± 0.05 s | 12 s | 785 MiB | 1 | — | — | — |
-| zod | **veslint** | 0.43 s ± 0.01 s | 1.1 s | 212 MiB | 1 | 1 of 1 | — | — |
-| zod | oxlint | 0.61 s ± 0.01 s | 1.8 s | 293 MiB | 1 | 1 of 1 | — | — |
+| zod | ESLint | 6.1 s ± 0.04 s | 12 s | 798 MiB | 1 | — | — | — |
+| zod | **veslint** | 0.42 s ± 0.02 s | 1.1 s | 214 MiB | 1 | 1 of 1 | — | — |
+| zod | oxlint | 0.60 s ± 0.02 s | 1.8 s | 305 MiB | 1 | 1 of 1 | — | — |
 | zod | Biome | 0.46 s ± 0.00 s | 1.5 s | 174 MiB | 1 | 1 of 1 | — | — |
-| recharts | ESLint | 8.0 s ± 0.03 s | 17 s | 952 MiB | 0 | — | — | — |
-| recharts | **veslint** | 0.50 s ± 0.01 s | 1.6 s | 251 MiB | 0 | 0 of 0 | — | — |
-| recharts | oxlint | 0.70 s ± 0.02 s | 2.5 s | 331 MiB | 0 | 0 of 0 | — | — |
-| recharts | Biome | 0.46 s ± 0.02 s | 1.5 s | 171 MiB | 0 | 0 of 0 | — | — |
-| TypeScript compiler | ESLint | 32 s ± 0.16 s | 62 s | 1,870 MiB | 2 | — | — | — |
-| TypeScript compiler | **veslint** | 1.7 s ± 0.01 s | 6.1 s | 657 MiB | 2 | 2 of 2 | — | — |
-| TypeScript compiler | oxlint | 1.9 s ± 0.07 s | 7.0 s | 705 MiB | 2 | 2 of 2 | — | — |
-| TypeScript compiler | Biome | 3.1 s ± 0.02 s | 12 s | 429 MiB | 2 | 2 of 2 | — | — |
+| recharts | ESLint | 7.8 s ± 0.05 s | 16 s | 957 MiB | 0 | — | — | — |
+| recharts | **veslint** | 0.54 s ± 0.06 s | 1.6 s | 252 MiB | 0 | 0 of 0 | — | — |
+| recharts | oxlint | 0.70 s ± 0.01 s | 2.4 s | 336 MiB | 0 | 0 of 0 | — | — |
+| recharts | Biome | 0.45 s ± 0.01 s | 1.5 s | 171 MiB | 0 | 0 of 0 | — | — |
+| TypeScript compiler | ESLint | 32 s ± 0.14 s | 61 s | 1,890 MiB | 2 | — | — | — |
+| TypeScript compiler | **veslint** | 1.7 s ± 0.01 s | 6.2 s | 666 MiB | 2 | 2 of 2 | — | — |
+| TypeScript compiler | oxlint | 1.9 s ± 0.19 s | 6.8 s | 690 MiB | 2 | 2 of 2 | — | — |
+| TypeScript compiler | Biome | 3.0 s ± 0.01 s | 12 s | 430 MiB | 2 | 2 of 2 | — | — |
 
 **the 23 type-aware rules of recommendedTypeChecked**
 
 | Project | Tool | Time | CPU time | Memory | Problems | Same as ESLint | Editor: first lint | Editor: after an edit |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| zod | ESLint | 14 s ± 0.09 s | 25 s | 1,036 MiB | 1,376 | — | 3926 ms | 1095 ms |
-| zod | **veslint** | 1.7 s ± 0.01 s | 5.2 s | 463 MiB | 1,376 | 1,376 of 1,376 | 381 ms | 222 ms |
-| zod | oxlint | 1.8 s ± 0.03 s | 5.2 s | 455 MiB | 1,357 | 1,304 of 1,376 | 482 ms | 433 ms |
-| recharts | ESLint | 23 s ± 0.18 s | 39 s | 1,258 MiB | 175 | — | 5172 ms | 1177 ms |
-| recharts | **veslint** | 3.4 s ± 0.10 s | 12 s | 853 MiB | 175 | 175 of 175 | 454 ms | 241 ms |
-| recharts | oxlint | 4.6 s ± 0.03 s | 15 s | 891 MiB | 175 | 168 of 175 | 635 ms | 545 ms |
-| TypeScript compiler | ESLint | 72 s ± 0.53 s | 116 s | 2,011 MiB | 3,790 | — | 8683 ms | 2425 ms |
-| TypeScript compiler | **veslint** | 8.2 s ± 0.03 s | 31 s | 1,708 MiB | 3,790 | 3,790 of 3,790 | 1186 ms | 553 ms |
-| TypeScript compiler | oxlint | 6.2 s ± 0.08 s | 23 s | 1,119 MiB | 3,784 | 2,980 of 3,790 | 1631 ms | 1568 ms |
+| zod | ESLint | 14 s ± 0.18 s | 24 s | 1,020 MiB | 1,376 | — | 3782 ms | 1105 ms |
+| zod | **veslint** | 1.8 s ± 0.02 s | 5.3 s | 460 MiB | 1,376 | 1,376 of 1,376 | 382 ms | 227 ms |
+| zod | oxlint | 1.8 s ± 0.02 s | 5.3 s | 470 MiB | 1,357 | 1,304 of 1,376 | 489 ms | 452 ms |
+| recharts | ESLint | 23 s ± 1.4 s | 39 s | 1,260 MiB | 175 | — | 5074 ms | 1204 ms |
+| recharts | **veslint** | 3.4 s ± 0.07 s | 13 s | 868 MiB | 175 | 175 of 175 | 448 ms | 243 ms |
+| recharts | oxlint | 4.5 s ± 0.09 s | 14 s | 873 MiB | 175 | 168 of 175 | 643 ms | 538 ms |
+| TypeScript compiler | ESLint | 72 s ± 0.64 s | 115 s | 2,020 MiB | 3,790 | — | 8721 ms | 2489 ms |
+| TypeScript compiler | **veslint** | 8.2 s ± 0.09 s | 31 s | 1,714 MiB | 3,790 | 3,790 of 3,790 | 1190 ms | 563 ms |
+| TypeScript compiler | oxlint | 6.5 s ± 0.15 s | 24 s | 1,157 MiB | 3,784 | 2,980 of 3,790 | 1675 ms | 1550 ms |
 
 </details>
 
 <details>
 <summary>How it was measured</summary>
 
-`tests/bench/run.sh` (2026-11-23, `docs/bench/results.json`) on an Intel Core i3-4150T (2 cores, 4 threads, 12 GB, Linux), with veslint 0.49.0 (TypeScript 7.1.0-beta), ESLint 10.15.0 with typescript-eslint 8.72.2 and TypeScript 6.0.3, oxlint 1.94.0 with oxlint-tsgolint 7.0.2007, and Biome 2.6.8.
+`tests/bench/run.sh` (2026-12-14, `docs/bench/results.json`) on an Intel Core i3-4150T (2 cores, 4 threads, 12 GB, Linux), with veslint after 0.51.0, with its 1,104 rules (TypeScript 7.1.0-beta), ESLint 10.15.0 with typescript-eslint 8.72.2 and TypeScript 6.0.3, oxlint 1.94.0 with oxlint-tsgolint 7.0.2007, and Biome 2.6.8.
 
 - **Projects:** zod, recharts and the TypeScript compiler's sources, each linted with one `tsconfig.json`, the same files for every tool.
 - **Rules:**
