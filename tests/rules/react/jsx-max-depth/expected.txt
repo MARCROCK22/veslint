@@ -1,4 +1,4 @@
-tests/rules/react/jsx-max-depth/cases.tsx:3:26	react/jsx-max-depth	wrongDepth	Expected the depth of nested jsx elements to be <= 1, but found 2.
-tests/rules/react/jsx-max-depth/cases.tsx:4:28	react/jsx-max-depth	wrongDepth	Expected the depth of nested jsx elements to be <= 1, but found 3.
-tests/rules/react/jsx-max-depth/cases.tsx:5:18	react/jsx-max-depth	wrongDepth	Expected the depth of nested jsx elements to be <= 1, but found 2.
-tests/rules/react/jsx-max-depth/defaults/cases.tsx:3:29	react/jsx-max-depth	wrongDepth	Expected the depth of nested jsx elements to be <= 2, but found 3.
+tests/rules/react/jsx-max-depth/basic/cases.tsx:3:26	react/jsx-max-depth	wrongDepth	Expected the depth of nested jsx elements to be <= 1, but found 2.
+tests/rules/react/jsx-max-depth/basic/cases.tsx:4:28	react/jsx-max-depth	wrongDepth	Expected the depth of nested jsx elements to be <= 1, but found 3.
+tests/rules/react/jsx-max-depth/basic/cases.tsx:5:18	react/jsx-max-depth	wrongDepth	Expected the depth of nested jsx elements to be <= 1, but found 2.
+tests/rules/react/jsx-max-depth/cases.tsx:3:29	react/jsx-max-depth	wrongDepth	Expected the depth of nested jsx elements to be <= 2, but found 3.

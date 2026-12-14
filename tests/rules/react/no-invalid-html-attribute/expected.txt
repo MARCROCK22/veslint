@@ -26,3 +26,7 @@ tests/rules/react/no-invalid-html-attribute/cases.tsx:28:45	react/no-invalid-htm
 tests/rules/react/no-invalid-html-attribute/cases.tsx:30:50	react/no-invalid-html-attribute	neverValid	“/foo/” is never a valid “rel” attribute value.
 tests/rules/react/no-invalid-html-attribute/cases.tsx:31:25	react/no-invalid-html-attribute	neverValid	“a-b” is never a valid “rel” attribute value.
 tests/rules/react/no-invalid-html-attribute/cases.tsx:31:25	react/no-invalid-html-attribute	neverValid	“&” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:32:51	react/no-invalid-html-attribute	neverValid	“/o|\\//g” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:33:51	react/no-invalid-html-attribute	neverValid	“/^.😀/u” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:34:51	react/no-invalid-html-attribute	neverValid	“/x*/gi” is never a valid “rel” attribute value.
+tests/rules/react/no-invalid-html-attribute/cases.tsx:35:51	react/no-invalid-html-attribute	neverValid	“/foo/y” is never a valid “rel” attribute value.

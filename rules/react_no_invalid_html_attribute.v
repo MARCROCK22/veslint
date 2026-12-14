@@ -2,6 +2,7 @@ module rules
 
 import estree
 import json2
+import jsregexp
 import time
 
 // Port of the `react/no-invalid-html-attribute` rule of eslint-plugin-react 7.37.5: the values of `rel`.
@@ -252,6 +253,45 @@ fn (mut r RnihRule) rnih_check_attribute(c &Checker, node int, tag string) ! {
 	}
 }
 
+// rnih_without is `raw.replace(value, '')` of a literal: a regular expression takes out of its own
+// source what it matches there.
+fn rnih_without(t &estree.EsTree, node int, raw string, value string) string {
+	regex := t.prop(node, .regex) or { return raw.replace_once(value, '') }
+	literal := t.prop(node, .value) or { return raw }
+	if literal.kind != .regexp {
+		return raw.replace_once(value, '')
+	}
+	flags := regex.str2
+	program := jsregexp.js_regex_new(regex.str, flags) or { return raw }
+	units := utf16_units(raw)
+	// The indexes of a match are of code points with the `u` flag.
+	is_unicode := flags.contains('u')
+	points := raw.runes()
+	mut kept := ''
+	mut from := 0
+	length := if is_unicode { points.len } else { units.len }
+	for from <= length {
+		found, start, end, _ := program.exec(units, from) or { return raw }
+		if !found || (flags.contains('y') && start != from) {
+			break
+		}
+		until := if end > start { start } else { int_min(start + 1, length) }
+		kept += if is_unicode {
+			points[from..until].string()
+		} else {
+			utf16_to_string(units[from..until])
+		}
+		from = if end > start { end } else { start + 1 }
+		if !flags.contains('g') {
+			break
+		}
+	}
+	if from < length {
+		kept += if is_unicode { points[from..].string() } else { utf16_to_string(units[from..]) }
+	}
+	return kept
+}
+
 // rnih_check_value is checkPropValidValue, of a call for an element.
 fn (mut r RnihRule) rnih_check_value(c &Checker, value int, tag string) {
 	t := r.t
@@ -263,13 +303,12 @@ fn (mut r RnihRule) rnih_check_value(c &Checker, value int, tag string) {
 	is_text := rea_string_value(t, value) or { '\n' } == text
 	tags := if is_text { rnih_values[text] or { []string{} } } else { []string{} }
 	if tags.len == 0 {
-		// A regular expression is replaced by what it finds in its own source.
 		r.rnih_report(c, value, 'neverValid', {
 			'reportingValue': text
 		}, 'suggestRemoveInvalid', Fix{
 			start: t.nodes[value].start
 			end:   t.nodes[value].end
-			text:  raw.replace_once(text, '')
+			text:  rnih_without(t, value, raw, text)
 		})
 	} else if tag !in tags {
 		r.rnih_report(c, value, 'notValidFor', {

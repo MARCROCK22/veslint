@@ -29,3 +29,7 @@ export const w = React.createElement('a', { rel() {} });
 export const x = React.createElement('a', { ['rel']: 'foo', ...{} });
 export const y = React.createElement('a', { rel: /foo/ });
 export const z = <a rel="a-b &amp; tag" />;
+export const aa = React.createElement('a', { rel: /o|\//g });
+export const ab = React.createElement('a', { rel: /^.😀/u });
+export const ac = React.createElement('a', { rel: /x*/gi });
+export const ad = React.createElement('a', { rel: /foo/y });
