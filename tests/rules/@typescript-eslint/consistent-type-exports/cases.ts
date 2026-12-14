@@ -87,3 +87,5 @@ export { type /* inline */ Local as L7, LocalI as LI7 };
 export { T1 as F4 }
 export { /* first */ I1 as F5, /* second */ f1 as ff5 } from './missing-too';
 export { T1 as F6, type I1 as F7, v1 as fv6, type Local as F8 };
+// A JSON file has no exports the rule reads.
+export * from './empty.json';

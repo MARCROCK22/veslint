@@ -6,6 +6,8 @@ import path from 'node:path';
 const require = createRequire(path.resolve('build/eval/spider-byte/node_modules/eslint/package.json'));
 const { ESLint } = require('eslint');
 const [config, ...files] = process.argv.slice(2);
+// What a rule prints (a rule of eslint-plugin-react warns that it is deprecated) is not part of the JSON.
+console.log = console.error;
 const eslint = new ESLint({ overrideConfigFile: config });
 const results = [];
 for (const file of files) {
