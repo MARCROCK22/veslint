@@ -312,6 +312,8 @@
 ["import('a' + 1++, 2++);",false,"Invalid left-hand side expression in unary operation",18],
 ["a: 1++;",false,"Invalid left-hand side expression in unary operation",3],
 ["class A { [1++]() { 2++; } }",false,"Invalid left-hand side expression in unary operation",20],
+["class A { static {} }",false,null,0],
+["class A { static { let a; 1++; } [2++]; }",false,"Invalid left-hand side expression in unary operation",26],
 ["({ [1++]() { 2++; } });",false,"Invalid left-hand side expression in unary operation",13],
 ["({ a: 1++, b: { c() } });",false,"Invalid left-hand side expression in unary operation",6],
 ["[{ a() }] = b;",false,null,0],

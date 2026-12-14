@@ -261,7 +261,7 @@ func (c *syntaxChecker) children(node *ast.Node, pattern bool) bool {
 		return superClass != nil && c.child(superClass.Expression()) || c.typeParameters(n.TypeParameters) ||
 			superClass != nil && c.typeArguments(superClass.TypeArgumentList())
 	case ast.KindClassStaticBlockDeclaration:
-		return c.list(node.Body().StatementList())
+		return c.list(node.AsClassStaticBlockDeclaration().Body.StatementList())
 	case ast.KindInterfaceDeclaration:
 		n := node.AsInterfaceDeclaration()
 		extends := heritage(n.HeritageClauses, ast.KindExtendsKeyword)
