@@ -544,8 +544,7 @@ fn set_legacy_effects(block &BasicBlock, is_function_expression bool) ! {
 					effects[effect.value.identifier.id] = Effect.freeze
 				}
 				.create_function, .create, .immutable_capture, .impure, .render, .mutate_frozen,
-				.mutate_global {
-				}
+				.mutate_global {}
 			}
 		}
 		for mut lvalue in lvalues {

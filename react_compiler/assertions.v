@@ -93,3 +93,39 @@ pub fn assert_terminal_preds_exist(func &HIRFunction) ! {
 		}
 	}
 }
+
+// assert_valid_mutable_ranges: a range is [0:0] or ends after its start.
+pub fn assert_valid_mutable_ranges(func &HIRFunction) ! {
+	for _, block in func.body.blocks {
+		for phi in block.phis {
+			validate_mutable_range(phi.place, 'phi for block bb${block.id}')!
+			for pred, operand in phi.operands {
+				validate_mutable_range(operand, 'phi predecessor bb${pred} for block bb${block.id}')!
+			}
+		}
+		for instr in block.instructions {
+			for operand in each_instruction_lvalue(instr) {
+				validate_mutable_range(operand, 'instruction [${instr.id}]')!
+			}
+			for operand in each_instruction_operand(instr) {
+				validate_mutable_range(operand, 'instruction [${instr.id}]')!
+			}
+		}
+		for operand in each_terminal_operand(block.terminal) {
+			validate_mutable_range(operand, 'terminal [${block.terminal.id}]')!
+		}
+	}
+}
+
+fn validate_mutable_range(place &Place, description string) ! {
+	mut ranges := [place.identifier.mutable_range]
+	if !isnil(place.identifier.scope) {
+		ranges << place.identifier.scope.range
+	}
+	for range in ranges {
+		if (range.start != 0 || range.end != 0) && range.end <= range.start {
+			return invariant_error('Invalid mutable range: [${range.start}:${range.end}]',
+				'${print_place(place)} in ${description}', place.loc)
+		}
+	}
+}

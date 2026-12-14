@@ -48,7 +48,8 @@ pub fn infer_reactive_scope_variables(mut func HIRFunction) ! {
 	for _, scope in scopes {
 		if scope.range.start == 0 || scope.range.end == 0 || max_instruction == 0
 			|| scope.range.end > max_instruction + 1 {
-			return invariant_error('Invalid mutable range for scope', 'Scope @${scope.id} has range [${scope.range.start}:${scope.range.end}] but the valid range is [1:${max_instruction + 1}]', generated_source)
+			return invariant_error('Invalid mutable range for scope', 'Scope @${scope.id} has range [${scope.range.start}:${scope.range.end}] but the valid range is [1:${
+				max_instruction + 1}]', generated_source)
 		}
 	}
 }
@@ -106,8 +107,7 @@ fn may_allocate(instr &Instruction) bool {
 		}
 		.reg_exp_literal, .property_store, .computed_store, .array_expression, .jsx_expression,
 		.jsx_fragment,
-		.new_expression, .object_expression, .unsupported_node, .object_method,
-		.function_expression {
+		.new_expression, .object_expression, .unsupported_node, .object_method, .function_expression {
 			true
 		}
 		else {

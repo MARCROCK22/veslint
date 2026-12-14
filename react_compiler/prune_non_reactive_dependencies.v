@@ -8,7 +8,7 @@ mut:
 	ids map[int]bool
 }
 
-fn collect_reactive_identifiers(func &ReactiveFunction) !map[int]bool {
+fn reactive_identifiers_of(func &ReactiveFunction) !map[int]bool {
 	mut v := ReactiveIdentifiers{}
 	visit_reactive_function(func, mut v)!
 	return v.ids
@@ -63,7 +63,7 @@ mut:
 // prune_non_reactive_dependencies removes the dependencies that never change.
 fn prune_non_reactive_dependencies(func &ReactiveFunction) ! {
 	mut v := NonReactiveDependencies{
-		reactive: collect_reactive_identifiers(func)!
+		reactive: reactive_identifiers_of(func)!
 	}
 	visit_reactive_function(func, mut v)!
 }
