@@ -1,6 +1,7 @@
 module main
 
 import globs
+import importx
 import json2
 import os
 import rules
@@ -144,6 +145,73 @@ const projectList = given => {
   }
   return paths.length > 0 ? paths : true;
 };
+// The settings of eslint-plugin-import-x can have resolvers, which are objects with functions: the
+// ones veslint has of its own (importx/) cross with what they were made with. The object that
+// createNodeResolver or createTypeScriptImportResolver makes keeps its options to itself, so the two
+// functions are changed as they are loaded to leave them in `options`.
+Bun.plugin({
+  name: 'veslint: eslint-plugin-import-x',
+  setup(build) {
+    build.onLoad({ filter: /[\\\\/](?:eslint-plugin-import-x[\\\\/]lib[\\\\/](?:index|node-resolver)|eslint-import-resolver-typescript[\\\\/]lib[\\\\/]index)\\.c?js$/ }, ({ path: file }) => {
+      const contents = fs.readFileSync(file, 'utf8')
+        .replace(/(export )?function createNodeResolver\\(/, '$1function createNodeResolver(...given) {\\n  return Object.assign(createForVeslint(...given), { options: given[0] ?? null });\\n}\\nfunction createForVeslint(')
+        .replace(/(export )?const createTypeScriptImportResolver = /, '$1const createTypeScriptImportResolver = (...given) => Object.assign(createForVeslint(...given), { options: given[0] ?? null });\\nconst createForVeslint = ');
+      if (!file.endsWith('.cjs')) return { contents, loader: 'js' };
+      // bun takes the text a plugin gives as an ES module: a CommonJS one is run here.
+      const module = { exports: {} };
+      new Function('exports', 'require', 'module', '__filename', '__dirname', contents)(module.exports, createRequire(file), module, file, path.dirname(file));
+      return { exports: module.exports, loader: 'object' };
+    });
+  },
+});
+// The package of each eslint-import-resolver-node and eslint-import-resolver-typescript the
+// configuration loaded, by its `resolve` function.
+const resolverPackages = new Map();
+const findResolverPackages = async () => {
+  for (const file of Object.keys(require.cache)) {
+    const name = /[\\\\/](eslint-import-resolver-(?:node(?=[\\\\/]index)|typescript(?=[\\\\/]lib[\\\\/]index)))[\\\\/].*\\.c?js$/.exec(file)?.[1];
+    if (!name) continue;
+    try {
+      const loaded = await import(file);
+      for (const module of [loaded, loaded.default, require.cache[file]?.exports]) {
+        if (typeof module?.resolve === 'function') resolverPackages.set(module.resolve, name);
+      }
+    } catch {}
+  }
+};
+// A setting of eslint-plugin-import-x as JSON: a regular expression as its source and its flags, a
+// resolver as its package or its name and its options, and any other function as `javascript: true`.
+// `outer` are the objects it is in: one in itself throws, as JSON.stringify does.
+const importSetting = async (value, outer = []) => {
+  if (value instanceof RegExp) return { regexp: value.source, flags: value.flags };
+  if (typeof value === 'function') return { javascript: true };
+  if (value === null || typeof value !== 'object') return value;
+  if (outer.includes(value)) throw new TypeError('cyclic setting');
+  const inner = [...outer, value];
+  if (Array.isArray(value)) return Promise.all(value.map(item => importSetting(item, inner)));
+  if (value.interfaceVersion === 3) {
+    return { interfaceVersion: 3, name: value.name, options: 'options' in value ? await importSetting(value.options, inner) : undefined };
+  }
+  const out = {};
+  for (const [key, item] of Object.entries(value)) {
+    if (key === 'resolver' && typeof value.name === 'string' && item) {
+      if (!resolverPackages.has(item.resolve)) await findResolverPackages();
+      out[key] = { package: resolverPackages.get(item.resolve) };
+    } else {
+      out[key] = await importSetting(item, inner);
+    }
+  }
+  return out;
+};
+const readSettings = async given => {
+  const settings = {};
+  for (const [name, value] of Object.entries(given)) {
+    try {
+      settings[name] = name.startsWith('import-x/') ? await importSetting(value) : value;
+    } catch {}
+  }
+  return settings;
+};
 try {
 const eslint = new ESLint(mode === 'lookup' ? { cwd } : { cwd, overrideConfigFile: configPath });
 const configs = [];
@@ -256,11 +324,12 @@ for (const file of files) {
   // The shared settings, which rules read (context.settings: eslint-plugin-perfectionist's
   // `perfectionist`), when there are any; what JSON cannot write (a function) is left out.
   if (config.settings && Object.keys(config.settings).length > 0) {
+    const settings = await readSettings(config.settings);
     try {
-      slim.settings = JSON.parse(JSON.stringify(config.settings));
+      slim.settings = JSON.parse(JSON.stringify(settings));
     } catch {
       slim.settings = {};
-      for (const [name, value] of Object.entries(config.settings)) {
+      for (const [name, value] of Object.entries(settings)) {
         try {
           slim.settings[name] = JSON.parse(JSON.stringify(value) ?? 'null');
         } catch {}
@@ -571,62 +640,13 @@ fn single_run_tsconfig(file string, root string) string {
 // commas, as ts.readConfigFile reads it) are not empty.
 fn tsconfig_has_references(path string) bool {
 	text := os.read_file(path) or { return false }
-	parsed := json2.decode[json2.Any](strip_jsonc(text)) or { return false }
+	parsed := json2.decode[json2.Any](tsgo.strip_jsonc(text)) or { return false }
 	if parsed is map[string]json2.Any {
 		if references := parsed.as_map()['references'] {
 			return references is []json2.Any && references.len > 0
 		}
 	}
 	return false
-}
-
-// strip_jsonc removes the comments and the trailing commas of JSON with comments.
-fn strip_jsonc(text string) string {
-	mut out := []u8{cap: text.len}
-	mut i := 0
-	for i < text.len {
-		c := text[i]
-		if c == `"` {
-			start := i
-			i++
-			for i < text.len && text[i] != `"` {
-				if text[i] == `\\` {
-					i++
-				}
-				i++
-			}
-			i++
-			out << text[start..if i > text.len { text.len } else { i }].bytes()
-			continue
-		}
-		if c == `/` && i + 1 < text.len && text[i + 1] == `/` {
-			for i < text.len && text[i] != `\n` {
-				i++
-			}
-			continue
-		}
-		if c == `/` && i + 1 < text.len && text[i + 1] == `*` {
-			i += 2
-			for i + 1 < text.len && !(text[i] == `*` && text[i + 1] == `/`) {
-				i++
-			}
-			i += 2
-			continue
-		}
-		if c == `,` {
-			mut j := i + 1
-			for j < text.len && text[j] in [` `, `\t`, `\n`, `\r`] {
-				j++
-			}
-			if j < text.len && text[j] in [`}`, `]`] {
-				i++
-				continue
-			}
-		}
-		out << c
-		i++
-	}
-	return out.bytestr()
 }
 
 // named_projects_of reads the tsconfig files `parserOptions.project` names in a configuration: a
@@ -937,6 +957,25 @@ fn relative_to(dir string, file string) ?string {
 // `$schema` of the editor, and the rest of what `eslint --print-config` prints.
 const json_config_sections = ['\$schema', 'rules', 'ignores', 'languageOptions', 'linterOptions',
 	'settings', 'plugins', 'language', 'processor']
+
+// resolver_warning names the first resolver of `import-x/resolver-next` or `import-x/resolver` that is
+// JavaScript veslint does not run, for the configurations with a rule that needs it.
+fn (c &LoadedConfig) resolver_warning(mut modules importx.Modules) string {
+	for index, entry in c.configs {
+		mut file := os.join_path(os.getwd(), 'file.ts')
+		for path, i in c.file_config {
+			if i == index {
+				file = path
+				break
+			}
+		}
+		name := rules.unsupported_resolver(mut modules, entry.setup.rules.map(it.name), entry.settings, file)
+		if name != '' {
+			return 'warning: veslint does not run the resolver `${name}` of the `import-x/` settings (it has the ones of eslint-plugin-import-x, eslint-import-resolver-node and eslint-import-resolver-typescript): the rules of eslint-plugin-import-x that find modules tell nothing there'
+		}
+	}
+	return ''
+}
 
 // unread_sections_warning names the sections of such a JSON that veslint does not read (`files`, or a
 // name with a mistake, as `ignore`), which would seem to work; '' when there are none.

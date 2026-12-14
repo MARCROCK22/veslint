@@ -231,7 +231,7 @@ fn (mut s ProjectSearch) referenced_project(tsconfig string, path string, mut se
 // a tsconfig.json), relative to its directory.
 fn tsconfig_references(tsconfig string) []string {
 	text := os.read_file(tsconfig) or { return [] }
-	raw := json2.decode[json2.Any](strip_jsonc(text)) or { return [] }
+	raw := json2.decode[json2.Any](tsgo.strip_jsonc(text)) or { return [] }
 	if raw !is map[string]json2.Any {
 		return []
 	}

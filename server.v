@@ -1,5 +1,6 @@
 module main
 
+import importx
 import json2
 import offsets
 import os
@@ -167,6 +168,9 @@ mut:
 	// asts are the declaration ASTs of each tsconfig.json, kept from one snapshot to the next
 	// without the files tsgo reads again (forget_asts)
 	asts map[string]&rules.DeclarationAsts
+	// modules is what the `import-x/*` rules read, again for each request: no change of a file they
+	// depend on is told to the server
+	modules &importx.Modules = rules.new_modules()
 	// served are the texts tsgo reads instead of the files on disk: unsaved text, and the decoded
 	// text of a file that is not valid UTF-8 (as the command line serves it).
 	served  map[string]string
@@ -489,6 +493,7 @@ fn (mut s Server) lint(id i64, config string, project string, files []string, te
 
 // lint_loaded is lint with the configuration loaded.
 fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, project string, files []string, texts map[string]string, fixes bool) ServerAnswer {
+	s.modules.forget()
 	mut errors := strings.new_builder(256)
 	mut phase := time.new_stopwatch()
 	// The rules and the ignored ones of every configuration, as parse_args gathers them.
@@ -518,6 +523,10 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 	}
 	if loaded.warning != '' {
 		errors.writeln(loaded.warning)
+	}
+	resolver_warning := loaded.resolver_warning(mut s.modules)
+	if resolver_warning != '' {
+		errors.writeln(resolver_warning)
 	}
 	lint_configs := []rules.LintConfig{len: loaded.configs.len, init: loaded.lint_config(index)}
 	mut project_override := ''
@@ -701,8 +710,10 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 	// same resolution of its configuration, while tsgo has nothing new (no change since the last
 	// snapshot, the same snapshot): the same answer.
 	// The resolved configuration (loaded.resolved, made of the resolution, or the text of a
-	// resolved JSON) stands for the configuration; without one the answer is not kept.
-	key := if loaded.resolved == '' || !s.trees.enabled() {
+	// resolved JSON) stands for the configuration; without one the answer is not kept. Nor is it with
+	// the `import-x/*` rules, which read files nothing here knows of.
+	modules_read := loaded.resolved.contains('import-x/') || entries.any(it.src.contains('import-x/'))
+	key := if loaded.resolved == '' || !s.trees.enabled() || modules_read {
 		''
 	} else {
 		answer_key(config, loaded.resolved, project, fixes, entries)
@@ -847,6 +858,7 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 				created
 			}
 			checker.share_declaration_asts(asts)
+			checker.share_modules(s.modules)
 			s.checkers[project_id] = checker
 		}
 		s.prof.checker_ms += since_ms(phase)
