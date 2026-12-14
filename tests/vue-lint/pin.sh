@@ -19,10 +19,7 @@ trap 'rm -rf "$TMP"' EXIT
 import json, os
 rules = sorted(os.path.relpath(d, 'tests/rules') for d, _, files in os.walk('tests/rules') if 'expected.txt' in files and 'node_modules' not in d
          # The svelte/* rules belong to another plugin, which the Vue configuration of ESLint does not load.
-         and not os.path.relpath(d, 'tests/rules').startswith('svelte/')
-         # Its fixes, together with those of @stylistic/brace-style and vue/script-indent, do not end
-         # as ESLint's in crlf.vue and types.vue.
-         and os.path.relpath(d, 'tests/rules') != '@stylistic/indent')
+         and not os.path.relpath(d, 'tests/rules').startswith('svelte/'))
 required = json.load(open('tests/rules/required_options.json', encoding='utf-8'))
 print(json.dumps({'rules': {r: ['error', *required[r]] if r in required else 'error' for r in rules}}, indent=1))
 PY

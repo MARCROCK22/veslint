@@ -1,12 +1,12 @@
 <script lang="ts">
 async function later (): Promise<number> {
-  return 1;
+    return Promise.resolve(1);
 }
 const top = 1;
 </script>
 
 <script setup lang="ts">
-defineOptions({ name: "Both"});
+defineOptions({name: "Both" });
 
 // eslint-disable-next-line no-var
 var count = top + 1;

@@ -1,10 +1,10 @@
 <script lang="tsx">
 export default {
-  "name": "Tsx",
+    name: "Tsx",
 
-  render () {
-    const answer = 42;
-    return answer;
-  }
+    render () {
+        const answer = 42;
+        return answer;
+    },
 };
 </script>

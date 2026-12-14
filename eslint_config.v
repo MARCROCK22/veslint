@@ -771,6 +771,7 @@ fn (l &LoadedConfig) lint_config(index int) rules.LintConfig {
 			severity: if it.error { 2 } else { 1 }
 			options:  it.options
 		})
+		places:               rules.rule_places(entry.all_rules)
 		base_options:         entry.setup.base_options
 		off_problems:         entry.setup.off_problems
 		other_active:         entry.setup.ignored

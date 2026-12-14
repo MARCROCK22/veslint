@@ -2470,6 +2470,8 @@ pub:
 pub struct LintConfig {
 pub:
 	rules []RuleSetting // in the order of `names`
+	// places has the place of each rule in the `rules` section (rule_places).
+	places map[string]int
 	// base_options are the effective options of every ported rule the configuration mentions,
 	// also when it turns the rule off: an inline `/* eslint rule: "error" */` takes them.
 	base_options map[string][]json2.Any
@@ -3934,7 +3936,7 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 	if svelte_file {
 		findings = c.svelte_move_findings(c.svelte_drop_wrapper_function_findings(root, findings))
 	}
-	findings = sort_rule_findings(findings)
+	findings = sort_rule_findings(findings, config.places, inline.added)
 	findings = c.apply_disable_directives(findings, inline, config)
 	// The template's directive comments of a .vue file: the postprocess of eslint-plugin-vue's
 	// processor, with its rule on (vue_comment_directive.v).
@@ -3959,23 +3961,37 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 	}
 }
 
-// sort_rule_findings orders the findings of several rules: by position, by the order of `names`
-// and, within a rule, in the order the rule gave them, as ESLint keeps the order of the reports at
-// one position (switch-exhaustiveness-check reports a missing case before a missing default).
-fn sort_rule_findings(findings []Finding) []Finding {
+// rule_places is the place of each rule of a configuration's `rules` section, which is the order
+// ESLint runs the rules in.
+pub fn rule_places(section map[string]json2.Any) map[string]int {
+	return first_indexes(section.keys())
+}
+
+// sort_rule_findings orders the findings of several rules: by position, by the order ESLint runs
+// the rules in and, within a rule, in the order the rule gave them, as ESLint keeps the order of
+// the reports at one position (switch-exhaustiveness-check reports a missing case before a missing
+// default). The rules run in the order of the configuration (`places`), then the ones its comments
+// add, in theirs (`added`); without a configuration, in the order of `names`. The first of two
+// fixes of one range is the one applied, so the order decides what --fix leaves.
+fn sort_rule_findings(findings []Finding, places map[string]int, added []string) []Finding {
+	mut ranks := []int{cap: findings.len}
+	for f in findings {
+		ranks << if place := places[f.rule] {
+			place
+		} else {
+			at := added.index(f.rule)
+			places.len + if at >= 0 { at } else { added.len + (rule_order[f.rule] or { -1 }) }
+		}
+	}
 	mut order := []int{len: findings.len, init: index}
-	order.sort_with_compare(fn [findings] (a &int, b &int) int {
+	order.sort_with_compare(fn [findings, ranks] (a &int, b &int) int {
 		fa := findings[*a]
 		fb := findings[*b]
 		if fa.stmt.start_byte != fb.stmt.start_byte {
 			return if fa.stmt.start_byte < fb.stmt.start_byte { -1 } else { 1 }
 		}
-		if fa.rule != fb.rule {
-			return if (rule_order[fa.rule] or { -1 }) < (rule_order[fb.rule] or { -1 }) {
-				-1
-			} else {
-				1
-			}
+		if ranks[*a] != ranks[*b] {
+			return if ranks[*a] < ranks[*b] { -1 } else { 1 }
 		}
 		return *a - *b
 	})
