@@ -1223,10 +1223,11 @@ fn (x &VindCtx) fix(t int, actual int, expected int) Fix {
 
 fn (x &VindCtx) report(t int, text string, column int, end_column int, actual int, expected int) Finding {
 	tok := &x.st.all[t]
+	at := x.doc.byte_offset(tok.us - tok.column + column)
 	return Finding{
 		stmt:             Ident{
-			start_byte: tok.start
-			end_byte:   tok.start
+			start_byte: at
+			end_byte:   at
 		}
 		text:             text
 		line_loc:         true

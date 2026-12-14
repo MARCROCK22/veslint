@@ -35,6 +35,7 @@ crlf.vue:6:1	no-var	unexpectedVar	Unexpected var, use let or const instead.	fix	
 crlf.vue:6:18	@stylistic/semi	missingSemi	Missing semicolon.	fix	85	85	;	end	7	1
 crlf.vue:7:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	103	103	\nexpose: [],	suggestion	addExposeOptionForAll	Add the `expose` option to declare all properties.	103	103	\nexpose: ["text"],	end	9	2
 crlf.vue:7:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	107	107	name: 'crlf',\n  	end	9	2
+crlf.vue:8:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	105	107	    	end	8	3
 crlf.vue:8:10	@stylistic/brace-style	blockSameLine	Statement inside of curly braces should be on next line.	fix	115	115	\n	end	8	11
 crlf.vue:8:20	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	124	125		end	8	21
 crlf.vue:8:21	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'text' found.	fix	125	129	"text"	end	8	31
@@ -82,15 +83,18 @@ empty-script.vue:4:9	vue/block-lang	unexpected	Do not specify the 'lang' attribu
 lang-typescript.vue:1:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	26
 lang-typescript.vue:3:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	84	84	\nexpose: [],	suggestion	addExposeOptionForAll	Add the `expose` option to declare all properties.	84	84	\nexpose: ["answer"],	end	7	2
 lang-typescript.vue:3:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	87	87	name: 'lang-typescript',\n  	end	7	2
+lang-typescript.vue:4:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	85	87	    	end	4	3
 lang-typescript.vue:4:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	4	7
 lang-typescript.vue:4:3	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	4	7
 lang-typescript.vue:4:3	vue/component-api-style	disallowComponentOption	Options API is not allowed in your project. `data` option is part of the Options API. Use `<script setup>` or Composition API instead.	end	4	7
 lang-typescript.vue:4:7	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	91	91	 	end	4	8
+lang-typescript.vue:5:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	96	100	        	end	5	5
 lang-typescript.vue:5:13	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	108	109		end	5	14
 lang-typescript.vue:5:14	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'answer' found.	fix	109	115	"answer"	end	5	34
 lang-typescript.vue:5:22	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 42.	end	5	24
 lang-typescript.vue:5:34	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	129	130		end	5	35
 lang-typescript.vue:5:36	@stylistic/semi	missingSemi	Missing semicolon.	fix	131	131	;	end	6	1
+lang-typescript.vue:6:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	132	134	    	end	6	3
 lang-typescript.vue:6:4	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	134	138	}\n}	end	6	5
 lang-typescript.vue:7:2	@stylistic/semi	missingSemi	Missing semicolon.	fix	138	138	;	end	8	1
 lang-upper.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
@@ -126,14 +130,20 @@ setup-generic.vue:13:41	@typescript-eslint/no-magic-numbers	noMagic	No magic num
 setup-generic.vue:14:7	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	14	13
 setup-generic.vue:16:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	20
 setup-generic.vue:16:20	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	628	628	 	end	16	21
+setup-generic.vue:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	641	643	    	end	17	3
 setup-generic.vue:17:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	643	643	void 	suggestion	floatingFixAwait	Add await operator.	643	643	await 	end	17	11
 setup-generic.vue:17:8	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	17	9
+setup-generic.vue:18:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	652	654	    	end	18	3
 setup-generic.vue:18:7	@typescript-eslint/strict-boolean-expressions	conditionErrorNullableString	Unexpected nullable string value in conditional. Please handle the nullish/empty cases explicitly.	suggestion	conditionFixCompareNullish	Change condition to check for null/undefined (`value != null`)	658	663	maybe != null	suggestion	conditionFixDefaultEmptyString	Explicitly treat nullish value the same as an empty string (`value ?? ""`)	658	663	maybe ?? ""	suggestion	conditionFixCastBoolean	Explicitly convert value to a boolean (`Boolean(value)`)	658	663	Boolean(maybe)	end	18	12
+setup-generic.vue:19:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	667	671	        	end	19	5
 setup-generic.vue:19:10	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	676	684	"change"	end	19	18
 setup-generic.vue:19:10	vue/no-shadow-native-events	violation	Avoid shadowing the native event "change".	end	19	18
 setup-generic.vue:19:19	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	685	686	\n	end	19	20
 setup-generic.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
+setup-generic.vue:20:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	694	696	    	end	20	3
+setup-generic.vue:21:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	698	700	    	end	21	3
 setup-generic.vue:21:14	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	21	15
+setup-generic.vue:22:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	715	717	    	end	22	3
 setup-generic.vue:22:10	@typescript-eslint/no-unnecessary-type-assertion	unnecessaryAssertion	This assertion is unnecessary since it does not change the type of the expression.	fix	729	734		end	22	20
 setup-generic.vue:25:15	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	753	754		end	25	16
 setup-generic.vue:25:20	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	758	759		end	25	21
@@ -203,6 +213,7 @@ setup-only-macros.vue:4:24	@stylistic/semi	missingSemi	Missing semicolon.	fix	14
 setup-only-macros.vue:4:5	prefer-const	useConst	'local' is never reassigned. Use 'const' instead.	fix	124	147	const local = props.title	end	4	10
 setup-only-macros.vue:5:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	5	15
 setup-only-macros.vue:5:15	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	162	162	 	end	5	16
+setup-only-macros.vue:6:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	167	169	    	end	6	3
 setup-only-macros.vue:6:16	@stylistic/semi	missingSemi	Missing semicolon.	fix	182	182	;	end	7	1
 setup-only-macros.vue:6:8	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	174	181	"close"	end	6	15
 single-script.vue:4:1	vue/padding-line-between-blocks	always	Expected blank line before this block.	fix	41	41	\n	end	9	10
@@ -244,17 +255,22 @@ tsx-assertion.vue:2:33	@stylistic/semi	missingSemi	Missing semicolon.	fix	58	58	
 tsx-jsx.vue:2:15	eslint	fatal	Parsing error: '>' expected.
 tsx-lang.vue:1:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	19
 tsx-lang.vue:2:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	50	50	,\nexpose: []	end	8	2
+tsx-lang.vue:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	37	39	    	end	3	3
 tsx-lang.vue:3:3	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	39	43	"name"	end	3	14
 tsx-lang.vue:3:9	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	45	50	"Tsx"	end	3	14
 tsx-lang.vue:3:9	vue/multi-word-component-names	unexpected	Component name "Tsx" should always be multi-word.	end	3	14
+tsx-lang.vue:4:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	52	54	    	end	4	3
 tsx-lang.vue:4:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	4	9
 tsx-lang.vue:4:3	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	4	9
 tsx-lang.vue:4:3	vue/component-api-style	disallowComponentOption	Options API is not allowed in your project. `render` function is part of the Options API. Use `<script setup>` or Composition API instead.	end	4	9
 tsx-lang.vue:4:3	vue/padding-lines-in-component-definition	always	Expected blank line before this definition.	fix	51	51	\n	end	7	4
 tsx-lang.vue:4:9	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	60	60	 	end	4	10
+tsx-lang.vue:5:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	65	69	        	end	5	5
 tsx-lang.vue:5:11	@typescript-eslint/no-inferrable-types	noInferrableType	Type number trivially inferred from a number literal, remove type annotation.	fix	81	89		end	5	30
 tsx-lang.vue:5:30	@stylistic/semi	missingSemi	Missing semicolon.	fix	94	94	;	end	6	1
+tsx-lang.vue:6:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	95	99	        	end	6	5
 tsx-lang.vue:6:18	@stylistic/semi	missingSemi	Missing semicolon.	fix	112	112	;	end	7	1
+tsx-lang.vue:7:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	113	115	    	end	7	3
 tsx-lang.vue:7:4	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	115	119	}\n}	end	7	5
 tsx-lang.vue:8:2	@stylistic/semi	missingSemi	Missing semicolon.	fix	119	119	;	end	9	1
 type-export-only.vue:7:12	eslint	fatal	Parsing error: ')' expected.
@@ -268,7 +284,9 @@ types.vue:11:22	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	
 types.vue:11:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	199	200		end	11	10
 types.vue:14:23	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	278	281	"x"	end	14	26
 types.vue:14:7	@typescript-eslint/no-inferrable-types	noInferrableType	Type string trivially inferred from a string literal, remove type annotation.	fix	267	275		end	14	26
+types.vue:16:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	296	298	    	end	16	3
 types.vue:16:3	vue/no-ref-object-reactivity-loss	getValueInSameScope	Getting a value from the ref object in the same scope will cause the value to lose reactivity.	end	16	8
+types.vue:19:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	349	351	    	end	19	3
 types.vue:19:3	require-atomic-updates	nonAtomicObjectUpdate	Possible race condition: `items.value` might be assigned based on an outdated state of `items`.	end	19	48
 types.vue:1:1	vue/multi-word-component-names	unexpected	Component name "types" should always be multi-word.
 types.vue:1:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	18
@@ -283,6 +301,7 @@ types.vue:23:2	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	e
 types.vue:23:26	@typescript-eslint/strict-void-return	asyncFunc	Async function used in a context where a void function is expected.	suggestion	suggestWrapInAsyncIIFE	Wrap the function body in an async IIFE.	510	552	 (n) => void (async () => {\n  await load(n + result);\n})()	end	23	28
 types.vue:23:5	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	23	6
 types.vue:23:8	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	23	15
+types.vue:24:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	525	527	    	end	24	3
 types.vue:26:1	@typescript-eslint/no-useless-empty-export	uselessExport	Empty export does nothing and can be removed.	fix	555	564		end	26	10
 types.vue:26:1	vue/no-export-in-script-setup	forbidden	`<script setup>` cannot contain ES module exports.	end	26	10
 types.vue:26:10	@stylistic/semi	missingSemi	Missing semicolon.	fix	564	564	;	end	27	1
@@ -297,6 +316,7 @@ types.vue:4:21	@stylistic/space-before-function-paren	missingSpace	Missing space
 types.vue:4:22	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	4	37
 types.vue:4:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	4	21
 types.vue:4:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	4	21
+types.vue:5:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	92	94	    	end	5	3
 types.vue:9:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	9	24
 unicode.vue:1:1	vue/multi-word-component-names	unexpected	Component name "unicode" should always be multi-word.
 unicode.vue:2:13	vue/no-bare-strings-in-template	unexpectedInAttr	Unexpected non-translated string used in `title`.	end	2	23
@@ -318,19 +338,26 @@ unicode.vue:8:7	@typescript-eslint/no-unused-vars	unusedVar	're' is assigned a v
 unicorn-not-typescript.vue:10:29	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	218	219	\n	end	10	30
 unicorn-not-typescript.vue:12:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	12	14
 unicorn-not-typescript.vue:12:14	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	245	245	 	end	12	15
+unicorn-not-typescript.vue:13:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	274	276	    	end	13	3
+unicorn-not-typescript.vue:14:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	292	296	        	end	14	5
 unicorn-not-typescript.vue:14:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	292	296	  	end	14	5
 unicorn-not-typescript.vue:14:5	unicorn/no-useless-switch-case	no-useless-switch-case/error	Useless case in switch statement.	suggestion	no-useless-switch-case/suggestion	Remove this case.	296	311		end	14	20
+unicorn-not-typescript.vue:15:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	312	316	        	end	15	5
 unicorn-not-typescript.vue:15:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	312	316	  	end	15	5
 unicorn-not-typescript.vue:15:10	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	321	324	"a"	end	15	13
 unicorn-not-typescript.vue:15:10	perfectionist/sort-switch-case	unexpectedSwitchCaseOrder	Expected "a" to come before "undefined".	fix	301	324	'a':\n    case undefined	end	15	13
 unicorn-not-typescript.vue:15:5	unicorn/no-useless-switch-case	no-useless-switch-case/error	Useless case in switch statement.	suggestion	no-useless-switch-case/suggestion	Remove this case.	316	325		end	15	14
+unicorn-not-typescript.vue:16:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	326	330	        	end	16	5
 unicorn-not-typescript.vue:16:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	326	330	  	end	16	5
 unicorn-not-typescript.vue:16:5	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.	fix	338	381	 {\n      return copy.length + bound().length;\n    }	end	16	13
+unicorn-not-typescript.vue:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 12 spaces but found 6.	fix	339	345	            	end	17	7
 unicorn-not-typescript.vue:17:1	vue/script-indent	error	Expected indentation of 4 spaces but found 6 spaces.	fix	339	345	    	end	17	7
+unicorn-not-typescript.vue:18:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	382	384	    	end	18	3
 unicorn-not-typescript.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
 unicorn-not-typescript.vue:21:6	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	394	397	"a"	end	21	9
 unicorn-not-typescript.vue:2:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	2	13
 unicorn-not-typescript.vue:2:13	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	37	37	 	end	2	14
+unicorn-not-typescript.vue:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	74	76	    	end	3	3
 unicorn-not-typescript.vue:6:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	6	4
 unicorn-not-typescript.vue:6:5	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	6	6
 unicorn-not-typescript.vue:6:7	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	108	109	\n	end	6	8

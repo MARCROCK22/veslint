@@ -67,6 +67,7 @@ struct DirectiveEntry {
 struct InlineConfig {
 mut:
 	rules        []RuleSetting // the rules of the file, in the order of `names`
+	added        []string      // the rules the comments configure, in their order
 	other_active []string      // rules veslint does not have that a comment turns on
 	other_off    []string      // and the ones a comment turns off
 	problems     []Finding
@@ -335,6 +336,7 @@ fn (mut c Checker) apply_inline_rules(mut result InlineConfig, config LintConfig
 						continue
 					}
 					configured << id
+					result.added << name
 					if severity == 0 {
 						settings.delete(name)
 					} else {
