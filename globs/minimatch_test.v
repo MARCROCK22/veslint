@@ -36,6 +36,8 @@ fn test_minimatch_cases() {
 				flip_negate:             'flipNegate' in list
 				partial:                 'partial' in list
 				windows_paths_no_escape: 'windowsPathsNoEscape' in list
+				// the cases were made on Linux
+				windows:                 false
 			}) or {
 				if result !is string {
 					failures << 'pattern `${pattern}`, options ${list}: ${err.msg()}'

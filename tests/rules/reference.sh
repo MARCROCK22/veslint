@@ -137,7 +137,11 @@ open(sys.argv[2], 'w', encoding='utf-8').write(''.join(swap.get(line, line) + '\
 PY
 			sort "$TMP/ref.txt" -o "$TMP/ref.txt"
 		fi
-		if sort "$dir/fixes.txt" | diff -u "$TMP/ref.txt" - > "$TMP/diff.txt"; then
+		# The fixes of import-x/no-absolute-path go up to the root of the file system: as many `../` as
+		# the folders this one is in, which the comparison takes as `<root>/` (as tests/run.sh).
+		root='s#^##'
+		[[ $rule == import-x/no-absolute-path ]] && root='s#"(\.\./){3,}(\.\.)?#"<root>/#g'
+		if sed -E "$root" "$dir/fixes.txt" | sort | diff -u <(sed -E "$root" "$TMP/ref.txt" | sort) - > "$TMP/diff.txt"; then
 			echo "ok     $rule: fixes and suggestions of $(grep -cP '\t(fix|suggestion)\t' "$TMP/ref.txt") findings"
 		else
 			echo "FAIL   $rule: fixes.txt does not match ESLint"

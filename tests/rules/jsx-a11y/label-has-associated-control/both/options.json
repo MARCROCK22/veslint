@@ -1,0 +1,1 @@
+[{"assert": "both", "labelComponents": ["CustomLabel"], "labelAttributes": ["label"], "controlComponents": ["Custom*", "my.Input"], "depth": 3}]

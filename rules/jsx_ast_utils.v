@@ -18,6 +18,8 @@ import jsregexp
 // JauAttribute is a JSXAttribute, as getProp gives it.
 struct JauAttribute {
 	found bool
+	// node is the attribute, or the property of the spread object: what a report of it is on.
+	node int = -1
 	// value is its value, -1 for null (`<a b />`). The one of a property of a spread object
 	// (`{...{ b: 1 }}`) is the value of the property.
 	value       int = -1
@@ -50,6 +52,29 @@ fn jau_upper(s string) string {
 	return utf16_to_string(jsregexp.js_to_upper(utf16_units(s)))
 }
 
+// jau_same_name: the name in upper case is `upper`.
+fn jau_same_name(name string, upper string) bool {
+	for i in 0 .. name.len {
+		c := name[i]
+		if c >= 0x80 {
+			return jau_upper(name) == upper
+		}
+		if i >= upper.len || (if c >= `a` && c <= `z` { c - 32 } else { c }) != upper[i] {
+			// What follows may have another length in upper case, but not this character.
+			return false
+		}
+	}
+	return name.len == upper.len
+}
+
+// jau_lower is String.prototype.toLowerCase.
+fn jau_lower(s string) string {
+	if s.is_pure_ascii() {
+		return s.to_lower_ascii()
+	}
+	return utf16_to_string(jsregexp.js_to_lower(utf16_units(s)))
+}
+
 // jau_prop_name is propName: `a`, or `a:b`.
 fn jau_prop_name(t &estree.EsTree, attribute int) string {
 	return jau_tag_name(t, rh_child(t, attribute, .name))
@@ -76,6 +101,18 @@ fn jau_element_type(t &estree.EsTree, opening int) string {
 	return jau_tag_name(t, name) + members
 }
 
+// jau_attribute is an attribute of an element as getProp gives it; a spread one has no value.
+fn jau_attribute(t &estree.EsTree, attribute int) JauAttribute {
+	if t.typ(attribute) != .jsx_attribute {
+		return JauAttribute{}
+	}
+	return JauAttribute{
+		found: true
+		node:  attribute
+		value: rh_child(t, attribute, .value)
+	}
+}
+
 // jau_get_prop is getProp: the first attribute with that name, in any case; also a property of an
 // object literal that is spread.
 fn jau_get_prop(t &estree.EsTree, attributes []int, prop string) JauAttribute {
@@ -89,9 +126,10 @@ fn jau_get_prop(t &estree.EsTree, attributes []int, prop string) JauAttribute {
 			for property in t.list(argument, .properties) or { []int{} } {
 				key := rh_child(t, property, .key)
 				if t.typ(property) == .property && rh_is(t, key, .identifier)
-					&& jau_upper(rh_name(t, key)) == name {
+					&& jau_same_name(rh_name(t, key), name) {
 					return JauAttribute{
 						found:       true
+						node:        property
 						value:       rh_child(t, property, .value)
 						from_spread: true
 					}
@@ -99,11 +137,8 @@ fn jau_get_prop(t &estree.EsTree, attributes []int, prop string) JauAttribute {
 			}
 			continue
 		}
-		if jau_upper(jau_prop_name(t, attribute)) == name {
-			return JauAttribute{
-				found: true
-				value: rh_child(t, attribute, .value)
-			}
+		if jau_same_name(jau_prop_name(t, attribute), name) {
+			return jau_attribute(t, attribute)
 		}
 	}
 	return JauAttribute{}
@@ -113,7 +148,7 @@ fn jau_get_prop(t &estree.EsTree, attributes []int, prop string) JauAttribute {
 fn jau_has_prop(t &estree.EsTree, attributes []int, prop string) bool {
 	name := jau_upper(prop)
 	return attributes.any(t.typ(it) != .jsx_spread_attribute
-		&& jau_upper(jau_prop_name(t, it)) == name)
+		&& jau_same_name(jau_prop_name(t, it), name))
 }
 
 // jau_has_any_prop is hasAnyProp.

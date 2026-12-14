@@ -77,6 +77,7 @@ fn (mut c Checker) reset_es_file() {
 	c.rx_file = RxFile{}
 	c.ix_file = IxFile{}
 	c.file_rea = unsafe { nil }
+	c.file_jxa = unsafe { nil }
 	c.file_code_paths_built = false
 	c.file_code_paths = codepath.Analysis{}
 	c.vue_script_info = VueScript{}

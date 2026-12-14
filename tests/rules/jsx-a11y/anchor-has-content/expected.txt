@@ -1,0 +1,10 @@
+tests/rules/jsx-a11y/anchor-has-content/cases.tsx:3:2	jsx-a11y/anchor-has-content	error	Anchors must have content and the content must be accessible by a screen reader.
+tests/rules/jsx-a11y/anchor-has-content/cases.tsx:4:2	jsx-a11y/anchor-has-content	error	Anchors must have content and the content must be accessible by a screen reader.
+tests/rules/jsx-a11y/anchor-has-content/cases.tsx:7:2	jsx-a11y/anchor-has-content	error	Anchors must have content and the content must be accessible by a screen reader.
+tests/rules/jsx-a11y/anchor-has-content/cases.tsx:11:2	jsx-a11y/anchor-has-content	error	Anchors must have content and the content must be accessible by a screen reader.
+tests/rules/jsx-a11y/anchor-has-content/cases.tsx:13:2	jsx-a11y/anchor-has-content	error	Anchors must have content and the content must be accessible by a screen reader.
+tests/rules/jsx-a11y/anchor-has-content/cases.tsx:18:2	jsx-a11y/anchor-has-content	error	Anchors must have content and the content must be accessible by a screen reader.
+tests/rules/jsx-a11y/anchor-has-content/cases.tsx:19:2	jsx-a11y/anchor-has-content	error	Anchors must have content and the content must be accessible by a screen reader.
+tests/rules/jsx-a11y/anchor-has-content/components/cases.tsx:1:23	jsx-a11y/anchor-has-content	error	Anchors must have content and the content must be accessible by a screen reader.
+tests/rules/jsx-a11y/anchor-has-content/components/cases.tsx:1:33	jsx-a11y/anchor-has-content	error	Anchors must have content and the content must be accessible by a screen reader.
+tests/rules/jsx-a11y/anchor-has-content/components/cases.tsx:1:56	jsx-a11y/anchor-has-content	error	Anchors must have content and the content must be accessible by a screen reader.

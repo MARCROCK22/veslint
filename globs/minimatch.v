@@ -22,7 +22,11 @@ pub:
 	partial                   bool
 	preserve_multiple_slashes bool
 	windows_paths_no_escape   bool
+	// windows: a path is one of Windows (minimatch takes it from the system too).
+	windows bool = on_windows
 }
+
+const on_windows = $if windows { true } $else { false }
 
 enum MmKind {
 	text     // the name is `text`
@@ -111,7 +115,7 @@ fn mm_split(path string, options MinimatchOptions) []string {
 		return path.split('/')
 	}
 	mut out := []string{}
-	$if windows {
+	if options.windows {
 		if path.len > 2 && path.starts_with('//') && path[2] != `/` {
 			out << ''
 		}
@@ -264,7 +268,7 @@ pub fn (m &Minimatch) matches(path_text string) bool {
 		return true
 	}
 	mut path := path_text
-	$if windows {
+	if m.options.windows {
 		path = path.replace('\\', '/')
 	}
 	names := mm_split(path, m.options)
@@ -301,7 +305,7 @@ fn (m &Minimatch) match_one(file []string, pattern []MmPart) bool {
 	mut row := unsafe { pattern }
 	mut file_start := 0
 	mut row_start := 0
-	$if windows {
+	if m.options.windows {
 		texts := pattern.map(if it.kind == .text { it.text } else { '*' })
 		file_drive := mm_drive_index(file)
 		row_drive := mm_drive_index(texts)

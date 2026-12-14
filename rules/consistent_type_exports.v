@@ -237,6 +237,10 @@ fn (mut c Checker) cte_has_exported_value(module_name C.vt_node) !bool {
 		|| !symbol.declarations.any(tsgo.handle_kind(it) == cte_kind_source_file) {
 		return true
 	}
+	// A JSON file is not a module for getSymbolAtLocation, and the original gives up too.
+	if symbol.declarations.any(tsgo.handle_path(it).ends_with('.json')) {
+		return true
+	}
 	module_type := c.symbol_type(symbol.id)!
 	for property in c.properties(module_type)! {
 		if !c.property(module_type, property.name)!.is_null() {
