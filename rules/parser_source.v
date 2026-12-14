@@ -12,7 +12,7 @@ import tsparse
 
 const parser_source = tsparse.source()
 
-// TypeScriptParse is what TypeScript's parser gave for a file: its rows, or its parse diagnostics
+// TypeScriptParse is what TypeScript's parser gave for a file: its rows, or its parser's errors
 // (ESLint's "Parsing error"), or neither when the converter failed.
 struct TypeScriptParse {
 	rows        &C.vt_rows = unsafe { nil }
@@ -40,11 +40,11 @@ fn typescript_parse(parser treesitter.Parser, src string, language LanguageOptio
 	}
 }
 
-// typescript_parsing_error is ESLint's fatal problem for a file TypeScript's parser rejects: the
-// first of its parse diagnostics in the order typescript-estree throws them (first_parse_diagnostic),
-// at its line and 0-based column. `diagnostics` are positioned in the file's text (the one parsed).
+// typescript_parsing_error is ESLint's fatal problem for a file its parser rejects: the first
+// of its errors (tsgo.Converted.diagnostics), at its line and 0-based column. `diagnostics` are
+// positioned in the file's text (the one parsed).
 fn (c &Checker) typescript_parsing_error(diagnostics []tsgo.Diagnostic) []Finding {
-	first := first_parse_diagnostic(diagnostics, offsets.utf16_offsets(c.src, [c.src.len])[0])
+	first := diagnostics[0]
 	return [
 		Finding{
 			stmt:             c.position_at(offsets.byte_offset(c.src, first.pos))

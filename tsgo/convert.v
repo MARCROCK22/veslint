@@ -37,7 +37,7 @@ const op_convert_file = 8
 // ConvertStatus is what a conversion gave.
 pub enum ConvertStatus {
 	rows        // the rows of the file
-	diagnostics // TypeScript reports parse diagnostics (ESLint's "Parsing error"): no rows
+	diagnostics // ESLint's parser has errors (its "Parsing error"): no rows
 	failed      // the converter failed: no rows, the file is parsed with tree-sitter
 	no_language // convert_language was not called for the file's language
 }
@@ -46,8 +46,9 @@ pub enum ConvertStatus {
 pub struct Converted {
 pub:
 	status ConvertStatus
-	// The parse diagnostics (status .diagnostics) in the order of transpile_diagnostics' (by
-	// position), with `pos` in UTF-16 units of the text and `end` unknown (= pos).
+	// The errors of ESLint's parser (status .diagnostics), the one it throws first: TypeScript's
+	// parse diagnostics in the order its parser reports them, or else typescript-estree's own (code
+	// 0; tsgo/inproc/convert_checks.go), with `pos` in UTF-16 units of the text and `end` unknown (= pos).
 	diagnostics []Diagnostic
 pub mut:
 	rows  &C.veslint_tsgo_row = unsafe { nil }
@@ -85,6 +86,19 @@ pub fn convert(text string, tsx bool, script bool) Converted {
 	}
 	C.veslint_tsgo_invoke(&call)
 	return converted_of(call)
+}
+
+// syntax_errors are the errors of ESLint's parser for a text of its own (Converted.diagnostics),
+// parsed as a module: none when it parses.
+pub fn syntax_errors(text string, tsx bool) []Diagnostic {
+	mut call := C.veslint_tsgo_call{
+		op:    op_convert
+		flag:  if tsx { 9 } else { 8 }
+		a:     &char(text.str)
+		a_len: uint(text.len)
+	}
+	C.veslint_tsgo_invoke(&call)
+	return converted_of(call).diagnostics
 }
 
 // ProgramFile names a file of a program of TypeScript in this process: the client of the session,

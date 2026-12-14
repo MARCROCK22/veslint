@@ -304,9 +304,8 @@ fn svelte_move_fix(doc &svelte.Document, fix Fix) ?Fix {
 
 // svelte_parsing_error is ESLint's fatal problem for a .svelte file svelte-eslint-parser rejects
 // (`Parsing error: <message>`, at the error's line and 0-based column): a compiler error or one of
-// the converter at its offset of the file; a TypeScript error of the script at TypeScript's first
-// syntactic diagnostic of the pre-virtual code, in that code's lines (typescript-estree throws it
-// from the parse of that code).
+// the converter at its offset of the file; an error of the script is the first of typescript-estree
+// for the pre-virtual code (tsgo.syntax_errors), in that code's lines.
 fn (mut c Checker) svelte_parsing_error() []Finding {
 	doc := c.svelte.doc
 	e := doc.error or { return [] }
@@ -314,13 +313,7 @@ fn (mut c Checker) svelte_parsing_error() []Finding {
 	mut line := 0
 	mut column := 0
 	if e.ts_message {
-		diagnostics := c.client.transpile_diagnostics(doc.pre_u16, if doc.options.jsx && !doc.virtual_error {
-			'file.tsx'
-		} else {
-			'file.ts'
-		}) or {
-			[]tsgo.Diagnostic{}
-		}
+		diagnostics := tsgo.syntax_errors(doc.pre_u16, doc.options.jsx && !doc.virtual_error)
 		if diagnostics.len > 0 {
 			message = diagnostics[0].text
 			line, column = ts_line_and_character(doc.pre_u16, diagnostics[0].pos)

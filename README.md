@@ -199,11 +199,14 @@ Environment variables: `VESLINT_CPUS` (how many CPUs veslint and the compiler us
   {
     "$schema": "./node_modules/@marcrock22/veslint/schema.json",
     "ignores": ["dist/", "src/generated/", "**/*.gen.ts"],
-    "rules": {"@typescript-eslint/no-floating-promises": "error", "eqeqeq": ["warn", "smart"]}
+    "rules": {"@typescript-eslint/no-floating-promises": "error", "eqeqeq": ["warn", "smart"]},
+    "overrides": [
+      {"files": ["**/*.test.ts"], "rules": {"@typescript-eslint/no-floating-promises": "off"}}
+    ]
   }
   ```
 
-  `ignores` has the patterns of an `eslint.config.*`, relative to the folder of the JSON, and needs neither `bun` nor ESLint. Everything else is for every file of the run: rules per folder (`files`) need an `eslint.config.*`, and veslint warns about a section it does not read. With `$schema`, editors complete and check the rules and their options, and show what each rule does; without the npm package, use `https://unpkg.com/@marcrock22/veslint/schema.json`.
+  `ignores` has the patterns of an `eslint.config.*`, relative to the folder of the JSON, and needs neither `bun` nor ESLint. Each object of `overrides` has `rules`, `languageOptions`, `linterOptions` and `settings` for its `files` (without its `ignores`), merged over the rest in order, as the objects of an `eslint.config.*` are. veslint warns about a section it does not read. With `$schema`, editors complete and check the rules and their options, and show what each rule does; without the npm package, use `https://unpkg.com/@marcrock22/veslint/schema.json`.
 
 Rule options are validated like ESLint validates them, with the same error messages. Rules veslint does not have are skipped with a warning that names them.
 
@@ -318,7 +321,7 @@ The extension shows the problems of the TypeScript files you open and type, unde
 - **Linux and macOS (arm64 and x64) and Windows x64.** Other platforms need a build from source, which is not tested there.
 - **An `eslint.config.*` needs `bun`** to be read; the resolved configuration (`--print-config`) does not. A cached resolution is reused while the files and modules the configuration read and the environment variables it read stay the same: a configuration that depends on something else (the date, a file it lists but does not read, a new `tsconfig.json` a glob of `parserOptions.project` matches) needs `VESLINT_CONFIG_CACHE=0`.
 - **The newest TypeScript syntax** may not be read yet: veslint warns when a file has syntax it does not understand, and some problems of that file may be missing.
-- **Parsing errors:** a file TypeScript's parser rejects is ESLint's fatal `Parsing error`, with TypeScript's first syntactic diagnostic as tsgo sorts them (by position): when the parser of TypeScript 6, which typescript-estree uses, reported two errors at the same position, the one ESLint prints may be the other (`const b = <` at the end of a file: `Type expected.` in ESLint, `Expression expected.` in veslint). Syntax only veslint's grammar does not read (see above) is linted on with a warning.
+- **Parsing errors:** a file ESLint's parser rejects is ESLint's fatal `Parsing error`, with the same text and position: the first error of TypeScript's parser, or else of the checks of typescript-estree. veslint's parser is that of TypeScript 7.1 and typescript-estree's that of 6.0, and on very few texts only one of them gives an error (`export type await = 1`, which ESLint accepts). Syntax only veslint's grammar does not read (see above) is linted on with a warning.
 - **Plugins:** only the rules listed above. Rules of other plugins are skipped with a warning.
 - **Files in no project:** a file in none of the projects typescript-eslint takes the types from is ESLint's fatal `Parsing error`, with typescript-eslint's message, and the other files are linted; with veslint's own JSON configuration (no `projectService` nor `project`), only when a rule needs types. A file of the default project of `allowDefaultProject` is linted with a program of its own, with the compiler options of `defaultProject`. The patterns are matched against those of the file's own configuration, where typescript-eslint uses the ones of the first configuration with the project service, and a `jsconfig.json` does not count as a project.
 

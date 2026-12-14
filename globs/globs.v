@@ -1,4 +1,4 @@
-// The patterns of the `ignores` of a configuration, as ESLint matches them: @eslint/config-array
+// The patterns of the `files` and the `ignores` of a configuration, as ESLint matches them: @eslint/config-array
 // 0.23.6 with minimatch 11.0.8 and its option `dot` (a name that starts with `.` is as any other).
 // The paths are relative and have no `.` nor `..`, so what minimatch does with those, and with Windows
 // drives (`c:/a`), is not here. Nor is what it gets wrong where it matches the members of a set as one
@@ -224,22 +224,16 @@ mut:
 pub fn new_ignores(patterns []string) !Ignores {
 	mut compiled := []Glob{cap: patterns.len}
 	for pattern in patterns {
-		// `./a` is `a` (normalizePattern).
-		compiled << new_glob(if pattern.starts_with('./') {
-			pattern[2..]
-		} else if pattern.starts_with('!./') {
-			'!' + pattern[3..]
-		} else {
-			pattern
-		})!
+		compiled << new_glob(normal_pattern(pattern))!
 	}
 	return Ignores{
 		globs: compiled
 	}
 }
 
-// matched ports matchesIgnores: the last pattern that says something of the path decides.
-fn (i &Ignores) matched(path string) bool {
+// matches ports matchesIgnores: the last pattern that says something of the path decides. The
+// `ignores` of a configuration for some files looks at the path alone, not at its directories.
+pub fn (i &Ignores) matches(path string) bool {
 	mut ignored := false
 	for glob in i.globs {
 		if ignored == glob.negated && glob.matches(path) {
@@ -257,12 +251,51 @@ pub fn (mut i Ignores) ignores(path string) bool {
 		slash := path.index_after('/', at) or { break }
 		directory := path[..slash + 1]
 		if directory !in i.directories {
-			i.directories[directory] = i.matched(directory)
+			i.directories[directory] = i.matches(directory)
 		}
 		if i.directories[directory] {
 			return true
 		}
 		at = slash + 1
 	}
-	return i.matched(path)
+	return i.matches(path)
+}
+
+// Files is an element of the `files` of a configuration: a pattern, or several that a file must match
+// all.
+pub struct Files {
+	globs []Glob
+}
+
+// new_files compiles the patterns of an element.
+pub fn new_files(patterns []string) !Files {
+	mut compiled := []Glob{cap: patterns.len}
+	for pattern in patterns {
+		normal := normal_pattern(pattern)
+		// Each `!` turns the match around.
+		compiled << Glob{
+			...new_glob(normal)!
+			negated: (normal.len - normal.trim_left('!').len) % 2 == 1
+		}
+	}
+	return Files{
+		globs: compiled
+	}
+}
+
+// matches tells whether the patterns match a path relative to the directory of the configuration, with
+// `/`. A pattern that starts with `!` matches what its rest does not.
+pub fn (f &Files) matches(path string) bool {
+	return f.globs.all(it.matches(path) != it.negated)
+}
+
+// normal_pattern is a pattern as normalizePattern writes it: `./a` is `a`.
+fn normal_pattern(pattern string) string {
+	return if pattern.starts_with('./') {
+		pattern[2..]
+	} else if pattern.starts_with('!./') {
+		'!' + pattern[3..]
+	} else {
+		pattern
+	}
 }

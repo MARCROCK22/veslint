@@ -2,6 +2,7 @@ module rules
 
 import estree
 import offsets
+import tsgo
 import treesitter { TokenEnds }
 import vue
 
@@ -310,11 +311,11 @@ fn last_end_in(ends []int, offset int) int {
 }
 
 // vue_parsing_error is ESLint's fatal problem for a .vue file whose script TypeScript's parser
-// rejects: one with syntax errors (ScriptInfo.has_error), or whose <script setup> exports a type
-// next to a <script> (ScriptInfo.type_export: vue-eslint-parser's rewrite of the export is code
-// TypeScript rejects). The parse throws TypeScript's first syntactic diagnostic (`Parsing error:
-// <message>`), at the line and 0-based column fixErrorLocation gives its offset. Nothing when
-// TypeScript finds no error in the code: tree-sitter's grammar alone failed, and veslint lints on
+// or typescript-estree rejects (tsgo.syntax_errors): one with syntax errors (ScriptInfo.has_error),
+// or whose <script setup> exports a type next to a <script> (ScriptInfo.type_export:
+// vue-eslint-parser's rewrite of the export is code TypeScript rejects). It is the first error
+// (`Parsing error: <message>`), at the line and 0-based column fixErrorLocation gives its offset.
+// Nothing when there is none in the code: tree-sitter's grammar alone failed, and veslint lints on
 // with a warning, as for a .ts file.
 fn (mut c Checker) vue_parsing_error() []Finding {
 	doc := c.vue.doc
@@ -322,9 +323,7 @@ fn (mut c Checker) vue_parsing_error() []Finding {
 	code := if s.setup_error { s.codes.last() } else { s.code }
 	// The pre-pass reads with the template's dialect, the script with its own (vue.Options).
 	jsx := if s.setup_error { doc.options.fragment_jsx } else { s.jsx }
-	diagnostics := c.client.transpile_diagnostics(code, if jsx { 'file.tsx' } else { 'file.ts' }) or {
-		return []
-	}
+	diagnostics := tsgo.syntax_errors(code, jsx)
 	if diagnostics.len == 0 {
 		return []
 	}
