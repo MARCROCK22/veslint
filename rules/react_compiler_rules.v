@@ -74,11 +74,13 @@ fn (mut c Checker) lint_react_compiler(rule string, root C.vt_node, abs_path str
 	t := c.es_tree(root, abs_path) or { return [] }
 	category := rcc_categories[rule] or { return [] }
 	key := if options.len > 0 { options[0].json_str() } else { '' }
-	if key !in c.file_rcc.results {
-		c.file_rcc.results[key] = c.rcc_run(t, root, abs_path, options)
+	result := c.file_rcc.results[key] or {
+		run := c.rcc_run(t, root, abs_path, options)
+		c.file_rcc.results[key] = run
+		run
 	}
 	mut findings := []Finding{}
-	for event in c.file_rcc.results[key].events {
+	for event in result.events {
 		if event.kind != .compile_error || event.detail.category != category {
 			continue
 		}
