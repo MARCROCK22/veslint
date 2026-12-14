@@ -68872,6 +68872,7 @@
 {"severity":"off","options":[{}],"config":null}
 ]},
 {"rule":"react-hooks/capitalized-calls","cases":[
+{"options":[{"environment":{"validateNoCapitalizedCalls":["Allowed"]}}],"config":null},
 {"options":[],"config":null},
 {"options":[{}],"config":null},
 {"options":[null],"config":"Key \"rules\": Key \"react-hooks/capitalized-calls\":\n\tValue null should be object.\n"},
@@ -68894,16 +68895,16 @@
 {"severity":"warn","options":[[]],"config":"Key \"rules\": Key \"react-hooks/capitalized-calls\":\n\tValue [] should be object.\n"},
 {"severity":0,"options":[[]],"config":null},
 {"severity":"off","options":[[]],"config":null,"inline":"Inline configuration for rule \"react-hooks/capitalized-calls\" is invalid:\n\tValue [] should be object.\n"},
+{"severity":"error","options":[{"environment":{"validateNoCapitalizedCalls":["Allowed"]}}],"config":null},
+{"severity":1,"options":[{"environment":{"validateNoCapitalizedCalls":["Allowed"]}}],"config":null},
+{"severity":"warn","options":[{"environment":{"validateNoCapitalizedCalls":["Allowed"]}}],"config":null},
+{"severity":0,"options":[{"environment":{"validateNoCapitalizedCalls":["Allowed"]}}],"config":null},
+{"severity":"off","options":[{"environment":{"validateNoCapitalizedCalls":["Allowed"]}}],"config":null},
 {"severity":"error","options":[],"config":null},
 {"severity":1,"options":[],"config":null},
 {"severity":"warn","options":[],"config":null},
 {"severity":0,"options":[],"config":null},
-{"severity":"off","options":[],"config":null},
-{"severity":"error","options":[{}],"config":null},
-{"severity":1,"options":[{}],"config":null},
-{"severity":"warn","options":[{}],"config":null},
-{"severity":0,"options":[{}],"config":null},
-{"severity":"off","options":[{}],"config":null}
+{"severity":"off","options":[],"config":null}
 ]},
 {"rule":"react-hooks/static-components","cases":[
 {"options":[],"config":null},
@@ -69246,6 +69247,9 @@
 {"severity":"off","options":[{}],"config":null}
 ]},
 {"rule":"react-hooks/exhaustive-effect-dependencies","cases":[
+{"options":[{"environment":{"validateExhaustiveEffectDependencies":"extra-only"}}],"config":null},
+{"options":[{"environment":{"validateExhaustiveEffectDependencies":"missing-only"}}],"config":null},
+{"options":[{"environment":{"validateExhaustiveEffectDependencies":"all"}}],"config":null},
 {"options":[],"config":null},
 {"options":[{}],"config":null},
 {"options":[null],"config":"Key \"rules\": Key \"react-hooks/exhaustive-effect-dependencies\":\n\tValue null should be object.\n"},
@@ -69268,16 +69272,16 @@
 {"severity":"warn","options":[[]],"config":"Key \"rules\": Key \"react-hooks/exhaustive-effect-dependencies\":\n\tValue [] should be object.\n"},
 {"severity":0,"options":[[]],"config":null},
 {"severity":"off","options":[[]],"config":null,"inline":"Inline configuration for rule \"react-hooks/exhaustive-effect-dependencies\" is invalid:\n\tValue [] should be object.\n"},
-{"severity":"error","options":[],"config":null},
-{"severity":1,"options":[],"config":null},
-{"severity":"warn","options":[],"config":null},
-{"severity":0,"options":[],"config":null},
-{"severity":"off","options":[],"config":null},
-{"severity":"error","options":[{}],"config":null},
-{"severity":1,"options":[{}],"config":null},
-{"severity":"warn","options":[{}],"config":null},
-{"severity":0,"options":[{}],"config":null},
-{"severity":"off","options":[{}],"config":null}
+{"severity":"error","options":[{"environment":{"validateExhaustiveEffectDependencies":"extra-only"}}],"config":null},
+{"severity":1,"options":[{"environment":{"validateExhaustiveEffectDependencies":"extra-only"}}],"config":null},
+{"severity":"warn","options":[{"environment":{"validateExhaustiveEffectDependencies":"extra-only"}}],"config":null},
+{"severity":0,"options":[{"environment":{"validateExhaustiveEffectDependencies":"extra-only"}}],"config":null},
+{"severity":"off","options":[{"environment":{"validateExhaustiveEffectDependencies":"extra-only"}}],"config":null},
+{"severity":"error","options":[{"environment":{"validateExhaustiveEffectDependencies":"missing-only"}}],"config":null},
+{"severity":1,"options":[{"environment":{"validateExhaustiveEffectDependencies":"missing-only"}}],"config":null},
+{"severity":"warn","options":[{"environment":{"validateExhaustiveEffectDependencies":"missing-only"}}],"config":null},
+{"severity":0,"options":[{"environment":{"validateExhaustiveEffectDependencies":"missing-only"}}],"config":null},
+{"severity":"off","options":[{"environment":{"validateExhaustiveEffectDependencies":"missing-only"}}],"config":null}
 ]},
 {"rule":"react-hooks/set-state-in-effect","cases":[
 {"options":[],"config":null},
@@ -69620,6 +69624,7 @@
 {"severity":"off","options":[{}],"config":null}
 ]},
 {"rule":"react-hooks/gating","cases":[
+{"options":[{"dynamicGating":{"source":"shared-runtime"}}],"config":null},
 {"options":[],"config":null},
 {"options":[{}],"config":null},
 {"options":[null],"config":"Key \"rules\": Key \"react-hooks/gating\":\n\tValue null should be object.\n"},
@@ -69642,16 +69647,16 @@
 {"severity":"warn","options":[[]],"config":"Key \"rules\": Key \"react-hooks/gating\":\n\tValue [] should be object.\n"},
 {"severity":0,"options":[[]],"config":null},
 {"severity":"off","options":[[]],"config":null,"inline":"Inline configuration for rule \"react-hooks/gating\" is invalid:\n\tValue [] should be object.\n"},
+{"severity":"error","options":[{"dynamicGating":{"source":"shared-runtime"}}],"config":null},
+{"severity":1,"options":[{"dynamicGating":{"source":"shared-runtime"}}],"config":null},
+{"severity":"warn","options":[{"dynamicGating":{"source":"shared-runtime"}}],"config":null},
+{"severity":0,"options":[{"dynamicGating":{"source":"shared-runtime"}}],"config":null},
+{"severity":"off","options":[{"dynamicGating":{"source":"shared-runtime"}}],"config":null},
 {"severity":"error","options":[],"config":null},
 {"severity":1,"options":[],"config":null},
 {"severity":"warn","options":[],"config":null},
 {"severity":0,"options":[],"config":null},
-{"severity":"off","options":[],"config":null},
-{"severity":"error","options":[{}],"config":null},
-{"severity":1,"options":[{}],"config":null},
-{"severity":"warn","options":[{}],"config":null},
-{"severity":0,"options":[{}],"config":null},
-{"severity":"off","options":[{}],"config":null}
+{"severity":"off","options":[],"config":null}
 ]},
 {"rule":"react-hooks/rule-suppression","cases":[
 {"options":[],"config":null},
