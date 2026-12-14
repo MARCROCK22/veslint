@@ -4335,21 +4335,21 @@ pub fn rule_places(section map[string]json2.Any) map[string]int {
 	return first_indexes(section.keys())
 }
 
-// sort_rule_findings orders the findings of several rules: by position, by the order ESLint runs
-// the rules in and, within a rule, in the order the rule gave them, as ESLint keeps the order of
-// the reports at one position (switch-exhaustiveness-check reports a missing case before a missing
-// default). The rules run in the order of the configuration (`places`), then the ones its comments
-// add, in theirs (`added`); without a configuration, in the order of `names`. The first of two
-// fixes of one range is the one applied, so the order decides what --fix leaves.
+// sort_rule_findings orders the findings of several rules: by position, by the order in which the
+// rules report in ESLint and, within a rule, in the order the rule gave them, as ESLint keeps the
+// order of the reports at one position (switch-exhaustiveness-check reports a missing case before a
+// missing default). A rule reports in an event of the traversal (rule_phases); within one, the rules
+// run in the order of the configuration (`places`), then the ones its comments add, in theirs
+// (`added`); without a configuration, in the order of `names`. The first of two fixes of one range
+// is the one applied, so the order decides what --fix leaves.
 fn sort_rule_findings(findings []Finding, places map[string]int, added []string) []Finding {
 	mut ranks := []int{cap: findings.len}
 	for f in findings {
-		ranks << if place := places[f.rule] {
-			place
-		} else {
+		place := places[f.rule] or {
 			at := added.index(f.rule)
 			places.len + if at >= 0 { at } else { added.len + (rule_order[f.rule] or { -1 }) }
 		}
+		ranks << (rule_phases[f.rule] or { 1 }) * max_rule_rank + place
 	}
 	mut order := []int{len: findings.len, init: index}
 	order.sort_with_compare(fn [findings, ranks] (a &int, b &int) int {
@@ -4365,6 +4365,32 @@ fn sort_rule_findings(findings []Finding, places map[string]int, added []string)
 	})
 	return order.map(findings[it])
 }
+
+// rule_phases is the place of the event of each rule (rule_events) among the events at one position:
+// the start of the program, the nodes on the way in, the ones on the way out and the end.
+const rule_phases = rule_event_places()
+
+fn rule_event_places() map[string]int {
+	types := first_indexes(event_node_types)
+	last := 2 * event_node_types.len + 1
+	mut places := map[string]int{}
+	for rule, event in rule_events {
+		type_place := types[event.all_after(' ')] or { 0 }
+		places[rule] = if event == 'start' {
+			0
+		} else if event == 'end' {
+			last
+		} else if event.starts_with('enter ') {
+			1 + type_place
+		} else {
+			last - 1 - type_place
+		}
+	}
+	return places
+}
+
+// max_rule_rank is more than the places of the rules of a configuration.
+const max_rule_rank = 100_000
 
 // lint_rule applies a rule to the tree of the file prepared by lint_file.
 fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

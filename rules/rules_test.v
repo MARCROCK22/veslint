@@ -3706,20 +3706,26 @@ fn test_sort_rule_findings() {
 			}
 		}
 	}
-	findings := [finding(no_var, 4), finding(eqeqeq, 4), finding(no_debugger, 4), finding(no_empty, 4),
-		finding(eqeqeq, 0)]
-	places := rule_places({
-		eqeqeq: json2.Any(2)
-		no_var: json2.Any(2)
-	})
+	// Four rules that report in one event, and one at the end of the program.
+	assert [eqeqeq, yoda, no_useless_concat, no_self_compare].all(rule_events[it] == 'enter BinaryExpression')
+	assert rule_events[stylistic_indent] == 'end'
+	findings := [finding(stylistic_indent, 4), finding(no_self_compare, 4), finding(eqeqeq, 4),
+		finding(yoda, 4), finding(no_useless_concat, 4), finding(eqeqeq, 0)]
 	// The order of the configuration, then that of its comments.
-	sorted := sort_rule_findings(findings, places, [no_empty, no_debugger])
-	assert sorted.map(it.rule) == [eqeqeq, eqeqeq, no_var, no_empty, no_debugger]
-	assert sorted.map(it.stmt.start_byte) == [0, 4, 4, 4, 4]
+	sorted := sort_rule_findings(findings, rule_places({
+		stylistic_indent: json2.Any(2)
+		eqeqeq:           json2.Any(2)
+		no_self_compare:  json2.Any(2)
+	}), [no_useless_concat, yoda])
+	assert sorted.map(it.rule) == [eqeqeq, eqeqeq, no_self_compare, no_useless_concat, yoda,
+		stylistic_indent]
+	assert sorted.map(it.stmt.start_byte) == [0, 4, 4, 4, 4, 4]
 	// The other way round in the configuration.
 	turned := sort_rule_findings(findings, rule_places({
-		no_var: json2.Any(2)
-		eqeqeq: json2.Any(2)
-	}), [no_debugger, no_empty])
-	assert turned.map(it.rule) == [eqeqeq, no_var, eqeqeq, no_debugger, no_empty]
+		stylistic_indent: json2.Any(2)
+		no_self_compare:  json2.Any(2)
+		eqeqeq:           json2.Any(2)
+	}), [yoda, no_useless_concat])
+	assert turned.map(it.rule) == [eqeqeq, no_self_compare, eqeqeq, yoda, no_useless_concat,
+		stylistic_indent]
 }

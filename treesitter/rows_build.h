@@ -18,6 +18,33 @@ static _Thread_local uint32_t vt_rb_open_capacity = 0;
 static _Thread_local TSTreeCursor vt_rb_cursor;
 static _Thread_local bool vt_rb_cursor_ready = false;
 
+// The names of the symbols with their lengths, remembered per thread: the rules ask for the kind of
+// a node more than for anything else, and the language tables have no lengths.
+#define VT_KIND_SLOTS 1024
+
+typedef struct {
+	const void *language; // NULL for an empty slot
+	const char *name;
+	uint32_t length;
+	uint32_t symbol;
+} vt_kind_slot;
+
+static _Thread_local vt_kind_slot vt_kind_slots[VT_KIND_SLOTS];
+
+// vt_node_kind is vt_node_type with the length of the name.
+static inline const vt_kind_slot *vt_node_kind(vt_node n) {
+	const void *language = n.rows->language;
+	uint32_t symbol = vt_node_row(n)->symbol;
+	vt_kind_slot *slot = &vt_kind_slots[symbol & (VT_KIND_SLOTS - 1)];
+	if (slot->language != language || slot->symbol != symbol) {
+		slot->name = ts_language_symbol_name((const TSLanguage *)language, (TSSymbol)symbol);
+		slot->length = (uint32_t)strlen(slot->name);
+		slot->language = language;
+		slot->symbol = symbol;
+	}
+	return slot;
+}
+
 // The kind of a node: the name of its symbol in the language tables.
 static inline const char *vt_node_type(vt_node n) {
 	return ts_language_symbol_name((const TSLanguage *)n.rows->language, vt_node_row(n)->symbol);

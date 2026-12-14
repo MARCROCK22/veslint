@@ -122,6 +122,15 @@ fn C.vt_node_at(rows &C.vt_rows, index u32) C.vt_node
 fn C.vt_node_rows(n C.vt_node) &C.vt_rows
 fn C.vt_node_row(n C.vt_node) &C.vt_row
 fn C.vt_node_type(n C.vt_node) &char
+
+// vt_kind_slot: the name of a symbol and its length (rows_build.h).
+@[typedef]
+struct C.vt_kind_slot {
+	name   &char
+	length u32
+}
+
+fn C.vt_node_kind(n C.vt_node) &C.vt_kind_slot
 fn C.vt_node_language(n C.vt_node) &C.TSLanguage
 fn C.vt_node_is_null(n C.vt_node) bool
 fn C.vt_node_eq(a C.vt_node, b C.vt_node) bool
@@ -657,7 +666,8 @@ pub fn flat_last(of C.vt_node, i int) int {
 // node_kind returns the tree-sitter node kind (`call_expression`, `&&`, `async`…). The string is
 // the grammar's own, which lives as long as the program: it is not copied.
 pub fn node_kind(n C.vt_node) string {
-	return unsafe { tos2(&u8(C.vt_node_type(n))) }
+	kind := C.vt_node_kind(n)
+	return unsafe { tos(&u8(kind.name), int(kind.length)) }
 }
 
 pub fn node_start(n C.vt_node) int {
