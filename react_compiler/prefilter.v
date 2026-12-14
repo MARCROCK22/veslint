@@ -199,6 +199,11 @@ fn is_flow_enum(t &estree.EsTree, i int) bool {
 	return kinds.len <= 1
 }
 
+// parsed_by_hermes: the plugin gives the files with another extension to hermes-parser.
+fn parsed_by_hermes(filename string) bool {
+	return !filename.ends_with('.ts') && !filename.ends_with('.tsx')
+}
+
 // lint gives the events of a file, from ESLint's tree, as runReactCompiler does. `comments` are the
 // ones of the file, in order; only the options that look for suppressions read them
 // (Options.reads_comments). No events when nothing has the name of a component or a hook, and when the
@@ -207,7 +212,7 @@ pub fn lint(t &estree.EsTree, source string, filename string, options Options, c
 	if !options.assume_react_code && !may_contain_react_code(t) {
 		return Result{}
 	}
-	if !filename.ends_with('.ts') && !filename.ends_with('.tsx') && hermes_rejects(t) {
+	if parsed_by_hermes(filename) && hermes_rejects(t) {
 		return Result{
 			skipped: 'hermes-parser'
 		}

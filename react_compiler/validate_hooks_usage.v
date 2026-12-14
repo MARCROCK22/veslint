@@ -132,12 +132,12 @@ fn (mut v HooksUsage) instruction(instr &Instruction, unconditional bool) ! {
 			v.set(instr.lvalue, join_hook_kinds(v.kind(instr.lvalue), kind))
 		}
 		.property_load {
-			is_hook := !value.property_name.is_number && is_hook_name(value.property_name.str)
+			named_hook := !value.property_name.is_number && is_hook_name(value.property_name.str)
 			object := v.kind(value.object)
-			v.set(instr.lvalue, if object == .known_hook && !is_hook {
+			v.set(instr.lvalue, if object == .known_hook && !named_hook {
 				HookValueKind.local
 			} else {
-				hook_property_kind(object, is_hook)
+				hook_property_kind(object, named_hook)
 			})
 		}
 		.call_expression, .method_call {

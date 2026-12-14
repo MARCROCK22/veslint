@@ -47,9 +47,9 @@ fn (mut m SSADefinitions) map_place(place &Place) !&Place {
 }
 
 fn with_identifier(place &Place, identifier &Identifier) &Place {
-	mut copy := place.clone()
-	copy.identifier = unsafe { identifier }
-	return copy
+	mut other := place.clone()
+	other.identifier = unsafe { identifier }
+	return other
 }
 
 fn (mut b SSABuilder) make_id(old &Identifier) &Identifier {

@@ -41,7 +41,7 @@ pub fn compute_dominator_tree(func &HIRFunction) !&Dominators {
 
 pub fn compute_post_dominator_tree(func &HIRFunction, include_throws_as_exit_node bool) !&Dominators {
 	mut env := func.env
-	exit := env.next_block_id()
+	after_exits := env.next_block_id()
 	mut preds := map[int][]int{}
 	mut exits := []int{}
 	for id, block in func.body.blocks {
@@ -53,17 +53,17 @@ pub fn compute_post_dominator_tree(func &HIRFunction, include_throws_as_exit_nod
 		}
 		if block.terminal.kind == .return_
 			|| (block.terminal.kind == .throw_ && include_throws_as_exit_node) {
-			list << exit
+			list << after_exits
 			exits << id
 		}
 		preds[id] = list
 	}
 	// The reverse postorder of the reversed graph, from the exit.
 	mut visited := {
-		exit: true
+		after_exits: true
 	}
 	mut postorder := []int{cap: preds.len + 1}
-	mut stack := [SuccessorsFrame{exit, exits, 0}]
+	mut stack := [SuccessorsFrame{after_exits, exits, 0}]
 	for stack.len > 0 {
 		top := stack.len - 1
 		if stack[top].next == stack[top].successors.len {
@@ -80,7 +80,7 @@ pub fn compute_post_dominator_tree(func &HIRFunction, include_throws_as_exit_nod
 		stack << SuccessorsFrame{successor, func.body.block(successor).preds, 0}
 	}
 	mut graph := DominatorGraph{
-		entry: exit
+		entry: after_exits
 	}
 	for i := postorder.len - 1; i >= 0; i-- {
 		id := postorder[i]
@@ -96,7 +96,7 @@ pub fn compute_post_dominator_tree(func &HIRFunction, include_throws_as_exit_nod
 		}
 	}
 	return &Dominators{
-		root:  exit
+		root:  after_exits
 		nodes: nodes
 	}
 }

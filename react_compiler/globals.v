@@ -76,7 +76,7 @@ fn default_module_type(name string) ?TypeConfig {
 }
 
 // resolve_module_type is the type of a module, or nil.
-fn (mut e Environment) resolve_module_type(name string, loc SourceLocation) !&Type {
+fn (mut e Environment) resolve_module_type(name string) !&Type {
 	if name in e.module_types {
 		return e.module_types[name] or { unsafe { &Type(nil) } }
 	}

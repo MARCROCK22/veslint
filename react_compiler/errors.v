@@ -222,7 +222,8 @@ pub fn (d &Diagnostic) primary_location() SourceLocation {
 	return generated_source
 }
 
-// message is printErrorMessage(source, {eslint: true}). `filename` is ESLint's name of the file.
+// message is printErrorMessage(source, {eslint: true}). `filename` is ESLint's name of the file; the
+// locations that hermes-parser gives have none (parsed_by_hermes).
 pub fn (d &Diagnostic) message(lines []string, filename string) string {
 	mut out := '${d.category.heading()}: ${d.reason}'
 	if d.has_description {
@@ -230,7 +231,7 @@ pub fn (d &Diagnostic) message(lines []string, filename string) string {
 	}
 	if d.legacy {
 		if !d.loc.is_generated() {
-			out += '\n\n${filename}:${d.loc.start_line}:${d.loc.start_column + 1}\n'
+			out += location_heading(filename, d.loc)
 			out += print_code_frame(lines, d.loc, d.reason) + '\n\n'
 		}
 		return out
@@ -243,10 +244,17 @@ pub fn (d &Diagnostic) message(lines []string, filename string) string {
 		if detail.loc.is_generated() {
 			continue
 		}
-		out += '\n\n${filename}:${detail.loc.start_line}:${detail.loc.start_column + 1}\n'
+		out += location_heading(filename, detail.loc)
 		out += print_code_frame(lines, detail.loc, detail.message)
 	}
 	return out
+}
+
+fn location_heading(filename string, loc SourceLocation) string {
+	if parsed_by_hermes(filename) {
+		return '\n\n'
+	}
+	return '\n\n${filename}:${loc.start_line}:${loc.start_column + 1}\n'
 }
 
 // str is toString() of the diagnostic.

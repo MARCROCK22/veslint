@@ -93,7 +93,10 @@ rules.
    one for the errors recorded and one for the events. Once every pass is there, `--complete` compares
    all the events and their order. `--mode all` compiles every function of the top level; `infer`, only what
    the rules compile. `--dir` gives the files of a project instead of the fixtures, to both scripts.
-   `babel_diff.mjs` compares the tree and the scopes with Babel's.
+   `babel_diff.mjs` compares the tree and the scopes with Babel's, and `rules_diff.mjs <veslint> <work dir>
+[--options <json>] [--ext .mts] [--dir <project>]` what the rules report with ESLint's: messages,
+positions and suggestions (a late error that is not ported yet is in the column `ESLint`, and an
+invariant of a later pass drops the errors recorded before it: those are in the column `veslint`).
 
 A visitor of the reactive tree implements every method of `ReactiveVisitor` or `ReactiveTransform` and
 calls `traverse_x`/`transform_traverse_x` for the default walk: see the top of visitors_reactive.v. The
@@ -107,10 +110,14 @@ The options of a rule (`context.options[0]`) are read by `parse_options`; the fi
 (`enableJsxOutlining`), `enableForest`, `customHooks`, `moduleTypeProvider`, `flowTypeProvider`,
 `enableEmitHookGuards`, `enableEmitInstrumentForget`, `enableResetCacheOnSourceFileChanges`,
 `validateSourceLocations` and the testing ones; `outputMode` is always `lint`. A value of the wrong type is
-ignored, where upstream reports nothing else of the file.
+ignored, where the plugin throws and ESLint stops; an unknown `compilationMode` reports as little as
+upstream (the functions with an opt-in directive).
 
 ## Known differences
 
+- A tree deeper than 2000 nodes (`max_tree_depth`), or an expression deeper than 1200 (`max_lowering_depth`),
+  reports nothing of the file or of the function. Node's stack ends at 800 to 1600 for most shapes, so ESLint
+  reports nothing there either; a chain of more than 1200 binary operators is the exception.
 - Files that @babel/parser rejects give no reports. The ones TypeScript's parser accepts and Babel's does
   not are handled when the code can be right (decorators, `accessor`, `<T>x`, two declarations of a name).
   What `tsc` also rejects, but in its checker, is not looked for: a generator constructor, `'use strict'`

@@ -6,7 +6,7 @@ import strings
 // dump_babel is the tree of a file as text, with the scopes and what every name is bound to, for
 // tests/react-compiler/babel_diff.mjs. An error: the compiler gets no tree.
 pub fn dump_babel(t &estree.EsTree) !string {
-	file := babel_file(t)!
+	file := babel_file(t, false)!
 	crawl(file)!
 	mut out := strings.new_builder(t.src.len * 4)
 	dump_babel_node(file.get(.program), 'program', 0, mut out)

@@ -155,7 +155,7 @@ pub fn (mut e Environment) get_global_declaration(binding &NonLocalBinding, loc 
 					return global
 				}
 			} else {
-				module_type := e.resolve_module_type(binding.module_, loc)!
+				module_type := e.resolve_module_type(binding.module_)!
 				if !isnil(module_type) {
 					imported := e.get_property_type(module_type, property_string(binding.imported))!
 					if !isnil(imported) {
@@ -178,9 +178,9 @@ pub fn (mut e Environment) get_global_declaration(binding &NonLocalBinding, loc 
 					return global
 				}
 			} else {
-				module_type := e.resolve_module_type(binding.module_, loc)!
+				module_type := e.resolve_module_type(binding.module_)!
 				if !isnil(module_type) {
-					mut imported := module_type
+					mut imported := unsafe { module_type }
 					if binding.kind == .import_default {
 						imported = e.get_property_type(module_type, property_string('default'))!
 					}

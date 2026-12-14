@@ -7,6 +7,8 @@ import estree
 
 struct BabelConverter {
 	t &estree.EsTree
+	// hermes: the tree that hermes-parser gives, which has no `this` parameter.
+	hermes bool
 mut:
 	error string
 	depth int
@@ -49,9 +51,10 @@ fn build_same_types() []NodeType {
 
 // babel_file converts the tree of a file to Babel's (a File node), or gives an error for what
 // @babel/parser rejects with the plugins the compiler's rules give it and TypeScript's parser does not.
-pub fn babel_file(t &estree.EsTree) !&Node {
+pub fn babel_file(t &estree.EsTree, hermes bool) !&Node {
 	mut c := BabelConverter{
-		t: unsafe { t }
+		t:      unsafe { t }
+		hermes: hermes
 	}
 	mut program := c.node(t.root)
 	if c.error != '' {
@@ -157,6 +160,14 @@ fn (mut c BabelConverter) copy(mut n Node, i int) {
 
 fn (mut c BabelConverter) copy_key(mut n Node, key Key, i int) {
 	match key {
+		.params {
+			mut params := c.t.list(i, .params) or { return }
+			if c.hermes && params.len > 0 && params[0] >= 0 && c.t.typ(params[0]) == .identifier
+				&& c.text(params[0], .name) == 'this' {
+				params = unsafe { params[1..] }
+			}
+			c.set_list(mut n, key, c.nodes(params))
+		}
 		.decorators {
 			if (c.t.list(i, .decorators) or { [] }).len > 0 {
 				c.fail(i, 'decorators')
@@ -524,7 +535,7 @@ fn (mut c BabelConverter) cast_type(i int) &Node {
 	mut start := c.t.nodes[annotation].start
 	mut end := c.t.nodes[annotation].end
 	src := c.t.src
-	mut result := inner
+	mut result := unsafe { inner }
 	for {
 		mut a := start - 1
 		for a > c.t.nodes[expression].end && src[a].is_space() {

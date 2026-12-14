@@ -37,7 +37,7 @@ pub:
 // new_program makes the Program of a file from its ESTree. An error: Babel does not parse the file, and
 // so no rule reports anything.
 pub fn new_program(t &estree.EsTree, source string, filename string, options Options, comments []Comment) !Program {
-	file := babel_file(t)!
+	file := babel_file(t, parsed_by_hermes(filename))!
 	crawl(file)!
 	return Program{
 		file:     file
