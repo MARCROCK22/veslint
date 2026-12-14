@@ -349,4 +349,6 @@ for (const rule of rules) {
   }
   result[rule] = { files: files.map(name => `test/rules/${name}`), messages: importX.rules[rule].meta.messages ?? {}, cases, repeated, outside: outsideRuns };
 }
-process.stdout.write(JSON.stringify(result).replaceAll(WORK, '<root>').replaceAll(PARSER, ''));
+// Infinity (no-cycle's `maxDepth`) is the largest number, as in a configuration veslint reads.
+const finite = (key, value) => (value === Infinity ? Number.MAX_VALUE : value);
+process.stdout.write(JSON.stringify(result, finite).replaceAll(WORK, '<root>').replaceAll(PARSER, ''));

@@ -49,6 +49,5 @@ export function reviveOptions(value) {
   if (Array.isArray(value)) return value.map(reviveOptions);
   if (typeof value !== 'object' || value === null) return value;
   if (typeof value.regexp === 'string') return new RegExp(value.regexp, value.flags);
-  // JSON has no Infinity: no-cycle's `maxDepth` is null in the cases.
-  return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, key === 'maxDepth' && v === null ? Infinity : reviveOptions(v)]));
+  return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, reviveOptions(v)]));
 }

@@ -24,11 +24,10 @@ struct IxNoCycle {
 fn ix_no_cycle_options(options []json2.Any) !IxNoCycle {
 	o := option_object(import_x_no_cycle, options, ['commonjs', 'amd', 'esmodule', 'ignore', 'maxDepth',
 		'ignoreExternal', 'allowUnsafeDynamicCyclicDependency', 'includeTypes'])!
-	// JSON has no `Infinity`: the one of a configuration comes as null.
-	depth := o.values['maxDepth'] or { json2.Any(json2.null) }
+	depth := o.values['maxDepth'] or { json2.Any('∞') }
 	return IxNoCycle{
 		visitor:         ix_visitor_options(o, IxVisitorOptions{})!
-		max_depth:       if depth is json2.Null || (depth is string && depth == '∞') {
+		max_depth:       if depth is string && depth == '∞' {
 			math.inf(1)
 		} else {
 			ix_number(o, 'maxDepth', 0)!

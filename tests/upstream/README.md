@@ -313,7 +313,8 @@ modules with Babel; 3 that hide every package.json from the file system; and one
 `<text>`.
 
 no-unused-modules keeps what it knows of every file between two of them, so ESLint forgets it before
-each case. JSON has no `Infinity`: a `maxDepth` that is null is one.
+each case. JSON has no `Infinity`: the `maxDepth` of a case is the largest number instead, as
+veslint writes the one of an `eslint.config.*`.
 
 ESLint runs the plugin of `build/upstream/import-x`, with eslint-import-resolver-node 0.4.0 and
 eslint-import-resolver-typescript 4.4.6, which `tests/oracles/setup.sh import-x` installs. The cases
