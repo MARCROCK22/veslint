@@ -43,6 +43,11 @@ fn (mut c Checker) lint_triple_slash_reference(root C.vt_node, abs_path string, 
 	if o.lib == 'always' && o.path == 'always' && o.types == 'always' {
 		return findings
 	}
+	// Without this text no comment is one, and the file needs no tokens for this rule.
+	if !c.src.contains('///') {
+		stats.eval_ms += ms(sw.elapsed())
+		return findings
+	}
 	tokens := c.source_tokens(root)
 	// The Program starts at its first token: the line comments before it.
 	program_start := if tokens.tokens.len > 0 { tokens.tokens[0].start } else { c.src.len }
