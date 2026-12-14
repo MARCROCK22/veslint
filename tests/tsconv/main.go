@@ -471,7 +471,7 @@ func main() {
 						}
 					}
 				}()
-				var parseErrors []*ast.Diagnostic
+				var parseErrors []parser.VeslintDiagnostic
 				got, parseErrors = conv.Convert(text)
 				diagnostics = len(parseErrors) > 0
 			}()
