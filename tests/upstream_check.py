@@ -535,13 +535,18 @@ def main():
         converted = vue or rule.startswith('svelte/')
         with open(os.path.join(ROOT, 'tests/rules', rule, 'upstream.ts.json' if converted else 'upstream.json'), encoding='utf-8') as f:
             text = f.read()
-        # The cases of eslint-plugin-import-x write the fixtures directory `<root>`, and so do their
-        # lines (--lines).
+        # The cases of eslint-plugin-import-x write the fixtures directory `<root>` (in JSON text), and
+        # so do their lines (--lines).
         import_x = rule.startswith('import-x/')
-        data = json.loads(text.replace('<root>', json.dumps(runner.fixtures)[1:-1]) if import_x else text)
+        if import_x:
+            text = re.sub(r'<root>[\w./@-]*', lambda m: json.dumps(runner.fixtures + m[0][len('<root>'):].replace('/', os.sep))[1:-1], text)
+        data = json.loads(text)
         messages = data['messages']
         runner.defaults = data.get('languageOptions', {})
         cases = [c for c in data['cases'] if not c.get('skip')]
+        if rule == 'import-x/no-absolute-path' and os.name == 'nt':
+            # What its fix writes for a file of `/foo` is of a system whose paths start with `/`.
+            cases = [c for c in cases if not c['file'].startswith('/')]
         if vue:
             # The file of a case in the fixtures of tests/upstream/vue/setup.sh.
             for case in cases:
