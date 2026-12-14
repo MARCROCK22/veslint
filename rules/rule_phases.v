@@ -210,22 +210,29 @@ const rule_events = {
 	'getter-return':                                                   'exit FunctionExpression'
 	'grouped-accessor-pairs':                                          'enter ClassBody'
 	'import-x/avoid-barrel-files':                                     'start'
+	'import-x/avoid-importing-barrel-files':                           'enter ImportDeclaration'
 	'import-x/avoid-namespace-import':                                 'enter ImportNamespaceSpecifier'
 	'import-x/avoid-re-export-all':                                    'enter ExportAllDeclaration'
 	'import-x/consistent-type-specifier-style':                        'enter ImportDeclaration'
+	'import-x/default':                                                'enter ImportDeclaration'
 	'import-x/dynamic-import-chunkname':                               'enter ImportExpression'
+	'import-x/export':                                                 'end'
 	'import-x/exports-last':                                           'start'
 	'import-x/extensions':                                             'enter ImportDeclaration'
 	'import-x/first':                                                  'start'
 	'import-x/group-exports':                                          'end'
 	'import-x/imports-first':                                          'start'
 	'import-x/max-dependencies':                                       'end'
+	'import-x/named':                                                  'enter ImportDeclaration'
+	'import-x/namespace':                                              'enter MemberExpression'
 	'import-x/newline-after-import':                                   'enter ImportDeclaration'
 	'import-x/no-absolute-path':                                       'enter CallExpression'
 	'import-x/no-amd':                                                 'enter CallExpression'
 	'import-x/no-anonymous-default-export':                            'enter ExportDefaultDeclaration'
 	'import-x/no-commonjs':                                            'enter MemberExpression'
+	'import-x/no-cycle':                                               'enter ImportDeclaration'
 	'import-x/no-default-export':                                      'enter ExportNamedDeclaration'
+	'import-x/no-deprecated':                                          'enter Identifier'
 	'import-x/no-duplicates':                                          'end'
 	'import-x/no-dynamic-require':                                     'enter CallExpression'
 	'import-x/no-empty-named-blocks':                                  'end'
@@ -233,17 +240,21 @@ const rule_events = {
 	'import-x/no-import-module-exports':                               'enter MemberExpression'
 	'import-x/no-internal-modules':                                    'enter ImportDeclaration'
 	'import-x/no-mutable-exports':                                     'enter ExportNamedDeclaration'
+	'import-x/no-named-as-default':                                    'enter ImportDefaultSpecifier'
+	'import-x/no-named-as-default-member':                             'end'
 	'import-x/no-named-default':                                       'enter ImportDeclaration'
 	'import-x/no-named-export':                                        'enter ExportNamedDeclaration'
 	'import-x/no-namespace':                                           'enter ImportNamespaceSpecifier'
 	'import-x/no-nodejs-modules':                                      'enter ImportDeclaration'
 	'import-x/no-relative-packages':                                   'enter ImportDeclaration'
 	'import-x/no-relative-parent-imports':                             'enter ImportDeclaration'
+	'import-x/no-rename-default':                                      'enter ImportDefaultSpecifier'
 	'import-x/no-restricted-paths':                                    'enter ImportDeclaration'
 	'import-x/no-self-import':                                         'enter ImportDeclaration'
 	'import-x/no-self-package-import':                                 'enter ImportDeclaration'
 	'import-x/no-unassigned-import':                                   'enter ImportDeclaration'
 	'import-x/no-unresolved':                                          'enter ImportDeclaration'
+	'import-x/no-unused-modules':                                      'end'
 	'import-x/no-useless-path-segments':                               'enter ImportDeclaration'
 	'import-x/no-webpack-loader-syntax':                               'enter CallExpression'
 	'import-x/order':                                                  'end'
@@ -1087,8 +1098,8 @@ const event_node_types = [
 	'ObjectExpression',
 	'NewExpression',
 	'CatchClause',
-	'ConditionalExpression',
 	'VariableDeclarator',
+	'ConditionalExpression',
 	'BlockStatement',
 	'ArrowFunctionExpression',
 	'CallExpression',
@@ -1141,8 +1152,8 @@ const event_node_types = [
 	'UnaryExpression',
 	'SvelteMustacheTag',
 	'Literal',
-	'ImportDefaultSpecifier',
 	'TSTypeParameter',
+	'ImportDefaultSpecifier',
 	'TemplateElement',
 	'TSEnumMember',
 	'TSTypeParameterDeclaration',
