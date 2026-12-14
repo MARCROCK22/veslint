@@ -1112,7 +1112,7 @@ fn find_tsconfig(file string) !string {
 		if os.is_file(candidate) {
 			return candidate
 		}
-		parent := os.dir(dir)
+		parent := tsgo.parent_dir(dir)
 		if parent == dir {
 			break
 		}

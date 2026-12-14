@@ -12,7 +12,7 @@ const { runVeslint, splitResolved } = require('../lib/runner');
 const { ConfigCache, isEslintConfig } = require('../lib/configCache');
 
 const root = path.resolve(__dirname, '../../..');
-const binary = path.join(root, 'veslint');
+const binary = path.join(root, process.platform === 'win32' ? 'veslint.exe' : 'veslint');
 const fixture = path.join(root, 'tests/config');
 const eslintConfig = path.join(fixture, 'eslint.config.mjs');
 // tests/config has no node_modules: its ESLint is the one tests/eval_spider_byte.sh installs, as in tests/run.sh.
@@ -32,26 +32,29 @@ test('which files are ESLint configurations', () => {
 });
 
 test('a resolved configuration is split by file, with absolute paths', () => {
+  const project = path.resolve('/project');
+  const config = path.join(project, 'eslint.config.mjs');
+  const [inside, outside, ignored] = [path.join(project, 'src/a.ts'), path.resolve('/elsewhere/b.ts'), path.join(project, 'ignored.ts')];
   const resolved = {
     eslint: '10.6.0',
     pluginRules: ['a/b'],
     configs: [{ rules: {} }, { rules: { x: [2] } }],
     files: [
       { path: 'src/a.ts', config: 0 },
-      { path: '/elsewhere/b.ts', config: 1 },
+      { path: outside, config: 1 },
       { path: 'ignored.ts', message: 'File ignored because of a matching ignore pattern.' },
     ],
   };
-  const byFile = splitResolved(resolved, '/project/eslint.config.mjs');
-  assert.deepEqual([...byFile.keys()], ['/project/src/a.ts', '/elsewhere/b.ts', '/project/ignored.ts']);
-  const first = JSON.parse(byFile.get('/project/src/a.ts'));
-  assert.deepEqual(first.files, [{ path: '/project/src/a.ts', config: 0 }]);
+  const byFile = splitResolved(resolved, config);
+  assert.deepEqual([...byFile.keys()], [inside, outside, ignored]);
+  const first = JSON.parse(byFile.get(inside));
+  assert.deepEqual(first.files, [{ path: inside, config: 0 }]);
   assert.deepEqual(first.configs, resolved.configs);
   assert.equal(first.eslint, '10.6.0');
   assert.deepEqual(first.pluginRules, ['a/b']);
-  assert.equal(JSON.parse(byFile.get('/project/ignored.ts')).files[0].message, 'File ignored because of a matching ignore pattern.');
-  assert.equal(splitResolved({ error: 'Key "rules": wrong' }, '/project/eslint.config.mjs').size, 0);
-  assert.equal(splitResolved(null, '/project/eslint.config.mjs').size, 0);
+  assert.equal(JSON.parse(byFile.get(ignored)).files[0].message, 'File ignored because of a matching ignore pattern.');
+  assert.equal(splitResolved({ error: 'Key "rules": wrong' }, config).size, 0);
+  assert.equal(splitResolved(null, config).size, 0);
 });
 
 test('the cache asks ESLint once, and veslint gives the same problems with the copy', { skip: !runnable }, async () => {

@@ -74,3 +74,10 @@ cd "$out/mod"
 "$go" mod edit $(sed -n 's/^\t\([^ ]*\) \(v[^ ]*\).*/-require=\1@\2/p' "$module/go.mod" | tr '\n' ' ')
 CGO_ENABLED=1 "$go" build -buildmode=c-archive -trimpath -buildvcs=false -overlay "$out/overlay.json" \
 	${GOBUILDFLAGS:-} -o "$out/libveslint_tsgo.a" .
+# Go starts its runtime from .init_array with the argc and argv glibc's loader gives those
+# functions. musl gives none (golang/go#13492: it crashes before main), so there the archive's entry
+# is renamed out of .init_array and veslint_tsgo.h calls it.
+if [[ $(${CC:-cc} -dumpmachine) == *musl* ]]; then
+	objcopy --rename-section .init_array=.veslint_go_start \
+		--globalize-symbol=_rt0_amd64_linux_lib --globalize-symbol=_rt0_arm64_linux_lib "$out/libveslint_tsgo.a"
+fi

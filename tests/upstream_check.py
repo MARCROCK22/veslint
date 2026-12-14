@@ -86,7 +86,7 @@ def parse_line(line, prefix):
     head, rule, message_id, message, *rest = line.split('\t')
     line_number, column = head[len(prefix):].split(':')
     finding = {'line': int(line_number), 'column': int(column), 'rule': rule, 'messageId': message_id,
-               'message': unescape(message), 'fix': None, 'suggestions': [], 'endLine': None,
+               'message': unescape(message).replace(os.sep, '/') if rule == 'svelte/valid-style-parse' else unescape(message), 'fix': None, 'suggestions': [], 'endLine': None,
                'endColumn': None, 'severity': 2}
     i = 0
     while i < len(rest):
@@ -169,7 +169,9 @@ class Runner:
         its package's directory (tests/rules/svelte/eslint_run.mjs), where the routes of SvelteKit
         of their configurations are."""
         if rule.startswith('vue/'):
-            cwd = os.path.realpath(os.path.join(ROOT, 'build/upstream/vue'))
+            # Without the clone, what it resolves comes from tests/oracles/setup.sh's vue-deps.
+            clone = os.path.join(ROOT, 'build/upstream/vue')
+            cwd = os.path.realpath(clone if os.path.isdir(clone) else clone + '-deps')
         elif rule.startswith('svelte/'):
             cwd = os.path.realpath(os.path.join(ROOT, SVELTE_PACKAGE))
         else:
@@ -542,7 +544,7 @@ def main():
             checked.add(key)
             runner.start_case(case)
             code, file, out, stderr = runner.lint(rule, case, case['code'])
-            if code > 1:
+            if code > 1 or stderr.startswith('veslint: '):
                 problems = [f'veslint exited with {code}: {stderr.strip()}']
                 findings = []
             else:
