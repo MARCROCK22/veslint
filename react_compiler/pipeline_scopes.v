@@ -36,4 +36,38 @@ fn (mut env Environment) compile_scopes(mut hir HIRFunction) ! {
 	assert_terminal_preds_exist(hir)!
 	propagate_scope_dependencies_hir(hir)!
 	env.log_hir('PropagateScopeDependenciesHIR', hir)
+	mut reactive := build_reactive_function(hir)!
+	env.log_reactive('BuildReactiveFunction', reactive)
+	assert_well_formed_break_targets(reactive)!
+	prune_unused_labels(mut reactive)!
+	env.log_reactive('PruneUnusedLabels', reactive)
+	assert_scope_instructions_within_scopes(reactive)!
+	prune_non_escaping_scopes(mut reactive)!
+	env.log_reactive('PruneNonEscapingScopes', reactive)
+	prune_non_reactive_dependencies(reactive)!
+	env.log_reactive('PruneNonReactiveDependencies', reactive)
+	prune_unused_scopes(mut reactive)!
+	env.log_reactive('PruneUnusedScopes', reactive)
+	merge_reactive_scopes_that_invalidate_together(mut reactive)!
+	env.log_reactive('MergeReactiveScopesThatInvalidateTogether', reactive)
+	prune_always_invalidating_scopes(mut reactive)!
+	env.log_reactive('PruneAlwaysInvalidatingScopes', reactive)
+	propagate_early_returns(mut reactive)!
+	env.log_reactive('PropagateEarlyReturns', reactive)
+	prune_unused_lvalues(reactive)!
+	env.log_reactive('PruneUnusedLValues', reactive)
+	promote_used_temporaries(reactive)!
+	env.log_reactive('PromoteUsedTemporaries', reactive)
+	extract_scope_declarations_from_destructuring(mut reactive)!
+	env.log_reactive('ExtractScopeDeclarationsFromDestructuring', reactive)
+	stabilize_block_ids(reactive)
+	env.log_reactive('StabilizeBlockIds', reactive)
+	rename_variables(reactive)!
+	env.log_reactive('RenameVariables', reactive)
+	prune_hoisted_contexts(mut reactive)!
+	env.log_reactive('PruneHoistedContexts', reactive)
+	if env.config.enable_preserve_existing_memoization_guarantees
+		|| env.config.validate_preserve_existing_memoization_guarantees {
+		validate_preserved_manual_memoization(reactive)!
+	}
 }

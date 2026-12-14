@@ -47,6 +47,30 @@ pub fn visit_reactive_function(func &ReactiveFunction, mut v ReactiveVisitor) ! 
 	v.visit_block(func.body)!
 }
 
+// HirVisitor is a ReactiveVisitor that also goes into the functions of the values, which are HIR.
+pub interface HirVisitor {
+	ReactiveVisitor
+mut:
+	visit_param(place &Place) !
+}
+
+// visit_hir_function is visitHirFunction. Upstream goes into the functions inside of this one twice (once
+// from visitInstruction, if the visitor does it there, and once from here), which changes nothing:
+// here it is the visitor that does it, in visit_value.
+pub fn visit_hir_function(func &HIRFunction, mut v HirVisitor) ! {
+	for param in func.params {
+		v.visit_param(param.place)!
+	}
+	for _, block in func.body.blocks {
+		for instr in block.instructions {
+			v.visit_instruction(instr)!
+		}
+		for operand in each_terminal_operand(block.terminal) {
+			v.visit_place(block.terminal.id, operand)!
+		}
+	}
+}
+
 pub fn traverse_value(mut v ReactiveVisitor, id int, value &InstructionValue) ! {
 	match value.kind {
 		.optional_expression {
@@ -347,6 +371,113 @@ pub fn transform_traverse_terminal(mut v ReactiveTransform, mut stmt ReactiveSta
 
 pub fn transform_traverse_scope(mut v ReactiveTransform, mut stmt ReactiveStatement) ! {
 	v.visit_block(mut stmt.instructions)!
+}
+
+// StatementTransform is a ReactiveFunctionTransform for the passes that look at the statements only, not
+// at what is in their values: `transform` is all the transform_… methods.
+//
+// The default of visit_block is transform_statements, and of `transform` transform_inner and keep_statement.
+pub interface StatementTransform {
+mut:
+	visit_block(mut block []&ReactiveStatement) !
+	transform(mut stmt ReactiveStatement) !Transformed
+}
+
+pub fn transform_statements(mut v StatementTransform, mut block []&ReactiveStatement) ! {
+	mut next := []&ReactiveStatement{}
+	mut changed := false
+	for i in 0 .. block.len {
+		mut stmt := block[i]
+		transformed := v.transform(mut stmt)!
+		if transformed.kind != .keep && !changed {
+			changed = true
+			next << block[..i]
+		}
+		match transformed.kind {
+			.keep {
+				if changed {
+					next << stmt
+				}
+			}
+			.remove {}
+			.replace {
+				next << transformed.statements
+			}
+		}
+	}
+	if changed {
+		block.clear()
+		block << next
+	}
+}
+
+// transform_inner goes into the blocks of a statement.
+pub fn transform_inner(mut v StatementTransform, mut stmt ReactiveStatement) ! {
+	if stmt.kind in [.scope, .pruned_scope] {
+		v.visit_block(mut stmt.instructions)!
+		return
+	}
+	if stmt.kind == .instruction {
+		return
+	}
+	mut t := stmt.terminal
+	match t.kind {
+		.break_, .continue_, .return_, .throw_ {}
+		.for_, .for_of, .for_in, .do_while, .while_ {
+			v.visit_block(mut t.loop)!
+		}
+		.if_ {
+			v.visit_block(mut t.consequent)!
+			if t.has_alternate {
+				v.visit_block(mut t.alternate)!
+			}
+		}
+		.switch_ {
+			for mut case_ in t.cases {
+				if case_.has_block {
+					v.visit_block(mut case_.block)!
+				}
+			}
+		}
+		.label {
+			v.visit_block(mut t.block)!
+		}
+		.try_ {
+			v.visit_block(mut t.block)!
+			v.visit_block(mut t.handler)!
+		}
+	}
+}
+
+// inner_blocks are the blocks of a statement, in the order in which the visitors go into them.
+pub fn (stmt &ReactiveStatement) inner_blocks() [][]&ReactiveStatement {
+	if stmt.kind in [.scope, .pruned_scope] {
+		return [stmt.instructions]
+	}
+	if stmt.kind == .instruction {
+		return []
+	}
+	t := stmt.terminal
+	match t.kind {
+		.break_, .continue_, .return_, .throw_ {
+			return []
+		}
+		.for_, .for_of, .for_in, .do_while, .while_ {
+			return [t.loop]
+		}
+		.if_ {
+			return if t.has_alternate { [t.consequent, t.alternate] } else { [t.consequent] }
+		}
+		.switch_ {
+			return t.cases.filter(it.has_block).map(it.block)
+		}
+		.label {
+			return [t.block]
+		}
+		.try_ {
+			return [t.block, t.handler]
+		}
+	}
 }
 
 // each_reactive_value_operand are the places a reactive value reads, the nested ones too.
