@@ -6420,246 +6420,186 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		jsx_a11y_alt_text {
 			return c.lint_jsx_a11y_alt_text(root, abs_path, mut stats)!
-			regexp_no_useless_escape
-			{
-				return c.lint_regexp_no_useless_escape(root, abs_path, mut stats)!
-			}
-			regexp_no_useless_range
-			{
-				return c.lint_regexp_no_useless_range(root, abs_path, mut stats)!
-			}
-			regexp_no_useless_string_literal
-			{
-				return c.lint_regexp_no_useless_string_literal(root, abs_path, mut stats)!
-			}
-			regexp_no_useless_two_nums_quantifier
-			{
-				return c.lint_regexp_no_useless_two_nums_quantifier(root, abs_path, mut stats)!
-			}
-			regexp_prefer_named_backreference
-			{
-				return c.lint_regexp_prefer_named_backreference(root, abs_path, mut stats)!
-			}
-			regexp_prefer_named_capture_group
-			{
-				return c.lint_regexp_prefer_named_capture_group(root, abs_path, mut stats)!
-			}
-			regexp_prefer_plus_quantifier
-			{
-				return c.lint_regexp_prefer_plus_quantifier(root, abs_path, mut stats)!
-			}
-			regexp_prefer_question_quantifier
-			{
-				return c.lint_regexp_prefer_question_quantifier(root, abs_path, mut stats)!
-			}
-			regexp_prefer_star_quantifier
-			{
-				return c.lint_regexp_prefer_star_quantifier(root, abs_path, mut stats)!
-			}
-			regexp_prefer_unicode_codepoint_escapes
-			{
-				return c.lint_regexp_prefer_unicode_codepoint_escapes(root, abs_path, mut stats)!
-			}
-			regexp_sort_flags
-			{
-				return c.lint_regexp_sort_flags(root, abs_path, mut stats)!
-			}
-			regexp_strict
-			{
-				return c.lint_regexp_strict(root, abs_path, mut stats)!
-			}
-			regexp_no_misleading_unicode_character
-			{
-				return c.lint_regexp_no_misleading_unicode_character(root, abs_path, mut stats)!
-			}
-			regexp_no_useless_non_capturing_group
-			{
-				return c.lint_regexp_no_useless_non_capturing_group(root, abs_path, mut stats)!
-			}
-			regexp_prefer_quantifier
-			{
-				return c.lint_regexp_prefer_quantifier(root, abs_path, mut stats)!
-			}
-			regexp_prefer_range
-			{
-				return c.lint_regexp_prefer_range(root, abs_path, mut stats)!
-			}
-			regexp_unicode_escape
-			{
-				return c.lint_regexp_unicode_escape(root, abs_path, mut stats)!
-			}
-			regexp_unicode_property
-			{
-				return c.lint_regexp_unicode_property(root, abs_path, mut stats)!
-			}
-			regexp_prefer_escape_replacement_dollar_char
-			{
-				return c.lint_regexp_prefer_escape_replacement_dollar_char(root, abs_path, mut stats)!
-			}
-			regexp_prefer_regexp_exec
-			{
-				return c.lint_regexp_prefer_regexp_exec(root, abs_path, mut stats)!
-			}
-			regexp_prefer_regexp_test
-			{
-				return c.lint_regexp_prefer_regexp_test(root, abs_path, mut stats)!
-			}
-			regexp_prefer_named_replacement
-			{
-				return c.lint_regexp_prefer_named_replacement(root, abs_path, mut stats)!
-			}
-			regexp_prefer_result_array_groups
-			{
-				return c.lint_regexp_prefer_result_array_groups(root, abs_path, mut stats)!
-			}
-			regexp_confusing_quantifier
-			{
-				return c.lint_regexp_confusing_quantifier(root, abs_path, mut stats)!
-			}
-			regexp_match_any
-			{
-				return c.lint_regexp_match_any(root, abs_path, mut stats)!
-			}
-			regexp_negation
-			{
-				return c.lint_regexp_negation(root, abs_path, mut stats)!
-			}
-			regexp_no_contradiction_with_assertion
-			{
-				return c.lint_regexp_no_contradiction_with_assertion(root, abs_path, mut stats)!
-			}
-			regexp_no_empty_capturing_group
-			{
-				return c.lint_regexp_no_empty_capturing_group(root, abs_path, mut stats)!
-			}
-			regexp_no_empty_character_class
-			{
-				return c.lint_regexp_no_empty_character_class(root, abs_path, mut stats)!
-			}
-			regexp_no_empty_lookarounds_assertion
-			{
-				return c.lint_regexp_no_empty_lookarounds_assertion(root, abs_path, mut stats)!
-			}
-			regexp_no_optional_assertion
-			{
-				return c.lint_regexp_no_optional_assertion(root, abs_path, mut stats)!
-			}
-			regexp_no_potentially_useless_backreference
-			{
-				return c.lint_regexp_no_potentially_useless_backreference(root, abs_path, mut stats)!
-			}
-			regexp_no_super_linear_backtracking
-			{
-				return c.lint_regexp_no_super_linear_backtracking(root, abs_path, mut stats)!
-			}
-			regexp_no_super_linear_move
-			{
-				return c.lint_regexp_no_super_linear_move(root, abs_path, mut stats)!
-			}
-			regexp_no_trivially_nested_assertion
-			{
-				return c.lint_regexp_no_trivially_nested_assertion(root, abs_path, mut stats)!
-			}
-			regexp_no_unused_capturing_group
-			{
-				return c.lint_regexp_no_unused_capturing_group(root, abs_path, mut stats)!
-			}
-			regexp_no_useless_backreference
-			{
-				return c.lint_regexp_no_useless_backreference(root, abs_path, mut stats)!
-			}
-			regexp_no_useless_lazy
-			{
-				return c.lint_regexp_no_useless_lazy(root, abs_path, mut stats)!
-			}
-			regexp_no_useless_quantifier
-			{
-				return c.lint_regexp_no_useless_quantifier(root, abs_path, mut stats)!
-			}
-			regexp_no_useless_set_operand
-			{
-				return c.lint_regexp_no_useless_set_operand(root, abs_path, mut stats)!
-			}
-			regexp_no_zero_quantifier
-			{
-				return c.lint_regexp_no_zero_quantifier(root, abs_path, mut stats)!
-			}
-			regexp_optimal_lookaround_quantifier
-			{
-				return c.lint_regexp_optimal_lookaround_quantifier(root, abs_path, mut stats)!
-			}
-			regexp_prefer_d
-			{
-				return c.lint_regexp_prefer_d(root, abs_path, mut stats)!
-			}
-			regexp_prefer_predefined_assertion
-			{
-				return c.lint_regexp_prefer_predefined_assertion(root, abs_path, mut stats)!
-			}
-			regexp_prefer_set_operation
-			{
-				return c.lint_regexp_prefer_set_operation(root, abs_path, mut stats)!
-			}
-			regexp_prefer_w
-			{
-				return c.lint_regexp_prefer_w(root, abs_path, mut stats)!
-			}
-			regexp_require_unicode_sets_regexp
-			{
-				return c.lint_regexp_require_unicode_sets_regexp(root, abs_path, mut stats)!
-			}
-			regexp_no_misleading_capturing_group
-			{
-				return c.lint_regexp_no_misleading_capturing_group(root, abs_path, mut stats)!
-			}
-			regexp_no_dupe_characters_character_class
-			{
-				return c.lint_regexp_no_dupe_characters_character_class(root, abs_path, mut stats)!
-			}
-			regexp_use_ignore_case
-			{
-				return c.lint_regexp_use_ignore_case(root, abs_path, mut stats)!
-			}
-			regexp_require_unicode_regexp
-			{
-				return c.lint_regexp_require_unicode_regexp(root, abs_path, mut stats)!
-			}
-			regexp_sort_character_class_elements
-			{
-				return c.lint_regexp_sort_character_class_elements(root, abs_path, mut stats)!
-			}
-			regexp_simplify_set_operations
-			{
-				return c.lint_regexp_simplify_set_operations(root, abs_path, mut stats)!
-			}
-			regexp_prefer_character_class
-			{
-				return c.lint_regexp_prefer_character_class(root, abs_path, mut stats)!
-			}
-			regexp_no_dupe_disjunctions
-			{
-				return c.lint_regexp_no_dupe_disjunctions(root, abs_path, mut stats)!
-			}
-			regexp_no_useless_assertions
-			{
-				return c.lint_regexp_no_useless_assertions(root, abs_path, mut stats)!
-			}
-			regexp_optimal_quantifier_concatenation
-			{
-				return c.lint_regexp_optimal_quantifier_concatenation(root, abs_path, mut stats)!
-			}
-			regexp_sort_alternatives
-			{
-				return c.lint_regexp_sort_alternatives(root, abs_path, mut stats)!
-			}
-			regexp_prefer_lookaround
-			{
-				return c.lint_regexp_prefer_lookaround(root, abs_path, mut stats)!
-			}
-			regexp_no_useless_flag
-			{
-				return c.lint_regexp_no_useless_flag(root, abs_path, mut stats)!
-			}
+		}
+		regexp_no_useless_escape {
+			return c.lint_regexp_no_useless_escape(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_range {
+			return c.lint_regexp_no_useless_range(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_string_literal {
+			return c.lint_regexp_no_useless_string_literal(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_two_nums_quantifier {
+			return c.lint_regexp_no_useless_two_nums_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_named_backreference {
+			return c.lint_regexp_prefer_named_backreference(root, abs_path, mut stats)!
+		}
+		regexp_prefer_named_capture_group {
+			return c.lint_regexp_prefer_named_capture_group(root, abs_path, mut stats)!
+		}
+		regexp_prefer_plus_quantifier {
+			return c.lint_regexp_prefer_plus_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_question_quantifier {
+			return c.lint_regexp_prefer_question_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_star_quantifier {
+			return c.lint_regexp_prefer_star_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_unicode_codepoint_escapes {
+			return c.lint_regexp_prefer_unicode_codepoint_escapes(root, abs_path, mut stats)!
+		}
+		regexp_sort_flags {
+			return c.lint_regexp_sort_flags(root, abs_path, mut stats)!
+		}
+		regexp_strict {
+			return c.lint_regexp_strict(root, abs_path, mut stats)!
+		}
+		regexp_no_misleading_unicode_character {
+			return c.lint_regexp_no_misleading_unicode_character(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_non_capturing_group {
+			return c.lint_regexp_no_useless_non_capturing_group(root, abs_path, mut stats)!
+		}
+		regexp_prefer_quantifier {
+			return c.lint_regexp_prefer_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_range {
+			return c.lint_regexp_prefer_range(root, abs_path, mut stats)!
+		}
+		regexp_unicode_escape {
+			return c.lint_regexp_unicode_escape(root, abs_path, mut stats)!
+		}
+		regexp_unicode_property {
+			return c.lint_regexp_unicode_property(root, abs_path, mut stats)!
+		}
+		regexp_prefer_escape_replacement_dollar_char {
+			return c.lint_regexp_prefer_escape_replacement_dollar_char(root, abs_path, mut stats)!
+		}
+		regexp_prefer_regexp_exec {
+			return c.lint_regexp_prefer_regexp_exec(root, abs_path, mut stats)!
+		}
+		regexp_prefer_regexp_test {
+			return c.lint_regexp_prefer_regexp_test(root, abs_path, mut stats)!
+		}
+		regexp_prefer_named_replacement {
+			return c.lint_regexp_prefer_named_replacement(root, abs_path, mut stats)!
+		}
+		regexp_prefer_result_array_groups {
+			return c.lint_regexp_prefer_result_array_groups(root, abs_path, mut stats)!
+		}
+		regexp_confusing_quantifier {
+			return c.lint_regexp_confusing_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_match_any {
+			return c.lint_regexp_match_any(root, abs_path, mut stats)!
+		}
+		regexp_negation {
+			return c.lint_regexp_negation(root, abs_path, mut stats)!
+		}
+		regexp_no_contradiction_with_assertion {
+			return c.lint_regexp_no_contradiction_with_assertion(root, abs_path, mut stats)!
+		}
+		regexp_no_empty_capturing_group {
+			return c.lint_regexp_no_empty_capturing_group(root, abs_path, mut stats)!
+		}
+		regexp_no_empty_character_class {
+			return c.lint_regexp_no_empty_character_class(root, abs_path, mut stats)!
+		}
+		regexp_no_empty_lookarounds_assertion {
+			return c.lint_regexp_no_empty_lookarounds_assertion(root, abs_path, mut stats)!
+		}
+		regexp_no_optional_assertion {
+			return c.lint_regexp_no_optional_assertion(root, abs_path, mut stats)!
+		}
+		regexp_no_potentially_useless_backreference {
+			return c.lint_regexp_no_potentially_useless_backreference(root, abs_path, mut stats)!
+		}
+		regexp_no_super_linear_backtracking {
+			return c.lint_regexp_no_super_linear_backtracking(root, abs_path, mut stats)!
+		}
+		regexp_no_super_linear_move {
+			return c.lint_regexp_no_super_linear_move(root, abs_path, mut stats)!
+		}
+		regexp_no_trivially_nested_assertion {
+			return c.lint_regexp_no_trivially_nested_assertion(root, abs_path, mut stats)!
+		}
+		regexp_no_unused_capturing_group {
+			return c.lint_regexp_no_unused_capturing_group(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_backreference {
+			return c.lint_regexp_no_useless_backreference(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_lazy {
+			return c.lint_regexp_no_useless_lazy(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_quantifier {
+			return c.lint_regexp_no_useless_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_set_operand {
+			return c.lint_regexp_no_useless_set_operand(root, abs_path, mut stats)!
+		}
+		regexp_no_zero_quantifier {
+			return c.lint_regexp_no_zero_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_optimal_lookaround_quantifier {
+			return c.lint_regexp_optimal_lookaround_quantifier(root, abs_path, mut stats)!
+		}
+		regexp_prefer_d {
+			return c.lint_regexp_prefer_d(root, abs_path, mut stats)!
+		}
+		regexp_prefer_predefined_assertion {
+			return c.lint_regexp_prefer_predefined_assertion(root, abs_path, mut stats)!
+		}
+		regexp_prefer_set_operation {
+			return c.lint_regexp_prefer_set_operation(root, abs_path, mut stats)!
+		}
+		regexp_prefer_w {
+			return c.lint_regexp_prefer_w(root, abs_path, mut stats)!
+		}
+		regexp_require_unicode_sets_regexp {
+			return c.lint_regexp_require_unicode_sets_regexp(root, abs_path, mut stats)!
+		}
+		regexp_no_misleading_capturing_group {
+			return c.lint_regexp_no_misleading_capturing_group(root, abs_path, mut stats)!
+		}
+		regexp_no_dupe_characters_character_class {
+			return c.lint_regexp_no_dupe_characters_character_class(root, abs_path, mut stats)!
+		}
+		regexp_use_ignore_case {
+			return c.lint_regexp_use_ignore_case(root, abs_path, mut stats)!
+		}
+		regexp_require_unicode_regexp {
+			return c.lint_regexp_require_unicode_regexp(root, abs_path, mut stats)!
+		}
+		regexp_sort_character_class_elements {
+			return c.lint_regexp_sort_character_class_elements(root, abs_path, mut stats)!
+		}
+		regexp_simplify_set_operations {
+			return c.lint_regexp_simplify_set_operations(root, abs_path, mut stats)!
+		}
+		regexp_prefer_character_class {
+			return c.lint_regexp_prefer_character_class(root, abs_path, mut stats)!
+		}
+		regexp_no_dupe_disjunctions {
+			return c.lint_regexp_no_dupe_disjunctions(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_assertions {
+			return c.lint_regexp_no_useless_assertions(root, abs_path, mut stats)!
+		}
+		regexp_optimal_quantifier_concatenation {
+			return c.lint_regexp_optimal_quantifier_concatenation(root, abs_path, mut stats)!
+		}
+		regexp_sort_alternatives {
+			return c.lint_regexp_sort_alternatives(root, abs_path, mut stats)!
+		}
+		regexp_prefer_lookaround {
+			return c.lint_regexp_prefer_lookaround(root, abs_path, mut stats)!
+		}
+		regexp_no_useless_flag {
+			return c.lint_regexp_no_useless_flag(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
