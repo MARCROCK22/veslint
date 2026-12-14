@@ -69,13 +69,14 @@ extern int veslint_tsgo_convert_language(int tsx, void* language, veslint_tsgo_s
 // The results of veslint_tsgo_convert.
 enum {
 	veslint_tsgo_convert_rows = 0, // *rows has *count rows, freed with veslint_tsgo_free
-	veslint_tsgo_convert_diagnostics = 1, // TypeScript reports parse diagnostics: *rows is their text (*count bytes), freed with veslint_tsgo_free
+	veslint_tsgo_convert_diagnostics = 1, // ESLint's parser rejects the file: *rows is their text (*count bytes), freed with veslint_tsgo_free
 	veslint_tsgo_convert_failed = 2, // the converter failed: no rows
 	veslint_tsgo_convert_no_language = 3, // no veslint_tsgo_convert_language for the language
 };
 
 // veslint_tsgo_convert converts one file (flags: 1 for TSX, plus 2 for ESLint's sourceType
-// "script"), its text without a BOM.
+// "script", plus 4 for the AST of the program as it is, plus 8 for the errors alone, without rows),
+// its text without a BOM.
 extern int veslint_tsgo_convert(int flags, char* text, size_t text_len, veslint_tsgo_row** rows, size_t* count);
 // veslint_tsgo_convert_file is veslint_tsgo_convert for a file of a program of the session
 // `handle`, whose AST it converts when it is the one a parse of the text gives: `params` name the

@@ -172,8 +172,8 @@ pub mut:
 
 // ParseError is the error svelte-eslint-parser throws (one per file). `ts_message`: the error
 // comes from typescript-eslint's parser (a syntax error of the code it is handed, see
-// Document.script_code): `message` is then a guess and the real one is TypeScript's first
-// syntactic diagnostic of that code (map its position with Document.virtual_to_file). `index`
+// Document.script_code): `message` is then a guess and the real one is the first
+// of tsgo.syntax_errors of that code (map its position with Document.virtual_to_file). `index`
 // is a byte offset of the file, or, past its end, of the code handed to the script parser
 // beyond it (svelte-eslint-parser reports those positions as they are).
 pub struct ParseError {
