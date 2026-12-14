@@ -282,8 +282,8 @@ bun tools/gen_upstream_cases.mjs regexp/no-empty-group
 ## eslint-plugin-import-x (the `import-x/*` rules)
 
 The `import-x/*` rules carry the cases of `test/rules/<rule>*.spec.ts` of eslint-plugin-import-x
-v4.20.1, with ids that carry the plugin (`import-x/first/i0`): 2,415 cases of 40 rules, each once
-(the tests of some rules run the same case with several parsers and resolvers: 157 more repeat one of
+v4.20.1, with ids that carry the plugin (`import-x/first/i0`): 3,611 cases of 51 rules, each once
+(the tests of some rules run the same case with several parsers and resolvers: 233 more repeat one of
 these). `imports-first`, the old name of `first`, has no test. `tools/gen_upstream_cases.mjs` runs
 `tools/upstream/import-x-cases.mjs` (node) for them, whose comment says how: the test files run with
 stand-ins for the test framework and the published plugin.
@@ -297,17 +297,23 @@ test files make). ESLint and veslint run in `DIR/repo`. A file with the extensio
 are, JavaScript or not. In the cases `<root>` is DIR.
 
 What a case expects is what its test says when ESLint gives it for that file with typescript-eslint's
-parser; otherwise it is what ESLint gives, and the case says so (`"expectation": "eslint"`, 27 cases:
-the ones of other parsers, and the ones where the name of the file counts). The resolver objects of
-the settings are written as veslint reads them from an `eslint.config.*`: `interfaceVersion`, `name`
-and `options`; `tests/rules/import_x_plugin.mjs` makes them again for ESLint, with the regular
-expressions (`{"regexp", "flags"}`). A `resolve` function of a test is the node resolver with the
-modules of the code as aliases (`aliased`), when ESLint gives what the test says with it.
+parser; otherwise it is what ESLint gives, and the case says so (`"expectation": "eslint"`, 140 cases:
+the ones of other parsers; the ones where the name of the file counts, as in a cycle or a `src` that
+has the `.js` file; and the ones that import a module with syntax of Flow or of Babel's proposals).
+The resolver objects of the settings are written as veslint reads them from an `eslint.config.*`:
+`interfaceVersion`, `name` and `options`; `tests/rules/import_x_plugin.mjs` makes them again for
+ESLint, with the regular expressions (`{"regexp", "flags"}`). A `resolve` function of a test is the
+node resolver with the modules of the code as aliases (`aliased`), when ESLint gives what the test
+says with it.
 
-2,271 cases are checked. The other 144 have a `skip` with the reason: the resolver of webpack (67) or
-one of the test itself (8), which are JavaScript; code typescript-eslint's parser rejects (58: the
-syntax of Flow and of Babel's proposals); 5 that upstream skips; 3 for an `.mdx` file; 2 that hide
-every package.json from the file system; and one for a file named `<text>`.
+3,435 cases are checked. The other 176 have a `skip` with the reason: the resolver of webpack (71) or
+one of the test itself (8), which are JavaScript; code typescript-eslint's parser rejects (82: the
+syntax of Flow and of Babel's proposals); 5 that upstream skips; 4 for an `.mdx` file; 2 that parse the
+modules with Babel; 3 that hide every package.json from the file system; and one for a file named
+`<text>`.
+
+no-unused-modules keeps what it knows of every file between two of them, so ESLint forgets it before
+each case. JSON has no `Infinity`: a `maxDepth` that is null is one.
 
 ESLint runs the plugin of `build/upstream/import-x`, with eslint-import-resolver-node 0.4.0 and
 eslint-import-resolver-typescript 4.4.6, which `tests/oracles/setup.sh import-x` installs. The cases
@@ -324,6 +330,9 @@ unrs-resolver 1.13.0 and the plugin give (`importx/resolver_test.v`): `tests/res
 (`tools/gen_resolver_cases.mjs`) and `tests/module_cases.json` (`tools/gen_module_cases.mjs`). So have
 the globs of the options, against minimatch (`globs/minimatch_test.v`, `tests/minimatch_cases.json`,
 `tools/gen_minimatch_cases.mjs`).
+
+`tests/import-x-lint` has a project whose TypeScript, Vue and Svelte modules import each other, and what
+ESLint gives for it with all the rules (`tests/import-x-lint/pin.sh`).
 
 ## The React plugins (the `react/*`, `react-hooks/*` and `jsx-a11y/*` rules)
 

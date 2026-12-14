@@ -214,7 +214,7 @@ Directive comments work as in ESLint 10: `eslint-disable`, `eslint-enable`, `esl
 
 ## Rules
 
-veslint has **1,055 rules**, each with all its options, fixes and suggestions:
+veslint has **1,066 rules**, each with all its options, fixes and suggestions:
 
 <details>
 <summary><b>ESLint 10.15.0</b>: 139 rules</summary>
@@ -273,11 +273,13 @@ veslint has **1,055 rules**, each with all its options, fixes and suggestions:
 </details>
 
 <details>
-<summary><b>eslint-plugin-import-x 4.20.1</b>: 41 rules</summary>
+<summary><b>eslint-plugin-import-x 4.20.1</b>: 52 rules</summary>
 
-`import-x/avoid-barrel-files`, `import-x/avoid-namespace-import`, `import-x/avoid-re-export-all`, `import-x/consistent-type-specifier-style`, `import-x/dynamic-import-chunkname`, `import-x/exports-last`, `import-x/extensions`, `import-x/first`, `import-x/group-exports`, `import-x/imports-first`, `import-x/max-dependencies`, `import-x/newline-after-import`, `import-x/no-absolute-path`, `import-x/no-amd`, `import-x/no-anonymous-default-export`, `import-x/no-commonjs`, `import-x/no-default-export`, `import-x/no-duplicates`, `import-x/no-dynamic-require`, `import-x/no-empty-named-blocks`, `import-x/no-extraneous-dependencies`, `import-x/no-import-module-exports`, `import-x/no-internal-modules`, `import-x/no-mutable-exports`, `import-x/no-named-default`, `import-x/no-named-export`, `import-x/no-namespace`, `import-x/no-nodejs-modules`, `import-x/no-relative-packages`, `import-x/no-relative-parent-imports`, `import-x/no-restricted-paths`, `import-x/no-self-import`, `import-x/no-self-package-import`, `import-x/no-unassigned-import`, `import-x/no-unresolved`, `import-x/no-useless-path-segments`, `import-x/no-webpack-loader-syntax`, `import-x/order`, `import-x/prefer-default-export`, `import-x/prefer-namespace-import`, `import-x/unambiguous`
+`import-x/avoid-barrel-files`, `import-x/avoid-importing-barrel-files`, `import-x/avoid-namespace-import`, `import-x/avoid-re-export-all`, `import-x/consistent-type-specifier-style`, `import-x/default`, `import-x/dynamic-import-chunkname`, `import-x/export`, `import-x/exports-last`, `import-x/extensions`, `import-x/first`, `import-x/group-exports`, `import-x/imports-first`, `import-x/max-dependencies`, `import-x/named`, `import-x/namespace`, `import-x/newline-after-import`, `import-x/no-absolute-path`, `import-x/no-amd`, `import-x/no-anonymous-default-export`, `import-x/no-commonjs`, `import-x/no-cycle`, `import-x/no-default-export`, `import-x/no-deprecated`, `import-x/no-duplicates`, `import-x/no-dynamic-require`, `import-x/no-empty-named-blocks`, `import-x/no-extraneous-dependencies`, `import-x/no-import-module-exports`, `import-x/no-internal-modules`, `import-x/no-mutable-exports`, `import-x/no-named-as-default`, `import-x/no-named-as-default-member`, `import-x/no-named-default`, `import-x/no-named-export`, `import-x/no-namespace`, `import-x/no-nodejs-modules`, `import-x/no-relative-packages`, `import-x/no-relative-parent-imports`, `import-x/no-rename-default`, `import-x/no-restricted-paths`, `import-x/no-self-import`, `import-x/no-self-package-import`, `import-x/no-unassigned-import`, `import-x/no-unresolved`, `import-x/no-unused-modules`, `import-x/no-useless-path-segments`, `import-x/no-webpack-loader-syntax`, `import-x/order`, `import-x/prefer-default-export`, `import-x/prefer-namespace-import`, `import-x/unambiguous`
 
 The ones that find the file of a module do it with veslint's own port of the resolvers of the plugin's settings: the one it has (`createNodeResolver`), `eslint-import-resolver-typescript` and `eslint-import-resolver-node`, with their options, and `import-x/extensions`, `import-x/ignore`, `import-x/core-modules`, `import-x/internal-regex`, `import-x/external-module-folders` and `import-x/parsers`. With any other resolver, which is JavaScript, those rules report nothing and veslint says so in a warning that names it.
+
+The ones that look into the modules a file imports (`import-x/export`, `import-x/named`, `import-x/namespace`, `import-x/no-cycle`, `import-x/no-unused-modules`…) parse each module once per run, for all the files that import it, JavaScript ones too.
 
 </details>
 
@@ -338,7 +340,7 @@ What each version added is in the [changelog](CHANGELOG.md).
 
 ### How it is checked
 
-Every rule passes all the cases of its own upstream tests, linted as TypeScript: 29,862 cases of typescript-eslint, 14,092 of ESLint, 14,962 of eslint-plugin-unicorn, 11,063 of @stylistic/eslint-plugin, 3,278 of eslint-plugin-perfectionist, 204 of @eslint-community/eslint-plugin-eslint-comments, 522 of eslint-plugin-promise, 2,384 of eslint-plugin-regexp, 2,271 of eslint-plugin-import-x, 427 of eslint-plugin-react-hooks and 6,052 of eslint-plugin-react (the ones in Flow are left out), 164 of eslint-plugin-jsx-a11y, 459 of @slipher/eslint-plugin, 206 of @marcrock22/eslintcf, 10,085 of eslint-plugin-vue and 1,090 of eslint-plugin-svelte (their JavaScript cases with `lang="ts"`, with what ESLint gives for them). On fixtures of its own, every rule gives exactly what ESLint gives: problems, messages, positions, fixes and suggestions. The rules are also compared with ESLint on real projects (a Discord bot, zod, recharts and the TypeScript compiler).
+Every rule passes all the cases of its own upstream tests, linted as TypeScript: 29,862 cases of typescript-eslint, 14,092 of ESLint, 14,962 of eslint-plugin-unicorn, 11,063 of @stylistic/eslint-plugin, 3,278 of eslint-plugin-perfectionist, 204 of @eslint-community/eslint-plugin-eslint-comments, 522 of eslint-plugin-promise, 2,384 of eslint-plugin-regexp, 3,435 of eslint-plugin-import-x, 427 of eslint-plugin-react-hooks and 6,052 of eslint-plugin-react (the ones in Flow are left out), 164 of eslint-plugin-jsx-a11y, 459 of @slipher/eslint-plugin, 206 of @marcrock22/eslintcf, 10,085 of eslint-plugin-vue and 1,090 of eslint-plugin-svelte (their JavaScript cases with `lang="ts"`, with what ESLint gives for them). On fixtures of its own, every rule gives exactly what ESLint gives: problems, messages, positions, fixes and suggestions. The rules are also compared with ESLint on real projects (a Discord bot, zod, recharts and the TypeScript compiler).
 
 ## VS Code extension
 
