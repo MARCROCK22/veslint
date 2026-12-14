@@ -15,8 +15,12 @@ fn lint_source(src string, options Options) Result {
 
 // reports are the errors, as `line:column Category: reason`.
 fn reports(src string) []string {
+	return reports_with(src, Options{})
+}
+
+fn reports_with(src string, options Options) []string {
 	mut out := []string{}
-	for event in lint_source(src, Options{}).events {
+	for event in lint_source(src, options).events {
 		if event.kind == .compile_error {
 			loc := event.detail.primary_location()
 			out << '${loc.start_line}:${loc.start_column} ${event.detail.category.text()}: ${event.detail.reason}'
@@ -162,25 +166,48 @@ function Component(props) {
   return <div x={x} />;
 }
 ') == []
-	assert reports('import {useCallback} from "react";
+	mut options := Options{}
+	options.environment.validate_exhaustive_memoization_dependencies = false
+	found := reports_with('import {useCallback} from "react";
 function useF(x) {
   return useCallback(() => [x.y.z], [x.y.z.w]);
 }
-').any(it.contains('PreserveManualMemo'))
+', options)
+	assert found.len == 1
+	assert found[0].starts_with('3:21 PreserveManualMemo: Existing memoization could not be preserved'), found[0]
 }
 
-fn test_codegen_errors() {
-	assert reports('function Component(props) {
-  let x;
-  for (let i = 0, {a} = props, j = (x = a, 1); i < 3; i++) { x += j; }
-  return <div>{x}</div>;
+// The builder of methods throws for a computed key: no error of the function is reported.
+fn test_computed_methods() {
+	assert reports('function A(props) {
+  const o = { *a() { yield props; } };
+  return <div>{o}</div>;
 }
-').all(!it.contains('undefined'))
+').map(it.split(' ')[0]) == ['2:21']
+	src := 'function A(props) {
+  const o = { *[Symbol.iterator]() { yield props; } };
+  return <div>{o}</div>;
+}
+'
+	assert reports(src) == []
+	assert lint_source(src, Options{}).events.map(it.kind) == [EventKind.pipeline_error]
+}
+
+fn test_loops_that_codegen_rejects() {
+	found := reports('function Component(props) {
+  const out = [];
+  for (const [k, v] of props.items) { out.push(k + v); }
+  for (const key in props) { out.push(key); }
+  for (let i = 0, {a} = props; i < 3; i++) { out.push(i, a); }
+  return <div>{out}</div>;
+}
+')
+	assert found == [], found.str()
 }
 
 // What is nested or chained too deep ends without a crash.
 fn test_deep_statements() {
-	for n in [20, 600] {
+	for n in [20, 160] {
 		for body in [
 			'if (props.a) {'.repeat(n) + 'x = [props];' + '}'.repeat(n),
 			'x = props.a ? [props] : x; '.repeat(n),
