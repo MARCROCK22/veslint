@@ -432,7 +432,8 @@ fn (c &ExhaustiveDependencies) validate(used []&Dependency, manual []&ManualMemo
 	}
 	mut suggestions := []Suggestion{}
 	mut list := ''
-	if !list_loc.is_generated() {
+	// The locations that hermes-parser gives have no index.
+	if !list_loc.is_generated() && !parsed_by_hermes(c.env.program_context.filename) {
 		mut names := []string{}
 		for dep in inferred {
 			if dep.kind == .local && !c.is_optional(dep)
