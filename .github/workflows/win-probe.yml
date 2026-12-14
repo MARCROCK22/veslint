@@ -26,7 +26,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh run download 49179659375 -n windows -D zip
-          cd zip && unzip -q *.zip && ls && cd ..
+          (cd zip && ls && 7z x -bd *.zip > /dev/null && ls)
           find zip -name veslint.exe -exec cp {} . \;
           npm ci --no-audit --no-fund
           tests/oracles/setup.sh
