@@ -24,28 +24,28 @@
 <text class="sub" x="24" y="90">Intel Core i3-4150T CPU, 4 CPUs, Linux. Each panel has its own scale.</text>
 <text class="panel" x="24" y="121">zod<tspan class="sub" dx="8">src/v4/core/schemas.ts, 5,226 lines</tspan></text>
 <text class="tool" x="106" y="146" text-anchor="end">ESLint</text>
-<path class="rest" d="M116,132h346.22177992607334a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-346.22177992607334z"/>
-<text class="value" x="474.22177992607334" y="146">333 ms</text>
+<path class="rest" d="M116,132h339.5113636363637a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-339.5113636363637z"/>
+<text class="value" x="467.5113636363637" y="146">327 ms</text>
 <text class="tool accent-text" x="106" y="174" text-anchor="end">veslint</text>
-<path class="accent" d="M116,160h39.13335228888258a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-39.13335228888258z"/>
-<text class="value" x="167.13335228888258" y="174">41 ms</text>
+<path class="accent" d="M116,160h36.78409090909091a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-36.78409090909091z"/>
+<text class="value" x="164.7840909090909" y="174">39 ms</text>
 <text class="tool" x="106" y="202" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,188h101.72931475689508a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-101.72931475689508z"/>
-<text class="value" x="229.72931475689506" y="202">101 ms</text>
+<path class="rest" d="M116,188h105.63352272727273a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-105.63352272727273z"/>
+<text class="value" x="233.63352272727275" y="202">104 ms</text>
 <text class="tool" x="106" y="230" text-anchor="end">Biome</text>
 <path class="rest" d="M116,216h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
 <text class="value" x="494" y="230">352 ms</text>
 <line class="axis" x1="116" y1="128" x2="116" y2="238"/>
 <text class="panel" x="24" y="273">recharts<tspan class="sub" dx="8">src/state/selectors/axisSelectors.ts, 2,417 lines</tspan></text>
 <text class="tool" x="106" y="298" text-anchor="end">ESLint</text>
-<path class="rest" d="M116,284h158.58677144728225a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-158.58677144728225z"/>
-<text class="value" x="286.5867714472822" y="298">134 ms</text>
+<path class="rest" d="M116,284h155.5769104624467a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-155.5769104624467z"/>
+<text class="value" x="283.5769104624467" y="298">132 ms</text>
 <text class="tool accent-text" x="106" y="326" text-anchor="end">veslint</text>
-<path class="accent" d="M116,312h21.07858546168959a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-21.07858546168959z"/>
-<text class="value" x="149.07858546168958" y="326">21 ms</text>
+<path class="accent" d="M116,312h19.178091177435228a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-19.178091177435228z"/>
+<text class="value" x="147.17809117743522" y="326">19 ms</text>
 <text class="tool" x="106" y="354" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,340h1.99901768172888a1.99901768172888,1.99901768172888 0 0 1 1.99901768172888,1.99901768172888v14.00196463654224a1.99901768172888,1.99901768172888 0 0 1 -1.99901768172888,1.99901768172888h-1.99901768172888z"/>
-<text class="value" x="127.99803536345776" y="354">3.3 ms</text>
+<path class="rest" d="M116,340h1.9416202033453593a1.9416202033453593,1.9416202033453593 0 0 1 1.9416202033453593,1.9416202033453593v14.11675959330928a1.9416202033453593,1.9416202033453593 0 0 1 -1.9416202033453593,1.9416202033453593h-1.9416202033453593z"/>
+<text class="value" x="127.88324040669072" y="354">3.2 ms</text>
 <text class="tool" x="106" y="382" text-anchor="end">Biome</text>
 <path class="rest" d="M116,368h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
 <text class="value" x="494" y="382">305 ms</text>
@@ -53,15 +53,15 @@
 <text class="panel" x="24" y="425">TypeScript compiler<tspan class="sub" dx="8">src/compiler/parser.ts, 10,823 lines</tspan></text>
 <text class="tool" x="106" y="450" text-anchor="end">ESLint</text>
 <path class="rest" d="M116,436h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
-<text class="value" x="494" y="450">670 ms</text>
+<text class="value" x="494" y="450">632 ms</text>
 <text class="tool accent-text" x="106" y="478" text-anchor="end">veslint</text>
-<path class="accent" d="M116,464h56.01940008953888a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-56.01940008953888z"/>
-<text class="value" x="184.01940008953886" y="478">109 ms</text>
+<path class="accent" d="M116,464h59.04224015187471a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-59.04224015187471z"/>
+<text class="value" x="187.0422401518747" y="478">108 ms</text>
 <text class="tool" x="106" y="506" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,492h56.79241904193403a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-56.79241904193403z"/>
-<text class="value" x="184.79241904193404" y="506">110 ms</text>
+<path class="rest" d="M116,492h58.22274956494225a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-58.22274956494225z"/>
+<text class="value" x="186.22274956494226" y="506">106 ms</text>
 <text class="tool" x="106" y="534" text-anchor="end">Biome</text>
-<path class="rest" d="M116,520h216.4760483509924a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-216.4760483509924z"/>
-<text class="value" x="344.4760483509924" y="534">399 ms</text>
+<path class="rest" d="M116,520h232.8327796234773a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-232.8327796234773z"/>
+<text class="value" x="360.83277962347734" y="534">405 ms</text>
 <line class="axis" x1="116" y1="432" x2="116" y2="542"/>
 </svg>
