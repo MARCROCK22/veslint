@@ -115,7 +115,7 @@ fn inline_immediately_invoked_function_expressions(mut func HIRFunction) ! {
 	}
 	reverse_postorder_blocks(mut func.body)!
 	mark_instruction_ids(mut func.body)!
-	mark_predecessors(mut func.body)
+	mark_predecessors(mut func.body)!
 	merge_consecutive_blocks(mut func)!
 }
 

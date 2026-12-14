@@ -513,6 +513,14 @@ pub enum InstructionValueKind {
 	optional_expression
 }
 
+// text is upstream's `kind`.
+pub fn (k InstructionValueKind) text() string {
+	if k == .jsx_text {
+		return 'JSXText'
+	}
+	return k.str().split('_').map(it.capitalize()).join('')
+}
+
 pub enum TypeAnnotationKind {
 	cast
 	as_

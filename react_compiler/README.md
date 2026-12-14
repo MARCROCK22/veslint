@@ -29,6 +29,14 @@ rules.
 | build_hir*.v, hir_builder.v | BuildHIR.ts, HIRBuilder.ts |
 | infer_mutation_aliasing_effects.v, aliasing_signatures.v, inference_state.v | InferMutationAliasingEffects.ts: the pass, the effects of every instruction and of a call, and InferenceState |
 | control_dominators.v, disjoint_set.v | ControlDominators.ts, DisjointSet.ts |
+| pipeline_scopes.v | the second half of Pipeline.ts: the passes from MemoizeFbtAndMacroOperandsInSameScope to the end (`compile_scopes`) |
+| memoize_fbt.v, align_scopes.v, align_reactive_scopes_to_block_scopes.v, merge_overlapping_reactive_scopes.v, build_reactive_scope_terminals.v, flatten_scopes.v, scope_disjoint_set.v | the passes on the reactive scopes of the HIR; align_scopes.v has AlignMethodCallScopes.ts and AlignObjectMethodScopes.ts, flatten_scopes.v FlattenReactiveLoopsHIR.ts and FlattenScopesWithHooksOrUseHIR.ts |
+| propagate_scope_dependencies.v, collect_hoistable_property_loads.v, collect_optional_chain_dependencies.v, derive_minimal_dependencies.v | PropagateScopeDependenciesHIR.ts and the files it uses |
+| outline_functions.v | OutlineFunctions.ts, NameAnonymousFunctions.ts |
+| build_reactive_function.v, assert_reactive.v | BuildReactiveFunction.ts, and the assertions on its tree |
+| prune_unused_reactive.v | PruneUnusedLabels.ts, PruneUnusedScopes.ts, PruneTemporaryLValues.ts |
+| rename_variables.v | RenameVariables.ts, StabilizeBlockIds.ts |
+| codegen.v, codegen_values.v | CodegenReactiveFunction.ts: only its errors (see below) |
 | the others | the pass with the same name; assertions.v has the `assert…` ones, dominator.v also ComputeUnconditionalBlocks.ts, constant_propagation.v also OptimizePropsMethodCalls.ts, infer_reactive_scope_variables.v also `isMutable` |
 
 ## Representation
@@ -77,6 +85,18 @@ value is and which values every variable may have. Upstream copies two Maps per 
 `merge` gives nil when nothing changed, and that is upstream's test too: an abstract value that is equal but
 made again counts as a change (`merge_abstract_values`).
 
+## Codegen
+
+Nothing is generated, but codegen reports errors (`Support non-trivial for..of inits`, `Expected a variable
+declaration`…) and throws, and what it throws drops the errors that the function had. `check_codegen` does
+the same walk: a `CodeNode` has what a later step of the walk looks at (the kind of the node, the operands,
+the text of a name), which is enough for `isNodesEquivalent` too. The builders of @babel/types throw a
+TypeError for a node of a kind that is not allowed; only two can get one: anything built with a node of the
+file that is not an expression (`to_expression`), and a method with a computed key, as upstream does not
+tell the builder that it is computed.
+
+`temp` is copied by upstream for every block; here it is one map with a journal of its changes.
+
 ## Errors
 
 - A pass that can throw returns `!`. `CompilerError.invariant(cond, …)` is
@@ -113,11 +133,12 @@ made again counts as a change (`merge_abstract_values`).
    the rules compile. `--dir` gives the files of a project instead of the fixtures, to both scripts.
    `babel_diff.mjs` compares the tree and the scopes with Babel's, and `rules_diff.mjs <veslint> <work dir>
 [--options <json>] [--ext .mts] [--dir <project>]` what the rules report with ESLint's: messages,
-positions and suggestions (a late error that is not ported yet is in the column `ESLint`, and an
-invariant of a later pass drops the errors recorded before it: those are in the column `veslint`).
+positions and suggestions.
 
 A visitor of the reactive tree implements every method of `ReactiveVisitor` or `ReactiveTransform` and
-calls `traverse_x`/`transform_traverse_x` for the default walk: see the top of visitors_reactive.v. The
+calls `traverse_x`/`transform_traverse_x` for the default walk: see the top of visitors_reactive.v. A pass
+that only replaces statements of the blocks implements `StatementTransform`, and one that looks at every
+place of the HIR, the nested functions too, `HirVisitor`. The
 operands of an instruction or a terminal are mapped with a struct that implements `PlaceMapper`.
 
 ## Options
@@ -138,11 +159,16 @@ upstream (the functions with an opt-in directive).
 - A tree deeper than 2000 nodes (`max_tree_depth`), or an expression deeper than 1200 (`max_lowering_depth`),
   reports nothing of the file or of the function. Node's stack ends at 800 to 1600 for most shapes, so ESLint
   reports nothing there either; a chain of more than 1200 binary operators is the exception.
+- A function with an empty array pattern that is not used (`x = [] = y`) stops in DeadCodeElimination, and upstream in
+  InferMutationAliasingRanges, where it reads a slot that is not there: the event is the same.
+- A path of more than 4200 blocks one after another (`max_block_path`: about 2100 `if`s or 1400 `??` in a row in one
+  function) reports nothing of the function. Node's stack ends between 4000 and 4500.
 - Files that @babel/parser rejects give no reports. The ones TypeScript's parser accepts and Babel's does
   not are handled when the code can be right (decorators, `accessor`, `<T>x`, two declarations of a name).
   What `tsc` also rejects, but in its checker, is not looked for: a generator constructor, `'use strict'`
   with a default parameter, `__proto__` twice, `#x` in an interface, `return` or `await` out of a function,
-  an `export { x }` of an undeclared name, a repeated flag of a regular expression.
+  an `export { x }` of an undeclared name, a repeated flag of a regular expression, `1 = x`, `a ?? b || c`,
+  `break` out of a loop, a label inside another of the same name.
 - A namespace followed by an enum of the same name is an error for Babel and not here.
 - `.mts` and `.cts` files go through hermes-parser in the plugin: prefilter.v has what it rejects. It reads
   `f<T>(x)` as two comparisons; here such a file gives nothing.

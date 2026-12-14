@@ -100,6 +100,7 @@ fn (mut env Environment) compile() !string {
 	}
 	infer_reactive_scope_variables(mut hir)!
 	env.log_hir('InferReactiveScopeVariables', hir)
+	env.compile_scopes(mut hir)!
 	return hir.id
 }
 
@@ -187,7 +188,7 @@ fn (mut c ProgramContext) dump_events() {
 				'{"kind":"CompileUnexpectedThrow","loc":${loc_json(e.loc)}}\n'
 			}
 			.pipeline_error {
-				'{"kind":"PipelineError","reason":${json_string(e.reason)}}\n'
+				'{"kind":"PipelineError","loc":${loc_json(e.loc)},"data":${json_string(e.reason)}}\n'
 			}
 		})
 	}

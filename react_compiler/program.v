@@ -113,8 +113,8 @@ fn (mut c ProgramContext) log_error(d &Diagnostic, after string) {
 }
 
 // handle_error is handleError: the error is logged, and thrown again if the options say so.
-fn (mut c ProgramContext) handle_error(err IError, after string) ! {
-	c.log_errors(err, after)
+fn (mut c ProgramContext) handle_error(err IError, after string, loc SourceLocation) ! {
+	c.log_errors(err, after, loc)
 	panics := match c.options.panic_threshold {
 		.all_errors { true }
 		.critical_errors {
@@ -127,7 +127,8 @@ fn (mut c ProgramContext) handle_error(err IError, after string) ! {
 	}
 }
 
-fn (mut c ProgramContext) log_errors(err IError, after string) {
+// log_errors is logError. `loc` is the function's.
+fn (mut c ProgramContext) log_errors(err IError, after string, loc SourceLocation) {
 	if err is CompilerError {
 		for d in err.details {
 			c.log_error(d, after)
@@ -135,6 +136,7 @@ fn (mut c ProgramContext) log_errors(err IError, after string) {
 	} else {
 		c.events << Event{
 			kind:   .pipeline_error
+			loc:    loc
 			reason: err.msg()
 		}
 	}
@@ -148,7 +150,7 @@ fn (mut c ProgramContext) compile_program(program &Node, comments []Comment) ! {
 	if restricted.len > 0 {
 		c.handle_error(CompilerError{
 			details: restricted
-		}, 'start')!
+		}, 'start', generated_source)!
 		return
 	}
 	env := &c.options.environment
@@ -478,7 +480,7 @@ fn (mut c ProgramContext) process_function(item FunctionToCompile) ! {
 	mut opt_out := unsafe { &Node(nil) }
 	if body.typ == .block_statement {
 		c.opt_in_directive(body.list(.directives)) or {
-			c.handle_error(err, 'start')!
+			c.handle_error(err, 'start', func.loc)!
 			return
 		}
 		opt_out = c.opt_out_directive(body.list(.directives))
@@ -487,7 +489,7 @@ fn (mut c ProgramContext) process_function(item FunctionToCompile) ! {
 	if suppressions.len > 0 {
 		c.fail_function(CompilerError{
 			details: suppressions_error(suppressions)
-		}, 'start', opt_out)!
+		}, 'start', func.loc, opt_out)!
 		return
 	}
 	mut env := c.new_environment(item)
@@ -499,20 +501,21 @@ fn (mut c ProgramContext) process_function(item FunctionToCompile) ! {
 				loc:  func.loc
 			}
 		}
-		c.fail_function(e, env.last_pass, opt_out)!
+		c.fail_function(e, env.last_pass, func.loc, opt_out)!
 		return
 	}
 	if env.errors.len > 0 {
 		c.fail_function(CompilerError{
 			details: env.errors
-		}, env.last_pass, opt_out)!
+		}, env.last_pass, func.loc, opt_out)!
 		return
 	}
 	if !c.options.ignore_use_no_forget && !isnil(opt_out) {
 		c.events << Event{
 			kind:   .compile_skip
 			loc:    opt_out.loc
-			reason: "Skipped due to '${opt_out.get(.value).str}' directive."
+			// Upstream prints the node of the directive, not its text.
+			reason: "Skipped due to '[object Object]' directive."
 		}
 		return
 	}
@@ -524,10 +527,10 @@ fn (mut c ProgramContext) process_function(item FunctionToCompile) ! {
 }
 
 // fail_function logs the errors of a function. One with a directive that opts out never stops the rest.
-fn (mut c ProgramContext) fail_function(err IError, after string, opt_out &Node) ! {
+fn (mut c ProgramContext) fail_function(err IError, after string, loc SourceLocation, opt_out &Node) ! {
 	if isnil(opt_out) {
-		c.handle_error(err, after)!
+		c.handle_error(err, after, loc)!
 	} else {
-		c.log_errors(err, after)
+		c.log_errors(err, after, loc)
 	}
 }

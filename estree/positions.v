@@ -49,7 +49,7 @@ fn line_index(src string) ([]int, []int) {
 }
 
 // line_of is the index of the line that holds the byte offset.
-fn (t &EsTree) line_of(offset int) int {
+pub fn (t &EsTree) line_of(offset int) int {
 	mut lo := 0
 	mut hi := t.line_starts.len
 	for lo + 1 < hi {

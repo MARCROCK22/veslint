@@ -181,8 +181,9 @@ export function compile(text, filename, mode, userOpts = {}) {
 			logEvent(_, event) {
 				if (event.kind === 'CompileError') {
 					seen();
-					// FindContextIdentifiers runs before the first text of its function.
-					if (!tags.has(event.detail)) tags.set(event.detail, event.detail.reason?.startsWith('[FindContextIdentifiers]') ? 'start' : last);
+					// FindContextIdentifiers and the look for suppressions run before the first text of their function.
+					const early = event.detail.reason?.startsWith('[FindContextIdentifiers]') || event.detail.category === 'Suppression';
+					if (!tags.has(event.detail)) tags.set(event.detail, early ? 'start' : last);
 					// The errors of logErrors are logged in the middle of the passes: the last one stays.
 					events.push(event);
 				} else {

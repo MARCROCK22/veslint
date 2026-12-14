@@ -86,7 +86,7 @@ pub fn merge_consecutive_blocks(mut func HIRFunction) ! {
 			}
 		}
 	}
-	mark_predecessors(mut func.body)
+	mark_predecessors(mut func.body)!
 	for _, mut block in func.body.blocks {
 		if terminal_has_fallthrough(block.terminal) {
 			block.terminal.fallthrough = merged.get(block.terminal.fallthrough)
