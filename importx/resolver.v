@@ -14,6 +14,8 @@ pub struct Modules {
 pub mut:
 	// The names of the `declare module '…'` of the declaration files, by path (no-duplicates).
 	declared map[string][]string
+	// The types the comments of the modules declare, by path (namespace).
+	typedefs map[string]TypeNames
 	// facts are the facts of the modules, which the threads of a run share.
 	facts &FactsStore = unsafe { nil }
 mut:
@@ -21,6 +23,13 @@ mut:
 	resolvers map[string]&Resolver
 	graphs    map[string]&ModuleGraph
 	interop   map[string]bool
+}
+
+// TypeNames are the names of the types of a module, or that they are not known.
+pub struct TypeNames {
+pub:
+	names   []string
+	unknown bool
 }
 
 pub fn new_modules(category_for ExportsCategory) &Modules {
@@ -34,6 +43,7 @@ pub fn (mut m Modules) forget() {
 	m.files.forget()
 	m.resolvers.clear()
 	m.declared.clear()
+	m.typedefs.clear()
 	m.graphs.clear()
 	m.interop.clear()
 	if m.facts != unsafe { nil } {
@@ -75,9 +85,9 @@ fn (mut m Modules) resolver_of(own map[string]json2.Any, key string, cwd string)
 pub fn (mut m Modules) graph(settings map[string]json2.Any, cwd string, given GraphSettings, file string) &ModuleGraph {
 	own := own_settings(settings)
 	base := settings_key(own, cwd)
-	key := '${base}\0${int(given.parser)}${int(given.jsx)}${given.tsconfigs.join('\0')}'
+	key := '${base}\0${int(given.parser)}${int(given.jsx)}${int(given.no_parse)}${given.tsconfigs.join('\0')}'
 	mut found := m.graphs[key] or {
-		made := new_graph(own, given, m.resolver_of(own, base, cwd), m.facts, m.es_module_interop(if given.tsconfigs.len == 0 {
+		made := new_graph(key, own, given, m.resolver_of(own, base, cwd), m.facts, m.es_module_interop(if given.tsconfigs.len == 0 {
 			[cwd]
 		} else {
 			given.tsconfigs

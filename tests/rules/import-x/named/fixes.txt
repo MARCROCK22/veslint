@@ -1,0 +1,15 @@
+tests/rules/import-x/named/cases.ts:3:10	import-x/named	notFound	local not found in './lib/esm.mjs'	end	3	15
+tests/rules/import-x/named/cases.ts:3:17	import-x/named	notFound	b not found in './lib/esm.mjs'	end	3	18
+tests/rules/import-x/named/cases.ts:3:20	import-x/named	notFound	missing not found in './lib/esm.mjs'	end	3	27
+tests/rules/import-x/named/cases.ts:3:29	import-x/named	notFound	missing not found in './lib/esm.mjs'	end	3	36
+tests/rules/import-x/named/cases.ts:3:47	import-x/named	notFound	default not found in './lib/esm.mjs'	end	3	54
+tests/rules/import-x/named/cases.ts:6:10	import-x/named	notFound	string name not found in './lib/esm.mjs'	end	6	23
+tests/rules/import-x/named/cases.ts:7:23	import-x/named	notFoundDeep	missing not found via lib/reexport.mjs -> lib/esm.mjs	end	7	30
+tests/rules/import-x/named/cases.ts:7:61	import-x/named	notFound	nowhere not found in './lib/reexport.mjs'	end	7	68
+tests/rules/import-x/named/cases.ts:8:10	import-x/named	notFound	anything not found in './lib/star-missing.mjs'	end	8	18
+tests/rules/import-x/named/cases.ts:9:20	import-x/named	notFound	inC not found in './lib/cycle-a.mjs'	end	9	23
+tests/rules/import-x/named/cases.ts:16:15	import-x/named	notFound	missing not found in './lib/esm.mjs'	end	16	22
+tests/rules/import-x/named/cases.ts:17:23	import-x/named	notFound	missing not found in './lib/esm.mjs'	end	17	30
+tests/rules/import-x/named/cases.ts:19:15	import-x/named	notFound	missing not found in './lib/esm.mjs'	end	19	22
+tests/rules/import-x/named/commonjs/cases.ts:2:16	import-x/named	notFound	missing not found in '../lib/esm.mjs'	end	2	23
+tests/rules/import-x/named/commonjs/cases.ts:3:9	import-x/named	notFound	missing not found in '../lib/esm.mjs'	end	3	16

@@ -484,6 +484,20 @@ pub fn glob_set(pattern string) []string {
 	return brace_expand(pattern.trim_left('!'))
 }
 
+// walk_start is the directory whose files the pattern, one without braces, may match, and whether it
+// may match the ones of the directories inside.
+pub fn (m &Minimatch) walk_start() (string, bool) {
+	row := if m.set.len > 0 { m.set[0] } else { []MmPart{} }
+	mut base := []string{}
+	// The last part names files, also when it is only a text.
+	for base.len < row.len - 1 && row[base.len].kind == .text {
+		base << row[base.len].text
+	}
+	rest := row[base.len..]
+	dir := base.join('/')
+	return if dir == '' { '/' } else { dir }, rest.len > 1 || rest.any(it.kind == .globstar)
+}
+
 // is_negated tells whether the pattern has an odd number of `!` before it.
 pub fn (m &Minimatch) is_negated() bool {
 	return m.negate

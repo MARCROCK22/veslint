@@ -94,7 +94,7 @@ pub:
 pub struct ModuleError {
 pub:
 	message string
-	line    int
+	line    int // -1: the error has no place
 	column  int
 }
 

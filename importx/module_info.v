@@ -9,7 +9,9 @@ import json2
 pub struct GraphSettings {
 pub:
 	parser ParserKind // the parser of the configuration
-	jsx    bool
+	// no_parse: that parser only has parseForESLint, as the one the typescript-eslint package exports.
+	no_parse bool
+	jsx      bool
 	// Where the tsconfig is looked for: the paths of `parserOptions.project` (the linted file for
 	// `true`), or its tsconfigRootDir or the current directory.
 	tsconfigs []string
@@ -18,6 +20,7 @@ pub:
 // ModuleGraph has the modules read with some settings.
 @[heap]
 pub struct ModuleGraph {
+	key       string // the settings the modules are read with
 	reading   ModuleReading
 	parser    ParserKind
 	parsers   map[string]ParserKind // of the extensions with a parser of their own
@@ -26,20 +29,78 @@ pub struct ModuleGraph {
 	store     &FactsStore
 mut:
 	infos map[string]&ModuleInfo
+	// The paths by a number, for what walks many modules (no-cycle).
+	numbers map[string]int
+	places  []GraphPlace
 	// The file being linted, from where the resolvers are loaded.
 	context_file string
 }
 
-fn new_graph(settings map[string]json2.Any, given GraphSettings, resolver &Resolver, store &FactsStore, interop bool) &ModuleGraph {
+// GraphPlace is a module by its number, with the numbers of the ones it imports.
+struct GraphPlace {
+	path string
+mut:
+	looked bool
+	links  []GraphLink
+}
+
+// GraphLink is one of the modules another one imports.
+pub struct GraphLink {
+pub:
+	number       int
+	declarations []&ImportDeclaration
+}
+
+// number is the number of a path.
+pub fn (mut g ModuleGraph) number(path string) int {
+	if known := g.numbers[path] {
+		return known
+	}
+	at := g.places.len
+	g.numbers[path] = at
+	g.places << GraphPlace{
+		path: path
+	}
+	return at
+}
+
+// count is how many paths have a number.
+pub fn (g &ModuleGraph) count() int {
+	return g.places.len
+}
+
+// links are the modules the one with a number imports, none of them when it cannot be read.
+pub fn (mut g ModuleGraph) links(number int) []GraphLink {
+	if g.places[number].looked {
+		return g.places[number].links
+	}
+	mut out := []GraphLink{}
+	if found := g.get(g.places[number].path) {
+		mut info := unsafe { found }
+		for edge in info.imports() {
+			out << GraphLink{
+				number:       g.number(edge.path)
+				declarations: edge.declarations
+			}
+		}
+	}
+	g.places[number].links = out
+	g.places[number].looked = true
+	return out
+}
+
+fn new_graph(key string, settings map[string]json2.Any, given GraphSettings, resolver &Resolver, store &FactsStore, interop bool) &ModuleGraph {
 	mut styles := texts_of(settings['import-x/docstyle'] or { json2.Any([]json2.Any{}) })
 	if 'import-x/docstyle' !in settings {
 		styles = ['jsdoc']
 	}
 	return &ModuleGraph{
+		key:       key
 		reading:   ModuleReading{
-			jsx:     given.jsx
-			interop: interop
-			tomdoc:  'tomdoc' in styles
+			jsx:      given.jsx
+			no_parse: given.no_parse
+			interop:  interop
+			tomdoc:   'tomdoc' in styles
 		}
 		parser:    given.parser
 		parsers:   alternate_parsers(settings)
@@ -50,13 +111,12 @@ fn new_graph(settings map[string]json2.Any, given GraphSettings, resolver &Resol
 }
 
 // parser_kind is the parser a name or a path of `import-x/parsers` is.
-fn parser_kind(name string) ParserKind {
+pub fn parser_kind(name string) ParserKind {
 	text := name.replace('\\', '/')
 	for known, kind in {
 		'@typescript-eslint/parser': ParserKind.typescript
 		'typescript-eslint/parser':  ParserKind.typescript
 		'@typescript-eslint+parser': ParserKind.typescript
-		'espree':                    ParserKind.typescript
 		'vue-eslint-parser':         ParserKind.vue
 		'svelte-eslint-parser':      ParserKind.svelte
 	} {
@@ -193,6 +253,13 @@ pub fn (mut g ModuleGraph) get(path string) ?&ModuleInfo {
 	return if made == unsafe { nil } { none } else { made }
 }
 
+// linted is a file of the run as ESLint reads it, which the settings of the plugin do not change.
+fn (mut g ModuleGraph) linted(path string) ?&ModuleInfo {
+	mut store := g.store
+	facts := store.facts(path, g.parsers[extname(path)] or { g.parser }, false, false, g.reading)
+	return if facts == unsafe { nil } { none } else { g.info(path, facts, facts.export_count < 0) }
+}
+
 fn (mut g ModuleGraph) info(path string, facts &ModuleFacts, parsed bool) &ModuleInfo {
 	return &ModuleInfo{
 		path:        path
@@ -239,6 +306,11 @@ fn (mut m ModuleInfo) star_list() []Star {
 	}
 	m.stars = out
 	return out
+}
+
+// has_stars tells whether the module has an `export *` from a module that was found.
+pub fn (mut m ModuleInfo) has_stars() bool {
+	return m.star_list().len > 0
 }
 
 // own is the export of the module itself with a name.
@@ -292,6 +364,11 @@ pub fn (mut m ModuleInfo) imports() []ImportEdge {
 	}
 	m.edges = out
 	return out
+}
+
+// imported_module is the module of one of `imports`, none when it cannot be read.
+pub fn (mut m ModuleInfo) imported_module(edge ImportEdge) ?&ModuleInfo {
+	return m.graph.get(edge.path)
 }
 
 // imported ports the `imported` of a declaration, which the parser tells of a module the lexer read.

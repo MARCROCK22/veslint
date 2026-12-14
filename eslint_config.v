@@ -313,6 +313,19 @@ for (const file of files) {
       parserOptions[name] = JSON.parse(JSON.stringify(given[name]) ?? '{}');
     } catch {}
   }
+  // What eslint-plugin-import-x reads other modules with: the parser of the file, and the paths from
+  // where it looks for the tsconfig.json of `esModuleInterop` (getTsconfigWithContext of
+  // eslint-import-context; true is the file). The parser the typescript-eslint package exports has no
+  // `parse`, which changes what the plugin says of a module that does not parse.
+  if (Object.entries(config.rules ?? {}).some(([id, value]) => id.startsWith('import-x/') && ![0, 'off'].includes([value].flat()[0]))) {
+    const parser = config.languageOptions?.parser;
+    const name = parser?.meta?.name;
+    if (name && name !== 'typescript-eslint/parser') parserOptions.importXParser = name;
+    if (parser && !('parse' in parser)) parserOptions.importXNoParse = true;
+    const projects = given.project ? [given.project].flat() : [];
+    const root = given.tsconfigRootDir || process.cwd();
+    parserOptions.importXTsconfigs = given.project ? projects.map(project => (project === true ? true : path.resolve(root, String(project)))) : [root];
+  }
   const languageOptions = {
     ecmaVersion: config.languageOptions?.ecmaVersion,
     sourceType: config.languageOptions?.sourceType,

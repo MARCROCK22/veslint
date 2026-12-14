@@ -1,0 +1,3 @@
+tests/rules/import-x/no-unused-modules/import/cases.ts:1:1	import-x/no-unused-modules	notFound	No exports found	end	1	13
+tests/rules/import-x/no-unused-modules/namespace/cases.ts:1:1	import-x/no-unused-modules	notFound	No exports found	end	1	43
+tests/rules/import-x/no-unused-modules/nothing/cases.ts:2:1	import-x/no-unused-modules	notFound	No exports found	end	2	13

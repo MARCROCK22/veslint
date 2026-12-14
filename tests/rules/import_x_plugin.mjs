@@ -15,6 +15,14 @@ export const importX = (await import(path.join(PACKAGES, 'eslint-plugin-import-x
 const { createNodeResolver } = await import(path.join(PACKAGES, 'eslint-plugin-import-x/lib/node-resolver.js'));
 const { createTypeScriptImportResolver } = await import(path.join(PACKAGES, 'eslint-import-resolver-typescript/lib/index.js'));
 
+// no-unused-modules keeps in its module what every file it lints says of the others. resetUnusedModules
+// makes it forget it, so that a case does not depend on the ones before it: with another `src`, the rule
+// starts again.
+export function resetUnusedModules() {
+  const context = { options: [{ unusedExports: true, src: [import.meta.filename] }], settings: {}, languageOptions: {}, physicalFilename: import.meta.filename, filename: import.meta.filename };
+  importX.rules['no-unused-modules'].create(context);
+}
+
 // The directory a case is linted from: the repository of the fixtures (DIR/repo of
 // tests/upstream/import-x/setup.sh), or the fixtures for a file outside of it (DIR/tmp), or the root
 // of the file system for one that is not there at all.
@@ -41,5 +49,6 @@ export function reviveOptions(value) {
   if (Array.isArray(value)) return value.map(reviveOptions);
   if (typeof value !== 'object' || value === null) return value;
   if (typeof value.regexp === 'string') return new RegExp(value.regexp, value.flags);
-  return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, reviveOptions(v)]));
+  // JSON has no Infinity: no-cycle's `maxDepth` is null in the cases.
+  return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, key === 'maxDepth' && v === null ? Infinity : reviveOptions(v)]));
 }

@@ -3,9 +3,9 @@
 # tests of eslint-plugin-import-x 4.20.1 lint in. DIR/repo stands for the root of its repository, the
 # directory the tests run in: its package.json, test/fixtures (tests/upstream/import-x/fixtures) and
 # the packages of its node_modules the cases resolve (the links package.json declares, the plugin and
-# its resolvers from build/upstream/import-x, and an empty package for the others). DIR/tmp has the
-# trees with symbolic links two of its test files make in a temporary directory. Exits with 2, naming
-# what is missing, when one of the packages is not there.
+# its resolvers from build/upstream/import-x, typescript-eslint's parser, and an empty package for the
+# others). DIR/tmp has the trees with symbolic links two of its test files make in a temporary
+# directory. Exits with 2, naming what is missing, when one of the packages is not there.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 PACKAGES=$ROOT/build/upstream/import-x/node_modules
@@ -30,6 +30,9 @@ cd "$DIR/repo/node_modules"
 for package in eslint-plugin-import-x eslint-import-resolver-node eslint-import-resolver-typescript typescript eslint debug; do
 	ln -s "$(readlink -f "$PACKAGES/$package")" "$package"
 done
+# The parser `import-x/parsers` names, which is that of the other tests.
+mkdir @typescript-eslint
+ln -s "$(readlink -f "$ROOT/build/eval/spider-byte/node_modules/@typescript-eslint/parser")" @typescript-eslint/parser
 ln -s ../../test/fixtures/order-redirect-scoped @eslint/import-test-order-redirect-scoped
 ln -s ../../test/fixtures/symlinked-module @test-scope/some-module
 ln -s ../test/fixtures/order-redirect eslint-import-test-order-redirect

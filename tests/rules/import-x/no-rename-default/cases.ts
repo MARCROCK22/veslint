@@ -1,0 +1,22 @@
+// import-x/no-rename-default: another name for the default export.
+import getUser from './lib/fn.mjs';
+import findUser from './lib/fn.mjs';
+import user, { other } from './lib/bound.mjs';
+import account from './lib/bound.mjs';
+import second from './lib/assigned.mjs';
+import User from './lib/klass.mjs';
+import Person from './lib/klass.mjs';
+import anything from './lib/anonymous.mjs';
+import outer from './lib/specifier.mjs';
+import again from './lib/from.mjs';
+import wrapped from './lib/wrapped.mjs';
+import broken, { a } from './lib/broken.mjs';
+import absent from './lib/absent.mjs';
+import { default as renamed, default as getUser2 } from './lib/fn.mjs';
+import type Type from './lib/klass.mjs';
+import * as ns from './lib/fn.mjs';
+const required = require('./lib/fn.mjs');
+export { default as exported } from './lib/fn.mjs';
+console.log(getUser, findUser, user, other, account, second, User, Person, anything, outer, again, wrapped);
+console.log(broken, a, absent, renamed, getUser2, ns, required);
+export type { Type };

@@ -1,0 +1,42 @@
+tests/rules/import-x/no-deprecated/cases.ts:2:8	import-x/no-deprecated	deprecatedDesc	Deprecated: the default
+tests/rules/import-x/no-deprecated/cases.ts:2:16	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:2:27	import-x/no-deprecated	deprecated	Deprecated: consider to find an alternative.
+tests/rules/import-x/no-deprecated/cases.ts:2:33	import-x/no-deprecated	deprecatedDesc	Deprecated: on two lines
+tests/rules/import-x/no-deprecated/cases.ts:2:40	import-x/no-deprecated	deprecatedDesc	Deprecated: both 
+tests/rules/import-x/no-deprecated/cases.ts:2:45	import-x/no-deprecated	deprecatedDesc	Deprecated: both 
+tests/rules/import-x/no-deprecated/cases.ts:4:1	import-x/no-deprecated	deprecatedDesc	Deprecated: the whole module
+tests/rules/import-x/no-deprecated/cases.ts:4:10	import-x/no-deprecated	deprecatedDesc	Deprecated: the whole module
+tests/rules/import-x/no-deprecated/cases.ts:5:1	import-x/no-deprecated	deprecatedDesc	Deprecated: the whole module
+tests/rules/import-x/no-deprecated/cases.ts:6:10	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:6:35	import-x/no-deprecated	deprecatedDesc	Deprecated: deep one
+tests/rules/import-x/no-deprecated/cases.ts:9:10	import-x/no-deprecated	deprecatedDesc	Deprecated: the default
+tests/rules/import-x/no-deprecated/cases.ts:10:15	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:12:1	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:13:13	import-x/no-deprecated	deprecatedDesc	Deprecated: the default
+tests/rules/import-x/no-deprecated/cases.ts:13:25	import-x/no-deprecated	deprecated	Deprecated: consider to find an alternative.
+tests/rules/import-x/no-deprecated/cases.ts:13:35	import-x/no-deprecated	deprecatedDesc	Deprecated: on two lines
+tests/rules/import-x/no-deprecated/cases.ts:13:44	import-x/no-deprecated	deprecatedDesc	Deprecated: both 
+tests/rules/import-x/no-deprecated/cases.ts:13:49	import-x/no-deprecated	deprecatedDesc	Deprecated: both 
+tests/rules/import-x/no-deprecated/cases.ts:13:76	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:13:94	import-x/no-deprecated	deprecatedDesc	Deprecated: deep one
+tests/rules/import-x/no-deprecated/cases.ts:14:16	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:14:35	import-x/no-deprecated	deprecated	Deprecated: consider to find an alternative.
+tests/rules/import-x/no-deprecated/cases.ts:14:60	import-x/no-deprecated	deprecatedDesc	Deprecated: deep one
+tests/rules/import-x/no-deprecated/cases.ts:14:97	import-x/no-deprecated	deprecatedDesc	Deprecated: deeper one
+tests/rules/import-x/no-deprecated/cases.ts:14:106	import-x/no-deprecated	deprecatedDesc	Deprecated: the default
+tests/rules/import-x/no-deprecated/cases.ts:15:18	import-x/no-deprecated	deprecatedDesc	Deprecated: deep one
+tests/rules/import-x/no-deprecated/cases.ts:15:37	import-x/no-deprecated	deprecatedDesc	Deprecated: deeper one
+tests/rules/import-x/no-deprecated/cases.ts:15:72	import-x/no-deprecated	deprecatedDesc	Deprecated: the whole module
+tests/rules/import-x/no-deprecated/cases.ts:15:86	import-x/no-deprecated	deprecatedDesc	Deprecated: the default
+tests/rules/import-x/no-deprecated/cases.ts:16:15	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:16:26	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:16:54	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:16:67	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:17:19	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:17:25	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:21:10	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:21:15	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/cases.ts:23:16	import-x/no-deprecated	deprecatedDesc	Deprecated: use another one
+tests/rules/import-x/no-deprecated/jsx/cases.tsx:2:10	import-x/no-deprecated	deprecatedDesc	Deprecated: on two lines
+tests/rules/import-x/no-deprecated/jsx/cases.tsx:4:31	import-x/no-deprecated	deprecatedDesc	Deprecated: on two lines
+tests/rules/import-x/no-deprecated/jsx/cases.tsx:4:44	import-x/no-deprecated	deprecatedDesc	Deprecated: deep one

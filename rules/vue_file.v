@@ -2,7 +2,6 @@ module rules
 
 import estree
 import offsets
-import tsgo
 import treesitter { TokenEnds }
 import vue
 
@@ -318,31 +317,6 @@ fn last_end_in(ends []int, offset int) int {
 // Nothing when there is none in the code: tree-sitter's grammar alone failed, and veslint lints on
 // with a warning, as for a .ts file.
 fn (mut c Checker) vue_parsing_error() []Finding {
-	doc := c.vue.doc
-	s := &doc.script
-	code := if s.setup_error { s.codes.last() } else { s.code }
-	// The pre-pass reads with the template's dialect, the script with its own (vue.Options).
-	jsx := if s.setup_error { doc.options.fragment_jsx } else { s.jsx }
-	diagnostics := tsgo.syntax_errors(code, jsx)
-	if diagnostics.len == 0 {
-		return []
-	}
-	loc := if s.setup_error {
-		doc.loc(s.setup_start + offsets.byte_offset(code, diagnostics[0].pos))
-	} else {
-		doc.error_loc(diagnostics[0].pos)
-	}
-	return [
-		Finding{
-			stmt:             treesitter.Ident{
-				start_byte: 0
-			}
-			rule:             problem_rule
-			message_id:       'fatal'
-			text:             'Parsing error: ${diagnostics[0].text}'
-			column_from_zero: true
-			fixed_line:       loc.line
-			fixed_column:     loc.column + 1
-		},
-	]
+	problem := vue_syntax_problem(c.vue.doc) or { return [] }
+	return [problem.finding()]
 }

@@ -20,7 +20,7 @@ const escaped_period = '\x00P\x00'
 
 // brace_expand ports braceExpand of minimatch: the patterns without braces a pattern stands for,
 // each one once.
-fn brace_expand(pattern string) []string {
+pub fn brace_expand(pattern string) []string {
 	if !has_closed_brace(pattern) {
 		return [pattern]
 	}

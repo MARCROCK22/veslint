@@ -1,0 +1,24 @@
+// import-x/named: names the module does not export.
+import { value, fn, Klass, a, c, rest, first, others, renamed, ns } from './lib/esm.mjs';
+import { local, b, missing, missing as other, default as d } from './lib/esm.mjs';
+import { type alsoMissing, type Klass as K } from './lib/esm.mjs';
+import type { typeMissing } from './lib/esm.mjs';
+import { 'string name' as s } from './lib/esm.mjs';
+import { value as v1, missing as m1, again, nothing, inner, nowhere } from './lib/reexport.mjs';
+import { anything, inner as i2 } from './lib/star-missing.mjs';
+import { inA, inB, inC } from './lib/cycle-a.mjs';
+import { a as a2, z } from './lib/common.cjs';
+import { nothing as n2 } from './lib/script.js';
+import { a as a3 } from './lib/broken.mjs';
+import { x } from './lib/absent.mjs';
+import { a as a4 } from './lib/text.json';
+import { readFile } from 'fs';
+import def, { missing as m3 } from './lib/esm.mjs';
+export { value as e1, missing as e2 } from './lib/esm.mjs';
+export type { missing as e3 } from './lib/esm.mjs';
+export { type missing as e4 } from './lib/esm.mjs';
+const { missing: fromRequire } = require('./lib/esm.mjs');
+console.log(value, fn, Klass, a, c, rest, first, others, renamed, ns, local, b, missing, other, d, s);
+console.log(v1, m1, again, nothing, inner, nowhere, anything, i2, inA, inB, inC, a2, z, n2, a3, x, a4);
+console.log(readFile, def, m3, fromRequire);
+export type { alsoMissing, K, typeMissing };

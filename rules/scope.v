@@ -1,6 +1,7 @@
 module rules
 
 import json2
+import os
 import jsregexp
 import math
 import svelte
@@ -375,6 +376,11 @@ pub:
 	svelte_config_runes_parse svelte.RunesMode
 	// parserOptions.vueFeatures of vue-eslint-parser, which a .vue file is parsed with.
 	vue_features vue.Options
+	// What eslint-plugin-import-x reads the other modules with: the name of the parser ('' for
+	// typescript-eslint's), and from where it looks for the tsconfig.json ('' is the linted file).
+	import_x_parser    string
+	import_x_no_parse  bool // the parser has no `parse`
+	import_x_tsconfigs []string
 }
 
 // parse_language_options reads the `languageOptions` of a configuration (as ESLint resolved it,
@@ -456,6 +462,8 @@ pub fn parse_language_options(value json2.Any) LanguageOptions {
 		'""',
 	])
 	type_information := program_keys.len == 0 || has_program
+	import_x_parser := parser['importXParser'] or { json2.Any('') }
+	import_x_no_parse := parser['importXNoParse'] or { json2.Any(false) }
 	return LanguageOptions{
 		ecma_version:              normalize_ecma_version(options['ecmaVersion'] or {
 			json2.Any('latest')
@@ -493,8 +501,37 @@ pub fn parse_language_options(value json2.Any) LanguageOptions {
 		svelte_config_runes_parse: scope_runes_mode(scope_svelte_config_value(parser,
 			['compilerOptions', 'runes']) or { json2.Any(json2.null) })
 		has_program:               has_program
+		import_x_parser:           if import_x_parser is string { import_x_parser } else { '' }
+		import_x_no_parse:         import_x_no_parse is bool && import_x_no_parse
+		import_x_tsconfigs:        scope_import_x_tsconfigs(parser)
 		vue_features:              scope_vue_features(parser, jsx, has_program)
 	}
+}
+
+// scope_import_x_tsconfigs gives the paths from where eslint-plugin-import-x looks for the tsconfig.json:
+// the ones the configuration's script wrote (eslint_config.v), else those of `project` or the
+// tsconfigRootDir, as the plugin does.
+fn scope_import_x_tsconfigs(parser map[string]json2.Any) []string {
+	mut out := []string{}
+	project := parser['importXTsconfigs'] or { parser['project'] or { json2.Any(false) } }
+	given := parser['tsconfigRootDir'] or { json2.Any('') }
+	root := if given is string && given != '' { given } else { os.getwd() }
+	for item in if project is []json2.Any { project } else { [project] } {
+		if item is bool {
+			if item {
+				out << ''
+			}
+		} else if item is string {
+			if item != '' {
+				out << if os.is_abs_path(item) {
+					item
+				} else {
+					os.norm_path(os.join_path(root, item))
+				}
+			}
+		}
+	}
+	return if out.len == 0 { [root] } else { out }
 }
 
 // scope_vue_features gives the options a .vue file is parsed with: ecmaFeatures.jsx (`jsx`) and

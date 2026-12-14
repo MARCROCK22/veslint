@@ -502,6 +502,12 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		import_x_no_import_module_exports { ix_no_import_module_exports_options(options)! }
 		import_x_no_duplicates { ix_no_duplicates_options(options)! }
 		import_x_order { ix_order_options(options)! }
+		import_x_named { ix_named_options(options)! }
+		import_x_namespace { ix_namespace_options(options)! }
+		import_x_avoid_importing_barrel_files { ix_avoid_importing_barrel_files_options(options)! }
+		import_x_no_rename_default { ix_no_rename_default_options(options)! }
+		import_x_no_cycle { ix_no_cycle_options(options)! }
+		import_x_no_unused_modules { ix_no_unused_modules_options(options)! }
 		else { return false }
 	}
 	return true

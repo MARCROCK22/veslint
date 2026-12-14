@@ -1,0 +1,4 @@
+tests/rules/import-x/no-named-as-default/cases.ts:2:8	import-x/no-named-as-default	default	Using exported name 'foo' as identifier for default export.
+tests/rules/import-x/no-named-as-default/cases.ts:3:8	import-x/no-named-as-default	default	Using exported name 'bar' as identifier for default export.
+tests/rules/import-x/no-named-as-default/same/cases.ts:2:8	import-x/no-named-as-default	default	Using exported name 'foo' as identifier for default export.
+tests/rules/import-x/no-named-as-default/variable/cases.ts:2:8	import-x/no-named-as-default	default	Using exported name 'foo' as identifier for default export.

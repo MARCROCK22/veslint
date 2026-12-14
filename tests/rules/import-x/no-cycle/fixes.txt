@@ -1,0 +1,20 @@
+tests/rules/import-x/no-cycle/cases.ts:2:1	import-x/no-cycle	cycleSource	Dependency cycle via "./one.mjs:3"	end	2	37
+tests/rules/import-x/no-cycle/cases.ts:6:1	import-x/no-cycle	cycleSource	Dependency cycle via "./only-here.mjs:3"	end	6	28
+tests/rules/import-x/no-cycle/cases.ts:8:1	import-x/no-cycle	cycle	Dependency cycle detected	end	8	27
+tests/rules/import-x/no-cycle/cases.ts:13:1	import-x/no-cycle	cycleSource	Dependency cycle via "./dynamic.mjs:1"	end	13	43
+tests/rules/import-x/no-cycle/depth/cases.ts:2:1	import-x/no-cycle	cycle	Dependency cycle detected	end	2	37
+tests/rules/import-x/no-cycle/depth/cases.ts:4:1	import-x/no-cycle	cycle	Dependency cycle detected	end	4	21
+tests/rules/import-x/no-cycle/depth/cases.ts:6:1	import-x/no-cycle	cycle	Dependency cycle detected	end	6	21
+tests/rules/import-x/no-cycle/depth2/cases.ts:2:1	import-x/no-cycle	cycle	Dependency cycle detected	end	2	37
+tests/rules/import-x/no-cycle/depth2/cases.ts:3:1	import-x/no-cycle	cycleSource	Dependency cycle via "./back.mjs:1"	end	3	20
+tests/rules/import-x/no-cycle/depth2/cases.ts:5:1	import-x/no-cycle	cycleSource	Dependency cycle via "./lazy.mjs:1"	end	5	20
+tests/rules/import-x/no-cycle/dynamic/cases.ts:2:1	import-x/no-cycle	cycleSource	Dependency cycle via "./far.mjs:1=>./back.mjs:1"	end	2	37
+tests/rules/import-x/no-cycle/external/cases.ts:2:1	import-x/no-cycle	cycle	Dependency cycle detected	end	2	37
+tests/rules/import-x/no-cycle/external/cases.ts:3:1	import-x/no-cycle	cycleSource	Dependency cycle via "./back.mjs:1"	end	3	20
+tests/rules/import-x/no-cycle/external/cases.ts:5:1	import-x/no-cycle	cycleSource	Dependency cycle via "./lazy.mjs:1"	end	5	20
+tests/rules/import-x/no-cycle/types/cases.ts:2:1	import-x/no-cycle	cycle	Dependency cycle detected	end	2	37
+tests/rules/import-x/no-cycle/types/cases.ts:3:1	import-x/no-cycle	cycleSource	Dependency cycle via "./back.mjs:1"	end	3	20
+tests/rules/import-x/no-cycle/types/cases.ts:6:1	import-x/no-cycle	cycle	Dependency cycle detected	end	6	21
+tests/rules/import-x/no-cycle/unlimited/cases.ts:2:1	import-x/no-cycle	cycle	Dependency cycle detected	end	2	37
+tests/rules/import-x/no-cycle/unlimited/cases.ts:3:1	import-x/no-cycle	cycleSource	Dependency cycle via "./back.mjs:1"	end	3	20
+tests/rules/import-x/no-cycle/unlimited/cases.ts:5:1	import-x/no-cycle	cycleSource	Dependency cycle via "./lazy.mjs:1"	end	5	20

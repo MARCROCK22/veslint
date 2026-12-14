@@ -1,0 +1,1 @@
+[{ "commonjs": true, "preventRenamingBindings": false, "whitelist": ["../lib/klass.mjs"] }]

@@ -1076,6 +1076,17 @@ pub const react_jsx_sort_props = 'react/jsx-sort-props'
 pub const react_no_invalid_html_attribute = 'react/no-invalid-html-attribute'
 pub const react_no_unknown_property = 'react/no-unknown-property'
 pub const react_no_array_index_key = 'react/no-array-index-key'
+pub const import_x_default = 'import-x/default'
+pub const import_x_named = 'import-x/named'
+pub const import_x_no_named_as_default = 'import-x/no-named-as-default'
+pub const import_x_no_named_as_default_member = 'import-x/no-named-as-default-member'
+pub const import_x_export = 'import-x/export'
+pub const import_x_namespace = 'import-x/namespace'
+pub const import_x_no_deprecated = 'import-x/no-deprecated'
+pub const import_x_avoid_importing_barrel_files = 'import-x/avoid-importing-barrel-files'
+pub const import_x_no_rename_default = 'import-x/no-rename-default'
+pub const import_x_no_cycle = 'import-x/no-cycle'
+pub const import_x_no_unused_modules = 'import-x/no-unused-modules'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1409,7 +1420,11 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_jsx_no_useless_fragment, react_jsx_one_expression_per_line, react_jsx_wrap_multilines,
 	react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence,
 	react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props,
-	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key]
+	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key,
+	import_x_default, import_x_named, import_x_no_named_as_default,
+	import_x_no_named_as_default_member, import_x_export, import_x_namespace, import_x_no_deprecated,
+	import_x_avoid_importing_barrel_files, import_x_no_rename_default, import_x_no_cycle,
+	import_x_no_unused_modules]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1700,7 +1715,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_jsx_no_useless_fragment, react_jsx_one_expression_per_line, react_jsx_wrap_multilines,
 	react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence,
 	react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props,
-	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key]
+	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key,
+	import_x_default, import_x_named, import_x_no_named_as_default,
+	import_x_no_named_as_default_member, import_x_export, import_x_namespace, import_x_no_deprecated,
+	import_x_avoid_importing_barrel_files, import_x_no_rename_default, import_x_no_cycle,
+	import_x_no_unused_modules]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2783,6 +2802,17 @@ pub const default_options = {
 	react_no_invalid_html_attribute:                     '[]'
 	react_no_unknown_property:                           '[]'
 	react_no_array_index_key:                            '[]'
+	import_x_default:                                    '[]'
+	import_x_named:                                      '[{"commonjs": false}]'
+	import_x_no_named_as_default:                        '[]'
+	import_x_no_named_as_default_member:                 '[]'
+	import_x_export:                                     '[]'
+	import_x_namespace:                                  '[{"allowComputed": false}]'
+	import_x_no_deprecated:                              '[]'
+	import_x_avoid_importing_barrel_files:               '[{"allowList": [], "maxModuleGraphSizeAllowed": 20, "amountOfExportsToConsiderModuleAsBarrel": 3}]'
+	import_x_no_rename_default:                          '[]'
+	import_x_no_cycle:                                   '[]'
+	import_x_no_unused_modules:                          '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4059,6 +4089,17 @@ pub fn message(rule string, finding Finding) string {
 		react_no_invalid_html_attribute { rnih_messages }
 		react_no_unknown_property { rnuk_messages }
 		react_no_array_index_key { rnak_messages }
+		import_x_default { ix_default_messages }
+		import_x_named { ix_named_messages }
+		import_x_no_named_as_default { ix_no_named_as_default_messages }
+		import_x_no_named_as_default_member { ix_no_named_as_default_member_messages }
+		import_x_export { ix_export_messages }
+		import_x_namespace { ix_namespace_messages }
+		import_x_no_deprecated { ix_no_deprecated_messages }
+		import_x_avoid_importing_barrel_files { ix_avoid_importing_barrel_files_messages }
+		import_x_no_rename_default { ix_no_rename_default_messages }
+		import_x_no_cycle { ix_no_cycle_messages }
+		import_x_no_unused_modules { ix_no_unused_modules_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -4434,7 +4475,10 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		c.late_unmatched = 0
 		c.options[setting.name] = setting.options
 		rule_sw := time.new_stopwatch()
-		rule_findings := c.lint_rule(setting.name, root, ts_path, mut stats)!
+		// The rules of eslint-plugin-import-x ask nothing of tsgo, and need the name the other modules
+		// know the file by.
+		rule_path := if setting.name.starts_with('import-x/') { abs_path } else { ts_path }
+		rule_findings := c.lint_rule(setting.name, root, rule_path, mut stats)!
 		stats.rule_ms[setting.name] += ms(rule_sw.elapsed())
 		for f in rule_findings {
 			findings << Finding{
@@ -7588,6 +7632,39 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		react_no_array_index_key {
 			return c.lint_react_no_array_index_key(root, abs_path, mut stats)!
+		}
+		import_x_default {
+			return c.lint_import_x_default(root, abs_path, mut stats)!
+		}
+		import_x_named {
+			return c.lint_import_x_named(root, abs_path, mut stats)!
+		}
+		import_x_no_named_as_default {
+			return c.lint_import_x_no_named_as_default(root, abs_path, mut stats)!
+		}
+		import_x_no_named_as_default_member {
+			return c.lint_import_x_no_named_as_default_member(root, abs_path, mut stats)!
+		}
+		import_x_export {
+			return c.lint_import_x_export(root, abs_path, mut stats)!
+		}
+		import_x_namespace {
+			return c.lint_import_x_namespace(root, abs_path, mut stats)!
+		}
+		import_x_no_deprecated {
+			return c.lint_import_x_no_deprecated(root, abs_path, mut stats)!
+		}
+		import_x_avoid_importing_barrel_files {
+			return c.lint_import_x_avoid_importing_barrel_files(root, abs_path, mut stats)!
+		}
+		import_x_no_rename_default {
+			return c.lint_import_x_no_rename_default(root, abs_path, mut stats)!
+		}
+		import_x_no_cycle {
+			return c.lint_import_x_no_cycle(root, abs_path, mut stats)!
+		}
+		import_x_no_unused_modules {
+			return c.lint_import_x_no_unused_modules(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

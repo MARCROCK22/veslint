@@ -20,6 +20,8 @@ pub:
 	src    string
 	parser ParserKind
 	jsx    bool // parserOptions.ecmaFeatures.jsx, for the extensions TypeScript does not know
+	// no_parse: the parser has no `parse`, whose error is the one the plugin tells.
+	no_parse bool
 	// interop: `esModuleInterop` of the tsconfig.
 	interop bool
 	marked  bool // the text mentions a deprecation: the comments of the exports are kept
@@ -39,6 +41,9 @@ mut:
 	entries   map[string]&FactsEntry
 	originals map[string]string
 	count     int
+	// What no-unused-modules knows of the project (usage.v).
+	linted []LintedFile
+	usages map[string]&UsageEntry
 }
 
 @[heap]
@@ -60,6 +65,7 @@ pub fn (mut s FactsStore) forget() {
 	s.mutex.lock()
 	s.entries = map[string]&FactsEntry{}
 	s.originals = map[string]string{}
+	s.usages = map[string]&UsageEntry{}
 	s.mutex.unlock()
 }
 
@@ -108,15 +114,16 @@ fn (mut s FactsStore) text(path string) ?string {
 
 // ModuleReading is how the modules of a ModuleGraph are read.
 struct ModuleReading {
-	jsx     bool
-	interop bool
-	tomdoc  bool
+	jsx      bool
+	interop  bool
+	tomdoc   bool
+	no_parse bool
 }
 
 // facts ports the part of ModuleInfo.for, and of astAnalysis with `parsed`, that only depends on the
 // text of the module: nil for what is not a module.
 fn (mut s FactsStore) facts(path string, parser ParserKind, alternate bool, parsed bool, reading ModuleReading) &ModuleFacts {
-	key := '${path}\0${int(parser)}${int(alternate)}${int(parsed)}${int(reading.jsx)}${int(reading.interop)}${int(reading.tomdoc)}'
+	key := '${path}\0${int(parser)}${int(alternate)}${int(parsed)}${int(reading.jsx)}${int(reading.interop)}${int(reading.tomdoc)}${int(reading.no_parse)}'
 	mut entry := s.entry(key)
 	entry.mutex.lock()
 	defer {
@@ -148,11 +155,12 @@ fn (mut s FactsStore) read(path string, parser ParserKind, alternate bool, parse
 		}
 	}
 	return s.parse(ParseRequest{
-		path:    path
-		src:     src
-		parser:  parser
-		jsx:     reading.jsx
-		interop: reading.interop
-		marked:  marked
+		path:     path
+		src:      src
+		parser:   parser
+		no_parse: (reading.no_parse && !alternate) || parser == .svelte
+		jsx:      reading.jsx
+		interop:  reading.interop
+		marked:   marked
 	})
 }

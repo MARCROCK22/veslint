@@ -22,7 +22,7 @@ import { createRequire } from 'node:module';
 import crypto from 'node:crypto';
 import { CACHE, enabled as cacheEnabled, hashTree, keyOf } from './eslint_cache.mjs';
 import { check, fixPasses, same } from './upstream_expect.mjs';
-import { directoryOf, importX, reviveOptions, reviveSettings } from './import_x_plugin.mjs';
+import { directoryOf, importX, resetUnusedModules, reviveOptions, reviveSettings } from './import_x_plugin.mjs';
 import { reactPlugins } from './react_plugins.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -30,7 +30,8 @@ const NM = path.join(ROOT, 'build/eval/spider-byte/node_modules');
 const require = createRequire(path.join(NM, 'x.js'));
 const { ESLint, Linter } = require('eslint');
 const tseslint = (await import(path.join(NM, 'typescript-eslint/dist/index.js'))).default;
-const { clearCaches } = require('@typescript-eslint/parser');
+const typescriptParser = require('@typescript-eslint/parser');
+const { clearCaches } = typescriptParser;
 const SEYFERT_PLUGIN = path.join(ROOT, 'build/upstream/seyfert/node_modules/@slipher/eslint-plugin');
 const seyfert = fs.existsSync(SEYFERT_PLUGIN) ? require(SEYFERT_PLUGIN).plugin : null;
 const unicorn = (await import(require.resolve('eslint-plugin-unicorn'))).default;
@@ -133,7 +134,9 @@ function configOf(rule, c, root, defaults = {}) {
     {
       // A pattern that matches every file does not make ESLint lint one: name the extensions.
       files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
-      languageOptions: { ...languageOptions, parser: tseslint.parser, parserOptions },
+      // eslint-plugin-import-x parses other modules with `parse`, which the parser of the
+      // typescript-eslint package does not have: its tests use @typescript-eslint/parser.
+      languageOptions: { ...languageOptions, parser: isImportX(rule) ? typescriptParser : tseslint.parser, parserOptions },
       // eslint-plugin-unicorn's tests (ESLint's RuleTester through eslint-ava-rule-tester) do not
       // report unused disable directives, nor do @eslint-community/eslint-plugin-eslint-comments'
       // (ESLint 10's RuleTester), nor do those of the React plugins.
@@ -260,6 +263,7 @@ for (const rule of ruleNames) {
     const linter = linterFor(root);
     let messages;
     try {
+      if (rule === 'import-x/no-unused-modules') resetUnusedModules();
       messages = linter.verify(c.code, config, file);
     } catch (error) {
       problems.push(`${c.id}: ESLint threw: ${error.message.split('\n')[0]}`);

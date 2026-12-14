@@ -9,6 +9,7 @@ import jsregexp
 pub struct DocTag {
 pub:
 	tag         string
+	name        string
 	description string
 }
 
@@ -39,7 +40,7 @@ fn trim_end(s string) string {
 	return s[..end]
 }
 
-fn trim(s string) string {
+pub fn trim(s string) string {
 	return trim_end(trim_start(s))
 }
 
@@ -120,6 +121,7 @@ fn doc_tag(mut lines []DocLine) DocTag {
 	description := parts.join(' ')
 	return DocTag{
 		tag:         tag
+		name:        name
 		description: if name != '' && tag in ['deprecated', 'module'] {
 			'${name} ${description}'
 		} else {

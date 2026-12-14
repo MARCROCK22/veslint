@@ -170,7 +170,7 @@ mut:
 	asts map[string]&rules.DeclarationAsts
 	// modules is what the `import-x/*` rules read, again for each request: no change of a file they
 	// depend on is told to the server
-	modules &importx.Modules = rules.new_modules()
+	modules &importx.Modules = rules.new_modules(rules.new_module_facts())
 	// served are the texts tsgo reads instead of the files on disk: unsaved text, and the decoded
 	// text of a file that is not valid UTF-8 (as the command line serves it).
 	served  map[string]string
