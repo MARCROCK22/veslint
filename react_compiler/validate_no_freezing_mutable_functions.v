@@ -47,7 +47,8 @@ fn validate_no_freezing_known_mutable_functions(func &HIRFunction) ! {
 					for effect in value.lowered_func.aliasing_effects {
 						definite := effect.kind in [.mutate, .mutate_transitive]
 						if !definite
-							&& effect.kind !in [.mutate_conditionally, .mutate_transitive_conditionally] {
+							&& effect.kind !in [.mutate_conditionally,
+								.mutate_transitive_conditionally] {
 							continue
 						}
 						identifier := effect.value.identifier

@@ -76,8 +76,7 @@ fn set_state_in_render_errors(func &HIRFunction, mut setters map[int]bool) ![]&D
 						errors << new_diagnostic(
 							category:    .render_set_state
 							reason:      'Cannot call setState during render'
-							description:
-								'Calling setState during render may trigger an infinite loop.\n* To reset state when other state/props change, ${advice}\n' +
+							description: 'Calling setState during render may trigger an infinite loop.\n* To reset state when other state/props change, ${advice}\n' +
 								'* To derive data from other state/props, compute the derived data during render without using state'
 						).with(callee.loc, 'Found setState() in render')
 					}

@@ -54,7 +54,9 @@ pub fn infer_mutation_aliasing_effects(mut func HIRFunction, is_function_express
 		env:                    func.env
 		is_function_expression: is_function_expression
 	}
-	mut initial := &InferenceState{}
+	mut initial := &InferenceState{
+		marks: &ValueMarks{}
+	}
 	for ref in func.context {
 		c.define_new(mut initial, ref, abstract_value_of(.context, .other))
 	}
@@ -234,7 +236,11 @@ fn (mut c InferenceContext) infer_block(mut state InferenceState, mut block Basi
 			theirs := state.variable(c.slot(operand.identifier))
 			// Nothing: a back edge, which the merge of the states handles later.
 			if !isnil(theirs) {
-				values = if isnil(values) { theirs } else { values.with_all(theirs) }
+				values = if isnil(values) {
+					theirs
+				} else {
+					values.with_all(theirs, mut state.marks)
+				}
 			}
 		}
 		if !isnil(values) {
@@ -268,7 +274,7 @@ fn (mut c InferenceContext) infer_block(mut state InferenceState, mut block Basi
 				// Only a call can throw a value of its own; the other instructions throw an Error.
 				theirs := c.values_for_alias(state, instr.lvalue)!
 				ours := c.values(state, param)!
-				state.set_variable(c.slot(param.identifier), ours.with_all(theirs))
+				state.set_variable(c.slot(param.identifier), ours.with_all(theirs, mut state.marks))
 				kind := abstract_value_kind(c.kind(state, instr.lvalue)!)
 				if kind == .mutable || kind == .context {
 					effects << c.intern_pair(.alias, instr.lvalue, param)
@@ -377,7 +383,7 @@ fn (mut c InferenceContext) freeze(mut state InferenceState, place &Place, reaso
 		func := c.functions[value]
 		if !isnil(func) && func.kind == .function_expression
 			&& (c.env.config.enable_preserve_existing_memoization_guarantees
-			|| c.env.config.enable_transitively_freeze_function_expressions) {
+				|| c.env.config.enable_transitively_freeze_function_expressions) {
 			for captured in func.lowered_func.context {
 				c.freeze(mut state, captured, reason)!
 			}
@@ -678,7 +684,8 @@ fn (mut c InferenceContext) apply_create_function(mut state InferenceState, effe
 		}
 	}
 	if !is_mutable_function {
-		is_mutable_function = func.aliasing_effects.any(it.kind in [.mutate_frozen, .mutate_global, .impure])
+		is_mutable_function = func.aliasing_effects.any(it.kind in [.mutate_frozen, .mutate_global,
+			.impure])
 			|| func.context.any(is_ref_or_ref_value(it.identifier))
 	}
 	for operand in func.context {

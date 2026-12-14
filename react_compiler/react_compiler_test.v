@@ -196,3 +196,84 @@ fn test_deep_code() {
 		}
 	}
 }
+
+// errors_of are the errors of the body of a component, without the positions. What the tests below expect
+// is what the plugin gives.
+fn errors_of(body string, environment string) ![]string {
+	given := json2.decode[json2.Any]('{"environment": {${environment}}}')!
+	src := 'import {useCallback, useEffect, useMemo, useRef, useState} from "react";\nfunction Component(props) {\n${body}\n}\n'
+	return messages(lint_text(src, '/a.tsx', parse_options([given]))).map(it.all_after(' '))
+}
+
+// What each validation after the inference of mutation and aliasing reports.
+fn test_validations() {
+	assert errors_of('props.a = 1; return <div />;', '')! == [
+		'Immutability: This value cannot be modified',
+	]
+	assert errors_of('let a = 1; const f = () => { a = 2; }; return <div onClick={f}>{a}</div>;', '')! == [
+		'Immutability: Cannot reassign variable after render completes',
+		'Immutability: Cannot modify local variables after render completes',
+	]
+	assert errors_of('const r = useRef(null); return <div>{r.current}</div>;', '')! == [
+		'Refs: Cannot access refs during render',
+	]
+	assert errors_of('const [a, setA] = useState(0); setA(1); return <div>{a}</div>;', '')! == [
+		'RenderSetState: Cannot call setState during render',
+	]
+	assert errors_of('try { return <div />; } catch { return null; }', '')! == [
+		'ErrorBoundaries: Avoid constructing JSX within try/catch',
+	]
+	assert errors_of('const A = props.make(); return <A />;', '')! == [
+		'StaticComponents: Cannot create components during render',
+	]
+	effect := 'const [a, setA] = useState(0); useEffect(() => { setA(props.b); }, [props.b]); return <div>{a}</div>;'
+	assert errors_of(effect, '')! == [
+		'EffectSetState: Calling setState synchronously within an effect can trigger cascading renders',
+	]
+	assert errors_of(effect, '"validateNoDerivedComputationsInEffects_exp": true, "validateNoSetStateInEffects": false')! == [
+		'EffectDerivationsOfState: You might not need an effect. Derive values in render, not effects.',
+	]
+}
+
+fn test_exhaustive_dependencies() {
+	memo := 'const a = useMemo(() => [props.b.c, props.z, props.a?.x], [props.b.c.d, props.z]); return <div>{a}</div>;'
+	src := 'import {useMemo} from "react";\nfunction Component(props) {\n${memo}\n}\n'
+	result := lint_text(src, '/a.tsx', Options{})
+	d := result.events.filter(it.kind == .compile_error)[0].detail
+	assert d.category == .memo_dependencies
+	assert d.reason == 'Found missing/extra memoization dependencies'
+	assert d.details.map(it.message) == [
+		'Missing dependency `props.a?.x`',
+		'Missing dependency `props.b.c`',
+		'Overly precise dependency `props.b.c.d`, use `props.b.c` instead',
+		'Inferred dependencies: `[props.z, props.a?.x, props.b.c]`',
+	]
+	assert d.suggestions.len == 1
+	assert src[d.suggestions[0].start..d.suggestions[0].end] == '[props.b.c.d, props.z]'
+	assert d.suggestions[0].text == '[props.z, props.a?.x, props.b.c]'
+	effect := 'useEffect(() => { props.f(); }, []); return <div />;'
+	assert errors_of(effect, '')!.len == 0
+	for mode, found in {
+		'all':          1
+		'missing-only': 1
+		'extra-only':   0
+	} {
+		assert errors_of(effect, '"validateExhaustiveEffectDependencies": "${mode}"')!.len == found, mode
+	}
+}
+
+// Many variables that take the values of the ones before, in branches and loops.
+fn test_large_functions() {
+	n := 100
+	for part in ['if (props.a) { x = [x]; }', 'for (const b of props.a) { x = foo(x, b); }',
+		'try { x = foo(x); } catch (e) { x = [e]; }'] {
+		src := 'function Component(props) { let x = {}; ${part.repeat(n)} return <div a={x} />; }'
+		assert lint_text(src, '/a.tsx', Options{}).events.len > 0
+	}
+	mut closures := 'const f0 = () => props.a;\n'
+	for i in 1 .. 1000 {
+		closures += 'const f${i} = () => f${i - 1}();\n'
+	}
+	src := 'function Component(props) { ${closures} return <div onClick={f999} />; }'
+	assert lint_text(src, '/a.tsx', Options{}).events.len > 0
+}
