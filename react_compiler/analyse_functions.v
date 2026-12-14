@@ -57,4 +57,6 @@ fn lower_with_mutation_aliasing(mut func HIRFunction) ! {
 			Effect.read
 		}
 	}
+	mut env := func.env
+	env.log_hir('AnalyseFunction (inner)', func)
 }
