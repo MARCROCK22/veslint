@@ -61,7 +61,11 @@ fn (p &Parsers) estree(src string, name string) !estree.EsTree {
 fn run(p &Parsers, path string, name string, options react_compiler.Options) !react_compiler.Result {
 	src := read_source(path)
 	t := p.estree(src, name)!
-	return react_compiler.run(react_compiler.new_program(&t, src, name, options)!)
+	result := react_compiler.lint(&t, src, name, options, [])
+	if result.skipped != '' {
+		return error(result.skipped)
+	}
+	return result
 }
 
 fn main() {

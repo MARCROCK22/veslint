@@ -36,7 +36,7 @@ pub:
 
 // new_program makes the Program of a file from its ESTree. An error: Babel does not parse the file, and
 // so no rule reports anything.
-pub fn new_program(t &estree.EsTree, source string, filename string, options Options) !Program {
+pub fn new_program(t &estree.EsTree, source string, filename string, options Options, comments []Comment) !Program {
 	file := babel_file(t)!
 	crawl(file)!
 	return Program{
@@ -44,14 +44,16 @@ pub fn new_program(t &estree.EsTree, source string, filename string, options Opt
 		source:   source
 		filename: filename
 		options:  options
+		comments: comments
 	}
 }
 
 // Result is what run gives: the events, and with options.trace the text of the oracle.
 pub struct Result {
 pub:
-	events []Event
-	dump   string
+	events  []Event
+	dump    string
+	skipped string // why the plugin's parser rejects the file; '' when it does not
 }
 
 // ProgramContext is what the functions of a file share.

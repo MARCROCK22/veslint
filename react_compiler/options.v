@@ -86,6 +86,12 @@ pub mut:
 	assume_react_code bool
 }
 
+// reads_comments: the options look for the comments that suppress rules.
+pub fn (o &Options) reads_comments() bool {
+	return o.flow_suppressions || !o.environment.validate_exhaustive_memoization_dependencies
+		|| !o.environment.validate_hooks_usage
+}
+
 // parse_options gives the options of a rule: `context.options[0]`, an object, or none. Unknown options
 // are ignored, as upstream does, and so is a value of another type (upstream throws, and ESLint stops).
 pub fn parse_options(value ?json2.Any) Options {
