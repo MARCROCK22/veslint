@@ -1,0 +1,7 @@
+tests/rules/react/require-render-return/cases.tsx:4:42	react/require-render-return	noRenderReturn	Your render method should have a return statement	end	4	53
+tests/rules/react/require-render-return/cases.tsx:6:42	react/require-render-return	noRenderReturn	Your render method should have a return statement	end	6	70
+tests/rules/react/require-render-return/cases.tsx:7:42	react/require-render-return	noRenderReturn	Your render method should have a return statement	end	7	94
+tests/rules/react/require-render-return/cases.tsx:8:37	react/require-render-return	noRenderReturn	Your render method should have a return statement	end	8	69
+tests/rules/react/require-render-return/cases.tsx:9:37	react/require-render-return	noRenderReturn	Your render method should have a return statement	end	9	48
+tests/rules/react/require-render-return/cases.tsx:15:42	react/require-render-return	noRenderReturn	Your render method should have a return statement	end	15	76
+tests/rules/react/require-render-return/cases.tsx:16:42	react/require-render-return	noRenderReturn	Your render method should have a return statement	end	16	60

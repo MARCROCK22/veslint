@@ -12,7 +12,7 @@ import sync
 // (tools/rule_schema_support.mjs lists them, and the generator of rule_schemas.v rejects any
 // other): the same errors, in the same order.
 //
-// ajv stops at the first error, except inside `oneOf`, `anyOf` and `not` (a "composite rule"):
+// ajv stops at the first error, except inside `oneOf`, `anyOf`, `not` and `if` (a "composite rule"):
 // there the errors of every branch are kept, and they are dropped when the keyword passes.
 
 // SchemaProblem is one error of ajv, with what ESLint prints of it.
@@ -50,7 +50,7 @@ const schema_string_rules = ['maxLength', 'minLength', 'pattern']
 const schema_array_rules = ['maxItems', 'minItems', 'items', 'uniqueItems']
 const schema_object_rules = ['maxProperties', 'minProperties', 'required', 'properties',
 	'additionalProperties', 'patternProperties']
-const schema_any_rules = ['const', 'enum', 'not', 'anyOf', 'oneOf', 'allOf']
+const schema_any_rules = ['const', 'enum', 'not', 'anyOf', 'oneOf', 'allOf', 'if']
 
 // rule_options_problems validates the options of a ported rule like ESLint does, under the
 // default options of the rule's meta: the lines Config.validateRulesConfig makes of ajv's errors
@@ -798,7 +798,7 @@ fn schema_pattern_matches(pattern SchemaPattern, key string) bool {
 	return jsregexp.regexp_test_annex_b(pattern.prog, utf16_units(key)) or { false }
 }
 
-// any_rules are the rules for data of any type: const, enum, not, anyOf, oneOf and allOf.
+// any_rules are the rules for data of any type: const, enum, not, anyOf, oneOf, allOf and if.
 fn (mut v SchemaValidator) any_rules(s map[string]json2.Any, data json2.Any, composite bool) bool {
 	if constant := s['const'] {
 		if !json_deep_equal(data, constant) {
@@ -861,6 +861,20 @@ fn (mut v SchemaValidator) any_rules(s map[string]json2.Any, data json2.Any, com
 	if list := s['allOf'] {
 		for sub in list.as_array() {
 			if !v.validate(sub, data, composite) {
+				return false
+			}
+		}
+	}
+	if test := s['if'] {
+		// lib/dot/if.jst
+		start := v.problems.len
+		clause := if v.validate(test, data, true) { 'then' } else { 'else' }
+		v.problems.trim(start)
+		if sub := s[clause] {
+			if !v.validate(sub, data, composite) {
+				if composite {
+					v.add('if', 'should match "${clause}" schema', data)
+				}
 				return false
 			}
 		}

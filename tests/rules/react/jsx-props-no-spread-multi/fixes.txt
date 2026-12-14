@@ -1,0 +1,3 @@
+tests/rules/react/jsx-props-no-spread-multi/cases.tsx:5:38	react/jsx-props-no-spread-multi	noMultiSpreading	Spreading the same expression multiple times is forbidden	end	5	48
+tests/rules/react/jsx-props-no-spread-multi/cases.tsx:6:60	react/jsx-props-no-spread-multi	noMultiSpreading	Spreading the same expression multiple times is forbidden	end	6	70
+tests/rules/react/jsx-props-no-spread-multi/cases.tsx:6:71	react/jsx-props-no-spread-multi	noMultiSpreading	Spreading the same expression multiple times is forbidden	end	6	81

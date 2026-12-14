@@ -1975,3 +1975,11 @@ eslint	indent._js_/i382	TypeScript reads `with` after a line break in an export 
 veslint	indent._js_/i382	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 eslint	indent._js_/i383	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 veslint	indent._js_/i383	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+# eslint-plugin-react: these cases of jsx-no-undef also turn on ESLint core's no-undef in a comment,
+# which veslint does not port (its own line is the same as ESLint's).
+veslint	react/jsx-no-undef/v5	turns on no-undef, which veslint does not port
+veslint	react/jsx-no-undef/i0	turns on no-undef, which veslint does not port
+veslint	react/jsx-no-undef/i1	turns on no-undef, which veslint does not port
+veslint	react/jsx-no-undef/i2	turns on no-undef, which veslint does not port
+veslint	react/jsx-no-undef/i3	turns on no-undef, which veslint does not port
+veslint	react/jsx-no-undef/i5	turns on no-undef, which veslint does not port

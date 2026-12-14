@@ -1,0 +1,6 @@
+tests/rules/react/jsx-max-props-per-line/cases.tsx:3:27	react/jsx-max-props-per-line	newLine	Prop `bar` must be placed on a new line	fix	76	87	foo\nbar\nbaz	end	3	30
+tests/rules/react/jsx-max-props-per-line/cases.tsx:5:7	react/jsx-max-props-per-line	newLine	Prop `bar` must be placed on a new line	fix	116	135	foo\nbar={{\n  }}\nbaz	end	6	5
+tests/rules/react/jsx-max-props-per-line/cases.tsx:7:11	react/jsx-max-props-per-line	newLine	Prop `qux` must be placed on a new line	fix	138	149	{...{}}\nqux	end	7	14
+tests/rules/react/jsx-max-props-per-line/object/cases.tsx:2:35	react/jsx-max-props-per-line	newLine	Prop `qux` must be placed on a new line	fix	46	61	foo bar baz\nqux	end	2	38
+tests/rules/react/jsx-max-props-per-line/object/cases.tsx:3:27	react/jsx-max-props-per-line	newLine	Prop `bar` must be placed on a new line	fix	88	95	foo\nbar	end	3	30
+tests/rules/react/jsx-max-props-per-line/options/cases.tsx:3:31	react/jsx-max-props-per-line	newLine	Prop `baz` must be placed on a new line	fix	84	95	foo bar\nbaz	end	3	34

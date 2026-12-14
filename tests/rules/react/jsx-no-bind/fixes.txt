@@ -1,0 +1,17 @@
+tests/rules/react/jsx-no-bind/arrows/cases.tsx:4:21	react/jsx-no-bind	bindCall	JSX props should not use .bind()	end	4	36
+tests/rules/react/jsx-no-bind/arrows/cases.tsx:4:37	react/jsx-no-bind	func	JSX props should not use functions	end	4	55
+tests/rules/react/jsx-no-bind/cases.tsx:11:9	react/jsx-no-bind	bindCall	JSX props should not use .bind()	end	11	36
+tests/rules/react/jsx-no-bind/cases.tsx:12:9	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions	end	12	27
+tests/rules/react/jsx-no-bind/cases.tsx:13:9	react/jsx-no-bind	func	JSX props should not use functions	end	13	33
+tests/rules/react/jsx-no-bind/cases.tsx:14:9	react/jsx-no-bind	bindCall	JSX props should not use .bind()	end	14	24
+tests/rules/react/jsx-no-bind/cases.tsx:15:10	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions	end	15	25
+tests/rules/react/jsx-no-bind/cases.tsx:16:10	react/jsx-no-bind	func	JSX props should not use functions	end	16	24
+tests/rules/react/jsx-no-bind/cases.tsx:17:10	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions	end	17	24
+tests/rules/react/jsx-no-bind/cases.tsx:18:10	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions	end	18	41
+tests/rules/react/jsx-no-bind/cases.tsx:19:10	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions	end	19	39
+tests/rules/react/jsx-no-bind/cases.tsx:20:10	react/jsx-no-bind	bindCall	JSX props should not use .bind()	end	20	34
+tests/rules/react/jsx-no-bind/cases.tsx:26:15	react/jsx-no-bind	func	JSX props should not use functions	end	26	33
+tests/rules/react/jsx-no-bind/cases.tsx:26:34	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions	end	26	48
+tests/rules/react/jsx-no-bind/functions/cases.tsx:4:8	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions	end	4	20
+tests/rules/react/jsx-no-bind/functions/cases.tsx:4:56	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions	end	4	70
+tests/rules/react/jsx-no-bind/functions/cases.tsx:5:7	react/jsx-no-bind	arrowFunc	JSX props should not use arrow functions	end	5	19

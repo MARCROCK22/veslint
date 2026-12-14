@@ -872,6 +872,56 @@ pub const react_hooks_exhaustive_deps = 'react-hooks/exhaustive-deps'
 pub const react_jsx_key = 'react/jsx-key'
 pub const react_jsx_no_target_blank = 'react/jsx-no-target-blank'
 pub const jsx_a11y_alt_text = 'jsx-a11y/alt-text'
+pub const react_no_object_type_as_default_prop = 'react/no-object-type-as-default-prop'
+pub const react_require_render_return = 'react/require-render-return'
+pub const react_default_props_match_prop_types = 'react/default-props-match-prop-types'
+pub const react_prefer_read_only_props = 'react/prefer-read-only-props'
+pub const react_forbid_foreign_prop_types = 'react/forbid-foreign-prop-types'
+pub const react_no_arrow_function_lifecycle = 'react/no-arrow-function-lifecycle'
+pub const react_no_direct_mutation_state = 'react/no-direct-mutation-state'
+pub const react_prop_types = 'react/prop-types'
+pub const react_no_unused_prop_types = 'react/no-unused-prop-types'
+pub const react_prefer_exact_props = 'react/prefer-exact-props'
+pub const react_require_default_props = 'react/require-default-props'
+pub const react_static_property_placement = 'react/static-property-placement'
+pub const react_hook_use_state = 'react/hook-use-state'
+pub const react_forbid_component_props = 'react/forbid-component-props'
+pub const react_require_optimization = 'react/require-optimization'
+pub const react_no_typos = 'react/no-typos'
+pub const react_jsx_no_constructed_context_values = 'react/jsx-no-constructed-context-values'
+pub const react_display_name = 'react/display-name'
+pub const react_function_component_definition = 'react/function-component-definition'
+pub const react_forbid_prop_types = 'react/forbid-prop-types'
+pub const react_destructuring_assignment = 'react/destructuring-assignment'
+pub const react_prefer_stateless_function = 'react/prefer-stateless-function'
+pub const react_boolean_prop_naming = 'react/boolean-prop-naming'
+pub const react_sort_comp = 'react/sort-comp'
+pub const react_no_this_in_sfc = 'react/no-this-in-sfc'
+pub const react_no_unstable_nested_components = 'react/no-unstable-nested-components'
+pub const react_prefer_es6_class = 'react/prefer-es6-class'
+pub const react_no_multi_comp = 'react/no-multi-comp'
+pub const react_no_set_state = 'react/no-set-state'
+pub const react_jsx_no_bind = 'react/jsx-no-bind'
+pub const react_jsx_no_script_url = 'react/jsx-no-script-url'
+pub const react_no_deprecated = 'react/no-deprecated'
+pub const react_no_unused_state = 'react/no-unused-state'
+pub const react_no_unused_class_component_methods = 'react/no-unused-class-component-methods'
+pub const react_no_access_state_in_setstate = 'react/no-access-state-in-setstate'
+pub const react_no_unsafe = 'react/no-unsafe'
+pub const react_no_did_mount_set_state = 'react/no-did-mount-set-state'
+pub const react_no_did_update_set_state = 'react/no-did-update-set-state'
+pub const react_no_will_update_set_state = 'react/no-will-update-set-state'
+pub const react_no_redundant_should_component_update = 'react/no-redundant-should-component-update'
+pub const react_state_in_constructor = 'react/state-in-constructor'
+pub const react_sort_prop_types = 'react/sort-prop-types'
+pub const react_sort_default_props = 'react/sort-default-props'
+pub const react_jsx_sort_default_props = 'react/jsx-sort-default-props'
+pub const react_no_is_mounted = 'react/no-is-mounted'
+pub const react_no_string_refs = 'react/no-string-refs'
+pub const react_forward_ref_uses_ref = 'react/forward-ref-uses-ref'
+pub const react_no_find_dom_node = 'react/no-find-dom-node'
+pub const react_no_render_return_value = 'react/no-render-return-value'
+pub const react_checked_requires_onchange_or_readonly = 'react/checked-requires-onchange-or-readonly'
 pub const regexp_no_useless_escape = 'regexp/no-useless-escape'
 pub const regexp_no_useless_range = 'regexp/no-useless-range'
 pub const regexp_no_useless_string_literal = 'regexp/no-useless-string-literal'
@@ -932,6 +982,57 @@ pub const regexp_optimal_quantifier_concatenation = 'regexp/optimal-quantifier-c
 pub const regexp_sort_alternatives = 'regexp/sort-alternatives'
 pub const regexp_prefer_lookaround = 'regexp/prefer-lookaround'
 pub const regexp_no_useless_flag = 'regexp/no-useless-flag'
+pub const react_jsx_uses_react = 'react/jsx-uses-react'
+pub const react_jsx_uses_vars = 'react/jsx-uses-vars'
+pub const react_jsx_props_no_spread_multi = 'react/jsx-props-no-spread-multi'
+pub const react_react_in_jsx_scope = 'react/react-in-jsx-scope'
+pub const react_no_namespace = 'react/no-namespace'
+pub const react_jsx_no_comment_textnodes = 'react/jsx-no-comment-textnodes'
+pub const react_jsx_no_duplicate_props = 'react/jsx-no-duplicate-props'
+pub const react_jsx_first_prop_new_line = 'react/jsx-first-prop-new-line'
+pub const react_no_danger = 'react/no-danger'
+pub const react_jsx_space_before_closing = 'react/jsx-space-before-closing'
+pub const react_self_closing_comp = 'react/self-closing-comp'
+pub const react_jsx_equals_spacing = 'react/jsx-equals-spacing'
+pub const react_jsx_no_undef = 'react/jsx-no-undef'
+pub const react_jsx_child_element_spacing = 'react/jsx-child-element-spacing'
+pub const react_forbid_elements = 'react/forbid-elements'
+pub const react_jsx_filename_extension = 'react/jsx-filename-extension'
+pub const react_forbid_dom_props = 'react/forbid-dom-props'
+pub const react_no_children_prop = 'react/no-children-prop'
+pub const react_no_adjacent_inline_elements = 'react/no-adjacent-inline-elements'
+pub const react_jsx_closing_tag_location = 'react/jsx-closing-tag-location'
+pub const react_iframe_missing_sandbox = 'react/iframe-missing-sandbox'
+pub const react_jsx_props_no_multi_spaces = 'react/jsx-props-no-multi-spaces'
+pub const react_jsx_props_no_spreading = 'react/jsx-props-no-spreading'
+pub const react_style_prop_object = 'react/style-prop-object'
+pub const react_jsx_max_props_per_line = 'react/jsx-max-props-per-line'
+pub const react_no_danger_with_children = 'react/no-danger-with-children'
+pub const react_no_unescaped_entities = 'react/no-unescaped-entities'
+pub const react_jsx_max_depth = 'react/jsx-max-depth'
+pub const react_jsx_pascal_case = 'react/jsx-pascal-case'
+pub const react_void_dom_elements_no_children = 'react/void-dom-elements-no-children'
+pub const react_jsx_newline = 'react/jsx-newline'
+pub const react_jsx_boolean_value = 'react/jsx-boolean-value'
+pub const react_button_has_type = 'react/button-has-type'
+pub const react_jsx_curly_newline = 'react/jsx-curly-newline'
+pub const react_jsx_no_leaked_render = 'react/jsx-no-leaked-render'
+pub const react_jsx_handler_names = 'react/jsx-handler-names'
+pub const react_jsx_fragments = 'react/jsx-fragments'
+pub const react_jsx_indent_props = 'react/jsx-indent-props'
+pub const react_jsx_no_useless_fragment = 'react/jsx-no-useless-fragment'
+pub const react_jsx_one_expression_per_line = 'react/jsx-one-expression-per-line'
+pub const react_jsx_wrap_multilines = 'react/jsx-wrap-multilines'
+pub const react_jsx_closing_bracket_location = 'react/jsx-closing-bracket-location'
+pub const react_jsx_tag_spacing = 'react/jsx-tag-spacing'
+pub const react_jsx_curly_brace_presence = 'react/jsx-curly-brace-presence'
+pub const react_jsx_curly_spacing = 'react/jsx-curly-spacing'
+pub const react_jsx_indent = 'react/jsx-indent'
+pub const react_jsx_no_literals = 'react/jsx-no-literals'
+pub const react_jsx_sort_props = 'react/jsx-sort-props'
+pub const react_no_invalid_html_attribute = 'react/no-invalid-html-attribute'
+pub const react_no_unknown_property = 'react/no-unknown-property'
+pub const react_no_array_index_key = 'react/no-array-index-key'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1197,7 +1298,24 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	regexp_no_useless_character_class, regexp_no_missing_g_flag, regexp_no_legacy_features,
 	regexp_no_useless_dollar_replacements, regexp_grapheme_string_literal, stylistic_indent,
 	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
-	jsx_a11y_alt_text, regexp_no_useless_escape, regexp_no_useless_range,
+	jsx_a11y_alt_text, react_no_object_type_as_default_prop, react_require_render_return,
+	react_default_props_match_prop_types, react_prefer_read_only_props,
+	react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state,
+	react_prop_types, react_no_unused_prop_types, react_prefer_exact_props,
+	react_require_default_props, react_static_property_placement, react_hook_use_state,
+	react_forbid_component_props, react_require_optimization, react_no_typos,
+	react_jsx_no_constructed_context_values, react_display_name, react_function_component_definition,
+	react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function,
+	react_boolean_prop_naming, react_sort_comp, react_no_this_in_sfc,
+	react_no_unstable_nested_components, react_prefer_es6_class, react_no_multi_comp,
+	react_no_set_state, react_jsx_no_bind, react_jsx_no_script_url, react_no_deprecated,
+	react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate,
+	react_no_unsafe, react_no_did_mount_set_state, react_no_did_update_set_state,
+	react_no_will_update_set_state, react_no_redundant_should_component_update,
+	react_state_in_constructor, react_sort_prop_types, react_sort_default_props,
+	react_jsx_sort_default_props, react_no_is_mounted, react_no_string_refs,
+	react_forward_ref_uses_ref, react_no_find_dom_node, react_no_render_return_value,
+	react_checked_requires_onchange_or_readonly, regexp_no_useless_escape, regexp_no_useless_range,
 	regexp_no_useless_string_literal, regexp_no_useless_two_nums_quantifier,
 	regexp_prefer_named_backreference, regexp_prefer_named_capture_group,
 	regexp_prefer_plus_quantifier, regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
@@ -1219,7 +1337,22 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
 	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
 	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives,
-	regexp_prefer_lookaround, regexp_no_useless_flag]
+	regexp_prefer_lookaround, regexp_no_useless_flag, react_jsx_uses_react, react_jsx_uses_vars,
+	react_jsx_props_no_spread_multi, react_react_in_jsx_scope, react_no_namespace,
+	react_jsx_no_comment_textnodes, react_jsx_no_duplicate_props, react_jsx_first_prop_new_line,
+	react_no_danger, react_jsx_space_before_closing, react_self_closing_comp, react_jsx_equals_spacing,
+	react_jsx_no_undef, react_jsx_child_element_spacing, react_forbid_elements,
+	react_jsx_filename_extension, react_forbid_dom_props, react_no_children_prop,
+	react_no_adjacent_inline_elements, react_jsx_closing_tag_location, react_iframe_missing_sandbox,
+	react_jsx_props_no_multi_spaces, react_jsx_props_no_spreading, react_style_prop_object,
+	react_jsx_max_props_per_line, react_no_danger_with_children, react_no_unescaped_entities,
+	react_jsx_max_depth, react_jsx_pascal_case, react_void_dom_elements_no_children, react_jsx_newline,
+	react_jsx_boolean_value, react_button_has_type, react_jsx_curly_newline,
+	react_jsx_no_leaked_render, react_jsx_handler_names, react_jsx_fragments, react_jsx_indent_props,
+	react_jsx_no_useless_fragment, react_jsx_one_expression_per_line, react_jsx_wrap_multilines,
+	react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence,
+	react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props,
+	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1445,7 +1578,24 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	regexp_no_obscure_range, regexp_no_trivially_nested_quantifier, regexp_no_invisible_character,
 	regexp_no_useless_character_class, regexp_grapheme_string_literal, stylistic_indent,
 	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
-	jsx_a11y_alt_text, regexp_no_useless_escape, regexp_no_useless_range,
+	jsx_a11y_alt_text, react_no_object_type_as_default_prop, react_require_render_return,
+	react_default_props_match_prop_types, react_prefer_read_only_props,
+	react_forbid_foreign_prop_types, react_no_arrow_function_lifecycle, react_no_direct_mutation_state,
+	react_prop_types, react_no_unused_prop_types, react_prefer_exact_props,
+	react_require_default_props, react_static_property_placement, react_hook_use_state,
+	react_forbid_component_props, react_require_optimization, react_no_typos,
+	react_jsx_no_constructed_context_values, react_display_name, react_function_component_definition,
+	react_forbid_prop_types, react_destructuring_assignment, react_prefer_stateless_function,
+	react_boolean_prop_naming, react_sort_comp, react_no_this_in_sfc,
+	react_no_unstable_nested_components, react_prefer_es6_class, react_no_multi_comp,
+	react_no_set_state, react_jsx_no_bind, react_jsx_no_script_url, react_no_deprecated,
+	react_no_unused_state, react_no_unused_class_component_methods, react_no_access_state_in_setstate,
+	react_no_unsafe, react_no_did_mount_set_state, react_no_did_update_set_state,
+	react_no_will_update_set_state, react_no_redundant_should_component_update,
+	react_state_in_constructor, react_sort_prop_types, react_sort_default_props,
+	react_jsx_sort_default_props, react_no_is_mounted, react_no_string_refs,
+	react_forward_ref_uses_ref, react_no_find_dom_node, react_no_render_return_value,
+	react_checked_requires_onchange_or_readonly, regexp_no_useless_escape, regexp_no_useless_range,
 	regexp_no_useless_string_literal, regexp_no_useless_two_nums_quantifier,
 	regexp_prefer_named_backreference, regexp_prefer_named_capture_group,
 	regexp_prefer_plus_quantifier, regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
@@ -1464,7 +1614,23 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class,
 	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
 	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
-	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives]
+	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives,
+	react_jsx_uses_react, react_jsx_uses_vars, react_jsx_props_no_spread_multi,
+	react_react_in_jsx_scope, react_no_namespace, react_jsx_no_comment_textnodes,
+	react_jsx_no_duplicate_props, react_jsx_first_prop_new_line, react_no_danger,
+	react_jsx_space_before_closing, react_self_closing_comp, react_jsx_equals_spacing,
+	react_jsx_no_undef, react_jsx_child_element_spacing, react_forbid_elements,
+	react_jsx_filename_extension, react_forbid_dom_props, react_no_children_prop,
+	react_no_adjacent_inline_elements, react_jsx_closing_tag_location, react_iframe_missing_sandbox,
+	react_jsx_props_no_multi_spaces, react_jsx_props_no_spreading, react_style_prop_object,
+	react_jsx_max_props_per_line, react_no_danger_with_children, react_no_unescaped_entities,
+	react_jsx_max_depth, react_jsx_pascal_case, react_void_dom_elements_no_children, react_jsx_newline,
+	react_jsx_boolean_value, react_button_has_type, react_jsx_curly_newline,
+	react_jsx_no_leaked_render, react_jsx_handler_names, react_jsx_fragments, react_jsx_indent_props,
+	react_jsx_no_useless_fragment, react_jsx_one_expression_per_line, react_jsx_wrap_multilines,
+	react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence,
+	react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props,
+	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2345,6 +2511,56 @@ pub const default_options = {
 	react_jsx_key:                                       '[]'
 	react_jsx_no_target_blank:                           '[]'
 	jsx_a11y_alt_text:                                   '[]'
+	react_no_object_type_as_default_prop:                '[]'
+	react_require_render_return:                         '[]'
+	react_default_props_match_prop_types:                '[]'
+	react_prefer_read_only_props:                        '[]'
+	react_forbid_foreign_prop_types:                     '[]'
+	react_no_arrow_function_lifecycle:                   '[]'
+	react_no_direct_mutation_state:                      '[]'
+	react_prop_types:                                    '[]'
+	react_no_unused_prop_types:                          '[]'
+	react_prefer_exact_props:                            '[]'
+	react_require_default_props:                         '[]'
+	react_static_property_placement:                     '[]'
+	react_hook_use_state:                                '[]'
+	react_forbid_component_props:                        '[]'
+	react_require_optimization:                          '[]'
+	react_no_typos:                                      '[]'
+	react_jsx_no_constructed_context_values:             '[]'
+	react_display_name:                                  '[]'
+	react_function_component_definition:                 '[]'
+	react_forbid_prop_types:                             '[]'
+	react_destructuring_assignment:                      '[]'
+	react_prefer_stateless_function:                     '[]'
+	react_boolean_prop_naming:                           '[]'
+	react_sort_comp:                                     '[]'
+	react_no_this_in_sfc:                                '[]'
+	react_no_unstable_nested_components:                 '[]'
+	react_prefer_es6_class:                              '[]'
+	react_no_multi_comp:                                 '[]'
+	react_no_set_state:                                  '[]'
+	react_jsx_no_bind:                                   '[]'
+	react_jsx_no_script_url:                             '[]'
+	react_no_deprecated:                                 '[]'
+	react_no_unused_state:                               '[]'
+	react_no_unused_class_component_methods:             '[]'
+	react_no_access_state_in_setstate:                   '[]'
+	react_no_unsafe:                                     '[]'
+	react_no_did_mount_set_state:                        '[]'
+	react_no_did_update_set_state:                       '[]'
+	react_no_will_update_set_state:                      '[]'
+	react_no_redundant_should_component_update:          '[]'
+	react_state_in_constructor:                          '[]'
+	react_sort_prop_types:                               '[]'
+	react_sort_default_props:                            '[]'
+	react_jsx_sort_default_props:                        '[]'
+	react_no_is_mounted:                                 '[]'
+	react_no_string_refs:                                '[]'
+	react_forward_ref_uses_ref:                          '[]'
+	react_no_find_dom_node:                              '[]'
+	react_no_render_return_value:                        '[]'
+	react_checked_requires_onchange_or_readonly:         '[]'
 	regexp_no_useless_escape:                            '[]'
 	regexp_no_useless_range:                             '[]'
 	regexp_no_useless_string_literal:                    '[]'
@@ -2405,6 +2621,57 @@ pub const default_options = {
 	regexp_sort_alternatives:                            '[]'
 	regexp_prefer_lookaround:                            '[]'
 	regexp_no_useless_flag:                              '[]'
+	react_jsx_uses_react:                                '[]'
+	react_jsx_uses_vars:                                 '[]'
+	react_jsx_props_no_spread_multi:                     '[]'
+	react_react_in_jsx_scope:                            '[]'
+	react_no_namespace:                                  '[]'
+	react_jsx_no_comment_textnodes:                      '[]'
+	react_jsx_no_duplicate_props:                        '[]'
+	react_jsx_first_prop_new_line:                       '[]'
+	react_no_danger:                                     '[]'
+	react_jsx_space_before_closing:                      '[]'
+	react_self_closing_comp:                             '[]'
+	react_jsx_equals_spacing:                            '[]'
+	react_jsx_no_undef:                                  '[]'
+	react_jsx_child_element_spacing:                     '[]'
+	react_forbid_elements:                               '[]'
+	react_jsx_filename_extension:                        '[]'
+	react_forbid_dom_props:                              '[]'
+	react_no_children_prop:                              '[]'
+	react_no_adjacent_inline_elements:                   '[]'
+	react_jsx_closing_tag_location:                      '[]'
+	react_iframe_missing_sandbox:                        '[]'
+	react_jsx_props_no_multi_spaces:                     '[]'
+	react_jsx_props_no_spreading:                        '[]'
+	react_style_prop_object:                             '[]'
+	react_jsx_max_props_per_line:                        '[]'
+	react_no_danger_with_children:                       '[]'
+	react_no_unescaped_entities:                         '[]'
+	react_jsx_max_depth:                                 '[]'
+	react_jsx_pascal_case:                               '[]'
+	react_void_dom_elements_no_children:                 '[]'
+	react_jsx_newline:                                   '[]'
+	react_jsx_boolean_value:                             '[]'
+	react_button_has_type:                               '[]'
+	react_jsx_curly_newline:                             '[]'
+	react_jsx_no_leaked_render:                          '[]'
+	react_jsx_handler_names:                             '[]'
+	react_jsx_fragments:                                 '[]'
+	react_jsx_indent_props:                              '[]'
+	react_jsx_no_useless_fragment:                       '[]'
+	react_jsx_one_expression_per_line:                   '[]'
+	react_jsx_wrap_multilines:                           '[]'
+	react_jsx_closing_bracket_location:                  '[]'
+	react_jsx_tag_spacing:                               '[]'
+	react_jsx_curly_brace_presence:                      '[]'
+	react_jsx_curly_spacing:                             '[]'
+	react_jsx_indent:                                    '[]'
+	react_jsx_no_literals:                               '[]'
+	react_jsx_sort_props:                                '[]'
+	react_no_invalid_html_attribute:                     '[]'
+	react_no_unknown_property:                           '[]'
+	react_no_array_index_key:                            '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3473,6 +3740,56 @@ pub fn message(rule string, finding Finding) string {
 		react_jsx_key { rjk_messages }
 		react_jsx_no_target_blank { rtb_messages }
 		jsx_a11y_alt_text { jalt_messages }
+		react_no_object_type_as_default_prop { rnot_messages }
+		react_require_render_return { rrrr_messages }
+		react_default_props_match_prop_types { rdpm_messages }
+		react_prefer_read_only_props { rpro_messages }
+		react_forbid_foreign_prop_types { rffp_messages }
+		react_no_arrow_function_lifecycle { rnaf_messages }
+		react_no_direct_mutation_state { rndm_messages }
+		react_prop_types { rpty_messages }
+		react_no_unused_prop_types { rnup_messages }
+		react_prefer_exact_props { rpep_messages }
+		react_require_default_props { rrdp_messages }
+		react_static_property_placement { rspp_messages }
+		react_hook_use_state { rhus_messages }
+		react_forbid_component_props { rfcp_messages }
+		react_require_optimization { rreo_messages }
+		react_no_typos { rnty_messages }
+		react_jsx_no_constructed_context_values { rjcc_messages }
+		react_display_name { rdnm_messages }
+		react_function_component_definition { rfcd_messages }
+		react_forbid_prop_types { rfpt_messages }
+		react_destructuring_assignment { rdas_messages }
+		react_prefer_stateless_function { rpsf_messages }
+		react_boolean_prop_naming { rbpn_messages }
+		react_sort_comp { rscm_messages }
+		react_no_this_in_sfc { rnts_messages }
+		react_no_unstable_nested_components { rnun_messages }
+		react_prefer_es6_class { rpec_messages }
+		react_no_multi_comp { rnmc_messages }
+		react_no_set_state { rnss_messages }
+		react_jsx_no_bind { rjnb_messages }
+		react_jsx_no_script_url { rjsu_messages }
+		react_no_deprecated { rnde_messages }
+		react_no_unused_state { rnus_messages }
+		react_no_unused_class_component_methods { rnuc_messages }
+		react_no_access_state_in_setstate { rnas_messages }
+		react_no_unsafe { rnsf_messages }
+		react_no_did_mount_set_state { rnds_messages }
+		react_no_did_update_set_state { rndu_messages }
+		react_no_will_update_set_state { rnwu_messages }
+		react_no_redundant_should_component_update { rnrs_messages }
+		react_state_in_constructor { rsic_messages }
+		react_sort_prop_types { rspt_messages }
+		react_sort_default_props { rsdp_messages }
+		react_jsx_sort_default_props { rjsd_messages }
+		react_no_is_mounted { rnim_messages }
+		react_no_string_refs { rnsr_messages }
+		react_forward_ref_uses_ref { rfru_messages }
+		react_no_find_dom_node { rnfd_messages }
+		react_no_render_return_value { rnrr_messages }
+		react_checked_requires_onchange_or_readonly { rcro_messages }
 		regexp_no_useless_escape { regexp_no_useless_escape_messages }
 		regexp_no_useless_range { regexp_no_useless_range_messages }
 		regexp_no_useless_string_literal { regexp_no_useless_string_literal_messages }
@@ -3539,6 +3856,57 @@ pub fn message(rule string, finding Finding) string {
 		regexp_sort_alternatives { regexp_sort_alternatives_messages }
 		regexp_prefer_lookaround { regexp_prefer_lookaround_messages }
 		regexp_no_useless_flag { regexp_no_useless_flag_messages }
+		react_jsx_uses_react { rjux_messages }
+		react_jsx_uses_vars { rjux_messages }
+		react_jsx_props_no_spread_multi { rjsm_messages }
+		react_react_in_jsx_scope { rrjs_messages }
+		react_no_namespace { rnns_messages }
+		react_jsx_no_comment_textnodes { rjct_messages }
+		react_jsx_no_duplicate_props { rjdp_messages }
+		react_jsx_first_prop_new_line { rjfp_messages }
+		react_no_danger { rndg_messages }
+		react_jsx_space_before_closing { rjsb_messages }
+		react_self_closing_comp { rscc_messages }
+		react_jsx_equals_spacing { rjes_messages }
+		react_jsx_no_undef { rjud_messages }
+		react_jsx_child_element_spacing { rjce_messages }
+		react_forbid_elements { rfel_messages }
+		react_jsx_filename_extension { rjfe_messages }
+		react_forbid_dom_props { rfdp_messages }
+		react_no_children_prop { rncp_messages }
+		react_no_adjacent_inline_elements { rnai_messages }
+		react_jsx_closing_tag_location { rjcl_messages }
+		react_iframe_missing_sandbox { rims_messages }
+		react_jsx_props_no_multi_spaces { rjps_messages }
+		react_jsx_props_no_spreading { rjpn_messages }
+		react_style_prop_object { rspo_messages }
+		react_jsx_max_props_per_line { rjmp_messages }
+		react_no_danger_with_children { rndc_messages }
+		react_no_unescaped_entities { rnue_messages }
+		react_jsx_max_depth { rjmd_messages }
+		react_jsx_pascal_case { rjpc_messages }
+		react_void_dom_elements_no_children { rvde_messages }
+		react_jsx_newline { rjnl_messages }
+		react_jsx_boolean_value { rjbv_messages }
+		react_button_has_type { rbht_messages }
+		react_jsx_curly_newline { rjcn_messages }
+		react_jsx_no_leaked_render { rjlr_messages }
+		react_jsx_handler_names { rjhn_messages }
+		react_jsx_fragments { rjfg_messages }
+		react_jsx_indent_props { rjip_messages }
+		react_jsx_no_useless_fragment { rjuf_messages }
+		react_jsx_one_expression_per_line { rjoe_messages }
+		react_jsx_wrap_multilines { rjwm_messages }
+		react_jsx_closing_bracket_location { rjcb_messages }
+		react_jsx_tag_spacing { rjts_messages }
+		react_jsx_curly_brace_presence { rjcp_messages }
+		react_jsx_curly_spacing { rjcs_messages }
+		react_jsx_indent { rjin_messages }
+		react_jsx_no_literals { rjli_messages }
+		react_jsx_sort_props { rjso_messages }
+		react_no_invalid_html_attribute { rnih_messages }
+		react_no_unknown_property { rnuk_messages }
+		react_no_array_index_key { rnak_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6463,6 +6831,156 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		jsx_a11y_alt_text {
 			return c.lint_jsx_a11y_alt_text(root, abs_path, mut stats)!
 		}
+		react_no_object_type_as_default_prop {
+			return c.lint_react_no_object_type_as_default_prop(root, abs_path, mut stats)!
+		}
+		react_require_render_return {
+			return c.lint_react_require_render_return(root, abs_path, mut stats)!
+		}
+		react_default_props_match_prop_types {
+			return c.lint_react_default_props_match_prop_types(root, abs_path, mut stats)!
+		}
+		react_prefer_read_only_props {
+			return c.lint_react_prefer_read_only_props(root, abs_path, mut stats)!
+		}
+		react_forbid_foreign_prop_types {
+			return c.lint_react_forbid_foreign_prop_types(root, abs_path, mut stats)!
+		}
+		react_no_arrow_function_lifecycle {
+			return c.lint_react_no_arrow_function_lifecycle(root, abs_path, mut stats)!
+		}
+		react_no_direct_mutation_state {
+			return c.lint_react_no_direct_mutation_state(root, abs_path, mut stats)!
+		}
+		react_prop_types {
+			return c.lint_react_prop_types(root, abs_path, mut stats)!
+		}
+		react_no_unused_prop_types {
+			return c.lint_react_no_unused_prop_types(root, abs_path, mut stats)!
+		}
+		react_prefer_exact_props {
+			return c.lint_react_prefer_exact_props(root, abs_path, mut stats)!
+		}
+		react_require_default_props {
+			return c.lint_react_require_default_props(root, abs_path, mut stats)!
+		}
+		react_static_property_placement {
+			return c.lint_react_static_property_placement(root, abs_path, mut stats)!
+		}
+		react_hook_use_state {
+			return c.lint_react_hook_use_state(root, abs_path, mut stats)!
+		}
+		react_forbid_component_props {
+			return c.lint_react_forbid_component_props(root, abs_path, mut stats)!
+		}
+		react_require_optimization {
+			return c.lint_react_require_optimization(root, abs_path, mut stats)!
+		}
+		react_no_typos {
+			return c.lint_react_no_typos(root, abs_path, mut stats)!
+		}
+		react_jsx_no_constructed_context_values {
+			return c.lint_react_jsx_no_constructed_context_values(root, abs_path, mut stats)!
+		}
+		react_display_name {
+			return c.lint_react_display_name(root, abs_path, mut stats)!
+		}
+		react_function_component_definition {
+			return c.lint_react_function_component_definition(root, abs_path, mut stats)!
+		}
+		react_forbid_prop_types {
+			return c.lint_react_forbid_prop_types(root, abs_path, mut stats)!
+		}
+		react_destructuring_assignment {
+			return c.lint_react_destructuring_assignment(root, abs_path, mut stats)!
+		}
+		react_prefer_stateless_function {
+			return c.lint_react_prefer_stateless_function(root, abs_path, mut stats)!
+		}
+		react_boolean_prop_naming {
+			return c.lint_react_boolean_prop_naming(root, abs_path, mut stats)!
+		}
+		react_sort_comp {
+			return c.lint_react_sort_comp(root, abs_path, mut stats)!
+		}
+		react_no_this_in_sfc {
+			return c.lint_react_no_this_in_sfc(root, abs_path, mut stats)!
+		}
+		react_no_unstable_nested_components {
+			return c.lint_react_no_unstable_nested_components(root, abs_path, mut stats)!
+		}
+		react_prefer_es6_class {
+			return c.lint_react_prefer_es6_class(root, abs_path, mut stats)!
+		}
+		react_no_multi_comp {
+			return c.lint_react_no_multi_comp(root, abs_path, mut stats)!
+		}
+		react_no_set_state {
+			return c.lint_react_no_set_state(root, abs_path, mut stats)!
+		}
+		react_jsx_no_bind {
+			return c.lint_react_jsx_no_bind(root, abs_path, mut stats)!
+		}
+		react_jsx_no_script_url {
+			return c.lint_react_jsx_no_script_url(root, abs_path, mut stats)!
+		}
+		react_no_deprecated {
+			return c.lint_react_no_deprecated(root, abs_path, mut stats)!
+		}
+		react_no_unused_state {
+			return c.lint_react_no_unused_state(root, abs_path, mut stats)!
+		}
+		react_no_unused_class_component_methods {
+			return c.lint_react_no_unused_class_component_methods(root, abs_path, mut stats)!
+		}
+		react_no_access_state_in_setstate {
+			return c.lint_react_no_access_state_in_setstate(root, abs_path, mut stats)!
+		}
+		react_no_unsafe {
+			return c.lint_react_no_unsafe(root, abs_path, mut stats)!
+		}
+		react_no_did_mount_set_state {
+			return c.lint_react_no_did_mount_set_state(root, abs_path, mut stats)!
+		}
+		react_no_did_update_set_state {
+			return c.lint_react_no_did_update_set_state(root, abs_path, mut stats)!
+		}
+		react_no_will_update_set_state {
+			return c.lint_react_no_will_update_set_state(root, abs_path, mut stats)!
+		}
+		react_no_redundant_should_component_update {
+			return c.lint_react_no_redundant_should_component_update(root, abs_path, mut stats)!
+		}
+		react_state_in_constructor {
+			return c.lint_react_state_in_constructor(root, abs_path, mut stats)!
+		}
+		react_sort_prop_types {
+			return c.lint_react_sort_prop_types(root, abs_path, mut stats)!
+		}
+		react_sort_default_props {
+			return c.lint_react_sort_default_props(root, abs_path, mut stats)!
+		}
+		react_jsx_sort_default_props {
+			return c.lint_react_jsx_sort_default_props(root, abs_path, mut stats)!
+		}
+		react_no_is_mounted {
+			return c.lint_react_no_is_mounted(root, abs_path, mut stats)!
+		}
+		react_no_string_refs {
+			return c.lint_react_no_string_refs(root, abs_path, mut stats)!
+		}
+		react_forward_ref_uses_ref {
+			return c.lint_react_forward_ref_uses_ref(root, abs_path, mut stats)!
+		}
+		react_no_find_dom_node {
+			return c.lint_react_no_find_dom_node(root, abs_path, mut stats)!
+		}
+		react_no_render_return_value {
+			return c.lint_react_no_render_return_value(root, abs_path, mut stats)!
+		}
+		react_checked_requires_onchange_or_readonly {
+			return c.lint_react_checked_requires_onchange_or_readonly(root, abs_path, mut stats)!
+		}
 		regexp_no_useless_escape {
 			return c.lint_regexp_no_useless_escape(root, abs_path, mut stats)!
 		}
@@ -6643,6 +7161,159 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		regexp_no_useless_flag {
 			return c.lint_regexp_no_useless_flag(root, abs_path, mut stats)!
 		}
+		react_jsx_uses_react {
+			return c.lint_react_jsx_uses(root, abs_path, mut stats)!
+		}
+		react_jsx_uses_vars {
+			return c.lint_react_jsx_uses(root, abs_path, mut stats)!
+		}
+		react_jsx_props_no_spread_multi {
+			return c.lint_react_jsx_props_no_spread_multi(root, abs_path, mut stats)!
+		}
+		react_react_in_jsx_scope {
+			return c.lint_react_react_in_jsx_scope(root, abs_path, mut stats)!
+		}
+		react_no_namespace {
+			return c.lint_react_no_namespace(root, abs_path, mut stats)!
+		}
+		react_jsx_no_comment_textnodes {
+			return c.lint_react_jsx_no_comment_textnodes(root, abs_path, mut stats)!
+		}
+		react_jsx_no_duplicate_props {
+			return c.lint_react_jsx_no_duplicate_props(root, abs_path, mut stats)!
+		}
+		react_jsx_first_prop_new_line {
+			return c.lint_react_jsx_first_prop_new_line(root, abs_path, mut stats)!
+		}
+		react_no_danger {
+			return c.lint_react_no_danger(root, abs_path, mut stats)!
+		}
+		react_jsx_space_before_closing {
+			return c.lint_react_jsx_space_before_closing(root, abs_path, mut stats)!
+		}
+		react_self_closing_comp {
+			return c.lint_react_self_closing_comp(root, abs_path, mut stats)!
+		}
+		react_jsx_equals_spacing {
+			return c.lint_react_jsx_equals_spacing(root, abs_path, mut stats)!
+		}
+		react_jsx_no_undef {
+			return c.lint_react_jsx_no_undef(root, abs_path, mut stats)!
+		}
+		react_jsx_child_element_spacing {
+			return c.lint_react_jsx_child_element_spacing(root, abs_path, mut stats)!
+		}
+		react_forbid_elements {
+			return c.lint_react_forbid_elements(root, abs_path, mut stats)!
+		}
+		react_jsx_filename_extension {
+			return c.lint_react_jsx_filename_extension(root, abs_path, mut stats)!
+		}
+		react_forbid_dom_props {
+			return c.lint_react_forbid_dom_props(root, abs_path, mut stats)!
+		}
+		react_no_children_prop {
+			return c.lint_react_no_children_prop(root, abs_path, mut stats)!
+		}
+		react_no_adjacent_inline_elements {
+			return c.lint_react_no_adjacent_inline_elements(root, abs_path, mut stats)!
+		}
+		react_jsx_closing_tag_location {
+			return c.lint_react_jsx_closing_tag_location(root, abs_path, mut stats)!
+		}
+		react_iframe_missing_sandbox {
+			return c.lint_react_iframe_missing_sandbox(root, abs_path, mut stats)!
+		}
+		react_jsx_props_no_multi_spaces {
+			return c.lint_react_jsx_props_no_multi_spaces(root, abs_path, mut stats)!
+		}
+		react_jsx_props_no_spreading {
+			return c.lint_react_jsx_props_no_spreading(root, abs_path, mut stats)!
+		}
+		react_style_prop_object {
+			return c.lint_react_style_prop_object(root, abs_path, mut stats)!
+		}
+		react_jsx_max_props_per_line {
+			return c.lint_react_jsx_max_props_per_line(root, abs_path, mut stats)!
+		}
+		react_no_danger_with_children {
+			return c.lint_react_no_danger_with_children(root, abs_path, mut stats)!
+		}
+		react_no_unescaped_entities {
+			return c.lint_react_no_unescaped_entities(root, abs_path, mut stats)!
+		}
+		react_jsx_max_depth {
+			return c.lint_react_jsx_max_depth(root, abs_path, mut stats)!
+		}
+		react_jsx_pascal_case {
+			return c.lint_react_jsx_pascal_case(root, abs_path, mut stats)!
+		}
+		react_void_dom_elements_no_children {
+			return c.lint_react_void_dom_elements_no_children(root, abs_path, mut stats)!
+		}
+		react_jsx_newline {
+			return c.lint_react_jsx_newline(root, abs_path, mut stats)!
+		}
+		react_jsx_boolean_value {
+			return c.lint_react_jsx_boolean_value(root, abs_path, mut stats)!
+		}
+		react_button_has_type {
+			return c.lint_react_button_has_type(root, abs_path, mut stats)!
+		}
+		react_jsx_curly_newline {
+			return c.lint_react_jsx_curly_newline(root, abs_path, mut stats)!
+		}
+		react_jsx_no_leaked_render {
+			return c.lint_react_jsx_no_leaked_render(root, abs_path, mut stats)!
+		}
+		react_jsx_handler_names {
+			return c.lint_react_jsx_handler_names(root, abs_path, mut stats)!
+		}
+		react_jsx_fragments {
+			return c.lint_react_jsx_fragments(root, abs_path, mut stats)!
+		}
+		react_jsx_indent_props {
+			return c.lint_react_jsx_indent_props(root, abs_path, mut stats)!
+		}
+		react_jsx_no_useless_fragment {
+			return c.lint_react_jsx_no_useless_fragment(root, abs_path, mut stats)!
+		}
+		react_jsx_one_expression_per_line {
+			return c.lint_react_jsx_one_expression_per_line(root, abs_path, mut stats)!
+		}
+		react_jsx_wrap_multilines {
+			return c.lint_react_jsx_wrap_multilines(root, abs_path, mut stats)!
+		}
+		react_jsx_closing_bracket_location {
+			return c.lint_react_jsx_closing_bracket_location(root, abs_path, mut stats)!
+		}
+		react_jsx_tag_spacing {
+			return c.lint_react_jsx_tag_spacing(root, abs_path, mut stats)!
+		}
+		react_jsx_curly_brace_presence {
+			return c.lint_react_jsx_curly_brace_presence(root, abs_path, mut stats)!
+		}
+		react_jsx_curly_spacing {
+			return c.lint_react_jsx_curly_spacing(root, abs_path, mut stats)!
+		}
+		react_jsx_indent {
+			return c.lint_react_jsx_indent(root, abs_path, mut stats)!
+		}
+		react_jsx_no_literals {
+			return c.lint_react_jsx_no_literals(root, abs_path, mut stats)!
+		}
+		react_jsx_sort_props {
+			return c.lint_react_jsx_sort_props(root, abs_path, mut stats)!
+		}
+		react_no_invalid_html_attribute {
+			return c.lint_react_no_invalid_html_attribute(root, abs_path, mut stats)!
+		}
+		react_no_unknown_property {
+			return c.lint_react_no_unknown_property(root, abs_path, mut stats)!
+		}
+		react_no_array_index_key {
+			return c.lint_react_no_array_index_key(root, abs_path, mut stats)!
+		}
 		else { return error('unknown rule: ${rule}') }
 	}
 }
@@ -6787,6 +7458,10 @@ mut:
 	file_es_by_ts map[u64]int
 	// rx_file holds the regular expressions of the file for the `regexp/*` rules (regexp_utils.v).
 	rx_file RxFile
+	// file_rea is what the `react/*` rules share of the file (react_file.v), built on first use;
+	// rea_versions are the versions of React installed for each folder.
+	file_rea     &ReaFile = unsafe { nil }
+	rea_versions map[string]string
 	// rx_refa_tables are the character tables of the `regexp/*` rules (rx_tables).
 	rx_refa_tables        &refa.Tables = unsafe { nil }
 	file_code_paths       codepath.Analysis

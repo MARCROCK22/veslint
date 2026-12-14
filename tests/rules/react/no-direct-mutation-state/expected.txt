@@ -1,0 +1,10 @@
+tests/rules/react/no-direct-mutation-state/cases.tsx:9:13	react/no-direct-mutation-state	noDirectMutation	Do not mutate state directly. Use setState().
+tests/rules/react/no-direct-mutation-state/cases.tsx:10:5	react/no-direct-mutation-state	noDirectMutation	Do not mutate state directly. Use setState().
+tests/rules/react/no-direct-mutation-state/cases.tsx:13:3	react/no-direct-mutation-state	noDirectMutation	Do not mutate state directly. Use setState().
+tests/rules/react/no-direct-mutation-state/cases.tsx:14:3	react/no-direct-mutation-state	noDirectMutation	Do not mutate state directly. Use setState().
+tests/rules/react/no-direct-mutation-state/cases.tsx:15:3	react/no-direct-mutation-state	noDirectMutation	Do not mutate state directly. Use setState().
+tests/rules/react/no-direct-mutation-state/cases.tsx:16:3	react/no-direct-mutation-state	noDirectMutation	Do not mutate state directly. Use setState().
+tests/rules/react/no-direct-mutation-state/cases.tsx:17:5	react/no-direct-mutation-state	noDirectMutation	Do not mutate state directly. Use setState().
+tests/rules/react/no-direct-mutation-state/cases.tsx:18:3	react/no-direct-mutation-state	noDirectMutation	Do not mutate state directly. Use setState().
+tests/rules/react/no-direct-mutation-state/cases.tsx:22:13	react/no-direct-mutation-state	noDirectMutation	Do not mutate state directly. Use setState().
+tests/rules/react/no-direct-mutation-state/cases.tsx:24:43	react/no-direct-mutation-state	noDirectMutation	Do not mutate state directly. Use setState().

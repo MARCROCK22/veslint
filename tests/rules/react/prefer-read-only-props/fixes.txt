@@ -1,0 +1,7 @@
+tests/rules/react/prefer-read-only-props/cases.tsx:4:16	react/prefer-read-only-props	readOnlyProp	Prop 'a' should be read-only.	fix	67	67	readonly 	end	4	26
+tests/rules/react/prefer-read-only-props/cases.tsx:4:47	react/prefer-read-only-props	readOnlyProp	Prop 'c' should be read-only.	fix	98	98	readonly 	end	4	61
+tests/rules/react/prefer-read-only-props/cases.tsx:6:20	react/prefer-read-only-props	readOnlyProp	Prop 'name' should be read-only.	fix	200	200	readonly 	end	6	33
+tests/rules/react/prefer-read-only-props/cases.tsx:6:58	react/prefer-read-only-props	readOnlyProp	Prop 'quoted-name' should be read-only.	fix	238	238	readonly 	end	6	79
+tests/rules/react/prefer-read-only-props/cases.tsx:8:28	react/prefer-read-only-props	readOnlyProp	Prop 'a' should be read-only.	fix	347	347	readonly 	end	8	38
+tests/rules/react/prefer-read-only-props/cases.tsx:8:39	react/prefer-read-only-props	readOnlyProp	Prop 'b' should be read-only.	fix	358	358	readonly 	end	8	55
+tests/rules/react/prefer-read-only-props/cases.tsx:9:21	react/prefer-read-only-props	readOnlyProp	Prop 'a' should be read-only.	fix	434	434	readonly 	end	9	30

@@ -336,9 +336,17 @@ fn source_tokens_visit(node C.vt_node, src string, mut out []SourceToken) bool {
 	}
 	text := src_view(src, start, end)
 	if text in source_token_split_leaves {
-		for i in start .. end {
+		// In `<//* a */b>` TypeScript's scanner takes the slash for the start of a comment.
+		last := if text == '</' && end < src.len && src[end] == `/` { start + 1 } else { end }
+		for i in start .. last {
 			out << SourceToken{i, i + 1, .punctuator, node}
 		}
+		return false
+	}
+	if text[0] == `/` && text[text.len - 1] == `>` && node_kind(node) == '/>' {
+		// TypeScript allows white space and comments in it: `<a / >`.
+		out << SourceToken{start, start + 1, .punctuator, node}
+		out << SourceToken{end - 1, end, .punctuator, node}
 		return false
 	}
 	out << SourceToken{start, end, if source_token_is_name(node, text) {

@@ -1,0 +1,5 @@
+tests/rules/react/forward-ref-uses-ref/cases.tsx:5:29	react/forward-ref-uses-ref	missingRefParameter	forwardRef is used with this component but no ref parameter is set
+tests/rules/react/forward-ref-uses-ref/cases.tsx:6:35	react/forward-ref-uses-ref	missingRefParameter	forwardRef is used with this component but no ref parameter is set
+tests/rules/react/forward-ref-uses-ref/cases.tsx:7:35	react/forward-ref-uses-ref	missingRefParameter	forwardRef is used with this component but no ref parameter is set
+tests/rules/react/forward-ref-uses-ref/cases.tsx:8:29	react/forward-ref-uses-ref	missingRefParameter	forwardRef is used with this component but no ref parameter is set
+tests/rules/react/forward-ref-uses-ref/cases.tsx:9:50	react/forward-ref-uses-ref	missingRefParameter	forwardRef is used with this component but no ref parameter is set

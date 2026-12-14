@@ -1,0 +1,8 @@
+tests/rules/react/jsx-equals-spacing/always/cases.tsx:2:36	react/jsx-equals-spacing	needSpaceBefore	A space is required before '='	fix	59	59	 
+tests/rules/react/jsx-equals-spacing/always/cases.tsx:2:46	react/jsx-equals-spacing	needSpaceAfter	A space is required after '='	fix	70	70	 
+tests/rules/react/jsx-equals-spacing/always/cases.tsx:2:54	react/jsx-equals-spacing	needSpaceBefore	A space is required before '='	fix	77	77	 
+tests/rules/react/jsx-equals-spacing/always/cases.tsx:2:54	react/jsx-equals-spacing	needSpaceAfter	A space is required after '='	fix	78	78	 
+tests/rules/react/jsx-equals-spacing/cases.tsx:2:27	react/jsx-equals-spacing	noSpaceBefore	There should be no space before '='	fix	49	50	
+tests/rules/react/jsx-equals-spacing/cases.tsx:2:27	react/jsx-equals-spacing	noSpaceAfter	There should be no space after '='	fix	51	52	
+tests/rules/react/jsx-equals-spacing/cases.tsx:2:36	react/jsx-equals-spacing	noSpaceAfter	There should be no space after '='	fix	60	61	
+tests/rules/react/jsx-equals-spacing/cases.tsx:2:46	react/jsx-equals-spacing	noSpaceBefore	There should be no space before '='	fix	68	69	

@@ -1,0 +1,3 @@
+tests/rules/react/prefer-es6-class/cases.tsx:3:35	react/prefer-es6-class	shouldUseES6Class	Component should use es6 class instead of createClass	end	3	67
+tests/rules/react/prefer-es6-class/never/cases.tsx:3:8	react/prefer-es6-class	shouldUseCreateClass	Component should use createClass instead of es6 class	end	3	42
+tests/rules/react/prefer-es6-class/never/cases.tsx:4:8	react/prefer-es6-class	shouldUseCreateClass	Component should use createClass instead of es6 class	end	4	50

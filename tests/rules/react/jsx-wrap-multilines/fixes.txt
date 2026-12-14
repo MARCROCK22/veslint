@@ -1,0 +1,21 @@
+tests/rules/react/jsx-wrap-multilines/cases.tsx:3:18	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	65	84	(<App>\n  text\n</App>)	end	5	7
+tests/rules/react/jsx-wrap-multilines/cases.tsx:11:5	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	163	182	(<App>\n  text\n</App>)	end	13	7
+tests/rules/react/jsx-wrap-multilines/cases.tsx:15:10	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	215	238	(<App>\n    text\n  </App>)	end	17	9
+tests/rules/react/jsx-wrap-multilines/cases.tsx:19:24	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	265	284	(<App>\n  text\n</App>)	end	21	7
+tests/rules/react/jsx-wrap-multilines/cases.tsx:25:24	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	354	373	(<App>\n  text\n</App>)	end	27	7
+tests/rules/react/jsx-wrap-multilines/lines/cases.tsx:3:18	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	65	84	(\n<App>\n  text\n</App>\n)	end	5	7
+tests/rules/react/jsx-wrap-multilines/lines/cases.tsx:6:19	react/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines	fix	104	123	\n<App>\n  text\n</App>\n	end	8	7
+tests/rules/react/jsx-wrap-multilines/lines/cases.tsx:10:3	react/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines	fix	147	170	<App>\n    text\n  </App>\n	end	12	9
+tests/rules/react/jsx-wrap-multilines/lines/cases.tsx:14:3	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	194	222	&& (\n  <App>\n    text\n  </App>\n)	end	16	9
+tests/rules/react/jsx-wrap-multilines/lines/cases.tsx:20:7	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	258	302	{(\n      <App>\n        text\n      </App>\n    )	end	22	13
+tests/rules/react/jsx-wrap-multilines/lines/cases.tsx:24:10	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	313	340	(\n<App>\n      text\n    </App>\n)	end	26	11
+tests/rules/react/jsx-wrap-multilines/lines/cases.tsx:29:7	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	355	395	&& (\n      <App>\n        text\n      </App>\n    )	end	31	13
+tests/rules/react/jsx-wrap-multilines/lines/cases.tsx:33:9	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	414	445	(\n<App>\n        text\n      </App>\n)	end	35	13
+tests/rules/react/jsx-wrap-multilines/lines/cases.tsx:37:9	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	454	507	why (\n        <App>\n          text\n        </App>\n      )	end	39	15
+tests/rules/react/jsx-wrap-multilines/lines/cases.tsx:43:5	react/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX	fix	541	575	=> (\n    <App>\n      text\n    </App>\n  )	end	45	11
+tests/rules/react/jsx-wrap-multilines/never/cases.tsx:4:3	react/jsx-wrap-multilines	extraParens	Expected no parentheses around multilines JSX	fix	65	94	<App>\n    text\n  </App>	end	6	9
+tests/rules/react/jsx-wrap-multilines/never/cases.tsx:8:19	react/jsx-wrap-multilines	extraParens	Expected no parentheses around multilines JSX	fix	113	122	<App />	end	8	26
+tests/rules/react/jsx-wrap-multilines/never/cases.tsx:10:3	react/jsx-wrap-multilines	extraParens	Expected no parentheses around multilines JSX	fix	148	161	<App />	end	10	10
+tests/rules/react/jsx-wrap-multilines/never/cases.tsx:12:25	react/jsx-wrap-multilines	extraParens	Expected no parentheses around multilines JSX	fix	186	195	<App />	end	12	32
+tests/rules/react/jsx-wrap-multilines/never/cases.tsx:13:29	react/jsx-wrap-multilines	extraParens	Expected no parentheses around multilines JSX	fix	234	241	<b />	end	13	34
+tests/rules/react/jsx-wrap-multilines/never/cases.tsx:15:3	react/jsx-wrap-multilines	extraParens	Expected no parentheses around multilines JSX	fix	270	283	<App />	end	15	10

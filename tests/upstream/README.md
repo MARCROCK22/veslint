@@ -317,8 +317,9 @@ with ESLint 10.15.0, typescript-eslint's parser and the published plugin:
 (every rule of eslint-plugin-react and eslint-plugin-jsx-a11y, ported or not: `bun
 tools/gen_upstream_cases.mjs react/` generates those of all the rules of a plugin and prints these
 counts). The RuleTester of these tests makes one pass of fixes and does not report unused disable
-directives. A case may test a rule of ESLint core (`rule`: `react/jsx-uses-vars` and
-`react/jsx-uses-react` run no-unused-vars, with the plugin's rule turned on by a comment).
+directives. A case may test another rule (`rule`: `react/jsx-uses-vars` and `react/jsx-uses-react`
+run no-unused-vars, with the plugin's rule turned on by a comment; that of typescript-eslint, the
+one veslint has, for ESLint core's).
 
 eslint-plugin-react 7.37.5 does not support ESLint 10, which removed methods of the rule context and
 of the source code it calls. As it is:

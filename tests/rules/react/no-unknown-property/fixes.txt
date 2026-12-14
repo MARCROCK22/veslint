@@ -1,0 +1,21 @@
+tests/rules/react/no-unknown-property/cases.tsx:2:23	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'class' found, use 'className' instead	fix	46	51	className	end	2	32
+tests/rules/react/no-unknown-property/cases.tsx:2:33	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'for' found, use 'htmlFor' instead	fix	56	59	htmlFor	end	2	40
+tests/rules/react/no-unknown-property/cases.tsx:3:23	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'onclick' found, use 'onClick' instead	fix	104	111	onClick	end	3	37
+tests/rules/react/no-unknown-property/cases.tsx:3:53	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'OnClick' found, use 'onClick' instead	fix	134	141	onClick	end	3	67
+tests/rules/react/no-unknown-property/cases.tsx:7:41	react/no-unknown-property	unknownProp	Unknown property 'data-xml-a' found	end	7	51
+tests/rules/react/no-unknown-property/cases.tsx:7:67	react/no-unknown-property	unknownProp	Unknown property 'aria-foo' found	end	7	79
+tests/rules/react/no-unknown-property/cases.tsx:8:23	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'stroke-width' found, use 'strokeWidth' instead	fix	385	397	strokeWidth	end	8	39
+tests/rules/react/no-unknown-property/cases.tsx:8:52	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'xlink:href' found, use 'xlinkHref' instead	fix	414	424	xlinkHref	end	8	66
+tests/rules/react/no-unknown-property/cases.tsx:9:23	react/no-unknown-property	invalidPropOnTag	Invalid property 'fill' found on tag 'div', but it is only allowed on: altGlyph, circle, ellipse, g, line, marker, mask, path, polygon, polyline, rect, svg, symbol, text, textPath, tref, tspan, use, animate, animateColor, animateMotion, animateTransform, set	end	9	31
+tests/rules/react/no-unknown-property/cases.tsx:9:32	react/no-unknown-property	invalidPropOnTag	Invalid property 'download' found on tag 'div', but it is only allowed on: a, area	end	9	40
+tests/rules/react/no-unknown-property/cases.tsx:9:41	react/no-unknown-property	invalidPropOnTag	Invalid property 'crossOrigin' found on tag 'div', but it is only allowed on: script, img, video, audio, link, image	end	9	56
+tests/rules/react/no-unknown-property/cases.tsx:10:23	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'crossorigin' found, use 'crossOrigin' instead	fix	542	553	crossOrigin	end	10	38
+tests/rules/react/no-unknown-property/cases.tsx:10:39	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'srcset' found, use 'srcSet' instead	fix	558	564	srcSet	end	10	49
+tests/rules/react/no-unknown-property/cases.tsx:10:50	react/no-unknown-property	unknownProp	Unknown property 'foo' found	end	10	57
+tests/rules/react/no-unknown-property/cases.tsx:14:44	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'onpointerup' found, use 'onPointerUp' instead	fix	777	788	onPointerUp	end	14	62
+tests/rules/react/no-unknown-property/cases.tsx:14:78	react/no-unknown-property	unknownProp	Unknown property 'allowTransparency' found	end	14	95
+tests/rules/react/no-unknown-property/cases.tsx:16:57	react/no-unknown-property	unknownProp	Unknown property 'onclose' found	end	16	71
+tests/rules/react/no-unknown-property/cases.tsx:17:25	react/no-unknown-property	unknownProp	Unknown property 'playsinline' found	end	17	36
+tests/rules/react/no-unknown-property/cases.tsx:17:80	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'autoplay' found, use 'autoPlay' instead	fix	1041	1049	autoPlay	end	17	88
+tests/rules/react/no-unknown-property/options/cases.tsx:1:41	react/no-unknown-property	unknownPropWithStandardName	Unknown property 'for' found, use 'htmlFor' instead	fix	40	43	htmlFor	end	1	48
+tests/rules/react/no-unknown-property/options/cases.tsx:1:49	react/no-unknown-property	dataLowercaseRequired	React does not recognize data-* props with uppercase characters on a DOM element. Found 'data-fooBar', use 'data-foobar' instead	end	1	64

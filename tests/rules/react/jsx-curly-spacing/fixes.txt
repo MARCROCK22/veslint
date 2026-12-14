@@ -1,0 +1,39 @@
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:3:27	react/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	75	75	 
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:3:31	react/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	78	78	 
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:3:42	react/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	89	89	 
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:3:63	react/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	111	112	
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:3:74	react/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	120	121	
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:3:76	react/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	124	124	 
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:3:80	react/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	127	127	 
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:3:86	react/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	133	133	 
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:4:27	react/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	169	172	 
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:6:1	react/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	175	176	 
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:8:1	react/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	197	203	  // b
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:8:3	react/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	206	209	 
+tests/rules/react/jsx-curly-spacing/always/cases.tsx:10:1	react/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	212	213	 
+tests/rules/react/jsx-curly-spacing/cases.tsx:3:27	react/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	75	76	
+tests/rules/react/jsx-curly-spacing/cases.tsx:3:33	react/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	79	80	
+tests/rules/react/jsx-curly-spacing/cases.tsx:3:53	react/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	99	100	
+tests/rules/react/jsx-curly-spacing/cases.tsx:3:55	react/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	103	104	
+tests/rules/react/jsx-curly-spacing/cases.tsx:6:7	react/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	168	169	
+tests/rules/react/jsx-curly-spacing/cases.tsx:6:29	react/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	188	189	
+tests/rules/react/jsx-curly-spacing/cases.tsx:6:35	react/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	196	197	
+tests/rules/react/jsx-curly-spacing/cases.tsx:6:46	react/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	205	206	
+tests/rules/react/jsx-curly-spacing/never/cases.tsx:3:27	react/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	75	76	
+tests/rules/react/jsx-curly-spacing/never/cases.tsx:3:43	react/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	89	90	
+tests/rules/react/jsx-curly-spacing/never/cases.tsx:3:49	react/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	97	97	 
+tests/rules/react/jsx-curly-spacing/never/cases.tsx:3:58	react/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	105	105	 
+tests/rules/react/jsx-curly-spacing/never/cases.tsx:3:74	react/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	121	121	 
+tests/rules/react/jsx-curly-spacing/never/cases.tsx:4:27	react/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	154	157	
+tests/rules/react/jsx-curly-spacing/never/cases.tsx:6:1	react/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	160	161	
+tests/rules/react/jsx-curly-spacing/never/cases.tsx:6:7	react/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	168	169	
+tests/rules/react/jsx-curly-spacing/never/cases.tsx:9:1	react/jsx-curly-spacing	noNewlineBefore	There should be no newline before '}'	fix	182	193	\n  /* b */
+tests/rules/react/jsx-curly-spacing/never/cases.tsx:9:7	react/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	200	211	/* a */ 
+tests/rules/react/jsx-curly-spacing/parts/cases.tsx:3:27	react/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	75	75	 
+tests/rules/react/jsx-curly-spacing/parts/cases.tsx:3:31	react/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	78	78	 
+tests/rules/react/jsx-curly-spacing/parts/cases.tsx:3:33	react/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	81	82	
+tests/rules/react/jsx-curly-spacing/parts/cases.tsx:3:39	react/jsx-curly-spacing	noSpaceBefore	There should be no space before '}'	fix	85	86	
+tests/rules/react/jsx-curly-spacing/parts/cases.tsx:3:40	react/jsx-curly-spacing	noNewlineAfter	There should be no newline after '{'	fix	88	91	
+tests/rules/react/jsx-curly-spacing/parts/cases.tsx:5:27	react/jsx-curly-spacing	spaceNeededAfter	A space is required after '{'	fix	130	130	 
+tests/rules/react/jsx-curly-spacing/parts/cases.tsx:5:36	react/jsx-curly-spacing	spaceNeededBefore	A space is required before '}'	fix	138	138	 
+tests/rules/react/jsx-curly-spacing/parts/cases.tsx:5:40	react/jsx-curly-spacing	noSpaceAfter	There should be no space after '{'	fix	143	144	

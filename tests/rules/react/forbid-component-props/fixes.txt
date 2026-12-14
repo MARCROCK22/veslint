@@ -1,0 +1,15 @@
+tests/rules/react/forbid-component-props/cases.tsx:5:7	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components	end	5	20
+tests/rules/react/forbid-component-props/cases.tsx:6:7	react/forbid-component-props	propIsForbidden	Prop "style" is forbidden on Components	end	6	17
+tests/rules/react/forbid-component-props/cases.tsx:6:25	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components	end	6	34
+tests/rules/react/forbid-component-props/cases.tsx:7:11	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components	end	7	24
+tests/rules/react/forbid-component-props/cases.tsx:8:12	react/forbid-component-props	propIsForbidden	Prop "style" is forbidden on Components	end	8	21
+tests/rules/react/forbid-component-props/cases.tsx:11:11	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components	end	11	24
+tests/rules/react/forbid-component-props/lists/cases.tsx:4:7	react/forbid-component-props	propIsForbidden	Prop "id" is forbidden on Components	end	4	13
+tests/rules/react/forbid-component-props/lists/cases.tsx:4:28	react/forbid-component-props	error	No style	end	4	38
+tests/rules/react/forbid-component-props/lists/cases.tsx:5:7	react/forbid-component-props	propIsForbidden	Prop "id" is forbidden on Components	end	5	13
+tests/rules/react/forbid-component-props/lists/cases.tsx:5:14	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components	end	5	27
+tests/rules/react/forbid-component-props/lists/cases.tsx:5:39	react/forbid-component-props	error	No data	end	5	49
+tests/rules/react/forbid-component-props/lists/cases.tsx:7:7	react/forbid-component-props	error	No style	end	7	17
+tests/rules/react/forbid-component-props/lists/cases.tsx:7:18	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components	end	7	31
+tests/rules/react/forbid-component-props/lists/cases.tsx:8:11	react/forbid-component-props	propIsForbidden	Prop "onClick" is forbidden on Components	end	8	24
+tests/rules/react/forbid-component-props/lists/cases.tsx:8:25	react/forbid-component-props	propIsForbidden	Prop "className" is forbidden on Components	end	8	38

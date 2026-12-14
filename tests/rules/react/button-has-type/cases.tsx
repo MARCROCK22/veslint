@@ -1,0 +1,24 @@
+import React, { createElement } from 'react';
+
+const kind = 'submit';
+export const without = <button>Send</button>;
+export const right = <button type="submit">Send</button>;
+export const wrong = <button type="foo">Send</button>;
+export const empty = <button type="">Send</button>;
+export const bare = <button type>Send</button>;
+export const variable = <button type={kind}>Send</button>;
+export const text = <button type={'reset'}>Send</button>;
+export const template = <button type={`menu`}>Send</button>;
+export const holes = <button type={`${kind}`}>Send</button>;
+export const choice = <button type={kind ? 'button' : 'other'}>Send</button>;
+export const nested = <button type={kind ? (kind === 'a' ? 'b' : 'reset') : kind}>Send</button>;
+export const member = <button type={'constructor'}>Send</button>;
+export const number = <button type={1}>Send</button>;
+export const spread = <button {...{ type: 'foo' }}>Send</button>;
+export const spreadChoice = <button {...{ type: kind ? 'foo' : 'button' }}>Send</button>;
+export const component = <Button type="foo">Send</Button>;
+export const call = React.createElement('button', { type: 'foo' }, 'Send');
+export const callWithout = React.createElement('button', { className: 'a' });
+export const callBare = createElement('button');
+export const callRight = React.createElement('button', { type: 'button' });
+declare const Button: any;

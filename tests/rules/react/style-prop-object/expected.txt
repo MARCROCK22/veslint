@@ -1,0 +1,6 @@
+tests/rules/react/style-prop-object/cases.tsx:7:23	react/style-prop-object	stylePropNotObject	Style prop value must be an object
+tests/rules/react/style-prop-object/cases.tsx:8:23	react/style-prop-object	stylePropNotObject	Style prop value must be an object
+tests/rules/react/style-prop-object/cases.tsx:9:30	react/style-prop-object	stylePropNotObject	Style prop value must be an object
+tests/rules/react/style-prop-object/cases.tsx:14:54	react/style-prop-object	stylePropNotObject	Style prop value must be an object
+tests/rules/react/style-prop-object/cases.tsx:15:54	react/style-prop-object	stylePropNotObject	Style prop value must be an object
+tests/rules/react/style-prop-object/options/cases.tsx:5:23	react/style-prop-object	stylePropNotObject	Style prop value must be an object

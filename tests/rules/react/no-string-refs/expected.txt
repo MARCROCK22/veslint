@@ -1,0 +1,6 @@
+tests/rules/react/no-string-refs/cases.tsx:5:25	react/no-string-refs	stringInRefDeprecated	Using string literals in ref attributes is deprecated.
+tests/rules/react/no-string-refs/cases.tsx:5:49	react/no-string-refs	stringInRefDeprecated	Using string literals in ref attributes is deprecated.
+tests/rules/react/no-string-refs/cases.tsx:5:131	react/no-string-refs	stringInRefDeprecated	Using string literals in ref attributes is deprecated.
+tests/rules/react/no-string-refs/templates/cases.tsx:1:25	react/no-string-refs	stringInRefDeprecated	Using string literals in ref attributes is deprecated.
+tests/rules/react/no-string-refs/templates/cases.tsx:1:42	react/no-string-refs	stringInRefDeprecated	Using string literals in ref attributes is deprecated.
+tests/rules/react/no-string-refs/templates/cases.tsx:1:90	react/no-string-refs	stringInRefDeprecated	Using string literals in ref attributes is deprecated.

@@ -125,65 +125,9 @@ fn (mut c Checker) rhe_identifier(r &RheRule, reference int) int {
 	return c.es_index_of(r.t, r.tree.references[reference].identifier) or { -1 }
 }
 
-// rhe_write_expr is `reference.writeExpr`, -1 for none. A pattern gives its identifier one
-// reference for each default value around it, the outermost first, and then the one of the value it
-// takes apart.
+// rhe_write_expr is `reference.writeExpr`, -1 for none (rh_write_expr).
 fn (mut c Checker) rhe_write_expr(r &RheRule, reference int) int {
-	ref := r.tree.references[reference]
-	if !ref.write {
-		return -1
-	}
-	t := r.t
-	mut node := c.rhe_identifier(r, reference)
-	if node < 0 {
-		return -1
-	}
-	if rh_is_shorthand_key(t, node) {
-		node = rh_child(t, t.nodes[node].parent, .value)
-		if rh_is(t, node, .assignment_pattern) {
-			node = rh_child(t, node, .left)
-		}
-	}
-	mut defaults := []int{} // the innermost first
-	mut value := -1
-	for {
-		parent := t.nodes[node].parent
-		if parent < 0 {
-			break
-		}
-		typ := t.typ(parent)
-		if typ == .assignment_pattern {
-			defaults << rh_child(t, parent, .right)
-		} else if typ == .variable_declarator {
-			value = rh_child(t, parent, .init)
-			if value < 0 {
-				// for (const name of value)
-				value = rh_child(t, t.nodes[t.nodes[parent].parent].parent, .right)
-			}
-			break
-		} else if typ in [.assignment_expression, .for_in_statement, .for_of_statement] {
-			value = rh_child(t, parent, .right)
-			break
-		} else if typ in [.update_expression, .function_declaration, .function_expression,
-			.arrow_function_expression, .catch_clause] {
-			break
-		}
-		node = parent
-	}
-	if defaults.len == 0 {
-		return value
-	}
-	key := rh_reference_key(ref)
-	mut nth := 0
-	for other in r.tree.scopes[ref.from].references {
-		if other == reference {
-			break
-		}
-		if r.tree.references[other].write && rh_reference_key(r.tree.references[other]) == key {
-			nth++
-		}
-	}
-	return if nth < defaults.len { defaults[defaults.len - 1 - nth] } else { value }
+	return rh_write_expr(r.t, r.tree, c.rhe_identifier(r, reference), reference)
 }
 
 // rhe_def_node is the VariableDeclarator of the definition of a variable, or the function or the

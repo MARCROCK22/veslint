@@ -1,0 +1,3 @@
+tests/rules/react/react-in-jsx-scope/cases.tsx:1:18	react/react-in-jsx-scope	notInScope	'React' must be in scope when using JSX	end	1	25
+tests/rules/react/react-in-jsx-scope/cases.tsx:2:18	react/react-in-jsx-scope	notInScope	'React' must be in scope when using JSX	end	2	20
+tests/rules/react/react-in-jsx-scope/pragma/cases.tsx:2:18	react/react-in-jsx-scope	notInScope	'Preact' must be in scope when using JSX	end	2	25

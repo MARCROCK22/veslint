@@ -1,0 +1,8 @@
+tests/rules/react/no-multi-comp/cases.tsx:5:8	react/no-multi-comp	onlyOneComponent	Declare only one React component per file	end	5	72
+tests/rules/react/no-multi-comp/cases.tsx:6:35	react/no-multi-comp	onlyOneComponent	Declare only one React component per file	end	6	67
+tests/rules/react/no-multi-comp/cases.tsx:7:18	react/no-multi-comp	onlyOneComponent	Declare only one React component per file	end	7	31
+tests/rules/react/no-multi-comp/cases.tsx:8:18	react/no-multi-comp	onlyOneComponent	Declare only one React component per file	end	8	43
+tests/rules/react/no-multi-comp/cases.tsx:9:18	react/no-multi-comp	onlyOneComponent	Declare only one React component per file	end	9	102
+tests/rules/react/no-multi-comp/cases.tsx:9:29	react/no-multi-comp	onlyOneComponent	Declare only one React component per file	end	9	101
+tests/rules/react/no-multi-comp/cases.tsx:10:21	react/no-multi-comp	onlyOneComponent	Declare only one React component per file	end	10	43
+tests/rules/react/no-multi-comp/stateless/cases.tsx:7:8	react/no-multi-comp	onlyOneComponent	Declare only one React component per file	end	7	72

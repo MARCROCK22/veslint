@@ -1,0 +1,18 @@
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:2:23	react/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:3:23	react/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:3:26	react/jsx-one-expression-per-line	moveToNewLine	`one` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:3:33	react/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:3:38	react/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:6:10	react/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:7:10	react/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:7:17	react/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:8:9	react/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:9:17	react/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:13:23	react/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:15:21	react/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/child/cases.tsx:3:23	react/jsx-one-expression-per-line	moveToNewLine	`a` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/elements/cases.tsx:2:23	react/jsx-one-expression-per-line	moveToNewLine	`text ` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/elements/cases.tsx:2:28	react/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/literal/cases.tsx:2:23	react/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/literal/cases.tsx:3:23	react/jsx-one-expression-per-line	moveToNewLine	`text ` must be placed on a new line
+tests/rules/react/jsx-one-expression-per-line/literal/cases.tsx:3:28	react/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line

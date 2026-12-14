@@ -135,8 +135,8 @@ function configOf(rule, c, root, defaults = {}) {
       // (ESLint 10's RuleTester), nor do those of the React plugins.
       // The linterOptions of a case (`noInlineConfig`) under those.
       linterOptions: { reportUnusedDisableDirectives: rule.startsWith('unicorn/') || rule.startsWith('@eslint-community/eslint-comments/') || isReact(rule) ? 0 : 1, ...c.linterOptions },
-      plugins: { ...standInPlugins(c.plugins), ...(prefix ? { [prefix]: plugin } : {}) },
-      // A case of eslint-plugin-react's tests may test a rule of ESLint core (jsx-uses-vars' run
+      plugins: { ...standInPlugins(c.plugins), ...(prefix ? { [prefix]: plugin } : {}), ...(c.rule?.startsWith('@typescript-eslint/') ? { '@typescript-eslint': tseslint.plugin } : {}) },
+      // A case of eslint-plugin-react's tests may test another rule (jsx-uses-vars' run
       // no-unused-vars, with the plugin's rule turned on by a comment).
       rules: { [c.rule ?? rule]: ['error', ...(c.options ?? [])] },
       settings: c.settings ?? {},

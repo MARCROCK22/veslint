@@ -1,0 +1,3 @@
+tests/rules/react/no-is-mounted/cases.tsx:3:40	react/no-is-mounted	noIsMounted	Do not use isMounted	end	3	54
+tests/rules/react/no-is-mounted/cases.tsx:3:66	react/no-is-mounted	noIsMounted	Do not use isMounted	end	3	80
+tests/rules/react/no-is-mounted/cases.tsx:4:30	react/no-is-mounted	noIsMounted	Do not use isMounted	end	4	44

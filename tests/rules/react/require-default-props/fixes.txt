@@ -1,0 +1,13 @@
+tests/rules/react/require-default-props/arguments/cases.tsx:3:21	react/require-default-props	shouldAssignObjectDefault	propType "a" is not required, but has no corresponding default argument value.	end	3	22
+tests/rules/react/require-default-props/arguments/cases.tsx:3:31	react/require-default-props	noDefaultWithRequired	propType "c" is required and should not have a defaultProps declaration.	end	3	36
+tests/rules/react/require-default-props/arguments/cases.tsx:4:19	react/require-default-props	destructureInSignature	Must destructure props in the function signature to initialize an optional prop.	end	4	51
+tests/rules/react/require-default-props/arguments/cases.tsx:5:8	react/require-default-props	noDefaultPropsWithFunction	Don’t use defaultProps with function components.	end	5	68
+tests/rules/react/require-default-props/arguments/cases.tsx:5:21	react/require-default-props	shouldAssignObjectDefault	propType "a" is not required, but has no corresponding default argument value.	end	5	22
+tests/rules/react/require-default-props/arguments/cases.tsx:8:23	react/require-default-props	noDefaultWithRequired	propType "a" is required and should not have a defaultProps declaration.	end	8	53
+tests/rules/react/require-default-props/arguments/cases.tsx:8:55	react/require-default-props	shouldHaveDefault	propType "b" is not required, but has no corresponding defaultProps declaration.	end	8	74
+tests/rules/react/require-default-props/cases.tsx:5:23	react/require-default-props	shouldHaveDefault	propType "a" is not required, but has no corresponding defaultProps declaration.	end	5	42
+tests/rules/react/require-default-props/cases.tsx:10:38	react/require-default-props	shouldHaveDefault	propType "b" is not required, but has no corresponding defaultProps declaration.	end	10	57
+tests/rules/react/require-default-props/cases.tsx:12:12	react/require-default-props	shouldHaveDefault	propType "a" is not required, but has no corresponding defaultProps declaration.	end	12	23
+tests/rules/react/require-default-props/cases.tsx:14:50	react/require-default-props	shouldHaveDefault	propType "a" is not required, but has no corresponding defaultProps declaration.	end	14	69
+tests/rules/react/require-default-props/cases.tsx:15:39	react/require-default-props	shouldHaveDefault	propType "a" is not required, but has no corresponding defaultProps declaration.	end	15	49
+tests/rules/react/require-default-props/functional/cases.tsx:5:23	react/require-default-props	shouldHaveDefault	propType "b" is not required, but has no corresponding defaultProps declaration.	end	5	42

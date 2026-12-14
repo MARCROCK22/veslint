@@ -316,7 +316,7 @@ const rules = [];
 for (const id of ids) {
   const [namespace, owner, name] = pluginOf(id, plugins);
   const rule = owner.rules[name];
-  const schema = Config.getRuleOptionsSchema(rule);
+  const schema = Config.getRuleOptionsSchema(rule) ?? {};
   // A rule of ESLint core is `core/<id>`: dot-notation is both a core and a typescript-eslint name.
   schemas[namespace === '@typescript-eslint' ? name : namespace === '' ? `core/${id}` : id] = schema;
   const first = [...(rule.defaultOptions ? [rule.defaultOptions] : []), ...fixtureOptions(namespace === '@typescript-eslint' ? `@typescript-eslint/${name}` : id), ...(extra[name] ?? [])];

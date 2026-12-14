@@ -1,0 +1,25 @@
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:2:27	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:2:37	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:2:51	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:2:57	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:4:12	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:5:4	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:7:8	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:7:23	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/always/cases.tsx:13:38	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:3:27	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:3:35	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:4:27	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:4:35	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:5:27	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:5:40	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:5:62	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:10:23	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:13:34	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:14:27	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:14:46	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/cases.tsx:14:54	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/elements/cases.tsx:2:27	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/never/cases.tsx:2:27	react/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/react/jsx-curly-brace-presence/never/cases.tsx:2:37	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/react/jsx-curly-brace-presence/never/cases.tsx:2:65	react/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.

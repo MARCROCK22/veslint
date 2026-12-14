@@ -1,0 +1,6 @@
+tests/rules/react/no-redundant-should-component-update/cases.tsx:4:8	react/no-redundant-should-component-update	noShouldCompUpdate	A does not need shouldComponentUpdate when extending React.PureComponent.
+tests/rules/react/no-redundant-should-component-update/cases.tsx:5:8	react/no-redundant-should-component-update	noShouldCompUpdate	B does not need shouldComponentUpdate when extending React.PureComponent.
+tests/rules/react/no-redundant-should-component-update/cases.tsx:6:18	react/no-redundant-should-component-update	noShouldCompUpdate	C does not need shouldComponentUpdate when extending React.PureComponent.
+tests/rules/react/no-redundant-should-component-update/cases.tsx:7:22	react/no-redundant-should-component-update	noShouldCompUpdate	undefined does not need shouldComponentUpdate when extending React.PureComponent.
+tests/rules/react/no-redundant-should-component-update/cases.tsx:8:5	react/no-redundant-should-component-update	noShouldCompUpdate	 does not need shouldComponentUpdate when extending React.PureComponent.
+tests/rules/react/no-redundant-should-component-update/cases.tsx:9:16	react/no-redundant-should-component-update	noShouldCompUpdate	 does not need shouldComponentUpdate when extending React.PureComponent.

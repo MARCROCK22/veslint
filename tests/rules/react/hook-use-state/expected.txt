@@ -1,0 +1,12 @@
+tests/rules/react/hook-use-state/cases.tsx:6:12	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair
+tests/rules/react/hook-use-state/cases.tsx:7:8	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair
+tests/rules/react/hook-use-state/cases.tsx:8:8	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair
+tests/rules/react/hook-use-state/cases.tsx:9:8	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair
+tests/rules/react/hook-use-state/cases.tsx:10:8	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair
+tests/rules/react/hook-use-state/cases.tsx:11:8	react/hook-use-state	useStateErrorMessageOrAddOption	useState call is not destructured into value + setter pair (you can allow destructuring by enabling "allowDestructuredState" option)
+tests/rules/react/hook-use-state/cases.tsx:12:23	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair
+tests/rules/react/hook-use-state/cases.tsx:13:8	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair
+tests/rules/react/hook-use-state/cases.tsx:14:8	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair
+tests/rules/react/hook-use-state/cases.tsx:15:2	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair
+tests/rules/react/hook-use-state/cases.tsx:19:8	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair
+tests/rules/react/hook-use-state/cases.tsx:23:31	react/hook-use-state	useStateErrorMessage	useState call is not destructured into value + setter pair

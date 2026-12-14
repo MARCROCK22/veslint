@@ -140,6 +140,9 @@ pub struct RegExpValue {}
 
 // prop returns the stored property, if the node has it.
 pub fn (t &EsTree) prop(i int, key Key) ?Prop {
+	if i < 0 {
+		return none
+	}
 	for p in t.nodes[i].props {
 		if p.key == key {
 			return p

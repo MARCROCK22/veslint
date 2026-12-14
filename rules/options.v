@@ -419,6 +419,38 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_jsx_key { rjk_check_options(options)! }
 		react_jsx_no_target_blank { rtb_check_options(options)! }
 		jsx_a11y_alt_text { jalt_check_options(options)! }
+		react_default_props_match_prop_types { rdpm_check_options(options)! }
+		react_forbid_foreign_prop_types { rffp_check_options(options)! }
+		react_prop_types { rpty_check_options(options)! }
+		react_no_unused_prop_types { rnup_check_options(options)! }
+		react_require_default_props { rrdp_check_options(options)! }
+		react_static_property_placement { rspp_check_options(options)! }
+		react_hook_use_state { rhus_check_options(options)! }
+		react_forbid_component_props { rfcp_check_options(options)! }
+		react_require_optimization { rreo_check_options(options)! }
+		react_display_name { rdnm_check_options(options)! }
+		react_function_component_definition { rfcd_check_options(options)! }
+		react_forbid_prop_types { rfpt_check_options(options)! }
+		react_destructuring_assignment { rdas_check_options(options)! }
+		react_prefer_stateless_function { rpsf_check_options(options)! }
+		react_boolean_prop_naming { rbpn_check_options(options)! }
+		react_sort_comp { rscm_check_options(options)! }
+		react_no_unstable_nested_components { rnun_check_options(options)! }
+		react_prefer_es6_class { rpec_check_options(options)! }
+		react_no_multi_comp { rnmc_check_options(options)! }
+		react_jsx_no_bind { rjnb_check_options(options)! }
+		react_jsx_no_script_url { rjsu_check_options(options)! }
+		react_no_unsafe { rnsf_check_options(options)! }
+		react_no_did_mount_set_state { rnds_check_options(options)! }
+		react_no_did_update_set_state { rndu_check_options(options)! }
+		react_no_will_update_set_state { rnwu_check_options(options)! }
+		react_state_in_constructor { rsic_check_options(options)! }
+		react_sort_prop_types { rspt_check_options(options)! }
+		react_jsx_handler_names { rjhn_check_options(options)! }
+		react_sort_default_props { rsdp_check_options(options)! }
+		react_jsx_sort_default_props { rjsd_check_options(options)! }
+		react_no_string_refs { rnsr_check_options(options)! }
+		react_checked_requires_onchange_or_readonly { rcro_check_options(options)! }
 		regexp_no_misleading_unicode_character { rxnmuc_options(options)! }
 		regexp_no_useless_non_capturing_group { rxnuncg_options(options)! }
 		regexp_prefer_quantifier { rxpq_options(options)! }

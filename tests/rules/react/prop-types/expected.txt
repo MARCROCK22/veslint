@@ -1,0 +1,11 @@
+tests/rules/react/prop-types/cases.tsx:8:51	react/prop-types	missingPropType	'old' is missing in props validation
+tests/rules/react/prop-types/cases.tsx:9:69	react/prop-types	missingPropType	'next' is missing in props validation
+tests/rules/react/prop-types/cases.tsx:11:14	react/prop-types	missingPropType	'missing' is missing in props validation
+tests/rules/react/prop-types/cases.tsx:13:57	react/prop-types	missingPropType	's.u' is missing in props validation
+tests/rules/react/prop-types/cases.tsx:13:84	react/prop-types	missingPropType	'alias' is missing in props validation
+tests/rules/react/prop-types/cases.tsx:16:123	react/prop-types	missingPropType	'z' is missing in props validation
+tests/rules/react/prop-types/cases.tsx:18:73	react/prop-types	missingPropType	'q' is missing in props validation
+tests/rules/react/prop-types/cases.tsx:21:27	react/prop-types	missingPropType	'c' is missing in props validation
+tests/rules/react/prop-types/cases.tsx:23:123	react/prop-types	missingPropType	'b' is missing in props validation
+tests/rules/react/prop-types/cases.tsx:24:75	react/prop-types	missingPropType	'a' is missing in props validation
+tests/rules/react/prop-types/cases.tsx:24:93	react/prop-types	missingPropType	'b' is missing in props validation
