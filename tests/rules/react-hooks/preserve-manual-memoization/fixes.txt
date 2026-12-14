@@ -1,0 +1,1 @@
+tests/rules/react-hooks/preserve-manual-memoization/cases.tsx:73:2	eslint	warning	Unused eslint-disable directive (no problems were reported from 'react-hooks/preserve-manual-memoization').	fix	2088	2155	 	warning

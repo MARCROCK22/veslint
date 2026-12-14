@@ -214,7 +214,7 @@ Directive comments work as in ESLint 10: `eslint-disable`, `eslint-enable`, `esl
 
 ## Rules
 
-veslint has **1,104 rules**, each with all its options, fixes and suggestions:
+veslint has **1,131 rules**, each with all its options, fixes and suggestions:
 
 <details>
 <summary><b>ESLint 10.15.0</b>: 139 rules</summary>
@@ -284,9 +284,11 @@ The ones that look into the modules a file imports (`import-x/export`, `import-x
 </details>
 
 <details>
-<summary><b>eslint-plugin-react-hooks 7.1.1</b>: 2 rules</summary>
+<summary><b>eslint-plugin-react-hooks 7.1.1</b>: 29 rules</summary>
 
-`react-hooks/exhaustive-deps`, `react-hooks/rules-of-hooks`
+`react-hooks/capitalized-calls`, `react-hooks/component-hook-factories`, `react-hooks/config`, `react-hooks/error-boundaries`, `react-hooks/exhaustive-deps`, `react-hooks/exhaustive-effect-dependencies`, `react-hooks/fbt`, `react-hooks/gating`, `react-hooks/globals`, `react-hooks/hooks`, `react-hooks/immutability`, `react-hooks/incompatible-library`, `react-hooks/invariant`, `react-hooks/memo-dependencies`, `react-hooks/memoized-effect-dependencies`, `react-hooks/no-deriving-state-in-effects`, `react-hooks/preserve-manual-memoization`, `react-hooks/purity`, `react-hooks/refs`, `react-hooks/rule-suppression`, `react-hooks/rules-of-hooks`, `react-hooks/set-state-in-effect`, `react-hooks/set-state-in-render`, `react-hooks/static-components`, `react-hooks/syntax`, `react-hooks/todo`, `react-hooks/unsupported-syntax`, `react-hooks/use-memo`, `react-hooks/void-use-memo`
+
+`react-hooks/exhaustive-deps` and `react-hooks/rules-of-hooks` are rules of their own, and `react-hooks/component-hook-factories` has reported nothing since 7.1. The other 26 report what the React Compiler finds: its analysis is ported to V and runs once per file. As with the plugin, these find nothing in `.vue` and `.svelte` files.
 
 </details>
 

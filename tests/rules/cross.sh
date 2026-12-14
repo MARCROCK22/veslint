@@ -76,14 +76,14 @@ for k in "${!pids[@]}"; do
 done
 for k in "${!pids[@]}"; do
 	python3 tests/eslint_lines.py < "$TMP/eslint.$k.json" || { touch "$TMP/eslint.bad"; break; }
-done > "$TMP/eslint.linted"
+done | python3 tests/own_paths.py > "$TMP/eslint.linted"
 if [[ -f "$TMP/eslint.bad" ]]; then
 	echo "FAIL   ESLint's results are not JSON"
 	exit 1
 fi
 node tests/rules/eslint_cache.mjs store "$CROSS_CACHE" .txt "$TMP/eslint.linted" "$TMP/plan.linted" || exit 2
 sort "$TMP/eslint.cached" "$TMP/eslint.linted" > "$TMP/eslint.txt"
-./veslint --config "$TMP/rules.json" "${all_cases[@]}" 2> "$TMP/veslint.err" | sort > "$TMP/veslint.txt"
+./veslint --config "$TMP/rules.json" "${all_cases[@]}" 2> "$TMP/veslint.err" | python3 tests/own_paths.py | sort > "$TMP/veslint.txt"
 python3 - "$TMP" <<'PY'
 import collections, sys
 tmp = sys.argv[1]
