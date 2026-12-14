@@ -1,8 +1,9 @@
 // Writes what the React Compiler of eslint-plugin-react-hooks 7.1.1 gives for the fixtures of the
 // compiler: the IR after every pass and the events (see compile in oracle_lib.mjs).
 //
-//   node tests/react-compiler/oracle.mjs <out dir> [--mode all|infer] [--dir <files>] [fixture...]
+//   node tests/react-compiler/oracle.mjs <out dir> [--mode all|infer] [--dir <files>] [--options <json>] [fixture...]
 //       <out dir>/<mode>/<fixture>.gz and <out dir>/<mode>/index.json (what was skipped, and why)
+//       --options: the options of the rules, `context.options[0]`
 //   node tests/react-compiler/oracle.mjs --show <fixture> [--mode …] [--pass <name>] [--fn <n>]
 //       one fixture to the standard output
 //   node tests/react-compiler/oracle.mjs --check [fixture...]
@@ -25,13 +26,14 @@ function flag(name) {
 }
 const mode = take('--mode') ?? 'all';
 const dir = path.resolve(take('--dir') ?? fixturesDir);
+const userOpts = JSON.parse(take('--options') ?? '{}');
 const pass = take('--pass');
 const fn = take('--fn');
 const read = (file) => fs.readFileSync(path.join(dir, file), 'utf8');
 const virtual = (file) => `/fixtures/${lintName(file)}`;
 
 if (flag('--show')) {
-	const result = compile(read(args[0]), virtual(args[0]), mode);
+	const result = compile(read(args[0]), virtual(args[0]), mode, userOpts);
 	if (result.skipped) console.log(`skipped: ${result.skipped}`);
 	else {
 		if (result.babel) console.log(`Babel: ${result.babel}`);
@@ -74,7 +76,7 @@ if (flag('--show')) {
 	const index = { skipped: {}, babel: {}, files: [] };
 	let functions = 0;
 	for (const file of files) {
-		const result = compile(read(file), virtual(file), mode);
+		const result = compile(read(file), virtual(file), mode, userOpts);
 		if (result.skipped) {
 			index.skipped[file] = result.skipped;
 			continue;

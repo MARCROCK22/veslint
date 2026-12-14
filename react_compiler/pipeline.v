@@ -77,7 +77,9 @@ fn (mut env Environment) compile() !string {
 	if env.config.validate_no_set_state_in_render {
 		validate_no_set_state_in_render(hir)!
 	}
-	if env.config.validate_no_derived_computations_in_effects {
+	if env.config.validate_no_derived_computations_in_effects_exp {
+		env.log_errors(validate_no_derived_computations_in_effects_exp(hir)!)
+	} else if env.config.validate_no_derived_computations_in_effects {
 		validate_no_derived_computations_in_effects(hir)!
 	}
 	if env.config.validate_no_set_state_in_effects {
@@ -89,10 +91,8 @@ fn (mut env Environment) compile() !string {
 	validate_no_freezing_known_mutable_functions(hir)!
 	infer_reactive_places(mut hir)!
 	env.log_hir('InferReactivePlaces', hir)
-	if env.config.validate_exhaustive_memoization_dependencies
-		|| env.config.validate_exhaustive_effect_dependencies != .off {
-		validate_exhaustive_dependencies(hir)!
-	}
+	// Upstream's condition is always true: 'off' is a string that is not empty.
+	validate_exhaustive_dependencies(hir)!
 	rewrite_instruction_kinds_based_on_reassignment(mut hir)!
 	env.log_hir('RewriteInstructionKindsBasedOnReassignment', hir)
 	if env.config.validate_static_components {
