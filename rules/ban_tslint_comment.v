@@ -13,6 +13,11 @@ const btslc_messages = {
 fn (mut c Checker) lint_ban_tslint_comment(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
+	// Without this text no comment is one, and the file needs no tokens for this rule.
+	if !c.src.contains('tslint:') {
+		stats.eval_ms += ms(sw.elapsed())
+		return findings
+	}
 	enable_disable := jsregexp.js_regex_new(r'^\s*tslint:(enable|disable)(?:-(line|next-line))?(:|\s|$)',
 		'')!
 	tokens := c.source_tokens(root)

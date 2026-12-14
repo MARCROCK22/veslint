@@ -1,0 +1,1 @@
+[{ "forbid": ["string", "instanceOf"], "checkContextTypes": true, "checkChildContextTypes": true }]

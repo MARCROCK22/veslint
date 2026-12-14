@@ -1,0 +1,1 @@
+[{"forbid": ["button", "Modal", {"element": "Dialog.Item", "message": "use <Item> instead"}]}]

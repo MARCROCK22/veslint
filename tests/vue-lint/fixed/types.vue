@@ -1,30 +1,28 @@
 <script lang="ts">
-import {count} from "./util";
+import {onMounted, ref} from "vue";
 
-export function size (items: string[]) {
-  return count(items);
-}
+import { count, load } from "./util";
 </script>
 
 <script setup lang="ts">
-import {onMounted, ref} from "vue";
-
-import {load} from "./util";
+export function size (items: string[]) {
+  return count(items);
+}
 
 const items = ref<string[]>([]);
 const value = "x";
 if (value) {
-  items.value.push(value);
+    items.value.push(value);
 }
 onMounted(async () => {
-  items.value = [await load(size(items.value))];
+    items.value = [await load(size(items.value))];
 });
 const result = await Promise.resolve(1);
 const flag = items.value.length > 0
   ? true
   : false;
 [1, 2].forEach(async (n) => {
-  await load(n + result);
+    await load(n + result);
 });
 </script>
 

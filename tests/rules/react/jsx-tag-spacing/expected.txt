@@ -1,0 +1,22 @@
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:2:18	react/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:2:23	react/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:2:23	react/jsx-tag-spacing	beforeSelfCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:3:18	react/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:3:27	react/jsx-tag-spacing	beforeSelfCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:4:25	react/jsx-tag-spacing	closeSlashNeedSpace	Whitespace is required between `<` and `/`; write `< /`
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:4:26	react/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:4:30	react/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:5:27	react/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/react/jsx-tag-spacing/all/cases.tsx:5:28	react/jsx-tag-spacing	closeSlashNeedSpace	Whitespace is required between `<` and `/`; write `< /`
+tests/rules/react/jsx-tag-spacing/cases.tsx:2:22	react/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/react/jsx-tag-spacing/cases.tsx:3:27	react/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/react/jsx-tag-spacing/cases.tsx:4:18	react/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/react/jsx-tag-spacing/cases.tsx:4:25	react/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/react/jsx-tag-spacing/never/cases.tsx:3:26	react/jsx-tag-spacing	beforeCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/react/jsx-tag-spacing/never/cases.tsx:3:33	react/jsx-tag-spacing	beforeCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:2:26	react/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:4:6	react/jsx-tag-spacing	beforeSelfCloseNeedNewline	A newline is required before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:6:6	react/jsx-tag-spacing	beforeCloseNeedNewline	A newline is required before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:7:26	react/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:9:6	react/jsx-tag-spacing	beforeSelfCloseNeedNewline	A newline is required before closing bracket
+tests/rules/react/jsx-tag-spacing/proportional/cases.tsx:10:18	react/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket

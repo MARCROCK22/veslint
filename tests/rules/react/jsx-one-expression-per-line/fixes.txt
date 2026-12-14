@@ -1,0 +1,18 @@
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:2:23	react/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line	fix	46	50	\ntext\n	end	2	27
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:3:23	react/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	80	90	\n<b>one</b>	end	3	33
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:3:26	react/jsx-one-expression-per-line	moveToNewLine	`one` must be placed on a new line	fix	83	86	\none\n	end	3	29
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:3:33	react/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line	fix	90	95	\n{' '}\ntwo	end	3	38
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:3:38	react/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	95	98	\n{' '}\n{3}\n	end	3	41
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:6:10	react/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line	fix	142	147	\n<i />	end	6	15
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:7:10	react/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	157	164	\n{' '}\n<App />	end	7	17
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:7:17	react/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line	fix	164	174	\n{' '}\nmore\n	end	8	5
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:8:9	react/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	178	181	\n{' '}\n{2}	end	8	12
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:9:17	react/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line	fix	198	208	\n{' '}\ntext\n	end	10	5
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:13:23	react/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line	fix	250	257	\n  text\n	end	14	7
+tests/rules/react/jsx-one-expression-per-line/cases.tsx:15:21	react/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	285	288	\n{' '}\n{1}\n	end	15	24
+tests/rules/react/jsx-one-expression-per-line/child/cases.tsx:3:23	react/jsx-one-expression-per-line	moveToNewLine	`a` must be placed on a new line	fix	90	92	\na\n	end	4	1
+tests/rules/react/jsx-one-expression-per-line/elements/cases.tsx:2:23	react/jsx-one-expression-per-line	moveToNewLine	`text ` must be placed on a new line	fix	60	65	\ntext	end	2	28
+tests/rules/react/jsx-one-expression-per-line/elements/cases.tsx:2:28	react/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	65	70	\n{' '}\n<b />\n	end	2	33
+tests/rules/react/jsx-one-expression-per-line/literal/cases.tsx:2:23	react/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	56	59	\n{1}\n	end	2	26
+tests/rules/react/jsx-one-expression-per-line/literal/cases.tsx:3:23	react/jsx-one-expression-per-line	moveToNewLine	`text ` must be placed on a new line	fix	89	94	\ntext	end	3	28
+tests/rules/react/jsx-one-expression-per-line/literal/cases.tsx:3:28	react/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	94	97	\n{' '}\n{1}\n	end	3	31

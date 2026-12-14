@@ -1,0 +1,12 @@
+tests/rules/react/forbid-foreign-prop-types/cases.tsx:4:23	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/cases.tsx:5:23	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/cases.tsx:6:24	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/cases.tsx:7:16	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/cases.tsx:8:21	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/cases.tsx:9:5	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/cases.tsx:10:9	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/cases.tsx:11:21	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/cases.tsx:17:16	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/in-prop-types/cases.tsx:5:26	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/in-prop-types/cases.tsx:9:20	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds
+tests/rules/react/forbid-foreign-prop-types/in-prop-types/cases.tsx:10:40	react/forbid-foreign-prop-types	forbiddenPropType	Using propTypes from another component is not safe because they may be removed in production builds

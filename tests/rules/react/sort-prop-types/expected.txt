@@ -1,0 +1,15 @@
+tests/rules/react/sort-prop-types/all/cases.tsx:5:3	react/sort-prop-types	callbackPropsLast	Callback prop types must be listed after all other prop types
+tests/rules/react/sort-prop-types/all/cases.tsx:7:3	react/sort-prop-types	requiredPropsFirst	Required prop types must be listed before all other prop types
+tests/rules/react/sort-prop-types/all/cases.tsx:9:24	react/sort-prop-types	callbackPropsLast	Callback prop types must be listed after all other prop types
+tests/rules/react/sort-prop-types/all/cases.tsx:9:63	react/sort-prop-types	requiredPropsFirst	Required prop types must be listed before all other prop types
+tests/rules/react/sort-prop-types/all/cases.tsx:12:12	react/sort-prop-types	callbackPropsLast	Callback prop types must be listed after all other prop types
+tests/rules/react/sort-prop-types/all/cases.tsx:14:39	react/sort-prop-types	propsNotSorted	Prop types declarations should be sorted alphabetically
+tests/rules/react/sort-prop-types/callbacks/cases.tsx:3:102	react/sort-prop-types	callbackPropsLast	Callback prop types must be listed after all other prop types
+tests/rules/react/sort-prop-types/cases.tsx:5:41	react/sort-prop-types	propsNotSorted	Prop types declarations should be sorted alphabetically
+tests/rules/react/sort-prop-types/cases.tsx:5:59	react/sort-prop-types	propsNotSorted	Prop types declarations should be sorted alphabetically
+tests/rules/react/sort-prop-types/cases.tsx:5:77	react/sort-prop-types	propsNotSorted	Prop types declarations should be sorted alphabetically
+tests/rules/react/sort-prop-types/cases.tsx:5:118	react/sort-prop-types	propsNotSorted	Prop types declarations should be sorted alphabetically
+tests/rules/react/sort-prop-types/cases.tsx:11:18	react/sort-prop-types	propsNotSorted	Prop types declarations should be sorted alphabetically
+tests/rules/react/sort-prop-types/cases.tsx:15:2	react/sort-prop-types	propsNotSorted	Prop types declarations should be sorted alphabetically
+tests/rules/react/sort-prop-types/cases.tsx:17:68	react/sort-prop-types	propsNotSorted	Prop types declarations should be sorted alphabetically
+tests/rules/react/sort-prop-types/cases.tsx:18:36	react/sort-prop-types	propsNotSorted	Prop types declarations should be sorted alphabetically

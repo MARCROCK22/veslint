@@ -16,7 +16,7 @@ fn (mut c Checker) lint_import_x_exports_last(root C.vt_node, abs_path string, m
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
-	body := ix_body(t, t.root)
+	body := c.ix_program_body(t)
 	mut last := body.len - 1
 	for last >= 0 && t.typ(body[last]) in ix_export_statements {
 		last--

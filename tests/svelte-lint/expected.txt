@@ -1,3 +1,4 @@
+bom.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	6	1
 bom.svelte:1:1	unicode-bom	unexpected	Unexpected Unicode BOM (Byte Order Mark).	fix	-1	0	
 bom.svelte:2:6	prefer-const	useConst	'bom' is never reassigned. Use 'const' instead.	fix	20	32	const bom = 1;	end	2	9
 bom.svelte:5:12	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	5	13
@@ -16,6 +17,8 @@ counter.svelte.ts:15:3	@stylistic/quote-props	unquotedPropertyFound	Unquoted pro
 counter.svelte.ts:15:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	15	14
 counter.svelte.ts:16:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	412	413	    	end	16	2
 counter.svelte.ts:2:81	vue/max-len	max	This line has a length of 89. Maximum allowed is 80.	end	2	90
+counter.svelte.ts:4:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	17	2
+counter.svelte.ts:4:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	17	2
 counter.svelte.ts:4:30	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	163	163	 	end	4	31
 counter.svelte.ts:4:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	4	30
 counter.svelte.ts:4:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	4	30
@@ -31,6 +34,7 @@ counter.svelte.ts:9:1	@stylistic/indent	wrongIndentation	Expected indentation of
 counter.svelte.ts:9:21	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	315	317	===	end	9	23
 counter.svelte.ts:9:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	9	25
 counter.svelte.ts:9:26	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	320	321	\n	end	9	27
+crlf.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
 crlf.svelte:2:14	@stylistic/semi	missingSemi	Missing semicolon.	fix	33	33	;	end	3	1
 crlf.svelte:2:6	prefer-const	useConst	'crlf' is never reassigned. Use 'const' instead.	fix	21	33	const crlf = 1	end	2	10
 crlf.svelte:3:19	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	53	55	===	end	3	21
@@ -41,6 +45,7 @@ crlf.svelte:6:12	@typescript-eslint/no-unnecessary-boolean-literal-compare	direc
 crlf.svelte:6:18	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	89	91	===	end	6	20
 directives.svelte:12:26	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	290	292	===	end	12	28
 directives.svelte:12:29	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	12	30
+directives.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	13	1
 directives.svelte:2:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	2	36
 directives.svelte:2:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	2	36
 directives.svelte:3:2	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	3	16
@@ -53,6 +58,7 @@ directives.svelte:7:0	@eslint-community/eslint-comments/no-unlimited-disable	une
 directives.svelte:7:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	7	50
 directives.svelte:7:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	7	50
 directives.svelte:8:6	prefer-const	useConst	'third' is never reassigned. Use 'const' instead.	fix	205	219	const third = 3;	end	8	11
+generics.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	10	1
 generics.svelte:1:40	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	39	40		end	1	41
 generics.svelte:1:41	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'id' found.	fix	40	42	"id"	end	1	51
 generics.svelte:1:51	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	50	51		end	1	52
@@ -68,8 +74,13 @@ generics.svelte:2:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There s
 generics.svelte:2:8	prefer-const	useConst	'rows' is never reassigned. Use 'const' instead.	fix	68	134	const { rows, pick }: { rows: T[]; pick: (row: T) => U } = $props();	end	2	12
 generics.svelte:7:23	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	7	25
 generics.svelte:7:26	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	241	257	selected = row	end	7	27
+lang-mixed.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	8	1
+lang-mixed.svelte:3:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	3	26
+lang-mixed.svelte:3:2	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	3	26
+lang-mixed.svelte:3:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	3	26
 lang-mixed.svelte:4:2	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	4	33
 lang-mixed.svelte:4:2	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	4	33
+lang-upper.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	8	1
 lang-upper.svelte:2:81	vue/max-len	max	This line has a length of 95. Maximum allowed is 80.	end	2	96
 lang-upper.svelte:3:6	@typescript-eslint/no-inferrable-types	noInferrableType	Type number trivially inferred from a number literal, remove type annotation.	fix	124	132		end	3	23
 lang-upper.svelte:4:16	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	153	160	"count"	end	4	23
@@ -85,13 +96,24 @@ legacy.svelte:16:2	@typescript-eslint/explicit-function-return-type	missingRetur
 legacy.svelte:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	324	326	\t    	end	17	3
 legacy.svelte:17:13	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	17	14
 legacy.svelte:18:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	339	341	\t    	end	18	3
+legacy.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	24	1
 legacy.svelte:22:81	vue/max-len	max	This line has a length of 85. Maximum allowed is 80.	end	22	86
 legacy.svelte:2:10	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	28	29		end	2	11
 legacy.svelte:2:19	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	37	38		end	2	20
 legacy.svelte:2:27	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	45	59	"svelte/store"	end	2	41
+legacy.svelte:2:27	import-x/no-unresolved	unresolved	Unable to resolve path to module 'svelte/store'.	end	2	41
+legacy.svelte:4:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	4	26
+legacy.svelte:4:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	4	26
+legacy.svelte:4:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	4	26
+legacy.svelte:5:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	5	28
+legacy.svelte:5:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	5	28
 legacy.svelte:5:21	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	108	114	"none"	end	5	27
+legacy.svelte:5:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	5	28
 legacy.svelte:7:25	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	7	26
 legacy.svelte:7:6	prefer-const	useConst	'written' is never reassigned. Use 'const' instead.	fix	134	160	const written = writable(0);	end	7	13
+module.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	12	1
+module.svelte:2:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	2	39
+module.svelte:2:2	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	2	39
 module.svelte:2:25	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	60	61		end	2	26
 module.svelte:2:26	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'counter' found.	fix	61	68	"counter"	end	2	36
 module.svelte:2:36	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	71	72		end	2	37
@@ -110,6 +132,7 @@ runes.svelte:13:6	prefer-const	useConst	'unused' is never reassigned. Use 'const
 runes.svelte:14:25	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	14	26
 runes.svelte:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	401	403	\t    	end	17	3
 runes.svelte:17:21	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	421	422	\n	end	17	22
+runes.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	56	1
 runes.svelte:20:18	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	453	453	 	end	20	19
 runes.svelte:20:19	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	20	36
 runes.svelte:21:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	481	483	\t    	end	21	3
@@ -131,6 +154,7 @@ runes.svelte:27:23	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There s
 runes.svelte:2:10	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	28	29		end	2	11
 runes.svelte:2:19	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	37	38		end	2	20
 runes.svelte:2:27	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	45	59	"svelte/store"	end	2	41
+runes.svelte:2:27	import-x/no-unresolved	unresolved	Unable to resolve path to module 'svelte/store'.	end	2	41
 runes.svelte:31:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 10.	end	31	26
 runes.svelte:33:38	unicorn/explicit-length-check	zero	Use `.length === 0` when checking length is zero.	fix	739	756	items.length === 0	end	33	55
 runes.svelte:33:51	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	752	754	===	end	33	53
@@ -153,7 +177,9 @@ runes.svelte:9:37	prefer-const	useConst	'items' is never reassigned. Use 'const'
 runes.svelte:9:42	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	179	180		end	9	43
 runes.svelte:9:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	144	145		end	9	8
 runes.svelte:9:8	prefer-const	useConst	'title' is never reassigned. Use 'const' instead.	end	9	13
+template-only.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	5	1
 template-only.svelte:1:22	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	21	23	===	end	1	24
+unicode.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
 unicode.svelte:2:13	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	31	41	"naïve 😀"	end	2	23
 unicode.svelte:2:6	prefer-const	useConst	'café' is never reassigned. Use 'const' instead.	fix	20	42	const café = 'naïve 😀';	end	2	10
 unicode.svelte:3:19	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	61	63	===	end	3	21

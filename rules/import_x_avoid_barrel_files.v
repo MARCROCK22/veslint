@@ -156,9 +156,9 @@ fn (mut c Checker) lint_import_x_avoid_barrel_files(root C.vt_node, abs_path str
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	stats.checked++
-	if ix_module_surface(t).is_barrel(amount) {
+	if !c.is_svelte() && ix_module_surface(t).is_barrel(amount) {
 		findings << Finding{
-			stmt:       c.es_tree_position(t, t.root)
+			stmt:       c.ix_program_position(t)
 			message_id: 'avoidBarrel'
 		}
 	}

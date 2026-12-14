@@ -1,0 +1,8 @@
+tests/rules/react/no-children-prop/cases.tsx:5:23	react/no-children-prop	nestChildren	Do not pass children as props. Instead, nest children between the opening and closing tags.
+tests/rules/react/no-children-prop/cases.tsx:6:23	react/no-children-prop	nestChildren	Do not pass children as props. Instead, nest children between the opening and closing tags.
+tests/rules/react/no-children-prop/cases.tsx:8:18	react/no-children-prop	passChildrenAsArgs	Do not pass children as props. Instead, pass them as additional arguments to React.createElement.
+tests/rules/react/no-children-prop/cases.tsx:11:23	react/no-children-prop	nestChildren	Do not pass children as props. Instead, nest children between the opening and closing tags.
+tests/rules/react/no-children-prop/options/cases.tsx:5:18	react/no-children-prop	nestFunction	Do not nest a function between the opening and closing tags. Instead, pass it as a prop.
+tests/rules/react/no-children-prop/options/cases.tsx:6:18	react/no-children-prop	nestFunction	Do not nest a function between the opening and closing tags. Instead, pass it as a prop.
+tests/rules/react/no-children-prop/options/cases.tsx:7:23	react/no-children-prop	nestChildren	Do not pass children as props. Instead, nest children between the opening and closing tags.
+tests/rules/react/no-children-prop/options/cases.tsx:9:18	react/no-children-prop	passFunctionAsArgs	Do not pass a function as an additional argument to React.createElement. Instead, pass it as a prop.

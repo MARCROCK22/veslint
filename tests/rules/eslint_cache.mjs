@@ -64,6 +64,7 @@ export function oracleFingerprint() {
     'build/upstream/import-x/package-lock.json',
     'build/upstream/perfectionist-deps/package-lock.json',
     'build/upstream/plugins-new/package-lock.json',
+    'build/upstream/react-plugins/package-lock.json',
     'build/upstream/seyfert/package-lock.json',
     'build/upstream/types/package-lock.json',
   ]) {

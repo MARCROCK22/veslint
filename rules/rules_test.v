@@ -2,7 +2,7 @@ module rules
 
 import json2
 import os
-import treesitter { Parser, children, first_named_child, named_children, node_end, node_field, node_kind, node_start, nodes_of_kind, nodes_of_kinds, position_of, root_node, token_ends }
+import treesitter { Ident, Parser, children, first_named_child, named_children, node_end, node_field, node_kind, node_start, nodes_of_kind, nodes_of_kinds, position_of, root_node, token_ends }
 import math
 import strconv
 import jsregexp
@@ -3695,4 +3695,37 @@ fn test_rx_fix_of_half_a_surrogate_pair() {
 	fix := rx_replace_fix(RxReplaceRange{ start: 1, end: 6, kind: .regexp, tail: 0xdc4d }, high)
 	assert fix.text == '👍'
 	assert fix.start == 1 && fix.end == 6
+}
+
+fn test_sort_rule_findings() {
+	finding := fn (rule string, start int) Finding {
+		return Finding{
+			rule: rule
+			stmt: Ident{
+				start_byte: start
+			}
+		}
+	}
+	// Four rules that report in one event, and one at the end of the program.
+	assert [eqeqeq, yoda, no_useless_concat, no_self_compare].all(rule_events[it] == 'enter BinaryExpression')
+	assert rule_events[stylistic_indent] == 'end'
+	findings := [finding(stylistic_indent, 4), finding(no_self_compare, 4), finding(eqeqeq, 4),
+		finding(yoda, 4), finding(no_useless_concat, 4), finding(eqeqeq, 0)]
+	// The order of the configuration, then that of its comments.
+	sorted := sort_rule_findings(findings, rule_places({
+		stylistic_indent: json2.Any(2)
+		eqeqeq:           json2.Any(2)
+		no_self_compare:  json2.Any(2)
+	}), [no_useless_concat, yoda])
+	assert sorted.map(it.rule) == [eqeqeq, eqeqeq, no_self_compare, no_useless_concat, yoda,
+		stylistic_indent]
+	assert sorted.map(it.stmt.start_byte) == [0, 4, 4, 4, 4, 4]
+	// The other way round in the configuration.
+	turned := sort_rule_findings(findings, rule_places({
+		stylistic_indent: json2.Any(2)
+		no_self_compare:  json2.Any(2)
+		eqeqeq:           json2.Any(2)
+	}), [yoda, no_useless_concat])
+	assert turned.map(it.rule) == [eqeqeq, no_self_compare, eqeqeq, yoda, no_useless_concat,
+		stylistic_indent]
 }

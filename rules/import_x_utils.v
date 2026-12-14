@@ -3,6 +3,7 @@ module rules
 import estree
 import globs
 import jsregexp
+import treesitter { Ident }
 
 // What the rules of eslint-plugin-import-x 4.20.1 share (src/utils), on the ESTree (prefix ix_).
 
@@ -47,6 +48,21 @@ fn ix_source_value(t &estree.EsTree, node int) string {
 // ix_body is the list of statements of a Program or of a TSModuleBlock.
 fn ix_body(t &estree.EsTree, node int) []int {
 	return t.list(node, .body) or { []int{} }
+}
+
+// ix_program_body is the list of statements of the Program: the ones of a .svelte file's script are in
+// a SvelteScriptElement for ESLint, and its Program has none.
+fn (c &Checker) ix_program_body(t &estree.EsTree) []int {
+	return if c.is_svelte() { []int{} } else { ix_body(t, t.root) }
+}
+
+// ix_program_position is the place of the Program, which is all of a .svelte file.
+fn (c &Checker) ix_program_position(t &estree.EsTree) Ident {
+	return if c.is_svelte() {
+		c.position_range(0, c.svelte.doc.src.len)
+	} else {
+		c.es_tree_position(t, t.root)
+	}
 }
 
 // ix_nodes are the nodes of some types a rule's listeners get, in the order of ESLint's traversal.

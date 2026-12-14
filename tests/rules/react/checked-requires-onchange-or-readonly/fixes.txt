@@ -1,0 +1,10 @@
+tests/rules/react/checked-requires-onchange-or-readonly/cases.tsx:5:2	react/checked-requires-onchange-or-readonly	missingProperty	`checked` should be used with either `onChange` or `readOnly`.	end	5	35
+tests/rules/react/checked-requires-onchange-or-readonly/cases.tsx:6:2	react/checked-requires-onchange-or-readonly	exclusiveCheckedAttribute	Use either `checked` or `defaultChecked`, but not both.	end	6	57
+tests/rules/react/checked-requires-onchange-or-readonly/cases.tsx:6:2	react/checked-requires-onchange-or-readonly	missingProperty	`checked` should be used with either `onChange` or `readOnly`.	end	6	57
+tests/rules/react/checked-requires-onchange-or-readonly/cases.tsx:7:2	react/checked-requires-onchange-or-readonly	exclusiveCheckedAttribute	Use either `checked` or `defaultChecked`, but not both.	end	7	47
+tests/rules/react/checked-requires-onchange-or-readonly/cases.tsx:8:2	react/checked-requires-onchange-or-readonly	missingProperty	`checked` should be used with either `onChange` or `readOnly`.	end	8	49
+tests/rules/react/checked-requires-onchange-or-readonly/cases.tsx:9:2	react/checked-requires-onchange-or-readonly	exclusiveCheckedAttribute	Use either `checked` or `defaultChecked`, but not both.	end	9	77
+tests/rules/react/checked-requires-onchange-or-readonly/cases.tsx:9:2	react/checked-requires-onchange-or-readonly	missingProperty	`checked` should be used with either `onChange` or `readOnly`.	end	9	77
+tests/rules/react/checked-requires-onchange-or-readonly/exclusive/cases.tsx:1:22	react/checked-requires-onchange-or-readonly	missingProperty	`checked` should be used with either `onChange` or `readOnly`.	end	1	39
+tests/rules/react/checked-requires-onchange-or-readonly/exclusive/cases.tsx:1:41	react/checked-requires-onchange-or-readonly	missingProperty	`checked` should be used with either `onChange` or `readOnly`.	end	1	73
+tests/rules/react/checked-requires-onchange-or-readonly/missing/cases.tsx:1:41	react/checked-requires-onchange-or-readonly	exclusiveCheckedAttribute	Use either `checked` or `defaultChecked`, but not both.	end	1	73

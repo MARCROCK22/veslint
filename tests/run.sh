@@ -415,6 +415,55 @@ else
 	ko "--config with a JSON that has \`ignores\`"
 	cut -c1-300 "$TMP/json-server.out"
 fi
+# Its `overrides`: sections for some files, merged over the rest as ESLint merges the objects of its
+# configuration. ESLint gives the same for the same objects.
+mkdir -p "$json/over/src/generated" "$json/over/test"
+cat > "$json/over/veslint.json" <<'JSON'
+{
+	"rules": {"no-debugger": "error", "eqeqeq": ["error", "smart"], "no-var": "off"},
+	"overrides": [
+		{"files": ["**/*.test.ts", "test/**"], "rules": {"no-debugger": "off", "eqeqeq": "warn"}},
+		{"files": ["src/**/*.ts"], "ignores": ["**/generated/**"], "rules": {"no-var": 2, "eqeqeq": ["error", "always"]}},
+		{"files": [["**/*.ts", "!src/**"]], "linterOptions": {"reportUnusedDisableDirectives": "off"}}
+	]
+}
+JSON
+for file in src/a src/b.test src/generated/c test/d; do
+	printf 'var a = 1;\nif (a == null) { debugger; }\nif (a == 2) {}\n/* eslint-disable-next-line no-alert */\na;\n' > "$json/over/$file.ts"
+done
+echo '{}' > "$json/over/tsconfig.json"
+printf '{"rules": {}, "overrides": [{"files": ["test/**"], "rules": {"no-debugger": 2}}, {"file": ["src/**"]}]}' > "$json/over/elsewhere.json"
+printf '{"rules": {}, "overrides": [{"files": "test/**"}]}' > "$json/over/wrong.json"
+novar=$'\tno-var\tunexpectedVar\tUnexpected var, use let or const instead.'
+debugger=$'\tno-debugger\tunexpected\tUnexpected \'debugger\' statement.'
+eq=$'\teqeqeq\tunexpected\tExpected \'===\' and instead saw \'==\'.'
+unused=$'\teslint\twarning\tUnused eslint-disable directive (no problems were reported from \'no-alert\').\twarning'
+json_ok=1
+json_case 1 "src/a.ts:1:1$novar
+src/a.ts:2:7$eq
+src/a.ts:2:18$debugger
+src/a.ts:3:7$eq
+src/a.ts:4:1$unused
+src/b.test.ts:1:1$novar
+src/b.test.ts:2:7$eq
+src/b.test.ts:3:7$eq
+src/b.test.ts:4:1$unused
+src/generated/c.ts:2:18$debugger
+src/generated/c.ts:3:7$eq
+src/generated/c.ts:4:1$unused
+test/d.ts:3:7$eq"$'\twarning\n' over --config veslint.json .
+json_case 1 "src/a.ts:4:1$unused
+test/d.ts:2:18$debugger
+test/d.ts:4:1$unused
+" over --config elsewhere.json src/a.ts test/d.ts
+grep -qF 'warning: elsewhere.json: veslint does not read `overrides[1].file`: ' "$TMP/json.err" || json_ok=0
+json_case 2 '' over --config wrong.json .
+grep -qF 'veslint: wrong.json: `overrides[0]`: `files` must be a list of patterns (strings)' "$TMP/json.err" || json_ok=0
+if [[ $json_ok -eq 1 ]]; then
+	ok "--config with a JSON that has \`overrides\`: each file has the rules and options of its folder"
+else
+	ko "--config with a JSON that has \`overrides\`"
+fi
 json_ok=1
 json_case 1 "dist/f.ts:$problem"$'\n'"src/a.ts:$problem"$'\n' . --config unread.json dist/f.ts src/a.ts
 grep -qF 'warning: unread.json: veslint does not read `ignore`, `files`: a JSON configuration has ' "$TMP/json.err" || json_ok=0
@@ -1965,6 +2014,12 @@ mapfile -t regexp_upstream < <([[ -d tests/rules/regexp ]] && upstream_rules_of 
 # The rules of eslint-plugin-import-x (tests/rules/import-x/<rule>/upstream.json, from
 # test/rules/<rule>.spec.ts of v4.20.1), in the fixtures of tests/upstream/import-x/setup.sh.
 mapfile -t import_x_upstream < <([[ -d tests/rules/import-x ]] && upstream_rules_of import-x)
+# The rules of the React plugins (tests/rules/{react,react-hooks,jsx-a11y}/<rule>/upstream.json, from
+# eslint-plugin-react v7.37.5, eslint-plugin-react-hooks 7.1.1 and eslint-plugin-jsx-a11y v6.10.2),
+# the same way.
+mapfile -t react_upstream < <([[ -d tests/rules/react ]] && upstream_rules_of react)
+mapfile -t react_hooks_upstream < <([[ -d tests/rules/react-hooks ]] && upstream_rules_of react-hooks)
+mapfile -t jsx_a11y_upstream < <([[ -d tests/rules/jsx-a11y ]] && upstream_rules_of jsx-a11y)
 if tests/upstream/setup.sh "$TMP/upstream" 2> "$TMP/upstream-setup.err"; then
 	upstream_check "typescript-eslint's own tests" "$TMP/upstream" "$TMP/upstream-configs" "${typescript_eslint_upstream[@]}"
 	[[ ${#core_upstream[@]} -eq 0 ]] ||
@@ -1983,6 +2038,12 @@ if tests/upstream/setup.sh "$TMP/upstream" 2> "$TMP/upstream-setup.err"; then
 		upstream_check "eslint-plugin-promise's own tests" "$TMP/upstream" "$TMP/upstream-promise-configs" "${promise_upstream[@]}"
 	[[ ${#regexp_upstream[@]} -eq 0 ]] ||
 		upstream_check "eslint-plugin-regexp's own tests" "$TMP/upstream" "$TMP/upstream-regexp-configs" "${regexp_upstream[@]}"
+	[[ ${#react_upstream[@]} -eq 0 ]] ||
+		upstream_check "eslint-plugin-react's own tests" "$TMP/upstream" "$TMP/upstream-react-configs" "${react_upstream[@]}"
+	[[ ${#react_hooks_upstream[@]} -eq 0 ]] ||
+		upstream_check "eslint-plugin-react-hooks' own tests" "$TMP/upstream" "$TMP/upstream-react-hooks-configs" "${react_hooks_upstream[@]}"
+	[[ ${#jsx_a11y_upstream[@]} -eq 0 ]] ||
+		upstream_check "eslint-plugin-jsx-a11y's own tests" "$TMP/upstream" "$TMP/upstream-jsx-a11y-configs" "${jsx_a11y_upstream[@]}"
 else
 	echo "skip   typescript-eslint's own tests: $(cat "$TMP/upstream-setup.err")"
 fi

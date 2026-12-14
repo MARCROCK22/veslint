@@ -26,11 +26,9 @@ static TSFieldId vt_field_id(const TSLanguage *language, const char *name, uint3
 	if (length >= VT_FC_NAME) {
 		return ts_language_field_id_for_name(language, name, length);
 	}
-	uint64_t h = 1469598103934665603ULL ^ (uint64_t)(uintptr_t)language;
-	for (uint32_t i = 0; i < length; i++) {
-		h = (h ^ (unsigned char)name[i]) * 1099511628211ULL;
-	}
-	vt_field_slot *slot = &vt_fc_slots[(h ^ (h >> 29)) & (VT_FC_SLOTS - 1)];
+	// Where the name is says the slot (the rules' names are literals), and what it says is compared.
+	uint64_t h = ((uint64_t)(uintptr_t)name ^ (uint64_t)(uintptr_t)language) * 0x9E3779B97F4A7C15ULL;
+	vt_field_slot *slot = &vt_fc_slots[h >> 55];
 	if (slot->language == language && slot->length == length && memcmp(slot->name, name, length) == 0) {
 		return slot->id;
 	}

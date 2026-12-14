@@ -1,0 +1,6 @@
+tests/rules/react/require-optimization/cases.tsx:4:8	react/require-optimization	noShouldComponentUpdate	Component is not optimized. Please add a shouldComponentUpdate method.
+tests/rules/react/require-optimization/cases.tsx:9:8	react/require-optimization	noShouldComponentUpdate	Component is not optimized. Please add a shouldComponentUpdate method.
+tests/rules/react/require-optimization/cases.tsx:13:8	react/require-optimization	noShouldComponentUpdate	Component is not optimized. Please add a shouldComponentUpdate method.
+tests/rules/react/require-optimization/decorators/cases.tsx:6:8	react/require-optimization	noShouldComponentUpdate	Component is not optimized. Please add a shouldComponentUpdate method.
+tests/rules/react/require-optimization/decorators/cases.tsx:8:8	react/require-optimization	noShouldComponentUpdate	Component is not optimized. Please add a shouldComponentUpdate method.
+tests/rules/react/require-optimization/decorators/cases.tsx:10:8	react/require-optimization	noShouldComponentUpdate	Component is not optimized. Please add a shouldComponentUpdate method.

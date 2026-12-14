@@ -1,0 +1,4 @@
+tests/rules/react/no-danger/cases.tsx:2:23	react/no-danger	dangerousProp	Dangerous property 'dangerouslySetInnerHTML' found	end	2	63
+tests/rules/react/no-danger/options/cases.tsx:4:23	react/no-danger	dangerousProp	Dangerous property 'dangerouslySetInnerHTML' found	end	4	63
+tests/rules/react/no-danger/options/cases.tsx:5:23	react/no-danger	dangerousProp	Dangerous property 'dangerouslySetInnerHTML' found	end	5	63
+tests/rules/react/no-danger/options/cases.tsx:6:27	react/no-danger	dangerousProp	Dangerous property 'dangerouslySetInnerHTML' found	end	6	67

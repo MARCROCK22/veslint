@@ -124,7 +124,7 @@ fn (mut c Checker) ix_lint_first(root C.vt_node, abs_path string, rule string, m
 	absolute_first := ix_first_options(c.rule_options(rule))!
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
-	body := ix_body(t, t.root)
+	body := c.ix_program_body(t)
 	mut others := 0
 	mut any_expressions := false
 	mut any_relative := false

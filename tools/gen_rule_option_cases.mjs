@@ -17,6 +17,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { portedRules, checkSchema, ruleDefaults, seyfertPlugin, unicornPlugin, stylisticPlugin, perfectionistPlugin, marcrockPlugin, promisePlugin, regexpPlugin, vuePlugin, sveltePlugin, eslintCommentsPlugin, pluginOf, jsonInfinity } from './rule_schema_support.mjs';
 import { importX } from '../tests/rules/import_x_plugin.mjs';
+import { reactPlugins } from '../tests/rules/react_plugins.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const modules = path.join(root, 'build/eval/spider-byte/node_modules');
@@ -305,7 +306,7 @@ const extra = {
 };
 
 const ids = portedRules(root);
-const plugins = { '': { rules: Object.fromEntries(builtinRules) }, '@typescript-eslint': plugin, seyfert: seyfertPlugin(root), unicorn: unicornPlugin(root), '@stylistic': stylisticPlugin(root), perfectionist: await perfectionistPlugin(root), marcrock: await marcrockPlugin(root), promise: promisePlugin(root), regexp: regexpPlugin(root), 'import-x': importX, vue: vuePlugin(root), svelte: sveltePlugin(root), '@eslint-community/eslint-comments': eslintCommentsPlugin(root) };
+const plugins = { '': { rules: Object.fromEntries(builtinRules) }, '@typescript-eslint': plugin, seyfert: seyfertPlugin(root), unicorn: unicornPlugin(root), '@stylistic': stylisticPlugin(root), perfectionist: await perfectionistPlugin(root), marcrock: await marcrockPlugin(root), promise: promisePlugin(root), regexp: regexpPlugin(root), vue: vuePlugin(root), svelte: sveltePlugin(root), '@eslint-community/eslint-comments': eslintCommentsPlugin(root), 'import-x': importX, ...reactPlugins };
 const standIns = {};
 for (const id of ids) {
   const [namespace, owner, name] = pluginOf(id, plugins);
@@ -316,7 +317,7 @@ const rules = [];
 for (const id of ids) {
   const [namespace, owner, name] = pluginOf(id, plugins);
   const rule = owner.rules[name];
-  const schema = Config.getRuleOptionsSchema(rule);
+  const schema = Config.getRuleOptionsSchema(rule) ?? {};
   // A rule of ESLint core is `core/<id>`: dot-notation is both a core and a typescript-eslint name.
   schemas[namespace === '@typescript-eslint' ? name : namespace === '' ? `core/${id}` : id] = schema;
   const first = [...(rule.defaultOptions ? [rule.defaultOptions] : []), ...fixtureOptions(namespace === '@typescript-eslint' ? `@typescript-eslint/${name}` : id), ...(extra[name] ?? [])];
@@ -429,7 +430,7 @@ const file = path.join(root, 'tests/rule_option_cases.json');
 const versions = { node: process.version, eslint: version('eslint'), 'typescript-eslint': version('@typescript-eslint/eslint-plugin'), ajv: version('ajv') };
 // One case per line: the file is large, and a change in it should read as the cases that changed.
 const group = (key, entry) => `{${JSON.stringify(key)}:${JSON.stringify(entry[key])},${entry.core ? '"core":true,' : ''}${entry.schema ? `"schema":${JSON.stringify(entry.schema)},` : ''}"cases":[\n${entry.cases.map(({ rejected, ...c }) => JSON.stringify(c, jsonInfinity)).join(',\n')}\n]}`;
-fs.writeFileSync(file, `{"versions":${JSON.stringify(versions)},\n"schemas":${JSON.stringify(schemas)},\n"ruleDefaults":${JSON.stringify(Object.fromEntries(ruleDefaults(builtinRules, { '@typescript-eslint': plugin, seyfert: seyfertPlugin(root), unicorn: unicornPlugin(root), '@stylistic': stylisticPlugin(root), perfectionist: await perfectionistPlugin(root), marcrock: await marcrockPlugin(root), promise: promisePlugin(root), regexp: regexpPlugin(root), 'import-x': importX, vue: vuePlugin(root), svelte: sveltePlugin(root), '@eslint-community/eslint-comments': eslintCommentsPlugin(root) })), jsonInfinity)},\n"rules":[\n${rules.map(entry => group('rule', entry)).join(',\n')}\n],\n"synthetic":[\n${synthetic.map(entry => group('name', entry)).join(',\n')}\n],\n"values":[\n${values.map(entry => JSON.stringify(entry)).join(',\n')}\n]}\n`);
+fs.writeFileSync(file, `{"versions":${JSON.stringify(versions)},\n"schemas":${JSON.stringify(schemas)},\n"ruleDefaults":${JSON.stringify(Object.fromEntries(ruleDefaults(builtinRules, { '@typescript-eslint': plugin, seyfert: seyfertPlugin(root), unicorn: unicornPlugin(root), '@stylistic': stylisticPlugin(root), perfectionist: await perfectionistPlugin(root), marcrock: await marcrockPlugin(root), promise: promisePlugin(root), regexp: regexpPlugin(root), vue: vuePlugin(root), svelte: sveltePlugin(root), '@eslint-community/eslint-comments': eslintCommentsPlugin(root), 'import-x': importX, ...reactPlugins })), jsonInfinity)},\n"rules":[\n${rules.map(entry => group('rule', entry)).join(',\n')}\n],\n"synthetic":[\n${synthetic.map(entry => group('name', entry)).join(',\n')}\n],\n"values":[\n${values.map(entry => JSON.stringify(entry)).join(',\n')}\n]}\n`);
 const count = groups => groups.reduce((sum, entry) => sum + entry.cases.length, 0);
 const invalid = groups => groups.reduce((sum, entry) => sum + entry.cases.filter(c => c.rejected).length, 0);
 console.log(`${count(rules)} cases of ${rules.length} rules (${invalid(rules)} that ESLint rejects), ${count(synthetic)} of ${synthetic.length} other schemas (${invalid(synthetic)}), ${values.length} values of a rule; ${(fs.statSync(file).size / 1024).toFixed(0)} KiB`);

@@ -1,0 +1,4 @@
+tests/rules/react/no-find-dom-node/cases.tsx:3:1	react/no-find-dom-node	noFindDOMNode	Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode
+tests/rules/react/no-find-dom-node/cases.tsx:4:1	react/no-find-dom-node	noFindDOMNode	Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode
+tests/rules/react/no-find-dom-node/cases.tsx:5:1	react/no-find-dom-node	noFindDOMNode	Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode
+tests/rules/react/no-find-dom-node/cases.tsx:6:1	react/no-find-dom-node	noFindDOMNode	Do not use findDOMNode. It doesn’t work with function components and is deprecated in StrictMode. See https://reactjs.org/docs/react-dom.html#finddomnode

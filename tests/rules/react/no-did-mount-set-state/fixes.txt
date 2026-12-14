@@ -1,0 +1,6 @@
+tests/rules/react/no-did-mount-set-state/cases.tsx:5:3	react/no-did-mount-set-state	noSetState	Do not use setState in componentDidMount	end	5	16
+tests/rules/react/no-did-mount-set-state/cases.tsx:6:10	react/no-did-mount-set-state	noSetState	Do not use setState in componentDidMount	end	6	23
+tests/rules/react/no-did-mount-set-state/cases.tsx:12:74	react/no-did-mount-set-state	noSetState	Do not use setState in componentDidMount	end	12	87
+tests/rules/react/no-did-mount-set-state/cases.tsx:13:53	react/no-did-mount-set-state	noSetState	Do not use setState in componentDidMount	end	13	66
+tests/rules/react/no-did-mount-set-state/in-functions/cases.tsx:3:89	react/no-did-mount-set-state	noSetState	Do not use setState in componentDidMount	end	3	102
+tests/rules/react/no-did-mount-set-state/in-functions/cases.tsx:3:111	react/no-did-mount-set-state	noSetState	Do not use setState in componentDidMount	end	3	124

@@ -1,0 +1,6 @@
+tests/rules/react/jsx-closing-tag-location/cases.tsx:4:9	react/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.	fix	59	59	\n  	end	4	15
+tests/rules/react/jsx-closing-tag-location/cases.tsx:9:5	react/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.	fix	105	109	  	end	9	11
+tests/rules/react/jsx-closing-tag-location/cases.tsx:13:1	react/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.	fix	149	149	                 	end	13	7
+tests/rules/react/jsx-closing-tag-location/cases.tsx:16:5	react/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.	fix	188	192	                  	end	16	11
+tests/rules/react/jsx-closing-tag-location/cases.tsx:20:7	react/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.	fix	234	240	  	end	20	10
+tests/rules/react/jsx-closing-tag-location/options/cases.tsx:7:19	react/jsx-closing-tag-location	alignWithOpening	Expected closing tag to be aligned with the line containing the opening tag	fix	95	113		end	7	25

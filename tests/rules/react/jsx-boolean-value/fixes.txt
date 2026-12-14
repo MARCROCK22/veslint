@@ -1,0 +1,10 @@
+tests/rules/react/jsx-boolean-value/always/cases.tsx:2:23	react/jsx-boolean-value	omitBoolean	Value must be omitted for boolean attribute `foo`	fix	49	56		end	2	33
+tests/rules/react/jsx-boolean-value/always/cases.tsx:3:27	react/jsx-boolean-value	setBoolean	Value must be set for boolean attribute `bar`	fix	101	101	={true}	end	3	30
+tests/rules/react/jsx-boolean-value/cases.tsx:2:23	react/jsx-boolean-value	omitBoolean	Value must be omitted for boolean attribute `foo`	fix	49	56		end	2	33
+tests/rules/react/jsx-boolean-value/cases.tsx:4:23	react/jsx-boolean-value	omitBoolean	Value must be omitted for boolean attribute `foo`	fix	128	137		end	4	35
+tests/rules/react/jsx-boolean-value/cases.tsx:4:49	react/jsx-boolean-value	omitBoolean	Value must be omitted for boolean attribute `[object Object]`	fix	154	161		end	4	59
+tests/rules/react/jsx-boolean-value/cases.tsx:5:42	react/jsx-boolean-value	omitBoolean	Value must be omitted for boolean attribute `foo`	fix	210	227		end	5	62
+tests/rules/react/jsx-boolean-value/undefined/cases.tsx:2:23	react/jsx-boolean-value	omitPropAndBoolean	Value must be omitted for `false` attribute: `foo`	fix	46	57		end	2	34
+tests/rules/react/jsx-boolean-value/undefined/cases.tsx:2:48	react/jsx-boolean-value	omitBoolean	Value must be omitted for boolean attribute `bar`	fix	74	81		end	2	58
+tests/rules/react/jsx-boolean-value/undefined/cases.tsx:3:27	react/jsx-boolean-value	setBoolean	Value must be set for boolean attribute `open`	fix	116	116	={true}	end	3	31
+tests/rules/react/jsx-boolean-value/undefined/cases.tsx:3:32	react/jsx-boolean-value	omitPropAndBoolean	Value must be omitted for `false` attribute: `bar`	fix	117	130		end	3	45

@@ -1,0 +1,2 @@
+tests/rules/react/jsx-filename-extension/cases.tsx:1:18	react/jsx-filename-extension	noJSXWithExtension	JSX not allowed in files with extension '.tsx'	end	1	25
+tests/rules/react/jsx-filename-extension/needed/cases.tsx:1:1	react/jsx-filename-extension	extensionOnlyForJSX	Only files containing JSX may use the extension '.tsx'	end	2	1

@@ -1200,7 +1200,7 @@ fn (mut c Checker) lint_import_x_order(root C.vt_node, abs_path string, mut stat
 	ranks := ix_order_ranks(options.groups) or {
 		return [
 			Finding{
-				stmt:       c.es_tree_position(t, t.root)
+				stmt:       c.ix_program_position(t)
 				message_id: 'error'
 				data:       {
 					'error': err.msg()

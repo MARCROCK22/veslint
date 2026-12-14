@@ -9,7 +9,7 @@
 //
 // A rule is named by its id (`@typescript-eslint/await-thenable`, `vue/html-indent`); `vue/` alone
 // names every rule of eslint-plugin-vue, and `svelte/` every rule of eslint-plugin-svelte, whose
-// cases are not tied to a ported rule yet.
+// cases are not tied to a ported rule yet; so do `react/`, `react-hooks/` and `jsx-a11y/`.
 // The cases of eslint-plugin-import-x (`import-x/…`) come from tools/upstream/import-x-cases.mjs.
 //
 // Each test file is loaded as the test runner would load it, but @typescript-eslint/rule-tester and
@@ -25,6 +25,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
+import { check, fixPasses } from '../tests/rules/upstream_expect.mjs';
 
 const ROOT = path.resolve(import.meta.dir, '..');
 const DEPENDENCIES = path.join(ROOT, 'build/eval/spider-byte/node_modules');
@@ -53,6 +54,10 @@ const ESLINT_COMMENTS = path.join(ROOT, 'build/upstream/eslint-comments');
 const PLUGINS_NEW = path.join(ROOT, 'build/upstream/plugins-new/node_modules');
 const PROMISE = path.join(ROOT, 'build/upstream/promise');
 const REGEXP = path.join(ROOT, 'build/upstream/regexp');
+const REACT_PLUGINS = path.join(ROOT, 'build/upstream/react-plugins/node_modules');
+const REACT = path.join(ROOT, 'build/upstream/react-plugin');
+const JSX_A11Y = path.join(ROOT, 'build/upstream/jsx-a11y');
+const REACT_HOOKS = path.join(ROOT, 'build/upstream/react-repo/packages/eslint-plugin-react-hooks');
 
 // Where the tests of each plugin come from. `fixtures` is the directory the tests lint in, the one
 // the files of the cases are written relative to.
@@ -241,6 +246,41 @@ const SOURCES = {
     stubs: { '@eslint/css': 'eslint-css.mjs' },
     needs: [path.join(ESLINT_COMMENTS, 'tests/lib/rules'), path.join(ESLINT_COMMENTS, 'lib/rules'), path.join(PLUGINS_NEW, 'eslint')],
   },
+  // The React plugins: eslint-plugin-react v7.37.5 (tests/lib/rules/<rule>.js), eslint-plugin-react-hooks
+  // 7.1.1 (the tests of rules-of-hooks and exhaustive-deps in facebook/react) and
+  // eslint-plugin-jsx-a11y v6.10.2 (__tests__/src/rules/<rule>-test.js). Their tests run each case with
+  // several parsers: it stays once here, linted as TypeScript in the react.tsx of typescript-eslint's
+  // fixtures (file.ts when the tester does not turn JSX on), and what it expects is what its test
+  // says when ESLint gives that with typescript-eslint's parser, or else what ESLint gives
+  // (`expectation: "eslint"`, reactExpectation). tools/upstream/react-test.mjs loads the test files,
+  // with the packages of build/upstream/react-plugins.
+  'react/': {
+    label: 'eslint-plugin-react v7.37.5',
+    react: 'react',
+    clone: REACT,
+    tests: path.join(REACT, 'tests/lib/rules'),
+    testFile: name => `${name}.js`,
+    fixtures: realDir(path.join(TYPESCRIPT_ESLINT, 'packages/eslint-plugin/tests/fixtures')),
+    needs: [path.join(REACT, 'tests/lib/rules'), path.join(REACT_PLUGINS, 'eslint-plugin-react')],
+  },
+  'react-hooks/': {
+    label: 'eslint-plugin-react-hooks 7.1.1 (facebook/react)',
+    react: 'react-hooks',
+    clone: REACT_HOOKS,
+    tests: path.join(REACT_HOOKS, '__tests__'),
+    testFile: name => ({ 'rules-of-hooks': 'ESLintRulesOfHooks-test.js', 'exhaustive-deps': 'ESLintRuleExhaustiveDeps-test.js' })[name] ?? `${name}-test.js`,
+    fixtures: realDir(path.join(TYPESCRIPT_ESLINT, 'packages/eslint-plugin/tests/fixtures')),
+    needs: [path.join(REACT_HOOKS, '__tests__'), path.join(REACT_PLUGINS, 'eslint-plugin-react-hooks')],
+  },
+  'jsx-a11y/': {
+    label: 'eslint-plugin-jsx-a11y v6.10.2',
+    react: 'jsx-a11y',
+    clone: JSX_A11Y,
+    tests: path.join(JSX_A11Y, '__tests__/src/rules'),
+    testFile: name => `${name}-test.js`,
+    fixtures: realDir(path.join(TYPESCRIPT_ESLINT, 'packages/eslint-plugin/tests/fixtures')),
+    needs: [path.join(JSX_A11Y, '__tests__/src/rules'), path.join(REACT_PLUGINS, 'eslint-plugin-jsx-a11y')],
+  },
 };
 
 // A rule id with a plugin (`@typescript-eslint/…`, `seyfert/…`) or without one (ESLint core).
@@ -349,7 +389,7 @@ function normalize(run, raw, kind, index, prefix, source) {
   const { parser: caseParser, parserOptions: caseParserOptions, ...caseLanguageOptions } = test.languageOptions ?? {};
   // ESLint core: the RuleTester's own languageOptions (ecmaVersion, sourceType, globals) under the
   // case's, as flat config merges them.
-  const jsTests = source.core || source.unicorn || source.stylistic || source.perfectionist || source.eslintComments || source.promise || source.regexp;
+  const jsTests = source.core || source.unicorn || source.stylistic || source.perfectionist || source.eslintComments || source.promise || source.regexp || source.react;
   const { parser: runParser, parserOptions: _runParserOptions, ...runLanguageOptions } = jsTests
     ? (run.config.languageOptions ?? {})
     : {};
@@ -456,7 +496,9 @@ function normalize(run, raw, kind, index, prefix, source) {
     if (!parser) out.parser = 'espree';
     else if (parser.meta?.name !== 'typescript-eslint/parser') out.parser = parser.meta?.name ?? 'custom';
   }
-  if (test.settings) out.settings = test.settings;
+  // The settings of the RuleTester itself are under the case's (some tests of eslint-plugin-react).
+  const settings = source.react ? deepMerge(run.config.settings, test.settings) : test.settings;
+  if (settings && (!source.react || Object.keys(settings).length)) out.settings = settings;
   // The plugins the RuleTester of a test of @eslint-community/eslint-plugin-eslint-comments defines
   // (`foo/no-undef`, which its directive comments name): their names and the names of their rules.
   if (source.eslintComments && isObject(run.config.plugins)) {
@@ -474,6 +516,15 @@ function normalize(run, raw, kind, index, prefix, source) {
     if (test.errors !== undefined || !(source.stylistic || source.perfectionist)) out.errors = test.errors;
     if ('output' in test && test.output !== undefined) out.output = test.output;
   }
+  // The parsers a case of the React plugins is for upstream (`flow`, `no-ts`, `class fields`…), and
+  // the rule it runs when that is not the one its test file is about (jsx-uses-vars' no-unused-vars).
+  if (source.react && test.features) out.features = test.features;
+  if (source.react && run.tested) out.rule = run.tested;
+  if (source.react) {
+    const handled = new Set(['code', 'errors', 'output', 'options', 'settings', 'languageOptions', 'filename', 'features', 'plugins', 'name', 'only']);
+    const others = [...Object.keys(run.config), ...Object.keys(test)].filter(key => !handled.has(key));
+    if (others.length) throw new Error(`${id}: ${others.join(', ')} is not handled`);
+  }
   if (test.before || test.after) out.hooks = true;
   if (test.only) out.only = true;
   if (test.skip) out.skip = 'skipped upstream';
@@ -484,6 +535,7 @@ function normalize(run, raw, kind, index, prefix, source) {
   else if (source.stylistic && run.language) out.skip = `the ${run.language} language of the test's configs, not TypeScript`;
   else if (test.language) out.skip = `the ${test.language.name ?? test.language} language of ESLint, not TypeScript`;
   else if (!satisfies(test.dependencyConstraints)) out.skip = `dependencyConstraints ${JSON.stringify(test.dependencyConstraints)}`;
+  if (source.react && !out.skip) reactExpectation(out, source);
   assertPlain(out, id);
   return out;
 }
@@ -502,6 +554,10 @@ function testFiles(name, source) {
   }
   if (source.regexp) {
     const file = path.join(source.tests, `${name}.ts`);
+    return fs.existsSync(file) ? [file] : [];
+  }
+  if (source.react) {
+    const file = path.join(source.tests, source.testFile(name));
     return fs.existsSync(file) ? [file] : [];
   }
   if (source === SOURCES['seyfert/']) {
@@ -564,6 +620,8 @@ async function ruleObjectOf(name, source) {
   if (source.svelte) return (await import(pathToFileURL(path.join(source.clone, 'src/rules', `${name}.ts`)).href)).default;
   if (source.unicorn) return (await unicornPlugin()).rules[name];
   if (source.stylistic) return (await stylisticPlugin()).rules[name];
+  // The rule of the published plugin, which the test files get (tools/upstream/react-test.mjs).
+  if (source.react) return reactTester.publishedPlugin(source.react).rules[name];
   if (source.perfectionist) return (await perfectionistPlugin()).rules[name];
   // The module the test file requires, the same object.
   if (source.promise) return createRequire(path.join(source.clone, 'package.json'))(path.join(source.clone, 'rules', `${name}.js`));
@@ -1410,6 +1468,63 @@ function regexpSnapshotExpectation(run, test, index, id) {
   return fixable ? { errors, output: output ?? null } : { errors };
 }
 
+// What a case of the React plugins expects. Upstream it runs with espree, with Babel's parsers or with
+// the old parser of typescript-eslint too, and some cases are only for those (`features`): here ESLint
+// 10.15.0 lints it as the tests run it (tests/rules/upstream_eslint.mjs: typescript-eslint's parser
+// alone, in react.tsx). A code that parser rejects is not TypeScript: the case is skipped, with the
+// parser's message. When ESLint gives what the test says, the case keeps it; when it does not, the
+// case has what ESLint gives, with `expectation: "eslint"`.
+const reactTester = await import(pathToFileURL(path.join(ROOT, 'tools/upstream/react-test.mjs')).href);
+const reactLinter = new Linter({ configType: 'flat' });
+let reactPluginsCache;
+function reactExpectation(out, source) {
+  reactPluginsCache ??= require(path.join(ROOT, 'tests/rules/react_plugins.mjs')).reactPlugins;
+  const tested = out.rule ?? `${source.react}/${out.id.split('/')[1]}`;
+  const typescriptPlugin = requireDependency('@typescript-eslint/eslint-plugin');
+  const config = [
+    {
+      files: ['**/*.ts', '**/*.tsx'],
+      languageOptions: {
+        ...out.languageOptions,
+        parser: requireDependency('@typescript-eslint/parser'),
+        parserOptions: { ecmaVersion: out.languageOptions?.ecmaVersion ?? 'latest', sourceType: out.languageOptions?.sourceType ?? 'module', ...out.parserOptions },
+      },
+      linterOptions: { reportUnusedDisableDirectives: 0 },
+      plugins: { ...reactPluginsCache, '@typescript-eslint': typescriptPlugin },
+      rules: { [tested]: ['error', ...(out.options ?? [])] },
+      settings: out.settings ?? {},
+    },
+  ];
+  const messages = reactLinter.verify(out.code, config, out.file);
+  const fatal = messages.find(m => m.fatal);
+  if (fatal) {
+    out.skip = `typescript-eslint's parser: ${fatal.message.replace(/^Parsing error: /, '')}`;
+    return;
+  }
+  const outputs = fixPasses(reactLinter, out.code, config, out.file, messages, 1);
+  const ruleMessages = (tested.startsWith('@typescript-eslint/') ? typescriptPlugin.rules[tested.slice('@typescript-eslint/'.length)] : tested.includes('/') ? reactPluginsCache[source.react].rules[tested.slice(source.react.length + 1)] : requireDependency('eslint/use-at-your-own-risk').builtinRules.get(tested)).meta?.messages ?? {};
+  if (!check(out, messages, outputs, ruleMessages, false).length) return;
+  out.expectation = 'eslint';
+  out.kind = messages.length ? 'invalid' : 'valid';
+  delete out.errors;
+  delete out.output;
+  if (!messages.length) return;
+  out.errors = messages.map(m => {
+    const error = { ...(m.messageId ? { messageId: m.messageId } : {}), message: m.message, line: m.line, column: m.column };
+    if (m.endLine !== undefined) Object.assign(error, { endLine: m.endLine, endColumn: m.endColumn });
+    error.suggestions = (m.suggestions ?? []).map(s => ({
+      ...(s.messageId ? { messageId: s.messageId } : {}),
+      desc: s.desc,
+      output: SourceCodeFixer.applyFixes(out.code, [s]).output,
+    }));
+    return error;
+  });
+  out.output = outputs[0] ?? null;
+}
+
+// The cases of the React plugins that run and those that do not, by plugin.
+const reactTotals = {};
+
 // A project recorded by `lintProject`: the file of each result as the test names it (the longest
 // name the absolute path of the temporary project ends with), and its messages.
 function normalizeProject(project, id, name) {
@@ -1442,8 +1557,18 @@ const vueRules = () =>
 // `svelte/` names every rule of eslint-plugin-svelte (those of the published plugin, whose sources
 // are src/rules/<rule>.ts of the clone).
 const svelteRules = () => Object.keys(sveltePlugin().rules).map(name => `svelte/${name}`);
+// `react/`, `react-hooks/` and `jsx-a11y/` name every rule of their plugin with a test file.
+const reactRules = Object.fromEntries(
+  ['react', 'react-hooks', 'jsx-a11y'].map(plugin => [
+    `${plugin}/`,
+    () =>
+      Object.keys(reactTester.publishedPlugin(plugin).rules)
+        .map(name => `${plugin}/${name}`)
+        .filter(rule => testFiles(rule.slice(plugin.length + 1), SOURCES[`${plugin}/`]).length),
+  ]),
+);
 const rules = process.argv.slice(2).length
-  ? process.argv.slice(2).flatMap(arg => (arg === 'vue/' ? vueRules() : arg === 'svelte/' ? svelteRules() : [arg]))
+  ? process.argv.slice(2).flatMap(arg => (arg === 'vue/' ? vueRules() : arg === 'svelte/' ? svelteRules() : reactRules[arg] ? reactRules[arg]() : [arg]))
   : fs
       .readdirSync(path.join(ROOT, 'tests/rules'), { recursive: true })
       .filter(file => path.basename(file) === 'expected.txt' && !file.split(path.sep).includes('node_modules'))
@@ -1496,7 +1621,7 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
     console.error(`missing ${missing.map(dir => path.relative(ROOT, dir)).join(', ')}: see tests/upstream/README.md`);
     process.exit(2);
   }
-  if (!overlaid.has(source)) {
+  if (!overlaid.has(source) && !source.react) {
     overlay(source);
     overlaid.add(source);
     if (source.core) stubEslintRuleTester();
@@ -1527,7 +1652,9 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
     const tests = source === SOURCES['seyfert/'] || source.perfectionist || source.vue || source.svelte ? [] : undefined;
     globalThis.__veslintTests = tests;
     globalThis.__veslintSvelteSkipped = source.svelte ? [] : undefined;
-    if (source.core || source.regexp) {
+    if (source.react) {
+      reactTester.loadTestFile(file, source.react, ts);
+    } else if (source.core || source.regexp) {
       const copy = file.replace(/\.([jt]s)$/u, '.veslint-raw.$1');
       fs.writeFileSync(copy, inlineStringRaw(fs.readFileSync(file, 'utf8'), source.regexp));
       try {
@@ -1563,8 +1690,10 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
     globalThis.__veslintTests = undefined;
     globalThis.__veslintProjects = undefined;
     globalThis.__veslintLints = undefined;
-    const runs = recorded.slice(before);
-    if (runs.length) messages = source.unicorn || source.stylistic || source.perfectionist ? (ruleObject.meta.messages ?? {}) : runs[0].messages;
+    // eslint-plugin-react-hooks runs its cases once per parser: one run with each case once.
+    const runs = source.react === 'react-hooks' ? reactTester.mergeRuns(recorded.slice(before), name) : recorded.slice(before);
+    if (source.react) messages = ruleObject.meta.messages ?? {};
+    else if (runs.length) messages = source.unicorn || source.stylistic || source.perfectionist ? (ruleObject.meta.messages ?? {}) : runs[0].messages;
     // eslint-plugin-vue: the messages of the published rule (the oracle), which must be those of
     // the source the tests run.
     // eslint-plugin-svelte: likewise, the published rule's.
@@ -1619,6 +1748,9 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
         // the ids of its cases carry the plugin, so that tests/upstream/known.txt tells them apart.
         : source.regexp
           ? `regexp/${name}`
+        // Those of the React plugins too.
+        : source.react
+          ? `${source.react}/${name}`
         : source.vue
           ? path.relative(source.tests, file).replace(/\.test\.ts$/, '').split(path.sep).join('/')
         : source.stylistic
@@ -1660,9 +1792,20 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
         (run.tests.invalid ?? []).forEach((test, i) => cases.push(normalizeVue(run, test, 'invalid', i, casePrefix, source, testedRule)));
         return;
       }
+      // jsx-uses-vars' tests and jsx-uses-react's run ESLint's no-unused-vars with the rule of the
+      // plugin on in a comment: those cases name the rule they run, typescript-eslint's
+      // no-unused-vars, which is the one veslint has, with the expectation of ESLint.
+      if (source.react && run.rule !== ruleObject) {
+        if (run.rule !== requireDependency('eslint/use-at-your-own-risk').builtinRules.get(run.name) && run.rule !== reactTester.coreRule(run.name)) {
+          throw new Error(`${rule}: ${stem} runs ${run.name}, a rule of its own`);
+        }
+        run.tested = run.name === 'no-unused-vars' ? '@typescript-eslint/no-unused-vars' : run.name;
+      } else if (source.react && run.name !== name) {
+        console.log(`${rule}: ${stem} runs the rule as ${run.name}`);
+      }
       // indent's JSX tests (indent._jsx_.test.ts) run it under the label `jsx-indent`.
       const jsxIndent = source.stylistic && name === 'indent' && run.name === 'jsx-indent';
-      if (run.rule !== ruleObject && run.name !== runName && !run.name.startsWith(`${runName} `) && !jsxIndent) {
+      if (!run.tested && run.rule !== ruleObject && run.name !== runName && !run.name.startsWith(`${runName} `) && !jsxIndent) {
         console.error(`${rule}: ${stem} runs ${run.name}; left out`);
         return;
       }
@@ -1699,10 +1842,17 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
   if (lints.length) text += `,\n"lints": [\n${lints.map(l => JSON.stringify(l)).join(',\n')}\n]`;
   text += '}\n';
   // The directory of a rule of eslint-plugin-vue may not exist yet: its cases come before its port.
-  if (source.vue || source.svelte) fs.mkdirSync(path.join(ROOT, 'tests/rules', rule), { recursive: true });
+  if (source.vue || source.svelte || source.react) fs.mkdirSync(path.join(ROOT, 'tests/rules', rule), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'tests/rules', rule, 'upstream.json'), text);
   const count = kind => cases.filter(c => c.kind === kind).length;
   const skipped = cases.filter(c => c.skip).length;
+  if (source.react) {
+    const own = cases.filter(c => c.expectation === 'eslint').length;
+    const t = (reactTotals[source.react] ??= { rules: 0, cases: 0, kept: 0, own: 0, skipped: 0 });
+    for (const [key, value] of Object.entries({ rules: 1, cases: cases.length, kept: cases.length - skipped, own, skipped })) t[key] += value;
+    console.log(`${rule}: ${cases.length} cases, ${cases.length - skipped} kept (${own} with the expectation of ESLint with typescript-eslint's parser), ${skipped} skipped`);
+    continue;
+  }
   if (source.svelte) {
     const run = cases.filter(c => !c.skip);
     const tally = {
@@ -1761,6 +1911,9 @@ if (vueTotals.rules > 1) {
   console.log(
     `eslint-plugin-vue: ${t.rules} rules, ${t.cases} cases (${t.valid} valid, ${t.invalid} invalid); ${t.typed} typed, ${t.sfc} .vue (${t.sfcJs} with a JavaScript script), ${t.notSfc} not .vue (${t.notSfcJs} JavaScript); ${t.lints} lints`,
   );
+}
+for (const [plugin, t] of Object.entries(reactTotals)) {
+  if (t.rules > 1) console.log(`${plugin}/: ${t.rules} rules, ${t.cases} cases, ${t.kept} kept (${t.own} with the expectation of ESLint with typescript-eslint's parser), ${t.skipped} skipped`);
 }
 process.chdir(START_CWD);
 process.exit(failed ? 1 : 0);

@@ -1,0 +1,4 @@
+tests/rules/react/no-this-in-sfc/cases.tsx:4:46	react/no-this-in-sfc	noThisInSFC	Stateless functional components should not use `this`	end	4	56
+tests/rules/react/no-this-in-sfc/cases.tsx:5:50	react/no-this-in-sfc	noThisInSFC	Stateless functional components should not use `this`	end	5	60
+tests/rules/react/no-this-in-sfc/cases.tsx:6:57	react/no-this-in-sfc	noThisInSFC	Stateless functional components should not use `this`	end	6	67
+tests/rules/react/no-this-in-sfc/cases.tsx:7:39	react/no-this-in-sfc	noThisInSFC	Stateless functional components should not use `this`	end	7	49

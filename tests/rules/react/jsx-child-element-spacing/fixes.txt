@@ -1,0 +1,3 @@
+tests/rules/react/jsx-child-element-spacing/cases.tsx:4:5	react/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element a
+tests/rules/react/jsx-child-element-spacing/cases.tsx:4:25	react/jsx-child-element-spacing	spacingAfterPrev	Ambiguous spacing after previous element a
+tests/rules/react/jsx-child-element-spacing/cases.tsx:27:5	react/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element em

@@ -136,6 +136,12 @@ fn (mut c Checker) lint_ban_ts_comment(root C.vt_node, abs_path string, mut stat
 	sw := time.new_stopwatch()
 	o := btsc_options(c.rule_options(ban_ts_comment))!
 	mut findings := []Finding{}
+	// Without this text no comment has a directive, and the file needs neither its ESTree nor its
+	// tokens for this rule (both built on first use).
+	if !c.src.contains('@ts-') {
+		stats.eval_ms += ms(sw.elapsed())
+		return findings
+	}
 	t := c.es_tree(root, abs_path) or { return findings }
 	single_line_pragma := jsregexp.js_regex_new(r'^\/\/\/?\s*@ts-(?<directive>check|nocheck)(?<description>.*)$',
 		'')!

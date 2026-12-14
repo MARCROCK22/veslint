@@ -1,0 +1,9 @@
+tests/rules/react/iframe-missing-sandbox/cases.tsx:4:18	react/iframe-missing-sandbox	attributeMissing	An iframe element is missing a sandbox attribute
+tests/rules/react/iframe-missing-sandbox/cases.tsx:7:18	react/iframe-missing-sandbox	invalidValue	An iframe element defines a sandbox attribute with invalid value "allow-everything"
+tests/rules/react/iframe-missing-sandbox/cases.tsx:8:18	react/iframe-missing-sandbox	invalidCombination	An iframe element defines a sandbox attribute with both allow-scripts and allow-same-origin which is invalid
+tests/rules/react/iframe-missing-sandbox/cases.tsx:9:18	react/iframe-missing-sandbox	invalidValue	An iframe element defines a sandbox attribute with invalid value "foo"
+tests/rules/react/iframe-missing-sandbox/cases.tsx:9:18	react/iframe-missing-sandbox	invalidValue	An iframe element defines a sandbox attribute with invalid value "bar"
+tests/rules/react/iframe-missing-sandbox/cases.tsx:13:18	react/iframe-missing-sandbox	attributeMissing	An iframe element is missing a sandbox attribute
+tests/rules/react/iframe-missing-sandbox/cases.tsx:14:18	react/iframe-missing-sandbox	invalidCombination	An iframe element defines a sandbox attribute with both allow-scripts and allow-same-origin which is invalid
+tests/rules/react/iframe-missing-sandbox/cases.tsx:15:18	react/iframe-missing-sandbox	attributeMissing	An iframe element is missing a sandbox attribute
+tests/rules/react/iframe-missing-sandbox/cases.tsx:16:18	react/iframe-missing-sandbox	invalidValue	An iframe element defines a sandbox attribute with invalid value "nope"

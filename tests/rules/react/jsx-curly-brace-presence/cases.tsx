@@ -1,0 +1,16 @@
+declare const App: any;
+declare const value: string;
+export const a = <App foo={'bar'}>{'text'}</App>;
+export const b = <App foo={`bar`}>{`text`}</App>;
+export const c = <App foo={'it"s'} bar={"it's"} baz={'a\nb'}>{'a "quote"'}</App>;
+export const d = <App foo={value}>{value}</App>;
+export const e = <App>{' '}</App>;
+export const f = <App>{'a '}{value}</App>;
+export const g = <App>{'a'}{value}</App>;
+export const h = <App>{<b />}</App>;
+export const i = <App foo={<b />}>{/* why */ 'a'}</App>;
+export const j = <App>{'a {b}'} {'&nbsp;'} {'/*'}</App>;
+export const k = <App>a{' '}<b />{'c'}</App>;
+export const l = <App foo={''} bar={' '} baz={' a '}>{''}</App>;
+export const m = <App foo={1}>{1}</App>;
+export const n = <>{`a ${value}`}{`a'b`}</>;

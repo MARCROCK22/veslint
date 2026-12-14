@@ -1,0 +1,13 @@
+tests/rules/react/display-name/cases.tsx:4:18	react/display-name	noDisplayName	Component definition is missing display name
+tests/rules/react/display-name/cases.tsx:5:18	react/display-name	noDisplayName	Component definition is missing display name
+tests/rules/react/display-name/cases.tsx:6:16	react/display-name	noDisplayName	Component definition is missing display name
+tests/rules/react/display-name/cases.tsx:9:18	react/display-name	noDisplayName	Component definition is missing display name
+tests/rules/react/display-name/cases.tsx:10:24	react/display-name	noDisplayName	Component definition is missing display name
+tests/rules/react/display-name/context/cases.tsx:3:7	react/display-name	noContextDisplayName	Context definition is missing display name
+tests/rules/react/display-name/context/cases.tsx:6:14	react/display-name	noContextDisplayName	Context definition is missing display name
+tests/rules/react/display-name/context/cases.tsx:8:1	react/display-name	noContextDisplayName	Context definition is missing display name
+tests/rules/react/display-name/transpiler/cases.tsx:3:8	react/display-name	noDisplayName	Component definition is missing display name
+tests/rules/react/display-name/transpiler/cases.tsx:5:35	react/display-name	noDisplayName	Component definition is missing display name
+tests/rules/react/display-name/transpiler/cases.tsx:7:8	react/display-name	noDisplayName	Component definition is missing display name
+tests/rules/react/display-name/transpiler/cases.tsx:10:18	react/display-name	noDisplayName	Component definition is missing display name
+tests/rules/react/display-name/transpiler/cases.tsx:11:21	react/display-name	noDisplayName	Component definition is missing display name

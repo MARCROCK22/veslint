@@ -1,0 +1,4 @@
+tests/rules/react/jsx-space-before-closing/cases.tsx:2:22	react/jsx-space-before-closing	needSpaceBeforeClose	A space is required before closing bracket	fix	45	45	 
+tests/rules/react/jsx-space-before-closing/cases.tsx:4:30	react/jsx-space-before-closing	needSpaceBeforeClose	A space is required before closing bracket	fix	104	104	 
+tests/rules/react/jsx-space-before-closing/never/cases.tsx:3:23	react/jsx-space-before-closing	noSpaceBeforeClose	A space is forbidden before closing bracket	fix	70	71	
+tests/rules/react/jsx-space-before-closing/never/cases.tsx:4:28	react/jsx-space-before-closing	noSpaceBeforeClose	A space is forbidden before closing bracket	fix	100	102	

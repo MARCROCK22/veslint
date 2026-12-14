@@ -73,9 +73,17 @@ fn (c &Checker) es_is_specific_member_access(n C.vt_node, object string, propert
 // es_equal_tokens ports equalTokens: the tokens of the two nodes (comments aside) have the same
 // types and values.
 fn (mut c Checker) es_equal_tokens(a C.vt_node, b C.vt_node) bool {
-	tokens := c.source_tokens(a)
 	left := unwrap_parens(a)
 	right := unwrap_parens(b)
+	// Most of the time the text says it, without the tokens of the file (built on first use).
+	if src_view(c.src, node_start(left), node_end(left)) == src_view(c.src, node_start(right),
+		node_end(right)) {
+		return true
+	}
+	if texts_differ(c.src, node_start(left), node_end(left), node_start(right), node_end(right)) {
+		return false
+	}
+	tokens := c.source_tokens(a)
 	ta := tokens.inside(node_start(left), node_end(left), false)
 	tb := tokens.inside(node_start(right), node_end(right), false)
 	if ta.len != tb.len {
@@ -88,6 +96,39 @@ fn (mut c Checker) es_equal_tokens(a C.vt_node, b C.vt_node) bool {
 		}
 	}
 	return true
+}
+
+// texts_differ tells, without the tokens of the file, that two ranges have other tokens: without a
+// comment, what is not white space is all in the tokens, so two lists of equal tokens have the same
+// of it. False where there may be a comment or other white space than ASCII's, and where they are the
+// same but for the white space: the tokens say.
+fn texts_differ(src string, start_a int, end_a int, start_b int, end_b int) bool {
+	mut i := start_a
+	mut j := start_b
+	mut differ := false
+	for {
+		for i < end_a && src[i] <= ` ` {
+			i++
+		}
+		for j < end_b && src[j] <= ` ` {
+			j++
+		}
+		if i >= end_a || j >= end_b {
+			differ = i < end_a || j < end_b
+			break
+		}
+		if src[i] != src[j] {
+			differ = true
+			break
+		}
+		if src[i] == `/` || src[i] >= 0x80 {
+			return false
+		}
+		i++
+		j++
+	}
+	return differ && (i >= end_a || (src[i] != `/` && src[i] < 0x80))
+		&& (j >= end_b || (src[j] != `/` && src[j] < 0x80))
 }
 
 // es_sequence_last is the last expression of a SequenceExpression (`expressions.at(-1)`), and the

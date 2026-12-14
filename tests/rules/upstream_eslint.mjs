@@ -23,6 +23,7 @@ import crypto from 'node:crypto';
 import { CACHE, enabled as cacheEnabled, hashTree, keyOf } from './eslint_cache.mjs';
 import { check, fixPasses, same } from './upstream_expect.mjs';
 import { directoryOf, importX, reviveOptions, reviveSettings } from './import_x_plugin.mjs';
+import { reactPlugins } from './react_plugins.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const NM = path.join(ROOT, 'build/eval/spider-byte/node_modules');
@@ -48,6 +49,8 @@ const regexp = createRequire(path.join(ROOT, 'build/upstream/plugins-new/package
 const { builtinRules } = require('eslint/use-at-your-own-risk');
 
 const isImportX = rule => rule.startsWith('import-x/');
+// The rules of eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y.
+const isReact = rule => /^(?:react|react-hooks|jsx-a11y)\//.test(rule);
 
 // The plugin of a rule and its name there; a rule of ESLint core has none.
 function pluginOf(rule) {
@@ -66,6 +69,8 @@ function pluginOf(rule) {
   if (rule.startsWith('promise/')) return ['promise', promise, rule.slice('promise/'.length)];
   if (rule.startsWith('regexp/')) return ['regexp', regexp, rule.slice('regexp/'.length)];
   if (isImportX(rule)) return ['import-x', importX, rule.slice('import-x/'.length)];
+  const react = isReact(rule) ? rule.slice(0, rule.indexOf('/')) : '';
+  if (react) return [react, reactPlugins[react], rule.slice(react.length + 1)];
   return ['@typescript-eslint', tseslint.plugin, rule.replace('@typescript-eslint/', '')];
 }
 
@@ -87,7 +92,8 @@ function linterFor(cwd) {
 
 // The passes of fixes of the RuleTester of the rule's tests: typescript-eslint's (also for
 // @slipher/eslint-plugin, @marcrock22/eslintcf and eslint-plugin-import-x) makes up to 10; ESLint's, which ESLint core,
-// eslint-plugin-unicorn (through eslint-ava-rule-tester) and eslint-plugin-promise use, one.
+// eslint-plugin-unicorn (through eslint-ava-rule-tester), eslint-plugin-promise and the React plugins
+// use, one.
 // eslint-vitest-rule-tester's createRuleTester (eslint-plugin-perfectionist) makes the first pass and
 // up to 11 more, and checks the text of the last one; eslint-snapshot-rule-tester's
 // SnapshotRuleTester (eslint-plugin-regexp) makes up to 10 (Linter#verifyAndFix), and its snapshot
@@ -130,11 +136,13 @@ function configOf(rule, c, root, defaults = {}) {
       languageOptions: { ...languageOptions, parser: tseslint.parser, parserOptions },
       // eslint-plugin-unicorn's tests (ESLint's RuleTester through eslint-ava-rule-tester) do not
       // report unused disable directives, nor do @eslint-community/eslint-plugin-eslint-comments'
-      // (ESLint 10's RuleTester).
+      // (ESLint 10's RuleTester), nor do those of the React plugins.
       // The linterOptions of a case (`noInlineConfig`) under those.
-      linterOptions: { reportUnusedDisableDirectives: rule.startsWith('unicorn/') || rule.startsWith('@eslint-community/eslint-comments/') ? 0 : 1, ...c.linterOptions },
-      plugins: { ...standInPlugins(c.plugins), ...(prefix ? { [prefix]: plugin } : {}) },
-      rules: { [rule]: ['error', ...(isImportX(rule) ? reviveOptions(c.options ?? []) : (c.options ?? []))] },
+      linterOptions: { reportUnusedDisableDirectives: rule.startsWith('unicorn/') || rule.startsWith('@eslint-community/eslint-comments/') || isReact(rule) ? 0 : 1, ...c.linterOptions },
+      plugins: { ...standInPlugins(c.plugins), ...(prefix ? { [prefix]: plugin } : {}), ...(c.rule?.startsWith('@typescript-eslint/') ? { '@typescript-eslint': tseslint.plugin } : {}) },
+      // A case of eslint-plugin-react's tests may test another rule (jsx-uses-vars' run
+      // no-unused-vars, with the plugin's rule turned on by a comment).
+      rules: { [c.rule ?? rule]: ['error', ...(isImportX(rule) ? reviveOptions(c.options ?? []) : (c.options ?? []))] },
       settings: isImportX(rule) ? reviveSettings(c.settings) : (c.settings ?? {}),
     },
   ];
@@ -209,7 +217,7 @@ function upstreamKey(rule, text, data) {
   if (!fixturesHash) {
     const hash = crypto.createHash('sha256');
     hashTree(hash, FIXTURES, rel => rel.split(path.sep).includes('node_modules'));
-    for (const script of ['tests/rules/upstream_eslint.mjs', 'tests/rules/upstream_expect.mjs', 'tests/rules/import_x_plugin.mjs', 'tests/rules/eslint_cache.mjs']) hash.update(fs.readFileSync(path.join(ROOT, script)));
+    for (const script of ['tests/rules/upstream_eslint.mjs', 'tests/rules/upstream_expect.mjs', 'tests/rules/import_x_plugin.mjs', 'tests/rules/react_plugins.mjs', 'tests/rules/eslint_cache.mjs']) hash.update(fs.readFileSync(path.join(ROOT, script)));
     fixturesHash = hash.digest('hex');
   }
   const ids = new Set([...data.cases.map(c => c.id), ...(data.projects ?? []).map(p => p.id)]);

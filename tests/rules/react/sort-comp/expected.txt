@@ -1,0 +1,7 @@
+tests/rules/react/sort-comp/cases.tsx:6:2	react/sort-comp	unsortedProps	componentDidMount should be placed after constructor
+tests/rules/react/sort-comp/cases.tsx:8:2	react/sort-comp	unsortedProps	onClick should be placed before render
+tests/rules/react/sort-comp/cases.tsx:11:2	react/sort-comp	unsortedProps	create should be placed before propTypes
+tests/rules/react/sort-comp/order/cases.tsx:5:2	react/sort-comp	unsortedProps	renderB should be placed after other
+tests/rules/react/sort-comp/order/cases.tsx:7:2	react/sort-comp	unsortedProps	setter functions should be placed after getter functions
+tests/rules/react/sort-comp/order/cases.tsx:9:2	react/sort-comp	unsortedProps	field should be placed after m
+tests/rules/react/sort-comp/order/cases.tsx:14:2	react/sort-comp	unsortedProps	componentDidMount should be placed after constructor

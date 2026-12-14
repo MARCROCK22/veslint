@@ -1,0 +1,17 @@
+declare const App: any;
+export const a = <div class="a" for="b" className="c" />;
+export const b = <div onclick={null} onClick={null} OnClick={null} />;
+export const c = <App class="a" />;
+export const d = <custom-a class="a" />;
+export const e = <div is="custom-a" class="b" />;
+export const f = <div data-foo data-Foo data-xml-a aria-label="a" aria-foo="b" />;
+export const g = <svg stroke-width="1" viewBox="0" xlink:href="a"><path fill="a" d="b" /></svg>;
+export const h = <div fill="a" download crossOrigin="a" />;
+export const i = <img crossorigin="a" srcset="a" foo="b" />;
+export const j = <App.Item class="a" />;
+export const k = <meta charset="a" charSet="b" property="c" />;
+export const l = <fbt desc="a" doNotExtract />;
+export const m = <div onPointerDown={null} onpointerup={null} precedence="a" allowTransparency />;
+export const n = <a:b class="a" />;
+export const o = <dialog returnValue="a" onClose={null} onclose={null} popovertarget="a" />;
+export const p = <video playsinline playsInline webkitallowfullscreen autoPlay autoplay />;

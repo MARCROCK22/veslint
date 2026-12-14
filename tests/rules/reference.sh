@@ -250,7 +250,7 @@ for json in tests/config-errors/*.json; do
 	fi
 done
 # Any other message (parse errors, a rule in another rule's file) is a failure.
-if grep -vP "^tests/rules/((?:svelte/@[^/]+/|@eslint-community/eslint-comments/|@[^/]+/|seyfert/|unicorn/|perfectionist/|marcrock/|promise/|regexp/|import-x/|vue/|svelte/)?[^/]+)/(?:.+/)?cases\.(?:tsx?|vue|svelte):[0-9]+:[0-9]+\t\1\t" "$TMP/reference.txt" > "$TMP/others.txt"; then
+if grep -vP "^tests/rules/((?:svelte/@[^/]+/|@eslint-community/eslint-comments/|@[^/]+/|seyfert/|unicorn/|perfectionist/|marcrock/|promise/|regexp/|import-x/|react/|react-hooks/|jsx-a11y/|vue/|svelte/)?[^/]+)/(?:.+/)?cases\.(?:tsx?|vue|svelte):[0-9]+:[0-9]+\t\1\t" "$TMP/reference.txt" > "$TMP/others.txt"; then
 	echo "FAIL   unexpected ESLint messages:"
 	cat "$TMP/others.txt"
 	fail=1
@@ -345,6 +345,11 @@ upstream_tests "eslint-plugin-promise's tests" tests/upstream/setup.sh promise
 upstream_tests "eslint-plugin-regexp's tests" tests/upstream/setup.sh regexp
 # eslint-plugin-import-x's tests, in their own fixtures.
 upstream_tests "eslint-plugin-import-x's tests" tests/upstream/import-x/setup.sh import-x
+# The tests of the React plugins (eslint-plugin-react, eslint-plugin-react-hooks and
+# eslint-plugin-jsx-a11y), the same way.
+upstream_tests "eslint-plugin-react's tests" tests/upstream/setup.sh react
+upstream_tests "eslint-plugin-react-hooks' tests" tests/upstream/setup.sh react-hooks
+upstream_tests "eslint-plugin-jsx-a11y's tests" tests/upstream/setup.sh jsx-a11y
 # eslint-plugin-vue's tests of the vue/* rules veslint has (tests/upstream/README.md): ESLint gives
 # what each test expects on tests/rules/vue/<rule>/upstream.json; the cases converted to TypeScript
 # (upstream.ts.json) are what tests/rules/vue/upstream_ts.mjs makes of them now; and on every

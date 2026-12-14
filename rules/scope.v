@@ -237,6 +237,9 @@ fn (mut c Checker) scope_tree(root C.vt_node) &ScopeTree {
 		if vue_jsx_uses_vars in c.file_rules {
 			vue_mark_jsx_uses_vars(root, c.src, mut c.file_scopes)
 		}
+		if react_jsx_uses_react in c.file_rules || react_jsx_uses_vars in c.file_rules {
+			c.rea_mark_uses(root)
+		}
 	}
 	return c.file_scopes
 }
