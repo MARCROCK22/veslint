@@ -232,7 +232,7 @@ pub fn (mut b HIRBuilder) build() !HIR {
 	remove_dead_do_while_statements(mut ir)
 	remove_unnecessary_try_catch(mut ir)
 	mark_instruction_ids(mut ir)!
-	mark_predecessors(mut ir)
+	mark_predecessors(mut ir)!
 	return ir
 }
 
@@ -381,6 +381,11 @@ pub fn reverse_postorder_blocks(mut h HIR) ! {
 	h.blocks = blocks.clone()
 }
 
+// max_block_path is how many blocks may follow one another. Upstream visits them with a recursive function,
+// and Node's stack ends between 4000 and 4500 (2000 to 2500 `if`s in a row): what is longer reports
+// nothing, and would take minutes.
+const max_block_path = 4200
+
 struct PostorderFrame {
 	id      int
 	is_used bool
@@ -441,6 +446,9 @@ fn reverse_postordered_blocks(h &HIR) !map[int]&BasicBlock {
 		top := v.stack.len - 1
 		frame := v.stack[top]
 		if frame.at < frame.next.len {
+			if top > max_block_path {
+				return error('Maximum call stack size exceeded')
+			}
 			v.stack[top].at++
 			v.enter(h, frame.next[frame.at], frame.is_used && !(frame.fallthrough
 				&& frame.at == 0))!
@@ -489,7 +497,7 @@ pub fn mark_instruction_ids(mut h HIR) ! {
 	}
 }
 
-pub fn mark_predecessors(mut h HIR) {
+pub fn mark_predecessors(mut h HIR) ! {
 	for _, mut block in h.blocks {
 		block.preds = []
 	}
@@ -521,6 +529,9 @@ pub fn mark_predecessors(mut h HIR) {
 		block.add_pred(previous)
 		if id in visited {
 			continue
+		}
+		if top > max_block_path {
+			return error('Maximum call stack size exceeded')
 		}
 		visited[id] = true
 		mut frame := [id, 2]

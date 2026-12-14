@@ -24,7 +24,7 @@ fn (mut c Constants) propagate(mut func HIRFunction) ! {
 		remove_dead_do_while_statements(mut func.body)
 		remove_unnecessary_try_catch(mut func.body)
 		mark_instruction_ids(mut func.body)!
-		mark_predecessors(mut func.body)
+		mark_predecessors(mut func.body)!
 		for _, block in func.body.blocks {
 			for phi in block.phis {
 				mut p := unsafe { phi }

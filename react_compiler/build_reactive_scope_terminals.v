@@ -252,7 +252,7 @@ fn build_reactive_scope_terminals_hir(mut func HIRFunction) ! {
 		}
 	}
 	reverse_postorder_blocks(mut func.body)!
-	mark_predecessors(mut func.body)
+	mark_predecessors(mut func.body)!
 	mark_instruction_ids(mut func.body)!
 	fix_scope_and_identifier_ranges(mut func.body)
 }
