@@ -89,6 +89,10 @@ fn (mut env Environment) compile() !string {
 	validate_no_freezing_known_mutable_functions(hir)!
 	infer_reactive_places(mut hir)!
 	env.log_hir('InferReactivePlaces', hir)
+	if env.config.validate_exhaustive_memoization_dependencies
+		|| env.config.validate_exhaustive_effect_dependencies != .off {
+		validate_exhaustive_dependencies(hir)!
+	}
 	rewrite_instruction_kinds_based_on_reassignment(mut hir)!
 	env.log_hir('RewriteInstructionKindsBasedOnReassignment', hir)
 	if env.config.validate_static_components {
