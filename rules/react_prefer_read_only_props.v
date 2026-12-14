@@ -22,7 +22,7 @@ fn (mut c Checker) lint_react_prefer_read_only_props(root C.vt_node, abs_path st
 			prop := component.declared.items[name] or { continue }
 			if !rh_is(t, prop.node, .ts_property_signature)
 				|| (rh_child(t, prop.node, .type_annotation) >= 0
-				&& t.flag(prop.node, .readonly) or { false }) {
+					&& t.flag(prop.node, .readonly) or { false }) {
 				continue
 			}
 			start := t.nodes[prop.node].start

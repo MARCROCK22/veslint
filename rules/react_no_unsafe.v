@@ -43,7 +43,11 @@ fn (mut c Checker) lint_react_no_unsafe(root C.vt_node, abs_path string, mut sta
 		mut first := map[string]int{}
 		for property in rea_component_properties(t, node) {
 			method := rea_property_name(t, property)
-			name := if aliases && !method.starts_with('UNSAFE_') { 'UNSAFE_${method}' } else { method }
+			name := if aliases && !method.starts_with('UNSAFE_') {
+				'UNSAFE_${method}'
+			} else {
+				method
+			}
 			new_method := rnsf_methods[name] or { continue }
 			if method !in first {
 				first[method] = property

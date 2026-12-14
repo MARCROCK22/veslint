@@ -29,7 +29,11 @@ fn rdas_options(options []json2.Any) !RdasOptions {
 	if options.len > 0 && (options[0] as string) !in ['always', 'never'] {
 		return error('the first option of `${react_destructuring_assignment}` must be one of: always, never')
 	}
-	o := option_object(react_destructuring_assignment, if options.len > 1 { options[1..] } else { [] }, [
+	o := option_object(react_destructuring_assignment, if options.len > 1 {
+		options[1..]
+	} else {
+		[]
+	}, [
 		'ignoreClassFields',
 		'destructureInSignature',
 	])!

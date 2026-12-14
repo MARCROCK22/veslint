@@ -26,8 +26,8 @@ fn rjnb_check_options(options []json2.Any) ! {
 }
 
 fn rjnb_options(options []json2.Any) !RjnbOptions {
-	o := option_object(react_jsx_no_bind, options, ['allowArrowFunctions', 'allowBind',
-		'allowFunctions', 'ignoreRefs', 'ignoreDOMComponents'])!
+	o := option_object(react_jsx_no_bind, options, ['allowArrowFunctions', 'allowBind', 'allowFunctions',
+		'ignoreRefs', 'ignoreDOMComponents'])!
 	return RjnbOptions{
 		allow_arrows:    o.bool_value('allowArrowFunctions')!
 		allow_bind:      o.bool_value('allowBind')!

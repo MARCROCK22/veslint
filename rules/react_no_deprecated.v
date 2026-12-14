@@ -27,37 +27,37 @@ const rnde_codemod = 'Use https://github.com/reactjs/react-codemod#rename-unsafe
 
 // rnde_deprecated is getDeprecated; `$` is the pragma.
 const rnde_deprecated = {
-	'\$.renderComponent': RndeMethod{0, 12, '\$.render', ''}
-	'\$.renderComponentToString': RndeMethod{0, 12, '\$.renderToString', ''}
-	'\$.renderComponentToStaticMarkup': RndeMethod{0, 12, '\$.renderToStaticMarkup', ''}
-	'\$.isValidComponent': RndeMethod{0, 12, '\$.isValidElement', ''}
-	'\$.PropTypes.component': RndeMethod{0, 12, '\$.PropTypes.element', ''}
-	'\$.PropTypes.renderable': RndeMethod{0, 12, '\$.PropTypes.node', ''}
-	'\$.isValidClass': RndeMethod{0, 12, '', ''}
-	'this.transferPropsTo': RndeMethod{0, 12, 'spread operator ({...})', ''}
-	'\$.addons.classSet': RndeMethod{0, 13, 'the npm module classnames', ''}
-	'\$.addons.cloneWithProps': RndeMethod{0, 13, '\$.cloneElement', ''}
-	'\$.render': RndeMethod{0, 14, 'ReactDOM.render', ''}
-	'\$.unmountComponentAtNode': RndeMethod{0, 14, 'ReactDOM.unmountComponentAtNode', ''}
-	'\$.findDOMNode': RndeMethod{0, 14, 'ReactDOM.findDOMNode', ''}
-	'\$.renderToString': RndeMethod{0, 14, 'ReactDOMServer.renderToString', ''}
-	'\$.renderToStaticMarkup': RndeMethod{0, 14, 'ReactDOMServer.renderToStaticMarkup', ''}
-	'\$.addons.LinkedStateMixin': RndeMethod{15, 0, '', ''}
-	'ReactPerf.printDOM': RndeMethod{15, 0, 'ReactPerf.printOperations', ''}
-	'Perf.printDOM': RndeMethod{15, 0, 'Perf.printOperations', ''}
+	'\$.renderComponent':                  RndeMethod{0, 12, '\$.render', ''}
+	'\$.renderComponentToString':          RndeMethod{0, 12, '\$.renderToString', ''}
+	'\$.renderComponentToStaticMarkup':    RndeMethod{0, 12, '\$.renderToStaticMarkup', ''}
+	'\$.isValidComponent':                 RndeMethod{0, 12, '\$.isValidElement', ''}
+	'\$.PropTypes.component':              RndeMethod{0, 12, '\$.PropTypes.element', ''}
+	'\$.PropTypes.renderable':             RndeMethod{0, 12, '\$.PropTypes.node', ''}
+	'\$.isValidClass':                     RndeMethod{0, 12, '', ''}
+	'this.transferPropsTo':                RndeMethod{0, 12, 'spread operator ({...})', ''}
+	'\$.addons.classSet':                  RndeMethod{0, 13, 'the npm module classnames', ''}
+	'\$.addons.cloneWithProps':            RndeMethod{0, 13, '\$.cloneElement', ''}
+	'\$.render':                           RndeMethod{0, 14, 'ReactDOM.render', ''}
+	'\$.unmountComponentAtNode':           RndeMethod{0, 14, 'ReactDOM.unmountComponentAtNode', ''}
+	'\$.findDOMNode':                      RndeMethod{0, 14, 'ReactDOM.findDOMNode', ''}
+	'\$.renderToString':                   RndeMethod{0, 14, 'ReactDOMServer.renderToString', ''}
+	'\$.renderToStaticMarkup':             RndeMethod{0, 14, 'ReactDOMServer.renderToStaticMarkup', ''}
+	'\$.addons.LinkedStateMixin':          RndeMethod{15, 0, '', ''}
+	'ReactPerf.printDOM':                  RndeMethod{15, 0, 'ReactPerf.printOperations', ''}
+	'Perf.printDOM':                       RndeMethod{15, 0, 'Perf.printOperations', ''}
 	'ReactPerf.getMeasurementsSummaryMap': RndeMethod{15, 0, 'ReactPerf.getWasted', ''}
-	'Perf.getMeasurementsSummaryMap': RndeMethod{15, 0, 'Perf.getWasted', ''}
-	'\$.createClass': RndeMethod{15, 5, 'the npm module create-react-class', ''}
-	'\$.addons.TestUtils': RndeMethod{15, 5, 'ReactDOM.TestUtils', ''}
-	'\$.PropTypes': RndeMethod{15, 5, 'the npm module prop-types', ''}
-	'\$.DOM': RndeMethod{15, 6, 'the npm module react-dom-factories', ''}
-	'componentWillMount': RndeMethod{16, 9, 'UNSAFE_componentWillMount', 'https://reactjs.org/docs/react-component.html#unsafe_componentwillmount. ' + rnde_codemod}
-	'componentWillReceiveProps': RndeMethod{16, 9, 'UNSAFE_componentWillReceiveProps', 'https://reactjs.org/docs/react-component.html#unsafe_componentwillreceiveprops. ' + rnde_codemod}
-	'componentWillUpdate': RndeMethod{16, 9, 'UNSAFE_componentWillUpdate', 'https://reactjs.org/docs/react-component.html#unsafe_componentwillupdate. ' + rnde_codemod}
-	'ReactDOM.render': RndeMethod{18, 0, 'createRoot', 'https://reactjs.org/link/switch-to-createroot'}
-	'ReactDOM.hydrate': RndeMethod{18, 0, 'hydrateRoot', 'https://reactjs.org/link/switch-to-createroot'}
-	'ReactDOM.unmountComponentAtNode': RndeMethod{18, 0, 'root.unmount', 'https://reactjs.org/link/switch-to-createroot'}
-	'ReactDOMServer.renderToNodeStream': RndeMethod{18, 0, 'renderToPipeableStream', 'https://reactjs.org/docs/react-dom-server.html#rendertonodestream'}
+	'Perf.getMeasurementsSummaryMap':      RndeMethod{15, 0, 'Perf.getWasted', ''}
+	'\$.createClass':                      RndeMethod{15, 5, 'the npm module create-react-class', ''}
+	'\$.addons.TestUtils':                 RndeMethod{15, 5, 'ReactDOM.TestUtils', ''}
+	'\$.PropTypes':                        RndeMethod{15, 5, 'the npm module prop-types', ''}
+	'\$.DOM':                              RndeMethod{15, 6, 'the npm module react-dom-factories', ''}
+	'componentWillMount':                  RndeMethod{16, 9, 'UNSAFE_componentWillMount', 'https://reactjs.org/docs/react-component.html#unsafe_componentwillmount. ' + rnde_codemod}
+	'componentWillReceiveProps':           RndeMethod{16, 9, 'UNSAFE_componentWillReceiveProps', 'https://reactjs.org/docs/react-component.html#unsafe_componentwillreceiveprops. ' + rnde_codemod}
+	'componentWillUpdate':                 RndeMethod{16, 9, 'UNSAFE_componentWillUpdate', 'https://reactjs.org/docs/react-component.html#unsafe_componentwillupdate. ' + rnde_codemod}
+	'ReactDOM.render':                     RndeMethod{18, 0, 'createRoot', 'https://reactjs.org/link/switch-to-createroot'}
+	'ReactDOM.hydrate':                    RndeMethod{18, 0, 'hydrateRoot', 'https://reactjs.org/link/switch-to-createroot'}
+	'ReactDOM.unmountComponentAtNode':     RndeMethod{18, 0, 'root.unmount', 'https://reactjs.org/link/switch-to-createroot'}
+	'ReactDOMServer.renderToNodeStream':   RndeMethod{18, 0, 'renderToPipeableStream', 'https://reactjs.org/docs/react-dom-server.html#rendertonodestream'}
 }
 
 struct RndeState {

@@ -45,7 +45,7 @@ struct RsptState {
 	f       &ReaFile
 	t       &estree.EsTree
 	options RsptOptions
-	ascii   bool // the file is ASCII: its bytes are its UTF-16 units
+	ascii   bool  // the file is ASCII: its bytes are its UTF-16 units
 	units   []u16 // of the file
 mut:
 	types   map[string]int // the first object type of each name

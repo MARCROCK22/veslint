@@ -55,7 +55,10 @@ fn (f &ReaFile) rdnm_has_transpiler_name(node int) bool {
 	if typ != .arrow_function_expression && rh_name(t, rh_child(t, node, .id)) != '' {
 		return true
 	}
-	return rea_is_function_expression(t, node) && rea_typ(t, parent) in [.variable_declarator, .property]
+	return rea_is_function_expression(t, node) && rea_typ(t, parent) in [
+		.variable_declarator,
+		.property,
+	]
 		&& (outer < 0 || !f.is_es5_component(outer))
 }
 
@@ -76,8 +79,8 @@ fn rdnm_context_name(t &estree.EsTree, node int) ?string {
 	callee := rh_child(t, value, .callee)
 	if (rh_is(t, value, .call_expression) && rh_name(t, callee) == 'createContext')
 		|| (rh_is(t, callee, .member_expression)
-		&& rh_name(t, rh_child(t, callee, .property)) == 'createContext'
-		&& (rh_is(t, value, .call_expression) || rea_typ(t, node) == .variable_declarator)) {
+			&& rh_name(t, rh_child(t, callee, .property)) == 'createContext'
+			&& (rh_is(t, value, .call_expression) || rea_typ(t, node) == .variable_declarator)) {
 		return rh_name(t, target)
 	}
 	return none

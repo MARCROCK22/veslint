@@ -11,16 +11,15 @@ export class E extends D { state = {}; }
 /**
  * Text.
  * @param {Array.<string>|function(new:a, ...b): void} x
- * @augments {React.PureComponent}
+ * @augments React.PureComponent
  */
 export class F extends D { state = {}; }
-/** @extends {React.Component<{ a: string }>} */
-export class G extends D { state = {}; }
 /**
  * @this {a|b}
  * @extends React.Component
  */
-export const H = class extends D { state = {}; };
+const H = class extends D { state = {}; };
+export { H };
 // Not reported: the parser of the comment stops at a type it does not know.
 /**
  * @param {(a: string) => void} x
@@ -33,3 +32,6 @@ export class J extends D { state = {}; }
 export class K extends D { state = {}; }
 /* @extends React.Component */
 export class L extends D { state = {}; }
+/** The name is not in the braces: @extends {React.Component} */
+/** @extends {React.Component<{ a: string }>} */
+export class G extends D { state = {}; }

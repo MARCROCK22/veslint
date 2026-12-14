@@ -25,8 +25,12 @@ fn rrdp_check_options(options []json2.Any) ! {
 }
 
 fn rrdp_options(options []json2.Any) !RrdpOptions {
-	o := option_object(react_require_default_props, options, ['forbidDefaultForRequired', 'classes',
-		'functions', 'ignoreFunctionalComponents'])!
+	o := option_object(react_require_default_props, options, [
+		'forbidDefaultForRequired',
+		'classes',
+		'functions',
+		'ignoreFunctionalComponents',
+	])!
 	functions := o.string_value('functions', ['defaultArguments', 'defaultProps', 'ignore'])!
 	return RrdpOptions{
 		forbid_for_required: o.bool_value('forbidDefaultForRequired')!
@@ -59,7 +63,11 @@ fn (mut c Checker) lint_react_require_default_props(root C.vt_node, abs_path str
 				has_default := name in rea_object_members || (component.defaults != unsafe { nil }
 					&& name in component.defaults.nodes)
 				if prop.node < 0
-					|| (if prop.is_required { !options.forbid_for_required || !has_default } else { has_default }) {
+					|| (if prop.is_required {
+						!options.forbid_for_required || !has_default
+					} else {
+						has_default
+					}) {
 					continue
 				}
 				findings << Finding{

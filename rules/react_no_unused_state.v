@@ -10,8 +10,8 @@ const rnus_messages = {
 	'unusedStateField': "Unused state field: '{{name}}'"
 }
 
-const rnus_state_methods = ['shouldComponentUpdate', 'componentWillUpdate',
-	'UNSAFE_componentWillUpdate', 'getSnapshotBeforeUpdate', 'componentDidUpdate']
+const rnus_state_methods = ['shouldComponentUpdate', 'componentWillUpdate', 'UNSAFE_componentWillUpdate',
+	'getSnapshotBeforeUpdate', 'componentDidUpdate']
 
 struct RnusState {
 	f &ReaFile

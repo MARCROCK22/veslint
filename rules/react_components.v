@@ -189,8 +189,8 @@ fn (mut d ReaDetect) step(step estree.Step) {
 		.this_expression {
 			// Ban functions accessing a property on a ThisExpression.
 			component := d.parent_stateless_component(node)
-			if component >= 0 && rea_typ(d.t, component) in [.function_declaration, .function_expression,
-				.arrow_function_expression]
+			if component >= 0 && rea_typ(d.t, component) in [.function_declaration,
+				.function_expression, .arrow_function_expression]
 				&& rh_child(d.t, d.t.nodes[node].parent, .property) >= 0 {
 				d.add(node, 0)
 			}

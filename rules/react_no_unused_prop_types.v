@@ -45,7 +45,7 @@ fn (d &ReaDetect) rnup_unused(component &ReaComponent, props []&ReaProp, options
 			}
 			if prop.full_name !in options.ignore && (component.used == unsafe { nil }
 				|| !component.used.items.any(nested || prop.name == '__ANY_KEY__'
-				|| it.name == prop.name)) {
+					|| it.name == prop.name)) {
 				unused << prop
 			}
 		}

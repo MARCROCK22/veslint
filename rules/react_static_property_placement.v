@@ -18,8 +18,8 @@ const rspp_positions = {
 	'static getter':       'notGetterClassFunc'
 	'property assignment': 'declareOutsideClass'
 }
-const rspp_properties = ['propTypes', 'defaultProps', 'childContextTypes', 'contextTypes',
-	'contextType', 'displayName']
+const rspp_properties = ['propTypes', 'defaultProps', 'childContextTypes', 'contextTypes', 'contextType',
+	'displayName']
 
 fn rspp_check_options(options []json2.Any) ! {
 	rspp_options(options)!
@@ -34,7 +34,11 @@ fn rspp_options(options []json2.Any) !map[string]string {
 			return error('the first option of `${react_static_property_placement}` must be one of: ${rspp_positions.keys().join(', ')}')
 		}
 	}
-	o := option_object(react_static_property_placement, if options.len > 1 { options[1..] } else { [] },
+	o := option_object(react_static_property_placement, if options.len > 1 {
+		options[1..]
+	} else {
+		[]
+	},
 		rspp_properties)!
 	mut out := map[string]string{}
 	for property in rspp_properties {

@@ -66,7 +66,7 @@ fn rpsf_has_other_properties(t &estree.EsTree, node int) bool {
 		if name in ['displayName', 'propTypes', 'contextTypes', 'defaultProps', 'render']
 			|| (name == 'props' && rh_child(t, property, .type_annotation) >= 0)
 			|| (t.string_of(property, .kind) or { '' } == 'constructor'
-			&& rpsf_is_redundant_constructor(t, property)) {
+				&& rpsf_is_redundant_constructor(t, property)) {
 			continue
 		}
 		return true

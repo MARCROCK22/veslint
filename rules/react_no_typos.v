@@ -235,8 +235,8 @@ fn (mut c Checker) lint_react_no_typos(root C.vt_node, abs_path string, mut stat
 				right := rh_child(t, parent, .right)
 				if right >= 0 && rea_typ(t, parent) == .assignment_expression
 					&& (f.is_es6_component(component.node)
-					|| (rea_typ(t, component.node) != .class_declaration
-					&& f.is_returning_jsx(component.node, false))) {
+						|| (rea_typ(t, component.node) != .class_declaration
+							&& f.is_returning_jsx(component.node, false))) {
 					s.check_property(right, property, true)
 				}
 			}

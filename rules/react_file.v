@@ -841,15 +841,16 @@ fn rea_is_assignment_left(t &estree.EsTree, node int) bool {
 
 // The life cycle methods (lifecycleMethods.js).
 const rea_instance_methods = ['getDefaultProps', 'getInitialState', 'getChildContext',
-	'componentWillMount', 'UNSAFE_componentWillMount', 'componentDidMount',
-	'componentWillReceiveProps', 'UNSAFE_componentWillReceiveProps', 'shouldComponentUpdate',
-	'componentWillUpdate', 'UNSAFE_componentWillUpdate', 'getSnapshotBeforeUpdate',
-	'componentDidUpdate', 'componentDidCatch', 'componentWillUnmount', 'render']
+	'componentWillMount', 'UNSAFE_componentWillMount', 'componentDidMount', 'componentWillReceiveProps',
+	'UNSAFE_componentWillReceiveProps', 'shouldComponentUpdate', 'componentWillUpdate',
+	'UNSAFE_componentWillUpdate', 'getSnapshotBeforeUpdate', 'componentDidUpdate', 'componentDidCatch',
+	'componentWillUnmount', 'render']
 const rea_static_methods = ['getDerivedStateFromProps']
 
 // rea_is_function_like is isFunctionLike.
 fn rea_is_function_like(t &estree.EsTree, node int) bool {
-	return node >= 0 && rea_typ(t, node) in [.function_declaration, .function_expression, .arrow_function_expression]
+	return node >= 0 && rea_typ(t, node) in [.function_declaration, .function_expression,
+		.arrow_function_expression]
 }
 
 // in_class_declaration: one of the scopes around the node is made by a class declaration

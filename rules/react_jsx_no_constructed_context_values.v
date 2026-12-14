@@ -67,8 +67,16 @@ fn (f &ReaFile) rjcc_construction(node int, scope int, depth int) !RjccConstruct
 		}
 		.conditional_expression, .logical_expression {
 			conditional := rea_typ(t, node) == .conditional_expression
-			first := rh_child(t, node, if conditional { estree.Key.consequent } else { estree.Key.left })
-			second := rh_child(t, node, if conditional { estree.Key.alternate } else { estree.Key.right })
+			first := rh_child(t, node, if conditional {
+				estree.Key.consequent
+			} else {
+				estree.Key.left
+			})
+			second := rh_child(t, node, if conditional {
+				estree.Key.alternate
+			} else {
+				estree.Key.right
+			})
 			found := f.rjcc_construction(first, scope, depth + 1)!
 			if found.node >= 0 {
 				return found
@@ -131,8 +139,8 @@ fn (f &ReaFile) rjcc_is_context(node int) bool {
 			return rh_is(t, init, .call_expression) && ((rea_typ(t, callee) == .identifier
 				&& rh_name(t, callee) == 'createContext')
 				|| (rea_typ(t, callee) == .member_expression
-				&& rh_name(t, rh_child(t, callee, .object)) == 'React'
-				&& rh_name(t, rh_child(t, callee, .property)) == 'createContext'))
+					&& rh_name(t, rh_child(t, callee, .object)) == 'React'
+					&& rh_name(t, rh_child(t, callee, .property)) == 'createContext'))
 		}
 		scope = f.upper(scope)
 	}
@@ -147,7 +155,9 @@ fn rea_line(t &estree.EsTree, node int) int {
 		c := before[i]
 		if c == `\n` || (c == `\r` && !(i + 1 < t.src.len && t.src[i + 1] == `\n`))
 			|| (c == 0xe2 && i + 2 < before.len && before[i + 1] == 0x80 && before[i + 2] in [
-			u8(0xa8), 0xa9]) {
+				u8(0xa8),
+				0xa9,
+			]) {
 			line++
 		}
 	}
@@ -176,8 +186,7 @@ fn (mut c Checker) lint_react_jsx_no_constructed_context_values(root C.vt_node, 
 		if !is_context {
 			continue
 		}
-		values := (t.list(node, .attributes) or { []int{} }).filter(
-			rea_typ(t, it) == .jsx_attribute && rh_name(t, rh_child(t, it, .name)) == 'value')
+		values := (t.list(node, .attributes) or { []int{} }).filter(rea_typ(t, it) == .jsx_attribute && rh_name(t, rh_child(t, it, .name)) == 'value')
 		value := if values.len > 0 { rh_child(t, values[0], .value) } else { -1 }
 		if !rh_is(t, value, .jsx_expression_container) {
 			continue

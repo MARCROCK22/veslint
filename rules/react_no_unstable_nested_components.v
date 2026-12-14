@@ -22,8 +22,11 @@ fn rnun_check_options(options []json2.Any) ! {
 }
 
 fn rnun_options(options []json2.Any) !RnunOptions {
-	o := option_object(react_no_unstable_nested_components, options, ['customValidators', 'allowAsProps',
-		'propNamePattern'])!
+	o := option_object(react_no_unstable_nested_components, options, [
+		'customValidators',
+		'allowAsProps',
+		'propNamePattern',
+	])!
 	o.string_list('customValidators')!
 	pattern := rea_json_string(o.values['propNamePattern'] or { json2.Any('') })
 	return RnunOptions{
@@ -181,7 +184,8 @@ fn (mut c Checker) lint_react_no_unstable_nested_components(root C.vt_node, abs_
 	for step in t.steps() {
 		d.step(step)
 		node := step.node
-		if step.leave || rea_typ(t, node) !in [.function_declaration, .arrow_function_expression, .function_expression, .class_declaration, .call_expression] {
+		if step.leave || rea_typ(t, node) !in [.function_declaration, .arrow_function_expression,
+			.function_expression, .class_declaration, .call_expression] {
 			continue
 		}
 		stats.checked++

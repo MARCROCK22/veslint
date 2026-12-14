@@ -28,7 +28,11 @@ fn (mut c Checker) lint_react_state_in_constructor(root C.vt_node, abs_path stri
 	for step in t.steps() {
 		node := step.node
 		if step.leave
-			|| rea_typ(t, node) != (if never { .assignment_expression } else { .property_definition }) {
+			|| rea_typ(t, node) != (if never {
+				.assignment_expression
+			} else {
+				.property_definition
+			}) {
 			continue
 		}
 		stats.checked++

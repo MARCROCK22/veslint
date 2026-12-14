@@ -8,7 +8,7 @@ import time
 
 const rfcp_messages = {
 	'propIsForbidden': 'Prop "{{prop}}" is forbidden on Components'
-	'error':   '{{message}}'
+	'error':           '{{message}}'
 }
 
 // RfcpProp is what the option says of a prop, or of those of a pattern.
@@ -32,10 +32,12 @@ fn rfcp_options(options []json2.Any) !map[string]RfcpProp {
 	} else {
 		map[string]json2.Any{}
 	}
-	forbid := o['forbid'] or { return {
-		'className': RfcpProp{}
-		'style':     RfcpProp{}
-	} }
+	forbid := o['forbid'] or {
+		return {
+			'className': RfcpProp{}
+			'style':     RfcpProp{}
+		}
+	}
 	if forbid !is []json2.Any {
 		return error('option `forbid` of `${react_forbid_component_props}` must be a list')
 	}
@@ -115,7 +117,13 @@ fn (mut c Checker) lint_react_forbid_component_props(root C.vt_node, abs_path st
 			found = matching[0]
 		}
 		if rea_typ(t, element) == .jsx_namespaced_name
-			&& (if found.disallowed.len > 0 { found.disallowed_patterns } else if found.disallowed_patterns.len > 0 { found.disallowed_patterns } else { found.allowed_patterns }).any(!it.comment) {
+			&& (if found.disallowed.len > 0 {
+				found.disallowed_patterns
+			} else if found.disallowed_patterns.len > 0 {
+				found.disallowed_patterns
+			} else {
+				found.allowed_patterns
+			}).any(!it.comment) {
 			return []
 		}
 		if !found.rfcp_is_forbidden_for(tag) {
