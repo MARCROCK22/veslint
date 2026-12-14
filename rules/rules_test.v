@@ -2,7 +2,7 @@ module rules
 
 import json2
 import os
-import treesitter { Parser, children, first_named_child, named_children, node_end, node_field, node_kind, node_start, nodes_of_kind, nodes_of_kinds, position_of, root_node, token_ends }
+import treesitter { Ident, Parser, children, first_named_child, named_children, node_end, node_field, node_kind, node_start, nodes_of_kind, nodes_of_kinds, position_of, root_node, token_ends }
 import math
 import strconv
 import jsregexp
