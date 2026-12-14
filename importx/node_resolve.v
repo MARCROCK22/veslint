@@ -27,6 +27,8 @@ struct LegacyNode {
 	category_for ExportsCategory = unsafe { nil }
 mut:
 	files &Files
+	// The category of each range the packages have; one that is not a range has none.
+	categories map[string]string
 }
 
 // LegacyPackage is a package.json as packageFilter of eslint-import-resolver-node leaves it.
@@ -187,7 +189,7 @@ fn (mut r LegacyNode) consumer_category(dir string) !string {
 					if engines is map[string]json2.Any {
 						if node := engines['node'] {
 							if node is string {
-								return if node == '' { '' } else { r.category_for(node)! }
+								return r.category_of(node)!
 							}
 							if is_truthy(node) {
 								return error('not a range')
@@ -201,6 +203,18 @@ fn (mut r LegacyNode) consumer_category(dir string) !string {
 		at = parent(at) or { return '' }
 	}
 	return ''
+}
+
+fn (mut r LegacyNode) category_of(range string) !string {
+	if range == '' {
+		return ''
+	}
+	if known := r.categories[range] {
+		return known
+	}
+	category := r.category_for(range)!
+	r.categories[range] = category
+	return category
 }
 
 // candidates are the places of a package from a directory up, then the ones of `paths`.

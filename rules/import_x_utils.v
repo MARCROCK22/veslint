@@ -117,23 +117,28 @@ fn (c &Checker) ix_program_start(t &estree.EsTree) Ident {
 	return if body.len > 0 { c.es_tree_position(t, body[0]) } else { c.ix_program_position(t) }
 }
 
+// IxPlace is a node with its place, to sort nodes without a closure over the tree (V keeps those alive).
+struct IxPlace {
+	node  int
+	start int
+	end   int
+}
+
 // ix_nodes are the nodes of some types a rule's listeners get, in the order of ESLint's traversal.
 fn ix_nodes(t &estree.EsTree, types []estree.NodeType) []int {
-	mut out := []int{}
+	mut places := []IxPlace{}
 	for node in 0 .. t.nodes.len {
 		if t.typ(node) in types && t.visits(node) {
-			out << node
+			places << IxPlace{node, t.nodes[node].start, t.nodes[node].end}
 		}
 	}
-	out.sort_with_compare(fn [t] (a &int, b &int) int {
-		x := t.nodes[*a]
-		y := t.nodes[*b]
-		if x.start != y.start {
-			return x.start - y.start
+	places.sort_with_compare(fn (a &IxPlace, b &IxPlace) int {
+		if a.start != b.start {
+			return a.start - b.start
 		}
-		return if x.end != y.end { y.end - x.end } else { *a - *b }
+		return if a.end != b.end { b.end - a.end } else { a.node - b.node }
 	})
-	return out
+	return places.map(it.node)
 }
 
 // IxSource is a module a file names: the text (`source`, a string literal) and the node that names it

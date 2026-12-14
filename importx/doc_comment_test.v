@@ -41,9 +41,9 @@ fn test_styles() ? {
 			text:  '* @deprecated no'
 		},
 	]
-	assert doc_of(comments, ['jsdoc'])? == [DocTag{'deprecated', 'no '}]
+	assert doc_of(comments, ['jsdoc'])? == [DocTag{'deprecated', 'no', 'no '}]
 	assert doc_of(comments, ['tomdoc', 'jsdoc'])? == [
-		DocTag{'deprecated', 'please use something else.'},
+		DocTag{'deprecated', '', 'please use something else.'},
 	]
 	assert doc_of(comments[2..3], ['tomdoc', 'jsdoc']) == none
 }

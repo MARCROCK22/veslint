@@ -1,5 +1,6 @@
 module importx
 
+import hash
 import offsets
 import os
 import sync
@@ -41,6 +42,7 @@ mut:
 	entries   map[string]&FactsEntry
 	originals map[string]string
 	count     int
+	round     int // how many times it forgot
 	// What no-unused-modules knows of the project (usage.v).
 	linted []LintedFile
 	usages map[string]&UsageEntry
@@ -52,6 +54,10 @@ mut:
 	mutex &sync.Mutex = sync.new_mutex()
 	ready bool
 	facts &ModuleFacts = unsafe { nil }
+	// The text the facts are of, and the round it was read in.
+	length int
+	sum    u64
+	round  int
 }
 
 pub fn new_facts_store(parse ParseModule) &FactsStore {
@@ -60,10 +66,11 @@ pub fn new_facts_store(parse ParseModule) &FactsStore {
 	}
 }
 
-// forget drops everything, for a server to see the changes of the files.
+// forget is called between the requests of a server, for it to see the changes of the files: the text of
+// each module is read again, and the facts of one that did not change are kept.
 pub fn (mut s FactsStore) forget() {
 	s.mutex.lock()
-	s.entries = map[string]&FactsEntry{}
+	s.round++
 	s.originals = map[string]string{}
 	s.usages = map[string]&UsageEntry{}
 	s.mutex.unlock()
@@ -79,7 +86,7 @@ pub fn (mut s FactsStore) keep(path string, text string) {
 	s.mutex.unlock()
 }
 
-// parsed is how many modules were read.
+// parsed is how many times a module was parsed or lexed.
 pub fn (mut s FactsStore) parsed() int {
 	s.mutex.lock()
 	count := s.count
@@ -97,7 +104,6 @@ fn (mut s FactsStore) entry(key string) &FactsEntry {
 	}
 	made := &FactsEntry{}
 	s.entries[key] = made
-	s.count++
 	return made
 }
 
@@ -129,16 +135,32 @@ fn (mut s FactsStore) facts(path string, parser ParserKind, alternate bool, pars
 	defer {
 		entry.mutex.unlock()
 	}
-	if !entry.ready {
-		entry.facts = s.read(path, parser, alternate, parsed, reading)
+	if entry.ready && entry.round == s.round {
+		return entry.facts
+	}
+	src := s.text(path) or {
+		entry.facts = unsafe { nil }
+		entry.length = -1
+		entry.ready = true
+		entry.round = s.round
+		return entry.facts
+	}
+	sum := hash.sum64_string(src, 0)
+	if !entry.ready || entry.length != src.len || entry.sum != sum {
+		entry.facts = s.read(path, src, parser, alternate, parsed, reading)
+		entry.length = src.len
+		entry.sum = sum
 		entry.ready = true
 	}
+	entry.round = s.round
 	return entry.facts
 }
 
-fn (mut s FactsStore) read(path string, parser ParserKind, alternate bool, parsed bool, reading ModuleReading) &ModuleFacts {
+fn (mut s FactsStore) read(path string, src string, parser ParserKind, alternate bool, parsed bool, reading ModuleReading) &ModuleFacts {
 	nothing := unsafe { &ModuleFacts(nil) }
-	src := s.text(path) or { return nothing }
+	s.mutex.lock()
+	s.count++
+	s.mutex.unlock()
 	marked := src.contains('@deprecated') || (reading.tomdoc && src.contains('Deprecated:'))
 	if !parsed {
 		if !alternate && is_lexable(path) {

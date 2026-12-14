@@ -12,7 +12,8 @@ import vue
 
 // The parser's reading of a module for the rules of eslint-plugin-import-x 4.20.1: a port of
 // src/core/ast-module.ts, which says what the module exports and imports (importx.ModuleFacts). The
-// modules it names are not looked for here.
+// modules it names are not looked for here. No closure may capture the tree of a module here: V keeps it
+// until the lint of the file that asked ends, and one file can ask for all the modules of the project.
 
 // SyntaxProblem is the error a parser gives for a text.
 struct SyntaxProblem {
@@ -377,13 +378,15 @@ fn (mut w IxModuleWalk) declaration(source int, types_only bool, dynamic bool, i
 	}
 }
 
+// ix_is_kind_type: `type` or `typeof` is written before the names of a declaration, or before one.
+fn ix_is_kind_type(t &estree.EsTree, node int) bool {
+	return t.string_of(node, .import_kind) or { '' } in ['type', 'typeof']
+		|| t.string_of(node, .export_kind) or { '' } == 'type'
+}
+
 // edge ports captureEdge.
 fn (mut w IxModuleWalk) edge(node int) {
 	t := &w.source.t
-	is_type := fn [t] (node int) bool {
-		return t.string_of(node, .import_kind) or { '' } in ['type', 'typeof']
-			|| t.string_of(node, .export_kind) or { '' } == 'type'
-	}
 	specifiers := t.list(node, .specifiers) or { []int{} }
 	mut only_types := specifiers.len > 0
 	mut imported := []string{}
@@ -405,9 +408,9 @@ fn (mut w IxModuleWalk) edge(node int) {
 			}
 			else {}
 		}
-		only_types = only_types && is_type(specifier)
+		only_types = only_types && ix_is_kind_type(t, specifier)
 	}
-	w.declaration(prm_child(t, node, .source), is_type(node) || only_types, false, importx.Imported{
+	w.declaration(prm_child(t, node, .source), ix_is_kind_type(t, node) || only_types, false, importx.Imported{
 		names:     imported
 		default:   has_default
 		namespace: has_namespace
