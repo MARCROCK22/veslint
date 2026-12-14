@@ -57,6 +57,7 @@ fn (mut env Environment) compile() !string {
 	}
 	optimize_props_method_calls(hir)
 	env.log_hir('OptimizePropsMethodCalls', hir)
+	env.compile_scopes(mut hir)!
 	return hir.id
 }
 
