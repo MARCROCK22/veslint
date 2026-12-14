@@ -98,7 +98,7 @@ pub fn binary_path_from(dir string) string {
 		if os.is_file(candidate) {
 			return candidate
 		}
-		parent := os.dir(current)
+		parent := parent_dir(current)
 		if parent == current || !os.is_abs_path(parent) {
 			break
 		}

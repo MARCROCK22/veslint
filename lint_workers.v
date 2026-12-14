@@ -199,6 +199,13 @@ fn (mut w Worker) open(plan &LintPlan) ! {
 	w.mark_last_files(plan)
 }
 
+fn (mut w Worker) drop_checkers() {
+	for _, mut checker in w.checkers {
+		checker.dispose()
+	}
+	w.checkers.clear()
+}
+
 // mark_last_files finds the index of the last file of each project: without --fix (whose passes
 // make new snapshots and checkers), the checker of a project is dropped after it, so that a run
 // over files of many tsconfigs does not keep every checker alive (the garbage collector walks what
@@ -379,7 +386,7 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 		previous_snapshot := w.snap.snapshot
 		w.snap = w.client.update_snapshot_changed(w.snap, [f.ts_path])!
 		w.projects = map_projects(w.tsconfigs, w.snap)!
-		w.checkers.clear()
+		w.drop_checkers()
 		if w.snap.snapshot != previous_snapshot {
 			w.client.release_snapshot(previous_snapshot)!
 		}
@@ -393,7 +400,9 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 		// whose files are all taken are not needed any more.
 		for project in w.checkers.keys() {
 			if w.last_of_project[project] <= index {
+				mut done := w.checkers[project] or { continue }
 				w.checkers.delete(project)
+				done.dispose()
 			}
 		}
 	}

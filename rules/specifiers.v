@@ -318,7 +318,7 @@ fn (mut c Checker) resolve_package_id_name(file string) string {
 		if name != '' {
 			return name + file[directory.len..]
 		}
-		parent := os.dir(directory)
+		parent := tsgo.parent_dir(directory)
 		if parent == directory {
 			return ''
 		}

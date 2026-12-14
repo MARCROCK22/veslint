@@ -6,6 +6,7 @@ import jsregexp
 import math
 import os
 import time
+import tsgo
 
 // Port of the `perfectionist/sort-imports` rule of eslint-plugin-perfectionist 5.13.0 (with
 // rules/sort-imports/): the imports (`import`, `import x = require()` and `const x = require()`)
@@ -716,7 +717,7 @@ fn (mut c Checker) pfsi_read_closest_ts_config(filename string, root_dir string,
 				paths: paths
 			}
 		}
-		parent := os.dir(directory)
+		parent := tsgo.parent_dir(directory)
 		if parent == directory {
 			break
 		}
