@@ -33,8 +33,8 @@ reference_of() { # tag files...: ESLint's lines on the files, in reference.<tag>
 		{ echo "FAIL   ESLint produced no results"; cat "$TMP/eslint.$tag.err"; } > "$TMP/eslint.$tag.failed"
 		return
 	fi
-	python3 tests/eslint_lines.py < "$TMP/eslint.$tag.json" > "$TMP/reference.$tag.txt"
-	python3 tests/eslint_lines.py fixes < "$TMP/eslint.$tag.json" > "$TMP/reference.$tag.fixes.txt"
+	python3 tests/eslint_lines.py < "$TMP/eslint.$tag.json" | python3 tests/own_paths.py > "$TMP/reference.$tag.txt"
+	python3 tests/eslint_lines.py fixes < "$TMP/eslint.$tag.json" | python3 tests/own_paths.py > "$TMP/reference.$tag.fixes.txt"
 }
 # A group has at most REFERENCE_GROUP_SIZE files: with the project service, typescript-eslint 8.72
 # keeps a program for each fixture directory it opens (about 45 MB each), and 50 of them already

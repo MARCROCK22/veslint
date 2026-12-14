@@ -214,7 +214,7 @@ Directive comments work as in ESLint 10: `eslint-disable`, `eslint-enable`, `esl
 
 ## Rules
 
-veslint has **1,104 rules**, each with all its options, fixes and suggestions:
+veslint has **1,131 rules**, each with all its options, fixes and suggestions:
 
 <details>
 <summary><b>ESLint 10.15.0</b>: 139 rules</summary>
@@ -284,9 +284,11 @@ The ones that look into the modules a file imports (`import-x/export`, `import-x
 </details>
 
 <details>
-<summary><b>eslint-plugin-react-hooks 7.1.1</b>: 2 rules</summary>
+<summary><b>eslint-plugin-react-hooks 7.1.1</b>: 29 rules</summary>
 
-`react-hooks/exhaustive-deps`, `react-hooks/rules-of-hooks`
+`react-hooks/capitalized-calls`, `react-hooks/component-hook-factories`, `react-hooks/config`, `react-hooks/error-boundaries`, `react-hooks/exhaustive-deps`, `react-hooks/exhaustive-effect-dependencies`, `react-hooks/fbt`, `react-hooks/gating`, `react-hooks/globals`, `react-hooks/hooks`, `react-hooks/immutability`, `react-hooks/incompatible-library`, `react-hooks/invariant`, `react-hooks/memo-dependencies`, `react-hooks/memoized-effect-dependencies`, `react-hooks/no-deriving-state-in-effects`, `react-hooks/preserve-manual-memoization`, `react-hooks/purity`, `react-hooks/refs`, `react-hooks/rule-suppression`, `react-hooks/rules-of-hooks`, `react-hooks/set-state-in-effect`, `react-hooks/set-state-in-render`, `react-hooks/static-components`, `react-hooks/syntax`, `react-hooks/todo`, `react-hooks/unsupported-syntax`, `react-hooks/use-memo`, `react-hooks/void-use-memo`
+
+`react-hooks/exhaustive-deps` and `react-hooks/rules-of-hooks` are rules of their own, and `react-hooks/component-hook-factories` has reported nothing since 7.1. The other 26 report what the React Compiler finds: its analysis is ported to V and runs once per file. As with the plugin, these find nothing in `.vue` and `.svelte` files.
 
 </details>
 
@@ -340,7 +342,7 @@ What each version added is in the [changelog](CHANGELOG.md).
 
 ### How it is checked
 
-Every rule passes all the cases of its own upstream tests, linted as TypeScript: 29,862 cases of typescript-eslint, 14,092 of ESLint, 14,962 of eslint-plugin-unicorn, 11,063 of @stylistic/eslint-plugin, 3,278 of eslint-plugin-perfectionist, 204 of @eslint-community/eslint-plugin-eslint-comments, 522 of eslint-plugin-promise, 2,384 of eslint-plugin-regexp, 3,435 of eslint-plugin-import-x, 427 of eslint-plugin-react-hooks and 6,052 of eslint-plugin-react (the ones in Flow are left out), 14,977 of eslint-plugin-jsx-a11y, 459 of @slipher/eslint-plugin, 206 of @marcrock22/eslintcf, 10,085 of eslint-plugin-vue and 1,090 of eslint-plugin-svelte (their JavaScript cases with `lang="ts"`, with what ESLint gives for them). On fixtures of its own, every rule gives exactly what ESLint gives: problems, messages, positions, fixes and suggestions. The rules are also compared with ESLint on real projects (a Discord bot, zod, recharts and the TypeScript compiler).
+Every rule passes all the cases of its own upstream tests, linted as TypeScript: 29,862 cases of typescript-eslint, 14,092 of ESLint, 14,962 of eslint-plugin-unicorn, 11,063 of @stylistic/eslint-plugin, 3,278 of eslint-plugin-perfectionist, 204 of @eslint-community/eslint-plugin-eslint-comments, 522 of eslint-plugin-promise, 2,384 of eslint-plugin-regexp, 3,435 of eslint-plugin-import-x, 427 of eslint-plugin-react-hooks and 1,693 of the React Compiler (each with three sets of options), 6,052 of eslint-plugin-react (the ones in Flow are left out), 14,977 of eslint-plugin-jsx-a11y, 459 of @slipher/eslint-plugin, 206 of @marcrock22/eslintcf, 10,085 of eslint-plugin-vue and 1,090 of eslint-plugin-svelte (their JavaScript cases with `lang="ts"`, with what ESLint gives for them). On fixtures of its own, every rule gives exactly what ESLint gives: problems, messages, positions, fixes and suggestions. The rules are also compared with ESLint on real projects (a Discord bot, zod, recharts and the TypeScript compiler).
 
 ## VS Code extension
 

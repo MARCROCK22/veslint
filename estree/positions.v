@@ -49,7 +49,7 @@ fn line_index(src string) ([]int, []int) {
 }
 
 // line_of is the index of the line that holds the byte offset.
-fn (t &EsTree) line_of(offset int) int {
+pub fn (t &EsTree) line_of(offset int) int {
 	mut lo := 0
 	mut hi := t.line_starts.len
 	for lo + 1 < hi {
@@ -65,6 +65,11 @@ fn (t &EsTree) line_of(offset int) int {
 
 // column_units counts the UTF-16 units from the start of the line to the byte offset.
 fn (t &EsTree) column_units(line int, offset int) int {
+	// A line with as many bytes as units is ASCII: a long one is not read for each of its nodes.
+	if line + 1 < t.line_starts.len && offset <= t.line_starts[line + 1]
+		&& t.line_starts[line + 1] - t.line_starts[line] == t.line_units[line + 1] - t.line_units[line] {
+		return offset - t.line_starts[line]
+	}
 	mut u := 0
 	mut i := t.line_starts[line]
 	for i < offset && i < t.src.len {

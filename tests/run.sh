@@ -241,8 +241,11 @@ if ! tests/rules/seyfert/setup.sh 2> "$TMP/seyfert-setup.err"; then
 fi
 # message_paths RULE FILE: the messages of svelte/valid-style-parse have the path of the file as
 # PostCSS writes it, and those of import-x/named the ones of path.relative, with \ (escaped in the
-# output) on Windows: with / in FILE.
+# output) on Windows: with / in FILE. Those of the React Compiler's rules have the absolute path.
 message_paths() {
+	if [[ $1 == react-hooks/* ]]; then
+		python3 tests/own_paths.py < "$2" > "$2.paths" && mv "$2.paths" "$2"
+	fi
 	if [[ $windows -eq 1 && ($1 == svelte/valid-style-parse || $1 == import-x/named) ]]; then
 		sed -i 's|\\\\|/|g' "$2"
 	fi
@@ -1330,6 +1333,16 @@ if [[ $code -eq 1 ]] && diff -u tests/import-x-lint/expected.txt <(python3 tests
 else
 	ko "import-x on a project: not ESLint's problems (code $code)"
 	cat "$TMP/import-x.err"
+fi
+
+# The React Compiler's own test cases, with every rule of the compiler (tests/react-compiler-lint): what
+# ESLint gives (pinned by its pin.mjs).
+mkdir -p "$TMP/react-compiler"
+if python3 tests/react-compiler-lint/check.py ./veslint "$TMP/react-compiler" > "$TMP/react-compiler.out" 2>&1; then
+	ok "the React Compiler's test cases: ESLint's problems and suggestions ($(tail -n 1 "$TMP/react-compiler.out"))"
+else
+	ko "the React Compiler's test cases: not ESLint's problems"
+	cat "$TMP/react-compiler.out"
 fi
 
 phase "directives, --fix, configurations and the command line"
