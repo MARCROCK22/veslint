@@ -14,7 +14,7 @@ enum DerivedFrom {
 // Derivation is upstream's DerivationMetadata.
 struct Derivation {
 mut:
-	from DerivedFrom
+	from      DerivedFrom
 	place     &Place
 	sources   []int // a set
 	is_source bool  // isStateSource

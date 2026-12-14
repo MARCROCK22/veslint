@@ -145,7 +145,8 @@ fn (mut s EffectSetState) set_state_call(func &HIRFunction) !&Place {
 					// What is mutated with a value of a ref has it.
 					for operand in operands {
 						match operand.effect {
-							.capture, .store, .conditionally_mutate, .conditionally_mutate_iterator,
+							.capture, .store, .conditionally_mutate,
+							.conditionally_mutate_iterator,
 							.mutate {
 								if is_mutable(instr.id, operand) {
 									derived.ids[operand.identifier.id] = true

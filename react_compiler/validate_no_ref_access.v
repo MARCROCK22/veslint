@@ -21,9 +21,9 @@ struct RefType {
 	loc     SourceLocation
 	value   &RefType = unsafe { nil }
 	// The function of a structure, when has_function.
-	has_function     bool
-	reads_ref        bool
-	returned         &RefType = unsafe { nil }
+	has_function bool
+	reads_ref    bool
+	returned     &RefType = unsafe { nil }
 }
 
 const no_ref_type = &RefType{}
@@ -123,7 +123,7 @@ fn same_ref_type(a &RefType, b &RefType) bool {
 			a.has_function == b.has_function
 				&& (!a.has_function || (a.reads_ref == b.reads_ref && same_ref_type(a.returned, b.returned)))
 				&& (voidptr(a.value) == voidptr(b.value) || (!isnil(a.value) && !isnil(b.value)
-				&& same_ref_type(a.value, b.value)))
+					&& same_ref_type(a.value, b.value)))
 		}
 	}
 }

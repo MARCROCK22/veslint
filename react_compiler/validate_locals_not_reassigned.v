@@ -55,8 +55,7 @@ fn (mut l LocalReassignments) context_reassignment(func &HIRFunction, is_functio
 								category:    .immutability
 								reason:      'Cannot reassign variable in async function'
 								description: 'Reassigning a variable in an async function can cause inconsistent behavior on subsequent renders. Consider using state instead'
-							).with(reassignment.loc, 'Cannot reassign ${name_or(reassignment.identifier,
-								'variable')}'))!
+							).with(reassignment.loc, 'Cannot reassign ${name_or(reassignment.identifier, 'variable')}'))!
 							return unsafe { nil }
 						}
 						reassigning[lvalue.identifier.id] = reassignment
