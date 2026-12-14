@@ -155,7 +155,7 @@ fn (mut c Checker) lint_import_x_newline_after_import(root C.vt_node, abs_path s
 			continue
 		}
 		parent := t.nodes[node].parent
-		body := ix_body(t, parent)
+		body := c.ix_siblings(t, node)
 		if body.len == 0 {
 			continue
 		}
@@ -166,8 +166,8 @@ fn (mut c Checker) lint_import_x_newline_after_import(root C.vt_node, abs_path s
 			continue
 		}
 		end := if next >= 0 { l.statement_end(c, node, next) } else { t.nodes[node].end }
-		// Only a Program has comments.
-		if parent == t.root {
+		// Only a Program has comments, and the parent is a SvelteScriptElement in a .svelte file.
+		if parent == t.root && !c.is_svelte() {
 			if comment := l.next_comment(l.end_line(end), next) {
 				l.check_comment(c, node, end, comment, 'import')!
 				continue
@@ -177,7 +177,7 @@ fn (mut c Checker) lint_import_x_newline_after_import(root C.vt_node, abs_path s
 			l.check_next(c, node, end, next, 'import')!
 		}
 	}
-	body := ix_body(t, t.root)
+	body := ix_body(t, t.root).filter(!c.svelte_wrapper_es_statement(t, it))
 	for i, call in calls {
 		stats.checked++
 		at := body.index(ix_statement_of(t, body, call))
@@ -195,11 +195,14 @@ fn (mut c Checker) lint_import_x_newline_after_import(root C.vt_node, abs_path s
 		end := l.statement_end(c, body[at], next)
 		call_line := ix_line(t, t.nodes[call].end)
 		end_line := l.end_line(end)
-		if comment := l.next_comment(if call_line > end_line { call_line } else { end_line }, next) {
-			l.check_comment(c, body[at], end, comment, 'require')!
-		} else {
-			l.check_next(c, body[at], end, next, 'require')!
+		if !c.is_svelte() {
+			line := if call_line > end_line { call_line } else { end_line }
+			if comment := l.next_comment(line, next) {
+				l.check_comment(c, body[at], end, comment, 'require')!
+				continue
+			}
 		}
+		l.check_next(c, body[at], end, next, 'require')!
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return l.findings

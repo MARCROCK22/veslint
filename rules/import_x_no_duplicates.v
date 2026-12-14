@@ -392,6 +392,7 @@ struct IxDuplicateFixer {
 	tokens  &SourceTokens
 	src     string
 	options &IxNoDuplicates
+	body    []int // the statements of the Program
 }
 
 fn (f &IxDuplicateFixer) start(node int) int {
@@ -478,7 +479,7 @@ fn (f &IxDuplicateFixer) moves_past_imports(nodes []int) bool {
 			start = f.start(node)
 		}
 	}
-	return ix_body(f.t, f.t.root).any(f.start(it) > start && f.start(it) < end && it !in nodes
+	return f.body.any(f.start(it) > start && f.start(it) < end && it !in nodes
 		&& prm_child(f.t, it, .source) >= 0)
 }
 
@@ -799,7 +800,7 @@ fn (mut c Checker) lint_import_x_no_duplicates(root C.vt_node, abs_path string, 
 			found := modules.path(asked)
 			resolved[name] = (if found == '' { asked } else { found }) + query
 		}
-		parent := t.nodes[node].parent
+		parent := c.ix_container(t, node)
 		attributes := ix_attributes_key(t, node)
 		mut at := -1
 		for i, known in maps {
@@ -832,6 +833,7 @@ fn (mut c Checker) lint_import_x_no_duplicates(root C.vt_node, abs_path string, 
 					tokens:  c.un_tokens(t)
 					src:     c.src
 					options: &options
+					body:    c.ix_program_body(t)
 				}
 				fixes := if which >= ix_reexported {
 					fixer.reexport_fix(group.nodes)

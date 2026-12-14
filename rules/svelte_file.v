@@ -4,7 +4,6 @@ import estree
 import offsets
 import treesitter { node_field, node_kind, node_parent, node_start }
 import svelte
-import tsgo
 
 // A .svelte file is linted as ESLint lints it with svelte-eslint-parser and typescript-eslint's
 // parser: the rules see the script and the template's expressions in one Program. veslint's
@@ -188,18 +187,89 @@ fn (mut c Checker) svelte_es_tree(top C.vt_node) {
 		tree.nodes[expression].parent = parent
 		tree.foreign[parent] = doc.nodes[target].typ.type_name()
 	}
+	c.svelte_extend_last_statement(mut tree)
 	c.file_es = tree
 	c.file_es_state = .built
+}
+
+// svelte_extend_last_statement: with code in the template, the last statement of the script ends at the
+// `;` svelte-eslint-parser writes after the script when it has none of its own, and the parser takes
+// that `;` away up to the token or the comment before it: the comments after the statement are in it.
+fn (c &Checker) svelte_extend_last_statement(mut tree estree.EsTree) {
+	doc := c.svelte.doc
+	if doc.lint_segments.len == 0 {
+		return
+	}
+	mut last := -1
+	for st in tree.list(tree.root, .body) or { []int{} } {
+		if tree.nodes[st].start < doc.lint_start && !c.svelte_wrapper_es_statement(tree, st) {
+			last = st
+		}
+	}
+	if last < 0 {
+		return
+	}
+	mut end := -1
+	for comment in doc.comments {
+		if comment.start >= tree.nodes[last].end {
+			if _, _ := c.ix_script_range(comment.start) {
+				end = comment.end
+			}
+		}
+	}
+	if end >= 0 {
+		svelte_extend_statement(mut tree, last, c.src, end)
+	}
+}
+
+// svelte_extend_statement moves the end of a statement that a `;` after it would be part of.
+fn svelte_extend_statement(mut tree estree.EsTree, node int, src string, end int) bool {
+	inner := match tree.nodes[node].typ {
+		.expression_statement, .variable_declaration, .import_declaration, .export_all_declaration,
+		.ts_type_alias_declaration, .ts_import_equals_declaration, .ts_export_assignment,
+		.throw_statement, .do_while_statement, .debugger_statement {
+			-1
+		}
+		.export_named_declaration {
+			tree.node(node, .declaration) or { -1 }
+		}
+		.export_default_declaration {
+			declaration := tree.node(node, .declaration) or { return false }
+			if tree.nodes[declaration].typ in [.function_declaration, .class_declaration,
+				.ts_interface_declaration, .ts_declare_function] {
+				return false
+			}
+			-1
+		}
+		.labeled_statement, .for_statement, .for_in_statement, .for_of_statement, .while_statement {
+			tree.node(node, .body) or { return false }
+		}
+		.if_statement {
+			tree.node(node, .alternate) or { tree.node(node, .consequent) or { return false } }
+		}
+		else {
+			return false
+		}
+	}
+	if inner >= 0 {
+		if !svelte_extend_statement(mut tree, inner, src, end) {
+			return false
+		}
+	} else if src[tree.nodes[node].end - 1] == `;` {
+		return false
+	}
+	tree.nodes[node].end = end
+	return true
 }
 
 // svelte_move_findings moves the findings of the lint tree to the file: a report that starts on a
 // wrapper's character is not ESLint's (it has no such node), nor is a fix that touches one; a
 // report the file part already has (a rule that reads the text read the template's copy too)
-// is kept once.
+// is kept once, and one a rule gives twice in the file part, twice.
 fn (c &Checker) svelte_move_findings(findings []Finding) []Finding {
 	doc := c.svelte.doc
 	mut out := []Finding{cap: findings.len}
-	mut seen := map[string]bool{}
+	mut seen := map[string]bool{} // whether the report kept is of the template's copy
 	for f in findings {
 		// The svelte/* rules report on the document (svelte_template.v): offsets of the file; so
 		// does @stylistic/indent, which runs on the document as ESLint does (stylistic_indent.v).
@@ -258,11 +328,12 @@ fn (c &Checker) svelte_move_findings(findings []Finding) []Finding {
 			fix:         fix
 			suggestions: suggestions
 		}
+		in_template := f.stmt.start_byte >= doc.lint_start
 		key := '${moved.rule}\x00${start}\x00${moved.stmt.end_byte}\x00${moved.message_id}\x00${moved.text}\x00${moved.data}'
-		if key in seen {
+		if key in seen && (in_template || seen[key]) {
 			continue
 		}
-		seen[key] = true
+		seen[key] = in_template
 		out << moved
 	}
 	return out
@@ -307,37 +378,8 @@ fn svelte_move_fix(doc &svelte.Document, fix Fix) ?Fix {
 // the converter at its offset of the file; an error of the script is the first of typescript-estree
 // for the pre-virtual code (tsgo.syntax_errors), in that code's lines.
 fn (mut c Checker) svelte_parsing_error() []Finding {
-	doc := c.svelte.doc
-	e := doc.error or { return [] }
-	mut message := e.message
-	mut line := 0
-	mut column := 0
-	if e.ts_message {
-		diagnostics := tsgo.syntax_errors(doc.pre_u16, doc.options.jsx && !doc.virtual_error)
-		if diagnostics.len > 0 {
-			message = diagnostics[0].text
-			line, column = ts_line_and_character(doc.pre_u16, diagnostics[0].pos)
-		} else {
-			line, column = ts_line_and_character(doc.pre_u16, offsets.utf16_offsets(doc.pre,
-				[if e.pre_index >= 0 { e.pre_index } else { 0 }])[0])
-		}
-	} else {
-		loc := doc.loc(e.index)
-		line, column = loc.line, loc.column
-	}
-	return [
-		Finding{
-			stmt:             treesitter.Ident{
-				start_byte: 0
-			}
-			rule:             problem_rule
-			message_id:       'fatal'
-			text:             'Parsing error: ${message}'
-			column_from_zero: true
-			fixed_line:       line
-			fixed_column:     column + 1
-		},
-	]
+	problem := svelte_syntax_problem(c.svelte.doc) or { return [] }
+	return [problem.finding()]
 }
 
 // ts_line_and_character is TypeScript's getLineAndCharacterOfPosition of a UTF-16 offset of a
