@@ -62,7 +62,8 @@ fn hermes_rejects(t &estree.EsTree) bool {
 	for i in 0 .. t.nodes.len {
 		match t.typ(i) {
 			.ts_type_assertion, .ts_non_null_expression, .ts_satisfies_expression,
-			.ts_parameter_property, .ts_empty_body_function_expression, .ts_import_equals_declaration,
+			.ts_parameter_property, .ts_empty_body_function_expression,
+			.ts_import_equals_declaration,
 			.ts_export_assignment, .ts_namespace_export_declaration, .ts_optional_type,
 			.ts_import_type, .ts_template_literal_type, .ts_constructor_type, .decorator,
 			.import_attribute, .accessor_property, .ts_abstract_property_definition,
@@ -128,7 +129,11 @@ fn hermes_rejects(t &estree.EsTree) bool {
 				}
 			}
 			.ts_type_literal, .ts_interface_body {
-				key := if t.typ(i) == .ts_type_literal { estree.Key.members } else { estree.Key.body }
+				key := if t.typ(i) == .ts_type_literal {
+					estree.Key.members
+				} else {
+					estree.Key.body
+				}
 				members := t.list(i, key) or { []int{} }
 				for k, member in members {
 					// A line break does not separate two members.

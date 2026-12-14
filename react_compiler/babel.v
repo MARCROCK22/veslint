@@ -233,6 +233,7 @@ fn (mut c BabelConverter) node(i int) &Node {
 			n.computed = c.flag(i, .computed)
 			n.static_ = c.flag(i, .static_)
 			n.declare = c.flag(i, .declare_)
+			n.optional = c.flag(i, .optional)
 			c.copy(mut n, i)
 			return n
 		}
@@ -277,9 +278,6 @@ fn (mut c BabelConverter) node(i int) &Node {
 			mut n := c.new_node(.variable_declaration, i)
 			n.kind = c.text(i, .kind)
 			n.declare = c.flag(i, .declare_)
-			if n.kind !in ['var', 'let', 'const'] {
-				c.fail(i, '${n.kind} declaration')
-			}
 			c.copy(mut n, i)
 			return n
 		}
@@ -384,6 +382,23 @@ fn (mut c BabelConverter) node(i int) &Node {
 			c.child(mut n, .type_annotation, i, .return_type)
 			return n
 		}
+		.ts_as_expression, .ts_satisfies_expression {
+			mut n := c.new_node(same_types[int(typ)], i)
+			c.copy_key(mut n, .expression, i)
+			c.set(mut n, .type_annotation, c.cast_type(i))
+			return n
+		}
+		.jsx_attribute {
+			if value := t.node(i, .value) {
+				if t.typ(value) == .jsx_expression_container
+					&& t.typ(t.node(value, .expression) or { value }) == .jsx_empty_expression {
+					c.fail(i, 'JSX attribute with an empty expression')
+				}
+			}
+			mut n := c.new_node(.jsx_attribute, i)
+			c.copy(mut n, i)
+			return n
+		}
 		.ts_property_signature {
 			mut n := c.new_node(.ts_property_signature, i)
 			n.computed = c.flag(i, .computed)
@@ -450,6 +465,14 @@ fn (mut c BabelConverter) node(i int) &Node {
 			return n
 		}
 		.export_named_declaration, .export_specifier {
+			if declaration := t.node(i, .declaration) {
+				if t.typ(declaration) == .ts_import_equals_declaration {
+					// `export import a = b`: one node, that begins at `export`.
+					mut n := c.node(declaration)
+					n.loc = c.range(t.nodes[i].start, t.nodes[i].end)
+					return n
+				}
+			}
 			mut n := c.new_node(same_types[int(typ)], i)
 			n.kind = c.text(i, .export_kind)
 			c.copy(mut n, i)
@@ -472,6 +495,39 @@ fn (mut c BabelConverter) node(i int) &Node {
 			return n
 		}
 	}
+}
+
+// cast_type is the type of `x as T`. Babel has a node for the parentheses around it, and for the
+// compiler that is an unknown type; ESTree has none. (A comment between them hides them here.)
+fn (mut c BabelConverter) cast_type(i int) &Node {
+	annotation := c.t.node(i, .type_annotation) or { return unsafe { nil } }
+	expression := c.t.node(i, .expression) or { return unsafe { nil } }
+	inner := c.node(annotation)
+	mut start := c.t.nodes[annotation].start
+	mut end := c.t.nodes[annotation].end
+	src := c.t.src
+	mut result := inner
+	for {
+		mut a := start - 1
+		for a > c.t.nodes[expression].end && src[a].is_space() {
+			a--
+		}
+		mut b := end
+		for b < src.len && src[b].is_space() {
+			b++
+		}
+		if a <= c.t.nodes[expression].end || b >= src.len || src[a] != `(` || src[b] != `)` {
+			return result
+		}
+		start, end = a, b + 1
+		mut outer := &Node{
+			typ: .ts_parenthesized_type
+			loc: c.range(start, end)
+		}
+		c.set(mut outer, .type_annotation, result)
+		result = outer
+	}
+	return result
 }
 
 fn (mut c BabelConverter) literal(i int) &Node {
@@ -501,7 +557,8 @@ fn (mut c BabelConverter) literal(i int) &Node {
 				}
 				.bigint {
 					n.typ = .big_int_literal
-					n.str = p.str
+					// As written: `0xFF` stays so.
+					n.str = c.text(i, .raw).trim_right('n').replace('_', '')
 				}
 				.regexp {
 					continue
@@ -674,7 +731,7 @@ fn (mut c BabelConverter) template_element(i int) &Node {
 		if p.key == .value {
 			e.str = p.str
 			e.has_cooked = !p.b
-			e.raw = p.str2
+			e.raw = p.str2.replace('\r\n', '\n').replace('\r', '\n')
 		}
 	}
 	return e
@@ -713,7 +770,7 @@ fn (mut c BabelConverter) module_declaration(i int) &Node {
 		if k < names.len - 1 {
 			n.loc = c.range(c.t.nodes[name].start, c.t.nodes[i].end)
 		}
-		n.kind = c.text(i, .kind)
+		n.kind = if k == names.len - 1 { c.text(i, .kind) } else { '' }
 		n.declare = c.flag(i, .declare_)
 		c.set(mut n, .id, c.node(name))
 		c.set(mut n, .body, body)

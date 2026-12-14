@@ -102,7 +102,10 @@ fn main() {
 					println('@@skipped ${err}')
 					continue
 				}
-				println(react_compiler.dump_babel(&t))
+				println(react_compiler.dump_babel(&t) or {
+					println('@@skipped ${err}')
+					continue
+				})
 			}
 			else {
 				runs := if os.args.len > 3 { os.args[3].int() } else { 1 }
