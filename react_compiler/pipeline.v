@@ -57,6 +57,20 @@ fn (mut env Environment) compile() !string {
 	}
 	optimize_props_method_calls(hir)
 	env.log_hir('OptimizePropsMethodCalls', hir)
+	analyse_functions(mut hir)!
+	env.log_hir('AnalyseFunctions', hir)
+	infer_mutation_aliasing_effects(mut hir, false)!
+	env.log_hir('InferMutationAliasingEffects', hir)
+	dead_code_elimination(mut hir)!
+	env.log_hir('DeadCodeElimination', hir)
+	prune_maybe_throws(mut hir)!
+	env.log_hir('PruneMaybeThrows', hir)
+	infer_mutation_aliasing_ranges(mut hir, false)!
+	env.log_hir('InferMutationAliasingRanges', hir)
+	rewrite_instruction_kinds_based_on_reassignment(mut hir)!
+	env.log_hir('RewriteInstructionKindsBasedOnReassignment', hir)
+	infer_reactive_scope_variables(mut hir)!
+	env.log_hir('InferReactiveScopeVariables', hir)
 	env.compile_scopes(mut hir)!
 	return hir.id
 }
@@ -85,12 +99,20 @@ fn (mut env Environment) log_pass(pass string, text fn () string) {
 	if !c.options.trace {
 		return
 	}
-	if env.errors.len > c.logged_errors {
+	// An error can be recorded twice (a function called in two places): the oracle prints it once.
+	mut fresh := []&Diagnostic{}
+	for i in c.logged_errors .. env.errors.len {
+		d := env.errors[i]
+		if !env.errors[..i].any(voidptr(it) == voidptr(d)) {
+			fresh << d
+		}
+	}
+	c.logged_errors = env.errors.len
+	if fresh.len > 0 {
 		c.dump.write_string('@@errors ${name}\n')
-		for d in env.errors[c.logged_errors..] {
+		for d in fresh {
 			c.dump.write_string('{${c.diagnostic_json(d)}}\n')
 		}
-		c.logged_errors = env.errors.len
 	}
 	c.dump.write_string('@@pass ${name}\n')
 	c.dump.write_string(text())

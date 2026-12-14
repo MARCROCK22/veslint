@@ -34,22 +34,29 @@ const index = JSON.parse(fs.readFileSync(path.join(oracleDir, mode, 'index.json'
 const files = names.length ? index.files.filter((f) => names.some((n) => f.includes(n))) : index.files;
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'rcc-compare-'));
 
-// A crash ends the process: what it was doing is noted and the rest goes on in another.
+// A crash ends the process: what it was doing is noted and the rest goes on in another. The files go in
+// groups, because the dump of a project does not fit in a string.
 const crashed = [];
-const got = new Map();
-for (let rest = files; rest.length; ) {
+let got = new Map();
+function* dumps() {
+for (let left = files; left.length; ) {
+	const rest = left.slice(0, 100);
+	got = new Map();
 	const input = path.join(work, 'list');
 	fs.writeFileSync(input, rest.map((f) => `${path.join(dir, f)}\t/fixtures/${lintName(f)}\n`).join(''));
 	const run = spawnSync(bin, ['dump', mode, input], { encoding: 'utf8', maxBuffer: 1 << 30, timeout: 600000 });
 	const parts = run.stdout.split(/^@@file \/fixtures\//m).slice(1);
 	for (const [k, part] of parts.entries()) got.set(rest[k], part.slice(part.indexOf('\n') + 1));
-	if (parts.length >= rest.length && run.status === 0) break;
-	const last = parts.length - 1;
-	crashed.push(`${rest[last]}: ${run.signal ?? ''} ${run.stderr.split('\n').slice(0, 3).join(' | ')}`);
-	got.delete(rest[last]);
-	rest = rest.slice(last + 1);
+	left = left.slice(Math.max(parts.length, 1));
+	if (parts.length < rest.length || run.status !== 0) {
+		const last = Math.max(parts.length - 1, 0);
+		crashed.push(`${rest[last]}: ${run.signal ?? ''} ${run.stderr.split('\n').slice(0, 3).join(' | ')}`);
+		got.delete(rest[last]);
+	}
+	yield* got.keys();
 }
 fs.rmSync(work, { recursive: true });
+}
 
 // sections gives the passes, the errors and the events of a dump.
 function sections(text) {
@@ -90,16 +97,20 @@ const mine = new Set(['start']);
 let lastPass = null;
 const parsed = new Map();
 const unparsed = [];
-for (const file of files) {
-	if (!got.has(file)) continue;
+for (const file of dumps()) {
 	const theirs = sections(zlib.gunzipSync(fs.readFileSync(path.join(oracleDir, mode, `${file}.gz`))).toString());
 	const ours = sections(got.get(file));
 	if (ours.skipped != null && !(file in index.babel)) unparsed.push(`${file}: ${ours.skipped}`);
 	if (ours.skipped == null && file in index.babel) unparsed.push(`${file}: Babel gives ${index.babel[file]}`);
 	parsed.set(file, [theirs, ours]);
-	for (const fn of ours.functions) {
-		for (const pass of fn.passes.keys()) {
+	for (const [n, fn] of ours.functions.entries()) {
+		for (const [pass, text] of fn.passes) {
 			mine.add(pass);
+			// The equal texts are not kept.
+			if (theirs.functions[n]?.passes.get(pass) === text) {
+				theirs.functions[n].passes.set(pass, '');
+				fn.passes.set(pass, '');
+			}
 			if (!lastPass || (fn.passes.size > (lastPass.size ?? 0))) lastPass = { name: [...fn.passes.keys()].at(-1), size: fn.passes.size };
 		}
 	}
