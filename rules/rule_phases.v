@@ -359,8 +359,106 @@ const rule_events = {
 	'radix':                                                           'end'
 	'react-hooks/exhaustive-deps':                                     'enter CallExpression'
 	'react-hooks/rules-of-hooks':                                      'exit FunctionDeclaration'
+	'react/boolean-prop-naming':                                       'end'
+	'react/button-has-type':                                           'enter JSXElement'
+	'react/checked-requires-onchange-or-readonly':                     'enter JSXOpeningElement'
+	'react/default-props-match-prop-types':                            'end'
+	'react/destructuring-assignment':                                  'enter MemberExpression'
+	'react/display-name':                                              'end'
+	'react/forbid-component-props':                                    'enter JSXAttribute'
+	'react/forbid-dom-props':                                          'enter JSXAttribute'
+	'react/forbid-elements':                                           'enter CallExpression'
+	'react/forbid-foreign-prop-types':                                 'enter MemberExpression'
+	'react/forbid-prop-types':                                         'enter PropertyDefinition'
+	'react/forward-ref-uses-ref':                                      'enter ArrowFunctionExpression'
+	'react/function-component-definition':                             'end'
+	'react/hook-use-state':                                            'enter CallExpression'
+	'react/iframe-missing-sandbox':                                    'enter JSXOpeningElement'
+	'react/jsx-boolean-value':                                         'enter JSXAttribute'
+	'react/jsx-child-element-spacing':                                 'enter JSXElement'
+	'react/jsx-closing-bracket-location':                              'exit JSXOpeningElement'
+	'react/jsx-closing-tag-location':                                  'enter JSXClosingElement'
+	'react/jsx-curly-brace-presence':                                  'enter JSXExpressionContainer'
+	'react/jsx-curly-newline':                                         'enter JSXExpressionContainer'
+	'react/jsx-curly-spacing':                                         'enter JSXExpressionContainer'
+	'react/jsx-equals-spacing':                                        'enter JSXOpeningElement'
+	'react/jsx-filename-extension':                                    'end'
+	'react/jsx-first-prop-new-line':                                   'enter JSXOpeningElement'
+	'react/jsx-fragments':                                             'end'
+	'react/jsx-handler-names':                                         'enter JSXAttribute'
+	'react/jsx-indent':                                                'enter JSXOpeningElement'
+	'react/jsx-indent-props':                                          'enter JSXOpeningElement'
 	'react/jsx-key':                                                   'enter CallExpression'
+	'react/jsx-max-depth':                                             'enter JSXElement'
+	'react/jsx-max-props-per-line':                                    'enter JSXOpeningElement'
+	'react/jsx-newline':                                               'end'
+	'react/jsx-no-bind':                                               'enter JSXAttribute'
+	'react/jsx-no-comment-textnodes':                                  'enter JSXText'
+	'react/jsx-no-constructed-context-values':                         'enter JSXOpeningElement'
+	'react/jsx-no-duplicate-props':                                    'enter JSXOpeningElement'
+	'react/jsx-no-leaked-render':                                      'enter LogicalExpression'
+	'react/jsx-no-literals':                                           'enter JSXText'
+	'react/jsx-no-script-url':                                         'enter JSXAttribute'
 	'react/jsx-no-target-blank':                                       'enter JSXOpeningElement'
+	'react/jsx-no-undef':                                              'enter JSXOpeningElement'
+	'react/jsx-no-useless-fragment':                                   'enter JSXFragment'
+	'react/jsx-one-expression-per-line':                               'enter JSXElement'
+	'react/jsx-pascal-case':                                           'enter JSXOpeningElement'
+	'react/jsx-props-no-multi-spaces':                                 'enter JSXOpeningElement'
+	'react/jsx-props-no-spread-multi':                                 'enter JSXOpeningElement'
+	'react/jsx-props-no-spreading':                                    'enter JSXSpreadAttribute'
+	'react/jsx-sort-default-props':                                    'enter PropertyDefinition'
+	'react/jsx-sort-props':                                            'enter JSXOpeningElement'
+	'react/jsx-space-before-closing':                                  'enter JSXOpeningElement'
+	'react/jsx-tag-spacing':                                           'enter JSXOpeningElement'
+	'react/jsx-wrap-multilines':                                       'enter VariableDeclarator'
+	'react/no-access-state-in-setstate':                               'enter Identifier'
+	'react/no-adjacent-inline-elements':                               'enter JSXElement'
+	'react/no-array-index-key':                                        'enter JSXAttribute'
+	'react/no-arrow-function-lifecycle':                               'end'
+	'react/no-children-prop':                                          'enter JSXAttribute'
+	'react/no-danger':                                                 'enter JSXAttribute'
+	'react/no-danger-with-children':                                   'enter JSXElement'
+	'react/no-deprecated':                                             'enter MemberExpression'
+	'react/no-did-mount-set-state':                                    'enter CallExpression'
+	'react/no-did-update-set-state':                                   'enter CallExpression'
+	'react/no-direct-mutation-state':                                  'end'
+	'react/no-find-dom-node':                                          'enter CallExpression'
+	'react/no-invalid-html-attribute':                                 'enter JSXAttribute'
+	'react/no-is-mounted':                                             'enter CallExpression'
+	'react/no-multi-comp':                                             'end'
+	'react/no-namespace':                                              'enter CallExpression'
+	'react/no-object-type-as-default-prop':                            'end'
+	'react/no-redundant-should-component-update':                      'enter ClassDeclaration'
+	'react/no-render-return-value':                                    'enter CallExpression'
+	'react/no-set-state':                                              'end'
+	'react/no-string-refs':                                            'enter JSXAttribute'
+	'react/no-this-in-sfc':                                            'enter MemberExpression'
+	'react/no-typos':                                                  'enter PropertyDefinition'
+	'react/no-unescaped-entities':                                     'enter JSXText'
+	'react/no-unknown-property':                                       'enter JSXAttribute'
+	'react/no-unsafe':                                                 'enter ClassDeclaration'
+	'react/no-unstable-nested-components':                             'enter ArrowFunctionExpression'
+	'react/no-unused-class-component-methods':                         'exit ClassDeclaration'
+	'react/no-unused-prop-types':                                      'end'
+	'react/no-unused-state':                                           'exit ClassDeclaration'
+	'react/no-will-update-set-state':                                  'enter CallExpression'
+	'react/prefer-es6-class':                                          'enter ClassDeclaration'
+	'react/prefer-read-only-props':                                    'end'
+	'react/prefer-stateless-function':                                 'end'
+	'react/prop-types':                                                'end'
+	'react/react-in-jsx-scope':                                        'enter JSXOpeningElement'
+	'react/require-default-props':                                     'end'
+	'react/require-optimization':                                      'end'
+	'react/require-render-return':                                     'end'
+	'react/self-closing-comp':                                         'enter JSXOpeningElement'
+	'react/sort-comp':                                                 'end'
+	'react/sort-default-props':                                        'enter PropertyDefinition'
+	'react/sort-prop-types':                                           'enter PropertyDefinition'
+	'react/state-in-constructor':                                      'enter PropertyDefinition'
+	'react/static-property-placement':                                 'enter MemberExpression'
+	'react/style-prop-object':                                         'enter JSXAttribute'
+	'react/void-dom-elements-no-children':                             'enter CallExpression'
 	'regexp/confusing-quantifier':                                     'enter Literal'
 	'regexp/control-character-escape':                                 'enter Literal'
 	'regexp/grapheme-string-literal':                                  'enter Literal'
@@ -911,8 +1009,8 @@ const rule_events = {
 // the fixtures of tests/rules) to the ones with the shortest: of two nodes that start at one place,
 // the longer one is entered first and left last.
 const event_node_types = [
-	'FunctionDeclaration',
 	'ClassDeclaration',
+	'FunctionDeclaration',
 	'SvelteStyleElement',
 	'SvelteEachBlock',
 	'SwitchStatement',
@@ -932,9 +1030,9 @@ const event_node_types = [
 	'WithStatement',
 	'TSInterfaceBody',
 	'ExportDefaultDeclaration',
+	'MethodDefinition',
 	'IfStatement',
 	'SvelteElement',
-	'MethodDefinition',
 	'LabeledStatement',
 	'TSParameterProperty',
 	'SwitchCase',
@@ -942,22 +1040,24 @@ const event_node_types = [
 	'StaticBlock',
 	'SvelteHTMLComment',
 	'TSMethodSignature',
-	'ObjectExpression',
 	'VariableDeclaration',
+	'ObjectExpression',
 	'NewExpression',
-	'JSXOpeningElement',
 	'CatchClause',
 	'ConditionalExpression',
 	'VariableDeclarator',
+	'ArrowFunctionExpression',
 	'BlockStatement',
 	'ImportExpression',
-	'ArrowFunctionExpression',
-	'FunctionExpression',
 	'CallExpression',
+	'FunctionExpression',
+	'JSXOpeningElement',
 	'SvelteStyleDirective',
+	'PropertyDefinition',
+	'JSXElement',
 	'TSAsExpression',
-	'SvelteDirective',
 	'LogicalExpression',
+	'SvelteDirective',
 	'ThrowStatement',
 	'ChainExpression',
 	'SvelteAttribute',
@@ -965,15 +1065,18 @@ const event_node_types = [
 	'SvelteStartTag',
 	'AwaitExpression',
 	'ObjectPattern',
+	'JSXAttribute',
 	'TSUnionType',
-	'TemplateLiteral',
 	'TaggedTemplateExpression',
+	'TemplateLiteral',
 	'AssignmentPattern',
 	'MemberExpression',
 	'AssignmentExpression',
 	'ReturnStatement',
+	'JSXSpreadAttribute',
 	'MetaProperty',
 	'ExpressionStatement',
+	'JSXFragment',
 	'SvelteDebugTag',
 	'ArrayExpression',
 	'SpreadElement',
@@ -986,9 +1089,12 @@ const event_node_types = [
 	'TSTypeReference',
 	'Property',
 	'DebuggerStatement',
+	'JSXExpressionContainer',
 	'TSTypeAnnotation',
 	'ImportSpecifier',
 	'BreakStatement',
+	'JSXText',
+	'JSXClosingElement',
 	'UnaryExpression',
 	'SvelteMustacheTag',
 	'Literal',
