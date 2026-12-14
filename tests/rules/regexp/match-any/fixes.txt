@@ -1,0 +1,22 @@
+tests/rules/regexp/match-any/caret/cases.ts:2:20	regexp/match-any	unexpected	Unexpected using '[\\s\\S]' to match any character.	fix	33	37	^	end	2	26
+tests/rules/regexp/match-any/caret/cases.ts:3:20	regexp/match-any	unexpected	Unexpected using '.' to match any character.	fix	60	61	[^]	end	3	21
+tests/rules/regexp/match-any/caret/cases.ts:4:21	regexp/match-any	unexpected	Unexpected using '.' to match any character.	fix	85	86	[^]	end	4	22
+tests/rules/regexp/match-any/caret/cases.ts:4:22	regexp/match-any	unexpected	Unexpected using '[\\d\\D]' to match any character.	fix	87	91	^	end	4	28
+tests/rules/regexp/match-any/caret/cases.ts:5:20	regexp/match-any	unexpected	Unexpected using '[[\\s\\S]--[]]' to match any character.	fix	115	127	[^]	end	5	32
+tests/rules/regexp/match-any/caret/cases.ts:5:21	regexp/match-any	unexpected	Unexpected using '[\\s\\S]' to match any character.	fix	117	121	^	end	5	27
+tests/rules/regexp/match-any/caret/cases.ts:6:20	regexp/match-any	unexpected	Unexpected using '[\\q{a}\\s\\S]' to match any character.	fix	151	160	^	end	6	31
+tests/rules/regexp/match-any/cases.ts:2:20	regexp/match-any	unexpected	Unexpected using '[\\S\\s]' to match any character.	fix	33	37	\\s\\S	end	2	26
+tests/rules/regexp/match-any/cases.ts:3:20	regexp/match-any	unexpected	Unexpected using '[^]' to match any character.	fix	61	62	\\s\\S	end	3	23
+tests/rules/regexp/match-any/cases.ts:4:20	regexp/match-any	unexpected	Unexpected using '[\\d\\D]' to match any character.	fix	86	90	\\s\\S	end	4	26
+tests/rules/regexp/match-any/cases.ts:5:20	regexp/match-any	unexpected	Unexpected using '[\\w\\W]' to match any character.	fix	114	118	\\s\\S	end	5	26
+tests/rules/regexp/match-any/cases.ts:6:20	regexp/match-any	unexpected	Unexpected using '[\\0-￿]' to match any character.	fix	143	147	\\s\\S	end	6	26
+tests/rules/regexp/match-any/cases.ts:7:20	regexp/match-any	unexpected	Unexpected using '[\\p{ASCII}\\P{ASCII}]' to match any character.	fix	171	189	\\s\\S	end	7	40
+tests/rules/regexp/match-any/cases.ts:8:20	regexp/match-any	unexpected	Unexpected using '[[\\s\\S]&&[\\s\\S]]' to match any character.	fix	213	229	[\\s\\S]	end	8	36
+tests/rules/regexp/match-any/cases.ts:9:31	regexp/match-any	unexpected	Unexpected using '[^]' to match any character.	fix	264	265	\\\\s\\\\S	end	9	34
+tests/rules/regexp/match-any/cases.ts:10:20	regexp/match-any	unexpected	Unexpected using '[\\S\\s]' to match any character.	fix	290	294	\\s\\S	end	10	26
+tests/rules/regexp/match-any/cases.ts:10:27	regexp/match-any	unexpected	Unexpected using '[^]' to match any character.	fix	297	298	\\s\\S	end	10	30
+tests/rules/regexp/match-any/dotall/cases.ts:2:20	regexp/match-any	unexpected	Unexpected using '[\\s\\S]' to match any character.	fix	32	40	./s	end	2	26
+tests/rules/regexp/match-any/dotall/cases.ts:3:20	regexp/match-any	unexpected	Unexpected using '[\\s\\S]' to match any character.	end	3	26
+tests/rules/regexp/match-any/dotall/cases.ts:4:21	regexp/match-any	unexpected	Unexpected using '[\\s\\S]' to match any character.	fix	90	106	.b[\\S\\s]/gs	end	4	27
+tests/rules/regexp/match-any/dotall/cases.ts:4:28	regexp/match-any	unexpected	Unexpected using '[\\S\\s]' to match any character.	fix	97	106	./gs	end	4	34
+tests/rules/regexp/match-any/dotall/cases.ts:5:31	regexp/match-any	unexpected	Unexpected using '[\\s\\S]' to match any character.	end	5	39

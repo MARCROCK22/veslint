@@ -1,0 +1,21 @@
+tests/rules/regexp/no-useless-set-operand/cases.ts:2:21	regexp/no-useless-set-operand	subtractionDisjoint	'\\w' and '\\s' are disjoint, so the subtraction doesn't do anything.
+tests/rules/regexp/no-useless-set-operand/cases.ts:3:21	regexp/no-useless-set-operand	intersectionSubset	'\\d' is a subset of '\\w', so the result of the intersection is always going to be '\\d'.
+tests/rules/regexp/no-useless-set-operand/cases.ts:4:21	regexp/no-useless-set-operand	intersectionDisjoint	'\\w' and '\\s' are disjoint, so the result of the intersection is always going to be the empty set.
+tests/rules/regexp/no-useless-set-operand/cases.ts:5:22	regexp/no-useless-set-operand	intersectionDisjoint	'\\w' and '\\s' are disjoint, so the result of the intersection is always going to be the empty set.
+tests/rules/regexp/no-useless-set-operand/cases.ts:6:28	regexp/no-useless-set-operand	subtractionRemove	'\\s' can be removed without changing the result of the subtraction.
+tests/rules/regexp/no-useless-set-operand/cases.ts:7:29	regexp/no-useless-set-operand	subtractionRemove	'\\s' can be removed without changing the result of the subtraction.
+tests/rules/regexp/no-useless-set-operand/cases.ts:8:28	regexp/no-useless-set-operand	subtractionRemove	'\\s' can be removed without changing the result of the subtraction.
+tests/rules/regexp/no-useless-set-operand/cases.ts:9:21	regexp/no-useless-set-operand	subtractionDisjoint	'\\w--\\d' and '\\s' are disjoint, so the subtraction doesn't do anything.
+tests/rules/regexp/no-useless-set-operand/cases.ts:10:21	regexp/no-useless-set-operand	subtractionSubset	'\\d' is a subset of '\\w', so the result of the subtraction is always going to be the empty set.
+tests/rules/regexp/no-useless-set-operand/cases.ts:11:23	regexp/no-useless-set-operand	subtractionSubset	'\\d' is a subset of '\\w', so the result of the subtraction is always going to be the empty set.
+tests/rules/regexp/no-useless-set-operand/cases.ts:12:32	regexp/no-useless-set-operand	subtractionRemove	'foo' can be removed without changing the result of the subtraction.
+tests/rules/regexp/no-useless-set-operand/cases.ts:12:36	regexp/no-useless-set-operand	subtractionRemove	'bar' can be removed without changing the result of the subtraction.
+tests/rules/regexp/no-useless-set-operand/cases.ts:13:32	regexp/no-useless-set-operand	subtractionRemove	'foo' can be removed without changing the result of the subtraction.
+tests/rules/regexp/no-useless-set-operand/cases.ts:14:28	regexp/no-useless-set-operand	subtractionRemove	'foo' can be removed without changing the result of the subtraction.
+tests/rules/regexp/no-useless-set-operand/cases.ts:14:43	regexp/no-useless-set-operand	subtractionRemove	'bb' can be removed without changing the result of the subtraction.
+tests/rules/regexp/no-useless-set-operand/cases.ts:14:46	regexp/no-useless-set-operand	subtractionRemove	'\\s' can be removed without changing the result of the subtraction.
+tests/rules/regexp/no-useless-set-operand/cases.ts:15:22	regexp/no-useless-set-operand	intersectionSubset	'\\w' is a subset of '[a-z[^a]]', so the result of the intersection is always going to be '\\w'.
+tests/rules/regexp/no-useless-set-operand/cases.ts:16:33	regexp/no-useless-set-operand	subtractionDisjoint	'\\w' and '\\s' are disjoint, so the subtraction doesn't do anything.
+tests/rules/regexp/no-useless-set-operand/cases.ts:17:22	regexp/no-useless-set-operand	subtractionDisjoint	'\\d--\\w' and 'a' are disjoint, so the subtraction doesn't do anything.
+tests/rules/regexp/no-useless-set-operand/cases.ts:17:22	regexp/no-useless-set-operand	subtractionSubset	'\\d' is a subset of '\\w', so the result of the subtraction is always going to be the empty set.
+tests/rules/regexp/no-useless-set-operand/cases.ts:20:21	regexp/no-useless-set-operand	intersectionSubset	'[a-z]' is a subset of '\\w', so the result of the intersection is always going to be '[a-z]'.

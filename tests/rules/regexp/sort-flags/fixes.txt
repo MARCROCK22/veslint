@@ -1,0 +1,11 @@
+tests/rules/regexp/sort-flags/cases.ts:2:22	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.	fix	34	36	im	end	2	24
+tests/rules/regexp/sort-flags/cases.ts:3:22	regexp/sort-flags	sortFlags	The flags 'yusmig' should be in the order 'gimsuy'.	fix	59	65	gimsuy	end	3	28
+tests/rules/regexp/sort-flags/cases.ts:4:36	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.	fix	102	104	im	end	4	38
+tests/rules/regexp/sort-flags/cases.ts:5:36	regexp/sort-flags	sortFlags	The flags 'ug' should be in the order 'gu'.	fix	143	145	gu	end	5	38
+tests/rules/regexp/sort-flags/cases.ts:6:36	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.	fix	184	186	im	end	6	38
+tests/rules/regexp/sort-flags/cases.ts:7:43	regexp/sort-flags	sortFlags	The flags 'gd' should be in the order 'dg'.	fix	232	234	dg	end	7	45
+tests/rules/regexp/sort-flags/cases.ts:8:16	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.	fix	253	255	im	end	8	18
+tests/rules/regexp/sort-flags/cases.ts:10:32	regexp/sort-flags	sortFlags	The flags 'vi' should be in the order 'iv'.	fix	331	333	iv	end	10	34
+tests/rules/regexp/sort-flags/cases.ts:11:43	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.	fix	379	381	im	end	11	45
+tests/rules/regexp/sort-flags/cases.ts:12:34	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.	fix	418	420	im	end	12	36
+tests/rules/regexp/sort-flags/cases.ts:13:37	regexp/sort-flags	sortFlags	The flags 'zxgg' should be in the order 'ggxz'.	fix	459	463	ggxz	end	13	41

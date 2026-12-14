@@ -311,6 +311,9 @@ unicode.vue:7:19	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix
 unicode.vue:7:5	@typescript-eslint/no-unused-vars	unusedVar	'unusedEmoji' is assigned a value but never used.	end	7	16
 unicode.vue:7:5	prefer-const	useConst	'unusedEmoji' is never reassigned. Use 'const' instead.	fix	142	165	const unusedEmoji = '😀';	end	7	16
 unicode.vue:8:14	no-misleading-character-class	surrogatePairWithoutUFlag	Unexpected surrogate pair in character class. Use 'u' flag.	suggestion	suggestUnicodeFlag	Add unicode 'u' flag to regex.	183	183	u	end	8	16
+unicode.vue:8:14	regexp/no-misleading-unicode-character	characterClass	The character(s) '👍' are all represented using multiple char codes. Use the `u` flag.	suggestion	fixCharacterClass	Move the character(s) '👍' outside the character class.	178	182	👍	end	8	16
+unicode.vue:8:17	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	8	18
+unicode.vue:8:17	regexp/require-unicode-sets-regexp	require	Use the 'v' flag.	end	8	18
 unicode.vue:8:7	@typescript-eslint/no-unused-vars	unusedVar	're' is assigned a value but never used.	end	8	9
 unicorn-not-typescript.vue:10:29	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	218	219	\n	end	10	30
 unicorn-not-typescript.vue:12:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	12	14
@@ -328,9 +331,11 @@ unicorn-not-typescript.vue:1:15	vue/block-lang	unexpected	Do not specify the 'la
 unicorn-not-typescript.vue:21:6	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	394	397	"a"	end	21	9
 unicorn-not-typescript.vue:2:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	2	13
 unicorn-not-typescript.vue:2:13	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	37	37	 	end	2	14
+unicorn-not-typescript.vue:6:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	6	4
 unicorn-not-typescript.vue:6:5	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	6	6
 unicorn-not-typescript.vue:6:7	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	108	109	\n	end	6	8
 unicorn-not-typescript.vue:6:8	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.	fix	107	118		end	6	17
+unicorn-not-typescript.vue:7:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	7	4
 unicorn-not-typescript.vue:7:5	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.	fix	125	134		end	7	14
 unicorn-not-typescript.vue:8:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	8	17
 unicorn-not-typescript.vue:8:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	8	20

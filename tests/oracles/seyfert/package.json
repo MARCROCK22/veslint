@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "description": "The reference of veslint's batch SY1: @slipher/eslint-plugin 1.1.0 and the seyfert of its tests",
+  "dependencies": {
+    "@slipher/eslint-plugin": "1.1.0",
+    "@typescript-eslint/utils": "8.62.0",
+    "seyfert": "5.2.0"
+  }
+}

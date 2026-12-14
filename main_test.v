@@ -81,6 +81,9 @@ fn test_invariant_detects_bytes_sent_instead_of_utf16() {
 fn test_tsv_field() {
 	assert tsv_field('a\tb\nc\\d\re') == 'a\\tb\\nc\\\\d\\re'
 	assert tsv_field('unchanged') == 'unchanged'
+	// A lone surrogate (U+DC4D), and a character of the same first byte (U+D7A3).
+	assert tsv_field([u8(`'`), 0xed, 0xb1, 0x8d, `'`].bytestr()) == "'\uFFFD'"
+	assert tsv_field('\uD7A3') == '\uD7A3'
 }
 
 fn setup_of(text string) !RuleSetup {

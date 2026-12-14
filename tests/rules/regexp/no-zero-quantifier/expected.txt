@@ -1,0 +1,8 @@
+tests/rules/regexp/no-zero-quantifier/cases.ts:2:20	regexp/no-zero-quantifier	unexpected	Unexpected zero quantifier. The quantifier and its quantified element can be removed without affecting the pattern.
+tests/rules/regexp/no-zero-quantifier/cases.ts:3:20	regexp/no-zero-quantifier	unexpected	Unexpected zero quantifier. The quantifier and its quantified element can be removed without affecting the pattern.
+tests/rules/regexp/no-zero-quantifier/cases.ts:4:21	regexp/no-zero-quantifier	unexpected	Unexpected zero quantifier. The quantifier and its quantified element can be removed without affecting the pattern.
+tests/rules/regexp/no-zero-quantifier/cases.ts:5:20	regexp/no-zero-quantifier	withCapturingGroup	Unexpected zero quantifier. The quantifier and its quantified element do not affecting the pattern. Try to remove the elements but be careful because it contains at least one capturing group.
+tests/rules/regexp/no-zero-quantifier/cases.ts:6:22	regexp/no-zero-quantifier	unexpected	Unexpected zero quantifier. The quantifier and its quantified element can be removed without affecting the pattern.
+tests/rules/regexp/no-zero-quantifier/cases.ts:7:20	regexp/no-zero-quantifier	unexpected	Unexpected zero quantifier. The quantifier and its quantified element can be removed without affecting the pattern.
+tests/rules/regexp/no-zero-quantifier/cases.ts:8:31	regexp/no-zero-quantifier	unexpected	Unexpected zero quantifier. The quantifier and its quantified element can be removed without affecting the pattern.
+tests/rules/regexp/no-zero-quantifier/cases.ts:9:23	regexp/no-zero-quantifier	unexpected	Unexpected zero quantifier. The quantifier and its quantified element can be removed without affecting the pattern.

@@ -1,6 +1,8 @@
 module rules
 
 import estree
+import offsets
+import regexp_ast
 import regexpp
 import treesitter { Ident }
 
@@ -69,11 +71,15 @@ enum RxReplaceKind {
 }
 
 // RxReplaceRange is a PatternReplaceRange: a range of the source (bytes) that can be edited, and
-// how a text written there is escaped.
+// how a text written there is escaped. Without the `u` and `v` flags a pattern's character can be
+// half of a surrogate pair that the source has as one character: [start, end) has the whole
+// characters, `head` is the half before the range and `tail` the one after it (0 for none).
 struct RxReplaceRange {
 	start int
 	end   int
 	kind  RxReplaceKind
+	head  u16
+	tail  u16
 }
 
 // RxPatternSource is a PatternSource: the expression of the pattern, its value and its segments,
@@ -118,6 +124,9 @@ struct RxRegExp {
 	// The pattern, parsed (literal and source), and the error of one that does not parse.
 	ast   regexpp.Ast
 	error regexpp.SyntaxError
+mut:
+	// Its place in the list of the file.
+	index int
 }
 
 // visited tells whether a rule's visitor gets the regular expression: regexpp's parser rejected it
@@ -131,6 +140,8 @@ struct RxFile {
 mut:
 	built   bool
 	regexps []RxRegExp
+	// The analysis of the patterns that a rule asked for, by index (rx_analysis).
+	analyses map[int]&regexp_ast.Analysis
 }
 
 // rx_regexps are the regular expressions of the file, in the order the shared visitor of
@@ -217,6 +228,9 @@ fn (mut c Checker) rx_regexps(root C.vt_node, abs_path string) []RxRegExp {
 		regex := t.prop(step.node, .regex) or { continue }
 		source := rx_pattern_source_from_literal(t, step.node)
 		out << rx_verify(step.node, step.node, step.node, source, regex.str2, true, true, .literal)
+	}
+	for i in 0 .. out.len {
+		out[i].index = i
 	}
 	c.rx_file.regexps = out
 	return out
@@ -314,6 +328,13 @@ fn rx_bytes_after_units(src string, from int, units int) int {
 	mut i := from
 	mut u := 0
 	for u < units && i < src.len {
+		// Eight ASCII characters at a time: a rule can report each character of a long pattern.
+		if u + 8 <= units && i + 8 <= src.len
+			&& unsafe { *&u64(src.str + i) } & 0x8080808080808080 == 0 {
+			i += 8
+			u += 8
+			continue
+		}
 		b := src[i]
 		size := if b < 0x80 {
 			1
@@ -328,6 +349,17 @@ fn rx_bytes_after_units(src string, from int, units int) int {
 		u += if size == 4 { 2 } else { 1 }
 	}
 	return if i > src.len { src.len } else { i }
+}
+
+// rx_split_pair is the surrogate pair of the character that `units` UTF-16 units after the byte offset
+// `from` is in the middle of (rx_bytes_after_units gives its end); empty between two characters.
+fn rx_split_pair(src string, from int, units int) []u16 {
+	end := rx_bytes_after_units(src, from, units)
+	if units == 0 || end - 4 < from || src[end - 4] < 0xf0
+		|| rx_bytes_after_units(src, from, units + 1) != end {
+		return []
+	}
+	return regexpp.to_utf16(src[end - 4..end])
 }
 
 // rx_pattern_source_from_literal ports PatternSource.fromRegExpLiteral.
@@ -458,10 +490,14 @@ fn (c &Checker) rx_replace_range_from_literal(t &estree.EsTree, node int, node_r
 	end := range.end - node_range.start
 	if rx_is_regexp_literal(t, node) {
 		node_start := t.nodes[node].start + 1
+		start_byte := rx_bytes_after_units(c.src, node_start, start)
+		head := rx_split_pair(c.src, node_start, start)
 		return RxReplaceRange{
-			start: rx_bytes_after_units(c.src, node_start, start)
+			start: if head.len == 2 { start_byte - 4 } else { start_byte }
 			end:   rx_bytes_after_units(c.src, node_start, end)
 			kind:  .regexp
+			head:  if head.len == 2 { head[0] } else { 0 }
+			tail:  (rx_split_pair(c.src, node_start, end)[1] or { 0 })
 		}
 	}
 	if rx_is_string_literal(t, node) {
@@ -540,11 +576,39 @@ fn (c &Checker) rx_location(t &estree.EsTree, re &RxRegExp, range RxRange) Ident
 
 // rx_report is a report at a range of a pattern (getRegexpLocation: a `loc` from offsets).
 fn (c &Checker) rx_report(t &estree.EsTree, re &RxRegExp, range RxRange, message_id string, data map[string]string) Finding {
+	if replace := c.rx_replace_range(t, &re.source, range) {
+		return c.rx_replace_range_report(replace, message_id, data)
+	}
 	return Finding{
 		stmt:       c.rx_location(t, re, range)
 		message_id: message_id
 		data:       data
 		text_loc:   true
+	}
+}
+
+// rx_replace_range_report is a report at PatternReplaceRange#getAstLocation: the range, whose ends
+// can be in the middle of a character of the source.
+fn (c &Checker) rx_replace_range_report(range RxReplaceRange, message_id string, data map[string]string) Finding {
+	finding := Finding{
+		stmt:       c.position_range(range.start, range.end)
+		message_id: message_id
+		data:       data
+		text_loc:   true
+	}
+	if range.head == 0 && range.tail == 0 {
+		return finding
+	}
+	lines := offsets.line_starts(c.src)
+	line, column := c.line_column(lines, range.start)
+	end_line, end_column := c.line_column(lines, range.end)
+	return Finding{
+		...finding
+		line_loc:         true
+		fixed_line:       line
+		fixed_column:     column + if range.head != 0 { 1 } else { 0 }
+		fixed_end_line:   end_line
+		fixed_end_column: end_column - if range.tail != 0 { 1 } else { 0 }
 	}
 }
 
@@ -567,8 +631,24 @@ fn rx_escape(kind RxReplaceKind, text string) string {
 }
 
 // rx_replace_fix ports PatternReplaceRange#replace.
+// The halves of the characters the range splits are written again around the text: the result is
+// the one of ESLint's fix, whose range and text are the half's. The halves that the text has one after
+// the other, of elements a rule puts together, are one character.
 fn rx_replace_fix(range RxReplaceRange, text string) Fix {
-	return fix_replace_range(range.start, range.end, rx_escape(range.kind, text))
+	escaped := rx_escape(range.kind, text)
+	// 0xED starts a half in WTF-8.
+	if range.head == 0 && range.tail == 0 && !escaped.contains_u8(0xed) {
+		return fix_replace_range(range.start, range.end, escaped)
+	}
+	mut units := []u16{}
+	if range.head != 0 {
+		units << range.head
+	}
+	units << regexpp.to_utf16(escaped)
+	if range.tail != 0 {
+		units << range.tail
+	}
+	return fix_replace_range(range.start, range.end, regexpp.utf16_to_wtf8(units))
 }
 
 // rx_fix_replace_node ports fixReplaceNode with a text: none when the node cannot be edited (the

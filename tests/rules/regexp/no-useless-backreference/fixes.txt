@@ -1,0 +1,13 @@
+tests/rules/regexp/no-useless-backreference/cases.ts:2:24	regexp/no-useless-backreference	nested	Backreference '\\2' will be ignored. It references group '(\\2a)' from within that group.	end	2	26
+tests/rules/regexp/no-useless-backreference/cases.ts:3:22	regexp/no-useless-backreference	nested	Backreference '\\1' will be ignored. It references group '(a\\1)' from within that group.	end	3	24
+tests/rules/regexp/no-useless-backreference/cases.ts:4:20	regexp/no-useless-backreference	forward	Backreference '\\1' will be ignored. It references group '(a)' which appears later in the pattern.	end	4	22
+tests/rules/regexp/no-useless-backreference/cases.ts:5:24	regexp/no-useless-backreference	disjunctive	Backreference '\\1' will be ignored. It references group '(a)' which is in another alternative.	end	5	26
+tests/rules/regexp/no-useless-backreference/cases.ts:6:27	regexp/no-useless-backreference	disjunctive	Backreference '\\1' will be ignored. It references group '(a)' which is in another alternative.	end	6	29
+tests/rules/regexp/no-useless-backreference/cases.ts:7:27	regexp/no-useless-backreference	intoNegativeLookaround	Backreference '\\1' will be ignored. It references group '(a)' which is in a negative lookaround.	end	7	29
+tests/rules/regexp/no-useless-backreference/cases.ts:8:27	regexp/no-useless-backreference	backward	Backreference '\\1' will be ignored. It references group '(a)' which appears before in the same lookbehind.	end	8	29
+tests/rules/regexp/no-useless-backreference/cases.ts:10:22	regexp/no-useless-backreference	empty	Backreference '\\1' will be ignored. It references group '()' which always captures zero characters.	end	10	24
+tests/rules/regexp/no-useless-backreference/cases.ts:11:27	regexp/no-useless-backreference	nested	Backreference '\\k<n>' will be ignored. It references group '(?<n>a\\k<n>)' from within that group.	end	11	32
+tests/rules/regexp/no-useless-backreference/cases.ts:12:26	regexp/no-useless-backreference	empty	Backreference '\\1' will be ignored. It references group '(\\b)' which always captures zero characters.	end	12	28
+tests/rules/regexp/no-useless-backreference/cases.ts:13:40	regexp/no-useless-backreference	disjunctive	Backreference '\\k<n>' will be ignored. It references group '(?<n>a)' and another group which is in another alternative.	end	13	45
+tests/rules/regexp/no-useless-backreference/cases.ts:14:49	regexp/no-useless-backreference	disjunctive	Backreference '\\k<n>' will be ignored. It references group '(?<n>a)' and other 2 groups which is in another alternative.	end	14	54
+tests/rules/regexp/no-useless-backreference/cases.ts:15:32	regexp/no-useless-backreference	forward	Backreference '\\1' will be ignored. It references group '(a)' which appears later in the pattern.	end	15	35

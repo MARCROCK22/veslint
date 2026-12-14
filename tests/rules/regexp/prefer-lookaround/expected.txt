@@ -1,0 +1,48 @@
+tests/rules/regexp/prefer-lookaround/cases.ts:4:33	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=a)').
+tests/rules/regexp/prefer-lookaround/cases.ts:5:34	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=b)').
+tests/rules/regexp/prefer-lookaround/cases.ts:6:37	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=b|c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:7:33	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=^(?:a|b))').
+tests/rules/regexp/prefer-lookaround/cases.ts:8:34	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=(?:b|c)$)').
+tests/rules/regexp/prefer-lookaround/cases.ts:9:33	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=x(?:a|b))').
+tests/rules/regexp/prefer-lookaround/cases.ts:10:33	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=(?<=x|y)a)').
+tests/rules/regexp/prefer-lookaround/cases.ts:11:34	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=bc)').
+tests/rules/regexp/prefer-lookaround/cases.ts:12:34	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=(?:b|d)(?=c|d)(?!e))').
+tests/rules/regexp/prefer-lookaround/cases.ts:13:34	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=a)').
+tests/rules/regexp/prefer-lookaround/cases.ts:14:34	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=a)').
+tests/rules/regexp/prefer-lookaround/cases.ts:15:35	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=b)').
+tests/rules/regexp/prefer-lookaround/cases.ts:17:33	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:17:37	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:18:33	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:18:37	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:19:33	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:19:41	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:20:33	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:20:39	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:21:33	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:21:39	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:23:33	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=(?:c|d)\\b)').
+tests/rules/regexp/prefer-lookaround/cases.ts:23:37	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=(?:c|d)\\b)').
+tests/rules/regexp/prefer-lookaround/cases.ts:28:37	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:29:41	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:32:33	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=a)').
+tests/rules/regexp/prefer-lookaround/cases.ts:33:33	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=a)').
+tests/rules/regexp/prefer-lookaround/cases.ts:34:33	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:34:37	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:35:35	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=c)').
+tests/rules/regexp/prefer-lookaround/cases.ts:37:13	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=a)').
+tests/rules/regexp/prefer-lookaround/cases.ts:41:16	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=b)').
+tests/rules/regexp/prefer-lookaround/cases.ts:44:27	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=a)').
+tests/rules/regexp/prefer-lookaround/cases.ts:46:44	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=a)').
+tests/rules/regexp/prefer-lookaround/cases.ts:47:43	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=a)').
+tests/rules/regexp/prefer-lookaround/cases.ts:48:40	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=\\w)').
+tests/rules/regexp/prefer-lookaround/cases.ts:49:33	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=b)').
+tests/rules/regexp/prefer-lookaround/cases.ts:49:38	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=b)').
+tests/rules/regexp/prefer-lookaround/cases.ts:50:33	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=d)').
+tests/rules/regexp/prefer-lookaround/cases.ts:50:39	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=d)').
+tests/rules/regexp/prefer-lookaround/cases.ts:51:33	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=d)').
+tests/rules/regexp/prefer-lookaround/cases.ts:51:41	regexp/prefer-lookaround	preferLookarounds	These capturing groups can be replaced with lookaround assertions ('(?<=a)' and '(?=d)').
+tests/rules/regexp/prefer-lookaround/cases.ts:54:35	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=b)').
+tests/rules/regexp/prefer-lookaround/cases.ts:55:38	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=b)').
+tests/rules/regexp/prefer-lookaround/cases.ts:64:33	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookbehind assertion ('(?<=a*?)').
+tests/rules/regexp/prefer-lookaround/lookbehind/cases.ts:3:34	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=b)').
+tests/rules/regexp/prefer-lookaround/lookbehind/cases.ts:4:37	regexp/prefer-lookaround	prefer	This capturing group can be replaced with a lookahead assertion ('(?=c)').

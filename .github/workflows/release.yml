@@ -1,10 +1,12 @@
 name: Release
 
-# On a tag `v*` (or by hand, without publishing): veslint for Linux x64, macOS (arm64 and x64) and
-# Windows x64, each with the TypeScript 7 compiler it runs, and the VS Code extension; with a tag, a
-# GitHub release of it whose text is the section of the version in CHANGELOG.md, the extension
-# published to the Visual Studio Marketplace (publisher MARCROCK22, with the secret VSCE_PAT) and
-# the command line published to npm as @marcrock22/veslint (with the secret NPM_TOKEN).
+# On a tag `v*` (or by hand, without publishing): veslint for Linux (x64 and arm64, with glibc and
+# with musl), macOS (arm64 and x64) and Windows x64, each with the TypeScript 7 compiler it runs, and
+# the VS Code extension; with a tag, a GitHub release of it whose text is the section of the version in
+# CHANGELOG.md, the extension published to the Visual Studio Marketplace (publisher MARCROCK22, with
+# the secret VSCE_PAT) and the command line published to npm as @marcrock22/veslint (with the secret
+# NPM_TOKEN).
+
 on:
   push:
     tags: ['v*']
@@ -13,63 +15,65 @@ on:
 permissions:
   contents: write
 
-env:
-  # The V the project is built with: a commit of github.com/vlang/v and the vlang/vc commit generated
-  # from it (also in build-windows.ps1).
-  V_COMMIT: 841595141fbb045527fd0ac986e8b6cb8aee5bcb
-  VC_COMMIT: 45add16eb714cb4bd00acff989cd40b28185fc1f
-
 jobs:
-  linux:
-    runs-on: ubuntu-22.04
+  # Linux with glibc, macOS on Apple silicon and on Intel, each built on its own runner.
+  unix:
+    name: ${{ matrix.platform }}
+    strategy:
+      matrix:
+        include:
+          - { platform: linux-x64, runner: ubuntu-22.04 }
+          - { platform: linux-arm64, runner: ubuntu-22.04-arm }
+          - { platform: darwin-arm64, runner: macos-15 }
+          - { platform: darwin-x64, runner: macos-15-intel }
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      # TypeScript is linked into veslint (tsgo/inproc), built from its Go sources.
-      - uses: actions/setup-go@v5
-        with:
-          go-version: 1.27.4
-          cache: false
-      - name: V
-        run: |
-          git init -q vendor/v
-          git -C vendor/v fetch -q --depth 1 https://github.com/vlang/v "$V_COMMIT"
-          git -C vendor/v checkout -q FETCH_HEAD
-          git init -q vendor/v/vc
-          git -C vendor/v/vc fetch -q --depth 1 https://github.com/vlang/vc "$VC_COMMIT"
-          git -C vendor/v/vc checkout -q FETCH_HEAD
-          cd vendor/v
-          # As V's GNUmakefile does, with the vc commit pinned.
-          sh ./cmd/tools/vc_compat.sh ./vc/v.c cc -DCUSTOM_DEFINE_v1_fallback -std=c99 -w -o v1 -- -lm -lpthread
-          ./v1 -no-parallel -o v2 -gc none cmd/v
-          ./v2 -nocache -o v -gc none cmd/v
-          rm v1 v2
+      - uses: ./.github/actions/toolchain
       - name: veslint
         run: make veslint V=vendor/v/v
       - name: Check
         run: ./veslint app.ts | diff - tests/expected/app.txt
       - name: Package
-        run: |
-          # The version without the `v` of the tag, as in the name of the .vsix.
-          name=veslint-${GITHUB_REF_NAME#v}-linux-x64
-          mkdir -p "dist/$name/node_modules/@typescript"
-          cp veslint README.md "dist/$name/"
-          cp -r node_modules/@typescript/typescript-linux-x64 "dist/$name/node_modules/@typescript/"
-          tar -C dist -czf "dist/$name.tar.gz" "$name"
+        run: tools/package.sh ${{ matrix.platform }}
       - uses: actions/upload-artifact@v4
         with:
-          name: linux
+          name: ${{ matrix.platform }}
           path: dist/*.tar.gz
       # The generated grammar, which the Windows build takes from Linux.
-      - uses: actions/upload-artifact@v4
+      - if: matrix.platform == 'linux-x64'
+        uses: actions/upload-artifact@v4
         with:
           name: grammar
           path: build/tree-sitter-typescript
 
+  # Linux with musl (Alpine): a static binary.
+  musl:
+    name: ${{ matrix.platform }}
+    strategy:
+      matrix:
+        include:
+          - { platform: linux-x64-musl, runner: ubuntu-22.04 }
+          - { platform: linux-arm64-musl, runner: ubuntu-22.04-arm }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: veslint
+        run: tools/build-musl.sh
+      - name: Check
+        run: docker run --rm -v "$PWD:/veslint" -w /veslint alpine:3.22 ./veslint app.ts | diff - tests/expected/app.txt
+      - name: Package
+        run: tools/package.sh ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: dist/*.tar.gz
+
   windows:
-    needs: linux
+    needs: unix
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -112,55 +116,6 @@ jobs:
           name: windows
           path: dist/*.zip
 
-  # macOS on Apple silicon and on Intel, each built on its own runner with Xcode's clang; the
-  # grammar is generated here, as on Linux.
-  macos:
-    strategy:
-      matrix:
-        include:
-          - runner: macos-15
-            platform: darwin-arm64
-          - runner: macos-15-intel
-            platform: darwin-x64
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: actions/setup-go@v5
-        with:
-          go-version: 1.27.4
-          cache: false
-      - name: V
-        run: |
-          git init -q vendor/v
-          git -C vendor/v fetch -q --depth 1 https://github.com/vlang/v "$V_COMMIT"
-          git -C vendor/v checkout -q FETCH_HEAD
-          git init -q vendor/v/vc
-          git -C vendor/v/vc fetch -q --depth 1 https://github.com/vlang/vc "$VC_COMMIT"
-          git -C vendor/v/vc checkout -q FETCH_HEAD
-          cd vendor/v
-          sh ./cmd/tools/vc_compat.sh ./vc/v.c cc -DCUSTOM_DEFINE_v1_fallback -std=c99 -w -o v1 -- -lm -lpthread
-          ./v1 -no-parallel -o v2 -gc none cmd/v
-          ./v2 -nocache -o v -gc none cmd/v
-          rm v1 v2
-      - name: veslint
-        run: make veslint V=vendor/v/v
-      - name: Check
-        run: ./veslint app.ts | diff - tests/expected/app.txt
-      - name: Package
-        run: |
-          name=veslint-${GITHUB_REF_NAME#v}-${{ matrix.platform }}
-          mkdir -p "dist/$name/node_modules/@typescript"
-          cp veslint README.md "dist/$name/"
-          cp -r node_modules/@typescript/typescript-${{ matrix.platform }} "dist/$name/node_modules/@typescript/"
-          tar -C dist -czf "dist/$name.tar.gz" "$name"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.platform }}
-          path: dist/*.tar.gz
-
   extension:
     runs-on: ubuntu-22.04
     steps:
@@ -184,7 +139,7 @@ jobs:
           path: dist/*.vsix
 
   release:
-    needs: [linux, macos, windows, extension]
+    needs: [unix, musl, windows, extension]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-22.04
     env:
@@ -196,7 +151,7 @@ jobs:
           node-version: 22
       - uses: actions/download-artifact@v4
         with:
-          pattern: '{linux,darwin-*,windows,extension}'
+          pattern: '{linux-*,darwin-*,windows,extension}'
           path: dist
           merge-multiple: true
       - name: Release notes
@@ -217,9 +172,8 @@ jobs:
         if: env.VSCE_PAT != ''
         run: npx --yes @vscode/vsce@4.1.0 publish --packagePath dist/*.vsix
 
-  # The npm packages (npm/stage.sh): @marcrock22/veslint-linux-x64, -darwin-arm64, -darwin-x64 and
-  # -win32-x64 with the binaries of the release, then @marcrock22/veslint, which depends on them;
-  # with the secret NPM_TOKEN.
+  # The npm packages (npm/stage.sh): @marcrock22/veslint-<platform> with each binary of the release,
+  # then @marcrock22/veslint, which depends on them; with the secret NPM_TOKEN.
   npm:
     needs: release
     runs-on: ubuntu-22.04
@@ -236,7 +190,7 @@ jobs:
           registry-url: https://registry.npmjs.org
       - uses: actions/download-artifact@v4
         with:
-          pattern: '{linux,darwin-*,windows}'
+          pattern: '{linux-*,darwin-*,windows}'
           path: dist
           merge-multiple: true
       - name: Packages
@@ -250,17 +204,19 @@ jobs:
               exit 1
             fi
           done
-          for platform in linux-x64 darwin-arm64 darwin-x64; do
-            tar -C dist -xzf "dist/veslint-$version-$platform.tar.gz"
-          done
           unzip -q "dist/veslint-$version-win32-x64.zip" -d dist
-          npm/stage.sh dist/npm "linux-x64=dist/veslint-$version-linux-x64/veslint" \
-            "darwin-arm64=dist/veslint-$version-darwin-arm64/veslint" \
-            "darwin-x64=dist/veslint-$version-darwin-x64/veslint" \
-            "win32-x64=dist/veslint-$version-win32-x64/veslint.exe"
+          binaries=("win32-x64=dist/veslint-$version-win32-x64/veslint.exe")
+          for archive in dist/*.tar.gz; do
+            tar -C dist -xzf "$archive"
+            platform=$(basename "$archive" .tar.gz)
+            platform=${platform#"veslint-$version-"}
+            binaries+=("$platform=dist/veslint-$version-$platform/veslint")
+          done
+          npm/stage.sh dist/npm "${binaries[@]}"
       - name: Publish
         if: env.NODE_AUTH_TOKEN != ''
         run: |
-          for package in linux-x64 darwin-arm64 darwin-x64 win32-x64 veslint; do
-            npm publish --provenance --access public "dist/npm/$package"
+          # Every platform before the package that depends on them.
+          for package in dist/npm/*-* dist/npm/veslint; do
+            npm publish --provenance --access public "./$package"
           done

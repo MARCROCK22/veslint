@@ -11,7 +11,7 @@ const { create, memento } = require('./vscode-stub');
 const { runVeslint, findConfig, isTypeScriptPath } = require('../lib/runner');
 
 const root = path.resolve(__dirname, '../../..');
-const binary = path.join(root, 'veslint');
+const binary = path.join(root, process.platform === 'win32' ? 'veslint.exe' : 'veslint');
 const fixture = path.join(root, 'tests/config');
 const built = fs.existsSync(binary);
 
@@ -472,7 +472,7 @@ test('a lint does not wait for the answer to an earlier lint of the same file', 
   await until(() => shown() === before + 1);
 });
 
-test('a server that stops is reported, and the next lint starts another', { skip: !built }, async t => {
+test('a server that stops is reported, and the next lint starts another', { skip: !built || process.platform === 'win32' }, async t => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'veslint-failing-'));
   const failing = path.join(directory, 'veslint-failing');
   const started = path.join(directory, 'started');
@@ -496,7 +496,7 @@ test('a server that stops is reported, and the next lint starts another', { skip
   assert.equal(fs.readFileSync(started, 'utf8').length, 2);
 });
 
-test('a veslint without the server mode lints saved files only', { skip: !built }, async t => {
+test('a veslint without the server mode lints saved files only', { skip: !built || process.platform === 'win32' }, async t => {
   // A binary that rejects --server, as a veslint from before it does, and runs veslint otherwise.
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'veslint-old-'));
   const old = path.join(directory, 'veslint-old');

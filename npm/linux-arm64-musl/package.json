@@ -1,0 +1,32 @@
+{
+  "name": "@marcrock22/veslint-linux-arm64-musl",
+  "version": "0.51.0",
+  "description": "The veslint binary for Linux arm64 with musl (Alpine). Install @marcrock22/veslint, which runs it.",
+  "files": [
+    "veslint"
+  ],
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "libc": [
+    "musl"
+  ],
+  "dependencies": {
+    "@typescript/typescript-linux-arm64": "7.1.0-beta"
+  },
+  "author": "MARCROCK22",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MARCROCK22/veslint.git"
+  },
+  "homepage": "https://github.com/MARCROCK22/veslint#readme",
+  "bugs": {
+    "url": "https://github.com/MARCROCK22/veslint/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

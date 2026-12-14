@@ -14,10 +14,17 @@ const path = require('node:path');
 const repository = 'MARCROCK22/veslint';
 const latestUrl = `https://api.github.com/repos/${repository}/releases/latest`;
 
+/** Whether this is a Linux with musl (Alpine), where Node.js has no version of glibc. */
+let musl;
+function isMusl() {
+  return musl ??= process.platform === 'linux' && !process.report.getReport().header.glibcVersionRuntime;
+}
+
 /** The package of a release for a platform and an architecture; null if there is none. */
-function platformPackage(platform = process.platform, arch = process.arch) {
-  if (platform === 'linux' && arch === 'x64') return { suffix: 'linux-x64', extension: '.tar.gz', executable: 'veslint' };
-  if (platform === 'darwin' && (arch === 'arm64' || arch === 'x64')) return { suffix: `darwin-${arch}`, extension: '.tar.gz', executable: 'veslint' };
+function platformPackage(platform = process.platform, arch = process.arch, withMusl = isMusl()) {
+  if ((platform === 'linux' || platform === 'darwin') && (arch === 'arm64' || arch === 'x64')) {
+    return { suffix: `${platform}-${arch}${platform === 'linux' && withMusl ? '-musl' : ''}`, extension: '.tar.gz', executable: 'veslint' };
+  }
   if (platform === 'win32' && arch === 'x64') return { suffix: 'win32-x64', extension: '.zip', executable: 'veslint.exe' };
   return null;
 }
@@ -117,6 +124,14 @@ function installed(storage) {
 }
 
 /**
+ * The `tar` that unpacks a release. On Windows it is the one of the system: the first of the PATH may
+ * be GNU's (Git for Windows), which reads no zip and takes `C:` for a host.
+ */
+function tar(platform) {
+  return platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
+}
+
+/**
  * Installs the package of the release for this platform in `storage` (`versions/<version>`), checks
  * that the binary runs and gives its version, and makes it the installed one; the other versions
  * are removed. Gives what `installed` gives.
@@ -137,7 +152,7 @@ async function install(release, storage, { fetchImpl = fetch, platform = process
   try {
     fs.rmSync(target, { recursive: true, force: true });
     fs.mkdirSync(target, { recursive: true });
-    const unpacked = await run('tar', ['-xf', archive, '-C', target], { timeout: 120000 });
+    const unpacked = await run(tar(platform), ['-xf', archive, '-C', target], { timeout: 120000 });
     if (unpacked.code !== 0) throw new Error(`unpacking ${name}${pkg.extension}: ${unpacked.stderr.trim() || unpacked.error?.message || `tar exited with ${unpacked.code}`}`);
   } finally {
     fs.rmSync(archive, { force: true });

@@ -1,0 +1,14 @@
+tests/rules/regexp/use-ignore-case/cases.ts:2:28	regexp/use-ignore-case	unexpected	The character class(es) '[a-zA-Z]' can be simplified using the `i` flag.	fix	32	41	[a-z]/i	end	2	29
+tests/rules/regexp/use-ignore-case/cases.ts:3:32	regexp/use-ignore-case	unexpected	The character class(es) '[aA]', '[a-zA-Z]' can be simplified using the `i` flag.	fix	62	75	[a][a-z]/i	end	3	33
+tests/rules/regexp/use-ignore-case/cases.ts:4:25	regexp/use-ignore-case	unexpected	The character class(es) '[aA]' can be simplified using the `i` flag.	fix	96	102	[a]/iv	end	4	26
+tests/rules/regexp/use-ignore-case/cases.ts:5:32	regexp/use-ignore-case	unexpected	The character class(es) '[a-zA-Z\\d]' can be simplified using the `i` flag.	fix	123	136	[a-z\\d]+/gi	end	5	33
+tests/rules/regexp/use-ignore-case/cases.ts:6:32	regexp/use-ignore-case	unexpected	The character class(es) '[0-9a-fA-F]' can be simplified using the `i` flag.	fix	157	171	[0-9a-f]/gim	end	6	34
+tests/rules/regexp/use-ignore-case/cases.ts:7:41	regexp/use-ignore-case	unexpected	The character class(es) '[xX]', '[a-fA-F0-9]' can be simplified using the `i` flag.	fix	192	214	\\b0[x][a-f0-9]+\\b/i	end	7	42
+tests/rules/regexp/use-ignore-case/cases.ts:8:38	regexp/use-ignore-case	unexpected	The character class(es) '[\\q{ab|aB|Ab|AB}]' can be simplified using the `i` flag.	fix	235	254	[\\q{ab}]/iv	end	8	39
+tests/rules/regexp/use-ignore-case/cases.ts:10:19	regexp/use-ignore-case	unexpected	The character class(es) '[a-zA-Z]' can be simplified using the `i` flag.	fix	324	334	[a-z]', "i")	end	10	41
+tests/rules/regexp/use-ignore-case/cases.ts:11:44	regexp/use-ignore-case	unexpected	The character class(es) '[a-zA-Z]' can be simplified using the `i` flag.	fix	367	380	[a-z]', 'gi	end	11	45
+tests/rules/regexp/use-ignore-case/cases.ts:12:27	regexp/use-ignore-case	unexpected	The character class(es) '[aAa]' can be simplified using the `i` flag.	fix	404	411	[aa]/iy	end	12	28
+tests/rules/regexp/use-ignore-case/cases.ts:13:29	regexp/use-ignore-case	unexpected	The character class(es) '[bB]' can be simplified using the `i` flag.	fix	433	442	([b])\\1/i	end	13	30
+tests/rules/regexp/use-ignore-case/cases.ts:14:45	regexp/use-ignore-case	unexpected	The character class(es) '[a-zA-Z_$]', '[a-zA-Z0-9_$]' can be simplified using the `i` flag.	fix	464	489	[a-z_$][a-z0-9_$]*/i	end	14	46
+tests/rules/regexp/use-ignore-case/cases.ts:17:24	regexp/use-ignore-case	unexpected	The character class(es) '[aA]' can be simplified using the `i` flag.	fix	580	585	[a]/i	end	17	25
+tests/rules/regexp/use-ignore-case/cases.ts:18:37	regexp/use-ignore-case	unexpected	The character class(es) '[aA]' can be simplified using the `i` flag.	fix	628	634	[a]/gi	end	18	38

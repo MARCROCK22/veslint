@@ -1,0 +1,8 @@
+tests/rules/regexp/no-useless-two-nums-quantifier/cases.ts:2:21	regexp/no-useless-two-nums-quantifier	unexpected	Unexpected quantifier '{1,1}'.
+tests/rules/regexp/no-useless-two-nums-quantifier/cases.ts:3:21	regexp/no-useless-two-nums-quantifier	unexpected	Unexpected quantifier '{0,0}'.
+tests/rules/regexp/no-useless-two-nums-quantifier/cases.ts:3:27	regexp/no-useless-two-nums-quantifier	unexpected	Unexpected quantifier '{2,2}'.
+tests/rules/regexp/no-useless-two-nums-quantifier/cases.ts:4:26	regexp/no-useless-two-nums-quantifier	unexpected	Unexpected quantifier '{03,3}'.
+tests/rules/regexp/no-useless-two-nums-quantifier/cases.ts:5:25	regexp/no-useless-two-nums-quantifier	unexpected	Unexpected quantifier '{10,10}'.
+tests/rules/regexp/no-useless-two-nums-quantifier/cases.ts:6:32	regexp/no-useless-two-nums-quantifier	unexpected	Unexpected quantifier '{2,2}'.
+tests/rules/regexp/no-useless-two-nums-quantifier/cases.ts:7:30	regexp/no-useless-two-nums-quantifier	unexpected	Unexpected quantifier '{2,2}'.
+tests/rules/regexp/no-useless-two-nums-quantifier/cases.ts:8:21	regexp/no-useless-two-nums-quantifier	unexpected	Unexpected quantifier '{1000000000000000000000,1000000000000000000000}'.

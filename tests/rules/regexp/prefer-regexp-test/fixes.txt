@@ -1,0 +1,19 @@
+tests/rules/regexp/prefer-regexp-test/cases.ts:6:5	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	fix	146	160	/a/.test(text	end	6	20
+tests/rules/regexp/prefer-regexp-test/cases.ts:7:13	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `RegExp#exec`, if you need a boolean.	fix	178	182	test	end	7	17
+tests/rules/regexp/prefer-regexp-test/cases.ts:8:6	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	fix	198	216	pattern.test(text	end	8	25
+tests/rules/regexp/prefer-regexp-test/cases.ts:9:27	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	fix	248	263	/a/i.test(text	end	9	43
+tests/rules/regexp/prefer-regexp-test/cases.ts:10:19	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	fix	285	299	/a/.test(text	end	10	34
+tests/rules/regexp/prefer-regexp-test/cases.ts:11:19	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	fix	328	352	/a/.test(text)	end	11	34
+tests/rules/regexp/prefer-regexp-test/cases.ts:12:19	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	fix	372	396	!/a/.test(text)	end	12	34
+tests/rules/regexp/prefer-regexp-test/cases.ts:13:27	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `RegExp#exec`, if you need a boolean.	fix	416	443	!pattern.test(text)	end	13	31
+tests/rules/regexp/prefer-regexp-test/cases.ts:14:27	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `RegExp#exec`, if you need a boolean.	fix	471	506	test(text) /* a */	end	14	31
+tests/rules/regexp/prefer-regexp-test/cases.ts:15:28	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `RegExp#exec`, if you need a boolean.	fix	527	557	!pattern.test(text))	end	15	32
+tests/rules/regexp/prefer-regexp-test/cases.ts:16:8	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	fix	566	580	/a/.test(text	end	16	23
+tests/rules/regexp/prefer-regexp-test/cases.ts:16:35	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `RegExp#exec`, if you need a boolean.	fix	593	597	test	end	16	39
+tests/rules/regexp/prefer-regexp-test/cases.ts:17:14	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	fix	621	638	 /a/, .test(text	end	17	32
+tests/rules/regexp/prefer-regexp-test/cases.ts:18:16	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `RegExp#exec`, if you need a boolean.	fix	665	669	test	end	18	20
+tests/rules/regexp/prefer-regexp-test/cases.ts:19:21	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	fix	701	740	/* d */ /a/ /* e */ /* c */ .test(text	end	19	61
+tests/rules/regexp/prefer-regexp-test/cases.ts:21:5	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	end	21	21
+tests/rules/regexp/prefer-regexp-test/cases.ts:22:5	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	end	22	21
+tests/rules/regexp/prefer-regexp-test/cases.ts:23:5	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	end	23	34
+tests/rules/regexp/prefer-regexp-test/cases.ts:24:5	regexp/prefer-regexp-test	disallow	Use the `RegExp#test()` method instead of `String#match`, if you need a boolean.	end	24	20

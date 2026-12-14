@@ -5,6 +5,7 @@ import codepath
 import estree
 import json2
 import jsregexp
+import refa
 import time
 import tsparse
 import tsgo { Client, CompilerOptions, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
@@ -871,6 +872,66 @@ pub const react_hooks_exhaustive_deps = 'react-hooks/exhaustive-deps'
 pub const react_jsx_key = 'react/jsx-key'
 pub const react_jsx_no_target_blank = 'react/jsx-no-target-blank'
 pub const jsx_a11y_alt_text = 'jsx-a11y/alt-text'
+pub const regexp_no_useless_escape = 'regexp/no-useless-escape'
+pub const regexp_no_useless_range = 'regexp/no-useless-range'
+pub const regexp_no_useless_string_literal = 'regexp/no-useless-string-literal'
+pub const regexp_no_useless_two_nums_quantifier = 'regexp/no-useless-two-nums-quantifier'
+pub const regexp_prefer_named_backreference = 'regexp/prefer-named-backreference'
+pub const regexp_prefer_named_capture_group = 'regexp/prefer-named-capture-group'
+pub const regexp_prefer_plus_quantifier = 'regexp/prefer-plus-quantifier'
+pub const regexp_prefer_question_quantifier = 'regexp/prefer-question-quantifier'
+pub const regexp_prefer_star_quantifier = 'regexp/prefer-star-quantifier'
+pub const regexp_prefer_unicode_codepoint_escapes = 'regexp/prefer-unicode-codepoint-escapes'
+pub const regexp_sort_flags = 'regexp/sort-flags'
+pub const regexp_strict = 'regexp/strict'
+pub const regexp_no_misleading_unicode_character = 'regexp/no-misleading-unicode-character'
+pub const regexp_no_useless_non_capturing_group = 'regexp/no-useless-non-capturing-group'
+pub const regexp_prefer_quantifier = 'regexp/prefer-quantifier'
+pub const regexp_prefer_range = 'regexp/prefer-range'
+pub const regexp_unicode_escape = 'regexp/unicode-escape'
+pub const regexp_unicode_property = 'regexp/unicode-property'
+pub const regexp_prefer_escape_replacement_dollar_char = 'regexp/prefer-escape-replacement-dollar-char'
+pub const regexp_prefer_regexp_exec = 'regexp/prefer-regexp-exec'
+pub const regexp_prefer_regexp_test = 'regexp/prefer-regexp-test'
+pub const regexp_prefer_named_replacement = 'regexp/prefer-named-replacement'
+pub const regexp_prefer_result_array_groups = 'regexp/prefer-result-array-groups'
+pub const regexp_confusing_quantifier = 'regexp/confusing-quantifier'
+pub const regexp_match_any = 'regexp/match-any'
+pub const regexp_negation = 'regexp/negation'
+pub const regexp_no_contradiction_with_assertion = 'regexp/no-contradiction-with-assertion'
+pub const regexp_no_empty_capturing_group = 'regexp/no-empty-capturing-group'
+pub const regexp_no_empty_character_class = 'regexp/no-empty-character-class'
+pub const regexp_no_empty_lookarounds_assertion = 'regexp/no-empty-lookarounds-assertion'
+pub const regexp_no_optional_assertion = 'regexp/no-optional-assertion'
+pub const regexp_no_potentially_useless_backreference = 'regexp/no-potentially-useless-backreference'
+pub const regexp_no_super_linear_backtracking = 'regexp/no-super-linear-backtracking'
+pub const regexp_no_super_linear_move = 'regexp/no-super-linear-move'
+pub const regexp_no_trivially_nested_assertion = 'regexp/no-trivially-nested-assertion'
+pub const regexp_no_unused_capturing_group = 'regexp/no-unused-capturing-group'
+pub const regexp_no_useless_backreference = 'regexp/no-useless-backreference'
+pub const regexp_no_useless_lazy = 'regexp/no-useless-lazy'
+pub const regexp_no_useless_quantifier = 'regexp/no-useless-quantifier'
+pub const regexp_no_useless_set_operand = 'regexp/no-useless-set-operand'
+pub const regexp_no_zero_quantifier = 'regexp/no-zero-quantifier'
+pub const regexp_optimal_lookaround_quantifier = 'regexp/optimal-lookaround-quantifier'
+pub const regexp_prefer_d = 'regexp/prefer-d'
+pub const regexp_prefer_predefined_assertion = 'regexp/prefer-predefined-assertion'
+pub const regexp_prefer_set_operation = 'regexp/prefer-set-operation'
+pub const regexp_prefer_w = 'regexp/prefer-w'
+pub const regexp_require_unicode_sets_regexp = 'regexp/require-unicode-sets-regexp'
+pub const regexp_no_misleading_capturing_group = 'regexp/no-misleading-capturing-group'
+pub const regexp_no_dupe_characters_character_class = 'regexp/no-dupe-characters-character-class'
+pub const regexp_use_ignore_case = 'regexp/use-ignore-case'
+pub const regexp_require_unicode_regexp = 'regexp/require-unicode-regexp'
+pub const regexp_sort_character_class_elements = 'regexp/sort-character-class-elements'
+pub const regexp_simplify_set_operations = 'regexp/simplify-set-operations'
+pub const regexp_prefer_character_class = 'regexp/prefer-character-class'
+pub const regexp_no_dupe_disjunctions = 'regexp/no-dupe-disjunctions'
+pub const regexp_no_useless_assertions = 'regexp/no-useless-assertions'
+pub const regexp_optimal_quantifier_concatenation = 'regexp/optimal-quantifier-concatenation'
+pub const regexp_sort_alternatives = 'regexp/sort-alternatives'
+pub const regexp_prefer_lookaround = 'regexp/prefer-lookaround'
+pub const regexp_no_useless_flag = 'regexp/no-useless-flag'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1136,7 +1197,29 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	regexp_no_useless_character_class, regexp_no_missing_g_flag, regexp_no_legacy_features,
 	regexp_no_useless_dollar_replacements, regexp_grapheme_string_literal, stylistic_indent,
 	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
-	jsx_a11y_alt_text]
+	jsx_a11y_alt_text, regexp_no_useless_escape, regexp_no_useless_range,
+	regexp_no_useless_string_literal, regexp_no_useless_two_nums_quantifier,
+	regexp_prefer_named_backreference, regexp_prefer_named_capture_group,
+	regexp_prefer_plus_quantifier, regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
+	regexp_prefer_unicode_codepoint_escapes, regexp_sort_flags, regexp_strict,
+	regexp_no_misleading_unicode_character, regexp_no_useless_non_capturing_group,
+	regexp_prefer_quantifier, regexp_prefer_range, regexp_unicode_escape, regexp_unicode_property,
+	regexp_prefer_escape_replacement_dollar_char, regexp_prefer_regexp_exec, regexp_prefer_regexp_test,
+	regexp_prefer_named_replacement, regexp_prefer_result_array_groups, regexp_confusing_quantifier,
+	regexp_match_any, regexp_negation, regexp_no_contradiction_with_assertion,
+	regexp_no_empty_capturing_group, regexp_no_empty_character_class,
+	regexp_no_empty_lookarounds_assertion, regexp_no_optional_assertion,
+	regexp_no_potentially_useless_backreference, regexp_no_super_linear_backtracking,
+	regexp_no_super_linear_move, regexp_no_trivially_nested_assertion,
+	regexp_no_unused_capturing_group, regexp_no_useless_backreference, regexp_no_useless_lazy,
+	regexp_no_useless_quantifier, regexp_no_useless_set_operand, regexp_no_zero_quantifier,
+	regexp_optimal_lookaround_quantifier, regexp_prefer_d, regexp_prefer_predefined_assertion,
+	regexp_prefer_set_operation, regexp_prefer_w, regexp_require_unicode_sets_regexp,
+	regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class,
+	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
+	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
+	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives,
+	regexp_prefer_lookaround, regexp_no_useless_flag]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1362,7 +1445,26 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	regexp_no_obscure_range, regexp_no_trivially_nested_quantifier, regexp_no_invisible_character,
 	regexp_no_useless_character_class, regexp_grapheme_string_literal, stylistic_indent,
 	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
-	jsx_a11y_alt_text]
+	jsx_a11y_alt_text, regexp_no_useless_escape, regexp_no_useless_range,
+	regexp_no_useless_string_literal, regexp_no_useless_two_nums_quantifier,
+	regexp_prefer_named_backreference, regexp_prefer_named_capture_group,
+	regexp_prefer_plus_quantifier, regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
+	regexp_prefer_unicode_codepoint_escapes, regexp_sort_flags, regexp_strict,
+	regexp_no_misleading_unicode_character, regexp_no_useless_non_capturing_group,
+	regexp_prefer_quantifier, regexp_prefer_range, regexp_unicode_escape, regexp_unicode_property,
+	regexp_confusing_quantifier, regexp_match_any, regexp_negation,
+	regexp_no_contradiction_with_assertion, regexp_no_empty_capturing_group,
+	regexp_no_empty_character_class, regexp_no_empty_lookarounds_assertion,
+	regexp_no_optional_assertion, regexp_no_potentially_useless_backreference,
+	regexp_no_super_linear_backtracking, regexp_no_super_linear_move,
+	regexp_no_trivially_nested_assertion, regexp_no_useless_backreference, regexp_no_useless_lazy,
+	regexp_no_useless_quantifier, regexp_no_useless_set_operand, regexp_no_zero_quantifier,
+	regexp_optimal_lookaround_quantifier, regexp_prefer_d, regexp_prefer_predefined_assertion,
+	regexp_prefer_set_operation, regexp_prefer_w, regexp_require_unicode_sets_regexp,
+	regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class,
+	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
+	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
+	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2243,6 +2345,66 @@ pub const default_options = {
 	react_jsx_key:                                       '[]'
 	react_jsx_no_target_blank:                           '[]'
 	jsx_a11y_alt_text:                                   '[]'
+	regexp_no_useless_escape:                            '[]'
+	regexp_no_useless_range:                             '[]'
+	regexp_no_useless_string_literal:                    '[]'
+	regexp_no_useless_two_nums_quantifier:               '[]'
+	regexp_prefer_named_backreference:                   '[]'
+	regexp_prefer_named_capture_group:                   '[]'
+	regexp_prefer_plus_quantifier:                       '[]'
+	regexp_prefer_question_quantifier:                   '[]'
+	regexp_prefer_star_quantifier:                       '[]'
+	regexp_prefer_unicode_codepoint_escapes:             '[]'
+	regexp_sort_flags:                                   '[]'
+	regexp_strict:                                       '[]'
+	regexp_no_misleading_unicode_character:              '[]'
+	regexp_no_useless_non_capturing_group:               '[]'
+	regexp_prefer_quantifier:                            '[]'
+	regexp_prefer_range:                                 '[]'
+	regexp_unicode_escape:                               '[]'
+	regexp_unicode_property:                             '[]'
+	regexp_prefer_escape_replacement_dollar_char:        '[]'
+	regexp_prefer_regexp_exec:                           '[]'
+	regexp_prefer_regexp_test:                           '[]'
+	regexp_prefer_named_replacement:                     '[]'
+	regexp_prefer_result_array_groups:                   '[]'
+	regexp_confusing_quantifier:                         '[]'
+	regexp_match_any:                                    '[]'
+	regexp_negation:                                     '[]'
+	regexp_no_contradiction_with_assertion:              '[]'
+	regexp_no_empty_capturing_group:                     '[]'
+	regexp_no_empty_character_class:                     '[]'
+	regexp_no_empty_lookarounds_assertion:               '[]'
+	regexp_no_optional_assertion:                        '[]'
+	regexp_no_potentially_useless_backreference:         '[]'
+	regexp_no_super_linear_backtracking:                 '[]'
+	regexp_no_super_linear_move:                         '[]'
+	regexp_no_trivially_nested_assertion:                '[]'
+	regexp_no_unused_capturing_group:                    '[]'
+	regexp_no_useless_backreference:                     '[]'
+	regexp_no_useless_lazy:                              '[]'
+	regexp_no_useless_quantifier:                        '[]'
+	regexp_no_useless_set_operand:                       '[]'
+	regexp_no_zero_quantifier:                           '[]'
+	regexp_optimal_lookaround_quantifier:                '[]'
+	regexp_prefer_d:                                     '[]'
+	regexp_prefer_predefined_assertion:                  '[]'
+	regexp_prefer_set_operation:                         '[]'
+	regexp_prefer_w:                                     '[]'
+	regexp_require_unicode_sets_regexp:                  '[]'
+	regexp_no_misleading_capturing_group:                '[]'
+	regexp_no_dupe_characters_character_class:           '[]'
+	regexp_use_ignore_case:                              '[]'
+	regexp_require_unicode_regexp:                       '[]'
+	regexp_sort_character_class_elements:                '[]'
+	regexp_simplify_set_operations:                      '[]'
+	regexp_prefer_character_class:                       '[]'
+	regexp_no_dupe_disjunctions:                         '[]'
+	regexp_no_useless_assertions:                        '[]'
+	regexp_optimal_quantifier_concatenation:             '[]'
+	regexp_sort_alternatives:                            '[]'
+	regexp_prefer_lookaround:                            '[]'
+	regexp_no_useless_flag:                              '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3309,6 +3471,72 @@ pub fn message(rule string, finding Finding) string {
 		react_jsx_key { rjk_messages }
 		react_jsx_no_target_blank { rtb_messages }
 		jsx_a11y_alt_text { jalt_messages }
+		regexp_no_useless_escape { regexp_no_useless_escape_messages }
+		regexp_no_useless_range { regexp_no_useless_range_messages }
+		regexp_no_useless_string_literal { regexp_no_useless_string_literal_messages }
+		regexp_no_useless_two_nums_quantifier { regexp_no_useless_two_nums_quantifier_messages }
+		regexp_prefer_named_backreference { regexp_prefer_named_backreference_messages }
+		regexp_prefer_named_capture_group { regexp_prefer_named_capture_group_messages }
+		regexp_prefer_plus_quantifier { regexp_prefer_plus_quantifier_messages }
+		regexp_prefer_question_quantifier { regexp_prefer_question_quantifier_messages }
+		regexp_prefer_star_quantifier { regexp_prefer_star_quantifier_messages }
+		regexp_prefer_unicode_codepoint_escapes { regexp_prefer_unicode_codepoint_escapes_messages }
+		regexp_sort_flags { regexp_sort_flags_messages }
+		regexp_strict { regexp_strict_messages }
+		regexp_no_misleading_unicode_character { regexp_no_misleading_unicode_character_messages }
+		regexp_no_useless_non_capturing_group { regexp_no_useless_non_capturing_group_messages }
+		regexp_prefer_quantifier { regexp_prefer_quantifier_messages }
+		regexp_prefer_range { regexp_prefer_range_messages }
+		regexp_unicode_escape { regexp_unicode_escape_messages }
+		regexp_unicode_property { regexp_unicode_property_messages }
+		regexp_prefer_escape_replacement_dollar_char {
+			regexp_prefer_escape_replacement_dollar_char_messages
+		}
+		regexp_prefer_regexp_exec { regexp_prefer_regexp_exec_messages }
+		regexp_prefer_regexp_test { regexp_prefer_regexp_test_messages }
+		regexp_prefer_named_replacement { regexp_prefer_named_replacement_messages }
+		regexp_prefer_result_array_groups { regexp_prefer_result_array_groups_messages }
+		regexp_confusing_quantifier { regexp_confusing_quantifier_messages }
+		regexp_match_any { regexp_match_any_messages }
+		regexp_negation { regexp_negation_messages }
+		regexp_no_contradiction_with_assertion { regexp_no_contradiction_with_assertion_messages }
+		regexp_no_empty_capturing_group { regexp_no_empty_capturing_group_messages }
+		regexp_no_empty_character_class { regexp_no_empty_character_class_messages }
+		regexp_no_empty_lookarounds_assertion { regexp_no_empty_lookarounds_assertion_messages }
+		regexp_no_optional_assertion { regexp_no_optional_assertion_messages }
+		regexp_no_potentially_useless_backreference {
+			regexp_no_potentially_useless_backreference_messages
+		}
+		regexp_no_super_linear_backtracking { regexp_no_super_linear_backtracking_messages }
+		regexp_no_super_linear_move { regexp_no_super_linear_move_messages }
+		regexp_no_trivially_nested_assertion { regexp_no_trivially_nested_assertion_messages }
+		regexp_no_unused_capturing_group { regexp_no_unused_capturing_group_messages }
+		regexp_no_useless_backreference { regexp_no_useless_backreference_messages }
+		regexp_no_useless_lazy { regexp_no_useless_lazy_messages }
+		regexp_no_useless_quantifier { regexp_no_useless_quantifier_messages }
+		regexp_no_useless_set_operand { regexp_no_useless_set_operand_messages }
+		regexp_no_zero_quantifier { regexp_no_zero_quantifier_messages }
+		regexp_optimal_lookaround_quantifier { regexp_optimal_lookaround_quantifier_messages }
+		regexp_prefer_d { regexp_prefer_d_messages }
+		regexp_prefer_predefined_assertion { regexp_prefer_predefined_assertion_messages }
+		regexp_prefer_set_operation { regexp_prefer_set_operation_messages }
+		regexp_prefer_w { regexp_prefer_w_messages }
+		regexp_require_unicode_sets_regexp { regexp_require_unicode_sets_regexp_messages }
+		regexp_no_misleading_capturing_group { regexp_no_misleading_capturing_group_messages }
+		regexp_no_dupe_characters_character_class {
+			regexp_no_dupe_characters_character_class_messages
+		}
+		regexp_use_ignore_case { regexp_use_ignore_case_messages }
+		regexp_require_unicode_regexp { regexp_require_unicode_regexp_messages }
+		regexp_sort_character_class_elements { regexp_sort_character_class_elements_messages }
+		regexp_simplify_set_operations { regexp_simplify_set_operations_messages }
+		regexp_prefer_character_class { regexp_prefer_character_class_messages }
+		regexp_no_dupe_disjunctions { regexp_no_dupe_disjunctions_messages }
+		regexp_no_useless_assertions { regexp_no_useless_assertions_messages }
+		regexp_optimal_quantifier_concatenation { regexp_optimal_quantifier_concatenation_messages }
+		regexp_sort_alternatives { regexp_sort_alternatives_messages }
+		regexp_prefer_lookaround { regexp_prefer_lookaround_messages }
+		regexp_no_useless_flag { regexp_no_useless_flag_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6192,6 +6420,246 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		jsx_a11y_alt_text {
 			return c.lint_jsx_a11y_alt_text(root, abs_path, mut stats)!
+			regexp_no_useless_escape
+			{
+				return c.lint_regexp_no_useless_escape(root, abs_path, mut stats)!
+			}
+			regexp_no_useless_range
+			{
+				return c.lint_regexp_no_useless_range(root, abs_path, mut stats)!
+			}
+			regexp_no_useless_string_literal
+			{
+				return c.lint_regexp_no_useless_string_literal(root, abs_path, mut stats)!
+			}
+			regexp_no_useless_two_nums_quantifier
+			{
+				return c.lint_regexp_no_useless_two_nums_quantifier(root, abs_path, mut stats)!
+			}
+			regexp_prefer_named_backreference
+			{
+				return c.lint_regexp_prefer_named_backreference(root, abs_path, mut stats)!
+			}
+			regexp_prefer_named_capture_group
+			{
+				return c.lint_regexp_prefer_named_capture_group(root, abs_path, mut stats)!
+			}
+			regexp_prefer_plus_quantifier
+			{
+				return c.lint_regexp_prefer_plus_quantifier(root, abs_path, mut stats)!
+			}
+			regexp_prefer_question_quantifier
+			{
+				return c.lint_regexp_prefer_question_quantifier(root, abs_path, mut stats)!
+			}
+			regexp_prefer_star_quantifier
+			{
+				return c.lint_regexp_prefer_star_quantifier(root, abs_path, mut stats)!
+			}
+			regexp_prefer_unicode_codepoint_escapes
+			{
+				return c.lint_regexp_prefer_unicode_codepoint_escapes(root, abs_path, mut stats)!
+			}
+			regexp_sort_flags
+			{
+				return c.lint_regexp_sort_flags(root, abs_path, mut stats)!
+			}
+			regexp_strict
+			{
+				return c.lint_regexp_strict(root, abs_path, mut stats)!
+			}
+			regexp_no_misleading_unicode_character
+			{
+				return c.lint_regexp_no_misleading_unicode_character(root, abs_path, mut stats)!
+			}
+			regexp_no_useless_non_capturing_group
+			{
+				return c.lint_regexp_no_useless_non_capturing_group(root, abs_path, mut stats)!
+			}
+			regexp_prefer_quantifier
+			{
+				return c.lint_regexp_prefer_quantifier(root, abs_path, mut stats)!
+			}
+			regexp_prefer_range
+			{
+				return c.lint_regexp_prefer_range(root, abs_path, mut stats)!
+			}
+			regexp_unicode_escape
+			{
+				return c.lint_regexp_unicode_escape(root, abs_path, mut stats)!
+			}
+			regexp_unicode_property
+			{
+				return c.lint_regexp_unicode_property(root, abs_path, mut stats)!
+			}
+			regexp_prefer_escape_replacement_dollar_char
+			{
+				return c.lint_regexp_prefer_escape_replacement_dollar_char(root, abs_path, mut stats)!
+			}
+			regexp_prefer_regexp_exec
+			{
+				return c.lint_regexp_prefer_regexp_exec(root, abs_path, mut stats)!
+			}
+			regexp_prefer_regexp_test
+			{
+				return c.lint_regexp_prefer_regexp_test(root, abs_path, mut stats)!
+			}
+			regexp_prefer_named_replacement
+			{
+				return c.lint_regexp_prefer_named_replacement(root, abs_path, mut stats)!
+			}
+			regexp_prefer_result_array_groups
+			{
+				return c.lint_regexp_prefer_result_array_groups(root, abs_path, mut stats)!
+			}
+			regexp_confusing_quantifier
+			{
+				return c.lint_regexp_confusing_quantifier(root, abs_path, mut stats)!
+			}
+			regexp_match_any
+			{
+				return c.lint_regexp_match_any(root, abs_path, mut stats)!
+			}
+			regexp_negation
+			{
+				return c.lint_regexp_negation(root, abs_path, mut stats)!
+			}
+			regexp_no_contradiction_with_assertion
+			{
+				return c.lint_regexp_no_contradiction_with_assertion(root, abs_path, mut stats)!
+			}
+			regexp_no_empty_capturing_group
+			{
+				return c.lint_regexp_no_empty_capturing_group(root, abs_path, mut stats)!
+			}
+			regexp_no_empty_character_class
+			{
+				return c.lint_regexp_no_empty_character_class(root, abs_path, mut stats)!
+			}
+			regexp_no_empty_lookarounds_assertion
+			{
+				return c.lint_regexp_no_empty_lookarounds_assertion(root, abs_path, mut stats)!
+			}
+			regexp_no_optional_assertion
+			{
+				return c.lint_regexp_no_optional_assertion(root, abs_path, mut stats)!
+			}
+			regexp_no_potentially_useless_backreference
+			{
+				return c.lint_regexp_no_potentially_useless_backreference(root, abs_path, mut stats)!
+			}
+			regexp_no_super_linear_backtracking
+			{
+				return c.lint_regexp_no_super_linear_backtracking(root, abs_path, mut stats)!
+			}
+			regexp_no_super_linear_move
+			{
+				return c.lint_regexp_no_super_linear_move(root, abs_path, mut stats)!
+			}
+			regexp_no_trivially_nested_assertion
+			{
+				return c.lint_regexp_no_trivially_nested_assertion(root, abs_path, mut stats)!
+			}
+			regexp_no_unused_capturing_group
+			{
+				return c.lint_regexp_no_unused_capturing_group(root, abs_path, mut stats)!
+			}
+			regexp_no_useless_backreference
+			{
+				return c.lint_regexp_no_useless_backreference(root, abs_path, mut stats)!
+			}
+			regexp_no_useless_lazy
+			{
+				return c.lint_regexp_no_useless_lazy(root, abs_path, mut stats)!
+			}
+			regexp_no_useless_quantifier
+			{
+				return c.lint_regexp_no_useless_quantifier(root, abs_path, mut stats)!
+			}
+			regexp_no_useless_set_operand
+			{
+				return c.lint_regexp_no_useless_set_operand(root, abs_path, mut stats)!
+			}
+			regexp_no_zero_quantifier
+			{
+				return c.lint_regexp_no_zero_quantifier(root, abs_path, mut stats)!
+			}
+			regexp_optimal_lookaround_quantifier
+			{
+				return c.lint_regexp_optimal_lookaround_quantifier(root, abs_path, mut stats)!
+			}
+			regexp_prefer_d
+			{
+				return c.lint_regexp_prefer_d(root, abs_path, mut stats)!
+			}
+			regexp_prefer_predefined_assertion
+			{
+				return c.lint_regexp_prefer_predefined_assertion(root, abs_path, mut stats)!
+			}
+			regexp_prefer_set_operation
+			{
+				return c.lint_regexp_prefer_set_operation(root, abs_path, mut stats)!
+			}
+			regexp_prefer_w
+			{
+				return c.lint_regexp_prefer_w(root, abs_path, mut stats)!
+			}
+			regexp_require_unicode_sets_regexp
+			{
+				return c.lint_regexp_require_unicode_sets_regexp(root, abs_path, mut stats)!
+			}
+			regexp_no_misleading_capturing_group
+			{
+				return c.lint_regexp_no_misleading_capturing_group(root, abs_path, mut stats)!
+			}
+			regexp_no_dupe_characters_character_class
+			{
+				return c.lint_regexp_no_dupe_characters_character_class(root, abs_path, mut stats)!
+			}
+			regexp_use_ignore_case
+			{
+				return c.lint_regexp_use_ignore_case(root, abs_path, mut stats)!
+			}
+			regexp_require_unicode_regexp
+			{
+				return c.lint_regexp_require_unicode_regexp(root, abs_path, mut stats)!
+			}
+			regexp_sort_character_class_elements
+			{
+				return c.lint_regexp_sort_character_class_elements(root, abs_path, mut stats)!
+			}
+			regexp_simplify_set_operations
+			{
+				return c.lint_regexp_simplify_set_operations(root, abs_path, mut stats)!
+			}
+			regexp_prefer_character_class
+			{
+				return c.lint_regexp_prefer_character_class(root, abs_path, mut stats)!
+			}
+			regexp_no_dupe_disjunctions
+			{
+				return c.lint_regexp_no_dupe_disjunctions(root, abs_path, mut stats)!
+			}
+			regexp_no_useless_assertions
+			{
+				return c.lint_regexp_no_useless_assertions(root, abs_path, mut stats)!
+			}
+			regexp_optimal_quantifier_concatenation
+			{
+				return c.lint_regexp_optimal_quantifier_concatenation(root, abs_path, mut stats)!
+			}
+			regexp_sort_alternatives
+			{
+				return c.lint_regexp_sort_alternatives(root, abs_path, mut stats)!
+			}
+			regexp_prefer_lookaround
+			{
+				return c.lint_regexp_prefer_lookaround(root, abs_path, mut stats)!
+			}
+			regexp_no_useless_flag
+			{
+				return c.lint_regexp_no_useless_flag(root, abs_path, mut stats)!
+			}
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
@@ -6336,7 +6804,9 @@ mut:
 	// file_es_by_ts is the ESTree node of each tree-sitter node of the file (see es_index_of).
 	file_es_by_ts map[u64]int
 	// rx_file holds the regular expressions of the file for the `regexp/*` rules (regexp_utils.v).
-	rx_file               RxFile
+	rx_file RxFile
+	// rx_refa_tables are the character tables of the `regexp/*` rules (rx_tables).
+	rx_refa_tables        &refa.Tables = unsafe { nil }
 	file_code_paths       codepath.Analysis
 	file_code_paths_built bool
 	// no-deprecated: the reason of the first @deprecated tag of each symbol, or ndep_not_deprecated;
@@ -6430,6 +6900,15 @@ pub fn new_checker(client &Client, snapshot int, project string, options Compile
 		script_target:                           options.target or { 99 }
 	}
 	return checker
+}
+
+// dispose empties a checker that lints no file any more. Its users keep no pointer to it, but the
+// collector may see one where there is none: what clang leaves in the padding of a struct is what the
+// stack had there, often the address of a checker, and TypeScript's types, which the client keeps,
+// are copied with it. A checker kept that way kept every cache, AST and scope of its project: on macOS
+// a lint of 3,000 files in 500 projects had 7 GB alive.
+pub fn (mut c Checker) dispose() {
+	unsafe { vmemset(c, 0, int(sizeof(Checker))) }
 }
 
 // defer_snapshot marks a checker made from the parsed tsconfig alone, before any snapshot: it

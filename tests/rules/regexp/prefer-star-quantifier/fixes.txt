@@ -1,0 +1,8 @@
+tests/rules/regexp/prefer-star-quantifier/cases.ts:2:21	regexp/prefer-star-quantifier	unexpected	Unexpected quantifier '{0,}'. Use '*' instead.	fix	33	37	*	end	2	25
+tests/rules/regexp/prefer-star-quantifier/cases.ts:3:21	regexp/prefer-star-quantifier	unexpected	Unexpected quantifier '{0,}'. Use '*' instead.	fix	60	64	*	end	3	25
+tests/rules/regexp/prefer-star-quantifier/cases.ts:4:26	regexp/prefer-star-quantifier	unexpected	Unexpected quantifier '{0,}'. Use '*' instead.	fix	93	97	*	end	4	30
+tests/rules/regexp/prefer-star-quantifier/cases.ts:4:35	regexp/prefer-star-quantifier	unexpected	Unexpected quantifier '{0,}'. Use '*' instead.	fix	102	106	*	end	4	39
+tests/rules/regexp/prefer-star-quantifier/cases.ts:5:32	regexp/prefer-star-quantifier	unexpected	Unexpected quantifier '{0,}'. Use '*' instead.	fix	141	145	*	end	5	36
+tests/rules/regexp/prefer-star-quantifier/cases.ts:6:37	regexp/prefer-star-quantifier	unexpected	Unexpected quantifier '{0,}'. Use '*' instead.	fix	185	189	*	end	6	41
+tests/rules/regexp/prefer-star-quantifier/cases.ts:7:34	regexp/prefer-star-quantifier	unexpected	Unexpected quantifier '{0,}'. Use '*' instead.	fix	226	230	*	end	7	38
+tests/rules/regexp/prefer-star-quantifier/cases.ts:8:17	regexp/prefer-star-quantifier	unexpected	Unexpected quantifier '{0,}'. Use '*' instead.	fix	257	261	*	end	8	21

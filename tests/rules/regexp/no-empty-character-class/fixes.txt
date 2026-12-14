@@ -1,0 +1,10 @@
+tests/rules/regexp/no-empty-character-class/cases.ts:2:20	regexp/no-empty-character-class	empty	This character class matches no characters because it is empty.	end	2	22
+tests/rules/regexp/no-empty-character-class/cases.ts:3:21	regexp/no-empty-character-class	empty	This character class matches no characters because it is empty.	end	3	23
+tests/rules/regexp/no-empty-character-class/cases.ts:4:20	regexp/no-empty-character-class	cannotMatchAny	This character class cannot match any characters.	end	4	27
+tests/rules/regexp/no-empty-character-class/cases.ts:5:20	regexp/no-empty-character-class	cannotMatchAny	This character class cannot match any characters.	end	5	27
+tests/rules/regexp/no-empty-character-class/cases.ts:6:20	regexp/no-empty-character-class	cannotMatchAny	This character class cannot match any characters.	end	6	27
+tests/rules/regexp/no-empty-character-class/cases.ts:7:20	regexp/no-empty-character-class	cannotMatchAny	This character class cannot match any characters.	end	7	26
+tests/rules/regexp/no-empty-character-class/cases.ts:8:20	regexp/no-empty-character-class	cannotMatchAny	This character class cannot match any characters.	end	8	31
+tests/rules/regexp/no-empty-character-class/cases.ts:9:20	regexp/no-empty-character-class	cannotMatchAny	This character class cannot match any characters.	end	9	24
+tests/rules/regexp/no-empty-character-class/cases.ts:9:21	regexp/no-empty-character-class	empty	This character class matches no characters because it is empty.	end	9	23
+tests/rules/regexp/no-empty-character-class/cases.ts:10:31	regexp/no-empty-character-class	empty	This character class matches no characters because it is empty.	end	10	33
