@@ -173,6 +173,11 @@ fn main() {
 	if opts.loaded.warning != '' {
 		eprintln(opts.loaded.warning)
 	}
+	mut modules := rules.new_modules()
+	resolver_warning := opts.loaded.resolver_warning(mut modules)
+	if resolver_warning != '' {
+		eprintln(resolver_warning)
+	}
 	problems := run(opts, timeout) or {
 		eprintln('veslint: ${err.msg()}')
 		exit(1)

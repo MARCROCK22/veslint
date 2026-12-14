@@ -1,0 +1,1 @@
+[{"allow": ["**/*.css", "lodash", "!b", "tests/**/ok", "#x", "a{b,c}"], "devDependencies": ["x"]}]

@@ -10,6 +10,7 @@
 // A rule is named by its id (`@typescript-eslint/await-thenable`, `vue/html-indent`); `vue/` alone
 // names every rule of eslint-plugin-vue, and `svelte/` every rule of eslint-plugin-svelte, whose
 // cases are not tied to a ported rule yet; so do `react/`, `react-hooks/` and `jsx-a11y/`.
+// The cases of eslint-plugin-import-x (`import-x/…`) come from tools/upstream/import-x-cases.mjs.
 //
 // Each test file is loaded as the test runner would load it, but @typescript-eslint/rule-tester and
 // vitest are replaced by the stubs in tools/upstream/: RuleTester.run records the cases. They are
@@ -19,7 +20,9 @@
 // real, with ESLint and the plugin's source, and the projects they lint go to the `projects` of
 // upstream.json with the problems ESLint gives on them.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { check, fixPasses } from '../tests/rules/upstream_expect.mjs';
@@ -1572,12 +1575,40 @@ const rules = process.argv.slice(2).length
       .map(file => path.dirname(file).split(path.sep).join('/'));
 const overlaid = new Set();
 let failed = false;
+// eslint-plugin-import-x v4.20.1: node runs its tests (tools/upstream/import-x-cases.mjs) in the
+// directory tests/upstream/import-x/setup.sh makes.
+const importXRules = rules.filter(rule => rule.startsWith('import-x/')).sort();
+if (importXRules.length) {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'veslint-import-x-'));
+  const work = path.join(temporary, 'work');
+  try {
+    execFileSync(path.join(ROOT, 'tests/upstream/import-x/setup.sh'), [work], { stdio: ['ignore', 'ignore', 'inherit'] });
+    const names = importXRules.map(rule => rule.slice('import-x/'.length));
+    const output = execFileSync('node', [path.join(ROOT, 'tools/upstream/import-x-cases.mjs'), work, ...names], { stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 1 << 28 });
+    const totals = { cases: 0, kept: 0, own: 0, skipped: 0, repeated: 0 };
+    for (const [name, { files, messages, cases, repeated }] of Object.entries(JSON.parse(output))) {
+      const rule = `import-x/${name}`;
+      const head = `{"rule": ${JSON.stringify(rule)}, "upstream": "eslint-plugin-import-x v4.20.1", "files": ${JSON.stringify(files)},\n"messages": ${JSON.stringify(messages)},\n`;
+      fs.mkdirSync(path.join(ROOT, 'tests/rules', rule), { recursive: true });
+      fs.writeFileSync(path.join(ROOT, 'tests/rules', rule, 'upstream.json'), `${head}"cases": [\n${cases.map(c => JSON.stringify(c)).join(',\n')}\n]}\n`);
+      const skipped = cases.filter(c => c.skip).length;
+      const own = cases.filter(c => c.expectation === 'eslint').length;
+      for (const [key, value] of Object.entries({ cases: cases.length, kept: cases.length - skipped, own, skipped, repeated })) totals[key] += value;
+      console.log(`${rule}: ${cases.length} cases, ${cases.length - skipped} kept (${own} with the expectation of ESLint as TypeScript), ${skipped} skipped`);
+    }
+    if (importXRules.length > 1) {
+      console.log(`import-x/: ${importXRules.length} rules, ${totals.cases} cases, ${totals.kept} kept (${totals.own} with the expectation of ESLint as TypeScript), ${totals.skipped} skipped; ${totals.repeated} more repeat one of those`);
+    }
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
+}
 const START_CWD = process.cwd();
 // The counts of the `vue/*` rules, in total.
 const vueTotals = { rules: 0, cases: 0, valid: 0, invalid: 0, typed: 0, sfc: 0, sfcJs: 0, notSfc: 0, notSfcJs: 0, lints: 0 };
 // The counts of the `svelte/*` rules, in total.
 const svelteTotals = { rules: 0, cases: 0, valid: 0, invalid: 0, skipped: 0, typed: 0, svelte: 0, svelteTs: 0, svelteJs: 0, svelteOther: 0, svelteNone: 0, notSvelte: 0, notSvelteTs: 0, lints: 0 };
-for (const rule of rules.sort()) {
+for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
   const found = sourceOf(rule);
   if (!found) {
     console.error(`${rule}: no upstream tests for its plugin`);

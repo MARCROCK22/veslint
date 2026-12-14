@@ -1,0 +1,13 @@
+tests/rules/import-x/newline-after-import/cases.ts:3:1	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.
+tests/rules/import-x/newline-after-import/cases.ts:5:1	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.
+tests/rules/import-x/newline-after-import/cases.ts:8:1	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.
+tests/rules/import-x/newline-after-import/cases.ts:11:1	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.
+tests/rules/import-x/newline-after-import/cases.ts:14:3	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.
+tests/rules/import-x/newline-after-import/cases.ts:19:1	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.
+tests/rules/import-x/newline-after-import/comments/cases.ts:1:1	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.
+tests/rules/import-x/newline-after-import/comments/cases.ts:9:1	import-x/newline-after-import	newline	Expected 1 empty line after require statement not followed by another require.
+tests/rules/import-x/newline-after-import/count/cases.ts:1:1	import-x/newline-after-import	newline	Expected 2 empty lines after import statement not followed by another import.
+tests/rules/import-x/newline-after-import/exact-count/cases.ts:1:1	import-x/newline-after-import	newline	Expected 2 empty lines after import statement not followed by another import.
+tests/rules/import-x/newline-after-import/exact-count/cases.ts:6:1	import-x/newline-after-import	newline	Expected 2 empty lines after import statement not followed by another import.
+tests/rules/import-x/newline-after-import/require/cases.ts:3:1	import-x/newline-after-import	newline	Expected 1 empty line after require statement not followed by another require.
+tests/rules/import-x/newline-after-import/require/cases.ts:7:1	import-x/newline-after-import	newline	Expected 1 empty line after require statement not followed by another require.

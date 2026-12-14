@@ -1,0 +1,15 @@
+import a0 from './a0';
+import a1 from './a1';
+import a2 from './a2';
+import a3 from './a3';
+import a4 from './a4';
+import a5 from './a5';
+import a6 from './a6';
+import a7 from './a7';
+import a8 from './a8';
+import again from './a1';
+declare function require(name: string): any;
+const b = require('./b');
+import c = require('./c');
+export type { T } from './t';
+export { again, b, c };

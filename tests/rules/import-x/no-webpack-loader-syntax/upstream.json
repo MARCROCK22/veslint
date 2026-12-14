@@ -1,0 +1,23 @@
+{"rule": "import-x/no-webpack-loader-syntax", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-webpack-loader-syntax.spec.ts"],
+"messages": {"unexpected":"Unexpected '!' in '{{name}}'. Do not use import syntax to configure webpack loaders."},
+"cases": [
+{"id":"import-x/no-webpack-loader-syntax/v0","kind":"valid","code":"import _ from \"lodash\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/v1","kind":"valid","code":"import find from \"lodash.find\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/v2","kind":"valid","code":"import foo from \"./foo.css\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/v3","kind":"valid","code":"import data from \"@scope/my-package/data.json\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/v4","kind":"valid","code":"var _ = require(\"lodash\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/v5","kind":"valid","code":"var find = require(\"lodash.find\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/v6","kind":"valid","code":"var foo = require(\"./foo\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/v7","kind":"valid","code":"var foo = require(\"../foo\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/v8","kind":"valid","code":"var foo = require(\"foo\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/v9","kind":"valid","code":"var foo = require(\"./\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/v10","kind":"valid","code":"var foo = require(\"@scope/foo\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/no-webpack-loader-syntax/i0","kind":"invalid","code":"import _ from \"babel!lodash\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","errors":[{"messageId":"unexpected","data":{"name":"babel!lodash"}}]},
+{"id":"import-x/no-webpack-loader-syntax/i1","kind":"invalid","code":"import find from \"-babel-loader!lodash.find\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","errors":[{"messageId":"unexpected","data":{"name":"-babel-loader!lodash.find"}}]},
+{"id":"import-x/no-webpack-loader-syntax/i2","kind":"invalid","code":"import foo from \"style!css!./foo.css\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","errors":[{"messageId":"unexpected","data":{"name":"style!css!./foo.css"}}]},
+{"id":"import-x/no-webpack-loader-syntax/i3","kind":"invalid","code":"import data from \"json!@scope/my-package/data.json\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","errors":[{"messageId":"unexpected","data":{"name":"json!@scope/my-package/data.json"}}]},
+{"id":"import-x/no-webpack-loader-syntax/i4","kind":"invalid","code":"var _ = require(\"babel!lodash\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","errors":[{"messageId":"unexpected","data":{"name":"babel!lodash"}}]},
+{"id":"import-x/no-webpack-loader-syntax/i5","kind":"invalid","code":"var find = require(\"-babel-loader!lodash.find\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","errors":[{"messageId":"unexpected","data":{"name":"-babel-loader!lodash.find"}}]},
+{"id":"import-x/no-webpack-loader-syntax/i6","kind":"invalid","code":"var foo = require(\"style!css!./foo.css\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","errors":[{"messageId":"unexpected","data":{"name":"style!css!./foo.css"}}]},
+{"id":"import-x/no-webpack-loader-syntax/i7","kind":"invalid","code":"var data = require(\"json!@scope/my-package/data.json\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","errors":[{"messageId":"unexpected","data":{"name":"json!@scope/my-package/data.json"}}]}
+]}

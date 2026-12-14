@@ -1,0 +1,10 @@
+declare function dynamicImport(...args: unknown[]): void;
+declare const o: { load(x: string): void };
+import('a');
+dynamicImport('a');
+dynamicImport(/* webpackChunkName: "abc" */ 'a');
+dynamicImport(/* webpackChunkName: "1" */ 'a');
+dynamicImport(/* webpackChunkName: "abc", webpackMode: "eager", */ 'a');
+dynamicImport(/* not valid */ 'a');
+o.load(/* not valid */ 'a');
+export {};

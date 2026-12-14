@@ -1,0 +1,15 @@
+tests/rules/import-x/first/absolute-first/cases.ts:3:19	import-x/first	absolute	Absolute imports should come before relative imports.	end	3	22
+tests/rules/import-x/first/absolute-first/cases.ts:4:12	import-x/first	absolute	Absolute imports should come before relative imports.	end	4	24
+tests/rules/import-x/first/absolute-first/cases.ts:5:12	import-x/first	absolute	Absolute imports should come before relative imports.	end	5	15
+tests/rules/import-x/first/cases.ts:5:1	import-x/first	order	Import in body of module; reorder to top.	fix	135	135		end	5	25
+tests/rules/import-x/first/cases.ts:6:1	import-x/first	order	Import in body of module; reorder to top.	fix	165	165		end	6	30
+tests/rules/import-x/first/cases.ts:8:1	import-x/first	order	Import in body of module; reorder to top.	fix	210	210		end	8	27
+tests/rules/import-x/first/cases.ts:9:1	import-x/first	order	Import in body of module; reorder to top.	fix	0	235	// import-x/first: imports before any other statement.\n'use strict';\nimport { a } from './a';\nimport { b } from './b';\nimport type { C } from './c';\nimport d = require('./d');\nimport { e } from './e';\nconst value = a;\nexport { value };	end	9	25
+tests/rules/import-x/first/comments/cases.ts:3:1	import-x/first	order	Import in body of module; reorder to top.	end	3	25
+tests/rules/import-x/first/directive/cases.ts:2:14	import-x/first	order	Import in body of module; reorder to top.	fix	50	50		end	2	38
+tests/rules/import-x/first/directive/cases.ts:2:39	import-x/first	order	Import in body of module; reorder to top.	fix	0	75	'use client'\nimport { a } from './a'; import { b } from './b';\nconst x = 1;	end	2	63
+tests/rules/import-x/first/no-import-before/cases.ts:2:20	import-x/first	order	Import in body of module; reorder to top.	fix	0	53	import { b } from './b'\n@decorated\nexport class A {};	end	2	43
+tests/rules/import-x/first/no-import-before/cases.ts:3:1	import-x/first	order	Import in body of module; reorder to top.	end	3	32
+tests/rules/import-x/first/used-before/cases.ts:4:1	import-x/first	order	Import in body of module; reorder to top.	fix	0	140	// An import used before it does not move, nor do the ones after it.\nimport { a } from './a';\nimport { z } from './z';\nconst value = [a, b];	end	4	25
+tests/rules/import-x/first/used-before/cases.ts:5:1	import-x/first	order	Import in body of module; reorder to top.	end	5	25
+tests/rules/import-x/first/used-before/cases.ts:6:1	import-x/first	order	Import in body of module; reorder to top.	end	6	25

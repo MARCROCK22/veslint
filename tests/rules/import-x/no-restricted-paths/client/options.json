@@ -1,0 +1,1 @@
+[{"zones": [{"target": "./tests/rules/import-x/no-restricted-paths/client", "from": "./tests/rules/import-x/no-restricted-paths/server"}, {"target": "./tests/rules/import-x/no-restricted-paths/client", "from": "./tests/rules/import-x/no-restricted-paths/shared", "except": ["./allowed"], "message": "Use the API."}]}]

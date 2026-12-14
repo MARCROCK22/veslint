@@ -1,0 +1,11 @@
+{"rule": "import-x/avoid-namespace-import", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/avoid-namespace-import.spec.ts"],
+"messages": {"avoidNamespace":"Avoid namespace imports, it leads to unused imports and prevents treeshaking."},
+"cases": [
+{"id":"import-x/avoid-namespace-import/r1/v0","kind":"valid","code":"import { foo } from \"foo\";","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/avoid-namespace-import/r1/v1","kind":"valid","code":"import type { foo } from \"foo\";","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/avoid-namespace-import/r1/v2","kind":"valid","code":"import type * as foo from \"foo\";","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/avoid-namespace-import/r1/v3","kind":"valid","code":"import * as foo from \"foo\";","options":[{"allowList":["foo"]}],"file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
+{"id":"import-x/avoid-namespace-import/r1/i0","kind":"invalid","code":"import * as foo from \"foo\";","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","errors":[{"messageId":"avoidNamespace"}]},
+{"id":"import-x/avoid-namespace-import/r1/i1","kind":"invalid","code":"import * as bar from \"bar\";","options":[{"allowList":["foo"]}],"file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","errors":[{"messageId":"avoidNamespace"}]},
+{"id":"import-x/avoid-namespace-import/r2/v0","kind":"valid","code":"import typeof * as foo from \"foo\";","file":"repo/test/fixtures/foo.ts","tsconfig":null,"parserOptions":{"ecmaVersion":6,"sourceType":"module","requireConfigFile":false,"babelOptions":{"configFile":false,"babelrc":false,"presets":["@babel/flow"],"parserOpts":{"plugins":["flow"]}}},"filename":"repo/test/fixtures/foo.js","skip":"typescript-eslint's parser: Expression expected."}
+]}

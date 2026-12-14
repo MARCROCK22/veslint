@@ -1,0 +1,47 @@
+tests/rules/import-x/order/cases.ts:3:1	import-x/order	order	`fs` import should occur before import of `./sibling`
+tests/rules/import-x/order/cases.ts:4:1	import-x/order	order	`../parent` import should occur before import of `./sibling`
+tests/rules/import-x/order/cases.ts:5:1	import-x/order	order	`package` import should occur before import of `./sibling`
+tests/rules/import-x/order/cases.ts:8:1	import-x/order	order	`typed` type import should occur before import of `./sibling`
+tests/rules/import-x/order/cases.ts:9:1	import-x/order	order	`path` import should occur before import of `./sibling`
+tests/rules/import-x/order/cases.ts:12:11	import-x/order	order	`os` import should occur before import of `./other`
+tests/rules/import-x/order/cases.ts:14:1	import-x/order	order	`@scope/package` import should occur before import of `./sibling`
+tests/rules/import-x/order/error/cases.ts:1:1	import-x/order	error	Incorrect configuration of the rule: Unknown type `"nothing"`
+tests/rules/import-x/order/named-types/cases.ts:2:13	import-x/order	order	`B` type import should occur before import of `a`
+tests/rules/import-x/order/named-types/cases.ts:2:24	import-x/order	order	`D` type import should occur before import of `a`
+tests/rules/import-x/order/named-types/cases.ts:3:1	import-x/order	order	`~/e` import should occur before import of `./a`
+tests/rules/import-x/order/named-types/cases.ts:4:1	import-x/order	noLineBetweenGroups	There should be no empty line between import groups
+tests/rules/import-x/order/named-types/cases.ts:4:1	import-x/order	order	`fs` import should occur before import of `./a`
+tests/rules/import-x/order/named-types/cases.ts:6:1	import-x/order	order	`#f` import should occur before import of `./a`
+tests/rules/import-x/order/named-types/cases.ts:7:1	import-x/order	order	`g` type import should occur before import of `./a`
+tests/rules/import-x/order/named-types/cases.ts:8:13	import-x/order	order	`B` type export should occur before export of `c`
+tests/rules/import-x/order/named/cases.ts:2:10	import-x/order	order	`c` import should occur after import of `b`
+tests/rules/import-x/order/named/cases.ts:3:18	import-x/order	order	`b as y` import should occur before import of `b as z`
+tests/rules/import-x/order/named/cases.ts:3:26	import-x/order	order	`a` import should occur before import of `b as z`
+tests/rules/import-x/order/named/cases.ts:4:21	import-x/order	order	`S` type import should occur before type import of `T`
+tests/rules/import-x/order/named/cases.ts:5:10	import-x/order	order	`c` export should occur after export of `b`
+tests/rules/import-x/order/named/cases.ts:7:12	import-x/order	order	`f` import should occur before import of `g`
+tests/rules/import-x/order/named/cases.ts:7:18	import-x/order	order	`f` import should occur before import of `g`
+tests/rules/import-x/order/named/cases.ts:12:18	import-x/order	order	`S` export should occur before export of `T`
+tests/rules/import-x/order/newlines/cases.ts:2:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/newlines/cases.ts:3:1	import-x/order	noLineWithinGroup	There should be no empty line within import group
+tests/rules/import-x/order/newlines/cases.ts:5:1	import-x/order	order	`A` import should occur before import of `b`
+tests/rules/import-x/order/newlines/cases.ts:7:1	import-x/order	order	`c` import should occur before import of `c/d`
+tests/rules/import-x/order/newlines/cases.ts:9:1	import-x/order	noLineWithinGroup	There should be no empty line within import group
+tests/rules/import-x/order/newlines/cases.ts:11:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/newlines/cases.ts:11:1	import-x/order	order	`../d` import should occur before import of `../e`
+tests/rules/import-x/order/newlines/cases.ts:12:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/newlines/cases.ts:14:1	import-x/order	order	`./h` type import should occur before type import of `g`
+tests/rules/import-x/order/sort-types/cases.ts:3:1	import-x/order	order	`../b` type import should occur before type import of `./a`
+tests/rules/import-x/order/sort-types/cases.ts:5:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/sort-types/cases.ts:5:1	import-x/order	order	`fs` type import should occur before type import of `./a`
+tests/rules/import-x/order/sort-types/cases.ts:8:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/sort-types/cases.ts:9:1	import-x/order	noLineBetweenSingleLineImport	There should be no empty lines between this single-line import and the single-line import that follows it
+tests/rules/import-x/order/sort-types/cases.ts:11:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/sort-types/cases.ts:11:1	import-x/order	order	`../e` import should occur before import of `../d`
+tests/rules/import-x/order/sort-types/cases.ts:12:1	import-x/order	oneLineBetweenThisMultiLineImport	There should be at least one empty line between this multi-line import and the import that follows it
+tests/rules/import-x/order/sort-types/cases.ts:15:1	import-x/order	order	`./g` import should occur before import of `./f`
+tests/rules/import-x/order/unassigned/cases.ts:2:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/unassigned/cases.ts:2:1	import-x/order	order	`./a` import should occur after import of `./c`
+tests/rules/import-x/order/unassigned/cases.ts:3:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/unassigned/cases.ts:5:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/unassigned/cases.ts:5:1	import-x/order	order	`fs` import should occur after import of `./c`

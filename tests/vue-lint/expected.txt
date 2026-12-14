@@ -1,6 +1,7 @@
 bom.vue:1:1	unicode-bom	unexpected	Unexpected Unicode BOM (Byte Order Mark).	fix	-1	0	
 bom.vue:1:1	vue/multi-word-component-names	unexpected	Component name "bom" should always be multi-word.
 bom.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
+bom.vue:1:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	3	1
 bom.vue:2:14	@stylistic/semi	missingSemi	Missing semicolon.	fix	38	38	;	end	3	1
 bom.vue:4:1	vue/padding-line-between-blocks	always	Expected blank line before this block.	fix	48	48	\n	end	4	42
 both-scripts.vue:10:1	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	224	224	void 	suggestion	floatingFixAwait	Add await operator.	224	224	await 	end	10	9
@@ -18,12 +19,15 @@ both-scripts.vue:2:35	@stylistic/brace-style	blockSameLine	Statement inside of c
 both-scripts.vue:2:44	promise/no-native	name	"Promise" is not defined.	end	2	51
 both-scripts.vue:2:60	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	2	61
 both-scripts.vue:2:64	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	82	82	\n	end	2	65
+both-scripts.vue:3:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	3	33
+both-scripts.vue:3:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	3	33
 both-scripts.vue:3:1	vue/prefer-define-options	preferDefineOptions	Use `defineOptions` instead of default export.	fix	83	167	\nconst top = 1;\n</script>\n\n<script setup lang="ts">\ndefineOptions({ name: 'Both' })\n	end	3	33
 both-scripts.vue:3:17	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	100	101		end	3	18
 both-scripts.vue:3:18	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	101	105	"name"	end	3	30
 both-scripts.vue:3:24	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	107	113	"Both"	end	3	30
 both-scripts.vue:3:24	vue/multi-word-component-names	unexpected	Component name "Both" should always be multi-word.	end	3	30
 both-scripts.vue:3:30	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	113	114		end	3	31
+both-scripts.vue:3:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	3	15
 both-scripts.vue:7:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	7	24
 both-scripts.vue:8:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	8	35
 both-scripts.vue:8:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	8	35
@@ -33,8 +37,10 @@ crlf.vue:1:1	vue/multi-word-component-names	unexpected	Component name "crlf" sho
 crlf.vue:5:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	5	18
 crlf.vue:6:1	no-var	unexpectedVar	Unexpected var, use let or const instead.	fix	68	85	let text = "crlf"	end	6	18
 crlf.vue:6:18	@stylistic/semi	missingSemi	Missing semicolon.	fix	85	85	;	end	7	1
+crlf.vue:7:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	9	2
 crlf.vue:7:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	103	103	\nexpose: [],	suggestion	addExposeOptionForAll	Add the `expose` option to declare all properties.	103	103	\nexpose: ["text"],	end	9	2
 crlf.vue:7:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	107	107	name: 'crlf',\n  	end	9	2
+crlf.vue:7:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	7	15
 crlf.vue:8:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	105	107	    	end	8	3
 crlf.vue:8:10	@stylistic/brace-style	blockSameLine	Statement inside of curly braces should be on next line.	fix	115	115	\n	end	8	11
 crlf.vue:8:20	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	124	125		end	8	21
@@ -62,6 +68,7 @@ directives.vue:15:5	prefer-const	useConst	'other' is never reassigned. Use 'cons
 directives.vue:16:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	16	39
 directives.vue:16:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	16	39
 directives.vue:16:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-console').	fix	371	409	 	warning
+directives.vue:18:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	18	61
 directives.vue:18:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	465	465	\nexpose: [],	suggestion	addExposeOptionForAll	Add the `expose` option to declare all properties.	465	465	\nexpose: ["value", "unusedDirective"],	end	18	60
 directives.vue:18:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	466	466	name: 'directives',\n	end	18	60
 directives.vue:18:17	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	465	466		end	18	18
@@ -74,15 +81,19 @@ directives.vue:18:40	@stylistic/object-property-newline	propertiesOnNewline	Obje
 directives.vue:18:40	vue/sort-keys	sortKeys	Expected object keys to be in ascending order. 'unusedDirective' should be before 'value'.	end	18	55
 directives.vue:18:55	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	503	504		end	18	56
 directives.vue:18:58	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	506	507		end	18	59
+directives.vue:18:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	18	15
 directives.vue:7:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	7	18
 directives.vue:8:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	8	28
 directives.vue:8:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	8	28
 empty-script.vue:4:1	vue/no-empty-component-block	unexpected	`<script>` is empty. Empty block is not allowed.	fix	48	75		end	4	28
 empty-script.vue:4:1	vue/padding-line-between-blocks	always	Expected blank line before this block.	fix	47	47	\n	end	4	28
+empty-script.vue:4:19	import-x/unambiguous	module	This module could be parsed as a valid script.	end	4	19
 empty-script.vue:4:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	4	18
 lang-typescript.vue:1:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	26
+lang-typescript.vue:3:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	7	2
 lang-typescript.vue:3:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	84	84	\nexpose: [],	suggestion	addExposeOptionForAll	Add the `expose` option to declare all properties.	84	84	\nexpose: ["answer"],	end	7	2
 lang-typescript.vue:3:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	87	87	name: 'lang-typescript',\n  	end	7	2
+lang-typescript.vue:3:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	3	15
 lang-typescript.vue:4:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	85	87	    	end	4	3
 lang-typescript.vue:4:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	4	7
 lang-typescript.vue:4:3	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	4	7
@@ -98,6 +109,7 @@ lang-typescript.vue:6:1	@stylistic/indent	wrongIndentation	Expected indentation 
 lang-typescript.vue:6:4	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	134	138	}\n}	end	6	5
 lang-typescript.vue:7:2	@stylistic/semi	missingSemi	Missing semicolon.	fix	138	138	;	end	8	1
 lang-upper.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
+lang-upper.vue:1:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	5	1
 lang-upper.vue:2:81	vue/max-len	max	This line has a length of 90. Maximum allowed is 80.	end	2	91
 lang-upper.vue:3:24	@stylistic/semi	missingSemi	Missing semicolon.	fix	139	139	;	end	4	1
 lang-upper.vue:3:7	@typescript-eslint/no-inferrable-types	noInferrableType	Type number trivially inferred from a number literal, remove type annotation.	fix	127	135		end	3	24
@@ -109,12 +121,16 @@ line-separator.vue:2:10	vue/no-irregular-whitespace	disallow	Irregular whitespac
 line-separator.vue:2:6	vue/no-bare-strings-in-template	unexpected	Unexpected non-translated string used.	end	2	14
 line-separator.vue:4:1	vue/padding-line-between-blocks	always	Expected blank line before this block.	fix	40	40	\n	end	8	10
 line-separator.vue:4:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	4	18
+line-separator.vue:5:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	5	20
+line-separator.vue:5:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	5	20
 line-separator.vue:6:20	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	79	82		end	6	23
+line-separator.vue:7:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	7	21
 line-separator.vue:7:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	118	118	\nexpose: [],	end	7	21
 line-separator.vue:7:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	119	119	name: 'line-separator',\n	end	7	21
 line-separator.vue:7:17	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	118	119		end	7	18
 line-separator.vue:7:19	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	120	121		end	7	20
 line-separator.vue:7:21	@stylistic/semi	missingSemi	Missing semicolon.	fix	122	122	;	end	8	1
+line-separator.vue:7:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	7	15
 line-separator.vue:9:10	@stylistic/eol-last	missing	Newline required at end of file but not found.	fix	132	132	\n
 setup-generic.vue:10:18	vue/prefer-use-template-ref	preferUseTemplateRef	Replace 'ref' with 'useTemplateRef'.	end	10	52
 setup-generic.vue:11:17	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	479	480		end	11	18
@@ -157,10 +173,12 @@ setup-generic.vue:29:59	vue/v-on-handler-style	preferMethodOverInline	Prefer met
 setup-generic.vue:2:15	perfectionist/sort-named-imports	unexpectedNamedImportsOrder	Expected "computed" to come before "ref".	fix	64	77	computed, ref	end	2	23
 setup-generic.vue:2:23	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	77	78		end	2	24
 setup-generic.vue:2:31	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	85	90	"vue"	end	2	36
+setup-generic.vue:2:31	import-x/no-unresolved	unresolved	Unable to resolve path to module 'vue'.	end	2	36
 setup-generic.vue:2:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	63	64		end	2	10
 setup-generic.vue:3:1	perfectionist/sort-imports	missedSpacingBetweenImports	Missed spacing between "vue" and "./util".	fix	91	213	\n\nimport Unused from './both-scripts.vue';\nimport MyThing from './single-script.vue';\nimport { load, maybe } from './util';	end	3	38
 setup-generic.vue:3:21	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	112	113		end	3	22
 setup-generic.vue:3:29	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	120	128	"./util"	end	3	37
+setup-generic.vue:3:29	import-x/no-unresolved	unresolved	Unable to resolve path to module './util'.	end	3	37
 setup-generic.vue:3:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	100	101		end	3	10
 setup-generic.vue:4:1	perfectionist/sort-imports	unexpectedImportsOrder	Expected "./single-script.vue" to come before "./util".	fix	91	213	\n\nimport Unused from './both-scripts.vue';\nimport MyThing from './single-script.vue';\nimport { load, maybe } from './util';	end	4	43
 setup-generic.vue:4:21	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	150	171	"./single-script.vue"	end	4	42
@@ -194,6 +212,7 @@ setup-only-macros.vue:11:26	vue/singleline-html-element-content-newline	unexpect
 setup-only-macros.vue:11:3	vue/html-button-has-type	missingTypeAttribute	Missing an explicit type attribute for button.	end	11	26
 setup-only-macros.vue:11:37	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</button>`), but no line breaks found.	fix	243	243	\n	end	11	37
 setup-only-macros.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
+setup-only-macros.vue:1:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	8	1
 setup-only-macros.vue:2:15	vue/define-props-destructuring	preferDestructuring	Prefer destructuring from `defineProps` directly.	end	2	63
 setup-only-macros.vue:2:28	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	52	53		end	2	29
 setup-only-macros.vue:2:29	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'title' found.	fix	53	58	"title"	end	2	43
@@ -229,6 +248,7 @@ single-script.vue:6:20	@stylistic/no-trailing-spaces	trailingSpace	Trailing spac
 single-script.vue:6:20	@stylistic/semi	missingSemi	Missing semicolon.	fix	145	145	;	end	6	21
 single-script.vue:7:1	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	149	149	void 	suggestion	floatingFixAwait	Add await operator.	149	149	await 	end	7	8
 single-script.vue:7:8	@stylistic/semi	missingSemi	Missing semicolon.	fix	156	156	;	end	8	1
+single-script.vue:8:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	8	45
 single-script.vue:8:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	173	173	\nexpose: [],	suggestion	addExposeOptionForAll	Add the `expose` option to declare all properties.	173	173	\nexpose: ["msg"],	end	8	45
 single-script.vue:8:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	174	174	name: 'single-script',\n	end	8	45
 single-script.vue:8:17	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	173	174		end	8	18
@@ -243,18 +263,23 @@ single-script.vue:8:41	@stylistic/semi	missingSemi	Missing semicolon.	fix	197	19
 single-script.vue:8:42	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	198	198	\n	end	8	43
 single-script.vue:8:43	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	199	200		end	8	44
 single-script.vue:8:45	@stylistic/semi	missingSemi	Missing semicolon.	fix	201	201	;	end	9	1
+single-script.vue:8:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	8	15
 syntax-error-script.vue:9:9	eslint	fatal	Parsing error: Property destructuring pattern expected.
 syntax-error-setup.vue:9:6	eslint	fatal	Parsing error: Variable declaration expected.
 syntax-error.vue:3:19	eslint	fatal	Parsing error: Variable declaration expected.
+template-only.vue:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	1	1
 template-only.vue:2:20	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	30	33		end	2	23
 tsx-assertion.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	25
+tsx-assertion.vue:1:26	import-x/unambiguous	module	This module could be parsed as a valid script.	end	3	1
 tsx-assertion.vue:2:11	@typescript-eslint/consistent-type-assertions	as	Use 'as string' instead of '<string>'.	fix	36	58	(1 as unknown) as string	end	2	33
 tsx-assertion.vue:2:11	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type 'string' is more narrow than the original type.	end	2	33
 tsx-assertion.vue:2:20	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	2	21
 tsx-assertion.vue:2:33	@stylistic/semi	missingSemi	Missing semicolon.	fix	58	58	;	end	3	1
 tsx-jsx.vue:2:15	eslint	fatal	Parsing error: '>' expected.
 tsx-lang.vue:1:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	19
+tsx-lang.vue:2:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	8	2
 tsx-lang.vue:2:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	50	50	,\nexpose: []	end	8	2
+tsx-lang.vue:2:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	2	15
 tsx-lang.vue:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	37	39	    	end	3	3
 tsx-lang.vue:3:3	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	39	43	"name"	end	3	14
 tsx-lang.vue:3:9	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	45	50	"Tsx"	end	3	14
@@ -275,12 +300,20 @@ tsx-lang.vue:7:4	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	f
 tsx-lang.vue:8:2	@stylistic/semi	missingSemi	Missing semicolon.	fix	119	119	;	end	9	1
 type-export-only.vue:7:12	eslint	fatal	Parsing error: ')' expected.
 type-export.vue:10:20	eslint	fatal	Parsing error: ',' expected.
+types.vue:10:1	import-x/first	order	Import in body of module; reorder to top.	fix	190	190		end	10	38
+types.vue:10:1	import-x/imports-first	order	Import in body of module; reorder to top.	fix	190	190		end	10	38
+types.vue:10:1	import-x/order	order	`vue` import should occur before import of `./util`	end	10	38
 types.vue:10:24	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	176	177		end	10	25
 types.vue:10:32	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	184	189	"vue"	end	10	37
+types.vue:10:32	import-x/no-unresolved	unresolved	Unable to resolve path to module 'vue'.	end	10	37
 types.vue:10:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	161	162		end	10	10
+types.vue:11:1	import-x/first	order	Import in body of module; reorder to top.	fix	0	221	<script lang="ts">\nimport { count } from './util';\n</script>\n\n<script setup lang="ts">\nimport { onMounted, ref } from 'vue';\nimport { load } from './util';\n\nexport function size(items: string[]) {\n  return count(items);\n}	end	11	31
+types.vue:11:1	import-x/imports-first	order	Import in body of module; reorder to top.	fix	0	221	<script lang="ts">\nimport { count } from './util';\n</script>\n\n<script setup lang="ts">\nimport { onMounted, ref } from 'vue';\nimport { load } from './util';\n\nexport function size(items: string[]) {\n  return count(items);\n}	end	11	31
 types.vue:11:1	perfectionist/sort-imports	missedSpacingBetweenImports	Missed spacing between "vue" and "./util".	fix	190	191	\n\n	end	11	31
 types.vue:11:14	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	204	205		end	11	15
 types.vue:11:22	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	212	220	"./util"	end	11	30
+types.vue:11:22	import-x/no-duplicates	duplicate	'./util' imported multiple times.	end	11	30
+types.vue:11:22	import-x/no-unresolved	unresolved	Unable to resolve path to module './util'.	end	11	30
 types.vue:11:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	199	200		end	11	10
 types.vue:14:23	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	278	281	"x"	end	14	26
 types.vue:14:7	@typescript-eslint/no-inferrable-types	noInferrableType	Type string trivially inferred from a string literal, remove type annotation.	fix	267	275		end	14	26
@@ -303,15 +336,23 @@ types.vue:23:5	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	e
 types.vue:23:8	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	23	15
 types.vue:24:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	525	527	    	end	24	3
 types.vue:26:1	@typescript-eslint/no-useless-empty-export	uselessExport	Empty export does nothing and can be removed.	fix	555	564		end	26	10
+types.vue:26:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	26	10
+types.vue:26:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	26	10
 types.vue:26:1	vue/no-export-in-script-setup	forbidden	`<script setup>` cannot contain ES module exports.	end	26	10
 types.vue:26:10	@stylistic/semi	missingSemi	Missing semicolon.	fix	564	564	;	end	27	1
 types.vue:26:8	unicorn/require-module-specifiers	error	export statement without specifiers is not allowed.	fix	555	564		end	26	10
 types.vue:2:15	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	33	34		end	2	16
 types.vue:2:23	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	41	49	"./util"	end	2	31
+types.vue:2:23	import-x/no-duplicates	duplicate	'./util' imported multiple times.	fix	19	222	import { count, load } from './util';\n\nexport function size(items: string[]) {\n  return count(items);\n}\n</script>\n\n<script setup lang="ts">\nimport { onMounted, ref } from 'vue';\n	end	2	31
+types.vue:2:23	import-x/no-unresolved	unresolved	Unable to resolve path to module './util'.	end	2	31
 types.vue:2:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	27	28		end	2	10
 types.vue:30:33	vue/max-attributes-per-line	shouldBeOnNewLine	':key' should be on a new line.	fix	618	619	\n	end	30	44
 types.vue:30:45	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<li>`), but no line breaks found.	fix	631	631	\n	end	30	45
 types.vue:30:66	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</li>`), but no line breaks found.	fix	652	652	\n	end	30	66
+types.vue:4:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	6	2
+types.vue:4:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	6	2
+types.vue:4:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	6	2
+types.vue:4:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	6	2
 types.vue:4:21	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	72	72	 	end	4	22
 types.vue:4:22	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	4	37
 types.vue:4:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	4	21
@@ -324,6 +365,7 @@ unicode.vue:2:24	vue/no-bare-strings-in-template	unexpected	Unexpected non-trans
 unicode.vue:2:24	vue/singleline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<h1>`), but no line breaks found.	fix	34	34	\n	end	2	24
 unicode.vue:2:50	vue/singleline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</h1>`), but no line breaks found.	fix	60	60	\n	end	2	50
 unicode.vue:5:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	5	24
+unicode.vue:5:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	9	1
 unicode.vue:6:18	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	121	131	"héllo 🎉"	end	6	28
 unicode.vue:6:29	no-useless-concat	unexpectedConcat	Unexpected string concatenation of literals.	end	6	30
 unicode.vue:6:38	@stylistic/semi	missingSemi	Missing semicolon.	fix	141	141	;	end	7	1
@@ -354,6 +396,7 @@ unicorn-not-typescript.vue:17:1	@stylistic/indent	wrongIndentation	Expected inde
 unicorn-not-typescript.vue:17:1	vue/script-indent	error	Expected indentation of 4 spaces but found 6 spaces.	fix	339	345	    	end	17	7
 unicorn-not-typescript.vue:18:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	382	384	    	end	18	3
 unicorn-not-typescript.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
+unicorn-not-typescript.vue:1:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	22	1
 unicorn-not-typescript.vue:21:6	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	394	397	"a"	end	21	9
 unicorn-not-typescript.vue:2:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	2	13
 unicorn-not-typescript.vue:2:13	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	37	37	 	end	2	14

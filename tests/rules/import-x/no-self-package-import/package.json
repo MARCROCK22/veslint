@@ -1,0 +1,1 @@
+{ "name": "@scope/self", "exports": { ".": "./index.js", "./deep": "./deep.js" } }

@@ -1,0 +1,10 @@
+tests/rules/import-x/no-unresolved/cases.ts:3:15	import-x/no-unresolved	unresolved	Unable to resolve path to module './files/missing'.	end	3	32
+tests/rules/import-x/no-unresolved/cases.ts:4:15	import-x/no-unresolved	unresolved	Unable to resolve path to module './files/B.js'.	end	4	29
+tests/rules/import-x/no-unresolved/cases.ts:8:24	import-x/no-unresolved	unresolved	Unable to resolve path to module './files/missing-types'.	end	8	47
+tests/rules/import-x/no-unresolved/cases.ts:9:20	import-x/no-unresolved	unresolved	Unable to resolve path to module './files/missing-equals'.	end	9	44
+tests/rules/import-x/no-unresolved/cases.ts:11:15	import-x/no-unresolved	unresolved	Unable to resolve path to module './files/missing-all'.	end	11	36
+tests/rules/import-x/no-unresolved/cases.ts:14:8	import-x/no-unresolved	unresolved	Unable to resolve path to module '@scope/missing/deep'.	end	14	29
+tests/rules/import-x/no-unresolved/cases.ts:16:18	import-x/no-unresolved	unresolved	Unable to resolve path to module './files/missing-dynamic'.	end	16	43
+tests/rules/import-x/no-unresolved/commonjs/cases.ts:3:19	import-x/no-unresolved	unresolved	Unable to resolve path to module '../files/missing'.	end	3	37
+tests/rules/import-x/no-unresolved/commonjs/cases.ts:7:24	import-x/no-unresolved	unresolved	Unable to resolve path to module '../files/missing'.	end	7	42
+tests/rules/import-x/no-unresolved/commonjs/cases.ts:8:20	import-x/no-unresolved	unresolved	Unable to resolve path to module './missing'.	end	8	31

@@ -9,6 +9,8 @@
 #   seyfert      build/upstream/seyfert: seyfert and @slipher/eslint-plugin
 #   vue-deps     build/upstream/vue-deps: vue and vue-eslint-parser
 #   svelte-deps  build/upstream/svelte-deps: svelte and svelte-eslint-parser
+#   import-x     build/upstream/import-x: eslint-plugin-import-x and its resolvers, which the cases of
+#                its tests find in their node_modules
 #   svelte       build/upstream/svelte: a clone of eslint-plugin-svelte, whose fixtures are its tests
 #
 # All of them without arguments. One that is there already is left as it is: tests/run.sh skips what
@@ -30,11 +32,11 @@ install() {
 	echo "$1: installed in ${2#"$root"/}"
 }
 
-[[ $# -gt 0 ]] || set -- eval types seyfert vue-deps svelte-deps svelte
+[[ $# -gt 0 ]] || set -- eval types seyfert vue-deps svelte-deps import-x svelte
 for name in "$@"; do
 	case $name in
 		eval) install eval "$root/build/eval/spider-byte" ;;
-		types | seyfert | vue-deps | svelte-deps) install "$name" "$root/build/upstream/$name" ;;
+		types | seyfert | vue-deps | svelte-deps | import-x) install "$name" "$root/build/upstream/$name" ;;
 		svelte)
 			clone=$root/build/upstream/svelte
 			if [[ -d $clone ]]; then

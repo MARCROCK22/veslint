@@ -1,0 +1,6 @@
+tests/rules/import-x/no-dynamic-require/cases.ts:4:1	import-x/no-dynamic-require	require	Calls to require() should use string literals
+tests/rules/import-x/no-dynamic-require/cases.ts:5:1	import-x/no-dynamic-require	require	Calls to require() should use string literals
+tests/rules/import-x/no-dynamic-require/cases.ts:6:1	import-x/no-dynamic-require	require	Calls to require() should use string literals
+tests/rules/import-x/no-dynamic-require/cases.ts:10:1	import-x/no-dynamic-require	require	Calls to require() should use string literals
+tests/rules/import-x/no-dynamic-require/esmodule/cases.ts:2:1	import-x/no-dynamic-require	import	Calls to import() should use string literals
+tests/rules/import-x/no-dynamic-require/esmodule/cases.ts:3:1	import-x/no-dynamic-require	import	Calls to import() should use string literals

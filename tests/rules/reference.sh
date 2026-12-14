@@ -137,7 +137,11 @@ open(sys.argv[2], 'w', encoding='utf-8').write(''.join(swap.get(line, line) + '\
 PY
 			sort "$TMP/ref.txt" -o "$TMP/ref.txt"
 		fi
-		if sort "$dir/fixes.txt" | diff -u "$TMP/ref.txt" - > "$TMP/diff.txt"; then
+		# The fixes of import-x/no-absolute-path go up to the root of the file system: as many `../` as
+		# the folders this one is in, which the comparison takes as `<root>/` (as tests/run.sh).
+		root='s#^##'
+		[[ $rule == import-x/no-absolute-path ]] && root='s#"(\.\./){3,}(\.\.)?#"<root>/#g'
+		if sed -E "$root" "$dir/fixes.txt" | sort | diff -u <(sed -E "$root" "$TMP/ref.txt" | sort) - > "$TMP/diff.txt"; then
 			echo "ok     $rule: fixes and suggestions of $(grep -cP '\t(fix|suggestion)\t' "$TMP/ref.txt") findings"
 		else
 			echo "FAIL   $rule: fixes.txt does not match ESLint"
@@ -250,7 +254,7 @@ for json in tests/config-errors/*.json; do
 	fi
 done
 # Any other message (parse errors, a rule in another rule's file) is a failure.
-if grep -vP "^tests/rules/((?:svelte/@[^/]+/|@eslint-community/eslint-comments/|@[^/]+/|seyfert/|unicorn/|perfectionist/|marcrock/|promise/|regexp/|react/|react-hooks/|jsx-a11y/|vue/|svelte/)?[^/]+)/(?:.+/)?cases\.(?:tsx?|vue|svelte):[0-9]+:[0-9]+\t\1\t" "$TMP/reference.txt" > "$TMP/others.txt"; then
+if grep -vP "^tests/rules/((?:svelte/@[^/]+/|@eslint-community/eslint-comments/|@[^/]+/|seyfert/|unicorn/|perfectionist/|marcrock/|promise/|regexp/|import-x/|react/|react-hooks/|jsx-a11y/|vue/|svelte/)?[^/]+)/(?:.+/)?cases\.(?:tsx?|vue|svelte):[0-9]+:[0-9]+\t\1\t" "$TMP/reference.txt" > "$TMP/others.txt"; then
 	echo "FAIL   unexpected ESLint messages:"
 	cat "$TMP/others.txt"
 	fail=1
@@ -343,6 +347,8 @@ upstream_tests "@eslint-community/eslint-plugin-eslint-comments' tests" tests/up
 upstream_tests "eslint-plugin-promise's tests" tests/upstream/setup.sh promise
 # eslint-plugin-regexp's tests, the same way.
 upstream_tests "eslint-plugin-regexp's tests" tests/upstream/setup.sh regexp
+# eslint-plugin-import-x's tests, in their own fixtures.
+upstream_tests "eslint-plugin-import-x's tests" tests/upstream/import-x/setup.sh import-x
 # The tests of the React plugins (eslint-plugin-react, eslint-plugin-react-hooks and
 # eslint-plugin-jsx-a11y), the same way.
 upstream_tests "eslint-plugin-react's tests" tests/upstream/setup.sh react

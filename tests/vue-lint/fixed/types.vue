@@ -1,15 +1,13 @@
 <script lang="ts">
-import {count} from "./util";
+import {onMounted, ref} from "vue";
 
-export function size (items: string[]) {
-    return count(items);
-}
+import { count, load } from "./util";
 </script>
 
 <script setup lang="ts">
-import {onMounted, ref} from "vue";
-
-import {load} from "./util";
+export function size (items: string[]) {
+  return count(items);
+}
 
 const items = ref<string[]>([]);
 const value = "x";

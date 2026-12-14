@@ -1,0 +1,23 @@
+// import-x/extensions: without options, no extension of a file that is found with or without it.
+import a from './files/a.js';
+import b from './files/a';
+import c from './files/b.json';
+import d from './files/b';
+import e from './files/missing';
+import f from './files/missing.ts';
+import g from 'package';
+import h from 'package/deep';
+import i from 'package/deep.js';
+import j from '@scope/package/deep';
+import k from './files/c.d';
+import l from '.';
+import m from './files/a?query';
+import type { N } from './files/a';
+export * from './files/a';
+export type { O } from './files/a';
+import p = require('./files/a');
+const q = require('./files/a');
+const r = import('./files/a');
+import s from './files';
+export { a, b, c, d, e, f, g, h, i, j, k, l, m, p, q, r, s };
+export type { N };

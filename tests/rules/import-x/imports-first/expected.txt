@@ -1,0 +1,2 @@
+tests/rules/import-x/imports-first/absolute-first/cases.ts:2:19	import-x/imports-first	absolute	Absolute imports should come before relative imports.
+tests/rules/import-x/imports-first/cases.ts:4:1	import-x/imports-first	order	Import in body of module; reorder to top.

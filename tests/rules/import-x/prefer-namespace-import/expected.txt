@@ -1,0 +1,7 @@
+tests/rules/import-x/prefer-namespace-import/patterns/cases.ts:1:1	import-x/prefer-namespace-import	preferNamespaceImport	Prefer importing React as 'import * as React from "react"';
+tests/rules/import-x/prefer-namespace-import/patterns/cases.ts:3:8	import-x/prefer-namespace-import	preferNamespaceImport	Prefer importing A as 'import * as A from "@Scope/a"';
+tests/rules/import-x/prefer-namespace-import/patterns/cases.ts:4:8	import-x/prefer-namespace-import	preferNamespaceImport	Prefer importing B as 'import * as B from "@scope/b"';
+tests/rules/import-x/prefer-namespace-import/patterns/cases.ts:5:1	import-x/prefer-namespace-import	preferNamespaceImport	Prefer importing T as 'import * as T from "react"';
+tests/rules/import-x/prefer-namespace-import/patterns/cases.ts:6:1	import-x/prefer-namespace-import	preferNamespaceImport	Prefer importing G1 as 'import * as G1 from "global"';
+tests/rules/import-x/prefer-namespace-import/patterns/cases.ts:8:8	import-x/prefer-namespace-import	preferNamespaceImport	Prefer importing W as 'import * as W from "react"';
+tests/rules/import-x/prefer-namespace-import/patterns/cases.ts:11:1	import-x/prefer-namespace-import	preferNamespaceImport	Prefer importing Z as 'import * as Z from "react"';

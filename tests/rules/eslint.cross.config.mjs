@@ -13,6 +13,8 @@ import marcrock from '../../build/eval/spider-byte/node_modules/@marcrock22/esli
 import vueParser from '../../build/upstream/vue-deps/node_modules/vue-eslint-parser/dist/index.cjs';
 // eslint-plugin-svelte's rules that read types load TypeScript 6.0.3 (see the module).
 import './svelte/typescript6.mjs';
+// eslint-plugin-import-x 4.20.1 (build/upstream/import-x).
+import { importX } from './import_x_plugin.mjs';
 // eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y (build/upstream/react-plugins).
 import { reactPlugins } from './react_plugins.mjs';
 
@@ -28,7 +30,7 @@ const eslintComments = createRequire(import.meta.url)('../../build/upstream/plug
 const promise = createRequire(import.meta.url)('../../build/upstream/plugins-new/node_modules/eslint-plugin-promise');
 // eslint-plugin-regexp 3.3.3 (build/upstream/plugins-new, tests/upstream/README.md).
 const regexp = createRequire(import.meta.url)('../../build/upstream/plugins-new/node_modules/eslint-plugin-regexp');
-const plugins = { '@typescript-eslint': tseslint.plugin, '@stylistic': stylistic, perfectionist, marcrock, promise, regexp, seyfert, unicorn, vue, svelte, '@eslint-community/eslint-comments': eslintComments, ...reactPlugins };
+const plugins = { '@typescript-eslint': tseslint.plugin, '@stylistic': stylistic, perfectionist, marcrock, promise, regexp, seyfert, unicorn, vue, svelte, '@eslint-community/eslint-comments': eslintComments, 'import-x': importX, ...reactPlugins };
 
 const root = import.meta.dirname;
 // The directory of a rule is the one with an expected.txt, and its path is the rule's id; the files

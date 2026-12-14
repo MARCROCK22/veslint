@@ -1,0 +1,9 @@
+tests/rules/import-x/no-absolute-path/cases.ts:2:15	import-x/no-absolute-path	absolute	Do not import modules using an absolute path
+tests/rules/import-x/no-absolute-path/cases.ts:4:15	import-x/no-absolute-path	absolute	Do not import modules using an absolute path
+tests/rules/import-x/no-absolute-path/cases.ts:5:20	import-x/no-absolute-path	absolute	Do not import modules using an absolute path
+tests/rules/import-x/no-absolute-path/cases.ts:6:19	import-x/no-absolute-path	absolute	Do not import modules using an absolute path
+tests/rules/import-x/no-absolute-path/cases.ts:7:18	import-x/no-absolute-path	absolute	Do not import modules using an absolute path
+tests/rules/import-x/no-absolute-path/cases.ts:8:24	import-x/no-absolute-path	absolute	Do not import modules using an absolute path
+tests/rules/import-x/no-absolute-path/cases.ts:9:8	import-x/no-absolute-path	absolute	Do not import modules using an absolute path
+tests/rules/import-x/no-absolute-path/options/cases.ts:3:19	import-x/no-absolute-path	absolute	Do not import modules using an absolute path
+tests/rules/import-x/no-absolute-path/options/cases.ts:4:9	import-x/no-absolute-path	absolute	Do not import modules using an absolute path

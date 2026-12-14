@@ -1,0 +1,2 @@
+tests/rules/import-x/unambiguous/cases.ts:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.
+tests/rules/import-x/unambiguous/namespace-export/cases.ts:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.

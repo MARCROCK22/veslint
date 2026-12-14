@@ -161,7 +161,7 @@ class Runner:
         # The languageOptions of every case of the rule (upstream.json's own), under the case's.
         self.defaults = {}
 
-    def server_for(self, rule):
+    def server_for(self, rule, case=None):
         """The server a rule's cases run on. eslint-plugin-vue's ran in the root of its clone
         (tests/rules/vue/eslint_run.mjs), where its wrapper rules find @stylistic/eslint-plugin (a
         wrapper rule takes the rule of ESLint Stylistic it resolves from the current directory,
@@ -174,6 +174,9 @@ class Runner:
             cwd = os.path.realpath(clone if os.path.isdir(clone) else clone + '-deps')
         elif rule.startswith('svelte/'):
             cwd = os.path.realpath(os.path.join(ROOT, SVELTE_PACKAGE))
+        elif rule.startswith('import-x/'):
+            # As directoryOf of tests/rules/import_x_plugin.mjs.
+            cwd = '/' if os.path.isabs(case['file']) else os.path.join(self.fixtures, 'repo') if case['file'].startswith('repo/') else self.fixtures
         else:
             cwd = ROOT
         if cwd not in self.servers:
@@ -293,8 +296,8 @@ class Runner:
         file = os.path.join(self.fixtures, case['file']) if case.get('tsconfig') else os.path.join(base, case['file'])
         tsconfig = case.get('tsconfig')
         self.served.add(file)
-        answer = self.server_for(rule).request({'config': self.config_path(rule, case, self.defaults),
-                                      'project': self.project_of(case, file) if tsconfig else '',
+        answer = self.server_for(rule, case).request({'config': self.config_path(rule, case, self.defaults),
+                                      'project': self.project_of(case, file) if tsconfig else os.path.join(self.fixtures, 'tsconfig.json') if rule.startswith('import-x/') else '',
                                       'files': [file], 'texts': {file: code}, 'fixes': True})
         # Lines end with \n alone: str.splitlines would also split at a U+2028 of a fix.
         lines = answer['stdout'].split('\n')
@@ -397,7 +400,7 @@ def fix_passes(lint, code, findings, max_passes=10):
 
 def max_passes_of(rule):
     """The passes of fixes of the RuleTester of the rule's tests: typescript-eslint's (also for
-    @slipher/eslint-plugin and @marcrock22/eslintcf) makes up to 10; ESLint's, which ESLint core and eslint-plugin-unicorn
+    @slipher/eslint-plugin, @marcrock22/eslintcf and eslint-plugin-import-x) makes up to 10; ESLint's, which ESLint core and eslint-plugin-unicorn
     (through eslint-ava-rule-tester) use, one; eslint-vitest-rule-tester's createRuleTester, which
     eslint-plugin-perfectionist uses, the first and up to 11 more; eslint-snapshot-rule-tester's
     SnapshotRuleTester, which eslint-plugin-regexp uses, up to 10 (Linter#verifyAndFix)."""
@@ -406,7 +409,7 @@ def max_passes_of(rule):
     # eslint-plugin-vue's and eslint-plugin-svelte's tests run ESLint's own RuleTester.
     if rule.startswith(('vue/', 'svelte/')):
         return 1
-    return 10 if rule.startswith(('@typescript-eslint/', 'seyfert/', 'marcrock/', 'regexp/')) else 1
+    return 10 if rule.startswith(('@typescript-eslint/', 'seyfert/', 'marcrock/', 'regexp/', 'import-x/')) else 1
 
 
 def check(case, messages, findings, outputs, last_output=False):
@@ -519,7 +522,7 @@ def main():
                                for d, _, files in os.walk(os.path.join(ROOT, 'tests/rules')) if 'upstream.json' in files)
     os.makedirs(configs, exist_ok=True)
     known = known_cases('veslint')
-    runner = Runner(veslint, fixtures, configs)
+    runner = Runner(veslint, os.path.realpath(fixtures), configs)
     all_lines = []
     unexpected = 0
     failing = set()
@@ -531,10 +534,19 @@ def main():
         vue = rule.startswith('vue/')
         converted = vue or rule.startswith('svelte/')
         with open(os.path.join(ROOT, 'tests/rules', rule, 'upstream.ts.json' if converted else 'upstream.json'), encoding='utf-8') as f:
-            data = json.load(f)
+            text = f.read()
+        # The cases of eslint-plugin-import-x write the fixtures directory `<root>` (in JSON text), and
+        # so do their lines (--lines).
+        import_x = rule.startswith('import-x/')
+        if import_x:
+            text = re.sub(r'<root>[\w./@-]*', lambda m: json.dumps(runner.fixtures + m[0][len('<root>'):].replace('/', os.sep))[1:-1], text)
+        data = json.loads(text)
         messages = data['messages']
         runner.defaults = data.get('languageOptions', {})
         cases = [c for c in data['cases'] if not c.get('skip')]
+        if rule == 'import-x/no-absolute-path' and os.name == 'nt':
+            # What its fix writes for a file of `/foo` is of a system whose paths start with `/`.
+            cases = [c for c in cases if not c['file'].startswith('/')]
         if vue:
             # The file of a case in the fixtures of tests/upstream/vue/setup.sh.
             for case in cases:
@@ -552,7 +564,8 @@ def main():
             else:
                 prefix = file + ':'
                 findings = [parse_line(line, prefix) for line in out if line.startswith(prefix)]
-                all_lines.extend(case['id'] + ':' + line[len(prefix):] for line in out if line.startswith(prefix))
+                all_lines.extend(case['id'] + ':' + (line[len(prefix):].replace(runner.fixtures, '<root>') if import_x else line[len(prefix):])
+                                 for line in out if line.startswith(prefix))
 
                 def relint(text, case=case):
                     _, _, lines, _ = runner.lint(rule, case, text)

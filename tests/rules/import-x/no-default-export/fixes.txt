@@ -1,0 +1,7 @@
+tests/rules/import-x/no-default-export/cases.ts:3:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	3	15
+tests/rules/import-x/no-default-export/cases.ts:4:8	import-x/no-default-export	noAliasDefault	Do not alias `b` as `default`. Just export `b` itself instead.	end	4	9
+tests/rules/import-x/no-default-export/cases.ts:5:8	import-x/no-default-export	noAliasDefault	Do not alias `x-y` as `default`. Just export `x-y` itself instead.	end	5	9
+tests/rules/import-x/no-default-export/cases.ts:6:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	6	9
+tests/rules/import-x/no-default-export/cases.ts:8:8	import-x/no-default-export	noAliasDefault	Do not alias `H` as `default`. Just export `H` itself instead.	end	8	12
+tests/rules/import-x/no-default-export/cases.ts:9:8	import-x/no-default-export	noAliasDefault	Do not alias `default` as `default`. Just export `default` itself instead.	end	9	9
+tests/rules/import-x/no-default-export/cases.ts:10:8	import-x/no-default-export	noAliasDefault	Do not alias `a` as `default`. Just export `a` itself instead.	end	10	9

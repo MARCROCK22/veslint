@@ -1,0 +1,15 @@
+tests/rules/import-x/group-exports/cases.ts:3:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration
+tests/rules/import-x/group-exports/cases.ts:4:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration
+tests/rules/import-x/group-exports/cases.ts:5:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration
+tests/rules/import-x/group-exports/cases.ts:7:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration
+tests/rules/import-x/group-exports/cases.ts:8:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration
+tests/rules/import-x/group-exports/cases.ts:9:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration
+tests/rules/import-x/group-exports/cases.ts:10:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration
+tests/rules/import-x/group-exports/cases.ts:11:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration
+tests/rules/import-x/group-exports/cases.ts:12:1	import-x/group-exports	AssignmentExpression	Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`
+tests/rules/import-x/group-exports/cases.ts:13:1	import-x/group-exports	AssignmentExpression	Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`
+tests/rules/import-x/group-exports/cases.ts:14:1	import-x/group-exports	AssignmentExpression	Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`
+tests/rules/import-x/group-exports/cases.ts:16:1	import-x/group-exports	AssignmentExpression	Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`
+tests/rules/import-x/group-exports/cases.ts:18:1	import-x/group-exports	AssignmentExpression	Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`
+tests/rules/import-x/group-exports/cases.ts:22:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration
+tests/rules/import-x/group-exports/cases.ts:23:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration

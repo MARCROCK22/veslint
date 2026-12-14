@@ -1,0 +1,1 @@
+[{"named": {"enabled": true, "types": "types-first"}, "groups": ["type", "builtin"], "pathGroups": [{"pattern": "~/**", "group": "builtin", "position": "after"}, {"pattern": "#*", "group": "builtin", "position": "before"}], "newlines-between": "never"}]

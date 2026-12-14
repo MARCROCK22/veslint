@@ -209,6 +209,47 @@ const rule_events = {
 	'func-names':                                                      'exit FunctionExpression'
 	'getter-return':                                                   'exit FunctionExpression'
 	'grouped-accessor-pairs':                                          'enter ClassBody'
+	'import-x/avoid-barrel-files':                                     'start'
+	'import-x/avoid-namespace-import':                                 'enter ImportNamespaceSpecifier'
+	'import-x/avoid-re-export-all':                                    'enter ExportAllDeclaration'
+	'import-x/consistent-type-specifier-style':                        'enter ImportDeclaration'
+	'import-x/dynamic-import-chunkname':                               'enter ImportExpression'
+	'import-x/exports-last':                                           'start'
+	'import-x/extensions':                                             'enter ImportDeclaration'
+	'import-x/first':                                                  'start'
+	'import-x/group-exports':                                          'end'
+	'import-x/imports-first':                                          'start'
+	'import-x/max-dependencies':                                       'end'
+	'import-x/newline-after-import':                                   'enter ImportDeclaration'
+	'import-x/no-absolute-path':                                       'enter CallExpression'
+	'import-x/no-amd':                                                 'enter CallExpression'
+	'import-x/no-anonymous-default-export':                            'enter ExportDefaultDeclaration'
+	'import-x/no-commonjs':                                            'enter MemberExpression'
+	'import-x/no-default-export':                                      'enter ExportNamedDeclaration'
+	'import-x/no-duplicates':                                          'end'
+	'import-x/no-dynamic-require':                                     'enter CallExpression'
+	'import-x/no-empty-named-blocks':                                  'end'
+	'import-x/no-extraneous-dependencies':                             'enter ImportDeclaration'
+	'import-x/no-import-module-exports':                               'enter MemberExpression'
+	'import-x/no-internal-modules':                                    'enter ImportDeclaration'
+	'import-x/no-mutable-exports':                                     'enter ExportNamedDeclaration'
+	'import-x/no-named-default':                                       'enter ImportDeclaration'
+	'import-x/no-named-export':                                        'enter ExportNamedDeclaration'
+	'import-x/no-namespace':                                           'enter ImportNamespaceSpecifier'
+	'import-x/no-nodejs-modules':                                      'enter ImportDeclaration'
+	'import-x/no-relative-packages':                                   'enter ImportDeclaration'
+	'import-x/no-relative-parent-imports':                             'enter ImportDeclaration'
+	'import-x/no-restricted-paths':                                    'enter ImportDeclaration'
+	'import-x/no-self-import':                                         'enter ImportDeclaration'
+	'import-x/no-self-package-import':                                 'enter ImportDeclaration'
+	'import-x/no-unassigned-import':                                   'enter ImportDeclaration'
+	'import-x/no-unresolved':                                          'enter ImportDeclaration'
+	'import-x/no-useless-path-segments':                               'enter ImportDeclaration'
+	'import-x/no-webpack-loader-syntax':                               'enter CallExpression'
+	'import-x/order':                                                  'end'
+	'import-x/prefer-default-export':                                  'end'
+	'import-x/prefer-namespace-import':                                'enter ImportDefaultSpecifier'
+	'import-x/unambiguous':                                            'start'
 	'jsx-a11y/alt-text':                                               'enter JSXOpeningElement'
 	'logical-assignment-operators':                                    'enter AssignmentExpression'
 	'marcrock/no-newline-if-body-class-empty':                         'enter ClassBody'
@@ -1016,23 +1057,24 @@ const event_node_types = [
 	'SwitchStatement',
 	'TSModuleDeclaration',
 	'SvelteIfBlock',
-	'Decorator',
 	'SvelteSnippetBlock',
+	'Decorator',
 	'ExportNamedDeclaration',
 	'ForStatement',
-	'ImportDeclaration',
 	'ClassBody',
 	'TSEnumDeclaration',
 	'TSInterfaceDeclaration',
+	'ImportDeclaration',
 	'SvelteConstTag',
 	'TSTypeAliasDeclaration',
+	'ExportAllDeclaration',
 	'ForInStatement',
 	'WithStatement',
 	'TSInterfaceBody',
-	'ExportDefaultDeclaration',
 	'MethodDefinition',
 	'IfStatement',
 	'SvelteElement',
+	'ExportDefaultDeclaration',
 	'LabeledStatement',
 	'TSParameterProperty',
 	'SwitchCase',
@@ -1040,15 +1082,15 @@ const event_node_types = [
 	'StaticBlock',
 	'SvelteHTMLComment',
 	'TSMethodSignature',
+	'ImportExpression',
 	'VariableDeclaration',
 	'ObjectExpression',
 	'NewExpression',
 	'CatchClause',
 	'ConditionalExpression',
 	'VariableDeclarator',
-	'ArrowFunctionExpression',
 	'BlockStatement',
-	'ImportExpression',
+	'ArrowFunctionExpression',
 	'CallExpression',
 	'FunctionExpression',
 	'JSXOpeningElement',
@@ -1090,6 +1132,7 @@ const event_node_types = [
 	'Property',
 	'DebuggerStatement',
 	'JSXExpressionContainer',
+	'ImportNamespaceSpecifier',
 	'TSTypeAnnotation',
 	'ImportSpecifier',
 	'BreakStatement',
@@ -1098,6 +1141,7 @@ const event_node_types = [
 	'UnaryExpression',
 	'SvelteMustacheTag',
 	'Literal',
+	'ImportDefaultSpecifier',
 	'TSTypeParameter',
 	'TemplateElement',
 	'TSEnumMember',

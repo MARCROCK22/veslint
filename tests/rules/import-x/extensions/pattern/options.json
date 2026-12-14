@@ -1,0 +1,1 @@
+["always", {"pattern": {"js": "never", "json": "always"}, "checkTypeImports": true, "fix": true, "pathGroupOverrides": [{"pattern": "skip/**", "action": "ignore"}, {"pattern": "force/**", "action": "enforce"}]}]

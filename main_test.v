@@ -114,6 +114,7 @@ fn test_rule_setup_names() {
 			|| name.starts_with('unicorn/') || name.starts_with('@stylistic/')
 			|| name.starts_with('perfectionist/') || name.starts_with('marcrock/')
 			|| name.starts_with('promise/') || name.starts_with('regexp/')
+			|| name.starts_with('import-x/')
 			|| name.starts_with('react/') || name.starts_with('react-hooks/')
 			|| name.starts_with('jsx-a11y/')
 			|| name.starts_with('vue/') || name.starts_with('svelte/')

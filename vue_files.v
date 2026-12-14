@@ -82,7 +82,7 @@ fn include_twins(mut client tsgo.Client, twins map[string][]string) ![]string {
 			continue
 		}
 		text := os.read_file(tsconfig) or { continue }
-		raw := json2.decode[json2.Any](strip_jsonc(text)) or { continue }
+		raw := json2.decode[json2.Any](tsgo.strip_jsonc(text)) or { continue }
 		if raw !is map[string]json2.Any {
 			continue
 		}

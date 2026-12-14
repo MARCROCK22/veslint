@@ -1,0 +1,22 @@
+{
+  "name": "pkg",
+  "dependencies": {
+    "dep": "1",
+    "@scope/dep": "1"
+  },
+  "devDependencies": {
+    "dev": "1",
+    "both": "1",
+    "@types/typed": "1"
+  },
+  "optionalDependencies": {
+    "optional": "1"
+  },
+  "peerDependencies": {
+    "peer": "1",
+    "both": "1"
+  },
+  "bundledDependencies": [
+    "bundled"
+  ]
+}

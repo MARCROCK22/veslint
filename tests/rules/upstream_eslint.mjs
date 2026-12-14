@@ -22,6 +22,7 @@ import { createRequire } from 'node:module';
 import crypto from 'node:crypto';
 import { CACHE, enabled as cacheEnabled, hashTree, keyOf } from './eslint_cache.mjs';
 import { check, fixPasses, same } from './upstream_expect.mjs';
+import { directoryOf, importX, reviveOptions, reviveSettings } from './import_x_plugin.mjs';
 import { reactPlugins } from './react_plugins.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -47,6 +48,7 @@ const regexp = createRequire(path.join(ROOT, 'build/upstream/plugins-new/package
 
 const { builtinRules } = require('eslint/use-at-your-own-risk');
 
+const isImportX = rule => rule.startsWith('import-x/');
 // The rules of eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y.
 const isReact = rule => /^(?:react|react-hooks|jsx-a11y)\//.test(rule);
 
@@ -66,19 +68,21 @@ function pluginOf(rule) {
   }
   if (rule.startsWith('promise/')) return ['promise', promise, rule.slice('promise/'.length)];
   if (rule.startsWith('regexp/')) return ['regexp', regexp, rule.slice('regexp/'.length)];
+  if (isImportX(rule)) return ['import-x', importX, rule.slice('import-x/'.length)];
   const react = isReact(rule) ? rule.slice(0, rule.indexOf('/')) : '';
   if (react) return [react, reactPlugins[react], rule.slice(react.length + 1)];
   return ['@typescript-eslint', tseslint.plugin, rule.replace('@typescript-eslint/', '')];
 }
 
 const [fixturesArg, outArg, ...ruleNames] = process.argv.slice(2);
-const FIXTURES = path.resolve(fixturesArg);
+const FIXTURES = fs.realpathSync(fixturesArg);
 const OUT = path.resolve(outArg);
 fs.mkdirSync(OUT, { recursive: true });
 // Upstream the tests run in packages/eslint-plugin, a directory above the fixtures: the program of
 // `parserOptions.project` takes the current directory as its own, and `from: "file"` specifiers
-// without a path match the files under it.
-process.chdir(path.dirname(FIXTURES));
+// without a path match the files under it. The fixtures of eslint-plugin-import-x have the directory
+// its tests run in.
+process.chdir(ruleNames.every(isImportX) ? path.join(FIXTURES, 'repo') : path.dirname(FIXTURES));
 
 const linters = new Map();
 function linterFor(cwd) {
@@ -87,7 +91,7 @@ function linterFor(cwd) {
 }
 
 // The passes of fixes of the RuleTester of the rule's tests: typescript-eslint's (also for
-// @slipher/eslint-plugin and @marcrock22/eslintcf) makes up to 10; ESLint's, which ESLint core,
+// @slipher/eslint-plugin, @marcrock22/eslintcf and eslint-plugin-import-x) makes up to 10; ESLint's, which ESLint core,
 // eslint-plugin-unicorn (through eslint-ava-rule-tester), eslint-plugin-promise and the React plugins
 // use, one.
 // eslint-vitest-rule-tester's createRuleTester (eslint-plugin-perfectionist) makes the first pass and
@@ -97,7 +101,7 @@ function linterFor(cwd) {
 const maxPassesOf = rule =>
   rule.startsWith('perfectionist/')
     ? 12
-    : rule.startsWith('@typescript-eslint/') || rule.startsWith('seyfert/') || rule.startsWith('marcrock/') || rule.startsWith('regexp/')
+    : rule.startsWith('@typescript-eslint/') || rule.startsWith('seyfert/') || rule.startsWith('marcrock/') || rule.startsWith('regexp/') || isImportX(rule)
       ? 10
       : 1;
 // The rules whose tests check the text the last pass of fixes leaves.
@@ -138,8 +142,8 @@ function configOf(rule, c, root, defaults = {}) {
       plugins: { ...standInPlugins(c.plugins), ...(prefix ? { [prefix]: plugin } : {}), ...(c.rule?.startsWith('@typescript-eslint/') ? { '@typescript-eslint': tseslint.plugin } : {}) },
       // A case of eslint-plugin-react's tests may test another rule (jsx-uses-vars' run
       // no-unused-vars, with the plugin's rule turned on by a comment).
-      rules: { [c.rule ?? rule]: ['error', ...(c.options ?? [])] },
-      settings: c.settings ?? {},
+      rules: { [c.rule ?? rule]: ['error', ...(isImportX(rule) ? reviveOptions(c.options ?? []) : (c.options ?? []))] },
+      settings: isImportX(rule) ? reviveSettings(c.settings) : (c.settings ?? {}),
     },
   ];
 }
@@ -213,7 +217,7 @@ function upstreamKey(rule, text, data) {
   if (!fixturesHash) {
     const hash = crypto.createHash('sha256');
     hashTree(hash, FIXTURES, rel => rel.split(path.sep).includes('node_modules'));
-    for (const script of ['tests/rules/upstream_eslint.mjs', 'tests/rules/upstream_expect.mjs', 'tests/rules/react_plugins.mjs', 'tests/rules/eslint_cache.mjs']) hash.update(fs.readFileSync(path.join(ROOT, script)));
+    for (const script of ['tests/rules/upstream_eslint.mjs', 'tests/rules/upstream_expect.mjs', 'tests/rules/import_x_plugin.mjs', 'tests/rules/react_plugins.mjs', 'tests/rules/eslint_cache.mjs']) hash.update(fs.readFileSync(path.join(ROOT, script)));
     fixturesHash = hash.digest('hex');
   }
   const ids = new Set([...data.cases.map(c => c.id), ...(data.projects ?? []).map(p => p.id)]);
@@ -225,7 +229,8 @@ let failed = false;
 let lastTestFile = null;
 for (const rule of ruleNames) {
   const text = fs.readFileSync(path.join(ROOT, 'tests/rules', rule, 'upstream.json'), 'utf8');
-  const data = JSON.parse(text);
+  // The cases of eslint-plugin-import-x write the fixtures directory `<root>`, and so do their results.
+  const data = JSON.parse(isImportX(rule) ? text.replaceAll('<root>', FIXTURES) : text);
   const { cases } = data;
   const key = cacheEnabled ? upstreamKey(rule, text, data) : '';
   const cached = key ? path.join(UPSTREAM_CACHE, `${key}.json`) : '';
@@ -249,8 +254,8 @@ for (const rule of ruleNames) {
       clearCaches();
       lastTestFile = testFile;
     }
-    const root = path.join(FIXTURES, c.root ?? '');
-    const file = c.tsconfig ? path.join(FIXTURES, c.file) : path.join(root, c.file);
+    const root = isImportX(rule) ? directoryOf(FIXTURES, c.file) : path.join(FIXTURES, c.root ?? '');
+    const file = isImportX(rule) ? path.resolve(FIXTURES, c.file) : c.tsconfig ? path.join(FIXTURES, c.file) : path.join(root, c.file);
     const config = configOf(rule, c, root, data.languageOptions);
     const linter = linterFor(root);
     let messages;
@@ -273,7 +278,8 @@ for (const rule of ruleNames) {
     if (!projectProblems.length && known.has(project.id)) problems.push(`${project.id}: listed in tests/upstream/known.txt, but passes`);
   }
   fs.mkdirSync(path.dirname(path.join(OUT, `${rule}.json`)), { recursive: true });
-  fs.writeFileSync(path.join(OUT, `${rule}.json`), JSON.stringify(results));
+  const written = isImportX(rule) ? JSON.parse(JSON.stringify(results).replaceAll(FIXTURES, '<root>')) : results;
+  fs.writeFileSync(path.join(OUT, `${rule}.json`), JSON.stringify(written));
   if (problems.length) {
     failed = true;
     console.log(`FAIL   ${rule}: ${problems.length} unexpected difference(s) from the upstream test in ${run} cases`);
@@ -283,7 +289,7 @@ for (const rule of ruleNames) {
     console.log(line);
     if (cached) {
       fs.mkdirSync(UPSTREAM_CACHE, { recursive: true });
-      fs.writeFileSync(`${cached}.tmp`, JSON.stringify({ results, line }));
+      fs.writeFileSync(`${cached}.tmp`, JSON.stringify({ results: written, line }));
       fs.renameSync(`${cached}.tmp`, cached);
     }
   }

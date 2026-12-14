@@ -1,0 +1,9 @@
+tests/rules/import-x/no-anonymous-default-export/arrow/cases.ts:1:1	import-x/no-anonymous-default-export	assign	Assign arrow function to a variable before exporting as module default
+tests/rules/import-x/no-anonymous-default-export/cases.ts:2:1	import-x/no-anonymous-default-export	assign	Assign array to a variable before exporting as module default
+tests/rules/import-x/no-anonymous-default-export/class/cases.ts:1:1	import-x/no-anonymous-default-export	anonymous	Unexpected default export of anonymous class
+tests/rules/import-x/no-anonymous-default-export/function/cases.ts:1:1	import-x/no-anonymous-default-export	anonymous	Unexpected default export of anonymous function
+tests/rules/import-x/no-anonymous-default-export/literal/cases.ts:1:1	import-x/no-anonymous-default-export	assign	Assign literal to a variable before exporting as module default
+tests/rules/import-x/no-anonymous-default-export/new/cases.ts:1:1	import-x/no-anonymous-default-export	assign	Assign instance to a variable before exporting as module default
+tests/rules/import-x/no-anonymous-default-export/object/cases.ts:1:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default
+tests/rules/import-x/no-anonymous-default-export/options/cases.ts:1:1	import-x/no-anonymous-default-export	assign	Assign call result to a variable before exporting as module default
+tests/rules/import-x/no-anonymous-default-export/template/cases.ts:1:1	import-x/no-anonymous-default-export	assign	Assign literal to a variable before exporting as module default

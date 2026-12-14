@@ -1,0 +1,16 @@
+tests/rules/import-x/no-extraneous-dependencies/cases.ts:6:1	import-x/no-extraneous-dependencies	missing	'@scope/missing' should be listed in the project's dependencies. Run 'npm i @scope/missing' to add it	end	6	32
+tests/rules/import-x/no-extraneous-dependencies/cases.ts:12:1	import-x/no-extraneous-dependencies	missing	'missing' should be listed in the project's dependencies. Run 'npm i missing' to add it	end	12	25
+tests/rules/import-x/no-extraneous-dependencies/cases.ts:13:1	import-x/no-extraneous-dependencies	missing	'missing' should be listed in the project's dependencies. Run 'npm i missing' to add it	end	13	30
+tests/rules/import-x/no-extraneous-dependencies/cases.ts:19:1	import-x/no-extraneous-dependencies	missing	'missing' should be listed in the project's dependencies. Run 'npm i missing' to add it	end	19	31
+tests/rules/import-x/no-extraneous-dependencies/cases.ts:20:1	import-x/no-extraneous-dependencies	missing	'missing-all' should be listed in the project's dependencies. Run 'npm i missing-all' to add it	end	20	29
+tests/rules/import-x/no-extraneous-dependencies/cases.ts:22:11	import-x/no-extraneous-dependencies	missing	'missing' should be listed in the project's dependencies. Run 'npm i missing' to add it	end	22	29
+tests/rules/import-x/no-extraneous-dependencies/cases.ts:23:11	import-x/no-extraneous-dependencies	missing	'missing-dynamic' should be listed in the project's dependencies. Run 'npm i missing-dynamic' to add it	end	23	36
+tests/rules/import-x/no-extraneous-dependencies/files/cases.ts:3:1	import-x/no-extraneous-dependencies	missing	'peer' should be listed in the project's dependencies. Run 'npm i peer' to add it	end	3	22
+tests/rules/import-x/no-extraneous-dependencies/files/cases.ts:5:1	import-x/no-extraneous-dependencies	missing	'not-allowed' should be listed in the project's dependencies. Run 'npm i not-allowed' to add it	end	5	29
+tests/rules/import-x/no-extraneous-dependencies/none/cases.ts:3:1	import-x/no-extraneous-dependencies	devDep	'dev' should be listed in the project's dependencies, not devDependencies.	end	3	21
+tests/rules/import-x/no-extraneous-dependencies/none/cases.ts:4:1	import-x/no-extraneous-dependencies	optDep	'optional' should be listed in the project's dependencies, not optionalDependencies.	end	4	26
+tests/rules/import-x/no-extraneous-dependencies/none/cases.ts:5:1	import-x/no-extraneous-dependencies	missing	'peer' should be listed in the project's dependencies. Run 'npm i peer' to add it	end	5	22
+tests/rules/import-x/no-extraneous-dependencies/none/cases.ts:6:1	import-x/no-extraneous-dependencies	missing	'bundled' should be listed in the project's dependencies. Run 'npm i bundled' to add it	end	6	25
+tests/rules/import-x/no-extraneous-dependencies/none/cases.ts:7:1	import-x/no-extraneous-dependencies	devDep	'both' should be listed in the project's dependencies, not devDependencies.	end	7	22
+tests/rules/import-x/no-extraneous-dependencies/none/cases.ts:8:1	import-x/no-extraneous-dependencies	devDep	'dev' should be listed in the project's dependencies, not devDependencies.	end	8	30
+tests/rules/import-x/no-extraneous-dependencies/none/cases.ts:9:1	import-x/no-extraneous-dependencies	missing	'missing' should be listed in the project's dependencies. Run 'npm i missing' to add it	end	9	34

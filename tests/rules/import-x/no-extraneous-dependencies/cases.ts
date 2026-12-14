@@ -1,0 +1,25 @@
+// import-x/no-extraneous-dependencies: the packages of package.json.
+import a from 'dep';
+import b from 'dep/deep';
+import c from '@scope/dep';
+import d from '@scope/dep/deep';
+import e from '@scope/missing';
+import f from 'dev';
+import g from 'optional';
+import h from 'peer';
+import i from 'bundled';
+import j from 'both';
+import k from 'missing';
+import l from 'missing/deep';
+import m from 'fs';
+import n from './relative';
+import type { O } from 'missing-types';
+import type { P } from 'typed';
+import { type Q } from 'missing-inline';
+import r = require('missing');
+export * from 'missing-all';
+export type * from 'missing-types';
+const s = require('missing');
+const t = import('missing-dynamic');
+export { a, b, c, d, e, f, g, h, i, j, k, l, m, n, r, s, t };
+export type { O, P, Q };

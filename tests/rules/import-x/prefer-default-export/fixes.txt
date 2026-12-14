@@ -1,0 +1,8 @@
+tests/rules/import-x/prefer-default-export/any/cases.ts:3:18	import-x/prefer-default-export	any	Prefer default export to be present on every file that has export.	end	3	24
+tests/rules/import-x/prefer-default-export/cases.ts:2:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	2	31
+tests/rules/import-x/prefer-default-export/enum/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	17
+tests/rules/import-x/prefer-default-export/holes/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	42
+tests/rules/import-x/prefer-default-export/import-equals/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	32
+tests/rules/import-x/prefer-default-export/rest/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	28
+tests/rules/import-x/prefer-default-export/single/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	23
+tests/rules/import-x/prefer-default-export/specifier/cases.ts:2:10	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	2	11

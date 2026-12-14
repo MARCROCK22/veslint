@@ -1,0 +1,2 @@
+tests/rules/import-x/imports-first/absolute-first/cases.ts:2:19	import-x/imports-first	absolute	Absolute imports should come before relative imports.	end	2	22
+tests/rules/import-x/imports-first/cases.ts:4:1	import-x/imports-first	order	Import in body of module; reorder to top.	fix	0	125	// import-x/imports-first: the old name of import-x/first.\nimport { a } from './a';\nimport { b } from './b';\nconst value = a;	end	4	25

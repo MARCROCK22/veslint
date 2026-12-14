@@ -1,0 +1,16 @@
+{"rule": "import-x/unambiguous", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/unambiguous.spec.ts"],
+"messages": {"module":"This module could be parsed as a valid script."},
+"cases": [
+{"id":"import-x/unambiguous/v0","kind":"valid","code":"function x() {}","file":"repo/file.ts","tsconfig":null,"parserOptions":{"sourceType":"commonjs"}},
+{"id":"import-x/unambiguous/v1","kind":"valid","code":"\"use strict\"; function y() {}","file":"repo/file.ts","tsconfig":null,"parserOptions":{"sourceType":"commonjs"}},
+{"id":"import-x/unambiguous/v2","kind":"valid","code":"import y from \"z\"; function x() {}","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/unambiguous/v3","kind":"valid","code":"import * as y from \"z\"; function x() {}","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/unambiguous/v4","kind":"valid","code":"import { y } from \"z\"; function x() {}","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/unambiguous/v5","kind":"valid","code":"import z, { y } from \"z\"; function x() {}","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/unambiguous/v6","kind":"valid","code":"function x() {}; export {}","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/unambiguous/v7","kind":"valid","code":"function x() {}; export { x }","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/unambiguous/v8","kind":"valid","code":"function x() {}; export { y } from \"z\"","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/unambiguous/v9","kind":"valid","code":"function x() {}; export * as y from \"z\"","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/unambiguous/v10","kind":"valid","code":"export function x() {}","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/unambiguous/i0","kind":"invalid","code":"function x() {}","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"},"errors":[{"messageId":"module"}],"output":null}
+]}

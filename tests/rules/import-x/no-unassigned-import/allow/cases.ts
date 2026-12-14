@@ -1,0 +1,9 @@
+import './a.css';
+import './deep/b.css';
+import 'c.css';
+import 'lodash';
+import 'b';
+import './ok';
+import '#x';
+import 'ab';
+import '/x/ok';

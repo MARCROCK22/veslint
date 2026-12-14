@@ -1,0 +1,2 @@
+tests/rules/import-x/no-import-module-exports/cases.ts:2:1	import-x/no-import-module-exports	notAllowed	Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')
+tests/rules/import-x/no-import-module-exports/cases.ts:3:1	import-x/no-import-module-exports	notAllowed	Cannot use import declarations in modules that export using CommonJS (module.exports = 'foo' or exports.bar = 'hi')

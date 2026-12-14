@@ -1,0 +1,11 @@
+tests/rules/import-x/no-namespace/cases.ts:2:8	import-x/no-namespace	noNamespace	Unexpected namespace import.
+tests/rules/import-x/no-namespace/cases.ts:3:8	import-x/no-namespace	noNamespace	Unexpected namespace import.
+tests/rules/import-x/no-namespace/cases.ts:4:8	import-x/no-namespace	noNamespace	Unexpected namespace import.
+tests/rules/import-x/no-namespace/cases.ts:5:13	import-x/no-namespace	noNamespace	Unexpected namespace import.
+tests/rules/import-x/no-namespace/cases.ts:6:11	import-x/no-namespace	noNamespace	Unexpected namespace import.
+tests/rules/import-x/no-namespace/cases.ts:7:8	import-x/no-namespace	noNamespace	Unexpected namespace import.
+tests/rules/import-x/no-namespace/cases.ts:8:8	import-x/no-namespace	noNamespace	Unexpected namespace import.
+tests/rules/import-x/no-namespace/cases.ts:9:8	import-x/no-namespace	noNamespace	Unexpected namespace import.
+tests/rules/import-x/no-namespace/cases.ts:10:8	import-x/no-namespace	noNamespace	Unexpected namespace import.
+tests/rules/import-x/no-namespace/ignore/cases.ts:4:8	import-x/no-namespace	noNamespace	Unexpected namespace import.
+tests/rules/import-x/no-namespace/jsx-like/cases.ts:1:8	import-x/no-namespace	noNamespace	Unexpected namespace import.

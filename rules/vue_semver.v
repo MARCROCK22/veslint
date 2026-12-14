@@ -5,7 +5,8 @@ import jsregexp
 // node-semver 7.8.6 (the semver eslint-plugin-vue 10.12.1 resolves), the part
 // vue/no-unsupported-features uses: `new Range(text)` without options (classes/range.js,
 // classes/comparator.js, classes/semver.js, internal/re.js with its "safe" regular expressions,
-// internal/trim-comparator-whitespace.js) and `subset(sub, dom)` (ranges/subset.js). The regular
+// internal/trim-comparator-whitespace.js), `subset(sub, dom)` (ranges/subset.js) and, for the
+// resolution of eslint-plugin-import-x, `intersects(a, b)` (ranges/intersects.js). The regular
 // expressions are re.js's own, run by jsregexp; an invalid range is an error (Range throws).
 
 const vsem_max_length = 256
@@ -787,6 +788,61 @@ fn vsem_test_set(set []VsemComp, v VsemVersion) bool {
 		return false
 	}
 	return true
+}
+
+// intersects is `intersects(a, b)`: whether some version is in both ranges.
+fn (r &VsemRe) intersects(a VsemRange, b VsemRange) bool {
+	for x in a.set {
+		if !r.satisfiable(x.comps) {
+			continue
+		}
+		for y in b.set {
+			if r.satisfiable(y.comps) && x.comps.all(r.meets_all(it, y.comps)) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// satisfiable is isSatisfiable: no two comparators leave nothing.
+fn (r &VsemRe) satisfiable(comps []VsemComp) bool {
+	for i, comp in comps {
+		if !r.meets_all(comp, comps[..i]) {
+			return false
+		}
+	}
+	return true
+}
+
+fn (r &VsemRe) meets_all(comp VsemComp, others []VsemComp) bool {
+	for other in others {
+		if !r.meets(comp, other) {
+			return false
+		}
+	}
+	return true
+}
+
+// meets is Comparator.intersects.
+fn (r &VsemRe) meets(a VsemComp, b VsemComp) bool {
+	if a.operator == '' {
+		return a.any || r.satisfies(a.semver, b.value)
+	}
+	if b.operator == '' {
+		return b.any || r.satisfies(b.semver, a.value)
+	}
+	if a.value.starts_with('<0.0.0') || b.value.starts_with('<0.0.0') {
+		return false
+	}
+	if (a.is_gt() && b.is_gt()) || (a.is_lt() && b.is_lt()) {
+		return true
+	}
+	order := vsem_compare(a.semver, b.semver)
+	if order == 0 {
+		return a.operator.contains('=') && b.operator.contains('=')
+	}
+	return if order < 0 { a.is_gt() } else { a.is_lt() }
 }
 
 // satisfies is `satisfies(version, range)` (false when the range is invalid).

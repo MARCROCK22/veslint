@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 export function portedRules(root) {
   const source = fs.readFileSync(path.join(root, 'rules/rules.v'), 'utf8');
   // A rule id with a plugin, or without one (ESLint core).
-  const byConst = new Map([...source.matchAll(/^pub const (\w+) = '((?:(?:@typescript-eslint|@stylistic|@eslint-community\/eslint-comments|perfectionist|marcrock|promise|regexp|react|react-hooks|jsx-a11y|seyfert|unicorn|vue|svelte)\/)?(?:@typescript-eslint\/)?[a-z0-9-]+)'$/gm)].map(m => [m[1], m[2]]));
+  const byConst = new Map([...source.matchAll(/^pub const (\w+) = '((?:(?:@typescript-eslint|@stylistic|@eslint-community\/eslint-comments|perfectionist|marcrock|promise|regexp|import-x|react|react-hooks|jsx-a11y|seyfert|unicorn|vue|svelte)\/)?(?:@typescript-eslint\/)?[a-z0-9-]+)'$/gm)].map(m => [m[1], m[2]]));
   const list = /^pub const names = \[([^\]]+)\]/m.exec(source);
   if (!list) {
     throw new Error('rules/rules.v: `names` not found');
@@ -50,7 +50,7 @@ const jsonTypes = ['array', 'boolean', 'integer', 'null', 'number', 'object', 's
 const supported = new Set(['type', 'enum', 'const', 'maximum', 'minimum', 'properties', 'additionalProperties', 'required', 'items',
   'additionalItems', 'minItems', 'maxItems', 'uniqueItems', 'minLength', 'maxLength', 'pattern', 'minProperties',
   'maxProperties', 'oneOf', 'anyOf', 'allOf', 'not', '$ref', 'patternProperties', 'exclusiveMinimum', 'exclusiveMaximum',
-  'if', 'then', 'else']);
+  'dependencies', 'if', 'then', 'else']);
 const annotations = new Set(['description', 'title', '$defs', 'definitions',
   // Not a keyword: react-hooks/exhaustive-deps has this option beside `properties` too, and ajv
   // ignores it there.
@@ -105,6 +105,14 @@ export function checkSchema(schema, where, defaultOptions = undefined, valuePath
       case 'patternProperties':
         for (const [pattern, sub] of Object.entries(value)) {
           checkSchema(sub, `${at}/${pattern}`, defaultOptions, null, defaultsIgnored);
+        }
+        break;
+      case 'dependencies':
+        for (const [name, sub] of Object.entries(value)) {
+          if (Array.isArray(sub)) {
+            throw new Error(`${at}/${name}: rules/json_schema.v implements \`dependencies\` with schemas, not with lists of names`);
+          }
+          checkSchema(sub, `${at}/${name}`, defaultOptions, null, defaultsIgnored);
         }
         break;
       case '$defs':
@@ -231,6 +239,8 @@ export function pluginOf(id, plugins) {
               ? 'promise'
             : id.startsWith('regexp/')
               ? 'regexp'
+            : id.startsWith('import-x/')
+              ? 'import-x'
             : /^(?:react|react-hooks|jsx-a11y)\//.test(id)
               ? id.slice(0, id.indexOf('/'))
             : id.startsWith('vue/')
