@@ -1,0 +1,12 @@
+tests/rules/jsx-a11y/label-has-for/cases.tsx:6:2	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id	end	6	25
+tests/rules/jsx-a11y/label-has-for/cases.tsx:7:2	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id	end	7	9
+tests/rules/jsx-a11y/label-has-for/cases.tsx:9:2	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id	end	9	29
+tests/rules/jsx-a11y/label-has-for/cases.tsx:10:2	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id	end	10	23
+tests/rules/jsx-a11y/label-has-for/cases.tsx:11:2	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id	end	11	23
+tests/rules/jsx-a11y/label-has-for/children/cases.tsx:2:63	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id	end	2	77
+tests/rules/jsx-a11y/label-has-for/children/cases.tsx:2:79	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id	end	2	86
+tests/rules/jsx-a11y/label-has-for/every/cases.tsx:1:46	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: id	end	1	53
+tests/rules/jsx-a11y/label-has-for/every/cases.tsx:1:72	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: id	end	1	81
+tests/rules/jsx-a11y/label-has-for/id/cases.tsx:1:46	jsx-a11y/label-has-for	error	Form label must have the following type of associated control: id	end	1	53
+tests/rules/jsx-a11y/label-has-for/nesting/cases.tsx:1:23	jsx-a11y/label-has-for	error	Form label must have the following type of associated control: nesting	end	1	44
+tests/rules/jsx-a11y/label-has-for/some/cases.tsx:1:72	jsx-a11y/label-has-for	error	Form label must have ANY of the following types of associated control: nesting, id	end	1	81

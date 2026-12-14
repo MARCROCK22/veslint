@@ -1,0 +1,4 @@
+tests/rules/jsx-a11y/no-onchange/cases.tsx:4:2	jsx-a11y/no-onchange	error	onBlur must be used instead of onchange, unless absolutely necessary and it causes no negative consequences for keyboard only or screen reader users.	end	4	27
+tests/rules/jsx-a11y/no-onchange/cases.tsx:6:2	jsx-a11y/no-onchange	error	onBlur must be used instead of onchange, unless absolutely necessary and it causes no negative consequences for keyboard only or screen reader users.	end	6	21
+tests/rules/jsx-a11y/no-onchange/cases.tsx:7:2	jsx-a11y/no-onchange	error	onBlur must be used instead of onchange, unless absolutely necessary and it causes no negative consequences for keyboard only or screen reader users.	end	7	27
+tests/rules/jsx-a11y/no-onchange/cases.tsx:9:2	jsx-a11y/no-onchange	error	onBlur must be used instead of onchange, unless absolutely necessary and it causes no negative consequences for keyboard only or screen reader users.	end	9	35

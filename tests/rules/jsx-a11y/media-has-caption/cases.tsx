@@ -1,0 +1,20 @@
+declare const foo: any;
+export const cases = [
+	<div />,
+	<audio />,
+	<video />,
+	<video muted />,
+	<video muted={true} />,
+	<video muted={false} />,
+	<video muted={foo} />,
+	<video><track /></video>,
+	<video><track kind="captions" /></video>,
+	<video><track kind="Captions" /></video>,
+	<video><track kind="subtitles" /></video>,
+	<video><track kind={'captions'} /></video>,
+	<video><track kind={foo} /></video>,
+	<audio><track kind="subtitles" /><track kind="captions" /></audio>,
+	<audio><><track kind="captions" /></></audio>,
+	<audio><Track kind="captions" /></audio>,
+	<Audio />,
+];

@@ -1,0 +1,19 @@
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:6:2	jsx-a11y/prefer-tag-over-role	error	Use <input type="checkbox"> instead of the "checkbox" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:7:2	jsx-a11y/prefer-tag-over-role	error	Use <input type="button">, <input type="image">, <input type="reset">, <input type="submit">, or <button> instead of the "button" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:8:2	jsx-a11y/prefer-tag-over-role	error	Use <input type="checkbox"> instead of the "checkbox" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:9:2	jsx-a11y/prefer-tag-over-role	error	Use <input type="button">, <input type="image">, <input type="reset">, <input type="submit">, or <button> instead of the "button" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:11:2	jsx-a11y/prefer-tag-over-role	error	Use <h1>, <h2>, <h3>, <h4>, <h5>, or <h6> instead of the "heading" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:12:2	jsx-a11y/prefer-tag-over-role	error	Use <a href=...>, or <area href=...> instead of the "link" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:13:2	jsx-a11y/prefer-tag-over-role	error	Use <tbody>, <tfoot>, or <thead> instead of the "rowgroup" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:14:2	jsx-a11y/prefer-tag-over-role	error	Use <header> instead of the "banner" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:15:2	jsx-a11y/prefer-tag-over-role	error	Use <img alt=...>, or <img alt=...> instead of the "img" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:16:2	jsx-a11y/prefer-tag-over-role	error	Use <img alt=...> instead of the "presentation" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:17:2	jsx-a11y/prefer-tag-over-role	error	Use <select size=...>, <select multiple=...>, or <datalist> instead of the "listbox" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:18:2	jsx-a11y/prefer-tag-over-role	error	Use <input type=...>, <input list=...>, <input list=...>, <input list=...>, <input list=...>, or <textarea> instead of the "textbox" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:19:2	jsx-a11y/prefer-tag-over-role	error	Use <nav> instead of the "navigation" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:21:2	jsx-a11y/prefer-tag-over-role	error	Use <input type="button">, <input type="image">, <input type="reset">, <input type="submit">, or <button> instead of the "button" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:23:2	jsx-a11y/prefer-tag-over-role	error	Use <main> instead of the "main" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:29:2	jsx-a11y/prefer-tag-over-role	error	Use <td> instead of the "cell" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:30:2	jsx-a11y/prefer-tag-over-role	error	Use <input type="checkbox"> instead of the "checkbox" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:31:2	jsx-a11y/prefer-tag-over-role	error	Use <table> instead of the "table" role to ensure accessibility across all devices.
+tests/rules/jsx-a11y/prefer-tag-over-role/cases.tsx:32:2	jsx-a11y/prefer-tag-over-role	error	Use <table> instead of the "table" role to ensure accessibility across all devices.

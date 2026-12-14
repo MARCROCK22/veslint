@@ -1,0 +1,16 @@
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:9:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	9	43
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:10:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	10	31
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:12:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	12	58
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:14:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	14	52
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:15:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	15	51
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:17:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	17	47
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:19:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	19	47
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:20:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	20	54
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:24:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	24	44
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:29:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	29	45
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:30:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	30	41
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:31:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	31	47
+tests/rules/jsx-a11y/autocomplete-valid/cases.tsx:32:2	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	32	48
+tests/rules/jsx-a11y/autocomplete-valid/components/cases.tsx:1:23	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	1	49
+tests/rules/jsx-a11y/autocomplete-valid/components/cases.tsx:1:51	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	1	80
+tests/rules/jsx-a11y/autocomplete-valid/components/cases.tsx:1:110	jsx-a11y/autocomplete-valid	error	the autocomplete attribute is incorrectly formatted	end	1	138

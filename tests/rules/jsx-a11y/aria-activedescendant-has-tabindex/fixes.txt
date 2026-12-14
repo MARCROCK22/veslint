@@ -1,0 +1,8 @@
+tests/rules/jsx-a11y/aria-activedescendant-has-tabindex/cases.tsx:11:2	jsx-a11y/aria-activedescendant-has-tabindex	error	An element that manages focus with `aria-activedescendant` must have a tabindex	end	11	54
+tests/rules/jsx-a11y/aria-activedescendant-has-tabindex/cases.tsx:12:2	jsx-a11y/aria-activedescendant-has-tabindex	error	An element that manages focus with `aria-activedescendant` must have a tabindex	end	12	53
+tests/rules/jsx-a11y/aria-activedescendant-has-tabindex/cases.tsx:13:2	jsx-a11y/aria-activedescendant-has-tabindex	error	An element that manages focus with `aria-activedescendant` must have a tabindex	end	13	52
+tests/rules/jsx-a11y/aria-activedescendant-has-tabindex/cases.tsx:14:2	jsx-a11y/aria-activedescendant-has-tabindex	error	An element that manages focus with `aria-activedescendant` must have a tabindex	end	14	55
+tests/rules/jsx-a11y/aria-activedescendant-has-tabindex/cases.tsx:15:2	jsx-a11y/aria-activedescendant-has-tabindex	error	An element that manages focus with `aria-activedescendant` must have a tabindex	end	15	49
+tests/rules/jsx-a11y/aria-activedescendant-has-tabindex/cases.tsx:16:2	jsx-a11y/aria-activedescendant-has-tabindex	error	An element that manages focus with `aria-activedescendant` must have a tabindex	end	16	40
+tests/rules/jsx-a11y/aria-activedescendant-has-tabindex/cases.tsx:18:2	jsx-a11y/aria-activedescendant-has-tabindex	error	An element that manages focus with `aria-activedescendant` must have a tabindex	end	18	56
+tests/rules/jsx-a11y/aria-activedescendant-has-tabindex/cases.tsx:22:2	jsx-a11y/aria-activedescendant-has-tabindex	error	An element that manages focus with `aria-activedescendant` must have a tabindex	end	22	38

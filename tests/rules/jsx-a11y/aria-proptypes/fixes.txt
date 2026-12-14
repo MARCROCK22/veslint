@@ -1,0 +1,27 @@
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:7:7	jsx-a11y/aria-proptypes	error	The value for aria-hidden must be a boolean.	end	7	24
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:8:7	jsx-a11y/aria-proptypes	error	The value for aria-hidden must be a boolean.	end	8	25
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:9:7	jsx-a11y/aria-proptypes	error	The value for aria-hidden must be a boolean.	end	9	29
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:15:7	jsx-a11y/aria-proptypes	error	The value for aria-hidden must be a boolean.	end	15	27
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:17:7	jsx-a11y/aria-proptypes	error	The value for aria-label must be a string.	end	17	17
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:18:7	jsx-a11y/aria-proptypes	error	The value for aria-label must be a string.	end	18	24
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:19:7	jsx-a11y/aria-proptypes	error	The value for aria-label must be a string.	end	19	24
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:21:7	jsx-a11y/aria-proptypes	error	The value for aria-label must be a string.	end	21	25
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:24:7	jsx-a11y/aria-proptypes	error	The value for aria-checked must be a boolean or the string "mixed".	end	24	26
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:29:7	jsx-a11y/aria-proptypes	error	The value for aria-level must be a integer.	end	29	23
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:30:7	jsx-a11y/aria-proptypes	error	The value for aria-level must be a integer.	end	30	24
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:31:7	jsx-a11y/aria-proptypes	error	The value for aria-level must be a integer.	end	31	25
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:35:7	jsx-a11y/aria-proptypes	error	The value for aria-valuemax must be a number.	end	35	26
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:38:7	jsx-a11y/aria-proptypes	error	The value for aria-sort must be a single token from the following: ascending,descending,none,other.	end	38	19
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:39:7	jsx-a11y/aria-proptypes	error	The value for aria-sort must be a single token from the following: ascending,descending,none,other.	end	39	28
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:40:7	jsx-a11y/aria-proptypes	error	The value for aria-sort must be a single token from the following: ascending,descending,none,other.	end	40	16
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:41:7	jsx-a11y/aria-proptypes	error	The value for aria-sort must be a single token from the following: ascending,descending,none,other.	end	41	39
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:44:7	jsx-a11y/aria-proptypes	error	The value for aria-invalid must be a single token from the following: grammar,false,spelling,true.	end	44	28
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:47:7	jsx-a11y/aria-proptypes	error	The value for aria-relevant must be a list of one or more tokens from the following: additions,all,removals,text.	end	47	42
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:48:7	jsx-a11y/aria-proptypes	error	The value for aria-relevant must be a list of one or more tokens from the following: additions,all,removals,text.	end	48	29
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:49:7	jsx-a11y/aria-proptypes	error	The value for aria-relevant must be a list of one or more tokens from the following: additions,all,removals,text.	end	49	27
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:50:7	jsx-a11y/aria-proptypes	error	The value for aria-relevant must be a list of one or more tokens from the following: additions,all,removals,text.	end	50	43
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:52:7	jsx-a11y/aria-proptypes	error	The value for aria-activedescendant must be a string that represents a DOM element ID	end	52	35
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:54:7	jsx-a11y/aria-proptypes	error	The value for aria-labelledby must be a list of strings that represent DOM element IDs (idlist)	end	54	27
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:55:7	jsx-a11y/aria-proptypes	error	The value for aria-Hidden must be a boolean.	end	55	24
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:56:7	jsx-a11y/aria-proptypes	error	The value for ARIA-HIDDEN must be a boolean.	end	56	24
+tests/rules/jsx-a11y/aria-proptypes/cases.tsx:58:28	jsx-a11y/aria-proptypes	error	The value for aria-current must be a single token from the following: page,step,location,date,time,true,false.	end	58	48

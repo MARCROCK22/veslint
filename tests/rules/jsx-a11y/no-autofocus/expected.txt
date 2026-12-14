@@ -1,0 +1,6 @@
+tests/rules/jsx-a11y/no-autofocus/cases.tsx:4:7	jsx-a11y/no-autofocus	error	The autoFocus prop should not be used, as it can reduce usability and accessibility for users.
+tests/rules/jsx-a11y/no-autofocus/cases.tsx:5:9	jsx-a11y/no-autofocus	error	The autoFocus prop should not be used, as it can reduce usability and accessibility for users.
+tests/rules/jsx-a11y/no-autofocus/cases.tsx:6:9	jsx-a11y/no-autofocus	error	The autoFocus prop should not be used, as it can reduce usability and accessibility for users.
+tests/rules/jsx-a11y/no-autofocus/cases.tsx:7:9	jsx-a11y/no-autofocus	error	The autoFocus prop should not be used, as it can reduce usability and accessibility for users.
+tests/rules/jsx-a11y/no-autofocus/cases.tsx:9:11	jsx-a11y/no-autofocus	error	The autoFocus prop should not be used, as it can reduce usability and accessibility for users.
+tests/rules/jsx-a11y/no-autofocus/ignore/cases.tsx:1:47	jsx-a11y/no-autofocus	error	The autoFocus prop should not be used, as it can reduce usability and accessibility for users.

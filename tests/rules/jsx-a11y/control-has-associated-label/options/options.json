@@ -1,0 +1,1 @@
+[{"labelAttributes": ["label"], "controlComponents": ["Custom*"], "ignoreElements": ["textarea", "td"], "ignoreRoles": ["menuitem"], "depth": 4}]

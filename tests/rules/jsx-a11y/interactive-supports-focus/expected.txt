@@ -1,0 +1,16 @@
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:6:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'button' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:10:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'button' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:11:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'button' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:12:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'Button' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:13:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'foo menuitem' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:14:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'link' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:15:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'link' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:19:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'button' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:21:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'button' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:23:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'button' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:28:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'progressbar' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/cases.tsx:33:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'button' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/tabbable/cases.tsx:3:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'button' interactive role must be tabbable.
+tests/rules/jsx-a11y/interactive-supports-focus/tabbable/cases.tsx:4:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'Button' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/tabbable/cases.tsx:5:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'menuitem' interactive role must be focusable.
+tests/rules/jsx-a11y/interactive-supports-focus/tabbable/cases.tsx:6:2	jsx-a11y/interactive-supports-focus	error	Elements with the 'checkbox' interactive role must be tabbable.

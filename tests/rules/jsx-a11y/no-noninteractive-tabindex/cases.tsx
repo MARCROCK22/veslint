@@ -1,0 +1,23 @@
+declare const foo: any;
+export const cases = [
+	<div />,
+	<div tabIndex="0" />,
+	<div tabIndex={0} />,
+	<div tabIndex="-1" />,
+	<div tabIndex={-1} />,
+	<div tabIndex={foo} />,
+	<div tabIndex="x" />,
+	<div tabIndex />,
+	<div tabIndex={undefined} />,
+	<div tabIndex={bar + 1} />,
+	<div tabIndex={foo ? 0 : 1} />,
+	<div {...{ tabIndex: 0 }} />,
+	<div {...{ tabIndex: 0 }} role="button" />,
+	<button tabIndex="0" />,
+	<button role="article" tabIndex="0" />,
+	<div role="button" tabIndex="0" />,
+	<div role="article" tabIndex="0" />,
+	<div role={foo} tabIndex="0" />,
+	<article tabIndex="0" />,
+	<MyButton tabIndex={0} />,
+];

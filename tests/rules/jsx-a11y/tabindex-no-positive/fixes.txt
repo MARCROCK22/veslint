@@ -1,0 +1,12 @@
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:11:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	11	19
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:12:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	12	19
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:13:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	13	21
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:14:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	14	23
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:15:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	15	20
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:16:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	16	23
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:17:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	17	15
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:18:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	18	22
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:19:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	19	22
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:20:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	20	22
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:22:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	22	19
+tests/rules/jsx-a11y/tabindex-no-positive/cases.tsx:24:7	jsx-a11y/tabindex-no-positive	error	Avoid positive integer values for tabIndex.	end	24	19

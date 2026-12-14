@@ -250,7 +250,45 @@ const rule_events = {
 	'import-x/prefer-default-export':                                  'end'
 	'import-x/prefer-namespace-import':                                'enter ImportDefaultSpecifier'
 	'import-x/unambiguous':                                            'start'
+	'jsx-a11y/accessible-emoji':                                       'enter JSXOpeningElement'
 	'jsx-a11y/alt-text':                                               'enter JSXOpeningElement'
+	'jsx-a11y/anchor-ambiguous-text':                                  'enter JSXOpeningElement'
+	'jsx-a11y/anchor-has-content':                                     'enter JSXOpeningElement'
+	'jsx-a11y/anchor-is-valid':                                        'enter JSXOpeningElement'
+	'jsx-a11y/aria-activedescendant-has-tabindex':                     'enter JSXOpeningElement'
+	'jsx-a11y/aria-props':                                             'enter JSXAttribute'
+	'jsx-a11y/aria-proptypes':                                         'enter JSXAttribute'
+	'jsx-a11y/aria-role':                                              'enter JSXAttribute'
+	'jsx-a11y/aria-unsupported-elements':                              'enter JSXOpeningElement'
+	'jsx-a11y/autocomplete-valid':                                     'enter JSXOpeningElement'
+	'jsx-a11y/click-events-have-key-events':                           'enter JSXOpeningElement'
+	'jsx-a11y/control-has-associated-label':                           'enter JSXElement'
+	'jsx-a11y/heading-has-content':                                    'enter JSXOpeningElement'
+	'jsx-a11y/html-has-lang':                                          'enter JSXOpeningElement'
+	'jsx-a11y/iframe-has-title':                                       'enter JSXOpeningElement'
+	'jsx-a11y/img-redundant-alt':                                      'enter JSXOpeningElement'
+	'jsx-a11y/interactive-supports-focus':                             'enter JSXOpeningElement'
+	'jsx-a11y/label-has-associated-control':                           'enter JSXElement'
+	'jsx-a11y/label-has-for':                                          'enter JSXOpeningElement'
+	'jsx-a11y/lang':                                                   'enter JSXAttribute'
+	'jsx-a11y/media-has-caption':                                      'enter JSXElement'
+	'jsx-a11y/mouse-events-have-key-events':                           'enter JSXOpeningElement'
+	'jsx-a11y/no-access-key':                                          'enter JSXOpeningElement'
+	'jsx-a11y/no-aria-hidden-on-focusable':                            'enter JSXOpeningElement'
+	'jsx-a11y/no-autofocus':                                           'enter JSXAttribute'
+	'jsx-a11y/no-distracting-elements':                                'enter JSXOpeningElement'
+	'jsx-a11y/no-interactive-element-to-noninteractive-role':          'enter JSXAttribute'
+	'jsx-a11y/no-noninteractive-element-interactions':                 'enter JSXOpeningElement'
+	'jsx-a11y/no-noninteractive-element-to-interactive-role':          'enter JSXAttribute'
+	'jsx-a11y/no-noninteractive-tabindex':                             'enter JSXOpeningElement'
+	'jsx-a11y/no-onchange':                                            'enter JSXOpeningElement'
+	'jsx-a11y/no-redundant-roles':                                     'enter JSXOpeningElement'
+	'jsx-a11y/no-static-element-interactions':                         'enter JSXOpeningElement'
+	'jsx-a11y/prefer-tag-over-role':                                   'enter JSXOpeningElement'
+	'jsx-a11y/role-has-required-aria-props':                           'enter JSXAttribute'
+	'jsx-a11y/role-supports-aria-props':                               'enter JSXOpeningElement'
+	'jsx-a11y/scope':                                                  'enter JSXAttribute'
+	'jsx-a11y/tabindex-no-positive':                                   'enter JSXAttribute'
 	'logical-assignment-operators':                                    'enter AssignmentExpression'
 	'marcrock/no-newline-if-body-class-empty':                         'enter ClassBody'
 	'marcrock/numeric-separators':                                     'enter Literal'
@@ -1087,16 +1125,16 @@ const event_node_types = [
 	'ObjectExpression',
 	'NewExpression',
 	'CatchClause',
+	'JSXOpeningElement',
 	'ConditionalExpression',
 	'VariableDeclarator',
 	'BlockStatement',
 	'ArrowFunctionExpression',
 	'CallExpression',
 	'FunctionExpression',
-	'JSXOpeningElement',
+	'JSXElement',
 	'SvelteStyleDirective',
 	'PropertyDefinition',
-	'JSXElement',
 	'TSAsExpression',
 	'LogicalExpression',
 	'SvelteDirective',
@@ -1106,8 +1144,8 @@ const event_node_types = [
 	'TSIntersectionType',
 	'SvelteStartTag',
 	'AwaitExpression',
-	'ObjectPattern',
 	'JSXAttribute',
+	'ObjectPattern',
 	'TSUnionType',
 	'TaggedTemplateExpression',
 	'TemplateLiteral',
