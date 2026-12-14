@@ -119,41 +119,61 @@ const parserOptions = {
     disallowAutomaticSingleRunInference: { type: 'boolean' },
   },
 };
+const rulesSection = {
+  description: 'The rules, each with its severity or with a list of its severity and its options.',
+  type: 'object',
+  properties: rules,
+  // A rule veslint does not have is skipped, with a warning when it is on.
+  additionalProperties: { $ref: '#/definitions/off', errorMessage: 'veslint does not have this rule.' },
+};
+// The sections that are for every file and for those of an element of `overrides`.
+const sections = {
+  languageOptions: {
+    type: 'object',
+    properties: {
+      ecmaVersion: { anyOf: [{ type: 'number' }, { const: 'latest' }] },
+      sourceType: { enum: ['module', 'script', 'commonjs'] },
+      globals: { description: 'The global variables: whether each one can be written.', type: 'object', additionalProperties: { enum: [true, false, 'true', 'false', 'writable', 'writeable', 'readonly', 'readable', 'off', null] } },
+      parserOptions,
+    },
+  },
+  linterOptions: {
+    type: 'object',
+    properties: {
+      noInlineConfig: { type: 'boolean', description: 'Comments neither turn rules off nor configure them.' },
+      reportUnusedDisableDirectives: { description: 'The severity of an `eslint-disable` comment that does nothing (a warning by default).', anyOf: [{ type: 'boolean' }, severity] },
+      reportUnusedInlineConfigs: { description: 'The severity of a configuration comment that changes nothing (off by default).', ...severity },
+    },
+    additionalProperties: false,
+  },
+  settings: { description: 'The shared settings rules read.', type: 'object' },
+};
 const schema = {
   $schema: 'http://json-schema.org/draft-07/schema#',
   title: 'veslint',
-  description: 'A JSON configuration of veslint, for every file of the run (`veslint --config <file>.json`).',
+  description: 'A JSON configuration of veslint (`veslint --config <file>.json`).',
   type: 'object',
   required: ['rules'],
   properties: {
     $schema: { type: 'string' },
-    rules: {
-      description: 'The rules, each with its severity or with a list of its severity and its options.',
-      type: 'object',
-      properties: rules,
-      // A rule veslint does not have is skipped, with a warning when it is on.
-      additionalProperties: { $ref: '#/definitions/off', errorMessage: 'veslint does not have this rule.' },
-    },
+    rules: rulesSection,
     ignores: { ...strings, description: 'The files that are not linted: patterns as in the `ignores` of an ESLint configuration (`dist/`, `**/*.gen.ts`, `!dist/keep.ts`), relative to the folder of this file.' },
-    languageOptions: {
-      type: 'object',
-      properties: {
-        ecmaVersion: { anyOf: [{ type: 'number' }, { const: 'latest' }] },
-        sourceType: { enum: ['module', 'script', 'commonjs'] },
-        globals: { description: 'The global variables: whether each one can be written.', type: 'object', additionalProperties: { enum: [true, false, 'true', 'false', 'writable', 'writeable', 'readonly', 'readable', 'off', null] } },
-        parserOptions,
+    overrides: {
+      description: 'Sections for some files, merged over those of every file, in order, as the objects of an ESLint configuration are: a severity alone keeps the options of the rule.',
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          name: { type: 'string' },
+          files: { description: 'The files: patterns as in the `files` of an ESLint configuration (`**/*.test.ts`, `src/**`), relative to the folder of this file; a list of patterns inside the list is for the files that match all of them.', type: 'array', minItems: 1, items: { anyOf: [{ type: 'string' }, strings] } },
+          ignores: { ...strings, description: 'The files of `files` these sections are not for.' },
+          rules: { $ref: '#/properties/rules' },
+          ...sections,
+        },
+        additionalProperties: false,
       },
     },
-    linterOptions: {
-      type: 'object',
-      properties: {
-        noInlineConfig: { type: 'boolean', description: 'Comments neither turn rules off nor configure them.' },
-        reportUnusedDisableDirectives: { description: 'The severity of an `eslint-disable` comment that does nothing (a warning by default).', anyOf: [{ type: 'boolean' }, severity] },
-        reportUnusedInlineConfigs: { description: 'The severity of a configuration comment that changes nothing (off by default).', ...severity },
-      },
-      additionalProperties: false,
-    },
-    settings: { description: 'The shared settings rules read.', type: 'object' },
+    ...sections,
     // What else the output of `eslint --print-config` has.
     plugins: { ...strings, description: 'The plugins of the configuration, as `eslint --print-config` lists them.' },
     language: { type: 'string' },
