@@ -72,9 +72,9 @@ fn (mut c Checker) lint_import_x_no_relative_parent_imports(root C.vt_node, abs_
 		if modules.kind(relative) != .parent {
 			continue
 		}
-		names := relative.split(os.path_separator)
+		parts := relative.split(os.path_separator)
 		mut levels := 0
-		for levels < names.len && names[levels] == '..' {
+		for levels < parts.len && parts[levels] == '..' {
 			levels++
 		}
 		if levels > o.max_levels {

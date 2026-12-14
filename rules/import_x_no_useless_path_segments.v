@@ -1,6 +1,5 @@
 module rules
 
-import estree
 import importx
 import json2
 import jsregexp
@@ -35,8 +34,8 @@ fn ix_relative_path(path string) string {
 	return if first in ['.', '..'] { stripped } else { './' + stripped }
 }
 
-fn ix_count_parents(names []string) int {
-	return names.filter(it == '..').len
+fn ix_count_parents(parts []string) int {
+	return parts.filter(it == '..').len
 }
 
 // IxUselessSegments is the rule at work on a file.
@@ -59,9 +58,9 @@ fn (mut u IxUselessSegments) is_below_alias(import_dir string, path string) bool
 	}
 	outer := importx.dirname(target)
 	prefix := importx.posix_dirname(import_dir)
-	mut names := os.ls(outer) or { return false }
-	names.sort()
-	for name in names {
+	mut entries := os.ls(outer) or { return false }
+	entries.sort()
+	for name in entries {
 		file := importx.join(outer, name)
 		if os.is_file(file) && !os.is_link(file) && u.modules.path('${prefix}/${name}') == file {
 			return true
@@ -125,16 +124,16 @@ fn (mut u IxUselessSegments) proposed(request string) ?string {
 	if found == '' {
 		return none
 	}
-	names := request.split('/')
-	parents := ix_count_parents(names)
+	parts := request.split('/')
+	parents := ix_count_parents(parts)
 	expected := ix_count_parents(importx.relative(u.dir, found).split(os.path_separator))
 	diff := parents - expected
 	if diff <= 0 {
 		return none
 	}
-	mut kept := names[..expected].clone()
-	if parents + diff < names.len {
-		kept << names[parents + diff..]
+	mut kept := parts[..expected].clone()
+	if parents + diff < parts.len {
+		kept << parts[parents + diff..]
 	}
 	return ix_relative_path(kept.join('/'))
 }

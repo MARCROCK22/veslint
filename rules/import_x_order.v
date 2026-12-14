@@ -618,8 +618,8 @@ fn (l &IxOrderLint) may_disable() bool {
 		if rest == '' {
 			return true
 		}
-		names := sfcs_trim_start(rest)
-		if names.len < rest.len && names.contains(import_x_order) {
+		rule_text := sfcs_trim_start(rest)
+		if rule_text.len < rest.len && rule_text.contains(import_x_order) {
 			return true
 		}
 	}
@@ -910,13 +910,13 @@ fn ix_compare_names(a string, b string) int {
 fn (l &IxOrderLint) alphabetize(mut entries []IxEntry, which []int) {
 	t, options := l.t, l.options
 	items := entries.clone()
-	names := items.map(if options.case_insensitive { vue_js_to_lower(it.value) } else { it.value })
-	sorted := ix_stable_sorted(which, fn [t, options, items, names] (a &int, b &int) int {
+	texts := items.map(if options.case_insensitive { vue_js_to_lower(it.value) } else { it.value })
+	sorted := ix_stable_sorted(which, fn [t, options, items, texts] (a &int, b &int) int {
 		x, y := items[*a], items[*b]
 		if x.rank != y.rank {
 			return if x.rank < y.rank { -1 } else { 1 }
 		}
-		mut result := ix_compare_names(names[*a], names[*b])
+		mut result := ix_compare_names(texts[*a], texts[*b])
 		if options.alphabetize != 'asc' {
 			result = -result
 		}
@@ -1013,7 +1013,7 @@ fn (mut l IxOrderLint) is_cjs_exports(node int) bool {
 // them.
 fn (mut l IxOrderLint) cjs_export_name(node int) string {
 	t := l.t
-	mut names := []string{}
+	mut parts := []string{}
 	mut root := node
 	mut parent := -1
 	for t.typ(root) == .member_expression {
@@ -1021,7 +1021,7 @@ fn (mut l IxOrderLint) cjs_export_name(node int) string {
 		if t.typ(property) != .identifier {
 			return ''
 		}
-		names.prepend(prm_name(t, property))
+		parts.prepend(prm_name(t, property))
 		parent = root
 		root = prm_child(t, root, .object)
 	}
@@ -1029,10 +1029,10 @@ fn (mut l IxOrderLint) cjs_export_name(node int) string {
 		return ''
 	}
 	if l.is_cjs_exports(root) {
-		return names.join('.')
+		return parts.join('.')
 	}
 	if l.is_cjs_exports(parent) {
-		return names[1..].join('.')
+		return parts[1..].join('.')
 	}
 	return ''
 }
