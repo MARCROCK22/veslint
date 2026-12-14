@@ -9,7 +9,7 @@ const { VeslintServer } = require('../lib/server');
 const { runVeslint } = require('../lib/runner');
 
 const root = path.resolve(__dirname, '../../..');
-const binary = path.join(root, 'veslint');
+const binary = path.join(root, process.platform === 'win32' ? 'veslint.exe' : 'veslint');
 const fixture = path.join(root, 'tests/config');
 const built = fs.existsSync(binary);
 
@@ -59,7 +59,8 @@ test('a server that dies fails its requests, and the next request starts another
   assert.ok(answer.stdout.length > 0);
 });
 
-test('a binary without the server mode, and one that does not answer', async t => {
+// The binaries are shell scripts, which Windows does not run.
+test('a binary without the server mode, and one that does not answer', { skip: process.platform === 'win32' }, async t => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'veslint-fake-'));
   const old = path.join(directory, 'old');
   fs.writeFileSync(old, '#!/bin/sh\necho "veslint: unknown option: $1" >&2\necho "usage: veslint <file.ts>..." >&2\nexit 2\n');

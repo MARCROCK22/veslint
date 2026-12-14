@@ -13,7 +13,7 @@ const updater = require('../lib/updater');
 const { create, memento } = require('./vscode-stub');
 
 const root = path.resolve(__dirname, '../../..');
-const binary = path.join(root, 'veslint');
+const binary = path.join(root, process.platform === 'win32' ? 'veslint.exe' : 'veslint');
 const linux = process.platform === 'linux' && process.arch === 'x64';
 
 test('the package of each platform', () => {
@@ -50,7 +50,7 @@ function fakeRelease(t, version, says = version) {
   const name = `veslint-${version}-linux-x64`;
   fs.mkdirSync(path.join(dir, name));
   fs.writeFileSync(path.join(dir, name, 'veslint'), `#!/bin/sh\necho "veslint ${says}"\n`, { mode: 0o755 });
-  execFileSync('tar', ['-czf', path.join(dir, `${name}.tar.gz`), '-C', dir, name]);
+  execFileSync('tar', ['-czf', `${name}.tar.gz`, name], { cwd: dir });
   const url = `https://example.invalid/${name}.tar.gz`;
   const fetchImpl = async target => {
     if (target === url) {
@@ -99,6 +99,20 @@ test('installing a release, and the next one', { skip: !linux }, async t => {
   // The version before is removed, and the archive is not kept.
   assert.deepEqual(fs.readdirSync(path.join(storage, 'versions')), ['1.1.0']);
   assert.deepEqual(fs.readdirSync(storage).sort(), ['current.json', 'versions']);
+});
+
+test('installing a release on Windows, with the tar of the system', { skip: process.platform !== 'win32' || !fs.existsSync(binary) }, async t => {
+  const [storage, dir] = ['storage', 'release'].map(name => fs.mkdtempSync(path.join(os.tmpdir(), `veslint-${name}-`)));
+  t.after(() => [storage, dir].forEach(directory => fs.rmSync(directory, { recursive: true, force: true })));
+  const version = await updater.binaryVersion(binary, root);
+  const name = `veslint-${version}-win32-x64`;
+  fs.mkdirSync(path.join(dir, name));
+  fs.copyFileSync(binary, path.join(dir, name, 'veslint.exe'));
+  execFileSync(path.join(process.env.SystemRoot, 'System32', 'tar.exe'), ['-a', '-cf', `${name}.zip`, name], { cwd: dir });
+  const bytes = fs.readFileSync(path.join(dir, `${name}.zip`));
+  const fetchImpl = async () => ({ ok: true, status: 200, arrayBuffer: async () => bytes });
+  const current = await updater.install({ version, assets: new Map([[`${name}.zip`, 'zip']]) }, storage, { fetchImpl, arch: 'x64' });
+  assert.equal(await updater.binaryVersion(current.binary, root), version);
 });
 
 test('a package whose binary is another version is not installed', { skip: !linux }, async t => {
