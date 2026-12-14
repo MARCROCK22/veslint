@@ -1,0 +1,35 @@
+name: "Try: the extension on Windows"
+on:
+  push:
+    branches: [win-probe]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      MSYS: winsymlinks:nativestrict
+    steps:
+      - run: git config --global core.symlinks true
+        shell: bash
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49179659375 -n windows -D zip
+          cd zip && unzip -q *.zip && ls && cd ..
+          find zip -name veslint.exe -exec cp {} . \;
+          npm ci --no-audit --no-fund
+          tests/oracles/setup.sh
+      - working-directory: editors/vscode
+        shell: bash
+        run: npm test
