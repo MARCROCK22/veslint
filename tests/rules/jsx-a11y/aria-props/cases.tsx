@@ -1,0 +1,20 @@
+declare const props: any;
+export const cases = [
+	<div />,
+	<div aria="wee" />,
+	<div abcARIAdef="true" />,
+	<div aria-activedescendant="foo" />,
+	<div {...props} />,
+	<div aria-="foobar" />,
+	<div aria-labeledby="foobar" />,
+	<div aria-skldjfaria-klajsd="foobar" />,
+	<div aria-LABEL="x" />,
+	<div aria-vlauemin={1} />,
+	<div aria-row={1} />,
+	<div aria-colount={1} />,
+	<div aria-lable="x" />,
+	<div aria-ownd="x" />,
+	<div aria-é="x" />,
+	<Foo aria-foo:bar="x" />,
+	<div aria-valuemix="x" aria-valuemex="y" aria-hid />,
+];

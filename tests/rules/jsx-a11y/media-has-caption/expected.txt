@@ -1,0 +1,11 @@
+tests/rules/jsx-a11y/media-has-caption/cases.tsx:4:2	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.
+tests/rules/jsx-a11y/media-has-caption/cases.tsx:5:2	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.
+tests/rules/jsx-a11y/media-has-caption/cases.tsx:8:2	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.
+tests/rules/jsx-a11y/media-has-caption/cases.tsx:9:2	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.
+tests/rules/jsx-a11y/media-has-caption/cases.tsx:10:2	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.
+tests/rules/jsx-a11y/media-has-caption/cases.tsx:13:2	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.
+tests/rules/jsx-a11y/media-has-caption/cases.tsx:15:2	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.
+tests/rules/jsx-a11y/media-has-caption/cases.tsx:17:2	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.
+tests/rules/jsx-a11y/media-has-caption/cases.tsx:18:2	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.
+tests/rules/jsx-a11y/media-has-caption/components/cases.tsx:1:23	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.
+tests/rules/jsx-a11y/media-has-caption/components/cases.tsx:1:118	jsx-a11y/media-has-caption	error	Media elements such as <audio> and <video> must have a <track> for captions.

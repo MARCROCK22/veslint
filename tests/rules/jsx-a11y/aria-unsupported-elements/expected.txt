@@ -1,0 +1,6 @@
+tests/rules/jsx-a11y/aria-unsupported-elements/cases.tsx:4:2	jsx-a11y/aria-unsupported-elements	error	This element does not support ARIA roles, states and properties. Try removing the prop 'aria-hidden'.
+tests/rules/jsx-a11y/aria-unsupported-elements/cases.tsx:5:2	jsx-a11y/aria-unsupported-elements	error	This element does not support ARIA roles, states and properties. Try removing the prop 'role'.
+tests/rules/jsx-a11y/aria-unsupported-elements/cases.tsx:5:2	jsx-a11y/aria-unsupported-elements	error	This element does not support ARIA roles, states and properties. Try removing the prop 'aria-hidden'.
+tests/rules/jsx-a11y/aria-unsupported-elements/cases.tsx:5:2	jsx-a11y/aria-unsupported-elements	error	This element does not support ARIA roles, states and properties. Try removing the prop 'aria-label'.
+tests/rules/jsx-a11y/aria-unsupported-elements/cases.tsx:6:2	jsx-a11y/aria-unsupported-elements	error	This element does not support ARIA roles, states and properties. Try removing the prop 'role'.
+tests/rules/jsx-a11y/aria-unsupported-elements/cases.tsx:9:2	jsx-a11y/aria-unsupported-elements	error	This element does not support ARIA roles, states and properties. Try removing the prop 'aria-hidden'.

@@ -1,0 +1,4 @@
+tests/rules/jsx-a11y/html-has-lang/cases.tsx:7:2	jsx-a11y/html-has-lang	error	<html> elements must have the lang prop.
+tests/rules/jsx-a11y/html-has-lang/cases.tsx:8:2	jsx-a11y/html-has-lang	error	<html> elements must have the lang prop.
+tests/rules/jsx-a11y/html-has-lang/cases.tsx:9:2	jsx-a11y/html-has-lang	error	<html> elements must have the lang prop.
+tests/rules/jsx-a11y/html-has-lang/cases.tsx:10:2	jsx-a11y/html-has-lang	error	<html> elements must have the lang prop.

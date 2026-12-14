@@ -1,0 +1,4 @@
+tests/rules/jsx-a11y/no-distracting-elements/cases.tsx:1:32	jsx-a11y/no-distracting-elements	error	Do not use <marquee> elements as they can create visual accessibility issues and are deprecated.
+tests/rules/jsx-a11y/no-distracting-elements/cases.tsx:1:45	jsx-a11y/no-distracting-elements	error	Do not use <marquee> elements as they can create visual accessibility issues and are deprecated.
+tests/rules/jsx-a11y/no-distracting-elements/cases.tsx:1:75	jsx-a11y/no-distracting-elements	error	Do not use <blink> elements as they can create visual accessibility issues and are deprecated.
+tests/rules/jsx-a11y/no-distracting-elements/elements/cases.tsx:1:36	jsx-a11y/no-distracting-elements	error	Do not use <blink> elements as they can create visual accessibility issues and are deprecated.

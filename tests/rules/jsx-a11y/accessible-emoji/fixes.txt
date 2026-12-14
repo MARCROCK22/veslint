@@ -1,0 +1,8 @@
+tests/rules/jsx-a11y/accessible-emoji/cases.tsx:2:2	jsx-a11y/accessible-emoji	error	Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby.	end	2	7
+tests/rules/jsx-a11y/accessible-emoji/cases.tsx:3:2	jsx-a11y/accessible-emoji	error	Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby.	end	3	7
+tests/rules/jsx-a11y/accessible-emoji/cases.tsx:7:2	jsx-a11y/accessible-emoji	error	Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby.	end	7	27
+tests/rules/jsx-a11y/accessible-emoji/cases.tsx:13:2	jsx-a11y/accessible-emoji	error	Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby.	end	13	7
+tests/rules/jsx-a11y/accessible-emoji/cases.tsx:14:2	jsx-a11y/accessible-emoji	error	Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby.	end	14	7
+tests/rules/jsx-a11y/accessible-emoji/cases.tsx:21:2	jsx-a11y/accessible-emoji	error	Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby.	end	21	7
+tests/rules/jsx-a11y/accessible-emoji/cases.tsx:23:2	jsx-a11y/accessible-emoji	error	Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby.	end	23	7
+tests/rules/jsx-a11y/accessible-emoji/cases.tsx:26:2	jsx-a11y/accessible-emoji	error	Emojis should be wrapped in <span>, have role="img", and have an accessible description with aria-label or aria-labelledby.	end	26	7

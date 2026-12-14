@@ -1,0 +1,12 @@
+tests/rules/jsx-a11y/aria-role/cases.tsx:7:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/cases.tsx:8:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/cases.tsx:9:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/cases.tsx:10:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/cases.tsx:11:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/cases.tsx:12:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/cases.tsx:14:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/cases.tsx:15:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/cases.tsx:19:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/cases.tsx:20:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/ignore/cases.tsx:3:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.
+tests/rules/jsx-a11y/aria-role/ignore/cases.tsx:6:7	jsx-a11y/aria-role	error	Elements with ARIA roles must use a valid, non-abstract ARIA role.

@@ -1,0 +1,13 @@
+tests/rules/jsx-a11y/no-noninteractive-tabindex/cases.tsx:4:7	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/cases.tsx:5:7	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/cases.tsx:13:7	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/cases.tsx:14:13	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/cases.tsx:19:22	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/cases.tsx:20:18	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/cases.tsx:21:11	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/options/cases.tsx:4:23	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/options/cases.tsx:6:7	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/options/cases.tsx:8:24	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/options/cases.tsx:10:22	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/options/cases.tsx:13:12	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.
+tests/rules/jsx-a11y/no-noninteractive-tabindex/options/cases.tsx:15:26	jsx-a11y/no-noninteractive-tabindex	error	`tabIndex` should only be declared on interactive elements.

@@ -1,0 +1,7 @@
+tests/rules/jsx-a11y/no-aria-hidden-on-focusable/cases.tsx:4:2	jsx-a11y/no-aria-hidden-on-focusable	error	aria-hidden="true" must not be set on focusable elements.
+tests/rules/jsx-a11y/no-aria-hidden-on-focusable/cases.tsx:5:2	jsx-a11y/no-aria-hidden-on-focusable	error	aria-hidden="true" must not be set on focusable elements.
+tests/rules/jsx-a11y/no-aria-hidden-on-focusable/cases.tsx:10:2	jsx-a11y/no-aria-hidden-on-focusable	error	aria-hidden="true" must not be set on focusable elements.
+tests/rules/jsx-a11y/no-aria-hidden-on-focusable/cases.tsx:14:2	jsx-a11y/no-aria-hidden-on-focusable	error	aria-hidden="true" must not be set on focusable elements.
+tests/rules/jsx-a11y/no-aria-hidden-on-focusable/cases.tsx:16:2	jsx-a11y/no-aria-hidden-on-focusable	error	aria-hidden="true" must not be set on focusable elements.
+tests/rules/jsx-a11y/no-aria-hidden-on-focusable/cases.tsx:18:2	jsx-a11y/no-aria-hidden-on-focusable	error	aria-hidden="true" must not be set on focusable elements.
+tests/rules/jsx-a11y/no-aria-hidden-on-focusable/cases.tsx:19:2	jsx-a11y/no-aria-hidden-on-focusable	error	aria-hidden="true" must not be set on focusable elements.

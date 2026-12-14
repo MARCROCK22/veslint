@@ -1,0 +1,9 @@
+tests/rules/jsx-a11y/click-events-have-key-events/cases.tsx:3:2	jsx-a11y/click-events-have-key-events	error	Visible, non-interactive elements with click handlers must have at least one keyboard listener.	end	3	32
+tests/rules/jsx-a11y/click-events-have-key-events/cases.tsx:7:2	jsx-a11y/click-events-have-key-events	error	Visible, non-interactive elements with click handlers must have at least one keyboard listener.	end	7	49
+tests/rules/jsx-a11y/click-events-have-key-events/cases.tsx:10:2	jsx-a11y/click-events-have-key-events	error	Visible, non-interactive elements with click handlers must have at least one keyboard listener.	end	10	52
+tests/rules/jsx-a11y/click-events-have-key-events/cases.tsx:13:2	jsx-a11y/click-events-have-key-events	error	Visible, non-interactive elements with click handlers must have at least one keyboard listener.	end	13	43
+tests/rules/jsx-a11y/click-events-have-key-events/cases.tsx:14:2	jsx-a11y/click-events-have-key-events	error	Visible, non-interactive elements with click handlers must have at least one keyboard listener.	end	14	31
+tests/rules/jsx-a11y/click-events-have-key-events/cases.tsx:15:2	jsx-a11y/click-events-have-key-events	error	Visible, non-interactive elements with click handlers must have at least one keyboard listener.	end	15	21
+tests/rules/jsx-a11y/click-events-have-key-events/cases.tsx:20:2	jsx-a11y/click-events-have-key-events	error	Visible, non-interactive elements with click handlers must have at least one keyboard listener.	end	20	30
+tests/rules/jsx-a11y/click-events-have-key-events/cases.tsx:22:2	jsx-a11y/click-events-have-key-events	error	Visible, non-interactive elements with click handlers must have at least one keyboard listener.	end	22	43
+tests/rules/jsx-a11y/click-events-have-key-events/cases.tsx:29:2	jsx-a11y/click-events-have-key-events	error	Visible, non-interactive elements with click handlers must have at least one keyboard listener.	end	29	35

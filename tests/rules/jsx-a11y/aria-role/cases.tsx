@@ -1,0 +1,23 @@
+declare const foo: any;
+export const cases = [
+	<div />,
+	<div role="button" />,
+	<div role={foo} />,
+	<div role={undefined} />,
+	<div role={null} />,
+	<div role />,
+	<div role="" />,
+	<div role="datepicker" />,
+	<div role="range" />,
+	<div role="Button" />,
+	<div role="button row" />,
+	<div role="button  row" />,
+	<div role="tabpanel row foobar" />,
+	<div role={`button`} />,
+	<div role={foo || 'foobar'} />,
+	<div role={['button']} />,
+	<div ROLE="foobar" />,
+	<Foo role="foobar" />,
+	<div role="doc-abstract" />,
+	<div role="graphics-document document" />,
+];

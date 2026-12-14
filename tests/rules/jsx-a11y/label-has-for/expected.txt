@@ -1,0 +1,12 @@
+tests/rules/jsx-a11y/label-has-for/cases.tsx:6:2	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id
+tests/rules/jsx-a11y/label-has-for/cases.tsx:7:2	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id
+tests/rules/jsx-a11y/label-has-for/cases.tsx:9:2	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id
+tests/rules/jsx-a11y/label-has-for/cases.tsx:10:2	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id
+tests/rules/jsx-a11y/label-has-for/cases.tsx:11:2	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id
+tests/rules/jsx-a11y/label-has-for/children/cases.tsx:2:63	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id
+tests/rules/jsx-a11y/label-has-for/children/cases.tsx:2:79	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: nesting, id
+tests/rules/jsx-a11y/label-has-for/every/cases.tsx:1:46	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: id
+tests/rules/jsx-a11y/label-has-for/every/cases.tsx:1:72	jsx-a11y/label-has-for	error	Form label must have ALL of the following types of associated control: id
+tests/rules/jsx-a11y/label-has-for/id/cases.tsx:1:46	jsx-a11y/label-has-for	error	Form label must have the following type of associated control: id
+tests/rules/jsx-a11y/label-has-for/nesting/cases.tsx:1:23	jsx-a11y/label-has-for	error	Form label must have the following type of associated control: nesting
+tests/rules/jsx-a11y/label-has-for/some/cases.tsx:1:72	jsx-a11y/label-has-for	error	Form label must have ANY of the following types of associated control: nesting, id
