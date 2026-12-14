@@ -124,6 +124,14 @@ function installed(storage) {
 }
 
 /**
+ * The `tar` that unpacks a release. On Windows it is the one of the system: the first of the PATH may
+ * be GNU's (Git for Windows), which reads no zip and takes `C:` for a host.
+ */
+function tar(platform) {
+  return platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
+}
+
+/**
  * Installs the package of the release for this platform in `storage` (`versions/<version>`), checks
  * that the binary runs and gives its version, and makes it the installed one; the other versions
  * are removed. Gives what `installed` gives.
@@ -144,7 +152,7 @@ async function install(release, storage, { fetchImpl = fetch, platform = process
   try {
     fs.rmSync(target, { recursive: true, force: true });
     fs.mkdirSync(target, { recursive: true });
-    const unpacked = await run('tar', ['-xf', archive, '-C', target], { timeout: 120000 });
+    const unpacked = await run(tar(platform), ['-xf', archive, '-C', target], { timeout: 120000 });
     if (unpacked.code !== 0) throw new Error(`unpacking ${name}${pkg.extension}: ${unpacked.stderr.trim() || unpacked.error?.message || `tar exited with ${unpacked.code}`}`);
   } finally {
     fs.rmSync(archive, { force: true });
