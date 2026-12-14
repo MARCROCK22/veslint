@@ -1310,6 +1310,18 @@ veslint_batched() {
 	return $code
 }
 
+# The rules of eslint-plugin-import-x on a project whose TypeScript, Vue and Svelte modules import each
+# other (tests/import-x-lint/project), with the settings of its config.json: what ESLint gives
+# (tests/import-x-lint/expected.txt, pinned by its pin.sh).
+code=0
+(cd tests/import-x-lint/project && ../../../veslint --config ../config.json --fixes outside src) > "$TMP/import-x.out" 2> "$TMP/import-x.err" || code=$?
+if [[ $code -eq 1 ]] && diff -u tests/import-x-lint/expected.txt <(sorted < "$TMP/import-x.out"); then
+	ok "import-x on a project: ESLint's problems, fixes and suggestions ($(wc -l < tests/import-x-lint/expected.txt) lines)"
+else
+	ko "import-x on a project: not ESLint's problems (code $code)"
+	cat "$TMP/import-x.err"
+fi
+
 phase "directives, --fix, configurations and the command line"
 # `eslint --print-config`: numeric severities, the core require-await rule turned off and rules of
 # other plugins), with every rule of tests/rules and its default options.
