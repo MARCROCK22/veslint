@@ -4545,7 +4545,12 @@ fn sort_rule_findings(findings []Finding, places map[string]int, added []string)
 			at := added.index(f.rule)
 			places.len + if at >= 0 { at } else { added.len + (rule_order[f.rule] or { -1 }) }
 		}
-		ranks << (rule_phases[f.rule] or { 1 }) * max_rule_rank + place
+		phase := if f.rule == import_x_no_unused_modules && f.message_id == 'unused' {
+			unused_export_phase
+		} else {
+			rule_phases[f.rule] or { 1 }
+		}
+		ranks << phase * max_rule_rank + place
 	}
 	mut order := []int{len: findings.len, init: index}
 	order.sort_with_compare(fn [findings, ranks] (a &int, b &int) int {
@@ -4566,23 +4571,42 @@ fn sort_rule_findings(findings []Finding, places map[string]int, added []string)
 // the start of the program, the nodes on the way in, the ones on the way out and the end.
 const rule_phases = rule_event_places()
 
+// unused_export_phase is the place of the reports no-unused-modules gives for the exports, which it
+// does on the way in; the one its event in rule_events is of, for a file with none, is at the end.
+const unused_export_phase = event_place(event_type_places(), 'enter ExportNamedDeclaration')
+
 fn rule_event_places() map[string]int {
-	types := first_indexes(event_node_types)
-	last := 2 * event_node_types.len + 1
+	types := event_type_places()
 	mut places := map[string]int{}
 	for rule, event in rule_events {
-		type_place := types[event.all_after(' ')] or { 0 }
-		places[rule] = if event == 'start' {
-			0
-		} else if event == 'end' {
-			last
-		} else if event.starts_with('enter ') {
-			1 + type_place
-		} else {
-			last - 1 - type_place
-		}
+		places[rule] = event_place(types, event)
 	}
 	return places
+}
+
+// event_type_places are the places of event_node_types. The imports and the exports have one: none of them
+// starts where another does, so that two rules that report at one are in the order of the configuration.
+fn event_type_places() map[string]int {
+	mut types := first_indexes(event_node_types)
+	place := types['ExportNamedDeclaration'] or { 0 }
+	for name in ['ImportDeclaration', 'ExportAllDeclaration', 'ExportDefaultDeclaration'] {
+		types[name] = place
+	}
+	return types
+}
+
+fn event_place(types map[string]int, event string) int {
+	type_place := types[event.all_after(' ')] or { 0 }
+	last := 2 * event_node_types.len + 1
+	return if event == 'start' {
+		0
+	} else if event == 'end' {
+		last
+	} else if event.starts_with('enter ') {
+		1 + type_place
+	} else {
+		last - 1 - type_place
+	}
 }
 
 // max_rule_rank is more than the places of the rules of a configuration.
