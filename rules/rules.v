@@ -867,6 +867,11 @@ pub const regexp_no_legacy_features = 'regexp/no-legacy-features'
 pub const regexp_no_useless_dollar_replacements = 'regexp/no-useless-dollar-replacements'
 pub const regexp_grapheme_string_literal = 'regexp/grapheme-string-literal'
 pub const stylistic_indent = '@stylistic/indent'
+pub const react_hooks_rules_of_hooks = 'react-hooks/rules-of-hooks'
+pub const react_hooks_exhaustive_deps = 'react-hooks/exhaustive-deps'
+pub const react_jsx_key = 'react/jsx-key'
+pub const react_jsx_no_target_blank = 'react/jsx-no-target-blank'
+pub const jsx_a11y_alt_text = 'jsx-a11y/alt-text'
 pub const regexp_no_useless_escape = 'regexp/no-useless-escape'
 pub const regexp_no_useless_range = 'regexp/no-useless-range'
 pub const regexp_no_useless_string_literal = 'regexp/no-useless-string-literal'
@@ -1191,10 +1196,11 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	regexp_no_trivially_nested_quantifier, regexp_no_invisible_character,
 	regexp_no_useless_character_class, regexp_no_missing_g_flag, regexp_no_legacy_features,
 	regexp_no_useless_dollar_replacements, regexp_grapheme_string_literal, stylistic_indent,
-	regexp_no_useless_escape, regexp_no_useless_range, regexp_no_useless_string_literal,
-	regexp_no_useless_two_nums_quantifier, regexp_prefer_named_backreference,
-	regexp_prefer_named_capture_group, regexp_prefer_plus_quantifier,
-	regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
+	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
+	jsx_a11y_alt_text, regexp_no_useless_escape, regexp_no_useless_range,
+	regexp_no_useless_string_literal, regexp_no_useless_two_nums_quantifier,
+	regexp_prefer_named_backreference, regexp_prefer_named_capture_group,
+	regexp_prefer_plus_quantifier, regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
 	regexp_prefer_unicode_codepoint_escapes, regexp_sort_flags, regexp_strict,
 	regexp_no_misleading_unicode_character, regexp_no_useless_non_capturing_group,
 	regexp_prefer_quantifier, regexp_prefer_range, regexp_unicode_escape, regexp_unicode_property,
@@ -1438,10 +1444,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	regexp_no_standalone_backslash, regexp_hexadecimal_escape, regexp_letter_case, regexp_no_lazy_ends,
 	regexp_no_obscure_range, regexp_no_trivially_nested_quantifier, regexp_no_invisible_character,
 	regexp_no_useless_character_class, regexp_grapheme_string_literal, stylistic_indent,
-	regexp_no_useless_escape, regexp_no_useless_range, regexp_no_useless_string_literal,
-	regexp_no_useless_two_nums_quantifier, regexp_prefer_named_backreference,
-	regexp_prefer_named_capture_group, regexp_prefer_plus_quantifier,
-	regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
+	react_hooks_rules_of_hooks, react_hooks_exhaustive_deps, react_jsx_key, react_jsx_no_target_blank,
+	jsx_a11y_alt_text, regexp_no_useless_escape, regexp_no_useless_range,
+	regexp_no_useless_string_literal, regexp_no_useless_two_nums_quantifier,
+	regexp_prefer_named_backreference, regexp_prefer_named_capture_group,
+	regexp_prefer_plus_quantifier, regexp_prefer_question_quantifier, regexp_prefer_star_quantifier,
 	regexp_prefer_unicode_codepoint_escapes, regexp_sort_flags, regexp_strict,
 	regexp_no_misleading_unicode_character, regexp_no_useless_non_capturing_group,
 	regexp_prefer_quantifier, regexp_prefer_range, regexp_unicode_escape, regexp_unicode_property,
@@ -2333,6 +2340,11 @@ pub const default_options = {
 	regexp_no_useless_dollar_replacements:               '[]'
 	regexp_grapheme_string_literal:                      '[]'
 	stylistic_indent:                                    '[4,{"SwitchCase":1,"VariableDeclarator":1,"outerIIFEBody":1,"assignmentOperator":1,"FunctionDeclaration":{"parameters":1,"body":1,"returnType":1},"FunctionExpression":{"parameters":1,"body":1,"returnType":1},"StaticBlock":{"body":1},"CallExpression":{"arguments":1},"MemberExpression":1,"ArrayExpression":1,"ObjectExpression":1,"ImportDeclaration":1,"flatTernaryExpressions":false,"offsetTernaryExpressions":false,"ignoredNodes":[],"ignoreComments":false,"tabLength":4}]'
+	react_hooks_rules_of_hooks:                          '[]'
+	react_hooks_exhaustive_deps:                         '[]'
+	react_jsx_key:                                       '[]'
+	react_jsx_no_target_blank:                           '[]'
+	jsx_a11y_alt_text:                                   '[]'
 	regexp_no_useless_escape:                            '[]'
 	regexp_no_useless_range:                             '[]'
 	regexp_no_useless_string_literal:                    '[]'
@@ -3454,6 +3466,11 @@ pub fn message(rule string, finding Finding) string {
 		regexp_no_useless_dollar_replacements { regexp_no_useless_dollar_replacements_messages }
 		regexp_grapheme_string_literal { regexp_grapheme_string_literal_messages }
 		stylistic_indent { sti_messages }
+		react_hooks_rules_of_hooks { rhr_messages }
+		react_hooks_exhaustive_deps { rhe_messages }
+		react_jsx_key { rjk_messages }
+		react_jsx_no_target_blank { rtb_messages }
+		jsx_a11y_alt_text { jalt_messages }
 		regexp_no_useless_escape { regexp_no_useless_escape_messages }
 		regexp_no_useless_range { regexp_no_useless_range_messages }
 		regexp_no_useless_string_literal { regexp_no_useless_string_literal_messages }
@@ -6388,6 +6405,21 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		stylistic_indent {
 			return c.lint_stylistic_indent(root, abs_path, mut stats)!
+		}
+		react_hooks_rules_of_hooks {
+			return c.lint_react_hooks_rules_of_hooks(root, abs_path, mut stats)!
+		}
+		react_hooks_exhaustive_deps {
+			return c.lint_react_hooks_exhaustive_deps(root, abs_path, mut stats)!
+		}
+		react_jsx_key {
+			return c.lint_react_jsx_key(root, abs_path, mut stats)!
+		}
+		react_jsx_no_target_blank {
+			return c.lint_react_jsx_no_target_blank(root, abs_path, mut stats)!
+		}
+		jsx_a11y_alt_text {
+			return c.lint_jsx_a11y_alt_text(root, abs_path, mut stats)!
 		}
 		regexp_no_useless_escape {
 			return c.lint_regexp_no_useless_escape(root, abs_path, mut stats)!

@@ -369,7 +369,9 @@ fn (mut a Analyzer) make_logical_right() {
 		match choice.kind {
 			'&&' {
 				a.fork_add(mut choice.false_fork, fork.head())
-				a.fork_add(mut choice.nullish_fork, fork.head())
+				if !a.react {
+					a.fork_add(mut choice.nullish_fork, fork.head())
+				}
 			}
 			'||' {
 				a.fork_add(mut choice.true_fork, fork.head())
@@ -625,7 +627,8 @@ fn (mut a Analyzer) make_first_throwable_path_in_try_or_catch_block() {
 	if isnil(context) || !context.thrown_fork.empty() {
 		return
 	}
-	if context.position != .try_ && (context.position != .catch_ || !context.has_finalizer) {
+	if context.position != .try_
+		&& (a.react || context.position != .catch_ || !context.has_finalizer) {
 		return
 	}
 	a.fork_add(mut context.thrown_fork, fork.head())

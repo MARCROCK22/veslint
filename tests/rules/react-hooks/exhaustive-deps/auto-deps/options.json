@@ -1,0 +1,1 @@
+[{ "additionalHooks": "useAutoEffect", "experimental_autoDependenciesHooks": ["useAutoEffect", "useMemo"] }]

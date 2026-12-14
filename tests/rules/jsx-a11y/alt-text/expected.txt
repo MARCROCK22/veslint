@@ -1,0 +1,40 @@
+tests/rules/jsx-a11y/alt-text/cases.tsx:4:2	jsx-a11y/alt-text	error	img elements must have an alt prop, either with meaningful text, or an empty string for decorative images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:5:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:9:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:10:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:11:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:12:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:13:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:16:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:17:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:18:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:20:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:21:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:22:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:23:2	jsx-a11y/alt-text	error	img elements must have an alt prop, either with meaningful text, or an empty string for decorative images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:25:2	jsx-a11y/alt-text	error	Invalid alt value for img. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:26:2	jsx-a11y/alt-text	error	Prefer alt="" over a presentational role. First rule of aria is to not use aria if it can be achieved via native HTML.
+tests/rules/jsx-a11y/alt-text/cases.tsx:27:2	jsx-a11y/alt-text	error	Prefer alt="" over a presentational role. First rule of aria is to not use aria if it can be achieved via native HTML.
+tests/rules/jsx-a11y/alt-text/cases.tsx:28:2	jsx-a11y/alt-text	error	img elements must have an alt prop, either with meaningful text, or an empty string for decorative images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:30:2	jsx-a11y/alt-text	error	The aria-label attribute must have a value. The alt attribute is preferred over aria-label for images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:31:2	jsx-a11y/alt-text	error	The aria-label attribute must have a value. The alt attribute is preferred over aria-label for images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:33:2	jsx-a11y/alt-text	error	The aria-labelledby attribute must have a value. The alt attribute is preferred over aria-labelledby for images.
+tests/rules/jsx-a11y/alt-text/cases.tsx:38:2	jsx-a11y/alt-text	error	Embedded <object> elements must have alternative text by providing inner text, aria-label or aria-labelledby props.
+tests/rules/jsx-a11y/alt-text/cases.tsx:40:2	jsx-a11y/alt-text	error	Embedded <object> elements must have alternative text by providing inner text, aria-label or aria-labelledby props.
+tests/rules/jsx-a11y/alt-text/cases.tsx:41:2	jsx-a11y/alt-text	error	Embedded <object> elements must have alternative text by providing inner text, aria-label or aria-labelledby props.
+tests/rules/jsx-a11y/alt-text/cases.tsx:44:2	jsx-a11y/alt-text	error	Embedded <object> elements must have alternative text by providing inner text, aria-label or aria-labelledby props.
+tests/rules/jsx-a11y/alt-text/cases.tsx:46:2	jsx-a11y/alt-text	error	Embedded <object> elements must have alternative text by providing inner text, aria-label or aria-labelledby props.
+tests/rules/jsx-a11y/alt-text/cases.tsx:48:2	jsx-a11y/alt-text	error	Embedded <object> elements must have alternative text by providing inner text, aria-label or aria-labelledby props.
+tests/rules/jsx-a11y/alt-text/cases.tsx:50:2	jsx-a11y/alt-text	error	Embedded <object> elements must have alternative text by providing inner text, aria-label or aria-labelledby props.
+tests/rules/jsx-a11y/alt-text/cases.tsx:53:2	jsx-a11y/alt-text	error	Each area of an image map must have a text alternative through the `alt`, `aria-label`, or `aria-labelledby` prop.
+tests/rules/jsx-a11y/alt-text/cases.tsx:54:2	jsx-a11y/alt-text	error	Each area of an image map must have a text alternative through the `alt`, `aria-label`, or `aria-labelledby` prop.
+tests/rules/jsx-a11y/alt-text/cases.tsx:57:2	jsx-a11y/alt-text	error	Each area of an image map must have a text alternative through the `alt`, `aria-label`, or `aria-labelledby` prop.
+tests/rules/jsx-a11y/alt-text/cases.tsx:59:2	jsx-a11y/alt-text	error	<input> elements with type="image" must have a text alternative through the `alt`, `aria-label`, or `aria-labelledby` prop.
+tests/rules/jsx-a11y/alt-text/cases.tsx:60:2	jsx-a11y/alt-text	error	<input> elements with type="image" must have a text alternative through the `alt`, `aria-label`, or `aria-labelledby` prop.
+tests/rules/jsx-a11y/alt-text/options/cases.tsx:4:2	jsx-a11y/alt-text	error	Image elements must have an alt prop, either with meaningful text, or an empty string for decorative images.
+tests/rules/jsx-a11y/alt-text/options/cases.tsx:5:2	jsx-a11y/alt-text	error	Invalid alt value for Image. Use alt="" for presentational images.
+tests/rules/jsx-a11y/alt-text/options/cases.tsx:7:2	jsx-a11y/alt-text	error	Prefer alt="" over a presentational role. First rule of aria is to not use aria if it can be achieved via native HTML.
+tests/rules/jsx-a11y/alt-text/options/cases.tsx:8:2	jsx-a11y/alt-text	error	<input> elements with type="image" must have a text alternative through the `alt`, `aria-label`, or `aria-labelledby` prop.
+tests/rules/jsx-a11y/alt-text/options/cases.tsx:9:2	jsx-a11y/alt-text	error	<input> elements with type="image" must have a text alternative through the `alt`, `aria-label`, or `aria-labelledby` prop.
+tests/rules/jsx-a11y/alt-text/options/cases.tsx:14:2	jsx-a11y/alt-text	error	<input> elements with type="image" must have a text alternative through the `alt`, `aria-label`, or `aria-labelledby` prop.
+tests/rules/jsx-a11y/alt-text/options/cases.tsx:15:2	jsx-a11y/alt-text	error	img elements must have an alt prop, either with meaningful text, or an empty string for decorative images.

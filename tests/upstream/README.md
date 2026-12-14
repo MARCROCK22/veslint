@@ -279,6 +279,77 @@ ln -s ../../../eval/spider-byte/node_modules/typescript build/upstream/plugins-n
 bun tools/gen_upstream_cases.mjs regexp/no-empty-group
 ```
 
+## The React plugins (the `react/*`, `react-hooks/*` and `jsx-a11y/*` rules)
+
+The cases of three plugins, whose ids carry the plugin (`react/jsx-key/v0`):
+
+- `react/*`: `tests/lib/rules/<rule>.js` of eslint-plugin-react v7.37.5.
+- `react-hooks/*`: `__tests__/ESLintRulesOfHooks-test.js` and `ESLintRuleExhaustiveDeps-test.js` of
+  eslint-plugin-react-hooks 7.1.1 (packages/eslint-plugin-react-hooks of facebook/react), the tests of
+  its two rules without React Compiler.
+- `jsx-a11y/*`: `__tests__/src/rules/<rule>-test.js` of eslint-plugin-jsx-a11y v6.10.2.
+
+`tools/gen_upstream_cases.mjs` loads a test file with the module loader of
+`tools/upstream/react-test.mjs`, which stands in for ESLint's RuleTester (`run` records the cases),
+tape and the helpers that multiply each case by parser (`tests/helpers/parsers.js`,
+`__tests__/__util__/helpers/parsers.js`): a case stays once, as it is written, and not once for each of
+babel-eslint, @babel/eslint-parser, espree and the versions of typescript-eslint's parser. The hooks'
+tests run the same cases once per parser and version of ESLint: those of the last run with
+typescript-eslint's parser come first, and then the cases only another run has (Flow and Hermes syntax).
+The `settings` of a case, and those its RuleTester has, go with it.
+
+Every case is a `react.tsx` of typescript-eslint's fixtures, without a program. The generator lints it
+with ESLint 10.15.0, typescript-eslint's parser and the published plugin:
+
+- a case the parser rejects is skipped with the parser's message (Flow types, `component`/`hook`
+  syntax of Hermes, `do` expressions, the bind operator, JSX text with a bare `>` or `}`);
+- a case that gives what the test expects keeps the test's expectation;
+- any other case (`"expectation": "eslint"`) expects what ESLint gives: its test was written for another
+  parser (a Flow type reads as a TypeScript one, `.js` and `.jsx` names are `.tsx` here:
+  `react/jsx-filename-extension`).
+
+| plugin | rules | cases | as the test expects | as ESLint gives | skipped |
+| --- | --- | --- | --- | --- | --- |
+| react | 103 | 6,150 | 5,984 | 68 | 98 |
+| react-hooks | 2 | 450 | 427 | 0 | 23 |
+| jsx-a11y | 39 | 14,977 | 14,977 | 0 | 0 |
+
+(every rule of eslint-plugin-react and eslint-plugin-jsx-a11y, ported or not: `bun
+tools/gen_upstream_cases.mjs react/` generates those of all the rules of a plugin and prints these
+counts). The RuleTester of these tests makes one pass of fixes and does not report unused disable
+directives. A case may test a rule of ESLint core (`rule`: `react/jsx-uses-vars` and
+`react/jsx-uses-react` run no-unused-vars, with the plugin's rule turned on by a comment).
+
+eslint-plugin-react 7.37.5 does not support ESLint 10, which removed methods of the rule context and
+of the source code it calls. As it is:
+
+- `forward-ref-uses-ref` (`context.getSourceCode`), `jsx-filename-extension` (`context.getFilename`),
+  `jsx-curly-spacing`, `jsx-equals-spacing`, `jsx-one-expression-per-line`, `jsx-space-before-closing`
+  and `jsx-tag-spacing` (`sourceCode.isSpaceBetweenTokens`) throw;
+- a class whose JSDoc comment says `@extends React.Component` is silently not a component: the
+  `sourceCode.getJSDocComment` that reads it throws inside a `try`.
+
+A project with ESLint 10 runs it through `fixupPluginRules` of @eslint/compat, which puts those methods
+back, and so do all the scripts here (`tests/rules/react_plugins.mjs`): with it no rule throws.
+eslint-plugin-react-hooks and eslint-plugin-jsx-a11y need none of it and run as they are.
+
+The clones, and the packages the scripts load (`build/upstream/react-plugins`):
+
+```sh
+git clone --depth 1 --branch v7.37.5 https://github.com/jsx-eslint/eslint-plugin-react build/upstream/react-plugin
+git clone --depth 1 --branch v6.10.2 https://github.com/jsx-eslint/eslint-plugin-jsx-a11y build/upstream/jsx-a11y
+git clone --depth 1 --filter blob:none --sparse --branch eslint-plugin-react-hooks@7.1.1 \
+  https://github.com/facebook/react build/upstream/react-repo
+git -C build/upstream/react-repo sparse-checkout set packages/eslint-plugin-react-hooks compiler
+mkdir -p build/upstream/react-plugins && cd build/upstream/react-plugins
+# package.json: {"private": true, "dependencies": {"eslint": "10.15.0", "typescript": "6.0.3",
+#   "@typescript-eslint/parser": "8.72.2", "@eslint/compat": "2.1.1", "eslint-plugin-react": "7.37.5",
+#   "eslint-plugin-react-hooks": "7.1.1", "eslint-plugin-jsx-a11y": "6.10.2"}}, with its package-lock.json
+npm ci --ignore-scripts --no-audit --no-fund
+cd ../../..
+bun tools/gen_upstream_cases.mjs react-hooks/
+```
+
 ## eslint-plugin-vue (the `vue/*` rules)
 
 The cases of `tests/lib/rules/<rule>.test.ts` (and `tests/lib/rules/<rule>/*.test.ts`, the test file

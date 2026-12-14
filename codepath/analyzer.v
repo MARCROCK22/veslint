@@ -14,6 +14,7 @@ mut:
 	cp       int = -1 // the current code path
 	states   []&State
 	cur_node int = -1
+	react    bool // the analysis of eslint-plugin-react-hooks (react.v)
 }
 
 fn (mut a Analyzer) emit(kind EventKind, cp int, seg int, to int, node int) {
@@ -476,7 +477,11 @@ fn (mut a Analyzer) process_code_path_to_exit(node int) {
 			a.make_first_throwable_path_in_try_or_catch_block()
 		}
 		.yield_expression {
-			a.make_yield()
+			if a.react {
+				a.make_first_throwable_path_in_try_or_catch_block()
+			} else {
+				a.make_yield()
+			}
 		}
 		.while_statement, .do_while_statement, .for_statement, .for_in_statement,
 		.for_of_statement {

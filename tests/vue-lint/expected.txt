@@ -331,9 +331,11 @@ unicorn-not-typescript.vue:1:15	vue/block-lang	unexpected	Do not specify the 'la
 unicorn-not-typescript.vue:21:6	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	394	397	"a"	end	21	9
 unicorn-not-typescript.vue:2:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	2	13
 unicorn-not-typescript.vue:2:13	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	37	37	 	end	2	14
+unicorn-not-typescript.vue:6:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	6	4
 unicorn-not-typescript.vue:6:5	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	6	6
 unicorn-not-typescript.vue:6:7	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	108	109	\n	end	6	8
 unicorn-not-typescript.vue:6:8	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.	fix	107	118		end	6	17
+unicorn-not-typescript.vue:7:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	7	4
 unicorn-not-typescript.vue:7:5	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.	fix	125	134		end	7	14
 unicorn-not-typescript.vue:8:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	8	17
 unicorn-not-typescript.vue:8:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	8	20

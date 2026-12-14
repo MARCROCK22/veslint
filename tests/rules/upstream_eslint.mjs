@@ -21,13 +21,13 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import crypto from 'node:crypto';
 import { CACHE, enabled as cacheEnabled, hashTree, keyOf } from './eslint_cache.mjs';
+import { check, fixPasses, same } from './upstream_expect.mjs';
+import { reactPlugins } from './react_plugins.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const NM = path.join(ROOT, 'build/eval/spider-byte/node_modules');
 const require = createRequire(path.join(NM, 'x.js'));
 const { ESLint, Linter } = require('eslint');
-const SourceCodeFixer = require(path.join(NM, 'eslint/lib/linter/source-code-fixer.js'));
-const { interpolate } = require(path.join(NM, 'eslint/lib/linter/interpolate.js'));
 const tseslint = (await import(path.join(NM, 'typescript-eslint/dist/index.js'))).default;
 const { clearCaches } = require('@typescript-eslint/parser');
 const SEYFERT_PLUGIN = path.join(ROOT, 'build/upstream/seyfert/node_modules/@slipher/eslint-plugin');
@@ -47,6 +47,9 @@ const regexp = createRequire(path.join(ROOT, 'build/upstream/plugins-new/package
 
 const { builtinRules } = require('eslint/use-at-your-own-risk');
 
+// The rules of eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y.
+const isReact = rule => /^(?:react|react-hooks|jsx-a11y)\//.test(rule);
+
 // The plugin of a rule and its name there; a rule of ESLint core has none.
 function pluginOf(rule) {
   if (!rule.includes('/')) return ['', null, rule];
@@ -63,6 +66,8 @@ function pluginOf(rule) {
   }
   if (rule.startsWith('promise/')) return ['promise', promise, rule.slice('promise/'.length)];
   if (rule.startsWith('regexp/')) return ['regexp', regexp, rule.slice('regexp/'.length)];
+  const react = isReact(rule) ? rule.slice(0, rule.indexOf('/')) : '';
+  if (react) return [react, reactPlugins[react], rule.slice(react.length + 1)];
   return ['@typescript-eslint', tseslint.plugin, rule.replace('@typescript-eslint/', '')];
 }
 
@@ -83,7 +88,8 @@ function linterFor(cwd) {
 
 // The passes of fixes of the RuleTester of the rule's tests: typescript-eslint's (also for
 // @slipher/eslint-plugin and @marcrock22/eslintcf) makes up to 10; ESLint's, which ESLint core,
-// eslint-plugin-unicorn (through eslint-ava-rule-tester) and eslint-plugin-promise use, one.
+// eslint-plugin-unicorn (through eslint-ava-rule-tester), eslint-plugin-promise and the React plugins
+// use, one.
 // eslint-vitest-rule-tester's createRuleTester (eslint-plugin-perfectionist) makes the first pass and
 // up to 11 more, and checks the text of the last one; eslint-snapshot-rule-tester's
 // SnapshotRuleTester (eslint-plugin-regexp) makes up to 10 (Linter#verifyAndFix), and its snapshot
@@ -126,103 +132,22 @@ function configOf(rule, c, root, defaults = {}) {
       languageOptions: { ...languageOptions, parser: tseslint.parser, parserOptions },
       // eslint-plugin-unicorn's tests (ESLint's RuleTester through eslint-ava-rule-tester) do not
       // report unused disable directives, nor do @eslint-community/eslint-plugin-eslint-comments'
-      // (ESLint 10's RuleTester).
+      // (ESLint 10's RuleTester), nor do those of the React plugins.
       // The linterOptions of a case (`noInlineConfig`) under those.
-      linterOptions: { reportUnusedDisableDirectives: rule.startsWith('unicorn/') || rule.startsWith('@eslint-community/eslint-comments/') ? 0 : 1, ...c.linterOptions },
+      linterOptions: { reportUnusedDisableDirectives: rule.startsWith('unicorn/') || rule.startsWith('@eslint-community/eslint-comments/') || isReact(rule) ? 0 : 1, ...c.linterOptions },
       plugins: { ...standInPlugins(c.plugins), ...(prefix ? { [prefix]: plugin } : {}) },
-      rules: { [rule]: ['error', ...(c.options ?? [])] },
+      // A case of eslint-plugin-react's tests may test a rule of ESLint core (jsx-uses-vars' run
+      // no-unused-vars, with the plugin's rule turned on by a comment).
+      rules: { [c.rule ?? rule]: ['error', ...(c.options ?? [])] },
       settings: c.settings ?? {},
     },
   ];
 }
 
-// The passes of fixes RuleTester makes: at most 10, each on the text the last one left
-// (typescript-eslint's); ESLint's RuleTester, for the core rules, makes one.
-function fixPasses(linter, code, config, file, messages, maxPasses = 10) {
-  const outputs = [];
-  for (let pass = 0; pass < maxPasses && messages.length; pass++) {
-    if (messages.some(m => m.fatal)) break;
-    const fixed = SourceCodeFixer.applyFixes(code, messages);
-    if (fixed.output === code) break;
-    code = fixed.output;
-    outputs.push(code);
-    if (!fixed.fixed) break;
-    messages = linter.verify(code, config, file);
-  }
-  return outputs;
-}
-
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-
-function check(rule, c, messages, outputs) {
-  const problems = [];
-  const say = text => problems.push(`${c.id}: ${text}`);
-  if (c.kind === 'valid') {
-    if (messages.length) say(`valid, but ${messages.length} problem(s): ${messages.map(m => m.messageId ?? m.message).join(', ')}`);
-    return problems;
-  }
-  if (messages.some(m => m.fatal)) {
-    say(`fatal: ${messages.find(m => m.fatal).message}`);
-    return problems;
-  }
+// The messages of a rule (meta.messages), with which the data of an expected error are read.
+function messagesOf(rule) {
   const [, plugin, name] = pluginOf(rule);
-  const meta = plugin ? plugin.rules[name].meta : builtinRules.get(name).meta;
-  // An invalid case of @stylistic's tests (eslint-vitest-rule-tester) may give only its output: it
-  // expects at least one problem.
-  const expected = c.errors === undefined || typeof c.errors === 'number' ? null : c.errors;
-  if (c.errors === undefined) {
-    if (!messages.length) say('no problem, expected at least one');
-  } else {
-    const count = typeof c.errors === 'number' ? c.errors : c.errors.length;
-    if (messages.length !== count) say(`${messages.length} problem(s), expected ${count}`);
-  }
-  if (expected) {
-    expected.forEach((e, i) => {
-      const m = messages[i];
-      if (!m) return;
-      if (typeof e === 'string') {
-        if (m.message !== e) say(`error ${i}: message ${JSON.stringify(m.message)}, expected ${JSON.stringify(e)}`);
-        return;
-      }
-      if ('messageId' in e && m.messageId !== e.messageId) say(`error ${i}: messageId ${m.messageId}, expected ${e.messageId}`);
-      if ('message' in e && m.message !== e.message) say(`error ${i}: message ${JSON.stringify(m.message)}, expected ${JSON.stringify(e.message)}`);
-      if ('data' in e && e.messageId && m.message !== interpolate(meta.messages[e.messageId], e.data)) {
-        say(`error ${i}: message ${JSON.stringify(m.message)}, the data expect ${JSON.stringify(interpolate(meta.messages[e.messageId], e.data))}`);
-      }
-      for (const key of ['line', 'column', 'endLine', 'endColumn']) {
-        if (key in e && m[key] !== e[key]) say(`error ${i}: ${key} ${m[key]}, expected ${e[key]}`);
-      }
-      if ('suggestions' in e) {
-        const actual = m.suggestions ?? [];
-        // `suggestions: 0` (unicorn) expects none; a number (RuleTester of ESLint 10) is how many there are.
-        const wanted = typeof e.suggestions === 'number' ? Array.from({ length: e.suggestions }, () => ({})) : e.suggestions || [];
-        if (actual.length !== wanted.length) say(`error ${i}: ${actual.length} suggestion(s), expected ${wanted.length}`);
-        wanted.forEach((s, j) => {
-          const a = actual[j];
-          if (!a) return;
-          if ('messageId' in s && a.messageId !== s.messageId) say(`error ${i} suggestion ${j}: messageId ${a.messageId}, expected ${s.messageId}`);
-          if ('desc' in s && a.desc !== s.desc) say(`error ${i} suggestion ${j}: desc ${JSON.stringify(a.desc)}, expected ${JSON.stringify(s.desc)}`);
-          if ('output' in s) {
-            const output = SourceCodeFixer.applyFixes(c.code, [a]).output;
-            if (output !== s.output) say(`error ${i} suggestion ${j}: output differs:\n${output}\n--- expected\n${s.output}`);
-          }
-        });
-      }
-    });
-  }
-  if ('output' in c) {
-    if (c.output == null) {
-      if (outputs.length && outputs[0] !== c.code) say('fixed, but the test expects no fix');
-    } else if (typeof c.output === 'string' && lastOutputOf(rule)) {
-      const final = outputs.length ? outputs.at(-1) : c.code;
-      if (final !== c.output) say(`output differs: ${JSON.stringify(final)}\n--- expected\n${JSON.stringify(c.output)}`);
-    } else if (typeof c.output === 'string') {
-      if (!same(outputs, [c.output])) say(`output differs: ${JSON.stringify(outputs)}\n--- expected\n${JSON.stringify([c.output])}`);
-    } else if (!same(outputs, c.output)) {
-      say(`outputs differ: ${JSON.stringify(outputs)}\n--- expected\n${JSON.stringify(c.output)}`);
-    }
-  }
-  return problems;
+  return (plugin ? plugin.rules[name].meta : builtinRules.get(name).meta).messages ?? {};
 }
 
 // A project the upstream test lints on disk, written again as `lintProject` of
@@ -288,7 +213,7 @@ function upstreamKey(rule, text, data) {
   if (!fixturesHash) {
     const hash = crypto.createHash('sha256');
     hashTree(hash, FIXTURES, rel => rel.split(path.sep).includes('node_modules'));
-    for (const script of ['tests/rules/upstream_eslint.mjs', 'tests/rules/eslint_cache.mjs']) hash.update(fs.readFileSync(path.join(ROOT, script)));
+    for (const script of ['tests/rules/upstream_eslint.mjs', 'tests/rules/upstream_expect.mjs', 'tests/rules/react_plugins.mjs', 'tests/rules/eslint_cache.mjs']) hash.update(fs.readFileSync(path.join(ROOT, script)));
     fixturesHash = hash.digest('hex');
   }
   const ids = new Set([...data.cases.map(c => c.id), ...(data.projects ?? []).map(p => p.id)]);
@@ -337,7 +262,7 @@ for (const rule of ruleNames) {
     }
     results.push({ filePath: c.id, messages });
     const outputs = c.kind === 'invalid' && 'output' in c ? fixPasses(linter, c.code, config, file, messages, maxPassesOf(rule)) : [];
-    const caseProblems = check(rule, c, messages, outputs);
+    const caseProblems = check(c, messages, outputs, messagesOf(c.rule ?? rule), lastOutputOf(rule));
     if (caseProblems.length && !known.has(c.id)) problems.push(...caseProblems);
     if (!caseProblems.length && known.has(c.id)) problems.push(`${c.id}: listed in tests/upstream/known.txt, but passes`);
   }

@@ -210,10 +210,12 @@ class Runner:
         # report unused disable directives, nor do eslint-plugin-svelte's (ESLint 10's RuleTester
         # verifies with a config array of its own, without the default `linterOptions`: a case's
         # `// eslint-disable-next-line prefer-template` is not reported as unused), nor do
-        # @eslint-community/eslint-plugin-eslint-comments' (ESLint 10's RuleTester).
-        report = 0 if rule.startswith(('unicorn/', 'svelte/', '@eslint-community/eslint-comments/')) else 1
-        # A case of eslint-plugin-vue's tests may test another rule (jsx-uses-vars' run no-unused-vars).
-        tested = case.get('rule', rule) if rule.startswith('vue/') else rule
+        # @eslint-community/eslint-plugin-eslint-comments' (ESLint 10's RuleTester), nor do those of
+        # the React plugins.
+        report = 0 if rule.startswith(('unicorn/', 'svelte/', '@eslint-community/eslint-comments/', 'react/', 'react-hooks/', 'jsx-a11y/')) else 1
+        # A case of eslint-plugin-vue's and eslint-plugin-react's tests may test another rule
+        # (jsx-uses-vars' run no-unused-vars).
+        tested = case.get('rule', rule) if rule.startswith(('vue/', 'react/')) else rule
         # ESLint's RuleTester turns the rule on as a warning (severity 1): every line says so with
         # its `warning` field (and a report without a messageId in its place too: svelte/block-lang,
         # svelte/no-target-blank), which tests/rules/reference.sh compares for the tests of

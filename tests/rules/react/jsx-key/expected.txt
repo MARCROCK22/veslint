@@ -1,0 +1,36 @@
+tests/rules/react/jsx-key/cases.tsx:3:17	react/jsx-key	missingArrayKey	Missing "key" prop for element in array
+tests/rules/react/jsx-key/cases.tsx:3:39	react/jsx-key	missingArrayKey	Missing "key" prop for element in array
+tests/rules/react/jsx-key/cases.tsx:3:54	react/jsx-key	missingArrayKey	Missing "key" prop for element in array
+tests/rules/react/jsx-key/cases.tsx:3:80	react/jsx-key	missingArrayKey	Missing "key" prop for element in array
+tests/rules/react/jsx-key/cases.tsx:5:17	react/jsx-key	missingIterKey	Missing "key" prop for element in iterator
+tests/rules/react/jsx-key/cases.tsx:7:19	react/jsx-key	missingIterKey	Missing "key" prop for element in iterator
+tests/rules/react/jsx-key/cases.tsx:9:18	react/jsx-key	missingIterKey	Missing "key" prop for element in iterator
+tests/rules/react/jsx-key/cases.tsx:11:21	react/jsx-key	missingIterKey	Missing "key" prop for element in iterator
+tests/rules/react/jsx-key/cases.tsx:11:29	react/jsx-key	missingIterKey	Missing "key" prop for element in iterator
+tests/rules/react/jsx-key/cases.tsx:12:22	react/jsx-key	missingIterKey	Missing "key" prop for element in iterator
+tests/rules/react/jsx-key/cases.tsx:16:25	react/jsx-key	missingIterKey	Missing "key" prop for element in iterator
+tests/rules/react/jsx-key/cases.tsx:23:10	react/jsx-key	missingIterKey	Missing "key" prop for element in iterator
+tests/rules/react/jsx-key/cases.tsx:24:23	react/jsx-key	missingIterKey	Missing "key" prop for element in iterator
+tests/rules/react/jsx-key/cases.tsx:36:21	react/jsx-key	missingArrayKey	Missing "key" prop for element in array
+tests/rules/react/jsx-key/cases.tsx:37:46	react/jsx-key	missingArrayKey	Missing "key" prop for element in array
+tests/rules/react/jsx-key/options/cases.tsx:4:20	react/jsx-key	missingArrayKeyUsePrag	Missing "key" prop for element in array. Shorthand fragment syntax does not support providing keys. Use Act.Fragment instead
+tests/rules/react/jsx-key/options/cases.tsx:5:16	react/jsx-key	missingIterKeyUsePrag	Missing "key" prop for element in iterator. Shorthand fragment syntax does not support providing keys. Use Act.Fragment instead
+tests/rules/react/jsx-key/options/cases.tsx:6:25	react/jsx-key	missingIterKeyUsePrag	Missing "key" prop for element in iterator. Shorthand fragment syntax does not support providing keys. Use Act.Fragment instead
+tests/rules/react/jsx-key/options/cases.tsx:7:16	react/jsx-key	keyBeforeSpread	`key` prop must be placed before any `{...spread}, to avoid conflicting with React’s new JSX transform: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html`
+tests/rules/react/jsx-key/options/cases.tsx:9:16	react/jsx-key	keyBeforeSpread	`key` prop must be placed before any `{...spread}, to avoid conflicting with React’s new JSX transform: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html`
+tests/rules/react/jsx-key/options/cases.tsx:9:16	react/jsx-key	keyBeforeSpread	`key` prop must be placed before any `{...spread}, to avoid conflicting with React’s new JSX transform: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html`
+tests/rules/react/jsx-key/options/cases.tsx:10:18	react/jsx-key	keyBeforeSpread	`key` prop must be placed before any `{...spread}, to avoid conflicting with React’s new JSX transform: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html`
+tests/rules/react/jsx-key/options/cases.tsx:10:18	react/jsx-key	keyBeforeSpread	`key` prop must be placed before any `{...spread}, to avoid conflicting with React’s new JSX transform: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html`
+tests/rules/react/jsx-key/options/cases.tsx:10:18	react/jsx-key	keyBeforeSpread	`key` prop must be placed before any `{...spread}, to avoid conflicting with React’s new JSX transform: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html`
+tests/rules/react/jsx-key/options/cases.tsx:10:18	react/jsx-key	keyBeforeSpread	`key` prop must be placed before any `{...spread}, to avoid conflicting with React’s new JSX transform: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html`
+tests/rules/react/jsx-key/options/cases.tsx:10:18	react/jsx-key	keyBeforeSpread	`key` prop must be placed before any `{...spread}, to avoid conflicting with React’s new JSX transform: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html`
+tests/rules/react/jsx-key/options/cases.tsx:10:18	react/jsx-key	keyBeforeSpread	`key` prop must be placed before any `{...spread}, to avoid conflicting with React’s new JSX transform: https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html`
+tests/rules/react/jsx-key/options/cases.tsx:10:24	react/jsx-key	nonUniqueKeys	`key` prop must be unique
+tests/rules/react/jsx-key/options/cases.tsx:10:37	react/jsx-key	nonUniqueKeys	`key` prop must be unique
+tests/rules/react/jsx-key/options/cases.tsx:10:50	react/jsx-key	nonUniqueKeys	`key` prop must be unique
+tests/rules/react/jsx-key/options/cases.tsx:10:70	react/jsx-key	nonUniqueKeys	`key` prop must be unique
+tests/rules/react/jsx-key/options/cases.tsx:10:83	react/jsx-key	nonUniqueKeys	`key` prop must be unique
+tests/rules/react/jsx-key/options/cases.tsx:10:92	react/jsx-key	nonUniqueKeys	`key` prop must be unique
+tests/rules/react/jsx-key/options/cases.tsx:11:18	react/jsx-key	nonUniqueKeys	`key` prop must be unique
+tests/rules/react/jsx-key/options/cases.tsx:11:48	react/jsx-key	nonUniqueKeys	`key` prop must be unique
+tests/rules/react/jsx-key/options/cases.tsx:13:25	react/jsx-key	missingArrayKeyUsePrag	Missing "key" prop for element in array. Shorthand fragment syntax does not support providing keys. Use Act.Fragment instead
