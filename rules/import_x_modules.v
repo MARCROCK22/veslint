@@ -60,9 +60,17 @@ fn ix_exports_category(range string) !string {
 	return ''
 }
 
-// new_modules is what the `import-x/*` rules of one thread know of the modules of a run.
-pub fn new_modules() &importx.Modules {
-	return importx.new_modules(ix_exports_category)
+// new_modules is what the `import-x/*` rules of one thread know of the modules of a run, with the facts
+// the threads share.
+pub fn new_modules(facts &importx.FactsStore) &importx.Modules {
+	mut modules := importx.new_modules(ix_exports_category)
+	modules.facts = facts
+	return modules
+}
+
+// new_module_facts is where the threads of a run keep what the text of each module says.
+pub fn new_module_facts() &importx.FactsStore {
+	return importx.new_facts_store(ix_parse_module)
 }
 
 // share_modules makes the Checker use `modules`, for the checkers of a thread not to read the same files
@@ -72,7 +80,10 @@ pub fn (mut c Checker) share_modules(modules &importx.Modules) {
 }
 
 // import_x_module_rules are the rules that tell nothing with a resolver veslint does not run.
-const import_x_module_rules = [import_x_extensions, import_x_no_duplicates,
+const import_x_module_rules = [import_x_avoid_importing_barrel_files, import_x_default,
+	import_x_export, import_x_extensions, import_x_named, import_x_namespace, import_x_no_cycle,
+	import_x_no_deprecated, import_x_no_named_as_default, import_x_no_named_as_default_member,
+	import_x_no_rename_default, import_x_no_unused_modules, import_x_no_duplicates,
 	import_x_no_extraneous_dependencies, import_x_no_internal_modules, import_x_no_nodejs_modules,
 	import_x_no_relative_packages, import_x_no_relative_parent_imports, import_x_no_restricted_paths,
 	import_x_no_self_import, import_x_no_self_package_import, import_x_no_unresolved,
@@ -91,15 +102,20 @@ pub fn unsupported_resolver(mut modules importx.Modules, active []string, settin
 // IxModules is what a rule asks about the modules of the file being linted: as ESLint, it reports the
 // first error of the resolution once for each rule.
 struct IxModules {
-	file string
+	file     string
+	settings map[string]json2.Any
+	given    importx.GraphSettings
 mut:
 	resolver &importx.Resolver
-	error    string
+	// What other modules export, asked through modules_graph.
+	graph &importx.ModuleGraph = unsafe { nil }
+	store &importx.Modules     = unsafe { nil }
+	error string
 }
 
 fn (mut c Checker) ix_module_store() &importx.Modules {
 	if c.ix_modules == unsafe { nil } {
-		c.ix_modules = new_modules()
+		c.ix_modules = new_modules(new_module_facts())
 	}
 	return c.ix_modules
 }
@@ -114,6 +130,60 @@ fn (mut c Checker) ix_modules_of(abs_path string) ?IxModules {
 	return IxModules{
 		file:     abs_path
 		resolver: resolver
+		store:    c.ix_module_store()
+		settings: c.settings
+		given:    importx.GraphSettings{
+			parser:    if c.is_vue() && c.language.import_x_parser == '' {
+				importx.ParserKind.vue
+			} else if c.is_svelte() && c.language.import_x_parser == '' {
+				importx.ParserKind.svelte
+			} else if c.language.import_x_parser == '' {
+				importx.ParserKind.typescript
+			} else {
+				importx.parser_kind(c.language.import_x_parser)
+			}
+			no_parse:  c.language.import_x_no_parse
+			jsx:       c.language.jsx
+			tsconfigs: c.language.import_x_tsconfigs.map(if it == '' { abs_path } else { it })
+		}
+	}
+}
+
+// modules_graph is what the modules of the run export.
+fn (mut m IxModules) modules_graph() &importx.ModuleGraph {
+	if m.graph == unsafe { nil } {
+		m.graph = m.store.graph(m.settings, os.getwd(), m.given, m.file)
+	}
+	return m.graph
+}
+
+// info ports ModuleInfo.get: the module a name is, none when it is not found or is not one.
+fn (mut m IxModules) info(name string) ?&importx.ModuleInfo {
+	path := m.path(name)
+	mut graph := m.modules_graph()
+	return graph.get(path)
+}
+
+// ix_module_error ports reportModuleParseErrors: the report of a module that does not parse on the
+// source of the declaration that names it.
+fn (c &Checker) ix_module_error(t &estree.EsTree, info &importx.ModuleInfo, declaration int) ?Finding {
+	problem := info.facts.error?
+	source := prm_child(t, declaration, .source)
+	return if source < 0 { none } else { c.ix_source_error(t, problem, source) }
+}
+
+fn (c &Checker) ix_source_error(t &estree.EsTree, problem importx.ModuleError, source int) Finding {
+	place := if problem.line < 0 {
+		'undefined:undefined'
+	} else {
+		'${problem.line}:${problem.column}'
+	}
+	return Finding{
+		stmt:       c.es_tree_position(t, source)
+		message_id: 'error'
+		data:       {
+			'error': "Parse errors in imported module '${ix_value(t, source)}': ${problem.message} (${place})"
+		}
 	}
 }
 

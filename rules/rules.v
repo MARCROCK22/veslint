@@ -1076,6 +1076,17 @@ pub const react_jsx_sort_props = 'react/jsx-sort-props'
 pub const react_no_invalid_html_attribute = 'react/no-invalid-html-attribute'
 pub const react_no_unknown_property = 'react/no-unknown-property'
 pub const react_no_array_index_key = 'react/no-array-index-key'
+pub const import_x_default = 'import-x/default'
+pub const import_x_named = 'import-x/named'
+pub const import_x_no_named_as_default = 'import-x/no-named-as-default'
+pub const import_x_no_named_as_default_member = 'import-x/no-named-as-default-member'
+pub const import_x_export = 'import-x/export'
+pub const import_x_namespace = 'import-x/namespace'
+pub const import_x_no_deprecated = 'import-x/no-deprecated'
+pub const import_x_avoid_importing_barrel_files = 'import-x/avoid-importing-barrel-files'
+pub const import_x_no_rename_default = 'import-x/no-rename-default'
+pub const import_x_no_cycle = 'import-x/no-cycle'
+pub const import_x_no_unused_modules = 'import-x/no-unused-modules'
 pub const jsx_a11y_accessible_emoji = 'jsx-a11y/accessible-emoji'
 pub const jsx_a11y_anchor_ambiguous_text = 'jsx-a11y/anchor-ambiguous-text'
 pub const jsx_a11y_anchor_has_content = 'jsx-a11y/anchor-has-content'
@@ -1448,12 +1459,16 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence,
 	react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props,
 	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key,
-	jsx_a11y_accessible_emoji, jsx_a11y_anchor_ambiguous_text, jsx_a11y_anchor_has_content,
-	jsx_a11y_anchor_is_valid, jsx_a11y_aria_activedescendant_has_tabindex, jsx_a11y_aria_props,
-	jsx_a11y_aria_proptypes, jsx_a11y_aria_role, jsx_a11y_aria_unsupported_elements,
-	jsx_a11y_autocomplete_valid, jsx_a11y_click_events_have_key_events,
-	jsx_a11y_control_has_associated_label, jsx_a11y_heading_has_content, jsx_a11y_html_has_lang,
-	jsx_a11y_iframe_has_title, jsx_a11y_img_redundant_alt, jsx_a11y_interactive_supports_focus,
+	import_x_default, import_x_named, import_x_no_named_as_default,
+	import_x_no_named_as_default_member, import_x_export, import_x_namespace, import_x_no_deprecated,
+	import_x_avoid_importing_barrel_files, import_x_no_rename_default, import_x_no_cycle,
+	import_x_no_unused_modules, jsx_a11y_accessible_emoji, jsx_a11y_anchor_ambiguous_text,
+	jsx_a11y_anchor_has_content, jsx_a11y_anchor_is_valid, jsx_a11y_aria_activedescendant_has_tabindex,
+	jsx_a11y_aria_props, jsx_a11y_aria_proptypes, jsx_a11y_aria_role,
+	jsx_a11y_aria_unsupported_elements, jsx_a11y_autocomplete_valid,
+	jsx_a11y_click_events_have_key_events, jsx_a11y_control_has_associated_label,
+	jsx_a11y_heading_has_content, jsx_a11y_html_has_lang, jsx_a11y_iframe_has_title,
+	jsx_a11y_img_redundant_alt, jsx_a11y_interactive_supports_focus,
 	jsx_a11y_label_has_associated_control, jsx_a11y_label_has_for, jsx_a11y_lang,
 	jsx_a11y_media_has_caption, jsx_a11y_mouse_events_have_key_events, jsx_a11y_no_access_key,
 	jsx_a11y_no_aria_hidden_on_focusable, jsx_a11y_no_autofocus, jsx_a11y_no_distracting_elements,
@@ -1754,12 +1769,16 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_jsx_closing_bracket_location, react_jsx_tag_spacing, react_jsx_curly_brace_presence,
 	react_jsx_curly_spacing, react_jsx_indent, react_jsx_no_literals, react_jsx_sort_props,
 	react_no_invalid_html_attribute, react_no_unknown_property, react_no_array_index_key,
-	jsx_a11y_accessible_emoji, jsx_a11y_anchor_ambiguous_text, jsx_a11y_anchor_has_content,
-	jsx_a11y_anchor_is_valid, jsx_a11y_aria_activedescendant_has_tabindex, jsx_a11y_aria_props,
-	jsx_a11y_aria_proptypes, jsx_a11y_aria_role, jsx_a11y_aria_unsupported_elements,
-	jsx_a11y_autocomplete_valid, jsx_a11y_click_events_have_key_events,
-	jsx_a11y_control_has_associated_label, jsx_a11y_heading_has_content, jsx_a11y_html_has_lang,
-	jsx_a11y_iframe_has_title, jsx_a11y_img_redundant_alt, jsx_a11y_interactive_supports_focus,
+	import_x_default, import_x_named, import_x_no_named_as_default,
+	import_x_no_named_as_default_member, import_x_export, import_x_namespace, import_x_no_deprecated,
+	import_x_avoid_importing_barrel_files, import_x_no_rename_default, import_x_no_cycle,
+	import_x_no_unused_modules, jsx_a11y_accessible_emoji, jsx_a11y_anchor_ambiguous_text,
+	jsx_a11y_anchor_has_content, jsx_a11y_anchor_is_valid, jsx_a11y_aria_activedescendant_has_tabindex,
+	jsx_a11y_aria_props, jsx_a11y_aria_proptypes, jsx_a11y_aria_role,
+	jsx_a11y_aria_unsupported_elements, jsx_a11y_autocomplete_valid,
+	jsx_a11y_click_events_have_key_events, jsx_a11y_control_has_associated_label,
+	jsx_a11y_heading_has_content, jsx_a11y_html_has_lang, jsx_a11y_iframe_has_title,
+	jsx_a11y_img_redundant_alt, jsx_a11y_interactive_supports_focus,
 	jsx_a11y_label_has_associated_control, jsx_a11y_label_has_for, jsx_a11y_lang,
 	jsx_a11y_media_has_caption, jsx_a11y_mouse_events_have_key_events, jsx_a11y_no_access_key,
 	jsx_a11y_no_aria_hidden_on_focusable, jsx_a11y_no_autofocus, jsx_a11y_no_distracting_elements,
@@ -2851,6 +2870,17 @@ pub const default_options = {
 	react_no_invalid_html_attribute:                        '[]'
 	react_no_unknown_property:                              '[]'
 	react_no_array_index_key:                               '[]'
+	import_x_default:                                       '[]'
+	import_x_named:                                         '[{"commonjs": false}]'
+	import_x_no_named_as_default:                           '[]'
+	import_x_no_named_as_default_member:                    '[]'
+	import_x_export:                                        '[]'
+	import_x_namespace:                                     '[{"allowComputed": false}]'
+	import_x_no_deprecated:                                 '[]'
+	import_x_avoid_importing_barrel_files:                  '[{"allowList": [], "maxModuleGraphSizeAllowed": 20, "amountOfExportsToConsiderModuleAsBarrel": 3}]'
+	import_x_no_rename_default:                             '[]'
+	import_x_no_cycle:                                      '[]'
+	import_x_no_unused_modules:                             '[]'
 	jsx_a11y_accessible_emoji:                              '[]'
 	jsx_a11y_anchor_ambiguous_text:                         '[]'
 	jsx_a11y_anchor_has_content:                            '[]'
@@ -4165,6 +4195,17 @@ pub fn message(rule string, finding Finding) string {
 		react_no_invalid_html_attribute { rnih_messages }
 		react_no_unknown_property { rnuk_messages }
 		react_no_array_index_key { rnak_messages }
+		import_x_default { ix_default_messages }
+		import_x_named { ix_named_messages }
+		import_x_no_named_as_default { ix_no_named_as_default_messages }
+		import_x_no_named_as_default_member { ix_no_named_as_default_member_messages }
+		import_x_export { ix_export_messages }
+		import_x_namespace { ix_namespace_messages }
+		import_x_no_deprecated { ix_no_deprecated_messages }
+		import_x_avoid_importing_barrel_files { ix_avoid_importing_barrel_files_messages }
+		import_x_no_rename_default { ix_no_rename_default_messages }
+		import_x_no_cycle { ix_no_cycle_messages }
+		import_x_no_unused_modules { ix_no_unused_modules_messages }
 		jsx_a11y_accessible_emoji { jxa_messages }
 		jsx_a11y_anchor_ambiguous_text { jxa_messages }
 		jsx_a11y_anchor_has_content { jxa_messages }
@@ -4578,7 +4619,10 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		c.late_unmatched = 0
 		c.options[setting.name] = setting.options
 		rule_sw := time.new_stopwatch()
-		rule_findings := c.lint_rule(setting.name, root, ts_path, mut stats)!
+		// The rules of eslint-plugin-import-x ask nothing of tsgo, and need the name the other modules
+		// know the file by.
+		rule_path := if setting.name.starts_with('import-x/') { abs_path } else { ts_path }
+		rule_findings := c.lint_rule(setting.name, root, rule_path, mut stats)!
 		stats.rule_ms[setting.name] += ms(rule_sw.elapsed())
 		for f in rule_findings {
 			findings << Finding{
@@ -4645,7 +4689,12 @@ fn sort_rule_findings(findings []Finding, places map[string]int, added []string)
 			at := added.index(f.rule)
 			places.len + if at >= 0 { at } else { added.len + (rule_order[f.rule] or { -1 }) }
 		}
-		ranks << (rule_phases[f.rule] or { 1 }) * max_rule_rank + place
+		phase := if f.rule == import_x_no_unused_modules && f.message_id == 'unused' {
+			unused_export_phase
+		} else {
+			rule_phases[f.rule] or { 1 }
+		}
+		ranks << phase * max_rule_rank + place
 	}
 	mut order := []int{len: findings.len, init: index}
 	order.sort_with_compare(fn [findings, ranks] (a &int, b &int) int {
@@ -4666,23 +4715,42 @@ fn sort_rule_findings(findings []Finding, places map[string]int, added []string)
 // the start of the program, the nodes on the way in, the ones on the way out and the end.
 const rule_phases = rule_event_places()
 
+// unused_export_phase is the place of the reports no-unused-modules gives for the exports, which it
+// does on the way in; the one its event in rule_events is of, for a file with none, is at the end.
+const unused_export_phase = event_place(event_type_places(), 'enter ExportNamedDeclaration')
+
 fn rule_event_places() map[string]int {
-	types := first_indexes(event_node_types)
-	last := 2 * event_node_types.len + 1
+	types := event_type_places()
 	mut places := map[string]int{}
 	for rule, event in rule_events {
-		type_place := types[event.all_after(' ')] or { 0 }
-		places[rule] = if event == 'start' {
-			0
-		} else if event == 'end' {
-			last
-		} else if event.starts_with('enter ') {
-			1 + type_place
-		} else {
-			last - 1 - type_place
-		}
+		places[rule] = event_place(types, event)
 	}
 	return places
+}
+
+// event_type_places are the places of event_node_types. The imports and the exports have one: none of them
+// starts where another does, so that two rules that report at one are in the order of the configuration.
+fn event_type_places() map[string]int {
+	mut types := first_indexes(event_node_types)
+	place := types['ExportNamedDeclaration'] or { 0 }
+	for name in ['ImportDeclaration', 'ExportAllDeclaration', 'ExportDefaultDeclaration'] {
+		types[name] = place
+	}
+	return types
+}
+
+fn event_place(types map[string]int, event string) int {
+	type_place := types[event.all_after(' ')] or { 0 }
+	last := 2 * event_node_types.len + 1
+	return if event == 'start' {
+		0
+	} else if event == 'end' {
+		last
+	} else if event.starts_with('enter ') {
+		1 + type_place
+	} else {
+		last - 1 - type_place
+	}
 }
 
 // max_rule_rank is more than the places of the rules of a configuration.
@@ -7732,6 +7800,39 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		react_no_array_index_key {
 			return c.lint_react_no_array_index_key(root, abs_path, mut stats)!
+		}
+		import_x_default {
+			return c.lint_import_x_default(root, abs_path, mut stats)!
+		}
+		import_x_named {
+			return c.lint_import_x_named(root, abs_path, mut stats)!
+		}
+		import_x_no_named_as_default {
+			return c.lint_import_x_no_named_as_default(root, abs_path, mut stats)!
+		}
+		import_x_no_named_as_default_member {
+			return c.lint_import_x_no_named_as_default_member(root, abs_path, mut stats)!
+		}
+		import_x_export {
+			return c.lint_import_x_export(root, abs_path, mut stats)!
+		}
+		import_x_namespace {
+			return c.lint_import_x_namespace(root, abs_path, mut stats)!
+		}
+		import_x_no_deprecated {
+			return c.lint_import_x_no_deprecated(root, abs_path, mut stats)!
+		}
+		import_x_avoid_importing_barrel_files {
+			return c.lint_import_x_avoid_importing_barrel_files(root, abs_path, mut stats)!
+		}
+		import_x_no_rename_default {
+			return c.lint_import_x_no_rename_default(root, abs_path, mut stats)!
+		}
+		import_x_no_cycle {
+			return c.lint_import_x_no_cycle(root, abs_path, mut stats)!
+		}
+		import_x_no_unused_modules {
+			return c.lint_import_x_no_unused_modules(root, abs_path, mut stats)!
 		}
 		jsx_a11y_accessible_emoji {
 			return c.lint_jsx_a11y_accessible_emoji(root, abs_path, mut stats)!

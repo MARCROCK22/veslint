@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "target": "es2023", "module": "esnext", "moduleResolution": "bundler", "strict": true, "noEmit": true, "allowJs": true, "esModuleInterop": true, "jsx": "preserve", "lib": ["es2023", "dom"], "types": [] },
+  "include": ["src", "outside", "env.d.ts"]
+}

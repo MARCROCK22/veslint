@@ -325,6 +325,10 @@ fn (l &IxOrderLint) leading_start(start int) int {
 		if !ix_is_plain_comment(comment) || l.line(comment.end) != l.line(below) - 1 {
 			break
 		}
+		if l.script_start(comment.start) >= 0
+			&& l.line(l.script_start(comment.start)) == l.line(comment.start) {
+			break
+		}
 		if before := l.tokens.before(comment.start, true) {
 			if l.line(before.end) == l.line(comment.start) {
 				break
@@ -345,6 +349,10 @@ fn (l &IxOrderLint) leading_start(start int) int {
 		return start
 	}
 	// The comments at the start of the file are its header, up to a directive for the next line.
+	// In a .svelte file the tag of the script is before them.
+	if l.checker.is_svelte() {
+		return comments[0].start
+	}
 	if _ := l.tokens.before(comments[0].start, false) {
 		return comments[0].start
 	}
@@ -354,6 +362,16 @@ fn (l &IxOrderLint) leading_start(start int) int {
 		}
 	}
 	return start
+}
+
+// script_start is the end of the <script> tag when nothing of the script is before `offset`, or -1.
+fn (l &IxOrderLint) script_start(offset int) int {
+	if !l.checker.is_svelte() {
+		return -1
+	}
+	start, _ := l.checker.ix_script_range(offset) or { return -1 }
+	before := l.tokens.before(offset, true) or { return start }
+	return if before.start < start { start } else { -1 }
 }
 
 // is_same_line ports commentOnSameLineAs.
@@ -551,9 +569,14 @@ fn (l &IxOrderLint) can_cross(node int) bool {
 	}
 }
 
+// ix_continues: a token that starts with it goes on with the statement before it.
+fn ix_continues(first u8) bool {
+	return first in [`(`, `+`, `-`, `/`, `<`, `[`, 0x60]
+}
+
 // joins_statements ports joinsStatementsWhenRemoved.
 fn (l &IxOrderLint) joins_statements(node int) bool {
-	body := ix_body(l.t, l.t.nodes[node].parent)
+	body := l.checker.ix_siblings(l.t, node)
 	mut first := body.index(node)
 	mut last := first
 	for first > 0 && l.t.typ(body[first - 1]) == .import_declaration {
@@ -562,10 +585,19 @@ fn (l &IxOrderLint) joins_statements(node int) bool {
 	for last + 1 < body.len && l.t.typ(body[last + 1]) == .import_declaration {
 		last++
 	}
+	if l.checker.is_svelte() {
+		// The tags of the script are tokens too.
+		if start, end := l.checker.ix_script_range(l.start(node)) {
+			before := l.tokens.before(l.start(body[first]), false) or { SourceToken{} }
+			after := l.tokens.after(l.end(body[last]), false) or { SourceToken{} }
+			return (before.end <= start || l.slice(before.start, before.end) != ';')
+				&& (after.start == 0 || after.start >= end || ix_continues(l.src[after.start]))
+		}
+	}
 	before := l.tokens.before(l.start(body[first]), false) or { return false }
 	after := l.tokens.after(l.end(body[last]), false) or { return false }
 	return l.slice(before.start, before.end) != ';'
-		&& l.src[after.start] in [`(`, `+`, `-`, `/`, `<`, `[`, 0x60]
+		&& ix_continues(l.src[after.start])
 }
 
 // can_reorder ports canReorderItems.
@@ -575,7 +607,7 @@ fn (l &IxOrderLint) can_reorder(first int, second int, force_fix bool) bool {
 		&& !l.joins_statements(second) {
 		return true
 	}
-	body := t.list(t.nodes[first].parent, .body) or { return false }
+	body := l.checker.ix_siblings(t, first)
 	mut from, mut to := body.index(first), body.index(second)
 	if from > to {
 		from, to = to, from
@@ -1055,8 +1087,9 @@ fn (l &IxOrderLint) require_block(node int) int {
 			return -1
 		}
 		declaration := t.nodes[parent].parent
+		// The parent is a SvelteScriptElement in a .svelte file.
 		return if t.typ(declaration) == .variable_declaration
-			&& t.nodes[declaration].parent == t.root {
+			&& t.nodes[declaration].parent == t.root && !l.checker.is_svelte() {
 			t.root
 		} else {
 			-1
@@ -1237,7 +1270,7 @@ fn (mut c Checker) lint_import_x_order(root C.vt_node, abs_path string, mut stat
 				mut entry := IxEntry{
 					node: node
 				}
-				mut block := t.nodes[node].parent
+				mut block := c.ix_container(t, node)
 				mut whole := node // what tells whether the import has several lines
 				mut is_top := false
 				if t.typ(node) == .import_declaration {
@@ -1352,7 +1385,7 @@ fn (mut c Checker) lint_import_x_order(root C.vt_node, abs_path string, mut stat
 				}
 				name := l.cjs_export_name(left)
 				if name != '' {
-					exports[ix_block(mut exports, t.nodes[parent].parent)].entries << IxEntry{
+					exports[ix_block(mut exports, c.ix_container(t, parent))].entries << IxEntry{
 						node:    node
 						kind:    .export
 						value:   name

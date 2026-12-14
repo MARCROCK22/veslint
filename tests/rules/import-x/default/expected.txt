@@ -1,0 +1,6 @@
+tests/rules/import-x/default/cases.ts:3:8	import-x/default	noDefaultExport	No default export found in imported module "./lib/nodefault.mjs".
+tests/rules/import-x/default/cases.ts:4:8	import-x/default	noDefaultExport	No default export found in imported module "./lib/nodefault.mjs".
+tests/rules/import-x/default/cases.ts:7:8	import-x/default	noDefaultExport	No default export found in imported module "./lib/from-missing.mjs".
+tests/rules/import-x/default/cases.ts:8:8	import-x/default	noDefaultExport	No default export found in imported module "./lib/star.mjs".
+tests/rules/import-x/default/cases.ts:10:8	import-x/default	noDefaultExport	No default export found in imported module "./lib/broken.mjs".
+tests/rules/import-x/default/cases.ts:12:13	import-x/default	noDefaultExport	No default export found in imported module "./lib/nodefault.mjs".

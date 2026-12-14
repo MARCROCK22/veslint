@@ -43,6 +43,8 @@ struct LintPlan {
 	forced_project bool
 	served         map[string]string
 	virtual        map[string]string
+	// What the text of the modules the `import-x/*` rules ask for says.
+	module_facts &importx.FactsStore = rules.new_module_facts()
 	// No rule needs types: the checkers make a snapshot only if a file asks for one.
 	lazy bool
 }
@@ -67,7 +69,7 @@ mut:
 	tsconfigs       []string
 	projects        map[string]string // tsconfig -> project of the snapshot
 	checkers        map[string]&rules.Checker
-	modules         &importx.Modules = rules.new_modules() // what the `import-x/*` rules read
+	modules         &importx.Modules // what the `import-x/*` rules read
 	last_of_project map[string]int
 	parser          treesitter.Parser
 	tsx_parser      treesitter.Parser // .tsx files use the grammar's tsx dialect
@@ -110,6 +112,7 @@ fn (s &SharedSession) worker_of(plan &LintPlan, number int) !&Worker {
 		tsx_parser:  treesitter.new_tsx_parser()!
 		start_ms:    owner.start_ms
 		snapshot_ms: owner.snapshot_ms
+		modules:     rules.new_modules(plan.module_facts)
 	}
 	w.mark_last_files(plan)
 	return w
@@ -128,6 +131,7 @@ fn open_worker(plan &LintPlan, files []RuleFile) !&Worker {
 		tsconfigs:  plan.tsconfigs.clone()
 		parser:     treesitter.new_parser()!
 		tsx_parser: treesitter.new_tsx_parser()!
+		modules:    rules.new_modules(plan.module_facts)
 	}
 	w.open(plan) or {
 		w.close()
@@ -349,6 +353,8 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 		}
 		// A fix of the range [-1, 0] removes the BOM, which is before the text (unicode-bom).
 		bom := has_bom && !result.findings.any(it.has_fix && it.fix.start < 0)
+		mut facts := plan.module_facts
+		facts.keep(f.abs_path, src)
 		w.writer.write(f.path, if bom { offsets.utf8_bom + output } else { output }) or {
 			// The file keeps the text of the last pass written, `src`, whose problems `result`
 			// has: they are reported, and the other files are still linted and fixed.

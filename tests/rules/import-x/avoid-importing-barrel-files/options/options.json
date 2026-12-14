@@ -1,0 +1,1 @@
+[{ "allowList": ["../lib/barrel.mjs"], "maxModuleGraphSizeAllowed": 4, "amountOfExportsToConsiderModuleAsBarrel": 1 }]

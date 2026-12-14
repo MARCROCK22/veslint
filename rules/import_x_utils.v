@@ -56,6 +56,44 @@ fn (c &Checker) ix_program_body(t &estree.EsTree) []int {
 	return if c.is_svelte() { []int{} } else { ix_body(t, t.root) }
 }
 
+// ix_script_range is the text of the <script> of a .svelte file `offset` is in.
+fn (c &Checker) ix_script_range(offset int) ?(int, int) {
+	doc := c.svelte.doc
+	for node in doc.nodes {
+		if node.typ != .script_element || node.start_tag < 0 || offset < node.start
+			|| offset >= node.end {
+			continue
+		}
+		end := if node.end_tag >= 0 { doc.nodes[node.end_tag].start } else { node.end }
+		return doc.nodes[node.start_tag].end, end
+	}
+	return none
+}
+
+// ix_container is what holds a statement: its parent, or for the statements of a .svelte file's script
+// the SvelteScriptElement, as a number under -1 of its own.
+fn (c &Checker) ix_container(t &estree.EsTree, node int) int {
+	parent := t.nodes[node].parent
+	if parent == t.root && c.is_svelte() {
+		if start, _ := c.ix_script_range(t.nodes[node].start) {
+			return -2 - start
+		}
+	}
+	return parent
+}
+
+// ix_siblings are the statements of what holds a statement.
+fn (c &Checker) ix_siblings(t &estree.EsTree, node int) []int {
+	parent := t.nodes[node].parent
+	body := ix_body(t, parent)
+	if parent == t.root && c.is_svelte() {
+		if start, end := c.ix_script_range(t.nodes[node].start) {
+			return body.filter(t.nodes[it].start >= start && t.nodes[it].start < end)
+		}
+	}
+	return body
+}
+
 // ix_program_position is the place of the Program, which is all of a .svelte file.
 fn (c &Checker) ix_program_position(t &estree.EsTree) Ident {
 	return if c.is_svelte() {
@@ -65,23 +103,42 @@ fn (c &Checker) ix_program_position(t &estree.EsTree) Ident {
 	}
 }
 
-// ix_nodes are the nodes of some types a rule's listeners get, in the order of ESLint's traversal.
-fn ix_nodes(t &estree.EsTree, types []estree.NodeType) []int {
-	mut out := []int{}
-	for node in 0 .. t.nodes.len {
-		if t.typ(node) in types && t.visits(node) {
-			out << node
+// ix_program_start is the place of the first node of the Program, or its own without any: in a .svelte
+// file, the first element or text.
+fn (c &Checker) ix_program_start(t &estree.EsTree) Ident {
+	if c.is_svelte() {
+		nodes := c.svelte.doc.nodes
+		if nodes[0].children.len > 0 {
+			first := nodes[nodes[0].children[0]]
+			return c.position_range(first.start, first.end)
 		}
 	}
-	out.sort_with_compare(fn [t] (a &int, b &int) int {
-		x := t.nodes[*a]
-		y := t.nodes[*b]
-		if x.start != y.start {
-			return x.start - y.start
+	body := c.ix_program_body(t)
+	return if body.len > 0 { c.es_tree_position(t, body[0]) } else { c.ix_program_position(t) }
+}
+
+// IxPlace is a node with its place, to sort nodes without a closure over the tree (V keeps those alive).
+struct IxPlace {
+	node  int
+	start int
+	end   int
+}
+
+// ix_nodes are the nodes of some types a rule's listeners get, in the order of ESLint's traversal.
+fn ix_nodes(t &estree.EsTree, types []estree.NodeType) []int {
+	mut places := []IxPlace{}
+	for node in 0 .. t.nodes.len {
+		if t.typ(node) in types && t.visits(node) {
+			places << IxPlace{node, t.nodes[node].start, t.nodes[node].end}
 		}
-		return if x.end != y.end { y.end - x.end } else { *a - *b }
+	}
+	places.sort_with_compare(fn (a &IxPlace, b &IxPlace) int {
+		if a.start != b.start {
+			return a.start - b.start
+		}
+		return if a.end != b.end { b.end - a.end } else { a.node - b.node }
 	})
-	return out
+	return places.map(it.node)
 }
 
 // IxSource is a module a file names: the text (`source`, a string literal) and the node that names it

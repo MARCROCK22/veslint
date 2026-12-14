@@ -173,7 +173,7 @@ fn main() {
 	if opts.loaded.warning != '' {
 		eprintln(opts.loaded.warning)
 	}
-	mut modules := rules.new_modules()
+	mut modules := rules.new_modules(rules.new_module_facts())
 	resolver_warning := opts.loaded.resolver_warning(mut modules)
 	if resolver_warning != '' {
 		eprintln(resolver_warning)
@@ -781,6 +781,10 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		virtual:        virtual
 		lazy:           !opts.fix && !configs_need_types(lint_configs)
 	}
+	linted := files.filter(it.note == '' && it.fatal == '')
+	rules.set_linted_files(plan.module_facts, linted.map(it.abs_path), linted.map(lint_configs[opts.loaded.file_config[it.abs_path] or {
+		0
+	}]))
 	mut workers := worker_count(opts.fix, files.filter(it.note == '' && it.fatal == '').len,
 		usable_cpus())
 	// Which file validates the inline options of those rules first changes the messages: one worker

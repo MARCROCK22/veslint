@@ -239,10 +239,11 @@ if ! tests/rules/seyfert/setup.sh 2> "$TMP/seyfert-setup.err"; then
 	mapfile -t rule_dirs < <(printf '%s\n' "${rule_dirs[@]}" | grep -v '^tests/rules/seyfert/')
 	echo "skip   the fixtures of the seyfert/* rules: $(cat "$TMP/seyfert-setup.err")"
 fi
-# postcss_paths RULE FILE: the messages of svelte/valid-style-parse have the path of the file as
-# PostCSS writes it, with \ (escaped in the output) on Windows: with / in FILE.
-postcss_paths() {
-	if [[ $windows -eq 1 && $1 == svelte/valid-style-parse ]]; then
+# message_paths RULE FILE: the messages of svelte/valid-style-parse have the path of the file as
+# PostCSS writes it, and those of import-x/named the ones of path.relative, with \ (escaped in the
+# output) on Windows: with / in FILE.
+message_paths() {
+	if [[ $windows -eq 1 && ($1 == svelte/valid-style-parse || $1 == import-x/named) ]]; then
 		sed -i 's|\\\\|/|g' "$2"
 	fi
 }
@@ -262,7 +263,7 @@ check_rule() { # directory of the rule
 	mapfile -t cases < <(find "$dir" -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte | sorted)
 	code=0
 	lint_cases "$rule" "${cases[@]}" || code=$?
-	postcss_paths "$rule" "$TMP/$out.out"
+	message_paths "$rule" "$TMP/$out.out"
 	# A rule whose findings TypeScript does not allow in a file (no-octal) has none: code 0.
 	if { [[ $code -eq 1 ]] || [[ $code -eq 0 && ! -s $dir/expected.txt ]]; } &&
 		diff -u "$dir/expected.txt" "$TMP/$out.out"; then
@@ -276,7 +277,7 @@ check_rule() { # directory of the rule
 		extra_args=(--fixes)
 		lint_cases "$rule" "${cases[@]}" || code=$?
 		extra_args=()
-		postcss_paths "$rule" "$TMP/$out.out"
+		message_paths "$rule" "$TMP/$out.out"
 		if [[ $code -eq 1 ]] && diff -u <(root_paths "$rule" "$dir/fixes.txt") <(root_paths "$rule" "$TMP/$out.out"); then
 			ok "rule $rule: fixes and suggestions"
 		else
@@ -1318,6 +1319,18 @@ veslint_batched() {
 	fi
 	return $code
 }
+
+# The rules of eslint-plugin-import-x on a project whose TypeScript, Vue and Svelte modules import each
+# other (tests/import-x-lint/project), with the settings of its config.json: what ESLint gives
+# (tests/import-x-lint/expected.txt, pinned by its pin.sh).
+code=0
+(cd tests/import-x-lint/project && ../../../veslint --config ../config.json --fixes outside src) > "$TMP/import-x.out" 2> "$TMP/import-x.err" || code=$?
+if [[ $code -eq 1 ]] && diff -u tests/import-x-lint/expected.txt <(python3 tests/import-x-lint/rooted.py tests/import-x-lint/project < "$TMP/import-x.out" | sorted); then
+	ok "import-x on a project: ESLint's problems, fixes and suggestions ($(wc -l < tests/import-x-lint/expected.txt) lines)"
+else
+	ko "import-x on a project: not ESLint's problems (code $code)"
+	cat "$TMP/import-x.err"
+fi
 
 phase "directives, --fix, configurations and the command line"
 # `eslint --print-config`: numeric severities, the core require-await rule turned off and rules of

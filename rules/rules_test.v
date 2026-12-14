@@ -3728,4 +3728,22 @@ fn test_sort_rule_findings() {
 	}), [yoda, no_useless_concat])
 	assert turned.map(it.rule) == [eqeqeq, no_self_compare, eqeqeq, yoda, no_useless_concat,
 		stylistic_indent]
+	// The declarations that import and export are one event, and the rules with two events have the one of
+	// the message.
+	assert rule_events[import_x_avoid_re_export_all] == 'enter ExportAllDeclaration'
+	assert rule_events[import_x_no_named_export] == 'enter ExportNamedDeclaration'
+	assert rule_events[import_x_group_exports] == 'end'
+	unused := Finding{
+		...finding(import_x_no_unused_modules, 4)
+		message_id: 'unused'
+	}
+	exports := sort_rule_findings([finding(import_x_group_exports, 4),
+		finding(import_x_no_named_export, 4), finding(import_x_avoid_re_export_all, 4), unused], rule_places({
+		import_x_avoid_re_export_all: json2.Any(2)
+		import_x_group_exports:       json2.Any(2)
+		import_x_no_named_export:     json2.Any(2)
+		import_x_no_unused_modules:   json2.Any(2)
+	}), [])
+	assert exports.map(it.rule) == [import_x_avoid_re_export_all, import_x_no_named_export,
+		import_x_no_unused_modules, import_x_group_exports]
 }

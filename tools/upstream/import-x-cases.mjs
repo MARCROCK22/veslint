@@ -30,7 +30,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { check, fixPasses } from '../../tests/rules/upstream_expect.mjs';
-import { directoryOf, importX, reviveOptions, reviveSettings } from '../../tests/rules/import_x_plugin.mjs';
+import { directoryOf, importX, resetUnusedModules, reviveOptions, reviveSettings } from '../../tests/rules/import_x_plugin.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const REPO = path.join(ROOT, 'build/upstream/import-x-repo');
@@ -105,7 +105,9 @@ const cjsRequire = Object.assign(
 
 function standIn(id) {
   if (id === '@typescript-eslint/rule-tester') return { RuleTester };
-  if (id === '@jest/globals') return { jest: { spyOn: () => ({ mockImplementation() {} }), restoreAllMocks() {} } };
+  if (id === 'eslint9') return { RuleTester };
+  if (id === 'eslint8.56/use-at-your-own-risk') return { FlatRuleTester: RuleTester };
+  if (id === '@jest/globals') return { jest: { setTimeout() {}, spyOn: () => ({ mockImplementation() {} }), restoreAllMocks() {} } };
   if (id === 'eslint-plugin-import-x') return { __esModule: true, ...importX, default: importX, cjsRequire, createNodeResolver };
   if (id === 'eslint-plugin-import-x/node-resolver') return { createNodeResolver };
   if (id === 'eslint-import-resolver-typescript') return { createTypeScriptImportResolver };
@@ -255,6 +257,13 @@ function normalize(run, raw, kind, rule) {
   return out;
 }
 
+// The settings with the names of the parsers.
+function namedParsers(settings = {}) {
+  const parsers = settings['import-x/parsers'];
+  if (!parsers) return settings;
+  return { ...settings, 'import-x/parsers': Object.fromEntries(Object.entries(parsers).map(([id, extensions]) => [id.replace(PARSER, ''), extensions])) };
+}
+
 function expectation(out, rule) {
   // A text with `<root>` names it: no test has one.
   const file = path.resolve(WORK, out.file);
@@ -269,15 +278,21 @@ function expectation(out, rule) {
       linterOptions: { reportUnusedDisableDirectives: 1 },
       plugins: { 'import-x': importX },
       rules: { [`import-x/${rule}`]: ['error', ...reviveOptions(out.options ?? [])] },
-      settings: reviveSettings(out.settings),
+      settings: reviveSettings(namedParsers(out.settings)),
     },
   ];
   const cwd = directoryOf(WORK, out.file);
   const linter = (linters[cwd] ??= new Linter({ configType: 'flat', cwd }));
+  if (rule === 'no-unused-modules') resetUnusedModules();
   const messages = linter.verify(out.code, config, file);
   const fatal = messages.find(m => m.fatal);
   if (fatal) {
     out.skip = `typescript-eslint's parser: ${fatal.message.replace(/^Parsing error: /, '')}`;
+    return;
+  }
+  if (messages.some(m => m.message.includes('Cannot find module'))) {
+    out.skip = `the parser ${Object.keys(out.settings?.['import-x/parsers'] ?? {}).join(', ')}: JavaScript`;
+    delete out.errors;
     return;
   }
   const outputs = fixPasses(linter, out.code, config, file, messages, 10);
@@ -334,4 +349,6 @@ for (const rule of rules) {
   }
   result[rule] = { files: files.map(name => `test/rules/${name}`), messages: importX.rules[rule].meta.messages ?? {}, cases, repeated, outside: outsideRuns };
 }
-process.stdout.write(JSON.stringify(result).replaceAll(WORK, '<root>').replaceAll(PARSER, ''));
+// Infinity (no-cycle's `maxDepth`) is the largest number, as in a configuration veslint reads.
+const finite = (key, value) => (value === Infinity ? Number.MAX_VALUE : value);
+process.stdout.write(JSON.stringify(result, finite).replaceAll(WORK, '<root>').replaceAll(PARSER, ''));

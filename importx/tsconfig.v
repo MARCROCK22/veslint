@@ -240,3 +240,75 @@ fn read_jsonc(text string) !map[string]json2.Any {
 	}
 	return error('not an object')
 }
+
+// InteropOptions are the options of a tsconfig that decide `esModuleInterop`, with the ones it extends.
+struct InteropOptions {
+mut:
+	given   bool
+	interop bool
+	module  string
+}
+
+// es_module_interop ports what the plugin asks of getTsconfigWithContext (eslint-import-context, over
+// get-tsconfig 4.14.7): `esModuleInterop` of the first tsconfig.json found from one of the paths up.
+fn (mut m Modules) es_module_interop(paths []string) bool {
+	for path in paths {
+		if known := m.interop[path] {
+			return known
+		}
+		mut at := path
+		for {
+			file := child(at, 'tsconfig.json')
+			if m.files.exists(file) {
+				options := m.interop_options(file, []) or { InteropOptions{} }
+				found := if options.given {
+					options.interop
+				} else {
+					options.module.to_lower() in ['node16', 'node18', 'node20', 'nodenext', 'preserve']
+				}
+				m.interop[path] = found
+				return found
+			}
+			at = parent(at) or { break }
+		}
+	}
+	return false
+}
+
+fn (mut m Modules) interop_options(file string, seen []string) !InteropOptions {
+	if file in seen {
+		return error('circular')
+	}
+	data := read_jsonc(os.read_file(file)!)!
+	mut out := InteropOptions{}
+	own := object_of(data['compilerOptions'] or { json2.Any('') })
+	if value := own['esModuleInterop'] {
+		out.given = value !is json2.Null
+		out.interop = is_truthy(value)
+	}
+	out.module = text_of(own['module'] or { json2.Any('') })
+	if extends := data['extends'] {
+		for name in texts_of(extends).reverse() {
+			mut inside := seen.clone()
+			inside << file
+			mut path := m.extended_path(dirname(file), name)!
+			if !m.files.is_file(path) && !path.ends_with('.json') {
+				path += '.json'
+			}
+			extended := m.interop_options(path, inside)!
+			if !out.given && extended.given {
+				out.given = true
+				out.interop = extended.interop
+			}
+			if out.module == '' {
+				out.module = extended.module
+			}
+		}
+	}
+	return out
+}
+
+fn (mut m Modules) extended_path(dir string, name string) !string {
+	mut resolver := new_enhanced(EnhancedOptions{}, mut m.files)
+	return resolver.extended_tsconfig(dir, if name == '..' { '../tsconfig.json' } else { name })!
+}
