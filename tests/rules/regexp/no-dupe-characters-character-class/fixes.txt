@@ -1,0 +1,42 @@
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:2:24	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate '\\\\' (U+005c).	fix	36	38		end	2	26
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:3:32	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate '\\s'.	fix	74	76		end	3	34
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:4:22	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate 'a' (U+0061).	fix	101	102		end	4	23
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:4:23	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate 'a' (U+0061).	fix	102	103		end	4	24
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:5:21	regexp/no-dupe-characters-character-class	subset	'0-9' (U+0030 - U+0039) is already included in '\\d'.	fix	127	130		end	5	24
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:6:25	regexp/no-dupe-characters-character-class	duplicateNonObvious	Unexpected duplicate. '\\x0a' (U+000a) is a duplicate of '\\x0A' (U+000a).	fix	160	164		end	6	29
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:7:23	regexp/no-dupe-characters-character-class	subset	'0-9' (U+0030 - U+0039) is already included in '\\w'.	fix	190	193		end	7	26
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:7:26	regexp/no-dupe-characters-character-class	subset	'a' (U+0061) is already included in '\\w'.	fix	193	194		end	7	27
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:8:26	regexp/no-dupe-characters-character-class	subset	'\\p{Lu}' is already included in '\\p{L}'.	fix	223	229		end	8	32
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:8:32	regexp/no-dupe-characters-character-class	subset	'a' (U+0061) is already included in '\\p{L}'.	fix	229	230		end	8	33
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:9:24	regexp/no-dupe-characters-character-class	duplicateNonObvious	Unexpected duplicate. 'A-Z' (U+0041 - U+005a) is a duplicate of 'a-z' (U+0061 - U+007a).	fix	258	261		end	9	27
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:10:21	regexp/no-dupe-characters-character-class	overlap	Unexpected overlap of 'a-c' (U+0061 - U+0063) and 'b-d' (U+0062 - U+0064) was found '[bc]'.	end	10	24
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:11:22	regexp/no-dupe-characters-character-class	subset	'a-c' (U+0061 - U+0063) is already included in '\\w'.	fix	317	320		end	11	25
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:12:24	regexp/no-dupe-characters-character-class	subset	'\\t' (U+0009) is already included in '\\s'.	fix	349	351		end	12	26
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:12:26	regexp/no-dupe-characters-character-class	subset	' ' (U+0020) is already included in '\\s'.	fix	351	352		end	12	27
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:13:23	regexp/no-dupe-characters-character-class	duplicateNonObvious	Unexpected duplicate. 'A' (U+0041) is a duplicate of 'a' (U+0061).	fix	378	379		end	13	24
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:14:41	regexp/no-dupe-characters-character-class	subset	'😀' (U+1f600) is already included in '\\u{1F600}-\\u{1F610}' (U+1f600 - U+1f610).	fix	424	426		end	14	43
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:15:26	regexp/no-dupe-characters-character-class	subset	'\\d' is already included in '\\w'.	fix	456	458		end	15	28
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:16:25	regexp/no-dupe-characters-character-class	subset	'b-y' (U+0062 - U+0079) is already included in 'a-z' (U+0061 - U+007a).	fix	486	489		end	16	28
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:16:28	regexp/no-dupe-characters-character-class	subset	'c' (U+0063) is already included in 'a-z' (U+0061 - U+007a).	fix	489	490		end	16	29
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:17:25	regexp/no-dupe-characters-character-class	subset	'a' (U+0061) is already included in 'a-f' (U+0061 - U+0066).	fix	518	519		end	17	26
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:17:26	regexp/no-dupe-characters-character-class	subset	'b-f' (U+0062 - U+0066) is already included in 'a-f' (U+0061 - U+0066).	fix	519	522		end	17	29
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:18:29	regexp/no-dupe-characters-character-class	subset	'a' (U+0061) is already included in '\\q{a|b}'.	fix	557	558		end	18	30
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:19:27	regexp/no-dupe-characters-character-class	subset	'[b-d]' is already included in '[a-z]'.	fix	589	594		end	19	32
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:20:26	regexp/no-dupe-characters-character-class	subset	'b' (U+0062) is already included in '[^a]'.	fix	624	625		end	20	27
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:21:22	regexp/no-dupe-characters-character-class	overlap	Unexpected overlap of 'a-d' (U+0061 - U+0064) and 'c-f' (U+0063 - U+0066) was found '[cd]'.	end	21	25
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:22:22	regexp/no-dupe-characters-character-class	overlap	Unexpected overlap of ' -~' (U+0020 - U+007e) and '\\n-a' (U+000a - U+0061) was found '[\\x20-\\x61]'.	end	22	25
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:23:22	regexp/no-dupe-characters-character-class	overlap	Unexpected overlap of 'A-Z' (U+0041 - U+005a) and '[^\\WQ]' was found '[A-PR-Z]'.	end	23	25
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:24:26	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate '\\s'.	end	24	28
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:24:28	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate '0' (U+0030).	fix	757	758		end	24	29
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:26:27	regexp/no-dupe-characters-character-class	subset	'\\s' is already included in '\\W'.	fix	817	819		end	26	29
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:27:24	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate '-' (U+002d).	fix	846	847		end	27	25
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:29:22	regexp/no-dupe-characters-character-class	overlap	Unexpected overlap of 'a-f' (U+0061 - U+0066) and 'c-z' (U+0063 - U+007a) was found '[c-f]'.	end	29	25
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:29:30	regexp/no-dupe-characters-character-class	subset	'1-5' (U+0031 - U+0035) is already included in '\\d'.	fix	912	915		end	29	33
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:30:34	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate 'a' (U+0061).	fix	952	953		end	30	35
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:31:26	regexp/no-dupe-characters-character-class	duplicateNonObvious	Unexpected duplicate. '\\0' (U+0000) is a duplicate of '\\x00' (U+0000).	fix	983	985		end	31	28
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:32:24	regexp/no-dupe-characters-character-class	subset	'\\xa0' (U+00a0) is already included in '\\s'.	fix	1012	1016		end	32	28
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:33:25	regexp/no-dupe-characters-character-class	subset	'&' (U+0026) is already included in '!-~' (U+0021 - U+007e).	fix	1044	1045		end	33	26
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:33:26	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate '&' (U+0026).	fix	1045	1046		end	33	27
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:33:27	regexp/no-dupe-characters-character-class	subset	'a' (U+0061) is already included in '!-~' (U+0021 - U+007e).	fix	1046	1047		end	33	28
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:34:22	regexp/no-dupe-characters-character-class	subset	'a-m' (U+0061 - U+006d) is already included in '\\w'.	fix	1072	1075		end	34	25
+tests/rules/regexp/no-dupe-characters-character-class/cases.ts:34:25	regexp/no-dupe-characters-character-class	subset	'n-z' (U+006e - U+007a) is already included in '\\w'.	fix	1075	1078		end	34	28

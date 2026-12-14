@@ -1,0 +1,11 @@
+tests/rules/regexp/sort-flags/cases.ts:2:22	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.
+tests/rules/regexp/sort-flags/cases.ts:3:22	regexp/sort-flags	sortFlags	The flags 'yusmig' should be in the order 'gimsuy'.
+tests/rules/regexp/sort-flags/cases.ts:4:36	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.
+tests/rules/regexp/sort-flags/cases.ts:5:36	regexp/sort-flags	sortFlags	The flags 'ug' should be in the order 'gu'.
+tests/rules/regexp/sort-flags/cases.ts:6:36	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.
+tests/rules/regexp/sort-flags/cases.ts:7:43	regexp/sort-flags	sortFlags	The flags 'gd' should be in the order 'dg'.
+tests/rules/regexp/sort-flags/cases.ts:8:16	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.
+tests/rules/regexp/sort-flags/cases.ts:10:32	regexp/sort-flags	sortFlags	The flags 'vi' should be in the order 'iv'.
+tests/rules/regexp/sort-flags/cases.ts:11:43	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.
+tests/rules/regexp/sort-flags/cases.ts:12:34	regexp/sort-flags	sortFlags	The flags 'mi' should be in the order 'im'.
+tests/rules/regexp/sort-flags/cases.ts:13:37	regexp/sort-flags	sortFlags	The flags 'zxgg' should be in the order 'ggxz'.

@@ -8,6 +8,27 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#if defined(__linux__) && !defined(__GLIBC__)
+// musl gives the functions of .init_array no arguments, and Go's there reads argc and argv
+// (golang/go#13492): tsgo/inproc/build.sh takes it out of .init_array, and this calls it. The
+// kernel puts argc, argv and the environment one after the other, each list ended by a NULL.
+extern char** environ;
+#ifdef __aarch64__
+extern void _rt0_arm64_linux_lib(int argc, char** argv);
+#define veslint_go_start _rt0_arm64_linux_lib
+#else
+extern void _rt0_amd64_linux_lib(int argc, char** argv);
+#define veslint_go_start _rt0_amd64_linux_lib
+#endif
+__attribute__((constructor)) static void veslint_tsgo_start(void) {
+	long argc = 1;
+	while (*(long*)(environ - 2 - argc) != argc) {
+		argc++;
+	}
+	veslint_go_start((int)argc, environ - 1 - argc);
+}
+#endif
+
 extern long long veslint_tsgo_open(char* cwd, size_t cwd_len, char* lib, size_t lib_len, char* callbacks,
 	size_t callbacks_len, char** err, size_t* err_len);
 extern int veslint_tsgo_request(long long handle, int worker, char* method, size_t method_len, char* payload,
@@ -48,13 +69,14 @@ extern int veslint_tsgo_convert_language(int tsx, void* language, veslint_tsgo_s
 // The results of veslint_tsgo_convert.
 enum {
 	veslint_tsgo_convert_rows = 0, // *rows has *count rows, freed with veslint_tsgo_free
-	veslint_tsgo_convert_diagnostics = 1, // TypeScript reports parse diagnostics: *rows is their text (*count bytes), freed with veslint_tsgo_free
+	veslint_tsgo_convert_diagnostics = 1, // ESLint's parser rejects the file: *rows is their text (*count bytes), freed with veslint_tsgo_free
 	veslint_tsgo_convert_failed = 2, // the converter failed: no rows
 	veslint_tsgo_convert_no_language = 3, // no veslint_tsgo_convert_language for the language
 };
 
 // veslint_tsgo_convert converts one file (flags: 1 for TSX, plus 2 for ESLint's sourceType
-// "script"), its text without a BOM.
+// "script", plus 4 for the AST of the program as it is, plus 8 for the errors alone, without rows),
+// its text without a BOM.
 extern int veslint_tsgo_convert(int flags, char* text, size_t text_len, veslint_tsgo_row** rows, size_t* count);
 // veslint_tsgo_convert_file is veslint_tsgo_convert for a file of a program of the session
 // `handle`, whose AST it converts when it is the one a parse of the text gives: `params` name the

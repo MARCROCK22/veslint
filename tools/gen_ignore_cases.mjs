@@ -1,8 +1,9 @@
-// Generates tests/ignore_cases.json for globs/globs_test.v: which paths the `ignores` of an ESLint
-// configuration match, by ESLint's own @eslint/config-array (ConfigArray.isFileIgnored) and its
+// Generates tests/ignore_cases.json for globs/globs_test.v: which paths the `files` and the `ignores`
+// of an ESLint configuration match, by ESLint's own @eslint/config-array (ConfigArray.isFileIgnored and getConfig) and its
 // minimatch, from the ESLint installed by tests/eval_spider_byte.sh in build/eval.
 // `patterns`: one pattern, and which of `paths` (as files and, with `/` at the end, as directories)
 // it matches without its `!`. `lists`: the patterns of an `ignores`, and the files it ignores.
+// `objects`: the `files` and the `ignores` of an object of a configuration, and the files it is for.
 // The patterns are the ones written here and others made at random of their pieces (always the same:
 // `SEED`, and `COUNT` of them, 800 by default). Dev-time only: run `node tools/gen_ignore_cases.mjs [<output>]`.
 import fs from 'node:fs';
@@ -70,6 +71,12 @@ const ignoredBy = ignores => {
   const array = new ConfigArray([{ ignores }], { basePath: '/project', extraConfigTypes: [] }).normalizeSync();
   return files.flatMap((file, i) => (array.isFileIgnored(`/project/${file}`) ? [i] : []));
 };
+// The files the sections of `{ files, ignores, … }` are for, when there is a configuration for all.
+const matchedBy = (files_, ignores) => {
+  const schema = { hit: { required: false, merge: 'replace', validate() {} } };
+  const array = new ConfigArray([{ files: [() => true] }, { files: files_, ignores, hit: true }], { basePath: '/project', extraConfigTypes: [], schema }).normalizeSync();
+  return files.flatMap((file, i) => (array.getConfig(`/project/${file}`)?.hit ? [i] : []));
+};
 const patterns = [...new Set([...written, ...randomPatterns])].map(text => [text, matches(text)]);
 const lists = [
   ...written.map(text => [text]),
@@ -77,7 +84,14 @@ const lists = [
   ...some(Math.ceil(randomPatterns.length / 2), () => times(2, 4, () => (random() < 0.4 ? '!' : '') + (random() < 0.5 ? pick(written) : pick(randomPatterns)))),
 ].map(ignores => [ignores, ignoredBy(ignores)]);
 
+const oneOf = () => (random() < 0.15 ? '!' : '') + (random() < 0.6 ? pick(written) : pick(randomPatterns));
+const objects = [
+  ...written.map(text => [[text], []]),
+  [['src/**'], ['**/generated/**']], [['**/*.ts'], ['src/', '!src/a.ts']], [['src/**'], ['src/generated']], [[['**/*.ts', 'src/**']], []], [[['**/*.ts', '!src/**'], 'a'], ['a.*']], [['!!a', '!!!b'], []], [['./a', '!./src/**'], ['./b']],
+  ...some(Math.ceil(randomPatterns.length / 2), () => [times(1, 3, () => (random() < 0.3 ? times(1, 3, oneOf) : oneOf())), times(0, 2, oneOf)]),
+].map(([files_, ignores]) => [files_, ignores, matchedBy(files_, ignores)]);
+
 const file = process.argv[2] ?? path.join(root, 'tests/ignore_cases.json');
 const lines = list => `[\n${list.map(entry => JSON.stringify(entry)).join(',\n')}\n]`;
-fs.writeFileSync(file, `{"versions":${JSON.stringify({ '@eslint/config-array': version('@eslint/config-array'), minimatch: version('minimatch') })},\n"files":${files.length},"paths":${JSON.stringify(paths)},\n"patterns":${lines(patterns)},\n"lists":${lines(lists)}}\n`);
-console.log(`${patterns.length} patterns on ${paths.length} paths, ${lists.length} lists on ${files.length} files; ${(fs.statSync(file).size / 1024).toFixed(0)} KiB`);
+fs.writeFileSync(file, `{"versions":${JSON.stringify({ '@eslint/config-array': version('@eslint/config-array'), minimatch: version('minimatch') })},\n"files":${files.length},"paths":${JSON.stringify(paths)},\n"patterns":${lines(patterns)},\n"lists":${lines(lists)},\n"objects":${lines(objects)}}\n`);
+console.log(`${patterns.length} patterns on ${paths.length} paths, ${lists.length} lists and ${objects.length} objects on ${files.length} files; ${(fs.statSync(file).size / 1024).toFixed(0)} KiB`);

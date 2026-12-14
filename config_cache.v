@@ -4,6 +4,7 @@ import crypto.sha256
 import json2
 import os
 import time
+import tsgo
 
 // The cache of resolved configurations. Resolving an ESLint configuration starts bun, which loads
 // ESLint and every plugin the configuration imports: more than a second for a usual one, often
@@ -278,7 +279,7 @@ fn config_cache_dir(config_path string) ?string {
 		if os.is_dir(modules) {
 			return os.join_path(modules, '.cache', 'veslint')
 		}
-		parent := os.dir(current)
+		parent := tsgo.parent_dir(current)
 		if parent == current || !os.is_abs_path(parent) {
 			return none
 		}

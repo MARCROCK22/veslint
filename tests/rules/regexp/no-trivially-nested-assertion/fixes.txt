@@ -1,0 +1,12 @@
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:2:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	32	37	$	end	2	25
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:4:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	86	92	\\b	end	4	26
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:5:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	115	121	\\B	end	5	26
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:6:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	144	150	\\b	end	6	26
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:7:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	173	184	(?!a|b)	end	7	31
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:8:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	206	216	(?<=a)	end	8	30
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:9:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	238	250	(?!(a))	end	9	32
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:10:20	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	272	283	(?<!a)	end	10	31
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:12:21	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	341	354	(?=(?!a))	end	12	34
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:12:24	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	344	353	(?!a)	end	12	33
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:13:32	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	388	393	$	end	13	37
+tests/rules/regexp/no-trivially-nested-assertion/cases.ts:19:23	regexp/no-trivially-nested-assertion	unexpected	Unexpected trivially nested assertion.	fix	553	558	$	end	19	28

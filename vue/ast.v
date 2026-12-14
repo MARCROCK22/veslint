@@ -146,10 +146,10 @@ pub mut:
 
 // ParseError is an error of the document: an HTML parse error (`code` is its code, which is also
 // the message) or an error of a template expression (no code). `ts_message`: vue-eslint-parser
-// reports there the first syntactic diagnostic TypeScript gives for the code of the snippet
+// reports there the first error of typescript-eslint's parser for the code of the snippet
 // `snippet`, which tree-sitter cannot give: `message` is a guess and `index` where tree-sitter
-// found the error. To have the real one, parse Snippet.code with TypeScript (tsgo), map the
-// diagnostic's start with Snippet.utf16_to_file, and when `adjust_end` is not -1 and the mapped
+// found the error. To have the real one, parse Snippet.code (tsgo.syntax_errors), map the
+// error's start with Snippet.utf16_to_file, and when `adjust_end` is not -1 and the mapped
 // offset is at or past it, the message is "Unexpected end of expression.".
 pub struct ParseError {
 pub mut:

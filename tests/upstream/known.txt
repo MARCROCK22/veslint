@@ -409,9 +409,9 @@ eslint	dot-notation/i28	typescript-eslint's parser: Decimals with leading zeros 
 veslint	dot-notation/i28	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 eslint	dot-notation/i29	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 veslint	dot-notation/i29	typescript-eslint's parser: Decimals with leading zeros are not allowed.
-# C9: an initializer in `declare var` is a syntax error for typescript-eslint's parser; tree-sitter
-# parses it.
+# C9: an initializer in `declare var` is a syntax error for typescript-eslint's parser.
 eslint	no-var/r0/i30	typescript-eslint's parser: Initializers are not permitted in ambient contexts.
+veslint	no-var/r0/i30	typescript-eslint's parser: Initializers are not permitted in ambient contexts.
 # These cases turn on a rule the test file defines (custom/use-x, rule-to-test/strict for a disable
 # comment) or a core rule veslint does not port (no-undef-init, one-var).
 eslint	prefer-const/i32	turns on custom/use-x, a rule of the test file
@@ -1874,6 +1874,59 @@ veslint	svelte/no-unused-svelte-ignore/i26	<style lang="postcss">: postcss with 
 # esTreeNodeToTSNodeMap (usedTS), maybeString is isString, and `s` is `any`: not reported.
 eslint	regexp/no-missing-g-flag/i9	maybeString is isString with typescript-eslint's parser; `s` is undeclared
 veslint	regexp/no-missing-g-flag/i9	maybeString is isString with typescript-eslint's parser; `s` is undeclared
+# regexp/prefer-named-replacement and regexp/prefer-result-array-groups with strictTypes: false on an
+# undeclared `unknown`: the same.
+eslint	regexp/prefer-named-replacement/i4	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+veslint	regexp/prefer-named-replacement/i4	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+eslint	regexp/prefer-named-replacement/i5	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+veslint	regexp/prefer-named-replacement/i5	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+eslint	regexp/prefer-result-array-groups/i7	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+veslint	regexp/prefer-result-array-groups/i7	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+eslint	regexp/prefer-result-array-groups/i9	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+veslint	regexp/prefer-result-array-groups/i9	maybeString is isString with typescript-eslint's parser; `unknown` is undeclared
+# regexp/no-useless-flag and regexp/prefer-lookaround with strictTypes: false on undeclared variables and on a
+# parameter without type: the same (`str`, `maybeStr`).
+eslint	regexp/no-useless-flag/i16	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+veslint	regexp/no-useless-flag/i16	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+eslint	regexp/no-useless-flag/i17	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+veslint	regexp/no-useless-flag/i17	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+eslint	regexp/no-useless-flag/i22	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+veslint	regexp/no-useless-flag/i22	maybeString is isString with typescript-eslint's parser; `maybeStr` has no type
+eslint	regexp/prefer-lookaround/i10	maybeString is isString with typescript-eslint's parser; `str` is undeclared
+veslint	regexp/prefer-lookaround/i10	maybeString is isString with typescript-eslint's parser; `str` is undeclared
+eslint	regexp/prefer-lookaround/i11	maybeString is isString with typescript-eslint's parser; `str` is undeclared
+veslint	regexp/prefer-lookaround/i11	maybeString is isString with typescript-eslint's parser; `str` is undeclared
+# regexp/prefer-regexp-exec: `a + b` of undeclared variables is a string for the type tracker's own inference
+# (espree, the test) and `any` for TypeScript. regexp/prefer-regexp-test: the type of the pattern is in a JSDoc
+# comment, which TypeScript does not read in a .ts file.
+eslint	regexp/prefer-regexp-exec/i2	`a + b` of undeclared variables is `any` for TypeScript
+veslint	regexp/prefer-regexp-exec/i2	`a + b` of undeclared variables is `any` for TypeScript
+eslint	regexp/prefer-regexp-test/i6	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+veslint	regexp/prefer-regexp-test/i6	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+# regexp/prefer-result-array-groups: with espree (the test) the fix writes `groups`; with a program the array
+# is a RegExpMatchArray or a RegExpExecArray and the fix writes `groups!`.
+eslint	regexp/prefer-result-array-groups/i0	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i0	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i1	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i1	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i2	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i2	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i3	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i3	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i5	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i5	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i6	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i6	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i8	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i8	with a program the fix writes `groups!`
+eslint	regexp/prefer-result-array-groups/i15	with a program the fix writes `groups!`
+veslint	regexp/prefer-result-array-groups/i15	with a program the fix writes `groups!`
+# regexp/no-misleading-unicode-character: the code has a lone surrogate (a JavaScript string of the test), which
+# a UTF-8 file cannot hold.
+veslint	regexp/no-misleading-unicode-character/v10	the code has a lone surrogate, which a UTF-8 file cannot hold
+veslint	regexp/no-misleading-unicode-character/v11	the code has a lone surrogate, which a UTF-8 file cannot hold
+veslint	regexp/no-misleading-unicode-character/v12	the code has a lone surrogate, which a UTF-8 file cannot hold
+veslint	regexp/no-misleading-unicode-character/v13	the code has a lone surrogate, which a UTF-8 file cannot hold
 # @stylistic/indent: a closing fragment written as `<` and `/>` (`<\n/>`, `< /* c */ />`), which espree
 # reads as `</>`, is a syntax error for TypeScript ("Identifier expected").
 eslint	indent._js_/v507	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)

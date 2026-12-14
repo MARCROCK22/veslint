@@ -1,0 +1,7 @@
+tests/rules/regexp/no-empty-lookarounds-assertion/cases.ts:2:21	regexp/no-empty-lookarounds-assertion	unexpected	Unexpected empty lookahead. It will trivially accept all inputs.	end	2	25
+tests/rules/regexp/no-empty-lookarounds-assertion/cases.ts:3:21	regexp/no-empty-lookarounds-assertion	unexpected	Unexpected empty lookahead. It will trivially reject all inputs.	end	3	25
+tests/rules/regexp/no-empty-lookarounds-assertion/cases.ts:4:20	regexp/no-empty-lookarounds-assertion	unexpected	Unexpected empty lookbehind. It will trivially accept all inputs.	end	4	27
+tests/rules/regexp/no-empty-lookarounds-assertion/cases.ts:5:20	regexp/no-empty-lookarounds-assertion	unexpected	Unexpected empty lookbehind. It will trivially reject all inputs.	end	5	27
+tests/rules/regexp/no-empty-lookarounds-assertion/cases.ts:6:23	regexp/no-empty-lookarounds-assertion	unexpected	Unexpected empty lookahead. It will trivially accept all inputs.	end	6	29
+tests/rules/regexp/no-empty-lookarounds-assertion/cases.ts:7:20	regexp/no-empty-lookarounds-assertion	unexpected	Unexpected empty lookahead. It will trivially accept all inputs.	end	7	30
+tests/rules/regexp/no-empty-lookarounds-assertion/cases.ts:8:32	regexp/no-empty-lookarounds-assertion	unexpected	Unexpected empty lookahead. It will trivially accept all inputs.	end	8	36

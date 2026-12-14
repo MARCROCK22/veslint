@@ -2,9 +2,9 @@
 	import { writable } from "svelte/store";
 
 	interface Props {
-		"title": string;
-		"count"?: number;
-		"items": string[];
+	    "title": string;
+	    "count"?: number;
+	    "items": string[];
 	}
 	let { title, count = $bindable(0), items }: Props = $props();
 	const doubled = $derived(count * 2);
@@ -14,18 +14,18 @@
 	const store = writable(0);
 
 	$effect(() => {
-		console.log(title,
+	    console.log(title,
 total);
 	});
 
 	function onClick (event: MouseEvent): void {
-		count += 1;
-		$store += 1;
-		console.log(event.button == 0);
+	    count += 1;
+	    $store += 1;
+	    console.log(event.button == 0);
 	}
 
 	async function load () {
-		return { status: 200 };
+	    return { status: 200 };
 	}
 </script>
 

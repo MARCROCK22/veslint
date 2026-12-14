@@ -1,0 +1,147 @@
+tests/rules/regexp/unicode-property/always-long/cases.ts:1:20	regexp/unicode-property	missingGc	Missing 'General_Category=' in Unicode property.	fix	19	24	\\p{General_Category=L}	end	1	25
+tests/rules/regexp/unicode-property/always-long/cases.ts:1:23	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	19	24	\\p{Letter}	end	1	24
+tests/rules/regexp/unicode-property/always-long/cases.ts:1:25	regexp/unicode-property	missingGc	Missing 'General_Category=' in Unicode property.	fix	24	34	\\p{General_Category=Letter}	end	1	35
+tests/rules/regexp/unicode-property/always-long/cases.ts:1:35	regexp/unicode-property	missingGc	Missing 'General_Category=' in Unicode property.	fix	34	40	\\P{General_Category=Lu}	end	1	41
+tests/rules/regexp/unicode-property/always-long/cases.ts:1:38	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Uppercase_Letter' instead.	fix	34	40	\\P{Uppercase_Letter}	end	1	40
+tests/rules/regexp/unicode-property/always-long/cases.ts:2:23	regexp/unicode-property	expectedKey	Excepted long key. Use 'General_Category' instead.	fix	63	71	\\p{General_Category=L}	end	2	25
+tests/rules/regexp/unicode-property/always-long/cases.ts:2:26	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	63	71	\\p{gc=Letter}	end	2	27
+tests/rules/regexp/unicode-property/always-long/cases.ts:2:58	regexp/unicode-property	expectedKey	Excepted long key. Use 'General_Category' instead.	fix	98	121	\\P{General_Category=Uppercase_Letter}	end	2	60
+tests/rules/regexp/unicode-property/always-long/cases.ts:3:39	regexp/unicode-property	expectedKey	Excepted long key. Use 'Script' instead.	fix	160	171	\\p{Script=Grek}	end	3	41
+tests/rules/regexp/unicode-property/always-long/cases.ts:3:42	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	160	171	\\p{sc=Greek}	end	3	46
+tests/rules/regexp/unicode-property/always-long/cases.ts:3:77	regexp/unicode-property	expectedKey	Excepted long key. Use 'Script_Extensions' instead.	fix	198	210	\\p{Script_Extensions=Grek}	end	3	80
+tests/rules/regexp/unicode-property/always-long/cases.ts:3:81	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	198	210	\\p{scx=Greek}	end	3	85
+tests/rules/regexp/unicode-property/always-long/cases.ts:4:32	regexp/unicode-property	expectedProperty	Excepted long binary property. Use 'Alphabetic' instead.	fix	242	251	\\p{Alphabetic}	end	4	37
+tests/rules/regexp/unicode-property/always-long/cases.ts:4:55	regexp/unicode-property	expectedProperty	Excepted long binary property. Use 'ASCII_Hex_Digit' instead.	fix	265	273	\\P{ASCII_Hex_Digit}	end	4	59
+tests/rules/regexp/unicode-property/always-long/cases.ts:5:21	regexp/unicode-property	missingGc	Missing 'General_Category=' in Unicode property.	fix	316	322	\\p{General_Category=Lu}	end	5	27
+tests/rules/regexp/unicode-property/always-long/cases.ts:5:24	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Uppercase_Letter' instead.	fix	316	322	\\p{Uppercase_Letter}	end	5	26
+tests/rules/regexp/unicode-property/always-long/cases.ts:5:30	regexp/unicode-property	expectedKey	Excepted long key. Use 'Script' instead.	fix	322	333	\\p{Script=Hira}	end	5	32
+tests/rules/regexp/unicode-property/always-long/cases.ts:5:33	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Hiragana' instead.	fix	322	333	\\p{sc=Hiragana}	end	5	37
+tests/rules/regexp/unicode-property/always-long/cases.ts:6:35	regexp/unicode-property	expectedKey	Excepted long key. Use 'Script' instead.	fix	368	380	\\\\p{Script=Grek}	end	6	37
+tests/rules/regexp/unicode-property/always-long/cases.ts:6:38	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	368	380	\\\\p{sc=Greek}	end	6	42
+tests/rules/regexp/unicode-property/always-long/cases.ts:6:47	regexp/unicode-property	expectedKey	Excepted long key. Use 'General_Category' instead.	fix	380	389	\\\\p{General_Category=L}	end	6	49
+tests/rules/regexp/unicode-property/always-long/cases.ts:6:50	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	380	389	\\\\p{gc=Letter}	end	6	51
+tests/rules/regexp/unicode-property/always-long/cases.ts:7:20	regexp/unicode-property	missingGc	Missing 'General_Category=' in Unicode property.	fix	417	426	\\p{General_Category=punct}	end	7	29
+tests/rules/regexp/unicode-property/always-long/cases.ts:7:23	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Punctuation' instead.	fix	417	426	\\p{Punctuation}	end	7	28
+tests/rules/regexp/unicode-property/always-long/cases.ts:7:29	regexp/unicode-property	missingGc	Missing 'General_Category=' in Unicode property.	fix	426	435	\\p{General_Category=digit}	end	7	38
+tests/rules/regexp/unicode-property/always-long/cases.ts:7:32	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Decimal_Number' instead.	fix	426	435	\\p{Decimal_Number}	end	7	37
+tests/rules/regexp/unicode-property/always-long/cases.ts:7:38	regexp/unicode-property	missingGc	Missing 'General_Category=' in Unicode property.	fix	435	444	\\p{General_Category=cntrl}	end	7	47
+tests/rules/regexp/unicode-property/always-long/cases.ts:7:41	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Control' instead.	fix	435	444	\\p{Control}	end	7	46
+tests/rules/regexp/unicode-property/always-long/cases.ts:7:47	regexp/unicode-property	missingGc	Missing 'General_Category=' in Unicode property.	fix	444	462	\\p{General_Category=Combining_Mark}	end	7	65
+tests/rules/regexp/unicode-property/always-long/cases.ts:7:50	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Mark' instead.	fix	444	462	\\p{Mark}	end	7	64
+tests/rules/regexp/unicode-property/always-long/cases.ts:9:35	regexp/unicode-property	expectedKey	Excepted long key. Use 'Script' instead.	end	9	37
+tests/rules/regexp/unicode-property/always-long/cases.ts:9:43	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	end	9	47
+tests/rules/regexp/unicode-property/always/cases.ts:1:20	regexp/unicode-property	missingGc	Missing 'gc=' in Unicode property.	fix	19	24	\\p{gc=L}	end	1	25
+tests/rules/regexp/unicode-property/always/cases.ts:1:25	regexp/unicode-property	missingGc	Missing 'gc=' in Unicode property.	fix	24	34	\\p{gc=Letter}	end	1	35
+tests/rules/regexp/unicode-property/always/cases.ts:1:35	regexp/unicode-property	missingGc	Missing 'gc=' in Unicode property.	fix	34	40	\\P{gc=Lu}	end	1	41
+tests/rules/regexp/unicode-property/always/cases.ts:3:42	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	160	171	\\p{sc=Greek}	end	3	46
+tests/rules/regexp/unicode-property/always/cases.ts:3:81	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	198	210	\\p{scx=Greek}	end	3	85
+tests/rules/regexp/unicode-property/always/cases.ts:5:21	regexp/unicode-property	missingGc	Missing 'gc=' in Unicode property.	fix	316	322	\\p{gc=Lu}	end	5	27
+tests/rules/regexp/unicode-property/always/cases.ts:5:33	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Hiragana' instead.	fix	322	333	\\p{sc=Hiragana}	end	5	37
+tests/rules/regexp/unicode-property/always/cases.ts:6:38	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	368	380	\\\\p{sc=Greek}	end	6	42
+tests/rules/regexp/unicode-property/always/cases.ts:7:20	regexp/unicode-property	missingGc	Missing 'gc=' in Unicode property.	fix	417	426	\\p{gc=punct}	end	7	29
+tests/rules/regexp/unicode-property/always/cases.ts:7:29	regexp/unicode-property	missingGc	Missing 'gc=' in Unicode property.	fix	426	435	\\p{gc=digit}	end	7	38
+tests/rules/regexp/unicode-property/always/cases.ts:7:38	regexp/unicode-property	missingGc	Missing 'gc=' in Unicode property.	fix	435	444	\\p{gc=cntrl}	end	7	47
+tests/rules/regexp/unicode-property/always/cases.ts:7:47	regexp/unicode-property	missingGc	Missing 'gc=' in Unicode property.	fix	444	462	\\p{gc=Combining_Mark}	end	7	65
+tests/rules/regexp/unicode-property/always/cases.ts:9:43	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	end	9	47
+tests/rules/regexp/unicode-property/cases.ts:2:23	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	63	71	\\p{L}	end	2	25
+tests/rules/regexp/unicode-property/cases.ts:2:31	regexp/unicode-property	unnecessaryGc	Unnecessary 'General_Category=' in Unicode property.	fix	71	98	\\p{Letter}	end	2	47
+tests/rules/regexp/unicode-property/cases.ts:2:58	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	98	121	\\P{Uppercase_Letter}	end	2	60
+tests/rules/regexp/unicode-property/cases.ts:3:42	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	160	171	\\p{sc=Greek}	end	3	46
+tests/rules/regexp/unicode-property/cases.ts:3:81	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	198	210	\\p{scx=Greek}	end	3	85
+tests/rules/regexp/unicode-property/cases.ts:5:33	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Hiragana' instead.	fix	322	333	\\p{sc=Hiragana}	end	5	37
+tests/rules/regexp/unicode-property/cases.ts:6:38	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	368	380	\\\\p{sc=Greek}	end	6	42
+tests/rules/regexp/unicode-property/cases.ts:6:47	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	380	389	\\\\p{L}	end	6	49
+tests/rules/regexp/unicode-property/cases.ts:9:43	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	end	9	47
+tests/rules/regexp/unicode-property/long/cases.ts:1:23	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	19	24	\\p{Letter}	end	1	24
+tests/rules/regexp/unicode-property/long/cases.ts:1:38	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Uppercase_Letter' instead.	fix	34	40	\\P{Uppercase_Letter}	end	1	40
+tests/rules/regexp/unicode-property/long/cases.ts:2:23	regexp/unicode-property	expectedKey	Excepted long key. Use 'General_Category' instead.	fix	63	71	\\p{General_Category=L}	end	2	25
+tests/rules/regexp/unicode-property/long/cases.ts:2:26	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	63	71	\\p{gc=Letter}	end	2	27
+tests/rules/regexp/unicode-property/long/cases.ts:2:58	regexp/unicode-property	expectedKey	Excepted long key. Use 'General_Category' instead.	fix	98	121	\\P{General_Category=Uppercase_Letter}	end	2	60
+tests/rules/regexp/unicode-property/long/cases.ts:3:39	regexp/unicode-property	expectedKey	Excepted long key. Use 'Script' instead.	fix	160	171	\\p{Script=Grek}	end	3	41
+tests/rules/regexp/unicode-property/long/cases.ts:3:42	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	160	171	\\p{sc=Greek}	end	3	46
+tests/rules/regexp/unicode-property/long/cases.ts:3:77	regexp/unicode-property	expectedKey	Excepted long key. Use 'Script_Extensions' instead.	fix	198	210	\\p{Script_Extensions=Grek}	end	3	80
+tests/rules/regexp/unicode-property/long/cases.ts:3:81	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	198	210	\\p{scx=Greek}	end	3	85
+tests/rules/regexp/unicode-property/long/cases.ts:4:32	regexp/unicode-property	expectedProperty	Excepted long binary property. Use 'Alphabetic' instead.	fix	242	251	\\p{Alphabetic}	end	4	37
+tests/rules/regexp/unicode-property/long/cases.ts:4:55	regexp/unicode-property	expectedProperty	Excepted long binary property. Use 'ASCII_Hex_Digit' instead.	fix	265	273	\\P{ASCII_Hex_Digit}	end	4	59
+tests/rules/regexp/unicode-property/long/cases.ts:5:24	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Uppercase_Letter' instead.	fix	316	322	\\p{Uppercase_Letter}	end	5	26
+tests/rules/regexp/unicode-property/long/cases.ts:5:30	regexp/unicode-property	expectedKey	Excepted long key. Use 'Script' instead.	fix	322	333	\\p{Script=Hira}	end	5	32
+tests/rules/regexp/unicode-property/long/cases.ts:5:33	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Hiragana' instead.	fix	322	333	\\p{sc=Hiragana}	end	5	37
+tests/rules/regexp/unicode-property/long/cases.ts:6:35	regexp/unicode-property	expectedKey	Excepted long key. Use 'Script' instead.	fix	368	380	\\\\p{Script=Grek}	end	6	37
+tests/rules/regexp/unicode-property/long/cases.ts:6:38	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	368	380	\\\\p{sc=Greek}	end	6	42
+tests/rules/regexp/unicode-property/long/cases.ts:6:47	regexp/unicode-property	expectedKey	Excepted long key. Use 'General_Category' instead.	fix	380	389	\\\\p{General_Category=L}	end	6	49
+tests/rules/regexp/unicode-property/long/cases.ts:6:50	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	380	389	\\\\p{gc=Letter}	end	6	51
+tests/rules/regexp/unicode-property/long/cases.ts:7:23	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Punctuation' instead.	fix	417	426	\\p{Punctuation}	end	7	28
+tests/rules/regexp/unicode-property/long/cases.ts:7:32	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Decimal_Number' instead.	fix	426	435	\\p{Decimal_Number}	end	7	37
+tests/rules/regexp/unicode-property/long/cases.ts:7:41	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Control' instead.	fix	435	444	\\p{Control}	end	7	46
+tests/rules/regexp/unicode-property/long/cases.ts:7:50	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Mark' instead.	fix	444	462	\\p{Mark}	end	7	64
+tests/rules/regexp/unicode-property/long/cases.ts:9:35	regexp/unicode-property	expectedKey	Excepted long key. Use 'Script' instead.	end	9	37
+tests/rules/regexp/unicode-property/long/cases.ts:9:43	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	end	9	47
+tests/rules/regexp/unicode-property/object-empty/cases.ts:1:23	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	19	24	\\p{Letter}	end	1	24
+tests/rules/regexp/unicode-property/object-empty/cases.ts:1:38	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Uppercase_Letter' instead.	fix	34	40	\\P{Uppercase_Letter}	end	1	40
+tests/rules/regexp/unicode-property/object-empty/cases.ts:2:23	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	63	71	\\p{L}	end	2	25
+tests/rules/regexp/unicode-property/object-empty/cases.ts:2:26	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	63	71	\\p{gc=Letter}	end	2	27
+tests/rules/regexp/unicode-property/object-empty/cases.ts:2:31	regexp/unicode-property	unnecessaryGc	Unnecessary 'General_Category=' in Unicode property.	fix	71	98	\\p{Letter}	end	2	47
+tests/rules/regexp/unicode-property/object-empty/cases.ts:2:58	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	98	121	\\P{Uppercase_Letter}	end	2	60
+tests/rules/regexp/unicode-property/object-empty/cases.ts:3:42	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	160	171	\\p{sc=Greek}	end	3	46
+tests/rules/regexp/unicode-property/object-empty/cases.ts:3:81	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	198	210	\\p{scx=Greek}	end	3	85
+tests/rules/regexp/unicode-property/object-empty/cases.ts:4:32	regexp/unicode-property	expectedProperty	Excepted long binary property. Use 'Alphabetic' instead.	fix	242	251	\\p{Alphabetic}	end	4	37
+tests/rules/regexp/unicode-property/object-empty/cases.ts:4:55	regexp/unicode-property	expectedProperty	Excepted long binary property. Use 'ASCII_Hex_Digit' instead.	fix	265	273	\\P{ASCII_Hex_Digit}	end	4	59
+tests/rules/regexp/unicode-property/object-empty/cases.ts:5:24	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Uppercase_Letter' instead.	fix	316	322	\\p{Uppercase_Letter}	end	5	26
+tests/rules/regexp/unicode-property/object-empty/cases.ts:5:33	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Hiragana' instead.	fix	322	333	\\p{sc=Hiragana}	end	5	37
+tests/rules/regexp/unicode-property/object-empty/cases.ts:6:38	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	368	380	\\\\p{sc=Greek}	end	6	42
+tests/rules/regexp/unicode-property/object-empty/cases.ts:6:47	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	380	389	\\\\p{L}	end	6	49
+tests/rules/regexp/unicode-property/object-empty/cases.ts:6:50	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	380	389	\\\\p{gc=Letter}	end	6	51
+tests/rules/regexp/unicode-property/object-empty/cases.ts:7:23	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Punctuation' instead.	fix	417	426	\\p{Punctuation}	end	7	28
+tests/rules/regexp/unicode-property/object-empty/cases.ts:7:32	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Decimal_Number' instead.	fix	426	435	\\p{Decimal_Number}	end	7	37
+tests/rules/regexp/unicode-property/object-empty/cases.ts:7:41	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Control' instead.	fix	435	444	\\p{Control}	end	7	46
+tests/rules/regexp/unicode-property/object-empty/cases.ts:7:50	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Mark' instead.	fix	444	462	\\p{Mark}	end	7	64
+tests/rules/regexp/unicode-property/object-empty/cases.ts:9:43	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	end	9	47
+tests/rules/regexp/unicode-property/object-gc/cases.ts:1:28	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'L' instead.	fix	24	34	\\p{L}	end	1	34
+tests/rules/regexp/unicode-property/object-gc/cases.ts:2:23	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	63	71	\\p{L}	end	2	25
+tests/rules/regexp/unicode-property/object-gc/cases.ts:2:31	regexp/unicode-property	unnecessaryGc	Unnecessary 'General_Category=' in Unicode property.	fix	71	98	\\p{Letter}	end	2	47
+tests/rules/regexp/unicode-property/object-gc/cases.ts:2:48	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'L' instead.	fix	71	98	\\p{General_Category=L}	end	2	54
+tests/rules/regexp/unicode-property/object-gc/cases.ts:2:58	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	98	121	\\P{Uppercase_Letter}	end	2	60
+tests/rules/regexp/unicode-property/object-gc/cases.ts:2:61	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'Lu' instead.	fix	98	121	\\P{gc=Lu}	end	2	77
+tests/rules/regexp/unicode-property/object-gc/cases.ts:3:42	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	160	171	\\p{sc=Greek}	end	3	46
+tests/rules/regexp/unicode-property/object-gc/cases.ts:3:81	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	198	210	\\p{scx=Greek}	end	3	85
+tests/rules/regexp/unicode-property/object-gc/cases.ts:4:32	regexp/unicode-property	expectedProperty	Excepted long binary property. Use 'Alphabetic' instead.	fix	242	251	\\p{Alphabetic}	end	4	37
+tests/rules/regexp/unicode-property/object-gc/cases.ts:4:55	regexp/unicode-property	expectedProperty	Excepted long binary property. Use 'ASCII_Hex_Digit' instead.	fix	265	273	\\P{ASCII_Hex_Digit}	end	4	59
+tests/rules/regexp/unicode-property/object-gc/cases.ts:5:33	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Hiragana' instead.	fix	322	333	\\p{sc=Hiragana}	end	5	37
+tests/rules/regexp/unicode-property/object-gc/cases.ts:6:38	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	fix	368	380	\\\\p{sc=Greek}	end	6	42
+tests/rules/regexp/unicode-property/object-gc/cases.ts:6:47	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	380	389	\\\\p{L}	end	6	49
+tests/rules/regexp/unicode-property/object-gc/cases.ts:7:23	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'P' instead.	fix	417	426	\\p{P}	end	7	28
+tests/rules/regexp/unicode-property/object-gc/cases.ts:7:32	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'Nd' instead.	fix	426	435	\\p{Nd}	end	7	37
+tests/rules/regexp/unicode-property/object-gc/cases.ts:7:41	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'Cc' instead.	fix	435	444	\\p{Cc}	end	7	46
+tests/rules/regexp/unicode-property/object-gc/cases.ts:7:50	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'M' instead.	fix	444	462	\\p{M}	end	7	64
+tests/rules/regexp/unicode-property/object-gc/cases.ts:9:43	regexp/unicode-property	expectedProperty	Excepted long Script property. Use 'Greek' instead.	end	9	47
+tests/rules/regexp/unicode-property/object/cases.ts:1:23	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	19	24	\\p{Letter}	end	1	24
+tests/rules/regexp/unicode-property/object/cases.ts:1:38	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Uppercase_Letter' instead.	fix	34	40	\\P{Uppercase_Letter}	end	1	40
+tests/rules/regexp/unicode-property/object/cases.ts:2:23	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	63	71	\\p{L}	end	2	25
+tests/rules/regexp/unicode-property/object/cases.ts:2:26	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	63	71	\\p{gc=Letter}	end	2	27
+tests/rules/regexp/unicode-property/object/cases.ts:2:31	regexp/unicode-property	unnecessaryGc	Unnecessary 'General_Category=' in Unicode property.	fix	71	98	\\p{Letter}	end	2	47
+tests/rules/regexp/unicode-property/object/cases.ts:2:58	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	98	121	\\P{Uppercase_Letter}	end	2	60
+tests/rules/regexp/unicode-property/object/cases.ts:3:23	regexp/unicode-property	expectedKey	Excepted short key. Use 'sc' instead.	fix	144	160	\\p{sc=Greek}	end	3	29
+tests/rules/regexp/unicode-property/object/cases.ts:3:50	regexp/unicode-property	expectedKey	Excepted short key. Use 'scx' instead.	fix	171	198	\\p{scx=Greek}	end	3	67
+tests/rules/regexp/unicode-property/object/cases.ts:4:41	regexp/unicode-property	expectedProperty	Excepted short binary property. Use 'Alpha' instead.	fix	251	265	\\p{Alpha}	end	4	51
+tests/rules/regexp/unicode-property/object/cases.ts:4:63	regexp/unicode-property	expectedProperty	Excepted short binary property. Use 'AHex' instead.	fix	273	292	\\p{AHex}	end	4	78
+tests/rules/regexp/unicode-property/object/cases.ts:5:24	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Uppercase_Letter' instead.	fix	316	322	\\p{Uppercase_Letter}	end	5	26
+tests/rules/regexp/unicode-property/object/cases.ts:6:47	regexp/unicode-property	unnecessaryGc	Unnecessary 'gc=' in Unicode property.	fix	380	389	\\\\p{L}	end	6	49
+tests/rules/regexp/unicode-property/object/cases.ts:6:50	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Letter' instead.	fix	380	389	\\\\p{gc=Letter}	end	6	51
+tests/rules/regexp/unicode-property/object/cases.ts:7:23	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Punctuation' instead.	fix	417	426	\\p{Punctuation}	end	7	28
+tests/rules/regexp/unicode-property/object/cases.ts:7:32	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Decimal_Number' instead.	fix	426	435	\\p{Decimal_Number}	end	7	37
+tests/rules/regexp/unicode-property/object/cases.ts:7:41	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Control' instead.	fix	435	444	\\p{Control}	end	7	46
+tests/rules/regexp/unicode-property/object/cases.ts:7:50	regexp/unicode-property	expectedProperty	Excepted long General_Category property. Use 'Mark' instead.	fix	444	462	\\p{Mark}	end	7	64
+tests/rules/regexp/unicode-property/short/cases.ts:1:28	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'L' instead.	fix	24	34	\\p{L}	end	1	34
+tests/rules/regexp/unicode-property/short/cases.ts:2:31	regexp/unicode-property	expectedKey	Excepted short key. Use 'gc' instead.	fix	71	98	\\p{gc=Letter}	end	2	47
+tests/rules/regexp/unicode-property/short/cases.ts:2:48	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'L' instead.	fix	71	98	\\p{General_Category=L}	end	2	54
+tests/rules/regexp/unicode-property/short/cases.ts:2:61	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'Lu' instead.	fix	98	121	\\P{gc=Lu}	end	2	77
+tests/rules/regexp/unicode-property/short/cases.ts:3:23	regexp/unicode-property	expectedKey	Excepted short key. Use 'sc' instead.	fix	144	160	\\p{sc=Greek}	end	3	29
+tests/rules/regexp/unicode-property/short/cases.ts:3:30	regexp/unicode-property	expectedProperty	Excepted short Script property. Use 'Grek' instead.	fix	144	160	\\p{Script=Grek}	end	3	35
+tests/rules/regexp/unicode-property/short/cases.ts:3:50	regexp/unicode-property	expectedKey	Excepted short key. Use 'scx' instead.	fix	171	198	\\p{scx=Greek}	end	3	67
+tests/rules/regexp/unicode-property/short/cases.ts:3:68	regexp/unicode-property	expectedProperty	Excepted short Script property. Use 'Grek' instead.	fix	171	198	\\p{Script_Extensions=Grek}	end	3	73
+tests/rules/regexp/unicode-property/short/cases.ts:4:41	regexp/unicode-property	expectedProperty	Excepted short binary property. Use 'Alpha' instead.	fix	251	265	\\p{Alpha}	end	4	51
+tests/rules/regexp/unicode-property/short/cases.ts:4:63	regexp/unicode-property	expectedProperty	Excepted short binary property. Use 'AHex' instead.	fix	273	292	\\p{AHex}	end	4	78
+tests/rules/regexp/unicode-property/short/cases.ts:7:23	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'P' instead.	fix	417	426	\\p{P}	end	7	28
+tests/rules/regexp/unicode-property/short/cases.ts:7:32	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'Nd' instead.	fix	426	435	\\p{Nd}	end	7	37
+tests/rules/regexp/unicode-property/short/cases.ts:7:41	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'Cc' instead.	fix	435	444	\\p{Cc}	end	7	46
+tests/rules/regexp/unicode-property/short/cases.ts:7:50	regexp/unicode-property	expectedProperty	Excepted short General_Category property. Use 'M' instead.	fix	444	462	\\p{M}	end	7	64

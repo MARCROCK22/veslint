@@ -1,0 +1,9 @@
+export const a1 = /(a+)a+/;
+export const a2 = /(a)a+/;
+export const a3 = /\w+(a+)/;
+export const a4 = /\w*(a)?/;
+export const a5 = /(\w*)a+/;
+export const a6 = /(?:b|(ca*))\w+/;
+export const a7 = /(\w+\d+)/;
+export const a8 = /(\w+a?b*)/;
+export const a9 = /a+a+/;

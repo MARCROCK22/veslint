@@ -1,0 +1,32 @@
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:4:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{4}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:5:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:6:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:8:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:8:24	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:8:28	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:9:23	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{4}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:9:28	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:10:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:11:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{3}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:12:32	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:14:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:14:53	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/allows/cases.ts:15:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:2:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:3:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{3}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:4:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{4}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:5:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:6:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:7:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same any characters. Use '{3}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:8:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:8:24	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:8:28	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:9:23	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{4}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:9:28	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:10:20	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:11:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{3}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:12:32	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{3}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:13:31	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:14:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:14:53	regexp/prefer-quantifier	unexpected	Unexpected consecutive same character class escapes. Use '{2}' instead.
+tests/rules/regexp/prefer-quantifier/cases.ts:15:21	regexp/prefer-quantifier	unexpected	Unexpected consecutive same characters. Use '{2}' instead.

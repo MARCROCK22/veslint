@@ -45,8 +45,6 @@ import (
 
 	"github.com/microsoft/TypeScript/tsc/internal/api"
 	"github.com/microsoft/TypeScript/tsc/internal/ast"
-	"github.com/microsoft/TypeScript/tsc/internal/compiler"
-	"github.com/microsoft/TypeScript/tsc/internal/locale"
 	"github.com/microsoft/TypeScript/tsc/internal/parser"
 )
 
@@ -275,15 +273,16 @@ func veslint_tsgo_convert_language(tsx C.int, language unsafe.Pointer, symbol C.
 // The results of veslint_tsgo_convert.
 const (
 	convertRows        = 0 // *rows has *count rows
-	convertDiagnostics = 1 // TypeScript reports parse diagnostics (ESLint's "Parsing error"): no rows, the diagnostics
+	convertDiagnostics = 1 // ESLint's parser has errors (its "Parsing error"): no rows, the errors
 	convertFailed      = 2 // the converter failed: no rows (the caller parses with tree-sitter)
 	convertNoLanguage  = 3 // veslint_tsgo_convert_language was not called for the language
 )
 
 // veslint_tsgo_convert parses `text` with TypeScript's parser and writes the rows of
 // tree-sitter's tree of it: one call per file. `flags` is 1 for TSX, plus 2 for ESLint's
-// sourceType "script". On convertRows, *rows is a malloc'd array of *count veslint_tsgo_row in
-// preorder; on convertDiagnostics, it is the parse diagnostics as text of *count bytes (see
+// sourceType "script", plus 8 for the errors alone (convertRows without rows when there are none).
+// On convertRows, *rows is a malloc'd array of *count veslint_tsgo_row in
+// preorder; on convertDiagnostics, it is the errors as text of *count bytes (see
 // diagnosticsText). The caller frees either with veslint_tsgo_free; otherwise *rows is NULL.
 //
 //export veslint_tsgo_convert
@@ -321,6 +320,25 @@ func convert(flags C.int, text *C.char, textLen C.size_t, file *ast.SourceFile, 
 	*rows = nil
 	*count = 0
 	tsx := flags & 1
+	// The text is not copied: the call is synchronous, and the converter keeps nothing of the file
+	// once it returns (VeslintConverter.forget); the parser in TypeScript's pool keeps its scanner,
+	// which keeps the text but reads it again only after it is given the next one.
+	var source string
+	if textLen > 0 {
+		source = unsafe.String((*byte)(unsafe.Pointer(text)), int(textLen))
+	}
+	if flags&8 != 0 {
+		// Only the errors.
+		defer func() {
+			if r := recover(); r != nil {
+				result = convertFailed
+			}
+		}()
+		if diagnostics := parser.VeslintSyntaxErrors(source, tsx != 0, flags&2 != 0); len(diagnostics) > 0 {
+			return giveDiagnostics(source, diagnostics, rows, count)
+		}
+		return convertRows
+	}
 	l := convertLanguages[tsx].Load()
 	if l == nil {
 		return convertNoLanguage
@@ -341,15 +359,8 @@ func convert(flags C.int, text *C.char, textLen C.size_t, file *ast.SourceFile, 
 		}
 		converters[tsx].Put(c)
 	}()
-	// The text is not copied: the call is synchronous, and the converter keeps nothing of the file
-	// once it returns (VeslintConverter.forget); the parser in TypeScript's pool keeps its scanner,
-	// which keeps the text but reads it again only after it is given the next one.
-	var source string
-	if textLen > 0 {
-		source = unsafe.String((*byte)(unsafe.Pointer(text)), int(textLen))
-	}
 	var out []parser.VeslintRow
-	var diagnostics []*ast.Diagnostic
+	var diagnostics []parser.VeslintDiagnostic
 	fromProgram := false
 	if file != nil {
 		out, diagnostics, fromProgram = c.ConvertFile(file, source, flags&4 != 0)
@@ -367,15 +378,7 @@ func convert(flags C.int, text *C.char, textLen C.size_t, file *ast.SourceFile, 
 	}
 	if len(diagnostics) > 0 {
 		c.free()
-		report := diagnosticsText(diagnostics)
-		p := C.malloc(C.size_t(max(len(report), 1)))
-		if p == nil {
-			return convertFailed
-		}
-		C.memcpy(p, unsafe.Pointer(unsafe.StringData(report)), C.size_t(len(report)))
-		*rows = (*C.veslint_tsgo_row)(p)
-		*count = C.size_t(len(report))
-		return convertDiagnostics
+		return giveDiagnostics(source, diagnostics, rows, count)
 	}
 	if c.buffer == nil {
 		// The rows of the text that checkConverted gave instead of the program's: a copy.
@@ -396,15 +399,28 @@ func convert(flags C.int, text *C.char, textLen C.size_t, file *ast.SourceFile, 
 	return convertRows
 }
 
+// giveDiagnostics hands the errors of `text` (diagnosticsText) to the caller.
+func giveDiagnostics(text string, diagnostics []parser.VeslintDiagnostic, rows **C.veslint_tsgo_row, count *C.size_t) C.int {
+	report := diagnosticsText(text, diagnostics)
+	p := C.malloc(C.size_t(max(len(report), 1)))
+	if p == nil {
+		return convertFailed
+	}
+	C.memcpy(p, unsafe.Pointer(unsafe.StringData(report)), C.size_t(len(report)))
+	*rows = (*C.veslint_tsgo_row)(p)
+	*count = C.size_t(len(report))
+	return convertDiagnostics
+}
+
 // checkConverted compares the rows and diagnostics of a program's AST (`rows` and `diagnostics`)
 // with those of a parse of `text` (as a script when `script`), which it returns, and tells whether
 // they are the same.
-func checkConverted(l *parser.VeslintLanguage, script bool, name string, text string, rows []parser.VeslintRow, diagnostics []*ast.Diagnostic) ([]parser.VeslintRow, []*ast.Diagnostic, bool) {
+func checkConverted(l *parser.VeslintLanguage, script bool, name string, text string, rows []parser.VeslintRow, diagnostics []parser.VeslintDiagnostic) ([]parser.VeslintRow, []parser.VeslintDiagnostic, bool) {
 	fresh := parser.NewVeslintConverter(l)
 	fresh.Script = script
 	want, wantDiagnostics := fresh.Convert(text)
 	problem := ""
-	if got, expected := diagnosticsText(diagnostics), diagnosticsText(wantDiagnostics); got != expected {
+	if got, expected := diagnosticsText(text, diagnostics), diagnosticsText(text, wantDiagnostics); got != expected {
 		problem = "the diagnostics of the program's AST differ from those of a parse of the text"
 	} else if len(rows) != len(want) {
 		problem = "the program's AST has " + strconv.Itoa(len(rows)) + " rows, a parse of the text " + strconv.Itoa(len(want))
@@ -424,25 +440,23 @@ func checkConverted(l *parser.VeslintLanguage, script bool, name string, text st
 	return want, wantDiagnostics, problem == ""
 }
 
-// diagnosticsText writes parse diagnostics as transpileModule's response gives them (the first is
-// ESLint's "Parsing error"): in the order of the program's syntactic diagnostics (by position,
-// SortAndDeduplicateDiagnostics), each as `code pos length` on a line, `pos` in UTF-16 units from
-// the start of the text, then its message of `length` bytes as the API localizes it.
-func diagnosticsText(diagnostics []*ast.Diagnostic) string {
+// diagnosticsText writes the errors of `text` (the first is ESLint's "Parsing error"), each as
+// `code pos length` on a line, `pos` in UTF-16 units from the start of the text, then its message of
+// `length` bytes.
+func diagnosticsText(text string, diagnostics []parser.VeslintDiagnostic) string {
+	if len(diagnostics) == 0 {
+		return ""
+	}
+	positions := ast.ComputePositionMap(text)
 	var b strings.Builder
-	for _, d := range compiler.SortAndDeduplicateDiagnostics(diagnostics) {
-		pos := d.Pos()
-		if file := d.File(); file != nil {
-			pos = file.GetPositionMap().UTF8ToUTF16(max(0, min(pos, len(file.Text()))))
-		}
-		message := d.Localize(locale.Default)
-		b.WriteString(strconv.Itoa(int(d.Code())))
+	for _, d := range diagnostics {
+		b.WriteString(strconv.Itoa(int(d.Code)))
 		b.WriteByte(' ')
-		b.WriteString(strconv.Itoa(pos))
+		b.WriteString(strconv.Itoa(positions.UTF8ToUTF16(max(0, min(d.Pos, len(text))))))
 		b.WriteByte(' ')
-		b.WriteString(strconv.Itoa(len(message)))
+		b.WriteString(strconv.Itoa(len(d.Message)))
 		b.WriteByte('\n')
-		b.WriteString(message)
+		b.WriteString(d.Message)
 	}
 	return b.String()
 }

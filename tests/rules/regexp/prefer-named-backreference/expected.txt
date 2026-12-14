@@ -1,0 +1,5 @@
+tests/rules/regexp/prefer-named-backreference/cases.ts:2:29	regexp/prefer-named-backreference	unexpected	Unexpected unnamed backreference.
+tests/rules/regexp/prefer-named-backreference/cases.ts:3:32	regexp/prefer-named-backreference	unexpected	Unexpected unnamed backreference.
+tests/rules/regexp/prefer-named-backreference/cases.ts:4:20	regexp/prefer-named-backreference	unexpected	Unexpected unnamed backreference.
+tests/rules/regexp/prefer-named-backreference/cases.ts:5:40	regexp/prefer-named-backreference	unexpected	Unexpected unnamed backreference.
+tests/rules/regexp/prefer-named-backreference/cases.ts:6:45	regexp/prefer-named-backreference	unexpected	Unexpected unnamed backreference.

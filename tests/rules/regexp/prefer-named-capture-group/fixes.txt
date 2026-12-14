@@ -1,0 +1,7 @@
+tests/rules/regexp/prefer-named-capture-group/cases.ts:2:20	regexp/prefer-named-capture-group	required	Capture group '(foo)' should be converted to a named or non-capturing group.	end	2	25
+tests/rules/regexp/prefer-named-capture-group/cases.ts:3:20	regexp/prefer-named-capture-group	required	Capture group '(a(b))' should be converted to a named or non-capturing group.	end	3	26
+tests/rules/regexp/prefer-named-capture-group/cases.ts:3:22	regexp/prefer-named-capture-group	required	Capture group '(b)' should be converted to a named or non-capturing group.	end	3	25
+tests/rules/regexp/prefer-named-capture-group/cases.ts:4:20	regexp/prefer-named-capture-group	required	Capture group '()' should be converted to a named or non-capturing group.	end	4	22
+tests/rules/regexp/prefer-named-capture-group/cases.ts:5:31	regexp/prefer-named-capture-group	required	Capture group '(a\\n\t)' should be converted to a named or non-capturing group.	end	5	38
+tests/rules/regexp/prefer-named-capture-group/cases.ts:6:31	regexp/prefer-named-capture-group	required	Capture group '(\\d)' should be converted to a named or non-capturing group.	end	6	36
+tests/rules/regexp/prefer-named-capture-group/cases.ts:6:41	regexp/prefer-named-capture-group	required	Capture group '(x)' should be converted to a named or non-capturing group.	end	6	44

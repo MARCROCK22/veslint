@@ -1,0 +1,7 @@
+tests/rules/regexp/prefer-regexp-exec/cases.ts:5:19	regexp/prefer-regexp-exec	disallow	Use the `RegExp#exec()` method instead.	end	5	34
+tests/rules/regexp/prefer-regexp-exec/cases.ts:6:19	regexp/prefer-regexp-exec	disallow	Use the `RegExp#exec()` method instead.	end	6	36
+tests/rules/regexp/prefer-regexp-exec/cases.ts:7:19	regexp/prefer-regexp-exec	disallow	Use the `RegExp#exec()` method instead.	end	7	33
+tests/rules/regexp/prefer-regexp-exec/cases.ts:8:19	regexp/prefer-regexp-exec	disallow	Use the `RegExp#exec()` method instead.	end	8	37
+tests/rules/regexp/prefer-regexp-exec/cases.ts:9:19	regexp/prefer-regexp-exec	disallow	Use the `RegExp#exec()` method instead.	end	9	51
+tests/rules/regexp/prefer-regexp-exec/cases.ts:11:10	regexp/prefer-regexp-exec	disallow	Use the `RegExp#exec()` method instead.	end	11	22
+tests/rules/regexp/prefer-regexp-exec/cases.ts:13:19	regexp/prefer-regexp-exec	disallow	Use the `RegExp#exec()` method instead.	end	13	43

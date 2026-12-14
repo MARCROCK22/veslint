@@ -1,0 +1,11 @@
+tests/rules/regexp/negation/cases.ts:2:20	regexp/negation	unexpected	Unexpected negated character class. Use '\\D' instead.	fix	32	37	\\D	end	2	25
+tests/rules/regexp/negation/cases.ts:3:20	regexp/negation	unexpected	Unexpected negated character class. Use '\\d' instead.	fix	59	64	\\d	end	3	25
+tests/rules/regexp/negation/cases.ts:4:20	regexp/negation	unexpected	Unexpected negated character class. Use '\\W' instead.	fix	87	92	\\W	end	4	25
+tests/rules/regexp/negation/cases.ts:5:20	regexp/negation	unexpected	Unexpected negated character class. Use '\\s' instead.	fix	114	119	\\s	end	5	25
+tests/rules/regexp/negation/cases.ts:6:20	regexp/negation	unexpected	Unexpected negated character class. Use '\\P{ASCII}' instead.	fix	141	153	\\P{ASCII}	end	6	32
+tests/rules/regexp/negation/cases.ts:7:20	regexp/negation	unexpected	Unexpected negated character class. Use '\\p{Script=Hiragana}' instead.	fix	176	198	\\p{Script=Hiragana}	end	7	42
+tests/rules/regexp/negation/cases.ts:9:20	regexp/negation	unexpected	Unexpected negated character class. Use '\\P{Ll}' instead.	fix	268	277	\\P{Ll}	end	9	29
+tests/rules/regexp/negation/cases.ts:10:20	regexp/negation	unexpected	Unexpected negated character class. Use '[abc]' instead.	fix	301	310	[abc]	end	10	29
+tests/rules/regexp/negation/cases.ts:11:21	regexp/negation	unexpected	Unexpected negated character class. Use '[a&&b]' instead.	fix	334	344	[a&&b]	end	11	31
+tests/rules/regexp/negation/cases.ts:12:21	regexp/negation	unexpected	Unexpected negated character class. Use '[\\q{a|b}]' instead.	fix	368	381	[\\q{a|b}]	end	12	34
+tests/rules/regexp/negation/cases.ts:13:32	regexp/negation	unexpected	Unexpected negated character class. Use '\\S' instead.	fix	416	422	\\\\S	end	13	38

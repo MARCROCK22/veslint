@@ -1,0 +1,33 @@
+// Reported.
+export const a1 = /[a&&[^b]]/v;
+export const a2 = /[[^b]&&a]/v;
+export const a3 = /[a--[^b]]/v;
+export const a4 = /[[^a]&&[^b]]/v;
+export const a5 = /[^[^a]&&[^b]]/v;
+export const a6 = /[[^a][^b]]/v;
+export const a7 = /[^[^a][^b]]/v;
+export const a8 = /[[^a]&&[^b]&&\D]/v;
+export const a9 = /[[^a]&&[^b]&&c]/v;
+export const a10 = /[[^a]&&[^b]&&\D&&b]/v;
+export const a11 = /[a&&b&&[^c]]/v;
+export const a12 = /[^a&&b&&[^c]]/v;
+export const a13 = /[a--b--[^c]]/v;
+export const a14 = /[a--[^b]--c]/v;
+export const a15 = /[a--[^b]--[^c]]/v;
+export const a16 = /[\w--[^\d]]/v;
+export const a17 = /[\w&&\D]/v;
+export const a18 = /[\P{L}&&\w]/v;
+export const a19 = /[\D\W]/v;
+export const a20 = /[\p{Lu}--\P{ASCII}]/v;
+export const a21 = /[[^a&&b]&&[^c]]/v;
+export const a22 = /[[^[a&&b]]&&c]/v;
+export const a23 = /[[a&&[^b]]c]/v;
+export const a24 = new RegExp('[a&&[^b]]', 'v');
+export const a25 = /[[^abc]&&[^cde]]/iv;
+// Not reported.
+export const b1 = /[[abc]]/v;
+export const b2 = /[a&&b]/v;
+export const b3 = /[\D\w]/v;
+export const b4 = /[^\D\W]/u;
+export const b5 = /[a--b]/v;
+export const b6 = /[\P{Basic_Emoji}]/u;

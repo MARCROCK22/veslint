@@ -45,6 +45,26 @@ fn test_ignore_cases() {
 			}
 		}
 	}
+	for item in root['objects']!.as_array() {
+		object := item.as_array()
+		wanted := int_list(object[2])
+		mut elements := []Files{}
+		for element in object[0].as_array() {
+			elements << new_files(if element is []json2.Any {
+				element.map(it.str())
+			} else {
+				[element.str()]
+			})!
+		}
+		ignores := new_ignores(object[1].as_array().map(it.str()))!
+		for i, path in files {
+			got := elements.any(it.matches(path)) && !ignores.matches(path)
+			if got != (i in wanted) {
+				failures << 'files ${object[0]}, ignores ${object[1]}, file `${path}`: ESLint says ${i in wanted}'
+				break
+			}
+		}
+	}
 	assert failures.len == 0, '${failures.len} differences:\n${failures#[..40].join('\n')}'
 }
 

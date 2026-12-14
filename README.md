@@ -114,7 +114,7 @@ Install **veslint** from the Visual Studio Marketplace (`MARCROCK22.veslint`), t
 
 ### Command line
 
-Download `veslint-<version>-linux-x64.tar.gz`, `veslint-<version>-darwin-arm64.tar.gz`, `veslint-<version>-darwin-x64.tar.gz` or `veslint-<version>-win32-x64.zip` from the [releases](https://github.com/MARCROCK22/veslint/releases) and unpack it anywhere. It contains the `veslint` binary and the TypeScript 7 compiler it uses; keep them together. `veslint --version` prints the version.
+Download the archive of your platform from the [releases](https://github.com/MARCROCK22/veslint/releases) (`veslint-<version>-linux-x64.tar.gz`, `-linux-arm64`, `-darwin-arm64`, `-darwin-x64`, `-win32-x64.zip`; on Alpine, `-linux-x64-musl` or `-linux-arm64-musl`) and unpack it anywhere. It contains the `veslint` binary and the TypeScript 7 compiler it uses; keep them together. `veslint --version` prints the version.
 
 ### npm
 
@@ -125,7 +125,7 @@ npx veslint .
 
 It installs the `veslint` command with the binary of your platform and the TypeScript 7 compiler it uses. `npm install --global @marcrock22/veslint` puts `veslint` in your `PATH`.
 
-veslint runs on **Linux x64** (glibc), **macOS** (arm64 and x64) and **Windows x64**. On other platforms, [build it from source](#building-from-source).
+veslint runs on **Linux** (x64 and arm64, with glibc or, as Alpine, with musl), **macOS** (arm64 and x64) and **Windows x64**. On other platforms, [build it from source](#building-from-source).
 
 ## Quick start
 
@@ -199,11 +199,14 @@ Environment variables: `VESLINT_CPUS` (how many CPUs veslint and the compiler us
   {
     "$schema": "./node_modules/@marcrock22/veslint/schema.json",
     "ignores": ["dist/", "src/generated/", "**/*.gen.ts"],
-    "rules": {"@typescript-eslint/no-floating-promises": "error", "eqeqeq": ["warn", "smart"]}
+    "rules": {"@typescript-eslint/no-floating-promises": "error", "eqeqeq": ["warn", "smart"]},
+    "overrides": [
+      {"files": ["**/*.test.ts"], "rules": {"@typescript-eslint/no-floating-promises": "off"}}
+    ]
   }
   ```
 
-  `ignores` has the patterns of an `eslint.config.*`, relative to the folder of the JSON, and needs neither `bun` nor ESLint. Everything else is for every file of the run: rules per folder (`files`) need an `eslint.config.*`, and veslint warns about a section it does not read. With `$schema`, editors complete and check the rules and their options, and show what each rule does; without the npm package, use `https://unpkg.com/@marcrock22/veslint/schema.json`.
+  `ignores` has the patterns of an `eslint.config.*`, relative to the folder of the JSON, and needs neither `bun` nor ESLint. Each object of `overrides` has `rules`, `languageOptions`, `linterOptions` and `settings` for its `files` (without its `ignores`), merged over the rest in order, as the objects of an `eslint.config.*` are. veslint warns about a section it does not read. With `$schema`, editors complete and check the rules and their options, and show what each rule does; without the npm package, use `https://unpkg.com/@marcrock22/veslint/schema.json`.
 
 Rule options are validated like ESLint validates them, with the same error messages. Rules veslint does not have are skipped with a warning that names them.
 
@@ -211,7 +214,7 @@ Directive comments work as in ESLint 10: `eslint-disable`, `eslint-enable`, `esl
 
 ## Rules
 
-veslint has **903 rules**, each with all its options, fixes and suggestions:
+veslint has **963 rules**, each with all its options, fixes and suggestions:
 
 <details>
 <summary><b>ESLint 10.15.0</b>: 139 rules</summary>
@@ -263,9 +266,9 @@ veslint has **903 rules**, each with all its options, fixes and suggestions:
 </details>
 
 <details>
-<summary><b>eslint-plugin-regexp 3.3.3</b>: 22 rules (3 of them use types)</summary>
+<summary><b>eslint-plugin-regexp 3.3.3</b>: 82 rules (11 of them use types)</summary>
 
-`regexp/control-character-escape`, `regexp/grapheme-string-literal`, `regexp/hexadecimal-escape`, `regexp/letter-case`, `regexp/no-control-character`, `regexp/no-empty-alternative`, `regexp/no-empty-group`, `regexp/no-empty-string-literal`, `regexp/no-escape-backspace`, `regexp/no-extra-lookaround-assertions`, `regexp/no-invalid-regexp`, `regexp/no-invisible-character`, `regexp/no-lazy-ends`, `regexp/no-legacy-features`, `regexp/no-missing-g-flag`, `regexp/no-non-standard-flag`, `regexp/no-obscure-range`, `regexp/no-octal`, `regexp/no-standalone-backslash`, `regexp/no-trivially-nested-quantifier`, `regexp/no-useless-character-class`, `regexp/no-useless-dollar-replacements`
+`regexp/confusing-quantifier`, `regexp/control-character-escape`, `regexp/grapheme-string-literal`, `regexp/hexadecimal-escape`, `regexp/letter-case`, `regexp/match-any`, `regexp/negation`, `regexp/no-contradiction-with-assertion`, `regexp/no-control-character`, `regexp/no-dupe-characters-character-class`, `regexp/no-dupe-disjunctions`, `regexp/no-empty-alternative`, `regexp/no-empty-capturing-group`, `regexp/no-empty-character-class`, `regexp/no-empty-group`, `regexp/no-empty-lookarounds-assertion`, `regexp/no-empty-string-literal`, `regexp/no-escape-backspace`, `regexp/no-extra-lookaround-assertions`, `regexp/no-invalid-regexp`, `regexp/no-invisible-character`, `regexp/no-lazy-ends`, `regexp/no-legacy-features`, `regexp/no-misleading-capturing-group`, `regexp/no-misleading-unicode-character`, `regexp/no-missing-g-flag`, `regexp/no-non-standard-flag`, `regexp/no-obscure-range`, `regexp/no-octal`, `regexp/no-optional-assertion`, `regexp/no-potentially-useless-backreference`, `regexp/no-standalone-backslash`, `regexp/no-super-linear-backtracking`, `regexp/no-super-linear-move`, `regexp/no-trivially-nested-assertion`, `regexp/no-trivially-nested-quantifier`, `regexp/no-unused-capturing-group`, `regexp/no-useless-assertions`, `regexp/no-useless-backreference`, `regexp/no-useless-character-class`, `regexp/no-useless-dollar-replacements`, `regexp/no-useless-escape`, `regexp/no-useless-flag`, `regexp/no-useless-lazy`, `regexp/no-useless-non-capturing-group`, `regexp/no-useless-quantifier`, `regexp/no-useless-range`, `regexp/no-useless-set-operand`, `regexp/no-useless-string-literal`, `regexp/no-useless-two-nums-quantifier`, `regexp/no-zero-quantifier`, `regexp/optimal-lookaround-quantifier`, `regexp/optimal-quantifier-concatenation`, `regexp/prefer-character-class`, `regexp/prefer-d`, `regexp/prefer-escape-replacement-dollar-char`, `regexp/prefer-lookaround`, `regexp/prefer-named-backreference`, `regexp/prefer-named-capture-group`, `regexp/prefer-named-replacement`, `regexp/prefer-plus-quantifier`, `regexp/prefer-predefined-assertion`, `regexp/prefer-quantifier`, `regexp/prefer-question-quantifier`, `regexp/prefer-range`, `regexp/prefer-regexp-exec`, `regexp/prefer-regexp-test`, `regexp/prefer-result-array-groups`, `regexp/prefer-set-operation`, `regexp/prefer-star-quantifier`, `regexp/prefer-unicode-codepoint-escapes`, `regexp/prefer-w`, `regexp/require-unicode-regexp`, `regexp/require-unicode-sets-regexp`, `regexp/simplify-set-operations`, `regexp/sort-alternatives`, `regexp/sort-character-class-elements`, `regexp/sort-flags`, `regexp/strict`, `regexp/unicode-escape`, `regexp/unicode-property`, `regexp/use-ignore-case`
 
 </details>
 
@@ -326,7 +329,7 @@ What each version added is in the [changelog](CHANGELOG.md).
 
 ### How it is checked
 
-Every rule passes all the cases of its own upstream tests, linted as TypeScript: 29,862 cases of typescript-eslint, 14,092 of ESLint, 14,962 of eslint-plugin-unicorn, 11,063 of @stylistic/eslint-plugin, 3,278 of eslint-plugin-perfectionist, 204 of @eslint-community/eslint-plugin-eslint-comments, 522 of eslint-plugin-promise, 572 of eslint-plugin-regexp, 427 of eslint-plugin-react-hooks and 3,237 of eslint-plugin-react (the ones in Flow are left out), 164 of eslint-plugin-jsx-a11y, 459 of @slipher/eslint-plugin, 206 of @marcrock22/eslintcf, 10,085 of eslint-plugin-vue and 1,090 of eslint-plugin-svelte (their JavaScript cases with `lang="ts"`, with what ESLint gives for them). On fixtures of its own, every rule gives exactly what ESLint gives: problems, messages, positions, fixes and suggestions. The rules are also compared with ESLint on real projects (a Discord bot, zod, recharts and the TypeScript compiler).
+Every rule passes all the cases of its own upstream tests, linted as TypeScript: 29,862 cases of typescript-eslint, 14,092 of ESLint, 14,962 of eslint-plugin-unicorn, 11,063 of @stylistic/eslint-plugin, 3,278 of eslint-plugin-perfectionist, 204 of @eslint-community/eslint-plugin-eslint-comments, 522 of eslint-plugin-promise, 2,384 of eslint-plugin-regexp, 427 of eslint-plugin-react-hooks and 3,237 of eslint-plugin-react (the ones in Flow are left out), 164 of eslint-plugin-jsx-a11y, 459 of @slipher/eslint-plugin, 206 of @marcrock22/eslintcf, 10,085 of eslint-plugin-vue and 1,090 of eslint-plugin-svelte (their JavaScript cases with `lang="ts"`, with what ESLint gives for them). On fixtures of its own, every rule gives exactly what ESLint gives: problems, messages, positions, fixes and suggestions. The rules are also compared with ESLint on real projects (a Discord bot, zod, recharts and the TypeScript compiler).
 
 ## VS Code extension
 
@@ -336,10 +339,10 @@ The extension shows the problems of the TypeScript files you open and type, unde
 
 - **TypeScript only.** JavaScript files are not linted, even in a project with `allowJs`, nor the JavaScript scripts of Vue and Svelte files.
 - **Vue files:** all 256 rules of eslint-plugin-vue. `<!-- eslint-disable -->` comments in a template work when `vue/comment-directive` is on, as with eslint-plugin-vue's processor. Two scripts that are not modules (no `import` or `export`) see each other's globals in veslint, where typescript-eslint has the other `.vue` files of the program as the text of the file.
-- **Linux x64, macOS (arm64 and x64) and Windows x64.** Other platforms need a build from source, which is not tested there.
+- **Linux and macOS (arm64 and x64) and Windows x64.** Other platforms need a build from source, which is not tested there.
 - **An `eslint.config.*` needs `bun`** to be read; the resolved configuration (`--print-config`) does not. A cached resolution is reused while the files and modules the configuration read and the environment variables it read stay the same: a configuration that depends on something else (the date, a file it lists but does not read, a new `tsconfig.json` a glob of `parserOptions.project` matches) needs `VESLINT_CONFIG_CACHE=0`.
 - **The newest TypeScript syntax** may not be read yet: veslint warns when a file has syntax it does not understand, and some problems of that file may be missing.
-- **Parsing errors:** a file TypeScript's parser rejects is ESLint's fatal `Parsing error`, with TypeScript's first syntactic diagnostic as tsgo sorts them (by position): when the parser of TypeScript 6, which typescript-estree uses, reported two errors at the same position, the one ESLint prints may be the other (`const b = <` at the end of a file: `Type expected.` in ESLint, `Expression expected.` in veslint). Syntax only veslint's grammar does not read (see above) is linted on with a warning.
+- **Parsing errors:** a file ESLint's parser rejects is ESLint's fatal `Parsing error`, with the same text and position: the first error of TypeScript's parser, or else of the checks of typescript-estree. veslint's parser is that of TypeScript 7.1 and typescript-estree's that of 6.0, and on very few texts only one of them gives an error (`export type await = 1`, which ESLint accepts). Syntax only veslint's grammar does not read (see above) is linted on with a warning.
 - **Plugins:** only the rules listed above. Rules of other plugins are skipped with a warning.
 - **Files in no project:** a file in none of the projects typescript-eslint takes the types from is ESLint's fatal `Parsing error`, with typescript-eslint's message, and the other files are linted; with veslint's own JSON configuration (no `projectService` nor `project`), only when a rule needs types. A file of the default project of `allowDefaultProject` is linted with a program of its own, with the compiler options of `defaultProject`. The patterns are matched against those of the file's own configuration, where typescript-eslint uses the ones of the first configuration with the project service, and a `jsconfig.json` does not count as a project.
 
@@ -347,7 +350,7 @@ The extension shows the problems of the TypeScript files you open and type, unde
 
 Requirements:
 
-- [V](https://github.com/vlang/v) at commit `841595141fbb` (the release workflow builds it from the vlang/vc commit `45add16eb714`).
+- [V](https://github.com/vlang/v) at commit `841595141fbb` with [`patches/v.patch`](patches/v.patch) (`tools/build-v.sh` builds it, from the vlang/vc commit `45add16eb714`).
 - GCC (on macOS, the clang of Xcode's command line tools), `make`, `git`, `patch` and `npm`. npm only downloads two pinned binaries: TypeScript 7.1.0-beta and the tree-sitter 0.24.4 CLI.
 - [Go](https://go.dev) 1.27 (with cgo): TypeScript is linked into veslint, built from the Go sources of the commit of TypeScript 7.1.0-beta (`tsgo/inproc/build.sh` fetches them into `build/upstream/typescript-go`). At run time veslint needs nothing else; `VESLINT_TSGO=process` runs the `tsc --api` binary of the npm package instead, over a pipe.
 

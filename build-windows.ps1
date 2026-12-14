@@ -17,7 +17,7 @@ Set-Location $PSScriptRoot
 
 # V at a commit of github.com/vlang/v (an older V does not parse the project), bootstrapped as its
 # GNUmakefile does on Windows, from the C of the vlang/vc commit generated from that commit (its
-# paths made portable by vc_compat_uint.ps1): no other V is needed.
+# paths made portable by vc_compat_uint.ps1), with patches/v.patch: no other V is needed.
 $vCommit = '841595141fbb045527fd0ac986e8b6cb8aee5bcb'
 $vcCommit = '45add16eb714cb4bd00acff989cd40b28185fc1f'
 $v = 'vendor/v/v.exe'
@@ -25,6 +25,7 @@ if (-not (Test-Path $v)) {
 	git init --quiet vendor/v
 	git -C vendor/v fetch --quiet --depth 1 https://github.com/vlang/v $vCommit
 	git -C vendor/v checkout --quiet FETCH_HEAD
+	git -C vendor/v apply --ignore-whitespace "$PSScriptRoot/patches/v.patch"
 	git init --quiet vendor/v/vc
 	git -C vendor/v/vc fetch --quiet --depth 1 https://github.com/vlang/vc $vcCommit
 	git -C vendor/v/vc checkout --quiet FETCH_HEAD
@@ -107,7 +108,7 @@ if ((git -C $module rev-parse HEAD) -ne $tsCommit) {
 }
 $inproc = (Resolve-Path tsgo/inproc).Path.Replace('\', '/')
 $archive = 'tsgo/inproc/out/libveslint_tsgo.a'
-$sources = 'main.go', 'api_inprocess.go', 'api_fastjson.go', 'api_rules.go', 'convert.go', 'convert_kinds.go', 'session.patch', 'parser.patch', 'build.sh' | ForEach-Object { Get-Item "tsgo/inproc/$_" }
+$sources = 'main.go', 'api_inprocess.go', 'api_fastjson.go', 'api_rules.go', 'convert.go', 'convert_kinds.go', 'convert_checks.go', 'session.patch', 'parser.patch', 'build.sh' | ForEach-Object { Get-Item "tsgo/inproc/$_" }
 if (-not (Test-Path $archive) -or
 	($sources | Where-Object { $_.LastWriteTime -gt (Get-Item $archive).LastWriteTime })) {
 	$mod = 'tsgo/inproc/out/mod'
@@ -139,6 +140,7 @@ if (-not (Test-Path $archive) -or
 		"`"$module/internal/api/veslint_rules.go`": `"$inproc/api_rules.go`", " +
 		"`"$module/internal/parser/veslint_convert.go`": `"$inproc/convert.go`", " +
 		"`"$module/internal/parser/veslint_convert_kinds.go`": `"$inproc/convert_kinds.go`", " +
+		"`"$module/internal/parser/veslint_convert_checks.go`": `"$inproc/convert_checks.go`", " +
 		"`"$module/internal/api/session.go`": `"$out/session.go`", " +
 		"`"$module/internal/parser/parser.go`": `"$out/parser.go`"}}")
 	# The requirements of the checkout's go.mod, as `go mod tidy` would list them.

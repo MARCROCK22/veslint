@@ -1,0 +1,13 @@
+tests/rules/regexp/prefer-w/cases.ts:2:20	regexp/prefer-w	unexpected	Unexpected character class '[0-9a-zA-Z_]'. Use '\\w' instead.	fix	32	44	\\w	end	2	32
+tests/rules/regexp/prefer-w/cases.ts:3:20	regexp/prefer-w	unexpected	Unexpected character class '[^0-9a-zA-Z_]'. Use '\\W' instead.	fix	66	79	\\W	end	3	33
+tests/rules/regexp/prefer-w/cases.ts:4:20	regexp/prefer-w	unexpected	Unexpected character class '[0-9a-z_]'. Use '\\w' instead.	fix	101	110	\\w	end	4	29
+tests/rules/regexp/prefer-w/cases.ts:5:20	regexp/prefer-w	unexpected	Unexpected character class '[0-9A-Z_]'. Use '\\w' instead.	fix	133	142	\\w	end	5	29
+tests/rules/regexp/prefer-w/cases.ts:6:20	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-zA-Z_]'. Use '\\w' instead.	fix	166	176	\\w	end	6	33
+tests/rules/regexp/prefer-w/cases.ts:7:20	regexp/prefer-w	unexpected	Unexpected character class ranges '[\\da-zA-Z_]'. Use '\\w' instead.	fix	201	210	\\w	end	7	32
+tests/rules/regexp/prefer-w/cases.ts:8:20	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-z_]'. Use '\\w' instead.	fix	235	242	\\w	end	8	31
+tests/rules/regexp/prefer-w/cases.ts:9:20	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-zA-Z_]'. Use '\\w' instead.	fix	270	280	\\w	end	9	33
+tests/rules/regexp/prefer-w/cases.ts:10:20	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-z_]'. Use '\\w' instead.	fix	304	311	\\w	end	10	30
+tests/rules/regexp/prefer-w/cases.ts:11:21	regexp/prefer-w	unexpected	Unexpected character class '[\\w]'. Use '\\w' instead.	fix	338	342	\\w	end	11	25
+tests/rules/regexp/prefer-w/cases.ts:12:21	regexp/prefer-w	unexpected	Unexpected character class '[^\\W]'. Use '\\w' instead.	fix	365	370	\\w	end	12	26
+tests/rules/regexp/prefer-w/cases.ts:13:32	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-zA-Z_]'. Use '\\w' instead.	fix	405	415	\\\\w	end	13	45
+tests/rules/regexp/prefer-w/cases.ts:14:31	regexp/prefer-w	unexpected	Unexpected character class ranges '[0-9a-zA-Z_]'. Use '\\w' instead.	fix	454	469	\\\\w' + '	end	14	51

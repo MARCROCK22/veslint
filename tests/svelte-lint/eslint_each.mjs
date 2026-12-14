@@ -3,6 +3,9 @@
 // ESLint's JSON results; a file a rule threw on has one fatal message with the rule `crash`.
 import { createRequire } from 'node:module';
 import path from 'node:path';
+// The standard output is for the JSON: some rules of eslint-plugin-react print there that they are
+// deprecated.
+console.log = console.error;
 const [eslintPackage, config, ...files] = process.argv.slice(2);
 const { ESLint } = createRequire(path.resolve(eslintPackage))('eslint');
 // eslint-plugin-vue makes its wrapper rules when it loads, of ESLint Stylistic's rules when

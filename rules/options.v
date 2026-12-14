@@ -450,6 +450,26 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_jsx_sort_default_props { rjsd_check_options(options)! }
 		react_no_string_refs { rnsr_check_options(options)! }
 		react_checked_requires_onchange_or_readonly { rcro_check_options(options)! }
+		regexp_no_misleading_unicode_character { rxnmuc_options(options)! }
+		regexp_no_useless_non_capturing_group { rxnuncg_options(options)! }
+		regexp_prefer_quantifier { rxpq_options(options)! }
+		regexp_prefer_range { rxpr_target_option(options)! }
+		regexp_unicode_escape { rxue_options(options)! }
+		regexp_unicode_property { rxup_options(options)! }
+		regexp_prefer_named_replacement { rxpnr_options(options)! }
+		regexp_prefer_result_array_groups { rxprag_options(options)! }
+		regexp_match_any { rxma_options(options)! }
+		regexp_no_super_linear_backtracking { rxslb_options(options)! }
+		regexp_no_super_linear_move { rxslm_options(options)! }
+		regexp_no_unused_capturing_group { rxucg_options(options)! }
+		regexp_prefer_d { rxpd_options(options)! }
+		regexp_no_misleading_capturing_group { rxmcg_options(options)! }
+		regexp_sort_character_class_elements { rxscc_options(options)! }
+		regexp_prefer_character_class { rxpcc_options(options)! }
+		regexp_no_dupe_disjunctions { rxndd_options(options)! }
+		regexp_optimal_quantifier_concatenation { rxoqc_options(options)! }
+		regexp_prefer_lookaround { rxpl_options(options)! }
+		regexp_no_useless_flag { rxnuf_options(options)! }
 		else { return false }
 	}
 	return true

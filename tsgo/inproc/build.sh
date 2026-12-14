@@ -2,8 +2,8 @@
 # build.sh builds tsgo/inproc/out/libveslint_tsgo.a: TypeScript's API session as a C archive that
 # veslint links (tsgo/inproc.c.v). It compiles the Go module `tsc` of the TypeScript checkout at the
 # commit of the npm package veslint uses, with this directory's files added by `-overlay`
-# (api_inprocess.go, api_fastjson.go and api_rules.go into internal/api, convert.go and
-# convert_kinds.go into internal/parser, main.go as cmd/veslint_tsgo) and internal/api/session.go
+# (api_inprocess.go, api_fastjson.go and api_rules.go into internal/api, convert.go,
+# convert_kinds.go and convert_checks.go into internal/parser, main.go as cmd/veslint_tsgo) and internal/api/session.go
 # and internal/parser/parser.go replaced by copies with session.patch and parser.patch applied:
 # the checkout is only read.
 #
@@ -67,10 +67,18 @@ cat > "$out/overlay.json" <<JSON
 "$module/internal/api/session.go": "$out/session.go",
 "$module/internal/parser/parser.go": "$out/parser.go",
 "$module/internal/parser/veslint_convert.go": "$here/convert.go",
-"$module/internal/parser/veslint_convert_kinds.go": "$here/convert_kinds.go"}}
+"$module/internal/parser/veslint_convert_kinds.go": "$here/convert_kinds.go",
+"$module/internal/parser/veslint_convert_checks.go": "$here/convert_checks.go"}}
 JSON
 cd "$out/mod"
 # The requirements of the checkout's go.mod, as `go mod tidy` would list them (without the network).
 "$go" mod edit $(sed -n 's/^\t\([^ ]*\) \(v[^ ]*\).*/-require=\1@\2/p' "$module/go.mod" | tr '\n' ' ')
 CGO_ENABLED=1 "$go" build -buildmode=c-archive -trimpath -buildvcs=false -overlay "$out/overlay.json" \
 	${GOBUILDFLAGS:-} -o "$out/libveslint_tsgo.a" .
+# Go starts its runtime from .init_array with the argc and argv glibc's loader gives those
+# functions. musl gives none (golang/go#13492: it crashes before main), so there the archive's entry
+# is renamed out of .init_array and veslint_tsgo.h calls it.
+if [[ $(${CC:-cc} -dumpmachine) == *musl* ]]; then
+	objcopy --rename-section .init_array=.veslint_go_start \
+		--globalize-symbol=_rt0_amd64_linux_lib --globalize-symbol=_rt0_arm64_linux_lib "$out/libveslint_tsgo.a"
+fi

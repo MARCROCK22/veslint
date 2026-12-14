@@ -1,0 +1,5 @@
+tests/rules/regexp/prefer-named-backreference/cases.ts:2:29	regexp/prefer-named-backreference	unexpected	Unexpected unnamed backreference.	fix	41	43	\\k<foo>	end	2	31
+tests/rules/regexp/prefer-named-backreference/cases.ts:3:32	regexp/prefer-named-backreference	unexpected	Unexpected unnamed backreference.	fix	77	79	\\k<foo>	end	3	34
+tests/rules/regexp/prefer-named-backreference/cases.ts:4:20	regexp/prefer-named-backreference	unexpected	Unexpected unnamed backreference.	fix	103	105	\\k<foo>	end	4	22
+tests/rules/regexp/prefer-named-backreference/cases.ts:5:40	regexp/prefer-named-backreference	unexpected	Unexpected unnamed backreference.	fix	157	160	\\\\k<foo>	end	5	43
+tests/rules/regexp/prefer-named-backreference/cases.ts:6:45	regexp/prefer-named-backreference	unexpected	Unexpected unnamed backreference.	fix	208	211	\\\\k<foo>	end	6	48

@@ -273,6 +273,9 @@ mut:
 	n_es    int
 	parents []int    // of each node in the traversal (ESLint's `parent`), for a .svelte file
 	values  []string // the `value` of each token of `all`, for a .svelte file
+	// stale_columns: the tokens of a .svelte file whose `loc` starts that many bytes after their
+	// range (the `extends` of the `generics` attribute, svelte.Token.loc_start), by their index.
+	stale_columns map[int]int
 	// The offsets where the lines start (ESLint's lines).
 	line_starts []int
 	all         []SourceToken // tokens and comments
@@ -702,6 +705,7 @@ fn sti_new_state(t &estree.EsTree, all []SourceToken, src string, line_starts []
 fn sti_svelte_state(doc &svelte.Document, opts StiOptions) StiState {
 	mut all := []SourceToken{cap: doc.tokens.len + doc.comments.len}
 	mut values := []string{cap: doc.tokens.len + doc.comments.len}
+	mut stale_columns := map[int]int{}
 	mut i := 0
 	mut j := 0
 	for i < doc.tokens.len || j < doc.comments.len {
@@ -719,6 +723,9 @@ fn sti_svelte_state(doc &svelte.Document, opts StiOptions) StiState {
 			kind:  sti_svelte_token_kind(token.typ)
 		}
 		values << token.value
+		if token.loc_start > token.start {
+			stale_columns[all.len - 1] = token.loc_start - token.start
+		}
 	}
 	src := doc.src
 	mut starts := [0]
@@ -735,6 +742,7 @@ fn sti_svelte_state(doc &svelte.Document, opts StiOptions) StiState {
 	mut s := sti_new_state(&doc.es, all, src, starts, opts)
 	s.sv = unsafe { doc }
 	s.values = values
+	s.stale_columns = stale_columns.move()
 	return s
 }
 
@@ -1002,14 +1010,21 @@ fn (s &StiState) is_first_of_line(ai int) bool {
 	return int(s.first_of_line[int(s.line[ai])]) == ai
 }
 
+// indent_start is `token.range[0] - token.loc.start.column`: the start of its line, or, for a token
+// with a stale `loc`, as many bytes before.
+fn (s &StiState) indent_start(ai int) int {
+	start := s.line_starts[int(s.line[ai]) - 1]
+	return if s.stale_columns.len == 0 { start } else { start - s.stale_columns[ai] }
+}
+
 // token_indent is tokenInfo.getTokenIndent(token): the text of its line before it.
 fn (s &StiState) token_indent(ai int) string {
-	return src_view(s.src, s.line_starts[int(s.line[ai]) - 1], s.all[ai].start)
+	return src_view(s.src, s.indent_start(ai), s.all[ai].start)
 }
 
 // column is token.loc.start.column (UTF-16 units).
 fn (s &StiState) column(ai int) int {
-	return utf16_length_of(src_view(s.src, s.line_starts[int(s.line[ai]) - 1], s.all[ai].start))
+	return utf16_length_of(s.token_indent(ai))
 }
 
 // has_blank_lines_between ports hasBlankLinesBetween.
@@ -2541,15 +2556,14 @@ fn (s &StiState) report(ai int, needed string) Finding {
 			tabs++
 		}
 	}
-	line_start := s.line_starts[int(s.line[ai]) - 1]
 	return Finding{
 		stmt:       Ident{
-			start_byte: line_start
-			end_byte:   s.all[ai].start
+			start_byte: s.line_starts[int(s.line[ai]) - 1]
+			end_byte:   s.all[ai].start + s.stale_columns[ai]
 		}
 		message_id: 'wrongIndentation'
 		data:       s.message_data(f64(utf16_length_of(needed)), spaces, tabs)
 		has_fix:    true
-		fix:        fix_replace_range(line_start, s.all[ai].start, needed)
+		fix:        fix_replace_range(s.indent_start(ai), s.all[ai].start, needed)
 	}
 }

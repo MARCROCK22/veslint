@@ -161,9 +161,18 @@ func NewVeslintConverter(l *VeslintLanguage) *VeslintConverter {
 }
 
 func (c *VeslintConverter) parse(text string) *ast.SourceFile {
+	return parseText(text, c.l.tsx, c.Script)
+}
+
+// VeslintSyntaxErrors are the errors of ESLint's parser for `text` (syntaxErrors), without its rows.
+func VeslintSyntaxErrors(text string, tsx bool, script bool) []VeslintDiagnostic {
+	return syntaxErrors(parseText(text, tsx, script))
+}
+
+func parseText(text string, tsx bool, script bool) *ast.SourceFile {
 	kind := core.ScriptKindTS
 	name := "/veslint.ts"
-	if c.l.tsx {
+	if tsx {
 		kind = core.ScriptKindTSX
 		name = "/veslint.tsx"
 	}
@@ -173,18 +182,18 @@ func (c *VeslintConverter) parse(text string) *ast.SourceFile {
 	return ParseSourceFile(ast.SourceFileParseOptions{
 		FileName:                       path,
 		PathKey:                        tspath.CaseSensitive.PathKey(tspath.RootedPath(path)),
-		ExternalModuleIndicatorOptions: ast.ExternalModuleIndicatorOptions{Force: !c.Script},
+		ExternalModuleIndicatorOptions: ast.ExternalModuleIndicatorOptions{Force: !script},
 	}, text, kind)
 }
 
 // Convert parses `text` (without its BOM, as veslint gives tree-sitter) and returns its rows, or no
-// rows and the parse diagnostics when TypeScript reports some (ESLint's "Parsing error" is the
-// first of them). The rows are the converter's buffer, valid until its next call, or the caller's
+// rows and the errors of ESLint's parser when it has some (syntaxErrors: ESLint's "Parsing error" is
+// the first of them). The rows are the converter's buffer, valid until its next call, or the caller's
 // with Grow. The converter keeps nothing of the file or its text afterwards (forget).
-func (c *VeslintConverter) Convert(text string) (rows []VeslintRow, diagnostics []*ast.Diagnostic) {
+func (c *VeslintConverter) Convert(text string) (rows []VeslintRow, diagnostics []VeslintDiagnostic) {
 	defer c.forget()
 	file := c.parse(text)
-	if diagnostics := parseErrors(file); len(diagnostics) > 0 {
+	if diagnostics := syntaxErrors(file); len(diagnostics) > 0 {
 		return nil, diagnostics
 	}
 	c.convert(file)
@@ -197,12 +206,12 @@ func (c *VeslintConverter) Convert(text string) (rows []VeslintRow, diagnostics 
 // program may be read by the checkers of other threads at the same time, so it must be bound
 // already (the binder is the only one that writes its nodes after the parse;
 // InProcess.VeslintSourceFile binds it).
-func (c *VeslintConverter) ConvertFile(file *ast.SourceFile, text string, programAST bool) (rows []VeslintRow, diagnostics []*ast.Diagnostic, ok bool) {
+func (c *VeslintConverter) ConvertFile(file *ast.SourceFile, text string, programAST bool) (rows []VeslintRow, diagnostics []VeslintDiagnostic, ok bool) {
 	if programAST && !c.ProgramParse(file, text) || !programAST && !c.SameParse(file, text) {
 		return nil, nil, false
 	}
 	defer c.forget()
-	if diagnostics := parseErrors(file); len(diagnostics) > 0 {
+	if diagnostics := syntaxErrors(file); len(diagnostics) > 0 {
 		return nil, diagnostics, true
 	}
 	c.convert(file)
@@ -241,11 +250,15 @@ func (c *VeslintConverter) SameParse(file *ast.SourceFile, text string) bool {
 
 // forget drops what the converter holds of the last file: its AST and text (a converter waits in a
 // pool between files, and the AST of a large file is tens of megabytes that Go's collector would
-// count as live), and, with Grow, the rows, which are the caller's.
+// count as live), and, with Grow, the rows, which are the caller's. The scanner is reset, not only
+// given another text: it caches the numbers it read by their text, parts of the file's, and a later
+// file with a number in the cache would compare it with memory veslint has freed (a crash of
+// `--server`, whose collector gives its memory back to the system).
 func (c *VeslintConverter) forget() {
 	c.file = nil
 	c.text = ""
-	c.sc.SetText("")
+	c.sc.Reset()
+	c.sc.SetSkipTrivia(false)
 	if c.Grow != nil {
 		c.rows = nil
 	}
@@ -256,19 +269,6 @@ func (c *VeslintConverter) forget() {
 // grows by half when it is not enough, and the caller gives back the room left.
 func initialRows(n int) int {
 	return n/3 + 16
-}
-
-// parseErrors are the parse diagnostics of the file TypeScript 6 (typescript-estree's, so ESLint's)
-// reports too: 7.1's "Use 'with' instead of 'assert'" (2880) for `import … assert {…}` is not one,
-// and the AST is the same.
-func parseErrors(file *ast.SourceFile) []*ast.Diagnostic {
-	var out []*ast.Diagnostic
-	for _, d := range file.Diagnostics() {
-		if d.Code() != 2880 {
-			out = append(out, d)
-		}
-	}
-	return out
 }
 
 // Diagnostics lists the parse diagnostics of `text` (code@position), for the differential test.
@@ -286,7 +286,7 @@ func (c *VeslintConverter) ConvertTimed(text string) (parse, conversion time.Dur
 	t0 := time.Now()
 	file := c.parse(text)
 	t1 := time.Now()
-	if len(parseErrors(file)) == 0 {
+	if len(syntaxErrors(file)) == 0 {
 		c.convert(file)
 	}
 	return t1.Sub(t0), time.Since(t1)

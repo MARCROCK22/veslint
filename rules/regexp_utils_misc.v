@@ -49,33 +49,31 @@ fn rx_mention(text string) string {
 // rx_mention_escape ports `escape` of mention.ts: the control characters, escaped or not, written
 // as escapes (tabs are kept).
 fn rx_mention_escape(value string) string {
-	runes := value.runes()
-	mut first := []rune{}
+	// By bytes: half of a surrogate pair is not a rune.
+	mut first := []u8{}
 	mut i := 0
-	for i < runes.len {
-		if runes[i] == `\\` && i + 1 < runes.len {
-			ch := runes[i + 1]
-			if ch < 0x20 {
-				first << rx_escape_control(ch).runes()
+	for i < value.len {
+		first << value[i]
+		if value[i] == `\\` && i + 1 < value.len {
+			i++
+			if value[i] < 0x20 {
+				first.pop()
+				first << rx_escape_control(value[i]).bytes()
 			} else {
-				first << runes[i]
-				first << ch
+				first << value[i]
 			}
-			i += 2
-			continue
 		}
-		first << runes[i]
 		i++
 	}
-	mut out := []rune{}
-	for r in first {
-		if r < 0x20 {
-			out << rx_escape_control(r).runes()
+	mut out := []u8{}
+	for b in first {
+		if b < 0x20 {
+			out << rx_escape_control(b).bytes()
 		} else {
-			out << r
+			out << b
 		}
 	}
-	return out.string()
+	return out.bytestr()
 }
 
 fn rx_escape_control(control rune) string {
