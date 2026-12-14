@@ -159,6 +159,8 @@ upstream (the functions with an opt-in directive).
 - A tree deeper than 2000 nodes (`max_tree_depth`), or an expression deeper than 1200 (`max_lowering_depth`),
   reports nothing of the file or of the function. Node's stack ends at 800 to 1600 for most shapes, so ESLint
   reports nothing there either; a chain of more than 1200 binary operators is the exception.
+- A function with an empty array pattern that is not used (`x = [] = y`) stops in DeadCodeElimination, and upstream in
+  InferMutationAliasingRanges, where it reads a slot that is not there: the event is the same.
 - A path of more than 4200 blocks one after another (`max_block_path`: about 2100 `if`s or 1400 `??` in a row in one
   function) reports nothing of the function. Node's stack ends between 4000 and 4500.
 - Files that @babel/parser rejects give no reports. The ones TypeScript's parser accepts and Babel's does
