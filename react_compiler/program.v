@@ -512,7 +512,8 @@ fn (mut c ProgramContext) process_function(item FunctionToCompile) ! {
 		c.events << Event{
 			kind:   .compile_skip
 			loc:    opt_out.loc
-			reason: "Skipped due to '${opt_out.get(.value).str}' directive."
+			// Upstream prints the node of the directive, not its text.
+			reason: "Skipped due to '[object Object]' directive."
 		}
 		return
 	}
