@@ -9,6 +9,8 @@ struct BabelConverter {
 	t &estree.EsTree
 	// hermes: the tree that hermes-parser gives, which has no `this` parameter.
 	hermes bool
+	// units are the UTF-16 units before every unit_step bytes of the text; empty when it is ASCII.
+	units []int
 mut:
 	error string
 	depth int
@@ -55,6 +57,7 @@ pub fn babel_file(t &estree.EsTree, hermes bool) !&Node {
 	mut c := BabelConverter{
 		t:      unsafe { t }
 		hermes: hermes
+		units:  unit_table(t.src)
 	}
 	mut program := c.node(t.root)
 	if c.error != '' {
@@ -75,9 +78,55 @@ pub fn babel_file(t &estree.EsTree, hermes bool) !&Node {
 	return file
 }
 
+const unit_step = 256
+
+// utf16_units are the UTF-16 units of the characters that start in a part of the text.
+@[direct_array_access]
+fn utf16_units(src string, from int, to int) int {
+	mut units := 0
+	for i in from .. to {
+		units += if src[i] >= 0xf0 {
+			2
+		} else if src[i] & 0xc0 == 0x80 {
+			0
+		} else {
+			1
+		}
+	}
+	return units
+}
+
+fn unit_table(src string) []int {
+	if src.is_ascii() {
+		return []
+	}
+	mut table := []int{cap: src.len / unit_step + 1}
+	mut units := 0
+	for at := 0; at <= src.len; at += unit_step {
+		table << units
+		units += utf16_units(src, at, int_min(at + unit_step, src.len))
+	}
+	return table
+}
+
+// line_column is EsTree.line_column, which reads a line from its start: a file of one long line has many
+// nodes far from it.
+fn (c &BabelConverter) line_column(offset int) (int, int) {
+	if c.t.line_starts.len == 0 {
+		return 1, offset
+	}
+	line := c.t.line_of(offset)
+	if c.units.len == 0 {
+		return line + 1, offset - c.t.line_starts[line]
+	}
+	at := offset / unit_step
+	units := c.units[at] + utf16_units(c.t.src, at * unit_step, offset)
+	return line + 1, units - c.t.line_units[line]
+}
+
 fn (c &BabelConverter) range(start int, end int) SourceLocation {
-	start_line, start_column := c.t.line_column(start)
-	end_line, end_column := c.t.line_column(end)
+	start_line, start_column := c.line_column(start)
+	end_line, end_column := c.line_column(end)
 	return SourceLocation{
 		start_line:   start_line
 		start_column: start_column

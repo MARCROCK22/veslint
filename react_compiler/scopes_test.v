@@ -220,3 +220,40 @@ fn test_deep_statements() {
 		}
 	}
 }
+
+// A function with more blocks in a row than Node's stack takes reports nothing, and soon.
+fn test_long_functions() {
+	source := fn (n int) string {
+		return 'function Component(props) { if (props.b) useB(); ' + 'if (props.a) props.a = 1; '.repeat(n) +
+			'return null; }'
+	}
+	assert reports(source(20)).len > 0
+	assert reports(source(2500)) == []
+	assert lint_source(source(2500), Options{}).events.map(it.reason) == ['Maximum call stack size exceeded']
+}
+
+fn test_columns() {
+	src := 'const a = "é😀";\r\n' + 'f("日本😀é");'.repeat(200) + '\nlast("ñ")'
+	tree := treesitter.new_tsx_parser()!.parse(src)!
+	t := estree.convert(treesitter.root_node(tree), src, true)!
+	for text in [src, 'plain("ascii");\nlast()'] {
+		file := if text == src {
+			t
+		} else {
+			plain := treesitter.new_tsx_parser()!.parse(text)!
+			estree.convert(treesitter.root_node(plain), text, true)!
+		}
+		c := BabelConverter{
+			t:     &file
+			units: unit_table(text)
+		}
+		for at in 0 .. text.len + 1 {
+			if at < text.len && text[at] & 0xc0 == 0x80 {
+				continue
+			}
+			line, column := c.line_column(at)
+			wanted_line, wanted_column := file.line_column(at)
+			assert line == wanted_line && column == wanted_column, '${at}'
+		}
+	}
+}

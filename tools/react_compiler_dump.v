@@ -9,7 +9,7 @@ module main
 //                                              `<path>\t<name ESLint gives the file>` per line. Prints
 //                                              `@@file <name>` and the dump of each
 //   react_compiler_dump babel <list>           the tree and the scopes, for babel_diff.mjs
-//   react_compiler_dump time <list> [<runs>]   the time of every file (ms) and how many events
+//   react_compiler_dump time <list> [<runs> [all]]   the time of every file (ms) and its events; all: in mode all
 import json2
 import os
 import time
@@ -114,7 +114,7 @@ fn main() {
 		options.trace = true
 	}
 	list := if os.args[1] == 'dump' { os.args[3] } else { os.args[2] }
-	if os.args[1] == 'dump' && os.args[2] == 'all' {
+	if (os.args[1] == 'dump' && os.args[2] == 'all') || (os.args[1] == 'time' && os.args.len > 4) {
 		options.compilation_mode = .all
 		options.assume_react_code = true
 	}
