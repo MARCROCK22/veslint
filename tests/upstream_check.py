@@ -538,7 +538,7 @@ def main():
         # The cases of eslint-plugin-import-x write the fixtures directory `<root>`, and so do their
         # lines (--lines).
         import_x = rule.startswith('import-x/')
-        data = json.loads(text.replace('<root>', runner.fixtures) if import_x else text)
+        data = json.loads(text.replace('<root>', json.dumps(runner.fixtures)[1:-1]) if import_x else text)
         messages = data['messages']
         runner.defaults = data.get('languageOptions', {})
         cases = [c for c in data['cases'] if not c.get('skip')]
