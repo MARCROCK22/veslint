@@ -67,6 +67,35 @@ fn (mut env Environment) compile() !string {
 	env.log_hir('PruneMaybeThrows', hir)
 	infer_mutation_aliasing_ranges(mut hir, false)!
 	env.log_hir('InferMutationAliasingRanges', hir)
+	validate_locals_not_reassigned_after_render(hir)!
+	if env.config.assert_valid_mutable_ranges {
+		assert_valid_mutable_ranges(hir)!
+	}
+	if env.config.validate_ref_access_during_render {
+		validate_no_ref_access_in_render(hir)!
+	}
+	if env.config.validate_no_set_state_in_render {
+		validate_no_set_state_in_render(hir)!
+	}
+	if env.config.validate_no_derived_computations_in_effects {
+		validate_no_derived_computations_in_effects(hir)!
+	}
+	if env.config.validate_no_set_state_in_effects {
+		env.log_errors(validate_no_set_state_in_effects(hir)!)
+	}
+	if env.config.validate_no_jsx_in_try_statements {
+		env.log_errors(validate_no_jsx_in_try_statement(hir))
+	}
+	validate_no_freezing_known_mutable_functions(hir)!
+	infer_reactive_places(mut hir)!
+	env.log_hir('InferReactivePlaces', hir)
+	rewrite_instruction_kinds_based_on_reassignment(mut hir)!
+	env.log_hir('RewriteInstructionKindsBasedOnReassignment', hir)
+	if env.config.validate_static_components {
+		env.log_errors(validate_static_components(hir))
+	}
+	infer_reactive_scope_variables(mut hir)!
+	env.log_hir('InferReactiveScopeVariables', hir)
 	return hir.id
 }
 
