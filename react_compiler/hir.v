@@ -252,6 +252,11 @@ pub enum TerminalKind {
 	pruned_scope
 }
 
+// text is upstream's `kind`.
+pub fn (k TerminalKind) text() string {
+	return k.str().trim_right('_').replace('_', '-')
+}
+
 pub enum ReturnVariant {
 	void
 	implicit

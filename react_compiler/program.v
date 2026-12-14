@@ -271,20 +271,6 @@ fn (c &ProgramContext) opt_in_directive(directives []&Node) !&Node {
 	return if found.len == 1 { found[0] } else { unsafe { &Node(nil) } }
 }
 
-// is_valid_identifier is isValidIdentifier of @babel/types.
-fn is_valid_identifier(name string) bool {
-	if name == '' || (is_reserved_word(name) && name !in ['eval', 'arguments']) || name == 'await' {
-		return false
-	}
-	for i, r in name.runes() {
-		if r == `$` || r == `_` || r >= 128 || u8(r).is_letter() || (i > 0 && u8(r).is_digit()) {
-			continue
-		}
-		return false
-	}
-	return true
-}
-
 fn (c &ProgramContext) functions_to_compile(program &Node) []FunctionToCompile {
 	mut queue := []FunctionToCompile{}
 	c.find_functions(program, mut queue)

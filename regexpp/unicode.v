@@ -381,3 +381,13 @@ pub fn wtf8_to_utf16(s string) []u16 {
 	}
 	return out
 }
+
+// is_identifier_name: the text is an IdentifierName of ECMAScript.
+pub fn is_identifier_name(text string) bool {
+	for i, r in text.runes() {
+		if !(if i == 0 { is_identifier_start_char(int(r)) } else { is_identifier_part_char(int(r)) }) {
+			return false
+		}
+	}
+	return text != ''
+}

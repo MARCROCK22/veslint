@@ -123,7 +123,7 @@ function eventJson(event, text, tags) {
 // function of the top level whatever their names (mode `all`: `compilationMode: 'all'`, and the
 // check of the names the plugin makes first is skipped). Gives the dump the scripts here compare:
 //   @@fn <n>            one per compiled function
-//   @@pass <name>       the IR after the pass
+//   @@pass <name>       the IR after the pass; the second time a pass runs it is `<name> (2)`
 //   @@errors <name>     the errors recorded between the pass before and this one
 //   @@events            one JSON per line
 // An error says after which pass it was recorded or thrown.
@@ -138,24 +138,32 @@ export function compile(text, filename, mode, userOpts = {}) {
 	let last = 'start';
 	let functions = 0;
 	let env = null;
+	let fresh = [];
+	let passes = new Map();
 	const seen = () => {
-		const details = env == null ? [] : env.aggregateErrors().details;
-		const fresh = details.filter((d) => !tags.has(d));
-		for (const d of fresh) tags.set(d, last);
-		return fresh;
+		for (const d of env == null ? [] : env.aggregateErrors().details) {
+			if (tags.has(d)) continue;
+			tags.set(d, last);
+			fresh.push(d);
+		}
 	};
 	rcc.onIR = (value) => {
 		if (value.kind === 'debug' && value.name === 'EnvironmentConfig') {
 			seen();
 			env = null;
+			fresh = [];
+			passes = new Map();
 			last = 'start';
 			out.push(`@@fn ${functions++}`);
 			return;
 		}
 		env = value.value?.env ?? env;
-		const fresh = seen();
-		if (fresh.length > 0) out.push(`@@errors ${value.name}`, ...fresh.map((d) => JSON.stringify(detailJson(d, text))));
-		last = value.name;
+		seen();
+		passes.set(value.name, (passes.get(value.name) ?? 0) + 1);
+		const name = passes.get(value.name) > 1 ? `${value.name} (${passes.get(value.name)})` : value.name;
+		if (fresh.length > 0) out.push(`@@errors ${name}`, ...fresh.map((d) => JSON.stringify(detailJson(d, text))));
+		fresh = [];
+		last = name;
 		if (value.kind === 'ast') return;
 		let printed;
 		try {
@@ -163,7 +171,7 @@ export function compile(text, filename, mode, userOpts = {}) {
 		} catch (error) {
 			printed = `<print failed: ${error.message}>`;
 		}
-		out.push(`@@pass ${value.name}`, printed);
+		out.push(`@@pass ${name}`, printed);
 	};
 	const options = mode === 'all' ? { compilationMode: 'all', ...userOpts } : userOpts;
 	let result;

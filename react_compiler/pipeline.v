@@ -28,6 +28,35 @@ fn (mut env Environment) compile() !string {
 	env.context_identifiers = find_context_identifiers(env.parent_function)!
 	mut hir := lower_function_to_hir(env.parent_function, mut env, unsafe { nil }, map[voidptr]SourceLocation{})!
 	env.log_hir('HIR', hir)
+	prune_maybe_throws(mut hir)!
+	env.log_hir('PruneMaybeThrows', hir)
+	validate_context_variable_lvalues(hir)!
+	validate_use_memo(hir)!
+	drop_manual_memoization(mut hir)!
+	env.log_hir('DropManualMemoization', hir)
+	inline_immediately_invoked_function_expressions(mut hir)!
+	env.log_hir('InlineImmediatelyInvokedFunctionExpressions', hir)
+	merge_consecutive_blocks(mut hir)!
+	env.log_hir('MergeConsecutiveBlocks', hir)
+	assert_consistent_identifiers(hir)!
+	assert_terminal_successors_exist(hir)!
+	enter_ssa(mut hir)!
+	env.log_hir('SSA', hir)
+	eliminate_redundant_phi(mut hir)!
+	env.log_hir('EliminateRedundantPhi', hir)
+	assert_consistent_identifiers(hir)!
+	constant_propagation(mut hir)!
+	env.log_hir('ConstantPropagation', hir)
+	infer_types(mut hir)!
+	env.log_hir('InferTypes', hir)
+	if env.config.validate_hooks_usage {
+		validate_hooks_usage(hir)!
+	}
+	if env.config.validate_capitalized_calls {
+		validate_no_capitalized_calls(hir)!
+	}
+	optimize_props_method_calls(hir)
+	env.log_hir('OptimizePropsMethodCalls', hir)
 	return hir.id
 }
 
@@ -46,7 +75,10 @@ fn (mut env Environment) log_reactive(name string, func &ReactiveFunction) {
 	})
 }
 
-fn (mut env Environment) log_pass(name string, text fn () string) {
+fn (mut env Environment) log_pass(pass string, text fn () string) {
+	// PruneMaybeThrows runs twice.
+	env.passes[pass]++
+	name := if env.passes[pass] == 1 { pass } else { '${pass} (${env.passes[pass]})' }
 	env.last_pass = name
 	mut c := env.program_context
 	if !c.options.trace {

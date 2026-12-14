@@ -1,6 +1,7 @@
 module react_compiler
 
 import math
+import regexpp
 import strconv
 import strings
 
@@ -158,4 +159,128 @@ pub fn js_trim(s string) string {
 		}
 	}
 	return js_trim_end(s[start..])
+}
+
+// js_to_uint32 is ToUint32 of ECMAScript.
+fn js_to_uint32(x f64) u32 {
+	if math.is_nan(x) || math.is_inf(x, 0) {
+		return 0
+	}
+	m := math.fmod(math.trunc(x), 4294967296.0)
+	return u32(i64(if m < 0 { m + 4294967296.0 } else { m }))
+}
+
+fn js_to_int32(x f64) i32 {
+	return i32(js_to_uint32(x))
+}
+
+// js_remainder is `x % y`.
+fn js_remainder(x f64, y f64) f64 {
+	if math.is_nan(x) || math.is_nan(y) || math.is_inf(x, 0) || y == 0 {
+		return math.nan()
+	}
+	if math.is_inf(y, 0) || x == 0 {
+		return x
+	}
+	return math.fmod(x, y)
+}
+
+// js_power is `x ** y` as V8 computes it, which is C's pow but with NaN and ±1 ** ±Infinity.
+fn js_power(x f64, y f64) f64 {
+	if math.is_nan(y) || ((x == 1 || x == -1) && math.is_inf(y, 0)) {
+		return math.nan()
+	}
+	if y == 0 {
+		return 1
+	}
+	if y == 2 {
+		return x * x
+	}
+	if y == 0.5 {
+		if math.is_inf(x, 0) {
+			return math.inf(1)
+		}
+		return if x == 0 { f64(0) } else { math.sqrt(x) }
+	}
+	return math.pow(x, y)
+}
+
+// js_string_to_number is `Number(text)`.
+fn js_string_to_number(text string) f64 {
+	s := js_trim(text)
+	if s == '' {
+		return 0
+	}
+	if s.len > 2 && s[0] == `0` && (s[1] | 0x20) in [`x`, `o`, `b`] {
+		radix := match s[1] | 0x20 {
+			`x` { 16 }
+			`o` { 8 }
+			else { 2 }
+		}
+		mut n := f64(0)
+		for c in s[2..] {
+			digit := if c.is_digit() {
+				int(c - `0`)
+			} else if c.is_hex_digit() {
+				int((c | 0x20) - `a`) + 10
+			} else {
+				radix
+			}
+			if digit >= radix {
+				return math.nan()
+			}
+			n = n * radix + digit
+		}
+		return n
+	}
+	negative := s[0] == `-`
+	body := if s[0] in [`+`, `-`] { s[1..] } else { s }
+	if body == 'Infinity' {
+		return math.inf(if negative { -1 } else { 1 })
+	}
+	// Digits, a fraction and an exponent.
+	mut i := 0
+	mut digits := 0
+	for i < body.len && body[i].is_digit() {
+		i++
+		digits++
+	}
+	if i < body.len && body[i] == `.` {
+		i++
+		for i < body.len && body[i].is_digit() {
+			i++
+			digits++
+		}
+	}
+	if digits == 0 {
+		return math.nan()
+	}
+	if i < body.len && body[i] in [`e`, `E`] {
+		i++
+		if i < body.len && body[i] in [`+`, `-`] {
+			i++
+		}
+		start := i
+		for i < body.len && body[i].is_digit() {
+			i++
+		}
+		if i == start {
+			return math.nan()
+		}
+	}
+	if i != body.len {
+		return math.nan()
+	}
+	value := strconv.atof64(body) or {
+		if err.msg().ends_with('value out of range') { math.inf(1) } else { math.nan() }
+	}
+	return if negative { -value } else { value }
+}
+
+// is_valid_identifier is isValidIdentifier of @babel/types: an IdentifierName that is not reserved.
+fn is_valid_identifier(name string) bool {
+	if name in ['await', 'yield'] || (is_reserved_word(name) && name !in ['eval', 'arguments']) {
+		return false
+	}
+	return regexpp.is_identifier_name(name)
 }

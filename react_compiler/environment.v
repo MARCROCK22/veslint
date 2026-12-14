@@ -17,7 +17,8 @@ pub mut:
 	// errors are the diagnostics recorded with record_error, in order.
 	errors []&Diagnostic
 	// last_pass is the name of the last pass logged (Diagnostic.after).
-	last_pass           string
+	last_pass           string // the last pass of log_hir or log_reactive
+	passes              map[string]int
 	next_identifier     int
 	next_block          int
 	next_scope          int
