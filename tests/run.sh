@@ -246,6 +246,15 @@ postcss_paths() {
 		sed -i 's|\\\\|/|g' "$2"
 	fi
 }
+# root_paths RULE FILE: FILE with the way up to the root of the file system in the fixes of
+# import-x/no-absolute-path ("../../../absolute/a": as many as the folders this one is in) as `<root>/`.
+root_paths() {
+	if [[ $1 == import-x/no-absolute-path ]]; then
+		sed -E 's#"(\.\./){3,}(\.\.)?#"<root>/#g' "$2"
+	else
+		cat "$2"
+	fi
+}
 check_rule() { # directory of the rule
 	local dir=$1 rule out code cases
 	rule=${dir#tests/rules/}
@@ -268,7 +277,7 @@ check_rule() { # directory of the rule
 		lint_cases "$rule" "${cases[@]}" || code=$?
 		extra_args=()
 		postcss_paths "$rule" "$TMP/$out.out"
-		if [[ $code -eq 1 ]] && diff -u "$dir/fixes.txt" "$TMP/$out.out"; then
+		if [[ $code -eq 1 ]] && diff -u <(root_paths "$rule" "$dir/fixes.txt") <(root_paths "$rule" "$TMP/$out.out"); then
 			ok "rule $rule: fixes and suggestions"
 		else
 			ko "rule $rule with --fixes (code $code)"
