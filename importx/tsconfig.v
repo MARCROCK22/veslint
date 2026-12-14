@@ -1,0 +1,242 @@
+module importx
+
+import os
+import tsgo
+import json2
+
+// The tsconfig unrs-resolver reads for `paths`: its `extends` followed, and its `references`.
+
+// Tsconfig is a tsconfig.json with what it extends.
+struct Tsconfig {
+	path string
+	dir  string
+mut:
+	base_url   ?string
+	paths      ?map[string][]string
+	paths_base string
+	references []&Tsconfig
+}
+
+// TsconfigLoad is a tsconfig that was read, or why it was not.
+struct TsconfigLoad {
+	tsconfig &Tsconfig = unsafe { nil }
+	failed   ?IError
+}
+
+const config_dir = '\${configDir}'
+
+// tsconfig_paths is the file the tsconfig's `paths` and `baseUrl` give a request.
+fn (mut r Enhanced) tsconfig_paths(dir string, request string, mut ctx EnhancedContext) !string {
+	options := r.options.tsconfig or { return '' }
+	tsconfig := r.load_tsconfig(options.config_file, options.references, '')!
+	if 'node_modules' in split_names(dir) {
+		return ''
+	}
+	for path in tsconfig.candidates(dir, request) {
+		if found := given(r.load_path(path, '.', mut ctx)!) {
+			return found
+		}
+	}
+	return ''
+}
+
+// load_tsconfig reads a tsconfig: `references` tells whether its project references are too, and `root`
+// is the directory of the tsconfig that extends it, for `${configDir}`.
+fn (mut r Enhanced) load_tsconfig(path string, references bool, root string) !&Tsconfig {
+	key := '${path}\n${root}\n${references}'
+	if known := r.tsconfigs[key] {
+		if err := known.failed {
+			return err
+		}
+		return known.tsconfig
+	}
+	found := r.read_tsconfig(path, references, root) or {
+		r.tsconfigs[key] = TsconfigLoad{
+			failed: err
+		}
+		return err
+	}
+	r.tsconfigs[key] = TsconfigLoad{
+		tsconfig: found
+	}
+	return found
+}
+
+fn (mut r Enhanced) read_tsconfig(path string, references bool, root string) !&Tsconfig {
+	file := if r.files.is_file(path) {
+		path
+	} else if r.files.is_dir(path) {
+		child(path, 'tsconfig.json')
+	} else {
+		path + '.json'
+	}
+	text := os.read_file(file) or { return fail(.tsconfig_not_found, 'Tsconfig not found ${path}') }
+	data := read_jsonc(text) or { return fail(.invalid, file) }
+	dir := dirname(file)
+	base := if root == '' { dir } else { root }
+	mut out := &Tsconfig{
+		path: file
+		dir:  dir
+	}
+	if options := data['compilerOptions'] {
+		if options is map[string]json2.Any {
+			if value := options['baseUrl'] {
+				if value is string {
+					out.base_url = if value.starts_with(config_dir) {
+						resolve(base, '.' + value[config_dir.len..])
+					} else {
+						resolve(dir, value)
+					}
+				}
+			}
+			if value := options['paths'] {
+				if value is map[string]json2.Any {
+					mut paths := map[string][]string{}
+					for name, targets in value {
+						paths[name] = texts_of(targets).map(if it.starts_with(config_dir) {
+							resolve(base, '.' + it[config_dir.len..])
+						} else {
+							it
+						})
+					}
+					out.paths = paths.move()
+					out.paths_base = out.base_url or { dir }
+				}
+			}
+		}
+	}
+	if extends := data['extends'] {
+		// The last one wins.
+		for name in texts_of(extends).reverse() {
+			parent_path := r.extended_tsconfig(dir, name)!
+			if parent_path == file {
+				return fail(.invalid, file)
+			}
+			extended := r.load_tsconfig(parent_path, false, base)!
+			if out.base_url == none && extended.base_url != none {
+				out.base_url = extended.base_url
+				if out.paths != none {
+					out.paths_base = out.base_url or { dir }
+				}
+			}
+			if out.paths == none {
+				if paths := extended.paths {
+					out.paths = paths.clone()
+					out.paths_base = extended.paths_base
+				}
+			}
+		}
+	}
+	if references {
+		if list := data['references'] {
+			for reference in list.as_array() {
+				if reference is map[string]json2.Any {
+					target := text_of(reference['path'] or { continue })
+					referenced := r.load_tsconfig(resolve(dir, target), false, '')!
+					if referenced.path == file {
+						return fail(.invalid, file)
+					}
+					out.references << referenced
+				}
+			}
+		}
+	}
+	return out
+}
+
+// extended_tsconfig is the path of a tsconfig another one extends.
+fn (mut r Enhanced) extended_tsconfig(dir string, name string) !string {
+	if name == '' {
+		return fail(.invalid, name)
+	}
+	if is_rooted(name) {
+		return name
+	}
+	if name[0] == `.` {
+		return resolve(dir, name)
+	}
+	mut resolver := new_enhanced(EnhancedOptions{
+		extensions:      ['.json']
+		main_files:      ['tsconfig']
+		condition_names: ['node', 'import']
+		main_fields:     r.options.main_fields
+		symlinks:        r.options.symlinks
+	}, mut r.files)
+	mut ctx := EnhancedContext{}
+	return resolver.self_or_modules(dir, name, mut ctx) or {
+		if failure(err) == .not_found {
+			return fail(.tsconfig_not_found, 'Tsconfig not found ${name}')
+		}
+		return err
+	}
+}
+
+// candidates are the paths a request of a file in `dir` may be at.
+fn (t &Tsconfig) candidates(dir string, request string) []string {
+	for reference in t.references {
+		if is_inside(dir, reference.base_url or { reference.dir }) {
+			found := reference.paths_of(request, true)
+			if found.len > 0 {
+				return found
+			}
+			break
+		}
+	}
+	return t.paths_of(request, false)
+}
+
+// paths_of are the paths `paths` gives a request and the one of `baseUrl`, which a `referenced` tsconfig
+// only gives to a request without a pattern.
+fn (t &Tsconfig) paths_of(request string, referenced bool) []string {
+	if request.starts_with('.') {
+		return []
+	}
+	mut out := []string{}
+	if paths := t.paths {
+		if targets := paths[request] {
+			out << targets.map(t.target_path(it))
+		} else {
+			mut best := ''
+			mut longest := -1
+			for key, _ in paths {
+				star := key.index('*') or { continue }
+				if star > longest && request.starts_with(key[..star])
+					&& request.ends_with(key[star + 1..]) && request.len >= key.len - 1 {
+					longest = star
+					best = key
+				}
+			}
+			if longest >= 0 {
+				matched := request[longest..request.len - (best.len - longest - 1)]
+				for target in paths[best] or { []string{} } {
+					out << t.target_path(target.replace('*', matched))
+				}
+			}
+		}
+	}
+	if base := t.base_url {
+		if out.len == 0 || !referenced {
+			out << resolve(base, request)
+		}
+	}
+	return out
+}
+
+// target_path is the path of a target of `paths`, with the `/` it ends with.
+fn (t &Tsconfig) target_path(target string) string {
+	path := resolve(t.paths_base, target)
+	return if target.ends_with('/') { path + os.path_separator } else { path }
+}
+
+// read_jsonc reads an object of JSON with comments and trailing commas.
+fn read_jsonc(text string) !map[string]json2.Any {
+	source := tsgo.strip_jsonc(text.trim_string_left('\xef\xbb\xbf'))
+	if source.trim_space() == '' {
+		return map[string]json2.Any{}
+	}
+	value := json2.decode[json2.Any](source)!
+	if value is map[string]json2.Any {
+		return value.clone()
+	}
+	return error('not an object')
+}
