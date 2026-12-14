@@ -127,7 +127,7 @@ fn collect_hoistable_property_loads(func &HIRFunction, temporaries map[int]&Reac
 		known_immutable: known_immutable
 		from_optionals:  from_optionals
 		registry:        &PropertyPathRegistry{}
-		assumed_invoked: invoked.collect(func)!
+		assumed_invoked: invoked.functions_of(func)!
 	})!
 }
 
@@ -422,9 +422,38 @@ fn (p &NonNullPropagation) reduce_optional_chains(mut nodes PathSet) ! {
 // InvokedFunction is a function expression, with the functions it may call.
 @[heap]
 struct InvokedFunction {
-	func &HIRFunction
+	index int
 mut:
-	may_invoke map[voidptr]bool
+	may_invoke FunctionSet
+}
+
+// FunctionSet is a set of functions, by their index, as bits: a chain of n functions, each one calling the one
+// before, unites sets of n functions n * n times.
+struct FunctionSet {
+mut:
+	words []u64
+}
+
+fn (s &FunctionSet) has(index int) bool {
+	at := index / 64
+	return at < s.words.len && s.words[at] & (u64(1) << u64(index % 64)) != 0
+}
+
+fn (mut s FunctionSet) add(index int) {
+	for s.words.len <= index / 64 {
+		s.words << 0
+	}
+	s.words[index / 64] |= u64(1) << u64(index % 64)
+}
+
+@[direct_array_access]
+fn (mut s FunctionSet) add_all(other &FunctionSet) {
+	for s.words.len < other.words.len {
+		s.words << 0
+	}
+	for i in 0 .. other.words.len {
+		s.words[i] |= other.words[i]
+	}
 }
 
 // InvokedFunctions is getAssumedInvokedFunctions: the functions that are called when the component renders, or
@@ -432,18 +461,31 @@ mut:
 struct InvokedFunctions {
 mut:
 	temporaries map[int]&InvokedFunction
+	functions   []&HIRFunction // by index
 }
 
-fn (mut f InvokedFunctions) collect(func &HIRFunction) !map[voidptr]bool {
-	mut invoked := map[voidptr]bool{}
+fn (mut f InvokedFunctions) functions_of(func &HIRFunction) !map[voidptr]bool {
+	invoked := f.collect(func)!
+	mut functions := map[voidptr]bool{}
+	for i, known in f.functions {
+		if invoked.has(i) {
+			functions[voidptr(known)] = true
+		}
+	}
+	return functions
+}
+
+fn (mut f InvokedFunctions) collect(func &HIRFunction) !FunctionSet {
+	mut invoked := FunctionSet{}
 	for _, block in func.body.blocks {
 		for instr in block.instructions {
 			value := instr.value
 			match value.kind {
 				.function_expression {
 					f.temporaries[instr.lvalue.identifier.id] = &InvokedFunction{
-						func: value.lowered_func
+						index: f.functions.len
 					}
+					f.functions << value.lowered_func
 				}
 				.store_local {
 					if known := f.temporaries[value.value.identifier.id] {
@@ -468,7 +510,7 @@ fn (mut f InvokedFunctions) collect(func &HIRFunction) !map[voidptr]bool {
 					// The kind is asked for first: a shape that is not there is an error.
 					hook_kind := get_hook_kind(func.env, callee)!
 					if known := f.temporaries[callee.id] {
-						invoked[voidptr(known.func)] = true
+						invoked.add(known.index)
 					} else if hook_kind != .none_ {
 						for arg in value.args {
 							if arg.kind == .place {
@@ -490,9 +532,7 @@ fn (mut f InvokedFunctions) collect(func &HIRFunction) !map[voidptr]bool {
 				.function_expression {
 					called := f.collect(value.lowered_func)!
 					if mut known := f.temporaries[instr.lvalue.identifier.id] {
-						for key, _ in called {
-							known.may_invoke[key] = true
-						}
+						known.may_invoke.add_all(called)
 					}
 				}
 				else {}
@@ -503,17 +543,15 @@ fn (mut f InvokedFunctions) collect(func &HIRFunction) !map[voidptr]bool {
 		}
 	}
 	for _, known in f.temporaries {
-		if voidptr(known.func) in invoked {
-			for key, _ in known.may_invoke {
-				invoked[key] = true
-			}
+		if invoked.has(known.index) {
+			invoked.add_all(known.may_invoke)
 		}
 	}
 	return invoked
 }
 
-fn (f &InvokedFunctions) add(place &Place, mut invoked map[voidptr]bool) {
+fn (f &InvokedFunctions) add(place &Place, mut invoked FunctionSet) {
 	if known := f.temporaries[place.identifier.id] {
-		invoked[voidptr(known.func)] = true
+		invoked.add(known.index)
 	}
 }
