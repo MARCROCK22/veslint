@@ -3,11 +3,14 @@ module main
 // The V side of tests/react-compiler/compare.mjs: runs react_compiler/ over files and prints what
 // tests/react-compiler/oracle.mjs prints for them.
 //
-//   react_compiler_dump dump <mode> <list>     mode: all or infer (see oracle_lib.mjs). The list has a
+//   react_compiler_dump dump <mode> <list> [<options>]
+//                                              mode: all or infer (see oracle_lib.mjs). The options are
+//                                              the JSON of the ones of the rules. The list has a
 //                                              `<path>\t<name ESLint gives the file>` per line. Prints
 //                                              `@@file <name>` and the dump of each
 //   react_compiler_dump babel <list>           the tree and the scopes, for babel_diff.mjs
 //   react_compiler_dump time <list> [<runs>]   the time of every file (ms) and how many events
+import json2
 import os
 import time
 import offsets
@@ -76,6 +79,10 @@ fn main() {
 	parsers := new_parsers()
 	mut options := react_compiler.Options{
 		trace: os.args[1] == 'dump'
+	}
+	if os.args[1] == 'dump' && os.args.len > 4 {
+		options = react_compiler.parse_options([json2.decode[json2.Any](os.args[4]) or { panic(err) }])
+		options.trace = true
 	}
 	list := if os.args[1] == 'dump' { os.args[3] } else { os.args[2] }
 	if os.args[1] == 'dump' && os.args[2] == 'all' {

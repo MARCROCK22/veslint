@@ -2,7 +2,7 @@
 // text of the IR after every pass, the errors recorded by every pass and the events.
 //
 //   node tests/react-compiler/compare.mjs <oracle dir> <react_compiler_dump> [--mode all|infer]
-//        [--pass <name>] [--max <n>] [--list] [--complete] [fixture...]
+//        [--pass <name>] [--max <n>] [--list] [--complete] [--options <json>] [fixture...]
 //
 // <oracle dir> is what oracle.mjs wrote. A new pass needs nothing here: it is compared as soon as the
 // V side calls env.log_hir (or log_reactive) with its name. A function counts for a pass as
@@ -10,7 +10,7 @@
 //   different  another text
 //   not run    the V side does not have the pass for the function (not ported, or it stopped before)
 //   extra      only the V side has it
-// The events are compared for the passes that the V side has, except the last one (what comes after it
+// --options are the ones that oracle.mjs got. The events are compared for the passes that the V side has, except the last one (what comes after it
 // is not ported yet); with --complete, all of them and their order. --pass shows the first functions
 // whose text differs; --list, the names of the fixtures of every row.
 import fs from 'node:fs';
@@ -24,6 +24,7 @@ const args = process.argv.slice(2);
 const take = (name) => { const at = args.indexOf(name); return at < 0 ? null : args.splice(at, 2)[1]; };
 const flag = (name) => { const at = args.indexOf(name); if (at >= 0) args.splice(at, 1); return at >= 0; };
 const mode = take('--mode') ?? 'all';
+const userOpts = take('--options');
 const onlyPass = take('--pass');
 const max = Number(take('--max') ?? 3);
 const list = flag('--list');
@@ -44,7 +45,7 @@ for (let left = files; left.length; ) {
 	got = new Map();
 	const input = path.join(work, 'list');
 	fs.writeFileSync(input, rest.map((f) => `${path.join(dir, f)}\t/fixtures/${lintName(f)}\n`).join(''));
-	const run = spawnSync(bin, ['dump', mode, input], { encoding: 'utf8', maxBuffer: 1 << 30, timeout: 600000 });
+	const run = spawnSync(bin, ['dump', mode, input, ...(userOpts ? [userOpts] : [])], { encoding: 'utf8', maxBuffer: 1 << 30, timeout: 600000 });
 	const parts = run.stdout.split(/^@@file \/fixtures\//m).slice(1);
 	for (const [k, part] of parts.entries()) got.set(rest[k], part.slice(part.indexOf('\n') + 1));
 	left = left.slice(Math.max(parts.length, 1));
