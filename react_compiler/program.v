@@ -161,7 +161,7 @@ fn (mut c ProgramContext) compile_program(program &Node, comments []Comment) ! {
 	}
 	c.suppressions = find_program_suppressions(comments, rules, c.options.flow_suppressions)
 	c.has_module_opt_out = !isnil(c.opt_out_directive(program.list(.directives)))
-	for item in c.functions_to_compile(program) {
+	for item in c.functions_to_compile(program)! {
 		c.process_function(item)!
 	}
 }
@@ -273,13 +273,13 @@ fn (c &ProgramContext) opt_in_directive(directives []&Node) !&Node {
 	return if found.len == 1 { found[0] } else { unsafe { &Node(nil) } }
 }
 
-fn (c &ProgramContext) functions_to_compile(program &Node) []FunctionToCompile {
+fn (c &ProgramContext) functions_to_compile(program &Node) ![]FunctionToCompile {
 	mut queue := []FunctionToCompile{}
-	c.find_functions(program, mut queue)
+	c.find_functions(program, mut queue)!
 	return queue
 }
 
-fn (c &ProgramContext) find_functions(node &Node, mut queue []FunctionToCompile) {
+fn (c &ProgramContext) find_functions(node &Node, mut queue []FunctionToCompile) ! {
 	match node.typ {
 		.class_declaration, .class_expression {
 			return
@@ -290,6 +290,9 @@ fn (c &ProgramContext) find_functions(node &Node, mut queue []FunctionToCompile)
 					queue << FunctionToCompile{node, fn_type}
 					return
 				}
+				if c.options.compilation_mode == .unknown {
+					return error('Unexpected compilationMode')
+				}
 			}
 		}
 		else {}
@@ -298,11 +301,11 @@ fn (c &ProgramContext) find_functions(node &Node, mut queue []FunctionToCompile)
 		if p.is_list {
 			for item in p.list {
 				if !isnil(item) {
-					c.find_functions(item, mut queue)
+					c.find_functions(item, mut queue)!
 				}
 			}
 		} else if !isnil(p.node) {
-			c.find_functions(p.node, mut queue)
+			c.find_functions(p.node, mut queue)!
 		}
 	}
 }
@@ -316,7 +319,7 @@ fn (c &ProgramContext) react_function_type(func &Node) ?ReactFunctionType {
 		}
 	}
 	return match c.options.compilation_mode {
-		.annotation, .syntax { none }
+		.annotation, .syntax, .unknown { none }
 		.infer { component_or_hook_like(func) }
 		.all { component_or_hook_like(func) or { ReactFunctionType.other } }
 	}

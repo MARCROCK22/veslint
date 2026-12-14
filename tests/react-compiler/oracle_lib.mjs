@@ -181,7 +181,8 @@ export function compile(text, filename, mode, userOpts = {}) {
 			logEvent(_, event) {
 				if (event.kind === 'CompileError') {
 					seen();
-					if (!tags.has(event.detail)) tags.set(event.detail, last);
+					// FindContextIdentifiers runs before the first text of its function.
+					if (!tags.has(event.detail)) tags.set(event.detail, event.detail.reason?.startsWith('[FindContextIdentifiers]') ? 'start' : last);
 					// The errors of logErrors are logged in the middle of the passes: the last one stays.
 					events.push(event);
 				} else {

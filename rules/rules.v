@@ -1125,6 +1125,33 @@ pub const jsx_a11y_role_has_required_aria_props = 'jsx-a11y/role-has-required-ar
 pub const jsx_a11y_role_supports_aria_props = 'jsx-a11y/role-supports-aria-props'
 pub const jsx_a11y_scope = 'jsx-a11y/scope'
 pub const jsx_a11y_tabindex_no_positive = 'jsx-a11y/tabindex-no-positive'
+pub const react_hooks_hooks = 'react-hooks/hooks'
+pub const react_hooks_capitalized_calls = 'react-hooks/capitalized-calls'
+pub const react_hooks_static_components = 'react-hooks/static-components'
+pub const react_hooks_use_memo = 'react-hooks/use-memo'
+pub const react_hooks_void_use_memo = 'react-hooks/void-use-memo'
+pub const react_hooks_preserve_manual_memoization = 'react-hooks/preserve-manual-memoization'
+pub const react_hooks_memo_dependencies = 'react-hooks/memo-dependencies'
+pub const react_hooks_incompatible_library = 'react-hooks/incompatible-library'
+pub const react_hooks_immutability = 'react-hooks/immutability'
+pub const react_hooks_globals = 'react-hooks/globals'
+pub const react_hooks_refs = 'react-hooks/refs'
+pub const react_hooks_memoized_effect_dependencies = 'react-hooks/memoized-effect-dependencies'
+pub const react_hooks_exhaustive_effect_dependencies = 'react-hooks/exhaustive-effect-dependencies'
+pub const react_hooks_set_state_in_effect = 'react-hooks/set-state-in-effect'
+pub const react_hooks_no_deriving_state_in_effects = 'react-hooks/no-deriving-state-in-effects'
+pub const react_hooks_error_boundaries = 'react-hooks/error-boundaries'
+pub const react_hooks_purity = 'react-hooks/purity'
+pub const react_hooks_set_state_in_render = 'react-hooks/set-state-in-render'
+pub const react_hooks_invariant = 'react-hooks/invariant'
+pub const react_hooks_todo = 'react-hooks/todo'
+pub const react_hooks_syntax = 'react-hooks/syntax'
+pub const react_hooks_unsupported_syntax = 'react-hooks/unsupported-syntax'
+pub const react_hooks_config = 'react-hooks/config'
+pub const react_hooks_gating = 'react-hooks/gating'
+pub const react_hooks_rule_suppression = 'react-hooks/rule-suppression'
+pub const react_hooks_fbt = 'react-hooks/fbt'
+pub const react_hooks_component_hook_factories = 'react-hooks/component-hook-factories'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1477,7 +1504,16 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	jsx_a11y_no_noninteractive_element_to_interactive_role, jsx_a11y_no_noninteractive_tabindex,
 	jsx_a11y_no_onchange, jsx_a11y_no_redundant_roles, jsx_a11y_no_static_element_interactions,
 	jsx_a11y_prefer_tag_over_role, jsx_a11y_role_has_required_aria_props,
-	jsx_a11y_role_supports_aria_props, jsx_a11y_scope, jsx_a11y_tabindex_no_positive]
+	jsx_a11y_role_supports_aria_props, jsx_a11y_scope, jsx_a11y_tabindex_no_positive,
+	react_hooks_hooks, react_hooks_capitalized_calls, react_hooks_static_components,
+	react_hooks_use_memo, react_hooks_void_use_memo, react_hooks_preserve_manual_memoization,
+	react_hooks_memo_dependencies, react_hooks_incompatible_library, react_hooks_immutability,
+	react_hooks_globals, react_hooks_refs, react_hooks_memoized_effect_dependencies,
+	react_hooks_exhaustive_effect_dependencies, react_hooks_set_state_in_effect,
+	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
+	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
+	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1787,7 +1823,16 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	jsx_a11y_no_noninteractive_element_to_interactive_role, jsx_a11y_no_noninteractive_tabindex,
 	jsx_a11y_no_onchange, jsx_a11y_no_redundant_roles, jsx_a11y_no_static_element_interactions,
 	jsx_a11y_prefer_tag_over_role, jsx_a11y_role_has_required_aria_props,
-	jsx_a11y_role_supports_aria_props, jsx_a11y_scope, jsx_a11y_tabindex_no_positive]
+	jsx_a11y_role_supports_aria_props, jsx_a11y_scope, jsx_a11y_tabindex_no_positive,
+	react_hooks_hooks, react_hooks_capitalized_calls, react_hooks_static_components,
+	react_hooks_use_memo, react_hooks_void_use_memo, react_hooks_preserve_manual_memoization,
+	react_hooks_memo_dependencies, react_hooks_incompatible_library, react_hooks_immutability,
+	react_hooks_globals, react_hooks_refs, react_hooks_memoized_effect_dependencies,
+	react_hooks_exhaustive_effect_dependencies, react_hooks_set_state_in_effect,
+	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
+	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
+	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2919,6 +2964,33 @@ pub const default_options = {
 	jsx_a11y_role_supports_aria_props:                      '[]'
 	jsx_a11y_scope:                                         '[]'
 	jsx_a11y_tabindex_no_positive:                          '[]'
+	react_hooks_hooks:                                      '[]'
+	react_hooks_capitalized_calls:                          '[]'
+	react_hooks_static_components:                          '[]'
+	react_hooks_use_memo:                                   '[]'
+	react_hooks_void_use_memo:                              '[]'
+	react_hooks_preserve_manual_memoization:                '[]'
+	react_hooks_memo_dependencies:                          '[]'
+	react_hooks_incompatible_library:                       '[]'
+	react_hooks_immutability:                               '[]'
+	react_hooks_globals:                                    '[]'
+	react_hooks_refs:                                       '[]'
+	react_hooks_memoized_effect_dependencies:               '[]'
+	react_hooks_exhaustive_effect_dependencies:             '[]'
+	react_hooks_set_state_in_effect:                        '[]'
+	react_hooks_no_deriving_state_in_effects:               '[]'
+	react_hooks_error_boundaries:                           '[]'
+	react_hooks_purity:                                     '[]'
+	react_hooks_set_state_in_render:                        '[]'
+	react_hooks_invariant:                                  '[]'
+	react_hooks_todo:                                       '[]'
+	react_hooks_syntax:                                     '[]'
+	react_hooks_unsupported_syntax:                         '[]'
+	react_hooks_config:                                     '[]'
+	react_hooks_gating:                                     '[]'
+	react_hooks_rule_suppression:                           '[]'
+	react_hooks_fbt:                                        '[]'
+	react_hooks_component_hook_factories:                   '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4244,6 +4316,33 @@ pub fn message(rule string, finding Finding) string {
 		jsx_a11y_role_supports_aria_props { jxa_messages }
 		jsx_a11y_scope { jxa_messages }
 		jsx_a11y_tabindex_no_positive { jxa_messages }
+		react_hooks_hooks { rcc_messages }
+		react_hooks_capitalized_calls { rcc_messages }
+		react_hooks_static_components { rcc_messages }
+		react_hooks_use_memo { rcc_messages }
+		react_hooks_void_use_memo { rcc_messages }
+		react_hooks_preserve_manual_memoization { rcc_messages }
+		react_hooks_memo_dependencies { rcc_messages }
+		react_hooks_incompatible_library { rcc_messages }
+		react_hooks_immutability { rcc_messages }
+		react_hooks_globals { rcc_messages }
+		react_hooks_refs { rcc_messages }
+		react_hooks_memoized_effect_dependencies { rcc_messages }
+		react_hooks_exhaustive_effect_dependencies { rcc_messages }
+		react_hooks_set_state_in_effect { rcc_messages }
+		react_hooks_no_deriving_state_in_effects { rcc_messages }
+		react_hooks_error_boundaries { rcc_messages }
+		react_hooks_purity { rcc_messages }
+		react_hooks_set_state_in_render { rcc_messages }
+		react_hooks_invariant { rcc_messages }
+		react_hooks_todo { rcc_messages }
+		react_hooks_syntax { rcc_messages }
+		react_hooks_unsupported_syntax { rcc_messages }
+		react_hooks_config { rcc_messages }
+		react_hooks_gating { rcc_messages }
+		react_hooks_rule_suppression { rcc_messages }
+		react_hooks_fbt { rcc_messages }
+		react_hooks_component_hook_factories { rcc_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -7948,6 +8047,87 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		jsx_a11y_tabindex_no_positive {
 			return c.lint_jsx_a11y_tabindex_no_positive(root, abs_path, mut stats)!
 		}
+		react_hooks_hooks {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_capitalized_calls {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_static_components {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_use_memo {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_void_use_memo {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_preserve_manual_memoization {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_memo_dependencies {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_incompatible_library {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_immutability {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_globals {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_refs {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_memoized_effect_dependencies {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_exhaustive_effect_dependencies {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_set_state_in_effect {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_no_deriving_state_in_effects {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_error_boundaries {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_purity {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_set_state_in_render {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_invariant {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_todo {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_syntax {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_unsupported_syntax {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_config {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_gating {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_rule_suppression {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_fbt {
+			return c.lint_react_compiler(rule, root, abs_path, mut stats)!
+		}
+		react_hooks_component_hook_factories {
+			return c.lint_react_hooks_component_hook_factories(root, abs_path, mut stats)!
+		}
 		else { return error('unknown rule: ${rule}') }
 	}
 }
@@ -8108,6 +8288,8 @@ mut:
 	// jxa_emoji is the regular expression of `jsx-a11y/accessible-emoji`, compiled on first use.
 	jxa_emoji       jsregexp.JsRegex
 	jxa_emoji_ready bool
+	// file_rcc is what the rules of the React Compiler share of the file (react_compiler_rules.v).
+	file_rcc RccFile
 	// rx_refa_tables are the character tables of the `regexp/*` rules (rx_tables).
 	rx_refa_tables        &refa.Tables = unsafe { nil }
 	file_code_paths       codepath.Analysis

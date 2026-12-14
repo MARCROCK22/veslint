@@ -7,10 +7,6 @@ fn (mut c ProgramContext) new_environment(item FunctionToCompile) &Environment {
 		c.default_shapes = default_shapes()
 	}
 	c.logged_errors = 0
-	if c.options.trace {
-		c.dump.write_string('@@fn ${c.compiled}\n')
-	}
-	c.compiled++
 	return &Environment{
 		fn_type:             item.fn_type
 		config:              &c.options.environment
@@ -26,6 +22,10 @@ fn (mut c ProgramContext) new_environment(item FunctionToCompile) &Environment {
 // passes are in env.errors; what a pass throws is the error here.
 fn (mut env Environment) compile() !string {
 	env.context_identifiers = find_context_identifiers(env.parent_function)!
+	if env.program_context.options.trace {
+		env.program_context.dump.write_string('@@fn ${env.program_context.compiled}\n')
+		env.program_context.compiled++
+	}
 	mut hir := lower_function_to_hir(env.parent_function, mut env, unsafe { nil }, map[voidptr]SourceLocation{})!
 	env.log_hir('HIR', hir)
 	prune_maybe_throws(mut hir)!

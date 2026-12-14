@@ -508,6 +508,32 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		import_x_no_rename_default { ix_no_rename_default_options(options)! }
 		import_x_no_cycle { ix_no_cycle_options(options)! }
 		import_x_no_unused_modules { ix_no_unused_modules_options(options)! }
+		react_hooks_hooks { rcc_check_options(options)! }
+		react_hooks_capitalized_calls { rcc_check_options(options)! }
+		react_hooks_static_components { rcc_check_options(options)! }
+		react_hooks_use_memo { rcc_check_options(options)! }
+		react_hooks_void_use_memo { rcc_check_options(options)! }
+		react_hooks_preserve_manual_memoization { rcc_check_options(options)! }
+		react_hooks_memo_dependencies { rcc_check_options(options)! }
+		react_hooks_incompatible_library { rcc_check_options(options)! }
+		react_hooks_immutability { rcc_check_options(options)! }
+		react_hooks_globals { rcc_check_options(options)! }
+		react_hooks_refs { rcc_check_options(options)! }
+		react_hooks_memoized_effect_dependencies { rcc_check_options(options)! }
+		react_hooks_exhaustive_effect_dependencies { rcc_check_options(options)! }
+		react_hooks_set_state_in_effect { rcc_check_options(options)! }
+		react_hooks_no_deriving_state_in_effects { rcc_check_options(options)! }
+		react_hooks_error_boundaries { rcc_check_options(options)! }
+		react_hooks_purity { rcc_check_options(options)! }
+		react_hooks_set_state_in_render { rcc_check_options(options)! }
+		react_hooks_invariant { rcc_check_options(options)! }
+		react_hooks_todo { rcc_check_options(options)! }
+		react_hooks_syntax { rcc_check_options(options)! }
+		react_hooks_unsupported_syntax { rcc_check_options(options)! }
+		react_hooks_config { rcc_check_options(options)! }
+		react_hooks_gating { rcc_check_options(options)! }
+		react_hooks_rule_suppression { rcc_check_options(options)! }
+		react_hooks_fbt { rcc_check_options(options)! }
 		else { return false }
 	}
 	return true

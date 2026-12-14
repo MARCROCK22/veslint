@@ -1,6 +1,6 @@
 module react_compiler
 
-import x.json2
+import json2
 
 // Port of Options.ts and of the schema of Environment.ts: the options of the compiler, with the values
 // the rules of eslint-plugin-react-hooks give it (RunReactCompiler.ts) as defaults. An option of a rule
@@ -11,6 +11,7 @@ pub enum CompilationMode {
 	annotation
 	syntax
 	all
+	unknown // any other value: upstream throws at the first function without an opt-in directive
 }
 
 pub enum PanicThreshold {
@@ -92,11 +93,14 @@ pub fn (o &Options) reads_comments() bool {
 		|| !o.environment.validate_hooks_usage
 }
 
-// parse_options gives the options of a rule: `context.options[0]`, an object, or none. Unknown options
+// parse_options gives the options of a rule: `context.options`, whose first item is an object. Unknown options
 // are ignored, as upstream does, and so is a value of another type (upstream throws, and ESLint stops).
-pub fn parse_options(value ?json2.Any) Options {
+pub fn parse_options(given []json2.Any) Options {
 	mut o := Options{}
-	any := value or { return o }
+	if given.len == 0 {
+		return o
+	}
+	any := given[0]
 	if any !is map[string]json2.Any {
 		return o
 	}
@@ -107,7 +111,8 @@ pub fn parse_options(value ?json2.Any) Options {
 					'annotation' { CompilationMode.annotation }
 					'syntax' { CompilationMode.syntax }
 					'all' { CompilationMode.all }
-					else { CompilationMode.infer }
+					'infer' { CompilationMode.infer }
+					else { CompilationMode.unknown }
 				}
 			}
 			'panicThreshold' {

@@ -7,7 +7,7 @@ module main
 //                                              `<path>\t<name ESLint gives the file>` per line. Prints
 //                                              `@@file <name>` and the dump of each
 //   react_compiler_dump babel <list>           the tree and the scopes, for babel_diff.mjs
-//   react_compiler_dump time <list> [<runs>]   the time of every file, without any text
+//   react_compiler_dump time <list> [<runs>]   the time of every file (ms) and how many events
 import os
 import time
 import offsets
@@ -110,10 +110,15 @@ fn main() {
 			else {
 				runs := if os.args.len > 3 { os.args[3].int() } else { 1 }
 				start := time.now()
+				mut note := ''
 				for _ in 0 .. runs {
-					run(&parsers, path, name, options) or { break }
+					result := run(&parsers, path, name, options) or {
+						note = '${err}'
+						break
+					}
+					note = '${result.events.len} events'
 				}
-				println('${f64(time.since(start).microseconds()) / 1000 / runs:.2f}\t${name}')
+				println('${f64(time.since(start).microseconds()) / 1000 / runs:.2f}\t${name}\t${note}')
 			}
 		}
 	}

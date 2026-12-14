@@ -9,7 +9,14 @@ struct BabelConverter {
 	t &estree.EsTree
 mut:
 	error string
+	depth int
 }
+
+// max_tree_depth is how many nodes can be one inside the other. Node overflows its stack in
+// @babel/parser, in Babel's traversal or in the compiler at about 800 to 1600 (a chain of binary
+// operators gets further there), and then the rules report nothing of the file or of the function.
+// This is lower than what the recursive passes need to overflow ours, of 8 MB.
+const max_tree_depth = 2000
 
 // estree_keys are, per Key, the property of ESTree with the same name, or -1.
 const estree_keys = build_estree_keys()
@@ -191,6 +198,17 @@ fn (c &BabelConverter) text(i int, key estree.Key) string {
 }
 
 fn (mut c BabelConverter) node(i int) &Node {
+	if c.depth >= max_tree_depth {
+		c.fail(i, 'Maximum call stack size exceeded')
+		return c.new_node(.empty_statement, i)
+	}
+	c.depth++
+	n := c.convert_node(i)
+	c.depth--
+	return n
+}
+
+fn (mut c BabelConverter) convert_node(i int) &Node {
 	t := c.t
 	typ := t.typ(i)
 	match typ {
@@ -607,8 +625,12 @@ fn (mut c BabelConverter) call(i int, typ NodeType) &Node {
 // chain converts an element of a ChainExpression: from the first `?.` on, the members and the calls are
 // Optional… nodes. What is before it is converted as usual.
 fn (mut c BabelConverter) chain(i int) &Node {
-	if !c.has_optional(i) {
+	if !c.has_optional(i) || c.depth >= max_tree_depth {
 		return c.node(i)
+	}
+	c.depth++
+	defer {
+		c.depth--
 	}
 	match c.t.typ(i) {
 		.member_expression {
@@ -689,6 +711,7 @@ fn (mut c BabelConverter) method(i int) &Node {
 	n.kind = c.text(i, .kind)
 	n.computed = c.flag(i, .computed)
 	n.static_ = c.flag(i, .static_)
+	n.optional = c.flag(i, .optional)
 	c.copy_key(mut n, .decorators, i)
 	c.copy_key(mut n, .key, i)
 	c.function_parts(mut n, value)
