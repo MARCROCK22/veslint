@@ -61,6 +61,7 @@ export function oracleFingerprint() {
   for (const file of [
     'build/eval/spider-byte/package.json',
     'build/eval/spider-byte/bun.lock',
+    'build/upstream/import-x/package-lock.json',
     'build/upstream/perfectionist-deps/package-lock.json',
     'build/upstream/plugins-new/package-lock.json',
     'build/upstream/seyfert/package-lock.json',

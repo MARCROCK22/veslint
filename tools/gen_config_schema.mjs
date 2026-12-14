@@ -10,13 +10,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { portedRules, seyfertPlugin, unicornPlugin, stylisticPlugin, perfectionistPlugin, marcrockPlugin, promisePlugin, regexpPlugin, vuePlugin, sveltePlugin, eslintCommentsPlugin, pluginOf, jsonInfinity } from './rule_schema_support.mjs';
+import { importX } from '../tests/rules/import_x_plugin.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const modules = path.join(root, 'build/eval/spider-byte/node_modules');
 const require = createRequire(path.join(root, 'build/eval/spider-byte/package.json'));
 const { builtinRules } = require('eslint/use-at-your-own-risk');
 const { Config } = require(path.join(modules, 'eslint/lib/config/config.js'));
-const plugins = { '': { rules: Object.fromEntries(builtinRules) }, '@typescript-eslint': require('@typescript-eslint/eslint-plugin'), seyfert: seyfertPlugin(root), unicorn: unicornPlugin(root), '@stylistic': stylisticPlugin(root), perfectionist: await perfectionistPlugin(root), marcrock: await marcrockPlugin(root), promise: promisePlugin(root), regexp: regexpPlugin(root), vue: vuePlugin(root), svelte: sveltePlugin(root), '@eslint-community/eslint-comments': eslintCommentsPlugin(root) };
+const plugins = { '': { rules: Object.fromEntries(builtinRules) }, '@typescript-eslint': require('@typescript-eslint/eslint-plugin'), seyfert: seyfertPlugin(root), unicorn: unicornPlugin(root), '@stylistic': stylisticPlugin(root), perfectionist: await perfectionistPlugin(root), marcrock: await marcrockPlugin(root), promise: promisePlugin(root), regexp: regexpPlugin(root), 'import-x': importX, vue: vuePlugin(root), svelte: sveltePlugin(root), '@eslint-community/eslint-comments': eslintCommentsPlugin(root) };
 
 const severity = { $ref: '#/definitions/severity' };
 

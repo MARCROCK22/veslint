@@ -1962,6 +1962,9 @@ mapfile -t promise_upstream < <([[ -d tests/rules/promise ]] && upstream_rules_o
 # The rules of eslint-plugin-regexp (tests/rules/regexp/<rule>/upstream.json, from
 # tests/lib/rules/<rule>.ts of v3.3.3 and its snapshots), the same way.
 mapfile -t regexp_upstream < <([[ -d tests/rules/regexp ]] && upstream_rules_of regexp)
+# The rules of eslint-plugin-import-x (tests/rules/import-x/<rule>/upstream.json, from
+# test/rules/<rule>.spec.ts of v4.20.1), in the fixtures of tests/upstream/import-x/setup.sh.
+mapfile -t import_x_upstream < <([[ -d tests/rules/import-x ]] && upstream_rules_of import-x)
 if tests/upstream/setup.sh "$TMP/upstream" 2> "$TMP/upstream-setup.err"; then
 	upstream_check "typescript-eslint's own tests" "$TMP/upstream" "$TMP/upstream-configs" "${typescript_eslint_upstream[@]}"
 	[[ ${#core_upstream[@]} -eq 0 ]] ||
@@ -1987,6 +1990,13 @@ if tests/upstream/seyfert/setup.sh "$TMP/upstream-seyfert" 2> "$TMP/upstream-sey
 	upstream_check "@slipher/eslint-plugin's own tests" "$TMP/upstream-seyfert" "$TMP/upstream-seyfert-configs" "${seyfert_upstream[@]}"
 else
 	echo "skip   @slipher/eslint-plugin's own tests: $(cat "$TMP/upstream-seyfert-setup.err")"
+fi
+if [[ ${#import_x_upstream[@]} -gt 0 ]]; then
+	if tests/upstream/import-x/setup.sh "$TMP/upstream-import-x" 2> "$TMP/upstream-import-x-setup.err"; then
+		upstream_check "eslint-plugin-import-x's own tests" "$TMP/upstream-import-x" "$TMP/upstream-import-x-configs" "${import_x_upstream[@]}"
+	else
+		echo "skip   eslint-plugin-import-x's own tests: $(cat "$TMP/upstream-import-x-setup.err")"
+	fi
 fi
 # eslint-plugin-vue's own tests of the vue/* rules veslint has (the directories of tests/rules/vue
 # with an expected.txt): their cases converted to TypeScript, with the expectations of
