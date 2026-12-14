@@ -1,0 +1,11 @@
+tests/rules/import-x/no-mutable-exports/cases.ts:2:8	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.
+tests/rules/import-x/no-mutable-exports/cases.ts:3:8	import-x/no-mutable-exports	noMutable	Exporting mutable 'var' binding, use 'const' instead.
+tests/rules/import-x/no-mutable-exports/cases.ts:5:1	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.
+tests/rules/import-x/no-mutable-exports/cases.ts:5:1	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.
+tests/rules/import-x/no-mutable-exports/cases.ts:5:1	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.
+tests/rules/import-x/no-mutable-exports/cases.ts:6:1	import-x/no-mutable-exports	noMutable	Exporting mutable 'var' binding, use 'const' instead.
+tests/rules/import-x/no-mutable-exports/cases.ts:11:1	import-x/no-mutable-exports	noMutable	Exporting mutable 'var' binding, use 'const' instead.
+tests/rules/import-x/no-mutable-exports/cases.ts:12:8	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.
+tests/rules/import-x/no-mutable-exports/cases.ts:15:3	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.
+tests/rules/import-x/no-mutable-exports/cases.ts:17:10	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.
+tests/rules/import-x/no-mutable-exports/cases.ts:20:6	import-x/no-mutable-exports	noMutable	Exporting mutable 'var' binding, use 'const' instead.

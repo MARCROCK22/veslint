@@ -3,6 +3,8 @@ module rules
 import builtin.closure
 import codepath
 import estree
+import globs
+import importx
 import json2
 import jsregexp
 import refa
@@ -927,6 +929,47 @@ pub const regexp_optimal_quantifier_concatenation = 'regexp/optimal-quantifier-c
 pub const regexp_sort_alternatives = 'regexp/sort-alternatives'
 pub const regexp_prefer_lookaround = 'regexp/prefer-lookaround'
 pub const regexp_no_useless_flag = 'regexp/no-useless-flag'
+pub const import_x_consistent_type_specifier_style = 'import-x/consistent-type-specifier-style'
+pub const import_x_dynamic_import_chunkname = 'import-x/dynamic-import-chunkname'
+pub const import_x_first = 'import-x/first'
+pub const import_x_max_dependencies = 'import-x/max-dependencies'
+pub const import_x_newline_after_import = 'import-x/newline-after-import'
+pub const import_x_no_anonymous_default_export = 'import-x/no-anonymous-default-export'
+pub const import_x_no_commonjs = 'import-x/no-commonjs'
+pub const import_x_no_dynamic_require = 'import-x/no-dynamic-require'
+pub const import_x_no_namespace = 'import-x/no-namespace'
+pub const import_x_no_unassigned_import = 'import-x/no-unassigned-import'
+pub const import_x_prefer_default_export = 'import-x/prefer-default-export'
+pub const import_x_prefer_namespace_import = 'import-x/prefer-namespace-import'
+pub const import_x_avoid_barrel_files = 'import-x/avoid-barrel-files'
+pub const import_x_avoid_namespace_import = 'import-x/avoid-namespace-import'
+pub const import_x_imports_first = 'import-x/imports-first'
+pub const import_x_exports_last = 'import-x/exports-last'
+pub const import_x_group_exports = 'import-x/group-exports'
+pub const import_x_no_amd = 'import-x/no-amd'
+pub const import_x_no_default_export = 'import-x/no-default-export'
+pub const import_x_no_empty_named_blocks = 'import-x/no-empty-named-blocks'
+pub const import_x_no_mutable_exports = 'import-x/no-mutable-exports'
+pub const import_x_no_named_default = 'import-x/no-named-default'
+pub const import_x_no_named_export = 'import-x/no-named-export'
+pub const import_x_no_webpack_loader_syntax = 'import-x/no-webpack-loader-syntax'
+pub const import_x_unambiguous = 'import-x/unambiguous'
+pub const import_x_avoid_re_export_all = 'import-x/avoid-re-export-all'
+pub const import_x_no_unresolved = 'import-x/no-unresolved'
+pub const import_x_no_absolute_path = 'import-x/no-absolute-path'
+pub const import_x_no_useless_path_segments = 'import-x/no-useless-path-segments'
+pub const import_x_no_relative_packages = 'import-x/no-relative-packages'
+pub const import_x_no_relative_parent_imports = 'import-x/no-relative-parent-imports'
+pub const import_x_no_restricted_paths = 'import-x/no-restricted-paths'
+pub const import_x_no_internal_modules = 'import-x/no-internal-modules'
+pub const import_x_no_nodejs_modules = 'import-x/no-nodejs-modules'
+pub const import_x_no_self_package_import = 'import-x/no-self-package-import'
+pub const import_x_no_self_import = 'import-x/no-self-import'
+pub const import_x_extensions = 'import-x/extensions'
+pub const import_x_no_extraneous_dependencies = 'import-x/no-extraneous-dependencies'
+pub const import_x_no_import_module_exports = 'import-x/no-import-module-exports'
+pub const import_x_no_duplicates = 'import-x/no-duplicates'
+pub const import_x_order = 'import-x/order'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1213,7 +1256,21 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
 	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
 	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives,
-	regexp_prefer_lookaround, regexp_no_useless_flag]
+	regexp_prefer_lookaround, regexp_no_useless_flag, import_x_consistent_type_specifier_style,
+	import_x_dynamic_import_chunkname, import_x_first, import_x_max_dependencies,
+	import_x_newline_after_import, import_x_no_anonymous_default_export, import_x_no_commonjs,
+	import_x_no_dynamic_require, import_x_no_namespace, import_x_no_unassigned_import,
+	import_x_prefer_default_export, import_x_prefer_namespace_import, import_x_avoid_barrel_files,
+	import_x_avoid_namespace_import, import_x_imports_first, import_x_exports_last,
+	import_x_group_exports, import_x_no_amd, import_x_no_default_export,
+	import_x_no_empty_named_blocks, import_x_no_mutable_exports, import_x_no_named_default,
+	import_x_no_named_export, import_x_no_webpack_loader_syntax, import_x_unambiguous,
+	import_x_avoid_re_export_all, import_x_no_unresolved, import_x_no_absolute_path,
+	import_x_no_useless_path_segments, import_x_no_relative_packages,
+	import_x_no_relative_parent_imports, import_x_no_restricted_paths, import_x_no_internal_modules,
+	import_x_no_nodejs_modules, import_x_no_self_package_import, import_x_no_self_import,
+	import_x_extensions, import_x_no_extraneous_dependencies, import_x_no_import_module_exports,
+	import_x_no_duplicates, import_x_order]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1457,7 +1514,21 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	regexp_no_misleading_capturing_group, regexp_no_dupe_characters_character_class,
 	regexp_use_ignore_case, regexp_require_unicode_regexp, regexp_sort_character_class_elements,
 	regexp_simplify_set_operations, regexp_prefer_character_class, regexp_no_dupe_disjunctions,
-	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives]
+	regexp_no_useless_assertions, regexp_optimal_quantifier_concatenation, regexp_sort_alternatives,
+	import_x_consistent_type_specifier_style, import_x_dynamic_import_chunkname, import_x_first,
+	import_x_max_dependencies, import_x_newline_after_import, import_x_no_anonymous_default_export,
+	import_x_no_commonjs, import_x_no_dynamic_require, import_x_no_namespace,
+	import_x_no_unassigned_import, import_x_prefer_default_export, import_x_prefer_namespace_import,
+	import_x_avoid_barrel_files, import_x_avoid_namespace_import, import_x_imports_first,
+	import_x_exports_last, import_x_group_exports, import_x_no_amd, import_x_no_default_export,
+	import_x_no_empty_named_blocks, import_x_no_mutable_exports, import_x_no_named_default,
+	import_x_no_named_export, import_x_no_webpack_loader_syntax, import_x_unambiguous,
+	import_x_avoid_re_export_all, import_x_no_unresolved, import_x_no_absolute_path,
+	import_x_no_useless_path_segments, import_x_no_relative_packages,
+	import_x_no_relative_parent_imports, import_x_no_restricted_paths, import_x_no_internal_modules,
+	import_x_no_nodejs_modules, import_x_no_self_package_import, import_x_no_self_import,
+	import_x_extensions, import_x_no_extraneous_dependencies, import_x_no_import_module_exports,
+	import_x_no_duplicates, import_x_order]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2393,6 +2464,47 @@ pub const default_options = {
 	regexp_sort_alternatives:                            '[]'
 	regexp_prefer_lookaround:                            '[]'
 	regexp_no_useless_flag:                              '[]'
+	import_x_consistent_type_specifier_style:            '[]'
+	import_x_dynamic_import_chunkname:                   '[]'
+	import_x_first:                                      '[]'
+	import_x_max_dependencies:                           '[]'
+	import_x_newline_after_import:                       '[]'
+	import_x_no_anonymous_default_export:                '[]'
+	import_x_no_commonjs:                                '[]'
+	import_x_no_dynamic_require:                         '[]'
+	import_x_no_namespace:                               '[]'
+	import_x_no_unassigned_import:                       '[]'
+	import_x_prefer_default_export:                      '[]'
+	import_x_prefer_namespace_import:                    '[]'
+	import_x_avoid_barrel_files:                         '[]'
+	import_x_avoid_namespace_import:                     '[]'
+	import_x_imports_first:                              '[]'
+	import_x_exports_last:                               '[]'
+	import_x_group_exports:                              '[]'
+	import_x_no_amd:                                     '[]'
+	import_x_no_default_export:                          '[]'
+	import_x_no_empty_named_blocks:                      '[]'
+	import_x_no_mutable_exports:                         '[]'
+	import_x_no_named_default:                           '[]'
+	import_x_no_named_export:                            '[]'
+	import_x_no_webpack_loader_syntax:                   '[]'
+	import_x_unambiguous:                                '[]'
+	import_x_avoid_re_export_all:                        '[]'
+	import_x_no_unresolved:                              '[]'
+	import_x_no_absolute_path:                           '[]'
+	import_x_no_useless_path_segments:                   '[]'
+	import_x_no_relative_packages:                       '[]'
+	import_x_no_relative_parent_imports:                 '[]'
+	import_x_no_restricted_paths:                        '[]'
+	import_x_no_internal_modules:                        '[]'
+	import_x_no_nodejs_modules:                          '[]'
+	import_x_no_self_package_import:                     '[]'
+	import_x_no_self_import:                             '[]'
+	import_x_extensions:                                 '[]'
+	import_x_no_extraneous_dependencies:                 '[]'
+	import_x_no_import_module_exports:                   '[]'
+	import_x_no_duplicates:                              '[]'
+	import_x_order:                                      '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3520,6 +3632,47 @@ pub fn message(rule string, finding Finding) string {
 		regexp_sort_alternatives { regexp_sort_alternatives_messages }
 		regexp_prefer_lookaround { regexp_prefer_lookaround_messages }
 		regexp_no_useless_flag { regexp_no_useless_flag_messages }
+		import_x_consistent_type_specifier_style { ix_consistent_type_specifier_style_messages }
+		import_x_dynamic_import_chunkname { ix_dynamic_import_chunkname_messages }
+		import_x_first { ix_first_messages }
+		import_x_max_dependencies { ix_max_dependencies_messages }
+		import_x_newline_after_import { ix_newline_after_import_messages }
+		import_x_no_anonymous_default_export { ix_no_anonymous_default_export_messages }
+		import_x_no_commonjs { ix_no_commonjs_messages }
+		import_x_no_dynamic_require { ix_no_dynamic_require_messages }
+		import_x_no_namespace { ix_no_namespace_messages }
+		import_x_no_unassigned_import { ix_no_unassigned_import_messages }
+		import_x_prefer_default_export { ix_prefer_default_export_messages }
+		import_x_prefer_namespace_import { ix_prefer_namespace_import_messages }
+		import_x_avoid_barrel_files { ix_avoid_barrel_files_messages }
+		import_x_avoid_namespace_import { ix_avoid_namespace_import_messages }
+		import_x_imports_first { ix_first_messages }
+		import_x_exports_last { ix_exports_last_messages }
+		import_x_group_exports { ix_group_exports_messages }
+		import_x_no_amd { ix_no_amd_messages }
+		import_x_no_default_export { ix_no_default_export_messages }
+		import_x_no_empty_named_blocks { ix_no_empty_named_blocks_messages }
+		import_x_no_mutable_exports { ix_no_mutable_exports_messages }
+		import_x_no_named_default { ix_no_named_default_messages }
+		import_x_no_named_export { ix_no_named_export_messages }
+		import_x_no_webpack_loader_syntax { ix_no_webpack_loader_syntax_messages }
+		import_x_unambiguous { ix_unambiguous_messages }
+		import_x_avoid_re_export_all { ix_avoid_re_export_all_messages }
+		import_x_no_unresolved { ix_no_unresolved_messages }
+		import_x_no_absolute_path { ix_no_absolute_path_messages }
+		import_x_no_useless_path_segments { ix_no_useless_path_segments_messages }
+		import_x_no_relative_packages { ix_no_relative_packages_messages }
+		import_x_no_relative_parent_imports { ix_no_relative_parent_imports_messages }
+		import_x_no_restricted_paths { ix_no_restricted_paths_messages }
+		import_x_no_internal_modules { ix_no_internal_modules_messages }
+		import_x_no_nodejs_modules { ix_no_nodejs_modules_messages }
+		import_x_no_self_package_import { ix_no_self_package_import_messages }
+		import_x_no_self_import { ix_no_self_import_messages }
+		import_x_extensions { ix_extensions_messages }
+		import_x_no_extraneous_dependencies { ix_no_extraneous_dependencies_messages }
+		import_x_no_import_module_exports { ix_no_import_module_exports_messages }
+		import_x_no_duplicates { ix_no_duplicates_messages }
+		import_x_order { ix_order_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6569,6 +6722,129 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		regexp_no_useless_flag {
 			return c.lint_regexp_no_useless_flag(root, abs_path, mut stats)!
 		}
+		import_x_consistent_type_specifier_style {
+			return c.lint_import_x_consistent_type_specifier_style(root, abs_path, mut stats)!
+		}
+		import_x_dynamic_import_chunkname {
+			return c.lint_import_x_dynamic_import_chunkname(root, abs_path, mut stats)!
+		}
+		import_x_first {
+			return c.lint_import_x_first(root, abs_path, mut stats)!
+		}
+		import_x_max_dependencies {
+			return c.lint_import_x_max_dependencies(root, abs_path, mut stats)!
+		}
+		import_x_newline_after_import {
+			return c.lint_import_x_newline_after_import(root, abs_path, mut stats)!
+		}
+		import_x_no_anonymous_default_export {
+			return c.lint_import_x_no_anonymous_default_export(root, abs_path, mut stats)!
+		}
+		import_x_no_commonjs {
+			return c.lint_import_x_no_commonjs(root, abs_path, mut stats)!
+		}
+		import_x_no_dynamic_require {
+			return c.lint_import_x_no_dynamic_require(root, abs_path, mut stats)!
+		}
+		import_x_no_namespace {
+			return c.lint_import_x_no_namespace(root, abs_path, mut stats)!
+		}
+		import_x_no_unassigned_import {
+			return c.lint_import_x_no_unassigned_import(root, abs_path, mut stats)!
+		}
+		import_x_prefer_default_export {
+			return c.lint_import_x_prefer_default_export(root, abs_path, mut stats)!
+		}
+		import_x_prefer_namespace_import {
+			return c.lint_import_x_prefer_namespace_import(root, abs_path, mut stats)!
+		}
+		import_x_avoid_barrel_files {
+			return c.lint_import_x_avoid_barrel_files(root, abs_path, mut stats)!
+		}
+		import_x_avoid_namespace_import {
+			return c.lint_import_x_avoid_namespace_import(root, abs_path, mut stats)!
+		}
+		import_x_imports_first {
+			return c.lint_import_x_imports_first(root, abs_path, mut stats)!
+		}
+		import_x_exports_last {
+			return c.lint_import_x_exports_last(root, abs_path, mut stats)!
+		}
+		import_x_group_exports {
+			return c.lint_import_x_group_exports(root, abs_path, mut stats)!
+		}
+		import_x_no_amd {
+			return c.lint_import_x_no_amd(root, abs_path, mut stats)!
+		}
+		import_x_no_default_export {
+			return c.lint_import_x_no_default_export(root, abs_path, mut stats)!
+		}
+		import_x_no_empty_named_blocks {
+			return c.lint_import_x_no_empty_named_blocks(root, abs_path, mut stats)!
+		}
+		import_x_no_mutable_exports {
+			return c.lint_import_x_no_mutable_exports(root, abs_path, mut stats)!
+		}
+		import_x_no_named_default {
+			return c.lint_import_x_no_named_default(root, abs_path, mut stats)!
+		}
+		import_x_no_named_export {
+			return c.lint_import_x_no_named_export(root, abs_path, mut stats)!
+		}
+		import_x_no_webpack_loader_syntax {
+			return c.lint_import_x_no_webpack_loader_syntax(root, abs_path, mut stats)!
+		}
+		import_x_unambiguous {
+			return c.lint_import_x_unambiguous(root, abs_path, mut stats)!
+		}
+		import_x_avoid_re_export_all {
+			return c.lint_import_x_avoid_re_export_all(root, abs_path, mut stats)!
+		}
+		import_x_no_unresolved {
+			return c.lint_import_x_no_unresolved(root, abs_path, mut stats)!
+		}
+		import_x_no_absolute_path {
+			return c.lint_import_x_no_absolute_path(root, abs_path, mut stats)!
+		}
+		import_x_no_useless_path_segments {
+			return c.lint_import_x_no_useless_path_segments(root, abs_path, mut stats)!
+		}
+		import_x_no_relative_packages {
+			return c.lint_import_x_no_relative_packages(root, abs_path, mut stats)!
+		}
+		import_x_no_relative_parent_imports {
+			return c.lint_import_x_no_relative_parent_imports(root, abs_path, mut stats)!
+		}
+		import_x_no_restricted_paths {
+			return c.lint_import_x_no_restricted_paths(root, abs_path, mut stats)!
+		}
+		import_x_no_internal_modules {
+			return c.lint_import_x_no_internal_modules(root, abs_path, mut stats)!
+		}
+		import_x_no_nodejs_modules {
+			return c.lint_import_x_no_nodejs_modules(root, abs_path, mut stats)!
+		}
+		import_x_no_self_package_import {
+			return c.lint_import_x_no_self_package_import(root, abs_path, mut stats)!
+		}
+		import_x_no_self_import {
+			return c.lint_import_x_no_self_import(root, abs_path, mut stats)!
+		}
+		import_x_extensions {
+			return c.lint_import_x_extensions(root, abs_path, mut stats)!
+		}
+		import_x_no_extraneous_dependencies {
+			return c.lint_import_x_no_extraneous_dependencies(root, abs_path, mut stats)!
+		}
+		import_x_no_import_module_exports {
+			return c.lint_import_x_no_import_module_exports(root, abs_path, mut stats)!
+		}
+		import_x_no_duplicates {
+			return c.lint_import_x_no_duplicates(root, abs_path, mut stats)!
+		}
+		import_x_order {
+			return c.lint_import_x_order(root, abs_path, mut stats)!
+		}
 		else { return error('unknown rule: ${rule}') }
 	}
 }
@@ -6713,6 +6989,12 @@ mut:
 	file_es_by_ts map[u64]int
 	// rx_file holds the regular expressions of the file for the `regexp/*` rules (regexp_utils.v).
 	rx_file RxFile
+	// ix_file holds what the `import-x/*` rules share about the file (import_x_utils.v).
+	ix_file IxFile
+	// ix_modules: the resolution of the modules the `import-x/*` rules ask for (share_modules).
+	ix_modules &importx.Modules = unsafe { nil }
+	// ix_globs are the globs of the options of the `import-x/*` rules, compiled (ix_minimatch).
+	ix_globs map[string]globs.Minimatch
 	// rx_refa_tables are the character tables of the `regexp/*` rules (rx_tables).
 	rx_refa_tables        &refa.Tables = unsafe { nil }
 	file_code_paths       codepath.Analysis

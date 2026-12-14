@@ -12,8 +12,8 @@
 //   are.
 // - WORK is written `<root>` in the texts (the tests give absolute paths), and the temporary
 //   directories two tests make are those of WORK/tmp.
-// - A resolver object is its interfaceVersion, its name and its options, and a regular expression of an
-//   option its source and flags (tests/rules/import_x_plugin.mjs makes them again).
+// - A resolver object is its interfaceVersion, its name and its options, and a regular expression of
+//   an option or a setting its source and flags (tests/rules/import_x_plugin.mjs makes them again).
 // - veslint cannot run a resolver that is JavaScript. A `resolve` of a test is replaced with the node
 //   resolver and an alias for each module the code names, to the file that function gives; when ESLint
 //   does not give what the test says with it, the case is skipped, as one with a resolver of a package
@@ -227,7 +227,7 @@ function normalize(run, raw, kind, rule) {
   if (Object.keys(otherParserOptions).length) out.parserOptions = otherParserOptions;
   if (Object.keys(languageOptions).length) out.languageOptions = languageOptions;
   if (renamed !== filename) out.filename = written(filename);
-  if (Object.keys(settings).length) out.settings = settings;
+  if (Object.keys(settings).length) out.settings = writtenRegexps(settings);
   if (kind === 'invalid') {
     out.errors = test.errors;
     if (test.output !== undefined) out.output = test.output;

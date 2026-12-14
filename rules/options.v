@@ -434,6 +434,37 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		regexp_optimal_quantifier_concatenation { rxoqc_options(options)! }
 		regexp_prefer_lookaround { rxpl_options(options)! }
 		regexp_no_useless_flag { rxnuf_options(options)! }
+		import_x_consistent_type_specifier_style {
+			ix_consistent_type_specifier_style_options(options)!
+		}
+		import_x_dynamic_import_chunkname { ix_dynamic_import_chunkname_options(options)! }
+		import_x_first { ix_first_options(options)! }
+		import_x_max_dependencies { ix_max_dependencies_options(options)! }
+		import_x_newline_after_import { ix_newline_after_import_options(options)! }
+		import_x_no_anonymous_default_export { ix_no_anonymous_default_export_options(options)! }
+		import_x_no_commonjs { ix_no_commonjs_options(options)! }
+		import_x_no_dynamic_require { ix_no_dynamic_require_options(options)! }
+		import_x_no_namespace { ix_no_namespace_options(options)! }
+		import_x_no_unassigned_import { ix_no_unassigned_import_options(options)! }
+		import_x_prefer_default_export { ix_prefer_default_export_options(options)! }
+		import_x_prefer_namespace_import { ix_prefer_namespace_import_options(options)! }
+		import_x_avoid_barrel_files { ix_avoid_barrel_files_options(options)! }
+		import_x_avoid_namespace_import { ix_avoid_namespace_import_options(options)! }
+		import_x_imports_first { ix_first_options(options)! }
+		import_x_no_unresolved { ix_no_unresolved_options(options)! }
+		import_x_no_absolute_path { ix_no_absolute_path_options(options)! }
+		import_x_no_useless_path_segments { ix_no_useless_path_segments_options(options)! }
+		import_x_no_relative_packages { ix_no_relative_packages_options(options)! }
+		import_x_no_relative_parent_imports { ix_no_relative_parent_imports_options(options)! }
+		import_x_no_restricted_paths { ix_no_restricted_paths_options(options)! }
+		import_x_no_internal_modules { ix_no_internal_modules_options(options)! }
+		import_x_no_nodejs_modules { ix_no_nodejs_modules_options(options)! }
+		import_x_no_self_package_import { ix_no_self_package_import_options(options)! }
+		import_x_extensions { ix_extensions_options(options)! }
+		import_x_no_extraneous_dependencies { ix_no_extraneous_dependencies_options(options)! }
+		import_x_no_import_module_exports { ix_no_import_module_exports_options(options)! }
+		import_x_no_duplicates { ix_no_duplicates_options(options)! }
+		import_x_order { ix_order_options(options)! }
 		else { return false }
 	}
 	return true
@@ -478,10 +509,10 @@ pub fn effective_options(name string, options []json2.Any) ![]json2.Any {
 		}
 	}
 	// So have those of eslint-plugin-svelte, @eslint-community/eslint-plugin-eslint-comments,
-	// eslint-plugin-promise and eslint-plugin-regexp.
+	// eslint-plugin-promise, eslint-plugin-regexp and eslint-plugin-import-x.
 	if name.starts_with('perfectionist/') || name.starts_with('vue/') || name.starts_with('svelte/')
 		|| name.starts_with('@eslint-community/eslint-comments/') || name.starts_with('promise/')
-		|| name.starts_with('regexp/') {
+		|| name.starts_with('regexp/') || name.starts_with('import-x/') {
 		check_options(name, options) or { return error('`${name}`: ${err.msg()}') }
 		return options
 	}

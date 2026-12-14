@@ -1,0 +1,6 @@
+tests/rules/import-x/no-webpack-loader-syntax/cases.ts:3:1	import-x/no-webpack-loader-syntax	unexpected	Unexpected '!' in 'style!css!./b'. Do not use import syntax to configure webpack loaders.
+tests/rules/import-x/no-webpack-loader-syntax/cases.ts:4:1	import-x/no-webpack-loader-syntax	unexpected	Unexpected '!' in 'my-loader!./c'. Do not use import syntax to configure webpack loaders.
+tests/rules/import-x/no-webpack-loader-syntax/cases.ts:6:1	import-x/no-webpack-loader-syntax	unexpected	Unexpected '!' in 'babel!lodash'. Do not use import syntax to configure webpack loaders.
+tests/rules/import-x/no-webpack-loader-syntax/cases.ts:8:1	import-x/no-webpack-loader-syntax	unexpected	Unexpected '!' in '-!./d'. Do not use import syntax to configure webpack loaders.
+tests/rules/import-x/no-webpack-loader-syntax/cases.ts:9:1	import-x/no-webpack-loader-syntax	unexpected	Unexpected '!' in '!e'. Do not use import syntax to configure webpack loaders.
+tests/rules/import-x/no-webpack-loader-syntax/cases.ts:10:1	import-x/no-webpack-loader-syntax	unexpected	Unexpected '!' in './f!'. Do not use import syntax to configure webpack loaders.

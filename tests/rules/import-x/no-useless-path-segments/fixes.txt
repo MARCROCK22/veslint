@@ -1,0 +1,15 @@
+tests/rules/import-x/no-useless-path-segments/cases.ts:2:15	import-x/no-useless-path-segments	useless	Useless path segments for "./files/../files/a", should be "./files/a"	fix	83	103	"./files/a"	end	2	35
+tests/rules/import-x/no-useless-path-segments/cases.ts:3:15	import-x/no-useless-path-segments	useless	Useless path segments for ".//files/a", should be "./files/a"	fix	119	131	"./files/a"	end	3	27
+tests/rules/import-x/no-useless-path-segments/cases.ts:4:15	import-x/no-useless-path-segments	useless	Useless path segments for "../no-useless-path-segments/files/a", should be "./files/a"	fix	147	184	"./files/a"	end	4	52
+tests/rules/import-x/no-useless-path-segments/cases.ts:5:15	import-x/no-useless-path-segments	useless	Useless path segments for "./files/", should be "./files"	fix	200	210	"./files"	end	5	25
+tests/rules/import-x/no-useless-path-segments/cases.ts:8:15	import-x/no-useless-path-segments	useless	Useless path segments for "./missing/../files/a", should be "./files/a"	fix	291	313	"./files/a"	end	8	37
+tests/rules/import-x/no-useless-path-segments/cases.ts:10:15	import-x/no-useless-path-segments	useless	Useless path segments for "./", should be "."	fix	348	352	"."	end	10	19
+tests/rules/import-x/no-useless-path-segments/cases.ts:13:15	import-x/no-useless-path-segments	useless	Useless path segments for "./files//a", should be "./files/a"	fix	423	435	"./files/a"	end	13	27
+tests/rules/import-x/no-useless-path-segments/cases.ts:14:8	import-x/no-useless-path-segments	useless	Useless path segments for "./files/./a", should be "./files/a"	fix	444	457	"./files/a"	end	14	21
+tests/rules/import-x/no-useless-path-segments/no-useless-index/cases.ts:2:15	import-x/no-useless-path-segments	useless	Useless path segments for "../files/index", should be "../files"	fix	30	46	"../files"	end	2	31
+tests/rules/import-x/no-useless-path-segments/no-useless-index/cases.ts:3:15	import-x/no-useless-path-segments	useless	Useless path segments for "../files/index.js", should be "../files"	fix	62	81	"../files"	end	3	34
+tests/rules/import-x/no-useless-path-segments/no-useless-index/cases.ts:4:15	import-x/no-useless-path-segments	useless	Useless path segments for "../files/", should be "../files"	fix	97	108	"../files"	end	4	26
+tests/rules/import-x/no-useless-path-segments/no-useless-index/cases.ts:5:15	import-x/no-useless-path-segments	useless	Useless path segments for "./index", should be "."	fix	124	133	"."	end	5	24
+tests/rules/import-x/no-useless-path-segments/no-useless-index/cases.ts:6:15	import-x/no-useless-path-segments	useless	Useless path segments for "../index", should be ".."	fix	149	159	".."	end	6	25
+tests/rules/import-x/no-useless-path-segments/no-useless-index/cases.ts:7:19	import-x/no-useless-path-segments	useless	Useless path segments for "../files/index", should be "../files"	fix	179	195	"../files"	end	7	35
+tests/rules/import-x/no-useless-path-segments/no-useless-index/cases.ts:8:15	import-x/no-useless-path-segments	useless	Useless path segments for "../files/nested/index", should be "../files/nested"	fix	212	235	"../files/nested"	end	8	38

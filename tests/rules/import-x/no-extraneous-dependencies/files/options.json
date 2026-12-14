@@ -1,0 +1,1 @@
+[{"devDependencies": ["**/files/*.ts"], "peerDependencies": ["**/other/*.ts"], "whitelist": ["allowed"]}]

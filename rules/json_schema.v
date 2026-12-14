@@ -48,7 +48,7 @@ const schema_rule_keywords = ['type', '\$comment', 'maximum', 'exclusiveMaximum'
 const schema_number_rules = ['maximum', 'minimum', 'exclusiveMaximum', 'exclusiveMinimum']
 const schema_string_rules = ['maxLength', 'minLength', 'pattern']
 const schema_array_rules = ['maxItems', 'minItems', 'items', 'uniqueItems']
-const schema_object_rules = ['maxProperties', 'minProperties', 'required', 'properties',
+const schema_object_rules = ['maxProperties', 'minProperties', 'required', 'dependencies', 'properties',
 	'additionalProperties', 'patternProperties']
 const schema_any_rules = ['const', 'enum', 'not', 'anyOf', 'oneOf', 'allOf']
 
@@ -67,7 +67,8 @@ pub fn rule_options_problems(name string, options []json2.Any) string {
 // from an object gets the `default` of its schema in `properties` (after the others, in the order
 // of the schema), within `items` and `allOf` but not in `anyOf`, `oneOf`, `not` or `if`. ajv
 // validates (and its errors print) the filled value. Only the rules of ESLint core that
-// eslint-plugin-vue's wrapper rules take have such defaults (tools/gen_rule_schemas.mjs).
+// eslint-plugin-vue's wrapper rules take, those of eslint-plugin-svelte and those of
+// eslint-plugin-import-x have such defaults (tools/gen_rule_schemas.mjs).
 fn schema_fill_defaults(schema json2.Any, data json2.Any) json2.Any {
 	if schema !is map[string]json2.Any {
 		return data
@@ -107,20 +108,24 @@ fn schema_fill_defaults(schema json2.Any, data json2.Any) json2.Any {
 		}
 		if properties := s['properties'] {
 			if properties is map[string]json2.Any {
-				mut filled := map[string]json2.Any{}
-				for key, value in out {
-					filled[key] = if sub := properties[key] {
-						schema_fill_defaults(sub, value)
-					} else {
-						value
-					}
-				}
+				mut filled := (out as map[string]json2.Any).clone()
 				for key, sub in properties {
 					if key in filled || sub !is map[string]json2.Any {
 						continue
 					}
 					if default_value := (sub as map[string]json2.Any)['default'] {
 						filled[key] = default_value
+					}
+				}
+				// The values have their own defaults only after `dependencies`.
+				for name, sub in schema_map(s, 'dependencies') {
+					if name in filled && schema_problem_lines(sub, json2.Any(filled)) != '' {
+						return json2.Any(filled)
+					}
+				}
+				for key, value in out {
+					if sub := properties[key] {
+						filled[key] = schema_fill_defaults(sub, value)
 					}
 				}
 				out = json2.Any(filled)
@@ -190,9 +195,10 @@ fn compiled_schema_text(text string) string {
 // order_sensitive_schemas are the rules whose schema has the stable serialization of another
 // rule's schema with another text: which of the two is validated first in a run decides the text
 // of the errors about invalid options of both (compiled_schema_text). rules_test.v checks the list.
-pub const order_sensitive_schemas = ['perfectionist/sort-export-attributes',
-	'perfectionist/sort-heritage-clauses', 'perfectionist/sort-import-attributes',
-	'perfectionist/sort-maps', 'vue/no-template-shadow', 'vue/restricted-component-names']
+pub const order_sensitive_schemas = ['import-x/no-nodejs-modules',
+	'perfectionist/sort-export-attributes', 'perfectionist/sort-heritage-clauses',
+	'perfectionist/sort-import-attributes', 'perfectionist/sort-maps', 'vue/no-template-shadow',
+	'vue/restricted-component-names']
 
 // order_sensitive_names are the names of order_sensitive_schemas without the plugin's prefix.
 const order_sensitive_names = order_sensitive_schemas.map(it.all_after_last('/'))
@@ -712,6 +718,12 @@ fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, 
 		if name !in object {
 			v.add('required', "should have required property '${ajv_property(name)}'",
 				data)
+			return false
+		}
+	}
+	// lib/dot/dependencies.jst, with schemas: what the object is when it has the property.
+	for name, sub in schema_map(s, 'dependencies') {
+		if name in object && schema_has_rules(sub) && !v.validate(sub, data, composite) {
 			return false
 		}
 	}

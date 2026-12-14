@@ -1,0 +1,6 @@
+tests/rules/import-x/no-self-import/cases.ts:2:1	import-x/no-self-import	self	Module imports itself.
+tests/rules/import-x/no-self-import/cases.ts:4:1	import-x/no-self-import	self	Module imports itself.
+tests/rules/import-x/no-self-import/cases.ts:5:1	import-x/no-self-import	self	Module imports itself.
+tests/rules/import-x/no-self-import/cases.ts:6:11	import-x/no-self-import	self	Module imports itself.
+tests/rules/import-x/no-self-import/cases.ts:7:11	import-x/no-self-import	self	Module imports itself.
+tests/rules/import-x/no-self-import/cases.ts:8:1	import-x/no-self-import	self	Module imports itself.

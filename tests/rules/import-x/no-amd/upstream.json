@@ -1,0 +1,19 @@
+{"rule": "import-x/no-amd", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-amd.spec.ts"],
+"messages": {"amd":"Expected imports instead of AMD {{type}}()."},
+"cases": [
+{"id":"import-x/no-amd/v0","kind":"valid","code":"import \"x\";","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/v1","kind":"valid","code":"import x from \"x\"","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/v2","kind":"valid","code":"var x = require(\"x\")","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/v3","kind":"valid","code":"require(\"x\")","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/v4","kind":"valid","code":"require(\"x\", \"y\")","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/v5","kind":"valid","code":"setTimeout(foo, 100)","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/v6","kind":"valid","code":"(a || b)(1, 2, 3)","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/v7","kind":"valid","code":"function x() { define([\"a\"], function (a) {}) }","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/v8","kind":"valid","code":"function x() { require([\"a\"], function (a) {}) }","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/v9","kind":"valid","code":"define(0, 1, 2)","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/v10","kind":"valid","code":"define(\"a\")","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},
+{"id":"import-x/no-amd/i0","kind":"invalid","code":"define([], function() {})","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"},"errors":[{"messageId":"amd","data":{"type":"define"}}],"output":null},
+{"id":"import-x/no-amd/i1","kind":"invalid","code":"define([\"a\"], function(a) { console.log(a); })","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"},"errors":[{"messageId":"amd","data":{"type":"define"}}],"output":null},
+{"id":"import-x/no-amd/i2","kind":"invalid","code":"require([], function() {})","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"},"errors":[{"messageId":"amd","data":{"type":"require"}}],"output":null},
+{"id":"import-x/no-amd/i3","kind":"invalid","code":"require([\"a\"], function(a) { console.log(a); })","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"},"errors":[{"messageId":"amd","data":{"type":"require"}}],"output":null}
+]}

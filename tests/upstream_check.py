@@ -295,7 +295,7 @@ class Runner:
         tsconfig = case.get('tsconfig')
         self.served.add(file)
         answer = self.server_for(rule, case).request({'config': self.config_path(rule, case, self.defaults),
-                                      'project': self.project_of(case, file) if tsconfig else '',
+                                      'project': self.project_of(case, file) if tsconfig else os.path.join(self.fixtures, 'tsconfig.json') if rule.startswith('import-x/') else '',
                                       'files': [file], 'texts': {file: code}, 'fixes': True})
         # Lines end with \n alone: str.splitlines would also split at a U+2028 of a fix.
         lines = answer['stdout'].split('\n')

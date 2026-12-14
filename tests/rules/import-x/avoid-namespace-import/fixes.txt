@@ -1,0 +1,3 @@
+tests/rules/import-x/avoid-namespace-import/allow/cases.ts:3:8	import-x/avoid-namespace-import	avoidNamespace	Avoid namespace imports, it leads to unused imports and prevents treeshaking.	end	3	14
+tests/rules/import-x/avoid-namespace-import/cases.ts:2:8	import-x/avoid-namespace-import	avoidNamespace	Avoid namespace imports, it leads to unused imports and prevents treeshaking.	end	2	14
+tests/rules/import-x/avoid-namespace-import/cases.ts:4:11	import-x/avoid-namespace-import	avoidNamespace	Avoid namespace imports, it leads to unused imports and prevents treeshaking.	end	4	17

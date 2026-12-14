@@ -49,7 +49,7 @@ export function ruleDefaults(builtinRules, plugins) {
 const jsonTypes = ['array', 'boolean', 'integer', 'null', 'number', 'object', 'string'];
 const supported = new Set(['type', 'enum', 'const', 'maximum', 'minimum', 'properties', 'additionalProperties', 'required', 'items',
   'additionalItems', 'minItems', 'maxItems', 'uniqueItems', 'minLength', 'maxLength', 'pattern', 'minProperties',
-  'maxProperties', 'oneOf', 'anyOf', 'allOf', 'not', '$ref', 'patternProperties', 'exclusiveMinimum', 'exclusiveMaximum']);
+  'maxProperties', 'oneOf', 'anyOf', 'allOf', 'not', '$ref', 'patternProperties', 'exclusiveMinimum', 'exclusiveMaximum', 'dependencies']);
 const annotations = new Set(['description', 'title', '$defs', 'definitions']);
 
 // checkSchema throws for a schema rules/json_schema.v would not validate like ajv: an unknown
@@ -101,6 +101,14 @@ export function checkSchema(schema, where, defaultOptions = undefined, valuePath
       case 'patternProperties':
         for (const [pattern, sub] of Object.entries(value)) {
           checkSchema(sub, `${at}/${pattern}`, defaultOptions, null, defaultsIgnored);
+        }
+        break;
+      case 'dependencies':
+        for (const [name, sub] of Object.entries(value)) {
+          if (Array.isArray(sub)) {
+            throw new Error(`${at}/${name}: rules/json_schema.v implements \`dependencies\` with schemas, not with lists of names`);
+          }
+          checkSchema(sub, `${at}/${name}`, defaultOptions, null, defaultsIgnored);
         }
         break;
       case '$defs':

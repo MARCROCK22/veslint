@@ -1,0 +1,11 @@
+tests/rules/import-x/no-restricted-paths/client/cases.ts:2:15	import-x/no-restricted-paths	zone	Unexpected path "../server/a.js" imported in restricted zone.	end	2	31
+tests/rules/import-x/no-restricted-paths/client/cases.ts:3:15	import-x/no-restricted-paths	zone	Unexpected path "../shared/b.js" imported in restricted zone. Use the API.	end	3	31
+tests/rules/import-x/no-restricted-paths/client/cases.ts:7:20	import-x/no-restricted-paths	zone	Unexpected path "../server/a.js" imported in restricted zone.	end	7	36
+tests/rules/import-x/no-restricted-paths/client/cases.ts:8:15	import-x/no-restricted-paths	zone	Unexpected path "../shared/b" imported in restricted zone. Use the API.	end	8	28
+tests/rules/import-x/no-restricted-paths/client/cases.ts:9:18	import-x/no-restricted-paths	zone	Unexpected path "../server/a" imported in restricted zone.	end	9	31
+tests/rules/import-x/no-restricted-paths/globs/cases.ts:2:15	import-x/no-restricted-paths	zone	Unexpected path "../server/a.js" imported in restricted zone.	end	2	31
+tests/rules/import-x/no-restricted-paths/globs/cases.ts:3:15	import-x/no-restricted-paths	zone	Unexpected path "../shared/b.js" imported in restricted zone.	end	3	31
+tests/rules/import-x/no-restricted-paths/globs/cases.ts:5:15	import-x/no-restricted-paths	path	Restricted path exceptions must be descendants of the configured `from` path for that zone.	end	5	33
+tests/rules/import-x/no-restricted-paths/globs/cases.ts:6:19	import-x/no-restricted-paths	zone	Unexpected path "../server/a.js" imported in restricted zone.	end	6	35
+tests/rules/import-x/no-restricted-paths/mixed/cases.ts:2:15	import-x/no-restricted-paths	mixedGlob	Restricted path `from` must contain either only glob patterns or none	end	2	31
+tests/rules/import-x/no-restricted-paths/mixed/cases.ts:3:15	import-x/no-restricted-paths	mixedGlob	Restricted path `from` must contain either only glob patterns or none	end	3	31

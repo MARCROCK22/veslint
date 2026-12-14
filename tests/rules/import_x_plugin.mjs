@@ -5,8 +5,8 @@
 // A resolver object of a configuration has its options in a closure. In a JSON configuration and in
 // the cases of tests/rules/import-x it is what veslint makes of it when it reads an eslint.config
 // (eslint_config.v): its interfaceVersion, its name and its options. reviveSettings makes the object
-// again. A regular expression in an option (`ignore`) is `{"regexp": source, "flags": flags}`, which
-// reviveOptions makes again.
+// again. A regular expression in a setting or an option (`ignore`) is `{"regexp": source, "flags":
+// flags}`, which reviveOptions makes again.
 import path from 'node:path';
 
 const PACKAGES = path.resolve(import.meta.dirname, '../../build/upstream/import-x/node_modules');
@@ -30,7 +30,8 @@ const revive = resolver => {
   return create ? create(resolver.options ?? undefined) : resolver;
 };
 
-export function reviveSettings(settings = {}) {
+export function reviveSettings(given = {}) {
+  const settings = reviveOptions(given);
   const next = settings['import-x/resolver-next'];
   if (!next) return settings;
   return { ...settings, 'import-x/resolver-next': Array.isArray(next) ? next.map(revive) : revive(next) };

@@ -1,0 +1,10 @@
+tests/rules/import-x/no-nodejs-modules/allow/cases.ts:3:1	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "node:path"	end	3	27
+tests/rules/import-x/no-nodejs-modules/allow/cases.ts:5:1	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "fs"	end	5	20
+tests/rules/import-x/no-nodejs-modules/cases.ts:2:1	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "fs"	end	2	20
+tests/rules/import-x/no-nodejs-modules/cases.ts:3:1	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "node:fs"	end	3	25
+tests/rules/import-x/no-nodejs-modules/cases.ts:4:1	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "fs/promises"	end	4	29
+tests/rules/import-x/no-nodejs-modules/cases.ts:7:1	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "path"	end	7	28
+tests/rules/import-x/no-nodejs-modules/cases.ts:8:1	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "node:test"	end	8	27
+tests/rules/import-x/no-nodejs-modules/cases.ts:9:11	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "child_process"	end	9	35
+tests/rules/import-x/no-nodejs-modules/cases.ts:10:11	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "os"	end	10	23
+tests/rules/import-x/no-nodejs-modules/cases.ts:11:1	import-x/no-nodejs-modules	builtin	Do not import Node.js builtin module "stream"	end	11	33

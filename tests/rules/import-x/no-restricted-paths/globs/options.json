@@ -1,0 +1,1 @@
+[{"basePath": "./tests/rules/import-x/no-restricted-paths", "zones": [{"target": "./glob*/**/*", "from": ["./server/**/*.js", "./shared/**/*"], "except": ["**/allowed/**"]}, {"target": ["./globs"], "from": ["./client"], "except": ["../server"]}]}]

@@ -1,0 +1,1 @@
+[{"whitelist": [["./x?a", "./x?b"], ["other"]], "considerReexports": true}]

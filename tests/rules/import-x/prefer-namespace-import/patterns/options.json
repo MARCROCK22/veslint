@@ -1,0 +1,1 @@
+[{"patterns": ["react", "/^@scope\\/(a|b)$/i", "/^global/g"]}]

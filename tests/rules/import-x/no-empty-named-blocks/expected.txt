@@ -1,0 +1,9 @@
+tests/rules/import-x/no-empty-named-blocks/cases.ts:2:1	import-x/no-empty-named-blocks	emptyNamed	Unexpected empty named import block
+tests/rules/import-x/no-empty-named-blocks/cases.ts:3:1	import-x/no-empty-named-blocks	emptyNamed	Unexpected empty named import block
+tests/rules/import-x/no-empty-named-blocks/cases.ts:4:1	import-x/no-empty-named-blocks	emptyNamed	Unexpected empty named import block
+tests/rules/import-x/no-empty-named-blocks/cases.ts:5:1	import-x/no-empty-named-blocks	emptyNamed	Unexpected empty named import block
+tests/rules/import-x/no-empty-named-blocks/cases.ts:6:1	import-x/no-empty-named-blocks	emptyNamed	Unexpected empty named import block
+tests/rules/import-x/no-empty-named-blocks/cases.ts:7:1	import-x/no-empty-named-blocks	emptyNamed	Unexpected empty named import block
+tests/rules/import-x/no-empty-named-blocks/cases.ts:8:1	import-x/no-empty-named-blocks	emptyNamed	Unexpected empty named import block
+tests/rules/import-x/no-empty-named-blocks/cases.ts:12:1	import-x/no-empty-named-blocks	emptyNamed	Unexpected empty named import block
+tests/rules/import-x/no-empty-named-blocks/cases.ts:15:1	import-x/no-empty-named-blocks	emptyNamed	Unexpected empty named import block

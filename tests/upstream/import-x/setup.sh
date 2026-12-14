@@ -21,6 +21,8 @@ if [[ -e $1 ]]; then
 fi
 mkdir -p "$1"
 DIR=$(cd "$1" && pwd)
+# The project veslint lints every case with: the rules ask TypeScript nothing.
+echo '{"compilerOptions": {"allowJs": true, "noEmit": true, "noResolve": true}, "files": []}' > "$DIR/tsconfig.json"
 mkdir -p "$DIR/repo/test" "$DIR/repo/node_modules/@eslint" "$DIR/repo/node_modules/@test-scope" "$DIR/tmp"
 cp "$ROOT/tests/upstream/import-x/package.json" "$DIR/repo/"
 cp -r "$ROOT/tests/upstream/import-x/fixtures" "$DIR/repo/test/"

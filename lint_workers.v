@@ -1,5 +1,6 @@
 module main
 
+import importx
 import offsets
 import os
 import rules
@@ -66,6 +67,7 @@ mut:
 	tsconfigs       []string
 	projects        map[string]string // tsconfig -> project of the snapshot
 	checkers        map[string]&rules.Checker
+	modules         &importx.Modules = rules.new_modules() // what the `import-x/*` rules read
 	last_of_project map[string]int
 	parser          treesitter.Parser
 	tsx_parser      treesitter.Parser // .tsx files use the grammar's tsx dialect
@@ -293,6 +295,7 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 			mut new_checker := rules.new_checker(w.client, w.snap.snapshot, project, project_options(w.snap,
 				project))!
 			new_checker.set_project_directory(os.dir(f.tsconfig))
+			new_checker.share_modules(w.modules)
 			if plan.lazy {
 				new_checker.defer_snapshot(project)
 			}
