@@ -1,6 +1,25 @@
 # Changelog
 
-Each version is a release on GitHub with the veslint binaries (Linux x64, macOS arm64 and x64, Windows x64) and the VS Code extension. The section of a version is the text of its release.
+Each version is a release on GitHub with the veslint binaries (Linux arm64 and x64, with glibc and with musl; macOS arm64 and x64; Windows x64) and the VS Code extension. The section of a version is the text of its release.
+
+## 0.52.0
+
+**283 rules more, 1,131 in all.** A rule that a configuration already had and veslint skipped with a warning is now linted, so a project that uses these plugins can get problems it did not get from veslint before: the ones ESLint reports.
+
+- **React:** the 103 rules of eslint-plugin-react (#55, #58) and the 29 of eslint-plugin-react-hooks (#55, #64): `rules-of-hooks`, `exhaustive-deps` and the ones that report what the React Compiler finds, whose analysis is ported to V.
+- **eslint-plugin-jsx-a11y:** its 39 rules (#55, #60).
+- **eslint-plugin-import-x:** its 52 rules (#59, #62), with the resolvers of the plugin, of `eslint-import-resolver-node` and of `eslint-import-resolver-typescript`. `no-cycle` on recharts takes 2.8 s, 21.1 s with ESLint. A resolver written in JavaScript is not run: veslint prints a warning that names it. Yarn Plug'n'Play is not supported.
+- **eslint-plugin-regexp:** the 60 rules that were missing, so all 82 (#54).
+- **`overrides` in a JSON configuration** (#52): other rules, options and settings for the files of some patterns (`{"files": ["**/*.test.ts"], "rules": {…}}`), merged in order as ESLint merges the objects of an `eslint.config.*`, without `bun` nor ESLint.
+- **Linux arm64, and Alpine** (#51): veslint for Linux arm64 with glibc, and static binaries for Linux with musl (x64 and arm64), on the release, on npm and in the VS Code extension's `veslint: Update veslint`.
+- **Syntax errors as ESLint gives them** (#53): a file ESLint's parser rejects gets ESLint's text and position.
+- **The same fix as ESLint when two rules disagree** (#57): of two fixes of one range, such as those of `@stylistic/indent` and `vue/script-indent`, veslint could apply the one ESLint does not; it now sorts the problems of a position as ESLint does.
+- **Faster without types** (#56): 5 to 9 % fewer instructions.
+- **Fixed:**
+  - `veslint --server` (the editor) could crash on any platform when it linted one file after another (#51).
+  - On macOS, veslint kept in memory nearly everything it had linted (#51): all the rules on all the test files went from 7 GB to 1.6 GB, and from 22 minutes to 3.
+  - On Windows (#51), a file created while the editor was open failed in the rules that need types, a file outside every project could stop the run with an error, and `veslint: Update veslint` failed when Git's `tar` was first in the `PATH`.
+  - `@typescript-eslint/consistent-type-exports` no longer reports `export * from './x.json'` (#61), and `@stylistic/indent` is the same as ESLint's on the `generics` attribute of a `.svelte` file (#53).
 
 ## 0.51.0
 

@@ -1,6 +1,6 @@
 {
   "name": "@marcrock22/veslint-linux-arm64",
-  "version": "0.51.0",
+  "version": "0.52.0",
   "description": "The veslint binary for Linux arm64. Install @marcrock22/veslint, which runs it.",
   "files": [
     "veslint"
