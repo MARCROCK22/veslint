@@ -2,6 +2,11 @@
 
 Each version is a release on GitHub with the veslint binaries (Linux arm64 and x64, with glibc and with musl; macOS arm64 and x64; Windows x64) and the VS Code extension. The section of a version is the text of its release.
 
+## 0.52.1
+
+- **Half of a surrogate pair** (#66), such as the escape `\ud83d` of a cut emoji, in a JSON configuration (the `alphabet` of a `perfectionist/*` rule) or in the text of an open file: veslint said that the configuration was `not valid JSON` and ended with code 2, and `veslint --server` (the editor) refused the text. Both are linted now.
+- Internal (#66): built with a newer V. The output is the same as that of 0.52.0 on zod, recharts, the TypeScript compiler and the tests of the rules, and so are the time and the memory.
+
 ## 0.52.0
 
 **283 rules more, 1,131 in all.** A rule that a configuration already had and veslint skipped with a warning is now linted, so a project that uses these plugins can get problems it did not get from veslint before: the ones ESLint reports.
