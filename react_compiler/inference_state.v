@@ -217,7 +217,7 @@ fn (mut s InferenceState) set_value(id int, value u64) {
 }
 
 // variable is the values of the variable in a slot, nil when it is not defined.
-@[inline]
+@[inline; unsafe]
 fn (s &InferenceState) variable(slot int) &ValueSet {
 	page := slot >> state_page_bits
 	if page >= s.variables.len || isnil(s.variables[page]) {
@@ -245,6 +245,7 @@ fn (mut s InferenceState) set_variable(slot int, values &ValueSet) {
 }
 
 // merge gives another state with what `s` and `other` have, or nil if `s` has it all.
+@[unsafe]
 fn (s &InferenceState) merge(other &InferenceState) &InferenceState {
 	if voidptr(s) == voidptr(other) {
 		return unsafe { nil }

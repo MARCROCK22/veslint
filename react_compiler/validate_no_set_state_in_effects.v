@@ -37,7 +37,7 @@ fn validate_no_set_state_in_effects(func &HIRFunction) ![]&Diagnostic {
 					if each_instruction_value_operand(value).any(is_set_state_type(it.identifier)
 						|| it.identifier.id in s.setters)
 					{
-						callee := s.set_state_call(value.lowered_func)!
+						callee := unsafe { s.set_state_call(value.lowered_func)! }
 						if !isnil(callee) {
 							s.setters[instr.lvalue.identifier.id] = callee
 						}
@@ -101,6 +101,7 @@ fn (r &RefDerivedValues) has(place &Place) bool {
 
 // set_state_call is the callee of a call that sets a state as the function runs, or nil. It is allowed
 // when the value comes from a ref, or a ref decides whether it is called.
+@[unsafe]
 fn (mut s EffectSetState) set_state_call(func &HIRFunction) !&Place {
 	allow_refs := s.env.config.enable_allow_set_state_from_refs_in_effects
 	mut derived := RefDerivedValues{}

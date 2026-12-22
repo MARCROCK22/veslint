@@ -109,14 +109,14 @@ pub fn (mut b HIRBuilder) make_temporary(loc SourceLocation) &Identifier {
 
 // outer_binding is the binding a name has out of the function that is compiled.
 fn (b &HIRBuilder) outer_binding(name string) &Binding {
-	return b.env.parent_function.scope.parent().get_binding(name)
+	return unsafe { b.env.parent_function.scope.parent().get_binding(name) }
 }
 
 // resolve_identifier says what an Identifier or a JSXIdentifier refers to. A variable whose name
 // another one of the function has already is renamed, in the tree too.
 pub fn (mut b HIRBuilder) resolve_identifier(path &Node) !VariableBinding {
 	name := path.name
-	binding := path.scope_of().get_binding(name)
+	binding := unsafe { path.scope_of().get_binding(name) }
 	if isnil(binding) {
 		return VariableBinding{
 			non_local: &NonLocalBinding{
@@ -135,7 +135,7 @@ pub fn (mut b HIRBuilder) resolve_identifier(path &Node) !VariableBinding {
 		}
 		mut imported := ''
 		if kind == .import_specifier {
-			node := declaration.get(.imported)
+			node := unsafe { declaration.get(.imported) }
 			imported = if node.typ == .identifier { node.name } else { node.str }
 		}
 		return VariableBinding{
@@ -145,7 +145,7 @@ pub fn (mut b HIRBuilder) resolve_identifier(path &Node) !VariableBinding {
 				module_:  if kind == .module_local {
 					''
 				} else {
-					declaration.parent.get(.source).str
+					unsafe { declaration.parent.get(.source).str }
 				}
 				imported: imported
 			}
@@ -162,7 +162,7 @@ pub fn (mut b HIRBuilder) resolve_identifier(path &Node) !VariableBinding {
 }
 
 pub fn (b &HIRBuilder) is_context_identifier(path &Node) bool {
-	binding := path.scope_of().get_binding(path.name)
+	binding := unsafe { path.scope_of().get_binding(path.name) }
 	if isnil(binding) || voidptr(binding) == voidptr(b.outer_binding(path.name)) {
 		return false
 	}

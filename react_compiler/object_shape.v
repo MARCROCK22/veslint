@@ -85,6 +85,7 @@ pub mut:
 	globals map[string]&Type
 }
 
+@[unsafe]
 pub fn (r &ShapeRegistry) shape(id string) &ObjectShape {
 	if s := r.shapes[id] {
 		return s
@@ -95,6 +96,7 @@ pub fn (r &ShapeRegistry) shape(id string) &ObjectShape {
 	return unsafe { nil }
 }
 
+@[unsafe]
 fn (r &ShapeRegistry) global(name string) &Type {
 	if t := r.globals[name] {
 		return t

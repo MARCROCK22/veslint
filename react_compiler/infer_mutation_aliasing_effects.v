@@ -98,12 +98,12 @@ pub fn infer_mutation_aliasing_effects(mut func HIRFunction, is_function_express
 			c.infer_block(mut state, mut block)!
 			for next in each_terminal_successor(block.terminal) {
 				if waiting := queued[next] {
-					merged := waiting.merge(state)
+					merged := unsafe { waiting.merge(state) }
 					if !isnil(merged) {
 						queued[next] = merged
 					}
 				} else if previous := done[next] {
-					merged := previous.merge(state)
+					merged := unsafe { previous.merge(state) }
 					if !isnil(merged) {
 						queued[next] = merged
 					}
@@ -233,7 +233,7 @@ fn (mut c InferenceContext) infer_block(mut state InferenceState, mut block Basi
 	for phi in block.phis {
 		mut values := unsafe { &ValueSet(nil) }
 		for _, operand in phi.operands {
-			theirs := state.variable(c.slot(operand.identifier))
+			theirs := unsafe { state.variable(c.slot(operand.identifier)) }
 			// Nothing: a back edge, which the merge of the states handles later.
 			if !isnil(theirs) {
 				values = if isnil(values) {
@@ -333,7 +333,7 @@ fn (mut c InferenceContext) value_of_effect(effect &AliasingEffect) int {
 }
 
 fn (mut c InferenceContext) values(state &InferenceState, place &Place) !&ValueSet {
-	values := state.variable(c.slot(place.identifier))
+	values := unsafe { state.variable(c.slot(place.identifier)) }
 	if isnil(values) {
 		return invariant_error_message('[InferMutationAliasingEffects] Expected value kind to be initialized',
 			print_place(place), 'this is uninitialized', place.loc)
@@ -343,7 +343,7 @@ fn (mut c InferenceContext) values(state &InferenceState, place &Place) !&ValueS
 
 // values_for_alias is `values` with the error of state.assign and state.appendAlias.
 fn (mut c InferenceContext) values_for_alias(state &InferenceState, place &Place) !&ValueSet {
-	values := state.variable(c.slot(place.identifier))
+	values := unsafe { state.variable(c.slot(place.identifier)) }
 	if isnil(values) {
 		return invariant_error_message('[InferMutationAliasingEffects] Expected value for identifier to be initialized',
 			print_identifier(place.identifier), 'Expected value for identifier to be initialized',
@@ -525,7 +525,7 @@ fn (mut c InferenceContext) apply_signature(mut state InferenceState, signature 
 	for effect in signature.effects {
 		c.apply_effect(mut state, c.intern(effect), mut applied)!
 	}
-	if isnil(state.variable(c.slot(instr.lvalue.identifier))) {
+	if isnil(unsafe { state.variable(c.slot(instr.lvalue.identifier)) }) {
 		return invariant_error('Expected instruction lvalue to be initialized', '', instr.loc)
 	}
 	c.kind(state, instr.lvalue)!

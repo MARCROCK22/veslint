@@ -25,6 +25,7 @@ mut:
 }
 
 // collect_maybe_memo_dependencies gives the dependency a value stands for (`x`, `x.y`), or nil.
+@[unsafe]
 pub fn collect_maybe_memo_dependencies(value &InstructionValue, mut maybe_deps map[int]&ManualMemoDependency, optional bool) &ManualMemoDependency {
 	match value.kind {
 		.load_global {
@@ -117,7 +118,7 @@ fn (mut s MemoSidemap) collect_temporaries(instr &Instruction, mut env Environme
 		}
 		else {}
 	}
-	dep := collect_maybe_memo_dependencies(value, mut s.maybe_deps, lvalue in s.optionals)
+	dep := unsafe { collect_maybe_memo_dependencies(value, mut s.maybe_deps, lvalue in s.optionals) }
 	if !isnil(dep) {
 		s.maybe_deps[lvalue] = dep
 	}
@@ -132,6 +133,7 @@ struct MemoArgs {
 }
 
 // extract_args has the function and the dependencies of a call, or nil when it reported an error.
+@[unsafe]
 fn (s &MemoSidemap) extract_args(instr &Instruction, hook HookKind, mut env Environment) !&MemoArgs {
 	args := instr.value.args
 	kind := hook.text()
@@ -214,7 +216,7 @@ fn drop_manual_memoization(mut func HIRFunction) ! {
 			}
 			callee := if value.kind == .call_expression { value.callee } else { value.property }
 			memo := s.manual_memos[callee.identifier.id] or { continue }
-			details := s.extract_args(instr, memo.kind, mut env)!
+			details := unsafe { s.extract_args(instr, memo.kind, mut env)! }
 			if isnil(details) {
 				continue
 			}

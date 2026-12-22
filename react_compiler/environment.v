@@ -108,7 +108,7 @@ pub fn (mut e Environment) add_hoisted_identifier(node &Node) {
 
 // generate_globally_unique_identifier_name is generateGloballyUniqueIdentifierName ('' for null).
 pub fn (mut e Environment) generate_globally_unique_identifier_name(name string) !IdentifierName {
-	scope := e.parent_function.scope_of()
+	scope := unsafe { e.parent_function.scope_of() }
 	return make_identifier_name(scope.generate_uid(if name == '' { 'temp' } else { name }))!
 }
 
@@ -145,12 +145,12 @@ pub fn (mut e Environment) get_global_declaration(binding &NonLocalBinding, loc 
 			return e.hook_type_if(binding.name, '')
 		}
 		.global {
-			global := e.shapes.global(binding.name)
+			global := unsafe { e.shapes.global(binding.name) }
 			return if isnil(global) { e.hook_type_if(binding.name, '') } else { global }
 		}
 		.import_specifier {
 			if is_known_react_module(binding.module_) {
-				global := e.shapes.global(binding.imported)
+				global := unsafe { e.shapes.global(binding.imported) }
 				if !isnil(global) {
 					return global
 				}
@@ -173,7 +173,7 @@ pub fn (mut e Environment) get_global_declaration(binding &NonLocalBinding, loc 
 		}
 		.import_default, .import_namespace {
 			if is_known_react_module(binding.module_) {
-				global := e.shapes.global(binding.name)
+				global := unsafe { e.shapes.global(binding.name) }
 				if !isnil(global) {
 					return global
 				}
@@ -204,6 +204,7 @@ fn to_be_a_hook(expected bool) string {
 	return if expected { 'to be a hook' } else { 'not to be a hook' }
 }
 
+@[unsafe]
 fn (e &Environment) shape_of(receiver &Type) !&ObjectShape {
 	if receiver.kind !in [.object, .function] || receiver.shape_id == '' {
 		return unsafe { nil }
@@ -217,6 +218,7 @@ fn (e &Environment) shape_of(receiver &Type) !&ObjectShape {
 }
 
 // get_fallthrough_property_type is the type of any property of the receiver, or nil.
+@[unsafe]
 pub fn (e &Environment) get_fallthrough_property_type(receiver &Type) !&Type {
 	shape := e.shape_of(receiver)!
 	if isnil(shape) {
@@ -227,7 +229,7 @@ pub fn (e &Environment) get_fallthrough_property_type(receiver &Type) !&Type {
 
 // get_property_type is the type of a property of the receiver, or nil.
 pub fn (e &Environment) get_property_type(receiver &Type, property PropertyLiteral) !&Type {
-	shape := e.shape_of(receiver)!
+	shape := unsafe { e.shape_of(receiver)! }
 	if !isnil(shape) {
 		if !property.is_number {
 			if t := shape.properties[property.str] {
@@ -247,6 +249,7 @@ pub fn (e &Environment) get_property_type(receiver &Type, property PropertyLiter
 }
 
 // get_function_signature is the signature of a function type, or nil.
+@[unsafe]
 pub fn (e &Environment) get_function_signature(t &Type) !&FunctionSignature {
 	shape := e.shape_of(t)!
 	if isnil(shape) {

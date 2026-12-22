@@ -97,11 +97,11 @@ fn ix_parse_module(request importx.ParseRequest) &importx.ModuleFacts {
 			comments << [treesitter.node_start(node), treesitter.node_end(node)]!
 		}
 	}
-	return ix_module_facts(request, IxModuleSource{
+	return unsafe { ix_module_facts(request, IxModuleSource{
 		t:        t
 		comments: comments
 		src:      src
-	})
+	}) }
 }
 
 // ix_hashbang_comment is the text `parse` gives a parser: as ESLint, it makes a comment of a hashbang.
@@ -171,7 +171,7 @@ fn ix_parse_vue_module(request importx.ParseRequest, src string) &importx.Module
 		for comment in script.comments {
 			comments << [comment.start, comment.end]!
 		}
-		return ix_module_facts(request, IxModuleSource{
+		return unsafe { ix_module_facts(request, IxModuleSource{
 			t:        estree.EsTree{
 				...script.es
 				src:         src
@@ -180,7 +180,7 @@ fn ix_parse_vue_module(request importx.ParseRequest, src string) &importx.Module
 			}
 			comments: comments
 			src:      src
-		})
+		}) }
 	}
 	// The script is JavaScript, which vue/ does not read.
 	parser := (if request.jsx { treesitter.new_tsx_parser() } else { treesitter.new_parser() }) or {
@@ -206,7 +206,7 @@ fn ix_parse_vue_module(request importx.ParseRequest, src string) &importx.Module
 	for node in treesitter.nodes_of_kind(root, c'comment') {
 		comments << [treesitter.node_start(node), treesitter.node_end(node)]!
 	}
-	return ix_module_facts(request, IxModuleSource{
+	return unsafe { ix_module_facts(request, IxModuleSource{
 		t:        estree.EsTree{
 			...tree
 			src:         src
@@ -215,7 +215,7 @@ fn ix_parse_vue_module(request importx.ParseRequest, src string) &importx.Module
 		}
 		comments: comments
 		src:      src
-	})
+	}) }
 }
 
 // ix_parse_svelte_module reads a module with svelte-eslint-parser, for which every file is a component:
@@ -239,7 +239,7 @@ fn ix_parse_svelte_module(request importx.ParseRequest, src string) &importx.Mod
 	for comment in doc.comments {
 		comments << [comment.start, comment.end]!
 	}
-	return ix_module_facts(request, IxModuleSource{
+	return unsafe { ix_module_facts(request, IxModuleSource{
 		t:        estree.EsTree{
 			...doc.es
 			src: src
@@ -247,7 +247,7 @@ fn ix_parse_svelte_module(request importx.ParseRequest, src string) &importx.Mod
 		comments: comments
 		svelte:   doc
 		src:      src
-	})
+	}) }
 }
 
 // IxModuleWalk is the Walk of ast-module.ts: what the statements of a module add to its facts.
@@ -276,6 +276,7 @@ struct IxBinding {
 }
 
 // ix_module_facts is the part of analyzeAstModule after the parse.
+@[unsafe]
 fn ix_module_facts(request importx.ParseRequest, source IxModuleSource) &importx.ModuleFacts {
 	t := &source.t
 	mut walk := IxModuleWalk{

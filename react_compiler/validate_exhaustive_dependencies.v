@@ -257,8 +257,8 @@ fn (mut c ExhaustiveDependencies) collect(func &HIRFunction, nested bool) !&Depe
 					}
 					if c.env.config.validate_exhaustive_memoization_dependencies {
 						c.visit(value.decl, mut dependencies, locals)
-						d := c.validate(dependencies.items, c.start.deps, c.start.deps_loc, .memo_dependencies,
-							.all)!
+						d := unsafe { c.validate(dependencies.items, c.start.deps, c.start.deps_loc, .memo_dependencies,
+							.all)! }
 						if !isnil(d) {
 							c.env.record_error(d)!
 							c.start.has_invalid_deps = true
@@ -365,7 +365,7 @@ fn (mut c ExhaustiveDependencies) check_effect(call &InstructionValue) ! {
 			}
 		}
 	}
-	d := c.validate(used.dependencies, deps, manual.loc, .effect_exhaustive_dependencies, mode)!
+	d := unsafe { c.validate(used.dependencies, deps, manual.loc, .effect_exhaustive_dependencies, mode)! }
 	if !isnil(d) {
 		c.env.record_error(d)!
 	}
@@ -378,6 +378,7 @@ fn (c &ExhaustiveDependencies) is_optional(d &Dependency) bool {
 }
 
 // validate is validateDependencies: the error of a list of dependencies, or nil.
+@[unsafe]
 fn (c &ExhaustiveDependencies) validate(used []&Dependency, manual []&ManualMemoDependency, list_loc SourceLocation, category ErrorCategory, mode ExhaustiveEffectDependencies) !&Diagnostic {
 	inferred := without_repeated(sort_dependencies(used)!)
 	mut matched := []bool{len: manual.len}

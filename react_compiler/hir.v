@@ -1046,6 +1046,7 @@ pub fn is_sub_path_ignoring_optionals(subpath []DependencyPathEntry, path []Depe
 }
 
 // get_place_scope is the scope of a place if the instruction `id` is in it, or nil.
+@[unsafe]
 pub fn get_place_scope(id int, place &Place) &ReactiveScope {
 	scope := place.identifier.scope
 	if !isnil(scope) && id >= scope.range.start && id < scope.range.end {
@@ -1203,7 +1204,7 @@ pub fn get_hook_kind(env &Environment, id &Identifier) !HookKind {
 
 pub fn get_hook_kind_for_type(env &Environment, t &Type) !HookKind {
 	if t.kind == .function {
-		signature := env.get_function_signature(t)!
+		signature := unsafe { env.get_function_signature(t)! }
 		if !isnil(signature) {
 			return signature.hook_kind
 		}

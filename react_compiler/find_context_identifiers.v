@@ -53,7 +53,7 @@ fn (mut f ContextFinder) visit(node &Node) ! {
 			return
 		}
 		.assignment_expression {
-			left := node.get(.left)
+			left := unsafe { node.get(.left) }
 			if !left.is(.l_val) {
 				return todo_error('Unsupported syntax on the left side of an AssignmentExpression',
 					'Expected an LVal, got: ${left.typ.name()}', left.loc)
@@ -61,14 +61,14 @@ fn (mut f ContextFinder) visit(node &Node) ! {
 			f.assignment(left)!
 		}
 		.update_expression {
-			argument := node.get(.argument)
+			argument := unsafe { node.get(.argument) }
 			if argument.is(.l_val) {
 				f.assignment(argument)!
 			}
 		}
 		.identifier {
 			if node.is_referenced_identifier() {
-				binding := node.scope_of().get_binding(node.name)
+				binding := unsafe { node.scope_of().get_binding(node.name) }
 				if !isnil(binding) {
 					mut info := f.identifiers[voidptr(binding.identifier)] or { IdentifierInfo{} }
 					if f.is_outer(node.name, binding) {
@@ -88,15 +88,15 @@ fn (f &ContextFinder) is_outer(name string, binding &Binding) bool {
 	if f.current_fn.len == 0 {
 		return false
 	}
-	parent := f.current_fn.last().scope.parent()
-	above := parent.get_binding(name)
+	parent := unsafe { f.current_fn.last().scope.parent() }
+	above := unsafe { parent.get_binding(name) }
 	return voidptr(above) == voidptr(binding)
 }
 
 fn (mut f ContextFinder) assignment(target &Node) ! {
 	match target.typ {
 		.identifier {
-			binding := target.scope_of().get_binding(target.name)
+			binding := unsafe { target.scope_of().get_binding(target.name) }
 			if isnil(binding) {
 				return
 			}
@@ -117,7 +117,7 @@ fn (mut f ContextFinder) assignment(target &Node) ! {
 		.object_pattern {
 			for property in target.list(.properties) {
 				if property.typ == .object_property {
-					value := property.get(.value)
+					value := unsafe { property.get(.value) }
 					if !value.is(.l_val) {
 						return invariant_error('[FindContextIdentifiers] Expected object property value to be an LVal, got: ${value.typ.name()}',
 							'', value.loc)
@@ -132,10 +132,10 @@ fn (mut f ContextFinder) assignment(target &Node) ! {
 			}
 		}
 		.assignment_pattern {
-			f.assignment(target.get(.left))!
+			f.assignment(unsafe { target.get(.left) })!
 		}
 		.rest_element {
-			f.assignment(target.get(.argument))!
+			f.assignment(unsafe { target.get(.argument) })!
 		}
 		.member_expression {}
 		else {

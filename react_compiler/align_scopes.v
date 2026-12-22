@@ -37,7 +37,7 @@ fn align_method_call_scopes(func &HIRFunction) {
 			if identifier.id in scope_mapping {
 				identifier.set_scope(scope_mapping[identifier.id] or { unsafe { nil } })
 			} else if !isnil(identifier.scope) {
-				root := merged.find(identifier.scope)
+				root := unsafe { merged.find(identifier.scope) }
 				if !isnil(root) {
 					identifier.set_scope(root)
 				}
@@ -92,7 +92,7 @@ fn align_object_method_scopes(func &HIRFunction) ! {
 		for instr in block.instructions {
 			identifier := instr.lvalue.identifier
 			if !isnil(identifier.scope) {
-				root := groups.find(identifier.scope)
+				root := unsafe { groups.find(identifier.scope) }
 				if !isnil(root) {
 					identifier.set_scope(root)
 				}

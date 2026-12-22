@@ -20,17 +20,17 @@ fn lower_function_to_hir(func &Node, mut env Environment, bindings &Bindings, ca
 	}
 	mut id := ''
 	if func.typ in [.function_declaration, .function_expression] && func.has(.id) {
-		id = func.get(.id).name
+		id = unsafe { func.get(.id).name }
 	}
 	mut params := []PlaceItem{}
 	for param in func.list(.params) {
 		b.lower_param(param, mut params)!
 	}
 	mut directives := []string{}
-	body := func.get(.body)
+	body := unsafe { func.get(.body) }
 	if body.typ == .block_statement {
 		b.lower_statement(body, '')!
-		directives = body.list(.directives).map(it.get(.value).str)
+		directives = body.list(.directives).map(unsafe { it.get(.value).str })
 	} else {
 		fallthrough := b.reserve(.block)
 		b.terminate_with_continuation(&Terminal{
@@ -103,7 +103,7 @@ fn (mut b HIRBuilder) lower_param(param &Node, mut params []PlaceItem) ! {
 				kind:  .spread
 				place: place
 			}
-			b.lower_assignment(param.loc, .let_, param.get(.argument), place, false)!
+			b.lower_assignment(param.loc, .let_, unsafe { param.get(.argument) }, place, false)!
 		}
 		else {
 			b.env.record_error(new_diagnostic(
@@ -212,6 +212,7 @@ fn (b &HIRBuilder) is_store_context(identifier &Node) bool {
 }
 
 // type_annotation_of is the type an Identifier is declared with, or nil.
+@[unsafe]
 fn type_annotation_of(id &Node) &Node {
 	annotation := id.get(.type_annotation)
 	if annotation.is_type(.ts_type_annotation) {
@@ -225,7 +226,7 @@ fn type_annotation_of(id &Node) &Node {
 fn (mut b HIRBuilder) lower_statement(stmt &Node, label string) ! {
 	match stmt.typ {
 		.throw_statement {
-			value := b.lower_expression_to_temporary(stmt.get(.argument))!
+			value := b.lower_expression_to_temporary(unsafe { stmt.get(.argument) })!
 			if b.resolve_throw_handler() != no_id {
 				b.record_todo('(BuildHIR::lowerStatement) Support ThrowStatement inside of try/catch',
 					stmt.loc)!
@@ -237,7 +238,7 @@ fn (mut b HIRBuilder) lower_statement(stmt &Node, label string) ! {
 			}, .block)
 		}
 		.return_statement {
-			argument := stmt.get(.argument)
+			argument := unsafe { stmt.get(.argument) }
 			value := if isnil(argument) {
 				b.lower_value_to_temporary(undefined_value(generated_source))
 			} else {
@@ -257,12 +258,12 @@ fn (mut b HIRBuilder) lower_statement(stmt &Node, label string) ! {
 			b.lower_block(stmt)!
 		}
 		.break_statement {
-			name := stmt.get(.label)
+			name := unsafe { stmt.get(.label) }
 			block := b.lookup_break(if isnil(name) { '' } else { name.name })!
 			b.terminate(goto_terminal(block, .break_, stmt.loc), .block)
 		}
 		.continue_statement {
-			name := stmt.get(.label)
+			name := unsafe { stmt.get(.label) }
 			block := b.lookup_continue(if isnil(name) { '' } else { name.name })!
 			b.terminate(goto_terminal(block, .continue_, stmt.loc), .block)
 		}
@@ -282,10 +283,10 @@ fn (mut b HIRBuilder) lower_statement(stmt &Node, label string) ! {
 			b.lower_variable_declaration(stmt)!
 		}
 		.expression_statement {
-			b.lower_expression_to_temporary(stmt.get(.expression))!
+			b.lower_expression_to_temporary(unsafe { stmt.get(.expression) })!
 		}
 		.function_declaration {
-			id := stmt.get(.id)
+			id := unsafe { stmt.get(.id) }
 			if !id.is_type(.identifier) {
 				return invariant_error('function declarations must have a name', '', stmt.loc)
 			}
@@ -348,14 +349,14 @@ fn (mut b HIRBuilder) lower_statement(stmt &Node, label string) ! {
 
 fn (mut b HIRBuilder) lower_if(stmt &Node) ! {
 	continuation := b.reserve(.block)
-	consequent := stmt.get(.consequent)
+	consequent := unsafe { stmt.get(.consequent) }
 	consequent_block := b.reserve(.block)
 	mut saved := b.begin(consequent_block)
 	b.lower_statement(consequent, '')!
 	b.end(saved, goto_terminal(continuation.id, .break_, consequent.loc))
 	// Without an `else` the test goes to what follows.
 	mut alternate_id := continuation.id
-	alternate := stmt.get(.alternate)
+	alternate := unsafe { stmt.get(.alternate) }
 	if !isnil(alternate) {
 		alternate_block := b.reserve(.block)
 		saved = b.begin(alternate_block)
@@ -363,7 +364,7 @@ fn (mut b HIRBuilder) lower_if(stmt &Node) ! {
 		b.end(saved, goto_terminal(continuation.id, .break_, alternate.loc))
 		alternate_id = alternate_block.id
 	}
-	test := b.lower_expression_to_temporary(stmt.get(.test))!
+	test := b.lower_expression_to_temporary(unsafe { stmt.get(.test) })!
 	b.terminate_with_continuation(&Terminal{
 		kind:        .if_
 		test:        test
@@ -399,7 +400,7 @@ fn (mut h HoistFinder) uses(node &Node) {
 fn (mut h HoistFinder) visit(node &Node) {
 	if node.typ == .identifier
 		&& (node.is_referenced_identifier() || node.parent.typ == .assignment_expression) {
-		binding := node.scope_of().get_binding(node.name)
+		binding := unsafe { node.scope_of().get_binding(node.name) }
 		if !isnil(binding) && voidptr(binding.identifier) in h.hoistable
 			&& (h.fn_depth > 0 || binding.kind == .hoisted) {
 			h.will_hoist << node
@@ -441,7 +442,7 @@ fn (mut h HoistFinder) declared(node &Node) {
 // function declared later) uses before its declaration is declared before that use.
 fn (mut b HIRBuilder) lower_block(stmt &Node) ! {
 	mut h := HoistFinder{}
-	for _, binding in stmt.scope_of().bindings {
+	for _, binding in unsafe { stmt.scope_of().bindings } {
 		if binding.kind != .param {
 			h.hoistable[voidptr(binding.identifier)] = true
 		}
@@ -461,7 +462,7 @@ fn (mut b HIRBuilder) lower_block(stmt &Node) ! {
 }
 
 fn (mut b HIRBuilder) hoist(block &Node, id &Node) ! {
-	binding := block.scope_of().get_binding(id.name)
+	binding := unsafe { block.scope_of().get_binding(id.name) }
 	if isnil(binding) {
 		return invariant_error('Expected to find binding for hoisted identifier', 'Could not find a binding for ${id.name}',
 			id.loc)
@@ -506,7 +507,7 @@ fn (mut b HIRBuilder) hoist(block &Node, id &Node) ! {
 
 // lower_loop_body lowers the body of a loop in a block of its own, which ends with a `continue`.
 fn (mut b HIRBuilder) lower_loop_body(stmt &Node, label string, continue_block int, break_block int) !int {
-	body := stmt.get(.body)
+	body := unsafe { stmt.get(.body) }
 	block := b.reserve(.block)
 	saved := b.begin(block)
 	b.enter_loop(label, continue_block, break_block)
@@ -521,7 +522,7 @@ fn (mut b HIRBuilder) lower_for(stmt &Node, label string) ! {
 	continuation := b.reserve(.block)
 	init_block := b.reserve(.loop)
 	mut saved := b.begin(init_block)
-	init := stmt.get(.init)
+	init := unsafe { stmt.get(.init) }
 	mut init_loc := stmt.loc
 	if isnil(init) {
 		b.lower_value_to_temporary(undefined_value(stmt.loc))
@@ -537,7 +538,7 @@ fn (mut b HIRBuilder) lower_for(stmt &Node, label string) ! {
 	}
 	b.end(saved, goto_terminal(test_block.id, .break_, init_loc))
 	mut update_id := no_id
-	update := stmt.get(.update)
+	update := unsafe { stmt.get(.update) }
 	if !isnil(update) {
 		update_block := b.reserve(.loop)
 		saved = b.begin(update_block)
@@ -559,7 +560,7 @@ fn (mut b HIRBuilder) lower_for(stmt &Node, label string) ! {
 		fallthrough: continuation.id
 		loc:         stmt.loc
 	}, test_block)
-	test := stmt.get(.test)
+	test := unsafe { stmt.get(.test) }
 	if isnil(test) {
 		b.record_todo('(BuildHIR::lowerStatement) Handle empty test in ForStatement', stmt.loc)!
 	}
@@ -590,7 +591,7 @@ fn (mut b HIRBuilder) lower_while(stmt &Node, label string) ! {
 		fallthrough: continuation.id
 		loc:         stmt.loc
 	}, conditional)
-	test := b.lower_expression_to_temporary(stmt.get(.test))!
+	test := b.lower_expression_to_temporary(unsafe { stmt.get(.test) })!
 	b.terminate_with_continuation(&Terminal{
 		kind:        .branch
 		test:        test
@@ -602,8 +603,8 @@ fn (mut b HIRBuilder) lower_while(stmt &Node, label string) ! {
 }
 
 fn (mut b HIRBuilder) lower_labeled(stmt &Node) ! {
-	label := stmt.get(.label).name
-	body := stmt.get(.body)
+	label := unsafe { stmt.get(.label).name }
+	body := unsafe { stmt.get(.body) }
 	if body.typ in [.for_in_statement, .for_of_statement, .for_statement, .while_statement,
 		.do_while_statement] {
 		b.lower_statement(body, label)!
@@ -632,7 +633,7 @@ fn (mut b HIRBuilder) lower_switch(stmt &Node, label string) ! {
 	nodes := stmt.list(.cases)
 	for i := nodes.len - 1; i >= 0; i-- {
 		case_ := nodes[i]
-		test_node := case_.get(.test)
+		test_node := unsafe { case_.get(.test) }
 		if isnil(test_node) {
 			if has_default {
 				b.record(.syntax, 'Expected at most one `default` branch in a switch statement, this code should have failed to parse',
@@ -665,7 +666,7 @@ fn (mut b HIRBuilder) lower_switch(stmt &Node, label string) ! {
 			block: continuation.id
 		}
 	}
-	test := b.lower_expression_to_temporary(stmt.get(.discriminant))!
+	test := b.lower_expression_to_temporary(unsafe { stmt.get(.discriminant) })!
 	b.terminate_with_continuation(&Terminal{
 		kind:        .switch_
 		test:        test
@@ -682,8 +683,8 @@ fn (mut b HIRBuilder) lower_variable_declaration(stmt &Node) ! {
 	}
 	kind := if stmt.kind in ['let', 'var'] { InstructionKind.let_ } else { InstructionKind.const_ }
 	for declaration in stmt.list(.declarations) {
-		id := declaration.get(.id)
-		init := declaration.get(.init)
+		id := unsafe { declaration.get(.id) }
+		init := unsafe { declaration.get(.init) }
 		if !isnil(init) {
 			value := b.lower_expression_to_temporary(init)!
 			b.lower_assignment(stmt.loc, kind, id, value, id.typ in [.object_pattern, .array_pattern])!
@@ -736,7 +737,7 @@ fn (mut b HIRBuilder) lower_variable_declaration(stmt &Node) ! {
 					kind:  kind
 					place: place
 				}
-				type_annotation: type_annotation_of(id)
+				type_annotation: unsafe { type_annotation_of(id) }
 				loc:             id.loc
 			})
 		}
@@ -752,7 +753,7 @@ fn (mut b HIRBuilder) lower_loop_left(left &Node, value &Place, name string) !&P
 			return invariant_error('Expected only one declaration in the init of a ${name}Statement, got ${declarations.len}',
 				'', left.loc)
 		}
-		return b.lower_value_to_temporary(b.lower_assignment(left.loc, .let_, declarations[0].get(.id),
+		return b.lower_value_to_temporary(b.lower_assignment(left.loc, .let_, unsafe { declarations[0].get(.id) },
 			value, false)!)
 	}
 	if !left.is(.l_val) {
@@ -771,7 +772,7 @@ fn (mut b HIRBuilder) lower_for_of(stmt &Node, label string) ! {
 		return
 	}
 	loop_id := b.lower_loop_body(stmt, label, init_block.id, continuation.id)!
-	value := b.lower_expression_to_temporary(stmt.get(.right))!
+	value := b.lower_expression_to_temporary(unsafe { stmt.get(.right) })!
 	b.terminate_with_continuation(&Terminal{
 		kind:        .for_of
 		init:        init_block.id
@@ -786,7 +787,7 @@ fn (mut b HIRBuilder) lower_for_of(stmt &Node, label string) ! {
 		collection: value.clone()
 	})
 	b.terminate_with_continuation(goto_terminal(test_block.id, .break_, stmt.loc), test_block)
-	left := stmt.get(.left)
+	left := unsafe { stmt.get(.left) }
 	next := b.lower_value_to_temporary(&InstructionValue{
 		kind:       .iterator_next
 		loc:        left.loc
@@ -808,7 +809,7 @@ fn (mut b HIRBuilder) lower_for_in(stmt &Node, label string) ! {
 	continuation := b.reserve(.block)
 	init_block := b.reserve(.loop)
 	loop_id := b.lower_loop_body(stmt, label, init_block.id, continuation.id)!
-	value := b.lower_expression_to_temporary(stmt.get(.right))!
+	value := b.lower_expression_to_temporary(unsafe { stmt.get(.right) })!
 	b.terminate_with_continuation(&Terminal{
 		kind:        .for_in
 		init:        init_block.id
@@ -816,7 +817,7 @@ fn (mut b HIRBuilder) lower_for_in(stmt &Node, label string) ! {
 		fallthrough: continuation.id
 		loc:         stmt.loc
 	}, init_block)
-	left := stmt.get(.left)
+	left := unsafe { stmt.get(.left) }
 	next := b.lower_value_to_temporary(&InstructionValue{
 		kind:  .next_property_of
 		loc:   left.loc
@@ -835,7 +836,7 @@ fn (mut b HIRBuilder) lower_for_in(stmt &Node, label string) ! {
 
 fn (mut b HIRBuilder) lower_try(stmt &Node) ! {
 	continuation := b.reserve(.block)
-	handler := stmt.get(.handler)
+	handler := unsafe { stmt.get(.handler) }
 	if isnil(handler) {
 		b.record_todo('(BuildHIR::lowerStatement) Handle TryStatement without a catch clause',
 			stmt.loc)!
@@ -845,7 +846,7 @@ fn (mut b HIRBuilder) lower_try(stmt &Node) ! {
 		b.record_todo("(BuildHIR::lowerStatement) Handle TryStatement with a finalizer ('finally') clause",
 			stmt.loc)!
 	}
-	param := handler.get(.param)
+	param := unsafe { handler.get(.param) }
 	mut binding := unsafe { &Place(nil) }
 	if !isnil(param) {
 		binding = b.build_temporary_place(param.loc)
@@ -864,9 +865,9 @@ fn (mut b HIRBuilder) lower_try(stmt &Node) ! {
 	if !isnil(binding) {
 		b.lower_assignment(param.loc, .catch, param, binding.clone(), false)!
 	}
-	b.lower_statement(handler.get(.body), '')!
+	b.lower_statement(unsafe { handler.get(.body) }, '')!
 	b.end(saved, goto_terminal(continuation.id, .break_, handler.loc))
-	body := stmt.get(.block)
+	body := unsafe { stmt.get(.block) }
 	block := b.reserve(.block)
 	saved = b.begin(block)
 	b.handlers << handler_block.id

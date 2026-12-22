@@ -57,7 +57,7 @@ fn (mut b HIRBuilder) lower_expression_kind(expr &Node) !&InstructionValue {
 			return b.lower_array_expression(expr)!
 		}
 		.new_expression {
-			callee := expr.get(.callee)
+			callee := unsafe { expr.get(.callee) }
 			if !callee.is_expression() {
 				b.record(.syntax, 'Expected an expression as the `new` expression receiver (v8 intrinsics are not supported)',
 					'Got a `${callee.typ.name()}`', callee.loc)!
@@ -78,14 +78,14 @@ fn (mut b HIRBuilder) lower_expression_kind(expr &Node) !&InstructionValue {
 			return b.lower_call(expr)!
 		}
 		.binary_expression {
-			left := expr.get(.left)
+			left := unsafe { expr.get(.left) }
 			if !left.is_expression() {
 				b.record_todo('(BuildHIR::lowerExpression) Expected Expression, got ${left.typ.name()} lval in BinaryExpression',
 					left.loc)!
 				return unsupported_value(expr, expr.loc)
 			}
 			left_place := b.lower_expression_to_temporary(left)!
-			right := b.lower_expression_to_temporary(expr.get(.right))!
+			right := b.lower_expression_to_temporary(unsafe { expr.get(.right) })!
 			return &InstructionValue{
 				kind:     .binary_expression
 				operator: expr.operator
@@ -140,13 +140,13 @@ fn (mut b HIRBuilder) lower_expression_kind(expr &Node) !&InstructionValue {
 		.await_expression {
 			return &InstructionValue{
 				kind:  .await
-				value: b.lower_expression_to_temporary(expr.get(.argument))!
+				value: b.lower_expression_to_temporary(unsafe { expr.get(.argument) })!
 				loc:   expr.loc
 			}
 		}
 		.ts_as_expression, .ts_satisfies_expression {
-			annotation := expr.get(.type_annotation)
-			value := b.lower_expression_to_temporary(expr.get(.expression))!
+			annotation := unsafe { expr.get(.type_annotation) }
+			value := b.lower_expression_to_temporary(unsafe { expr.get(.expression) })!
 			return &InstructionValue{
 				kind:                 .type_cast_expression
 				value:                value
@@ -172,11 +172,11 @@ fn (mut b HIRBuilder) lower_expression_kind(expr &Node) !&InstructionValue {
 			}
 		}
 		.ts_instantiation_expression, .ts_non_null_expression {
-			return b.lower_expression(expr.get(.expression))!
+			return b.lower_expression(unsafe { expr.get(.expression) })!
 		}
 		.meta_property {
-			meta := expr.get(.meta).name
-			property := expr.get(.property).name
+			meta := unsafe { expr.get(.meta).name }
+			property := unsafe { expr.get(.property).name }
 			if meta == 'import' && property == 'meta' {
 				return &InstructionValue{
 					kind:  .meta_property
@@ -199,7 +199,7 @@ fn (mut b HIRBuilder) lower_expression_kind(expr &Node) !&InstructionValue {
 
 // lower_property_key is lowerObjectPropertyKey, or none when the key is not supported.
 fn (mut b HIRBuilder) lower_property_key(property &Node) !(ObjectPropertyKey, bool) {
-	key := property.get(.key)
+	key := unsafe { property.get(.key) }
 	if key.typ == .string_literal {
 		return ObjectPropertyKey{
 			kind: .string_
@@ -232,7 +232,7 @@ fn (mut b HIRBuilder) lower_object_expression(expr &Node) !&InstructionValue {
 				if !ok {
 					continue
 				}
-				value := property.get(.value)
+				value := unsafe { property.get(.value) }
 				if !value.is_expression() {
 					b.record_todo('(BuildHIR::lowerExpression) Handle ${value.typ.name()} values in ObjectExpression',
 						value.loc)!
@@ -246,7 +246,7 @@ fn (mut b HIRBuilder) lower_object_expression(expr &Node) !&InstructionValue {
 			.spread_element {
 				properties << ObjectProperty{
 					is_spread: true
-					place:     b.lower_expression_to_temporary(property.get(.argument))!
+					place:     b.lower_expression_to_temporary(unsafe { property.get(.argument) })!
 				}
 			}
 			.object_method {
@@ -297,7 +297,7 @@ fn (mut b HIRBuilder) lower_array_expression(expr &Node) !&InstructionValue {
 		} else if element.typ == .spread_element {
 			elements << PlaceItem{
 				kind:  .spread
-				place: b.lower_expression_to_temporary(element.get(.argument))!
+				place: b.lower_expression_to_temporary(unsafe { element.get(.argument) })!
 			}
 		} else {
 			b.record_todo('(BuildHIR::lowerExpression) Handle ${element.typ.name()} elements in ArrayExpression',
@@ -312,7 +312,7 @@ fn (mut b HIRBuilder) lower_array_expression(expr &Node) !&InstructionValue {
 }
 
 fn (mut b HIRBuilder) lower_call(expr &Node) !&InstructionValue {
-	callee := expr.get(.callee)
+	callee := unsafe { expr.get(.callee) }
 	if !callee.is_expression() {
 		b.record_todo('Expected Expression, got ${callee.typ.name()} in CallExpression (v8 intrinsics not supported). This error is likely caused by a bug in React Compiler. Please file an issue',
 			callee.loc)!
@@ -346,7 +346,7 @@ fn (mut b HIRBuilder) lower_arguments(arguments []&Node) ![]PlaceItem {
 		if argument.typ == .spread_element {
 			args << PlaceItem{
 				kind:  .spread
-				place: b.lower_expression_to_temporary(argument.get(.argument))!
+				place: b.lower_expression_to_temporary(unsafe { argument.get(.argument) })!
 			}
 		} else if argument.is_expression() {
 			args << PlaceItem{
@@ -391,7 +391,7 @@ fn (mut b HIRBuilder) lower_conditional(expr &Node) !&InstructionValue {
 	place := b.build_temporary_place(expr.loc)
 	mut ids := []int{cap: 2}
 	for key in [Key.consequent, Key.alternate] {
-		branch := expr.get(key)
+		branch := unsafe { expr.get(key) }
 		block := b.reserve(.value)
 		saved := b.begin(block)
 		value := b.lower_expression_to_temporary(branch)!
@@ -405,7 +405,7 @@ fn (mut b HIRBuilder) lower_conditional(expr &Node) !&InstructionValue {
 		fallthrough: continuation.id
 		loc:         expr.loc
 	}, test_block)
-	test := b.lower_expression_to_temporary(expr.get(.test))!
+	test := b.lower_expression_to_temporary(unsafe { expr.get(.test) })!
 	b.terminate_with_continuation(&Terminal{
 		kind:        .branch
 		test:        test.clone()
@@ -421,14 +421,14 @@ fn (mut b HIRBuilder) lower_logical(expr &Node) !&InstructionValue {
 	continuation := b.reserve(b.current_block_kind())
 	test_block := b.reserve(.value)
 	place := b.build_temporary_place(expr.loc)
-	left_place := b.build_temporary_place(expr.get(.left).loc)
+	left_place := b.build_temporary_place(unsafe { expr.get(.left).loc })
 	consequent := b.reserve(.value)
 	mut saved := b.begin(consequent)
 	b.store_const(place, left_place.clone(), left_place.loc)
 	b.end(saved, goto_terminal(continuation.id, .break_, left_place.loc))
 	alternate := b.reserve(.value)
 	saved = b.begin(alternate)
-	right := b.lower_expression_to_temporary(expr.get(.right))!
+	right := b.lower_expression_to_temporary(unsafe { expr.get(.right) })!
 	b.store_const(place, right.clone(), right.loc)
 	b.end(saved, goto_terminal(continuation.id, .break_, right.loc))
 	b.terminate_with_continuation(&Terminal{
@@ -438,7 +438,7 @@ fn (mut b HIRBuilder) lower_logical(expr &Node) !&InstructionValue {
 		fallthrough: continuation.id
 		loc:         expr.loc
 	}, test_block)
-	left := b.lower_expression_to_temporary(expr.get(.left))!
+	left := b.lower_expression_to_temporary(unsafe { expr.get(.left) })!
 	b.push(&Instruction{
 		lvalue: left_place.clone()
 		value:  load_local_value(left, expr.loc)
@@ -456,7 +456,7 @@ fn (mut b HIRBuilder) lower_logical(expr &Node) !&InstructionValue {
 }
 
 fn (mut b HIRBuilder) lower_tagged_template(expr &Node) !&InstructionValue {
-	quasi := expr.get(.quasi)
+	quasi := unsafe { expr.get(.quasi) }
 	if quasi.list(.expressions).len != 0 {
 		b.record_todo('(BuildHIR::lowerExpression) Handle tagged template with interpolations',
 			expr.loc)!
@@ -475,7 +475,7 @@ fn (mut b HIRBuilder) lower_tagged_template(expr &Node) !&InstructionValue {
 	}
 	return &InstructionValue{
 		kind:   .tagged_template_expression
-		tag:    b.lower_expression_to_temporary(expr.get(.tag))!
+		tag:    b.lower_expression_to_temporary(unsafe { expr.get(.tag) })!
 		quasis: [value]
 		loc:    expr.loc
 	}
@@ -515,7 +515,7 @@ fn (mut b HIRBuilder) lower_template(expr &Node) !&InstructionValue {
 }
 
 fn (mut b HIRBuilder) lower_unary(expr &Node) !&InstructionValue {
-	argument := expr.get(.argument)
+	argument := unsafe { expr.get(.argument) }
 	if expr.operator != 'delete' {
 		return &InstructionValue{
 			kind:     .unary_expression
@@ -558,7 +558,7 @@ fn (mut b HIRBuilder) lower_unary(expr &Node) !&InstructionValue {
 }
 
 fn (mut b HIRBuilder) lower_update(expr &Node) !&InstructionValue {
-	argument := expr.get(.argument)
+	argument := unsafe { expr.get(.argument) }
 	if argument.typ == .member_expression {
 		member := b.lower_member(argument, unsafe { nil })!
 		previous := b.lower_value_to_temporary(member.value)
@@ -584,7 +584,7 @@ fn (mut b HIRBuilder) lower_update(expr &Node) !&InstructionValue {
 			expr.loc)!
 		return unsupported_value(expr, expr.loc)
 	}
-	lvalue, kind := b.lower_identifier_for_assignment(argument.loc, .reassign, argument)!
+	lvalue, kind := unsafe { b.lower_identifier_for_assignment(argument.loc, .reassign, argument)! }
 	if kind == .failed {
 		if !b.env.has_errors() {
 			b.record(.invariant, '(BuildHIR::lowerExpression) Found an invalid UpdateExpression without a previously reported error',
@@ -643,9 +643,9 @@ fn (m &LoweredMember) store(value &Place, loc SourceLocation) &InstructionValue 
 
 // lower_member is lowerMemberExpression. `lowered_object` is nil when the object is not lowered yet.
 fn (mut b HIRBuilder) lower_member(expr &Node, lowered_object &Place) !LoweredMember {
-	property := expr.get(.property)
+	property := unsafe { expr.get(.property) }
 	object := if isnil(lowered_object) {
-		b.lower_expression_to_temporary(expr.get(.object))!
+		b.lower_expression_to_temporary(unsafe { expr.get(.object) })!
 	} else {
 		lowered_object
 	}
@@ -668,7 +668,7 @@ fn (mut b HIRBuilder) lower_member(expr &Node, lowered_object &Place) !LoweredMe
 		return LoweredMember{
 			object:   object
 			property: property_string(if property.typ == .private_name {
-				'#' + property.get(.id).name
+				'#' + unsafe { property.get(.id).name }
 			} else {
 				''
 			})
@@ -715,7 +715,7 @@ fn (mut b HIRBuilder) lower_optional_member(expr &Node, parent_alternate int) !(
 	}
 	test_block := b.reserve(.value)
 	mut saved := b.begin(test_block)
-	object_node := expr.get(.object)
+	object_node := unsafe { expr.get(.object) }
 	mut object := unsafe { &Place(nil) }
 	if object_node.typ == .optional_member_expression {
 		_, object = b.lower_optional_member(object_node, alternate)!
@@ -748,7 +748,7 @@ fn (mut b HIRBuilder) lower_optional_member(expr &Node, parent_alternate int) !(
 }
 
 fn (mut b HIRBuilder) lower_optional_call(expr &Node, parent_alternate int) !&InstructionValue {
-	callee_node := expr.get(.callee)
+	callee_node := unsafe { expr.get(.callee) }
 	place := b.build_temporary_place(expr.loc)
 	continuation := b.reserve(b.current_block_kind())
 	consequent := b.reserve(.value)
@@ -839,7 +839,7 @@ fn (mut b HIRBuilder) is_reorderable(expr &Node, allow_local bool) !bool {
 			return isnil(binding.identifier) || allow_local
 		}
 		.ts_instantiation_expression, .ts_as_expression, .ts_non_null_expression {
-			return b.is_reorderable(expr.get(.expression), allow_local)
+			return b.is_reorderable(unsafe { expr.get(.expression) }, allow_local)
 		}
 		.reg_exp_literal, .string_literal, .numeric_literal, .null_literal, .boolean_literal,
 		.big_int_literal {
@@ -849,16 +849,16 @@ fn (mut b HIRBuilder) is_reorderable(expr &Node, allow_local bool) !bool {
 			if expr.operator !in ['!', '+', '-'] {
 				return false
 			}
-			return b.is_reorderable(expr.get(.argument), allow_local)
+			return b.is_reorderable(unsafe { expr.get(.argument) }, allow_local)
 		}
 		.logical_expression {
-			return b.is_reorderable(expr.get(.left), allow_local)!
-				&& b.is_reorderable(expr.get(.right), allow_local)!
+			return b.is_reorderable(unsafe { expr.get(.left) }, allow_local)!
+				&& b.is_reorderable(unsafe { expr.get(.right) }, allow_local)!
 		}
 		.conditional_expression {
-			return b.is_reorderable(expr.get(.test), allow_local)!
-				&& b.is_reorderable(expr.get(.consequent), allow_local)!
-				&& b.is_reorderable(expr.get(.alternate), allow_local)!
+			return b.is_reorderable(unsafe { expr.get(.test) }, allow_local)!
+				&& b.is_reorderable(unsafe { expr.get(.consequent) }, allow_local)!
+				&& b.is_reorderable(unsafe { expr.get(.alternate) }, allow_local)!
 		}
 		.array_expression {
 			return b.all_reorderable(expr.list(.elements), allow_local)
@@ -868,7 +868,7 @@ fn (mut b HIRBuilder) is_reorderable(expr &Node, allow_local bool) !bool {
 				if property.typ != .object_property || property.computed {
 					return false
 				}
-				value := property.get(.value)
+				value := unsafe { property.get(.value) }
 				if !value.is_expression() || !b.is_reorderable(value, allow_local)! {
 					return false
 				}
@@ -878,19 +878,19 @@ fn (mut b HIRBuilder) is_reorderable(expr &Node, allow_local bool) !bool {
 		.member_expression {
 			mut inner := unsafe { expr }
 			for inner.typ == .member_expression {
-				inner = inner.get(.object)
+				inner = unsafe { inner.get(.object) }
 			}
 			return inner.typ == .identifier && isnil(b.resolve_identifier(inner)!.identifier)
 		}
 		.arrow_function_expression {
-			body := expr.get(.body)
+			body := unsafe { expr.get(.body) }
 			if body.typ == .block_statement {
 				return body.list(.body).len == 0
 			}
 			return b.is_reorderable(body, false)
 		}
 		.call_expression, .new_expression {
-			callee := expr.get(.callee)
+			callee := unsafe { expr.get(.callee) }
 			return callee.is_expression() && b.is_reorderable(callee, allow_local)!
 				&& b.all_reorderable(expr.list(.arguments), allow_local)!
 		}
@@ -912,15 +912,15 @@ fn (mut b HIRBuilder) all_reorderable(items []&Node, allow_local bool) !bool {
 // ---------------------------------------------------------------------------- JSX
 
 fn (mut b HIRBuilder) lower_jsx_expression(expr &Node) !&InstructionValue {
-	opening := expr.get(.opening_element)
-	name_node := opening.get(.name)
-	tag, tag_name := b.lower_jsx_element_name(name_node)!
+	opening := unsafe { expr.get(.opening_element) }
+	name_node := unsafe { opening.get(.name) }
+	tag, tag_name := unsafe { b.lower_jsx_element_name(name_node)! }
 	mut props := []JsxAttribute{}
 	for attribute in opening.list(.attributes) {
 		if attribute.typ == .jsx_spread_attribute {
 			props << JsxAttribute{
 				is_spread: true
-				place:     b.lower_expression_to_temporary(attribute.get(.argument))!
+				place:     b.lower_expression_to_temporary(unsafe { attribute.get(.argument) })!
 			}
 			continue
 		}
@@ -942,7 +942,7 @@ fn (mut b HIRBuilder) lower_jsx_expression(expr &Node) !&InstructionValue {
 	if is_fbt {
 		b.fbt_depth--
 	}
-	closing := expr.get(.closing_element)
+	closing := unsafe { expr.get(.closing_element) }
 	return &InstructionValue{
 		kind:         .jsx_expression
 		tag:          tag
@@ -958,7 +958,7 @@ fn (mut b HIRBuilder) lower_jsx_expression(expr &Node) !&InstructionValue {
 }
 
 fn (mut b HIRBuilder) lower_jsx_attribute(attribute &Node, mut props []JsxAttribute) ! {
-	name_node := attribute.get(.name)
+	name_node := unsafe { attribute.get(.name) }
 	mut name := ''
 	if name_node.typ == .jsx_identifier {
 		name = name_node.name
@@ -969,7 +969,7 @@ fn (mut b HIRBuilder) lower_jsx_attribute(attribute &Node, mut props []JsxAttrib
 	} else {
 		name = jsx_namespaced_name(name_node)
 	}
-	value := attribute.get(.value)
+	value := unsafe { attribute.get(.value) }
 	mut place := unsafe { &Place(nil) }
 	if isnil(value) {
 		place = b.lower_value_to_temporary(primitive_value(primitive_boolean(true), attribute.loc))
@@ -980,7 +980,7 @@ fn (mut b HIRBuilder) lower_jsx_attribute(attribute &Node, mut props []JsxAttrib
 			value.loc)!
 		return
 	} else {
-		expression := value.get(.expression)
+		expression := unsafe { value.get(.expression) }
 		if !expression.is_expression() {
 			b.record_todo('(BuildHIR::lowerExpression) Handle ${expression.typ.name()} expressions in JSXExpressionContainer within JSXElement',
 				value.loc)!
@@ -995,7 +995,7 @@ fn (mut b HIRBuilder) lower_jsx_attribute(attribute &Node, mut props []JsxAttrib
 }
 
 fn jsx_namespaced_name(node &Node) string {
-	return '${node.get(.namespace).name}:${node.get(.name).name}'
+	return '${unsafe { node.get(.namespace).name }}:${unsafe { node.get(.name).name }}'
 }
 
 struct FbtTags {
@@ -1010,8 +1010,8 @@ fn (mut f FbtTags) find(node &Node, tag string) {
 			if isnil(item) || item.typ == .jsx_closing_element {
 				continue
 			}
-			if item.typ == .jsx_namespaced_name && item.get(.namespace).name == tag {
-				name := item.get(.name).name
+			if item.typ == .jsx_namespaced_name && unsafe { item.get(.namespace).name } == tag {
+				name := unsafe { item.get(.name).name }
 				if name in f.kinds {
 					f.kinds[name] << item.loc
 				}
@@ -1049,7 +1049,7 @@ fn (mut b HIRBuilder) check_fbt(expr &Node, tag string) ! {
 fn (mut b HIRBuilder) lower_jsx_children(expr &Node) ![]&Place {
 	mut children := []&Place{}
 	for child in expr.list(.children) {
-		place := b.lower_jsx_child(child)!
+		place := unsafe { b.lower_jsx_child(child)! }
 		if !isnil(place) {
 			children << place
 		}
@@ -1058,6 +1058,7 @@ fn (mut b HIRBuilder) lower_jsx_children(expr &Node) ![]&Place {
 }
 
 // lower_jsx_child is lowerJsxElement: the place of a child, or nil when there is nothing to render.
+@[unsafe]
 fn (mut b HIRBuilder) lower_jsx_child(child &Node) !&Place {
 	match child.typ {
 		.jsx_element, .jsx_fragment {
@@ -1123,6 +1124,7 @@ fn trim_jsx_text(original string) string {
 }
 
 // lower_jsx_element_name gives the place of a tag, or nil and the name of a builtin one.
+@[unsafe]
 fn (mut b HIRBuilder) lower_jsx_element_name(node &Node) !(&Place, string) {
 	if node.typ == .jsx_identifier {
 		if !is_component_name(node.name) {
@@ -1142,7 +1144,7 @@ fn (mut b HIRBuilder) lower_jsx_element_name(node &Node) !(&Place, string) {
 }
 
 fn (mut b HIRBuilder) lower_jsx_member(node &Node) !&Place {
-	object := node.get(.object)
+	object := unsafe { node.get(.object) }
 	object_place := if object.typ == .jsx_member_expression {
 		b.lower_jsx_member(object)!
 	} else {
@@ -1160,7 +1162,7 @@ fn (mut b HIRBuilder) lower_jsx_member(node &Node) !&Place {
 	return b.lower_value_to_temporary(&InstructionValue{
 		kind:          .property_load
 		object:        object_place
-		property_name: property_string(node.get(.property).name)
+		property_name: property_string(unsafe { node.get(.property).name })
 		loc:           node.loc
 	})
 }
@@ -1201,13 +1203,13 @@ mut:
 // nested function uses, with the place of their first use.
 fn gather_captured_context(func &Node, component &Scope) map[voidptr]SourceLocation {
 	mut scopes := []voidptr{}
-	mut scope := func.scope.parent()
+	mut scope := unsafe { func.scope.parent() }
 	for !isnil(scope) {
 		scopes << voidptr(scope)
 		if voidptr(scope) == voidptr(component) {
 			break
 		}
-		scope = scope.parent()
+		scope = unsafe { scope.parent() }
 	}
 	mut f := CaptureFinder{
 		scopes: scopes
@@ -1236,16 +1238,16 @@ fn (mut f CaptureFinder) visit(node &Node) {
 			return
 		}
 		.assignment_expression {
-			left := node.get(.left)
+			left := unsafe { node.get(.left) }
 			if left.typ == .identifier {
 				f.dependency(left, left.loc)
 			}
 		}
 		.jsx_element {
-			opening := node.get(.opening_element)
-			mut name := opening.get(.name)
+			opening := unsafe { node.get(.opening_element) }
+			mut name := unsafe { opening.get(.name) }
 			for name.typ == .jsx_member_expression {
-				name = name.get(.object)
+				name = unsafe { name.get(.object) }
 			}
 			if name.typ == .jsx_identifier {
 				f.dependency(name, opening.loc)
@@ -1263,7 +1265,7 @@ fn (mut f CaptureFinder) visit(node &Node) {
 }
 
 fn (mut f CaptureFinder) dependency(identifier &Node, loc SourceLocation) {
-	binding := identifier.scope_of().get_binding(identifier.name)
+	binding := unsafe { identifier.scope_of().get_binding(identifier.name) }
 	if isnil(binding) || voidptr(binding.scope) !in f.scopes
 		|| voidptr(binding.identifier) in f.captured {
 		return
@@ -1293,7 +1295,7 @@ fn (mut b HIRBuilder) lower_identifier(expr &Node) !&Place {
 fn lower_type(node &Node, mut env Environment) &Type {
 	return match node.typ {
 		.ts_type_reference {
-			if node.get(.type_name).is_identifier('Array') {
+			if unsafe { node.get(.type_name).is_identifier('Array') } {
 				object_type('BuiltInArray')
 			} else {
 				env.make_type()

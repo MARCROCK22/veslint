@@ -55,11 +55,11 @@ fn test_scope_groups() {
 	mut g := ScopeGroups{}
 	g.join(a, b)
 	g.join(c, d)
-	assert g.find(b).id == 0 && g.find(d).id == 2
+	assert unsafe { g.find(b).id } == 0 && unsafe { g.find(d).id } == 2
 	// The group of the first takes the other one.
 	g.join(d, b)
-	assert [a, b, c, d].map(g.find(it).id) == [2, 2, 2, 2]
-	assert isnil(g.find(new_scope(9, 1, 2)))
+	assert [a, b, c, d].map(unsafe { g.find(it).id }) == [2, 2, 2, 2]
+	assert isnil(unsafe { g.find(new_scope(9, 1, 2)) })
 	assert g.each().map(it.scope.id) == [0, 1, 2, 3]
 }
 

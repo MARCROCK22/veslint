@@ -89,7 +89,7 @@ pub fn run(p Program) Result {
 		filename: p.filename
 		source:   p.source
 	}
-	ctx.compile_program(p.file.get(.program), p.comments) or {
+	ctx.compile_program(unsafe { p.file.get(.program) }, p.comments) or {
 		// Upstream's transform stops at an error of the configuration.
 	}
 	if ctx.options.trace {
@@ -162,7 +162,7 @@ fn (mut c ProgramContext) compile_program(program &Node, comments []Comment) ! {
 		['react-hooks/exhaustive-deps', 'react-hooks/rules-of-hooks']
 	}
 	c.suppressions = find_program_suppressions(comments, rules, c.options.flow_suppressions)
-	c.has_module_opt_out = !isnil(c.opt_out_directive(program.list(.directives)))
+	c.has_module_opt_out = !isnil(unsafe { c.opt_out_directive(program.list(.directives)) })
 	for item in c.functions_to_compile(program)! {
 		c.process_function(item)!
 	}
@@ -182,14 +182,14 @@ fn (c &ProgramContext) should_skip(program &Node) bool {
 		'react-compiler-runtime'
 	}
 	for statement in program.list(.body) {
-		if statement.typ != .import_declaration || statement.get(.source).str != runtime {
+		if statement.typ != .import_declaration || unsafe { statement.get(.source).str } != runtime {
 			continue
 		}
 		for s in statement.list(.specifiers) {
 			if s.typ != .import_specifier {
 				continue
 			}
-			imported := s.get(.imported)
+			imported := unsafe { s.get(.imported) }
 			if imported.name == 'c' || imported.str == 'c' {
 				return true
 			}
@@ -201,11 +201,11 @@ fn (c &ProgramContext) should_skip(program &Node) bool {
 fn restricted_imports(program &Node, restricted []string) []&Diagnostic {
 	mut errors := []&Diagnostic{}
 	for statement in program.list(.body) {
-		if statement.typ == .import_declaration && statement.get(.source).str in restricted {
+		if statement.typ == .import_declaration && unsafe { statement.get(.source).str } in restricted {
 			errors << new_error_detail(
 				category:    .todo
 				reason:      'Bailing out due to blocklisted import'
-				description: 'Import from module ${statement.get(.source).str}'
+				description: 'Import from module ${unsafe { statement.get(.source).str }}'
 				loc:         statement.loc
 			)
 		}
@@ -213,6 +213,7 @@ fn restricted_imports(program &Node, restricted []string) []&Diagnostic {
 	return errors
 }
 
+@[unsafe]
 fn (c &ProgramContext) opt_out_directive(directives []&Node) &Node {
 	names := if c.options.has_custom_opt_out {
 		c.options.custom_opt_out_directives
@@ -228,6 +229,7 @@ fn (c &ProgramContext) opt_out_directive(directives []&Node) &Node {
 }
 
 // opt_in_directive is tryFindDirectiveEnablingMemoization; nil when there is none.
+@[unsafe]
 fn (c &ProgramContext) opt_in_directive(directives []&Node) !&Node {
 	for d in directives {
 		if d.get(.value).str in ['use forget', 'use memo'] {
@@ -287,7 +289,7 @@ fn (c &ProgramContext) find_functions(node &Node, mut queue []FunctionToCompile)
 			return
 		}
 		.function_declaration, .function_expression, .arrow_function_expression {
-			if c.options.compilation_mode != .all || node.scope.parent().block.typ == .program {
+			if c.options.compilation_mode != .all || unsafe { node.scope.parent().block.typ } == .program {
 				if fn_type := c.react_function_type(node) {
 					queue << FunctionToCompile{node, fn_type}
 					return
@@ -313,9 +315,9 @@ fn (c &ProgramContext) find_functions(node &Node, mut queue []FunctionToCompile)
 }
 
 fn (c &ProgramContext) react_function_type(func &Node) ?ReactFunctionType {
-	body := func.get(.body)
+	body := unsafe { func.get(.body) }
 	if body.typ == .block_statement {
-		opt_in := c.opt_in_directive(body.list(.directives)) or { unsafe { &Node(nil) } }
+		opt_in := unsafe { c.opt_in_directive(body.list(.directives)) or { &Node(nil) } }
 		if !isnil(opt_in) {
 			return component_or_hook_like(func) or { ReactFunctionType.other }
 		}
@@ -331,8 +333,8 @@ fn is_hook(path &Node) bool {
 	if path.typ == .identifier {
 		return is_hook_name(path.name)
 	}
-	if path.typ == .member_expression && !path.computed && is_hook(path.get(.property)) {
-		object := path.get(.object)
+	if path.typ == .member_expression && !path.computed && is_hook(unsafe { path.get(.property) }) {
+		object := unsafe { path.get(.object) }
 		return object.typ == .identifier && is_component_name(object.name)
 	}
 	return false
@@ -345,12 +347,12 @@ pub fn is_component_name(name string) bool {
 
 fn is_react_api(node &Node, name string) bool {
 	return node.is_identifier(name) || (node.typ == .member_expression
-		&& node.get(.object).is_identifier('React') && node.get(.property).is_identifier(name))
+		&& unsafe { node.get(.object).is_identifier('React') } && unsafe { node.get(.property).is_identifier(name) })
 }
 
 // is_callback_of: the function is an argument (or the callee) of a call of that function of React.
 fn is_callback_of(func &Node, name string) bool {
-	return func.parent.typ == .call_expression && is_react_api(func.parent.get(.callee), name)
+	return func.parent.typ == .call_expression && is_react_api(unsafe { func.parent.get(.callee) }, name)
 }
 
 fn is_valid_component_params(params []&Node) bool {
@@ -360,9 +362,9 @@ fn is_valid_component_params(params []&Node) bool {
 	if params.len > 2 {
 		return false
 	}
-	annotation := params[0].get(.type_annotation)
+	annotation := unsafe { params[0].get(.type_annotation) }
 	if !isnil(annotation) && annotation.typ == .ts_type_annotation {
-		if annotation.get(.type_annotation).typ in [.ts_array_type, .ts_big_int_keyword,
+		if unsafe { annotation.get(.type_annotation).typ } in [.ts_array_type, .ts_big_int_keyword,
 			.ts_boolean_keyword, .ts_constructor_type, .ts_function_type, .ts_literal_type,
 			.ts_never_keyword, .ts_number_keyword, .ts_string_keyword, .ts_symbol_keyword,
 			.ts_tuple_type] {
@@ -378,7 +380,7 @@ fn is_valid_component_params(params []&Node) bool {
 
 // component_or_hook_like is getComponentOrHookLike.
 fn component_or_hook_like(func &Node) ?ReactFunctionType {
-	name := function_name(func)
+	name := unsafe { function_name(func) }
 	if !isnil(name) && name.typ == .identifier && is_component_name(name.name) {
 		if calls_hooks_or_creates_jsx(func) && is_valid_component_params(func.list(.params))
 			&& !returns_non_node(func) {
@@ -398,6 +400,7 @@ fn component_or_hook_like(func &Node) ?ReactFunctionType {
 
 // function_name is getFunctionName: the function's, or the one of the variable it is the value of. (The
 // other cases upstream means to have never match: it compares a NodePath with a string.)
+@[unsafe]
 fn function_name(func &Node) &Node {
 	if func.typ == .function_declaration {
 		return func.get(.id)
@@ -437,7 +440,7 @@ fn calls_hooks_in(node &Node) bool {
 	if int(node.typ) >= int(NodeType.jsx_attribute) && int(node.typ) <= int(NodeType.jsx_closing_fragment) {
 		return true
 	}
-	if node.typ == .call_expression && is_hook(node.get(.callee)) {
+	if node.typ == .call_expression && is_hook(unsafe { node.get(.callee) }) {
 		return true
 	}
 	return calls_hooks_or_creates_jsx(node)
@@ -451,8 +454,8 @@ fn is_non_node(node &Node) bool {
 // returns_non_node is returnsNonNode: what the last `return` of the function gives is no node of React.
 fn returns_non_node(func &Node) bool {
 	mut result := false
-	if func.typ == .arrow_function_expression && func.get(.body).typ != .block_statement {
-		result = is_non_node(func.get(.body))
+	if func.typ == .arrow_function_expression && unsafe { func.get(.body).typ } != .block_statement {
+		result = is_non_node(unsafe { func.get(.body) })
 	}
 	return last_return_is_non_node(func, result)
 }
@@ -466,7 +469,7 @@ fn last_return_is_non_node(node &Node, before bool) bool {
 				continue
 			}
 			if item.typ == .return_statement {
-				result = is_non_node(item.get(.argument))
+				result = is_non_node(unsafe { item.get(.argument) })
 			}
 			result = last_return_is_non_node(item, result)
 		}
@@ -476,14 +479,16 @@ fn last_return_is_non_node(node &Node, before bool) bool {
 
 fn (mut c ProgramContext) process_function(item FunctionToCompile) ! {
 	func := item.func
-	body := func.get(.body)
+	body := unsafe { func.get(.body) }
 	mut opt_out := unsafe { &Node(nil) }
 	if body.typ == .block_statement {
-		c.opt_in_directive(body.list(.directives)) or {
-			c.handle_error(err, 'start', func.loc)!
-			return
+		unsafe {
+			c.opt_in_directive(body.list(.directives)) or {
+				c.handle_error(err, 'start', func.loc)!
+				return
+			}
 		}
-		opt_out = c.opt_out_directive(body.list(.directives))
+		opt_out = unsafe { c.opt_out_directive(body.list(.directives)) }
 	}
 	suppressions := suppressions_of(c.suppressions, func)
 	if suppressions.len > 0 {

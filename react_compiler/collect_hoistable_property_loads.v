@@ -141,6 +141,7 @@ fn collect_hoistable_property_loads_in(func &HIRFunction, c HoistableContext) !m
 }
 
 // non_null_path is the object an instruction reads a property of, or nil.
+@[unsafe]
 fn (c &HoistableContext) non_null_path(value &InstructionValue) !&PropertyPathNode {
 	mut registry := c.registry
 	object := match value.kind {
@@ -184,7 +185,7 @@ fn (c &HoistableContext) collect_non_nulls(func &HIRFunction) !map[int]&BlockPat
 		}
 		for instr in block.instructions {
 			value := instr.value
-			node := c.non_null_path(value)!
+			node := unsafe { c.non_null_path(value)! }
 			if !isnil(node) && c.is_immutable_at(node.full_path.identifier, instr.id) {
 				paths[voidptr(node)] = node
 			}

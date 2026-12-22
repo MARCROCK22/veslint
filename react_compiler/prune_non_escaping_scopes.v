@@ -139,7 +139,7 @@ fn (a &EscapeAnalysis) definition(place &Place) int {
 }
 
 fn (mut a EscapeAnalysis) visit_operand(id int, place &Place, identifier int) ! {
-	scope := get_place_scope(id, place)
+	scope := unsafe { get_place_scope(id, place) }
 	if isnil(scope) {
 		return
 	}
@@ -304,7 +304,7 @@ fn (mut m MemoizationInputs) add_mutated() ! {
 }
 
 fn (a &EscapeAnalysis) is_no_alias(callee &Place) !bool {
-	signature := a.env.get_function_signature(callee.identifier.type_)!
+	signature := unsafe { a.env.get_function_signature(callee.identifier.type_)! }
 	return !isnil(signature) && signature.no_alias
 }
 
