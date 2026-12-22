@@ -584,7 +584,7 @@ fn (mut b HIRBuilder) lower_update(expr &Node) !&InstructionValue {
 			expr.loc)!
 		return unsupported_value(expr, expr.loc)
 	}
-	lvalue, kind := unsafe { b.lower_identifier_for_assignment(argument.loc, .reassign, argument)! }
+	lvalue, kind := unsafe { b.lower_identifier_for_assignment(argument.loc, .reassign, argument) }!
 	if kind == .failed {
 		if !b.env.has_errors() {
 			b.record(.invariant, '(BuildHIR::lowerExpression) Found an invalid UpdateExpression without a previously reported error',
@@ -914,7 +914,7 @@ fn (mut b HIRBuilder) all_reorderable(items []&Node, allow_local bool) !bool {
 fn (mut b HIRBuilder) lower_jsx_expression(expr &Node) !&InstructionValue {
 	opening := unsafe { expr.get(.opening_element) }
 	name_node := unsafe { opening.get(.name) }
-	tag, tag_name := unsafe { b.lower_jsx_element_name(name_node)! }
+	tag, tag_name := unsafe { b.lower_jsx_element_name(name_node) }!
 	mut props := []JsxAttribute{}
 	for attribute in opening.list(.attributes) {
 		if attribute.typ == .jsx_spread_attribute {

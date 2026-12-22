@@ -206,7 +206,7 @@ fn test_convert_keeps_nothing_of_a_text() {
 		assert page != unsafe { voidptr(-1) }
 		unsafe { vmemcpy(page, text.str, text.len) }
 		mut first := convert(unsafe { tos(page, text.len) }, false, false)
-		C.munmap(page, size)
+		unsafe { C.munmap(page, size) }
 		mut second := convert(text, false, false)
 		defer {
 			first.free()

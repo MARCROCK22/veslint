@@ -143,7 +143,7 @@ fn (mut b HIRBuilder) lower_assignment(loc SourceLocation, kind InstructionKind,
 }
 
 fn (mut b HIRBuilder) assign_identifier(loc SourceLocation, kind InstructionKind, target &Node, value &Place) !&InstructionValue {
-	place, found := unsafe { b.lower_identifier_for_assignment(loc, kind, target)! }
+	place, found := unsafe { b.lower_identifier_for_assignment(loc, kind, target) }!
 	if found == .failed {
 		return unsupported_value(target, target.loc)
 	}
@@ -228,7 +228,7 @@ fn (mut b HIRBuilder) assign_member(loc SourceLocation, kind InstructionKind, ta
 
 // pattern_place gives the place of an identifier of a pattern, or nil when it has none (with an error).
 fn (mut b HIRBuilder) pattern_place(loc SourceLocation, kind InstructionKind, identifier &Node) !&Place {
-	place, found := unsafe { b.lower_identifier_for_assignment(loc, kind, identifier)! }
+	place, found := unsafe { b.lower_identifier_for_assignment(loc, kind, identifier) }!
 	if found == .global {
 		b.record_todo('Expected reassignment of globals to enable forceTemporaries', loc)!
 	}
