@@ -33,7 +33,7 @@ fn merge_overlapping_reactive_scopes_hir(func &HIRFunction) {
 		}
 	}
 	for item in places {
-		next := o.joined.find(item.scope)
+		next := unsafe { o.joined.find(item.scope) }
 		if !isnil(next) && voidptr(next) != voidptr(item.scope) {
 			item.place.identifier.set_scope(next)
 		}
@@ -143,7 +143,7 @@ fn sort_scopes(mut scopes []&ReactiveScope, key fn (&ReactiveScope) int) {
 }
 
 fn (mut o ScopeOverlaps) visit_place(id int, place &Place) {
-	scope := get_place_scope(id, place)
+	scope := unsafe { get_place_scope(id, place) }
 	range := place.identifier.mutable_range
 	if isnil(scope) || id < range.start || id >= range.end {
 		return

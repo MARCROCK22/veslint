@@ -9,6 +9,7 @@ enum AssignmentTarget {
 }
 
 // lower_identifier_for_assignment is the place an assignment writes.
+@[unsafe]
 fn (mut b HIRBuilder) lower_identifier_for_assignment(loc SourceLocation, kind InstructionKind, path &Node) !(&Place, AssignmentTarget) {
 	binding := b.resolve_identifier(path)!
 	if isnil(binding.identifier) {
@@ -35,14 +36,14 @@ fn (mut b HIRBuilder) lower_identifier_for_assignment(loc SourceLocation, kind I
 }
 
 fn (mut b HIRBuilder) lower_assignment_expression(expr &Node) !&InstructionValue {
-	left := expr.get(.left)
+	left := unsafe { expr.get(.left) }
 	if expr.operator == '=' {
 		if !left.is(.l_val) {
 			b.record(.todo, '(BuildHIR::lowerExpression) Unsupported syntax on the left side of an AssignmentExpression',
 				'Expected an LVal, got: ${left.typ.name()}', left.loc)!
 			return unsupported_value(expr, expr.loc)
 		}
-		right := b.lower_expression_to_temporary(expr.get(.right))!
+		right := b.lower_expression_to_temporary(unsafe { expr.get(.right) })!
 		return b.lower_assignment(left.loc, .reassign, left, right, left.typ in [
 			.array_pattern,
 			.object_pattern,
@@ -57,7 +58,7 @@ fn (mut b HIRBuilder) lower_assignment_expression(expr &Node) !&InstructionValue
 	if left.typ == .member_expression {
 		member := b.lower_member(left, unsafe { nil })!
 		previous := b.lower_value_to_temporary(member.value)
-		right := b.lower_expression_to_temporary(expr.get(.right))!
+		right := b.lower_expression_to_temporary(unsafe { expr.get(.right) })!
 		new_value := b.lower_value_to_temporary(&InstructionValue{
 			kind:     .binary_expression
 			operator: operator
@@ -73,7 +74,7 @@ fn (mut b HIRBuilder) lower_assignment_expression(expr &Node) !&InstructionValue
 		return unsupported_value(expr, expr.loc)
 	}
 	left_place := b.lower_expression_to_temporary(left)!
-	right := b.lower_expression_to_temporary(expr.get(.right))!
+	right := b.lower_expression_to_temporary(unsafe { expr.get(.right) })!
 	binary := b.lower_value_to_temporary(&InstructionValue{
 		kind:     .binary_expression
 		operator: operator
@@ -142,7 +143,7 @@ fn (mut b HIRBuilder) lower_assignment(loc SourceLocation, kind InstructionKind,
 }
 
 fn (mut b HIRBuilder) assign_identifier(loc SourceLocation, kind InstructionKind, target &Node, value &Place) !&InstructionValue {
-	place, found := b.lower_identifier_for_assignment(loc, kind, target)!
+	place, found := unsafe { b.lower_identifier_for_assignment(loc, kind, target) }!
 	if found == .failed {
 		return unsupported_value(target, target.loc)
 	}
@@ -182,7 +183,7 @@ fn (mut b HIRBuilder) assign_identifier(loc SourceLocation, kind InstructionKind
 				kind:  kind
 			}
 			value:           value
-			type_annotation: type_annotation_of(target)
+			type_annotation: unsafe { type_annotation_of(target) }
 			loc:             loc
 		})
 	}
@@ -194,8 +195,8 @@ fn (mut b HIRBuilder) assign_member(loc SourceLocation, kind InstructionKind, ta
 		return invariant_error('MemberExpression may only appear in an assignment expression',
 			'', target.loc)
 	}
-	property := target.get(.property)
-	object := b.lower_expression_to_temporary(target.get(.object))!
+	property := unsafe { target.get(.property) }
+	object := b.lower_expression_to_temporary(unsafe { target.get(.object) })!
 	mut temporary := unsafe { &Place(nil) }
 	if target.computed && property.typ != .numeric_literal {
 		temporary = b.lower_value_to_temporary(&InstructionValue{
@@ -227,7 +228,7 @@ fn (mut b HIRBuilder) assign_member(loc SourceLocation, kind InstructionKind, ta
 
 // pattern_place gives the place of an identifier of a pattern, or nil when it has none (with an error).
 fn (mut b HIRBuilder) pattern_place(loc SourceLocation, kind InstructionKind, identifier &Node) !&Place {
-	place, found := b.lower_identifier_for_assignment(loc, kind, identifier)!
+	place, found := unsafe { b.lower_identifier_for_assignment(loc, kind, identifier) }!
 	if found == .global {
 		b.record_todo('Expected reassignment of globals to enable forceTemporaries', loc)!
 	}
@@ -282,7 +283,7 @@ fn (mut b HIRBuilder) assign_array_pattern(loc SourceLocation, kind InstructionK
 			continue
 		}
 		item_kind := if element.typ == .rest_element { ItemKind.spread } else { ItemKind.place }
-		path := if item_kind == .spread { element.get(.argument) } else { element }
+		path := if item_kind == .spread { unsafe { element.get(.argument) } } else { element }
 		mut place := unsafe { &Place(nil) }
 		if path.typ == .identifier && !force_temporaries
 			&& (!destructure || !b.is_store_context(path)) {
@@ -313,8 +314,8 @@ fn (mut b HIRBuilder) assign_object_pattern(loc SourceLocation, kind Instruction
 	if kind == .reassign {
 		for property in nodes {
 			if property.typ == .rest_element || (property.typ == .object_property
-				&& (property.get(.value).typ != .identifier
-					|| isnil(b.resolve_identifier(property.get(.value))!.identifier))) {
+				&& (unsafe { property.get(.value).typ } != .identifier
+					|| isnil(b.resolve_identifier(unsafe { property.get(.value) })!.identifier))) {
 				force_temporaries = true
 				break
 			}
@@ -322,7 +323,7 @@ fn (mut b HIRBuilder) assign_object_pattern(loc SourceLocation, kind Instruction
 	}
 	for property in nodes {
 		if property.typ == .rest_element {
-			argument := property.get(.argument)
+			argument := unsafe { property.get(.argument) }
 			if argument.typ != .identifier {
 				b.record_todo('(BuildHIR::lowerAssignment) Handle ${argument.typ.name()} rest element in ObjectPattern',
 					argument.loc)!
@@ -355,7 +356,7 @@ fn (mut b HIRBuilder) assign_object_pattern(loc SourceLocation, kind Instruction
 		if !ok {
 			continue
 		}
-		element := property.get(.value)
+		element := unsafe { property.get(.value) }
 		if !element.is(.l_val) {
 			b.record_todo('(BuildHIR::lowerAssignment) Expected object property value to be an LVal, got: ${element.typ.name()}',
 				element.loc)!
@@ -389,7 +390,7 @@ fn (mut b HIRBuilder) assign_with_default(kind InstructionKind, target &Node, va
 	continuation := b.reserve(b.current_block_kind())
 	consequent := b.reserve(.value)
 	mut saved := b.begin(consequent)
-	default_value := b.lower_reorderable_expression(target.get(.right))!
+	default_value := b.lower_reorderable_expression(unsafe { target.get(.right) })!
 	b.store_const(temp, default_value.clone(), loc)
 	b.end(saved, goto_terminal(continuation.id, .break_, loc))
 	alternate := b.reserve(.value)
@@ -418,5 +419,5 @@ fn (mut b HIRBuilder) assign_with_default(kind InstructionKind, target &Node, va
 		fallthrough: continuation.id
 		loc:         loc
 	}, continuation)
-	return b.lower_assignment(loc, kind, target.get(.left), temp, destructure)
+	return b.lower_assignment(loc, kind, unsafe { target.get(.left) }, temp, destructure)
 }

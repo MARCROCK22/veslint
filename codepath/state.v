@@ -130,6 +130,7 @@ fn (mut a Analyzer) add_thrown_of_code_path(cp int, segs []int) {
 }
 
 // get_continue_context is getContinueContext.
+@[unsafe]
 fn (s &State) get_continue_context(label string) &LoopContext {
 	if label == '' {
 		return s.loop
@@ -145,6 +146,7 @@ fn (s &State) get_continue_context(label string) &LoopContext {
 }
 
 // get_break_context is getBreakContext.
+@[unsafe]
 fn (s &State) get_break_context(label string) &BreakContext {
 	mut c := s.brk
 	for !isnil(c) {
@@ -157,6 +159,7 @@ fn (s &State) get_break_context(label string) &BreakContext {
 }
 
 // get_return_context is getReturnContext; nil stands for the state itself.
+@[unsafe]
 fn (s &State) get_return_context() &TryContext {
 	mut c := s.try_ctx
 	for !isnil(c) {
@@ -169,6 +172,7 @@ fn (s &State) get_return_context() &TryContext {
 }
 
 // get_throw_context is getThrowContext; nil stands for the state itself.
+@[unsafe]
 fn (s &State) get_throw_context() &TryContext {
 	mut c := s.try_ctx
 	for !isnil(c) {
@@ -183,7 +187,7 @@ fn (s &State) get_throw_context() &TryContext {
 // add_returned is `getReturnContext(state).returnedForkContext.add(segs)`.
 fn (mut a Analyzer) add_returned(segs []int) {
 	st := a.st()
-	mut c := st.get_return_context()
+	mut c := unsafe { st.get_return_context() }
 	if isnil(c) {
 		a.add_returned_of_code_path(st.cp, segs)
 	} else {
@@ -194,7 +198,7 @@ fn (mut a Analyzer) add_returned(segs []int) {
 // add_thrown is `getThrowContext(state).thrownForkContext.add(segs)`.
 fn (mut a Analyzer) add_thrown(segs []int) {
 	st := a.st()
-	mut c := st.get_throw_context()
+	mut c := unsafe { st.get_throw_context() }
 	if isnil(c) {
 		a.add_thrown_of_code_path(st.cp, segs)
 	} else {
@@ -623,7 +627,7 @@ fn (mut a Analyzer) make_first_throwable_path_in_try_or_catch_block() {
 	if !a.fork_reachable(fork) {
 		return
 	}
-	mut context := st.get_throw_context()
+	mut context := unsafe { st.get_throw_context() }
 	if isnil(context) || !context.thrown_fork.empty() {
 		return
 	}
@@ -888,7 +892,7 @@ fn (mut a Analyzer) make_break(label string) {
 	if !a.fork_reachable(fork) {
 		return
 	}
-	mut context := st.get_break_context(label)
+	mut context := unsafe { st.get_break_context(label) }
 	if !isnil(context) {
 		a.fork_add(mut context.broken, fork.head())
 	}
@@ -902,7 +906,7 @@ fn (mut a Analyzer) make_continue(label string) {
 	if !a.fork_reachable(fork) {
 		return
 	}
-	mut context := st.get_continue_context(label)
+	mut context := unsafe { st.get_continue_context(label) }
 	if !isnil(context) {
 		if dest := context.continue_dest {
 			a.make_looped(fork.head(), dest)

@@ -463,7 +463,7 @@ fn (mut c BabelConverter) convert_node(i int) &Node {
 		.ts_as_expression, .ts_satisfies_expression {
 			mut n := c.new_node(same_types[int(typ)], i)
 			c.copy_key(mut n, .expression, i)
-			c.set(mut n, .type_annotation, c.cast_type(i))
+			c.set(mut n, .type_annotation, unsafe { c.cast_type(i) })
 			return n
 		}
 		.jsx_attribute {
@@ -577,6 +577,7 @@ fn (mut c BabelConverter) convert_node(i int) &Node {
 
 // cast_type is the type of `x as T`. Babel has a node for the parentheses around it, and for the
 // compiler that is an unknown type; ESTree has none. (A comment between them hides them here.)
+@[unsafe]
 fn (mut c BabelConverter) cast_type(i int) &Node {
 	annotation := c.t.node(i, .type_annotation) or { return unsafe { nil } }
 	expression := c.t.node(i, .expression) or { return unsafe { nil } }

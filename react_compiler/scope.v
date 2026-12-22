@@ -60,6 +60,7 @@ pub fn (n &Node) is_scope() bool {
 }
 
 // scope_of is `path.scope`: the scope of the node, its own if it makes one.
+@[unsafe]
 pub fn (n &Node) scope_of() &Scope {
 	if !isnil(n.scope) {
 		return n.scope
@@ -87,6 +88,7 @@ pub fn (n &Node) is_method() bool {
 	return n.typ in [.object_method, .class_method, .class_private_method]
 }
 
+@[unsafe]
 pub fn (s &Scope) parent() &Scope {
 	mut at := s.block
 	for {
@@ -106,6 +108,7 @@ pub fn (s &Scope) parent() &Scope {
 }
 
 // get_binding is getBinding; nil when the name is not bound.
+@[unsafe]
 pub fn (s &Scope) get_binding(name string) &Binding {
 	mut scope := unsafe { s }
 	mut previous := unsafe { &Node(nil) }
@@ -128,12 +131,13 @@ pub fn (s &Scope) get_binding(name string) &Binding {
 pub fn (s &Scope) program() &Scope {
 	mut scope := unsafe { s }
 	for scope.block.typ != .program {
-		scope = scope.parent()
+		scope = unsafe { scope.parent() }
 	}
 	return scope
 }
 
 // function_parent is getFunctionParent; nil at the top level.
+@[unsafe]
 pub fn (s &Scope) function_parent() &Scope {
 	mut scope := unsafe { s }
 	for !isnil(scope) {
@@ -148,13 +152,13 @@ pub fn (s &Scope) function_parent() &Scope {
 fn (s &Scope) block_parent() &Scope {
 	mut scope := unsafe { s }
 	for !scope.block.is(.block_parent) {
-		scope = scope.parent()
+		scope = unsafe { scope.parent() }
 	}
 	return scope
 }
 
 fn (s &Scope) function_or_program() &Scope {
-	parent := s.function_parent()
+	parent := unsafe { s.function_parent() }
 	return if isnil(parent) { s.program() } else { parent }
 }
 
@@ -172,41 +176,41 @@ pub fn outer_binding_identifiers(node &Node) []&Node {
 				ids << id
 			}
 			.export_default_declaration, .export_named_declaration {
-				declaration := id.get(.declaration)
+				declaration := unsafe { id.get(.declaration) }
 				if !isnil(declaration) && declaration.is(.declaration) {
 					search << declaration
 				}
 			}
 			.function_declaration, .class_declaration, .class_expression, .variable_declarator,
 			.ts_import_equals_declaration {
-				search << id.get(.id)
+				search << unsafe { id.get(.id) }
 			}
 			.catch_clause {
-				search << id.get(.param)
+				search << unsafe { id.get(.param) }
 			}
 			.labeled_statement {
-				search << id.get(.label)
+				search << unsafe { id.get(.label) }
 			}
 			.unary_expression, .update_expression, .rest_element {
-				search << id.get(.argument)
+				search << unsafe { id.get(.argument) }
 			}
 			.assignment_expression, .assignment_pattern, .for_in_statement, .for_of_statement {
-				search << id.get(.left)
+				search << unsafe { id.get(.left) }
 			}
 			.import_specifier, .import_namespace_specifier, .import_default_specifier {
-				search << id.get(.local)
+				search << unsafe { id.get(.local) }
 			}
 			.import_declaration {
 				search << id.list(.specifiers)
 			}
 			.export_specifier, .export_namespace_specifier {
-				search << id.get(.exported)
+				search << unsafe { id.get(.exported) }
 			}
 			.arrow_function_expression, .object_method, .class_method, .class_private_method {
 				search << id.list(.params)
 			}
 			.object_property {
-				search << id.get(.value)
+				search << unsafe { id.get(.value) }
 			}
 			.array_pattern {
 				search << id.list(.elements)
@@ -236,19 +240,19 @@ fn assignment_identifiers(node &Node) []&Node {
 			.identifier { ids << id }
 			.array_pattern { search << id.list(.elements) }
 			.assignment_expression, .assignment_pattern, .for_in_statement, .for_of_statement {
-				search << id.get(.left)
+				search << unsafe { id.get(.left) }
 			}
 			.object_pattern { search << id.list(.properties) }
-			.object_property { search << id.get(.value) }
-			.rest_element, .update_expression { search << id.get(.argument) }
+			.object_property { search << unsafe { id.get(.value) } }
+			.rest_element, .update_expression { search << unsafe { id.get(.argument) } }
 			.unary_expression {
 				if id.operator == 'delete' {
-					search << id.get(.argument)
+					search << unsafe { id.get(.argument) }
 				}
 			}
 			.ts_as_expression, .ts_satisfies_expression, .ts_type_assertion,
 			.ts_non_null_expression {
-				search << id.get(.expression)
+				search << unsafe { id.get(.expression) }
 			}
 			else {}
 		}
@@ -264,7 +268,7 @@ mut:
 // crawl makes the scopes of a file and their bindings. Gives the error Babel throws for a duplicate
 // declaration.
 pub fn crawl(file &Node) ! {
-	mut program := file.get(.program)
+	mut program := unsafe { file.get(.program) }
 	program.scope = &Scope{
 		block: program
 	}
@@ -301,19 +305,19 @@ fn (mut c Crawler) visit(node &Node) {
 	}
 	match n.typ {
 		.for_statement {
-			init := n.get(.init)
+			init := unsafe { n.get(.init) }
 			if init.is_var() {
 				c.register(mut n.scope.function_or_program(), .var_, init, init)
 			}
 		}
 		.for_in_statement, .for_of_statement {
-			left := n.get(.left)
+			left := unsafe { n.get(.left) }
 			if left.is_var() {
 				c.register(mut n.scope.function_or_program(), .var_, left, left)
 			}
 		}
 		.import_declaration {
-			mut scope := n.scope_of().block_parent()
+			mut scope := unsafe { n.scope_of().block_parent() }
 			for s in n.list(.specifiers) {
 				is_type := n.kind in ['type', 'typeof'] || s.kind in ['type', 'typeof']
 				c.register(mut scope, if is_type {
@@ -325,41 +329,41 @@ fn (mut c Crawler) visit(node &Node) {
 			}
 		}
 		.ts_import_equals_declaration {
-			c.register(mut n.scope_of().block_parent(), .unknown, n, n)
+			unsafe { c.register(mut n.scope_of().block_parent(), .unknown, n, n) }
 		}
 		.variable_declaration {
 			mut scope := if n.kind == 'var' {
-				n.scope_of().function_or_program()
+				unsafe { n.scope_of().function_or_program() }
 			} else {
-				n.scope_of().block_parent()
+				unsafe { n.scope_of().block_parent() }
 			}
 			c.register(mut scope, declaration_kind(n), n, n)
 		}
 		.function_declaration {
-			c.register(mut n.scope.parent().block_parent(), .hoisted, n.get(.id), n)
+			unsafe { c.register(mut n.scope.parent().block_parent(), .hoisted, n.get(.id), n) }
 		}
 		.class_declaration {
-			id := n.get(.id)
+			id := unsafe { n.get(.id) }
 			if !n.declare {
-				c.register(mut n.scope.parent().block_parent(), .let_, n, n)
+				unsafe { c.register(mut n.scope.parent().block_parent(), .let_, n, n) }
 			}
 			if !isnil(id) {
-				binding := n.scope.parent().get_binding(id.name)
+				binding := unsafe { n.scope.parent().get_binding(id.name) }
 				if !isnil(binding) {
 					n.scope.bindings[id.name] = binding
 				}
 			}
 		}
 		.labeled_statement {
-			mut scope := n.scope_of().block_parent()
-			scope.labels[n.get(.label).name] = true
+			mut scope := unsafe { n.scope_of().block_parent() }
+			scope.labels[unsafe { n.get(.label).name }] = true
 		}
 		.catch_clause {
 			c.register(mut n.scope, .let_, n, n)
 		}
 		.class_expression {
 			if n.has(.id) {
-				c.register(mut n.scope, .local, n.get(.id), n)
+				c.register(mut n.scope, .local, unsafe { n.get(.id) }, n)
 			}
 		}
 		else {}
@@ -369,7 +373,7 @@ fn (mut c Crawler) visit(node &Node) {
 			c.register(mut n.scope, .param, param, param)
 		}
 		if n.typ == .function_expression && n.has(.id) {
-			c.register(mut n.scope, .local, n.get(.id), n)
+			c.register(mut n.scope, .local, unsafe { n.get(.id) }, n)
 		}
 	}
 	c.children(n)
@@ -482,7 +486,7 @@ pub fn (n &Node) is_referenced_identifier() bool {
 
 // rename is Scope.rename: the binding and the uses of the name get another, in the tree too.
 pub fn (s &Scope) rename(old_name string, new_name string) {
-	mut binding := s.get_binding(old_name)
+	mut binding := unsafe { s.get_binding(old_name) }
 	if isnil(binding) {
 		return
 	}
@@ -515,9 +519,9 @@ fn rename_in(node &Node, binding &Binding, old_name string, new_name string) {
 		n.name = new_name
 	}
 	if n.typ == .object_property && n.shorthand {
-		key := n.get(.key)
+		key := unsafe { n.get(.key) }
 		if key.typ == .identifier && key.name in [old_name, new_name] {
-			bound := n.scope_of().get_binding(key.name)
+			bound := unsafe { n.scope_of().get_binding(key.name) }
 			if !isnil(bound) && voidptr(bound.identifier) == voidptr(binding.identifier) {
 				n.shorthand = false
 			}
@@ -540,11 +544,11 @@ fn rename_in(node &Node, binding &Binding, old_name string, new_name string) {
 		}
 	}
 	if !isnil(n.scope) {
-		bound := n.scope.get_binding(old_name)
+		bound := unsafe { n.scope.get_binding(old_name) }
 		if isnil(bound) || voidptr(bound.identifier) != voidptr(binding.identifier) {
 			// Another variable with the name, or none: only what is outside the scope of the node.
 			if n.is_method() && n.typ != .class_private_method && n.computed {
-				rename_in(n.get(.key), binding, old_name, new_name)
+				rename_in(unsafe { n.get(.key) }, binding, old_name, new_name)
 			}
 			if n.is(.function) {
 				if own := n.scope.bindings[old_name] {
@@ -556,7 +560,7 @@ fn rename_in(node &Node, binding &Binding, old_name string, new_name string) {
 				}
 			}
 			if n.typ == .switch_statement {
-				rename_in(n.get(.discriminant), binding, old_name, new_name)
+				rename_in(unsafe { n.get(.discriminant) }, binding, old_name, new_name)
 			}
 			return
 		}

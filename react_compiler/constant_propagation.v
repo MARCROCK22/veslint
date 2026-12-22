@@ -47,7 +47,7 @@ fn (mut c Constants) apply(mut func HIRFunction) !bool {
 	mut changed := false
 	for _, mut block in func.body.blocks {
 		for phi in block.phis {
-			value := c.evaluate_phi(phi)
+			value := unsafe { c.evaluate_phi(phi) }
 			if !isnil(value) {
 				c.values[phi.place.identifier.id] = value
 			}
@@ -57,7 +57,7 @@ fn (mut c Constants) apply(mut func HIRFunction) !bool {
 				continue // the value of the sequence
 			}
 			mut instr := unsafe { item }
-			value := c.evaluate_instruction(mut instr)!
+			value := unsafe { c.evaluate_instruction(mut instr)! }
 			if !isnil(value) {
 				c.values[instr.lvalue.identifier.id] = value
 			}
@@ -96,6 +96,7 @@ fn (c &Constants) primitive(place &Place) ?PrimitiveValue {
 	return value.primitive
 }
 
+@[unsafe]
 fn (c &Constants) evaluate_phi(phi &Phi) &InstructionValue {
 	mut value := unsafe { &InstructionValue(nil) }
 	for _, operand in phi.operands {
@@ -141,6 +142,7 @@ fn (c &Constants) property_of(place &Place) ?PropertyLiteral {
 }
 
 // evaluate_instruction is the known value of an instruction, or nil. It also rewrites the instruction.
+@[unsafe]
 fn (mut c Constants) evaluate_instruction(mut instr Instruction) !&InstructionValue {
 	value := instr.value
 	match value.kind {

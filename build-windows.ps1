@@ -18,8 +18,8 @@ Set-Location $PSScriptRoot
 # V at a commit of github.com/vlang/v (an older V does not parse the project), bootstrapped as its
 # GNUmakefile does on Windows, from the C of the vlang/vc commit generated from that commit (its
 # paths made portable by vc_compat_uint.ps1), with patches/v.patch: no other V is needed.
-$vCommit = '841595141fbb045527fd0ac986e8b6cb8aee5bcb'
-$vcCommit = '45add16eb714cb4bd00acff989cd40b28185fc1f'
+$vCommit = 'd64aefcd96599314b4d8c5b5ce6bb821abbf0795'
+$vcCommit = '9fa34238aa72221d443658b28455007480be0389'
 $v = 'vendor/v/v.exe'
 if (-not (Test-Path $v)) {
 	git init --quiet vendor/v

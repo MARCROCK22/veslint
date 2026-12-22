@@ -254,7 +254,7 @@ fn (mut p Parser) resolve_group(group int, element &Node, after []int, mut conte
 			continue
 		}
 		mut elements := []&Node{}
-		node := p.word_to_element(word, mut context)!
+		node := unsafe { p.word_to_element(word, mut context)! }
 		if !isnil(node) {
 			elements << node
 		}
@@ -508,7 +508,7 @@ fn (mut p Parser) create_backreference(element int, mut context ParserContext) !
 			}
 			if p.always_after_group(element) {
 				return Parsed{
-					node: p.word_to_element(constant.word, mut context)!
+					node: unsafe { p.word_to_element(constant.word, mut context)! }
 				}
 			}
 		}
@@ -579,6 +579,7 @@ fn remove_edge_assertions(mut node Node, ahead bool) {
 }
 
 // word_to_element gives nil for the empty word.
+@[unsafe]
 fn (mut p Parser) word_to_element(word []&CharSet, mut context ParserContext) !&Node {
 	if word.len == 0 {
 		return unsafe { nil }

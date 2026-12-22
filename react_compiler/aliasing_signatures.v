@@ -50,6 +50,7 @@ fn mutates_iterator(place &Place) bool {
 }
 
 // get_function_call_signature is the signature of a callee, or nil.
+@[unsafe]
 pub fn get_function_call_signature(env &Environment, t &Type) !&FunctionSignature {
 	if t.kind != .function {
 		return unsafe { nil }
@@ -113,7 +114,7 @@ fn (c &InferenceContext) compute_signature_for_instruction(instr &Instruction) !
 				mutates_function: value.kind == .call_expression
 				args:             value.args
 				into:             lvalue
-				signature:        get_function_call_signature(c.env, callee.identifier.type_)!
+				signature:        unsafe { get_function_call_signature(c.env, callee.identifier.type_)! }
 				loc:              value.loc
 			}
 		}
@@ -408,7 +409,7 @@ fn (mut c InferenceContext) are_arguments_immutable_and_non_mutating(state &Infe
 		}
 		place := arg.place
 		if arg.kind == .place && place.identifier.type_.kind == .function {
-			signature := c.env.get_function_signature(place.identifier.type_)!
+			signature := unsafe { c.env.get_function_signature(place.identifier.type_)! }
 			if !isnil(signature) {
 				for effect in signature.positional_params {
 					if is_known_mutable_effect(effect)! {

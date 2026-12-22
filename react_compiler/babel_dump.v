@@ -9,7 +9,7 @@ pub fn dump_babel(t &estree.EsTree) !string {
 	file := babel_file(t, false)!
 	crawl(file)!
 	mut out := strings.new_builder(t.src.len * 4)
-	dump_babel_node(file.get(.program), 'program', 0, mut out)
+	dump_babel_node(unsafe { file.get(.program) }, 'program', 0, mut out)
 	return out.str()
 }
 
@@ -57,7 +57,7 @@ fn dump_babel_node(n &Node, key string, depth int, mut out strings.Builder) {
 		}
 	}
 	if n.typ in [.identifier, .jsx_identifier] && n.is_referenced_identifier() {
-		binding := n.scope_of().get_binding(n.name)
+		binding := unsafe { n.scope_of().get_binding(n.name) }
 		out.write_string(if isnil(binding) {
 			' => global'
 		} else {

@@ -70,6 +70,7 @@ pub fn (n &Node) is(alias Alias) bool {
 }
 
 // get is `path.get(key)` for a child that is one node; nil when there is none.
+@[unsafe]
 pub fn (n &Node) get(key Key) &Node {
 	for p in n.props {
 		if p.key == key {
@@ -81,7 +82,7 @@ pub fn (n &Node) get(key Key) &Node {
 
 // has: the node has a child there.
 pub fn (n &Node) has(key Key) bool {
-	return !isnil(n.get(key))
+	return !isnil(unsafe { n.get(key) })
 }
 
 // list is `path.get(key)` for an array of nodes. Its nil items are holes.

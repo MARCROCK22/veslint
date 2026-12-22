@@ -18,7 +18,7 @@ fn validate_locals_not_reassigned_after_render(func &HIRFunction) ! {
 	mut l := LocalReassignments{
 		env: func.env
 	}
-	reassignment := l.context_reassignment(func, false, false)!
+	reassignment := unsafe { l.context_reassignment(func, false, false)! }
 	if isnil(reassignment) {
 		return
 	}
@@ -31,6 +31,7 @@ fn validate_locals_not_reassigned_after_render(func &HIRFunction) ! {
 }
 
 // context_reassignment is the place that a function of `func` reassigns when it should not, or nil.
+@[unsafe]
 fn (mut l LocalReassignments) context_reassignment(func &HIRFunction, is_function_expression bool, is_async bool) !&Place {
 	mut reassigning := map[int]&Place{} // by the identifier of the function
 	for _, block in func.body.blocks {
@@ -129,7 +130,7 @@ fn (l &LocalReassignments) escaping_operands(value &InstructionValue) ![]&Place 
 		.tagged_template_expression { value.tag }
 		else { return each_instruction_value_operand(value) }
 	}
-	signature := get_function_call_signature(l.env, callee.identifier.type_)!
+	signature := unsafe { get_function_call_signature(l.env, callee.identifier.type_)! }
 	if isnil(signature) || !signature.no_alias {
 		return each_instruction_value_operand(value)
 	}

@@ -3,8 +3,8 @@
 # github.com/vlang/v, with patches/v.patch, and the commit of github.com/vlang/vc generated from it
 # (also in build-windows.ps1).
 set -euo pipefail
-v_commit=841595141fbb045527fd0ac986e8b6cb8aee5bcb
-vc_commit=45add16eb714cb4bd00acff989cd40b28185fc1f
+v_commit=d64aefcd96599314b4d8c5b5ce6bb821abbf0795
+vc_commit=9fa34238aa72221d443658b28455007480be0389
 dir=${1:-vendor/v}
 patch=$(cd "$(dirname "$0")/.." && pwd)/patches/v.patch
 git init -q "$dir"

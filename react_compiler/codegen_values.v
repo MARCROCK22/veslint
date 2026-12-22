@@ -138,6 +138,7 @@ fn assignment_expression(left &CodeNode, right &CodeNode) &CodeNode {
 
 // source_node is a node of the file. The ones that a check can look into, or compare with a node that is made
 // here, have the same fields as these.
+@[unsafe]
 fn source_node(node &Node) &CodeNode {
 	if isnil(node) {
 		return unsafe { nil }
@@ -166,7 +167,7 @@ fn source_node(node &Node) &CodeNode {
 // value is codegenInstructionValue.
 fn (mut g Codegen) value(value &InstructionValue) !&CodeNode {
 	if value.kind == .unsupported_node {
-		return source_node(value.node)
+		return unsafe { source_node(value.node) }
 	}
 	// What upstream does with the place of the node is the same for all of them: the value of a LoadLocal, which
 	// is the node of another instruction, gets it too.

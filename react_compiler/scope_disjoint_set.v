@@ -11,7 +11,7 @@ mut:
 // join is union: the group of the first scope takes the others.
 fn (mut g ScopeGroups) join(scopes ...&ReactiveScope) {
 	first := scopes[0]
-	mut root := g.find(first)
+	mut root := unsafe { g.find(first) }
 	if isnil(root) {
 		root = first
 		g.entries[voidptr(first)] = first
@@ -31,6 +31,7 @@ fn (mut g ScopeGroups) join(scopes ...&ReactiveScope) {
 }
 
 // find is the scope that stands for the group of a scope, or nil when it is in none.
+@[unsafe]
 fn (mut g ScopeGroups) find(scope &ReactiveScope) &ReactiveScope {
 	mut root := g.entries[voidptr(scope)] or { return unsafe { nil } }
 	mut current := scope
@@ -58,7 +59,7 @@ fn (mut g ScopeGroups) each() []ScopeGroup {
 	mut groups := []ScopeGroup{cap: g.entries.len}
 	for key in g.entries.keys() {
 		scope := unsafe { &ReactiveScope(key) }
-		groups << ScopeGroup{scope, g.find(scope)}
+		groups << ScopeGroup{scope, unsafe { g.find(scope) }}
 	}
 	return groups
 }

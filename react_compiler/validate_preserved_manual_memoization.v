@@ -167,7 +167,7 @@ fn (mut v PreservedMemoization) record_deps_in_value(value &InstructionValue) ! 
 			v.record_deps_in_value(value.right_value)!
 		}
 		else {
-			collect_maybe_memo_dependencies(value, mut v.temporaries, false)
+			unsafe { collect_maybe_memo_dependencies(value, mut v.temporaries, false) }
 			if value.kind !in [.store_local, .store_context, .destructure] {
 				return
 			}

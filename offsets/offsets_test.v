@@ -116,8 +116,8 @@ fn test_app_declarations_found_by_tree_sitter() {
 
 fn test_app_display_positions() {
 	src := read_app()
-	offsets, display := utf16_positions(src, declared(src))
-	assert offsets == app_expected.map(it.utf16)
+	units, display := utf16_positions(src, declared(src))
+	assert units == app_expected.map(it.utf16)
 	assert display.map(it.line) == app_expected.map(it.line)
 	assert display.map(it.col) == app_expected.map(it.col)
 }

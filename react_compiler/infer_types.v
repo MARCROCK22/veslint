@@ -265,7 +265,7 @@ fn (mut u Unifier) unify(a &Type, b &Type) ! {
 		property := if isnil(b.property_name.computed) {
 			u.env.get_property_type(object, b.property_name.literal)!
 		} else {
-			u.env.get_fallthrough_property_type(object)!
+			unsafe { u.env.get_fallthrough_property_type(object)! }
 		}
 		if !isnil(property) {
 			u.unify(a, property)!
@@ -308,7 +308,7 @@ fn (mut u Unifier) bind_variable(v &Type, t &Type) ! {
 			if isnil(candidate) {
 				candidate = resolved
 			} else if !type_equals(resolved, candidate) {
-				candidate = try_union_types(resolved, candidate)
+				candidate = unsafe { try_union_types(resolved, candidate) }
 				if isnil(candidate) {
 					break
 				}
@@ -459,6 +459,7 @@ fn is_ref_like_name(t &Type) bool {
 	return true
 }
 
+@[unsafe]
 fn try_union_types(a &Type, b &Type) &Type {
 	mut readonly := unsafe { a }
 	mut other := unsafe { b }

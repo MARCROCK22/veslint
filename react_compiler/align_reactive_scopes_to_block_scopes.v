@@ -31,7 +31,7 @@ fn (b &BasicBlock) first_id() int {
 }
 
 fn (mut a ScopeAligner) record_place(id int, place &Place, node &ValueBlockNode) {
-	scope := get_place_scope(id, place)
+	scope := unsafe { get_place_scope(id, place) }
 	if isnil(scope) {
 		return
 	}

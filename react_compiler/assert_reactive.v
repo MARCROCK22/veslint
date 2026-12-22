@@ -50,7 +50,7 @@ mut:
 }
 
 fn (mut v InstructionsInScopes) visit_place(id int, place &Place) ! {
-	scope := get_place_scope(id, place)
+	scope := unsafe { get_place_scope(id, place) }
 	if !isnil(scope) && scope.id in v.scopes && scope.id !in v.active {
 		return invariant_error('Encountered an instruction that should be part of a scope, but where that scope has already completed',
 			'Instruction [${id}] is part of scope @${scope.id}, but that scope has already completed',

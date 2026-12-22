@@ -47,6 +47,7 @@ fn unexpected_null() IError {
 }
 
 // match_optional_test_block reads the block `t = test.property; result = t`; nil when it is not one.
+@[unsafe]
 fn match_optional_test_block(terminal &Terminal, body &HIR) !&OptionalTestBlock {
 	consequent := body.block(terminal.consequent)
 	if isnil(consequent) {
@@ -149,7 +150,7 @@ fn (mut c OptionalChains) visit_optional(optional &BasicBlock, body &HIR, outer_
 		return invariant_error('[OptionalChainDeps] Unexpected instructions an inner optional block. This indicates that the compiler may be incorrectly concatenating two unrelated optional chains',
 			'', terminal.loc)
 	}
-	matched := match_optional_test_block(test, body)!
+	matched := unsafe { match_optional_test_block(test, body)! }
 	if isnil(matched) {
 		return no_id
 	}

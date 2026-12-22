@@ -216,7 +216,7 @@ fn (mut g Codegen) statements(block []&ReactiveStatement, mut out []&CodeNode) !
 	for item in block {
 		match item.kind {
 			.instruction {
-				statement := g.instruction(item.instruction)!
+				statement := unsafe { g.instruction(item.instruction)! }
 				if !isnil(statement) {
 					out << statement
 				}
@@ -230,7 +230,7 @@ fn (mut g Codegen) statements(block []&ReactiveStatement, mut out []&CodeNode) !
 				g.undo_temp(mark)
 			}
 			.terminal {
-				statement := g.terminal(item.terminal)!
+				statement := unsafe { g.terminal(item.terminal)! }
 				if isnil(statement) {
 					continue
 				}
@@ -314,6 +314,7 @@ fn (mut g Codegen) todo(reason string, loc SourceLocation) ! {
 }
 
 // terminal is codegenTerminal; nil is null.
+@[unsafe]
 fn (mut g Codegen) terminal(t &ReactiveTerminal) !&CodeNode {
 	match t.kind {
 		.break_, .continue_ {
@@ -482,6 +483,7 @@ fn (mut g Codegen) for_init(init &InstructionValue) ! {
 }
 
 // instruction is codegenInstructionNullable; nil is null.
+@[unsafe]
 fn (mut g Codegen) instruction(instr &Instruction) !&CodeNode {
 	value := instr.value
 	match value.kind {
@@ -508,6 +510,7 @@ fn (mut g Codegen) instruction(instr &Instruction) !&CodeNode {
 	}
 }
 
+@[unsafe]
 fn (mut g Codegen) store(instr &Instruction) !&CodeNode {
 	value := instr.value
 	mut kind := value.lvalue.kind
@@ -597,6 +600,7 @@ fn (mut g Codegen) store(instr &Instruction) !&CodeNode {
 }
 
 // value_statement is codegenInstruction; nil is an EmptyStatement, which nobody keeps.
+@[unsafe]
 fn (mut g Codegen) value_statement(instr &Instruction, value &CodeNode) !&CodeNode {
 	if value.typ.is(.statement) {
 		return if value.typ == .empty_statement { unsafe { &CodeNode(nil) } } else { value }
