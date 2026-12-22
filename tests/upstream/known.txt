@@ -453,7 +453,6 @@ eslint	no-misleading-character-class/v14	ESLint 10.15 and veslint resolve the gl
 veslint	no-misleading-character-class/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
 eslint	no-misleading-character-class/i113	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
 veslint	no-misleading-character-class/i113	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	no-misleading-character-class/v44	the code has a lone surrogate, which a UTF-8 file cannot hold
 eslint	no-misleading-character-class/i116	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-misleading-character-class/i116	TypeScript does not allow octal escapes in strings: veslint gives the string no value
 # C11: typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict, and reads a 'use strict'
@@ -583,10 +582,6 @@ eslint	prefer-readonly-parameter-types/i12	a JavaScript file, which the program 
 veslint	prefer-readonly-parameter-types/i12	a JavaScript file; veslint lints only TypeScript
 eslint	prefer-readonly-parameter-types/i13	a JavaScript file, which the program of the fixtures does not have: no types, no problem
 veslint	prefer-readonly-parameter-types/i13	a JavaScript file; veslint lints only TypeScript
-veslint	escape-case/r2/v19	the code has a lone surrogate, which a UTF-8 file cannot hold
-veslint	escape-case/r2/i21	the code has a lone surrogate, which a UTF-8 file cannot hold
-veslint	escape-case/r3/v17	the code has a lone surrogate, which a UTF-8 file cannot hold
-veslint	escape-case/r3/i19	the code has a lone surrogate, which a UTF-8 file cannot hold
 # eslint-plugin-unicorn: no-useless-switch-case keeps `case undefined` and `case null` in a TypeScript
 # file (isTypeScriptFile), where they may narrow the type; the test lints these cases as JavaScript.
 eslint	no-useless-switch-case/r0/i0	a TypeScript file: `case undefined` and `case null` are kept
@@ -1593,8 +1588,6 @@ veslint	sort-array-includes/v21	locales: zh-CN, which veslint does not collate
 veslint	sort-array-includes/v47	locales: zh-CN, which veslint does not collate
 # perfectionist: an alphabet with lone surrogates (Alphabet.generateRecommendedAlphabet), which
 # veslint's JSON reader (json2) refuses in the configuration.
-veslint	sort-array-includes/v76	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-array-includes/i133	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-sets: as for sort-array-includes.
 eslint	sort-sets/i134	disables rule-to-test/sort-sets, the name the tester gives the rule
 veslint	sort-sets/i134	disables rule-to-test/sort-sets, the name the tester gives the rule
@@ -1612,8 +1605,6 @@ eslint	sort-sets/i141	disables rule-to-test/sort-sets, the name the tester gives
 veslint	sort-sets/i141	disables rule-to-test/sort-sets, the name the tester gives the rule
 veslint	sort-sets/v19	locales: zh-CN, which veslint does not collate
 veslint	sort-sets/v40	locales: zh-CN, which veslint does not collate
-veslint	sort-sets/v64	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-sets/i122	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-maps: as for sort-array-includes.
 eslint	sort-maps/i115	disables rule-to-test/sort-maps, the name the tester gives the rule
 veslint	sort-maps/i115	disables rule-to-test/sort-maps, the name the tester gives the rule
@@ -1631,8 +1622,6 @@ eslint	sort-maps/i123	disables rule-to-test/sort-maps, the name the tester gives
 veslint	sort-maps/i123	disables rule-to-test/sort-maps, the name the tester gives the rule
 veslint	sort-maps/v17	locales: zh-CN, which veslint does not collate
 veslint	sort-maps/v42	locales: zh-CN, which veslint does not collate
-veslint	sort-maps/v71	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-maps/i103	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-union-types: as for sort-array-includes.
 eslint	sort-union-types/i149	disables rule-to-test/sort-union-types, the name the tester gives the rule
 veslint	sort-union-types/i149	disables rule-to-test/sort-union-types, the name the tester gives the rule
@@ -1650,8 +1639,6 @@ eslint	sort-union-types/i156	disables rule-to-test/sort-union-types, the name th
 veslint	sort-union-types/i156	disables rule-to-test/sort-union-types, the name the tester gives the rule
 veslint	sort-union-types/v12	locales: zh-CN, which veslint does not collate
 veslint	sort-union-types/v33	locales: zh-CN, which veslint does not collate
-veslint	sort-union-types/v58	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-union-types/i137	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-intersection-types: as for sort-array-includes.
 eslint	sort-intersection-types/i145	disables rule-to-test/sort-intersection-types, the name the tester gives the rule
 veslint	sort-intersection-types/i145	disables rule-to-test/sort-intersection-types, the name the tester gives the rule
@@ -1669,8 +1656,6 @@ eslint	sort-intersection-types/i152	disables rule-to-test/sort-intersection-type
 veslint	sort-intersection-types/i152	disables rule-to-test/sort-intersection-types, the name the tester gives the rule
 veslint	sort-intersection-types/v12	locales: zh-CN, which veslint does not collate
 veslint	sort-intersection-types/v40	locales: zh-CN, which veslint does not collate
-veslint	sort-intersection-types/v65	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-intersection-types/i133	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-heritage-clauses: as for sort-array-includes.
 eslint	sort-heritage-clauses/i76	disables rule-to-test/sort-heritage-clauses, the name the tester gives the rule
 veslint	sort-heritage-clauses/i76	disables rule-to-test/sort-heritage-clauses, the name the tester gives the rule
@@ -1698,10 +1683,6 @@ eslint	sort-heritage-clauses/i88	disables rule-to-test/sort-heritage-clauses, th
 veslint	sort-heritage-clauses/i88	disables rule-to-test/sort-heritage-clauses, the name the tester gives the rule
 veslint	sort-heritage-clauses/v5	locales: zh-CN, which veslint does not collate
 veslint	sort-heritage-clauses/v28	locales: zh-CN, which veslint does not collate
-veslint	sort-heritage-clauses/v35	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-heritage-clauses/v36	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-heritage-clauses/i64	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-heritage-clauses/i65	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-import-attributes: as for sort-array-includes.
 eslint	sort-import-attributes/i44	disables rule-to-test/sort-import-attributes, the name the tester gives the rule
 veslint	sort-import-attributes/i44	disables rule-to-test/sort-import-attributes, the name the tester gives the rule
@@ -1713,8 +1694,6 @@ eslint	sort-import-attributes/i47	disables rule-to-test/sort-import-attributes, 
 veslint	sort-import-attributes/i47	disables rule-to-test/sort-import-attributes, the name the tester gives the rule
 eslint	sort-import-attributes/i49	disables rule-to-test/sort-import-attributes, the name the tester gives the rule
 veslint	sort-import-attributes/i49	disables rule-to-test/sort-import-attributes, the name the tester gives the rule
-veslint	sort-import-attributes/v17	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-import-attributes/i36	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-export-attributes: as for sort-array-includes.
 eslint	sort-export-attributes/i44	disables rule-to-test/sort-export-attributes, the name the tester gives the rule
 veslint	sort-export-attributes/i44	disables rule-to-test/sort-export-attributes, the name the tester gives the rule
@@ -1726,13 +1705,9 @@ eslint	sort-export-attributes/i47	disables rule-to-test/sort-export-attributes, 
 veslint	sort-export-attributes/i47	disables rule-to-test/sort-export-attributes, the name the tester gives the rule
 eslint	sort-export-attributes/i49	disables rule-to-test/sort-export-attributes, the name the tester gives the rule
 veslint	sort-export-attributes/i49	disables rule-to-test/sort-export-attributes, the name the tester gives the rule
-veslint	sort-export-attributes/v17	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-export-attributes/i36	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-switch-case: as for sort-array-includes.
 veslint	sort-switch-case/v15	locales: zh-CN, which veslint does not collate
 veslint	sort-switch-case/v34	locales: zh-CN, which veslint does not collate
-veslint	sort-switch-case/v59	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-switch-case/i63	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-named-imports: as for sort-array-includes.
 eslint	sort-named-imports/r0/i135	disables rule-to-test/sort-named-imports, the name the tester gives the rule
 veslint	sort-named-imports/r0/i135	disables rule-to-test/sort-named-imports, the name the tester gives the rule
@@ -1750,8 +1725,6 @@ eslint	sort-named-imports/r0/i142	disables rule-to-test/sort-named-imports, the 
 veslint	sort-named-imports/r0/i142	disables rule-to-test/sort-named-imports, the name the tester gives the rule
 veslint	sort-named-imports/r0/v16	locales: zh-CN, which veslint does not collate
 veslint	sort-named-imports/r0/v41	locales: zh-CN, which veslint does not collate
-veslint	sort-named-imports/r0/v71	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-named-imports/r0/i124	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-named-exports: as for sort-array-includes.
 eslint	sort-named-exports/r0/i121	disables rule-to-test/sort-named-exports, the name the tester gives the rule
 veslint	sort-named-exports/r0/i121	disables rule-to-test/sort-named-exports, the name the tester gives the rule
@@ -1769,9 +1742,6 @@ eslint	sort-named-exports/r0/i130	disables rule-to-test/sort-named-exports, the 
 veslint	sort-named-exports/r0/i130	disables rule-to-test/sort-named-exports, the name the tester gives the rule
 veslint	sort-named-exports/r0/v12	locales: zh-CN, which veslint does not collate
 veslint	sort-named-exports/r0/v33	locales: zh-CN, which veslint does not collate
-veslint	sort-named-exports/r0/v59	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-named-exports/r0/v60	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-named-exports/r0/i112	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-exports: as for sort-array-includes.
 eslint	sort-exports/r0/i130	disables rule-to-test/sort-exports, the name the tester gives the rule
 veslint	sort-exports/r0/i130	disables rule-to-test/sort-exports, the name the tester gives the rule
@@ -1789,8 +1759,6 @@ eslint	sort-exports/r0/i137	disables rule-to-test/sort-exports, the name the tes
 veslint	sort-exports/r0/i137	disables rule-to-test/sort-exports, the name the tester gives the rule
 veslint	sort-exports/r0/v10	locales: zh-CN, which veslint does not collate
 veslint	sort-exports/r0/v30	locales: zh-CN, which veslint does not collate
-veslint	sort-exports/r0/v60	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-exports/r0/i119	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-classes (P2): as for sort-array-includes; r2 marks a class element as unknown with a
 # parser of the test (parserOptions.elementToMarkAsUnknown), which neither tool has.
 eslint	sort-classes/r1/i346	disables rule-to-test/sort-classes, the name the tester gives the rule
@@ -1813,10 +1781,6 @@ eslint	sort-classes/r2/i0	a parser of the test marks a class element as unknown
 veslint	sort-classes/r2/i0	a parser of the test marks a class element as unknown
 veslint	sort-classes/r1/v148	locales: zh-CN, which veslint does not collate
 veslint	sort-classes/r1/v226	locales: zh-CN, which veslint does not collate
-veslint	sort-classes/r1/i302	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-classes/r1/i303	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-classes/r1/v306	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-classes/r1/v307	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # perfectionist/sort-imports (P2): as for sort-array-includes; v138 and v142 mock the tsconfig the rule reads
 # (vi.spyOn of readClosestTsConfigByPath) and i257 has `settings` the test does not give the rule.
 eslint	sort-imports/r0/i264	disables rule-to-test/sort-imports, the name the tester gives the rule
@@ -1839,9 +1803,6 @@ eslint	sort-imports/r0/v142	the test mocks the tsconfig the rule reads
 veslint	sort-imports/r0/v142	the test mocks the tsconfig the rule reads
 eslint	sort-imports/r0/i257	the test expects the rule without the settings partitionByNewLine it has
 veslint	sort-imports/r0/i257	the test expects the rule without the settings partitionByNewLine it has
-veslint	sort-imports/r0/v127	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-imports/r0/i246	the alphabet has lone surrogates, which veslint's JSON reader refuses
-veslint	sort-imports/r0/i247	the alphabet has lone surrogates, which veslint's JSON reader refuses
 # eslint-plugin-vue's tests (tests/rules/vue/<rule>/upstream.ts.json, converted to TypeScript):
 # vue/no-restricted-syntax runs ESLint core's rule on the template's snippets (rules/vue_wrap.v):
 # its selectors match the ESTree nodes of the expressions, with their ESTree ancestors; a selector
@@ -1923,10 +1884,6 @@ eslint	regexp/prefer-result-array-groups/i15	with a program the fix writes `grou
 veslint	regexp/prefer-result-array-groups/i15	with a program the fix writes `groups!`
 # regexp/no-misleading-unicode-character: the code has a lone surrogate (a JavaScript string of the test), which
 # a UTF-8 file cannot hold.
-veslint	regexp/no-misleading-unicode-character/v10	the code has a lone surrogate, which a UTF-8 file cannot hold
-veslint	regexp/no-misleading-unicode-character/v11	the code has a lone surrogate, which a UTF-8 file cannot hold
-veslint	regexp/no-misleading-unicode-character/v12	the code has a lone surrogate, which a UTF-8 file cannot hold
-veslint	regexp/no-misleading-unicode-character/v13	the code has a lone surrogate, which a UTF-8 file cannot hold
 # @stylistic/indent: a closing fragment written as `<` and `/>` (`<\n/>`, `< /* c */ />`), which espree
 # reads as `</>`, is a syntax error for TypeScript ("Identifier expected").
 eslint	indent._js_/v507	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
