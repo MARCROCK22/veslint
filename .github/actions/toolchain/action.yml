@@ -25,7 +25,7 @@ runs:
       uses: actions/cache@v4
       with:
         path: vendor/v
-        key: v-${{ steps.platform.outputs.name }}-${{ hashFiles('tools/build-v.sh', 'patches/v.patch') }}
+        key: v-${{ steps.platform.outputs.name }}-${{ hashFiles('tools/build-v.sh') }}
     - name: V
       if: steps.v.outputs.cache-hit != 'true'
       shell: bash
