@@ -145,7 +145,10 @@ fn un_line_break_len(text string, i int) int {
 	if text[i] == `\n` {
 		return 1
 	}
-	if text[i] == 0xe2 && i + 2 < text.len && text[i + 1] == 0x80 && text[i + 2] in [u8(0xa8), 0xa9] {
+	if text[i] == 0xe2 && i + 2 < text.len && text[i + 1] == 0x80 && text[i + 2] in [
+		u8(0xa8),
+		0xa9,
+	] {
 		return 3
 	}
 	return 0
@@ -220,8 +223,8 @@ fn (mut c Checker) lint_unicorn_no_useless_length_check(root C.vt_node, abs_path
 				parent := t.nodes[node].parent
 				if un_is_logical(t, node) && !(t.typ(parent) == .logical_expression
 					&& (t.string_of(parent, .operator) or { '' }) == (t.string_of(node, .operator) or {
-					''
-				})) {
+						''
+					})) {
 					logical_expressions << node
 				}
 			}
@@ -320,8 +323,8 @@ fn (mut c Checker) unulc_for_of(mut ctx UnCtx, node int) ?Finding {
 		|| (c.unulc_starts_at_line_indent(t, node) && c.unulc_starts_at_line_indent(t, loop))
 	if can_unindent && !un_has_multiline_token(t, tokens, loop)
 		&& !un_would_remove_comments(tokens, t.nodes[node].start, t.nodes[node].end, [
-		un_range(t, loop),
-	]) {
+			un_range(t, loop),
+		]) {
 		return Finding{
 			...finding
 			has_fix: true

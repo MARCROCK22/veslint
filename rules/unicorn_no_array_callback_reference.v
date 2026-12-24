@@ -15,8 +15,8 @@ const unacr_messages = {
 	'replace-without-name': 'Replace function with `… => …({{parameters}})`.'
 }
 
-const unacr_default_ignored_callees = ['Promise', 'React.Children', 'Children', 'lodash', 'underscore', '_',
-	'Async', 'async', 'this', '$', 'jQuery']
+const unacr_default_ignored_callees = ['Promise', 'React.Children', 'Children', 'lodash', 'underscore',
+	'_', 'Async', 'async', 'this', '$', 'jQuery']
 
 struct UnacrMethod {
 	parameters        []string = ['element', 'index', 'array']
@@ -335,7 +335,7 @@ fn (mut c Checker) lint_unicorn_no_array_callback_reference(root C.vt_node, abs_
 				|| c.unacr_is_definitely_not_function_value(root, t, callback, mut visited)
 				|| un_is_node_value_not_function(t, callback)
 				|| (method in ['every', 'filter', 'find', 'findLast']
-				&& c.unacr_type_predicate_callback(root, t, callback)) {
+					&& c.unacr_type_predicate_callback(root, t, callback)) {
 				continue
 			}
 			reportable << callback

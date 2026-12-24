@@ -23,8 +23,8 @@ fn uelc_compare(t &estree.EsTree, node int, operator string, value f64, right bo
 	return node >= 0 && t.typ(node) == .binary_expression
 		&& (t.string_of(node, .operator) or { '' }) == operator
 		&& un_is_numeric_literal_of(t, t.node(node, if right { estree.Key.right } else { .left }) or {
-		-1
-	}, value)
+			-1
+		}, value)
 }
 
 // uelc_length_check ports getLengthCheckNode: the comparison of the length with 0 or 1 around it

@@ -926,8 +926,12 @@ fn (mut c Checker) updp_default_value_declaration(ctx &UnCtx, fallback int, expr
 		definition := c.updp_fallback_definition(ctx, root, v, binding)?
 		// Imports are live bindings. The exporting module can change the value before a later read.
 		if root == fallback && definition.kind != .import_binding {
+			name := c.updp_es_name(t, definition.name)
+			if name < 0 {
+				return none
+			}
 			return UpdpDefault{
-				node: c.es_index_of(t, definition.name)?
+				node: name
 				ts:   definition.name
 			}
 		}

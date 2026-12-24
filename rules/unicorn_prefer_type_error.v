@@ -10,12 +10,12 @@ const upte_messages = {
 	'prefer-type-error': '`new Error()` is too unspecific for a type check. Use `new TypeError()` instead.'
 }
 
-const upte_type_checks = ['isArguments', 'isArray', 'isArrayBuffer', 'isArrayLike',
-	'isArrayLikeObject', 'isBigInt', 'isBoolean', 'isBuffer', 'isDate', 'isElement', 'isError',
-	'isFinite', 'isFunction', 'isInteger', 'isLength', 'isMap', 'isNaN', 'isNative', 'isNil', 'isNull',
-	'isNumber', 'isObject', 'isObjectLike', 'isPlainObject', 'isPrototypeOf', 'isRegExp',
-	'isSafeInteger', 'isSet', 'isString', 'isSymbol', 'isTypedArray', 'isUndefined', 'isView',
-	'isWeakMap', 'isWeakSet', 'isWindow', 'isXMLDoc']
+const upte_type_checks = ['isArguments', 'isArray', 'isArrayBuffer', 'isArrayLike', 'isArrayLikeObject',
+	'isBigInt', 'isBoolean', 'isBuffer', 'isDate', 'isElement', 'isError', 'isFinite', 'isFunction',
+	'isInteger', 'isLength', 'isMap', 'isNaN', 'isNative', 'isNil', 'isNull', 'isNumber', 'isObject',
+	'isObjectLike', 'isPlainObject', 'isPrototypeOf', 'isRegExp', 'isSafeInteger', 'isSet', 'isString',
+	'isSymbol', 'isTypedArray', 'isUndefined', 'isView', 'isWeakMap', 'isWeakSet', 'isWindow',
+	'isXMLDoc']
 
 // upte_type_check_identifier ports isTypecheckingIdentifier: `call` is -1 for no call.
 fn upte_type_check_identifier(t &estree.EsTree, node int, call int, member bool) bool {

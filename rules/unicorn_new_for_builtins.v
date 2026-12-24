@@ -6,11 +6,11 @@ import time
 // with its fixes and its suggestion, on the ReferenceTracker of eslint_utils.v.
 
 const unfb_messages = {
-	'enforce':         'Use `new {{name}}()` instead of `{{name}}()`.'
+	'enforce':           'Use `new {{name}}()` instead of `{{name}}()`.'
 	'disallow':          'Use `{{name}}()` instead of `new {{name}}()`.'
 	'disallowCallOrNew': '`{{name}}` is not a function or constructor.'
-	'error-date':      'Use `String(new Date())` instead of `Date()`.'
-	'suggestion-date': 'Switch to `String(new Date())`.'
+	'error-date':        'Use `String(new Date())` instead of `Date()`.'
+	'suggestion-date':   'Switch to `String(new Date())`.'
 }
 
 // unfb_enforce_new, unfb_disallow_new and unfb_disallow_call_or_new are enforceNew, disallowNew and

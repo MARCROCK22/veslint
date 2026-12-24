@@ -68,7 +68,11 @@ fn (c &Checker) unnc_convert(t &estree.EsTree, tokens &SourceTokens, test int) [
 		left := t.node(test, .left) or { return [] }
 		right := t.node(test, .right) or { return [] }
 		token := c.un_token_after_punctuator(tokens, t.nodes[left].end, operator) or { return [] }
-		fixes << fix_replace_range(token.start, token.end, if operator == '&&' { '||' } else { '&&' })
+		fixes << fix_replace_range(token.start, token.end, if operator == '&&' {
+			'||'
+		} else {
+			'&&'
+		})
 		fixes << c.unnc_convert(t, tokens, left)
 		fixes << c.unnc_convert(t, tokens, right)
 		return fixes

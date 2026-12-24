@@ -14,12 +14,12 @@ const unib_messages = {
 
 const unib_primitive_wrappers = ['String', 'Number', 'Boolean', 'BigInt', 'Symbol']
 
-const unib_strict_constructors = ['Error', 'EvalError', 'RangeError', 'ReferenceError',
-	'SyntaxError', 'TypeError', 'URIError', 'AggregateError', 'SuppressedError', 'Map', 'Set',
-	'WeakMap', 'WeakRef', 'WeakSet', 'ArrayBuffer', 'Int8Array', 'Uint8Array', 'Uint8ClampedArray',
-	'Int16Array', 'Uint16Array', 'Int32Array', 'Uint32Array', 'Float16Array', 'Float32Array',
-	'Float64Array', 'BigInt64Array', 'BigUint64Array', 'Object', 'RegExp', 'Promise', 'Proxy',
-	'DataView', 'Date', 'SharedArrayBuffer', 'FinalizationRegistry']
+const unib_strict_constructors = ['Error', 'EvalError', 'RangeError', 'ReferenceError', 'SyntaxError',
+	'TypeError', 'URIError', 'AggregateError', 'SuppressedError', 'Map', 'Set', 'WeakMap', 'WeakRef',
+	'WeakSet', 'ArrayBuffer', 'Int8Array', 'Uint8Array', 'Uint8ClampedArray', 'Int16Array',
+	'Uint16Array', 'Int32Array', 'Uint32Array', 'Float16Array', 'Float32Array', 'Float64Array',
+	'BigInt64Array', 'BigUint64Array', 'Object', 'RegExp', 'Promise', 'Proxy', 'DataView', 'Date',
+	'SharedArrayBuffer', 'FinalizationRegistry']
 
 struct UnibOptions {
 	use_error_is_error bool
@@ -39,7 +39,11 @@ fn unib_options(options []json2.Any) !UnibOptions {
 		'include', 'exclude'])!
 	strategy := (o.values['strategy'] or { json2.Any('loose') }).str()
 	include := unib_strings(o.values['include'] or { json2.Any([]json2.Any{}) })
-	mut forbidden := if strategy == 'strict' { unib_strict_constructors.clone() } else { []string{} }
+	mut forbidden := if strategy == 'strict' {
+		unib_strict_constructors.clone()
+	} else {
+		[]string{}
+	}
 	forbidden << include
 	return UnibOptions{
 		use_error_is_error: o.bool_value('useErrorIsError')!

@@ -88,7 +88,9 @@ fn unli_need_parenthesis(t &estree.EsTree, node int) bool {
 	return match t.typ(node) {
 		.logical_expression { (t.string_of(node, .operator) or { '' }) in ['||', '??'] }
 		.conditional_expression, .arrow_function_expression, .assignment_expression,
-		.yield_expression, .sequence_expression { true }
+		.yield_expression, .sequence_expression {
+			true
+		}
 		else { false }
 	}
 }

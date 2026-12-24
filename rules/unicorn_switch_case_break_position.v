@@ -82,6 +82,8 @@ fn (c &Checker) uscbp_fix(t &estree.EsTree, tokens &SourceTokens, block int, las
 	body := t.list(block, .body) or { return [] }
 	indent := c.un_indent_string(t, body.last())
 	before_brace := tokens.before(closing.start, true) or { return [] }
-	return [fix_insert_at(before_brace.end, '${c.unb_linebreak()}${indent}${c.un_text(t, last)}'),
-		fix_remove_range(closing.end, t.nodes[last].end)]
+	return [
+		fix_insert_at(before_brace.end, '${c.unb_linebreak()}${indent}${c.un_text(t, last)}'),
+		fix_remove_range(closing.end, t.nodes[last].end),
+	]
 }
