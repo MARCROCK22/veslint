@@ -1,0 +1,46 @@
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:6:36	unicorn/no-invalid-property-descriptor	incompatible-fields	A property descriptor cannot combine `get` or `set` with `value` or `writable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:7:37	unicorn/no-invalid-property-descriptor	incompatible-fields	A property descriptor cannot combine `get` or `set` with `value` or `writable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:8:37	unicorn/no-invalid-property-descriptor	incompatible-fields	A property descriptor cannot combine `get` or `set` with `value` or `writable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:12:36	unicorn/no-invalid-property-descriptor	non-object-descriptor	A property descriptor must be an object.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:13:36	unicorn/no-invalid-property-descriptor	non-object-descriptor	A property descriptor must be an object.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:14:36	unicorn/no-invalid-property-descriptor	non-object-descriptor	A property descriptor must be an object.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:18:37	unicorn/no-invalid-property-descriptor	non-object-descriptor	A property descriptor must be an object.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:18:43	unicorn/no-invalid-property-descriptor	non-object-descriptor	A property descriptor must be an object.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:18:51	unicorn/no-invalid-property-descriptor	non-object-descriptor	A property descriptor must be an object.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:18:61	unicorn/no-invalid-property-descriptor	non-object-descriptor	A property descriptor must be an object.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:21:42	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:21:50	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `set` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:22:42	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:22:51	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `set` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:23:42	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:23:53	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `set` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:24:42	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:24:51	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `set` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:29:42	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:29:53	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `set` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:32:37	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `writeable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:33:37	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `writeable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:34:38	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `writeable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:35:37	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `writeable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:36:37	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `writeable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:37:38	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `writeable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:38:37	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `Value`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:38:47	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `ENUMERABLE`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:38:65	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `0`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:38:71	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `1.5`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:38:80	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `3`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:42:38	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `writeable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:46:59	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:48:38	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `__proto__`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:48:63	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:49:67	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `set` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:54:36	unicorn/no-invalid-property-descriptor	incompatible-fields	A property descriptor cannot combine `get` or `set` with `value` or `writable`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:54:72	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `value2`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:55:75	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:58:22	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:61:22	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `set` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:61:61	unicorn/no-invalid-property-descriptor	unknown-field	Unknown property descriptor field `foo`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:78:36	unicorn/no-invalid-property-descriptor	non-object-descriptor	A property descriptor must be an object.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:82:35	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:83:73	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.
+tests/rules/unicorn/no-invalid-property-descriptor/cases.ts:84:46	unicorn/no-invalid-property-descriptor	non-callable-accessor	The `get` field must be a function or `undefined`.

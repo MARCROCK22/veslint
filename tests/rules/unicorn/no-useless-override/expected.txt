@@ -1,0 +1,16 @@
+tests/rules/unicorn/no-useless-override/cases.ts:29:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:30:11	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super['other'](…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:31:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.typed(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:37:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.described(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:40:9	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.make(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:41:9	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.length2(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:45:3	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.computed(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:47:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super[42](…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:48:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.later(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:52:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:53:3	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.computed(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:56:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.later(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:60:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.other(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:65:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:87:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.
+tests/rules/unicorn/no-useless-override/cases.ts:93:2	unicorn/no-useless-override	no-useless-override	Useless override; this method only forwards to `super.same(…)`.

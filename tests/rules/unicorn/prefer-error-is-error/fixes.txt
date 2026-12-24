@@ -1,0 +1,33 @@
+tests/rules/unicorn/prefer-error-is-error/cases.ts:5:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	97	119	Error.isError(value)	end	5	23
+tests/rules/unicorn/prefer-error-is-error/cases.ts:6:7	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	127	149	Error.isError(value)	end	6	29
+tests/rules/unicorn/prefer-error-is-error/cases.ts:7:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	159	190	Error.isError((get(), value))	end	7	32
+tests/rules/unicorn/prefer-error-is-error/cases.ts:8:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	192	223	Error.isError(value as any)	end	8	32
+tests/rules/unicorn/prefer-error-is-error/cases.ts:9:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	225	252	Error.isError(<any>value)	end	9	28
+tests/rules/unicorn/prefer-error-is-error/cases.ts:10:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	254	279	Error.isError(value!)	end	10	26
+tests/rules/unicorn/prefer-error-is-error/cases.ts:13:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	end	13	34
+tests/rules/unicorn/prefer-error-is-error/cases.ts:14:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	end	14	38
+tests/rules/unicorn/prefer-error-is-error/cases.ts:15:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	423	450	Error.isError(other.a?.b)	end	15	28
+tests/rules/unicorn/prefer-error-is-error/cases.ts:16:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	461	491	Error.isError(await get())	end	16	31
+tests/rules/unicorn/prefer-error-is-error/cases.ts:17:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	493	514	Error.isError({})	end	17	22
+tests/rules/unicorn/prefer-error-is-error/cases.ts:18:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	516	549	Error.isError(function () {})	end	18	34
+tests/rules/unicorn/prefer-error-is-error/cases.ts:20:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	552	610	Error.isError(value)	end	20	59
+tests/rules/unicorn/prefer-error-is-error/cases.ts:21:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	612	670	!Error.isError(value)	end	21	59
+tests/rules/unicorn/prefer-error-is-error/cases.ts:22:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	672	731	Error.isError(other.a)	end	22	60
+tests/rules/unicorn/prefer-error-is-error/cases.ts:23:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	733	787	!Error.isError((get(), value))	end	23	55
+tests/rules/unicorn/prefer-error-is-error/cases.ts:24:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	789	835	Error.isError(value)	end	24	47
+tests/rules/unicorn/prefer-error-is-error/cases.ts:27:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	950	1012	Error.isError(value)	end	27	63
+tests/rules/unicorn/prefer-error-is-error/cases.ts:32:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1272	1332	Error.isError(value)	end	32	61
+tests/rules/unicorn/prefer-error-is-error/cases.ts:34:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	end	34	70
+tests/rules/unicorn/prefer-error-is-error/cases.ts:35:1	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1463	1521	Error.isError(value)	end	35	59
+tests/rules/unicorn/prefer-error-is-error/cases.ts:35:63	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1525	1547	Error.isError(value)	end	35	85
+tests/rules/unicorn/prefer-error-is-error/cases.ts:39:7	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1622	1642	 Error.isError(v)	end	39	27
+tests/rules/unicorn/prefer-error-is-error/cases.ts:40:15	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1658	1678	 Error.isError(v)	end	40	35
+tests/rules/unicorn/prefer-error-is-error/cases.ts:41:7	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1686	1740	 Error.isError(v)	end	41	61
+tests/rules/unicorn/prefer-error-is-error/cases.ts:42:9	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1749	1768	 (Error.isError(v)	end	42	27
+tests/rules/unicorn/prefer-error-is-error/cases.ts:43:8	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1778	1832	 !Error.isError(v)	end	43	62
+tests/rules/unicorn/prefer-error-is-error/cases.ts:45:27	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1862	1882	Error.isError(v)	end	45	47
+tests/rules/unicorn/prefer-error-is-error/cases.ts:46:21	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1904	1926	Error.isError(value)	end	46	43
+tests/rules/unicorn/prefer-error-is-error/cases.ts:46:52	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	1935	1957	Error.isError(value)	end	46	74
+tests/rules/unicorn/prefer-error-is-error/cases.ts:52:9	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	2135	2157	Error.isError(value)	end	52	31
+tests/rules/unicorn/prefer-error-is-error/cases.ts:57:2	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	2269	2291	Error.isError(value)	end	57	24
+tests/rules/unicorn/prefer-error-is-error/cases.ts:58:2	unicorn/prefer-error-is-error	prefer-error-is-error	Prefer `Error.isError(…)`.	fix	2294	2352	Error.isError(value)	end	58	60
