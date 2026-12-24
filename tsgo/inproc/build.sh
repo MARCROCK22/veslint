@@ -51,8 +51,9 @@ MOD
 # session.patch gives the lint workers a checker each in the programs they share (api_inprocess.go).
 # parser.patch makes TypeScript's parser read `as` and `satisfies` before another operator as
 # TypeScript 6's parser does, typescript-estree's and so ESLint's: 7.1 rejects `x < 0 as any ** 2`
-# (microsoft/TypeScript#63527), 6.0.3 reads `((x < 0) as any) ** 2`. The program and the converter
-# share the parser, so both give ESLint's tree. git applies them as `patch` would, outside any
+# (microsoft/TypeScript#63527), 6.0.3 reads `((x < 0) as any) ** 2`; and four errors of recovery as
+# 6.0.3 has them (an escaped operator that starts a line, `keyof.a`, `<#a />`, ``super<T>`x` ``). The
+# program and the converter share the parser, so both give ESLint's tree. git applies them as `patch` would, outside any
 # repository (GIT_CEILING_DIRECTORIES).
 rm -f "$out/session.go" "$out/parser.go"
 cp "$module/internal/api/session.go" "$out/session.go"
