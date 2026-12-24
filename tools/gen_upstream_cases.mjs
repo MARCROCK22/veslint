@@ -197,7 +197,7 @@ const SOURCES = {
     modules: path.join(ESLINTCF, 'node_modules'),
     needs: [path.join(ESLINTCF, 'src/rules/__test__')],
   },
-  // eslint-plugin-vue v10.12.1 (the `vue/*` rules): tests/lib/rules/<rule>.test.ts (and
+  // eslint-plugin-vue v10.14.0 (the `vue/*` rules): tests/lib/rules/<rule>.test.ts (and
   // tests/lib/rules/<rule>/*.test.ts) of vuejs/eslint-plugin-vue, run by vitest with ESLint 10's
   // RuleTester through tests/eslint-compat.ts (tools/upstream/vue-test.mjs), with the packages of
   // build/upstream/vue-deps in place of the clone's devDependencies. The tests run in the clone's
@@ -206,7 +206,7 @@ const SOURCES = {
   // are Vue files, or JavaScript and TypeScript files parsed by vue-eslint-parser, espree or
   // typescript-eslint's parser: each one names its parsers and says what its script is.
   'vue/': {
-    label: 'eslint-plugin-vue v10.12.1',
+    label: 'eslint-plugin-vue v10.14.0',
     vue: true,
     clone: VUE,
     tests: path.join(VUE, 'tests/lib/rules'),

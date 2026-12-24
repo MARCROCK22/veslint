@@ -1,5 +1,5 @@
-# Differences of tests/vue-lint/compare.sh (the project service): ESLint 10.15.0 + vue-eslint-parser
-# 10.4.2 + typescript-eslint 8.72.2 against veslint, with every rule, on the SFCs of the tests of
+# Differences of tests/vue-lint/compare.sh (the project service): ESLint 10.17.0 + vue-eslint-parser
+# 10.5.1 + typescript-eslint 8.77.0 against veslint, with every rule, on the SFCs of the tests of
 # eslint-plugin-vue and tests/vue-lint/fixtures. None is a difference of the Vue integration: each
 # is one veslint has on a .ts file too, or one of the TypeScript compilers.
 #
