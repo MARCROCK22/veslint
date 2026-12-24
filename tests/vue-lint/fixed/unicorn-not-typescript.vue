@@ -3,8 +3,9 @@ function use (value?: unknown, other?: unknown) {
   return [value, other];
 }
 
-use(1);
-use();
+use(1,
+undefined);
+use(undefined);
 const items = [1, 2, 3];
 const copy = [...items];
 const bound = use.bind(null,

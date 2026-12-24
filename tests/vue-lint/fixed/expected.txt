@@ -25,6 +25,24 @@ both-scripts.vue:9:16	@stylistic/list-style	shouldSpacing	Should have space betw
 both-scripts.vue:9:16	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	161	165	"name"	end	9	28
 both-scripts.vue:9:22	vue/multi-word-component-names	unexpected	Component name "Both" should always be multi-word.	end	9	28
 both-scripts.vue:9:28	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	173	174		end	9	29
+comment-enable-rule.vue:11:8	vue/no-v-html	unexpected	'v-html' directive can lead to XSS attack.	end	11	18
+comment-enable-rule.vue:17:5	vue/no-v-html	unexpected	'v-html' directive can lead to XSS attack.	end	17	15
+comment-enable-rule.vue:24:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	24	24
+comment-enable-rule.vue:24:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	26	1
+comment-enable-rule.vue:5:8	vue/no-v-html	unexpected	'v-html' directive can lead to XSS attack.	end	5	18
+component-names.vue:14:3	vue/restricted-component-names	invalidName	Component name "MyPanel" is not allowed.	end	14	14
+component-names.vue:18:3	vue/require-component-is	requireComponentIs	Expected '<component>' elements to have 'v-bind:is' attribute.	end	18	38
+component-names.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
+component-names.vue:20:8	vue/no-deprecated-html-element-is	unexpected	The `is` attribute on HTML elements is deprecated.	end	20	17
+component-names.vue:22:3	vue/no-multiple-template-root	multipleRoot	The template root requires exactly one element.	end	22	12
+component-names.vue:22:3	vue/restricted-component-names	invalidName	Component name "typed" is not allowed.	end	22	12
+component-names.vue:2:13	@typescript-eslint/no-unused-vars	unusedVar	'Typed' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	25	63		end	2	18
+component-names.vue:4:8	@typescript-eslint/no-unused-vars	unusedVar	'inComponent' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	64	101		end	4	19
+component-names.vue:6:8	@typescript-eslint/no-unused-vars	unusedVar	'Font' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	140	171		end	6	12
+component-names.vue:8:16	@stylistic/list-style	shouldSpacing	Should have space between 'myPanel' and '}'	fix	229	229	 	end	8	16
+component-names.vue:8:23	import-x/no-unresolved	unresolved	Unable to resolve path to module './util'.	end	8	31
+component-names.vue:8:9	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'myPanel'	fix	222	222	 	end	8	9
+component-names.vue:8:9	@typescript-eslint/no-unused-vars	unusedVar	'myPanel' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	214	246		end	8	16
 crlf.vue:10:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	147	149	    	end	10	3
 crlf.vue:10:4	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	149	154	}\r\n}	end	10	5
 crlf.vue:1:1	vue/multi-word-component-names	unexpected	Component name "crlf" should always be multi-word.
@@ -148,7 +166,7 @@ setup-generic.vue:8:51	@stylistic/list-style	shouldNotWrap	Should not have line 
 setup-generic.vue:9:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	265	265	    	end	9	1
 setup-generic.vue:9:1	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'other' found.	fix	265	270	"other"	end	9	11
 setup-generic.vue:9:1	vue/no-unused-properties	unused	'other' of property found, but never used.	end	9	6
-setup-generic.vue:9:1	vue/require-default-prop	missingDefault	Prop 'other' requires default value to be set.	end	9	11
+setup-generic.vue:9:1	vue/require-default-prop	missingDefault	Prop 'other' requires a default value to be set.	end	9	11
 setup-generic.vue:9:1	vue/require-prop-comment	requireJSDocComment	The "other" property should have a JSDoc comment.	end	9	11
 setup-generic.vue:9:1	vue/script-indent	error	Expected indentation of 40 spaces but found 0 spaces.	fix	265	265	                                        	end	9	1
 setup-generic.vue:9:11	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'size'	fix	275	276		end	10	1
@@ -259,28 +277,52 @@ unicode.vue:7:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute o
 unicode.vue:7:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	11	1
 unicode.vue:8:29	no-useless-concat	unexpectedConcat	Unexpected string concatenation of literals.	end	8	30
 unicode.vue:9:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedEmoji' is assigned a value but never used.	end	9	18
-unicorn-not-typescript.vue:10:23	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	191	191	\n	end	10	24
-unicorn-not-typescript.vue:10:29	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'undefined'	fix	196	197		end	11	1
-unicorn-not-typescript.vue:11:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	197	197	    	end	11	1
-unicorn-not-typescript.vue:11:1	vue/script-indent	error	Expected indentation of 23 spaces but found 0 spaces.	fix	197	197	                       	end	11	1
-unicorn-not-typescript.vue:11:10	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	206	206	\n	end	11	11
-unicorn-not-typescript.vue:13:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	13	15
-unicorn-not-typescript.vue:14:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	253	255	    	end	14	3
-unicorn-not-typescript.vue:15:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 2.	fix	271	273	        	end	15	3
-unicorn-not-typescript.vue:15:3	unicorn/no-useless-switch-case	no-useless-switch-case/error	Useless case in switch statement.	suggestion	no-useless-switch-case/suggestion	Remove this case.	273	282		end	15	12
-unicorn-not-typescript.vue:16:1	vue/script-indent	error	Expected indentation of 2 spaces but found 8 spaces.	fix	283	291	  	end	16	9
-unicorn-not-typescript.vue:16:9	unicorn/no-useless-switch-case	no-useless-switch-case/error	Useless case in switch statement.	suggestion	no-useless-switch-case/suggestion	Remove this case.	291	306		end	16	24
-unicorn-not-typescript.vue:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 2.	fix	307	309	        	end	17	3
-unicorn-not-typescript.vue:18:1	vue/script-indent	error	Expected indentation of 4 spaces but found 12 spaces.	fix	320	332	    	end	18	13
-unicorn-not-typescript.vue:19:1	vue/script-indent	error	Expected indentation of 2 spaces but found 8 spaces.	fix	369	377	  	end	19	9
+unicorn-not-typescript.vue:11:23	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	211	211	\n	end	11	24
+unicorn-not-typescript.vue:11:29	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'undefined'	fix	216	217		end	12	1
+unicorn-not-typescript.vue:12:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	217	217	    	end	12	1
+unicorn-not-typescript.vue:12:1	vue/script-indent	error	Expected indentation of 23 spaces but found 0 spaces.	fix	217	217	                       	end	12	1
+unicorn-not-typescript.vue:12:10	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	226	226	\n	end	12	11
+unicorn-not-typescript.vue:14:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	14	15
+unicorn-not-typescript.vue:15:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	273	275	    	end	15	3
+unicorn-not-typescript.vue:16:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 2.	fix	291	293	        	end	16	3
+unicorn-not-typescript.vue:16:3	unicorn/no-useless-switch-case	no-useless-switch-case/error	Useless case in switch statement.	suggestion	no-useless-switch-case/suggestion	Remove this case.	293	302		end	16	12
+unicorn-not-typescript.vue:17:1	vue/script-indent	error	Expected indentation of 2 spaces but found 8 spaces.	fix	303	311	  	end	17	9
+unicorn-not-typescript.vue:17:9	unicorn/no-useless-switch-case	no-useless-switch-case/error	Useless case in switch statement.	suggestion	no-useless-switch-case/suggestion	Remove this case.	311	326		end	17	24
+unicorn-not-typescript.vue:18:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 2.	fix	327	329	        	end	18	3
+unicorn-not-typescript.vue:19:1	vue/script-indent	error	Expected indentation of 4 spaces but found 12 spaces.	fix	340	352	    	end	19	13
 unicorn-not-typescript.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
-unicorn-not-typescript.vue:1:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	24	1
-unicorn-not-typescript.vue:20:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	379	381	    	end	20	3
+unicorn-not-typescript.vue:1:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	25	1
+unicorn-not-typescript.vue:20:1	vue/script-indent	error	Expected indentation of 2 spaces but found 8 spaces.	fix	389	397	  	end	20	9
+unicorn-not-typescript.vue:21:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	399	401	    	end	21	3
 unicorn-not-typescript.vue:2:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	2	14
 unicorn-not-typescript.vue:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	75	77	    	end	3	3
 unicorn-not-typescript.vue:6:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	6	4
+unicorn-not-typescript.vue:6:4	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	107	107	\n	end	6	5
 unicorn-not-typescript.vue:6:5	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	6	6
-unicorn-not-typescript.vue:7:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	7	4
-unicorn-not-typescript.vue:8:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	8	17
-unicorn-not-typescript.vue:8:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	8	20
-unicorn-not-typescript.vue:8:22	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	8	23
+unicorn-not-typescript.vue:6:7	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'undefined'	fix	109	110		end	7	1
+unicorn-not-typescript.vue:7:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	110	110	    	end	7	1
+unicorn-not-typescript.vue:7:1	vue/script-indent	error	Expected indentation of 4 spaces but found 0 spaces.	fix	110	110	    	end	7	1
+unicorn-not-typescript.vue:7:10	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	119	119	\n	end	7	11
+unicorn-not-typescript.vue:8:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	8	4
+unicorn-not-typescript.vue:9:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	9	17
+unicorn-not-typescript.vue:9:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	9	20
+unicorn-not-typescript.vue:9:22	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	9	23
+vapor-both.vue:2:21	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	2	30
+vapor-both.vue:3:12	@stylistic/list-style	shouldSpacing	Should have space between 'ref' and '}'	fix	43	43	 	end	3	12
+vapor-both.vue:3:19	import-x/no-unresolved	unresolved	Unable to resolve path to module 'vue'.	end	3	24
+vapor-both.vue:3:9	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'ref'	fix	40	40	 	end	3	9
+vapor-both.vue:5:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	5	25
+vapor-both.vue:5:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	5	25
+vapor-both.vue:5:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	5	25
+vapor-both.vue:5:1	vue/no-export-in-script-setup	forbidden	`<script setup>` cannot contain ES module exports.	end	5	7
+vapor.vue:10:8	@typescript-eslint/no-unused-vars	unusedVar	'Unused' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	118	159		end	10	14
+vapor.vue:13:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	13	20
+vapor.vue:14:7	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	14	13
+vapor.vue:15:1	vue/require-default-export	missing	Missing default export.	end	15	10
+vapor.vue:4:3	vue/no-multiple-template-root	multipleRoot	The template root requires exactly one element.	end	4	15
+vapor.vue:4:3	vue/no-undef-components	undef	The '<my-panel>' component has been used, but not defined.	end	4	15
+vapor.vue:4:3	vue/restricted-component-names	invalidName	Component name "my-panel" is not allowed.	end	4	15
+vapor.vue:7:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	7	24
+vapor.vue:8:13	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	102	103		end	8	14
+vapor.vue:8:21	import-x/no-unresolved	unresolved	Unable to resolve path to module 'vue'.	end	8	26
+vapor.vue:8:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	98	99		end	8	10

@@ -33,6 +33,48 @@ both-scripts.vue:8:0	@eslint-community/eslint-comments/no-use	disallowEslint	Une
 both-scripts.vue:8:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	8	35
 both-scripts.vue:9:1	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	9	21
 both-scripts.vue:9:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	9	20
+comment-enable-rule.vue:11:27	vue/html-quotes	expected	Expected to be enclosed by double quotes.	fix	378	379	"1"	end	11	28
+comment-enable-rule.vue:11:8	vue/no-v-html	unexpected	'v-html' directive can lead to XSS attack.	end	11	18
+comment-enable-rule.vue:13:27	vue/html-quotes	expected	Expected to be enclosed by double quotes.	fix	454	455	"1"	end	13	28
+comment-enable-rule.vue:15:19	vue/attributes-order	expectedOrder	Attribute "foo-Bar" should go before "v-html".	fix	496	516	foo-Bar=1 v-html="a"	end	15	28
+comment-enable-rule.vue:15:19	vue/max-attributes-per-line	shouldBeOnNewLine	'foo-Bar' should be on a new line.	fix	506	507	\n	end	15	28
+comment-enable-rule.vue:15:27	vue/html-quotes	expected	Expected to be enclosed by double quotes.	fix	515	516	"1"	end	15	28
+comment-enable-rule.vue:15:28	vue/html-closing-bracket-spacing	unexpected	Expected no space before '>', but found.	fix	516	517		end	15	30
+comment-enable-rule.vue:15:30	vue/html-self-closing	requireSelfClosing	Require self-closing on HTML elements (<div>).	fix	517	524	/>	end	15	36
+comment-enable-rule.vue:15:8	vue/no-v-html	unexpected	'v-html' directive can lead to XSS attack.	end	15	18
+comment-enable-rule.vue:21:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	21	24
+comment-enable-rule.vue:21:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	23	1
+comment-enable-rule.vue:22:11	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	674	677	"x"	end	22	14
+comment-enable-rule.vue:5:8	vue/no-v-html	unexpected	'v-html' directive can lead to XSS attack.	end	5	18
+component-names.vue:12:3	vue/component-name-in-template-casing	incorrectCase	Component name "my-panel" is not PascalCase.	fix	288	297	<MyPanel	end	12	12
+component-names.vue:12:3	vue/restricted-component-names	invalidName	Component name "my-panel" is not allowed.	end	12	15
+component-names.vue:13:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	300	300	\n	end	13	24
+component-names.vue:14:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	324	324	\n	end	14	38
+component-names.vue:14:3	vue/require-component-is	requireComponentIs	Expected '<component>' elements to have 'v-bind:is' attribute.	end	14	38
+component-names.vue:15:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	362	362	\n	end	15	20
+component-names.vue:15:8	vue/no-deprecated-html-element-is	unexpected	The `is` attribute on HTML elements is deprecated.	end	15	17
+component-names.vue:16:3	vue/no-multiple-template-root	multipleRoot	The template root requires exactly one element.	end	16	12
+component-names.vue:16:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	382	382	\n	end	16	12
+component-names.vue:16:3	vue/restricted-component-names	invalidName	Component name "typed" is not allowed.	end	16	12
+component-names.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
+component-names.vue:2:10	@typescript-eslint/no-unused-vars	unusedVar	'myPanel' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	25	59		end	2	17
+component-names.vue:2:17	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	41	42		end	2	18
+component-names.vue:2:25	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	49	57	"./util"	end	2	33
+component-names.vue:2:25	import-x/no-unresolved	unresolved	Unable to resolve path to module './util'.	end	2	33
+component-names.vue:2:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	33	34		end	2	10
+component-names.vue:3:1	perfectionist/sort-imports	unexpectedImportsOrder	Expected "./single-script.vue" to come before "./util".	fix	25	246	import type Typed from './types.vue';\n\nimport inComponent from './bom.vue';\nimport ByIs from './both-scripts.vue';\nimport Font from './crlf.vue';\nimport MyPanel from './single-script.vue';\nimport { myPanel } from './util';	end	3	43
+component-names.vue:3:21	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	79	100	"./single-script.vue"	end	3	42
+component-names.vue:4:1	perfectionist/sort-imports	unexpectedImportsOrder	Expected "./both-scripts.vue" to come before "./single-script.vue".	fix	25	246	import type Typed from './types.vue';\n\nimport inComponent from './bom.vue';\nimport ByIs from './both-scripts.vue';\nimport Font from './crlf.vue';\nimport MyPanel from './single-script.vue';\nimport { myPanel } from './util';	end	4	39
+component-names.vue:4:18	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	119	139	"./both-scripts.vue"	end	4	38
+component-names.vue:5:1	perfectionist/sort-imports	unexpectedImportsOrder	Expected "./bom.vue" to come before "./both-scripts.vue".	fix	25	246	import type Typed from './types.vue';\n\nimport inComponent from './bom.vue';\nimport ByIs from './both-scripts.vue';\nimport Font from './crlf.vue';\nimport MyPanel from './single-script.vue';\nimport { myPanel } from './util';	end	5	37
+component-names.vue:5:25	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	165	176	"./bom.vue"	end	5	36
+component-names.vue:5:8	@typescript-eslint/no-unused-vars	unusedVar	'inComponent' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	141	178		end	5	19
+component-names.vue:6:18	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	195	207	"./crlf.vue"	end	6	30
+component-names.vue:6:8	@typescript-eslint/no-unused-vars	unusedVar	'Font' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	178	209		end	6	12
+component-names.vue:7:1	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.	fix	246	246	\n
+component-names.vue:7:1	perfectionist/sort-imports	unexpectedImportsGroupOrder	Expected "./types.vue" (type-sibling) to come before "./crlf.vue" (value-sibling).	fix	25	246	import type Typed from './types.vue';\n\nimport inComponent from './bom.vue';\nimport ByIs from './both-scripts.vue';\nimport Font from './crlf.vue';\nimport MyPanel from './single-script.vue';\nimport { myPanel } from './util';	end	7	38
+component-names.vue:7:13	@typescript-eslint/no-unused-vars	unusedVar	'Typed' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	209	247		end	7	18
+component-names.vue:7:24	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	232	245	"./types.vue"	end	7	37
 crlf.vue:1:1	vue/multi-word-component-names	unexpected	Component name "crlf" should always be multi-word.
 crlf.vue:5:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	5	18
 crlf.vue:6:1	no-var	unexpectedVar	Unexpected var, use let or const instead.	fix	68	85	let text = "crlf"	end	6	18
@@ -192,7 +234,7 @@ setup-generic.vue:7:42	vue/require-prop-comment	requireJSDocComment	The "item" p
 setup-generic.vue:7:51	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	264	265	\n	end	7	56
 setup-generic.vue:7:51	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'other' found.	fix	265	270	"other"	end	7	61
 setup-generic.vue:7:51	vue/no-unused-properties	unused	'other' of property found, but never used.	end	7	56
-setup-generic.vue:7:51	vue/require-default-prop	missingDefault	Prop 'other' requires default value to be set.	end	7	61
+setup-generic.vue:7:51	vue/require-default-prop	missingDefault	Prop 'other' requires a default value to be set.	end	7	61
 setup-generic.vue:7:51	vue/require-prop-comment	requireJSDocComment	The "other" property should have a JSDoc comment.	end	7	61
 setup-generic.vue:7:62	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	275	276	\n	end	7	66
 setup-generic.vue:7:62	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	276	280	"size"	end	7	75
@@ -404,10 +446,40 @@ unicorn-not-typescript.vue:3:1	@stylistic/indent	wrongIndentation	Expected inden
 unicorn-not-typescript.vue:6:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	6	4
 unicorn-not-typescript.vue:6:5	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	6	6
 unicorn-not-typescript.vue:6:7	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	108	109	\n	end	6	8
-unicorn-not-typescript.vue:6:8	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.	fix	107	118		end	6	17
 unicorn-not-typescript.vue:7:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	7	4
-unicorn-not-typescript.vue:7:5	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.	fix	125	134		end	7	14
 unicorn-not-typescript.vue:8:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	8	17
 unicorn-not-typescript.vue:8:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	8	20
 unicorn-not-typescript.vue:8:22	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	8	23
 unicorn-not-typescript.vue:9:20	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.	fix	175	188	[...items]	end	9	25
+vapor-both.vue:1:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	18
+vapor-both.vue:2:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	2	25
+vapor-both.vue:2:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	2	25
+vapor-both.vue:2:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	2	25
+vapor-both.vue:4:1	vue/padding-line-between-blocks	always	Expected blank line before this block.	fix	53	53	\n	end	7	10
+vapor-both.vue:4:21	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	4	30
+vapor-both.vue:5:1	import-x/first	order	Import in body of module; reorder to top.	fix	0	111	<script lang="ts">\n</script>\n<script setup vapor lang="ts">\nimport { ref } from 'vue';\nexport const shared = 1;	end	5	27
+vapor-both.vue:5:1	import-x/imports-first	order	Import in body of module; reorder to top.	fix	0	111	<script lang="ts">\n</script>\n<script setup vapor lang="ts">\nimport { ref } from 'vue';\nexport const shared = 1;	end	5	27
+vapor-both.vue:5:1	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.	fix	111	111	\n
+vapor-both.vue:5:13	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	97	98		end	5	14
+vapor-both.vue:5:21	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	105	110	"vue"	end	5	26
+vapor-both.vue:5:21	import-x/no-unresolved	unresolved	Unable to resolve path to module 'vue'.	end	5	26
+vapor-both.vue:5:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	93	94		end	5	10
+vapor-both.vue:8:1	vue/padding-line-between-blocks	always	Expected blank line before this block.	fix	148	148	\n	end	10	12
+vapor.vue:10:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	10	20
+vapor.vue:11:7	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	11	13
+vapor.vue:12:1	vue/require-default-export	missing	Missing default export.	end	12	10
+vapor.vue:3:3	vue/no-multiple-template-root	multipleRoot	The template root requires exactly one element.	end	3	15
+vapor.vue:3:3	vue/no-undef-components	undef	The '<my-panel>' component has been used, but not defined.	end	3	15
+vapor.vue:3:3	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	35	35	\n	end	3	15
+vapor.vue:3:3	vue/restricted-component-names	invalidName	Component name "my-panel" is not allowed.	end	3	15
+vapor.vue:6:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	6	24
+vapor.vue:7:13	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	101	102		end	7	14
+vapor.vue:7:21	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	109	114	"vue"	end	7	26
+vapor.vue:7:21	import-x/no-unresolved	unresolved	Unable to resolve path to module 'vue'.	end	7	26
+vapor.vue:7:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	97	98		end	7	10
+vapor.vue:8:1	perfectionist/sort-imports	missedSpacingBetweenImports	Missed spacing between "vue" and "./single-script.vue".	fix	115	199	\n\nimport Unused from './both-scripts.vue';\nimport MyPanel from './single-script.vue';	end	8	43
+vapor.vue:8:21	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	136	157	"./single-script.vue"	end	8	42
+vapor.vue:9:1	import-x/newline-after-import	newline	Expected 1 empty line after import statement not followed by another import.	fix	199	199	\n
+vapor.vue:9:1	perfectionist/sort-imports	unexpectedImportsOrder	Expected "./both-scripts.vue" to come before "./single-script.vue".	fix	115	199	\n\nimport Unused from './both-scripts.vue';\nimport MyPanel from './single-script.vue';	end	9	41
+vapor.vue:9:20	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	178	198	"./both-scripts.vue"	end	9	40
+vapor.vue:9:8	@typescript-eslint/no-unused-vars	unusedVar	'Unused' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	159	200		end	9	14
