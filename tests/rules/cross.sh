@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Runs the ported rules together, with their default options, on every fixture of tests/rules, with
-# ESLint 10.15.0 + typescript-eslint 8.72.2 (and @slipher/eslint-plugin 1.1.0 for the `seyfert/*`
+# ESLint 10.17.0 + typescript-eslint 8.77.0 (and @slipher/eslint-plugin 1.1.0 for the `seyfert/*`
 # rules) and with veslint, and compares the findings (position, rule, messageId and message).
 # reference.sh only runs each rule on its own fixtures; this also tells what a rule reports on the
-# code written for the others. ESLint lints each file on its own (cross_eslint.mjs), since a rule of
-# typescript-eslint that throws stops a whole run: such a file, and one ESLint cannot parse, is not
-# compared. The differences must be the ones of cross.known.txt, which internals.md explains. Like
+# code written for the others. ESLint lints each file on its own (cross_eslint.mjs), since a rule that
+# throws stops a whole run: such a file is compared without that rule, and one ESLint cannot parse is
+# not compared. The differences must be the ones of cross.known.txt, which internals.md explains. Like
 # reference.sh, it is outside `make test` and needs the dependencies tests/eval_spider_byte.sh
 # installs and build/upstream/seyfert (tests/rules/seyfert/setup.sh).
 set -uo pipefail
@@ -52,7 +52,7 @@ echo "ESLint lints ${#cases[@]} of the ${#all_cases[@]} fixtures (the others: $C
 # (the fixtures of a rule, with their tsconfig.json, stay together).
 JOBS=${JOBS:-$(nproc 2> /dev/null || echo 2)}
 [[ $JOBS -ge 1 ]] || JOBS=1
-# A group has at most CROSS_GROUP_SIZE files: with the project service, typescript-eslint 8.72 keeps
+# A group has at most CROSS_GROUP_SIZE files: with the project service, typescript-eslint 8.77 keeps
 # a program for each fixture directory (about 45 MB each), and ESLint's heap is 2 GB.
 CROSS_GROUP_SIZE=${CROSS_GROUP_SIZE:-15}
 size=$(((${#cases[@]} + JOBS - 1) / JOBS))
@@ -99,12 +99,16 @@ def path_of(finding):
     return finding[0].rsplit(':', 2)[0]
 eslint, veslint = read('eslint.txt'), read('veslint.txt')
 skipped = {path_of(f): f for f in eslint if f[1] in ('eslint', 'crash') and f[2] == 'fatal'}
-eslint = [f for f in eslint if path_of(f) not in skipped]
-veslint = [f for f in veslint if path_of(f) not in skipped]
+# A rule that threw on a file (its message says which): the file is compared without it.
+crashed = {(path_of(f), f[3].split(': ', 1)[0]): f for f in eslint if f[1:3] == ('crash', 'crash')}
+eslint = [f for f in eslint if path_of(f) not in skipped and f[1] != 'crash']
+veslint = [f for f in veslint if path_of(f) not in skipped and (path_of(f), f[1]) not in crashed]
 e, v = collections.Counter(eslint), collections.Counter(veslint)
 with open(f'{tmp}/diff.txt', 'w') as out:
     for path in sorted(skipped):
         out.write(f'not compared\t{path}\t{skipped[path][1]}\t{skipped[path][3]}\n')
+    for path, rule in sorted(crashed):
+        out.write(f'not compared\t{path}\t{rule}\t{crashed[path, rule][3].split(": ", 1)[1]}\n')
     for f in sorted((e - v).elements()):
         out.write('only eslint\t' + '\t'.join(f) + '\n')
     for f in sorted((v - e).elements()):

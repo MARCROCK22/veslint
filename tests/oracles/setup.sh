@@ -42,7 +42,7 @@ install() {
 clones=(
 	"typescript-eslint typescript-eslint/typescript-eslint v8.77.0 packages/eslint-plugin/src packages/eslint-plugin/tests packages/eslint-plugin/typings packages/rule-tester/src packages/type-utils/src packages/utils/src packages/scope-manager/src packages/typescript-estree/src"
 	"eslint eslint/eslint v10.17.0 tests/lib/rules tests/_utils tests/fixtures lib conf"
-	"unicorn sindresorhus/eslint-plugin-unicorn v81.0.2 test rules docs"
+	"unicorn sindresorhus/eslint-plugin-unicorn v81.0.2 test rules docs scripts"
 	"stylistic eslint-stylistic/eslint-stylistic v6.1.1 packages/eslint-plugin shared"
 	"perfectionist azat-io/eslint-plugin-perfectionist v5.14.0"
 	"eslintcf MARCROCK22/eslintcf v0.0.3"

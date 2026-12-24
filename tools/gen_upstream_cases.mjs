@@ -94,20 +94,24 @@ const SOURCES = {
     modules: path.join(ESLINT, 'node_modules'),
     needs: [path.join(ESLINT, 'tests/lib/rules'), path.join(ESLINT, 'lib/rules')],
   },
-  // eslint-plugin-unicorn v79.0.0 (the `unicorn/*` rules): test/<rule>.js, written for JavaScript
+  // eslint-plugin-unicorn v81.0.2 (the `unicorn/*` rules): test/<rule>.js, written for JavaScript
   // and linted, like ESLint core's, as TypeScript in the file.ts (react.tsx with JSX) of
   // typescript-eslint's fixtures. The cases of `test.snapshot` have no errors written: their
   // expectation is what ESLint gives with the configuration of the tests (espree and the globals of
-  // test/utils/language-options.js), what made the snapshot.
+  // test/utils/language-options.js), what made the snapshot. A case that ESLint reports otherwise as
+  // TypeScript has what it gives there (`expectation: "eslint"`, unicornExpectation).
   'unicorn/': {
-    label: 'eslint-plugin-unicorn v79.0.0',
+    label: 'eslint-plugin-unicorn v81.0.2',
     unicorn: true,
     clone: UNICORN,
     tests: path.join(UNICORN, 'test'),
     fixtures: realDir(path.join(TYPESCRIPT_ESLINT, 'packages/eslint-plugin/tests/fixtures')),
     modules: path.join(UNICORN, 'node_modules'),
-    needs: [path.join(UNICORN, 'test'), path.join(UNICORN_DEPS, 'outdent')],
+    needs: [path.join(UNICORN, 'test'), path.join(UNICORN, 'scripts'), path.join(UNICORN_DEPS, 'outdent')],
     extra: { outdent: path.join(UNICORN_DEPS, 'outdent') },
+    stubs: Object.fromEntries(
+      ['@eslint/css', '@eslint/json', '@eslint/markdown', '@html-eslint/eslint-plugin', 'eslint-plugin-toml', 'eslint-plugin-yml'].map(name => [name, 'unicorn-language.mjs']),
+    ),
   },
   // @stylistic/eslint-plugin v6.0.1 (the `@stylistic/*` rules): rules/<rule>/*.test.ts of
   // packages/eslint-plugin in eslint-stylistic, run by eslint-vitest-rule-tester 3.1.0 with
@@ -296,6 +300,8 @@ function overlay(source) {
   fs.mkdirSync(nm);
   const stub = (name, file) => {
     const dir = path.join(nm, name);
+    // In the place of the link to the package, if there is one.
+    fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name, type: 'module', main: 'index.mjs' }));
     fs.symlinkSync(path.join(ROOT, 'tools/upstream', file), path.join(dir, 'index.mjs'));
@@ -451,6 +457,9 @@ function normalize(run, raw, kind, index, prefix, source) {
   } else if (parserOptions.project) {
     throw new Error(`${id}: project ${JSON.stringify(parserOptions.project)} is not handled`);
   }
+  // unicorn's test/utils/checked-javascript.js: a program of its own, with `checkJs`.
+  const { programs } = parserOptions;
+  if (programs) delete parserOptions.programs;
   const {
     project: _project,
     projectService,
@@ -478,7 +487,7 @@ function normalize(run, raw, kind, index, prefix, source) {
   }
   if (Object.keys(otherParserOptions).length) out.parserOptions = otherParserOptions;
   if (Object.keys(languageOptions).length) out.languageOptions = languageOptions;
-  if (jsTests && test.filename) out.filename = test.filename;
+  if (jsTests && test.filename && !programs) out.filename = test.filename;
   // A case of ESLint core with a parser of its own (one of its fixtures, often for TypeScript), or
   // one of unicorn's with the parser of `test.typescript` or `test.vue`.
   if (source.core && caseParser) out.parser = caseParser.meta?.name ?? 'custom';
@@ -529,6 +538,8 @@ function normalize(run, raw, kind, index, prefix, source) {
   if (test.before || test.after) out.hooks = true;
   if (test.only) out.only = true;
   if (test.skip) out.skip = 'skipped upstream';
+  else if (!jsTests && /\.[cm]?jsx?$/.test(filename)) out.skip = 'a JavaScript file: not TypeScript';
+  else if (programs) out.skip = 'types of JavaScript (checkJs): not TypeScript';
   else if (out.parser === 'vue') out.skip = 'vue-eslint-parser: a Vue file, not TypeScript';
   else if (out.parser === 'html' || out.parser === 'svelte') out.skip = `the ${out.parser} parser: not TypeScript`;
   else if (out.parser === 'babel-flow') out.skip = 'Flow (@babel/eslint-parser): not TypeScript';
@@ -537,6 +548,8 @@ function normalize(run, raw, kind, index, prefix, source) {
   else if (test.language) out.skip = `the ${test.language.name ?? test.language} language of ESLint, not TypeScript`;
   else if (!satisfies(test.dependencyConstraints)) out.skip = `dependencyConstraints ${JSON.stringify(test.dependencyConstraints)}`;
   if (source.react && !out.skip) reactExpectation(out, source);
+  // Written for JavaScript: neither with typescript-eslint's parser nor with types.
+  if (source.unicorn && !out.skip && !out.parser && !out.tsconfig) unicornExpectation(out, run.name);
   assertPlain(out, id);
   return out;
 }
@@ -1343,7 +1356,7 @@ async function stylisticPlugin() {
   return stylisticPluginCache;
 }
 
-// The plugin of build/eval (eslint-plugin-unicorn 79.0.0), the one Spider-Byte's configuration uses.
+// The plugin of build/eval (eslint-plugin-unicorn 81.0.2), the one Spider-Byte's configuration uses.
 let unicornPluginCache;
 async function unicornPlugin() {
   unicornPluginCache ??= (await import(pathToFileURL(requireDependency.resolve('eslint-plugin-unicorn')).href)).default;
@@ -1504,7 +1517,11 @@ function reactExpectation(out, source) {
   }
   const outputs = fixPasses(reactLinter, out.code, config, out.file, messages, 1);
   const ruleMessages = (tested.startsWith('@typescript-eslint/') ? typescriptPlugin.rules[tested.slice('@typescript-eslint/'.length)] : tested.includes('/') ? reactPluginsCache[source.react].rules[tested.slice(source.react.length + 1)] : requireDependency('eslint/use-at-your-own-risk').builtinRules.get(tested)).meta?.messages ?? {};
-  if (!check(out, messages, outputs, ruleMessages, false).length) return;
+  if (check(out, messages, outputs, ruleMessages, false).length) expectEslint(out, messages, outputs);
+}
+
+// The case expects what ESLint gives (its messages and the texts its passes of fixes left), and says so.
+function expectEslint(out, messages, outputs) {
   out.expectation = 'eslint';
   out.kind = messages.length ? 'invalid' : 'valid';
   delete out.errors;
@@ -1521,6 +1538,39 @@ function reactExpectation(out, source) {
     return error;
   });
   out.output = outputs[0] ?? null;
+}
+
+// What a case of unicorn's tests written for JavaScript expects in TypeScript: many rules of
+// eslint-plugin-unicorn (since v80) look at whether the file is TypeScript, and report less, more or
+// with a suggestion in place of the fix. ESLint lints it as tests/rules/upstream_eslint.mjs does
+// (typescript-eslint's parser alone, in file.ts or react.tsx). As those of the React plugins, the
+// case is skipped when that parser rejects its code, keeps what the test says when ESLint gives it,
+// and has what ESLint gives, with `expectation: "eslint"`, when it does not.
+function unicornExpectation(out, name) {
+  const { globals: caseGlobals, ...languageOptions } = out.languageOptions ?? {};
+  const config = [
+    {
+      files: ['**/*.ts', '**/*.tsx'],
+      languageOptions: {
+        ...languageOptions,
+        globals: { ...UNICORN_GLOBALS, ...caseGlobals },
+        parser: requireDependency('@typescript-eslint/parser'),
+        parserOptions: { ecmaVersion: languageOptions.ecmaVersion ?? 'latest', sourceType: languageOptions.sourceType ?? 'module', ...out.parserOptions },
+      },
+      linterOptions: { reportUnusedDisableDirectives: 0 },
+      plugins: { unicorn: unicornPluginCache },
+      rules: { [`unicorn/${name}`]: ['error', ...(out.options ?? [])] },
+      settings: out.settings ?? {},
+    },
+  ];
+  const messages = snapshotLinter.verify(out.code, config, out.file);
+  const fatal = messages.find(m => m.fatal);
+  if (fatal) {
+    out.skip = `typescript-eslint's parser: ${fatal.message.replace(/^Parsing error: /, '')}`;
+    return;
+  }
+  const outputs = fixPasses(snapshotLinter, out.code, config, out.file, messages, 1);
+  if (check(out, messages, outputs, unicornPluginCache.rules[name].meta.messages ?? {}, false).length) expectEslint(out, messages, outputs);
 }
 
 // The cases of the React plugins that run and those that do not, by plugin.
@@ -1897,8 +1947,9 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
     for (const key of Object.keys(tally)) vueTotals[key] += tally[key];
     continue;
   }
+  const own = cases.filter(c => c.expectation === 'eslint').length;
   console.log(
-    `${rule}: ${count('valid')} valid, ${count('invalid')} invalid${skipped ? `, ${skipped} skipped` : ''}${projects.length ? `, ${projects.length} projects` : ''}`,
+    `${rule}: ${count('valid')} valid, ${count('invalid')} invalid${own ? ` (${own} with the expectation of ESLint with typescript-eslint's parser)` : ''}${skipped ? `, ${skipped} skipped` : ''}${projects.length ? `, ${projects.length} projects` : ''}`,
   );
 }
 if (svelteTotals.rules > 1) {
