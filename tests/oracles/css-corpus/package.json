@@ -1,6 +1,6 @@
 {
   "private": true,
-  "description": "Published stylesheets, which tools/css_parse_diff.mjs parses with css-tree and with veslint",
+  "description": "Published stylesheets, which tools/css_diff.mjs parses with css-tree and with veslint",
   "dependencies": {
     "animate.css": "4.1.1",
     "bootstrap": "5.3.8",

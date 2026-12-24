@@ -176,6 +176,6 @@ nav a:hover {
 	assert tree == ['0 StyleSheet', '1 Rule', '2 SelectorList', '3 Selector', '4 TypeSelector',
 		'2 Block', '3 Declaration', '4 Value', '5 Number', '3 Declaration', '4 Value', '5 Identifier',
 		'5 Operator', '5 Identifier', '1 Rule', '2 SelectorList', '3 Selector', '4 TypeSelector',
-		'4 Combinator', '4 TypeSelector', '4 PseudoClassSelector', '2 Block', '3 Declaration', '4 Value',
-		'5 Hash', '3 Declaration', '4 Value', '5 Dimension', '5 Number']
+		'4 Combinator', '4 TypeSelector', '4 PseudoClassSelector', '2 Block', '3 Declaration',
+		'4 Value', '5 Hash', '3 Declaration', '4 Value', '5 Dimension', '5 Number']
 }
