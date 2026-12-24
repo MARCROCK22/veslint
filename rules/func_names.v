@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { node_field, node_kind, node_parent }
 
-// Port of the `func-names` rule of ESLint 10.15.0, with its options.
+// Port of the `func-names` rule of ESLint 10.17.0, with its options.
 
 const fn_messages = {
 	'unnamed': 'Unexpected unnamed {{name}}.'

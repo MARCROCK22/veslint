@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-content-outside-block` rule of eslint-plugin-vue 10.12.1 (no options): text
+// Port of the `vue/no-content-outside-block` rule of eslint-plugin-vue 10.14.0 (no options): text
 // of a .vue file outside its top-level blocks (without its leading and trailing white space),
 // with the suggestion that removes it; nothing when the template ends early (an `eof-*` error).
 

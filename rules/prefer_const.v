@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `prefer-const` rule of ESLint 10.15.0.
+// Port of the `prefer-const` rule of ESLint 10.17.0.
 
 const pconst_messages = {
 	'useConst': "'{{name}}' is never reassigned. Use 'const' instead."

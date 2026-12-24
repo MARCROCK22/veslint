@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `perfectionist/sort-array-includes` rule of eslint-plugin-perfectionist 5.13.0: the
+// Port of the `perfectionist/sort-array-includes` rule of eslint-plugin-perfectionist 5.14.0: the
 // elements of an array (or of `new Array(…)`) whose `includes` is called, sorted with the shared
 // engine (perfectionist_utils*.v, perfectionist_sort_arrays_common.v), with all its options
 // (type, order, fallbackSort, alphabet, ignoreCase, specialCharacters, locales, groups,

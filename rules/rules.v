@@ -10,9 +10,8 @@ import jsregexp
 import refa
 import time
 import tsparse
-import tsgo { Client, CompilerOptions, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
+import tsgo { Client, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
 import treesitter { Ident, Parser, TokenEnds, children, first_named_child, named_children, node_end, node_field, node_kind, node_start, root_node, token_ends, tree_has_error }
-import offsets
 import os
 
 // Lint rules ported to V. Each rule lives in its own file of this module and shares what is
@@ -140,7 +139,7 @@ pub const seyfert_declare_description = 'seyfert/declare-description'
 pub const seyfert_no_deep_imports = 'seyfert/no-deep-imports'
 pub const seyfert_no_hanging_middleware = 'seyfert/no-hanging-middleware'
 pub const seyfert_group_exists = 'seyfert/group-exists'
-// ESLint core 10.15.0: a rule id without a plugin.
+// ESLint core 10.17.0: a rule id without a plugin.
 pub const no_compare_neg_zero = 'no-compare-neg-zero'
 pub const use_isnan = 'use-isnan'
 pub const valid_typeof = 'valid-typeof'
@@ -1191,6 +1190,18 @@ pub const stylistic_jsx_shorthand_boolean = '@stylistic/jsx-shorthand-boolean'
 pub const stylistic_jsx_shorthand_fragment = '@stylistic/jsx-shorthand-fragment'
 pub const stylistic_jsx_tag_spacing = '@stylistic/jsx-tag-spacing'
 pub const stylistic_jsx_wrap_multilines = '@stylistic/jsx-wrap-multilines'
+pub const perfectionist_sort_interfaces = 'perfectionist/sort-interfaces'
+pub const perfectionist_sort_object_types = 'perfectionist/sort-object-types'
+pub const perfectionist_sort_enums = 'perfectionist/sort-enums'
+pub const perfectionist_sort_variable_declarations = 'perfectionist/sort-variable-declarations'
+pub const perfectionist_sort_arrays = 'perfectionist/sort-arrays'
+pub const perfectionist_sort_decorators = 'perfectionist/sort-decorators'
+pub const perfectionist_sort_constructor_parameters = 'perfectionist/sort-constructor-parameters'
+pub const perfectionist_sort_jsx_props = 'perfectionist/sort-jsx-props'
+pub const perfectionist_sort_objects = 'perfectionist/sort-objects'
+pub const perfectionist_sort_modules = 'perfectionist/sort-modules'
+pub const vue_no_deprecated_html_elements = 'vue/no-deprecated-html-elements'
+pub const vue_no_dollar_el = 'vue/no-dollar-el'
 pub const unicorn_class_reference_in_static_methods = 'unicorn/class-reference-in-static-methods'
 pub const unicorn_consistent_class_member_order = 'unicorn/consistent-class-member-order'
 pub const unicorn_no_undeclared_class_members = 'unicorn/no-undeclared-class-members'
@@ -1572,10 +1583,11 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
 	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
 	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines, unicorn_class_reference_in_static_methods,
-	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
-	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
-	unicorn_no_incomplete_accessor_override]
+	stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types,
+	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
+	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
+	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods, unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members, unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class, unicorn_no_incomplete_accessor_override]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1908,10 +1920,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
 	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
 	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines, unicorn_class_reference_in_static_methods,
-	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
-	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
-	unicorn_no_incomplete_accessor_override]
+	stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types,
+	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
+	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
+	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods, unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members, unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class, unicorn_no_incomplete_accessor_override]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3109,12 +3122,24 @@ pub const default_options = {
 	stylistic_jsx_shorthand_fragment:                       '[]'
 	stylistic_jsx_tag_spacing:                              '[{"closingSlash":"never","beforeSelfClosing":"always","afterOpening":"never","beforeClosing":"allow"}]'
 	stylistic_jsx_wrap_multilines:                          '[{"declaration":"parens","assignment":"parens","return":"parens","arrow":"parens","condition":"ignore","logical":"ignore","prop":"ignore","propertyValue":"ignore"}]'
-	unicorn_class_reference_in_static_methods:              '[{"preferThis":true,"preferSuper":true}]'
-	unicorn_consistent_class_member_order:                  '[{"order":["static-field","static-block","static-method","private-field","public-field","constructor","private-method","public-method"]}]'
-	unicorn_no_undeclared_class_members:                    '[]'
-	unicorn_prefer_private_class_fields:                    '[]'
-	unicorn_no_this_outside_of_class:                       '[]'
-	unicorn_no_incomplete_accessor_override:                '[]'
+	perfectionist_sort_interfaces:                          '[]'
+	perfectionist_sort_object_types:                        '[]'
+	perfectionist_sort_enums:                               '[]'
+	perfectionist_sort_variable_declarations:               '[]'
+	perfectionist_sort_arrays:                              '[]'
+	perfectionist_sort_decorators:                          '[]'
+	perfectionist_sort_constructor_parameters:              '[]'
+	perfectionist_sort_jsx_props:                           '[]'
+	perfectionist_sort_objects:                             '[]'
+	perfectionist_sort_modules:                             '[]'
+	vue_no_deprecated_html_elements:                        '[]'
+	vue_no_dollar_el:                                       '[]'
+	unicorn_class_reference_in_static_methods: '[{"preferThis":true,"preferSuper":true}]'
+	unicorn_consistent_class_member_order: '[{"order":["static-field","static-block","static-method","private-field","public-field","constructor","private-method","public-method"]}]'
+	unicorn_no_undeclared_class_members: '[]'
+	unicorn_prefer_private_class_fields: '[]'
+	unicorn_no_this_outside_of_class: '[]'
+	unicorn_no_incomplete_accessor_override: '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4506,6 +4531,18 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_jsx_shorthand_fragment { sjsf_messages }
 		stylistic_jsx_tag_spacing { sjts_messages }
 		stylistic_jsx_wrap_multilines { sjwm_messages }
+		perfectionist_sort_interfaces { pfit_messages }
+		perfectionist_sort_object_types { pfot_messages }
+		perfectionist_sort_enums { pfen_messages }
+		perfectionist_sort_variable_declarations { pfvd_messages }
+		perfectionist_sort_arrays { pfar_messages }
+		perfectionist_sort_decorators { pfde_messages }
+		perfectionist_sort_constructor_parameters { pfcp_messages }
+		perfectionist_sort_jsx_props { pfjx_messages }
+		perfectionist_sort_objects { pfob_messages }
+		perfectionist_sort_modules { pfmo_messages }
+		vue_no_deprecated_html_elements { vndhe_messages }
+		vue_no_dollar_el { vnde_messages }
 		unicorn_class_reference_in_static_methods { uncrs_messages }
 		unicorn_consistent_class_member_order { unccm_messages }
 		unicorn_no_undeclared_class_members { unucm_messages }
@@ -8414,6 +8451,42 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		stylistic_jsx_wrap_multilines {
 			return c.lint_stylistic_jsx_wrap_multilines(root, abs_path, mut stats)!
 		}
+		perfectionist_sort_interfaces {
+			return c.lint_perfectionist_sort_interfaces(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_object_types {
+			return c.lint_perfectionist_sort_object_types(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_enums {
+			return c.lint_perfectionist_sort_enums(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_variable_declarations {
+			return c.lint_perfectionist_sort_variable_declarations(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_arrays {
+			return c.lint_perfectionist_sort_arrays(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_decorators {
+			return c.lint_perfectionist_sort_decorators(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_constructor_parameters {
+			return c.lint_perfectionist_sort_constructor_parameters(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_jsx_props {
+			return c.lint_perfectionist_sort_jsx_props(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_objects {
+			return c.lint_perfectionist_sort_objects(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_modules {
+			return c.lint_perfectionist_sort_modules(root, abs_path, mut stats)!
+		}
+		vue_no_deprecated_html_elements {
+			return c.lint_vue_no_deprecated_html_elements(root, abs_path, mut stats)!
+		}
+		vue_no_dollar_el {
+			return c.lint_vue_no_dollar_el(root, abs_path, mut stats)!
+		}
 		unicorn_class_reference_in_static_methods {
 			return c.lint_unicorn_class_reference_in_static_methods(root, abs_path, mut stats)!
 		}
@@ -8450,13 +8523,14 @@ mut:
 	syntax_baseline int = -1
 	// rows_from_typescript: the file's rows are TypeScript's parse (parser_source.v).
 	rows_from_typescript                    bool
-	no_implicit_this                        bool // isStrictCompilerOptionEnabled(…, 'noImplicitThis') of the project
-	strict_null_checks                      bool // isStrictCompilerOptionEnabled(…, 'strictNullChecks') of the project
-	no_unchecked_indexed_access             bool // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
-	no_property_access_from_index_signature bool // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
-	exact_optional_property_types           bool // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
-	decorator_metadata                      bool // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
-	project                                 string
+	no_implicit_this                        bool   // isStrictCompilerOptionEnabled(…, 'noImplicitThis') of the project
+	strict_null_checks                      bool   // isStrictCompilerOptionEnabled(…, 'strictNullChecks') of the project
+	no_unchecked_indexed_access             bool   // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
+	no_property_access_from_index_signature bool   // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
+	exact_optional_property_types           bool   // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
+	decorator_metadata                      bool   // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
+	project                                 u64    // the project's handle, which the requests take
+	project_id                              string // its id: the path of its tsconfig
 	src                                     string
 	tokens                                  TokenEnds                          // token ends of the file (per file)
 	node_index                              treesitter.NodeIndex               // nodes of the file by kind (per file)
@@ -8675,11 +8749,14 @@ pub fn (mut c Checker) share_declaration_asts(asts &DeclarationAsts) {
 	c.shared_asts = asts
 }
 
-pub fn new_checker(client &Client, snapshot int, project string, options CompilerOptions) !&Checker {
+// new_checker is a checker for the files of a project of the snapshot.
+pub fn new_checker(client &Client, snapshot int, project tsgo.ProjectResponse) !&Checker {
+	options := project.compiler_options()
 	mut checker := &Checker{
 		client:                                  client
 		snapshot:                                snapshot
-		project:                                 project
+		project:                                 project.handle
+		project_id:                              project.id
 		no_implicit_this:                        options.no_implicit_this_enabled()
 		strict_null_checks:                      options.strict_null_checks_enabled()
 		no_unchecked_indexed_access:             options.no_unchecked_indexed_access_enabled()
@@ -8811,7 +8888,8 @@ fn (mut c Checker) make_snapshot() ! {
 	for p in snap.projects {
 		if tsgo.path_key(p.id) == key || tsgo.path_key(p.config_file_name) == key {
 			c.snapshot = snap.snapshot
-			c.project = p.id
+			c.project = p.handle
+			c.project_id = p.id
 			c.snapshot_tsconfig = ''
 			c.snapshot_made = true
 			return

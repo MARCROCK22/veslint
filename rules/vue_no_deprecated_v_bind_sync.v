@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-v-bind-sync` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/no-deprecated-v-bind-sync` rule of eslint-plugin-vue 10.14.0 (no options): a
 // `v-bind` with a `sync` modifier, fixed to `v-model:<argument>` when it has an argument and no
 // other modifier.
 

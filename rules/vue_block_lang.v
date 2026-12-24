@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/block-lang` rule of eslint-plugin-vue 10.12.1 (option: by block name, `lang`
+// Port of the `vue/block-lang` rule of eslint-plugin-vue 10.14.0 (option: by block name, `lang`
 // (a name or a list), `allowNoLang`, `required`; by default script, template and style may go
 // without `lang`): the `lang` attribute of each top-level block that is not one of the allowed
 // languages, or missing where it must be given, and a required block that is missing (at 1:1).

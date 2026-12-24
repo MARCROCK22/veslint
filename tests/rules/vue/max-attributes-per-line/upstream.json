@@ -1,4 +1,4 @@
-{"rule": "vue/max-attributes-per-line", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/max-attributes-per-line.test.ts"],
+{"rule": "vue/max-attributes-per-line", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/max-attributes-per-line.test.ts"],
 "messages": {"shouldBeOnNewLine":"'{{name}}' should be on a new line."},
 "cases": [
 {"id":"max-attributes-per-line/v0","kind":"valid","code":"<template><component></component></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

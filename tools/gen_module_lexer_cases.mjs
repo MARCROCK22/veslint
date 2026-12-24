@@ -1,5 +1,5 @@
 // tools/gen_module_lexer_cases.mjs [SEED [COUNT]] > tests/module_lexer_cases.json: random JavaScript
-// modules and what eslint-plugin-import-x 4.20.1 (of build/upstream/import-x) reads in them without a
+// modules and what eslint-plugin-import-x 4.20.4 (of build/upstream/import-x) reads in them without a
 // parser (lexModule), for importx/module_lexer_test.v. The committed file is the one of no arguments.
 // With `--files LIST`, the files the lines of LIST name instead of random ones.
 import fs from 'node:fs';
@@ -50,8 +50,12 @@ const statement = () => pick([
   () => `import${maybeSp()}{${maybeSp()}${list(specifier, 3)}${maybeSp()}}${maybeSp()}from${maybeSp()}${string()}${attributes()}`,
   () => `import${sp()}a,${maybeSp()}{${list(specifier, 2)}}${maybeSp()}from${maybeSp()}${string()}`,
   () => `import type a from ${string()}`,
-  () => `import defer * as ns from ${string()}`,
-  () => `import source a from ${string()}`,
+  () => `import defer${maybeSp()}* as ns from ${string()}`,
+  () => `import source${sp()}a from ${string()}`,
+  () => `import ${pick(['defer', 'source'])}${sp()}from ${string()}`,
+  // The `/` after `of` opens a regular expression, or divides.
+  () => `for${pick([' ', ' await '])}(${pick(['', 'const ', 'let ', 'var ', 'using ', 'await using '])}${pick(['a', 'of', '[a]', '{ a }', 'proof', 'a.of', '(a)'])}${sp()}of${maybeSp()}/'/) break`,
+  () => `for (${pick(['', 'let of = 1', 'async of => {}'])};${maybeSp()}${pick(['', 'a in', 'typeof', 'a ??', 'new'])}${sp()}of / 2;) '/'`,
   () => `export${maybeSp()}{${maybeSp()}${list(specifier, 3)}${maybeSp()}}${maybeSp()}from${maybeSp()}${string()}${attributes()}`,
   () => `export${maybeSp()}{${maybeSp()}${list(specifier, 4)}${maybeSp()}}`,
   () => `export${maybeSp()}{${pick(['ns', 'a'])} as default}`,

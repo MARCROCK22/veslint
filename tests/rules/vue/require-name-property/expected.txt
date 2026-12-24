@@ -14,3 +14,7 @@ tests/rules/vue/require-name-property/detection/export-object/cases.tsx:1:16	vue
 tests/rules/vue/require-name-property/detection/imports/cases.ts:2:17	vue/require-name-property	missingName	Required name property is not set.
 tests/rules/vue/require-name-property/detection/require/cases.ts:4:17	vue/require-name-property	missingName	Required name property is not set.
 tests/rules/vue/require-name-property/empty/cases.vue:2:16	vue/require-name-property	missingName	Required name property is not set.
+tests/rules/vue/require-name-property/v10-14-both-unnamed/cases.vue:5:1	vue/require-name-property	missingName	Required name property is not set.
+tests/rules/vue/require-name-property/v10-14-options/cases.vue:2:1	vue/require-name-property	missingName	Required name property is not set.
+tests/rules/vue/require-name-property/v10-14-plain/cases.vue:2:16	vue/require-name-property	missingName	Required name property is not set.
+tests/rules/vue/require-name-property/v10-14/cases.vue:1:1	vue/require-name-property	missingName	Required name property is not set.

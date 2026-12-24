@@ -4,7 +4,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `vue/no-restricted-block` rule of eslint-plugin-vue 10.12.1 (options: block names or
+// Port of the `vue/no-restricted-block` rule of eslint-plugin-vue 10.14.0 (options: block names or
 // `/regexp/` strings, or objects with `element` and `message`): a top-level block of a .vue file
 // that an option matches (the first one gives the message), reported at its start tag.
 

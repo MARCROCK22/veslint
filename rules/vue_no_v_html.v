@@ -4,7 +4,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `vue/no-v-html` rule of eslint-plugin-vue 10.12.1 (option `ignorePattern`: a
+// Port of the `vue/no-v-html` rule of eslint-plugin-vue 10.14.0 (option `ignorePattern`: a
 // `v-html` whose value is an identifier matching it, or an expression whose text matches it, is
 // not reported).
 

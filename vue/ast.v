@@ -2,7 +2,7 @@ module vue
 
 import estree
 
-// The document of a .vue file as vue-eslint-parser 10.4.2 builds it (its VDocumentFragment, see
+// The document of a .vue file as vue-eslint-parser 10.5.1 builds it (its VDocumentFragment, see
 // .claude/vue-parser-spec.md), in an arena: the V* nodes are Document.nodes and refer to each other
 // by index (-1 is no node); the ESTree of each template expression lives in the EsTree of the
 // snippet it was parsed from (Document.snippets). Every position is a byte offset of the file;

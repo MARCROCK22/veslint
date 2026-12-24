@@ -1,4 +1,4 @@
-{"rule": "vue/custom-event-name-casing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/custom-event-name-casing.test.ts"],
+{"rule": "vue/custom-event-name-casing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/custom-event-name-casing.test.ts"],
 "messages": {"unexpected":"Custom event name '{{name}}' must be {{caseType}}."},
 "cases": [
 {"id":"custom-event-name-casing/v0","kind":"valid","code":"\n      <template>\n        <input\n          @click=\"$emit('foo-bar')\">\n      </template>\n      <script>\n      export default {\n        setup(props, context) {\n          return {\n            onInput(value) {\n              context.emit('update:foo-bar', value)\n              context.emit('foo-bar')\n            }\n          }\n        },\n        methods: {\n          onClick() {\n            this.$emit('foo-bar')\n          }\n        }\n      }\n      </script>\n      ","options":["kebab-case"],"filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

@@ -4,7 +4,7 @@ import estree { EsTree, Key }
 
 // The references and variables vue-eslint-parser takes from the scope manager typescript-eslint's
 // parser gives for a template snippet (src/script/scope-analyzer.ts): a port of
-// @typescript-eslint/scope-manager 8.72.2's Referencer (with its PatternVisitor, TypeVisitor and
+// @typescript-eslint/scope-manager 8.77.0's Referencer (with its PatternVisitor, TypeVisitor and
 // ClassVisitor) over the snippet's ESTree, analyzed as a module with the lib `esnext`.
 // What a snippet cannot hold is left out: implicit globals (a module is strict), `with` (an error
 // in strict code), imports and exports, the JSX pragma (no lib defines React).
@@ -46,6 +46,9 @@ struct ADef {
 	name     int // the node of the name (an Identifier, or a Literal for an enum member)
 	is_type  bool
 	is_value bool
+	// namespace: an enum, a module or an import, what the left of a qualified name of a type can
+	// name.
+	namespace bool
 }
 
 struct AVar {
@@ -64,6 +67,8 @@ struct ARef {
 	flag  u8
 	type_ bool
 	value bool
+	// qualified: a type reference that is the left of a qualified name (TypeQualifiedName).
+	qualified bool
 }
 
 struct Analyzer {
@@ -75,6 +80,8 @@ mut:
 	refs   []ARef
 	// did_visit_annotation: visit_function_type's pattern callback visited an annotation.
 	did_visit_annotation bool
+	// infer_scope is the scope of the closest conditional type whose `extends` is being visited.
+	infer_scope int = -1
 }
 
 // analyze runs the Referencer on the snippet's program.
@@ -203,6 +210,9 @@ fn (mut a Analyzer) resolve(s int, r int) bool {
 			}
 		}
 	}
+	if ref.qualified && variable.defs.len > 0 && !variable.defs.any(it.namespace) {
+		return false
+	}
 	mut is_type := true
 	mut is_value := true
 	if variable.defs.len > 0 {
@@ -254,6 +264,16 @@ fn (mut a Analyzer) define_in(s int, node int, is_type bool, is_value bool) {
 	}, true)
 }
 
+// define_namespace defines what the left of a qualified name of a type can name.
+fn (mut a Analyzer) define_namespace(node int) {
+	a.define_variable(a.cur, a.name_of(node), ADef{
+		name:      node
+		is_type:   true
+		is_value:  true
+		namespace: true
+	}, true)
+}
+
 fn (mut a Analyzer) define(node int, is_type bool, is_value bool) {
 	a.define_in(a.cur, node, is_type, is_value)
 }
@@ -271,6 +291,23 @@ fn (mut a Analyzer) reference(node int, flag u8, type_ bool, value bool) {
 	r := a.refs.len - 1
 	if !a.scopes[a.cur].closed {
 		a.scopes[a.cur].left << r
+	}
+}
+
+// reference_type_qualified_name is referenceTypeQualifiedName on an Identifier, and the visit of any
+// other left side.
+fn (mut a Analyzer) reference_type_qualified_name(node int) {
+	if node < 0 || a.typ(node) != .identifier {
+		a.type_visit(node)
+		return
+	}
+	before := a.refs.len
+	a.reference(node, ref_read, true, false)
+	if a.refs.len > before {
+		a.refs[before] = ARef{
+			...a.refs[before]
+			qualified: true
+		}
 	}
 }
 
@@ -472,7 +509,7 @@ fn (mut a Analyzer) visit(n int) {
 			}
 		}
 		.ts_import_equals_declaration {
-			a.define(a.child(n, .id), true, true)
+			a.define_namespace(a.child(n, .id))
 			mut module_ref := a.child(n, .module_reference)
 			if a.typ(module_ref) == .ts_qualified_name {
 				mut left := a.child(module_ref, .left)
@@ -490,7 +527,7 @@ fn (mut a Analyzer) visit(n int) {
 		.ts_module_declaration {
 			id := a.child(n, .id)
 			if a.typ(id) == .identifier && (a.es.string_of(n, .kind) or { '' }) != 'global' {
-				a.define(id, true, true)
+				a.define_namespace(id)
 			}
 			a.nest(.ts_module, n)
 			a.visit(a.child(n, .body))
@@ -678,7 +715,7 @@ fn (mut a Analyzer) variable_declaration(n int) {
 }
 
 fn (mut a Analyzer) ts_enum_declaration(n int) {
-	a.define(a.child(n, .id), true, true)
+	a.define_namespace(a.child(n, .id))
 	a.nest(.ts_enum, n)
 	body := a.child(n, .body)
 	for member in a.items(body, .members) {
@@ -789,11 +826,8 @@ fn (mut a Analyzer) visit_type(n int) {
 	a.type_visit(n)
 }
 
-fn (mut a Analyzer) type_visit_children(n int, exclude Key, has_exclude bool) {
+fn (mut a Analyzer) type_visit_children(n int) {
 	for key in estree.keys_of(a.typ(n)) {
-		if has_exclude && key == exclude {
-			continue
-		}
 		p := a.es.prop(n, key) or { continue }
 		if p.kind == .node {
 			a.type_visit(p.idx)
@@ -816,7 +850,7 @@ fn (mut a Analyzer) type_visit(n int) {
 			a.reference(n, ref_read, true, false)
 		}
 		.member_expression {
-			a.type_visit(a.child(n, .object))
+			a.reference_type_qualified_name(a.child(n, .object))
 		}
 		.ts_call_signature_declaration, .ts_constructor_type, .ts_construct_signature_declaration,
 		.ts_function_type {
@@ -824,7 +858,13 @@ fn (mut a Analyzer) type_visit(n int) {
 		}
 		.ts_conditional_type {
 			a.nest(.conditional_type, n)
-			a.type_visit_children(n, .false_type, true)
+			scope := a.cur
+			a.type_visit(a.child(n, .check_type))
+			outer := a.infer_scope
+			a.infer_scope = scope
+			a.type_visit(a.child(n, .extends_type))
+			a.infer_scope = outer
+			a.type_visit(a.child(n, .true_type))
 			a.close(n)
 			a.type_visit(a.child(n, .false_type))
 		}
@@ -841,20 +881,7 @@ fn (mut a Analyzer) type_visit(n int) {
 		}
 		.ts_infer_type {
 			tp := a.child(n, .type_parameter)
-			mut scope := a.cur
-			if a.scopes[scope].typ in [.function_type, .mapped_type] {
-				mut s := a.scopes[scope].upper
-				for s >= 0 {
-					if a.scopes[s].typ in [.function_type, .mapped_type] {
-						s = a.scopes[s].upper
-						continue
-					}
-					if a.scopes[s].typ == .conditional_type {
-						scope = s
-					}
-					break
-				}
-			}
+			scope := if a.infer_scope >= 0 { a.infer_scope } else { a.cur }
 			a.define_in(scope, a.child(tp, .name), true, false)
 			a.type_visit(a.child(tp, .constraint))
 		}
@@ -897,7 +924,7 @@ fn (mut a Analyzer) type_visit(n int) {
 			a.type_visit(a.child(n, .type_annotation))
 		}
 		.ts_qualified_name {
-			a.type_visit(a.child(n, .left))
+			a.reference_type_qualified_name(a.child(n, .left))
 		}
 		.ts_type_alias_declaration {
 			a.define(a.child(n, .id), true, false)
@@ -941,7 +968,7 @@ fn (mut a Analyzer) type_visit(n int) {
 			a.type_visit(a.child(n, .type_arguments))
 		}
 		else {
-			a.type_visit_children(n, .body, false)
+			a.type_visit_children(n)
 		}
 	}
 }

@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/valid-v-on` rule of eslint-plugin-vue 10.12.1 (option `modifiers`: more modifier
+// Port of the `vue/valid-v-on` rule of eslint-plugin-vue 10.14.0 (option `modifiers`: more modifier
 // names to accept): each modifier of a `v-on` that is not a known one, a number for parseInt, a
 // single character or a key alias; and a `v-on` without an expression and without a verb modifier
 // (stop, prevent), as a JavaScript keyword when its value is one word, else as a missing value.

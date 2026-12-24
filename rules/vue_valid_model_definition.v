@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/valid-model-definition` rule of eslint-plugin-vue 10.12.1 (deprecated; no
+// Port of the `vue/valid-model-definition` rule of eslint-plugin-vue 10.14.0 (deprecated; no
 // options): a key of the `model` option of a Vue object other than `prop` and `event`.
 
 const vue_valid_model_definition_messages = {

@@ -1,4 +1,4 @@
-{"rule": "vue/no-root-v-if", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-root-v-if.test.ts"],
+{"rule": "vue/no-root-v-if", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-root-v-if.test.ts"],
 "messages": {"noRootVIf":"`v-if` should not be used on root element without `v-else`."},
 "cases": [
 {"id":"no-root-v-if/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

@@ -1,4 +1,4 @@
-{"rule": "vue/v-slot-style", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/v-slot-style.test.ts"],
+{"rule": "vue/v-slot-style", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/v-slot-style.test.ts"],
 "messages": {"expectedShorthand":"Expected '#{{argument}}' instead of '{{actual}}'.","expectedLongform":"Expected 'v-slot:{{argument}}' instead of '{{actual}}'.","expectedVSlot":"Expected 'v-slot' instead of '{{actual}}'."},
 "cases": [
 {"id":"v-slot-style/v0","kind":"valid","code":"\n      <template>\n        <my-component v-slot=\"data\">\n          <template #default></template>\n          <template #foo></template>\n        </my-component>\n      </template>\n    ","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-restricted-html-elements` rule of eslint-plugin-vue 10.12.1 (options: each a
+// Port of the `vue/no-restricted-html-elements` rule of eslint-plugin-vue 10.14.0 (options: each a
 // rawName, or an object with `element`, one name or several, and an optional `message`): the start
 // tag of an HTML, SVG or MathML element the first matching option names.
 

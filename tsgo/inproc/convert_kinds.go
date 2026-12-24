@@ -400,17 +400,16 @@ func (c *VeslintConverter) statement(n *ast.Node, field uint16) {
 		block := s.CaseBlock
 		c.open(c.named(sSwitchBody), c.field(fBody), c.start(block))
 		for _, clause := range block.AsCaseBlock().Clauses.Nodes {
-			cc := clause.AsCaseOrDefaultClause()
 			if clause.Kind == ast.KindCaseClause {
 				c.open(c.named(sSwitchCase), 0, c.start(clause))
 				c.tok(0)
-				c.expressions(cc.Expression, c.field(fValue))
+				c.expressions(clause.AsCaseClause().Expression, c.field(fValue))
 			} else {
 				c.open(c.named(sSwitchDefault), 0, c.start(clause))
 				c.tok(0)
 			}
 			c.tok(0)
-			for _, st := range cc.Statements.Nodes {
+			for _, st := range clause.StatementList().Nodes {
 				c.statement(st, c.field(fBody))
 			}
 			c.closeHere()
@@ -1141,9 +1140,24 @@ func (c *VeslintConverter) indexSignature(m *ast.Node, mods []*ast.Node) {
 	c.tok(0) // [
 	for _, p := range s.Parameters.Nodes {
 		pd := p.AsParameterDeclaration()
+		if pd.DotDotDotToken != nil || pd.Initializer != nil || pd.Name().Kind != ast.KindIdentifier {
+			// `[...rest]`: an error of TypeScript's checker, not of its parser. It is written as
+			// the parameter of a function.
+			c.parameter(p)
+			continue
+		}
 		c.identifier(pd.Name(), c.named(sIdentifier), c.field(fName))
+		if pd.QuestionToken != nil {
+			c.tokNode(pd.QuestionToken, 0)
+		}
+		// `[a, b]: T` too.
+		if pd.Type != nil {
+			c.tok(0)
+			c.typ(pd.Type, c.field(fIndexType))
+		}
+	}
+	if kind, _, _ := c.peek(); kind == ast.KindCommaToken {
 		c.tok(0)
-		c.typ(pd.Type, c.field(fIndexType))
 	}
 	c.tok(0) // ]
 	if s.Type != nil {

@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-v-model-argument` rule of eslint-plugin-vue 10.12.1 (deprecated; no options):
+// Port of the `vue/no-v-model-argument` rule of eslint-plugin-vue 10.14.0 (deprecated; no options):
 // a `v-model` with an argument on a custom component.
 
 const vnvma_messages = {

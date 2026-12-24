@@ -20,3 +20,5 @@ tests/rules/vue/no-bare-strings-in-template/options-eadf64a9/cases.vue:3:17	vue/
 tests/rules/vue/no-bare-strings-in-template/options-eadf64a9/cases.vue:4:17	vue/no-bare-strings-in-template	unexpectedInAttr	Unexpected non-translated string used in `bar`.
 tests/rules/vue/no-bare-strings-in-template/options-eadf64a9/cases.vue:5:17	vue/no-bare-strings-in-template	unexpectedInAttr	Unexpected non-translated string used in `foo`.
 tests/rules/vue/no-bare-strings-in-template/options-ee9c96d5/cases.vue:6:13	vue/no-bare-strings-in-template	unexpected	Unexpected non-translated string used.
+tests/rules/vue/no-bare-strings-in-template/v10-14/cases.vue:3:15	vue/no-bare-strings-in-template	unexpectedInAttr	Unexpected non-translated string used in `v-text`.
+tests/rules/vue/no-bare-strings-in-template/v10-14/cases.vue:4:15	vue/no-bare-strings-in-template	unexpectedInAttr	Unexpected non-translated string used in `v-text`.

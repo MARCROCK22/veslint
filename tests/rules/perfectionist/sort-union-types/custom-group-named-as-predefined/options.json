@@ -1,0 +1,1 @@
+[{"groups": ["keyword", "named", "nullish", "unknown"], "customGroups": [{"groupName": "named", "elementNamePattern": "^string$"}]}]

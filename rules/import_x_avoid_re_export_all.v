@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `import-x/avoid-re-export-all` rule of eslint-plugin-import-x 4.20.1, which has no options.
+// Port of the `import-x/avoid-re-export-all` rule of eslint-plugin-import-x 4.20.4, which has no options.
 
 const ix_avoid_re_export_all_messages = {
 	'avoidReExport': 'Avoid re-exporting * from a module, it leads to unused imports and prevents treeshaking.'

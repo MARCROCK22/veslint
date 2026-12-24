@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-v-on-number-modifiers", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-v-on-number-modifiers.test.ts"],
+{"rule": "vue/no-deprecated-v-on-number-modifiers", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-v-on-number-modifiers.test.ts"],
 "messages": {"numberModifierIsDeprecated":"'KeyboardEvent.keyCode' modifier on 'v-on' directive is deprecated. Use 'KeyboardEvent.key' instead."},
 "cases": [
 {"id":"no-deprecated-v-on-number-modifiers/v0","kind":"valid","code":"<template><input v-on:keyup.page-down='onArrowUp'></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

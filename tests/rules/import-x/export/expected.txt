@@ -23,6 +23,15 @@ tests/rules/import-x/export/cases.ts:40:15	import-x/export	multiNamed	Multiple e
 tests/rules/import-x/export/cases.ts:41:15	import-x/export	multiNamed	Multiple exports of name 'a'.
 tests/rules/import-x/export/cases.ts:45:15	import-x/export	multiNamed	Multiple exports of name 'g'.
 tests/rules/import-x/export/cases.ts:46:15	import-x/export	multiNamed	Multiple exports of name 'g'.
+tests/rules/import-x/export/cases.ts:49:13	import-x/export	multiNamed	Multiple exports of name 'x'.
+tests/rules/import-x/export/cases.ts:51:13	import-x/export	multiNamed	Multiple exports of name 'twice'.
+tests/rules/import-x/export/cases.ts:52:18	import-x/export	multiNamed	Multiple exports of name 'twice'.
+tests/rules/import-x/export/cases.ts:53:13	import-x/export	multiNamed	Multiple exports of name 'a name'.
+tests/rules/import-x/export/cases.ts:54:15	import-x/export	multiNamed	Multiple exports of name 'a name'.
+tests/rules/import-x/export/cases.ts:55:13	import-x/export	multiDefault	Multiple default exports.
+tests/rules/import-x/export/cases.ts:60:13	import-x/export	multiNamed	Multiple exports of name 'Space'.
+tests/rules/import-x/export/cases.ts:61:18	import-x/export	multiNamed	Multiple exports of name 'Space'.
+tests/rules/import-x/export/cases.ts:62:18	import-x/export	multiNamed	Multiple exports of name 'Space'.
 tests/rules/import-x/export/stars/cases.ts:2:1	import-x/export	multiNamed	Multiple exports of name 'b'.
 tests/rules/import-x/export/stars/cases.ts:3:1	import-x/export	multiNamed	Multiple exports of name 'b'.
 tests/rules/import-x/export/stars/cases.ts:3:1	import-x/export	multiNamed	Multiple exports of name 'c'.

@@ -6,7 +6,7 @@ import treesitter { has_child_kind, node_field, node_kind, node_parent }
 // Calls typescript-eslint makes to the checker, over the tsgo API: getTypeOfSymbolAtLocation
 // (symbol_type_at), `symbol.members` (symbol_members) and getContextualTypeForArgumentAtIndex
 // (contextual_argument_type). What follows was read in the checker.go of TypeScript 7.0.2; the
-// fixtures `checker-calls/` of seven rules pass with 7.1.0-beta.
+// fixtures `checker-calls/` of seven rules pass with 7.1.2.
 //
 // checker.getTypeOfSymbolAtLocation(symbol, location).
 // TypeScript 7.0.2 (GetTypeOfSymbolAtLocation in checker.go) answers the type of the symbol

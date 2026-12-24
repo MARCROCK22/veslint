@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-setup-props-reactivity-loss` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-setup-props-reactivity-loss` rule of eslint-plugin-vue 10.14.0 (no
 // options): a destructuring of the props of `setup(props)` or of defineProps, or a value read from
 // them in the root scope of `setup()` or `<script setup>` (in a call, a declarator or an
 // assignment).

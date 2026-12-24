@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `import-x/no-nodejs-modules` rule of eslint-plugin-import-x 4.20.1, with its option.
+// Port of the `import-x/no-nodejs-modules` rule of eslint-plugin-import-x 4.20.4, with its option.
 
 const ix_no_nodejs_modules_messages = {
 	'builtin': 'Do not import Node.js builtin module "{{moduleName}}"'

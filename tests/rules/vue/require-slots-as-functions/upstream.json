@@ -1,4 +1,4 @@
-{"rule": "vue/require-slots-as-functions", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-slots-as-functions.test.ts"],
+{"rule": "vue/require-slots-as-functions", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-slots-as-functions.test.ts"],
 "messages": {"unexpected":"Property in `$slots` should be used as a function."},
 "cases": [
 {"id":"require-slots-as-functions/v0","kind":"valid","code":"\n      <script>\n      export default {\n        render (h) {\n          var children = this.$slots.default()\n          var children = this.$slots.default && this.$slots.default()\n\n          return h('div', this.$slots.default)\n        }\n      }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

@@ -2,181 +2,181 @@
 module tsgo
 
 // child_properties are the child properties of each SyntaxKind in the binary AST of TypeScript
-// 7.1.0-beta, in order (childProperties of dist/api/node/protocol.generated.js); the child mask of a
+// 7.1.2, in order (childProperties of dist/api/node/protocol.generated.js); the child mask of a
 // node tells which of them it has (see AstTree.node_child).
 const child_properties = {
-	u32(168): ['left', 'right'] // QualifiedName
-	169:      ['expression'] // ComputedPropertyName
-	170:      ['modifiers', 'name', 'constraint', 'expression', 'defaultType'] // TypeParameter
-	171:      ['modifiers', 'dotDotDotToken', 'name', 'questionToken', 'type', 'initializer'] // Parameter
-	172:      ['expression'] // Decorator
-	173:      ['modifiers', 'name', 'postfixToken', 'type', 'initializer'] // PropertySignature
-	174:      ['modifiers', 'name', 'postfixToken', 'type', 'initializer'] // PropertyDeclaration
-	175:      ['modifiers', 'name', 'postfixToken', 'typeParameters', 'parameters', 'type'] // MethodSignature
-	176:      ['modifiers', 'asteriskToken', 'name', 'postfixToken', 'typeParameters', 'parameters',
+	u32(167): ['left', 'right'] // QualifiedName
+	168:      ['expression'] // ComputedPropertyName
+	169:      ['modifiers', 'name', 'constraint', 'expression', 'defaultType'] // TypeParameter
+	170:      ['modifiers', 'dotDotDotToken', 'name', 'questionToken', 'type', 'initializer'] // Parameter
+	171:      ['expression'] // Decorator
+	172:      ['modifiers', 'name', 'postfixToken', 'type', 'initializer'] // PropertySignature
+	173:      ['modifiers', 'name', 'postfixToken', 'type', 'initializer'] // PropertyDeclaration
+	174:      ['modifiers', 'name', 'postfixToken', 'typeParameters', 'parameters', 'type'] // MethodSignature
+	175:      ['modifiers', 'asteriskToken', 'name', 'postfixToken', 'typeParameters', 'parameters',
 		'type', 'body'] // MethodDeclaration
-	177:      ['modifiers', 'body'] // ClassStaticBlockDeclaration
-	178:      ['modifiers', 'typeParameters', 'parameters', 'type', 'body'] // Constructor
-	179:      ['modifiers', 'name', 'typeParameters', 'parameters', 'type', 'body'] // GetAccessor
-	180:      ['modifiers', 'name', 'typeParameters', 'parameters', 'type', 'body'] // SetAccessor
-	181:      ['typeParameters', 'parameters', 'type'] // CallSignature
-	182:      ['typeParameters', 'parameters', 'type'] // ConstructSignature
-	183:      ['modifiers', 'parameters', 'type'] // IndexSignature
-	184:      ['assertsModifier', 'parameterName', 'type'] // TypePredicate
-	185:      ['typeName', 'typeArguments'] // TypeReference
-	186:      ['typeParameters', 'parameters', 'type'] // FunctionType
-	187:      ['modifiers', 'typeParameters', 'parameters', 'type'] // ConstructorType
-	188:      ['exprName', 'typeArguments'] // TypeQuery
-	189:      ['members'] // TypeLiteral
-	190:      ['elementType'] // ArrayType
-	191:      ['elements'] // TupleType
-	192:      ['type'] // OptionalType
-	193:      ['type'] // RestType
-	194:      ['types'] // UnionType
-	195:      ['types'] // IntersectionType
-	196:      ['checkType', 'extendsType', 'trueType', 'falseType'] // ConditionalType
-	197:      ['typeParameter'] // InferType
-	198:      ['type'] // ParenthesizedType
-	200:      ['type'] // TypeOperator
-	201:      ['objectType', 'indexType'] // IndexedAccessType
-	202:      ['readonlyToken', 'typeParameter', 'nameType', 'questionToken', 'type', 'members'] // MappedType
-	203:      ['literal'] // LiteralType
-	204:      ['dotDotDotToken', 'name', 'questionToken', 'type'] // NamedTupleMember
-	205:      ['head', 'templateSpans'] // TemplateLiteralType
-	206:      ['type', 'literal'] // TemplateLiteralTypeSpan
-	207:      ['argument', 'attributes', 'qualifier', 'typeArguments'] // ImportType
-	208:      ['elements'] // ObjectBindingPattern
-	209:      ['elements'] // ArrayBindingPattern
-	210:      ['dotDotDotToken', 'propertyName', 'name', 'initializer'] // BindingElement
-	211:      ['elements'] // ArrayLiteralExpression
-	212:      ['properties'] // ObjectLiteralExpression
-	213:      ['expression', 'questionDotToken', 'name'] // PropertyAccessExpression
-	214:      ['expression', 'questionDotToken', 'argumentExpression'] // ElementAccessExpression
-	215:      ['expression', 'questionDotToken', 'typeArguments', 'arguments'] // CallExpression
-	216:      ['expression', 'typeArguments', 'arguments'] // NewExpression
-	217:      ['tag', 'questionDotToken', 'typeArguments', 'template'] // TaggedTemplateExpression
-	218:      ['type', 'expression'] // TypeAssertionExpression
-	219:      ['expression'] // ParenthesizedExpression
-	220:      ['modifiers', 'asteriskToken', 'name', 'typeParameters', 'parameters', 'type', 'body'] // FunctionExpression
-	221:      ['modifiers', 'typeParameters', 'parameters', 'type', 'equalsGreaterThanToken', 'body'] // ArrowFunction
-	222:      ['expression'] // DeleteExpression
-	223:      ['expression'] // TypeOfExpression
-	224:      ['expression'] // VoidExpression
-	225:      ['expression'] // AwaitExpression
-	226:      ['operand'] // PrefixUnaryExpression
-	227:      ['operand'] // PostfixUnaryExpression
-	228:      ['modifiers', 'left', 'type', 'operatorToken', 'right'] // BinaryExpression
-	229:      ['condition', 'questionToken', 'whenTrue', 'colonToken', 'whenFalse'] // ConditionalExpression
-	230:      ['head', 'templateSpans'] // TemplateExpression
-	231:      ['asteriskToken', 'expression'] // YieldExpression
-	232:      ['expression'] // SpreadElement
-	233:      ['modifiers', 'name', 'typeParameters', 'heritageClauses', 'members'] // ClassExpression
-	235:      ['expression', 'typeArguments'] // ExpressionWithTypeArguments
-	236:      ['expression', 'type'] // AsExpression
-	237:      ['expression'] // NonNullExpression
-	238:      ['name'] // MetaProperty
-	239:      ['tupleNameSource'] // SyntheticExpression
-	240:      ['expression', 'type'] // SatisfiesExpression
-	241:      ['expression', 'literal'] // TemplateSpan
-	243:      ['statements'] // Block
-	245:      ['modifiers', 'declarationList'] // VariableStatement
-	246:      ['expression'] // ExpressionStatement
-	247:      ['expression', 'thenStatement', 'elseStatement'] // IfStatement
-	248:      ['statement', 'expression'] // DoStatement
-	249:      ['expression', 'statement'] // WhileStatement
-	250:      ['initializer', 'condition', 'incrementor', 'statement'] // ForStatement
-	251:      ['awaitModifier', 'initializer', 'expression', 'statement'] // ForInStatement
-	252:      ['awaitModifier', 'initializer', 'expression', 'statement'] // ForOfStatement
-	253:      ['label'] // ContinueStatement
-	254:      ['label'] // BreakStatement
-	255:      ['expression'] // ReturnStatement
-	256:      ['expression', 'statement'] // WithStatement
-	257:      ['expression', 'caseBlock'] // SwitchStatement
-	258:      ['label', 'statement'] // LabeledStatement
-	259:      ['expression'] // ThrowStatement
-	260:      ['tryBlock', 'catchClause', 'finallyBlock'] // TryStatement
-	262:      ['name', 'exclamationToken', 'type', 'initializer'] // VariableDeclaration
-	263:      ['declarations'] // VariableDeclarationList
-	264:      ['modifiers', 'asteriskToken', 'name', 'typeParameters', 'parameters', 'type', 'body'] // FunctionDeclaration
-	265:      ['modifiers', 'name', 'typeParameters', 'heritageClauses', 'members'] // ClassDeclaration
-	266:      ['modifiers', 'name', 'typeParameters', 'heritageClauses', 'members'] // InterfaceDeclaration
-	267:      ['modifiers', 'name', 'typeParameters', 'type'] // TypeAliasDeclaration
-	268:      ['modifiers', 'name', 'members'] // EnumDeclaration
-	269:      ['modifiers', 'name', 'attributes', 'body'] // ModuleDeclaration
-	270:      ['statements'] // ModuleBlock
-	271:      ['clauses'] // CaseBlock
-	272:      ['modifiers', 'name'] // NamespaceExportDeclaration
-	273:      ['modifiers', 'name', 'moduleReference'] // ImportEqualsDeclaration
-	274:      ['modifiers', 'importClause', 'moduleSpecifier', 'attributes'] // ImportDeclaration
-	275:      ['name', 'namedBindings'] // ImportClause
-	276:      ['name'] // NamespaceImport
-	277:      ['elements'] // NamedImports
-	278:      ['propertyName', 'name'] // ImportSpecifier
-	279:      ['modifiers', 'type', 'expression'] // ExportAssignment
-	280:      ['modifiers', 'exportClause', 'moduleSpecifier', 'attributes'] // ExportDeclaration
-	281:      ['elements'] // NamedExports
-	282:      ['name'] // NamespaceExport
-	283:      ['propertyName', 'name'] // ExportSpecifier
-	284:      ['modifiers'] // MissingDeclaration
-	285:      ['expression'] // ExternalModuleReference
-	286:      ['openingElement', 'children', 'closingElement'] // JsxElement
-	287:      ['tagName', 'typeArguments', 'attributes'] // JsxSelfClosingElement
-	288:      ['tagName', 'typeArguments', 'attributes'] // JsxOpeningElement
-	289:      ['tagName'] // JsxClosingElement
-	290:      ['openingFragment', 'children', 'closingFragment'] // JsxFragment
-	293:      ['name', 'initializer'] // JsxAttribute
-	294:      ['properties'] // JsxAttributes
-	295:      ['expression'] // JsxSpreadAttribute
-	296:      ['dotDotDotToken', 'expression'] // JsxExpression
-	297:      ['namespace', 'name'] // JsxNamespacedName
-	298:      ['expression', 'statements'] // CaseClause
-	299:      ['expression', 'statements'] // DefaultClause
-	300:      ['types'] // HeritageClause
-	301:      ['variableDeclaration', 'block'] // CatchClause
-	302:      ['attributes'] // ImportAttributes
-	303:      ['name', 'value'] // ImportAttribute
-	304:      ['modifiers', 'name', 'postfixToken', 'type', 'initializer'] // PropertyAssignment
-	305:      ['modifiers', 'name', 'postfixToken', 'type', 'equalsToken', 'objectAssignmentInitializer'] // ShorthandPropertyAssignment
-	306:      ['expression'] // SpreadAssignment
-	307:      ['name', 'initializer'] // EnumMember
-	308:      ['statements', 'endOfFileToken'] // SourceFile
-	309:      ['type'] // JSDocTypeExpression
-	310:      ['name'] // JSDocNameReference
-	312:      ['type'] // JSDocNullableType
-	313:      ['type'] // JSDocNonNullableType
-	314:      ['type'] // JSDocOptionalType
-	315:      ['type'] // JSDocVariadicType
-	316:      ['comment', 'tags'] // JSDoc
-	318:      ['jsdocPropertyTags'] // JSDocTypeLiteral
-	319:      ['typeParameters', 'parameters', 'type'] // JSDocSignature
-	320:      ['name'] // JSDocLink
-	321:      ['name'] // JSDocLinkCode
-	322:      ['name'] // JSDocLinkPlain
-	323:      ['tagName', 'comment'] // JSDocUnknownTag
-	324:      ['tagName', 'className', 'comment'] // JSDocAugmentsTag
-	325:      ['tagName', 'className', 'comment'] // JSDocImplementsTag
-	326:      ['tagName', 'comment'] // JSDocDeprecatedTag
-	327:      ['tagName', 'comment'] // JSDocPublicTag
-	328:      ['tagName', 'comment'] // JSDocPrivateTag
-	329:      ['tagName', 'comment'] // JSDocProtectedTag
-	330:      ['tagName', 'comment'] // JSDocReadonlyTag
-	331:      ['tagName', 'comment'] // JSDocOverrideTag
-	332:      ['tagName', 'typeExpression', 'name', 'comment'] // JSDocCallbackTag
-	333:      ['tagName', 'typeExpression', 'comment'] // JSDocOverloadTag
-	334:      ['tagName', 'name', 'typeExpression', 'comment'] // JSDocParameterTag
-	335:      ['tagName', 'typeExpression', 'comment'] // JSDocReturnTag
-	336:      ['tagName', 'typeExpression', 'comment'] // JSDocThisTag
-	337:      ['tagName', 'typeExpression', 'comment'] // JSDocTypeTag
-	338:      ['tagName', 'constraint', 'typeParameters', 'comment'] // JSDocTemplateTag
-	339:      ['tagName', 'typeExpression', 'name', 'comment'] // JSDocTypedefTag
-	340:      ['tagName', 'nameExpression', 'comment'] // JSDocSeeTag
-	341:      ['tagName', 'name', 'typeExpression', 'comment'] // JSDocPropertyTag
-	342:      ['tagName', 'typeExpression', 'comment'] // JSDocThrowsTag
-	343:      ['tagName', 'typeExpression', 'comment'] // JSDocSatisfiesTag
-	344:      ['tagName', 'importClause', 'moduleSpecifier', 'attributes', 'comment'] // JSDocImportTag
-	345:      ['children'] // SyntaxList
-	346:      ['modifiers', 'name', 'typeParameters', 'type'] // JSTypeAliasDeclaration
-	347:      ['modifiers', 'importClause', 'moduleSpecifier', 'attributes'] // JSImportDeclaration
-	349:      ['expression'] // PartiallyEmittedExpression
-	350:      ['expression', 'thisArg'] // SyntheticReferenceExpression
+	176:      ['modifiers', 'body'] // ClassStaticBlockDeclaration
+	177:      ['modifiers', 'typeParameters', 'parameters', 'type', 'body'] // Constructor
+	178:      ['modifiers', 'name', 'typeParameters', 'parameters', 'type', 'body'] // GetAccessor
+	179:      ['modifiers', 'name', 'typeParameters', 'parameters', 'type', 'body'] // SetAccessor
+	180:      ['typeParameters', 'parameters', 'type'] // CallSignature
+	181:      ['typeParameters', 'parameters', 'type'] // ConstructSignature
+	182:      ['modifiers', 'parameters', 'type'] // IndexSignature
+	183:      ['assertsModifier', 'parameterName', 'type'] // TypePredicate
+	184:      ['typeName', 'typeArguments'] // TypeReference
+	185:      ['typeParameters', 'parameters', 'type'] // FunctionType
+	186:      ['modifiers', 'typeParameters', 'parameters', 'type'] // ConstructorType
+	187:      ['exprName', 'typeArguments'] // TypeQuery
+	188:      ['members'] // TypeLiteral
+	189:      ['elementType'] // ArrayType
+	190:      ['elements'] // TupleType
+	191:      ['type'] // OptionalType
+	192:      ['type'] // RestType
+	193:      ['types'] // UnionType
+	194:      ['types'] // IntersectionType
+	195:      ['checkType', 'extendsType', 'trueType', 'falseType'] // ConditionalType
+	196:      ['typeParameter'] // InferType
+	197:      ['type'] // ParenthesizedType
+	199:      ['type'] // TypeOperator
+	200:      ['objectType', 'indexType'] // IndexedAccessType
+	201:      ['readonlyToken', 'typeParameter', 'nameType', 'questionToken', 'type', 'members'] // MappedType
+	202:      ['literal'] // LiteralType
+	203:      ['dotDotDotToken', 'name', 'questionToken', 'type'] // NamedTupleMember
+	204:      ['head', 'templateSpans'] // TemplateLiteralType
+	205:      ['type', 'literal'] // TemplateLiteralTypeSpan
+	206:      ['argument', 'attributes', 'qualifier', 'typeArguments'] // ImportType
+	207:      ['elements'] // ObjectBindingPattern
+	208:      ['elements'] // ArrayBindingPattern
+	209:      ['dotDotDotToken', 'propertyName', 'name', 'initializer'] // BindingElement
+	210:      ['elements'] // ArrayLiteralExpression
+	211:      ['properties'] // ObjectLiteralExpression
+	212:      ['expression', 'questionDotToken', 'name'] // PropertyAccessExpression
+	213:      ['expression', 'questionDotToken', 'argumentExpression'] // ElementAccessExpression
+	214:      ['expression', 'questionDotToken', 'typeArguments', 'arguments'] // CallExpression
+	215:      ['expression', 'typeArguments', 'arguments'] // NewExpression
+	216:      ['tag', 'questionDotToken', 'typeArguments', 'template'] // TaggedTemplateExpression
+	217:      ['type', 'expression'] // TypeAssertionExpression
+	218:      ['expression'] // ParenthesizedExpression
+	219:      ['modifiers', 'asteriskToken', 'name', 'typeParameters', 'parameters', 'type', 'body'] // FunctionExpression
+	220:      ['modifiers', 'typeParameters', 'parameters', 'type', 'equalsGreaterThanToken', 'body'] // ArrowFunction
+	221:      ['expression'] // DeleteExpression
+	222:      ['expression'] // TypeOfExpression
+	223:      ['expression'] // VoidExpression
+	224:      ['expression'] // AwaitExpression
+	225:      ['operand'] // PrefixUnaryExpression
+	226:      ['operand'] // PostfixUnaryExpression
+	227:      ['modifiers', 'left', 'type', 'operatorToken', 'right'] // BinaryExpression
+	228:      ['condition', 'questionToken', 'whenTrue', 'colonToken', 'whenFalse'] // ConditionalExpression
+	229:      ['head', 'templateSpans'] // TemplateExpression
+	230:      ['asteriskToken', 'expression'] // YieldExpression
+	231:      ['expression'] // SpreadElement
+	232:      ['modifiers', 'name', 'typeParameters', 'heritageClauses', 'members'] // ClassExpression
+	234:      ['expression', 'typeArguments'] // ExpressionWithTypeArguments
+	235:      ['expression', 'type'] // AsExpression
+	236:      ['expression'] // NonNullExpression
+	237:      ['name'] // MetaProperty
+	238:      ['tupleNameSource'] // SyntheticExpression
+	239:      ['expression', 'type'] // SatisfiesExpression
+	240:      ['expression', 'literal'] // TemplateSpan
+	242:      ['statements'] // Block
+	244:      ['modifiers', 'declarationList'] // VariableStatement
+	245:      ['expression'] // ExpressionStatement
+	246:      ['expression', 'thenStatement', 'elseStatement'] // IfStatement
+	247:      ['statement', 'expression'] // DoStatement
+	248:      ['expression', 'statement'] // WhileStatement
+	249:      ['initializer', 'condition', 'incrementor', 'statement'] // ForStatement
+	250:      ['awaitModifier', 'initializer', 'expression', 'statement'] // ForInStatement
+	251:      ['awaitModifier', 'initializer', 'expression', 'statement'] // ForOfStatement
+	252:      ['label'] // ContinueStatement
+	253:      ['label'] // BreakStatement
+	254:      ['expression'] // ReturnStatement
+	255:      ['expression', 'statement'] // WithStatement
+	256:      ['expression', 'caseBlock'] // SwitchStatement
+	257:      ['label', 'statement'] // LabeledStatement
+	258:      ['expression'] // ThrowStatement
+	259:      ['tryBlock', 'catchClause', 'finallyBlock'] // TryStatement
+	261:      ['name', 'exclamationToken', 'type', 'initializer'] // VariableDeclaration
+	262:      ['declarations'] // VariableDeclarationList
+	263:      ['modifiers', 'asteriskToken', 'name', 'typeParameters', 'parameters', 'type', 'body'] // FunctionDeclaration
+	264:      ['modifiers', 'name', 'typeParameters', 'heritageClauses', 'members'] // ClassDeclaration
+	265:      ['modifiers', 'name', 'typeParameters', 'heritageClauses', 'members'] // InterfaceDeclaration
+	266:      ['modifiers', 'name', 'typeParameters', 'type'] // TypeAliasDeclaration
+	267:      ['modifiers', 'name', 'members'] // EnumDeclaration
+	268:      ['modifiers', 'name', 'attributes', 'body'] // ModuleDeclaration
+	269:      ['statements'] // ModuleBlock
+	270:      ['clauses'] // CaseBlock
+	271:      ['modifiers', 'name'] // NamespaceExportDeclaration
+	272:      ['modifiers', 'name', 'moduleReference'] // ImportEqualsDeclaration
+	273:      ['modifiers', 'importClause', 'moduleSpecifier', 'attributes'] // ImportDeclaration
+	274:      ['name', 'namedBindings'] // ImportClause
+	275:      ['name'] // NamespaceImport
+	276:      ['elements'] // NamedImports
+	277:      ['propertyName', 'name'] // ImportSpecifier
+	278:      ['modifiers', 'type', 'expression'] // ExportAssignment
+	279:      ['modifiers', 'exportClause', 'moduleSpecifier', 'attributes'] // ExportDeclaration
+	280:      ['elements'] // NamedExports
+	281:      ['name'] // NamespaceExport
+	282:      ['propertyName', 'name'] // ExportSpecifier
+	283:      ['modifiers'] // MissingDeclaration
+	284:      ['expression'] // ExternalModuleReference
+	285:      ['openingElement', 'children', 'closingElement'] // JsxElement
+	286:      ['tagName', 'typeArguments', 'attributes'] // JsxSelfClosingElement
+	287:      ['tagName', 'typeArguments', 'attributes'] // JsxOpeningElement
+	288:      ['tagName'] // JsxClosingElement
+	289:      ['openingFragment', 'children', 'closingFragment'] // JsxFragment
+	292:      ['name', 'initializer'] // JsxAttribute
+	293:      ['properties'] // JsxAttributes
+	294:      ['expression'] // JsxSpreadAttribute
+	295:      ['dotDotDotToken', 'expression'] // JsxExpression
+	296:      ['namespace', 'name'] // JsxNamespacedName
+	297:      ['expression', 'statements'] // CaseClause
+	298:      ['statements'] // DefaultClause
+	299:      ['types'] // HeritageClause
+	300:      ['variableDeclaration', 'block'] // CatchClause
+	301:      ['attributes'] // ImportAttributes
+	302:      ['name', 'value'] // ImportAttribute
+	303:      ['modifiers', 'name', 'postfixToken', 'type', 'initializer'] // PropertyAssignment
+	304:      ['modifiers', 'name', 'postfixToken', 'type', 'equalsToken', 'objectAssignmentInitializer'] // ShorthandPropertyAssignment
+	305:      ['expression'] // SpreadAssignment
+	306:      ['name', 'initializer'] // EnumMember
+	307:      ['statements', 'endOfFileToken'] // SourceFile
+	308:      ['type'] // JSDocTypeExpression
+	309:      ['name'] // JSDocNameReference
+	311:      ['type'] // JSDocNullableType
+	312:      ['type'] // JSDocNonNullableType
+	313:      ['type'] // JSDocOptionalType
+	314:      ['type'] // JSDocVariadicType
+	315:      ['comment', 'tags'] // JSDoc
+	317:      ['jsdocPropertyTags'] // JSDocTypeLiteral
+	318:      ['typeParameters', 'parameters', 'type'] // JSDocSignature
+	319:      ['name'] // JSDocLink
+	320:      ['name'] // JSDocLinkCode
+	321:      ['name'] // JSDocLinkPlain
+	322:      ['tagName', 'comment'] // JSDocUnknownTag
+	323:      ['tagName', 'className', 'comment'] // JSDocAugmentsTag
+	324:      ['tagName', 'className', 'comment'] // JSDocImplementsTag
+	325:      ['tagName', 'comment'] // JSDocDeprecatedTag
+	326:      ['tagName', 'comment'] // JSDocPublicTag
+	327:      ['tagName', 'comment'] // JSDocPrivateTag
+	328:      ['tagName', 'comment'] // JSDocProtectedTag
+	329:      ['tagName', 'comment'] // JSDocReadonlyTag
+	330:      ['tagName', 'comment'] // JSDocOverrideTag
+	331:      ['tagName', 'typeExpression', 'name', 'comment'] // JSDocCallbackTag
+	332:      ['tagName', 'typeExpression', 'comment'] // JSDocOverloadTag
+	333:      ['tagName', 'name', 'typeExpression', 'comment'] // JSDocParameterTag
+	334:      ['tagName', 'typeExpression', 'comment'] // JSDocReturnTag
+	335:      ['tagName', 'typeExpression', 'comment'] // JSDocThisTag
+	336:      ['tagName', 'typeExpression', 'comment'] // JSDocTypeTag
+	337:      ['tagName', 'constraint', 'typeParameters', 'comment'] // JSDocTemplateTag
+	338:      ['tagName', 'typeExpression', 'name', 'comment'] // JSDocTypedefTag
+	339:      ['tagName', 'nameExpression', 'comment'] // JSDocSeeTag
+	340:      ['tagName', 'name', 'typeExpression', 'comment'] // JSDocPropertyTag
+	341:      ['tagName', 'typeExpression', 'comment'] // JSDocThrowsTag
+	342:      ['tagName', 'typeExpression', 'comment'] // JSDocSatisfiesTag
+	343:      ['tagName', 'importClause', 'moduleSpecifier', 'attributes', 'comment'] // JSDocImportTag
+	344:      ['children'] // SyntaxList
+	345:      ['modifiers', 'name', 'typeParameters', 'type'] // JSTypeAliasDeclaration
+	346:      ['modifiers', 'importClause', 'moduleSpecifier', 'attributes'] // JSImportDeclaration
+	348:      ['expression'] // PartiallyEmittedExpression
+	349:      ['expression', 'thisArg'] // SyntheticReferenceExpression
 }

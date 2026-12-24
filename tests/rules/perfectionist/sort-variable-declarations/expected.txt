@@ -1,0 +1,41 @@
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:3:14	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "a" to come before "c".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:4:8	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "y" to come before "z".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:4:15	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "x" to come before "y".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:5:39	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "[o]" to come before "p".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:8:25	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "first2" to come before "useIt".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:9:30	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "earlier" to come before "later".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:10:33	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "inner" to come before "called".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:11:16	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "d1" to come before "e1".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:12:30	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "j0" to come before "{ k = j0 }".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:13:36	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "keyName" to come before "computed".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:14:39	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "base" to come before "callback".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:15:23	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "sub" to come before "tpl".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:17:17	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "i" to come before "j".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:21:11	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "bb" to come before "cc".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:24:3	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "ab" to come before "aa".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:25:27	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "yy" to come before "zz".
+tests/rules/perfectionist/sort-variable-declarations/cases.ts:26:21	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "m" to come before "n".
+tests/rules/perfectionist/sort-variable-declarations/custom-groups/cases.ts:1:14	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "x9" to come before "x10".
+tests/rules/perfectionist/sort-variable-declarations/custom-groups/cases.ts:1:22	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsGroupOrder	Expected "aRef" (refs) to come before "x9" (unknown).
+tests/rules/perfectionist/sort-variable-declarations/custom-groups/cases.ts:1:32	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "bRef" to come before "aRef".
+tests/rules/perfectionist/sort-variable-declarations/custom-groups/cases.ts:1:42	perfectionist/sort-variable-declarations	missedSpacingBetweenVariableDeclarationsMembers	Missed spacing between "bRef" and "cRef".
+tests/rules/perfectionist/sort-variable-declarations/groups/cases.ts:1:12	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsGroupOrder	Expected "a" (uninitialized) to come before "b" (initialized).
+tests/rules/perfectionist/sort-variable-declarations/groups/cases.ts:1:15	perfectionist/sort-variable-declarations	missedSpacingBetweenVariableDeclarationsMembers	Missed spacing between "a" and "d".
+tests/rules/perfectionist/sort-variable-declarations/groups/cases.ts:1:22	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsGroupOrder	Expected "c" (uninitialized) to come before "d" (initialized).
+tests/rules/perfectionist/sort-variable-declarations/groups/cases.ts:5:3	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "e" to come before "f".
+tests/rules/perfectionist/sort-variable-declarations/groups/cases.ts:5:3	perfectionist/sort-variable-declarations	extraSpacingBetweenVariableDeclarationsMembers	Extra spacing between "f" and "e".
+tests/rules/perfectionist/sort-variable-declarations/groups/cases.ts:6:3	perfectionist/sort-variable-declarations	missedSpacingBetweenVariableDeclarationsMembers	Missed spacing between "e" and "h".
+tests/rules/perfectionist/sort-variable-declarations/groups/cases.ts:7:3	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "g" to come before "h".
+tests/rules/perfectionist/sort-variable-declarations/ignored-callbacks/cases.ts:3:32	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "a1" to come before "b1".
+tests/rules/perfectionist/sort-variable-declarations/ignored-callbacks/cases.ts:4:27	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "c1" to come before "d1".
+tests/rules/perfectionist/sort-variable-declarations/old-dependencies/cases.ts:3:28	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "first2" to come before "useIt".
+tests/rules/perfectionist/sort-variable-declarations/old-dependencies/cases.ts:4:30	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "earlier" to come before "later".
+tests/rules/perfectionist/sort-variable-declarations/old-dependencies/cases.ts:5:45	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "blocky" to come before "called".
+tests/rules/perfectionist/sort-variable-declarations/old-dependencies/cases.ts:5:71	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "inner" to come before "called".
+tests/rules/perfectionist/sort-variable-declarations/old-dependencies/cases.ts:6:24	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "d1" to come before "e1".
+tests/rules/perfectionist/sort-variable-declarations/old-dependencies/cases.ts:7:44	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "keyName" to come before "obj".
+tests/rules/perfectionist/sort-variable-declarations/old-dependencies/cases.ts:7:59	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "keyValue" to come before "obj".
+tests/rules/perfectionist/sort-variable-declarations/old-dependencies/cases.ts:8:23	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "sub" to come before "tpl".
+tests/rules/perfectionist/sort-variable-declarations/old-dependencies/cases.ts:9:30	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsDependencyOrder	Expected dependency "base" to come before "cast".
+tests/rules/perfectionist/sort-variable-declarations/partitions/cases.ts:7:3	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-variable-declarations/partitions/cases.ts:10:3	perfectionist/sort-variable-declarations	unexpectedVariableDeclarationsOrder	Expected "Y" to come before "Z".

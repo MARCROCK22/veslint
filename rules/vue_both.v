@@ -332,3 +332,17 @@ fn vue_member_chaining(t &estree.EsTree, node int) []int {
 	out << nodes.reverse()
 	return out
 }
+
+// vue_component_name_candidates is getRegisteredComponentNameCandidates: the registered names Vue
+// looks up, in order, for a component used as `name` (`my-comp`, `myComp`, `MyComp`).
+fn vue_component_name_candidates(name string) []string {
+	camel := vue.camelized(name)
+	return [name, camel, vue_capitalize(camel)]
+}
+
+// vue_is_type_only_variable is isTypeOnlyVariable of lib/utils/scope.ts: a type that is not a value,
+// or only type imports (`import type …`, `import { type … }`).
+fn (mut c Checker) vue_is_type_only_variable(t &estree.EsTree, variable ScopeVariable) bool {
+	return (variable.is_type_variable() && !variable.is_value_variable())
+		|| c.vcnitc_is_type_only_import(t, variable)
+}

@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { named_children, node_field, node_kind, node_start, position_of }
 
-// Port of the `no-useless-rename` rule of ESLint 10.15.0, with its options and its fix.
+// Port of the `no-useless-rename` rule of ESLint 10.17.0, with its options and its fix.
 
 const nurn_messages = {
 	'unnecessarilyRenamed': '{{type}} {{name}} unnecessarily renamed.'

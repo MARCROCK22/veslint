@@ -1,4 +1,4 @@
-// es-module-lexer 3.0.5, changed by tools/vendor_module_lexers.mjs: do not edit. Its license:
+// es-module-lexer 3.0.6, changed by tools/vendor_module_lexers.mjs: do not edit. Its license:
 //
 // MIT License
 // -----------
@@ -155,6 +155,7 @@ static _Thread_local bool vt_esl_hasModuleSyntax;
 static _Thread_local bool vt_esl_lastSlashWasDivision;
 static _Thread_local uint16_t vt_esl_openTokenDepth;
 static _Thread_local vt_esl_char16_t* vt_esl_lastTokenPos;
+static _Thread_local vt_esl_char16_t* vt_esl_forOfKeywordPos;
 static _Thread_local vt_esl_char16_t* vt_esl_pos;
 static _Thread_local vt_esl_char16_t* vt_esl_end;
 static _Thread_local vt_esl_OpenToken* vt_esl_openTokenStack;
@@ -320,7 +321,8 @@ static bool vt_esl_isBrOrWs (vt_esl_char16_t c);
 static bool vt_esl_isBrOrWsOrPunctuator (vt_esl_char16_t c);
 static bool vt_esl_isSpread (vt_esl_char16_t* c);
 static bool vt_esl_isBrOrWsOrPunctuatorNotDot (vt_esl_char16_t c);
-static bool vt_esl_isForOfBinding (vt_esl_char16_t* vt_esl_pos);
+static bool vt_esl_isForHeader ();
+static bool vt_esl_isDeclarationKeyword (vt_esl_char16_t* vt_esl_pos);
 static bool vt_esl_readPrecedingKeyword1(vt_esl_char16_t* vt_esl_pos, vt_esl_char16_t c1);
 static bool vt_esl_readPrecedingKeywordn(vt_esl_char16_t* vt_esl_pos, const vt_esl_char16_t* compare, size_t n);
 static bool vt_esl_isBreakOrContinue (vt_esl_char16_t* curPos);
@@ -607,7 +609,7 @@ static bool vt_esl_lastTokenEndsExpression () {
       && !(lastToken == '!' && vt_esl_tsPostfixNonNull)
       ||
       lastToken == ')' && vt_esl_isParenKeyword(vt_esl_openTokenStack[vt_esl_openTokenDepth].vt_esl_pos) ||
-      vt_esl_openTokenDepth > 0 && vt_esl_openTokenStack[vt_esl_openTokenDepth - 1].token == vt_esl_AnyParen && *(vt_esl_lastTokenPos) == 'f' && *(vt_esl_lastTokenPos - 1) == 'o' && vt_esl_isForOfBinding(vt_esl_lastTokenPos - 2) && vt_esl_readPrecedingKeywordn(vt_esl_openTokenStack[vt_esl_openTokenDepth - 1].vt_esl_pos, vt_esl_FOR, 3) ||
+      vt_esl_lastTokenPos == vt_esl_forOfKeywordPos ||
       lastToken == '}' && (vt_esl_isExpressionTerminator(vt_esl_openTokenStack[vt_esl_openTokenDepth].vt_esl_pos) || vt_esl_openTokenStack[vt_esl_openTokenDepth].token == vt_esl_ClassBrace) ||
       vt_esl_isExpressionKeyword(vt_esl_lastTokenPos) ||
       lastToken == '/' && vt_esl_lastSlashWasDivision ||
@@ -839,6 +841,13 @@ static inline __attribute__((always_inline)) bool vt_esl_consumeToken (
         return true;
       }
       goto skipTokenRun;
+    case 'o':
+      // An `of` in operator position of a for header is the for-of keyword,
+      // so a following `/` is a regex. Anywhere else it is an identifier.
+      if (*(vt_esl_pos + 1) == 'f' && !vt_esl_isTokenRunChar(*(vt_esl_pos + 2)) && vt_esl_isForHeader() &&
+          !vt_esl_lastTokenEndsExpression() && !vt_esl_isDeclarationKeyword(vt_esl_lastTokenPos))
+        vt_esl_forOfKeywordPos = vt_esl_pos + 1;
+      goto skipTokenRun;
     case '(':
       if (!vt_esl_pushOpenToken(vt_esl_AnyParen, vt_esl_lastTokenPos))
         return false;
@@ -1052,6 +1061,7 @@ static bool vt_esl_parse () {
   vt_esl_openTokenDepth = 0;
   vt_esl_lastTokenPos = (vt_esl_char16_t*)vt_esl_STATEMENT_END;
   vt_esl_lastSlashWasDivision = false;
+  vt_esl_forOfKeywordPos = NULL;
   vt_esl_tsExportBindingDepth = 0;
   vt_esl_tsTypeAngleEnd = NULL;
   vt_esl_tsExportInitializerStart = NULL;
@@ -1224,11 +1234,11 @@ static void vt_esl_tryParseImportStatement () {
       return;
     }
   }
-  else if (vt_esl_pos > startPos + 6 && ch == 's' && memcmp(vt_esl_pos + 1, vt_esl_OURCE, 5 * 2) == 0 && vt_esl_isBrOrWs(*(vt_esl_pos + 6))) {
+  else if (vt_esl_pos > startPos + 6 && ch == 's' && memcmp(vt_esl_pos + 1, vt_esl_OURCE, 5 * 2) == 0) {
     phase_keyword = 1;
     vt_esl_pos += 6;
     ch = vt_esl_commentWhitespace(true);
-    // need a space after the source keyword, and must not be followed by from keyword
+    // need a space or comment after the source keyword, and must not be followed by from keyword
     if (
       vt_esl_pos == maybePhasePos + 6 ||
       ch == ',' ||
@@ -1239,7 +1249,7 @@ static void vt_esl_tryParseImportStatement () {
       phase_keyword = 0;
     }
   }
-  else if (vt_esl_pos > startPos + 5 && ch == 'd' && memcmp(vt_esl_pos + 1, vt_esl_EFER, 4 * 2) == 0 && vt_esl_isBrOrWs(*(vt_esl_pos + 5))) {
+  else if (vt_esl_pos > startPos + 5 && ch == 'd' && memcmp(vt_esl_pos + 1, vt_esl_EFER, 4 * 2) == 0) {
     phase_keyword = 2;
     vt_esl_pos += 5;
     ch = vt_esl_commentWhitespace(true);
@@ -3586,23 +3596,39 @@ static bool vt_esl_isBrOrWsOrPunctuatorNotDot (vt_esl_char16_t c) {
 static bool vt_esl_isBrOrWsOrPunctuatorOrSpreadNotDot (vt_esl_char16_t* c) {
   return *c > 8 && *c < 14 || *c == 32 || *c == 160 || vt_esl_isPunctuator(*c) && (vt_esl_isSpread(c) || *c != '.');
 }
-// Detects whether the character sequence ending at `pos` (inclusive) ends a
+// The open paren of `for (` or `for await (`.
 
-// for-of binding. In valid JS, the for-of `of` keyword always follows a
-
-// binding that ends with an identifier-tail char, ']', '}', or ')'.
-
-// Used to disambiguate `for (... of /regex/)` from `for (i = of / 2;;)`.
-
-static bool vt_esl_isForOfBinding (vt_esl_char16_t* vt_esl_pos) {
-  // 'of' must be a complete token: the char before 'o' must be whitespace
-  // or a binding-terminator punctuator (excludes `proof / 2` etc.)
-  if (!vt_esl_isBrOrWs(*vt_esl_pos) && *vt_esl_pos != ']' && *vt_esl_pos != '}' && *vt_esl_pos != ')')
+static bool vt_esl_isForHeader () {
+  if (vt_esl_openTokenDepth == 0 || vt_esl_openTokenStack[vt_esl_openTokenDepth - 1].token != vt_esl_AnyParen)
     return false;
-  // Skip whitespace back to the binding's last char.
-  while (vt_esl_pos > vt_esl_source && vt_esl_isBrOrWs(*vt_esl_pos))
-    vt_esl_pos--;
-  return *vt_esl_pos == ']' || *vt_esl_pos == '}' || *vt_esl_pos == ')' || !vt_esl_isPunctuator(*vt_esl_pos);
+  vt_esl_char16_t* curPos = vt_esl_openTokenStack[vt_esl_openTokenDepth - 1].vt_esl_pos;
+  if (*curPos == 't' && vt_esl_readPrecedingKeywordn(curPos - 1, vt_esl_AWAI, 4)) {
+    curPos -= 5;
+    while (curPos > vt_esl_source && vt_esl_isBrOrWs(*curPos))
+      curPos--;
+  }
+  return vt_esl_readPrecedingKeywordn(curPos, vt_esl_FOR, 3);
+}
+// Detects var, let, const and `await using`, after which `of` is a binding
+
+// name. A lone `using` is an identifier in `for (using of xs)`.
+
+static bool vt_esl_isDeclarationKeyword (vt_esl_char16_t* vt_esl_pos) {
+  switch (*vt_esl_pos) {
+    case 'r':
+      return *(vt_esl_pos - 1) == 'a' && vt_esl_readPrecedingKeyword1(vt_esl_pos - 2, 'v');
+    case 't':
+      return *(vt_esl_pos - 1) == 'e' && vt_esl_readPrecedingKeyword1(vt_esl_pos - 2, 'l') ||
+          *(vt_esl_pos - 1) == 's' && *(vt_esl_pos - 2) == 'n' && *(vt_esl_pos - 3) == 'o' && vt_esl_readPrecedingKeyword1(vt_esl_pos - 4, 'c');
+    case 'g':
+      if (*(vt_esl_pos - 1) != 'n' || *(vt_esl_pos - 2) != 'i' || *(vt_esl_pos - 3) != 's' || !vt_esl_readPrecedingKeyword1(vt_esl_pos - 4, 'u'))
+        return false;
+      vt_esl_pos -= 5;
+      while (vt_esl_pos > vt_esl_source && vt_esl_isBrOrWs(*vt_esl_pos))
+        vt_esl_pos--;
+      return *vt_esl_pos == 't' && vt_esl_readPrecedingKeywordn(vt_esl_pos - 1, vt_esl_AWAI, 4);
+  }
+  return false;
 }
 static bool vt_esl_isSpread (vt_esl_char16_t* c) {
   return *c == '.' && *(c - 1) == '.' && *(c - 2) == '.';

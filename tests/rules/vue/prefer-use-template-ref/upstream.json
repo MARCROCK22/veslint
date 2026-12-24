@@ -1,4 +1,4 @@
-{"rule": "vue/prefer-use-template-ref", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/prefer-use-template-ref.test.ts"],
+{"rule": "vue/prefer-use-template-ref", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/prefer-use-template-ref.test.ts"],
 "messages": {"preferUseTemplateRef":"Replace '{{name}}' with 'useTemplateRef'."},
 "cases": [
 {"id":"prefer-use-template-ref/v0","kind":"valid","code":"\n      <template>\n          <div ref=\"root\" />\n      </template>\n      <script setup>\n        import { useTemplateRef } from 'vue';\n        const root = useTemplateRef('root');\n      </script>\n      ","filename":"single-use-template-ref.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

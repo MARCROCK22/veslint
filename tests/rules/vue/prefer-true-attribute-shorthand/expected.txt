@@ -15,3 +15,5 @@ tests/rules/vue/prefer-true-attribute-shorthand/options-c239a6fe/cases.vue:6:17	
 tests/rules/vue/prefer-true-attribute-shorthand/options-c239a6fe/cases.vue:6:23	vue/prefer-true-attribute-shorthand	expectLong	Boolean prop with 'true' value should be written in long form.
 tests/rules/vue/prefer-true-attribute-shorthand/options-e2e8ba1b/cases.vue:6:17	vue/prefer-true-attribute-shorthand	expectShort	Boolean prop with 'true' value should be written in shorthand form.
 tests/rules/vue/prefer-true-attribute-shorthand/options-e2e8ba1b/cases.vue:6:31	vue/prefer-true-attribute-shorthand	expectShort	Boolean prop with 'true' value should be written in shorthand form.
+tests/rules/vue/prefer-true-attribute-shorthand/v10-14/cases.vue:3:13	vue/prefer-true-attribute-shorthand	expectShort	Boolean prop with 'true' value should be written in shorthand form.
+tests/rules/vue/prefer-true-attribute-shorthand/v10-14/cases.vue:7:13	vue/prefer-true-attribute-shorthand	expectShort	Boolean prop with 'true' value should be written in shorthand form.
