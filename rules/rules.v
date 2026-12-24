@@ -1152,6 +1152,26 @@ pub const react_hooks_gating = 'react-hooks/gating'
 pub const react_hooks_rule_suppression = 'react-hooks/rule-suppression'
 pub const react_hooks_fbt = 'react-hooks/fbt'
 pub const react_hooks_component_hook_factories = 'react-hooks/component-hook-factories'
+pub const stylistic_jsx_child_element_spacing = '@stylistic/jsx-child-element-spacing'
+pub const stylistic_jsx_closing_bracket_location = '@stylistic/jsx-closing-bracket-location'
+pub const stylistic_jsx_closing_tag_location = '@stylistic/jsx-closing-tag-location'
+pub const stylistic_jsx_curly_brace_presence = '@stylistic/jsx-curly-brace-presence'
+pub const stylistic_jsx_curly_newline = '@stylistic/jsx-curly-newline'
+pub const stylistic_jsx_curly_spacing = '@stylistic/jsx-curly-spacing'
+pub const stylistic_jsx_equals_spacing = '@stylistic/jsx-equals-spacing'
+pub const stylistic_jsx_first_prop_new_line = '@stylistic/jsx-first-prop-new-line'
+pub const stylistic_jsx_function_call_newline = '@stylistic/jsx-function-call-newline'
+pub const stylistic_jsx_indent_props = '@stylistic/jsx-indent-props'
+pub const stylistic_jsx_max_props_per_line = '@stylistic/jsx-max-props-per-line'
+pub const stylistic_jsx_newline = '@stylistic/jsx-newline'
+pub const stylistic_jsx_one_expression_per_line = '@stylistic/jsx-one-expression-per-line'
+pub const stylistic_jsx_pascal_case = '@stylistic/jsx-pascal-case'
+pub const stylistic_jsx_quotes = '@stylistic/jsx-quotes'
+pub const stylistic_jsx_self_closing_comp = '@stylistic/jsx-self-closing-comp'
+pub const stylistic_jsx_shorthand_boolean = '@stylistic/jsx-shorthand-boolean'
+pub const stylistic_jsx_shorthand_fragment = '@stylistic/jsx-shorthand-fragment'
+pub const stylistic_jsx_tag_spacing = '@stylistic/jsx-tag-spacing'
+pub const stylistic_jsx_wrap_multilines = '@stylistic/jsx-wrap-multilines'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1513,7 +1533,7 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location, stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence, stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing, stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props, stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line, stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp, stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing, stylistic_jsx_wrap_multilines]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1832,7 +1852,7 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location, stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence, stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing, stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props, stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line, stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp, stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing, stylistic_jsx_wrap_multilines]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2991,6 +3011,26 @@ pub const default_options = {
 	react_hooks_rule_suppression:                           '[]'
 	react_hooks_fbt:                                        '[]'
 	react_hooks_component_hook_factories:                   '[]'
+	stylistic_jsx_child_element_spacing: '[]'
+	stylistic_jsx_closing_bracket_location: '["tag-aligned"]'
+	stylistic_jsx_closing_tag_location: '["tag-aligned"]'
+	stylistic_jsx_curly_brace_presence: '[{"props":"never","children":"never","propElementValues":"ignore"}]'
+	stylistic_jsx_curly_newline: '["consistent"]'
+	stylistic_jsx_curly_spacing: '[{"when":"never","allowMultiline":true}]'
+	stylistic_jsx_equals_spacing: '["never"]'
+	stylistic_jsx_first_prop_new_line: '["multiline-multiprop"]'
+	stylistic_jsx_function_call_newline: '["multiline"]'
+	stylistic_jsx_indent_props: '[4]'
+	stylistic_jsx_max_props_per_line: '[{"maximum":1}]'
+	stylistic_jsx_newline: '[{"prevent":false,"allowMultilines":false}]'
+	stylistic_jsx_one_expression_per_line: '[{"allow":"none"}]'
+	stylistic_jsx_pascal_case: '[{"allowAllCaps":false,"allowLeadingUnderscore":false,"allowNamespace":false}]'
+	stylistic_jsx_quotes: '["prefer-double"]'
+	stylistic_jsx_self_closing_comp: '[{"component":true,"html":true}]'
+	stylistic_jsx_shorthand_boolean: '[]'
+	stylistic_jsx_shorthand_fragment: '[]'
+	stylistic_jsx_tag_spacing: '[{"closingSlash":"never","beforeSelfClosing":"always","afterOpening":"never","beforeClosing":"allow"}]'
+	stylistic_jsx_wrap_multilines: '[{"declaration":"parens","assignment":"parens","return":"parens","arrow":"parens","condition":"ignore","logical":"ignore","prop":"ignore","propertyValue":"ignore"}]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4343,6 +4383,26 @@ pub fn message(rule string, finding Finding) string {
 		react_hooks_rule_suppression { rcc_messages }
 		react_hooks_fbt { rcc_messages }
 		react_hooks_component_hook_factories { rcc_messages }
+		stylistic_jsx_child_element_spacing { sjces_messages }
+		stylistic_jsx_closing_bracket_location { sjcbl_messages }
+		stylistic_jsx_closing_tag_location { sjctl_messages }
+		stylistic_jsx_curly_brace_presence { sjcbp_messages }
+		stylistic_jsx_curly_newline { sjcn_messages }
+		stylistic_jsx_curly_spacing { sjcs_messages }
+		stylistic_jsx_equals_spacing { sjes_messages }
+		stylistic_jsx_first_prop_new_line { sjfp_messages }
+		stylistic_jsx_function_call_newline { sjfc_messages }
+		stylistic_jsx_indent_props { sjip_messages }
+		stylistic_jsx_max_props_per_line { sjmp_messages }
+		stylistic_jsx_newline { sjnl_messages }
+		stylistic_jsx_one_expression_per_line { sjoe_messages }
+		stylistic_jsx_pascal_case { sjpc_messages }
+		stylistic_jsx_quotes { sjqu_messages }
+		stylistic_jsx_self_closing_comp { sjsc_messages }
+		stylistic_jsx_shorthand_boolean { sjsb_messages }
+		stylistic_jsx_shorthand_fragment { sjsf_messages }
+		stylistic_jsx_tag_spacing { sjts_messages }
+		stylistic_jsx_wrap_multilines { sjwm_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8127,6 +8187,66 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		react_hooks_component_hook_factories {
 			return c.lint_react_hooks_component_hook_factories(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_child_element_spacing {
+			return c.lint_stylistic_jsx_child_element_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_closing_bracket_location {
+			return c.lint_stylistic_jsx_closing_bracket_location(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_closing_tag_location {
+			return c.lint_stylistic_jsx_closing_tag_location(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_brace_presence {
+			return c.lint_stylistic_jsx_curly_brace_presence(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_newline {
+			return c.lint_stylistic_jsx_curly_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_spacing {
+			return c.lint_stylistic_jsx_curly_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_equals_spacing {
+			return c.lint_stylistic_jsx_equals_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_first_prop_new_line {
+			return c.lint_stylistic_jsx_first_prop_new_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_function_call_newline {
+			return c.lint_stylistic_jsx_function_call_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_indent_props {
+			return c.lint_stylistic_jsx_indent_props(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_max_props_per_line {
+			return c.lint_stylistic_jsx_max_props_per_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_newline {
+			return c.lint_stylistic_jsx_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_one_expression_per_line {
+			return c.lint_stylistic_jsx_one_expression_per_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_pascal_case {
+			return c.lint_stylistic_jsx_pascal_case(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_quotes {
+			return c.lint_stylistic_jsx_quotes(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_self_closing_comp {
+			return c.lint_stylistic_jsx_self_closing_comp(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_shorthand_boolean {
+			return c.lint_stylistic_jsx_shorthand_boolean(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_shorthand_fragment {
+			return c.lint_stylistic_jsx_shorthand_fragment(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_tag_spacing {
+			return c.lint_stylistic_jsx_tag_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_wrap_multilines {
+			return c.lint_stylistic_jsx_wrap_multilines(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

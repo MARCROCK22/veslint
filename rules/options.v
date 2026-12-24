@@ -534,6 +534,23 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_hooks_gating { rcc_check_options(options)! }
 		react_hooks_rule_suppression { rcc_check_options(options)! }
 		react_hooks_fbt { rcc_check_options(options)! }
+		stylistic_jsx_closing_bracket_location { sjcbl_options(options)! }
+		stylistic_jsx_closing_tag_location { sjctl_line_aligned(options)! }
+		stylistic_jsx_curly_brace_presence { sjcbp_options(options)! }
+		stylistic_jsx_curly_newline { sjcn_options(options)! }
+		stylistic_jsx_curly_spacing { sjcs_options(options)! }
+		stylistic_jsx_equals_spacing { sjes_always(options)! }
+		stylistic_jsx_first_prop_new_line { sjfp_mode(options)! }
+		stylistic_jsx_function_call_newline { sjfc_always(options)! }
+		stylistic_jsx_indent_props { sjip_options(options)! }
+		stylistic_jsx_max_props_per_line { sjmp_options(options)! }
+		stylistic_jsx_newline { sjnl_options(options)! }
+		stylistic_jsx_one_expression_per_line { sjoe_allow(options)! }
+		stylistic_jsx_pascal_case { sjpc_options(options)! }
+		stylistic_jsx_quotes { sjqu_prefers_single(options)! }
+		stylistic_jsx_self_closing_comp { sjsc_options(options)! }
+		stylistic_jsx_tag_spacing { sjts_options(options)! }
+		stylistic_jsx_wrap_multilines { sjwm_options(options)! }
 		else { return false }
 	}
 	return true
