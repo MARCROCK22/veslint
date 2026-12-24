@@ -1,19 +1,12 @@
 module svelte_compiler
 
-// phases/scope.js: Scope, Binding and create_scopes (the Evaluation class only feeds code
-// generation and is not ported).
+// phases/scope.js: Scope, Binding and create_scopes (the Evaluation class is in evaluate.v).
 
 // Reference is a reference to a name: the Identifier and the path of nodes above it.
 pub struct Reference {
 pub:
 	node int
 	path []int
-}
-
-pub struct Assignment {
-pub:
-	value int
-	scope int
 }
 
 pub struct Binding {
@@ -24,7 +17,6 @@ pub mut:
 	declaration_kind string
 	initial          int = -1
 	references       []Reference
-	assignments      []Assignment
 	// legacy_dependencies: bindings (indexes) a `legacy_reactive` binding depends on.
 	legacy_dependencies []int
 	prop_alias          string
@@ -191,7 +183,6 @@ struct ScopedRef {
 struct Update {
 	scope int
 	node  int
-	value int
 }
 
 pub struct ScopesResult {
@@ -217,20 +208,13 @@ fn (mut z Analyzer) declare(scope int, node int, kind string, declaration_kind s
 			return z.error_at(node, e_declaration_duplicate(name))
 		}
 	}
-	mut b := Binding{
+	s.bindings << Binding{
 		scope:            scope
 		node:             node
 		kind:             kind
 		declaration_kind: declaration_kind
 		initial:          initial
 	}
-	if initial >= 0 {
-		b.assignments << Assignment{
-			value: initial
-			scope: scope
-		}
-	}
-	s.bindings << b
 	id := s.bindings.len - 1
 	z.validate_identifier_name(id, s.scopes[scope].function_depth)!
 	s.scopes[scope].declarations[name] = id
@@ -244,6 +228,7 @@ fn (mut z Analyzer) create_scopes(ast int, allow_reactive bool, parent int) !Sco
 	z.s.of[ast] = scope
 	mut w := ScopeWalk{
 		allow_reactive: allow_reactive
+		has_parent:     parent >= 0
 	}
 	z.sw = &w
 	z.scope_visit(ast, scope)!
@@ -266,10 +251,6 @@ fn (mut z Analyzer) create_scopes(ast int, allow_reactive bool, parent int) !Sco
 			if binding >= 0 && left != z.s.bindings[binding].node {
 				if left == expression {
 					z.s.bindings[binding].reassigned = true
-					z.s.bindings[binding].assignments << Assignment{
-						value: u.value
-						scope: u.scope
-					}
 				} else {
 					z.s.bindings[binding].mutated = true
 				}
@@ -286,6 +267,7 @@ fn (mut z Analyzer) create_scopes(ast int, allow_reactive bool, parent int) !Sco
 struct ScopeWalk {
 mut:
 	allow_reactive                 bool
+	has_parent                     bool
 	path                           []int
 	references                     []ScopedRef
 	updates                        []Update
@@ -328,14 +310,7 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 	typ := t.typ(node)
 	match typ {
 		'AwaitExpression' {
-			mut tla := true
-			for p in z.sw.path {
-				if t.typ(p) in ['ArrowFunctionExpression', 'FunctionExpression', 'FunctionDeclaration'] {
-					tla = false
-					break
-				}
-			}
-			z.sw.has_await = z.sw.has_await || tla
+			z.scope_check_await()
 			z.scope_next(node, scope)!
 		}
 		'Identifier' {
@@ -405,16 +380,13 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 			z.sw.updates << Update{
 				scope: scope
 				node:  t.get(node, .left)
-				value: t.get(node, .right)
 			}
 			z.scope_next(node, scope)!
 		}
 		'UpdateExpression' {
-			arg := t.get(node, .argument)
 			z.sw.updates << Update{
 				scope: scope
-				node:  arg
-				value: arg
+				node:  t.get(node, .argument)
 			}
 			z.scope_next(node, scope)!
 		}
@@ -450,6 +422,16 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 			z.scope_next(node, child)!
 		}
 		'ForStatement', 'ForInStatement', 'ForOfStatement', 'SwitchStatement' {
+			if typ == 'ForOfStatement' && t.flag(node, .await) {
+				z.scope_check_await()
+				if z.sw.has_parent && z.s.scopes[scope].function_depth == 1
+					&& t.typ(t.get(node, .left)) != 'VariableDeclaration' {
+					z.sw.updates << Update{
+						scope: scope
+						node:  t.get(node, .left)
+					}
+				}
+			}
 			child := z.s.new_scope(scope, true)
 			z.s.of[node] = child
 			z.scope_next(node, child)!
@@ -469,14 +451,21 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 			}
 			z.scope_next(node, scope)!
 		}
+		'StaticBlock' {
+			child := z.s.new_scope(scope, false)
+			z.s.of[node] = child
+			z.scope_next(node, child)!
+		}
 		'VariableDeclaration' {
 			is_const_tag := z.sw.path.len > 0 && t.typ(z.sw.path.last()) == 'ConstTag'
 			kind := t.text(node, .kind)
 			for declarator in t.list(node, .declarations) {
 				mut bindings := []int{}
-				for id in t.extract_identifiers(t.get(declarator, .id)) {
+				pattern := t.get(declarator, .id)
+				initial := if t.typ(pattern) == 'Identifier' { t.get(declarator, .init) } else { -1 }
+				for id in t.extract_identifiers(pattern) {
 					b := z.declare(scope, id, if is_const_tag { 'template' } else { 'normal' },
-						kind, t.get(declarator, .init))!
+						kind, initial)!
 					z.s.bindings[b].has_metadata = true
 					z.s.bindings[b].is_template_declaration = true
 					bindings << b
@@ -500,6 +489,7 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 		}
 		'EachBlock' {
 			z.scope_child(node, t.get(node, .expression), scope)!
+			z.scope_child(node, t.get(node, .fallback), scope)!
 			child := z.s.new_scope(scope, false)
 			z.s.of[node] = child
 			context := t.get(node, .context)
@@ -528,10 +518,6 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 			body := t.get(node, .body)
 			for ch in t.list(body, .nodes) {
 				z.scope_child(node, ch, child)!
-			}
-			fallback := t.get(node, .fallback)
-			if fallback >= 0 {
-				z.scope_child(node, fallback, child)!
 			}
 		}
 		'AwaitBlock' {
@@ -581,6 +567,15 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 				}
 			}
 			z.scope_next(node, child)!
+			// The parameters and what the body declares end up in the same function.
+			body_scope := z.s.of[t.get(node, .body)] or { -1 }
+			if body_scope >= 0 {
+				for name, b in z.s.scopes[body_scope].declarations {
+					if name in z.s.scopes[child].declarations {
+						return z.error_at(z.s.bindings[b].node, e_declaration_duplicate(name))
+					}
+				}
+			}
 		}
 		'Fragment' {
 			child := z.s.new_scope(scope, t.flag(node, .transparent))
@@ -593,13 +588,15 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 				z.sw.updates << Update{
 					scope: scope
 					node:  expr
-					value: expr
 				}
 			}
 			z.scope_next(node, scope)!
 		}
 		'TransitionDirective', 'AnimateDirective', 'UseDirective' {
-			z.s.reference(scope, z.t.id(t.name(node).all_before('.')), z.sw.path, z.t)
+			// The name up to its first `.` or `?.` (regex_directive_name_separator).
+			name := t.name(node).all_before('.')
+			first := if name.len < t.name(node).len { name.trim_string_right('?') } else { name }
+			z.s.reference(scope, z.t.id(first), z.sw.path, z.t)
 			expr := t.get(node, .expression)
 			if expr >= 0 {
 				z.scope_child(node, expr, scope)!
@@ -617,6 +614,16 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 			z.scope_next(node, scope)!
 		}
 	}
+}
+
+// scope_check_await: an `await` outside functions turns runes on (check_await).
+fn (mut z Analyzer) scope_check_await() {
+	for p in z.sw.path {
+		if z.t.typ(p) in ['ArrowFunctionExpression', 'FunctionExpression', 'FunctionDeclaration'] {
+			return
+		}
+	}
+	z.sw.has_await = true
 }
 
 // inside_rest tells whether `id` is under a RestElement of the pattern.
