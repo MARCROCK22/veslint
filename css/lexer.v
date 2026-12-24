@@ -44,7 +44,8 @@ mut:
 	locator     &Locator = unsafe { nil }
 }
 
-// CustomSyntax is the data of `languageOptions.customSyntax`. A null definition is an empty text.
+// CustomSyntax is the data of `languageOptions.customSyntax`. A null definition is an empty text, and
+// an at-rule without a definition has `has_descriptors` and nothing else.
 pub struct CustomSyntax {
 pub mut:
 	atrules       map[string]AtruleSyntax
@@ -150,7 +151,7 @@ fn (mut l Lexer) add(custom CustomSyntax) {
 			} else {
 				base.prelude
 			}
-			has_descriptors: descriptors.len > 0
+			has_descriptors: descriptors.len > 0 || atrule.has_descriptors
 			descriptors:     descriptors
 		}
 	}
