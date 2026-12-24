@@ -28,6 +28,10 @@ jobs:
       - uses: ./.github/actions/toolchain
         with:
           cache: 'true'
+      # typescript-eslint's tests have regular expressions with modifiers, `(?i:…)`: Node 23 and later.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
