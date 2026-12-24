@@ -8285,6 +8285,8 @@ mut:
 	// file_jxa is what the `jsx-a11y/*` rules share of the file (jsx_a11y_utils.v), built on first
 	// use.
 	file_jxa &JxaFile = unsafe { nil }
+	// file_unb is what the helpers of the `unicorn/*` rules remember of the file (unicorn_utils_b.v).
+	file_unb UnbFile
 	// jxa_emoji is the regular expression of `jsx-a11y/accessible-emoji`, compiled on first use.
 	jxa_emoji       jsregexp.JsRegex
 	jxa_emoji_ready bool
