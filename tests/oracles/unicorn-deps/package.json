@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "What the tests of eslint-plugin-unicorn import",
+  "dependencies": {
+    "outdent": "0.8.0"
+  }
+}

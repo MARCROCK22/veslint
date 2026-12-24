@@ -1,0 +1,77 @@
+name: Lab
+
+# The commands of tools/lab.sh, in a machine with everything the tests compare veslint with: ESLint
+# and its plugins, their sources and their tests (tests/oracles/setup.sh all). A push to labs/<name>
+# runs the commands in the message of its last commit (tools/lab/run.sh), and the files they change
+# go back in the artifact `lab`. On main it only fills the caches, which every branch reads.
+on:
+  push:
+    branches: ['labs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  V_C_ERROR_BUG_REPORT_DISABLED: 1
+
+jobs:
+  lab:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/toolchain
+        with:
+          cache: 'true'
+      # typescript-eslint's tests have regular expressions with modifiers, `(?i:…)`: Node 23 and later.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      # `#locks` in the commands: other versions of the packages, after a change of a package.json.
+      - if: contains(github.event.head_commit.message, '#locks')
+        run: tests/oracles/lock.sh
+      # The libraries of the grammar and of tree-sitter, and TypeScript's package.
+      - id: libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/tree-sitter-typescript
+            build/*.o
+            build/libtree-sitter-typescript.a
+            treesitter/out
+            vendor/tree-sitter
+            vendor/tree-sitter-typescript
+            vendor/tree-sitter-javascript
+            node_modules
+          key: lab-libraries-${{ hashFiles('Makefile', 'patches/tree-sitter-typescript.patch', 'package-lock.json') }}
+      - id: oracles
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/eval
+            build/upstream
+            !build/upstream/typescript-go
+          key: lab-oracles-${{ hashFiles('tests/oracles/**') }}
+      - if: steps.oracles.outputs.cache-hit != 'true'
+        run: tests/oracles/setup.sh all
+      - if: steps.libraries.outputs.cache-hit != 'true'
+        run: make deps V=vendor/v/v
+      - run: test -f tsgo/inproc/out/libveslint_tsgo.a || tsgo/inproc/build.sh
+      - name: Commands
+        if: startsWith(github.ref, 'refs/heads/labs/')
+        run: tools/lab/run.sh "$RUNNER_TEMP/lab"
+      - if: always() && startsWith(github.ref, 'refs/heads/labs/')
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab
+          path: ${{ runner.temp }}/lab
+          if-no-files-found: ignore
+          retention-days: 3
