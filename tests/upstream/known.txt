@@ -1513,10 +1513,10 @@ eslint	quotes._js_/i47	typescript-eslint's parser: Octal escape sequences are no
 veslint	quotes._js_/i47	typescript-eslint's parser: Octal escape sequences are not allowed.
 eslint	quotes._js_/i48	typescript-eslint's parser: Escape sequence '\8' is not allowed.
 veslint	quotes._js_/i48	typescript-eslint's parser: Escape sequence '\8' is not allowed.
-# @stylistic/spaced-comment: a valid case with an /*eslint-disable no-alert, no-console */ comment, which ESLint 10.15.0
+# @stylistic/spaced-comment: a valid case with an /*eslint-disable no-alert, no-console */ comment, which ESLint 10.17.0
 # reports as an unused disable directive (reportUnusedDisableDirectives).
-eslint	spaced-comment/v24	ESLint reports the unused eslint-disable directive of the case
-veslint	spaced-comment/v24	ESLint reports the unused eslint-disable directive of the case
+eslint	spaced-comment/v25	ESLint reports the unused eslint-disable directive of the case
+veslint	spaced-comment/v25	ESLint reports the unused eslint-disable directive of the case
 # @stylistic/semi: a case that turns on ESLint's no-extra-semi in a comment, a rule veslint does not have.
 veslint	semi._js_/i92	turns on ESLint's no-extra-semi in a comment, a rule veslint does not have
 # @stylistic/comma-dangle: JavaScript cases with an espree `ecmaVersion` below 2017 (functions) or 2025 (dynamic imports),
@@ -1543,31 +1543,31 @@ eslint	comma-dangle._js_/i15	a JavaScript case with an old ecmaVersion: as TypeS
 veslint	comma-dangle._js_/i15	a JavaScript case with an old ecmaVersion: as TypeScript, the latest ecmaVersion checks every trailing comma
 eslint	comma-dangle._js_/i16	a JavaScript case with an old ecmaVersion: as TypeScript, the latest ecmaVersion checks every trailing comma
 veslint	comma-dangle._js_/i16	a JavaScript case with an old ecmaVersion: as TypeScript, the latest ecmaVersion checks every trailing comma
-# @stylistic/no-extra-parens: JavaScript cases with `let` as an identifier (a script), which TypeScript does not read
-# as one; cases whose expected output is that of several passes of fixes (one pass removes one pair of
-# parentheses); and legacy octal and leading-zero decimals, which typescript-eslint's parser rejects.
-eslint	no-extra-parens._js_/v144	a JavaScript case: `let` as an identifier is not one in TypeScript
-veslint	no-extra-parens._js_/v144	a JavaScript case: `let` as an identifier is not one in TypeScript
-eslint	no-extra-parens._js_/v384	a JavaScript case: `let` as an identifier is not one in TypeScript
-veslint	no-extra-parens._js_/v384	a JavaScript case: `let` as an identifier is not one in TypeScript
-eslint	no-extra-parens._js_/v385	a JavaScript case: `let` as an identifier is not one in TypeScript
-veslint	no-extra-parens._js_/v385	a JavaScript case: `let` as an identifier is not one in TypeScript
-eslint	no-extra-parens._js_/v388	a JavaScript case: `let` as an identifier is not one in TypeScript
-veslint	no-extra-parens._js_/v388	a JavaScript case: `let` as an identifier is not one in TypeScript
-eslint	no-extra-parens._js_/i603	the expected output takes several passes of fixes, one removes one pair of parentheses
-veslint	no-extra-parens._js_/i603	the expected output takes several passes of fixes, one removes one pair of parentheses
-eslint	no-extra-parens._ts_/i21	the expected output takes several passes of fixes, one removes one pair of parentheses
-veslint	no-extra-parens._ts_/i21	the expected output takes several passes of fixes, one removes one pair of parentheses
-eslint	no-extra-parens._ts_/i23	the expected output takes several passes of fixes, one removes one pair of parentheses
-veslint	no-extra-parens._ts_/i23	the expected output takes several passes of fixes, one removes one pair of parentheses
-eslint	no-extra-parens._js_/v149	typescript-eslint's parser: Decimals with leading zeros are not allowed.
-veslint	no-extra-parens._js_/v149	typescript-eslint's parser: Decimals with leading zeros are not allowed.
+# @stylistic/no-extra-parens: cases whose expected output is that of several passes of fixes (one pass
+# removes one pair of parentheses), and legacy octal and leading-zero decimals, which
+# typescript-eslint's parser rejects.
+eslint	no-extra-parens._js_/i607	the expected output takes several passes of fixes, one removes one pair of parentheses
+veslint	no-extra-parens._js_/i607	the expected output takes several passes of fixes, one removes one pair of parentheses
+eslint	no-extra-parens._ts_/i27	the expected output takes several passes of fixes, one removes one pair of parentheses
+veslint	no-extra-parens._ts_/i27	the expected output takes several passes of fixes, one removes one pair of parentheses
+eslint	no-extra-parens._ts_/i29	the expected output takes several passes of fixes, one removes one pair of parentheses
+veslint	no-extra-parens._ts_/i29	the expected output takes several passes of fixes, one removes one pair of parentheses
+eslint	no-extra-parens._ts_/i37	the expected output takes several passes of fixes, one removes one pair of parentheses
+veslint	no-extra-parens._ts_/i37	the expected output takes several passes of fixes, one removes one pair of parentheses
 eslint	no-extra-parens._js_/v150	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 veslint	no-extra-parens._js_/v150	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 eslint	no-extra-parens._js_/v151	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 veslint	no-extra-parens._js_/v151	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 eslint	no-extra-parens._js_/v152	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 veslint	no-extra-parens._js_/v152	typescript-eslint's parser: Decimals with leading zeros are not allowed.
+eslint	no-extra-parens._js_/v153	typescript-eslint's parser: Decimals with leading zeros are not allowed.
+veslint	no-extra-parens._js_/v153	typescript-eslint's parser: Decimals with leading zeros are not allowed.
+# @stylistic/no-extra-parens: an instantiation expression that is assigned to (`(make<T>)++`, `for ((make<T>) of y)`),
+# which typescript-eslint's parser rejects and TypeScript's parser in veslint reads.
+eslint	no-extra-parens._ts_/v24	typescript-eslint's parser: Invalid left-hand side expression in unary operation
+eslint	no-extra-parens._ts_/v25	typescript-eslint's parser: Invalid left-hand side expression in unary operation
+eslint	no-extra-parens._ts_/v26	typescript-eslint's parser: The left-hand side of a 'for...of' statement must be a variable or a property access.
+eslint	no-extra-parens._ts_/i4	typescript-eslint's parser: The left-hand side of a 'for...of' statement must be a variable or a property access.
 eslint	no-extra-parens._js_/i151	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 veslint	no-extra-parens._js_/i151	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 eslint	no-extra-parens._js_/i152	typescript-eslint's parser: Decimals with leading zeros are not allowed.
@@ -1886,52 +1886,55 @@ veslint	regexp/prefer-result-array-groups/i15	with a program the fix writes `gro
 # a UTF-8 file cannot hold.
 # @stylistic/indent: a closing fragment written as `<` and `/>` (`<\n/>`, `< /* c */ />`), which espree
 # reads as `</>`, is a syntax error for TypeScript ("Identifier expected").
-eslint	indent._js_/v507	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/v507	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-eslint	indent._js_/v510	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/v510	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/v511	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/v511	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
 eslint	indent._js_/v514	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
 veslint	indent._js_/v514	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-eslint	indent._js_/v515	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/v515	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-eslint	indent._js_/v516	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/v516	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-eslint	indent._js_/v525	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/v525	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-eslint	indent._js_/v526	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/v526	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-eslint	indent._js_/v527	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/v527	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-eslint	indent._js_/v528	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/v528	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/v518	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/v518	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/v519	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/v519	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/v520	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/v520	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
 eslint	indent._js_/v529	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
 veslint	indent._js_/v529	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-eslint	indent._js_/i250	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/i250	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-eslint	indent._js_/i253	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/i253	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/v530	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/v530	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/v531	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/v531	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/v532	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/v532	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/v533	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/v533	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/i252	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/i252	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
 eslint	indent._js_/i255	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
 veslint	indent._js_/i255	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-eslint	indent._js_/i258	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
-veslint	indent._js_/i258	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/i257	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/i257	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+eslint	indent._js_/i260	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
+veslint	indent._js_/i260	TypeScript rejects a closing fragment written `<` `/>` (Identifier expected)
 # @stylistic/indent: TypeScript reads a `with` on the line after `export … from "…"` as a `with`
 # statement ("'(' expected"); espree reads the attributes of the export.
-eslint	indent._js_/v697	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-veslint	indent._js_/v697	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-eslint	indent._js_/v698	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-veslint	indent._js_/v698	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-eslint	indent._js_/v699	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-veslint	indent._js_/v699	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-eslint	indent._js_/v700	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-veslint	indent._js_/v700	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+eslint	indent._js_/v701	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+veslint	indent._js_/v701	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+eslint	indent._js_/v702	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+veslint	indent._js_/v702	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+eslint	indent._js_/v703	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+veslint	indent._js_/v703	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 eslint	indent._js_/v704	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 veslint	indent._js_/v704	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-eslint	indent._js_/v705	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-veslint	indent._js_/v705	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-eslint	indent._js_/i382	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-veslint	indent._js_/i382	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-eslint	indent._js_/i383	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-veslint	indent._js_/i383	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+eslint	indent._js_/v708	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+veslint	indent._js_/v708	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+eslint	indent._js_/v709	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+veslint	indent._js_/v709	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+eslint	indent._js_/i384	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+veslint	indent._js_/i384	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+eslint	indent._js_/i385	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+veslint	indent._js_/i385	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
+# @stylistic/indent: an `await` with a line break after it in a template literal of a script, which
+# typescript-eslint's parser does not read as an await expression, and TypeScript's parser in veslint does.
+eslint	indent._js_/i0	typescript-eslint's parser: Unterminated template literal.
 # eslint-plugin-react: these cases of jsx-no-undef also turn on ESLint core's no-undef in a comment,
 # which veslint does not port (its own line is the same as ESLint's).
 veslint	react/jsx-no-undef/v5	turns on no-undef, which veslint does not port
