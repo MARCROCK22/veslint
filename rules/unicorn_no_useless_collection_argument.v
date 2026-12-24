@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/no-useless-collection-argument` rule of eslint-plugin-unicorn 79.0.0 (it
+// Port of the `unicorn/no-useless-collection-argument` rule of eslint-plugin-unicorn 81.0.2 (it
 // has no options), with its fix and suggestion.
 
 const unuca_messages = {
@@ -22,35 +22,14 @@ fn (mut c Checker) lint_unicorn_no_useless_collection_argument(root C.vt_node, a
 		stats:    unsafe { &stats }
 	}
 	for new_expression in 0 .. t.nodes.len {
-		if !un_is_new(t, new_expression,
-			names:            ['Set', 'Map', 'WeakSet', 'WeakMap']
-			arguments_length: 1
-		) {
+		if t.typ(new_expression) != .new_expression {
 			continue
 		}
 		stats.checked++
-		iterable := (t.list(new_expression, .arguments) or { continue })[0]
-		is_checking_fallback := t.typ(iterable) == .logical_expression
-			&& (t.string_of(iterable, .operator) or { '' }) == '??'
-		node := if is_checking_fallback {
-			t.node(iterable, .right) or { continue }
-		} else {
-			iterable
-		}
-		// Only the array overload of TypeScript's `WeakSet` constructor accepts nullish values.
-		if is_checking_fallback
-			&& un_is_type(t, t.node(new_expression, .callee) or { -1 }, .identifier)
-			&& (t.string_of(t.node(new_expression, .callee) or { -1 }, .name) or { '' }) == 'WeakSet'
-			&& !c.unb_is_target(t, t.node(iterable, .left) or { continue }, UnbTypeOptions{
-				...unb_array_options()
-				allow_nullish_in_mixed_union: true
-			}, mut types) {
-			continue
-		}
-		description := c.unuca_description(t, node)
-		if description == '' {
-			continue
-		}
+		argument := c.unuca_useless_argument(t, new_expression, mut types) or { continue }
+		iterable := argument.iterable
+		node := argument.node
+		description := argument.description
 		mut finding := Finding{
 			stmt:       c.es_tree_position(t, node)
 			message_id: 'no-useless-collection-argument/error'
@@ -58,7 +37,7 @@ fn (mut c Checker) lint_unicorn_no_useless_collection_argument(root C.vt_node, a
 				'description': description
 			}
 		}
-		if is_checking_fallback {
+		if node != iterable {
 			if fixes := c.unuca_remove_fallback(t, tokens, iterable) {
 				has_fix, fix := c.merge_fixes(fixes)!
 				finding = Finding{
@@ -100,6 +79,50 @@ fn (mut c Checker) lint_unicorn_no_useless_collection_argument(root C.vt_node, a
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// UnucaArgument is what getUselessCollectionArgument gives: the argument, the useless value (the
+// argument or its fallback) and its description.
+struct UnucaArgument {
+	iterable    int
+	node        int
+	description string
+}
+
+// unuca_useless_argument ports getUselessCollectionArgument (shared/useless-fallback.js), also of
+// prefer-default-parameters.
+fn (mut c Checker) unuca_useless_argument(t &estree.EsTree, new_expression int, mut types UnbTypeContext) ?UnucaArgument {
+	if !un_is_new(t, new_expression,
+		names:            ['Set', 'Map', 'WeakSet', 'WeakMap']
+		arguments_length: 1
+	) {
+		return none
+	}
+	arguments := t.list(new_expression, .arguments)?
+	iterable := arguments[0]
+	mut node := iterable
+	if t.typ(iterable) == .logical_expression && (t.string_of(iterable, .operator) or { '' }) == '??' {
+		node = t.node(iterable, .right)?
+	}
+	// Only the array overload of TypeScript's `WeakSet` constructor accepts nullish values.
+	if node != iterable && (t.string_of(t.node(new_expression, .callee)?, .name) or { '' }) == 'WeakSet' {
+		left := t.node(iterable, .left)?
+		if !c.unb_is_target(t, left, UnbTypeOptions{
+			...unb_array_options()
+			allow_nullish_in_mixed_union: true
+		}, mut types) {
+			return none
+		}
+	}
+	description := c.unuca_description(t, node)
+	if description == '' {
+		return none
+	}
+	return UnucaArgument{
+		iterable:    iterable
+		node:        node
+		description: description
+	}
 }
 
 // unuca_description ports getDescription ('' for a value that is not useless).
