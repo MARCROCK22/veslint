@@ -1515,7 +1515,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, vue_no_deprecated_html_elements, vue_no_dollar_el]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
+	vue_no_deprecated_html_elements, vue_no_dollar_el]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1834,7 +1835,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, vue_no_deprecated_html_elements, vue_no_dollar_el]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
+	vue_no_deprecated_html_elements, vue_no_dollar_el]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2993,8 +2995,8 @@ pub const default_options = {
 	react_hooks_rule_suppression:                           '[]'
 	react_hooks_fbt:                                        '[]'
 	react_hooks_component_hook_factories:                   '[]'
-	vue_no_deprecated_html_elements: '[]'
-	vue_no_dollar_el: '[]'
+	vue_no_deprecated_html_elements:                        '[]'
+	vue_no_dollar_el:                                       '[]'
 }
 
 // Finding is a problem a rule found at a node.
