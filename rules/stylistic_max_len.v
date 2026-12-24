@@ -122,7 +122,7 @@ fn (mut c Checker) lint_stylistic_max_len(root C.vt_node, abs_path string, mut s
 		text := src[line.start..end]
 		if o.ignore_pattern.test(text)! || (o.ignore_urls && smxl_has_url(text))
 			|| ((o.ignore_strings || o.ignore_template || o.ignore_regexps)
-			&& x.has_ignored_literal(i)) {
+				&& x.has_ignored_literal(i)) {
 			continue
 		}
 		length := vmaxlen_length(text, o.tab_width)
