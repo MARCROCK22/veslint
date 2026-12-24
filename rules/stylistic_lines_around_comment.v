@@ -51,7 +51,10 @@ fn slac_options(given []json2.Any) !SlacOptions {
 // slac_node_types is ALLOW_NODE_TYPES.
 fn slac_node_types(target string) []estree.NodeType {
 	return match target {
-		'Block' { [estree.NodeType.class_body, .block_statement, .static_block, .switch_case, .switch_statement] }
+		'Block' {
+			[estree.NodeType.class_body, .block_statement, .static_block, .switch_case,
+				.switch_statement]
+		}
 		'Class' { [estree.NodeType.class_body] }
 		'Object' { [estree.NodeType.object_expression, .object_pattern] }
 		'Array' { [estree.NodeType.array_expression, .array_pattern] }
