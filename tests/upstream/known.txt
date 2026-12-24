@@ -1574,6 +1574,48 @@ eslint	no-extra-parens._js_/i152	typescript-eslint's parser: Decimals with leadi
 veslint	no-extra-parens._js_/i152	typescript-eslint's parser: Decimals with leading zeros are not allowed.
 eslint	no-extra-parens._js_/i150	typescript-eslint's parser: Octal literals are not allowed.
 veslint	no-extra-parens._js_/i150	typescript-eslint's parser: Octal literals are not allowed.
+# @stylistic/line-comment-position and lines-around-comment: cases with eslint-disable or eslint-enable comments that
+# suppress nothing, which ESLint reports as unused directives (reportUnusedDisableDirectives) and, in i60, removes.
+eslint	line-comment-position/v4	ESLint reports the unused eslint-disable directive of the case
+veslint	line-comment-position/v4	ESLint reports the unused eslint-disable directive of the case
+eslint	line-comment-position/v5	ESLint reports the unused eslint-enable directive of the case
+veslint	line-comment-position/v5	ESLint reports the unused eslint-enable directive of the case
+eslint	line-comment-position/v6	ESLint reports the unused eslint-disable directive of the case
+veslint	line-comment-position/v6	ESLint reports the unused eslint-disable directive of the case
+eslint	line-comment-position/v7	ESLint reports the unused eslint-disable directive of the case
+veslint	line-comment-position/v7	ESLint reports the unused eslint-disable directive of the case
+eslint	line-comment-position/v31	ESLint reports the unused eslint-disable directive of the case
+veslint	line-comment-position/v31	ESLint reports the unused eslint-disable directive of the case
+eslint	lines-around-comment._js_/v110	ESLint reports the unused eslint-disable directive of the case
+veslint	lines-around-comment._js_/v110	ESLint reports the unused eslint-disable directive of the case
+eslint	lines-around-comment._js_/i60	ESLint reports the unused eslint-disable directive of the case
+veslint	lines-around-comment._js_/i60	ESLint reports the unused eslint-disable directive of the case
+eslint	lines-around-comment._ts_/v16	ESLint reports the unused eslint-disable directive of the case
+veslint	lines-around-comment._ts_/v16	ESLint reports the unused eslint-disable directive of the case
+# @stylistic/indent-binary-ops: cases whose expected output is that of several passes of fixes (`recursive: 10` in its
+# test), each line is indented from the one before; ESLint's first pass is veslint's.
+eslint	indent-binary-ops/i3	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i3	the expected output takes several passes of fixes, a line is indented from the one before
+eslint	indent-binary-ops/i11	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i11	the expected output takes several passes of fixes, a line is indented from the one before
+eslint	indent-binary-ops/i13	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i13	the expected output takes several passes of fixes, a line is indented from the one before
+eslint	indent-binary-ops/i14	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i14	the expected output takes several passes of fixes, a line is indented from the one before
+eslint	indent-binary-ops/i15	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i15	the expected output takes several passes of fixes, a line is indented from the one before
+eslint	indent-binary-ops/i23	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i23	the expected output takes several passes of fixes, a line is indented from the one before
+eslint	indent-binary-ops/i24	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i24	the expected output takes several passes of fixes, a line is indented from the one before
+eslint	indent-binary-ops/i25	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i25	the expected output takes several passes of fixes, a line is indented from the one before
+eslint	indent-binary-ops/i26	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i26	the expected output takes several passes of fixes, a line is indented from the one before
+eslint	indent-binary-ops/i27	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i27	the expected output takes several passes of fixes, a line is indented from the one before
+eslint	indent-binary-ops/i28	the expected output takes several passes of fixes, a line is indented from the one before
+veslint	indent-binary-ops/i28	the expected output takes several passes of fixes, a line is indented from the one before
 # eslint-plugin-perfectionist (P1): the disable comments of these cases name the rule
 # `rule-to-test/<rule>`, the name eslint-vitest-rule-tester gives it.
 eslint	sort-array-includes/i142	disables rule-to-test/sort-array-includes, the name the tester gives the rule

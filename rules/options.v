@@ -535,6 +535,24 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_hooks_gating { rcc_check_options(options)! }
 		react_hooks_rule_suppression { rcc_check_options(options)! }
 		react_hooks_fbt { rcc_check_options(options)! }
+		stylistic_curly_newline { sscn_options(options)! }
+		stylistic_generator_star_spacing { sgss_options(options)! }
+		stylistic_indent_binary_ops { sibo_options(options)! }
+		stylistic_line_comment_position { slcp_options(options)! }
+		stylistic_linebreak_style { slbs_options(options)! }
+		stylistic_lines_around_comment { slac_options(options)! }
+		stylistic_max_len { smxl_options(options)! }
+		stylistic_max_statements_per_line { smsl_options(options)! }
+		stylistic_multiline_comment_style { smcs_options(options)! }
+		stylistic_newline_per_chained_call { snpc_options(options)! }
+		stylistic_no_confusing_arrow { snca_options(options)! }
+		stylistic_no_mixed_operators { snmo_options(options)! }
+		stylistic_no_multiple_empty_lines { snme_options(options)! }
+		stylistic_no_tabs { sntab_options(options)! }
+		stylistic_operator_linebreak { solb_options(options)! }
+		stylistic_padded_blocks { spbl_options(options)! }
+		stylistic_padding_line_between_statements { spls_options(options)! }
+		stylistic_wrap_iife { swif_options(options)! }
 		else { return false }
 	}
 	return true
