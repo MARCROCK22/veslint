@@ -42,7 +42,9 @@ export const it = chain((name, fn) => globalThis.__veslintTests?.push({ name: [.
 export const test = it;
 export const beforeAll = noop;
 export const afterAll = noop;
-export const beforeEach = noop;
+// Kept, with the `describe` blocks it is of, while the generator asks for them: it runs them before
+// the tests of those blocks.
+export const beforeEach = fn => globalThis.__veslintBeforeEach?.push({ name: [...blocks, ''].join(' > '), fn });
 export const afterEach = noop;
 
 const shown = value => JSON.stringify(value) ?? String(value);

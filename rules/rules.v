@@ -1191,6 +1191,16 @@ pub const stylistic_jsx_shorthand_boolean = '@stylistic/jsx-shorthand-boolean'
 pub const stylistic_jsx_shorthand_fragment = '@stylistic/jsx-shorthand-fragment'
 pub const stylistic_jsx_tag_spacing = '@stylistic/jsx-tag-spacing'
 pub const stylistic_jsx_wrap_multilines = '@stylistic/jsx-wrap-multilines'
+pub const perfectionist_sort_interfaces = 'perfectionist/sort-interfaces'
+pub const perfectionist_sort_object_types = 'perfectionist/sort-object-types'
+pub const perfectionist_sort_enums = 'perfectionist/sort-enums'
+pub const perfectionist_sort_variable_declarations = 'perfectionist/sort-variable-declarations'
+pub const perfectionist_sort_arrays = 'perfectionist/sort-arrays'
+pub const perfectionist_sort_decorators = 'perfectionist/sort-decorators'
+pub const perfectionist_sort_constructor_parameters = 'perfectionist/sort-constructor-parameters'
+pub const perfectionist_sort_jsx_props = 'perfectionist/sort-jsx-props'
+pub const perfectionist_sort_objects = 'perfectionist/sort-objects'
+pub const perfectionist_sort_modules = 'perfectionist/sort-modules'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1566,7 +1576,11 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
 	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
 	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines]
+	stylistic_jsx_wrap_multilines,
+	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums,
+	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators,
+	perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props,
+	perfectionist_sort_objects, perfectionist_sort_modules]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1899,7 +1913,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
 	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
 	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines]
+	stylistic_jsx_wrap_multilines,
+	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums,
+	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators,
+	perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props,
+	perfectionist_sort_objects, perfectionist_sort_modules]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3097,6 +3115,16 @@ pub const default_options = {
 	stylistic_jsx_shorthand_fragment:                       '[]'
 	stylistic_jsx_tag_spacing:                              '[{"closingSlash":"never","beforeSelfClosing":"always","afterOpening":"never","beforeClosing":"allow"}]'
 	stylistic_jsx_wrap_multilines:                          '[{"declaration":"parens","assignment":"parens","return":"parens","arrow":"parens","condition":"ignore","logical":"ignore","prop":"ignore","propertyValue":"ignore"}]'
+	perfectionist_sort_interfaces:                          '[]'
+	perfectionist_sort_object_types:                        '[]'
+	perfectionist_sort_enums:                               '[]'
+	perfectionist_sort_variable_declarations:               '[]'
+	perfectionist_sort_arrays:                              '[]'
+	perfectionist_sort_decorators:                          '[]'
+	perfectionist_sort_constructor_parameters:              '[]'
+	perfectionist_sort_jsx_props:                           '[]'
+	perfectionist_sort_objects:                             '[]'
+	perfectionist_sort_modules:                             '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4488,6 +4516,16 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_jsx_shorthand_fragment { sjsf_messages }
 		stylistic_jsx_tag_spacing { sjts_messages }
 		stylistic_jsx_wrap_multilines { sjwm_messages }
+		perfectionist_sort_interfaces { pfit_messages }
+		perfectionist_sort_object_types { pfot_messages }
+		perfectionist_sort_enums { pfen_messages }
+		perfectionist_sort_variable_declarations { pfvd_messages }
+		perfectionist_sort_arrays { pfar_messages }
+		perfectionist_sort_decorators { pfde_messages }
+		perfectionist_sort_constructor_parameters { pfcp_messages }
+		perfectionist_sort_jsx_props { pfjx_messages }
+		perfectionist_sort_objects { pfob_messages }
+		perfectionist_sort_modules { pfmo_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8389,6 +8427,36 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		stylistic_jsx_wrap_multilines {
 			return c.lint_stylistic_jsx_wrap_multilines(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_interfaces {
+			return c.lint_perfectionist_sort_interfaces(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_object_types {
+			return c.lint_perfectionist_sort_object_types(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_enums {
+			return c.lint_perfectionist_sort_enums(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_variable_declarations {
+			return c.lint_perfectionist_sort_variable_declarations(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_arrays {
+			return c.lint_perfectionist_sort_arrays(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_decorators {
+			return c.lint_perfectionist_sort_decorators(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_constructor_parameters {
+			return c.lint_perfectionist_sort_constructor_parameters(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_jsx_props {
+			return c.lint_perfectionist_sort_jsx_props(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_objects {
+			return c.lint_perfectionist_sort_objects(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_modules {
+			return c.lint_perfectionist_sort_modules(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

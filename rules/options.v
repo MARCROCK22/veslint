@@ -569,6 +569,16 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		stylistic_jsx_self_closing_comp { sjsc_options(options)! }
 		stylistic_jsx_tag_spacing { sjts_options(options)! }
 		stylistic_jsx_wrap_multilines { sjwm_options(options)! }
+		perfectionist_sort_interfaces { pf_options(options)! }
+		perfectionist_sort_object_types { pf_options(options)! }
+		perfectionist_sort_enums { pf_options(options)! }
+		perfectionist_sort_variable_declarations { pf_options(options)! }
+		perfectionist_sort_arrays { pf_options(options)! }
+		perfectionist_sort_decorators { pf_options(options)! }
+		perfectionist_sort_constructor_parameters { pf_options(options)! }
+		perfectionist_sort_jsx_props { pf_options(options)! }
+		perfectionist_sort_objects { pf_options(options)! }
+		perfectionist_sort_modules { pf_options(options)! }
 		else { return false }
 	}
 	return true

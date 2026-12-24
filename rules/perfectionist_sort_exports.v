@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `perfectionist/sort-exports` rule of eslint-plugin-perfectionist 5.13.0: the
+// Port of the `perfectionist/sort-exports` rule of eslint-plugin-perfectionist 5.14.0: the
 // exports with a source (`export … from '…'`, `export * from '…'`) of a file sorted by their
 // sources with the shared engine (perfectionist_utils*.v), with the `export` selector, the
 // `value`/`type`, `named`/`wildcard` and `singleline`/`multiline` modifiers, all its options
@@ -53,6 +53,7 @@ fn (mut ctx PfContext) pfsx_sort_exports() ! {
 	pf_validate_custom_sort_config(options)!
 	pf_validate_groups_config(options, ['export'], pfsx_all_modifiers)!
 	pf_validate_newlines_and_partition_config(options)!
+	group_matcher := pf_group_matcher(options, ['export'], pfsx_all_modifiers)
 	mut formatted_members := [][]PfSortingNode{len: 1}
 	for step in t.steps() {
 		if step.leave || t.typ(step.node) !in [.export_named_declaration, .export_all_declaration] {
@@ -68,12 +69,11 @@ fn (mut ctx PfContext) pfsx_sort_exports() ! {
 			if ctx.start_line(node) == ctx.end_line(node) { 'singleline' } else { 'multiline' },
 		]
 		name := pf_literal_string(t, source)
-		group := pf_compute_group(options, pf_generate_predefined_groups(['export'], modifiers),
-			PfElement{
-				name:      name
-				selectors: ['export']
-				modifiers: modifiers
-			})!
+		group := group_matcher.compute_group(PfElement{
+			name:      name
+			selectors: ['export']
+			modifiers: modifiers
+		})!
 		mut last_node := ?int(none)
 		last_part := formatted_members.last()
 		if last_part.len > 0 {
