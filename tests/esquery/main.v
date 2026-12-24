@@ -8,7 +8,8 @@ module main
 //   esq_dump run <groups> <files> [<shard>/<shards>]
 //   esq_dump showrun <groups> <index> <files>
 //
-// Selectors are written one per line as the hexadecimal of their WTF-8 bytes.
+// Selectors are written one per line as the hexadecimal of their WTF-8 bytes. The trees are built from
+// TypeScript's parse, the one veslint lints (tsgo/inproc/convert.go).
 import os
 import crypto.sha1
 import strings
@@ -18,6 +19,7 @@ import esquery
 import jsregexp
 import offsets
 import treesitter
+import tsgo
 
 struct File {
 	path string
@@ -30,10 +32,16 @@ fn load(path string, ts_parser &treesitter.Parser, tsx_parser &treesitter.Parser
 	src, _ := offsets.strip_bom(text)
 	tsx := path.ends_with('.tsx')
 	p := if tsx { tsx_parser } else { ts_parser }
-	tree := p.parse(src) or { panic(err) }
+	// As a script, as typescript-estree parses it without a sourceType.
+	converted := tsgo.convert(src, tsx, true)
+	if converted.status != .rows {
+		panic('${path}: the converter gave ${converted.status}')
+	}
+	tree := p.adopt_rows(converted.rows, converted.count) or { panic(err) }
 	// A regular expression V8 rejects is a Literal whose value is null, as in typescript-estree.
 	t := estree.convert_with(treesitter.root_node(tree), src, tsx, estree.Options{
-		regexp_valid: fn (pattern string, flags string) bool {
+		typescript_rows: true
+		regexp_valid:    fn (pattern string, flags string) bool {
 			return jsregexp.regexp_new(estree.utf16_units(pattern), flags) != none
 		}
 	}) or {
@@ -164,6 +172,10 @@ fn shard_of(args []string, i int) (int, int) {
 }
 
 fn main() {
+	for tsx in [false, true] {
+		tables := treesitter.converter_tables(tsx)
+		tsgo.convert_language(tsx, tables.language, tables.symbol, tables.field)
+	}
 	ts_parser := treesitter.new_parser() or { panic(err) }
 	tsx_parser := treesitter.new_tsx_parser() or { panic(err) }
 	args := os.args[1..]
