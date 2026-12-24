@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/init-declarations", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/init-declarations.test.ts"],
+{"rule": "@typescript-eslint/init-declarations", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/init-declarations.test.ts"],
 "messages": {"initialized":"Variable '{{idName}}' should be initialized on declaration.","notInitialized":"Variable '{{idName}}' should not be initialized on declaration."},
 "cases": [
 {"id":"init-declarations/v0","kind":"valid","code":"var foo = null;","file":"file.ts","tsconfig":null},

@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/no-invalid-this", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/no-invalid-this.test.ts"],
+{"rule": "@typescript-eslint/no-invalid-this", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/no-invalid-this.test.ts"],
 "messages": {"unexpectedThis":"Unexpected 'this'."},
 "cases": [
 {"id":"no-invalid-this/v0","kind":"valid","code":"\ndescribe('foo', () => {\n  it('does something', function (this: Mocha.Context) {\n    this.timeout(100);\n    // done\n  });\n});\n    ","file":"file.ts","tsconfig":null},

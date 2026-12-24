@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/max-params", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/max-params.test.ts"],
+{"rule": "@typescript-eslint/max-params", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/max-params.test.ts"],
 "messages": {"exceed":"{{name}} has too many parameters ({{count}}). Maximum allowed is {{max}}."},
 "cases": [
 {"id":"max-params/v0","kind":"valid","code":"function foo() {}","file":"file.ts","tsconfig":null},
