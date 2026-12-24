@@ -1,6 +1,6 @@
 --- a/parser.go
 +++ b/parser.go
-@@ -4661,7 +4661,6 @@
+@@ -4738,7 +4738,6 @@
  }
  
  func (p *Parser) parseBinaryExpressionRest(precedence ast.OperatorPrecedence, leftOperand *ast.Expression, pos int) *ast.Expression {
@@ -8,7 +8,7 @@
  	for {
  		// We either have a binary operator here, or we're finished.  We call
  		// reScanGreaterToken so that we merge token sequences like > and = into >=
-@@ -4704,28 +4703,19 @@
+@@ -4784,48 +4783,20 @@
  				break
  			} else {
  				p.nextToken()
@@ -16,14 +16,32 @@
 -				// are binary operators, we want to stop parsing when $$ would bind before ## after erasing the
 -				// assertion. See https://github.com/microsoft/TypeScript/issues/63527.
 -				lastPrecedence := ast.OperatorPrecedenceHighest
--				if ast.IsBinaryExpression(lastOperand) {
+-				unaryOperator := ast.KindUnknown
+-				// Unary expressions cannot be exposed on the left of '**', but update expressions can.
+-				switch lastOperand.Kind {
+-				case ast.KindBinaryExpression:
 -					lastPrecedence = ast.GetBinaryOperatorPrecedence(lastOperand.AsBinaryExpression().OperatorToken.Kind)
+-				case ast.KindPrefixUnaryExpression:
+-					if op := lastOperand.AsPrefixUnaryExpression().Operator; op != ast.KindPlusPlusToken && op != ast.KindMinusMinusToken {
+-						unaryOperator = op
+-					}
+-				case ast.KindDeleteExpression:
+-					unaryOperator = ast.KindDeleteKeyword
+-				case ast.KindTypeOfExpression:
+-					unaryOperator = ast.KindTypeOfKeyword
+-				case ast.KindVoidExpression:
+-					unaryOperator = ast.KindVoidKeyword
+-				case ast.KindAwaitExpression:
+-					unaryOperator = ast.KindAwaitKeyword
+-				case ast.KindTypeAssertionExpression:
+-					unaryOperator = ast.KindLessThanToken
 -				}
 +				// veslint: TypeScript 6's parser (typescript-estree's, so ESLint's) goes on after the
-+				// assertion whatever operator follows, so `x < 0 as any ** 2` is `((x < 0) as any) ** 2`;
-+				// 7.1 stops there when that operator would bind before the last one once the assertion
-+				// is erased (https://github.com/microsoft/TypeScript/issues/63527) and reports "';'
-+				// expected" for the rest.
++				// assertion whatever operator follows, so `x < 0 as any ** 2` is `((x < 0) as any) ** 2`
++				// and `-x as any ** 2` is `((-x) as any) ** 2`; 7.1 stops there when that operator would
++				// bind before the last one once the assertion is erased
++				// (https://github.com/microsoft/TypeScript/issues/63527) and reports "';' expected" for
++				// the rest, or the unary expression on the left of `**`.
  				if operator == ast.KindSatisfiesKeyword {
  					leftOperand = p.makeSatisfiesExpression(leftOperand, p.parseType())
  				} else {
@@ -32,6 +50,9 @@
 -				// Stop if the next operator would bind before the last operator when the assertion is erased.
 -				nextOperator := p.reScanGreaterThanToken()
 -				nextPrecedence := ast.GetBinaryOperatorPrecedence(nextOperator)
+-				if nextOperator == ast.KindAsteriskAsteriskToken && unaryOperator != ast.KindUnknown {
+-					p.reportInvalidExponentiationLeftOperand(lastOperand, unaryOperator)
+-				}
 -				if shouldConsumeBinaryOperator(nextOperator, nextPrecedence, lastPrecedence) {
 -					break
 -				}
