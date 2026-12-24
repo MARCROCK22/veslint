@@ -1,0 +1,23 @@
+tests/rules/css/no-invalid-at-rules/cases.css:3:1	css/no-invalid-at-rules	missingPrelude	At-rule '@import' should contain a prelude.	end	3	8
+tests/rules/css/no-invalid-at-rules/cases.css:6:1	css/no-invalid-at-rules	missingPrelude	At-rule '@media' should contain a prelude.	end	6	7
+tests/rules/css/no-invalid-at-rules/cases.css:7:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@medai' found.	end	7	7
+tests/rules/css/no-invalid-at-rules/cases.css:8:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@-webkit-foo' found.	end	8	13
+tests/rules/css/no-invalid-at-rules/cases.css:12:1	css/no-invalid-at-rules	invalidExtraPrelude	At-rule '@font-face' should not contain a prelude.	end	12	11
+tests/rules/css/no-invalid-at-rules/cases.css:13:27	css/no-invalid-at-rules	invalidDescriptor	Invalid value '1px' for descriptor 'font-family' found for at-rule '@font-face'. Expected <family-name>.	end	13	30
+tests/rules/css/no-invalid-at-rules/cases.css:13:32	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'foo' found for at-rule '@font-face'.	end	13	35
+tests/rules/css/no-invalid-at-rules/cases.css:15:47	css/no-invalid-at-rules	invalidDescriptor	Invalid value 'maybe' for descriptor 'inherits' found for at-rule '@property'. Expected true | false.	end	15	52
+tests/rules/css/no-invalid-at-rules/cases.css:16:11	css/no-invalid-at-rules	invalidPrelude	Invalid prelude 'y' found for at-rule '@property'. Expected '<custom-property-name>'.	end	16	12
+tests/rules/css/no-invalid-at-rules/cases.css:17:69	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'bad' found for at-rule '@counter-style'.	end	17	72
+tests/rules/css/no-invalid-at-rules/cases.css:19:15	css/no-invalid-at-rules	invalidPrelude	Invalid prelude 'nope:foo' found for at-rule '@page'. Expected '<page-selector-list>'.	end	19	15
+tests/rules/css/no-invalid-at-rules/cases.css:19:28	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'nope' found for at-rule '@page'.	end	19	32
+tests/rules/css/no-invalid-at-rules/cases.css:21:1	css/no-invalid-at-rules	missingPrelude	At-rule '@keyframes' should contain a prelude.	end	21	11
+tests/rules/css/no-invalid-at-rules/cases.css:23:11	css/no-invalid-at-rules	invalidPrelude	Invalid prelude 'nope' found for at-rule '@supports'. Expected '<supports-condition>'.	end	23	15
+tests/rules/css/no-invalid-at-rules/cases.css:25:1	css/no-invalid-at-rules	missingPrelude	At-rule '@container' should contain a prelude.	end	25	11
+tests/rules/css/no-invalid-at-rules/cases.css:28:1	css/no-invalid-at-rules	invalidExtraPrelude	At-rule '@starting-style' should not contain a prelude.	end	28	16
+tests/rules/css/no-invalid-at-rules/cases.css:31:66	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'nope' found for at-rule '@font-palette-values'.	end	31	70
+tests/rules/css/no-invalid-at-rules/cases.css:32:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@UNKNOWN' found.	end	32	9
+tests/rules/css/no-invalid-at-rules/cases.css:34:29	css/no-invalid-at-rules	invalidPrelude	Invalid prelude '(min-width:1px) and' found for at-rule '@media'. Expected '<media-query-list>'.	end	34	29
+tests/rules/css/no-invalid-at-rules/cases.css:35:10	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@foo' found.	end	35	14
+tests/rules/css/no-invalid-at-rules/cases.css:35:16	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bar' found.	end	35	20
+tests/rules/css/no-invalid-at-rules/cases.css:36:33	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@nest' found.	end	36	38
+tests/rules/css/no-invalid-at-rules/cases.css:36:43	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'color' found for at-rule '@nest'.	end	36	48

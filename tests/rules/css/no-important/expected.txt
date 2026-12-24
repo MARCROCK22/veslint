@@ -1,0 +1,17 @@
+tests/rules/css/no-important/cases.css:2:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:3:15	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:4:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:5:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:6:33	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:8:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:11:2	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:13:42	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:13:70	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:14:18	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:14:41	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:14:62	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:15:23	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:16:31	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:17:34	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:18:39	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
+tests/rules/css/no-important/cases.css:18:69	css/no-important	unexpectedImportant	Unexpected !important flag found.	warning
