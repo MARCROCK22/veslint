@@ -6,7 +6,7 @@ import math
 import time
 
 // Port of the `@typescript-eslint/no-magic-numbers` rule of typescript-eslint 8.72.2, which extends
-// the `no-magic-numbers` rule of ESLint 10.15.0 (ported here as nmag_core_literal, the base rule's
+// the `no-magic-numbers` rule of ESLint 10.17.0 (ported here as nmag_core_literal, the base rule's
 // Literal listener) with its options `ignoreEnums`, `ignoreNumericLiteralTypes`,
 // `ignoreReadonlyClassProperties` and `ignoreTypeIndexes`.
 
@@ -213,14 +213,14 @@ fn (mut c Checker) nmag_core_literal(t &estree.EsTree, node int, node_value Nmag
 	ptyp := t.typ(parent)
 	if o.is_ignored(value)
 		|| (o.ignore_default_values && ptyp == .assignment_pattern
-		&& (t.node(parent, .right) or { -1 }) == full)
+			&& (t.node(parent, .right) or { -1 }) == full)
 		|| (o.ignore_class_field_initial_values && ptyp == .property_definition
-		&& (t.node(parent, .value) or { -1 }) == full)
+			&& (t.node(parent, .value) or { -1 }) == full)
 		|| (o.ignore_enums && ptyp == .ts_enum_member)
 		|| (o.ignore_numeric_literal_types && nmag_core_is_ts_numeric_literal_type(t, full))
 		|| (o.ignore_type_indexes && nmag_core_is_ancestor_ts_indexed_access_type(t, full))
 		|| (o.ignore_readonly_class_properties && ptyp == .property_definition
-		&& (t.flag(parent, .readonly) or { false })) || nmag_is_parse_int_radix(t, full)
+			&& (t.flag(parent, .readonly) or { false })) || nmag_is_parse_int_radix(t, full)
 		|| ptyp.type_name().starts_with('JSX')
 		|| (o.ignore_array_indexes && nmag_is_array_index(t, full, value)) {
 		return none

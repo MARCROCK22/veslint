@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `import-x/exports-last` rule of eslint-plugin-import-x 4.20.1, which has no options.
+// Port of the `import-x/exports-last` rule of eslint-plugin-import-x 4.20.4, which has no options.
 
 const ix_exports_last_messages = {
 	'end': 'Export statements should appear at the end of the file'

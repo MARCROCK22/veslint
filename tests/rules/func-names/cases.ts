@@ -31,3 +31,14 @@ class Decorated {
   @wrap m() {}
   accessor t = function () {};
 }
+
+// The head of a function ends at the parameters, after its type parameters; an auto-accessor is
+// a field (10.17.0).
+use(function <T extends () => void>() {});
+use({ a: function <T extends (x: number) => void>(b: T) {} });
+class Accessors {
+  static accessor a = function () {};
+  accessor #b = async function* <T extends () => void>() {};
+  accessor 'c' = function named() {};
+  accessor ['d'] = function () {};
+}

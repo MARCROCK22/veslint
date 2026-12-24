@@ -1,3 +1,5 @@
 tests/rules/import-x/avoid-barrel-files/amount/cases.ts:1:1	import-x/avoid-barrel-files	avoidBarrel	Avoid barrel files, they slow down performance, and cause large module graphs with modules that go unused.
 tests/rules/import-x/avoid-barrel-files/assignment/cases.ts:1:1	import-x/avoid-barrel-files	avoidBarrel	Avoid barrel files, they slow down performance, and cause large module graphs with modules that go unused.
 tests/rules/import-x/avoid-barrel-files/cases.ts:1:1	import-x/avoid-barrel-files	avoidBarrel	Avoid barrel files, they slow down performance, and cause large module graphs with modules that go unused.
+tests/rules/import-x/avoid-barrel-files/default-object/cases.ts:1:1	import-x/avoid-barrel-files	avoidBarrel	Avoid barrel files, they slow down performance, and cause large module graphs with modules that go unused.
+tests/rules/import-x/avoid-barrel-files/patterns/cases.ts:1:1	import-x/avoid-barrel-files	avoidBarrel	Avoid barrel files, they slow down performance, and cause large module graphs with modules that go unused.

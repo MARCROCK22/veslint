@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `import-x/default` rule of eslint-plugin-import-x 4.20.1.
+// Port of the `import-x/default` rule of eslint-plugin-import-x 4.20.4.
 
 const ix_default_messages = {
 	'noDefaultExport': 'No default export found in imported module "{{module}}".'

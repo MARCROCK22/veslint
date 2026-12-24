@@ -1,4 +1,4 @@
-// What eslint-plugin-import-x 4.20.1 knows of the modules a file names: node:path, the resolvers of
+// What eslint-plugin-import-x 4.20.4 knows of the modules a file names: node:path, the resolvers of
 // its settings (the node one and eslint-import-resolver-typescript), the packages of a file and the
 // kind of each import. It only reads files when a rule asks it something.
 module importx

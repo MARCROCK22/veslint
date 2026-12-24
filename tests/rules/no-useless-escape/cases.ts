@@ -13,3 +13,8 @@ const j = /\.\[\]/;
 const k = /[\-a]/;
 const l = String.raw`\a`;
 export { a, b, c, d, e, f, g, h, i, j, k, l };
+
+// A surrogate pair is one character in the message (10.17.0).
+export const m = /\😀/;
+export const n = /[\😀]/;
+export const o = '\😀';

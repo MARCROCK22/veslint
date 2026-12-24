@@ -5,8 +5,9 @@ import importx
 import json2
 import os
 import time
+import treesitter { node_kind }
 
-// Port of the `import-x/no-unused-modules` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/no-unused-modules` rule of eslint-plugin-import-x 4.20.4, with its options.
 //
 // ESLint's plugin also changes its lists with each linted file. It matters for the files that are not in
 // `src`: what they import counts for the files linted after them, which here are the ones after them in
@@ -125,6 +126,60 @@ fn (c &Checker) ix_exports_nothing(t &estree.EsTree) bool {
 	return true
 }
 
+// ix_resolves_to_type ports resolvesToType: a module exports a name only as a type.
+fn ix_resolves_to_type(mut modules IxModules, source string, name string) bool {
+	mut info := modules.info(source) or { return false }
+	kind := info.export_kind(name, false)
+	return kind.answer == .found && kind.kind == .type
+		&& !info.may_expose_value(name)
+}
+
+// ix_is_type_definition ports isTypeOnlyDefinition.
+fn (mut c Checker) ix_is_type_definition(t &estree.EsTree, mut modules IxModules, definition ScopeDefinition) bool {
+	if definition.kind == .type_definition {
+		return node_kind(definition.node) in ['interface_declaration', 'type_alias_declaration']
+	}
+	if definition.kind != .import_binding {
+		return false
+	}
+	specifier := t.nodes[c.es_index_of(t, definition.name) or { return false }].parent
+	if t.typ(specifier) == .ts_import_equals_declaration {
+		return ix_is_type_only(t, specifier)
+	}
+	declaration := t.nodes[specifier].parent
+	if declaration < 0 || t.typ(declaration) != .import_declaration {
+		return false
+	}
+	if ix_is_type_only(t, declaration) || ix_is_type_only(t, specifier) {
+		return true
+	}
+	imported := match t.typ(specifier) {
+		.import_default_specifier { 'default' }
+		.import_specifier { ix_value(t, prm_child(t, specifier, .imported)) }
+		else { return false }
+	}
+	return ix_resolves_to_type(mut modules, ix_source_value(t, declaration), imported)
+}
+
+// ix_exports_type ports isTypeExportName: what a specifier exports is a type, without the word `type`. A
+// name that also has a value is one.
+fn (mut c Checker) ix_exports_type(root C.vt_node, t &estree.EsTree, mut modules IxModules, specifier int, declaration int) bool {
+	name := ix_value(t, prm_child(t, specifier, .local))
+	if prm_child(t, declaration, .source) >= 0 {
+		return ix_resolves_to_type(mut modules, ix_source_value(t, declaration), name)
+	}
+	tree := c.scope_tree(root)
+	node := t.ts_node(specifier) or { return false }
+	variable := tree.set_get(tree.get_scope(node), name) or { return false }
+	definitions := tree.variables[variable].defs
+	for definition in definitions {
+		if !c.ix_is_type_definition(t, mut modules, definition) {
+			return false
+		}
+	}
+	return definitions.len > 0
+}
+
 fn (mut c Checker) lint_import_x_no_unused_modules(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	o := ix_no_unused_modules_options(c.rule_options(import_x_no_unused_modules))!
@@ -157,7 +212,9 @@ fn (mut c Checker) lint_import_x_no_unused_modules(root C.vt_node, abs_path stri
 			.export_named_declaration]) {
 			match t.typ(node) {
 				.export_default_declaration {
-					findings << check(node, 'default', false) or { continue }
+					findings << check(node, 'default', t.typ(prm_child(t, node, .declaration)) == .ts_interface_declaration) or {
+						continue
+					}
 				}
 				.export_all_declaration {
 					exported := prm_child(t, node, .exported)
@@ -168,8 +225,11 @@ fn (mut c Checker) lint_import_x_no_unused_modules(root C.vt_node, abs_path stri
 				}
 				else {
 					for specifier in ix_specifiers(t, node) {
+						is_type := o.ignores_types && (ix_is_type_only(t, node)
+							|| ix_is_type_only(t, specifier)
+							|| c.ix_exports_type(root, t, mut modules, specifier, node))
 						findings << check(specifier, ix_value(t, prm_child(t, specifier, .exported)),
-							false) or { continue }
+							is_type) or { continue }
 					}
 					declared, is_type := ix_declared_exports(t, prm_child(t, node, .declaration))
 					for name in declared {

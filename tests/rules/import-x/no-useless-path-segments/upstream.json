@@ -1,4 +1,4 @@
-{"rule": "import-x/no-useless-path-segments", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-useless-path-segments.spec.ts"],
+{"rule": "import-x/no-useless-path-segments", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-useless-path-segments.spec.ts"],
 "messages": {"useless":"Useless path segments for \"{{importPath}}\", should be \"{{proposedPath}}\""},
 "cases": [
 {"id":"import-x/no-useless-path-segments/r1/v0","kind":"valid","code":"require(\"./../fixtures/malformed.js\")","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},
