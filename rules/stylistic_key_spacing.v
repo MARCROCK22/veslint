@@ -99,11 +99,13 @@ fn sks_init_option_property(from map[string]json2.Any) SksLine {
 	mode := sks_truthy_string(from, 'mode') or { 'strict' }
 	before := sks_number(from, 'beforeColon', 0)
 	after := sks_number(from, 'afterColon', 1)
-	align := from['align'] or { return SksLine{
-		mode:   mode
-		before: before
-		after:  after
-	} }
+	align := from['align'] or {
+		return SksLine{
+			mode:   mode
+			before: before
+			after:  after
+		}
+	}
 	if align is map[string]json2.Any {
 		return SksLine{
 			mode:      mode

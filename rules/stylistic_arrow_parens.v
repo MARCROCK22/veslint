@@ -71,8 +71,7 @@ fn (c &Checker) sap_check(t &estree.EsTree, tokens &SourceTokens, node int, para
 	param_start := t.nodes[param].start
 	param_end := t.nodes[param].end
 	if should_have_parens && !has_parens {
-		has_fix, fix := c.merge_fixes([fix_insert_at(param_start, '('),
-			fix_insert_at(param_end, ')')])!
+		has_fix, fix := c.merge_fixes([fix_insert_at(param_start, '('), fix_insert_at(param_end, ')')])!
 		findings << Finding{
 			stmt:       c.position_range(param_start, param_end)
 			message_id: if options.require_for_block_body {

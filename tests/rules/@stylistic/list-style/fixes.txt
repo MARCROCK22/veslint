@@ -1,13 +1,13 @@
 tests/rules/@stylistic/list-style/attributes-override/cases.ts:3:15	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'version'	fix	88	91		end	4	3
 tests/rules/@stylistic/list-style/attributes-override/cases.ts:4:41	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '{' and 'type'	fix	129	130		end	4	42
 tests/rules/@stylistic/list-style/attributes-override/cases.ts:4:54	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between ''json'' and '}'	fix	142	143		end	4	55
-tests/rules/@stylistic/list-style/attributes-override/cases.ts:7:15	@stylistic/list-style	shouldWrap	Should have line break between ''json'' and '}'	fix	261	261	\n	end	7	16
+tests/rules/@stylistic/list-style/attributes-override/cases.ts:7:15	@stylistic/list-style	shouldWrap	Should have line break between ''json'' and '}'	fix	260	261	\n	end	7	16
 tests/rules/@stylistic/list-style/attributes/cases.ts:2:38	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'type'	fix	59	59	 	end	2	38
 tests/rules/@stylistic/list-style/attributes/cases.ts:2:50	@stylistic/list-style	shouldSpacing	Should have space between ''json'' and '}'	fix	71	71	 	end	2	50
 tests/rules/@stylistic/list-style/attributes/cases.ts:3:15	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'version'	fix	88	91		end	4	3
 tests/rules/@stylistic/list-style/attributes/cases.ts:5:36	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'type'	fix	181	181	 	end	5	36
 tests/rules/@stylistic/list-style/attributes/cases.ts:5:48	@stylistic/list-style	shouldSpacing	Should have space between ''json'' and '}'	fix	193	193	 	end	5	48
-tests/rules/@stylistic/list-style/attributes/cases.ts:7:15	@stylistic/list-style	shouldWrap	Should have line break between ''json'' and '}'	fix	261	261	\n	end	7	16
+tests/rules/@stylistic/list-style/attributes/cases.ts:7:15	@stylistic/list-style	shouldWrap	Should have line break between ''json'' and '}'	fix	260	261	\n	end	7	16
 tests/rules/@stylistic/list-style/cases.ts:4:19	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '[' and '1'	fix	137	138		end	4	20
 tests/rules/@stylistic/list-style/cases.ts:4:24	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '2' and ']'	fix	142	143		end	4	25
 tests/rules/@stylistic/list-style/cases.ts:5:19	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'a'	fix	164	164	 	end	5	19
@@ -46,7 +46,7 @@ tests/rules/@stylistic/list-style/cases.ts:26:30	@stylistic/list-style	shouldNot
 tests/rules/@stylistic/list-style/cases.ts:27:27	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '[' and ' first '	fix	911	912		end	27	28
 tests/rules/@stylistic/list-style/cases.ts:27:55	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between ' last ' and ']'	fix	939	940		end	27	56
 tests/rules/@stylistic/list-style/cases.ts:29:21	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1005	1008		end	30	3
-tests/rules/@stylistic/list-style/cases.ts:32:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1036	1036	\n	end	32	6
+tests/rules/@stylistic/list-style/cases.ts:32:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1035	1036	\n  	end	32	6
 tests/rules/@stylistic/list-style/cases.ts:35:7	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1053	1056		end	36	3
 tests/rules/@stylistic/list-style/cases.ts:41:29	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'q'	fix	1106	1109		end	42	3
 tests/rules/@stylistic/list-style/cases.ts:47:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'b'	fix	1216	1219		end	48	3
@@ -55,12 +55,43 @@ tests/rules/@stylistic/list-style/cases.ts:59:27	@stylistic/list-style	shouldNot
 tests/rules/@stylistic/list-style/cases.ts:61:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1496	1499		end	62	3
 tests/rules/@stylistic/list-style/cases.ts:68:26	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '<' and 'string'	fix	1603	1604		end	68	27
 tests/rules/@stylistic/list-style/cases.ts:68:33	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between 'string' and '>'	fix	1610	1611		end	68	34
-tests/rules/@stylistic/list-style/cases.ts:70:4	@stylistic/list-style	shouldWrap	Should have line break between ',' and '1'	fix	1647	1647	\n	end	70	5
+tests/rules/@stylistic/list-style/cases.ts:70:4	@stylistic/list-style	shouldWrap	Should have line break between ',' and '1'	fix	1646	1647	\n  	end	70	5
 tests/rules/@stylistic/list-style/cases.ts:71:4	@stylistic/list-style	shouldWrap	Should have line break between '2' and ']'	fix	1653	1653	\n	end	71	4
 tests/rules/@stylistic/list-style/cases.ts:79:6	@stylistic/list-style	shouldWrap	Should have line break between ')' and ')'	fix	1764	1764	\n	end	79	6
 tests/rules/@stylistic/list-style/cases.ts:88:27	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '[' and 'first2'	fix	2066	2067		end	88	28
 tests/rules/@stylistic/list-style/cases.ts:88:43	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between 'second2' and ']'	fix	2082	2083		end	88	44
 tests/rules/@stylistic/list-style/cases.ts:99:31	@stylistic/list-style	shouldSpacing	Should have space between 'signal' and '}'	fix	2408	2408	 	end	99	31
+tests/rules/@stylistic/list-style/cases.ts:105:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	2566	2567	\n    	end	105	8
+tests/rules/@stylistic/list-style/cases.ts:106:6	@stylistic/list-style	shouldWrap	Should have line break between '3' and ')'	fix	2575	2575	\n	end	106	6
+tests/rules/@stylistic/list-style/cases.ts:108:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	2588	2589	\n\t\t	end	108	6
+tests/rules/@stylistic/list-style/cases.ts:108:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and '3'	fix	2593	2594	\n\t\t	end	108	11
+tests/rules/@stylistic/list-style/cases.ts:108:12	@stylistic/list-style	shouldWrap	Should have line break between '3' and ')'	fix	2595	2595	\n\t	end	108	12
+tests/rules/@stylistic/list-style/cases.ts:110:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	2611	2612	\n  	end	110	8
+tests/rules/@stylistic/list-style/cases.ts:110:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	2614	2615	\n  	end	110	11
+tests/rules/@stylistic/list-style/cases.ts:110:16	@stylistic/list-style	shouldWrap	Should have line break between ')' and ')'	fix	2620	2620	\n  	end	110	16
+tests/rules/@stylistic/list-style/cases.ts:111:9	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	2631	2634		end	112	3
+tests/rules/@stylistic/list-style/cases.ts:113:14	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	2653	2656		end	114	3
+tests/rules/@stylistic/list-style/cases.ts:116:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	2699	2700	\n  	end	116	8
+tests/rules/@stylistic/list-style/cases.ts:116:12	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	2704	2705	\n  	end	116	13
+tests/rules/@stylistic/list-style/cases.ts:116:18	@stylistic/list-style	shouldWrap	Should have line break between ')' and ']'	fix	2710	2711	\n	end	116	19
+tests/rules/@stylistic/list-style/cases.ts:118:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'b'	fix	2754	2755	\n    	end	118	11
+tests/rules/@stylistic/list-style/cases.ts:118:16	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'c'	fix	2760	2761	\n    	end	118	17
+tests/rules/@stylistic/list-style/cases.ts:119:12	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'e'	fix	2777	2778	\n      	end	119	13
+tests/rules/@stylistic/list-style/cases.ts:119:17	@stylistic/list-style	shouldWrap	Should have line break between '4' and '}'	fix	2782	2783	\n    	end	119	18
+tests/rules/@stylistic/list-style/cases.ts:119:19	@stylistic/list-style	shouldWrap	Should have line break between '}' and '}'	fix	2784	2785	\n	end	119	20
+tests/rules/@stylistic/list-style/cases.ts:121:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	end	121	19
+tests/rules/@stylistic/list-style/cases.ts:121:23	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	2843	2844	\n  	end	121	24
+tests/rules/@stylistic/list-style/cases.ts:122:4	@stylistic/list-style	shouldWrap	Should have line break between '4' and ']'	fix	2875	2876	\n	end	122	5
+tests/rules/@stylistic/list-style/cases.ts:124:12	@stylistic/list-style	shouldWrap	Should have line break between 'string' and '}'	fix	2913	2914	\n	end	124	13
+tests/rules/@stylistic/list-style/cases.ts:126:13	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'b'	fix	2951	2952	\n  	end	126	14
+tests/rules/@stylistic/list-style/cases.ts:126:24	@stylistic/list-style	shouldWrap	Should have line break between ';' and 'c'	fix	2962	2963	\n  	end	126	25
+tests/rules/@stylistic/list-style/cases.ts:126:35	@stylistic/list-style	shouldWrap	Should have line break between 'boolean' and '}'	fix	2973	2974	\n	end	126	36
+tests/rules/@stylistic/list-style/cases.ts:127:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'string' and 'b'	fix	3007	3010	,	end	128	3
+tests/rules/@stylistic/list-style/cases.ts:128:12	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'number' and '}'	fix	3019	3020	,	end	129	1
+tests/rules/@stylistic/list-style/cases.ts:130:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'string' and '}'	fix	3053	3054		end	131	1
+tests/rules/@stylistic/list-style/cases.ts:133:37	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	3158	3161		end	134	3
+tests/rules/@stylistic/list-style/cases.ts:135:20	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '(' and '('	fix	3227	3228		end	135	21
+tests/rules/@stylistic/list-style/cases.ts:135:29	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between ')' and ')'	fix	3236	3237		end	135	30
 tests/rules/@stylistic/list-style/empty-multiline/cases.ts:5:24	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '{' and '}'	fix	177	178	 	end	6	1
 tests/rules/@stylistic/list-style/empty-multiline/cases.ts:7:25	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '{' and '}'	fix	205	207	 	end	9	1
 tests/rules/@stylistic/list-style/empty-multiline/cases.ts:14:18	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '{' and '}'	fix	261	262	 	end	15	1
@@ -131,11 +162,11 @@ tests/rules/@stylistic/list-style/max-items/cases.ts:18:17	@stylistic/list-style
 tests/rules/@stylistic/list-style/max-items/cases.ts:18:26	@stylistic/list-style	shouldSpacing	Should have space between 'string' and '}'	fix	609	609	 	end	18	26
 tests/rules/@stylistic/list-style/max-items/cases.ts:19:9	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'A'	fix	619	619	 	end	19	9
 tests/rules/@stylistic/list-style/max-items/cases.ts:19:13	@stylistic/list-style	shouldSpacing	Should have space between 'B' and '}'	fix	623	623	 	end	19	13
-tests/rules/@stylistic/list-style/max-items/cases.ts:20:14	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'Fn'	fix	639	639	\n	end	20	15
-tests/rules/@stylistic/list-style/max-items/cases.ts:20:18	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Tuple'	fix	643	643	\n	end	20	19
-tests/rules/@stylistic/list-style/max-items/cases.ts:20:25	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Lit'	fix	650	650	\n	end	20	26
-tests/rules/@stylistic/list-style/max-items/cases.ts:20:30	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Body'	fix	655	655	\n	end	20	31
-tests/rules/@stylistic/list-style/max-items/cases.ts:20:35	@stylistic/list-style	shouldWrap	Should have line break between 'Body' and '}'	fix	660	660	\n	end	20	36
+tests/rules/@stylistic/list-style/max-items/cases.ts:20:14	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'Fn'	fix	638	639	\n	end	20	15
+tests/rules/@stylistic/list-style/max-items/cases.ts:20:18	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Tuple'	fix	642	643	\n	end	20	19
+tests/rules/@stylistic/list-style/max-items/cases.ts:20:25	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Lit'	fix	649	650	\n	end	20	26
+tests/rules/@stylistic/list-style/max-items/cases.ts:20:30	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Body'	fix	654	655	\n	end	20	31
+tests/rules/@stylistic/list-style/max-items/cases.ts:20:35	@stylistic/list-style	shouldWrap	Should have line break between 'Body' and '}'	fix	659	660	\n	end	20	36
 tests/rules/@stylistic/list-style/max-items/cases.ts:22:32	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '<' and 'string'	fix	708	709		end	22	33
 tests/rules/@stylistic/list-style/max-items/cases.ts:22:47	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between 'number' and '>'	fix	723	724		end	22	48
 tests/rules/@stylistic/list-style/max-items/cases.ts:23:21	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '<' and 'T'	fix	749	750		end	23	22
@@ -148,7 +179,7 @@ tests/rules/@stylistic/list-style/max-items/cases.ts:26:30	@stylistic/list-style
 tests/rules/@stylistic/list-style/max-items/cases.ts:27:27	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '[' and ' first '	fix	911	912		end	27	28
 tests/rules/@stylistic/list-style/max-items/cases.ts:27:55	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between ' last ' and ']'	fix	939	940		end	27	56
 tests/rules/@stylistic/list-style/max-items/cases.ts:29:21	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1005	1008		end	30	3
-tests/rules/@stylistic/list-style/max-items/cases.ts:32:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1036	1036	\n	end	32	6
+tests/rules/@stylistic/list-style/max-items/cases.ts:32:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1035	1036	\n  	end	32	6
 tests/rules/@stylistic/list-style/max-items/cases.ts:35:7	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1053	1056		end	36	3
 tests/rules/@stylistic/list-style/max-items/cases.ts:41:29	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'q'	fix	1106	1109		end	42	3
 tests/rules/@stylistic/list-style/max-items/cases.ts:47:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'b'	fix	1216	1219		end	48	3
@@ -157,8 +188,44 @@ tests/rules/@stylistic/list-style/max-items/cases.ts:59:27	@stylistic/list-style
 tests/rules/@stylistic/list-style/max-items/cases.ts:61:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1496	1499		end	62	3
 tests/rules/@stylistic/list-style/max-items/cases.ts:68:26	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '<' and 'string'	fix	1603	1604		end	68	27
 tests/rules/@stylistic/list-style/max-items/cases.ts:68:33	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between 'string' and '>'	fix	1610	1611		end	68	34
-tests/rules/@stylistic/list-style/max-items/cases.ts:70:4	@stylistic/list-style	shouldWrap	Should have line break between ',' and '1'	fix	1647	1647	\n	end	70	5
+tests/rules/@stylistic/list-style/max-items/cases.ts:70:4	@stylistic/list-style	shouldWrap	Should have line break between ',' and '1'	fix	1646	1647	\n  	end	70	5
 tests/rules/@stylistic/list-style/max-items/cases.ts:71:4	@stylistic/list-style	shouldWrap	Should have line break between '2' and ']'	fix	1653	1653	\n	end	71	4
+tests/rules/@stylistic/list-style/max-items/cases.ts:75:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1806	1807	\n    	end	75	8
+tests/rules/@stylistic/list-style/max-items/cases.ts:76:6	@stylistic/list-style	shouldWrap	Should have line break between '3' and ')'	fix	1815	1815	\n	end	76	6
+tests/rules/@stylistic/list-style/max-items/cases.ts:78:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1828	1829	\n\t\t	end	78	6
+tests/rules/@stylistic/list-style/max-items/cases.ts:78:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and '3'	fix	1833	1834	\n\t\t	end	78	11
+tests/rules/@stylistic/list-style/max-items/cases.ts:78:12	@stylistic/list-style	shouldWrap	Should have line break between '3' and ')'	fix	1835	1835	\n\t	end	78	12
+tests/rules/@stylistic/list-style/max-items/cases.ts:80:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1851	1852	\n  	end	80	8
+tests/rules/@stylistic/list-style/max-items/cases.ts:80:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1854	1855	\n  	end	80	11
+tests/rules/@stylistic/list-style/max-items/cases.ts:80:16	@stylistic/list-style	shouldWrap	Should have line break between ')' and ')'	fix	1860	1860	\n  	end	80	16
+tests/rules/@stylistic/list-style/max-items/cases.ts:81:9	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	1871	1874		end	82	3
+tests/rules/@stylistic/list-style/max-items/cases.ts:83:14	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	1893	1896		end	84	3
+tests/rules/@stylistic/list-style/max-items/cases.ts:86:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1939	1940	\n  	end	86	8
+tests/rules/@stylistic/list-style/max-items/cases.ts:86:12	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1944	1945	\n  	end	86	13
+tests/rules/@stylistic/list-style/max-items/cases.ts:86:18	@stylistic/list-style	shouldWrap	Should have line break between ')' and ']'	fix	1950	1951	\n	end	86	19
+tests/rules/@stylistic/list-style/max-items/cases.ts:88:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'b'	fix	1994	1995	\n    	end	88	11
+tests/rules/@stylistic/list-style/max-items/cases.ts:88:16	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'c'	fix	2000	2001	\n    	end	88	17
+tests/rules/@stylistic/list-style/max-items/cases.ts:89:12	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'e'	fix	2017	2018	\n      	end	89	13
+tests/rules/@stylistic/list-style/max-items/cases.ts:89:17	@stylistic/list-style	shouldWrap	Should have line break between '4' and '}'	fix	2022	2023	\n    	end	89	18
+tests/rules/@stylistic/list-style/max-items/cases.ts:89:19	@stylistic/list-style	shouldWrap	Should have line break between '}' and '}'	fix	2024	2025	\n	end	89	20
+tests/rules/@stylistic/list-style/max-items/cases.ts:91:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	end	91	19
+tests/rules/@stylistic/list-style/max-items/cases.ts:91:23	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	2083	2084	\n  	end	91	24
+tests/rules/@stylistic/list-style/max-items/cases.ts:92:4	@stylistic/list-style	shouldWrap	Should have line break between '4' and ']'	fix	2115	2116	\n	end	92	5
+tests/rules/@stylistic/list-style/max-items/cases.ts:94:12	@stylistic/list-style	shouldWrap	Should have line break between 'string' and '}'	fix	2153	2154	\n	end	94	13
+tests/rules/@stylistic/list-style/max-items/cases.ts:96:13	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'b'	fix	2191	2192	\n  	end	96	14
+tests/rules/@stylistic/list-style/max-items/cases.ts:96:24	@stylistic/list-style	shouldWrap	Should have line break between ';' and 'c'	fix	2202	2203	\n  	end	96	25
+tests/rules/@stylistic/list-style/max-items/cases.ts:96:35	@stylistic/list-style	shouldWrap	Should have line break between 'boolean' and '}'	fix	2213	2214	\n	end	96	36
+tests/rules/@stylistic/list-style/max-items/cases.ts:97:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'string' and 'b'	fix	2247	2250	,	end	98	3
+tests/rules/@stylistic/list-style/max-items/cases.ts:98:12	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'number' and '}'	fix	2259	2260	,	end	99	1
+tests/rules/@stylistic/list-style/max-items/cases.ts:100:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'string' and '}'	fix	2293	2294		end	101	1
+tests/rules/@stylistic/list-style/max-items/cases.ts:102:14	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'WrappedOne'	fix	2310	2311	\n	end	102	15
+tests/rules/@stylistic/list-style/max-items/cases.ts:102:26	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'WrappedTwo'	fix	2322	2323	\n	end	102	27
+tests/rules/@stylistic/list-style/max-items/cases.ts:102:38	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Unwrapped'	fix	2334	2335	\n	end	102	39
+tests/rules/@stylistic/list-style/max-items/cases.ts:102:49	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'UnwrappedOne'	fix	2345	2346	\n	end	102	50
+tests/rules/@stylistic/list-style/max-items/cases.ts:102:62	@stylistic/list-style	shouldWrap	Should have line break between 'UnwrappedOne' and '}'	fix	2358	2359	\n	end	102	63
+tests/rules/@stylistic/list-style/max-items/cases.ts:103:37	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	2398	2401		end	104	3
+tests/rules/@stylistic/list-style/max-items/cases.ts:105:20	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '(' and '('	fix	2467	2468		end	105	21
+tests/rules/@stylistic/list-style/max-items/cases.ts:105:29	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between ')' and ')'	fix	2476	2477		end	105	30
 tests/rules/@stylistic/list-style/min-items/cases.ts:4:19	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '[' and '1'	fix	137	138		end	4	20
 tests/rules/@stylistic/list-style/min-items/cases.ts:4:24	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '2' and ']'	fix	142	143		end	4	25
 tests/rules/@stylistic/list-style/min-items/cases.ts:5:19	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'a'	fix	164	164	 	end	5	19
@@ -197,13 +264,13 @@ tests/rules/@stylistic/list-style/min-items/cases.ts:26:30	@stylistic/list-style
 tests/rules/@stylistic/list-style/min-items/cases.ts:27:27	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '[' and ' first '	fix	911	912		end	27	28
 tests/rules/@stylistic/list-style/min-items/cases.ts:27:55	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between ' last ' and ']'	fix	939	940		end	27	56
 tests/rules/@stylistic/list-style/min-items/cases.ts:29:21	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1005	1008		end	30	3
-tests/rules/@stylistic/list-style/min-items/cases.ts:32:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1036	1036	\n	end	32	6
+tests/rules/@stylistic/list-style/min-items/cases.ts:32:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1035	1036	\n  	end	32	6
 tests/rules/@stylistic/list-style/min-items/cases.ts:35:7	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1053	1056		end	36	3
 tests/rules/@stylistic/list-style/min-items/cases.ts:37:5	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '(' and '1'	fix	1064	1067		end	38	3
 tests/rules/@stylistic/list-style/min-items/cases.ts:38:5	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1069	1072		end	39	3
 tests/rules/@stylistic/list-style/min-items/cases.ts:39:5	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and ')'	fix	1074	1075		end	40	1
 tests/rules/@stylistic/list-style/min-items/cases.ts:41:29	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'q'	fix	1106	1109		end	42	3
-tests/rules/@stylistic/list-style/min-items/cases.ts:43:18	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '{' and 'a'	fix	1163	1166	,	end	44	3
+tests/rules/@stylistic/list-style/min-items/cases.ts:43:18	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '{' and 'a'	fix	1163	1166		end	44	3
 tests/rules/@stylistic/list-style/min-items/cases.ts:44:12	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'string' and 'b'	fix	1175	1178	,	end	45	3
 tests/rules/@stylistic/list-style/min-items/cases.ts:45:12	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'number' and '}'	fix	1187	1188	,	end	46	1
 tests/rules/@stylistic/list-style/min-items/cases.ts:47:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'b'	fix	1216	1219		end	48	3
@@ -216,8 +283,38 @@ tests/rules/@stylistic/list-style/min-items/cases.ts:59:27	@stylistic/list-style
 tests/rules/@stylistic/list-style/min-items/cases.ts:61:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1496	1499		end	62	3
 tests/rules/@stylistic/list-style/min-items/cases.ts:68:26	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '<' and 'string'	fix	1603	1604		end	68	27
 tests/rules/@stylistic/list-style/min-items/cases.ts:68:33	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between 'string' and '>'	fix	1610	1611		end	68	34
-tests/rules/@stylistic/list-style/min-items/cases.ts:70:4	@stylistic/list-style	shouldWrap	Should have line break between ',' and '1'	fix	1647	1647	\n	end	70	5
+tests/rules/@stylistic/list-style/min-items/cases.ts:70:4	@stylistic/list-style	shouldWrap	Should have line break between ',' and '1'	fix	1646	1647	\n  	end	70	5
 tests/rules/@stylistic/list-style/min-items/cases.ts:71:4	@stylistic/list-style	shouldWrap	Should have line break between '2' and ']'	fix	1653	1653	\n	end	71	4
+tests/rules/@stylistic/list-style/min-items/cases.ts:75:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1806	1807	\n    	end	75	8
+tests/rules/@stylistic/list-style/min-items/cases.ts:76:6	@stylistic/list-style	shouldWrap	Should have line break between '3' and ')'	fix	1815	1815	\n	end	76	6
+tests/rules/@stylistic/list-style/min-items/cases.ts:78:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1828	1829	\n\t\t	end	78	6
+tests/rules/@stylistic/list-style/min-items/cases.ts:78:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and '3'	fix	1833	1834	\n\t\t	end	78	11
+tests/rules/@stylistic/list-style/min-items/cases.ts:78:12	@stylistic/list-style	shouldWrap	Should have line break between '3' and ')'	fix	1835	1835	\n\t	end	78	12
+tests/rules/@stylistic/list-style/min-items/cases.ts:80:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1851	1852	\n  	end	80	8
+tests/rules/@stylistic/list-style/min-items/cases.ts:80:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1854	1855	\n  	end	80	11
+tests/rules/@stylistic/list-style/min-items/cases.ts:80:16	@stylistic/list-style	shouldWrap	Should have line break between ')' and ')'	fix	1860	1860	\n  	end	80	16
+tests/rules/@stylistic/list-style/min-items/cases.ts:81:9	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	1871	1874		end	82	3
+tests/rules/@stylistic/list-style/min-items/cases.ts:83:14	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	1893	1896		end	84	3
+tests/rules/@stylistic/list-style/min-items/cases.ts:86:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1939	1940	\n  	end	86	8
+tests/rules/@stylistic/list-style/min-items/cases.ts:86:12	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1944	1945	\n  	end	86	13
+tests/rules/@stylistic/list-style/min-items/cases.ts:86:18	@stylistic/list-style	shouldWrap	Should have line break between ')' and ']'	fix	1950	1951	\n	end	86	19
+tests/rules/@stylistic/list-style/min-items/cases.ts:88:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'b'	fix	1994	1995	\n    	end	88	11
+tests/rules/@stylistic/list-style/min-items/cases.ts:88:16	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'c'	fix	2000	2001	\n    	end	88	17
+tests/rules/@stylistic/list-style/min-items/cases.ts:88:21	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '{' and 'd'	fix	2005	2012		end	89	7
+tests/rules/@stylistic/list-style/min-items/cases.ts:89:19	@stylistic/list-style	shouldWrap	Should have line break between '}' and '}'	fix	2024	2025	\n	end	89	20
+tests/rules/@stylistic/list-style/min-items/cases.ts:91:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	end	91	19
+tests/rules/@stylistic/list-style/min-items/cases.ts:91:23	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	2083	2084	\n  	end	91	24
+tests/rules/@stylistic/list-style/min-items/cases.ts:92:4	@stylistic/list-style	shouldWrap	Should have line break between '4' and ']'	fix	2115	2116	\n	end	92	5
+tests/rules/@stylistic/list-style/min-items/cases.ts:93:23	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '{' and 'a'	fix	2141	2144		end	94	3
+tests/rules/@stylistic/list-style/min-items/cases.ts:96:13	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'b'	fix	2191	2192	\n  	end	96	14
+tests/rules/@stylistic/list-style/min-items/cases.ts:96:24	@stylistic/list-style	shouldWrap	Should have line break between ';' and 'c'	fix	2202	2203	\n  	end	96	25
+tests/rules/@stylistic/list-style/min-items/cases.ts:96:35	@stylistic/list-style	shouldWrap	Should have line break between 'boolean' and '}'	fix	2213	2214	\n	end	96	36
+tests/rules/@stylistic/list-style/min-items/cases.ts:97:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'string' and 'b'	fix	2247	2250	,	end	98	3
+tests/rules/@stylistic/list-style/min-items/cases.ts:98:12	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'number' and '}'	fix	2259	2260	,	end	99	1
+tests/rules/@stylistic/list-style/min-items/cases.ts:100:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'string' and '}'	fix	2293	2294		end	101	1
+tests/rules/@stylistic/list-style/min-items/cases.ts:103:37	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	2398	2401		end	104	3
+tests/rules/@stylistic/list-style/min-items/cases.ts:105:20	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '(' and '('	fix	2467	2468		end	105	21
+tests/rules/@stylistic/list-style/min-items/cases.ts:105:29	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between ')' and ')'	fix	2476	2477		end	105	30
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:4:19	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '[' and '1'	fix	137	138		end	4	20
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:4:24	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '2' and ']'	fix	142	143		end	4	25
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:16:15	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '[' and 'string'	fix	530	531		end	16	16
@@ -234,15 +331,22 @@ tests/rules/@stylistic/list-style/overrides-off/cases.ts:26:30	@stylistic/list-s
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:27:27	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '[' and ' first '	fix	911	912		end	27	28
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:27:55	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between ' last ' and ']'	fix	939	940		end	27	56
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:29:21	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1005	1008		end	30	3
-tests/rules/@stylistic/list-style/overrides-off/cases.ts:32:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1036	1036	\n	end	32	6
+tests/rules/@stylistic/list-style/overrides-off/cases.ts:32:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1035	1036	\n  	end	32	6
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:41:29	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'q'	fix	1106	1109		end	42	3
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:56:23	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'existsSync'	fix	1357	1360		end	57	3
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:59:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	end	60	3
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:61:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1496	1499		end	62	3
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:68:26	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '<' and 'string'	fix	1603	1604		end	68	27
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:68:33	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between 'string' and '>'	fix	1610	1611		end	68	34
-tests/rules/@stylistic/list-style/overrides-off/cases.ts:70:4	@stylistic/list-style	shouldWrap	Should have line break between ',' and '1'	fix	1647	1647	\n	end	70	5
+tests/rules/@stylistic/list-style/overrides-off/cases.ts:70:4	@stylistic/list-style	shouldWrap	Should have line break between ',' and '1'	fix	1646	1647	\n  	end	70	5
 tests/rules/@stylistic/list-style/overrides-off/cases.ts:71:4	@stylistic/list-style	shouldWrap	Should have line break between '2' and ']'	fix	1653	1653	\n	end	71	4
+tests/rules/@stylistic/list-style/overrides-off/cases.ts:86:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1939	1940	\n  	end	86	8
+tests/rules/@stylistic/list-style/overrides-off/cases.ts:86:12	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1944	1945	\n  	end	86	13
+tests/rules/@stylistic/list-style/overrides-off/cases.ts:86:18	@stylistic/list-style	shouldWrap	Should have line break between ')' and ']'	fix	1950	1951	\n	end	86	19
+tests/rules/@stylistic/list-style/overrides-off/cases.ts:91:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	end	91	19
+tests/rules/@stylistic/list-style/overrides-off/cases.ts:91:23	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	2083	2084	\n  	end	91	24
+tests/rules/@stylistic/list-style/overrides-off/cases.ts:92:4	@stylistic/list-style	shouldWrap	Should have line break between '4' and ']'	fix	2115	2116	\n	end	92	5
+tests/rules/@stylistic/list-style/overrides-off/cases.ts:103:37	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	2398	2401		end	104	3
 tests/rules/@stylistic/list-style/overrides/cases.ts:2:22	@stylistic/list-style	shouldSpacing	Should have space between '(' and '...'	fix	61	61	 	end	2	22
 tests/rules/@stylistic/list-style/overrides/cases.ts:2:40	@stylistic/list-style	shouldSpacing	Should have space between ']' and ')'	fix	79	79	 	end	2	40
 tests/rules/@stylistic/list-style/overrides/cases.ts:6:19	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '{' and 'a'	fix	189	190		end	6	20
@@ -252,16 +356,16 @@ tests/rules/@stylistic/list-style/overrides/cases.ts:8:9	@stylistic/list-style	s
 tests/rules/@stylistic/list-style/overrides/cases.ts:10:15	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '{' and 'length'	fix	267	268		end	10	16
 tests/rules/@stylistic/list-style/overrides/cases.ts:10:22	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between 'length' and '}'	fix	274	275		end	10	23
 tests/rules/@stylistic/list-style/overrides/cases.ts:17:13	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'a'	fix	561	561	\n	end	17	13
-tests/rules/@stylistic/list-style/overrides/cases.ts:17:23	@stylistic/list-style	shouldWrap	Should have line break between ';' and 'b'	fix	572	572	\n	end	17	24
+tests/rules/@stylistic/list-style/overrides/cases.ts:17:23	@stylistic/list-style	shouldWrap	Should have line break between ';' and 'b'	fix	571	572	\n	end	17	24
 tests/rules/@stylistic/list-style/overrides/cases.ts:17:33	@stylistic/list-style	shouldWrap	Should have line break between 'number' and '}'	fix	581	581	\n	end	17	33
 tests/rules/@stylistic/list-style/overrides/cases.ts:19:9	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'A'	fix	619	619	\n	end	19	9
-tests/rules/@stylistic/list-style/overrides/cases.ts:19:11	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'B'	fix	622	622	\n	end	19	12
+tests/rules/@stylistic/list-style/overrides/cases.ts:19:11	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'B'	fix	621	622	\n	end	19	12
 tests/rules/@stylistic/list-style/overrides/cases.ts:19:13	@stylistic/list-style	shouldWrap	Should have line break between 'B' and '}'	fix	623	623	\n	end	19	13
-tests/rules/@stylistic/list-style/overrides/cases.ts:20:14	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'Fn'	fix	639	639	\n	end	20	15
-tests/rules/@stylistic/list-style/overrides/cases.ts:20:18	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Tuple'	fix	643	643	\n	end	20	19
-tests/rules/@stylistic/list-style/overrides/cases.ts:20:25	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Lit'	fix	650	650	\n	end	20	26
-tests/rules/@stylistic/list-style/overrides/cases.ts:20:30	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Body'	fix	655	655	\n	end	20	31
-tests/rules/@stylistic/list-style/overrides/cases.ts:20:35	@stylistic/list-style	shouldWrap	Should have line break between 'Body' and '}'	fix	660	660	\n	end	20	36
+tests/rules/@stylistic/list-style/overrides/cases.ts:20:14	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'Fn'	fix	638	639	\n	end	20	15
+tests/rules/@stylistic/list-style/overrides/cases.ts:20:18	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Tuple'	fix	642	643	\n	end	20	19
+tests/rules/@stylistic/list-style/overrides/cases.ts:20:25	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Lit'	fix	649	650	\n	end	20	26
+tests/rules/@stylistic/list-style/overrides/cases.ts:20:30	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Body'	fix	654	655	\n	end	20	31
+tests/rules/@stylistic/list-style/overrides/cases.ts:20:35	@stylistic/list-style	shouldWrap	Should have line break between 'Body' and '}'	fix	659	660	\n	end	20	36
 tests/rules/@stylistic/list-style/overrides/cases.ts:21:9	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '{' and 'E'	fix	671	672		end	21	10
 tests/rules/@stylistic/list-style/overrides/cases.ts:21:11	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between 'E' and '}'	fix	673	674		end	21	12
 tests/rules/@stylistic/list-style/overrides/cases.ts:23:29	@stylistic/list-style	shouldSpacing	Should have space between '(' and 't'	fix	757	757	 	end	23	29
@@ -272,15 +376,34 @@ tests/rules/@stylistic/list-style/overrides/cases.ts:38:5	@stylistic/list-style	
 tests/rules/@stylistic/list-style/overrides/cases.ts:39:5	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and ')'	fix	1074	1075		end	40	1
 tests/rules/@stylistic/list-style/overrides/cases.ts:41:29	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'q'	fix	1106	1109		end	42	3
 tests/rules/@stylistic/list-style/overrides/cases.ts:47:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'b'	fix	1216	1219		end	48	3
-tests/rules/@stylistic/list-style/overrides/cases.ts:49:14	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'Multi'	fix	1246	1246	\n	end	49	15
-tests/rules/@stylistic/list-style/overrides/cases.ts:49:21	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Multi2'	fix	1253	1253	\n	end	49	22
-tests/rules/@stylistic/list-style/overrides/cases.ts:49:28	@stylistic/list-style	shouldWrap	Should have line break between 'Multi2' and '}'	fix	1260	1260	\n	end	49	29
+tests/rules/@stylistic/list-style/overrides/cases.ts:49:14	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'Multi'	fix	1245	1246	\n	end	49	15
+tests/rules/@stylistic/list-style/overrides/cases.ts:49:21	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Multi2'	fix	1252	1253	\n	end	49	22
+tests/rules/@stylistic/list-style/overrides/cases.ts:49:28	@stylistic/list-style	shouldWrap	Should have line break between 'Multi2' and '}'	fix	1259	1260	\n	end	49	29
 tests/rules/@stylistic/list-style/overrides/cases.ts:56:23	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'existsSync'	fix	1357	1360		end	57	3
-tests/rules/@stylistic/list-style/overrides/cases.ts:58:9	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'readFileSync'	fix	1398	1398	\n	end	58	10
-tests/rules/@stylistic/list-style/overrides/cases.ts:58:23	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'existsSync'	fix	1412	1412	\n	end	58	24
-tests/rules/@stylistic/list-style/overrides/cases.ts:58:34	@stylistic/list-style	shouldWrap	Should have line break between 'existsSync' and '}'	fix	1423	1423	\n	end	58	35
+tests/rules/@stylistic/list-style/overrides/cases.ts:58:9	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'readFileSync'	fix	1397	1398	\n	end	58	10
+tests/rules/@stylistic/list-style/overrides/cases.ts:58:23	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'existsSync'	fix	1411	1412	\n	end	58	24
+tests/rules/@stylistic/list-style/overrides/cases.ts:58:34	@stylistic/list-style	shouldWrap	Should have line break between 'existsSync' and '}'	fix	1422	1423	\n	end	58	35
 tests/rules/@stylistic/list-style/overrides/cases.ts:68:36	@stylistic/list-style	shouldSpacing	Should have space between '(' and ''x''	fix	1613	1613	 	end	68	36
 tests/rules/@stylistic/list-style/overrides/cases.ts:68:39	@stylistic/list-style	shouldSpacing	Should have space between ''x'' and ')'	fix	1616	1616	 	end	68	39
+tests/rules/@stylistic/list-style/overrides/cases.ts:74:5	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '(' and '1'	fix	1799	1804		end	75	5
+tests/rules/@stylistic/list-style/overrides/cases.ts:75:10	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '3'	fix	1809	1814		end	76	5
+tests/rules/@stylistic/list-style/overrides/cases.ts:77:6	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '(' and '1'	fix	1823	1826		end	78	3
+tests/rules/@stylistic/list-style/overrides/cases.ts:79:7	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '(' and '('	fix	1844	1847		end	80	3
+tests/rules/@stylistic/list-style/overrides/cases.ts:81:9	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	1871	1874		end	82	3
+tests/rules/@stylistic/list-style/overrides/cases.ts:83:14	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	1893	1896		end	84	3
+tests/rules/@stylistic/list-style/overrides/cases.ts:88:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'b'	fix	1994	1995	\n    	end	88	11
+tests/rules/@stylistic/list-style/overrides/cases.ts:88:16	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'c'	fix	2000	2001	\n    	end	88	17
+tests/rules/@stylistic/list-style/overrides/cases.ts:89:12	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'e'	fix	2017	2018	\n      	end	89	13
+tests/rules/@stylistic/list-style/overrides/cases.ts:89:17	@stylistic/list-style	shouldWrap	Should have line break between '4' and '}'	fix	2022	2023	\n    	end	89	18
+tests/rules/@stylistic/list-style/overrides/cases.ts:89:19	@stylistic/list-style	shouldWrap	Should have line break between '}' and '}'	fix	2024	2025	\n	end	89	20
+tests/rules/@stylistic/list-style/overrides/cases.ts:100:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'string' and '}'	fix	2293	2294		end	101	1
+tests/rules/@stylistic/list-style/overrides/cases.ts:102:14	@stylistic/list-style	shouldWrap	Should have line break between '{' and 'WrappedOne'	fix	2310	2311	\n	end	102	15
+tests/rules/@stylistic/list-style/overrides/cases.ts:102:26	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'WrappedTwo'	fix	2322	2323	\n	end	102	27
+tests/rules/@stylistic/list-style/overrides/cases.ts:102:38	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'Unwrapped'	fix	2334	2335	\n	end	102	39
+tests/rules/@stylistic/list-style/overrides/cases.ts:102:49	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'UnwrappedOne'	fix	2345	2346	\n	end	102	50
+tests/rules/@stylistic/list-style/overrides/cases.ts:102:62	@stylistic/list-style	shouldWrap	Should have line break between 'UnwrappedOne' and '}'	fix	2358	2359	\n	end	102	63
+tests/rules/@stylistic/list-style/overrides/cases.ts:105:5	@stylistic/list-style	shouldSpacing	Should have space between '(' and '('	fix	2452	2452	 	end	105	5
+tests/rules/@stylistic/list-style/overrides/cases.ts:105:13	@stylistic/list-style	shouldSpacing	Should have space between ')' and ')'	fix	2460	2460	 	end	105	13
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:2:22	@stylistic/list-style	shouldSpacing	Should have space between '(' and '...'	fix	61	61	 	end	2	22
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:2:40	@stylistic/list-style	shouldSpacing	Should have space between ']' and ')'	fix	79	79	 	end	2	40
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:5:19	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'a'	fix	164	164	 	end	5	19
@@ -303,7 +426,7 @@ tests/rules/@stylistic/list-style/spacing-always/cases.ts:23:59	@stylistic/list-
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:23:63	@stylistic/list-style	shouldSpacing	Should have space between 'u' and ']'	fix	791	791	 	end	23	63
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:25:27	@stylistic/list-style	shouldSpacing	Should have space between '1' and ']'	fix	849	849	 	end	25	27
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:29:21	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1005	1008		end	30	3
-tests/rules/@stylistic/list-style/spacing-always/cases.ts:32:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1036	1036	\n	end	32	6
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:32:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1035	1036	\n  	end	32	6
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:35:7	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1053	1056		end	36	3
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:41:29	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'q'	fix	1106	1109		end	42	3
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:47:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'b'	fix	1216	1219		end	48	3
@@ -312,5 +435,36 @@ tests/rules/@stylistic/list-style/spacing-always/cases.ts:59:27	@stylistic/list-
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:61:27	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	1496	1499		end	62	3
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:68:36	@stylistic/list-style	shouldSpacing	Should have space between '(' and ''x''	fix	1613	1613	 	end	68	36
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:68:39	@stylistic/list-style	shouldSpacing	Should have space between ''x'' and ')'	fix	1616	1616	 	end	68	39
-tests/rules/@stylistic/list-style/spacing-always/cases.ts:70:4	@stylistic/list-style	shouldWrap	Should have line break between ',' and '1'	fix	1647	1647	\n	end	70	5
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:70:4	@stylistic/list-style	shouldWrap	Should have line break between ',' and '1'	fix	1646	1647	\n  	end	70	5
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:71:4	@stylistic/list-style	shouldWrap	Should have line break between '2' and ']'	fix	1653	1653	\n	end	71	4
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:75:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1806	1807	\n    	end	75	8
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:76:6	@stylistic/list-style	shouldWrap	Should have line break between '3' and ')'	fix	1815	1815	\n	end	76	6
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:78:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1828	1829	\n\t\t	end	78	6
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:78:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and '3'	fix	1833	1834	\n\t\t	end	78	11
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:78:12	@stylistic/list-style	shouldWrap	Should have line break between '3' and ')'	fix	1835	1835	\n\t	end	78	12
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:80:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '2'	fix	1851	1852	\n  	end	80	8
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:80:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1854	1855	\n  	end	80	11
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:80:16	@stylistic/list-style	shouldWrap	Should have line break between ')' and ')'	fix	1860	1860	\n  	end	80	16
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:81:9	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	1871	1874		end	82	3
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:83:14	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	1893	1896		end	84	3
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:86:7	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1939	1940	\n  	end	86	8
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:86:12	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	1944	1945	\n  	end	86	13
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:86:18	@stylistic/list-style	shouldWrap	Should have line break between ')' and ']'	fix	1950	1951	\n	end	86	19
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:88:10	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'b'	fix	1994	1995	\n    	end	88	11
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:88:16	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'c'	fix	2000	2001	\n    	end	88	17
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:89:12	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'e'	fix	2017	2018	\n      	end	89	13
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:89:17	@stylistic/list-style	shouldWrap	Should have line break between '4' and '}'	fix	2022	2023	\n    	end	89	18
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:89:19	@stylistic/list-style	shouldWrap	Should have line break between '}' and '}'	fix	2024	2025	\n	end	89	20
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:91:5	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	end	91	19
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:91:23	@stylistic/list-style	shouldWrap	Should have line break between ',' and '('	fix	2083	2084	\n  	end	91	24
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:92:4	@stylistic/list-style	shouldWrap	Should have line break between '4' and ']'	fix	2115	2116	\n	end	92	5
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:94:12	@stylistic/list-style	shouldWrap	Should have line break between 'string' and '}'	fix	2153	2154	\n	end	94	13
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:96:13	@stylistic/list-style	shouldWrap	Should have line break between ',' and 'b'	fix	2191	2192	\n  	end	96	14
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:96:24	@stylistic/list-style	shouldWrap	Should have line break between ';' and 'c'	fix	2202	2203	\n  	end	96	25
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:96:35	@stylistic/list-style	shouldWrap	Should have line break between 'boolean' and '}'	fix	2213	2214	\n	end	96	36
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:97:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'string' and 'b'	fix	2247	2250	,	end	98	3
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:98:12	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'number' and '}'	fix	2259	2260	,	end	99	1
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:100:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between 'string' and '}'	fix	2293	2294		end	101	1
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:103:37	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	2398	2401		end	104	3
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:105:5	@stylistic/list-style	shouldSpacing	Should have space between '(' and '('	fix	2452	2452	 	end	105	5
+tests/rules/@stylistic/list-style/spacing-always/cases.ts:105:13	@stylistic/list-style	shouldSpacing	Should have space between ')' and ')'	fix	2460	2460	 	end	105	13

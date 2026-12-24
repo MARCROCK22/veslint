@@ -16,10 +16,10 @@ const sabs_messages = {
 }
 
 struct SabsOptions {
-	spaced                     bool
-	single_element_exception   bool
+	spaced                      bool
+	single_element_exception    bool
 	objects_in_arrays_exception bool
-	arrays_in_arrays_exception bool
+	arrays_in_arrays_exception  bool
 }
 
 fn sabs_options(given []json2.Any) !SabsOptions {

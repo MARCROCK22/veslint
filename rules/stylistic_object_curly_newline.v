@@ -150,8 +150,10 @@ fn socn_properties(t &estree.EsTree, node int) int {
 			(t.list(node, .body) or { []int{} }).len
 		}
 		else {
-			(t.list(node, .specifiers) or { []int{} }).filter(t.typ(it) in [.import_specifier,
-				.export_specifier]).len
+			(t.list(node, .specifiers) or { []int{} }).filter(t.typ(it) in [
+				.import_specifier,
+				.export_specifier,
+			]).len
 		}
 	}
 }

@@ -42,9 +42,17 @@ fn scd_normalize(options []json2.Any, ecma_version int) ScdOptions {
 			objects:           value
 			imports:           value
 			exports:           value
-			functions:         if ecma_version == 0 || ecma_version >= 2017 { value } else { 'ignore' }
+			functions:         if ecma_version == 0 || ecma_version >= 2017 {
+				value
+			} else {
+				'ignore'
+			}
 			import_attributes: value
-			dynamic_imports:   if ecma_version == 0 || ecma_version >= 2025 { value } else { 'ignore' }
+			dynamic_imports:   if ecma_version == 0 || ecma_version >= 2025 {
+				value
+			} else {
+				'ignore'
+			}
 			enums:             value
 			generics:          value
 			tuples:            value
@@ -196,7 +204,8 @@ fn (c &Checker) scd_predicate(ctx ScdCtx, value string, node int, last_item int,
 fn (c &Checker) scd_trailing_token(ctx ScdCtx, node int, last_item int) ?SourceToken {
 	t := ctx.t
 	match t.typ(node) {
-		.object_expression, .array_expression, .call_expression, .new_expression, .import_expression {
+		.object_expression, .array_expression, .call_expression, .new_expression,
+		.import_expression {
 			inside := ctx.tokens.inside(t.nodes[node].start, t.nodes[node].end, false)
 			return if inside.len >= 2 { inside[inside.len - 2] } else { none }
 		}
@@ -268,8 +277,8 @@ fn (c &Checker) scd_force(ctx ScdCtx, node int, last_item int, mut findings []Fi
 	if c.token_text(next) !in ['}', ']', ')', '>'] {
 		return
 	}
-	has_fix, fix := c.merge_fixes([fix_insert_at(trailing.end, ','),
-		fix_insert_at(trailing.start, ''), fix_insert_at(next.end, '')])!
+	has_fix, fix := c.merge_fixes([fix_insert_at(trailing.end, ','), fix_insert_at(trailing.start, ''),
+		fix_insert_at(next.end, '')])!
 	findings << Finding{
 		stmt:       c.position_range(trailing.end, sty_next_location(t, trailing.end))
 		message_id: 'missing'

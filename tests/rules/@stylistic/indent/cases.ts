@@ -515,3 +515,12 @@ sink(first(1), [
 ])
     .a();
 export { asserted, asserted2, asserted3, asserted4, asserted5, predicate, predicate2, predicate3, predicate4, predicate5 };
+// The options of an import type are an object expression.
+export type ImportOptions1 = import('./data.json', {with: {type: 'json'}}).Name<string>;
+export type ImportOptions2 = typeof import( './data.json' , { with :{ 'type' : 'json' ,} ,} );
+export type ImportOptions3 = import('./data.json', {
+  with: {
+      'resolution-mode': 'import'
+  } });
+export type ImportOptions4 = import('./data.json', { with: { type: 'json', mode:'x',
+    other  : 'y' } });

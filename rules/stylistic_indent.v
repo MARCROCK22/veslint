@@ -48,9 +48,9 @@ const sti_known_nodes = ['AssignmentExpression', 'AssignmentPattern', 'ArrayExpr
 	'TSInterfaceBody', 'TSInterfaceDeclaration', 'TSInterfaceHeritage', 'TSImportEqualsDeclaration',
 	'TSLiteralType', 'TSMappedType', 'TSMethodSignature', 'TSModuleBlock', 'TSModuleDeclaration',
 	'TSNonNullExpression', 'TSParameterProperty', 'TSPropertySignature', 'TSQualifiedName', 'TSRestType',
-	'TSThisType', 'TSTupleType', 'TSTypeAliasDeclaration', 'TSTypeAnnotation', 'TSTypeAssertion', 'TSTypeLiteral',
-	'TSTypeOperator', 'TSTypeParameter', 'TSTypeParameterDeclaration', 'TSTypeParameterInstantiation',
-	'TSTypeReference', 'Decorator']
+	'TSThisType', 'TSTupleType', 'TSTypeAliasDeclaration', 'TSTypeAnnotation', 'TSTypeAssertion',
+	'TSTypeLiteral', 'TSTypeOperator', 'TSTypeParameter', 'TSTypeParameterDeclaration',
+	'TSTypeParameterInstantiation', 'TSTypeReference', 'Decorator']
 
 // StiOff is the value of an option that is an offset: a number of indent levels, `"first"` or
 // `"off"` (ElementListOffset, and the options that are a number or `"off"`).

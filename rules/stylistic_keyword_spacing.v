@@ -50,8 +50,16 @@ fn skwsp_options(given []json2.Any) !SkwspOptions {
 			if value is map[string]json2.Any {
 				// parseOptions: `('before' in override) ? override.before : before`
 				overrides[key] = SkwspSpacing{
-					before: if 'before' in value { sty_option_bool(value, 'before') or { false } } else { before }
-					after:  if 'after' in value { sty_option_bool(value, 'after') or { false } } else { after }
+					before: if 'before' in value {
+						sty_option_bool(value, 'before') or { false }
+					} else {
+						before
+					}
+					after:  if 'after' in value {
+						sty_option_bool(value, 'after') or { false }
+					} else {
+						after
+					}
 				}
 			}
 		}
@@ -393,7 +401,11 @@ fn (c &Checker) skwsp_module_declaration(mut x SkwspCtx, node int) {
 			}
 		}
 		// checkSpacingForTypeKeywordInImportExport
-		kind := t.string_of(node, if typ == .import_declaration { .import_kind } else { .export_kind }) or {
+		kind := t.string_of(node, if typ == .import_declaration {
+			.import_kind
+		} else {
+			.export_kind
+		}) or {
 			''
 		}
 		if kind != 'type' {

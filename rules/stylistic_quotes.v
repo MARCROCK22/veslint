@@ -14,13 +14,13 @@ const squo_messages = {
 }
 
 struct SquoOptions {
-	quote_option                           string
-	quote                                  string
-	alternate_quote                        string
-	description                            string
-	avoid_escape                           bool
-	ignore_string_literals                 bool
-	allow_template_literals_always         bool
+	quote_option                            string
+	quote                                   string
+	alternate_quote                         string
+	description                             string
+	avoid_escape                            bool
+	ignore_string_literals                  bool
+	allow_template_literals_always          bool
 	allow_template_literals_to_avoid_escape bool
 }
 

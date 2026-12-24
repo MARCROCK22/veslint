@@ -111,9 +111,9 @@ const stas_function_types = [estree.NodeType.arrow_function_expression, .functio
 	.function_expression]
 
 const stas_function_or_function_types = [estree.NodeType.arrow_function_expression,
-	.function_declaration, .function_expression, .ts_call_signature_declaration,
-	.ts_constructor_type, .ts_construct_signature_declaration, .ts_declare_function,
-	.ts_empty_body_function_expression, .ts_function_type, .ts_method_signature]
+	.function_declaration, .function_expression, .ts_call_signature_declaration, .ts_constructor_type,
+	.ts_construct_signature_declaration, .ts_declare_function, .ts_empty_body_function_expression,
+	.ts_function_type, .ts_method_signature]
 
 // isClassOrTypeElement of @typescript-eslint/utils.
 const stas_class_or_type_elements = [estree.NodeType.property_definition, .function_expression,

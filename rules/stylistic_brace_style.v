@@ -47,7 +47,8 @@ fn (mut c Checker) lint_stylistic_brace_style(root C.vt_node, abs_path string, m
 		match t.typ(node) {
 			.block_statement {
 				parent := t.nodes[node].parent
-				if parent >= 0 && t.typ(parent) in [.program, .block_statement, .static_block, .switch_case] {
+				if parent >= 0 && t.typ(parent) in [.program, .block_statement, .static_block,
+					.switch_case] {
 					continue
 				}
 				stats.checked++
