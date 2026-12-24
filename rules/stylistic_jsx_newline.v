@@ -54,7 +54,8 @@ fn (mut c Checker) lint_stylistic_jsx_newline(root C.vt_node, abs_path string, m
 				is_multiline = rea_is_multiline(t, element)
 					|| (next.len > 0 && rea_is_multiline(t, next[0]))
 			}
-			if if is_multiline { !without } else { without == options.prevent } {
+			is_right := if is_multiline { !without } else { without == options.prevent }
+			if is_right {
 				continue
 			}
 			prevent := options.prevent && !is_multiline

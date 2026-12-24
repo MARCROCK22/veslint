@@ -117,7 +117,7 @@ fn (mut c Checker) lint_stylistic_jsx_one_expression_per_line(root C.vt_node, ab
 		closing := rh_child(t, node, if is_element { .closing_element } else { .closing_fragment })
 		if children.len == 1 && !rea_is_multiline(t, node)
 			&& (allow in ['single-child', 'single-line']
-			|| (allow == 'literal' && rea_is_text(t, children[0]))) {
+				|| (allow == 'literal' && rea_is_text(t, children[0]))) {
 			continue
 		}
 		if allow == 'single-line' && f.sjoe_is_single_line(children) {

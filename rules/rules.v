@@ -1533,7 +1533,15 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location, stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence, stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing, stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props, stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line, stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp, stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing, stylistic_jsx_wrap_multilines]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
+	stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
+	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
+	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
+	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
+	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
+	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
+	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
+	stylistic_jsx_wrap_multilines]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1852,7 +1860,15 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location, stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence, stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing, stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props, stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line, stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp, stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing, stylistic_jsx_wrap_multilines]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
+	stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
+	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
+	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
+	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
+	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
+	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
+	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
+	stylistic_jsx_wrap_multilines]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3011,26 +3027,26 @@ pub const default_options = {
 	react_hooks_rule_suppression:                           '[]'
 	react_hooks_fbt:                                        '[]'
 	react_hooks_component_hook_factories:                   '[]'
-	stylistic_jsx_child_element_spacing: '[]'
-	stylistic_jsx_closing_bracket_location: '["tag-aligned"]'
-	stylistic_jsx_closing_tag_location: '["tag-aligned"]'
-	stylistic_jsx_curly_brace_presence: '[{"props":"never","children":"never","propElementValues":"ignore"}]'
-	stylistic_jsx_curly_newline: '["consistent"]'
-	stylistic_jsx_curly_spacing: '[{"when":"never","allowMultiline":true}]'
-	stylistic_jsx_equals_spacing: '["never"]'
-	stylistic_jsx_first_prop_new_line: '["multiline-multiprop"]'
-	stylistic_jsx_function_call_newline: '["multiline"]'
-	stylistic_jsx_indent_props: '[4]'
-	stylistic_jsx_max_props_per_line: '[{"maximum":1}]'
-	stylistic_jsx_newline: '[{"prevent":false,"allowMultilines":false}]'
-	stylistic_jsx_one_expression_per_line: '[{"allow":"none"}]'
-	stylistic_jsx_pascal_case: '[{"allowAllCaps":false,"allowLeadingUnderscore":false,"allowNamespace":false}]'
-	stylistic_jsx_quotes: '["prefer-double"]'
-	stylistic_jsx_self_closing_comp: '[{"component":true,"html":true}]'
-	stylistic_jsx_shorthand_boolean: '[]'
-	stylistic_jsx_shorthand_fragment: '[]'
-	stylistic_jsx_tag_spacing: '[{"closingSlash":"never","beforeSelfClosing":"always","afterOpening":"never","beforeClosing":"allow"}]'
-	stylistic_jsx_wrap_multilines: '[{"declaration":"parens","assignment":"parens","return":"parens","arrow":"parens","condition":"ignore","logical":"ignore","prop":"ignore","propertyValue":"ignore"}]'
+	stylistic_jsx_child_element_spacing:                    '[]'
+	stylistic_jsx_closing_bracket_location:                 '["tag-aligned"]'
+	stylistic_jsx_closing_tag_location:                     '["tag-aligned"]'
+	stylistic_jsx_curly_brace_presence:                     '[{"props":"never","children":"never","propElementValues":"ignore"}]'
+	stylistic_jsx_curly_newline:                            '["consistent"]'
+	stylistic_jsx_curly_spacing:                            '[{"when":"never","allowMultiline":true}]'
+	stylistic_jsx_equals_spacing:                           '["never"]'
+	stylistic_jsx_first_prop_new_line:                      '["multiline-multiprop"]'
+	stylistic_jsx_function_call_newline:                    '["multiline"]'
+	stylistic_jsx_indent_props:                             '[4]'
+	stylistic_jsx_max_props_per_line:                       '[{"maximum":1}]'
+	stylistic_jsx_newline:                                  '[{"prevent":false,"allowMultilines":false}]'
+	stylistic_jsx_one_expression_per_line:                  '[{"allow":"none"}]'
+	stylistic_jsx_pascal_case:                              '[{"allowAllCaps":false,"allowLeadingUnderscore":false,"allowNamespace":false}]'
+	stylistic_jsx_quotes:                                   '["prefer-double"]'
+	stylistic_jsx_self_closing_comp:                        '[{"component":true,"html":true}]'
+	stylistic_jsx_shorthand_boolean:                        '[]'
+	stylistic_jsx_shorthand_fragment:                       '[]'
+	stylistic_jsx_tag_spacing:                              '[{"closingSlash":"never","beforeSelfClosing":"always","afterOpening":"never","beforeClosing":"allow"}]'
+	stylistic_jsx_wrap_multilines:                          '[{"declaration":"parens","assignment":"parens","return":"parens","arrow":"parens","condition":"ignore","logical":"ignore","prop":"ignore","propertyValue":"ignore"}]'
 }
 
 // Finding is a problem a rule found at a node.

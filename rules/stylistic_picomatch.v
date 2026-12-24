@@ -15,8 +15,8 @@ const spm_no_dot_slash = r'(?!\.{0,1}(?:\/|$))'
 const spm_globstar = r'(?:(?:(?!(?:^|\/)\.).)*?)'
 
 const spm_replacements = {
-	'***':       '*'
-	'**/**':     '**'
+	'***':      '*'
+	'**/**':    '**'
 	'**/**/**': '**'
 }
 
@@ -49,6 +49,20 @@ fn spm_glob(pattern string) !SpmGlob {
 	if pattern == '' {
 		return error('Expected pattern to be a non-empty string')
 	}
+	regex := jsregexp.js_regex_new(spm_source(pattern), '') or {
+		return SpmGlob{
+			pattern: pattern
+		}
+	}
+	return SpmGlob{
+		pattern:  pattern
+		is_valid: true
+		regex:    regex
+	}
+}
+
+// spm_source ports makeRe: the source of the regular expression of a glob.
+fn spm_source(pattern string) string {
 	mut output := ''
 	mut negated := false
 	if pattern[0] in [`.`, `*`] {
@@ -59,20 +73,8 @@ fn spm_glob(pattern string) !SpmGlob {
 		output = parsed.output
 		negated = parsed.negated
 	}
-	mut source := '^(?:' + output + ')$'
-	if negated {
-		source = '^(?!' + source + ').*$'
-	}
-	regex := jsregexp.js_regex_new(source, '') or {
-		return SpmGlob{
-			pattern: pattern
-		}
-	}
-	return SpmGlob{
-		pattern:  pattern
-		is_valid: true
-		regex:    regex
-	}
+	source := '^(?:' + output + ')$'
+	return if negated { '^(?!' + source + ').*$' } else { source }
 }
 
 fn (g &SpmGlob) matches(text string) bool {
@@ -1042,8 +1044,8 @@ fn (mut p SpmParser) spm_text(character string) {
 	mut value := if character in ['$', '^'] { '\\' + character } else { character }
 	// REGEX_NON_SPECIAL_CHARS
 	for r in p.spm_remaining() {
-		if r in [`@`, `!`, `[`, `]`, `.`, `,`, `$`, `*`, `+`, `?`, `^`, `{`, `}`, `(`, `)`, `|`, `\\`,
-			`/`] {
+		if r in [`@`, `!`, `[`, `]`, `.`, `,`, `$`, `*`, `+`, `?`, `^`, `{`, `}`, `(`, `)`, `|`,
+			`\\`, `/`] {
 			break
 		}
 		value += r.str()

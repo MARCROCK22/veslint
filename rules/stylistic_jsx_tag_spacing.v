@@ -156,6 +156,23 @@ fn (c &Checker) sjts_before_closing(mut r SjtsRule, node int, option string) {
 	}
 }
 
+// sjts_loses_name tells whether ESLint throws on a closing tag: in `<//* a */b>` typescript-estree
+// has a line comment after the `<`, with the name in it, and isSpaceBetween, which looks for the name
+// from there, finds the end of the file unless there is something in the lines below.
+fn (f &SjxFile) sjts_loses_name(closing int) bool {
+	t := f.t
+	line := rea_start_line(t, closing)
+	if t.src[f.start(closing) + 2] != `/`
+		|| rea_start_line(t, rh_child(t, closing, .name)) != line {
+		return false
+	}
+	if line >= t.line_starts.len {
+		return true
+	}
+	f.tokens.after(t.line_starts[line], true) or { return true }
+	return false
+}
+
 fn (mut c Checker) lint_stylistic_jsx_tag_spacing(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	options := sjts_options(c.rule_options(stylistic_jsx_tag_spacing))!
 	f := c.sjx_file(root, abs_path) or { return [] }
@@ -173,6 +190,10 @@ fn (mut c Checker) lint_stylistic_jsx_tag_spacing(root C.vt_node, abs_path strin
 		closes := t.flag(node, .self_closing) or { false }
 		is_closing := t.typ(node) == .jsx_closing_element
 		slash := options.closing_slash
+		if is_closing && (slash != 'allow' || options.after_opening != 'allow')
+			&& f.sjts_loses_name(node) {
+			return []
+		}
 		inside := f.tokens.inside(f.start(node), f.end(node), false)
 		if closes && slash != 'allow' {
 			c.sjts_closing_slash(mut r, inside[inside.len - 2], inside[inside.len - 1],
