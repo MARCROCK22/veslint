@@ -46,7 +46,7 @@ fn (c &Checker) unb_is_disable_or_enable_directive(comment SourceToken) bool {
 		return false
 	}
 	// A multi-line `eslint-disable-line` is a problem, not a directive.
-	if label == 'eslint-disable-line' && c.src[comment.start..comment.end].contains_any('\n\r  ') {
+	if label == 'eslint-disable-line' && es_has_line_break(c.src[comment.start..comment.end]) {
 		return false
 	}
 	return true
@@ -6630,15 +6630,21 @@ fn (mut c Checker) unb_is_const_enum_reference(t &estree.EsTree, node int, mut c
 struct UnbMinimalOptions {
 	check_varying_base           bool
 	check_computed_member_access bool
+	check_nested_ternaries       bool // only of prefer-ternary
 }
 
 // unb_minimal_options reads the options object of minimalTernaryOptionsSchema (its defaults are
 // false).
 fn unb_minimal_options(rule string, options []json2.Any) !UnbMinimalOptions {
-	o := option_object(rule, options, ['checkVaryingBase', 'checkComputedMemberAccess'])!
+	mut names_ := ['checkVaryingBase', 'checkComputedMemberAccess']
+	if rule == unicorn_prefer_ternary {
+		names_ << 'checkNestedTernaries'
+	}
+	o := option_object(rule, options, names_)!
 	return UnbMinimalOptions{
 		check_varying_base:           o.bool_value('checkVaryingBase')!
 		check_computed_member_access: o.bool_value('checkComputedMemberAccess')!
+		check_nested_ternaries:       o.bool_value('checkNestedTernaries')!
 	}
 }
 

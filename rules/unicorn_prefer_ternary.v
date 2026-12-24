@@ -55,8 +55,12 @@ struct UptMinimal {
 	wrappers   []int
 }
 
-// upt_has_ternary ports hasTernary: a ternary in the node, not inside a function or a class.
-fn upt_has_ternary(t &estree.EsTree, node int) bool {
+// upt_has_disallowed_ternary ports hasDisallowedTernary: a ternary in the node, not inside a function or
+// a class, unless the option `checkNestedTernaries` allows them.
+fn upt_has_disallowed_ternary(t &estree.EsTree, node int, o UptOptions) bool {
+	if o.minimal.check_nested_ternaries {
+		return false
+	}
 	if t.typ(node) == .conditional_expression {
 		return true
 	}
@@ -64,7 +68,7 @@ fn upt_has_ternary(t &estree.EsTree, node int) bool {
 	if unb_is_function(t, node) || t.typ(node) in [.class_expression, .class_declaration] {
 		return false
 	}
-	return t.children(node).any(upt_has_ternary(t, it))
+	return t.children(node).any(upt_has_disallowed_ternary(t, it, o))
 }
 
 // upt_has_complex_structure ports hasComplexStructure: a statement or class body, or a multiline
@@ -110,13 +114,13 @@ fn upt_is_boolean_literal(t &estree.EsTree, node int) bool {
 
 // upt_is_mergeable_return_statement ports isMergeableReturnStatement: bare returns stay explicit
 // exits.
-fn upt_is_mergeable_return_statement(t &estree.EsTree, consequent int, alternate int) bool {
+fn upt_is_mergeable_return_statement(t &estree.EsTree, consequent int, alternate int, o UptOptions) bool {
 	if t.typ(consequent) != .return_statement || t.typ(alternate) != .return_statement {
 		return false
 	}
 	consequent_argument := t.node(consequent, .argument) or { return false }
 	alternate_argument := t.node(alternate, .argument) or { return false }
-	return !upt_has_ternary(t, consequent_argument) && !upt_has_ternary(t, alternate_argument)
+	return !upt_has_disallowed_ternary(t, consequent_argument, o) && !upt_has_disallowed_ternary(t, alternate_argument, o)
 		&& !(upt_is_boolean_literal(t, consequent_argument)
 			&& upt_is_boolean_literal(t, alternate_argument))
 }
@@ -152,7 +156,7 @@ fn (mut c Checker) upt_has_same_assignment_target_types(t &estree.EsTree, conseq
 
 // upt_is_mergeable_assignment_expression ports isMergeableAssignmentExpression: `=` assignments to
 // the same identifier, or to the same destructuring pattern, whose target types are the same.
-fn (mut c Checker) upt_is_mergeable_assignment_expression(t &estree.EsTree, tokens &SourceTokens, consequent int, alternate int, mut ctx UnbTypeContext) bool {
+fn (mut c Checker) upt_is_mergeable_assignment_expression(t &estree.EsTree, tokens &SourceTokens, consequent int, alternate int, o UptOptions, mut ctx UnbTypeContext) bool {
 	if t.typ(consequent) != .assignment_expression || t.typ(alternate) != .assignment_expression {
 		return false
 	}
@@ -165,7 +169,7 @@ fn (mut c Checker) upt_is_mergeable_assignment_expression(t &estree.EsTree, toke
 	alternate_left := t.node(alternate, .left) or { return false }
 	consequent_right := t.node(consequent, .right) or { return false }
 	alternate_right := t.node(alternate, .right) or { return false }
-	if upt_has_ternary(t, consequent_right) || upt_has_ternary(t, alternate_right) {
+	if upt_has_disallowed_ternary(t, consequent_right, o) || upt_has_disallowed_ternary(t, alternate_right, o) {
 		return false
 	}
 	// Direct arrow assignments infer their names from the identifier target.
@@ -194,18 +198,18 @@ fn (mut c Checker) upt_is_mergeable_assignment_expression(t &estree.EsTree, toke
 // upt_merge ports merge: `return a` and `return b` become `return test ? a : b`, and the same for
 // `=` assignments to the same target. With `return_false`, none when the branches cannot be
 // merged at all.
-fn (mut c Checker) upt_merge(t &estree.EsTree, tokens &SourceTokens, before string, consequent int, alternate int, return_false bool, mut ctx UnbTypeContext) ?UptMerge {
+fn (mut c Checker) upt_merge(t &estree.EsTree, tokens &SourceTokens, before string, consequent int, alternate int, return_false bool, o UptOptions, mut ctx UnbTypeContext) ?UptMerge {
 	if t.typ(consequent) != t.typ(alternate) {
 		if return_false {
 			return none
 		}
 		return UptMerge{before, consequent, alternate}
 	}
-	if upt_is_mergeable_return_statement(t, consequent, alternate) {
+	if upt_is_mergeable_return_statement(t, consequent, alternate, o) {
 		return c.upt_merge(t, tokens, '${before}return ', t.node(consequent, .argument)?,
-			t.node(alternate, .argument)?, false, mut ctx)
+			t.node(alternate, .argument)?, false, o, mut ctx)
 	}
-	if c.upt_is_mergeable_assignment_expression(t, tokens, consequent, alternate, mut ctx) {
+	if c.upt_is_mergeable_assignment_expression(t, tokens, consequent, alternate, o, mut ctx) {
 		left := t.node(consequent, .left)?
 		operator := t.string_of(consequent, .operator)?
 		next_before := '${before}${c.un_parenthesized_text(t, tokens, left)} ${operator} '
@@ -215,7 +219,7 @@ fn (mut c Checker) upt_merge(t &estree.EsTree, tokens &SourceTokens, before stri
 		if t.typ(left) in [.array_pattern, .object_pattern] {
 			return UptMerge{next_before, consequent_right, alternate_right}
 		}
-		return c.upt_merge(t, tokens, next_before, consequent_right, alternate_right, false, mut
+		return c.upt_merge(t, tokens, next_before, consequent_right, alternate_right, false, o, mut
 			ctx)
 	}
 	if return_false {
@@ -300,7 +304,7 @@ fn (mut c Checker) upt_let_plus_if_problem(root C.vt_node, t &estree.EsTree, tok
 	}
 	test := t.node(node, .test) or { return []Finding{} }
 	for expression in [test, right, init] {
-		if upt_has_ternary(t, expression) || upt_has_complex_structure(t, expression)
+		if upt_has_disallowed_ternary(t, expression, o) || upt_has_complex_structure(t, expression)
 			|| (o.only_single_line && !upt_single_line(t, expression)) {
 			return []Finding{}
 		}
@@ -429,7 +433,7 @@ fn (mut c Checker) upt_if_branches_problem(t &estree.EsTree, tokens &SourceToken
 	parent := t.nodes[node].parent
 	test := t.node(node, .test) or { return []Finding{} }
 	if (parent >= 0 && t.typ(parent) == .if_statement && t.node(parent, .alternate) or { -1 } == node)
-		|| upt_has_ternary(t, test) {
+		|| upt_has_disallowed_ternary(t, test, o) {
 		return []Finding{}
 	}
 	consequent := upt_body(t, t.node(node, .consequent) or { return []Finding{} })
@@ -437,7 +441,7 @@ fn (mut c Checker) upt_if_branches_problem(t &estree.EsTree, tokens &SourceToken
 	if o.only_single_line && [consequent, alternate, test].any(!upt_single_line(t, it)) {
 		return []Finding{}
 	}
-	result := c.upt_merge(t, tokens, '', consequent, alternate, true, mut ctx)
+	result := c.upt_merge(t, tokens, '', consequent, alternate, true, o, mut ctx)
 	mut branch_consequent := consequent
 	mut branch_alternate := alternate
 	if r := result {
@@ -448,7 +452,7 @@ fn (mut c Checker) upt_if_branches_problem(t &estree.EsTree, tokens &SourceToken
 		ctx)
 	if (result == none && minimal == none)
 		|| [test, branch_consequent, branch_alternate].any(upt_has_complex_structure(t, it))
-		|| (result == none && [consequent, alternate].any(upt_has_ternary(t, it))) {
+		|| (result == none && [consequent, alternate].any(upt_has_disallowed_ternary(t, it, o))) {
 		return []Finding{}
 	}
 	is_flat_return := t.node(node, .alternate) == none

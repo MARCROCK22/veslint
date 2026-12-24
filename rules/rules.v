@@ -2120,7 +2120,7 @@ pub const default_options = {
 	unicorn_no_nested_ternary:                              '[]'
 	unicorn_no_typeof_undefined:                            '[{"checkGlobalVariables":false}]'
 	unicorn_prefer_logical_operator_over_ternary:           '[]'
-	unicorn_prefer_ternary:                                 '["always",{"checkVaryingBase":false,"checkComputedMemberAccess":false}]'
+	unicorn_prefer_ternary:                                 '["always",{"checkVaryingBase":false,"checkComputedMemberAccess":false,"checkNestedTernaries":false}]'
 	unicorn_prefer_switch:                                  '[{"minimumCases":3,"emptyDefaultCase":"no-default-comment"}]'
 	unicorn_switch_case_braces:                             '["always"]'
 	unicorn_switch_case_break_position:                     '[]'

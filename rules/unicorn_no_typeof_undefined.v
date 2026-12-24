@@ -118,16 +118,14 @@ fn (mut c Checker) unty_resolved(root C.vt_node, t &estree.EsTree, identifier in
 	return -1
 }
 
-// unty_is_ambient_definition ports isAmbientVariableDefinition: a variable of a `declare`
-// declaration.
+// unty_is_ambient_definition ports isAmbientDefinition: a variable of a `declare` declaration, or a
+// `declare` function, class, enum or namespace.
 fn (mut c Checker) unty_is_ambient_definition(t &estree.EsTree, def ScopeDefinition) bool {
-	if def.kind != .variable {
-		return false
+	mut declaration := c.es_index_of(t, def.node) or { return false }
+	if def.kind == .variable {
+		declaration = t.nodes[declaration].parent
 	}
-	declarator := c.es_index_of(t, def.node) or { return false }
-	declaration := t.nodes[declarator].parent
-	return declaration >= 0 && t.typ(declaration) == .variable_declaration
-		&& (t.flag(declaration, .declare_) or { false })
+	return declaration >= 0 && (t.flag(declaration, .declare_) or { false })
 }
 
 // unty_is_ambient_variable ports isAmbientVariable: some definition is ambient and the others are
@@ -166,7 +164,11 @@ fn (c &Checker) unty_fix(t &estree.EsTree, tokens &SourceTokens, node int, typeo
 		return fixes
 	}
 	before := tokens.before(t.nodes[node].start, false)
-	if c.unb_needs_semicolon(t, tokens, before, if needs_parens { '(' } else { c.token_text(second) }) {
+	if c.unb_needs_semicolon(t, tokens, before, if needs_parens {
+		'('
+	} else {
+		c.token_text(second)
+	}) {
 		fixes << fix_insert_at(t.nodes[node].start, ';')
 	}
 	return fixes

@@ -17,13 +17,12 @@ fn (mut c Checker) lint_unicorn_require_module_specifiers(root C.vt_node, abs_pa
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
-	is_declaration_file := abs_path.ends_with('.d.ts') || abs_path.ends_with('.d.mts')
-		|| abs_path.ends_with('.d.cts')
+	is_declaration_file := unc_is_declaration_file(abs_path)
 	for node in 0 .. t.nodes.len {
 		match t.typ(node) {
 			.import_declaration {
 				stats.checked++
-				if f := c.urms_import(t, tokens, node) {
+				if f := c.urms_import(t, tokens, node, is_declaration_file) {
 					findings << f
 				}
 			}
@@ -44,13 +43,38 @@ fn urms_kind(t &estree.EsTree, node int, key estree.Key) string {
 	return t.string_of(node, key) or { '' }
 }
 
-// urms_remove_declaration ports removeDeclaration.
-fn (c &Checker) urms_remove_declaration(t &estree.EsTree, tokens &SourceTokens, node int) Fix {
+// urms_can_have_implicit_exports ports canHaveImplicitExports: a standalone export suppresses implicit
+// exports in ambient declaration scopes.
+fn urms_can_have_implicit_exports(t &estree.EsTree, node int, is_declaration_file bool) bool {
+	return is_declaration_file || un_is_type(t, t.nodes[node].parent, .ts_module_block)
+}
+
+// urms_remove_declaration ports getRemoveDeclarationFix; none when the removal could change whether a
+// later string is a directive.
+fn (c &Checker) urms_remove_declaration(t &estree.EsTree, tokens &SourceTokens, node int, is_declaration_file bool) ?Fix {
+	parent := t.nodes[node].parent
+	is_type_export := urms_kind(t, node, .export_kind) == 'type'
+	// Type-only declarations can establish module scope even though TypeScript erases them.
+	needs_module_marker := (is_type_export
+		&& urms_can_have_implicit_exports(t, node, is_declaration_file))
+		|| ((is_type_export || urms_kind(t, node, .import_kind) == 'type')
+			&& un_is_type(t, parent, .program) && !urms_has_conflicting_marker(t, node))
+	// Adding or removing a module marker can change whether a later bare string is a directive.
+	if un_is_type(t, parent, .program)
+		&& (needs_module_marker || urms_is_bare_module_marker(t, node)) {
+		body := t.list(parent, .body) or { []int{} }
+		if body[body.index(node) + 1..].any(c.unc_can_be_directive(t, tokens, it)) {
+			return none
+		}
+	}
+	if needs_module_marker {
+		return fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'export {};')
+	}
 	needs := c.un_needs_semicolon(t, tokens, tokens.before(t.nodes[node].start, false), none)
 	return fix_replace_range(t.nodes[node].start, t.nodes[node].end, if needs { ';' } else { '' })
 }
 
-fn (c &Checker) urms_import(t &estree.EsTree, tokens &SourceTokens, declaration int) ?Finding {
+fn (c &Checker) urms_import(t &estree.EsTree, tokens &SourceTokens, declaration int, is_declaration_file bool) ?Finding {
 	specifiers := t.list(declaration, .specifiers) or { []int{} }
 	if specifiers.any(t.typ(it) in [.import_specifier, .import_namespace_specifier]) {
 		return none
@@ -76,13 +100,16 @@ fn (c &Checker) urms_import(t &estree.EsTree, tokens &SourceTokens, declaration 
 	has_comments := tokens.comments_inside(t.nodes[declaration].start, t.nodes[declaration].end).len > 0
 	has_default := specifiers.len == 1
 	if urms_kind(t, declaration, .import_kind) == 'type' && !has_default {
-		if has_comments {
+		// Adding an export declaration can hide implicit exports in a declaration file.
+		if has_comments || is_declaration_file {
 			return base
 		}
 		return Finding{
 			...base
 			has_fix: true
-			fix:     c.urms_remove_declaration(t, tokens, declaration)
+			fix:     c.urms_remove_declaration(t, tokens, declaration, is_declaration_file) or {
+				return base
+			}
 		}
 	}
 	if has_default {
@@ -106,7 +133,7 @@ fn (c &Checker) urms_import(t &estree.EsTree, tokens &SourceTokens, declaration 
 			data:       {
 				'type': 'import'
 			}
-			fix:        c.urms_remove_declaration(t, tokens, declaration)
+			fix:        c.urms_remove_declaration(t, tokens, declaration, is_declaration_file)?
 		}
 	}
 	_, side_effect := c.merge_fixes([fix_remove_range(opening.start, opening.end),
@@ -189,9 +216,11 @@ fn (c &Checker) urms_export(t &estree.EsTree, tokens &SourceTokens, declaration 
 	}
 	source := t.node(declaration, .source) or { -1 }
 	kind := urms_kind(t, declaration, .export_kind)
-	// In a declaration file a bare `export {}` is never useless.
+	// A bare `export {}` can keep ambient declarations private, even if something else establishes
+	// module scope.
 	if source < 0 && kind != 'type'
-		&& (is_declaration_file || !urms_has_conflicting_marker(t, declaration)) {
+		&& (urms_can_have_implicit_exports(t, declaration, is_declaration_file)
+			|| !urms_has_conflicting_marker(t, declaration)) {
 		return none
 	}
 	from := if source >= 0 { tokens.before(t.nodes[source].start, false) } else { none }
@@ -222,7 +251,9 @@ fn (c &Checker) urms_export(t &estree.EsTree, tokens &SourceTokens, declaration 
 		return Finding{
 			...base
 			has_fix: true
-			fix:     c.urms_remove_declaration(t, tokens, declaration)
+			fix:     c.urms_remove_declaration(t, tokens, declaration, is_declaration_file) or {
+				return base
+			}
 		}
 	}
 	mut suggestions := []Suggestion{}
@@ -232,7 +263,7 @@ fn (c &Checker) urms_export(t &estree.EsTree, tokens &SourceTokens, declaration 
 			data:       {
 				'type': 'export'
 			}
-			fix:        c.urms_remove_declaration(t, tokens, declaration)
+			fix:        c.urms_remove_declaration(t, tokens, declaration, is_declaration_file)?
 		}
 	}
 	export_token := un_first_token(t, tokens, declaration, 0)?
