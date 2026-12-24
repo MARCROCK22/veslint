@@ -39,3 +39,8 @@ const withComment1 = new Date(/* 1 */).getTime();
 const withComment2 = +new Date(/* 2 */);
 const withComment3 = Number(new /* 3 */ Date());
 const withComment4 = (new Date(/* 4 */) /* 5 */) - /* 6 */ new Date();
+
+// 81.0.2: a space where a keyword would touch the replacement.
+function timestamp81() { return(new Date()).getTime(); }
+function fail81() { throw((new Date())).valueOf(); }
+if (timestamp81()) {} else(new Date()).getTime();

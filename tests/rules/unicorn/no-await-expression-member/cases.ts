@@ -21,3 +21,22 @@ async function f() {
   return [first, second, foo, minus, third, other, typed, comment, optional, nested, object, value];
 }
 export { f };
+
+// 81.0.2: a string is read by code points when it is destructured, comments and `using` have no fix.
+declare function getResources81(): Promise<{ resource: Disposable & AsyncDisposable }>;
+declare const text81: Promise<string>, values81: Promise<number[]>, either81: Promise<string | number[]>;
+export async function strings81() {
+	const first = (await text81)[0];
+	const second = (await values81)[1];
+	const third = (await either81)[0];
+	const astral = (await '\u{1F600}a')[0];
+	const plain = (await 'ab')[1];
+	const commented = (await /* keep */ values81)[0];
+	return [first, second, third, astral, plain, commented];
+}
+export async function resources81() {
+	using resource = (await getResources81()).resource;
+	await using other = (await getResources81()).resource;
+	const { resource: last } = await getResources81();
+	return [resource, other, last];
+}

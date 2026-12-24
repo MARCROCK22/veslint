@@ -111,3 +111,13 @@ function topLevelFunction(): number {
 	return 2;
 }
 void topLevelFunction;
+
+// 81.0.2: a function with a direct call of `eval` may read any variable around it.
+export function withEval81() {
+	const secret = 1;
+	function inner() { return eval('secret'); }
+	function byDefault(value = eval('secret')) { return value; }
+	function indirect() { return (0, eval)('secret'); }
+	function free(value: number) { return value; }
+	return [inner(), byDefault(), indirect(), free(secret)];
+}

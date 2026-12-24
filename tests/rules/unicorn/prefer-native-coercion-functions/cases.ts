@@ -80,3 +80,18 @@ w9 = (v: unknown) => {
   return Number(v);
 }
 `text`;
+
+// 81.0.2: a function whose type, documentation or arguments the coercion function would not keep.
+declare function use81(...values: unknown[]): void;
+declare const list81: (number | null)[], any81: any[];
+export const typed81 = (value: number) => String(value);
+export const returned81 = (value: unknown): string => String(value);
+export const satisfied81 = { format: value => String(value) } satisfies { format: (value: number) => string };
+/** Format the amount. */
+export const documented81 = (value: any) => String(value);
+export const asserted81 = (value: any) => String(value) as '42';
+export const once81 = (value: any) => String(value)!;
+use81([1, 2].map(value => String(value)), list81.filter(value => value), list81.some(value => value!));
+use81(any81.map(value => Number(value)), any81.find(value => value));
+export function converter81() { return(value: any) => Boolean(value); }
+export const called81 = ((value: any) => Number(value))(1);

@@ -102,3 +102,9 @@ setup()
 list.findIndex(x => x > 1) < 0 as any ** 2;
 (list.findIndex(x => x > 1) < 0 as any) ** 2;
 list.findLastIndex(x => x === /* keep */ 1) < 0 satisfies boolean as any ** 2;
+
+// 81.0.2: a type argument makes `filter` a type predicate's overload.
+declare const values81: (string | number)[], predicate81: (value: string | number) => value is string;
+const found81 = values81.filter<string>(predicate81).length > 0;
+const other81 = values81.filter<string /* keep */>(predicate81, values81).length !== 0;
+const guarded81 = values81.filter((value): value is string => typeof value === 'string').length > 0;

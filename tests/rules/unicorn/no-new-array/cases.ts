@@ -33,3 +33,10 @@ const a7 = new Array(mutable);
 const fixed = 'x';
 const a8 = new Array(fixed);
 const a9 = new Array(...items);
+
+// 81.0.2: type arguments that a literal would lose.
+declare const spread81: string[];
+const typed81 = new Array<string | number>('value');
+typed81.push(42);
+new Array<string | number>(...spread81);
+new Array<string>('value');

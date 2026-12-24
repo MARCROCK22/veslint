@@ -47,3 +47,11 @@ const f2 = [].concat(nested);
 const f3 = [].concat.call([], nested);
 const f4 = [].concat.apply([], nested);
 const f5 = (nested as number[][]).flatMap(x => x);
+
+// 81.0.2: type arguments and annotations that widen the result are lost with the callback.
+const rows81 = [[1], [2]];
+export const wide81 = rows81.flatMap<number | string>(row => row);
+export const reduced81 = rows81.reduce<Array<number | string>>((all, row) => all.concat(row), []);
+export const annotated81 = rows81.flatMap((row): (number | string)[] => row);
+export const accumulated81 = rows81.reduce((all: (number | string)[], row) => all.concat(row), []);
+export const same81 = rows81.flatMap(row => row);

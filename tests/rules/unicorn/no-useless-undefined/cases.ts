@@ -172,3 +172,20 @@ export {lower1, lower2, lower3, lower4, lower5, lower6, lower7, offset1, offset2
 	objectValue, arrayValue, letA, letB, letC, varUndefined, constUndefined, letPattern, foo, bar, letTyped,
 	letParenthesized, letComment, letCommentAfter, arrowBody, arrowBodyParenthesized, arrowWithParameter,
 	arrowWithReturnType, returnInArrow, arrowParameter, functionExpressionParameter, returnArrowUnion};
+
+// 81.0.2: functions that pass their arguments on, getters, types that need the value.
+declare const callback81: (value?: number) => void, receiver81: object;
+setTimeout(callback81, 0, undefined);
+Promise.try(callback81, undefined);
+callback81.call(receiver81, undefined);
+callback81(undefined);
+export class Getter81 {
+	get value(): undefined { return undefined; }
+	constructor(public field: number | undefined = undefined) {}
+}
+export function first81(first: number | undefined = undefined, second: number) { return [first, second]; }
+export function last81(first: number | undefined = undefined) { return first; }
+export function pattern81({ first = undefined }: { first?: number } = {}) { return first; }
+export function* yields81() { yield undefined; yield ( // comment
+	undefined); }
+export let exported81: number | undefined = undefined;
