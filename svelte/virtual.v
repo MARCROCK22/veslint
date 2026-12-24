@@ -98,6 +98,8 @@ mut:
 	// through: the names of the global scope's unresolved references, in order, with their
 	// identifiers.
 	through []int
+	// declared: the names the virtual code declares, in that order.
+	declared []string
 	// any_id: the name of the variable of type `any` the legacy props are assigned.
 	any_id string
 }
@@ -189,6 +191,8 @@ fn (mut c Conv) build_virtual(toks []SnipToken, comms []SnipToken) {
 	x.v.append_original(x.v.oindex.u16_len)
 	x.component_default_export(c)
 	c.an = x.an
+	c.declared_names = x.declared
+	c.merged_functions = x.merged_functions(script_tr, c)
 	doc.virtual_code = x.v.script.bytestr()
 	doc.virtual_offsets = x.v.offsets
 	doc.virtual_fragments = x.v.fragments
@@ -270,6 +274,7 @@ fn (mut x Virt) store_references() {
 	for nm in names {
 		x.v.append_virtual('declare let ${nm}: ${t}<typeof ${nm[1..]}>;')
 	}
+	x.declared << names
 }
 
 // dollar_dollar_variables is analyzeDollarDollarVariables.
@@ -278,6 +283,7 @@ fn (mut x Virt) dollar_dollar_variables(slots []int) {
 		if !x.through_has(g) {
 			continue
 		}
+		x.declared << g
 		if g == '\$\$slots' {
 			mut types := []string{}
 			for slot in slots {
@@ -339,6 +345,7 @@ fn (mut x Virt) rune_variables() {
 			continue
 		}
 		x.v.append_virtual(rune_declarations(g))
+		x.declared << g
 	}
 }
 
@@ -639,6 +646,47 @@ fn (x &Virt) static_property_key(prop int) ?string {
 			return none
 		}
 	}
+}
+
+// MergedFunction is a function of the virtual code around code of the component, whose scope the restore
+// merges into the one it is in: the range of that code (of the pre-virtual code) and the scope.
+struct MergedFunction {
+	start int
+	end   int
+	scope int
+}
+
+// merged_functions are those functions in the order they are removed: the ones of the `$:`
+// statements, the render function, then the ones of the `$derived` arguments.
+fn (x &Virt) merged_functions(transforms []Transform, c &Conv) []MergedFunction {
+	mut out := []MergedFunction{}
+	for t in transforms {
+		if t.kind > 1 {
+			continue
+		}
+		body := x.node(t.node, .body)
+		code := if t.kind == 0 { x.node(x.node(body, .expression), .right) } else { body }
+		if code >= 0 {
+			out << MergedFunction{x.es.nodes[code].start, x.es.nodes[code].end, 1}
+		}
+	}
+	if c.started {
+		out << MergedFunction{c.trimmed_len + 2, c.code.len + c.render.len, 1}
+	}
+	for t in transforms {
+		if t.kind != 2 {
+			continue
+		}
+		callee := x.node(t.node, .callee)
+		arg := x.list(t.node, .arguments)[0]
+		for r in x.an.refs {
+			if r.id == callee {
+				out << MergedFunction{x.es.nodes[arg].start, x.es.nodes[arg].end, r.from}
+				break
+			}
+		}
+	}
+	return out
 }
 
 // legacy_props_transforms is analyzeLegacyProps: TypeScript narrows a prop to the type of its default

@@ -50,6 +50,8 @@ pub mut:
 	// script_token_end: where the last token of the scripts ends, with template expressions: the last
 	// statement ends at the separator when it has no `;` (its comments are in it), acorn's here.
 	script_token_end int = -1
+	// rune_reference: the component references a rune (runes.v).
+	rune_reference bool
 	// lets_index: the UTF-16 index of pre after the script part (the template expressions).
 	lets_index TextIndex
 	// segments map the pieces of pre copied from the file (template expressions) back to it.

@@ -1,7 +1,7 @@
 module svelte
 
-// The AST the Svelte 5.56.0 compiler's parser builds (`parse(code, {modern: true})`), as far as
-// svelte-eslint-parser 1.10.1 reads it, in an arena: CAst.nodes are the template nodes,
+// The AST the Svelte 5.63.0 compiler's parser builds (`parse(code, {modern: true})`), as far as
+// svelte-eslint-parser 1.13.0 reads it, in an arena: CAst.nodes are the template nodes,
 // attributes and directives, CAst.exprs the JavaScript expressions and patterns (only their
 // extent, kind and comments: svelte-eslint-parser re-parses their text with the script
 // parser). Offsets are bytes of the template code (the file with the contents of <script> and
@@ -209,6 +209,8 @@ pub mut:
 	// warnings: the warnings of the parse phase (element_implicitly_closed,
 	// svelte_element_invalid_this, script_unknown_attribute), in the order they are emitted.
 	warnings []CWarning
+	// snippet_error: the error at the type parameters of a snippet of a component without `lang="ts"`.
+	snippet_error ?CompileError
 }
 
 // CWarning is a warning of the compiler's parser: its code, range and message arguments.
@@ -279,6 +281,10 @@ pub fn (e CompileError) msg() string {
 }
 
 fn compile_error(code string, message string, pos int) IError {
+	return IError(new_compile_error(code, message, pos))
+}
+
+fn new_compile_error(code string, message string, pos int) CompileError {
 	return CompileError{
 		code:    code
 		message: '${message}\nhttps://svelte.dev/e/${code}'

@@ -220,19 +220,19 @@ fn (c &Checker) vmaxlen_svelte_range(l &VmaxlenLines) []int {
 	tokens := c.svelte.doc.tokens
 	comments := c.svelte.doc.comments
 	if tokens.len > 0 {
-		first := c.vmaxlen_line(l, sv_token_loc_start(tokens[0]))
-		last := c.vmaxlen_line(l, sv_token_loc_end(tokens.last()))
+		first := c.vmaxlen_line(l, tokens[0].start)
+		last := c.vmaxlen_line(l, tokens.last().end)
 		if comments.len > 0 {
-			first_comment := c.vmaxlen_line(l, sv_token_loc_start(comments[0]))
-			last_comment := c.vmaxlen_line(l, sv_token_loc_end(comments.last()))
+			first_comment := c.vmaxlen_line(l, comments[0].start)
+			last_comment := c.vmaxlen_line(l, comments.last().end)
 			return [if first < first_comment { first } else { first_comment },
 				if last > last_comment { last } else { last_comment }]
 		}
 		return [first, last]
 	}
 	if comments.len > 0 {
-		return [c.vmaxlen_line(l, sv_token_loc_start(comments[0])),
-			c.vmaxlen_line(l, sv_token_loc_end(comments.last()))]
+		return [c.vmaxlen_line(l, comments[0].start),
+			c.vmaxlen_line(l, comments.last().end)]
 	}
 	return []
 }
@@ -265,7 +265,7 @@ fn (mut c Checker) lint_vue_max_len(root C.vt_node, abs_path string, mut stats S
 	// the template expressions', HTML comments among them) are `sourceCode.ast.tokens`.
 	if c.is_svelte() {
 		for token in c.svelte.doc.tokens {
-			start, end := sv_token_loc_start(token), sv_token_loc_end(token)
+			start, end := token.start, token.end
 			match token.typ {
 				'String' { c.vmaxlen_mark(&l, start, end, mut strings) }
 				'Template' { c.vmaxlen_mark(&l, start, end, mut templates) }
@@ -320,7 +320,7 @@ fn (mut c Checker) lint_vue_max_len(root C.vt_node, abs_path string, mut stats S
 	if o.ignore_comments || o.comments != 0 || o.ignore_trailing {
 		mut comments := []VmaxlenComment{}
 		script := if c.is_svelte() {
-			c.svelte.doc.comments.map(c.vmaxlen_comment(&l, sv_token_loc_start(it), sv_token_loc_end(it)))
+			c.svelte.doc.comments.map(c.vmaxlen_comment(&l, it.start, it.end))
 		} else {
 			script_comments.map(c.vmaxlen_comment(&l, it.start, it.end))
 		}

@@ -5,13 +5,12 @@ module svelte
 // (scope.v; the virtual code's render function, declarations and `$:`/`$derived` wrappers are
 // merged away upstream, which gives the same tree), without what the restore removes (the
 // wrappers' `__$ctx__` and `Array`, every typing, the snippets' `return`, the statements that only
-// feed types), with the scopes of the blocks
-// registered to the Svelte nodes, and the edits of src/parser/analyze-scope.ts and index.ts:
+// feed types), with the scopes of the blocks registered to the Svelte nodes, and the edits of
+// src/parser/analyze-scope.ts and index.ts:
 // the Svelte globals in the global scope, `$store` references resolved to the store variable,
 // `$: x = …` variables, the virtual references of props, of write-only stores and of snippets.
-// A variable's references are in the order of their resolution (the order the analysis gives).
-// Open (tests/svelte/known.txt): the order of a through list when the virtual code's
-// declarations (`$props`, `$$props`…) are removed before the render function is merged.
+// A variable's references are in the order of their resolution (the order the analysis gives), and the
+// references of the scopes in the order the removal of the virtual code leaves them.
 
 pub struct SScope {
 pub mut:
@@ -208,9 +207,13 @@ fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int) {
 			is_type:    r.type_
 			is_value:   r.value
 		}
-		info.scopes[from].references << info.references.len - 1
 		if resolved >= 0 {
 			info.variables[resolved].references << info.references.len - 1
+		}
+	}
+	for k, list in c.scope_references(an, pre_starts) {
+		if new_index[k] >= 0 {
+			info.scopes[new_index[k]].references = list.filter(ref_index[it] >= 0).map(ref_index[it])
 		}
 	}
 	// The implicit lib variables that are used, in the global scope's order.
@@ -310,14 +313,87 @@ fn (c &Conv) each_keys_scope(mut an Analyzer, pre_starts []int) {
 	}
 }
 
-// insert_by inserts an element in a list sorted by position, after those at its own.
-fn insert_by(list []int, element int, position fn (i int) int) []int {
-	mut at := list.len
-	for at > 0 && position(list[at - 1]) > position(element) {
-		at--
+// removed_declarations_scope is what removeIdentifierVariable does to the declarations of the virtual
+// code (stores, `$$props`, runes): the references go to the `through` of the module scope and the
+// global scope, by their position.
+fn (c &Conv) removed_declarations_scope(mut an Analyzer, pre_starts []int) {
+	for name in c.declared_names {
+		references := an.scopes[1].through.filter(an.name_of(an.refs[it].id) == name)
+		position := fn [an, pre_starts] (r int) int {
+			return pre_starts[an.refs[r].id]
+		}
+		for scope in [1, 0] {
+			an.scopes[scope].through = add_elements_sorted(an.scopes[scope].through.filter(it !in references),
+				references, position)
+		}
 	}
+}
+
+// scope_references are the references of each scope of the analysis, with those of the functions of the
+// virtual code merged in (removeFunctionScope).
+fn (c &Conv) scope_references(an &Analyzer, pre_starts []int) [][]int {
+	mut out := [][]int{len: an.scopes.len}
+	for k, r in an.refs {
+		out[r.from] << k
+	}
+	position := fn [an, pre_starts] (r int) int {
+		return pre_starts[an.refs[r].id]
+	}
+	mut groups := [][]int{len: c.merged_functions.len}
+	for i, f in c.merged_functions {
+		groups[i] = out[f.scope].filter(position(it) >= f.start && position(it) < f.end)
+		out[f.scope] = out[f.scope].filter(position(it) < f.start || position(it) >= f.end)
+	}
+	for i, f in c.merged_functions {
+		out[f.scope] = add_elements_sorted(out[f.scope], groups[i], position)
+	}
+	return out
+}
+
+// sorted_last_index_by is sortedLastIndex.
+fn sorted_last_index_by(list []int, target int, position fn (i int) int) int {
+	mut lower := 0
+	mut upper := list.len
+	for lower < upper {
+		mid := (lower + upper) / 2
+		at := position(list[mid])
+		if at < target {
+			lower = mid + 1
+		} else if at > target {
+			upper = mid
+		} else {
+			return mid + 1
+		}
+	}
+	return upper
+}
+
+// insert_by is addElementToSortedArray.
+fn insert_by(list []int, element int, position fn (i int) int) []int {
 	mut out := list.clone()
-	out.insert(at, element)
+	out.insert(sorted_last_index_by(list, position(element), position), element)
+	return out
+}
+
+// add_elements_sorted is addElementsToSortedArray (the list may not be sorted).
+fn add_elements_sorted(list []int, elements []int, position fn (i int) int) []int {
+	mut out := list.clone()
+	if elements.len == 0 {
+		return out
+	}
+	mut last := position(elements[0])
+	mut index := sorted_last_index_by(out, last, position)
+	for element in elements {
+		at := position(element)
+		if last > at {
+			index = sorted_last_index_by(out, at, position)
+		}
+		for index < out.len && position(out[index]) <= at {
+			index++
+		}
+		out.insert(index, element)
+		last = at
+	}
 	return out
 }
 
@@ -328,6 +404,7 @@ fn (mut c Conv) scope_edits() {
 	c.reactive_scope()
 	c.store_scope()
 	c.snippets_scope()
+	c.doc.rune_reference = c.has_rune_reference()
 	c.add_global_variables()
 }
 

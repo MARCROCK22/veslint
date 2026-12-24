@@ -149,6 +149,10 @@ mut:
 	props_types map[int]string
 	// instance_generics: the `generics` of the instance script (Context.instanceGenerics).
 	instance_generics ?InstanceGenerics
+	// declared_names, merged_functions: what the virtual code declares and wraps in functions, which its
+	// restore takes out of the scopes (restore_order).
+	declared_names   []string
+	merged_functions []MergedFunction
 	// else_starts: where each `else ` of an {:else} is in the pre-virtual code.
 	else_starts []int
 	err         ?ParseError

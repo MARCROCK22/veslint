@@ -1,5 +1,5 @@
 // Differential test of the svelte/ module (veslint's parser of .svelte files) against
-// svelte-eslint-parser 1.10.1 (svelte 5.56.0) driven by typescript-eslint's parser 8.72.2 given as
+// svelte-eslint-parser 1.13.0 (svelte 5.63.0) driven by typescript-eslint's parser 8.72.2 given as
 // an object (so every file is TypeScript), without types, as ESLint 10 calls it:
 //
 //   node tools/svelte_parse_diff.mjs --out DIR [--v BIN] [--jobs N] [--keep]
@@ -13,7 +13,7 @@
 // Without files the corpus is every `.svelte` code of tests/rules/svelte/*/upstream.json, the
 // .svelte fixtures of eslint-plugin-svelte (build/upstream/svelte/packages/eslint-plugin-svelte/
 // tests/fixtures) and of svelte-eslint-parser (build/upstream/svelte-eslint-parser/tests/fixtures),
-// the probes of veslint-ws/agents/svelte-spec/probes/cases and tests/svelte/*.svelte, deduplicated,
+// the probes of veslint-ws/agents/svelte-spec/probes/cases and tests/svelte/*.svelte, tests/svelte-compile/*.svelte, deduplicated,
 // written to DIR/corpus. For each file both sides give one JSON value (see `canonical`): the
 // Program with every Svelte node and ESTree node (no `parent`), its tokens and comments, and every
 // code handed to the script parser (`~codes`), or the error (`fatal`). The V side is BIN (default
@@ -233,6 +233,7 @@ function buildCorpus(dir) {
     'build/upstream/svelte-eslint-parser/tests/fixtures',
     '../svelte-spec/probes/cases',
     'tests/svelte',
+    'tests/svelte-compile',
   ])
     walk(path.resolve(ROOT, d.startsWith('..') ? path.join(ROOT, '../..', d.slice(3)) : d), extra);
   for (const f of extra) {

@@ -1,6 +1,7 @@
 module svelte
 
 import estree
+import offsets
 import treesitter
 
 // The script side of a Svelte document: the pre-virtual code parsed by tree-sitter, its ESTree
@@ -87,7 +88,15 @@ fn (mut c Conv) restore() ! {
 	doc.tree = tree
 	root := treesitter.root_node(tree)
 	if parsed.rejected {
-		c.syntax_error(parsed.error_offset(pre))
+		if e := c.ca.snippet_error {
+			c.compiler_error(e)
+			return
+		}
+		c.syntax_error(parsed.error_offset(pre), if parsed.diagnostics.len > 0 {
+			offsets.byte_offset(pre, parsed.diagnostics[0].pos)
+		} else {
+			-1
+		})
 		return
 	}
 	// The compiler parses the template's expressions without JSX (acorn), which the parse with
@@ -124,14 +133,19 @@ fn (mut c Conv) restore() ! {
 		return
 	}
 	doc.es = es
+	if e := c.ca.snippet_error {
+		_, typescript := c.typescript_syntax()
+		c.compiler_error(if typescript { typescript_hint('Unexpected token', e.pos) } else { e })
+		return
+	}
 	if !c.ca.ts {
-		if at := c.typescript_syntax() {
-			e := typescript_hint('Unexpected token', at)
-			doc.error = ParseError{
-				message: e.msg()
-				index:   at
-				code:    'js_parse_error'
-			}
+		at, typescript := c.typescript_syntax()
+		if at >= 0 {
+			c.compiler_error(if typescript {
+				typescript_hint('Unexpected token', at)
+			} else {
+				unexpected_token(at)
+			})
 			return
 		}
 	}
@@ -270,6 +284,7 @@ fn (mut c Conv) restore() ! {
 		}
 	}
 	mut an := c.an
+	c.removed_declarations_scope(mut an, pre_starts)
 	c.each_keys_scope(mut an, pre_starts)
 	c.build_scope(&an, pre_starts)
 	for script in scripts {
@@ -349,8 +364,8 @@ fn (mut c Conv) remove_inserted_semicolons(toks []SnipToken) []SnipToken {
 }
 
 // cut_at_script_end is fixLineCommentsAtScriptEnd: markup is white space in the script code, so a
-// line comment at the end of a script runs over it.
-fn (c &Conv) cut_at_script_end(comment Token) Token {
+// line comment at the end of a script runs over it. In the lint code a line break ends it there.
+fn (mut c Conv) cut_at_script_end(comment Token) Token {
 	if comment.typ != 'Line' {
 		return comment
 	}
@@ -359,6 +374,11 @@ fn (c &Conv) cut_at_script_end(comment Token) Token {
 			&& comment.start < b.content_e {
 			if comment.end <= b.content_e {
 				return comment
+			}
+			if c.doc.lint_code[b.content_e] == ` ` {
+				mut code := c.doc.lint_code.bytes()
+				code[b.content_e] = `\n`
+				c.doc.lint_code = code.bytestr()
 			}
 			return Token{
 				...comment
@@ -370,58 +390,125 @@ fn (c &Conv) cut_at_script_end(comment Token) Token {
 	return comment
 }
 
+// compiler_error is the error of the document.
+fn (mut c Conv) compiler_error(e CompileError) {
+	c.doc.error = ParseError{
+		message: e.msg()
+		index:   e.pos
+		code:    e.code
+	}
+}
+
+fn unexpected_token(pos int) CompileError {
+	return new_compile_error('js_parse_error', 'Unexpected token', pos)
+}
+
 // typescript_syntax is where acorn stops in the template of a component without `lang="ts"` that has
-// TypeScript syntax, which svelte-eslint-parser's script parser takes: the first in the file. (Type
-// arguments of a call with arguments are comparisons for JavaScript: no error.)
-fn (c &Conv) typescript_syntax() ?int {
+// TypeScript syntax, which svelte-eslint-parser's script parser takes: the first in the file, -1 when
+// there is none (type arguments of a call with arguments are comparisons for JavaScript: no error),
+// and whether the template has TypeScript nodes (an optional parameter is none, nor are the type
+// parameters of a snippet, which the compiler keeps as text).
+fn (c &Conv) typescript_syntax() (int, bool) {
 	es := &c.doc.es
 	pre := c.doc.pre
 	mut first := -1
+	mut typescript := false
 	for k, n in es.nodes {
-		if n.start < c.trimmed_len || !c.in_user_text(n.start) || !n.typ.type_name().starts_with('TS') {
+		if n.start < c.trimmed_len || !c.in_user_text(n.start) {
 			continue
 		}
-		parent := if n.parent >= 0 { es.nodes[n.parent] } else { n }
-		at := match n.typ {
-			.ts_type_annotation {
-				if parent.typ == .arrow_function_expression && !(es.flag(n.parent, .async) or { false })
-					&& (es.list(n.parent, .params) or { []int{} }).len == 0 {
-					// `(): T =>`: the `)` of the empty parentheses.
-					js_trim_end_len(pre[..n.start]) - 1
-				} else {
-					n.start
-				}
-			}
-			.ts_as_expression, .ts_satisfies_expression {
-				expression := es.nodes[es.node(k, .expression) or { continue }]
-				skip_closing(pre, expression.end)
-			}
-			.ts_non_null_expression {
-				n.end - 1
-			}
-			.ts_type_assertion, .ts_type_parameter_declaration {
-				n.start
-			}
-			.ts_type_parameter_instantiation {
-				if parent.typ in [.call_expression, .new_expression] {
-					if (es.list(n.parent, .arguments) or { []int{} }).len > 0 {
-						continue
-					}
-					parent.end - 1
-				} else {
-					skip_closing(pre, n.end)
-				}
-			}
-			else {
+		mut at := -1
+		if n.typ.type_name().starts_with('TS') {
+			if c.in_snippet_type_parameters(k) {
 				continue
 			}
+			typescript = true
+			at = c.typescript_node_position(k)
+		} else if (es.flag(k, .optional) or { false }) && c.is_parameter(k)
+			&& (es.node(k, .type_annotation) or { -1 }) < 0 {
+			// `(e?) =>` starts a conditional expression for JavaScript.
+			at = if c.is_arrow_parameter(k) { skip_trivia(pre, n.end) } else { n.end - 1 }
 		}
-		file := map_pos(at, c.doc.segments, false)
-		if first < 0 || file < first {
-			first = file
+		if at >= 0 {
+			file := map_pos(at, c.doc.segments, false)
+			if first < 0 || file < first {
+				first = file
+			}
 		}
 	}
-	return if first < 0 { none } else { first }
+	return first, typescript
+}
+
+// typescript_node_position is where acorn stops at a TypeScript node, -1 when it does not or another
+// node tells.
+fn (c &Conv) typescript_node_position(k int) int {
+	es := &c.doc.es
+	pre := c.doc.pre
+	n := es.nodes[k]
+	parent := if n.parent >= 0 { es.nodes[n.parent] } else { n }
+	match n.typ {
+		.ts_type_annotation {
+			before := js_trim_end_len(pre[..n.start]) - 1
+			if parent.typ == .arrow_function_expression && !(es.flag(n.parent, .async) or { false })
+				&& (es.list(n.parent, .params) or { []int{} }).len == 0 {
+				// `(): T =>`: the `)` of the empty parentheses.
+				return before
+			}
+			// `e?: T`, but `(e?: T) =>` starts a conditional expression for JavaScript.
+			return if before >= 0 && pre[before] in [`?`, `!`] && !c.is_arrow_parameter(n.parent) {
+				before
+			} else {
+				n.start
+			}
+		}
+		.ts_as_expression, .ts_satisfies_expression {
+			return skip_closing(pre, es.nodes[es.node(k, .expression) or { return -1 }].end)
+		}
+		.ts_non_null_expression {
+			return n.end - 1
+		}
+		.ts_type_assertion, .ts_type_parameter_declaration {
+			return n.start
+		}
+		.ts_type_parameter_instantiation {
+			if parent.typ in [.call_expression, .new_expression] {
+				return if (es.list(n.parent, .arguments) or { []int{} }).len > 0 {
+					-1
+				} else {
+					parent.end - 1
+				}
+			}
+			return skip_closing(pre, n.end)
+		}
+		else {
+			return -1
+		}
+	}
+}
+
+// in_snippet_type_parameters: the node is in the type parameters of a {#snippet} (of a function the
+// converter made).
+fn (c &Conv) in_snippet_type_parameters(node int) bool {
+	es := &c.doc.es
+	mut n := node
+	for n >= 0 {
+		if es.nodes[n].typ == .ts_type_parameter_declaration {
+			function := es.nodes[n].parent
+			return function >= 0 && !c.in_user_text(es.nodes[function].start)
+		}
+		n = es.nodes[n].parent
+	}
+	return false
+}
+
+fn (c &Conv) is_parameter(node int) bool {
+	parent := c.doc.es.nodes[node].parent
+	return parent >= 0 && node in (c.doc.es.list(parent, .params) or { []int{} })
+}
+
+fn (c &Conv) is_arrow_parameter(node int) bool {
+	return node >= 0 && c.is_parameter(node)
+		&& c.doc.es.nodes[c.doc.es.nodes[node].parent].typ == .arrow_function_expression
 }
 
 // skip_closing is the first character of the code after `i` that is no white space, comment nor `)`.
@@ -462,39 +549,38 @@ fn sort_tokens(mut list []Token) {
 }
 
 // syntax_error records the error of a pre-virtual code its parser rejects (`at`: where,
-// tsparse.Parse.error_offset): a compiler error (acorn rejected a template expression) when an
-// expression alone does not parse either, the first in the file (the compiler parses the template
-// before svelte-eslint-parser parses the script), else typescript-eslint's error at the position
-// in the pre-virtual code.
-fn (mut c Conv) syntax_error(at int) {
+// tsparse.Parse.error_offset; `ts_at`: where TypeScript's first diagnostic is, or -1): a compiler
+// error (acorn rejected a template expression) when an expression alone does not parse either, the
+// first in the file (the compiler parses the template before svelte-eslint-parser parses the
+// script), else typescript-eslint's error at the position in the pre-virtual code.
+fn (mut c Conv) syntax_error(at int, ts_at int) {
 	if c.compile_expression_error() {
 		return
 	}
 	for l in c.lets {
+		if l.core_start >= 0 {
+			// Checked above.
+			continue
+		}
 		for s in l.segments {
 			if s.pre_start <= at && at <= s.pre_start + s.len {
-				// What the compiler read (acorn): the expression without the comments around.
-				part := if l.core_start >= 0 {
-					c.code[l.core_start..l.core_end]
-				} else {
-					c.code[s.file_start..s.file_start + s.len]
-				}
-				if !c.expression_parses(part) {
-					c.doc.error = ParseError{
-						message: 'Unexpected token\nhttps://svelte.dev/e/js_parse_error'
-						index:   map_pos(at, l.segments, false)
-						code:    'js_parse_error'
-					}
+				part := c.code[s.file_start..s.file_start + s.len]
+				if e := c.expression_error(part) {
+					c.compiler_error(if e.complete {
+						expected_token('}', s.file_start + e.at)
+					} else {
+						unexpected_token(map_pos(at, l.segments, false))
+					})
 					return
 				}
 			}
 		}
 	}
-	if at in c.sc.inserted_semicolons {
+	if ts_at in c.sc.inserted_semicolons {
 		// fixInsertedSemicolonError: the script before it ends in the middle of a statement.
 		c.doc.error = ParseError{
 			message: 'The script is unterminated'
-			index:   at
+			index:   ts_at
 		}
 		return
 	}
@@ -506,32 +592,51 @@ fn (mut c Conv) syntax_error(at int) {
 	}
 }
 
+fn expected_token(token string, pos int) CompileError {
+	return new_compile_error('expected_token', 'Expected token ${token}', pos)
+}
+
 // compile_expression_error records the compiler's error for the first template expression (in
-// the file) acorn rejects, which tree-sitter tells by parsing it alone; false when none.
+// the file) acorn rejects, which TypeScript's parser tells by parsing it alone; false when none.
 fn (mut c Conv) compile_expression_error() bool {
-	mut first_bad := -1
+	mut first := ?CompileError(none)
 	for l in c.lets {
-		if l.core_start >= 0 && (first_bad < 0 || l.core_start < first_bad) {
-			if bad := c.expression_error(c.code[l.core_start..l.core_end]) {
-				first_bad = l.core_start + bad
+		if l.core_start < 0 {
+			continue
+		}
+		if e := first {
+			if l.core_start >= e.pos {
+				continue
+			}
+		}
+		if e := c.expression_error(c.code[l.core_start..l.core_end]) {
+			first = if e.complete {
+				expected_token(if l.setter == .each_key { ')' } else { '}' }, l.core_start + e.at)
+			} else {
+				unexpected_token(l.core_start + e.at)
 			}
 		}
 	}
-	if first_bad < 0 {
-		return false
+	if e := first {
+		c.compiler_error(e)
+		return true
 	}
-	c.doc.error = ParseError{
-		message: 'Unexpected token\nhttps://svelte.dev/e/js_parse_error'
-		index:   first_bad
-		code:    'js_parse_error'
-	}
-	return true
+	return false
 }
 
-// expression_error is where the first error of an expression alone is (an offset of `part`), none
-// when it parses: where acorn stops, as tree-sitter's error tells (expression_error_offset), or
-// TypeScript's first diagnostic when only TypeScript's parser rejects it.
-fn (c &Conv) expression_error(part string) ?int {
+// ExpressionError is the first error of an expression alone (`at`: an offset of its text).
+struct ExpressionError {
+	at int
+	// complete: acorn reads an expression up to there, and what follows it is not the token the
+	// compiler expects.
+	complete bool
+}
+
+// expression_error is the first error of an expression alone, none when it parses: where
+// TypeScript's first diagnostic is when what is before it is an expression, else where acorn stops,
+// as tree-sitter's error tells (expression_error_offset), or that diagnostic when only TypeScript's
+// parser rejects it.
+fn (c &Conv) expression_error(part string) ?ExpressionError {
 	code := '(${part});'
 	parsed := parse_ts(c.parsers.ts, code) or { return none }
 	tree := parsed.rows
@@ -541,6 +646,12 @@ fn (c &Conv) expression_error(part string) ?int {
 	if !parsed.rejected {
 		return none
 	}
+	if parsed.diagnostics.len > 0 {
+		at := offsets.byte_offset(code, parsed.diagnostics[0].pos) - 1
+		if at > 0 && at < part.len && skip_trivia(part, 0) < at && c.expression_parses(part[..at]) {
+			return ExpressionError{at, true}
+		}
+	}
 	root := treesitter.root_node(tree)
 	offset := if C.vt_node_has_error(root) {
 		expression_error_offset(root, code)
@@ -548,12 +659,14 @@ fn (c &Conv) expression_error(part string) ?int {
 		parsed.error_offset(code)
 	}
 	at := offset - 1
-	return if at < 0 {
-		0
-	} else if at > part.len {
-		part.len
-	} else {
-		at
+	return ExpressionError{
+		at: if at < 0 {
+			0
+		} else if at > part.len {
+			part.len
+		} else {
+			at
+		}
 	}
 }
 

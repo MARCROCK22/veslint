@@ -103,13 +103,23 @@ fn compile_parse(template string) !CAst {
 		if !ts && err is CompileError {
 			if err.code in ['js_parse_error', 'expected_token'] {
 				// `lang="ts"` is only suggested when the component parses with it.
-				if _ := compile_parse_as(template, true) {
+				if mut ast := compile_parse_as(template, true) {
+					if err.message.starts_with('Expected token (\n') {
+						// The type parameters of a snippet are text in the AST: the suggestion needs
+						// other TypeScript syntax (Conv.restore tells).
+						ast.snippet_error = CompileError{
+							code:    err.code
+							message: err.message
+							pos:     err.pos
+						}
+						return ast
+					}
 					message := if err.code == 'js_parse_error' {
 						err.message.all_before('\n')
 					} else {
 						'Unexpected token'
 					}
-					return typescript_hint(message, err.pos)
+					return IError(typescript_hint(message, err.pos))
 				}
 			}
 		}
@@ -118,8 +128,8 @@ fn compile_parse(template string) !CAst {
 }
 
 // typescript_hint is the error of a component whose template has TypeScript without `lang="ts"`.
-fn typescript_hint(message string, pos int) IError {
-	return compile_error('js_parse_error', '${message} (did you forget to add `lang="ts"`?)', pos)
+fn typescript_hint(message string, pos int) CompileError {
+	return new_compile_error('js_parse_error', '${message} (did you forget to add `lang="ts"`?)', pos)
 }
 
 fn compile_parse_as(template string, ts bool) !CAst {
@@ -2149,6 +2159,7 @@ fn (mut p CParser) read_declaration(tag_start int) !bool {
 			break
 		}
 	}
+	last = inserted_semicolon(src, sc.tokens, last)
 	if last == sc.tokens.len - 1 {
 		p.check_scan(sc)!
 	}
@@ -2159,6 +2170,7 @@ fn (mut p CParser) read_declaration(tag_start int) !bool {
 			sc.stop
 		})
 	}
+	p.check_declarators(kind, sc, last)!
 	stmt_end := sc.tokens[last].end
 	for c in sc.comments {
 		if last + 1 >= sc.tokens.len || c.start < sc.tokens[last + 1].start {
@@ -2177,6 +2189,127 @@ fn (mut p CParser) read_declaration(tag_start int) !bool {
 		decl_end:   stmt_end
 	})
 	return true
+}
+
+// inserted_semicolon is the last token of a declaration (tokens[last] or one before): it ends at a line
+// break between two operands (insertSemicolon).
+fn inserted_semicolon(src string, tokens []Tok, last int) int {
+	mut depth := 0
+	for k in 0 .. last {
+		t := tokens[k]
+		if t.kind == .punct {
+			if src[t.start] in [`(`, `[`, `{`] {
+				depth++
+			} else if src[t.start] in [`)`, `]`, `}`] {
+				depth--
+			}
+		}
+		if depth == 0 && k > 0 && ends_operand(src, t) && starts_operand(src, tokens[k + 1])
+			&& has_line_break(src[t.end..tokens[k + 1].start]) {
+			return k
+		}
+	}
+	return last
+}
+
+fn ends_operand(src string, t Tok) bool {
+	text := src[t.start..t.end]
+	return match t.kind {
+		.punct {
+			text in [')', ']', '}']
+		}
+		.ident {
+			text !in js_operator_words && text !in ['function', 'class', 'async', 'implements',
+				'readonly', 'unique', 'infer', 'asserts', 'abstract', 'is']
+		}
+		else {
+			true
+		}
+	}
+}
+
+fn starts_operand(src string, t Tok) bool {
+	text := src[t.start..t.end]
+	return match t.kind {
+		.punct { text in ['++', '--', '!', '~', '@'] }
+		.ident { text !in ['in', 'instanceof', 'extends', 'implements', 'is'] }
+		.number, .str { true }
+		else { false }
+	}
+}
+
+// check_declarators: a `const` and a pattern need an initializer (parseVar). `last`: the last token of
+// the declaration.
+fn (mut p CParser) check_declarators(kind string, sc ExprScan, last int) ! {
+	src := p.src
+	mut k := 1
+	for k <= last {
+		pattern := tok_at(src, sc.tokens, k, '{') || tok_at(src, sc.tokens, k, '[')
+		if !pattern && sc.tokens[k].kind != .ident {
+			return
+		}
+		mut after := if pattern { matching_close(src, sc.tokens, k) + 1 } else { k + 1 }
+		if after == 0 {
+			return
+		}
+		if p.ts {
+			if tok_at(src, sc.tokens, after, '!') {
+				after++
+			}
+			if tok_at(src, sc.tokens, after, ':') {
+				after = type_end(src, sc.tokens, after + 1)
+				if after < 0 {
+					return
+				}
+			}
+		}
+		if after > last || tok_at(src, sc.tokens, after, ',') || tok_at(src, sc.tokens, after, ';') {
+			if kind == 'const' {
+				return p.js_error('Unexpected token', if after < sc.tokens.len {
+					sc.tokens[after].start
+				} else if sc.stop_tok.kind == .eof {
+					src.len
+				} else {
+					sc.stop
+				})
+			}
+			if pattern {
+				return p.js_error('Complex binding patterns require an initialization value',
+					sc.tokens[after - 1].end)
+			}
+		} else if !tok_at(src, sc.tokens, after, '=') {
+			return
+		}
+		k = p.next_declarator(sc.tokens, after, last)
+	}
+}
+
+// next_declarator is the token after the next `,` between declarators, `last + 1` when none.
+fn (p &CParser) next_declarator(tokens []Tok, from int, last int) int {
+	mut k := from
+	for k <= last {
+		t := tokens[k]
+		if t.kind == .punct {
+			ch := p.src[t.start]
+			if ch in [`(`, `[`, `{`] {
+				k = matching_close(p.src, tokens, k)
+				if k < 0 {
+					break
+				}
+			} else if tok_is(p.src, t, ',') {
+				return k + 1
+			} else if p.ts && ch == `<` {
+				// The type arguments of a call.
+				close := close_angle(p.src, tokens, k)
+				if close > 0 && tok_at(p.src, tokens, close, '(') {
+					k = close
+					continue
+				}
+			}
+		}
+		k++
+	}
+	return last + 1
 }
 
 // match_word is /word\b/y.

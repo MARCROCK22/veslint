@@ -1,4 +1,4 @@
-// Generates svelte/tables.v, the tables of the Svelte 5.56.0 compiler's parser that svelte/ ports:
+// Generates svelte/tables.v, the tables of the Svelte 5.63.0 compiler's parser that svelte/ ports:
 // the named character references of src/compiler/phases/1-parse/utils/entities.js in their
 // order (decode_character_references tries them in that order: the first that matches wins), and
 // the reserved words of src/utils.js (read_identifier rejects them); and the implicit variables of
