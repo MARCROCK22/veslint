@@ -76,4 +76,4 @@ tests/rules/perfectionist/sort-modules/vue/cases.vue:4:1	perfectionist/sort-modu
 tests/rules/perfectionist/sort-modules/vue/cases.vue:9:1	perfectionist/sort-modules	unexpectedModulesOrder	Expected "T1" to come before "T2".
 tests/rules/perfectionist/sort-modules/vue/cases.vue:11:1	perfectionist/sort-modules	unexpectedModulesOrder	Expected "a" to come before "b".
 tests/rules/perfectionist/sort-modules/vue/cases.vue:12:1	perfectionist/sort-modules	unexpectedModulesGroupOrder	Expected "D" (class) to come before "a" (function).
-tests/rules/perfectionist/sort-modules/vue/cases.vue:13:1	perfectionist/sort-modules	unexpectedModulesOrder	Expected "C" to come before "D".
+tests/rules/perfectionist/sort-modules/vue/cases.vue:13:1	perfectionist/sort-modules	unexpectedModulesDependencyOrder	Expected dependency "C" to come before "D".
