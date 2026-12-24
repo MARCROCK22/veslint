@@ -774,7 +774,7 @@ fn (mut c Checker) nuta_type_equivalent(uncast TypeResponse, cast TypeResponse, 
 	// Of functions, `T & U` and `U & T` pick different overloads: the same parts in the same order.
 	if uncast.flags & type_flag_intersection != 0 && cast.flags & type_flag_intersection != 0
 		&& (c.nuta_contains_type_variable(uncast, mut cache)!
-		|| c.nuta_contains_type_variable(cast, mut cache)!) {
+			|| c.nuta_contains_type_variable(cast, mut cache)!) {
 		return c.members_of(uncast)!.map(it.id) == c.members_of(cast)!.map(it.id)
 	}
 	if !c.nuta_same_type_arguments(uncast, cast, mut cache)!
