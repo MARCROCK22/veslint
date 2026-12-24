@@ -15,14 +15,14 @@ tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:15:8	@typescri
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "multi1".	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:37:5	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredVar' is assigned a value but never used.	end	37	16
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used.	end	44	14
@@ -38,8 +38,8 @@ tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:62:63	@typescr
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:65:18	@typescript-eslint/no-unused-vars	unusedVar	'args' is defined but never used.	end	65	22
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:76:43	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used.	end	76	49
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:90:10	@typescript-eslint/no-unused-vars	unusedVar	'error' is defined but never used.	end	90	15
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:93:10	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredError' is defined but never used.	end	93	23
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:96:12	@typescript-eslint/no-unused-vars	unusedVar	'message' is defined but never used.	end	96	19
@@ -54,11 +54,11 @@ tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:113:7	@typescr
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:138:9	@typescript-eslint/no-unused-vars	unusedVar	'resource' is assigned a value but never used.	end	138	17
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/all-string/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type.	end	166	15
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:1:11	@typescript-eslint/no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.	end	1	25
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:1:27	@typescript-eslint/no-unused-vars	unusedVar	'usedGlobal' is defined but never used.	end	1	37
@@ -77,14 +77,14 @@ tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:15:8	@typescript
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "multi1".	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:37:5	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredVar' is assigned a value but never used.	end	37	16
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used.	end	44	14
@@ -103,8 +103,8 @@ tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:66:16	@typescrip
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:74:39	@typescript-eslint/no-unused-vars	unusedVar	'unusedParam' is defined but never used.	end	74	50
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:76:43	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used.	end	76	49
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:90:10	@typescript-eslint/no-unused-vars	unusedVar	'error' is defined but never used.	end	90	15
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:93:10	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredError' is defined but never used.	end	93	23
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:96:12	@typescript-eslint/no-unused-vars	unusedVar	'message' is defined but never used.	end	96	19
@@ -119,11 +119,11 @@ tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:113:7	@typescrip
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:138:9	@typescript-eslint/no-unused-vars	unusedVar	'resource' is assigned a value but never used.	end	138	17
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/args-all/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type.	end	166	15
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:1:11	@typescript-eslint/no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.	end	1	25
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:1:27	@typescript-eslint/no-unused-vars	unusedVar	'usedGlobal' is defined but never used.	end	1	37
@@ -142,22 +142,22 @@ tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:15:8	@typescrip
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "multi1".	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:37:5	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredVar' is assigned a value but never used.	end	37	16
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used.	end	44	14
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:51:10	@typescript-eslint/no-unused-vars	unusedVar	'unusedFunction' is defined but never used.	end	51	24
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:52:10	@typescript-eslint/no-unused-vars	unusedVar	'recursive' is defined but never used.	end	52	19
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:90:10	@typescript-eslint/no-unused-vars	unusedVar	'error' is defined but never used.	end	90	15
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:93:10	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredError' is defined but never used.	end	93	23
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:96:12	@typescript-eslint/no-unused-vars	unusedVar	'message' is defined but never used.	end	96	19
@@ -172,11 +172,11 @@ tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:113:7	@typescri
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:138:9	@typescript-eslint/no-unused-vars	unusedVar	'resource' is assigned a value but never used.	end	138	17
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/args-none/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type.	end	166	15
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:1:11	@typescript-eslint/no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.	end	1	25
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:1:27	@typescript-eslint/no-unused-vars	unusedVar	'usedGlobal' is defined but never used.	end	1	37
@@ -195,14 +195,14 @@ tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:15:8	@typ
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used.	fix	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used.	fix	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used.	fix	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:37:5	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredVar' is assigned a value but never used.	end	37	16
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used.	end	44	14
@@ -218,8 +218,8 @@ tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:62:63	@ty
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:65:18	@typescript-eslint/no-unused-vars	unusedVar	'args' is defined but never used.	end	65	22
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:76:43	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used.	end	76	49
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:90:10	@typescript-eslint/no-unused-vars	unusedVar	'error' is defined but never used.	end	90	15
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:93:10	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredError' is defined but never used.	end	93	23
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:96:12	@typescript-eslint/no-unused-vars	unusedVar	'message' is defined but never used.	end	96	19
@@ -234,11 +234,11 @@ tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:113:7	@ty
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:138:9	@typescript-eslint/no-unused-vars	unusedVar	'resource' is assigned a value but never used.	end	138	17
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/autofix-imports/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type.	end	166	15
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:1:11	@typescript-eslint/no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.	end	1	25
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:1:27	@typescript-eslint/no-unused-vars	unusedVar	'usedGlobal' is defined but never used.	end	1	37
@@ -257,14 +257,14 @@ tests/rules/@typescript-eslint/no-unused-vars/cases.ts:15:8	@typescript-eslint/n
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "multi1".	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:37:5	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredVar' is assigned a value but never used.	end	37	16
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used.	end	44	14
@@ -280,8 +280,8 @@ tests/rules/@typescript-eslint/no-unused-vars/cases.ts:62:63	@typescript-eslint/
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:65:18	@typescript-eslint/no-unused-vars	unusedVar	'args' is defined but never used.	end	65	22
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:76:43	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used.	end	76	49
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:90:10	@typescript-eslint/no-unused-vars	unusedVar	'error' is defined but never used.	end	90	15
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:93:10	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredError' is defined but never used.	end	93	23
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:96:12	@typescript-eslint/no-unused-vars	unusedVar	'message' is defined but never used.	end	96	19
@@ -296,11 +296,11 @@ tests/rules/@typescript-eslint/no-unused-vars/cases.ts:113:7	@typescript-eslint/
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:138:9	@typescript-eslint/no-unused-vars	unusedVar	'resource' is assigned a value but never used.	end	138	17
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type.	end	166	15
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:1:11	@typescript-eslint/no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.	end	1	25
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:1:27	@typescript-eslint/no-unused-vars	unusedVar	'usedGlobal' is defined but never used.	end	1	37
@@ -319,14 +319,14 @@ tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:15:8	@typescr
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "multi1".	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:37:5	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredVar' is assigned a value but never used.	end	37	16
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used.	end	44	14
@@ -342,8 +342,8 @@ tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:62:63	@typesc
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:65:18	@typescript-eslint/no-unused-vars	unusedVar	'args' is defined but never used.	end	65	22
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:76:43	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used.	end	76	49
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:99:15	@typescript-eslint/no-unused-vars	unusedVar	'dropped' is assigned a value but never used.	end	99	22
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:101:9	@typescript-eslint/no-unused-vars	unusedVar	'alone' is assigned a value but never used.	end	101	14
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:102:8	@typescript-eslint/no-unused-vars	unusedVar	'arrayFirst' is assigned a value but never used.	end	102	18
@@ -355,11 +355,11 @@ tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:113:7	@typesc
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:138:9	@typescript-eslint/no-unused-vars	unusedVar	'resource' is assigned a value but never used.	end	138	17
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/caught-none/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type.	end	166	15
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:1:11	@typescript-eslint/no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.	end	1	25
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:1:27	@typescript-eslint/no-unused-vars	unusedVar	'usedGlobal' is defined but never used.	end	1	37
@@ -378,14 +378,14 @@ tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:15:8	@typescript-es
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "multi1".	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:37:5	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredVar' is assigned a value but never used.	end	37	16
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used.	end	44	14
@@ -401,8 +401,8 @@ tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:62:63	@typescript-e
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:65:18	@typescript-eslint/no-unused-vars	unusedVar	'args' is defined but never used.	end	65	22
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:76:43	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used.	end	76	49
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:90:10	@typescript-eslint/no-unused-vars	unusedVar	'error' is defined but never used.	end	90	15
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:93:10	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredError' is defined but never used.	end	93	23
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:96:12	@typescript-eslint/no-unused-vars	unusedVar	'message' is defined but never used.	end	96	19
@@ -417,11 +417,11 @@ tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:113:7	@typescript-e
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:138:9	@typescript-eslint/no-unused-vars	unusedVar	'resource' is assigned a value but never used.	end	138	17
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/local/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type.	end	166	15
 tests/rules/@typescript-eslint/no-unused-vars/merged-exports/cases.ts:4:7	@typescript-eslint/no-unused-vars	unusedVar	'Merged' is assigned a value but never used.	end	4	13
 tests/rules/@typescript-eslint/no-unused-vars/merged-exports/cases.ts:8:7	@typescript-eslint/no-unused-vars	unusedVar	'MergedInterface' is assigned a value but never used.	end	8	22
@@ -449,14 +449,14 @@ tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:15:8	@typesc
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	suggestion	removeUnusedVar	Remove unused variable "multi1".	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:37:5	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredVar' is assigned a value but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	37	16
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	44	14
@@ -471,8 +471,8 @@ tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:62:63	@types
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:65:18	@typescript-eslint/no-unused-vars	unusedVar	'args' is defined but never used. Allowed unused args must match /c$/u.	end	65	22
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:76:43	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used. Allowed unused args must match /c$/u.	end	76	49
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:90:10	@typescript-eslint/no-unused-vars	unusedVar	'error' is defined but never used.	end	90	15
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:93:10	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredError' is defined but never used.	end	93	23
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:96:12	@typescript-eslint/no-unused-vars	unusedVar	'message' is defined but never used.	end	96	19
@@ -486,11 +486,11 @@ tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:113:7	@types
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:138:9	@typescript-eslint/no-unused-vars	unusedVar	'resource' is assigned a value but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	138	17
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/pattern-text/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type. Allowed unused vars must match /^unused\\/|[/]$|\\u2028|\\n/u.	end	166	15
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:1:11	@typescript-eslint/no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.	end	1	25
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:1:27	@typescript-eslint/no-unused-vars	unusedVar	'usedGlobal' is defined but never used.	end	1	37
@@ -509,14 +509,14 @@ tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:15:8	@typescr
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "multi1".	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used. Allowed unused vars must match /^_/u.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type. Allowed unused vars must match /^_/u.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used. Allowed unused vars must match /^_/u.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:38:7	@typescript-eslint/no-unused-vars	usedIgnoredVar	'_usedIgnored' is marked as ignored but is used. Used vars must not match /^_/u.	end	38	19
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	44	14
@@ -530,8 +530,8 @@ tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:62:60	@typesc
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:65:18	@typescript-eslint/no-unused-vars	unusedVar	'args' is defined but never used. Allowed unused args must match /^_/u.	end	65	22
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:76:43	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used. Allowed unused args must match /^_/u.	end	76	49
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used. Allowed unused vars must match /^_/u.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used. Allowed unused vars must match /^_/u.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used. Allowed unused vars must match /^_/u.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:90:10	@typescript-eslint/no-unused-vars	unusedVar	'error' is defined but never used. Allowed unused caught errors must match /^_/u.	end	90	15
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:96:12	@typescript-eslint/no-unused-vars	unusedVar	'message' is defined but never used. Allowed unused caught errors must match /^_/u.	end	96	19
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:99:15	@typescript-eslint/no-unused-vars	unusedVar	'dropped' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	99	22
@@ -544,11 +544,11 @@ tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:113:7	@typesc
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used. Allowed unused vars must match /^_/u.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used. Allowed unused vars must match /^_/u.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used. Allowed unused vars must match /^_/u.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used. Allowed unused vars must match /^_/u.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used. Allowed unused vars must match /^_/u.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:138:9	@typescript-eslint/no-unused-vars	unusedVar	'resource' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	138	17
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used. Allowed unused vars must match /^_/u.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used. Allowed unused vars must match /^_/u.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/report-used/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type. Allowed unused vars must match /^_/u.	end	166	15
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:1:11	@typescript-eslint/no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.	end	1	25
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:1:27	@typescript-eslint/no-unused-vars	unusedVar	'usedGlobal' is defined but never used.	end	1	37
@@ -567,14 +567,14 @@ tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:15:8	@typescript-
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "multi1".	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used. Allowed unused vars must match /^_/u.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type. Allowed unused vars must match /^_/u.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used. Allowed unused vars must match /^_/u.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	44	14
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:51:10	@typescript-eslint/no-unused-vars	unusedVar	'unusedFunction' is defined but never used. Allowed unused vars must match /^_/u.	end	51	24
@@ -590,8 +590,8 @@ tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:66:16	@typescript
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:74:39	@typescript-eslint/no-unused-vars	unusedVar	'unusedParam' is defined but never used. Allowed unused args must match /^_/u.	end	74	50
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:76:43	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used. Allowed unused args must match /^_/u.	end	76	49
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used. Allowed unused vars must match /^_/u.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used. Allowed unused vars must match /^_/u.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used. Allowed unused vars must match /^_/u.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:90:10	@typescript-eslint/no-unused-vars	unusedVar	'error' is defined but never used. Allowed unused caught errors must match /^_/u.	end	90	15
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:96:12	@typescript-eslint/no-unused-vars	unusedVar	'message' is defined but never used. Allowed unused caught errors must match /^_/u.	end	96	19
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:101:9	@typescript-eslint/no-unused-vars	unusedVar	'alone' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	101	14
@@ -602,11 +602,11 @@ tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:113:7	@typescript
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used. Allowed unused vars must match /^_/u.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used. Allowed unused vars must match /^_/u.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used. Allowed unused vars must match /^_/u.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used. Allowed unused vars must match /^_/u.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used. Allowed unused vars must match /^_/u.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:138:9	@typescript-eslint/no-unused-vars	unusedVar	'resource' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	138	17
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used. Allowed unused vars must match /^_/u.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used. Allowed unused vars must match /^_/u.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/someday/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type. Allowed unused vars must match /^_/u.	end	166	15
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:1:11	@typescript-eslint/no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.	end	1	25
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:1:27	@typescript-eslint/no-unused-vars	unusedVar	'usedGlobal' is defined but never used.	end	1	37
@@ -625,14 +625,14 @@ tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:15:8	@typesc
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:15:17	@typescript-eslint/no-unused-vars	unusedVar	'both2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	563	599		end	15	22
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:17:3	@typescript-eslint/no-unused-vars	unusedVar	'multi1' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "multi1".	610	617		end	17	9
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:18:3	@typescript-eslint/no-unused-vars	unusedVar	'multi2' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	599	642		end	18	9
-tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	end	21	16
+tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:21:6	@typescript-eslint/no-unused-vars	unusedVar	'FromTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "FromTypeof".	689	726		end	21	16
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:24:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedConst' is assigned a value but never used.	end	24	18
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:26:1	@typescript-eslint/no-unused-vars	unusedVar	'assigned' is assigned a value but never used.	end	26	9
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:28:1	@typescript-eslint/no-unused-vars	unusedVar	'incremented' is assigned a value but never used.	end	28	12
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:30:1	@typescript-eslint/no-unused-vars	unusedVar	'selfAssigned' is assigned a value but never used.	end	30	13
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:32:1	@typescript-eslint/no-unused-vars	unusedVar	'compound' is assigned a value but never used.	end	32	9
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:33:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'onlyAsType' is assigned a value but only used as a type.	end	33	17
-tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	end	34	16
+tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:34:6	@typescript-eslint/no-unused-vars	unusedVar	'UsesTypeof' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UsesTypeof".	1009	1046		end	34	16
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:37:5	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredVar' is assigned a value but never used.	end	37	16
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:42:3	@typescript-eslint/no-unused-vars	unusedVar	'inLoop' is assigned a value but never used.	end	42	9
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:44:5	@typescript-eslint/no-unused-vars	unusedVar	'laterRead' is assigned a value but never used.	end	44	14
@@ -648,8 +648,8 @@ tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:62:63	@types
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:65:18	@typescript-eslint/no-unused-vars	unusedVar	'args' is defined but never used.	end	65	22
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:76:43	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used.	end	76	49
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:81:18	@typescript-eslint/no-unused-vars	unusedVar	'declared' is defined but never used.	end	81	26
-tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	end	82	8
-tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	end	83	14
+tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:82:6	@typescript-eslint/no-unused-vars	unusedVar	'Fn' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Fn".	2177	2212		end	82	8
+tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:83:11	@typescript-eslint/no-unused-vars	unusedVar	'Sig' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Sig".	2212	2261		end	83	14
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:90:10	@typescript-eslint/no-unused-vars	unusedVar	'error' is defined but never used.	end	90	15
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:93:10	@typescript-eslint/no-unused-vars	unusedVar	'_ignoredError' is defined but never used.	end	93	23
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:96:12	@typescript-eslint/no-unused-vars	unusedVar	'message' is defined but never used.	end	96	19
@@ -661,11 +661,48 @@ tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:112:7	@types
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:118:7	@typescript-eslint/no-unused-vars	unusedVar	'SelfUse' is defined but never used.	end	118	14
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:123:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedEnum' is defined but never used.	end	123	16
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:126:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedNamespace' is defined but never used.	end	126	26
-tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	end	129	16
-tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	end	130	26
+tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:129:6	@typescript-eslint/no-unused-vars	unusedVar	'UnusedType' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedType".	3111	3137		end	129	16
+tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:130:11	@typescript-eslint/no-unused-vars	unusedVar	'UnusedInterface' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "UnusedInterface".	3137	3197		end	130	26
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used.	end	143	26
-tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	end	155	19
+tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.	suggestion	removeUnusedVar	Remove unused variable "Hidden".	3704	3726		end	155	19
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type.	end	166	15
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:2:10	@typescript-eslint/no-unused-vars	usedIgnoredVar	'_used' is marked as ignored but is used. Used vars must not match /^_/u.	end	2	15
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:2:17	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "unused".	103	111		end	2	23
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:3:8	@typescript-eslint/no-unused-vars	usedIgnoredVar	'_default' is marked as ignored but is used. Used vars must not match /^_/u.	end	3	16
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:3:20	@typescript-eslint/no-unused-vars	unusedVar	'alone' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "alone".	156	167		end	3	25
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:4:13	@typescript-eslint/no-unused-vars	usedIgnoredVar	'_namespace' is marked as ignored but is used. Used vars must not match /^_/u.	end	4	23
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:8:11	@typescript-eslint/no-unused-vars	unusedVar	'Alone' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Alone".	264	294		end	8	16
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:9:11	@typescript-eslint/no-unused-vars	unusedVar	'Lines' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Lines".	294	338		end	9	16
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:13:6	@typescript-eslint/no-unused-vars	unusedVar	'Alias' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Alias".	338	359		end	13	11
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:14:6	@typescript-eslint/no-unused-vars	unusedVar	'LongAlias' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "LongAlias".	359	393		end	14	15
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:17:6	@typescript-eslint/no-unused-vars	unusedVar	'First' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "First".	393	408		end	17	11
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:17:22	@typescript-eslint/no-unused-vars	unusedVar	'Second' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Second".	409	425		end	17	28
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:18:19	@typescript-eslint/no-unused-vars	unusedVar	'Commented' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Commented".	439	458		end	18	28
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:19:6	@typescript-eslint/no-unused-vars	unusedVar	'After' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "After".	459	474		end	19	11
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:20:8	@typescript-eslint/no-unused-vars	unusedVar	'Indented' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Indented".	484	517		end	20	16
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:21:19	@typescript-eslint/no-unused-vars	unusedVar	'DeclaredInterface' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "DeclaredInterface".	517	556		end	21	36
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:22:14	@typescript-eslint/no-unused-vars	unusedVar	'DeclaredAlias' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "DeclaredAlias".	556	588		end	22	27
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:23:11	@typescript-eslint/no-unused-vars	unusedVar	'Merged' is defined but never used. Allowed unused vars must match /^_/u.	end	23	17
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:26:6	@typescript-eslint/no-unused-vars	usedIgnoredVar	'_UsedType' is marked as ignored but is used. Used vars must not match /^_/u.	end	26	15
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:28:11	@typescript-eslint/no-unused-vars	unusedVar	'Recursive' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Recursive".	739	786		end	28	20
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:29:6	@typescript-eslint/no-unused-vars	unusedVar	'RecursiveAlias' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "RecursiveAlias".	786	835		end	29	20
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:30:11	@typescript-eslint/no-unused-vars	unusedVar	'Generic' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Generic".	835	870		end	30	18
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:30:19	@typescript-eslint/no-unused-vars	unusedVar	'T' is defined but never used. Allowed unused vars must match /^_/u.	end	30	20
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:31:6	@typescript-eslint/no-unused-vars	unusedVar	'Mapped' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Mapped".	870	914		end	31	12
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:32:7	@typescript-eslint/no-unused-vars	unusedVar	'Both' is defined but never used. Allowed unused vars must match /^_/u.	end	32	11
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:34:7	@typescript-eslint/no-unused-vars	unusedVar	'value' is assigned a value but never used. Allowed unused vars must match /^_/u.	end	34	12
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:36:6	@typescript-eslint/no-unused-vars	unusedVar	'Unused' is defined but never used. Allowed unused vars must match /^_/u.	end	36	12
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:37:11	@typescript-eslint/no-unused-vars	unusedVar	'Space' is defined but never used. Allowed unused vars must match /^_/u.	end	37	16
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:38:13	@typescript-eslint/no-unused-vars	unusedVar	'Inside' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Inside".	1031	1053		end	38	19
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:39:8	@typescript-eslint/no-unused-vars	unusedVar	'InsideAlias' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "InsideAlias".	1053	1077		end	39	19
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:42:10	@typescript-eslint/no-unused-vars	unusedVar	'outer' is defined but never used. Allowed unused vars must match /^_/u.	end	42	15
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:43:13	@typescript-eslint/no-unused-vars	unusedVar	'Local' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Local".	1131	1152		end	43	18
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:44:8	@typescript-eslint/no-unused-vars	unusedVar	'LocalAlias' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "LocalAlias".	1152	1175		end	44	18
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:45:17	@typescript-eslint/no-unused-vars	unusedVar	'InBlock' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "InBlock".	1186	1203		end	45	24
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:46:8	@typescript-eslint/no-unused-vars	unusedVar	'É' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "É".	1208	1221		end	46	9
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:46:22	@typescript-eslint/no-unused-vars	unusedVar	'AfterÉ' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "AfterÉ".	1222	1238		end	46	28
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:49:16	@typescript-eslint/no-unused-vars	unusedVar	'InCase' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "InCase".	1264	1280		end	49	22
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:58:6	@typescript-eslint/no-unused-vars	unusedVar	'Last' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Last".	1406	1420		end	58	10
 tests/rules/@typescript-eslint/no-unused-vars/vue-both-scripts/cases.vue:15:7	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	15	13
 tests/rules/@typescript-eslint/no-unused-vars/vue-setup-only/cases.vue:3:14	@typescript-eslint/no-unused-vars	unusedVar	'e' is defined but never used.	end	3	15
 tests/rules/@typescript-eslint/no-unused-vars/vue-setup-only/cases.vue:4:17	@typescript-eslint/no-unused-vars	unusedVar	'a' is defined but never used.	end	4	18

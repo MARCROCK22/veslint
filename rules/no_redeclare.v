@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_kind, node_start }
 
-// Port of the `no-redeclare` rule of typescript-eslint 8.72.2 (its own version of ESLint's rule),
+// Port of the `no-redeclare` rule of typescript-eslint 8.77.0 (its own version of ESLint's rule),
 // with its options `builtinGlobals` and `ignoreDeclarationMerge`: the variables of the scopes of the
 // Program (global and module), of functions, blocks, loops and switches, with their definitions
 // from the scope tree and the ESTree types of their parents.

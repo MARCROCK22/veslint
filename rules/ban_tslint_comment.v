@@ -3,7 +3,7 @@ module rules
 import jsregexp
 import time
 
-// Port of the `ban-tslint-comment` rule of typescript-eslint 8.72.2, with its fix. The regular
+// Port of the `ban-tslint-comment` rule of typescript-eslint 8.77.0, with its fix. The regular
 // expression runs on the UTF-16 units of the comments, as in JavaScript.
 
 const btslc_messages = {

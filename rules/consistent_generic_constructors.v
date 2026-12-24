@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { has_child_kind, node_end, node_field, node_kind, node_parent, node_start }
 
-// Port of the `consistent-generic-constructors` rule of typescript-eslint 8.72.2, with its option
+// Port of the `consistent-generic-constructors` rule of typescript-eslint 8.77.0, with its option
 // ('constructor' or 'type-annotation') and its fixes. Like the original, it reads the parser
 // option `isolatedDeclarations` of the configuration.
 
@@ -178,21 +178,26 @@ fn (mut c Checker) cgc_is_builtin_array(root C.vt_node, name C.vt_node) bool {
 }
 
 // cgc_annotation_offset ports getIDToAttachAnnotation: after the id or the pattern (after its `?`
-// for an optional parameter, which the ESTree pattern includes), after the key of a property, or
-// after the token that follows a computed key.
+// for an optional parameter, which the ESTree pattern includes), after the key of a property (or
+// the token that follows a computed one), and after the `?` of an optional property.
 fn (mut c Checker) cgc_annotation_offset(site CgcSite) int {
 	node := site.node
 	match node_kind(node) {
 		'public_field_definition' {
 			key := node_field(node, 'name') or { return node_end(node) }
-			if node_kind(key) != 'computed_property_name' {
-				return node_end(key)
+			mut key_end := node_end(key)
+			if node_kind(key) == 'computed_property_name' {
+				expression := unwrap_parens(first_named(key) or { return key_end })
+				token := c.source_tokens(node).after(node_end(expression), false) or {
+					return key_end
+				}
+				key_end = token.end
 			}
-			expression := unwrap_parens(first_named(key) or { return node_end(key) })
-			token := c.source_tokens(node).after(node_end(expression), false) or {
-				return node_end(key)
+			if !has_child_kind(node, '?') {
+				return key_end
 			}
-			return token.end
+			question := c.source_tokens(node).after(key_end, false) or { return key_end }
+			return question.end
 		}
 		'variable_declarator' {
 			id := node_field(node, 'name') or { return node_end(node) }
@@ -227,7 +232,10 @@ fn (mut c Checker) cgc_constructor_fixes(annotation C.vt_node, type_arguments C.
 		if comment.start >= node_start(type_arguments) && comment.end <= node_end(type_arguments) {
 			continue
 		}
-		fixes << fix_insert_after(callee, c.token_text(comment))
+		// A line comment runs to the end of the line, so it needs a line break to keep the type
+		// arguments out of it.
+		suffix := if comment.kind == .line_comment { '\n' } else { '' }
+		fixes << fix_insert_after(callee, c.token_text(comment) + suffix)
 	}
 	fixes << fix_insert_after(callee, c.text(type_arguments))
 	if !has_parens {

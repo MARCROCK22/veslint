@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/prefer-literal-enum-member", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/prefer-literal-enum-member.test.ts"],
+{"rule": "@typescript-eslint/prefer-literal-enum-member", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/prefer-literal-enum-member.test.ts"],
 "messages": {"notLiteral":"Explicit enum value must only be a literal value (string or number).","notLiteralOrBitwiseExpression":"Explicit enum value must only be a literal value (string or number) or a bitwise expression."},
 "cases": [
 {"id":"prefer-literal-enum-member/v0","kind":"valid","code":"\nenum ValidRegex {\n  A = /test/,\n}\n    ","file":"file.ts","tsconfig":null},

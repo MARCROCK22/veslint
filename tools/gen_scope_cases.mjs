@@ -179,7 +179,7 @@ function analyze(file) {
     },
     linterOptions: setup.linterOptions ?? {},
     compilerOptions: compilerOptions
-      ? Object.fromEntries(['lib', 'target', 'jsxFactory', 'jsxFragmentFactory'].filter(key => compilerOptions[key] !== undefined).map(key => [key, compilerOptions[key]]))
+      ? Object.fromEntries(['lib', 'target', 'jsx', 'jsxFactory', 'jsxFragmentFactory'].filter(key => compilerOptions[key] !== undefined).map(key => [key, compilerOptions[key]]))
       : null,
     scopes,
     global: {
