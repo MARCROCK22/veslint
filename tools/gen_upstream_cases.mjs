@@ -318,6 +318,7 @@ function overlay(source) {
   // leaves its target alone).
   for (const [name, target] of Object.entries(source.extra ?? {})) {
     fs.rmSync(path.join(nm, name), { force: true });
+    fs.mkdirSync(path.dirname(path.join(nm, name)), { recursive: true });
     fs.symlinkSync(realDir(target), path.join(nm, name));
   }
   stub('@typescript-eslint/rule-tester', 'rule-tester.mjs');
