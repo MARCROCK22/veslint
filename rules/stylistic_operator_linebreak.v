@@ -3,7 +3,7 @@ module rules
 import estree
 import json2
 
-// Port of the `operator-linebreak` rule of @stylistic/eslint-plugin 6.0.1 (`"after"`, `"before"`,
+// Port of the `operator-linebreak` rule of @stylistic/eslint-plugin 6.1.1 (`"after"`, `"before"`,
 // `"none"` or null, and `overrides` per operator, `"ignore"` among them), with its fixes, for
 // vue/operator-linebreak (vue_wrap.v), which has it as its base and not as a rule of its own. With
 // `c.vue_wrap_core` it gives what ESLint core's operator-linebreak gives: the node types of
@@ -139,8 +139,10 @@ fn (c &Checker) solb_validate(x SolbCtx, node int, right_side int, operator stri
 	right := x.tokens.after(op_token.end, false) or { return }
 	override := x.options.overrides[operator] or { '' }
 	mut style := if override != '' { override } else { x.options.global }
-	if !x.core && style != 'ignore' && t.typ(node) == .ts_type_alias_declaration
-		&& c.token_text(right) in ['|', '&'] {
+	// The `=` of a type alias stays next to its leading `|` or `&`, unless `overrides` has it as
+	// `before`.
+	if !x.core && override != 'before' && style != 'ignore'
+		&& t.typ(node) == .ts_type_alias_declaration && c.token_text(right) in ['|', '&'] {
 		style = 'after'
 	}
 	same_left := sty_same_line(t, left, op_token)
