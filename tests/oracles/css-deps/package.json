@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "description": "ESLint with @eslint/css, and what the tests of @eslint/css import",
+  "dependencies": {
+    "@eslint/css": "2.0.1",
+    "@eslint/css-tree": "4.1.5",
+    "@eslint/plugin-kit": "0.7.3",
+    "dedent": "1.7.0",
+    "eslint": "10.17.0",
+    "tailwind-csstree": "0.4.0"
+  }
+}

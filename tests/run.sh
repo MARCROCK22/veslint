@@ -263,7 +263,7 @@ check_rule() { # directory of the rule
 	local dir=$1 rule out code cases
 	rule=${dir#tests/rules/}
 	out=${rule//\//__}
-	mapfile -t cases < <(find "$dir" -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte | sorted)
+	mapfile -t cases < <(find "$dir" -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css | sorted)
 	code=0
 	lint_cases "$rule" "${cases[@]}" || code=$?
 	message_paths "$rule" "$TMP/$out.out"
@@ -1348,7 +1348,7 @@ fi
 phase "directives, --fix, configurations and the command line"
 # `eslint --print-config`: numeric severities, the core require-await rule turned off and rules of
 # other plugins), with every rule of tests/rules and its default options.
-mapfile -t all_cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte | sorted)
+mapfile -t all_cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css | sorted)
 [[ $seyfert_skipped -eq 0 ]] || mapfile -t all_cases < <(printf '%s\n' "${all_cases[@]}" | grep -v '^tests/rules/seyfert/')
 cat > "$TMP/all.json" << 'JSON'
 {"rules": {
@@ -2086,6 +2086,12 @@ if tests/upstream/seyfert/setup.sh "$TMP/upstream-seyfert" 2> "$TMP/upstream-sey
 	upstream_check "@slipher/eslint-plugin's own tests" "$TMP/upstream-seyfert" "$TMP/upstream-seyfert-configs" "${seyfert_upstream[@]}"
 else
 	echo "skip   @slipher/eslint-plugin's own tests: $(cat "$TMP/upstream-seyfert-setup.err")"
+fi
+# @eslint/css's own tests: each case is a file.css of an empty directory.
+mapfile -t css_upstream < <([[ -d tests/rules/css ]] && upstream_rules_of css)
+if [[ ${#css_upstream[@]} -gt 0 ]]; then
+	mkdir "$TMP/upstream-css"
+	upstream_check "@eslint/css's own tests" "$TMP/upstream-css" "$TMP/upstream-css-configs" "${css_upstream[@]}"
 fi
 if [[ ${#import_x_upstream[@]} -gt 0 ]]; then
 	if tests/upstream/import-x/setup.sh "$TMP/upstream-import-x" 2> "$TMP/upstream-import-x-setup.err"; then

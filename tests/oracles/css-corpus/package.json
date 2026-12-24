@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "description": "Published stylesheets, which tools/css_parse_diff.mjs parses with css-tree and with veslint",
+  "dependencies": {
+    "animate.css": "4.1.1",
+    "bootstrap": "5.3.8",
+    "bulma": "1.0.4",
+    "font-awesome": "4.7.0",
+    "milligram": "1.4.1",
+    "normalize.css": "8.0.1",
+    "open-props": "1.7.23",
+    "postcss-parser-tests": "8.10.0",
+    "purecss": "3.1.0",
+    "tailwindcss": "4.3.5",
+    "water.css": "2.1.1"
+  }
+}
