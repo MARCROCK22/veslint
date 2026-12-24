@@ -156,9 +156,15 @@ fn (mut c Checker) lint_ban_ts_comment(root C.vt_node, abs_path string, mut stat
 			first_statement_line, _ = t.line_column(t.nodes[body[0]].start)
 		}
 	}
-	tokens := c.source_tokens(root)
+	if c.is_svelte() {
+		// The statements of its Program are the nodes of the document.
+		nodes := c.svelte.doc.nodes
+		if nodes[0].children.len > 0 {
+			first_statement_line, _ = t.line_column(nodes[nodes[0].children[0]].start)
+		}
+	}
 	mut checked := 0
-	for comment in tokens.comments {
+	for comment in c.file_comments(root) {
 		checked++
 		is_line := comment.kind == .line_comment
 		value := if comment.kind == .block_comment {
