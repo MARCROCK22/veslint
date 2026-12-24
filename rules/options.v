@@ -569,6 +569,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		stylistic_jsx_self_closing_comp { sjsc_options(options)! }
 		stylistic_jsx_tag_spacing { sjts_options(options)! }
 		stylistic_jsx_wrap_multilines { sjwm_options(options)! }
+		unicorn_class_reference_in_static_methods { uncrs_options(options)! }
+		unicorn_consistent_class_member_order { unccm_options(options)! }
 		else { return false }
 	}
 	return true

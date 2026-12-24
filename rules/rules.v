@@ -1191,6 +1191,12 @@ pub const stylistic_jsx_shorthand_boolean = '@stylistic/jsx-shorthand-boolean'
 pub const stylistic_jsx_shorthand_fragment = '@stylistic/jsx-shorthand-fragment'
 pub const stylistic_jsx_tag_spacing = '@stylistic/jsx-tag-spacing'
 pub const stylistic_jsx_wrap_multilines = '@stylistic/jsx-wrap-multilines'
+pub const unicorn_class_reference_in_static_methods = 'unicorn/class-reference-in-static-methods'
+pub const unicorn_consistent_class_member_order = 'unicorn/consistent-class-member-order'
+pub const unicorn_no_undeclared_class_members = 'unicorn/no-undeclared-class-members'
+pub const unicorn_prefer_private_class_fields = 'unicorn/prefer-private-class-fields'
+pub const unicorn_no_this_outside_of_class = 'unicorn/no-this-outside-of-class'
+pub const unicorn_no_incomplete_accessor_override = 'unicorn/no-incomplete-accessor-override'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1559,15 +1565,17 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex,
-	stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
+	stylistic_wrap_regex, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
 	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
 	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
 	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
 	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
 	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
 	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines]
+	stylistic_jsx_wrap_multilines, unicorn_class_reference_in_static_methods,
+	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
+	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
+	unicorn_no_incomplete_accessor_override]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1893,15 +1901,17 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex,
-	stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
+	stylistic_wrap_regex, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
 	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
 	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
 	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
 	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
 	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
 	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines]
+	stylistic_jsx_wrap_multilines, unicorn_class_reference_in_static_methods,
+	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
+	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
+	unicorn_no_incomplete_accessor_override]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3099,6 +3109,12 @@ pub const default_options = {
 	stylistic_jsx_shorthand_fragment:                       '[]'
 	stylistic_jsx_tag_spacing:                              '[{"closingSlash":"never","beforeSelfClosing":"always","afterOpening":"never","beforeClosing":"allow"}]'
 	stylistic_jsx_wrap_multilines:                          '[{"declaration":"parens","assignment":"parens","return":"parens","arrow":"parens","condition":"ignore","logical":"ignore","prop":"ignore","propertyValue":"ignore"}]'
+	unicorn_class_reference_in_static_methods:              '[{"preferThis":true,"preferSuper":true}]'
+	unicorn_consistent_class_member_order:                  '[{"order":["static-field","static-block","static-method","private-field","public-field","constructor","private-method","public-method"]}]'
+	unicorn_no_undeclared_class_members:                    '[]'
+	unicorn_prefer_private_class_fields:                    '[]'
+	unicorn_no_this_outside_of_class:                       '[]'
+	unicorn_no_incomplete_accessor_override:                '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4490,6 +4506,12 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_jsx_shorthand_fragment { sjsf_messages }
 		stylistic_jsx_tag_spacing { sjts_messages }
 		stylistic_jsx_wrap_multilines { sjwm_messages }
+		unicorn_class_reference_in_static_methods { uncrs_messages }
+		unicorn_consistent_class_member_order { unccm_messages }
+		unicorn_no_undeclared_class_members { unucm_messages }
+		unicorn_prefer_private_class_fields { unppf_messages }
+		unicorn_no_this_outside_of_class { unthis_messages }
+		unicorn_no_incomplete_accessor_override { uniao_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8391,6 +8413,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		stylistic_jsx_wrap_multilines {
 			return c.lint_stylistic_jsx_wrap_multilines(root, abs_path, mut stats)!
+		}
+		unicorn_class_reference_in_static_methods {
+			return c.lint_unicorn_class_reference_in_static_methods(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_class_member_order {
+			return c.lint_unicorn_consistent_class_member_order(root, abs_path, mut stats)!
+		}
+		unicorn_no_undeclared_class_members {
+			return c.lint_unicorn_no_undeclared_class_members(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_private_class_fields {
+			return c.lint_unicorn_prefer_private_class_fields(root, abs_path, mut stats)!
+		}
+		unicorn_no_this_outside_of_class {
+			return c.lint_unicorn_no_this_outside_of_class(root, abs_path, mut stats)!
+		}
+		unicorn_no_incomplete_accessor_override {
+			return c.lint_unicorn_no_incomplete_accessor_override(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
