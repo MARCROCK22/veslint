@@ -1,6 +1,8 @@
 <script setup lang="ts">
 function use (value?: unknown, other?: unknown) {
-  return [value, other];
+
+  return [other, value];
+
 }
 
 use(1,
@@ -12,13 +14,17 @@ const bound = use.bind(null,
 undefined);
 
 function pick (kind: string | undefined) {
+
   switch (kind) {
+
   case "a":
         case undefined:
   default: {
+
             return copy.length + bound().length;
         }
   }
+
 }
 
 pick("a");

@@ -8,13 +8,13 @@ not compared	g00/src/fixture_type-export.vue	eslint	Parsing error: ',' expected.
 not compared	g04/src/fixture_type-export-only.vue	eslint	Parsing error: ')' expected.
 not compared	g14/src/fixture_syntax-error-script.vue	eslint	Parsing error: Property destructuring pattern expected.
 not compared	g14/src/fixture_syntax-error-setup.vue	eslint	Parsing error: Variable declaration expected.
-not compared	s0081/src/fixture_syntax-error.vue	eslint	Parsing error: Variable declaration expected.
-not compared	s0083/src/fixture_tsx-jsx.vue	eslint	Parsing error: '>' expected.
-not compared	s0692/src/no-undef-components_i6.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
-not compared	s1323/src/script-indent_v52.vue	eslint	Parsing error: Expression expected.
-not compared	s1362/src/script-indent_v93.vue	eslint	Parsing error: Type expected.
-not compared	s1381/src/valid-define-options_i2.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
-not compared	s1382/src/valid-define-options_i3.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
+not compared	s0087/src/fixture_syntax-error.vue	eslint	Parsing error: Variable declaration expected.
+not compared	s0089/src/fixture_tsx-jsx.vue	eslint	Parsing error: '>' expected.
+not compared	s0712/src/no-undef-components_i6.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
+not compared	s1288/src/script-indent_v233.vue	eslint	Parsing error: Expression expected.
+not compared	s1350/src/script-indent_v54.vue	eslint	Parsing error: Type expected.
+not compared	s1407/src/valid-define-options_i2.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
+not compared	s1408/src/valid-define-options_i3.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
 #
 # A rule of ESLint throws on the file: eslint-plugin-vue's no-restricted-component-names reads the
 # `type` of the first argument of a `defineOptions()` without one (an upstream bug).
@@ -26,10 +26,10 @@ only eslint	g00/src/no-use-computed-property-like-method_i10.vue:11:15	@typescri
 only eslint	g07/src/no-use-computed-property-like-method_v13.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	11	25
 only eslint	g15/src/no-use-computed-property-like-method_i9.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	10	25
 only veslint	g00/src/no-use-computed-property-like-method_i10.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	11	25
-only veslint	g06/src/script-indent_v212.vue:4:3	no-import-assign	readonly	'foo' is read-only.	end	4	6
+only veslint	g03/src/script-indent_v91.vue:4:3	no-import-assign	readonly	'foo' is read-only.	end	4	6
 only veslint	g07/src/no-use-computed-property-like-method_v13.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	11	25
 only veslint	g08/src/no-undef-properties_v21.vue:3:22	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	3	34
-only veslint	g10/src/script-indent_i202.vue:4:1	no-import-assign	readonly	'foo' is read-only.	end	4	4
+only veslint	g08/src/script-indent_i90.vue:4:1	no-import-assign	readonly	'foo' is read-only.	end	4	4
 only veslint	g14/src/no-undef-properties_i16.vue:3:22	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	3	35
 only veslint	g15/src/no-use-computed-property-like-method_i9.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	10	25
 #
