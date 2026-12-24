@@ -12,11 +12,11 @@ const smsl_messages = {
 }
 
 const smsl_listening_nodes = ['BreakStatement', 'ClassDeclaration', 'ContinueStatement',
-	'DebuggerStatement', 'DoWhileStatement', 'ExpressionStatement', 'ForInStatement',
-	'ForOfStatement', 'ForStatement', 'FunctionDeclaration', 'IfStatement', 'ImportDeclaration',
-	'LabeledStatement', 'ReturnStatement', 'SwitchStatement', 'ThrowStatement', 'TryStatement',
-	'VariableDeclaration', 'WhileStatement', 'WithStatement', 'ExportNamedDeclaration',
-	'ExportDefaultDeclaration', 'ExportAllDeclaration']
+	'DebuggerStatement', 'DoWhileStatement', 'ExpressionStatement', 'ForInStatement', 'ForOfStatement',
+	'ForStatement', 'FunctionDeclaration', 'IfStatement', 'ImportDeclaration', 'LabeledStatement',
+	'ReturnStatement', 'SwitchStatement', 'ThrowStatement', 'TryStatement', 'VariableDeclaration',
+	'WhileStatement', 'WithStatement', 'ExportNamedDeclaration', 'ExportDefaultDeclaration',
+	'ExportAllDeclaration']
 
 struct SmslOptions {
 	max   int
@@ -95,7 +95,7 @@ fn (mut x SmslCtx) report() {
 		parent := t.nodes[node].parent
 		if (x.c.token_is(previous, ';') || x.c.token_is(previous, '}'))
 			&& (t.typ(parent) == .program
-			|| slay_line(t, t.nodes[parent].start) < slay_line(t, start)) {
+				|| slay_line(t, t.nodes[parent].start) < slay_line(t, start)) {
 			if next := x.tokens.after(previous.end, true) {
 				line := x.c.src[t.line_starts[t.line_of(start)]..]
 				fix = fix_replace_range(previous.end, next.start, '\n' +
