@@ -5,7 +5,7 @@ import json2
 import os
 import time
 
-// Port of the `import-x/no-import-module-exports` rule of eslint-plugin-import-x 4.20.1, with its option.
+// Port of the `import-x/no-import-module-exports` rule of eslint-plugin-import-x 4.20.4, with its option.
 // ESLint moves nothing here, although the rule says it has a fix.
 
 const ix_no_import_module_exports_messages = {

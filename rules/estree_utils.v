@@ -69,8 +69,8 @@ fn es_tree_static_property_name(t &estree.EsTree, node int) ?string {
 		.chain_expression {
 			return es_tree_static_property_name(t, t.node(node, .expression) or { -1 })
 		}
-		.property, .property_definition, .method_definition, .ts_property_signature,
-		.ts_method_signature {
+		.property, .property_definition, .method_definition, .accessor_property,
+		.ts_property_signature, .ts_method_signature {
 			t.node(node, .key)?
 		}
 		.member_expression {
@@ -125,7 +125,7 @@ fn (c &Checker) es_tree_function_name(t &estree.EsTree, node int) string {
 	mut tokens := []string{}
 	key := if parent >= 0 { t.node(parent, .key) or { -1 } } else { -1 }
 	computed := parent >= 0 && (t.flag(parent, .computed) or { false })
-	if ptyp in [.method_definition, .property_definition]
+	if ptyp in [.method_definition, .property_definition, .accessor_property]
 		|| ntyp in [.ts_property_signature, .ts_method_signature] {
 		if t.flag(parent, .static_) or { false } {
 			tokens << 'static'
@@ -156,7 +156,7 @@ fn (c &Checker) es_tree_function_name(t &estree.EsTree, node int) string {
 			'set' { 'setter' }
 			else { 'method' }
 		}
-	} else if ptyp == .property_definition {
+	} else if ptyp in [.property_definition, .accessor_property] {
 		tokens << 'method'
 	} else {
 		if ntyp == .arrow_function_expression {
@@ -165,7 +165,7 @@ fn (c &Checker) es_tree_function_name(t &estree.EsTree, node int) string {
 		tokens << 'function'
 	}
 	id := t.node(node, .id) or { -1 }
-	if ptyp in [.property, .method_definition, .property_definition] {
+	if ptyp in [.property, .method_definition, .property_definition, .accessor_property] {
 		if !computed && key >= 0 && t.typ(key) == .private_identifier {
 			tokens << '#${t.string_of(key, .name) or { '' }}'
 		} else if name := es_tree_static_property_name(t, parent) {
@@ -187,14 +187,14 @@ fn (c &Checker) es_tree_position(t &estree.EsTree, node int) Ident {
 }
 
 // es_tree_function_head ports getFunctionHeadLoc: from the Property, MethodDefinition,
-// PropertyDefinition, TSPropertySignature or TSMethodSignature the function is the value of (or
-// the function) to the opening paren of its parameters, or the `=>` of an arrow function or of a
-// TSFunctionType.
+// PropertyDefinition, AccessorProperty, TSPropertySignature or TSMethodSignature the function is
+// the value of (or the function) to the opening paren of its parameters, or the `=>` of an arrow
+// function or of a TSFunctionType.
 fn (mut c Checker) es_tree_function_head(t &estree.EsTree, node int) Ident {
 	parent := t.nodes[node].parent
 	if parent >= 0 && t.typ(parent) in [.property, .method_definition, .property_definition,
-		.ts_property_signature, .ts_method_signature] {
-		return c.position_range(t.nodes[parent].start, c.es_tree_params_paren(t, node))
+		.accessor_property, .ts_property_signature, .ts_method_signature] {
+		return c.position_range(t.nodes[parent].start, c.es_tree_opening_paren(t, node))
 	}
 	// An arrow function, or a TSFunctionType: the `=>` before its body or its return type.
 	arrow_before := if t.typ(node) == .arrow_function_expression {
@@ -208,29 +208,47 @@ fn (mut c Checker) es_tree_function_head(t &estree.EsTree, node int) Ident {
 	} else {
 		none
 	}
-	if t.typ(node) in [.arrow_function_expression, .ts_function_type] {
-		if body := arrow_before {
-			tokens := c.source_tokens(t.nodes[t.root].ts)
-			mut at := t.nodes[body].start
-			for {
-				token := tokens.before(at, false) or { break }
-				if c.src[token.start..token.end] == '=>' {
-					return c.position_range(token.start, token.end)
-				}
-				at = token.start
-			}
+	if body := arrow_before {
+		if arrow := c.es_tree_arrow_before(t, body) {
+			return arrow
 		}
 	}
-	return c.position_range(t.nodes[node].start, c.es_tree_params_paren(t, node))
+	return c.position_range(t.nodes[node].start, c.es_tree_opening_paren(t, node))
 }
 
-// es_tree_params_paren ports the start of getOpeningParenOfParams: the `(` of the parameters (the
-// first one after the id, or in the function), or, for an arrow function with a single parameter
-// without parentheses, the parameter.
-fn (mut c Checker) es_tree_params_paren(t &estree.EsTree, node int) int {
+// es_tree_arrow_before is the place of the `=>` before a node: the body of an arrow function, or
+// the return type of a TSFunctionType.
+fn (mut c Checker) es_tree_arrow_before(t &estree.EsTree, body int) ?Ident {
 	tokens := c.source_tokens(t.nodes[t.root].ts)
+	mut at := t.nodes[body].start
+	for {
+		token := tokens.before(at, false)?
+		if c.src[token.start..token.end] == '=>' {
+			return c.position_range(token.start, token.end)
+		}
+		at = token.start
+	}
+	return none
+}
+
+// es_tree_opening_paren ports the start of getOpeningParenOfParams of ESLint's ast-utils: as
+// es_tree_params_paren, but the `(` after the type parameters, which may have others.
+fn (mut c Checker) es_tree_opening_paren(t &estree.EsTree, node int) int {
 	params := t.list(node, .params) or { []int{} }
 	if t.typ(node) == .arrow_function_expression && params.len == 1 {
+		return c.es_tree_params_paren(t, node)
+	}
+	type_parameters := t.node(node, .type_parameters) or { return c.es_tree_params_paren(t, node) }
+	return c.es_tree_paren_after(t, node, t.nodes[type_parameters].end)
+}
+
+// es_tree_params_paren ports the start of getOpeningParenOfParams of eslint-utils and of
+// typescript-eslint: the `(` of the parameters (the first one after the id, or in the function),
+// or, for an arrow function with a single parameter without parentheses, the parameter.
+fn (mut c Checker) es_tree_params_paren(t &estree.EsTree, node int) int {
+	params := t.list(node, .params) or { []int{} }
+	if t.typ(node) == .arrow_function_expression && params.len == 1 {
+		tokens := c.source_tokens(t.nodes[t.root].ts)
 		arg := t.nodes[params[0]].start
 		if before := tokens.before(arg, false) {
 			if c.src[before.start..before.end] == '(' {
@@ -239,7 +257,17 @@ fn (mut c Checker) es_tree_params_paren(t &estree.EsTree, node int) int {
 		}
 		return arg
 	}
-	mut at := if id := t.node(node, .id) { t.nodes[id].end } else { t.nodes[node].start }
+	return c.es_tree_paren_after(t, node, if id := t.node(node, .id) {
+		t.nodes[id].end
+	} else {
+		t.nodes[node].start
+	})
+}
+
+// es_tree_paren_after is the start of the first `(` of the function from an offset.
+fn (mut c Checker) es_tree_paren_after(t &estree.EsTree, node int, from int) int {
+	tokens := c.source_tokens(t.nodes[t.root].ts)
+	mut at := from
 	for {
 		token := tokens.after(at, false) or { break }
 		if token.start >= t.nodes[node].end {

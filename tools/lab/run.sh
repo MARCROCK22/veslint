@@ -71,6 +71,11 @@ build() {
 		finish 1
 	fi
 	grep -E '^time' "$out/build.txt"
+	# `make veslint` (-prod) does not build with it, where this build only warns.
+	if grep -A4 -F 'duplicate of a const name' "$out/build.txt"; then
+		echo 'FAIL   a variable has the name of a constant of its module: make veslint does not build'
+		failed=1
+	fi
 	# The warnings of the files of the branch.
 	local file
 	for file in "${v_files[@]}"; do
@@ -283,7 +288,14 @@ upcmp_rule() {
 	return $code
 }
 upcmp() {
+	local rule
 	build
+	# The packages of the clone of eslint-plugin-vue, which the generator links.
+	for rule in "$@"; do
+		if [[ $rule == vue/* && ! -d build/upstream/vue/node_modules/@stylistic/eslint-plugin ]]; then
+			bun tools/gen_upstream_cases.mjs "$rule" > /dev/null
+		fi
+	done
 	step 'upcmp' each upcmp_rule "$@"
 }
 

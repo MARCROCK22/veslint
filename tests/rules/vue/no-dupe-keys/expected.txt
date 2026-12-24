@@ -8,3 +8,4 @@ tests/rules/vue/no-dupe-keys/setup/cases.vue:7:7	vue/no-dupe-keys	duplicateKey	D
 tests/rules/vue/no-dupe-keys/setup/cases.vue:8:1	vue/no-dupe-keys	duplicateKey	Duplicate key 'd'. May cause name collision in script or template tag.
 tests/rules/vue/no-dupe-keys/setup/cases.vue:10:35	vue/no-dupe-keys	duplicateKey	Duplicate key 'a'. May cause name collision in script or template tag.
 tests/rules/vue/no-dupe-keys/setup/cases.vue:13:7	vue/no-dupe-keys	duplicateKey	Duplicate key 'h'. May cause name collision in script or template tag.
+tests/rules/vue/no-dupe-keys/v10-14/cases.vue:5:7	vue/no-dupe-keys	duplicateKey	Duplicate key 'bar'. May cause name collision in script or template tag.

@@ -1,6 +1,6 @@
 // node tests/rules/upstream_eslint.mjs FIXTURES OUT rule-id...
 //
-// Runs ESLint 10.15.0 with typescript-eslint 8.72.2 (build/eval) on the cases of
+// Runs ESLint 10.17.0 with typescript-eslint 8.77.0 (build/eval) on the cases of
 // tests/rules/<rule>/upstream.json the way typescript-eslint's RuleTester runs its tests: the
 // fixtures directory FIXTURES is one program, the case is the text of its file, parserOptions
 // default to ecmaVersion "latest" and sourceType "module", and unused disable directives are
@@ -36,7 +36,7 @@ const SEYFERT_PLUGIN = path.join(ROOT, 'build/upstream/seyfert/node_modules/@sli
 const seyfert = fs.existsSync(SEYFERT_PLUGIN) ? require(SEYFERT_PLUGIN).plugin : null;
 const unicorn = (await import(require.resolve('eslint-plugin-unicorn'))).default;
 const stylistic = (await import(require.resolve('@stylistic/eslint-plugin'))).default;
-// eslint-plugin-perfectionist 5.13.0, outside build/eval (tests/upstream/README.md).
+// eslint-plugin-perfectionist 5.14.0, outside build/eval (tests/upstream/README.md).
 const perfectionist = (await import(path.join(ROOT, 'build/upstream/perfectionist-deps/node_modules/eslint-plugin-perfectionist/dist/index.js'))).default;
 // The rules of @marcrock22/eslintcf (`marcrock/*`), as build/eval has them.
 const marcrock = (await import(path.join(NM, '@marcrock22/eslint/dist/rules/_.js'))).default;

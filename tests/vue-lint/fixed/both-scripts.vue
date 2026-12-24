@@ -1,6 +1,8 @@
 <script lang="ts">
 async function later (): Promise<number> {
+
     return Promise.resolve(1);
+
 }
 const top = 1;
 </script>

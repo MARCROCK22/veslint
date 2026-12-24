@@ -4,16 +4,16 @@ import time
 import tsgo { TypeResponse }
 import treesitter { has_child_kind, named_children, node_end, node_field, node_kind, node_parent, nodes_of_kinds, position_of }
 
-// Port of the `prefer-return-this-type` rule of typescript-eslint 8.72.2, with its fix (the type
+// Port of the `prefer-return-this-type` rule of typescript-eslint 8.77.0, with its fix (the type
 // reference becomes `this`).
 
 const prtt_messages = {
 	'useThisType': 'Use `this` type instead.'
 }
 
-// SyntaxKind.ClassDeclaration and ClassExpression of TypeScript 7.1.0-beta.
-const prtt_syntax_kind_class_declaration = u32(265)
-const prtt_syntax_kind_class_expression = u32(233)
+// SyntaxKind.ClassDeclaration and ClassExpression of TypeScript 7.1.2.
+const prtt_syntax_kind_class_declaration = u32(264)
+const prtt_syntax_kind_class_expression = u32(232)
 
 // ObjectFlags.Class: the declared type of a class, the only one with a `thisType`.
 const prtt_object_flag_class = u32(1)

@@ -3,7 +3,7 @@ module rules
 import importx
 import time
 
-// Port of the `import-x/no-named-as-default-member` rule of eslint-plugin-import-x 4.20.1.
+// Port of the `import-x/no-named-as-default-member` rule of eslint-plugin-import-x 4.20.4.
 
 const ix_no_named_as_default_member_messages = {
 	'member': "Caution: `{{objectName}}` also has a named export `{{propName}}`. Check if you meant to write `import {{{propName}}} from '{{sourcePath}}'` instead."

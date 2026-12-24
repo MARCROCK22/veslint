@@ -5,7 +5,7 @@ import jsregexp
 import time
 import treesitter { node_kind, node_start }
 
-// Port of the `no-empty-object-type` rule of typescript-eslint 8.72.2, with its options
+// Port of the `no-empty-object-type` rule of typescript-eslint 8.77.0, with its options
 // `allowInterfaces`, `allowObjectTypes` and `allowWithName`, and its suggestions, on the ESTree
 // (the scope of an interface from the scope tree).
 
@@ -64,7 +64,11 @@ fn (mut c Checker) lint_no_empty_object_type(root C.vt_node, abs_path string, mu
 				continue
 			}
 			extend := t.list(i, .extends_) or { []int{} }
-			members := if body := t.node(i, .body) { t.list(body, .body) or { []int{} } } else { []int{} }
+			members := if body := t.node(i, .body) {
+				t.list(body, .body) or { []int{} }
+			} else {
+				[]int{}
+			}
 			if members.len != 0 || (extend.len == 1 && o.allow_interfaces == 'with-single-extends')
 				|| extend.len > 1 {
 				continue
@@ -77,8 +81,8 @@ fn (mut c Checker) lint_no_empty_object_type(root C.vt_node, abs_path string, mu
 				if variable >= 0 {
 					merged = tree.variables[variable].defs.any(node_start(it.node) != node_start(node.ts)
 						&& ((it.kind == .class_name
-						&& node_kind(it.node) in ['class_declaration', 'abstract_class_declaration'])
-						|| (it.kind == .type_definition && node_kind(it.node) == 'interface_declaration')))
+							&& node_kind(it.node) in ['class_declaration', 'abstract_class_declaration'])
+							|| (it.kind == .type_definition && node_kind(it.node) == 'interface_declaration')))
 				}
 			}
 			is_default_export := node.parent >= 0 && t.typ(node.parent) == .export_default_declaration
@@ -117,8 +121,8 @@ fn (mut c Checker) lint_no_empty_object_type(root C.vt_node, abs_path string, mu
 				extended := c.src[t.nodes[extend[0]].start..t.nodes[extend[0]].end]
 				_, suggestion := c.suggestion('replaceEmptyInterfaceWithSuper', map[string]string{},
 					[
-					fix_replace_range(node.start, node.end, 'type ${id_text}${type_param} = ${extended}'),
-				])!
+						fix_replace_range(node.start, node.end, 'type ${id_text}${type_param} = ${extended}'),
+					])!
 				suggestions << suggestion
 			}
 			findings << Finding{

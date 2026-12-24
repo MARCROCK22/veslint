@@ -5,7 +5,7 @@ import offsets
 import treesitter { Ident, node_end, node_start }
 
 // The shared code of the rules of @eslint-community/eslint-plugin-eslint-comments 4.8.1
-// (lib/internal/*.js), as they run in ESLint 10.15.0:
+// (lib/internal/*.js), as they run in ESLint 10.17.0:
 //   - getDisabledArea (lib/internal/disabled-area.js) takes the directives of
 //     sourceCode.getDisableDirectives() (DisabledAreaForLanguagePlugin, since ESLint's SourceCode
 //     has it): ESLint's own reading of the comments (ec_disabled_area);
@@ -514,7 +514,7 @@ fn ec_split_rule_ids(value string) []string {
 }
 
 // ec_disabled_area ports getDisabledArea: the directives of sourceCode.getDisableDirectives() of
-// ESLint 10.15.0 (getInlineConfigNodes with ConfigCommentParser#parseDirective: the justification
+// ESLint 10.17.0 (getInlineConfigNodes with ConfigCommentParser#parseDirective: the justification
 // after the first ` -- ` left out; a line comment only for `eslint-disable-line` and
 // `eslint-disable-next-line`; an `eslint-disable-line` on more than one line is not a directive),
 // whatever rules they name.

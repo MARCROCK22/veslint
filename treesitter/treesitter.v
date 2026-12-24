@@ -749,6 +749,10 @@ pub fn first_named_child(n C.vt_node) ?C.vt_node {
 	return named[0]
 }
 
+// unknown_token is the kind of a token the grammar has no symbol for, e.g. the `defer` of
+// `import defer * as x from 'y'`.
+pub const unknown_token = '_ERROR'
+
 // has_child_kind tells whether some child, also anonymous ones like `async`, is of that kind.
 pub fn has_child_kind(n C.vt_node, kind string) bool {
 	mut child := C.vt_node_first_child(n)

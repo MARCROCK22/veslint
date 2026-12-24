@@ -6,9 +6,9 @@ import math
 import time
 import vue
 
-// Port of the `vue/v-on-handler-style` rule of eslint-plugin-vue 10.12.1 (options: "inline",
-// "inline-function" or ["method", one of them], default ["method", "inline-function"]; and
-// ignoreIncludesComment): the value of a `v-on:x` written as an inline handler (`foo()`), a
+// Port of the `vue/v-on-handler-style` rule of eslint-plugin-vue 10.14.0 (options: "inline",
+// "inline-function", ["method", one of them] or ["inline", "inline-function"], default ["method",
+// "inline-function"]; and ignoreIncludesComment): the value of a `v-on:x` written as an inline handler (`foo()`), a
 // method (`foo`) or an inline function (`() => foo()`) that the first allowed style that applies
 // would write otherwise, fixed (or suggested) when it can be.
 
@@ -22,6 +22,7 @@ const vue_v_on_handler_style_messages = {
 	'preferInlineOverInlineFunctionWithMultipleParams': 'Prefer inline handler over inline function in v-on. Note that the custom event must be changed to a single payload.'
 	'preferInlineFunctionOverMethod':                   'Prefer inline function over method handler in v-on.'
 	'preferInlineFunctionOverInline':                   'Prefer inline function over inline handler in v-on.'
+	'preferInlineFunctionOverInlineWithEvent':          'Prefer inline function over inline handler in v-on. Note that `$event` must be replaced with a parameter of the inline function.'
 	'replaceWithMethodHandler':                         'Replace with method handler. Note that the method will receive the event arguments.'
 }
 
@@ -54,6 +55,12 @@ fn vohs_options(options []json2.Any) !VohsOptions {
 		allows:         allows
 		ignore_comment: o.bool_value('ignoreIncludesComment')!
 	}
+}
+
+// function_for_payload is shouldUseInlineFunctionForPayload: with ["inline", "inline-function"], an
+// inline function with parameters goes in the place of a handler with `$event`.
+fn (o &VohsOptions) function_for_payload() bool {
+	return o.allows[0] == 'inline' && 'inline-function' in o.allows
 }
 
 // VohsTokenInfo is getVExpressionContainerTokenInfo.
@@ -126,6 +133,9 @@ fn (mut c Checker) lint_vue_v_on_handler_style(root C.vt_node, abs_path string, 
 		match c.vue_expr_type(expression) {
 			'VOnExpression' {
 				if x.o.allows[0] == 'inline' {
+					if x.o.function_for_payload() && c.vohs_has_event(expression.node, x) {
+						c.vohs_inline_function_for_inline(n.v, expression.node, x, mut findings)!
+					}
 					continue
 				}
 				for allow in x.o.allows {
@@ -165,8 +175,9 @@ fn (mut c Checker) lint_vue_v_on_handler_style(root C.vt_node, abs_path string, 
 							break
 						}
 					} else if allow == 'inline' {
-						c.vohs_inline_for_inline_function(expression, mut findings)!
-						break
+						if c.vohs_inline_for_inline_function(expression, x, mut findings)! {
+							break
+						}
 					}
 				}
 			}
@@ -383,17 +394,23 @@ fn vohs_same_params_and_args(t &estree.EsTree, function int, call int) bool {
 	return true
 }
 
+// vohs_has_event is hasEventIdentifier: the VOnExpression uses `$event`.
+fn (c &Checker) vohs_has_event(on int, x &VohsCtx) bool {
+	n := &c.vue.doc.nodes[on]
+	return x.event_ids.any(n.start <= it[0] && it[1] <= n.end)
+}
+
 // vohs_inline_function_for_inline is reportCanUseInlineFunctionForInlineHandler, fixed with
 // `() => ` (and braces around several statements) unless it uses `$event` or has no quotes.
 fn (mut c Checker) vohs_inline_function_for_inline(container int, on int, x &VohsCtx, mut findings []Finding) ! {
 	doc := c.vue.doc
 	n := &doc.nodes[on]
 	start, end := c.vue_vnode_range(on)
-	finding := c.vue_report(start, end, 'preferInlineFunctionOverInline', {})
-	if x.event_ids.any(n.start <= it[0] && it[1] <= n.end) {
-		findings << finding
+	if c.vohs_has_event(on, x) {
+		findings << c.vue_report(start, end, 'preferInlineFunctionOverInlineWithEvent', {})
 		return
 	}
+	finding := c.vue_report(start, end, 'preferInlineFunctionOverInline', {})
 	info := c.vohs_token_info(container)
 	if !info.has_quote {
 		findings << finding
@@ -416,12 +433,16 @@ fn (mut c Checker) vohs_inline_function_for_inline(container int, on int, x &Voh
 	findings << c.with_fixes(finding, fixes)!
 }
 
-// vohs_inline_for_inline_function is reportCanUseInlineHandlerForInlineFunction, fixed with the
-// body of a function without parameters.
-fn (mut c Checker) vohs_inline_for_inline_function(function vue.Expr, mut findings []Finding) ! {
+// vohs_inline_for_inline_function is verifyCanUseInlineHandlerForInlineFunction, fixed with the body
+// of a function without parameters; true when it reports (an async function, and one with parameters
+// under ["inline", "inline-function"], stay as they are).
+fn (mut c Checker) vohs_inline_for_inline_function(function vue.Expr, x &VohsCtx, mut findings []Finding) !bool {
 	es := &c.vue.doc.snippets[function.snippet].es
 	node := function.node
 	params := es.list(node, .params) or { []int{} }
+	if (es.flag(node, .async) or { false }) || (x.o.function_for_payload() && params.len > 0) {
+		return false
+	}
 	finding := c.vue_report(es.nodes[node].start, es.nodes[node].end, if params.len > 1 {
 		'preferInlineOverInlineFunctionWithMultipleParams'
 	} else {
@@ -429,9 +450,9 @@ fn (mut c Checker) vohs_inline_for_inline_function(function vue.Expr, mut findin
 	}, {})
 	if params.len > 0 {
 		findings << finding
-		return
+		return true
 	}
-	body := es.node(node, .body) or { return }
+	body := es.node(node, .body) or { return true }
 	mut text := c.vue.doc.src[es.nodes[body].start..es.nodes[body].end]
 	if es.typ(body) == .block_statement {
 		text = text[1..text.len - 1]
@@ -439,4 +460,5 @@ fn (mut c Checker) vohs_inline_for_inline_function(function vue.Expr, mut findin
 	findings << c.with_fixes(finding, [
 		fix_replace_range(es.nodes[node].start, es.nodes[node].end, text),
 	])!
+	return true
 }

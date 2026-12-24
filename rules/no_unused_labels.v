@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `no-unused-labels` rule of ESLint 10.15.0, with its fix (it has no options).
+// Port of the `no-unused-labels` rule of ESLint 10.17.0, with its fix (it has no options).
 
 const nul_messages = {
 	'unused': "'{{name}}:' is defined but never used."

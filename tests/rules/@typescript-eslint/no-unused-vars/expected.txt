@@ -666,6 +666,43 @@ tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:130:11	@type
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:143:19	@typescript-eslint/no-unused-vars	unusedVar	'Ambient' is defined but never used.
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:155:13	@typescript-eslint/no-unused-vars	unusedVar	'Hidden' is defined but never used.
 tests/rules/@typescript-eslint/no-unused-vars/static-block/cases.ts:166:7	@typescript-eslint/no-unused-vars	usedOnlyAsType	'inReturn' is assigned a value but only used as a type.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:2:10	@typescript-eslint/no-unused-vars	usedIgnoredVar	'_used' is marked as ignored but is used. Used vars must not match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:2:17	@typescript-eslint/no-unused-vars	unusedVar	'unused' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:3:8	@typescript-eslint/no-unused-vars	usedIgnoredVar	'_default' is marked as ignored but is used. Used vars must not match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:3:20	@typescript-eslint/no-unused-vars	unusedVar	'alone' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:4:13	@typescript-eslint/no-unused-vars	usedIgnoredVar	'_namespace' is marked as ignored but is used. Used vars must not match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:8:11	@typescript-eslint/no-unused-vars	unusedVar	'Alone' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:9:11	@typescript-eslint/no-unused-vars	unusedVar	'Lines' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:13:6	@typescript-eslint/no-unused-vars	unusedVar	'Alias' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:14:6	@typescript-eslint/no-unused-vars	unusedVar	'LongAlias' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:17:6	@typescript-eslint/no-unused-vars	unusedVar	'First' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:17:22	@typescript-eslint/no-unused-vars	unusedVar	'Second' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:18:19	@typescript-eslint/no-unused-vars	unusedVar	'Commented' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:19:6	@typescript-eslint/no-unused-vars	unusedVar	'After' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:20:8	@typescript-eslint/no-unused-vars	unusedVar	'Indented' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:21:19	@typescript-eslint/no-unused-vars	unusedVar	'DeclaredInterface' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:22:14	@typescript-eslint/no-unused-vars	unusedVar	'DeclaredAlias' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:23:11	@typescript-eslint/no-unused-vars	unusedVar	'Merged' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:26:6	@typescript-eslint/no-unused-vars	usedIgnoredVar	'_UsedType' is marked as ignored but is used. Used vars must not match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:28:11	@typescript-eslint/no-unused-vars	unusedVar	'Recursive' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:29:6	@typescript-eslint/no-unused-vars	unusedVar	'RecursiveAlias' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:30:11	@typescript-eslint/no-unused-vars	unusedVar	'Generic' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:30:19	@typescript-eslint/no-unused-vars	unusedVar	'T' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:31:6	@typescript-eslint/no-unused-vars	unusedVar	'Mapped' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:32:7	@typescript-eslint/no-unused-vars	unusedVar	'Both' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:34:7	@typescript-eslint/no-unused-vars	unusedVar	'value' is assigned a value but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:36:6	@typescript-eslint/no-unused-vars	unusedVar	'Unused' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:37:11	@typescript-eslint/no-unused-vars	unusedVar	'Space' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:38:13	@typescript-eslint/no-unused-vars	unusedVar	'Inside' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:39:8	@typescript-eslint/no-unused-vars	unusedVar	'InsideAlias' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:42:10	@typescript-eslint/no-unused-vars	unusedVar	'outer' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:43:13	@typescript-eslint/no-unused-vars	unusedVar	'Local' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:44:8	@typescript-eslint/no-unused-vars	unusedVar	'LocalAlias' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:45:17	@typescript-eslint/no-unused-vars	unusedVar	'InBlock' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:46:8	@typescript-eslint/no-unused-vars	unusedVar	'É' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:46:22	@typescript-eslint/no-unused-vars	unusedVar	'AfterÉ' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:49:16	@typescript-eslint/no-unused-vars	unusedVar	'InCase' is defined but never used. Allowed unused vars must match /^_/u.
+tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:58:6	@typescript-eslint/no-unused-vars	unusedVar	'Last' is defined but never used. Allowed unused vars must match /^_/u.
 tests/rules/@typescript-eslint/no-unused-vars/vue-both-scripts/cases.vue:15:7	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.
 tests/rules/@typescript-eslint/no-unused-vars/vue-setup-only/cases.vue:3:14	@typescript-eslint/no-unused-vars	unusedVar	'e' is defined but never used.
 tests/rules/@typescript-eslint/no-unused-vars/vue-setup-only/cases.vue:4:17	@typescript-eslint/no-unused-vars	unusedVar	'a' is defined but never used.

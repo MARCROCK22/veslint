@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/one-component-per-file` rule of eslint-plugin-vue 10.12.1 (no options): every
+// Port of the `vue/one-component-per-file` rule of eslint-plugin-vue 10.14.0 (no options): every
 // component of a file that has more than one (executeOnVueComponent; mixins do not count).
 
 const vue_one_component_per_file_messages = {

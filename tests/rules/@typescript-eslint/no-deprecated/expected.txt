@@ -3,8 +3,6 @@ tests/rules/@typescript-eslint/no-deprecated/allow/cases.ts:19:12	@typescript-es
 tests/rules/@typescript-eslint/no-deprecated/allow/cases.ts:20:13	@typescript-eslint/no-deprecated	deprecatedWithReason	`held` is deprecated. Held.
 tests/rules/@typescript-eslint/no-deprecated/allow/cases.ts:21:12	@typescript-eslint/no-deprecated	deprecatedWithReason	`held` is deprecated. Other.
 tests/rules/@typescript-eslint/no-deprecated/allow/cases.ts:27:6	@typescript-eslint/no-deprecated	deprecatedWithReason	`escape` is deprecated. A legacy feature for browser compatibility
-tests/rules/@typescript-eslint/no-deprecated/calls/cases.ts:9:1	@typescript-eslint/no-deprecated	deprecatedWithReason	`over` is deprecated. Number overload.
-tests/rules/@typescript-eslint/no-deprecated/calls/cases.ts:11:5	@typescript-eslint/no-deprecated	deprecatedWithReason	`over` is deprecated. Number overload.
 tests/rules/@typescript-eslint/no-deprecated/calls/cases.ts:12:1	@typescript-eslint/no-deprecated	deprecatedWithReason	`old` is deprecated. Old function.
 tests/rules/@typescript-eslint/no-deprecated/calls/cases.ts:13:6	@typescript-eslint/no-deprecated	deprecatedWithReason	`old` is deprecated. Old function.
 tests/rules/@typescript-eslint/no-deprecated/calls/cases.ts:21:12	@typescript-eslint/no-deprecated	deprecatedWithReason	`k` is deprecated. Call signature.
@@ -69,7 +67,6 @@ tests/rules/@typescript-eslint/no-deprecated/cases.ts:79:11	@typescript-eslint/n
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:82:15	@typescript-eslint/no-deprecated	deprecatedWithReason	`m` is deprecated. Base method.
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:83:9	@typescript-eslint/no-deprecated	deprecatedWithReason	`s` is deprecated. Static base.
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:92:1	@typescript-eslint/no-deprecated	deprecatedWithReason	`over` is deprecated. Number overload.
-tests/rules/@typescript-eslint/no-deprecated/cases.ts:93:19	@typescript-eslint/no-deprecated	deprecatedWithReason	`over` is deprecated. Number overload.
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:98:1	@typescript-eslint/no-deprecated	deprecatedWithReason	`linked` is deprecated. Use {@link fresh} or {@link freshthe fresh one} or {@linkcode freshtext}.
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:101:1	@typescript-eslint/no-deprecated	deprecatedWithReason	`linked2` is deprecated. See {@link Nope } and {@link https://example.com docs} or {@link https://example.com}.
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:104:1	@typescript-eslint/no-deprecated	deprecatedWithReason	`linked3` is deprecated. {@link Base#m } member and {@link Base.s} static and {@link Nope.deep }.
@@ -111,6 +108,10 @@ tests/rules/@typescript-eslint/no-deprecated/cases.ts:233:92	@typescript-eslint/
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:233:107	@typescript-eslint/no-deprecated	deprecated	`accessor` is deprecated.
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:234:40	@typescript-eslint/no-deprecated	deprecatedWithReason	`old` is deprecated. Use `fresh`.
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:234:51	@typescript-eslint/no-deprecated	deprecated	`1` is deprecated.
+tests/rules/@typescript-eslint/no-deprecated/cases.ts:235:43	@typescript-eslint/no-deprecated	deprecatedWithReason	`old` is deprecated. Use `fresh`.
+tests/rules/@typescript-eslint/no-deprecated/cases.ts:235:52	@typescript-eslint/no-deprecated	deprecated	`1` is deprecated.
+tests/rules/@typescript-eslint/no-deprecated/cases.ts:235:70	@typescript-eslint/no-deprecated	deprecatedWithReason	`run` is deprecated. A method.
+tests/rules/@typescript-eslint/no-deprecated/cases.ts:235:80	@typescript-eslint/no-deprecated	deprecated	`accessor` is deprecated.
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:237:12	@typescript-eslint/no-deprecated	deprecatedWithReason	`old` is deprecated. Use `fresh`.
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:240:16	@typescript-eslint/no-deprecated	deprecatedWithReason	`old` is deprecated. Use `fresh`.
 tests/rules/@typescript-eslint/no-deprecated/cases.ts:242:40	@typescript-eslint/no-deprecated	deprecatedWithReason	`old` is deprecated. Use `fresh`.
@@ -127,10 +128,8 @@ tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:27:1	@typescript-esl
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:40:11	@typescript-eslint/no-deprecated	deprecatedWithReason	`m` is deprecated. Base reason.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:44:9	@typescript-eslint/no-deprecated	deprecatedWithReason	`prop` is deprecated. Expando property.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:45:9	@typescript-eslint/no-deprecated	deprecatedWithReason	`prop` is deprecated. Expando property.
-tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:48:1	@typescript-eslint/no-deprecated	deprecatedWithReason	`expando2` is deprecated. Defaulted.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:48:10	@typescript-eslint/no-deprecated	deprecatedWithReason	`prop` is deprecated. Defaulted.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:49:3	@typescript-eslint/no-deprecated	deprecatedWithReason	`named` is deprecated. Defaulted.
-tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:51:6	@typescript-eslint/no-deprecated	deprecatedWithReason	`expando2` is deprecated. Defaulted.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:51:15	@typescript-eslint/no-deprecated	deprecatedWithReason	`prop` is deprecated. Defaulted.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:67:22	@typescript-eslint/no-deprecated	deprecatedWithReason	`prop` is deprecated. Property doc.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:73:14	@typescript-eslint/no-deprecated	deprecatedWithReason	`prop` is deprecated. Property doc.
@@ -144,9 +143,7 @@ tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:96:14	@typescript-es
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:97:1	@typescript-eslint/no-deprecated	deprecatedWithReason	`arrowExpando` is deprecated. Arrow defaulted.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:98:6	@typescript-eslint/no-deprecated	deprecatedWithReason	`arrowExpando` is deprecated. Arrow defaulted.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:109:23	@typescript-eslint/no-deprecated	deprecatedWithReason	`prop` is deprecated. Chained.
-tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:114:1	@typescript-eslint/no-deprecated	deprecatedWithReason	`elementExpando` is deprecated. Element access.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:114:16	@typescript-eslint/no-deprecated	deprecatedWithReason	`prop` is deprecated. Element access.
-tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:115:6	@typescript-eslint/no-deprecated	deprecatedWithReason	`elementExpando` is deprecated. Element access.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:118:14	@typescript-eslint/no-deprecated	deprecatedWithReason	`prop` is deprecated. Not defaulted.
 tests/rules/@typescript-eslint/no-deprecated/jsdoc/cases.ts:120:19	@typescript-eslint/no-deprecated	deprecatedWithReason	`prop` is deprecated. Not defaulted.
 tests/rules/@typescript-eslint/no-deprecated/jsx-elements/cases.tsx:36:12	@typescript-eslint/no-deprecated	deprecatedWithReason	`OldButton` is deprecated. Use NewButton.

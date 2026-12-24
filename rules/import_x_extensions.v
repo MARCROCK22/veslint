@@ -6,7 +6,7 @@ import json2
 import os
 import time
 
-// Port of the `import-x/extensions` rule of eslint-plugin-import-x 4.20.1, with its options, its fixes
+// Port of the `import-x/extensions` rule of eslint-plugin-import-x 4.20.4, with its options, its fixes
 // and its suggestions.
 
 const ix_extensions_messages = {

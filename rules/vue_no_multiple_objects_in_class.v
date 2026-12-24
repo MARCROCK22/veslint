@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-multiple-objects-in-class` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/no-multiple-objects-in-class` rule of eslint-plugin-vue 10.14.0 (no options): a
 // `v-bind:class` whose value is an array with more than one object.
 
 const vnmoic_messages = {

@@ -1,0 +1,1 @@
+[{"useConfigurationIf":{"allNamesMatchPattern":"."},"groups":["decorated-parameter",{"newlinesBetween":1},"private-readonly-parameter","readonly-parameter",["protected-parameter","override-parameter"],"public-parameter","services","unknown"],"customGroups":[{"groupName":"services","decoratorNamePattern":"^Inject$","order":"desc"}],"newlinesBetween":"ignore"}]

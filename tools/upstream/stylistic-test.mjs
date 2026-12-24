@@ -24,7 +24,7 @@ export function unindent(str) {
 }
 export const $ = unindent;
 
-// shared/test-utils/index.ts: `gte(ESLint.version, '10.0.0')`, with ESLint 10.15.0.
+// shared/test-utils/index.ts: `gte(ESLint.version, '10.0.0')`, with ESLint 10.17.0.
 export const skipBabel = true;
 
 // The parsers, by name only: a case that names one keeps its name.
@@ -84,6 +84,11 @@ export function run(options) {
 // the features and the parser appended to the code and the outputs; @babel/eslint-parser is
 // skipped (skipBabel).
 export const TYPESCRIPT_ESLINT = parsers.typescript;
+
+// @babel/eslint-parser, by name only: the cases that name it are under `skipBabel`
+// (jsx-curly-brace-presence's).
+export const BABEL_ESLINT = { meta: { name: '@babel/eslint-parser' } };
+export const babelParserOptions = test => ({ ...test.parserOptions });
 
 function minEcmaVersion(features, parserOptions) {
   const minEcmaVersionForFeatures = { 'class fields': 2022, 'optional chaining': 2020, 'nullish coalescing': 2020 };

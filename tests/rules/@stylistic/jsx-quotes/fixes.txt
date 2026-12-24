@@ -1,0 +1,25 @@
+tests/rules/@stylistic/jsx-quotes/cases.tsx:2:31	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	54	57	"x"	end	2	34
+tests/rules/@stylistic/jsx-quotes/cases.tsx:3:85	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	170	182	"a &apos; b"	end	3	97
+tests/rules/@stylistic/jsx-quotes/cases.tsx:4:25	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	225	239	"multi\n  line"	end	5	8
+tests/rules/@stylistic/jsx-quotes/cases.tsx:6:18	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	266	270	"en"	end	6	22
+tests/rules/@stylistic/jsx-quotes/cases.tsx:6:40	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	288	292	"𝒜"	end	6	44
+tests/rules/@stylistic/jsx-quotes/cases.tsx:6:47	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	295	297	""	end	6	49
+tests/rules/@stylistic/jsx-quotes/cases.tsx:7:27	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	333	336	"x"	end	7	30
+tests/rules/@stylistic/jsx-quotes/cases.tsx:7:40	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	346	349	"y"	end	7	43
+tests/rules/@stylistic/jsx-quotes/cases.tsx:7:51	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	357	360	"x"	end	7	54
+tests/rules/@stylistic/jsx-quotes/cases.tsx:8:65	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	452	455	"x"	end	8	68
+tests/rules/@stylistic/jsx-quotes/crlf/cases.tsx:2:31	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	55	58	"x"	end	2	34
+tests/rules/@stylistic/jsx-quotes/crlf/cases.tsx:3:85	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	172	184	"a &apos; b"	end	3	97
+tests/rules/@stylistic/jsx-quotes/crlf/cases.tsx:4:25	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	228	243	"multi\r\n  line"	end	5	8
+tests/rules/@stylistic/jsx-quotes/crlf/cases.tsx:6:18	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	271	275	"en"	end	6	22
+tests/rules/@stylistic/jsx-quotes/crlf/cases.tsx:6:40	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	293	297	"𝒜"	end	6	44
+tests/rules/@stylistic/jsx-quotes/crlf/cases.tsx:6:47	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	300	302	""	end	6	49
+tests/rules/@stylistic/jsx-quotes/crlf/cases.tsx:7:27	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	339	342	"x"	end	7	30
+tests/rules/@stylistic/jsx-quotes/crlf/cases.tsx:7:40	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	352	355	"y"	end	7	43
+tests/rules/@stylistic/jsx-quotes/crlf/cases.tsx:7:51	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	363	366	"x"	end	7	54
+tests/rules/@stylistic/jsx-quotes/crlf/cases.tsx:8:65	@stylistic/jsx-quotes	unexpected	Unexpected usage of singlequote.	fix	459	462	"x"	end	8	68
+tests/rules/@stylistic/jsx-quotes/single/cases.tsx:2:25	@stylistic/jsx-quotes	unexpected	Unexpected usage of doublequote.	fix	48	51	'x'	end	2	28
+tests/rules/@stylistic/jsx-quotes/single/cases.tsx:3:55	@stylistic/jsx-quotes	unexpected	Unexpected usage of doublequote.	fix	140	152	'a &quot; b'	end	3	67
+tests/rules/@stylistic/jsx-quotes/single/cases.tsx:5:11	@stylistic/jsx-quotes	unexpected	Unexpected usage of doublequote.	fix	242	256	'multi\n  line'	end	6	8
+tests/rules/@stylistic/jsx-quotes/single/cases.tsx:6:34	@stylistic/jsx-quotes	unexpected	Unexpected usage of doublequote.	fix	282	285	'x'	end	6	37
+tests/rules/@stylistic/jsx-quotes/single/cases.tsx:6:52	@stylistic/jsx-quotes	unexpected	Unexpected usage of doublequote.	fix	300	302	''	end	6	54

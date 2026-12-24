@@ -2,7 +2,7 @@
 //
 // Writes tests/rules/vue/<rule>/upstream.ts.json for each rule (without names, the vue/* rules veslint
 // has: the directories with an expected.txt): the cases of its upstream.json as veslint runs them,
-// TypeScript only (.claude/VUE.md), with what ESLint 10.15.0 and eslint-plugin-vue 10.12.1 give for
+// TypeScript only (.claude/VUE.md), with what ESLint 10.17.0 and eslint-plugin-vue 10.14.0 give for
 // them. tests/upstream_check.py runs these on veslint.
 //
 // A case is converted the way veslint reads it:

@@ -1,4 +1,4 @@
-{"rule": "vue/no-lone-template", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-lone-template.test.ts"],
+{"rule": "vue/no-lone-template", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-lone-template.test.ts"],
 "messages": {"requireDirective":"`<template>` requires a directive."},
 "cases": [
 {"id":"no-lone-template/v0","kind":"valid","code":"\n      <template>\n        <template v-if=\"foo\">...</template>\n        <template v-else-if=\"bar\">...</template>\n        <template v-else>...</template>\n      </template>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2019,"sourceType":"module"},"sfc":true,"script":"none"},

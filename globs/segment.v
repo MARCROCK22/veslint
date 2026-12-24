@@ -2,9 +2,9 @@ module globs
 
 import jsregexp
 
-// A part of a pattern between two `/`, as @isaacs/nonrecursive-glob-match 1.1.0 (the matcher of
-// minimatch 11) reads it: `*`, `?`, classes and the extended groups `@(a|b)`, `?(a)`, `*(a)`,
-// `+(a)` and `!(a)`.
+// A part of a pattern between two `/`, as @isaacs/nonrecursive-glob-match 1.1.10 (the matcher of
+// minimatch 11.0.22) reads it: `*`, `?`, classes and the extended groups `@(a|b)`, `?(a)`, `*(a)`,
+// `+(a)` and `!(a)`. Its limit of steps, which only a pattern made to be slow reaches, is not here.
 
 enum ItemKind {
 	literal // the character `ch`
@@ -33,11 +33,21 @@ struct Segment {
 	literal    string // the text it is equal to, when it has no wildcards
 }
 
-// new_segment compiles the text of a part.
-fn new_segment(text string) !Segment {
-	// A part that is only an empty group is that text; `!()` is any text but the empty one.
-	groups := text !in ['?()', '*()', '+()', '@()']
-	tokens := segment_tokens(text.runes(), groups)!
+// empty_groups are the parts with only a group without anything, which are their own text: their `?` and
+// their `*` are not wildcards. `!()` is any text but the empty one.
+const empty_groups = ['?()', '*()', '+()', '@()']
+
+// new_segment compiles the text of a part: with `nocase`, for names in any case; with `noext`, without
+// the extended groups.
+fn new_segment(text string, nocase bool, noext bool) !Segment {
+	if !noext && text in empty_groups {
+		return Segment{
+			items:      text.runes().map(Item{ ch: it })
+			is_literal: true
+			literal:    text
+		}
+	}
+	tokens := segment_tokens(text.runes(), !noext, nocase)!
 	mut closes := map[int]int{}
 	mut opened := []int{}
 	for i, token in tokens {
@@ -57,21 +67,19 @@ fn new_segment(text string) !Segment {
 }
 
 // segment_tokens ports tokenize.
-fn segment_tokens(text []rune, groups bool) ![]Item {
+fn segment_tokens(text []rune, groups bool, nocase bool) ![]Item {
 	mut out := []Item{}
 	mut i := 0
 	for i < text.len {
 		c := text[i]
 		if c == `\\` {
 			// One at the end is itself.
-			out << Item{
-				ch: if i + 1 < text.len { text[i + 1] } else { c }
-			}
+			out << literal_item(if i + 1 < text.len { text[i + 1] } else { c }, nocase)!
 			i += 2
 			continue
 		}
 		if c == `[` {
-			class, length := parse_class(text, i)!
+			class, length := parse_class(text, i, nocase)!
 			if length > 0 {
 				out << class
 				i += length
@@ -103,13 +111,33 @@ fn segment_tokens(text []rune, groups bool) ![]Item {
 				kind: .any
 			}
 		} else {
-			Item{
-				ch: c
-			}
+			literal_item(c, nocase)!
 		}
 		i++
 	}
 	return out
+}
+
+// literal_item is a character of the pattern. A letter in any case is a class of its own.
+fn literal_item(c rune, nocase bool) !Item {
+	if nocase && has_case(c.str()) {
+		return Item{
+			kind:  .class
+			class: jsregexp.js_regex_new('^[' + c.str() + ']', 'iu')!
+		}
+	}
+	return Item{
+		ch: c
+	}
+}
+
+// has_case tells whether the text has letters with two cases.
+fn has_case(text string) bool {
+	mut units := []u16{cap: text.len}
+	for r in text.runes() {
+		jsregexp.append_utf16(mut units, u32(r))
+	}
+	return jsregexp.js_to_upper(units) != jsregexp.js_to_lower(units)
 }
 
 // segment_alternatives ports build: the alternatives between two tokens. A group that is not closed is
@@ -193,13 +221,13 @@ fn starts_at(text []rune, part string, at int) bool {
 
 // class_escape escapes a character for a class of a regular expression.
 fn class_escape(c rune) string {
-	return if c in [`[`, `]`, `\\`, `-`] { '\\' + c.str() } else { c.str() }
+	return if c in [`[`, `]`, `\\`, `^`, `-`] { '\\' + c.str() } else { c.str() }
 }
 
 // parse_class ports parseClass: the class that starts at `at`, and its length; 0 when it is not
 // closed, and its `[` is a character. One without characters (`[b-a]`) takes the rest of the part,
 // which matches nothing.
-fn parse_class(text []rune, at int) !(Item, int) {
+fn parse_class(text []rune, at int, nocase bool) !(Item, int) {
 	mut ranges := ''
 	mut negations := ''
 	mut i := at + 1
@@ -287,38 +315,47 @@ fn parse_class(text []rune, at int) !(Item, int) {
 	}
 	return Item{
 		kind:  .class
-		class: jsregexp.js_regex_new(source, 'u')!
+		class: jsregexp.js_regex_new(source, if nocase { 'iu' } else { 'u' })!
 	}, end - at
 }
 
-// matches tells whether the part matches a whole name of a path, which is not empty.
-fn (s &Segment) matches(name string) bool {
+// matches tells whether the part matches a whole name of a path, which is not empty. Only a `.` of the
+// pattern matches the ones of `.` and `..` and, without `dot`, the one a name starts with.
+fn (s &Segment) matches(name string, dot bool) bool {
 	if s.is_literal {
 		return name == s.literal
 	}
 	text := name.runes()
+	// Up to where a wildcard cannot be.
+	barred := if name == '.' || name == '..' {
+		text.len + 1
+	} else if !dot && name[0] == `.` {
+		1
+	} else {
+		0
+	}
 	mut at := []bool{len: text.len + 1}
 	at[0] = true
-	return ends_of(s.items, text, at)[text.len]
+	return ends_of(s.items, text, at, barred)[text.len]
 }
 
 // ends_of gives where the items can end in `text` when they start at one of the places of `starts`.
-fn ends_of(items []Item, text []rune, starts []bool) []bool {
+fn ends_of(items []Item, text []rune, starts []bool, barred int) []bool {
 	mut at := starts.clone()
 	for item in items {
 		if true !in at {
 			break
 		}
-		at = item_ends(item, text, at)
+		at = item_ends(item, text, at, barred)
 	}
 	return at
 }
 
 // any_ends is ends_of with one of the alternatives.
-fn any_ends(alternatives [][]Item, text []rune, starts []bool) []bool {
+fn any_ends(alternatives [][]Item, text []rune, starts []bool, barred int) []bool {
 	mut out := []bool{len: starts.len}
 	for items in alternatives {
-		for i, reached in ends_of(items, text, starts) {
+		for i, reached in ends_of(items, text, starts, barred) {
 			if reached {
 				out[i] = true
 			}
@@ -327,7 +364,7 @@ fn any_ends(alternatives [][]Item, text []rune, starts []bool) []bool {
 	return out
 }
 
-fn item_ends(item Item, text []rune, starts []bool) []bool {
+fn item_ends(item Item, text []rune, starts []bool, barred int) []bool {
 	mut out := []bool{len: starts.len}
 	match item.kind {
 		.literal {
@@ -336,45 +373,46 @@ fn item_ends(item Item, text []rune, starts []bool) []bool {
 			}
 		}
 		.any {
-			for i in 0 .. text.len {
+			for i in barred .. text.len {
 				out[i + 1] = starts[i]
 			}
 		}
 		.class {
-			for i, c in text {
+			for i in barred .. text.len {
 				if starts[i] {
-					out[i + 1] = item.has(c)
+					out[i + 1] = item.has(text[i])
 				}
 			}
 		}
 		.star {
 			mut reached := false
-			for i, start in starts {
-				reached = reached || start
+			for i in barred .. starts.len {
+				reached = reached || starts[i]
 				out[i] = reached
 			}
 		}
 		else {
 			match item.group {
 				`@` {
-					return any_ends(item.alternatives, text, starts)
+					return any_ends(item.alternatives, text, starts, barred)
 				}
 				`?` {
-					out = any_ends(item.alternatives, text, starts)
+					out = any_ends(item.alternatives, text, starts, barred)
 					for i, start in starts {
 						out[i] = out[i] || start
 					}
 				}
 				`!` {
-					// What no alternative matches.
+					// What no alternative matches, for which a `.` is as any other.
 					for i, start in starts {
 						if !start {
 							continue
 						}
 						mut from := []bool{len: starts.len}
 						from[i] = true
-						matched := any_ends(item.alternatives, text, from)
-						for j in i .. starts.len {
+						matched := any_ends(item.alternatives, text, from, 0)
+						end := if i < barred { i + 1 } else { starts.len }
+						for j in i .. end {
 							if !matched[j] {
 								out[j] = true
 							}
@@ -385,7 +423,7 @@ fn item_ends(item Item, text []rune, starts []bool) []bool {
 					// `*` and `+`: again from where each time ends.
 					mut from := starts.clone()
 					for true in from {
-						ends := any_ends(item.alternatives, text, from)
+						ends := any_ends(item.alternatives, text, from, barred)
 						for i, reached in ends {
 							from[i] = reached && !out[i]
 							out[i] = out[i] || reached

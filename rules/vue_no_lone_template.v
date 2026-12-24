@@ -3,13 +3,13 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-lone-template` rule of eslint-plugin-vue 10.12.1 (option `ignoreAccessible`):
+// Port of the `vue/no-lone-template` rule of eslint-plugin-vue 10.14.0 (option `ignoreAccessible`):
 // the start tag of a <template> inside an element without a directive that makes it useful (v-if,
 // v-else, v-else-if, v-for, v-slot, slot-scope, scope) nor a `slot` (or `:slot`), nor, with
 // ignoreAccessible, an `id` or a `ref` (or their v-binds).
 
 const vnlt_messages = {
-	'requireDirective': '`<template>` require directive.'
+	'requireDirective': '`<template>` requires a directive.'
 }
 
 fn vnlt_options(options []json2.Any) !bool {

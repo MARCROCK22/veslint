@@ -1,4 +1,4 @@
-{"rule": "vue/define-emits-declaration", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/define-emits-declaration.test.ts"],
+{"rule": "vue/define-emits-declaration", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/define-emits-declaration.test.ts"],
 "messages": {"hasArg":"Use type based declaration instead of runtime declaration.","hasTypeArg":"Use runtime declaration instead of type based declaration.","hasTypeCallArg":"Use new type literal declaration instead of the old call signature declaration."},
 "cases": [
 {"id":"define-emits-declaration/v0","kind":"valid","code":"\n        <script setup>\n          const emit = defineEmits(['change', 'update'])\n        </script>\n       ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

@@ -1,4 +1,4 @@
-{"rule": "vue/keyword-spacing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/keyword-spacing.test.ts"],
+{"rule": "vue/keyword-spacing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/keyword-spacing.test.ts"],
 "messages": {"expectedBefore":"Expected space(s) before \"{{value}}\".","expectedAfter":"Expected space(s) after \"{{value}}\".","unexpectedBefore":"Unexpected space(s) before \"{{value}}\".","unexpectedAfter":"Unexpected space(s) after \"{{value}}\"."},
 "cases": [
 {"id":"keyword-spacing/v0","kind":"valid","code":"<template>\n      <div @event=\"\n        if (foo) {\n          //...\n        } else if (bar) {\n          //...\n        } else {\n          //...\n        }\n      \" />\n    </template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

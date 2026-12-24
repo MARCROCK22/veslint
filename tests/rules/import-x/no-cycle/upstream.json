@@ -1,4 +1,4 @@
-{"rule": "import-x/no-cycle", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-cycle.spec.ts"],
+{"rule": "import-x/no-cycle", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-cycle.spec.ts"],
 "messages": {"cycle":"Dependency cycle detected","cycleSource":"Dependency cycle via \"{{source}}\""},
 "cases": [
 {"id":"import-x/no-cycle/v0","kind":"valid","code":"import foo from \"./foo.js\"","file":"repo/test/fixtures/cycles/depth-zero.ts","tsconfig":null,"filename":"repo/test/fixtures/cycles/depth-zero.js"},

@@ -1,5 +1,5 @@
 // tools/gen_module_cases.mjs [SEED [TREES [COUNT]]] > tests/module_cases.json: random trees of packages
-// and what eslint-plugin-import-x 4.20.1 (of build/upstream/import-x), with random settings, finds in
+// and what eslint-plugin-import-x 4.20.4 (of build/upstream/import-x), with random settings, finds in
 // them for random requests and takes the kind of the import for, for importx/resolver_test.v. Paths are
 // relative to the root of their tree. The committed file is the one of no arguments.
 import fs from 'node:fs';

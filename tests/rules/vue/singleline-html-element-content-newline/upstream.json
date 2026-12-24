@@ -1,4 +1,4 @@
-{"rule": "vue/singleline-html-element-content-newline", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/singleline-html-element-content-newline.test.ts"],
+{"rule": "vue/singleline-html-element-content-newline", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/singleline-html-element-content-newline.test.ts"],
 "messages": {"unexpectedAfterClosingBracket":"Expected 1 line break after opening tag (`<{{name}}>`), but no line breaks found.","unexpectedBeforeOpeningBracket":"Expected 1 line break before closing tag (`</{{name}}>`), but no line breaks found."},
 "cases": [
 {"id":"singleline-html-element-content-newline/v0","kind":"valid","code":"\n      <template>\n        <slot name=\"panel\"></slot>\n      </template>\n    ","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

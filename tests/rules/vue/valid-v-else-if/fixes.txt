@@ -8,5 +8,5 @@ tests/rules/vue/valid-v-else-if/cases.vue:17:40	vue/valid-v-else-if	withVIf	'v-e
 tests/rules/vue/valid-v-else-if/cases.vue:18:40	vue/valid-v-else-if	withVElse	'v-else-if' and 'v-else' directives can't exist on the same element.	end	18	55
 tests/rules/vue/valid-v-else-if/cases.vue:19:50	vue/valid-v-else-if	unexpectedArgument	'v-else-if' directives require no argument.	end	19	53
 tests/rules/vue/valid-v-else-if/cases.vue:20:50	vue/valid-v-else-if	unexpectedModifier	'v-else-if' directives require no modifier.	end	20	53
-tests/rules/vue/valid-v-else-if/cases.vue:21:40	vue/valid-v-else-if	expectedValue	'v-else-if' directives require that attribute value.	end	21	49
-tests/rules/vue/valid-v-else-if/cases.vue:22:35	vue/valid-v-else-if	expectedValue	'v-else-if' directives require that attribute value.	end	22	47
+tests/rules/vue/valid-v-else-if/cases.vue:21:40	vue/valid-v-else-if	expectedValue	'v-else-if' directives require an attribute value.	end	21	49
+tests/rules/vue/valid-v-else-if/cases.vue:22:35	vue/valid-v-else-if	expectedValue	'v-else-if' directives require an attribute value.	end	22	47

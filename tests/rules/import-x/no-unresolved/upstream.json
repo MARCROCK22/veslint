@@ -1,4 +1,4 @@
-{"rule": "import-x/no-unresolved", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-unresolved.spec.ts"],
+{"rule": "import-x/no-unresolved", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-unresolved.spec.ts"],
 "messages": {"unresolved":"Unable to resolve path to module '{{module}}'.","casingMismatch":"Casing of {{module}} does not match the underlying filesystem."},
 "cases": [
 {"id":"import-x/no-unresolved/r1/v0","kind":"valid","code":"import \"./malformed.js\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js","settings":{"import-x/resolver":"node","import-x/cache":{"lifetime":0}}},

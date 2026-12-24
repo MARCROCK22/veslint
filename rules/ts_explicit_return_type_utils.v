@@ -3,7 +3,7 @@ module rules
 import estree
 import treesitter { Ident }
 
-// Ports of typescript-eslint 8.72.2's util/explicitReturnTypeUtils.ts and util/getFunctionHeadLoc.ts,
+// Ports of typescript-eslint 8.77.0's util/explicitReturnTypeUtils.ts and util/getFunctionHeadLoc.ts,
 // shared by explicit-function-return-type and explicit-module-boundary-types.
 
 // ErtOptions are the options explicitReturnTypeUtils reads.

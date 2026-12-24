@@ -5,7 +5,7 @@ import time
 import tsgo { handle_index, handle_kind, handle_path }
 import treesitter { node_end, node_field, node_kind, node_start, nodes_of_kind, position_of }
 
-// Port of the `prefer-includes` rule of typescript-eslint 8.72.2, with its fixes.
+// Port of the `prefer-includes` rule of typescript-eslint 8.77.0, with its fixes.
 //
 // For a regular expression with a surrogate that has no pair (`/\ud800/.test(text)`), the text
 // of the fix has U+FFFD in its place: that is how Node writes such a string in UTF-8, so it is
@@ -16,11 +16,11 @@ const pinc_messages = {
 	'preferStringIncludes': 'Use `String#includes()` method with a string instead.'
 }
 
-// SyntaxKinds of ts.isFunctionLike (TypeScript 7.1.0-beta): MethodSignature, MethodDeclaration,
+// SyntaxKinds of ts.isFunctionLike (TypeScript 7.1.2): MethodSignature, MethodDeclaration,
 // Constructor, GetAccessor, SetAccessor, CallSignature, ConstructSignature, IndexSignature,
 // FunctionType, ConstructorType, FunctionExpression, ArrowFunction and FunctionDeclaration.
-const pinc_function_like_kinds = [u32(175), 176, 178, 179, 180, 181, 182, 183, 186, 187, 220, 221,
-	264]
+const pinc_function_like_kinds = [u32(174), 175, 177, 178, 179, 180, 181, 182, 185, 186, 219, 220,
+	263]
 
 // PincIndexOf is a `x.indexOf(y)` compared like `includes`, pending the declarations of `indexOf`.
 struct PincIndexOf {

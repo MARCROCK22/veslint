@@ -1,4 +1,4 @@
-{"rule": "vue/define-macros-order", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/define-macros-order.test.ts"],
+{"rule": "vue/define-macros-order", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/define-macros-order.test.ts"],
 "messages": {"macrosNotAtTop":"{{macro}} should be placed at the top of `<script setup>` (after any potential import statements or type definitions).","macrosUnordered":"{{macro}} should be above {{before}}.","defineExposeNotTheLast":"`defineExpose` should be the last statement in `<script setup>`.","putExposeAtTheLast":"Put `defineExpose` as the last statement in `<script setup>`."},
 "cases": [
 {"id":"define-macros-order/v0","kind":"valid","code":"\n        <script setup>\n          defineProps({\n            test: Boolean\n          })\n          defineEmits(['update:test'])\n          console.log('test')\n        </script>\n      ","options":[{"order":["defineProps","defineEmits"]}],"filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

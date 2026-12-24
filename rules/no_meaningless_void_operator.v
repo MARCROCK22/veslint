@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { named_children, node_field, node_kind, node_start, nodes_of_kind, position_of }
 
-// Port of the `no-meaningless-void-operator` rule of typescript-eslint 8.72.2, with its option, its
+// Port of the `no-meaningless-void-operator` rule of typescript-eslint 8.77.0, with its option, its
 // fixes and its `removeVoid` suggestion.
 
 const nmvo_messages = {

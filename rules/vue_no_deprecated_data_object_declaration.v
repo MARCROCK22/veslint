@@ -2,12 +2,12 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-data-object-declaration` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-deprecated-data-object-declaration` rule of eslint-plugin-vue 10.14.0 (no
 // options): the `data` of a Vue object that is not a function (or an identifier), with the fix
 // that wraps it in one (no-shared-component-data's, for every Vue object).
 
 const vue_no_deprecated_data_object_declaration_messages = {
-	'objectDeclarationIsDeprecated': "Object declaration on 'data' property is deprecated. Using function declaration instead."
+	'objectDeclarationIsDeprecated': "Object declaration on 'data' property is deprecated. Use a function declaration instead."
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_data_object_declaration(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

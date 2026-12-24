@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { first_named_child, has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kind, position_of }
 
-// Port of the `return-await` rule of typescript-eslint 8.72.2 with its option, its fix and its
+// Port of the `return-await` rule of typescript-eslint 8.77.0 with its option, its fix and its
 // suggestions: whether a returned Promise must be awaited, must not, or either, in an
 // error-handling context and outside of it (the default, 'in-try-catch': it must inside, and must
 // not outside). Limits of the port: internals.md, "Rules" section.

@@ -1,4 +1,4 @@
-{"rule": "import-x/no-mutable-exports", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-mutable-exports.spec.ts"],
+{"rule": "import-x/no-mutable-exports", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-mutable-exports.spec.ts"],
 "messages": {"noMutable":"Exporting mutable '{{kind}}' binding, use 'const' instead."},
 "cases": [
 {"id":"import-x/no-mutable-exports/v0","kind":"valid","code":"export const count = 1","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},

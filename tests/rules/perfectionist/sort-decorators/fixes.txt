@@ -1,0 +1,19 @@
+tests/rules/perfectionist/sort-decorators/cases.ts:4:1	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	57	62	@A\n@B	end	4	3
+tests/rules/perfectionist/sort-decorators/cases.ts:7:6	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "B" to come before "C".	fix	79	91	@A() @B @C()	end	7	8
+tests/rules/perfectionist/sort-decorators/cases.ts:7:9	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	79	91	@A() @B @C()	end	7	13
+tests/rules/perfectionist/sort-decorators/cases.ts:8:8	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	109	116	@A @B()	end	8	10
+tests/rules/perfectionist/sort-decorators/cases.ts:9:9	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "ns.B" to come before "ns.C".	fix	129	140	@ns.B @ns.C	end	9	14
+tests/rules/perfectionist/sort-decorators/cases.ts:10:6	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	161	166	@A @B	end	10	8
+tests/rules/perfectionist/sort-decorators/cases.ts:11:6	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	189	194	@A @B	end	11	8
+tests/rules/perfectionist/sort-decorators/cases.ts:12:6	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	221	226	@A @B	end	12	8
+tests/rules/perfectionist/sort-decorators/cases.ts:12:19	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	234	239	@A @B	end	12	21
+tests/rules/perfectionist/sort-decorators/cases.ts:13:18	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	313	318	@A @B	end	13	20
+tests/rules/perfectionist/sort-decorators/cases.ts:16:3	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	399	415	// a\n  @A()\n  @B	end	16	7
+tests/rules/perfectionist/sort-decorators/cases.ts:21:3	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	441	513	@A\n  // eslint-disable-next-line perfectionist/sort-decorators\n  @B\n  @C	end	21	5
+tests/rules/perfectionist/sort-decorators/cases.ts:29:1	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	563	568	@A\n@B	end	29	3
+tests/rules/perfectionist/sort-decorators/cases.ts:32:19	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	612	617	@A @B	end	32	21
+tests/rules/perfectionist/sort-decorators/groups/cases.ts:5:3	perfectionist/sort-decorators	unexpectedDecoratorsGroupOrder	Expected "Out10" (unknown) to come before "Za" (last).	fix	84	122	@Input()\n\n  @Out9\n  @Out10\n  @Zb\n  @Za	end	5	9
+tests/rules/perfectionist/sort-decorators/groups/cases.ts:6:3	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "Out9" to come before "Out10".	fix	84	122	@Input()\n\n  @Out9\n  @Out10\n  @Zb\n  @Za	end	6	8
+tests/rules/perfectionist/sort-decorators/groups/cases.ts:8:3	perfectionist/sort-decorators	unexpectedDecoratorsGroupOrder	Expected "Input" (inputs) to come before "Out9" (unknown).	fix	84	122	@Input()\n\n  @Out9\n  @Out10\n  @Zb\n  @Za	end	8	11
+tests/rules/perfectionist/sort-decorators/groups/cases.ts:10:10	perfectionist/sort-decorators	missedSpacingBetweenDecorators	Missed spacing between "Input" and "Out9".	fix	142	143	 \n\n	end	10	15
+tests/rules/perfectionist/sort-decorators/off/cases.ts:3:6	perfectionist/sort-decorators	unexpectedDecoratorsOrder	Expected "A" to come before "B".	fix	50	55	@A @B	end	3	8

@@ -4,11 +4,11 @@ import json2
 import os
 import time
 
-// Client of `tsc --api` (TypeScript 7.1.0-beta) that speaks its protocol directly.
+// Client of `tsc --api` (TypeScript 7.1.2) that speaks its protocol directly.
 // See PROMPT.md §3.1 (protocol) and §3.3 (process, threads and shutdown). Its pipes are read and
 // written in client_nix.c.v (POSIX) and client_windows.c.v.
 
-const required_version = 'Version 7.1.0-beta'
+const required_version = 'Version 7.1.2'
 
 // rel_path is the path of the compiler of this machine inside the directory that has
 // `node_modules` (see platform.v).
@@ -62,6 +62,8 @@ mut:
 	virtual_fs   bool
 	// symbols are the symbols tsgo sent, by the int the rules know them by (see symbols.v).
 	symbols SymbolTable
+	// The id of each project tsgo sent (ProjectResponse), by its handle: errors name a project by it.
+	project_ids map[u64]string
 	// The module resolver of each project and the names each module file exports (modules.v).
 	module_resolvers map[string]int
 	module_exports   map[string][]string
