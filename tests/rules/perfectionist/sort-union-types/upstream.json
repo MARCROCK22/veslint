@@ -1,4 +1,4 @@
-{"rule": "perfectionist/sort-union-types", "upstream": "eslint-plugin-perfectionist v5.13.0", "files": ["test/rules/sort-union-types.test.ts"],
+{"rule": "perfectionist/sort-union-types", "upstream": "eslint-plugin-perfectionist v5.14.0", "files": ["test/rules/sort-union-types.test.ts"],
 "messages": {"missedSpacingBetweenUnionTypes":"Missed spacing between \"{{left}}\" and \"{{right}}\".","extraSpacingBetweenUnionTypes":"Extra spacing between \"{{left}}\" and \"{{right}}\".","unexpectedUnionTypesGroupOrder":"Expected \"{{right}}\" ({{rightGroup}}) to come before \"{{left}}\" ({{leftGroup}}).","unexpectedUnionTypesOrder":"Expected \"{{right}}\" to come before \"{{left}}\"."},
 "cases": [
 {"id":"sort-union-types/v0","kind":"valid","code":"type Type = 'aaaa' | 'bbb' | 'cc' | 'd'","options":[{"type":"alphabetical","order":"asc"}],"file":"file.ts","tsconfig":null},

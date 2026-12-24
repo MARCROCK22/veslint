@@ -5,7 +5,7 @@ import json2
 import treesitter { node_start }
 import time
 
-// Port of the `perfectionist/sort-classes` rule of eslint-plugin-perfectionist 5.13.0 (with
+// Port of the `perfectionist/sort-classes` rule of eslint-plugin-perfectionist 5.14.0 (with
 // rules/sort-classes/): the members of a class body sorted with the shared engine
 // (perfectionist_utils*.v) by their groups (selectors and modifiers), in partitions, after the
 // members they depend on (the experimental dependency detection on the scopes of the file, or the
@@ -30,10 +30,10 @@ const pfsc_message_ids = PfMessageIds{
 
 // pfsc_all_selectors and pfsc_all_modifiers are allSelectors and allModifiers of
 // sort-classes/types.ts.
-const pfsc_all_selectors = ['accessor-property', 'index-signature', 'constructor', 'static-block',
-	'get-method', 'set-method', 'function-property', 'property', 'method']
-const pfsc_all_modifiers = ['async', 'protected', 'private', 'public', 'static', 'abstract', 'override',
-	'readonly', 'decorated', 'declare', 'optional']
+const pfsc_all_selectors = ['function-property', 'accessor-property', 'property', 'constructor',
+	'get-method', 'set-method', 'method', 'index-signature', 'static-block']
+const pfsc_all_modifiers = ['static', 'declare', 'abstract', 'decorated', 'override', 'readonly',
+	'protected', 'private', 'public', 'optional', 'async']
 
 const pfsc_default_options = '{"groups":["index-signature",["static-property","static-accessor-property"],["static-get-method","static-set-method"],["protected-static-property","protected-static-accessor-property"],["protected-static-get-method","protected-static-set-method"],["private-static-property","private-static-accessor-property"],["private-static-get-method","private-static-set-method"],"static-block",["property","accessor-property"],["get-method","set-method"],["protected-property","protected-accessor-property"],["protected-get-method","protected-set-method"],["private-property","private-accessor-property"],["private-get-method","private-set-method"],"constructor",["static-method","static-function-property"],["protected-static-method","protected-static-function-property"],["private-static-method","private-static-function-property"],["method","function-property"],["protected-method","protected-function-property"],["private-method","private-function-property"],"unknown"],"useExperimentalDependencyDetection":true,"ignoreCallbackDependenciesPatterns":[],"newlinesBetweenOverloadSignatures":0,"fallbackSort":{"type":"unsorted"},"newlinesInside":"newlinesBetween","partitionByComment":false,"partitionByNewLine":false,"newlinesBetween":"ignore","specialCharacters":"keep","useConfigurationIf":{},"type":"alphabetical","ignoreCase":true,"customGroups":[],"locales":"en-US","alphabet":"","order":"asc"}'
 
@@ -174,15 +174,12 @@ fn (mut ctx PfContext) pfsc_sort_class(tree &ScopeTree, node int, matched_ast_se
 	}
 	has_parent_declare := class_node >= 0 && pfsc_flag(t, class_node, .declare_)
 	mut members := map[int]PfscMember{}
+	group_matcher := pf_group_matcher(options, pfsc_all_selectors, pfsc_all_modifiers)
 	mut groups_of_nodes := [][]PfSortingNode{len: 1}
 	for member in class_elements {
 		mut decorator_names := []string{}
 		for decorator in t.list(member, .decorators) or { []int{} } {
-			mut full_name := ctx.text(decorator)
-			if full_name.starts_with('@') {
-				full_name = full_name[1..]
-			}
-			decorator_names << full_name.all_before('(')
+			decorator_names << ctx.pf_decorator_name(decorator)
 		}
 		is_decorated := decorator_names.len > 0
 		mut add_safety_semicolon_when_inline := true
@@ -334,8 +331,7 @@ fn (mut ctx PfContext) pfsc_sort_class(tree &ScopeTree, node int, matched_ast_se
 				selectors << 'static-block'
 			}
 		}
-		predefined_groups := pf_generate_predefined_groups(selectors, modifiers)
-		group := pf_compute_group(options, predefined_groups, PfElement{
+		group := group_matcher.compute_group(PfElement{
 			name:            name
 			selectors:       selectors
 			modifiers:       modifiers
@@ -527,7 +523,7 @@ fn (ctx &PfContext) pfsc_dependencies_by_sorting_node(tree &ScopeTree, sorting_n
 		return pfsc_should_ignore_dependency_computation(t, sorting_node.node)
 	}
 	// The errors of the patterns are thrown where they are met: the callbacks keep the first one.
-	mut first_error := &PfscError{}
+	mut first_error := &PfFirstError{}
 	additional := fn [ctx, tree, ignore_patterns, static_sorting_nodes, class_id, mut first_error] (reference int, referencing PfSortingNode) []PfSortingNode {
 		ref := tree.references[reference]
 		variable := tree.variables[ref.resolved]
@@ -587,12 +583,6 @@ fn (ctx &PfContext) pfsc_dependencies_by_sorting_node(tree &ScopeTree, sorting_n
 		out[sorting_node.node] = existing
 	}
 	return out
-}
-
-@[heap]
-struct PfscError {
-mut:
-	message string
 }
 
 // pfsc_identifier_or_this_dependency ports computeIdentifierOrThisExpressionDependency: the member

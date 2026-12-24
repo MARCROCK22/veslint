@@ -1,0 +1,1 @@
+[{"groups": ["import", "external", "builtin", "value-import", "type-import", "singleline-import", "default-import", "named-type-import", "wildcard-import", "side-effect-import", "style", "side-effect", "sibling", "index", "parent", "type-external", "type", "ts-equals-import", "require-import"], "sortSideEffects": true}]

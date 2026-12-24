@@ -102,10 +102,10 @@ all=(eval types seyfert vue-deps svelte-deps import-x svelte perfectionist-deps 
 for name in "$@"; do
 	case $name in
 		eval) install eval "$root/build/eval/spider-byte" ;;
-		types | vue-deps | svelte-deps | import-x | perfectionist-deps | react-plugins)
+		types | vue-deps | svelte-deps | import-x | react-plugins)
 			install "$name" "$root/build/upstream/$name"
 			;;
-		seyfert | plugins-new)
+		seyfert | plugins-new | perfectionist-deps)
 			install "$name" "$root/build/upstream/$name"
 			# The ESLint and the TypeScript 6 of build/eval, where the plugins look for them (without a
 			# link Node finds veslint's own TypeScript 7, which has no compiler API).

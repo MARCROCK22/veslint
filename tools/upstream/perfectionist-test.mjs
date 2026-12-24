@@ -1,5 +1,5 @@
 // Stands in for eslint-vitest-rule-tester 3.1.0 while tools/gen_upstream_cases.mjs loads the test
-// files of eslint-plugin-perfectionist v5.13.0: `createRuleTester({name, rule, languageOptions})`
+// files of eslint-plugin-perfectionist v5.14.0: `createRuleTester({name, rule, languageOptions})`
 // gives `valid(…)` and `invalid(…)`, which record their case (normalized as the tester's
 // normalizeTestCase and normalizeCaseError do: a string error is a messageId, the case's
 // `parserOptions` and `parser` go to its languageOptions, options that are not a list are the one

@@ -2,9 +2,9 @@ module rules
 
 import estree
 import json2
-import treesitter { node_end, node_start }
+import treesitter { node_end, node_kind, node_start }
 
-// The dependencies of eslint-plugin-perfectionist 5.13.0 (utils/): the sorting nodes with
+// The dependencies of eslint-plugin-perfectionist 5.14.0 (utils/): the sorting nodes with
 // dependencies (SortingNodeWithDependencies: what a node is known by, `dependencyNames`, and the
 // names it uses, `dependencies`), computeDependenciesBySortingNode on the scopes of the file
 // (computeDeepScopeReferences), populateSortingNodeGroupsWithDependencies, sortNodesByDependencies,
@@ -26,6 +26,16 @@ fn (d &PfDependencies) deps_of(node int) []string {
 	return d.deps[node] or { []string{} }
 }
 
+// is_empty: no node has dependencies.
+fn (d &PfDependencies) is_empty() bool {
+	for _, deps in d.deps {
+		if deps.len > 0 {
+			return false
+		}
+	}
+	return true
+}
+
 // pf_is_node_dependent_on_other_node ports isNodeDependentOnOtherNode: a name of the first node is
 // a dependency of the second one.
 fn (d &PfDependencies) pf_is_node_dependent_on_other_node(first int, second int) bool {
@@ -39,6 +49,9 @@ fn (d &PfDependencies) pf_is_node_dependent_on_other_node(first int, second int)
 // pf_nodes_in_circular_dependencies ports computeNodesInCircularDependencies.
 fn (d &PfDependencies) pf_nodes_in_circular_dependencies(elements []PfSortingNode) map[int]bool {
 	mut state := PfCycleState{}
+	if d.is_empty() {
+		return state.in_cycles
+	}
 	for element in elements {
 		if element.node !in state.visited {
 			d.pf_cycles_dfs(elements, element.node, []int{}, mut state)
@@ -85,6 +98,9 @@ fn (d &PfDependencies) pf_cycles_dfs(elements []PfSortingNode, element int, path
 // pf_sort_nodes_by_dependencies ports sortNodesByDependencies: each node after the nodes it
 // depends on (but those in circular dependencies).
 fn (d &PfDependencies) pf_sort_nodes_by_dependencies(nodes []PfSortingNode, ignore_eslint_disabled bool) []PfSortingNode {
+	if d.is_empty() {
+		return nodes
+	}
 	circular := d.pf_nodes_in_circular_dependencies(nodes)
 	mut result := []PfSortingNode{}
 	mut visited := map[int]bool{}
@@ -158,7 +174,12 @@ struct PfDependencyComputers {
 // references, with repetitions).
 fn (ctx &PfContext) pf_dependencies_by_sorting_node(tree &ScopeTree, sorting_nodes []PfSortingNode, computers PfDependencyComputers) map[int][]int {
 	mut out := map[int][]int{}
-	references := ctx.pf_deep_scope_references(tree, sorting_nodes.map(it.node))
+	mut nodes := []int{}
+	for sorting_node in sorting_nodes {
+		nodes << sorting_node.implicit_decorators
+		nodes << sorting_node.node
+	}
+	references := ctx.pf_deep_scope_references(tree, nodes)
 	for reference in references {
 		ref := tree.references[reference]
 		if ref.resolved < 0 {
@@ -212,10 +233,13 @@ fn (ctx &PfContext) pf_main_identifier_dependencies(tree &ScopeTree, sorting_nod
 }
 
 // pf_sorting_node_containing ports findSortingNodeContainingIdentifier: the first node whose
-// range contains [start, end).
+// range, or the one of a decorator of its implicitDecorators, contains [start, end).
 fn pf_sorting_node_containing(t &estree.EsTree, sorting_nodes []PfSortingNode, start int, end int) ?PfSortingNode {
 	for sorting_node in sorting_nodes {
 		if t.nodes[sorting_node.node].start <= start && t.nodes[sorting_node.node].end >= end {
+			return sorting_node
+		}
+		if sorting_node.implicit_decorators.any(t.nodes[it].start <= start && t.nodes[it].end >= end) {
 			return sorting_node
 		}
 	}
@@ -229,7 +253,8 @@ fn pf_estree_identifier_at(t &estree.EsTree, start int) ?int {
 }
 
 // pf_deep_scope_references ports computeDeepScopeReferences: the references in the range of the
-// nodes, of the scope of each node and of its child scopes that overlap that range, depth first.
+// nodes, of the scope each node is declared in and of its child scopes that overlap that range,
+// depth first.
 fn (ctx &PfContext) pf_deep_scope_references(tree &ScopeTree, nodes []int) []int {
 	if nodes.len == 0 {
 		return []int{}
@@ -248,10 +273,22 @@ fn (ctx &PfContext) pf_deep_scope_references(tree &ScopeTree, nodes []int) []int
 	mut references := []int{}
 	for node in nodes {
 		ts := ctx.t.ts_node(node) or { continue }
-		pf_collect_scope_references(tree, tree.get_scope(ts), range_start, range_end, mut visited, mut
-			references)
+		pf_collect_scope_references(tree, pf_declaration_scope(tree, ts), range_start, range_end, mut
+			visited, mut references)
 	}
 	return references
+}
+
+// pf_declaration_scope ports computeDeclarationScope: the scope of the node, or the one around it
+// when it is the scope the node creates (a function, a class, an enum…).
+fn pf_declaration_scope(tree &ScopeTree, node C.vt_node) int {
+	scope := tree.get_scope(node)
+	block := tree.scopes[scope].block
+	// A program with only that statement has its range.
+	if tree.scopes[scope].upper >= 0 && node_kind(block) != 'program' && node_key(block) == node_key(node) {
+		return tree.scopes[scope].upper
+	}
+	return scope
 }
 
 fn pf_collect_scope_references(tree &ScopeTree, scope int, range_start int, range_end int, mut visited map[int]bool, mut references []int) {
@@ -271,6 +308,39 @@ fn pf_collect_scope_references(tree &ScopeTree, scope int, range_start int, rang
 				references)
 		}
 	}
+}
+
+// PfFirstError keeps the first error of a callback that cannot return it.
+@[heap]
+struct PfFirstError {
+mut:
+	message string
+}
+
+// pf_dependencies_outside_deferred_functions ports
+// computeDependenciesOutsideDeferredFunctionsBySortingNode: without the references in the functions
+// that run later (pf_is_node_inside_deferred_function).
+fn (ctx &PfContext) pf_dependencies_outside_deferred_functions(tree &ScopeTree, sorting_nodes []PfSortingNode, ignore_patterns json2.Any) !map[int][]int {
+	t := ctx.t
+	mut first_error := &PfFirstError{}
+	should_ignore := fn [t, ignore_patterns, mut first_error] (identifier int, referencing PfSortingNode) bool {
+		if identifier < 0 {
+			return false
+		}
+		return pf_is_node_inside_deferred_function(t, ignore_patterns, referencing.node, identifier) or {
+			if first_error.message == '' {
+				first_error.message = err.msg()
+			}
+			return true
+		}
+	}
+	out := ctx.pf_dependencies_by_sorting_node(tree, sorting_nodes, PfDependencyComputers{
+		should_ignore_identifier: should_ignore
+	})
+	if first_error.message != '' {
+		return error(first_error.message)
+	}
+	return out
 }
 
 // --- Deferred functions ----------------------------------------------------------------------------

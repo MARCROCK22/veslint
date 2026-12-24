@@ -123,14 +123,14 @@ const SOURCES = {
     modules: path.join(STYLISTIC, 'node_modules'),
     needs: [path.join(STYLISTIC, 'packages/eslint-plugin/rules'), path.join(STYLISTIC, 'shared/test-utils')],
   },
-  // eslint-plugin-perfectionist v5.13.0 (the `perfectionist/*` rules): test/rules/<rule>.test.ts
+  // eslint-plugin-perfectionist v5.14.0 (the `perfectionist/*` rules): test/rules/<rule>.test.ts
   // (and test/rules/<rule>/*.test.ts), whose `it` blocks call `valid` and `invalid` of
   // eslint-vitest-rule-tester 3.1.0's createRuleTester (tools/upstream/perfectionist-test.mjs):
   // espree without a parser, typescript-eslint's parser without types when the case names it, linted
   // as TypeScript in the file.ts (react.tsx with JSX) of typescript-eslint's fixtures; the fixes make
   // up to 11 passes and the output checked is the last one.
   'perfectionist/': {
-    label: 'eslint-plugin-perfectionist v5.13.0',
+    label: 'eslint-plugin-perfectionist v5.14.0',
     perfectionist: true,
     clone: PERFECTIONIST,
     tests: path.join(PERFECTIONIST, 'test/rules'),

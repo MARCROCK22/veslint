@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { Ident }
 
-// Port of the `perfectionist/sort-switch-case` rule of eslint-plugin-perfectionist 5.13.0 (with
+// Port of the `perfectionist/sort-switch-case` rule of eslint-plugin-perfectionist 5.14.0 (with
 // rules/sort-switch-case/): in a switch without conditions, the tests of the cases that fall
 // through to the same code sorted, the default case last of those, and the blocks of cases that
 // end with a break or a return sorted (the default one last), with the shared engine
