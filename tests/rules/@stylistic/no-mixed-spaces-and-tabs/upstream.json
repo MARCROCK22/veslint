@@ -1,4 +1,4 @@
-{"rule": "@stylistic/no-mixed-spaces-and-tabs", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/no-mixed-spaces-and-tabs/no-mixed-spaces-and-tabs.test.ts"],
+{"rule": "@stylistic/no-mixed-spaces-and-tabs", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/no-mixed-spaces-and-tabs/no-mixed-spaces-and-tabs.test.ts"],
 "messages": {"mixedSpacesAndTabs":"Mixed spaces and tabs."},
 "cases": [
 {"id":"no-mixed-spaces-and-tabs/v0","kind":"valid","code":"foo","file":"file.ts","tsconfig":null},

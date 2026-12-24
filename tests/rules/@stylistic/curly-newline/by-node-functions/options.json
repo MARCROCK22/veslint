@@ -1,0 +1,1 @@
+[{"ArrowFunctionExpression": "never", "FunctionDeclaration": "always", "FunctionExpression": {"minElements": 1}, "Property": "never", "ClassBody": "always", "StaticBlock": "never", "TSModuleBlock": {"minElements": 2, "multiline": true}, "WithStatement": "always"}]

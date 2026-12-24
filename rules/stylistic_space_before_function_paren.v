@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/space-before-function-paren` rule of @stylistic/eslint-plugin 6.0.1,
+// Port of the `@stylistic/space-before-function-paren` rule of @stylistic/eslint-plugin 6.1.1,
 // with its options (`"always"`, the default, `"never"`, or an object with `anonymous`, `named`,
 // `asyncArrow` and `catch`, each `"always"`, `"never"` or `"ignore"`) and its fixes.
 

@@ -1,0 +1,15 @@
+{"rule": "@stylistic/jsx-shorthand-fragment", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/jsx-shorthand-fragment/jsx-shorthand-fragment.test.ts"],
+"messages": {"preferShorthandFragment":"Use shorthand fragment syntax `<>...</>` instead of `<{{pattern}}>...</{{pattern}}>`."},
+"cases": [
+{"id":"jsx-shorthand-fragment/v0","kind":"valid","code":"<><div /></>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-fragment/v1","kind":"valid","code":"<><span /><span /></>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-fragment/v2","kind":"valid","code":"<Fragment key={id}><div /></Fragment>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-fragment/v3","kind":"valid","code":"<React.Fragment key={id}><div /></React.Fragment>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-fragment/v4","kind":"valid","code":"<NonReact.Fragment><div /></NonReact.Fragment>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-fragment/v5","kind":"valid","code":"<React.Anything><div /></React.Anything>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-fragment/i0","kind":"invalid","code":"<Fragment><div /></Fragment>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"preferShorthandFragment"}],"output":"<><div /></>"},
+{"id":"jsx-shorthand-fragment/i1","kind":"invalid","code":"<Fragment />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"preferShorthandFragment"}]},
+{"id":"jsx-shorthand-fragment/i2","kind":"invalid","code":"<React.Fragment><div /></React.Fragment>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"preferShorthandFragment"}],"output":"<><div /></>"},
+{"id":"jsx-shorthand-fragment/i3","kind":"invalid","code":"<Fragment><span /><span /></Fragment>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"preferShorthandFragment"}],"output":"<><span /><span /></>"},
+{"id":"jsx-shorthand-fragment/i4","kind":"invalid","code":"<React.Fragment><span /><span /></React.Fragment>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"preferShorthandFragment"}],"output":"<><span /><span /></>"}
+]}

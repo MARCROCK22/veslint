@@ -4,7 +4,7 @@ import estree
 import json2
 
 // Ports of the `array-bracket-newline` and `array-element-newline` rules of
-// @stylistic/eslint-plugin 6.0.1, with their options and fixes, for vue/array-bracket-newline and
+// @stylistic/eslint-plugin 6.1.1, with their options and fixes, for vue/array-bracket-newline and
 // vue/array-element-newline (vue_wrap.v), which have them as their bases and not as rules of their
 // own. With `c.vue_wrap_core` they give what ESLint core's give: array-bracket-newline closes an
 // ArrayPattern at its last token whatever its type annotation, and array-element-newline has no

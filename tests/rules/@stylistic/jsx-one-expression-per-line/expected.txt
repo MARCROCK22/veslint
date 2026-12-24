@@ -1,0 +1,335 @@
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:2:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:3:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:3:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	`one` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:3:33	@stylistic/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:3:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:13:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:15:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:16:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`a ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:16:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:16:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:16:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:16:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` c ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:17:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:17:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{' '}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:17:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b  c ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:25:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:26:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:34:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:34:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:36:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:36:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:36:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:39:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:39:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:40:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:41:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<a.b.c />` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:42:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<></>` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>  a</>` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:43:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  a` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:45:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:50:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:50:11	@stylistic/jsx-one-expression-per-line	moveToNewLine	`   text   ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:50:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:53:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text  ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:54:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:56:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\ttext\t` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:56:29	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:57:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:57:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:57:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:57:44	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{'x'}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:57:49	@stylistic/jsx-one-expression-per-line	moveToNewLine	` y` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:58:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:60:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:62:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:62:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:65:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`The params are ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:65:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:68:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:69:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`before ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:69:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:69:36	@stylistic/jsx-one-expression-per-line	moveToNewLine	` after` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:3:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:3:33	@stylistic/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:3:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:13:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:15:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:16:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`a ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:16:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:16:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:16:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:16:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` c ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:17:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:17:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{' '}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:17:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b  c ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:25:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:26:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:34:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:34:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:36:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:36:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:36:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:39:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:39:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>  a</>` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:43:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  a` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:45:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:50:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:50:11	@stylistic/jsx-one-expression-per-line	moveToNewLine	`   text   ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:50:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:53:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text  ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:54:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:56:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\ttext\t` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:56:29	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:57:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:57:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:57:44	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{'x'}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:57:49	@stylistic/jsx-one-expression-per-line	moveToNewLine	` y` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:58:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:60:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:62:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:62:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:65:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`The params are ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:65:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:68:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:69:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`before ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:69:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:69:36	@stylistic/jsx-one-expression-per-line	moveToNewLine	` after` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:2:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:3:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:3:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	`one` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:3:33	@stylistic/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:3:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more\r    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text\r    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:13:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\r  text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:15:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:16:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`a ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:16:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:16:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:16:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:16:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` c ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:17:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:17:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{' '}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:17:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b\r  c ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e\r` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:25:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:26:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text\r` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:34:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:34:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:36:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:36:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:36:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:39:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:39:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:40:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:41:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<a.b.c />` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:42:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<></>` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>\r  a</>` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:43:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\r  a` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:45:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:50:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:50:11	@stylistic/jsx-one-expression-per-line	moveToNewLine	`   text   ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:50:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:53:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text\r  ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:54:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\rtext` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:56:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\ttext\t` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:56:29	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:57:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:57:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:57:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:57:44	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{'x'}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:57:49	@stylistic/jsx-one-expression-per-line	moveToNewLine	` y` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:58:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\r  text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:60:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{\r  1\r}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:62:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:62:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{\r  2\r}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:65:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`The params are ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:65:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:68:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:69:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`before ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:69:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:69:36	@stylistic/jsx-one-expression-per-line	moveToNewLine	` after` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:3:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:3:33	@stylistic/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:3:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b  c ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:41:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<a.b.c />` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:42:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<></>` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>  a</>` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:57:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:57:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:69:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`before ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:69:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:69:36	@stylistic/jsx-one-expression-per-line	moveToNewLine	` after` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:13:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b  c ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:25:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:26:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:36:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:39:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>  a</>` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:43:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  a` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:50:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:50:11	@stylistic/jsx-one-expression-per-line	moveToNewLine	`   text   ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:50:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:53:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text  ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:54:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:58:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:60:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:62:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:62:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:68:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:3:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:3:33	@stylistic/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:3:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:13:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:15:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:16:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`a ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:16:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:16:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:16:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:16:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` c ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:17:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:17:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{' '}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:17:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b  c ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:25:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:26:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:34:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:34:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:36:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:36:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:36:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:39:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:39:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:40:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:41:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<a.b.c />` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:42:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<></>` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>  a</>` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:43:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  a` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:45:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:50:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:50:11	@stylistic/jsx-one-expression-per-line	moveToNewLine	`   text   ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:50:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:53:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text  ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:54:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:56:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\ttext\t` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:56:29	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:57:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:57:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:57:44	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{'x'}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:57:49	@stylistic/jsx-one-expression-per-line	moveToNewLine	` y` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:58:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:60:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:62:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:62:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  2}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:65:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`The params are ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:65:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:68:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:69:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`before ` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:69:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:69:36	@stylistic/jsx-one-expression-per-line	moveToNewLine	` after` must be placed on a new line
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line

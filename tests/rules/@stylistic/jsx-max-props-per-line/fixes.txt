@@ -1,0 +1,59 @@
+tests/rules/@stylistic/jsx-max-props-per-line/always/cases.tsx:9:31	@stylistic/jsx-max-props-per-line	newLine	Prop `d` must be placed on a new line	fix	178	187	a b c\nd e	end	9	32
+tests/rules/@stylistic/jsx-max-props-per-line/always/cases.tsx:17:4	@stylistic/jsx-max-props-per-line	newLine	Prop `g` must be placed on a new line	fix	283	342	a={{\n  x: 1,\n}} b c={() => {\n  return <App d e f />;\n}}\ng h	end	17	5
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:3:27	@stylistic/jsx-max-props-per-line	newLine	Prop `bar` must be placed on a new line	fix	76	87	foo\nbar\nbaz	end	3	30
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:5:7	@stylistic/jsx-max-props-per-line	newLine	Prop `bar` must be placed on a new line	fix	116	135	foo\nbar={{\n  }}\nbaz	end	6	5
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:7:11	@stylistic/jsx-max-props-per-line	newLine	Prop `qux` must be placed on a new line	fix	138	149	{...{}}\nqux	end	7	14
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:9:27	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	178	187	a\nb\nc\nd\ne	end	9	28
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:10:27	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	216	219	a\nb	end	10	28
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:11:5	@stylistic/jsx-max-props-per-line	newLine	Prop `d` must be placed on a new line	fix	222	227	c\nd\ne	end	11	6
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:12:5	@stylistic/jsx-max-props-per-line	newLine	Prop `{ a: 1, ...{} }` must be placed on a new line	fix	230	254	f\n{...{ a: 1, ...{} }}\ng	end	12	25
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:15:4	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	283	342	a={{\n  x: 1,\n}}\nb\nc={() => {\n  return <App d e f />;\n}}\ng\nh	end	15	5
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:16:17	@stylistic/jsx-max-props-per-line	newLine	Prop `e` must be placed on a new line	fix	326	331	d\ne\nf	end	16	18
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:18:40	@stylistic/jsx-max-props-per-line	newLine	Prop `xml:lang` must be placed on a new line	fix	371	417	xlink:href="x"\nxml:lang="en"\n{...( 1 as any )}	end	18	53
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:19:37	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	446	471	a\nb\nc	end	19	38
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:20:5	@stylistic/jsx-max-props-per-line	newLine	Prop `e` must be placed on a new line	fix	483	490	d\ne\nf	end	20	6
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:21:40	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	527	541	é="𝒜"\nb="é"\nc	end	21	45
+tests/rules/@stylistic/jsx-max-props-per-line/cases.tsx:23:5	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	572	577	a\nb\nc	end	23	6
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:3:27	@stylistic/jsx-max-props-per-line	newLine	Prop `bar` must be placed on a new line	fix	78	89	foo\nbar\nbaz	end	3	30
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:5:7	@stylistic/jsx-max-props-per-line	newLine	Prop `bar` must be placed on a new line	fix	120	140	foo\nbar={{\r\n  }}\nbaz	end	6	5
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:7:11	@stylistic/jsx-max-props-per-line	newLine	Prop `qux` must be placed on a new line	fix	144	155	{...{}}\nqux	end	7	14
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:9:27	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	186	195	a\nb\nc\nd\ne	end	9	28
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:10:27	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	225	228	a\nb	end	10	28
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:11:5	@stylistic/jsx-max-props-per-line	newLine	Prop `d` must be placed on a new line	fix	232	237	c\nd\ne	end	11	6
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:12:5	@stylistic/jsx-max-props-per-line	newLine	Prop `{ a: 1, ...{} }` must be placed on a new line	fix	241	265	f\n{...{ a: 1, ...{} }}\ng	end	12	25
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:15:4	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	295	358	a={{\r\n  x: 1,\r\n}}\nb\nc={() => {\r\n  return <App d e f />;\r\n}}\ng\nh	end	15	5
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:16:17	@stylistic/jsx-max-props-per-line	newLine	Prop `e` must be placed on a new line	fix	341	346	d\ne\nf	end	16	18
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:18:40	@stylistic/jsx-max-props-per-line	newLine	Prop `xml:lang` must be placed on a new line	fix	388	434	xlink:href="x"\nxml:lang="en"\n{...( 1 as any )}	end	18	53
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:19:37	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	464	489	a\nb\nc	end	19	38
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:20:5	@stylistic/jsx-max-props-per-line	newLine	Prop `e` must be placed on a new line	fix	502	509	d\ne\nf	end	20	6
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:21:40	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	547	561	é="𝒜"\nb="é"\nc	end	21	45
+tests/rules/@stylistic/jsx-max-props-per-line/crlf/cases.tsx:23:5	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	594	599	a\nb\nc	end	23	6
+tests/rules/@stylistic/jsx-max-props-per-line/multi/cases.tsx:6:6	@stylistic/jsx-max-props-per-line	newLine	Prop `baz` must be placed on a new line	fix	116	135	foo bar={{\n  }}\nbaz	end	6	9
+tests/rules/@stylistic/jsx-max-props-per-line/multi/cases.tsx:11:7	@stylistic/jsx-max-props-per-line	newLine	Prop `e` must be placed on a new line	fix	222	227	c d\ne	end	11	8
+tests/rules/@stylistic/jsx-max-props-per-line/multi/cases.tsx:12:26	@stylistic/jsx-max-props-per-line	newLine	Prop `g` must be placed on a new line	fix	230	254	f {...{ a: 1, ...{} }}\ng	end	12	27
+tests/rules/@stylistic/jsx-max-props-per-line/multi/cases.tsx:15:6	@stylistic/jsx-max-props-per-line	newLine	Prop `c` must be placed on a new line	fix	283	342	a={{\n  x: 1,\n}} b\nc={() => {\n  return <App d e f />;\n}} g\nh	end	17	3
+tests/rules/@stylistic/jsx-max-props-per-line/multi/cases.tsx:19:49	@stylistic/jsx-max-props-per-line	newLine	Prop `c` must be placed on a new line	fix	446	471	a b\nc	end	19	50
+tests/rules/@stylistic/jsx-max-props-per-line/multi/cases.tsx:20:9	@stylistic/jsx-max-props-per-line	newLine	Prop `f` must be placed on a new line	fix	483	490	d e\nf	end	20	10
+tests/rules/@stylistic/jsx-max-props-per-line/multi/cases.tsx:23:7	@stylistic/jsx-max-props-per-line	newLine	Prop `c` must be placed on a new line	fix	572	577	a b\nc	end	23	8
+tests/rules/@stylistic/jsx-max-props-per-line/object/cases.tsx:5:7	@stylistic/jsx-max-props-per-line	newLine	Prop `bar` must be placed on a new line	fix	116	135	foo\nbar={{\n  }}\nbaz	end	6	5
+tests/rules/@stylistic/jsx-max-props-per-line/object/cases.tsx:7:11	@stylistic/jsx-max-props-per-line	newLine	Prop `qux` must be placed on a new line	fix	138	149	{...{}}\nqux	end	7	14
+tests/rules/@stylistic/jsx-max-props-per-line/object/cases.tsx:9:31	@stylistic/jsx-max-props-per-line	newLine	Prop `d` must be placed on a new line	fix	178	187	a b c\nd e	end	9	32
+tests/rules/@stylistic/jsx-max-props-per-line/object/cases.tsx:10:27	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	216	219	a\nb	end	10	28
+tests/rules/@stylistic/jsx-max-props-per-line/object/cases.tsx:11:5	@stylistic/jsx-max-props-per-line	newLine	Prop `d` must be placed on a new line	fix	222	227	c\nd\ne	end	11	6
+tests/rules/@stylistic/jsx-max-props-per-line/object/cases.tsx:12:5	@stylistic/jsx-max-props-per-line	newLine	Prop `{ a: 1, ...{} }` must be placed on a new line	fix	230	254	f\n{...{ a: 1, ...{} }}\ng	end	12	25
+tests/rules/@stylistic/jsx-max-props-per-line/object/cases.tsx:15:4	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	283	342	a={{\n  x: 1,\n}}\nb\nc={() => {\n  return <App d e f />;\n}}\ng\nh	end	15	5
+tests/rules/@stylistic/jsx-max-props-per-line/object/cases.tsx:19:37	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	446	471	a\nb\nc	end	19	38
+tests/rules/@stylistic/jsx-max-props-per-line/object/cases.tsx:20:5	@stylistic/jsx-max-props-per-line	newLine	Prop `e` must be placed on a new line	fix	483	490	d\ne\nf	end	20	6
+tests/rules/@stylistic/jsx-max-props-per-line/object/cases.tsx:23:5	@stylistic/jsx-max-props-per-line	newLine	Prop `b` must be placed on a new line	fix	572	577	a\nb\nc	end	23	6
+tests/rules/@stylistic/jsx-max-props-per-line/options/cases.tsx:6:6	@stylistic/jsx-max-props-per-line	newLine	Prop `baz` must be placed on a new line	fix	116	135	foo bar={{\n  }}\nbaz	end	6	9
+tests/rules/@stylistic/jsx-max-props-per-line/options/cases.tsx:11:7	@stylistic/jsx-max-props-per-line	newLine	Prop `e` must be placed on a new line	fix	222	227	c d\ne	end	11	8
+tests/rules/@stylistic/jsx-max-props-per-line/options/cases.tsx:12:26	@stylistic/jsx-max-props-per-line	newLine	Prop `g` must be placed on a new line	fix	230	254	f {...{ a: 1, ...{} }}\ng	end	12	27
+tests/rules/@stylistic/jsx-max-props-per-line/options/cases.tsx:15:6	@stylistic/jsx-max-props-per-line	newLine	Prop `c` must be placed on a new line	fix	283	342	a={{\n  x: 1,\n}} b\nc={() => {\n  return <App d e f />;\n}} g\nh	end	17	3
+tests/rules/@stylistic/jsx-max-props-per-line/options/cases.tsx:19:49	@stylistic/jsx-max-props-per-line	newLine	Prop `c` must be placed on a new line	fix	446	471	a b\nc	end	19	50
+tests/rules/@stylistic/jsx-max-props-per-line/options/cases.tsx:20:9	@stylistic/jsx-max-props-per-line	newLine	Prop `f` must be placed on a new line	fix	483	490	d e\nf	end	20	10
+tests/rules/@stylistic/jsx-max-props-per-line/options/cases.tsx:23:7	@stylistic/jsx-max-props-per-line	newLine	Prop `c` must be placed on a new line	fix	572	577	a b\nc	end	23	8
+tests/rules/@stylistic/jsx-max-props-per-line/single/cases.tsx:3:31	@stylistic/jsx-max-props-per-line	newLine	Prop `baz` must be placed on a new line	fix	76	87	foo bar\nbaz	end	3	34
+tests/rules/@stylistic/jsx-max-props-per-line/single/cases.tsx:9:29	@stylistic/jsx-max-props-per-line	newLine	Prop `c` must be placed on a new line	fix	178	187	a b\nc d\ne	end	9	30
+tests/rules/@stylistic/jsx-max-props-per-line/single/cases.tsx:16:19	@stylistic/jsx-max-props-per-line	newLine	Prop `f` must be placed on a new line	fix	326	331	d e\nf	end	16	20
+tests/rules/@stylistic/jsx-max-props-per-line/single/cases.tsx:18:54	@stylistic/jsx-max-props-per-line	newLine	Prop `1 as any` must be placed on a new line	fix	371	417	xlink:href="x" xml:lang="en"\n{...( 1 as any )}	end	18	71
+tests/rules/@stylistic/jsx-max-props-per-line/single/cases.tsx:21:46	@stylistic/jsx-max-props-per-line	newLine	Prop `c` must be placed on a new line	fix	527	541	é="𝒜" b="é"\nc	end	21	47

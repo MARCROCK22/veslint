@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/quotes` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/quotes` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`"double"`, the default, `"single"` or `"backtick"`, and `avoidEscape`,
 // `allowTemplateLiterals` — `"never"`, `"avoidEscape"` or `"always"` — and
 // `ignoreStringLiterals`) and its fixes.
@@ -14,13 +14,13 @@ const squo_messages = {
 }
 
 struct SquoOptions {
-	quote_option                           string
-	quote                                  string
-	alternate_quote                        string
-	description                            string
-	avoid_escape                           bool
-	ignore_string_literals                 bool
-	allow_template_literals_always         bool
+	quote_option                            string
+	quote                                   string
+	alternate_quote                         string
+	description                             string
+	avoid_escape                            bool
+	ignore_string_literals                  bool
+	allow_template_literals_always          bool
 	allow_template_literals_to_avoid_escape bool
 }
 

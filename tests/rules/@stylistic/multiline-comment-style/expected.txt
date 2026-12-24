@@ -1,0 +1,393 @@
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:3:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:11:1	@stylistic/multiline-comment-style	expectedBareBlock	Expected a block comment without padding stars.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:45:5	@stylistic/multiline-comment-style	expectedBareBlock	Expected a block comment without padding stars.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:52:1	@stylistic/multiline-comment-style	expectedBareBlock	Expected a block comment without padding stars.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:57:1	@stylistic/multiline-comment-style	expectedBareBlock	Expected a block comment without padding stars.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:74:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:77:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:80:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:91:5	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:105:1	@stylistic/multiline-comment-style	expectedBareBlock	Expected a block comment without padding stars.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:118:1	@stylistic/multiline-comment-style	expectedBareBlock	Expected a block comment without padding stars.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:123:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:135:1	@stylistic/multiline-comment-style	expectedBareBlock	Expected a block comment without padding stars.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:140:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:146:1	@stylistic/multiline-comment-style	expectedBareBlock	Expected a block comment without padding stars.
+tests/rules/@stylistic/multiline-comment-style/bare/cases.ts:156:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/bom/cases.ts:1:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/bom/cases.ts:4:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/bom/cases.ts:5:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/bom/cases.ts:5:6	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:3:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:8:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:9:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:9:13	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:17:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:18:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:19:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:27:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:28:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:35:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:36:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:37:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:41:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:53:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:54:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:55:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:62:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:67:14	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:74:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:77:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:80:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:91:5	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:97:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:98:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:99:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:111:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:112:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:113:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:114:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:115:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:116:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:123:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:127:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:128:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:129:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:129:15	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:131:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:133:3	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:140:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:151:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:152:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:152:3	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/cases.ts:156:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/crlf-bare/cases.ts:1:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/crlf-bare/cases.ts:4:1	@stylistic/multiline-comment-style	expectedBareBlock	Expected a block comment without padding stars.
+tests/rules/@stylistic/multiline-comment-style/crlf-separate/cases.ts:4:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/crlf-separate/cases.ts:9:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/crlf/cases.ts:1:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/crlf/cases.ts:10:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/crlf/cases.ts:11:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/crlf/cases.ts:12:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:28:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:70:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:76:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:82:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:88:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:106:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:112:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:136:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:142:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:160:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:166:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:184:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:214:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:220:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:226:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:250:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:256:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:262:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:286:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:292:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:304:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:316:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:334:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:352:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:364:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:388:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:394:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:400:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:406:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:424:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:448:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:451:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-bare/cases.ts:466:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:31:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:73:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:79:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:85:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:91:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:109:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:115:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:139:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:145:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:163:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:169:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:181:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:187:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:217:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:223:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:229:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:253:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:259:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:265:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:289:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:295:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:307:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:337:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:355:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:391:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:397:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:403:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:409:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:427:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:454:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives-separate/cases.ts:469:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:28:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:31:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:32:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:32:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:70:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:73:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:74:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:74:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:76:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:79:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:80:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:80:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:82:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:85:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:86:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:86:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:88:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:91:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:92:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:92:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:106:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:109:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:110:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:110:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:112:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:115:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:116:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:116:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:136:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:139:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:140:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:140:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:142:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:145:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:146:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:146:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:160:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:163:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:164:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:164:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:166:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:169:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:170:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:170:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:181:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:182:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:182:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:184:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:187:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:188:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:188:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:214:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:217:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:218:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:218:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:220:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:223:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:224:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:224:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:226:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:229:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:230:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:230:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:250:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:253:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:254:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:254:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:256:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:259:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:260:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:260:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:262:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:265:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:266:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:266:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:286:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:289:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:290:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:290:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:292:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:295:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:296:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:296:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:304:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:307:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:308:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:308:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:316:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:334:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:337:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:338:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:338:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:352:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:355:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:356:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:356:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:364:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:388:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:391:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:392:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:392:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:394:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:397:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:398:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:398:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:400:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:403:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:404:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:404:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:406:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:409:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:410:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:410:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:424:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:427:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:428:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:428:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:448:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:451:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:454:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:455:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:455:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:466:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:469:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:470:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/directives/cases.ts:470:11	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/hashbang/cases.ts:2:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/jsx-bare/cases.tsx:3:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/jsx-bare/cases.tsx:7:5	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/jsx-bare/cases.tsx:19:7	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/jsx-separate/cases.tsx:10:5	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/jsx/cases.tsx:3:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/jsx/cases.tsx:7:5	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/jsx/cases.tsx:10:5	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/jsx/cases.tsx:11:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/jsx/cases.tsx:11:19	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/jsx/cases.tsx:19:7	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:8:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:11:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:16:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:21:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:26:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:31:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:35:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:39:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:45:5	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:52:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:57:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:62:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:66:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:96:2	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:105:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:110:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:118:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:126:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:131:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:135:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-both/cases.ts:146:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:8:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:11:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:16:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:31:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:35:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:39:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:45:5	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:52:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:57:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:62:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:66:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:96:2	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:105:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:110:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:118:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:126:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:131:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:135:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-exclamation/cases.ts:146:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:8:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:11:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:16:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:21:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:26:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:35:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:39:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:45:5	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:52:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:57:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:62:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:66:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:96:2	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:105:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:110:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:118:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:126:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:131:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:135:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate-jsdoc/cases.ts:146:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:8:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:11:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:16:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:35:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:39:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:45:5	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:52:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:57:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:62:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:66:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:96:2	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:105:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:110:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:118:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:126:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:131:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:135:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/separate/cases.ts:146:1	@stylistic/multiline-comment-style	expectedLines	Expected multiple line comments instead of a block comment.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:3:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:8:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:9:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:9:13	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:17:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:18:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:19:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:27:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:28:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:35:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:36:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:37:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:41:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:53:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:54:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:55:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:62:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:67:14	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:74:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:77:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:80:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:91:5	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:97:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:98:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:99:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:111:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:112:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:113:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:114:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:115:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:116:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:123:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:127:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:128:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:129:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:129:15	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:131:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:133:3	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:140:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:151:1	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:152:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:152:3	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
+tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:156:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.

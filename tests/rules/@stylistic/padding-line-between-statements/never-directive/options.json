@@ -1,0 +1,1 @@
+[{"blankLine": "never", "prev": "directive", "next": "directive"}, {"blankLine": "never", "prev": "import", "next": "import"}, {"blankLine": "always", "prev": "import", "next": "*"}, {"blankLine": "any", "prev": "import", "next": "import"}]

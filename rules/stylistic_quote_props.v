@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/quote-props` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/quote-props` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`"always"`, the default, `"as-needed"`, `"consistent"` and `"consistent-as-needed"`, and
 // `keywords`, `unnecessary` and `numbers`) and its fixes: the quotes around the keys of objects,
 // object patterns, property signatures, enum members and import attributes.
@@ -82,6 +82,9 @@ fn (mut c Checker) lint_stylistic_quote_props(root C.vt_node, abs_path string, m
 				}
 			}
 			.object_expression {
+				if sqp_import_type_options(t, node) {
+					continue
+				}
 				c.sqp_check_consistency_for_object(ctx, mode, t.list(node, .properties) or {
 					[]int{}
 				}, false, mut findings)
@@ -251,10 +254,24 @@ fn sqp_quotes_redundant(token ?SqpToken, skip_number_literals bool) bool {
 	return !whole.numeric || (!skip_number_literals && whole.canonical)
 }
 
-// sqp_skipped: a method, computed or shorthand property, which the checks leave out.
+// sqp_import_type_options ports isImportTypeOptions: the options object of an import type
+// (`import("foo", { with: { ... } })`) only accepts the `with` keyword as its key, so quoting it is
+// a syntax error.
+fn sqp_import_type_options(t &estree.EsTree, node int) bool {
+	if node < 0 || t.typ(node) != .object_expression {
+		return false
+	}
+	parent := t.nodes[node].parent
+	return parent >= 0 && t.typ(parent) == .ts_import_type
+		&& (t.node(parent, .options) or { -1 }) == node
+}
+
+// sqp_skipped: a method, computed or shorthand property, or one of the options of an import type,
+// which the checks leave out.
 fn sqp_skipped(t &estree.EsTree, node int) bool {
 	if t.typ(node) == .property && (t.flag(node, .method) or { false }
-		|| t.flag(node, .computed) or { false } || t.flag(node, .shorthand) or { false }) {
+		|| t.flag(node, .computed) or { false } || t.flag(node, .shorthand) or { false }
+		|| sqp_import_type_options(t, t.nodes[node].parent)) {
 		return true
 	}
 	return t.typ(node) != .import_attribute && (t.flag(node, .computed) or { false })

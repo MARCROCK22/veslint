@@ -35,6 +35,7 @@ tests/rules/@stylistic/no-multi-spaces/cases.ts:28:15	@stylistic/no-multi-spaces
 tests/rules/@stylistic/no-multi-spaces/cases.ts:29:8	@stylistic/no-multi-spaces	multipleSpaces	Multiple spaces found before '='.	fix	764	766	 	end	29	10
 tests/rules/@stylistic/no-multi-spaces/cases.ts:29:11	@stylistic/no-multi-spaces	multipleSpaces	Multiple spaces found before '['.	fix	767	769	 	end	29	13
 tests/rules/@stylistic/no-multi-spaces/cases.ts:29:16	@stylistic/no-multi-spaces	multipleSpaces	Multiple spaces found before '2'.	fix	772	775	 	end	29	19
+tests/rules/@stylistic/no-multi-spaces/cases.ts:51:10	@stylistic/no-multi-spaces	multipleSpaces	Multiple spaces found before ':'.	fix	1424	1426	 	end	51	12
 tests/rules/@stylistic/no-multi-spaces/exceptions-property/cases.ts:2:30	@stylistic/no-multi-spaces	multipleSpaces	Multiple spaces found before '{'.	fix	58	60	 	end	2	32
 tests/rules/@stylistic/no-multi-spaces/exceptions-property/cases.ts:3:8	@stylistic/no-multi-spaces	multipleSpaces	Multiple spaces found before '='.	fix	87	89	 	end	3	10
 tests/rules/@stylistic/no-multi-spaces/exceptions-property/cases.ts:3:13	@stylistic/no-multi-spaces	multipleSpaces	Multiple spaces found before '+'.	fix	92	94	 	end	3	15

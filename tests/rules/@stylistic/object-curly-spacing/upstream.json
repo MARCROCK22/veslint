@@ -1,4 +1,4 @@
-{"rule": "@stylistic/object-curly-spacing", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/object-curly-spacing/object-curly-spacing._js_.test.ts","packages/eslint-plugin/rules/object-curly-spacing/object-curly-spacing._ts_.test.ts"],
+{"rule": "@stylistic/object-curly-spacing", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/object-curly-spacing/object-curly-spacing._js_.test.ts","packages/eslint-plugin/rules/object-curly-spacing/object-curly-spacing._ts_.test.ts"],
 "messages": {"requireSpaceBefore":"A space is required before '{{token}}'.","requireSpaceAfter":"A space is required after '{{token}}'.","unexpectedSpaceBefore":"There should be no space before '{{token}}'.","unexpectedSpaceAfter":"There should be no space after '{{token}}'.","requiredSpaceInEmptyObject":"A space is required in empty '{{node}}'.","unexpectedSpaceInEmptyObject":"There should be no space in empty '{{node}}'."},
 "cases": [
 {"id":"object-curly-spacing._js_/v0","kind":"valid","code":"var obj = { foo: bar, baz: qux };","options":["always"],"file":"file.ts","tsconfig":null,"parser":"espree"},

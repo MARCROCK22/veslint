@@ -82,7 +82,9 @@ const withDefaults = ported.flatMap(rule => [
   },
 ]);
 
-// A subdirectory with options.json (the list of options of the rule) tests other options.
+// A subdirectory with options.json (the list of options of the rule) tests other options, where
+// `{"regexp", "flags"}` is a regular expression (as eslint_config.v writes them).
+const revived = (key, value) => (typeof value?.regexp === 'string' ? new RegExp(value.regexp, value.flags) : value);
 const withOptions = ported.flatMap(rule =>
   fs
     .readdirSync(path.join(import.meta.dirname, rule), { recursive: true })
@@ -92,7 +94,7 @@ const withOptions = ported.flatMap(rule =>
       rules: {
         [rule]: [
           'error',
-          ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, rule, file), 'utf8')),
+          ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, rule, file), 'utf8'), revived),
         ],
       },
     })),

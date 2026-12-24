@@ -221,8 +221,10 @@ const pluginRules = new Set();
 let typescriptEslint = false;
 const ruleDefaults = {};
 const out = [];
-// Infinity (an option of @stylistic's experimental rules) as the largest finite number, not null.
-const finite = (key, value) => (value === Infinity ? Number.MAX_VALUE : value === -Infinity ? -Number.MAX_VALUE : value);
+// What JSON does not write of the options of a rule: Infinity (@stylistic's experimental rules) as the
+// largest finite number, not null, and a regular expression (eslint-plugin-unicorn's `ignore`) as its
+// source and its flags.
+const finite = (key, value) => (value === Infinity ? Number.MAX_VALUE : value === -Infinity ? -Number.MAX_VALUE : value instanceof RegExp ? { regexp: value.source, flags: value.flags } : value);
 // With inputsPath, what each file adds to pluginRules, typescriptEslint and ruleDefaults (each
 // default as its JSON), for the cache, which makes the resolution of some of the files out of the
 // resolution of more of them (config_cache.v): for each file the index of its part in `parts`, or
@@ -348,7 +350,7 @@ for (const file of files) {
       }
     }
   }
-  const key = JSON.stringify(slim);
+  const key = JSON.stringify(slim, finite);
   if (!indexes.has(key)) {
     indexes.set(key, configs.length);
     configs.push(slim);

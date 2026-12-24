@@ -101,3 +101,28 @@ function f12
 type T26 /* comment */<T> = T;
 export type { T23, T24, T25, I2 };
 export { a15, a16, a17, a18, a19, a20, a21, f9, f10, f11, f12, C5, C6 };
+// 6.1: comments between the brackets and the parameters stay, and nothing is fixed after a line
+// comment.
+type T27</* a */T> = T;
+type T28</* a */ T /* b */> = T;
+type T29< /* a */ /* b */ T/* c *//* d */> = T;
+type T30< /* a */
+	T /* b */
+> = T;
+type T31<T // comment
+> = T;
+type T32< // comment
+	T> = T;
+type T33<
+	// comment
+	T
+> = T;
+type T34 // comment
+<T> = T;
+type T35 // comment
+	<T> = T;
+type T36</* a *//* b */T> = T27</* a */string/* b */>;
+const a22 = call< /* a */ string // comment
+>();
+export type { T27, T28, T29, T30, T31, T32, T33, T34, T35, T36 };
+export { a22 };
