@@ -1,5 +1,7 @@
 module estree
 
+import treesitter
+
 // Declarations: functions, interfaces, type aliases, enums, modules, `declare`, imports and
 // exports.
 
@@ -287,7 +289,7 @@ fn (mut c Converter) import_decl(s C.vt_node, ctx Ctx) int {
 	// `import type X`: a `type` token between `import` and the clause.
 	c.pstr(i, .import_kind, if has_tok(kids, 'type') { 'type' } else { 'value' })
 	// `import defer * as X`: a token the grammar has no symbol for between `import` and the clause.
-	if kids.any(it.kind == unknown_token) {
+	if kids.any(it.kind == treesitter.unknown_token) {
 		c.pstr(i, .phase, 'defer')
 	} else {
 		c.pnull(i, .phase)

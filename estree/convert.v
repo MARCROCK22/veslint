@@ -1,6 +1,6 @@
 module estree
 
-import treesitter { node_end, node_kind, node_start, unknown_token }
+import treesitter { node_end, node_kind, node_start }
 
 fn C.ts_language_symbol_count(self &C.TSLanguage) u32
 fn C.ts_language_field_count(self &C.TSLanguage) u32

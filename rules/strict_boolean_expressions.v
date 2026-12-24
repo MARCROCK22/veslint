@@ -56,9 +56,10 @@ struct SbeOptions {
 }
 
 fn sbe_options(options []json2.Any) !SbeOptions {
-	o := option_object(strict_boolean_expressions, options, ['allowAny', 'allowEnum', 'allowNullableBoolean',
-		'allowNullableEnum', 'allowNullableNumber', 'allowNullableObject', 'allowNullableString',
-		'allowNumber', 'allowString', 'allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing'])!
+	o := option_object(strict_boolean_expressions, options, ['allowAny', 'allowEnum',
+		'allowNullableBoolean', 'allowNullableEnum', 'allowNullableNumber', 'allowNullableObject',
+		'allowNullableString', 'allowNumber', 'allowString',
+		'allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing'])!
 	return SbeOptions{
 		allow_any:              o.bool_value('allowAny')!
 		allow_enum:             o.bool_value('allowEnum')!

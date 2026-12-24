@@ -2,7 +2,7 @@ module rules
 
 import json2
 import time
-import treesitter { has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, position_of, unknown_token }
+import treesitter { has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
 // Port of the `consistent-type-imports` rule of typescript-eslint 8.77.0, with its options
 // `prefer`, `fixStyle` and `disallowTypeAnnotations`, and its fixes. As in typescript-eslint with
@@ -327,7 +327,7 @@ fn (c &Checker) cti_import(node C.vt_node) ?CtiImport {
 		node:       node
 		source:     source
 		type_only:  has_child_kind(node, 'type')
-		deferred:   has_child_kind(node, unknown_token)
+		deferred:   has_child_kind(node, treesitter.unknown_token)
 		specifiers: specifiers
 		attributes: attributes
 	}
