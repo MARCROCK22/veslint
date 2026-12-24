@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `default-param-last` rule of typescript-eslint 8.72.2 (its own version of ESLint's
+// Port of the `default-param-last` rule of typescript-eslint 8.77.0 (its own version of ESLint's
 // rule, which also knows optional parameters and parameter properties), on the ESTree.
 
 const dpl_messages = {

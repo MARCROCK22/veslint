@@ -110,7 +110,7 @@ const scope_es_global_versions = {
 	'valueOf':              3
 }
 
-// scope_lib_variables has, for each lib of typescript-eslint 8.72.2, the implicit variables it
+// scope_lib_variables has, for each lib of typescript-eslint 8.77.0, the implicit variables it
 // defines, in order and separated by spaces: the kind (`t` a type, `v` a value, `b` both) and
 // the name.
 const scope_lib_variables = {
@@ -232,6 +232,7 @@ const scope_lib_variables = {
 	'es2024.full':             ''
 	'es2025.full':             ''
 	'esnext.full':             ''
+	'es2022.sharedmemory':     'tAtomics tSharedArrayBuffer tSharedArrayBufferConstructor'
 	'lib':                     ''
 }
 
@@ -379,5 +380,6 @@ const scope_lib_references = {
 		'dom.asynciterable']
 	'esnext.full':             ['esnext', 'dom', 'webworker.importscripts', 'scripthost', 'dom.iterable',
 		'dom.asynciterable']
+	'es2022.sharedmemory':     ['es2020.bigint']
 	'lib':                     ['es5', 'dom', 'webworker.importscripts', 'scripthost']
 }

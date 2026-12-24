@@ -1,5 +1,7 @@
 module estree
 
+import treesitter
+
 // Declarations: functions, interfaces, type aliases, enums, modules, `declare`, imports and
 // exports.
 
@@ -286,8 +288,8 @@ fn (mut c Converter) import_decl(s C.vt_node, ctx Ctx) int {
 	c.plist(i, .attributes, c.import_attributes(kids))
 	// `import type X`: a `type` token between `import` and the clause.
 	c.pstr(i, .import_kind, if has_tok(kids, 'type') { 'type' } else { 'value' })
-	// `import defer * as a from 'a'`: the clause starts with `defer`, which the grammar does not name.
-	if c.deferred_import(kids) {
+	// `import defer * as X`: a token the grammar has no symbol for between `import` and the clause.
+	if kids.any(it.kind == treesitter.unknown_token) {
 		c.pstr(i, .phase, 'defer')
 	} else {
 		c.pnull(i, .phase)
@@ -340,17 +342,6 @@ fn (mut c Converter) import_decl(s C.vt_node, ctx Ctx) int {
 	}
 	c.plist(i, .specifiers, specifiers)
 	return i
-}
-
-// deferred_import: the import clause starts with a token before its namespace, `defer`.
-fn (mut c Converter) deferred_import(kids []Kid) bool {
-	for k in kids {
-		if k.kind == 'import_clause' {
-			clause := c.kids(k.n)
-			return clause.len > 1 && !clause[0].named
-		}
-	}
-	return false
 }
 
 // module_name is an imported or exported name: an Identifier or a string Literal.
@@ -415,6 +406,16 @@ fn (mut c Converter) import_alias(s C.vt_node, ctx Ctx) int {
 
 // --- Exports ---
 
+// export_decorators puts the decorators of an export, `@a export class {}`, before those of its class.
+fn (mut c Converter) export_decorators(class int, decorators []Kid) {
+	if decorators.len == 0 {
+		return
+	}
+	mut all := decorators.map(c.decorator(it.n))
+	all << c.t.list(class, .decorators) or { []int{} }
+	c.set_list_prop(class, .decorators, all)
+}
+
 fn (mut c Converter) export_stmt(s C.vt_node, mut out []int) {
 	kids := c.kids(s)
 	export_tok := tok_of(kids, 'export') or { return }
@@ -434,9 +435,7 @@ fn (mut c Converter) export_stmt(s C.vt_node, mut out []int) {
 		if decl < 0 {
 			return
 		}
-		if decorators.len > 0 {
-			c.set_list_prop(decl, .decorators, decorators.map(c.decorator(it.n)))
-		}
+		c.export_decorators(decl, decorators)
 		end := c.t.nodes[decl].end
 		if is_default {
 			i := c.mk(.export_default_declaration, s, export_start, end)
@@ -472,9 +471,7 @@ fn (mut c Converter) export_stmt(s C.vt_node, mut out []int) {
 				decl := c.decl(v.n, Ctx{
 					exported: true
 				})
-				if decorators.len > 0 {
-					c.set_list_prop(decl, .decorators, decorators.map(c.decorator(it.n)))
-				}
+				c.export_decorators(decl, decorators)
 				end := c.t.nodes[decl].end
 				i := c.mk(.export_default_declaration, s, export_start, end)
 				c.pnode(i, .declaration, decl)

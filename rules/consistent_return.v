@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { Ident, children, has_child_kind, named_children, node_field, node_kind, node_parent, nodes_of_kind, nodes_of_kinds, node_start, position_of }
 
-// Port of the `consistent-return` rule of typescript-eslint 8.72.2, which extends the rule of
+// Port of the `consistent-return` rule of typescript-eslint 8.77.0, which extends the rule of
 // ESLint 10.17.0 with the same name, with its `treatUndefinedAsUnspecified` option. Whether the
 // end of a function is reachable is that of ESLint's code path analysis (code_path.v).
 

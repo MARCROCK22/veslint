@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `no-non-null-assertion` rule of typescript-eslint 8.72.2, with its suggestions (an
+// Port of the `no-non-null-assertion` rule of typescript-eslint 8.77.0, with its suggestions (an
 // optional chain instead of the `!`), on the ESTree.
 
 const nnna_messages = {

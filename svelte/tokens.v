@@ -2,7 +2,7 @@ module svelte
 
 import treesitter { children, named_children, node_kind, node_parent }
 
-// The tokens and comments typescript-estree 8.72.2 gives for a program (convertTokens,
+// The tokens and comments typescript-estree 8.77.0 gives for a program (convertTokens,
 // convertComments), from its tree-sitter tree (copied from vue/tokens.v; the same rules as
 // rules/fix_tokens.v).
 
