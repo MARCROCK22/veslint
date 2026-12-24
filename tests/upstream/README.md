@@ -413,8 +413,9 @@ bun tools/gen_upstream_cases.mjs react-hooks/
 
 The cases of `tests/lib/rules/<rule>.test.ts` (and `tests/lib/rules/<rule>/*.test.ts`, the test file
 of each feature of no-unsupported-features) of vuejs/eslint-plugin-vue v10.14.0 (`3009378`), for
-all its 256 rules, in `tests/rules/vue/<rule>/upstream.json`: 10,899 cases and 31 lints. The tests run with vitest and ESLint 10's own RuleTester, which `tests/eslint-compat.ts`
-hands them (eslint-compat-utils); `tools/upstream/vue-test.mjs` stands in for that module while
+all its 258 rules, in `tests/rules/vue/<rule>/upstream.json`: 11,068 cases and 35 lints. The tests
+run with vitest and ESLint 10's own RuleTester, which `tests/eslint-compat.ts` hands them
+(eslint-compat-utils); `tools/upstream/vue-test.mjs` stands in for that module while
 `tools/gen_upstream_cases.mjs` loads them: `RuleTester.run` records the cases, and `ESLint` and
 `Linter` are the real classes, which record what the `it` blocks of comment-directive, block-order
 and no-unused-properties lint (run for real, with ESLint): those are the `lints` of upstream.json,
@@ -494,7 +495,7 @@ for a `vue/` rule:
   converted case (`"expectation": "eslint"`: every problem with its messageId, message, location,
   end and suggestions, and the output of one pass of fixes);
 - a `.vue` file ESLint reads as a script (espree or typescript-eslint's parser without
-  vue-eslint-parser: 2,984 cases of 26 script rules, the cases of `Vue.component(…)`,
+  vue-eslint-parser: 2,994 cases of 26 script rules, the cases of `Vue.component(…)`,
   `export default {…}` and the like of the script rules) stays a `.vue` file of the same name, as
   veslint reads every `.vue` file, an SFC: its text becomes the content of a
   `<script lang="ts">…</script>` (and so does the text of its expected output and of the outputs of
