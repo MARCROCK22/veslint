@@ -1,7 +1,6 @@
 module rules
 
 import json2
-import offsets
 import time
 import tsgo
 import vue
