@@ -13,7 +13,7 @@ import marcrock from '../../build/eval/spider-byte/node_modules/@marcrock22/esli
 import vueParser from '../../build/upstream/vue-deps/node_modules/vue-eslint-parser/dist/index.cjs';
 // eslint-plugin-svelte's rules that read types load TypeScript 6.0.3 (see the module).
 import './svelte/typescript6.mjs';
-// eslint-plugin-import-x 4.20.1 (build/upstream/import-x).
+// eslint-plugin-import-x 4.20.4 (build/upstream/import-x).
 import { importX } from './import_x_plugin.mjs';
 // eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y (build/upstream/react-plugins).
 import { reactPlugins } from './react_plugins.mjs';

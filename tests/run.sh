@@ -2022,7 +2022,7 @@ upstream_rules_of() { # plugin directory of tests/rules
 mapfile -t typescript_eslint_upstream < <(upstream_rules_of @typescript-eslint)
 mapfile -t seyfert_upstream < <(upstream_rules_of seyfert)
 # The rules of ESLint core (tests/rules/<rule>/upstream.json, from tests/lib/rules/<rule>.js of
-# ESLint 10.15.0): their JavaScript cases are linted as TypeScript in typescript-eslint's fixtures.
+# ESLint 10.17.0): their JavaScript cases are linted as TypeScript in typescript-eslint's fixtures.
 mapfile -t core_upstream < <(find tests/rules -mindepth 2 -maxdepth 2 -name upstream.json | sed -E 's|^tests/rules/(.*)/upstream\.json$|\1|' | sorted)
 # The rules of eslint-plugin-unicorn (tests/rules/unicorn/<rule>/upstream.json, from test/<rule>.js
 # of v79.0.0), the same way.
@@ -2034,7 +2034,7 @@ mapfile -t stylistic_upstream < <([[ -d tests/rules/@stylistic ]] && upstream_ru
 # test/rules/<rule>.test.ts of v5.13.0), the same way.
 mapfile -t perfectionist_upstream < <([[ -d tests/rules/perfectionist ]] && upstream_rules_of perfectionist)
 # The rules of @marcrock22/eslintcf (tests/rules/marcrock/<rule>/upstream.json, from
-# src/rules/__test__/<rule>.test.ts of MARCROCK22/eslintcf at 0c25278), the same way.
+# src/rules/__test__/<rule>.test.ts of MARCROCK22/eslintcf at v0.0.3), the same way.
 mapfile -t marcrock_upstream < <([[ -d tests/rules/marcrock ]] && upstream_rules_of marcrock)
 # The rules of @eslint-community/eslint-plugin-eslint-comments
 # (tests/rules/@eslint-community/eslint-comments/<rule>/upstream.json, from tests/lib/rules/<rule>.js of
@@ -2047,7 +2047,7 @@ mapfile -t promise_upstream < <([[ -d tests/rules/promise ]] && upstream_rules_o
 # tests/lib/rules/<rule>.ts of v3.3.3 and its snapshots), the same way.
 mapfile -t regexp_upstream < <([[ -d tests/rules/regexp ]] && upstream_rules_of regexp)
 # The rules of eslint-plugin-import-x (tests/rules/import-x/<rule>/upstream.json, from
-# test/rules/<rule>.spec.ts of v4.20.1), in the fixtures of tests/upstream/import-x/setup.sh.
+# test/rules/<rule>.spec.ts of v4.20.4), in the fixtures of tests/upstream/import-x/setup.sh.
 mapfile -t import_x_upstream < <([[ -d tests/rules/import-x ]] && upstream_rules_of import-x)
 # The rules of the React plugins (tests/rules/{react,react-hooks,jsx-a11y}/<rule>/upstream.json, from
 # eslint-plugin-react v7.37.5, eslint-plugin-react-hooks 7.1.1 and eslint-plugin-jsx-a11y v6.10.2),

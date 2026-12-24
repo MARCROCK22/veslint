@@ -2,7 +2,7 @@ module globs
 
 import jsregexp
 
-// Port of minimatch 10.2.6 (the one of eslint-plugin-import-x 4.20.1), with its options: unlike Glob,
+// Port of minimatch 10.2.6 (the one of eslint-plugin-import-x 4.20.4), with its options: unlike Glob,
 // which only knows the paths ESLint's `ignores` see, it takes any path (`../a`, `./a`, `/a`, `C:/a`)
 // and any pattern. A part of a pattern becomes the regular expression minimatch makes of it
 // (minimatch_ast.v), run by jsregexp.

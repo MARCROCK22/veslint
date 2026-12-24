@@ -3,7 +3,7 @@ module rules
 import jsregexp
 import treesitter { Ident, children, named_children, next_sibling, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Ports of the helpers of ESLint 10.15.0's lib/rules/utils/ast-utils.js that the rules of ESLint
+// Ports of the helpers of ESLint 10.17.0's lib/rules/utils/ast-utils.js that the rules of ESLint
 // core use. A tree-sitter node stands for the ESTree node it is without its parentheses, which
 // are not ESTree nodes (unwrap_parens). There is no ChainExpression either: skipChainExpression is
 // that too.
@@ -1239,7 +1239,7 @@ fn es_function_position(f C.vt_node) Ident {
 	return position_of(f)
 }
 
-// es_is_argument_of_global_method_call ports isArgumentOfGlobalMethodCall of ESLint 10.15.0: the
+// es_is_argument_of_global_method_call ports isArgumentOfGlobalMethodCall of ESLint 10.17.0: the
 // node is the argument at `index` of a call of `object.method`, where `object` references the
 // global variable.
 fn (mut c Checker) es_is_argument_of_global_method_call(root C.vt_node, n C.vt_node, object string, method string, index int) bool {
@@ -1263,7 +1263,7 @@ fn (mut c Checker) es_is_argument_of_global_method_call(root C.vt_node, n C.vt_n
 	return c.es_is_global_reference(root, callee_object)
 }
 
-// es_is_property_descriptor ports isPropertyDescriptor of ESLint 10.15.0: the object (an
+// es_is_property_descriptor ports isPropertyDescriptor of ESLint 10.17.0: the object (an
 // ObjectExpression) is the descriptor of `Object.defineProperty` or `Reflect.defineProperty`, or
 // the value of a property of the descriptors of `Object.create` or `Object.defineProperties`.
 fn (mut c Checker) es_is_property_descriptor(root C.vt_node, n C.vt_node) bool {

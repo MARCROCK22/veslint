@@ -1,5 +1,5 @@
 // tools/gen_module_lexer_cases.mjs [SEED [COUNT]] > tests/module_lexer_cases.json: random JavaScript
-// modules and what eslint-plugin-import-x 4.20.1 (of build/upstream/import-x) reads in them without a
+// modules and what eslint-plugin-import-x 4.20.4 (of build/upstream/import-x) reads in them without a
 // parser (lexModule), for importx/module_lexer_test.v. The committed file is the one of no arguments.
 // With `--files LIST`, the files the lines of LIST name instead of random ones.
 import fs from 'node:fs';

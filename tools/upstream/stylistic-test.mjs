@@ -24,7 +24,7 @@ export function unindent(str) {
 }
 export const $ = unindent;
 
-// shared/test-utils/index.ts: `gte(ESLint.version, '10.0.0')`, with ESLint 10.15.0.
+// shared/test-utils/index.ts: `gte(ESLint.version, '10.0.0')`, with ESLint 10.17.0.
 export const skipBabel = true;
 
 // The parsers, by name only: a case that names one keeps its name.

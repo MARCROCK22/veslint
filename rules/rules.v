@@ -140,7 +140,7 @@ pub const seyfert_declare_description = 'seyfert/declare-description'
 pub const seyfert_no_deep_imports = 'seyfert/no-deep-imports'
 pub const seyfert_no_hanging_middleware = 'seyfert/no-hanging-middleware'
 pub const seyfert_group_exists = 'seyfert/group-exists'
-// ESLint core 10.15.0: a rule id without a plugin.
+// ESLint core 10.17.0: a rule id without a plugin.
 pub const no_compare_neg_zero = 'no-compare-neg-zero'
 pub const use_isnan = 'use-isnan'
 pub const valid_typeof = 'valid-typeof'

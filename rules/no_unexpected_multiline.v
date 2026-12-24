@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { node_field, node_kind, node_start }
 
-// Port of the `no-unexpected-multiline` rule of ESLint 10.15.0 (it has no options).
+// Port of the `no-unexpected-multiline` rule of ESLint 10.17.0 (it has no options).
 
 const num_messages = {
 	'function':       'Unexpected newline between function and ( of function call.'

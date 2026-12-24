@@ -5,7 +5,7 @@ import regexpp
 import time
 import treesitter { named_children, node_field, node_kind, position_of }
 
-// Port of the `no-invalid-regexp` rule of ESLint 10.15.0.
+// Port of the `no-invalid-regexp` rule of ESLint 10.17.0.
 
 const nir_messages = {
 	'regexMessage': '{{message}}.'
