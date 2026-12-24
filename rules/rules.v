@@ -1637,18 +1637,14 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_custom_error_definition, unicorn_no_instanceof_builtins, unicorn_new_for_builtins,
 	unicorn_no_hex_escape, unicorn_escape_case, unicorn_consistent_template_literal_escape,
 	unicorn_no_console_spaces, unicorn_prefer_code_point, unicorn_text_encoding_identifier_case,
-	unicorn_no_zero_fractions, unicorn_prefer_bigint_literals,
-	unicorn_require_number_to_fixed_digits_argument, unicorn_prefer_math_trunc,
-	unicorn_prefer_modern_math_apis, unicorn_prefer_native_coercion_functions, unicorn_no_new_array,
-	unicorn_prefer_negative_index, unicorn_consistent_existence_index_check,
-	unicorn_explicit_length_check, unicorn_no_unnecessary_slice_end, array_callback_return,
-	no_lonely_if, no_negated_condition, no_throw_literal, require_atomic_updates,
-	class_methods_use_this, no_explicit_any, unicorn_consistent_empty_array_spread,
-	unicorn_no_useless_fallback_in_spread, unicorn_no_useless_collection_argument,
+	unicorn_no_zero_fractions, unicorn_prefer_bigint_literals, unicorn_prefer_modern_math_apis,
+	unicorn_no_new_array, unicorn_prefer_negative_index, unicorn_explicit_length_check,
+	array_callback_return, no_lonely_if, no_negated_condition, no_throw_literal,
+	require_atomic_updates, class_methods_use_this, no_explicit_any,
+	unicorn_consistent_empty_array_spread, unicorn_no_useless_fallback_in_spread,
 	unicorn_no_useless_iterator_to_array, unicorn_no_immediate_mutation,
 	unicorn_prefer_blob_reading_methods, unicorn_prefer_response_static_json,
-	unicorn_no_await_expression_member, unicorn_no_await_in_promise_methods,
-	unicorn_no_invalid_fetch_options, unicorn_no_unnecessary_await, unicorn_no_thenable,
+	unicorn_no_await_in_promise_methods, unicorn_no_unnecessary_await, unicorn_no_thenable,
 	unicorn_no_single_promise_in_promise_methods, unicorn_no_useless_promise_resolve_reject,
 	unicorn_prefer_node_protocol, unicorn_no_process_exit, unicorn_no_named_default,
 	unicorn_require_module_attributes, unicorn_require_module_specifiers,
@@ -2222,7 +2218,7 @@ pub const default_options = {
 	unicorn_prefer_type_error:                              '[]'
 	unicorn_no_useless_error_capture_stack_trace:           '[]'
 	unicorn_prefer_structured_clone:                        '[{"functions":[]}]'
-	unicorn_custom_error_definition:                        '[]'
+	unicorn_custom_error_definition:                        '[{"checkNamePlacement":false}]'
 	unicorn_no_instanceof_builtins:                         '[{"useErrorIsError":false,"strategy":"loose","include":[],"exclude":[]}]'
 	unicorn_new_for_builtins:                               '[]'
 	unicorn_no_hex_escape:                                  '[]'
@@ -2274,9 +2270,9 @@ pub const default_options = {
 	unicorn_no_useless_fallback_in_spread:                  '[]'
 	unicorn_no_useless_collection_argument:                 '[]'
 	unicorn_no_useless_iterator_to_array:                   '[]'
-	unicorn_no_useless_spread:                              '[]'
+	unicorn_no_useless_spread:                              '[{"checkConditionalPushSpreads":false}]'
 	unicorn_prefer_single_call:                             '[{"ignore":[]}]'
-	unicorn_no_immediate_mutation:                          '[{"checkConditionals":false}]'
+	unicorn_no_immediate_mutation:                          '[{"checkCollections":true,"checkConditionals":false}]'
 	unicorn_prefer_blob_reading_methods:                    '[]'
 	unicorn_prefer_response_static_json:                    '[]'
 	unicorn_no_await_expression_member:                     '[]'

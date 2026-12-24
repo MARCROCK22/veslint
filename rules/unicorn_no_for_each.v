@@ -21,29 +21,6 @@ fn unafe_strip_chain(t &estree.EsTree, node int) int {
 	return node
 }
 
-// unafe_return_statements are the `return` statements of the function itself (functionInfo).
-fn unafe_return_statements(t &estree.EsTree, function int) []int {
-	mut out := []int{}
-	start, end := t.nodes[function].start, t.nodes[function].end
-	for node in 0 .. t.nodes.len {
-		if t.typ(node) != .return_statement || t.nodes[node].start < start || t.nodes[node].end > end {
-			continue
-		}
-		mut current := t.nodes[node].parent
-		for current >= 0 && t.typ(current) !in [.function_declaration, .function_expression,
-			.arrow_function_expression] {
-			current = t.nodes[current].parent
-		}
-		if current == function {
-			out << node
-		}
-	}
-	out.sort_with_compare(fn [t] (a &int, b &int) int {
-		return t.nodes[*a].start - t.nodes[*b].start
-	})
-	return out
-}
-
 fn unafe_in_continue_able(t &estree.EsTree, return_statement int, callback int) bool {
 	mut node := return_statement
 	for node >= 0 && node != callback {
@@ -63,37 +40,40 @@ fn unafe_parameter_variables(tree &ScopeTree, scope int) []int {
 		&& tree.variables[it].defs[0].kind == .parameter)
 }
 
-fn (mut c Checker) unafe_is_fixable(root C.vt_node, t &estree.EsTree, call int) bool {
-	arguments := t.list(call, .arguments) or { return false }
+// unafe_fixable_return_statements ports getFixableReturnStatements: the `return` statements of the
+// callback of a call that can be a loop, none for one that cannot.
+fn (mut c Checker) unafe_fixable_return_statements(root C.vt_node, t &estree.EsTree, call int) ?[]int {
+	arguments := t.list(call, .arguments) or { return none }
 	if (t.flag(call, .optional) or { false }) || arguments.len != 1 {
-		return false
+		return none
 	}
 	// Check ancestors, we only fix `ExpressionStatement`
 	call_or_chain := unafe_strip_chain(t, call)
 	parent := t.nodes[call_or_chain].parent
 	if t.typ(parent) != .expression_statement && !(t.typ(parent) == .arrow_function_expression
 		&& t.node(parent, .body) or { -1 } == call_or_chain) {
-		return false
+		return none
 	}
 	callback := arguments[0]
 	if t.typ(callback) !in [.function_expression, .arrow_function_expression]
-		|| (t.flag(callback, .async) or { false }) || (t.flag(callback, .generator) or { false }) {
-		return false
+		|| (t.flag(callback, .async) or { false }) || (t.flag(callback, .generator) or { false })
+		|| unc_has_direct_eval(t, callback) {
+		return none
 	}
-	parameters := t.list(callback, .params) or { return false }
+	parameters := t.list(callback, .params) or { return none }
 	if !(parameters.len == 1 || parameters.len == 2)
 		|| (parameters.len == 1 && t.typ(parameters[0]) == .assignment_pattern)
 		|| (parameters.len == 2 && t.typ(parameters[1]) != .identifier)
 		|| parameters.any(t.typ(it) == .rest_element || t.node(it, .type_annotation) != none) {
-		return false
+		return none
 	}
 	tree := c.scope_tree(root)
-	function_scope := tree.function_scope_of(t.ts_node(callback) or { return false })
+	function_scope := tree.function_scope_of(t.ts_node(callback) or { return none })
 	if function_scope < 0 {
-		return false
+		return none
 	}
 	// isFunctionParametersSafeToFix
-	scope := tree.get_scope(t.ts_node(call) or { return false })
+	scope := tree.get_scope(t.ts_node(call) or { return none })
 	call_start, call_end := t.nodes[call].start, t.nodes[call].end
 	for v in tree.scopes[function_scope].variables {
 		variable := tree.variables[v]
@@ -101,7 +81,7 @@ fn (mut c Checker) unafe_is_fixable(root C.vt_node, t &estree.EsTree, call int) 
 			continue
 		}
 		if variable.defs.len != 1 {
-			return false
+			return none
 		}
 		name := variable.name
 		for identifier in 0 .. t.nodes.len {
@@ -113,22 +93,63 @@ fn (mut c Checker) unafe_is_fixable(root C.vt_node, t &estree.EsTree, call int) 
 			}
 			found := tree.find_variable(scope, name, t.nodes[identifier].start)
 			if found < 0 {
-				return false
+				return none
 			}
 			mut s := scope
 			for s >= 0 {
 				if s == tree.variables[found].scope {
-					return false
+					return none
 				}
 				s = tree.scopes[s].upper
 			}
 		}
 	}
-	// Check `ReturnStatement`s in `callback`
-	if unafe_return_statements(t, callback).any(unafe_in_continue_able(t, it, callback)) {
-		return false
+	// A `var` of the callback would move into the enclosing function or script.
+	if tree.scopes[function_scope].variables.any(tree.variables[it].defs.any(it.kind == .variable
+		&& it.parent_kind == 'var')) {
+		return none
 	}
-	return !c.un_is_function_self_used_inside(root, t, callback)
+	// Check `ReturnStatement`s in `callback`
+	return_statements := unc_function_body_returns(t, t.node(callback, .body) or { return none })
+	if return_statements.any(unafe_in_continue_able(t, it, callback))
+		|| c.un_is_function_self_used_inside(root, t, callback) {
+		return none
+	}
+	return return_statements
+}
+
+// unafe_is_fixable_receiver ports isFixableReceiver: `forEach` keeps the original length, while
+// `for…of` visits the elements the callback adds to an array it can name.
+fn (mut c Checker) unafe_is_fixable_receiver(root C.vt_node, t &estree.EsTree, call int) bool {
+	callee := t.node(call, .callee) or { return false }
+	receiver := un_unwrap_ts_expression(t, t.node(callee, .object) or { return false })
+	if t.typ(receiver) == .array_expression {
+		return true
+	}
+	arguments := t.list(call, .arguments) or { return false }
+	return t.typ(receiver) in [.identifier, .member_expression]
+		&& !c.unafe_contains_receiver(root, t, arguments[0], receiver)
+}
+
+// unafe_contains_receiver tells whether the node or one inside it is a reference to the receiver.
+fn (mut c Checker) unafe_contains_receiver(root C.vt_node, t &estree.EsTree, node int, receiver int) bool {
+	if t.typ(node) == t.typ(receiver) {
+		if t.typ(node) == .identifier {
+			if (t.string_of(node, .name) or { '' }) == (t.string_of(receiver, .name) or { '' })
+				&& un_is_reference_identifier(t, node)
+				&& c.unc_is_same_binding(root, t, node, receiver) {
+				return true
+			}
+		} else if c.un_is_same_reference(t, node, receiver) {
+			return true
+		}
+	}
+	for child in t.children(node) {
+		if c.unafe_contains_receiver(root, t, child, receiver) {
+			return true
+		}
+	}
+	return false
 }
 
 // unafe_is_strict_callbag_namespace ports isStrictCallbagBasicsNamespace: `import * as x from
@@ -185,11 +206,19 @@ fn (mut c Checker) lint_unicorn_no_for_each(root C.vt_node, abs_path string, mut
 			message_id: 'no-for-each/error'
 		}
 		// Only a receiver known to be an array is fixed.
-		if !c.un_is_array(mut ctx, object) || !c.unafe_is_fixable(root, t, node) {
+		if !c.un_is_array(mut ctx, object) {
 			findings << finding
 			continue
 		}
-		has_fix, fix := c.merge_fixes(c.unafe_fix(root, t, tokens, node) or {
+		return_statements := c.unafe_fixable_return_statements(root, t, node) or {
+			findings << finding
+			continue
+		}
+		if !c.unafe_is_fixable_receiver(root, t, node) {
+			findings << finding
+			continue
+		}
+		has_fix, fix := c.merge_fixes(c.unafe_fix(root, t, tokens, node, return_statements) or {
 			findings << finding
 			continue
 		})!
@@ -214,7 +243,7 @@ fn (mut c Checker) lint_unicorn_no_for_each(root C.vt_node, abs_path string, mut
 }
 
 // unafe_fix ports getFixFunction.
-fn (mut c Checker) unafe_fix(root C.vt_node, t &estree.EsTree, tokens &SourceTokens, call int) ?[]Fix {
+fn (mut c Checker) unafe_fix(root C.vt_node, t &estree.EsTree, tokens &SourceTokens, call int, return_statements []int) ?[]Fix {
 	callback := (t.list(call, .arguments) or { return none })[0]
 	parameters := t.list(callback, .params) or { return none }
 	callee := t.node(call, .callee)?
@@ -281,7 +310,7 @@ fn (mut c Checker) unafe_fix(root C.vt_node, t &estree.EsTree, tokens &SourceTok
 	if parenthesize_body {
 		fixes << fix_insert_at(last.end, ')')
 	}
-	for return_statement in unafe_return_statements(t, callback) {
+	for return_statement in return_statements {
 		fixes << c.unafe_replace_return(t, tokens, return_statement)?
 	}
 	if t.typ(ancestor) == .expression_statement {
@@ -297,7 +326,8 @@ fn (mut c Checker) unafe_fix(root C.vt_node, t &estree.EsTree, tokens &SourceTok
 	fixes << c.un_fix_space_around_keyword(t, tokens, t.nodes[call].parent)
 	if is_optional_object {
 		wrap := t.typ(ancestor) == .expression_statement
-			&& t.typ(t.nodes[ancestor].parent) !in [.program, .block_statement, .static_block, .switch_case]
+			&& t.typ(t.nodes[ancestor].parent) !in [.program, .block_statement, .static_block,
+				.switch_case]
 		fixes << fix_insert_at(t.nodes[call].start, '${if wrap { '{ ' } else { '' }}if (${object_text}) ')
 		if wrap {
 			fixes << fix_insert_at(t.nodes[ancestor].end, ' }')

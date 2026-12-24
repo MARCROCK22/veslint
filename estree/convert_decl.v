@@ -286,8 +286,12 @@ fn (mut c Converter) import_decl(s C.vt_node, ctx Ctx) int {
 	c.plist(i, .attributes, c.import_attributes(kids))
 	// `import type X`: a `type` token between `import` and the clause.
 	c.pstr(i, .import_kind, if has_tok(kids, 'type') { 'type' } else { 'value' })
-	// `import defer` ('defer') is not in the grammar: always null.
-	c.pnull(i, .phase)
+	// `import defer * as a from 'a'`: the clause starts with `defer`, which the grammar does not name.
+	if c.deferred_import(kids) {
+		c.pstr(i, .phase, 'defer')
+	} else {
+		c.pnull(i, .phase)
+	}
 	if src := field_of(kids, 'source') {
 		c.pnode(i, .source, c.literal(src.n))
 	}
@@ -336,6 +340,17 @@ fn (mut c Converter) import_decl(s C.vt_node, ctx Ctx) int {
 	}
 	c.plist(i, .specifiers, specifiers)
 	return i
+}
+
+// deferred_import: the import clause starts with a token before its namespace, `defer`.
+fn (mut c Converter) deferred_import(kids []Kid) bool {
+	for k in kids {
+		if k.kind == 'import_clause' {
+			clause := c.kids(k.n)
+			return clause.len > 1 && !clause[0].named
+		}
+	}
+	return false
 }
 
 // module_name is an imported or exported name: an Identifier or a string Literal.

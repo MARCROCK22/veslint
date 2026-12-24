@@ -3,7 +3,7 @@ module rules
 import codepath
 import estree
 import jsregexp
-import treesitter { node_parent }
+import treesitter { node_kind, node_parent }
 
 // The rules ported on ESLint's own structures read the file as typescript-estree gives it (the
 // estree module, checked against typescript-estree) and, for the ones that listen to code path
@@ -97,13 +97,20 @@ fn (mut c Checker) es_index_of(t &estree.EsTree, n C.vt_node) ?int {
 			}
 			key := node_key(node.ts)
 			if previous := c.file_es_by_ts[key] {
-				// The child made from the same node replaces its parent.
-				if t.nodes[i].parent != previous {
+				// The child made from the same node replaces its parent, but for the last text of a
+				// template literal.
+				if node.parent != previous || node.typ == .template_element {
 					continue
 				}
 			}
 			c.file_es_by_ts[key] = i
 		}
 	}
-	return c.file_es_by_ts[node_key(n)] or { return none }
+	return c.file_es_by_ts[node_key(n)] or {
+		// Parentheses are converted to what they contain.
+		if node_kind(n) != 'parenthesized_expression' {
+			return none
+		}
+		return c.file_es_by_ts[node_key(unwrap_parens(n))] or { return none }
+	}
 }

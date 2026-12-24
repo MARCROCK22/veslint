@@ -51,20 +51,7 @@ fn (mut c Checker) lint_unicorn_no_useless_promise_resolve_reject(root C.vt_node
 		if !in_position {
 			continue
 		}
-		// getFunctionNode
-		mut function := -1
-		mut in_try := false
-		mut node := call
-		for node >= 0 {
-			if unb_is_function(t, node) {
-				function = node
-				break
-			}
-			if t.typ(node) == .try_statement {
-				in_try = true
-			}
-			node = t.nodes[node].parent
-		}
+		function := unc_enclosing_function(t, call)
 		// A synchronous generator callback returns an iterator, whose values the promise does not
 		// adopt.
 		if function < 0 || !((t.flag(function, .async) or { false })
@@ -81,7 +68,7 @@ fn (mut c Checker) lint_unicorn_no_useless_promise_resolve_reject(root C.vt_node
 				'type': if t.typ(parent) == .yield_expression { 'yield' } else { 'return' }
 			}
 		}
-		if f := c.unuprr_fix(t, tokens, call, info, in_try) {
+		if f := c.unuprr_fix(root, t, tokens, call, info, function) {
 			finding = Finding{
 				...finding
 				has_fix: true
@@ -111,6 +98,33 @@ fn unuprr_info(t &estree.EsTree, call int) UnuprrInfo {
 	}
 }
 
+// unuprr_has_rejection_boundary ports hasRejectionBoundary: a throw can change what a handler, the
+// `return()` of an iterator or the disposer of a resource observes.
+fn unuprr_has_rejection_boundary(t &estree.EsTree, node int, function int) bool {
+	mut current := t.nodes[node].parent
+	for current >= 0 && current != function {
+		is_boundary := match t.typ(current) {
+			.try_statement, .for_of_statement {
+				true
+			}
+			.for_statement {
+				unc_is_using_declaration(t, t.node(current, .init) or { -1 })
+			}
+			.block_statement {
+				(t.list(current, .body) or { []int{} }).any(unc_is_using_declaration(t, it))
+			}
+			else {
+				false
+			}
+		}
+		if is_boundary {
+			return true
+		}
+		current = t.nodes[current].parent
+	}
+	return false
+}
+
 // unuprr_is_promise_callback ports isPromiseCallback: a function given to `then`, `catch` or
 // `finally`.
 fn unuprr_is_promise_callback(t &estree.EsTree, node int) bool {
@@ -135,34 +149,17 @@ fn unuprr_is_promise_callback(t &estree.EsTree, node int) bool {
 		|| (t.typ(arguments[0]) != .spread_element && arguments[1] == node))
 }
 
-// unuprr_concise_arrow_body_text ports getConciseArrowBodyText.
-fn (c &Checker) unuprr_concise_arrow_body_text(t &estree.EsTree, tokens &SourceTokens, node int) string {
-	mut needs_parens := c.src[t.nodes[node].start..t.nodes[node].end].starts_with('{')
-		|| t.typ(node) in [.sequence_expression, .assignment_expression]
-	if !needs_parens {
-		mut in_for_init := false
-		mut current := node
-		for t.nodes[current].parent >= 0 {
-			parent := t.nodes[current].parent
-			if t.typ(parent) == .for_statement && (t.node(parent, .init) or { -1 }) == current {
-				in_for_init = true
-				break
-			}
-			current = parent
-		}
-		if in_for_init {
-			needs_parens = tokens.inside(t.nodes[node].start, t.nodes[node].end, false).any(it.kind == .keyword
-				&& c.src[it.start..it.end] == 'in')
-		}
+// unuprr_undefined_text ports getUndefinedText.
+fn (mut c Checker) unuprr_undefined_text(root C.vt_node, t &estree.EsTree, node int) string {
+	return if c.unc_is_global_name_available(root, t, 'undefined', node) {
+		'undefined'
+	} else {
+		'void 0'
 	}
-	return c.unb_expression_text(t, tokens, node, needs_parens)
 }
 
 // unuprr_awaited_text ports getAwaitedResolveArgumentText.
 fn (c &Checker) unuprr_awaited_text(t &estree.EsTree, tokens &SourceTokens, node int) string {
-	if node < 0 {
-		return 'undefined'
-	}
 	text := c.unb_call_argument_text(t, tokens, node)
 	if t.typ(node) != .sequence_expression && unb_should_add_parens_to_await_argument(t, node) {
 		return '(${text})'
@@ -170,8 +167,8 @@ fn (c &Checker) unuprr_awaited_text(t &estree.EsTree, tokens &SourceTokens, node
 	return text
 }
 
-// unuprr_fix ports fix: none when it cannot be made safely.
-fn (c &Checker) unuprr_fix(t &estree.EsTree, tokens &SourceTokens, call int, info UnuprrInfo, in_try bool) ?Fix {
+// unuprr_fix ports getFix: none when it cannot be made safely.
+fn (mut c Checker) unuprr_fix(root C.vt_node, t &estree.EsTree, tokens &SourceTokens, call int, info UnuprrInfo, function int) ?Fix {
 	arguments := t.list(call, .arguments) or { []int{} }
 	if arguments.len > 1 {
 		return none
@@ -184,7 +181,7 @@ fn (c &Checker) unuprr_fix(t &estree.EsTree, tokens &SourceTokens, call int, inf
 	is_reject := (t.string_of(t.node(callee, .property)?, .name) or { '' }) == 'reject'
 	parent := info.parent
 	is_yield := t.typ(parent) == .yield_expression
-	if is_reject && (in_try || (is_yield
+	if is_reject && (unuprr_has_rejection_boundary(t, call, function) || (is_yield
 		&& t.typ(t.nodes[parent].parent) != .expression_statement)) {
 		return none
 	}
@@ -196,7 +193,8 @@ fn (c &Checker) unuprr_fix(t &estree.EsTree, tokens &SourceTokens, call int, inf
 		start, end := c.un_parenthesized_range(t, tokens, parent)
 		UnRange{start, end}
 	} else if t.typ(parent) == .arrow_function_expression {
-		if is_reject {
+		// A block body cannot keep the parentheses around the original expression body.
+		if is_reject || value < 0 {
 			start, end := c.un_parenthesized_range(t, tokens, info.expression)
 			UnRange{start, end}
 		} else {
@@ -217,23 +215,29 @@ fn (c &Checker) unuprr_fix(t &estree.EsTree, tokens &SourceTokens, call int, inf
 	if is_reject {
 		// `return Promise.reject()` becomes `throw undefined`.
 		if text == '' {
-			text = 'undefined'
+			text = c.unuprr_undefined_text(root, t, call)
 		}
 		text = 'throw ${text}'
 		if is_yield {
-			start, end := c.un_parenthesized_range(t, tokens, parent)
-			return fix_replace_range(start, end, text)
+			return fix_replace_range(target.start, target.end, text)
 		}
 		text += ';'
 		// `=> Promise.reject(error)` becomes `=> { throw error; }`.
 		if is_arrow_body {
-			start, end := c.un_parenthesized_range(t, tokens, info.expression)
-			return fix_replace_range(start, end, '{ ${text} }')
+			return fix_replace_range(target.start, target.end, '{ ${text} }')
 		}
 	} else {
 		if info.is_awaited {
-			start, end := c.un_parenthesized_range(t, tokens, call)
-			return fix_replace_range(start, end, c.unuprr_awaited_text(t, tokens, value))
+			mut fixes := [
+				fix_replace_range(target.start, target.end, if value >= 0 {
+					c.unuprr_awaited_text(t, tokens, value)
+				} else {
+					c.unuprr_undefined_text(root, t, call)
+				}),
+			]
+			fixes << c.un_fix_space_around_keyword(t, tokens, call)
+			_, fix := c.merge_fixes(fixes) or { return none }
+			return fix
 		}
 		if is_yield {
 			text = 'yield${if text != '' { ' ' } else { '' }}${text}'
@@ -241,11 +245,10 @@ fn (c &Checker) unuprr_fix(t &estree.EsTree, tokens &SourceTokens, call int, inf
 			text = 'return${if text != '' { ' ' } else { '' }}${text};'
 		} else {
 			// `=> Promise.resolve()` becomes `=> {}`.
-			text = if value >= 0 {
-				c.unuprr_concise_arrow_body_text(t, tokens, value)
-			} else {
-				'{}'
+			if value < 0 {
+				return fix_replace_range(target.start, target.end, '{}')
 			}
+			text = c.unc_concise_arrow_body_text(t, tokens, value)
 		}
 	}
 	replaced := if is_arrow_body { call } else { parent }

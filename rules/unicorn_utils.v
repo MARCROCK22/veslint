@@ -198,14 +198,15 @@ fn (c &Checker) un_remove_parentheses(t &estree.EsTree, tokens &SourceTokens, no
 	return c.un_parentheses(t, tokens, node).map(fix_remove_range(it.start, it.end))
 }
 
-// un_problematic_token: a keyword in lower case, `of` or `await`, which code right next to it
-// would join (isProblematicToken of fix-space-around-keywords.js).
+// un_problematic_token: a keyword in lower case, `of`, `await`, `as` or `satisfies`, which code
+// right next to it would join (isProblematicToken of fix-space-around-keywords.js of
+// eslint-plugin-unicorn 81.0.2).
 fn (c &Checker) un_problematic_token(token SourceToken) bool {
 	text := c.token_text(token)
 	if token.kind == .keyword {
 		return text.bytes().all(it >= `a` && it <= `z`)
 	}
-	return token.kind == .identifier && text in ['of', 'await']
+	return token.kind == .identifier && text in ['of', 'await', 'as', 'satisfies']
 }
 
 // un_fix_space_around_keyword ports fixSpaceAroundKeyword: a space between the node (with its

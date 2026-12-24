@@ -256,6 +256,36 @@ fn unc_is_require_of(t &estree.EsTree, node int, modules []string) bool {
 	return un_static_string_value(t, arguments[0]) or { return false } in modules
 }
 
+// unc_methods_with_type_predicates and unc_array_predicate_methods port the sets of
+// shared/array-predicate-methods.js.
+const unc_methods_with_type_predicates = ['every', 'filter', 'find', 'findLast']
+const unc_array_predicate_methods = ['every', 'filter', 'find', 'findLast', 'findIndex', 'findLastIndex',
+	'some']
+
+// unc_array_predicate_method ports getArrayPredicateMethod: the method (`filter`…) a function is
+// the callback of, none for another place.
+fn unc_array_predicate_method(t &estree.EsTree, callback int) ?string {
+	if callback < 0 {
+		return none
+	}
+	call := t.nodes[callback].parent
+	if !un_is_method_call(t, call) {
+		return none
+	}
+	arguments := t.list(call, .arguments)?
+	if arguments.len == 0 || arguments[0] != callback {
+		return none
+	}
+	callee := t.node(call, .callee)?
+	property := t.node(callee, .property)?
+	method := if !(t.flag(callee, .computed) or { false }) && t.typ(property) == .identifier {
+		t.string_of(property, .name)?
+	} else {
+		un_static_string_value(t, property)?
+	}
+	return if method in unc_array_predicate_methods { method } else { none }
+}
+
 // unc_is_strong_precedence_node ports isStrongPrecedenceNode: the node needs no parentheses in the
 // place of any expression.
 fn unc_is_strong_precedence_node(t &estree.EsTree, node int) bool {
@@ -714,6 +744,46 @@ fn unc_is_type_import_specifier(t &estree.EsTree, specifier int) bool {
 	parent := t.nodes[specifier].parent
 	return (t.string_of(specifier, .import_kind) or { '' }) == 'type'
 		|| (parent >= 0 && (t.string_of(parent, .import_kind) or { '' }) == 'type')
+}
+
+// unc_module_request_phase ports getModuleRequestPhase: `defer` of `import defer * as a from 'a'`.
+fn unc_module_request_phase(t &estree.EsTree, node int) string {
+	return t.string_of(node, .phase) or { 'evaluation' }
+}
+
+// unc_is_same_module_request ports isSameModuleRequest: two declarations ask for the same module,
+// in the same phase and with the same attributes.
+fn unc_is_same_module_request(t &estree.EsTree, first int, second int) bool {
+	first_source := t.node(first, .source) or { return false }
+	second_source := t.node(second, .source) or { return false }
+	if t.string_of(first_source, .value) or { '' } != t.string_of(second_source, .value) or { '' }
+		|| unc_module_request_phase(t, first) != unc_module_request_phase(t, second) {
+		return false
+	}
+	first_attributes := unc_module_request_attributes(t, first)
+	second_attributes := unc_module_request_attributes(t, second)
+	return first_attributes.len == second_attributes.len
+		&& first_attributes.all(it in second_attributes)
+}
+
+// unc_module_request_attributes are the `[name, value]` of the import attributes of a declaration.
+fn unc_module_request_attributes(t &estree.EsTree, node int) [][]string {
+	mut out := [][]string{}
+	for attribute in t.list(node, .attributes) or { []int{} } {
+		key := t.node(attribute, .key) or { continue }
+		value := t.node(attribute, .value) or { continue }
+		out << [
+			t.string_of(key, if t.typ(key) == .identifier {
+				estree.Key.name
+			} else {
+				estree.Key.value
+			}) or {
+				''
+			},
+			t.string_of(value, .value) or { '' },
+		]
+	}
+	return out
 }
 
 // unc_is_type_only_definition ports isTypeOnlyDefinition: a type, an interface or a type-only import.

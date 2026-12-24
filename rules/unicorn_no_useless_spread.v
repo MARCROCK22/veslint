@@ -2,9 +2,10 @@ module rules
 
 import estree
 import time
+import json2
 
-// Port of the `unicorn/no-useless-spread` rule of eslint-plugin-unicorn 79.0.0 (it has no
-// options), with its fixes and suggestions.
+// Port of the `unicorn/no-useless-spread` rule of eslint-plugin-unicorn 81.0.2 (option
+// `checkConditionalPushSpreads`), with its fixes and suggestions.
 
 const unus_messages = {
 	'spread-in-list':                         'Spread an {{argumentType}} literal in {{parentDescription}} is unnecessary.'
@@ -14,8 +15,10 @@ const unus_messages = {
 	'spread-in-collection-constructor':       '`{{constructorName}}` accepts a single iterable argument, spreading is misleading.'
 	'spread-in-object-assign':                '`Object.assign(…)` source object with only spread properties is unnecessary.'
 	'clone-array':                            'Unnecessarily cloning an array.'
+	'conditional-push-spread':                'Use an `if` statement to pass the array elements directly.'
 	'suggestion/remove-object-assign-spread': 'Remove the object literal wrapper.'
 	'suggestion/remove-iterable-array':       'Remove the array conversion.'
+	'suggestion/guard-push':                  'Guard the call with an `if` statement and remove the spread.'
 }
 
 const unus_collection_constructors = ['Map', 'WeakMap', 'Set', 'WeakSet']
@@ -29,14 +32,28 @@ const unus_strong_precedence_types = [estree.NodeType.array_expression, .call_ex
 	.chain_expression, .identifier, .import_expression, .literal, .member_expression, .new_expression,
 	.super, .tagged_template_expression, .template_literal, .this_expression, .ts_non_null_expression]
 
+// unus_options reads the option `checkConditionalPushSpreads`.
+fn unus_options(options []json2.Any) !bool {
+	o := option_object(unicorn_no_useless_spread, options, ['checkConditionalPushSpreads'])!
+	return o.bool_value('checkConditionalPushSpreads')!
+}
+
 fn (mut c Checker) lint_unicorn_no_useless_spread(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
+	check_conditionals := unus_options(c.rule_options(unicorn_no_useless_spread))!
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	mut ctx := c.un_ctx(root, t, tokens, abs_path)
 	for node in 0 .. t.nodes.len {
 		typ := t.typ(node)
+		if typ == .conditional_expression && check_conditionals {
+			stats.checked++
+			if f := c.unus_conditional_push_spread(mut ctx, node) {
+				findings << f
+			}
+			continue
+		}
 		if typ !in [.array_expression, .object_expression, .new_expression] {
 			continue
 		}
@@ -67,6 +84,116 @@ fn (mut c Checker) lint_unicorn_no_useless_spread(root C.vt_node, abs_path strin
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// unus_conditional_push_spread_call ports getConditionalPushSpreadCall: the call
+// `receiver.push(...spread)` or `receiver.unshift(...spread)`, -1 for none.
+fn unus_conditional_push_spread_call(t &estree.EsTree, spread int) int {
+	if t.typ(spread) != .spread_element {
+		return -1
+	}
+	call := t.nodes[spread].parent
+	if !un_is_method_call(t, call,
+		arguments_length: 1
+		allow_spread:     true
+		optional_call:    false
+		optional_member:  false
+	) {
+		return -1
+	}
+	callee := t.node(call, .callee) or { return -1 }
+	property := t.node(callee, .property) or { return -1 }
+	method := if t.typ(property) == .identifier && !(t.flag(callee, .computed) or { false }) {
+		t.string_of(property, .name) or { '' }
+	} else {
+		un_static_string_value(t, property) or { '' }
+	}
+	return if method in ['push', 'unshift'] { call } else { -1 }
+}
+
+// unus_conditional_push_spread ports getConditionalPushSpreadProblem:
+// `array.push(...(condition ? [element] : []))`.
+fn (mut c Checker) unus_conditional_push_spread(mut ctx UnCtx, conditional int) ?Finding {
+	t := ctx.t
+	tokens := ctx.tokens
+	spread := t.nodes[conditional].parent
+	call := unus_conditional_push_spread_call(t, spread)
+	if call < 0 {
+		return none
+	}
+	call_parent := t.nodes[call].parent
+	expression := if t.typ(call_parent) == .unary_expression
+		&& (t.string_of(call_parent, .operator) or { '' }) == 'void' {
+		call_parent
+	} else {
+		call
+	}
+	statement := t.nodes[expression].parent
+	if t.typ(statement) != .expression_statement
+		|| t.typ(t.nodes[statement].parent) !in [.program, .block_statement, .static_block,
+			.switch_case, .ts_module_block] {
+		return none
+	}
+	test := t.node(conditional, .test)?
+	consequent := t.node(conditional, .consequent)?
+	alternate := t.node(conditional, .alternate)?
+	is_consequent_empty := un_is_empty_array(t, consequent)
+	items := if is_consequent_empty { alternate } else { consequent }
+	if is_consequent_empty == un_is_empty_array(t, alternate) || t.typ(items) != .array_expression {
+		return none
+	}
+	elements := t.list(items, .elements)?
+	receiver := t.node(t.node(call, .callee)?, .object)?
+	if elements.any(it < 0 || t.typ(it) == .spread_element)
+		|| t.typ(un_unwrap_ts_expression(t, receiver)) != .identifier
+		|| !c.un_is_array(mut ctx, receiver) || unb_has_possible_side_effect(t, test) || 
+	// Evaluating JSX can call a factory before the method lookup in the suggested `if`.
+	unb_contains_type(t, test, [.jsx_element, .jsx_fragment]) {
+		return none
+	}
+	finding := Finding{
+		stmt:       c.es_tree_position(t, spread)
+		message_id: 'conditional-push-spread'
+	}
+	start := t.nodes[statement].start
+	end := t.nodes[statement].end
+	mut line_end := end
+	for line_end < c.src.len && !un_is_line_break_at(c.src, line_end) {
+		line_end++
+	}
+	indent := c.src[un_line_start(c.src, start)..start]
+	// Splitting the call across lines can change which code comments and directives apply to.
+	if js_trim(indent) != '' || js_trim(c.src[end..line_end]) != ''
+		|| tokens.comments_before(start).len > 0 || tokens.comments_inside(start, end).len > 0 {
+		return finding
+	}
+	// Guarding the call changes when the method is looked up and skips the zero-argument call.
+	condition := if is_consequent_empty {
+		c.unb_negated_expression_text(t, tokens, test)
+	} else {
+		c.un_parenthesized_text(t, tokens, test)
+	}
+	items_start, _ := c.un_parenthesized_range(t, tokens, elements[0])
+	_, items_end := c.un_parenthesized_range(t, tokens, elements.last())
+	text := c.src[t.nodes[expression].start..t.nodes[spread].start] +
+		c.src[items_start..items_end] + c.src[t.nodes[spread].end..t.nodes[expression].end] + ';'
+	linebreak := un_linebreak(c.src)
+	body_indent := indent + c.un_indent_unit(t, tokens)
+	body := if un_has_multiline_token(t, tokens, expression) {
+		text
+	} else {
+		un_reindent_text(text, indent, body_indent)
+	}
+	return Finding{
+		...finding
+		suggestions: [
+			Suggestion{
+				message_id: 'suggestion/guard-push'
+				fix:        fix_replace_range(start, end, 'if (' + condition + ') {' + linebreak +
+					body_indent + body + linebreak + indent + '}')
+			},
+		]
+	}
 }
 
 // unus_is_single_array_spread ports isSingleArraySpread: `[...value]`.
