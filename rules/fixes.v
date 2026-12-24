@@ -71,6 +71,11 @@ fn utf16_column(src string, offset int) int {
 // the same range; none for no fixes, and an error if
 // two overlap ("Fix objects must not be overlapped in a report.", which ESLint throws).
 fn (c &Checker) merge_fixes(fixes []Fix) !(bool, Fix) {
+	return merge_fixes_in(c.src, fixes)
+}
+
+// merge_fixes_in is merge_fixes for fixes of any text.
+fn merge_fixes_in(src string, fixes []Fix) !(bool, Fix) {
 	if fixes.len == 0 {
 		return false, Fix{}
 	}
@@ -99,11 +104,11 @@ fn (c &Checker) merge_fixes(fixes []Fix) !(bool, Fix) {
 		if fix.start < last {
 			return error('fix objects must not be overlapped in a report')
 		}
-		text << c.src[last..fix.start].bytes()
+		text << src[last..fix.start].bytes()
 		text << fix.text.bytes()
 		last = fix.end
 	}
-	text << c.src[last..if end > c.src.len { c.src.len } else { end }].bytes()
+	text << src[last..if end > src.len { src.len } else { end }].bytes()
 	return true, Fix{
 		start: start
 		end:   end

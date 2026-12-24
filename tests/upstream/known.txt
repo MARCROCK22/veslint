@@ -1304,3 +1304,7 @@ eslint	jsx-one-expression-per-line/i137	the expected output takes several passes
 veslint	jsx-one-expression-per-line/i137	the expected output takes several passes of fixes
 eslint	jsx-one-expression-per-line/i138	the expected output takes several passes of fixes
 veslint	jsx-one-expression-per-line/i138	the expected output takes several passes of fixes
+# unicorn/prefer-smaller-scope: a type or a type parameter named `await` in a module, which TypeScript 7.1's parser
+# reads again with `await` an await expression and rejects, and typescript-eslint's TypeScript 6 parser accepts.
+veslint	prefer-smaller-scope/r1/i17	TypeScript 7.1 rejects a type named `await` in a module
+veslint	prefer-smaller-scope/r1/i18	TypeScript 7.1 rejects a type parameter named `await` in a module

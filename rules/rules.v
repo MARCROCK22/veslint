@@ -3224,6 +3224,9 @@ pub:
 	// The report's `loc` is a line and a column without an end (`{ line: 0, column: 0 }`, a
 	// selector error of vue/block-order): the line has no end with --fixes.
 	no_end bool
+	// The fix of a .svelte file's report is already at offsets of the file and not of the lint code
+	// (svelte_merge_fixes: it goes from the script to the template).
+	fix_in_file bool
 }
 
 // problem_rule is the `rule` of the problems ESLint reports without a rule (`ruleId: null`).

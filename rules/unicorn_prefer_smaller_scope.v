@@ -254,16 +254,43 @@ fn (ctx &UnpssContext) blocks_uninitialized_fix(declaration int, statement int) 
 
 // unpss_finding is the report on the name of a declaration.
 fn (c &Checker) unpss_finding(t &estree.EsTree, id int, fixes []Fix) Finding {
-	has_fix, fix := c.merge_fixes(fixes) or { false, Fix{} }
+	has_fix, fix := c.unpss_merge_fixes(fixes) or { false, Fix{} }
 	return Finding{
-		stmt:       c.es_tree_position(t, id)
-		message_id: 'prefer-smaller-scope'
-		data:       {
+		stmt:        c.es_tree_position(t, id)
+		message_id:  'prefer-smaller-scope'
+		data:        {
 			'name': unclasses_text(t, id, .name)
 		}
-		has_fix:    has_fix
-		fix:        fix
+		has_fix:     has_fix
+		fix:         fix
+		fix_in_file: c.is_svelte()
 	}
+}
+
+// unpss_merge_fixes: in a .svelte file an alias of the script can move to a block of the template.
+fn (c &Checker) unpss_merge_fixes(fixes []Fix) !(bool, Fix) {
+	if c.is_svelte() {
+		return c.svelte_merge_fixes(fixes)
+	}
+	return c.merge_fixes(fixes)
+}
+
+// unpss_line_indent is un_line_indent of the file: a template expression of a .svelte file may not
+// be at the start of its line, and the lint code has it on another one.
+fn (c &Checker) unpss_line_indent(offset int) string {
+	if c.is_svelte() {
+		at := c.svelte.doc.lint_to_file(offset, false)
+		if at >= 0 {
+			src := c.svelte.doc.src
+			start := un_line_start(src, at)
+			mut end := start
+			for end < src.len && src[end] in [` `, `\t`] {
+				end++
+			}
+			return src[start..end]
+		}
+	}
+	return c.un_line_indent(offset)
 }
 
 // unpss_initialized_problem ports getInitializedDeclarationProblem: a literal that only a branch of
@@ -389,11 +416,11 @@ fn (mut c Checker) unpss_type_alias_problem(ctx UnpssContext, declaration int) ?
 	previous_line, _ := t.line_column(previous.end)
 	first_line, _ := t.line_column(first_start)
 	target_indent := if previous_line == first_line {
-		c.un_line_indent(t.nodes[block].start) + c.un_indent_unit(t, ctx.tokens)
+		c.unpss_line_indent(t.nodes[block].start) + c.un_indent_unit(t, ctx.tokens)
 	} else {
-		c.un_line_indent(first_start)
+		c.unpss_line_indent(first_start)
 	}
-	text := un_reindent_text(c.un_text(t, declaration), c.un_line_indent(t.nodes[declaration].start),
+	text := un_reindent_text(c.un_text(t, declaration), c.unpss_line_indent(t.nodes[declaration].start),
 		target_indent)
 	semicolon := if text.ends_with(';') { '' } else { ';' }
 	return c.unpss_finding(t, id, [

@@ -11,6 +11,9 @@
   type Shown = number;
   type InHandler = number;
   type InEach = number;
+  type InLine = {
+    a: number;
+  };
   let { list }: { list: T[] } = $props();
   function read(): any { return 1 as Local; }
   function both(value: any) {
@@ -40,6 +43,7 @@
       both(a as InHandler);
     }
   }}>a</button>
+  <button onclick={() => { if (list.length) { both({ a: 1 } as InLine); } }}>b</button>
 {/if}
 {#each list as item}
   {(item as InEach)}
