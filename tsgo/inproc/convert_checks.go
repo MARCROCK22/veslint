@@ -180,9 +180,11 @@ func (c *syntaxChecker) children(node *ast.Node, pattern bool) bool {
 	case ast.KindSwitchStatement:
 		n := node.AsSwitchStatement()
 		return c.list(n.CaseBlock.AsCaseBlock().Clauses) || c.child(n.Expression)
-	case ast.KindCaseClause, ast.KindDefaultClause:
-		n := node.AsCaseOrDefaultClause()
+	case ast.KindCaseClause:
+		n := node.AsCaseClause()
 		return c.list(n.Statements) || c.child(n.Expression)
+	case ast.KindDefaultClause:
+		return c.list(node.AsDefaultClause().Statements)
 	case ast.KindTryStatement:
 		n := node.AsTryStatement()
 		return c.child(n.TryBlock, n.FinallyBlock, n.CatchClause)

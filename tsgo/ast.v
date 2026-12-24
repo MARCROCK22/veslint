@@ -1,23 +1,24 @@
 module tsgo
 
 // Binary AST of a file according to tsgo (`getSourceFile`). veslint walks the files it lints with
-// tree-sitter; it uses this tree to name nodes (getTypeAtLocation(s) takes a handle
-// "index.kind.path", where the index is the position of the node in this table) and, through
-// AstTree (ast_tree.v), to look at declarations in any file of the program.
+// tree-sitter; it uses this tree to name nodes (getTypeAtLocation(s) takes a handle "index.#file",
+// where the index is the position of the node in this table and the file is the id of the AST, in
+// the header) and, through AstTree (ast_tree.v), to look at declarations in any file of the program.
 //
-// TypeScript 7.1.0-beta format (dist/api/node/protocol.js and node.js): a 64-byte header with
+// TypeScript 7.1.2 format (dist/api/node/protocol.js and node.js): a 64-byte header with
 // little-endian u32 offsets (7.0.2 had 44 bytes: 7.1 adds the source file id, its lease and the
 // binder data after them) and, from `offset_nodes` to the end, a table of 28-byte nodes (kind,
 // pos, end, next, parent, data, flags) in preorder. `pos` and `end` are in UTF-16 units and `pos`
 // includes the leading trivia, as in TypeScript.
 
 // Format version: the high byte of the first u32 of the header (dist/api/node/encoder.js).
-const protocol_version = u32(9)
+const protocol_version = u32(10)
 
 const header_offset_string_table_offsets = 24
 const header_offset_string_table = 28
 const header_offset_extended_data = 32
 const header_offset_nodes = 40
+const header_offset_source_id = 44
 const header_size = 64
 const node_len = 28
 const node_offset_pos = 4
@@ -47,9 +48,10 @@ pub:
 // `outer` the node with the same range before each node (-1 when there is none).
 pub struct SourceFileAst {
 pub:
-	path  string  // path tsgo identifies the file with
-	nodes int     // nodes of the table, not counting lists
-	tree  AstTree // the table, to navigate it
+	path      string  // path tsgo identifies the file with
+	source_id u64     // id of the file's AST in tsgo (AstTree.source_id)
+	nodes     int     // nodes of the table, not counting lists
+	tree      AstTree // the table, to navigate it
 mut:
 	ordered   bool
 	first     []u32
@@ -128,7 +130,7 @@ fn (a &SourceFileAst) node(pos int, end int, kind u32) ?AstNode {
 // handle returns the handle of that node (see node).
 pub fn (a &SourceFileAst) handle(pos int, end int, kind u32) ?string {
 	node := a.node(pos, end, kind)?
-	return node_handle_text(node.index, node.kind, a.path)
+	return node_handle_text(node.index, node.kind, a.source_id, a.path)
 }
 
 // find returns that node (see node), whose handle node_handle_text writes.
@@ -136,14 +138,17 @@ pub fn (a &SourceFileAst) find(pos int, end int, kind u32) ?AstNode {
 	return a.node(pos, end, kind)
 }
 
-// node_handle_text is the handle of the node `index` of the kind `kind` in the file of `path`.
-pub fn node_handle_text(index int, kind u32, path string) string {
+// node_handle_text is the handle of the node `index` of the kind `kind` in the file of `path`, whose
+// AST has the id `source_id`, as tsgo writes the handles of its answers (see request_handle).
+pub fn node_handle_text(index int, kind u32, source_id u64, path string) string {
 	// Written once into room of its exact size: the interpolation made a string of each number
 	// and then the handle, for every node a lint asks about.
-	mut b := []u8{cap: 24 + path.len}
+	mut b := []u8{cap: 40 + path.len}
 	push_decimal(mut b, index)
 	b << `.`
 	push_decimal(mut b, int(kind))
+	push_text(mut b, '.#')
+	push_unsigned(mut b, source_id)
 	b << `.`
 	push_text(mut b, path)
 	return text_of(mut b)
@@ -158,6 +163,10 @@ pub fn (a &SourceFileAst) kind(pos int, end int) ?u32 {
 fn u32_at(data string, offset int) u32 {
 	return u32(data[offset]) | (u32(data[offset + 1]) << 8) | (u32(data[offset + 2]) << 16) | (u32(data[offset +
 		3]) << 24)
+}
+
+fn u64_at(data string, offset int) u64 {
+	return u64(u32_at(data, offset)) | (u64(u32_at(data, offset + 4)) << 32)
 }
 
 // decode_source_file reads the node table and the path of the file (decode_source_file_tree) and
@@ -204,11 +213,12 @@ pub fn decode_source_file(data string) !SourceFileAst {
 			}
 		}
 		return SourceFileAst{
-			path:    tree.path
-			nodes:   nodes
-			tree:    tree
-			ordered: true
-			first:   first
+			path:      tree.path
+			source_id: tree.source_id
+			nodes:     nodes
+			tree:      tree
+			ordered:   true
+			first:     first
 		}
 	}
 	mut innermost := map[u64]int{}
@@ -233,6 +243,7 @@ pub fn decode_source_file(data string) !SourceFileAst {
 	}
 	return SourceFileAst{
 		path:      tree.path
+		source_id: tree.source_id
 		nodes:     nodes
 		tree:      tree
 		innermost: innermost

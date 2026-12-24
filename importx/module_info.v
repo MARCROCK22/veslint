@@ -754,12 +754,28 @@ fn merge_kinds(a KindAnswer, b KindAnswer) KindAnswer {
 	return KindAnswer{.found, if kind_a == kind_b { kind_a } else { ExportKind.both }}
 }
 
-// may_reach_unresolved_star ports mayReachUnresolvedStar.
+// may_reach_unresolved_star ports mayReachUnresolvedStar: whether an `export *` that cannot be read may
+// provide a name, directly or through an explicit re-export or an alias of an imported name.
 fn (mut m ModuleInfo) may_reach_unresolved_star(name string, mut seen map[string]bool) bool {
-	if name == 'default' || m.path in seen || m.has_own(name) || name in m.facts.reexport_index {
+	key := '${m.path}\0${name}'
+	if key in seen {
 		return false
 	}
-	seen[m.path] = true
+	seen[key] = true
+	if own := m.own(name) {
+		if own.type_only {
+			return false
+		}
+		alias := own.alias or { return false }
+		return m.may_reach_linked_star(alias.specifier, alias.local, alias.type_only, mut seen)
+	}
+	if reexport := m.facts.reexport(name) {
+		return m.may_reach_linked_star(reexport.specifier, reexport.local, reexport.type_only, mut
+			seen)
+	}
+	if name == 'default' {
+		return false
+	}
 	for star in m.star_list() {
 		if star.type_only {
 			continue
@@ -770,6 +786,15 @@ fn (mut m ModuleInfo) may_reach_unresolved_star(name string, mut seen map[string
 		}
 	}
 	return false
+}
+
+// may_reach_linked_star ports mayReachLinkedStar.
+fn (mut m ModuleInfo) may_reach_linked_star(specifier string, local string, type_only bool, mut seen map[string]bool) bool {
+	if type_only {
+		return false
+	}
+	mut target := m.target(specifier) or { return true }
+	return target.may_reach_unresolved_star(local, mut seen)
 }
 
 // may_expose_value ports mayExposeValue.

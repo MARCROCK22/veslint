@@ -24,11 +24,11 @@ import tsgo { TypeResponse, handle_index, handle_path }
 //   the package.json of the package, and resolve_package_id_name is typescript-eslint's own
 //   fallback without one. The name is compared with the `package` by whole path components.
 
-// TypeScript 7.1.0-beta SyntaxKind values (dist/enums/syntaxKind.enum.js).
+// TypeScript 7.1.2 SyntaxKind values (enums/syntaxKind.js).
 const specifier_kind_string_literal = u32(10)
-const specifier_kind_module_declaration = u32(269)
-const specifier_kind_source_file = u32(308)
-// TypeScript 7.1.0-beta SymbolFlags values (dist/enums/symbolFlags.enum.js).
+const specifier_kind_module_declaration = u32(268)
+const specifier_kind_source_file = u32(307)
+// TypeScript 7.1.2 SymbolFlags values (enums/symbolFlags.js).
 const specifier_symbol_flag_value_module = 512
 const specifier_symbol_flag_alias = u32(2097152)
 

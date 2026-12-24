@@ -11,8 +11,8 @@ const nute_messages = {
 	'noUnnecessaryTemplateExpression': 'Template literal expression is unnecessary and can be simplified.'
 }
 
-// SyntaxKind.EnumMember of TypeScript 7.1.0-beta.
-const nute_syntax_kind_enum_member = u32(307)
+// SyntaxKind.EnumMember of TypeScript 7.1.2.
+const nute_syntax_kind_enum_member = u32(306)
 
 // NuteTemplate is a TemplateLiteral (not tagged) or a TSTemplateLiteralType with interpolations.
 struct NuteTemplate {

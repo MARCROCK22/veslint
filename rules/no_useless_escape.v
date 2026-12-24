@@ -5,7 +5,7 @@ import regexpp
 import time
 import treesitter { children, named_children, node_end, node_field, node_kind, node_parent, node_start }
 
-// Port of the `no-useless-escape` rule of ESLint 10.15.0.
+// Port of the `no-useless-escape` rule of ESLint 10.17.0.
 
 const nue_messages = {
 	'unnecessaryEscape':              'Unnecessary escape character: \\{{character}}.'
@@ -252,6 +252,14 @@ fn (c &Checker) nue_regexp(node C.vt_node, allowed []string, mut findings []Find
 			}
 		}
 		offset := node_start(node) + 1 + es_units_byte_offset(text, n.start)
-		findings << c.nue_report(node, offset, escaped, no_backslash)
+		// The message has the whole character: without the flags u and v, `escaped` may be the first
+		// half of a surrogate pair.
+		mut stop := n.start + 2
+		if stop < pattern.len && pattern[stop - 1] & 0xFC00 == 0xD800
+			&& pattern[stop] & 0xFC00 == 0xDC00 {
+			stop++
+		}
+		findings << c.nue_report(node, offset, stv_units_string(pattern[n.start + 1..stop]),
+			no_backslash)
 	}
 }

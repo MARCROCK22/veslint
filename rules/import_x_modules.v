@@ -6,7 +6,7 @@ import json2
 import jsregexp
 import os
 
-// The modules a file names for the rules of eslint-plugin-import-x 4.20.1 (the importx module).
+// The modules a file names for the rules of eslint-plugin-import-x 4.20.4 (the importx module).
 
 // ix_categories are the ranges of node-exports-info 1.6.2 with their categories, from the most
 // restrictive one on (selectMostRestrictive of `resolve`), which does not know the one of 16.9.

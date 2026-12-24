@@ -141,8 +141,8 @@ fn (mut c Checker) type_readonlyness(t TypeResponse, options ReadonlynessOptions
 	return c.object_readonlyness(t, options, mut state, depth, origin)!
 }
 
-const syntax_kind_conditional_type = u32(196)
-const syntax_kind_parenthesized_type = u32(198)
+const syntax_kind_conditional_type = u32(195)
+const syntax_kind_parenthesized_type = u32(197)
 
 // TypeFlags of the types that are the same whatever the type arguments: the primitives, their
 // literals and the other types without parts.
@@ -200,7 +200,7 @@ fn (mut c Checker) conditional_declared_readonlyness(t TypeResponse, options Rea
 }
 
 const symbol_flag_alias = u32(2097152)
-const syntax_kind_qualified_name = u32(168)
+const syntax_kind_qualified_name = u32(167)
 
 // type_from_type_node ports checker.getTypeFromTypeNode for a node of a declaration.
 fn (mut c Checker) type_from_type_node(handle string) !TypeResponse {
@@ -297,13 +297,13 @@ fn (mut c Checker) readonlyness_is_method(declaration string) !bool {
 		&& readonly_is_function_initializer(tree, tree.node_child(right, 'right'))
 }
 
-// TypeScript 7.1.0-beta SyntaxKind values (dist/enums/syntaxKind.enum.js).
+// TypeScript 7.1.2 SyntaxKind values (enums/syntaxKind.js).
 const readonly_kind_bar_bar_token = u32(56)
 const readonly_kind_question_question_token = u32(60)
 const readonly_kind_equals_token = u32(63)
 const readonly_kind_this_keyword = u32(109)
-const readonly_kind_arrow_function = u32(221)
-const readonly_kind_binary_expression = u32(228)
+const readonly_kind_arrow_function = u32(220)
+const readonly_kind_binary_expression = u32(227)
 
 // readonly_is_commonjs_exports ports isCommonJSExports: `exports` or `module.exports`.
 fn readonly_is_commonjs_exports(tree tsgo.AstTree, node int) bool {

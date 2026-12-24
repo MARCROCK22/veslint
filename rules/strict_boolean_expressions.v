@@ -274,7 +274,7 @@ fn (mut c Checker) sbe_asserted_argument(call C.vt_node) ![]C.vt_node {
 	return [checkable[predicate.parameter_index]]
 }
 
-const sbe_syntax_kind_type_predicate = u32(184)
+const sbe_syntax_kind_type_predicate = u32(183)
 
 // sbe_may_assert tells whether the signature a call resolves to may be an assertion (`asserts x`).
 // When the callee has an object type with call signatures, the call resolves to one of them with

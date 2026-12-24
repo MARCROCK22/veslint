@@ -82,11 +82,11 @@ const SOURCES = {
     leave: ['seyfert', '@slipher'],
     extra: { seyfert: SEYFERT },
   },
-  // ESLint core (a rule id without a plugin): tests/lib/rules/<rule>.js of ESLint v10.15.0, written
+  // ESLint core (a rule id without a plugin): tests/lib/rules/<rule>.js of ESLint v10.17.0, written
   // for JavaScript. Each case is linted as TypeScript, in the file.ts (react.tsx with JSX) of
   // typescript-eslint's fixtures, without types.
   '': {
-    label: 'eslint v10.15.0',
+    label: 'eslint v10.17.0',
     core: true,
     clone: ESLINT,
     tests: path.join(ESLINT, 'tests/lib/rules'),
@@ -161,7 +161,7 @@ const SOURCES = {
   // eslint-plugin-regexp v3.3.3 (the `regexp/*` rules): tests/lib/rules/<rule>.ts of
   // ota-meshi/eslint-plugin-regexp, run by mocha with eslint-snapshot-rule-tester's SnapshotRuleTester
   // (tools/upstream/regexp-test.mjs records the cases), with the packages of build/upstream/plugins-new
-  // (ESLint 10.15.0, refa, regexp-ast-analysis…) and typescript-eslint's parser and TypeScript of
+  // (ESLint 10.17.0, refa, regexp-ast-analysis…) and typescript-eslint's parser and TypeScript of
   // build/eval in place of the clone's devDependencies. The expectation of an invalid case is its
   // entry of tests/lib/rules/__snapshots__/<rule>.ts.eslintsnap: what ESLint gives with the
   // configuration of the test, checked against the snapshot byte for byte (regexpSnapshotExpectation).
@@ -183,13 +183,13 @@ const SOURCES = {
     stubs: { 'eslint-snapshot-rule-tester': 'regexp-test.mjs' },
     needs: [path.join(REGEXP, 'tests/lib/rules'), path.join(REGEXP, 'lib/rules'), path.join(PLUGINS_NEW, 'eslint'), path.join(PLUGINS_NEW, 'refa')],
   },
-  // @marcrock22/eslintcf 0.0.1 (the `marcrock/*` rules): src/rules/__test__/<rule>.test.ts (the
-  // rule's name in camel case, some with `Rule` after it) of MARCROCK22/eslintcf at 0c25278, run by
+  // @marcrock22/eslintcf 0.0.3 (the `marcrock/*` rules): src/rules/__test__/<rule>.test.ts (the
+  // rule's name in camel case, some with `Rule` after it) of MARCROCK22/eslintcf at v0.0.3, run by
   // bun's test runner with typescript-eslint's RuleTester (`bun:test` is the stub of vitest), linted
   // in the fixtures of typescript-eslint: without types (file.ts), or, with the project service and
   // `allowDefaultProject`, as default-project.ts in the default project, like unicorn's.
   'marcrock/': {
-    label: '@marcrock22/eslintcf 0.0.1 (MARCROCK22/eslintcf 0c25278)',
+    label: '@marcrock22/eslintcf v0.0.3',
     marcrock: true,
     clone: ESLINTCF,
     tests: path.join(ESLINTCF, 'src/rules/__test__'),
@@ -235,7 +235,7 @@ const SOURCES = {
   // @eslint-community/eslint-plugin-eslint-comments v4.8.1 (the `@eslint-community/eslint-comments/*`
   // rules): tests/lib/rules/<rule>.js of eslint-community/eslint-plugin-eslint-comments, run by mocha
   // with ESLint's RuleTester (`run` records the cases), with the packages of build/upstream/plugins-new
-  // (ESLint 10.15.0: a test file leaves out by itself the cases of older versions) in place of the
+  // (ESLint 10.17.0: a test file leaves out by itself the cases of older versions) in place of the
   // clone's devDependencies, and @eslint/css stubbed (the cases of its css/css language are skipped).
   // Written for JavaScript and linted, like ESLint core's, as TypeScript in the file.ts of
   // typescript-eslint's fixtures.
@@ -1404,7 +1404,7 @@ async function unicornPlugin() {
 }
 
 // What the snapshot of an invalid case of `test.snapshot` holds, as RuleTester expectations: ESLint
-// 10.15.0 run as test/utils/snapshot-rule-tester.js runs it (espree, or typescript-eslint's parser
+// 10.17.0 run as test/utils/snapshot-rule-tester.js runs it (espree, or typescript-eslint's parser
 // for `test.typescript`, and the globals of test/utils/language-options.js): each problem with its
 // message, its range and its suggestions (with the text each one leaves), and the output of one
 // pass of fixes (null when nothing is fixed).
@@ -1426,7 +1426,7 @@ function unicornSnapshotExpectation(run, test, source) {
   // The projects of its fixtures (`test/fixtures/<name>/tsconfig.json`) are from the clone.
   if (languageOptions.parserOptions?.project) languageOptions.parserOptions = { tsconfigRootDir: realDir(UNICORN), ...languageOptions.parserOptions };
   // `parserOptions: {sourceType: 'script'}` of a case: its snapshot was taken with the code parsed as
-  // a script (ESLint 10.15.0 passes languageOptions.sourceType, `module` by default, over it).
+  // a script (ESLint 10.17.0 passes languageOptions.sourceType, `module` by default, over it).
   if (!caseLanguageOptions.sourceType && caseLanguageOptions.parserOptions?.sourceType) {
     languageOptions.sourceType = caseLanguageOptions.parserOptions.sourceType;
   }
@@ -1463,7 +1463,7 @@ function unicornSnapshotExpectation(run, test, source) {
 }
 
 // What the snapshot of an invalid case of eslint-plugin-regexp's tests holds, as RuleTester
-// expectations: ESLint 10.15.0 (build/upstream/plugins-new) run as SnapshotRuleTester runs it (its
+// expectations: ESLint 10.17.0 (build/upstream/plugins-new) run as SnapshotRuleTester runs it (its
 // base configuration with espree, the tester's configuration, the case's other keys as one more
 // configuration, the rule as a warning), each problem with its messageId, message, range and
 // suggestions (with the text each one leaves), and the output of Linter#verifyAndFix (null when the
@@ -1526,7 +1526,7 @@ function regexpSnapshotExpectation(run, test, index, id) {
 
 // What a case of the React plugins expects. Upstream it runs with espree, with Babel's parsers or with
 // the old parser of typescript-eslint too, and some cases are only for those (`features`): here ESLint
-// 10.15.0 lints it as the tests run it (tests/rules/upstream_eslint.mjs: typescript-eslint's parser
+// 10.17.0 lints it as the tests run it (tests/rules/upstream_eslint.mjs: typescript-eslint's parser
 // alone, in react.tsx). A code that parser rejects is not TypeScript: the case is skipped, with the
 // parser's message. When ESLint gives what the test says, the case keeps it; when it does not, the
 // case has what ESLint gives, with `expectation: "eslint"`.
@@ -1668,7 +1668,7 @@ const rules = process.argv.slice(2).length
       .map(file => path.dirname(file).split(path.sep).join('/'));
 const overlaid = new Set();
 let failed = false;
-// eslint-plugin-import-x v4.20.1: node runs its tests (tools/upstream/import-x-cases.mjs) in the
+// eslint-plugin-import-x v4.20.4: node runs its tests (tools/upstream/import-x-cases.mjs) in the
 // directory tests/upstream/import-x/setup.sh makes.
 const importXRules = rules.filter(rule => rule.startsWith('import-x/')).sort();
 if (importXRules.length) {
@@ -1681,7 +1681,7 @@ if (importXRules.length) {
     const totals = { cases: 0, kept: 0, own: 0, skipped: 0, repeated: 0 };
     for (const [name, { files, messages, cases, repeated }] of Object.entries(JSON.parse(output))) {
       const rule = `import-x/${name}`;
-      const head = `{"rule": ${JSON.stringify(rule)}, "upstream": "eslint-plugin-import-x v4.20.1", "files": ${JSON.stringify(files)},\n"messages": ${JSON.stringify(messages)},\n`;
+      const head = `{"rule": ${JSON.stringify(rule)}, "upstream": "eslint-plugin-import-x v4.20.4", "files": ${JSON.stringify(files)},\n"messages": ${JSON.stringify(messages)},\n`;
       fs.mkdirSync(path.join(ROOT, 'tests/rules', rule), { recursive: true });
       fs.writeFileSync(path.join(ROOT, 'tests/rules', rule, 'upstream.json'), `${head}"cases": [\n${cases.map(c => JSON.stringify(c)).join(',\n')}\n]}\n`);
       const skipped = cases.filter(c => c.skip).length;

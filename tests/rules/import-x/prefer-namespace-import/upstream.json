@@ -1,4 +1,4 @@
-{"rule": "import-x/prefer-namespace-import", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/prefer-namespace-import.spec.ts"],
+{"rule": "import-x/prefer-namespace-import", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/prefer-namespace-import.spec.ts"],
 "messages": {"preferNamespaceImport":"Prefer importing {{specifier}} as 'import * as {{specifier}} from \"{{source}}\"';"},
 "cases": [
 {"id":"import-x/prefer-namespace-import/r1/v0","kind":"valid","code":"import * as Name from '@scope/name';","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},

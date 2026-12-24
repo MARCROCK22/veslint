@@ -6,7 +6,7 @@
 # Steps that use the network, each one only when its result is missing:
 #   1. download the tarball of the commit (no git repository);
 #   2. `bun install --frozen-lockfile --ignore-scripts` (local, without install scripts), then the
-#      versions veslint ports on top of Spider-Byte's lockfile: ESLint 10.15.0, typescript-eslint
+#      versions veslint ports on top of Spider-Byte's lockfile: ESLint 10.17.0, typescript-eslint
 #      8.77.0, eslint-plugin-unicorn 79.0.0 and @stylistic/eslint-plugin 6.1.1 (the versions of
 #      @marcrock22/eslintcf). These
 #      packages are the oracle of the other test scripts too (tests/rules/*.sh, tools/).
@@ -49,9 +49,9 @@ fi
 if [[ ! -d $SB/node_modules ]]; then
 	(cd "$SB" && bun install --frozen-lockfile --ignore-scripts)
 fi
-ORACLES=(eslint@10.15.0 typescript-eslint@8.77.0 eslint-plugin-unicorn@79.0.0 @typescript-eslint/utils@8.77.0
+ORACLES=(eslint@10.17.0 typescript-eslint@8.77.0 eslint-plugin-unicorn@79.0.0 @typescript-eslint/utils@8.77.0
 	@typescript-eslint/parser@8.77.0 @stylistic/eslint-plugin@6.1.1)
-if [[ $(node -p "require('$SB/node_modules/eslint/package.json').version" 2> /dev/null) != 10.15.0 ||
+if [[ $(node -p "require('$SB/node_modules/eslint/package.json').version" 2> /dev/null) != 10.17.0 ||
 	$(node -p "require('$SB/node_modules/@stylistic/eslint-plugin/package.json').version" 2> /dev/null) != 6.1.1 ]]; then
 	(cd "$SB" && bun add -d --ignore-scripts "${ORACLES[@]}")
 fi
@@ -193,7 +193,7 @@ node node_modules/eslint/bin/eslint.js --print-config src/index.ts > "$OUT/spide
 t0=$(now)
 "$ROOT/node_modules/@typescript/typescript-linux-x64/lib/tsc" --noEmit -p . > /dev/null 2>&1
 t1=$(now)
-echo "baseline: tsc --noEmit with TS 7.1.0-beta $(secs "$t0" "$t1") s"
+echo "baseline: tsc --noEmit with TS 7.1.2 $(secs "$t0" "$t1") s"
 t0=$(now)
 node node_modules/typescript/bin/tsc --noEmit -p . > /dev/null 2>&1
 t1=$(now)

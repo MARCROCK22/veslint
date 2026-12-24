@@ -1,4 +1,4 @@
-{"rule": "import-x/avoid-importing-barrel-files", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/avoid-importing-barrel-files.spec.ts"],
+{"rule": "import-x/avoid-importing-barrel-files", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/avoid-importing-barrel-files.spec.ts"],
 "messages": {"avoidImport":"The imported module \"{{specifier}}\" is a barrel file, which leads to importing a module graph of at least {{amount}} modules, which exceeds the maximum allowed size of {{maxModuleGraphSizeAllowed}} modules"},
 "cases": [
 {"id":"import-x/avoid-importing-barrel-files/r1/v0","kind":"valid","code":"import { a } from './not-barrel.js';","options":[{"maxModuleGraphSizeAllowed":0}],"file":"repo/test/fixtures/barrel-files/consumer.ts","tsconfig":null,"filename":"repo/test/fixtures/barrel-files/consumer.js"},

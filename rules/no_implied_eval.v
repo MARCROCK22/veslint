@@ -14,7 +14,7 @@ const nie_messages = {
 const nie_global_candidates = ['global', 'globalThis', 'window']
 const nie_eval_like_functions = ['execScript', 'setImmediate', 'setInterval', 'setTimeout']
 
-// SymbolFlags Function | Method of TypeScript 7.1.0-beta.
+// SymbolFlags Function | Method of TypeScript 7.1.2.
 const nie_function_or_method = u32(16 | 8192)
 
 // NieCall is a CallExpression or NewExpression whose callee has a name the rule checks.

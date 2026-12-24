@@ -52,11 +52,8 @@ func (p *InProcess) veslintRequest(ctx context.Context, worker int, method strin
 
 // veslintSetup is the checker of the worker in the project of a snapshot, as setupChecker gives
 // it for a request whose project veslintTagProject tagged.
-func (p *InProcess) veslintSetup(ctx context.Context, worker int, snapshot SnapshotID, projectID project.ID) (checkerSetup, error) {
-	if worker > 0 && projectID != "" {
-		projectID += project.ID(veslintWorkerSeparator + strconv.Itoa(worker))
-	}
-	return p.session.setupChecker(ctx, snapshot, projectID)
+func (p *InProcess) veslintSetup(ctx context.Context, worker int, snapshot SnapshotID, projectHandle project.Handle) (checkerSetup, error) {
+	return p.session.setupChecker(ctx, snapshot, veslintWorkerProject(projectHandle, worker))
 }
 
 // unboundMethodChecksParams: the groups of checks of a file, each a list of steps. A step is a
@@ -65,7 +62,7 @@ func (p *InProcess) veslintSetup(ctx context.Context, worker int, snapshot Snaps
 // the first that reports.
 type unboundMethodChecksParams struct {
 	Snapshot     SnapshotID `json:"snapshot"`
-	Project      project.ID `json:"project"`
+	Project      project.Handle `json:"project"`
 	IgnoreStatic bool       `json:"ignoreStatic"`
 	// The steps, group after group: Groups[i] is the number of steps of group i.
 	Groups []int    `json:"groups"`
@@ -208,7 +205,7 @@ func ubmCheckMethod(node *ast.Node, ignoreStatic bool) int {
 // typeContainsParams: a type and the TypeFlags looked for.
 type typeContainsParams struct {
 	Snapshot SnapshotID `json:"snapshot"`
-	Project  project.ID `json:"project"`
+	Project  project.Handle `json:"project"`
 	Type     TypeID     `json:"type"`
 	Flags    uint32     `json:"flags"`
 }
@@ -296,7 +293,7 @@ func veslintTypeFlags(t *checker.Type) checker.TypeFlags {
 // veslintTypeParams: a type.
 type veslintTypeParams struct {
 	Snapshot SnapshotID `json:"snapshot"`
-	Project  project.ID `json:"project"`
+	Project  project.Handle `json:"project"`
 	Type     TypeID     `json:"type"`
 }
 
@@ -398,7 +395,7 @@ func nbtsIsSymbolToPrimitiveMethod(c *checker.Checker, program *compiler.Program
 // findPropertyParams: a type and the name of a property as the API escapes it.
 type findPropertyParams struct {
 	Snapshot SnapshotID `json:"snapshot"`
-	Project  project.ID `json:"project"`
+	Project  project.Handle `json:"project"`
 	Type     TypeID     `json:"type"`
 	Name     string     `json:"name"`
 }
@@ -432,7 +429,7 @@ func (p *InProcess) findProperty(ctx context.Context, worker int, params []byte)
 // names of symbols.
 type builtinSymbolLeafParams struct {
 	Snapshot SnapshotID `json:"snapshot"`
-	Project  project.ID `json:"project"`
+	Project  project.Handle `json:"project"`
 	Type     TypeID     `json:"type"`
 	Names    []string   `json:"names"`
 }

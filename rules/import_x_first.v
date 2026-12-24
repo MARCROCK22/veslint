@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_start }
 
-// Port of the `import-x/first` rule of eslint-plugin-import-x 4.20.1, with its option, and of
+// Port of the `import-x/first` rule of eslint-plugin-import-x 4.20.4, with its option, and of
 // `import-x/imports-first`, its name of before.
 
 const ix_first_messages = {

@@ -358,7 +358,7 @@ fn nudt_type_key(typ TypeResponse) NudtKey {
 	}
 }
 
-// TypeFlags.UniqueESSymbol and TypeFlags.StringMapping (TypeScript 7.1.0-beta).
+// TypeFlags.UniqueESSymbol and TypeFlags.StringMapping (TypeScript 7.1.2).
 const nudt_type_flag_unique_es_symbol = u32(16384)
 const nudt_type_flag_string_mapping = u32(8388608)
 

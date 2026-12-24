@@ -3,11 +3,11 @@ module tsgo
 import os
 
 // Which native compiler the `typescript` package brings for a platform. It ports getExePath
-// (lib/getExePath.js of typescript 7.1.0-beta): the binary is `lib/tsc` (`lib/tsc.exe` on Windows) of the
+// (lib/getExePath.js of typescript 7.1.2): the binary is `lib/tsc` (`lib/tsc.exe` on Windows) of the
 // optional dependency `@typescript/typescript-<process.platform>-<process.arch>`, and npm only
 // installs the one of the platform it runs on.
 
-// platform_packages are the platforms typescript 7.1.0-beta has a package for (the
+// platform_packages are the platforms typescript 7.1.2 has a package for (the
 // optionalDependencies of its package.json), as `<process.platform>-<process.arch>`.
 const platform_packages = ['aix-ppc64', 'android-arm64', 'darwin-arm64', 'darwin-x64', 'freebsd-arm64',
 	'freebsd-x64', 'linux-arm', 'linux-arm64', 'linux-loong64', 'linux-mips64el', 'linux-ppc64',
@@ -95,7 +95,7 @@ pub fn platform_package(host Host) string {
 	return 'typescript-${host_platform(host)}-${node_arch(host)}'
 }
 
-// has_platform_package tells whether typescript 7.1.0-beta has a package for that host.
+// has_platform_package tells whether typescript 7.1.2 has a package for that host.
 pub fn has_platform_package(host Host) bool {
 	return platform_package(host).all_after('typescript-') in platform_packages
 }
@@ -150,7 +150,7 @@ pub fn parent_dir(dir string) string {
 // installed, or typescript has no package for this machine.
 fn missing_binary_error(bin string, host Host) IError {
 	if !has_platform_package(host) {
-		return error('TypeScript 7 binary not found at ${bin}: typescript 7.1.0-beta has no native compiler for ${host_platform(host)}-${node_arch(host)} (it has: ${platform_packages.join(', ')})')
+		return error('TypeScript 7 binary not found at ${bin}: typescript 7.1.2 has no native compiler for ${host_platform(host)}-${node_arch(host)} (it has: ${platform_packages.join(', ')})')
 	}
 	return error('TypeScript 7 binary not found at ${bin} nor in a node_modules above it; run `make deps` (or reinstall @marcrock22/veslint)')
 }

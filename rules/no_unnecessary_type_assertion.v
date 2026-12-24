@@ -23,33 +23,33 @@ const nuta_messages = {
 	'unnecessaryAssertion':              'This assertion is unnecessary since it does not change the type of the expression.'
 }
 
-// SyntaxKind of TypeScript 7.1.0-beta.
+// SyntaxKind of TypeScript 7.1.2.
 const nuta_kind_minus_token = u32(40)
 const nuta_kind_declare_keyword = u32(137)
-const nuta_kind_readonly_keyword = u32(148)
-const nuta_kind_type_reference = u32(185)
-const nuta_kind_array_literal = u32(211)
-const nuta_kind_object_literal = u32(212)
-const nuta_kind_type_assertion = u32(218)
-const nuta_kind_parenthesized = u32(219)
-const nuta_kind_prefix_unary = u32(226)
-const nuta_kind_template_expression = u32(230)
-const nuta_kind_as_expression = u32(236)
-const nuta_kind_variable_statement = u32(245)
-const nuta_kind_variable_declaration = u32(262)
-const nuta_kind_variable_declaration_list = u32(263)
-const nuta_kind_shorthand_property_assignment = u32(305)
+const nuta_kind_readonly_keyword = u32(147)
+const nuta_kind_type_reference = u32(184)
+const nuta_kind_array_literal = u32(210)
+const nuta_kind_object_literal = u32(211)
+const nuta_kind_type_assertion = u32(217)
+const nuta_kind_parenthesized = u32(218)
+const nuta_kind_prefix_unary = u32(225)
+const nuta_kind_template_expression = u32(229)
+const nuta_kind_as_expression = u32(235)
+const nuta_kind_variable_statement = u32(244)
+const nuta_kind_variable_declaration = u32(261)
+const nuta_kind_variable_declaration_list = u32(262)
+const nuta_kind_shorthand_property_assignment = u32(304)
 const nuta_kind_numeric_literal = u32(8)
-const nuta_kind_call_expression = u32(215)
+const nuta_kind_call_expression = u32(214)
 
-// SymbolFlags, ObjectFlags and NodeFlags of TypeScript 7.1.0-beta.
+// SymbolFlags, ObjectFlags and NodeFlags of TypeScript 7.1.2.
 const nuta_symbol_value_module = u32(512)
 const nuta_symbol_get_accessor = u32(32768)
 const nuta_symbol_accessor = u32(98304)
 const nuta_symbol_transient = u32(33554432)
 const nuta_object_flag_mapped = u32(32)
 const nuta_node_flag_const = u32(2)
-// CheckFlags.Readonly (1 << 3) of TypeScript 7.1.0-beta (dist/enums/checkFlags.enum.js; 7.0.2 had
+// CheckFlags.Readonly (1 << 3) of TypeScript 7.1.2 (enums/checkFlags.js; 7.0.2 had
 // no CheckFlags enum), also checked against tsgo by the `constant<const T>` lines of the readonly
 // fixture.
 const nuta_check_flag_readonly = u32(8)
@@ -887,7 +887,7 @@ fn (mut c Checker) nuta_has_plain_number_constituent(t TypeResponse) !bool {
 	return false
 }
 
-// TypeFlags.EnumLike (Enum | EnumLiteral) of TypeScript 7.1.0-beta.
+// TypeFlags.EnumLike (Enum | EnumLiteral) of TypeScript 7.1.2.
 const nuta_flag_enum_like = u32(98304)
 
 // nuta_has_index_signature: some union part has an index signature.

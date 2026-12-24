@@ -7,7 +7,7 @@
 //   - the functions only the WebAssembly interface needs are dropped.
 //
 // Usage: node tools/vendor_module_lexers.mjs ES_MODULE_LEXER_REPO CJS_MODULE_LEXER_REPO
-// with the repositories at the versions of the plugin (3.0.5 and 2.3.0).
+// with the repositories at the versions of the plugin (3.0.6 and 2.3.0).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

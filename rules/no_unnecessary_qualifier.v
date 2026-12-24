@@ -24,8 +24,8 @@ const nuq_messages = {
 	'unnecessaryQualifier': "Qualifier is unnecessary since '{{ name }}' is in scope."
 }
 
-// SyntaxKind and SymbolFlags of TypeScript 7.1.0-beta.
-const nuq_syntax_kind_module_declaration = u32(269)
+// SyntaxKind and SymbolFlags of TypeScript 7.1.2.
+const nuq_syntax_kind_module_declaration = u32(268)
 const nuq_symbol_flag_alias = u32(2097152)
 
 // NuqAccess is a MemberExpression (not computed) whose object is an entity name, or a
@@ -407,10 +407,10 @@ fn (mut c Checker) nuq_namespace_in_scope(symbol SymbolResponse, scope []string,
 	return !alias.is_null() && c.nuq_namespace_in_scope(alias, scope, depth + 1)!
 }
 
-// SyntaxKind and SymbolFlags of TypeScript 7.1.0-beta.
-const nuq_syntax_kind_source_file = u32(308)
-const nuq_syntax_kind_export_specifier = u32(283)
-const nuq_syntax_kind_namespace_export = u32(282)
+// SyntaxKind and SymbolFlags of TypeScript 7.1.2.
+const nuq_syntax_kind_source_file = u32(307)
+const nuq_syntax_kind_export_specifier = u32(282)
+const nuq_syntax_kind_namespace_export = u32(281)
 
 // SymbolFlags.ModuleMember: Variable | Function | Class | Interface | Enum | Module | TypeAlias |
 // Alias.

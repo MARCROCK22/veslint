@@ -5,7 +5,7 @@ import importx
 import json2
 import time
 
-// Port of the `import-x/no-rename-default` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/no-rename-default` rule of eslint-plugin-import-x 4.20.4, with its options.
 
 const ix_no_rename_default_messages = {
 	'renameDefault': 'Caution: `{{importBasename}}` has a default export `{{defaultExportName}}`. This {{requiresOrImports}} `{{defaultExportName}}` as `{{importName}}`. Check if you meant to write `{{suggestion}}` instead.'

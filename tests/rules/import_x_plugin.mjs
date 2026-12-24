@@ -1,4 +1,4 @@
-// eslint-plugin-import-x 4.20.1, which the tests compare veslint with, from build/upstream/import-x
+// eslint-plugin-import-x 4.20.4, which the tests compare veslint with, from build/upstream/import-x
 // (tests/upstream/README.md), with the resolvers its settings name: the ones it makes itself
 // (createNodeResolver) and eslint-import-resolver-typescript 4.4.6.
 //

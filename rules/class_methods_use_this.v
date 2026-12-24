@@ -204,7 +204,11 @@ fn (mut c Checker) cmut_function_head(t &estree.EsTree, node int) Ident {
 		return c.position_range(t.nodes[parent].start, c.es_tree_params_paren(t, node))
 	}
 	if t.typ(node) == .arrow_function_expression {
-		return c.es_tree_function_head(t, node)
+		if body := t.node(node, .body) {
+			if arrow := c.es_tree_arrow_before(t, body) {
+				return arrow
+			}
+		}
 	}
 	return c.position_range(t.nodes[node].start, c.es_tree_params_paren(t, node))
 }

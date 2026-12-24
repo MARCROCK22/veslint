@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `import-x/no-anonymous-default-export` rule of eslint-plugin-import-x 4.20.1, with its
+// Port of the `import-x/no-anonymous-default-export` rule of eslint-plugin-import-x 4.20.4, with its
 // options.
 
 const ix_no_anonymous_default_export_messages = {

@@ -1,4 +1,4 @@
-{"rule": "import-x/group-exports", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/group-exports.spec.ts"],
+{"rule": "import-x/group-exports", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/group-exports.spec.ts"],
 "messages": {"ExportNamedDeclaration":"Multiple named export declarations; consolidate all named exports into a single export declaration","AssignmentExpression":"Multiple CommonJS exports; consolidate all exports into a single assignment to `module.exports`"},
 "cases": [
 {"id":"import-x/group-exports/v0","kind":"valid","code":"export const test = true","file":"repo/test/fixtures/foo.ts","tsconfig":null,"parserOptions":{"requireConfigFile":false,"babelOptions":{"configFile":false,"babelrc":false,"presets":["@babel/preset-flow"],"parserOpts":{"plugins":["flow"]}}},"filename":"repo/test/fixtures/foo.js"},

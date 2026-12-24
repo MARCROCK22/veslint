@@ -4,7 +4,7 @@ import json2
 import time
 
 // Port of the `max-params` rule of typescript-eslint 8.77.0, which extends the rule of ESLint
-// 10.15.0 with the same name (ported here too): unless `countVoidThis`, a first parameter
+// 10.17.0 with the same name (ported here too): unless `countVoidThis`, a first parameter
 // `this: void` is not counted. The wrapper has no meta.defaultOptions, so the core rule reads the
 // options as written (`max`, or `maximum`, 3 without them).
 

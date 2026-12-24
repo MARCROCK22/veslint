@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { node_field, node_kind, node_start, position_of }
 
-// Port of the `no-implicit-coercion` rule of ESLint 10.15.0, with its options, its fix and its
+// Port of the `no-implicit-coercion` rule of ESLint 10.17.0, with its options, its fix and its
 // suggestions.
 
 const nic_messages = {

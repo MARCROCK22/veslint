@@ -25,7 +25,7 @@ JavaScript files, and upstream skips the other).
   the suggestions (messageId, description and the text each one leaves), and the output of the
   fixes, pass after pass, applied as ESLint's SourceCodeFixer applies them. It takes about 2
   minutes on one core.
-- **ESLint** (`tests/rules/reference.sh`): `tests/rules/upstream_eslint.mjs` runs ESLint 10.15.0 with
+- **ESLint** (`tests/rules/reference.sh`): `tests/rules/upstream_eslint.mjs` runs ESLint 10.17.0 with
   typescript-eslint 8.77.0 the way RuleTester does (ecmaVersion "latest", sourceType "module",
   unused disable directives reported, the parser's caches cleared between test files) and checks
   the same expectations: it shows that the fixtures reproduce typescript-eslint's own run. Then
@@ -87,7 +87,7 @@ They need:
 - `build/upstream/seyfert`: `npm install --ignore-scripts --legacy-peer-deps` of
   `@slipher/eslint-plugin@1.1.0`, `seyfert@5.2.0` and `@typescript-eslint/utils@8.62.0`, with
   `node_modules/eslint` and `node_modules/typescript` linked to those of `build/eval/spider-byte`
-  (ESLint 10.15.0, TypeScript 6.0.3), which the plugin uses;
+  (ESLint 10.17.0, TypeScript 6.0.3), which the plugin uses;
 - the `@types/node` and `undici-types` of `build/upstream/types`.
 
 `tests/upstream/seyfert/setup.sh DIR` makes the fixtures they lint in (their `tsconfig.json` and
@@ -98,18 +98,18 @@ of every rule with an `expected.txt`). The same seyfert and types are linked by
 
 ## ESLint core
 
-The 98 rules of ESLint core of batches C1 to C8 come with the cases of their tests in ESLint
-v10.15.0 (`tests/lib/rules/<rule>.js`), in the same `upstream.json` form: 7,391 cases. ESLint's
+The 139 rules of ESLint core come with the cases of their tests in ESLint
+v10.17.0 (`tests/lib/rules/<rule>.js`), in the same `upstream.json` form: 14,310 cases. ESLint's
 RuleTester makes one pass of fixes (an `output` is the text after it), typescript-eslint's up to 10:
 both scripts make the passes of the rule's own RuleTester. The cases are
 JavaScript and veslint lints only TypeScript, so they run in the fixtures of typescript-eslint
 above: each one is the text of `file.ts` (`react.tsx` when it has JSX), with the `languageOptions`
 of its test (its `ecmaVersion`, `sourceType` and `globals`). ESLint runs them with typescript-eslint's
 parser; one case does not give what its test expects there (`known.txt`). They need a sparse clone
-of ESLint at v10.15.0 in `build/upstream/eslint`:
+of ESLint at v10.17.0 in `build/upstream/eslint`:
 
 ```sh
-git clone --depth 1 --branch v10.15.0 --filter=blob:none --sparse \
+git clone --depth 1 --branch v10.17.0 --filter=blob:none --sparse \
   https://github.com/eslint/eslint build/upstream/eslint
 cd build/upstream/eslint
 git sparse-checkout set tests/lib/rules tests/_utils tests/fixtures lib conf /package.json /LICENSE
@@ -171,7 +171,7 @@ git -C build/upstream/stylistic sparse-checkout set packages/eslint-plugin share
 
 The rules of @marcrock22/eslintcf's own (`marcrock/*`) carry the cases of
 `src/rules/__test__/<rule>.test.ts` (the rule's name in camel case, `Rule` after it in some) of
-MARCROCK22/eslintcf at `0c25278` (0.0.1). They run with bun's test runner and typescript-eslint's
+MARCROCK22/eslintcf at v0.0.3. They run with bun's test runner and typescript-eslint's
 RuleTester, which `tools/upstream/rule-tester.mjs` stands in for, as for typescript-eslint's tests
 (`bun:test` is the stub of vitest); the test makes the rule from its source, which gives the
 messages. A case without types is `file.ts` of the fixtures of typescript-eslint; one with the
@@ -181,8 +181,7 @@ up to 10 passes of fixes. ESLint runs the rules of the build of the package in `
 (`@marcrock22/eslint/dist/rules/_.js`). A clone:
 
 ```sh
-git clone https://github.com/MARCROCK22/eslintcf build/upstream/eslintcf
-git -C build/upstream/eslintcf checkout 0c25278
+git clone --depth 1 --branch v0.0.3 https://github.com/MARCROCK22/eslintcf build/upstream/eslintcf
 bun tools/gen_upstream_cases.mjs marcrock/prefer-at
 ```
 
@@ -194,7 +193,7 @@ ported): 204 cases, and 15 more of the `css/css` language of @eslint/css skipped
 `tests/rules/@eslint-community/eslint-comments/<rule>`, and a case's id starts with the rule's name
 (`no-use/i3`). The tests run with mocha and ESLint's RuleTester, which the generator stubs as for
 ESLint core's (`run` records the cases); they load ESLint, semver and the plugin's own dependencies
-from `build/upstream/plugins-new` (ESLint 10.15.0: each test file leaves out by itself the cases of
+from `build/upstream/plugins-new` (ESLint 10.17.0: each test file leaves out by itself the cases of
 older versions of ESLint), and @eslint/css from `tools/upstream/eslint-css.mjs`. The cases are
 JavaScript, linted as TypeScript in the fixtures of typescript-eslint, like those of ESLint core.
 ESLint's RuleTester makes one pass of fixes and does not report unused disable directives; the
@@ -207,7 +206,7 @@ ESLint runs the published plugin of `build/upstream/plugins-new` (the same files
 git clone --depth 1 --branch v4.8.1 https://github.com/eslint-community/eslint-plugin-eslint-comments \
   build/upstream/eslint-comments
 mkdir -p build/upstream/plugins-new && cd build/upstream/plugins-new
-# package.json: {"private": true, "dependencies": {"eslint": "10.15.0", "eslint-plugin-regexp": "3.3.3",
+# package.json: {"private": true, "dependencies": {"eslint": "10.17.0", "eslint-plugin-regexp": "3.3.3",
 #   "eslint-plugin-import-x": "4.18.1", "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
 #   "eslint-plugin-promise": "7.3.0"}}, with its package-lock.json
 npm ci --ignore-scripts --no-audit --no-fund
@@ -232,13 +231,13 @@ in the fixtures of typescript-eslint, like those of ESLint core (no-native's sec
 typescript-eslint's parser, which is the one they are linted with); one pass of fixes. ESLint runs
 the published plugin of `build/upstream/plugins-new` (the same `rules/` as the clone). A clone of the
 tag, and `build/upstream/plugins-new`, which is `npm ci` of its `package.json` and
-`package-lock.json` (ESLint 10.15.0 with eslint-plugin-promise 7.3.0, eslint-plugin-regexp 3.3.3,
+`package-lock.json` (ESLint 10.17.0 with eslint-plugin-promise 7.3.0, eslint-plugin-regexp 3.3.3,
 eslint-plugin-import-x 4.18.1 and @eslint-community/eslint-plugin-eslint-comments 4.8.1):
 
 ```sh
 git clone --depth 1 --branch v7.3.0 https://github.com/eslint-community/eslint-plugin-promise build/upstream/promise
 mkdir -p build/upstream/plugins-new
-# package.json: {"private": true, "dependencies": {"eslint": "10.15.0", "eslint-plugin-regexp": "3.3.3",
+# package.json: {"private": true, "dependencies": {"eslint": "10.17.0", "eslint-plugin-regexp": "3.3.3",
 #   "eslint-plugin-import-x": "4.18.1", "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
 #   "eslint-plugin-promise": "7.3.0"}}, and its package-lock.json
 (cd build/upstream/plugins-new && npm ci)
@@ -254,7 +253,7 @@ case has no errors written, its expectation is its entry of
 `tests/lib/rules/__snapshots__/<rule>.ts.eslintsnap`. While `tools/gen_upstream_cases.mjs` loads a
 test file (from a copy where each `String.raw` template is the string it gives, as for ESLint core),
 `tools/upstream/regexp-test.mjs` stands in for the package and records the cases; the rule of the
-clone runs with the packages of `build/upstream/plugins-new` (ESLint 10.15.0, refa,
+clone runs with the packages of `build/upstream/plugins-new` (ESLint 10.17.0, refa,
 regexp-ast-analysis…) and TypeScript 6.0.3 and typescript-eslint's parser of `build/eval`. Each
 invalid case is linted as the snapshot tester lints it (espree, the tester's configuration, the
 case's other keys as one more configuration) and what ESLint gives, formatted as the tester formats
@@ -284,7 +283,7 @@ bun tools/gen_upstream_cases.mjs regexp/no-empty-group
 ## eslint-plugin-import-x (the `import-x/*` rules)
 
 The `import-x/*` rules carry the cases of `test/rules/<rule>*.spec.ts` of eslint-plugin-import-x
-v4.20.1, with ids that carry the plugin (`import-x/first/i0`): 3,611 cases of 51 rules, each once
+v4.20.4, with ids that carry the plugin (`import-x/first/i0`): 3,713 cases of 51 rules, each once
 (the tests of some rules run the same case with several parsers and resolvers: 233 more repeat one of
 these). `imports-first`, the old name of `first`, has no test. `tools/gen_upstream_cases.mjs` runs
 `tools/upstream/import-x-cases.mjs` (node) for them, whose comment says how: the test files run with
@@ -299,7 +298,7 @@ test files make). ESLint and veslint run in `DIR/repo`. A file with the extensio
 are, JavaScript or not. In the cases `<root>` is DIR.
 
 What a case expects is what its test says when ESLint gives it for that file with typescript-eslint's
-parser; otherwise it is what ESLint gives, and the case says so (`"expectation": "eslint"`, 140 cases:
+parser; otherwise it is what ESLint gives, and the case says so (`"expectation": "eslint"`, 147 cases:
 the ones of other parsers; the ones where the name of the file counts, as in a cycle or a `src` that
 has the `.js` file; and the ones that import a module with syntax of Flow or of Babel's proposals).
 The resolver objects of the settings are written as veslint reads them from an `eslint.config.*`:
@@ -308,8 +307,8 @@ ESLint, with the regular expressions (`{"regexp", "flags"}`). A `resolve` functi
 node resolver with the modules of the code as aliases (`aliased`), when ESLint gives what the test
 says with it.
 
-3,435 cases are checked. The other 176 have a `skip` with the reason: the resolver of webpack (71) or
-one of the test itself (8), which are JavaScript; code typescript-eslint's parser rejects (82: the
+3,534 cases are checked. The other 179 have a `skip` with the reason: the resolver of webpack (71) or
+one of the test itself (8), which are JavaScript; code typescript-eslint's parser rejects (85: the
 syntax of Flow and of Babel's proposals); 5 that upstream skips; 4 for an `.mdx` file; 2 that parse the
 modules with Babel; 3 that hide every package.json from the file system; and one for a file named
 `<text>`.
@@ -324,7 +323,7 @@ need a clone of the tag too:
 
 ```sh
 tests/oracles/setup.sh import-x
-git clone --depth 1 --branch v4.20.1 https://github.com/un-ts/eslint-plugin-import-x build/upstream/import-x-repo
+git clone --depth 1 --branch v4.20.4 https://github.com/un-ts/eslint-plugin-import-x build/upstream/import-x-repo
 bun tools/gen_upstream_cases.mjs import-x/first
 ```
 
@@ -332,7 +331,8 @@ The resolvers have tests of their own on random trees of packages, whose expecta
 unrs-resolver 1.13.0 and the plugin give (`importx/resolver_test.v`): `tests/resolver_cases.json`
 (`tools/gen_resolver_cases.mjs`) and `tests/module_cases.json` (`tools/gen_module_cases.mjs`). So have
 the globs of the options, against minimatch (`globs/minimatch_test.v`, `tests/minimatch_cases.json`,
-`tools/gen_minimatch_cases.mjs`).
+`tools/gen_minimatch_cases.mjs`), and the files of a tsconfig.json, against get-tsconfig
+(`importx/files_matcher_test.v`, `tests/files_matcher_cases.json`, `tools/gen_files_matcher_cases.mjs`).
 
 `tests/import-x-lint` has a project whose TypeScript, Vue and Svelte modules import each other, and what
 ESLint gives for it with all the rules (`tests/import-x-lint/pin.sh`).
@@ -357,7 +357,7 @@ typescript-eslint's parser come first, and then the cases only another run has (
 The `settings` of a case, and those its RuleTester has, go with it.
 
 Every case is a `react.tsx` of typescript-eslint's fixtures, without a program. The generator lints it
-with ESLint 10.15.0, typescript-eslint's parser and the published plugin:
+with ESLint 10.17.0, typescript-eslint's parser and the published plugin:
 
 - a case the parser rejects is skipped with the parser's message (Flow types, `component`/`hook`
   syntax of Hermes, `do` expressions, the bind operator, JSX text with a bare `>` or `}`);
@@ -401,7 +401,7 @@ git clone --depth 1 --filter blob:none --sparse --branch eslint-plugin-react-hoo
   https://github.com/facebook/react build/upstream/react-repo
 git -C build/upstream/react-repo sparse-checkout set packages/eslint-plugin-react-hooks compiler
 mkdir -p build/upstream/react-plugins && cd build/upstream/react-plugins
-# package.json: {"private": true, "dependencies": {"eslint": "10.15.0", "typescript": "6.0.3",
+# package.json: {"private": true, "dependencies": {"eslint": "10.17.0", "typescript": "6.0.3",
 #   "@typescript-eslint/parser": "8.77.0", "@eslint/compat": "2.1.1", "eslint-plugin-react": "7.37.5",
 #   "eslint-plugin-react-hooks": "7.1.1", "eslint-plugin-jsx-a11y": "6.10.2"}}, with its package-lock.json
 npm ci --ignore-scripts --no-audit --no-fund
@@ -579,20 +579,20 @@ with
 - `messages`: those of the published rule, which the generator checks are the source's.
 
 `node tests/rules/svelte/upstream_eslint.mjs [--out DIR] [svelte/<rule>...]` runs every case with
-ESLint 10.15.0 and the published eslint-plugin-svelte through ESLint's own RuleTester (each case
+ESLint 10.17.0 and the published eslint-plugin-svelte through ESLint's own RuleTester (each case
 alone, in place) and lints the `lints` again: all of them give what their test expects
 (`tests/upstream/svelte/known.txt` would list those that do not), also with svelte 5.57.3. It
 takes about 45 seconds and 1.5 GB.
 
 They need the clone and the packages of the tests (svelte 5.56.0 and the rest as the monorepo's
-lockfile has them; ESLint 10.15.0, typescript-eslint 8.77.0 and TypeScript 6.0.3 instead of
+lockfile has them; ESLint 10.17.0, typescript-eslint 8.77.0 and TypeScript 6.0.3 instead of
 9.39.1, 8.57.0 and 5.9.3):
 
 ```sh
 git clone --depth 1 --branch eslint-plugin-svelte@3.24.1 https://github.com/sveltejs/eslint-plugin-svelte build/upstream/svelte
 mkdir -p build/upstream/svelte-deps && cd build/upstream/svelte-deps
 # package.json: {"private": true, "dependencies": {"@typescript-eslint/parser": "8.77.0",
-#   "eslint": "10.15.0", "eslint-plugin-svelte": "3.24.1", "globals": "16.4.0", "less": "4.4.2",
+#   "eslint": "10.17.0", "eslint-plugin-svelte": "3.24.1", "globals": "16.4.0", "less": "4.4.2",
 #   "postcss-nested": "7.0.2", "sass": "1.93.2", "semver": "7.7.3", "stylus": "0.64.0",
 #   "svelte": "5.56.0", "svelte-eslint-parser": "1.10.1", "svelte-i18n": "4.0.1",
 #   "typescript": "6.0.3", "yaml": "2.9.0"}}

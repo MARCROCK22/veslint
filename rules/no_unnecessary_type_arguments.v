@@ -11,9 +11,9 @@ const nutarg_messages = {
 	'unnecessaryTypeParameter': 'This is the default value for this type parameter, so it can be omitted.'
 }
 
-// SyntaxKind and SymbolFlags of TypeScript 7.1.0-beta the rule looks at.
-const nutarg_syntax_kind_qualified_name = u32(168)
-const nutarg_syntax_kind_variable_declaration = u32(262)
+// SyntaxKind and SymbolFlags of TypeScript 7.1.2 the rule looks at.
+const nutarg_syntax_kind_qualified_name = u32(167)
+const nutarg_syntax_kind_variable_declaration = u32(261)
 const nutarg_symbol_flag_alias = u32(2097152)
 
 // TypeFlags of type-utils' ObjectFlagsType: Any | Nullable | Never | Object | Union | Intersection.

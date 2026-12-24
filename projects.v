@@ -149,14 +149,14 @@ fn (mut s ProjectSearch) program_has(tsconfig string, path string) !bool {
 				s.client.release_snapshot(previous)!
 			}
 		}
-		mut project := ''
+		mut project := u64(0)
 		for p in s.probe.projects {
 			if is_project_of(p, tsconfig) {
-				project = p.id
+				project = p.handle
 				break
 			}
 		}
-		if project == '' {
+		if project == 0 {
 			return error('tsconfig ${tsconfig} is not in the tsgo snapshot (projects: ${s.probe.projects.map(it.id)})')
 		}
 		mut keys := map[string]string{}

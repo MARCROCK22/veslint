@@ -1,6 +1,20 @@
 --- a/parser.go
 +++ b/parser.go
-@@ -4661,7 +4661,6 @@
+@@ -2812,11 +2812,8 @@
+ }
+ 
+ func (p *Parser) parseTypeOperatorOrHigher() *ast.TypeNode {
+-	// A dot after a contextual type prefix starts a qualified name.
+-	if isContextualTypePrefixKeyword(p.token) && p.lookAhead((*Parser).nextTokenIsDot) {
+-		return p.doInContext(ast.NodeFlagsDisallowConditionalTypesContext, false, (*Parser).parsePostfixTypeOrHigher)
+-	}
+-
++	// veslint: 7.1.2 reads `keyof.a`, `infer.a`… as a qualified name; for TypeScript 6's parser they
++	// are the operator, and the dot is an error.
+ 	operator := p.token
+ 	switch operator {
+ 	case ast.KindKeyOfKeyword, ast.KindUniqueKeyword, ast.KindReadonlyKeyword:
+@@ -4738,7 +4735,6 @@
  }
  
  func (p *Parser) parseBinaryExpressionRest(precedence ast.OperatorPrecedence, leftOperand *ast.Expression, pos int) *ast.Expression {
@@ -8,7 +22,19 @@
  	for {
  		// We either have a binary operator here, or we're finished.  We call
  		// reScanGreaterToken so that we merge token sequences like > and = into >=
-@@ -4704,28 +4703,19 @@
+@@ -4768,9 +4764,8 @@
+ 		if !shouldConsumeBinaryOperator(operator, newPrecedence, precedence) {
+ 			break
+ 		}
+-		if p.hasPrecedingLineBreak() && (p.scanner.HasUnicodeEscape() || p.scanner.HasExtendedUnicodeEscape()) && ast.NodeIsPresent(leftOperand) {
+-			break
+-		}
++		// veslint: 7.1.2 ends the expression before an escaped `in`, `as`… that starts a line;
++		// TypeScript 6's parser reads the operator and reports its escape.
+ 		if operator == ast.KindInKeyword && p.inDisallowInContext() {
+ 			break
+ 		}
+@@ -4784,48 +4779,20 @@
  				break
  			} else {
  				p.nextToken()
@@ -16,14 +42,32 @@
 -				// are binary operators, we want to stop parsing when $$ would bind before ## after erasing the
 -				// assertion. See https://github.com/microsoft/TypeScript/issues/63527.
 -				lastPrecedence := ast.OperatorPrecedenceHighest
--				if ast.IsBinaryExpression(lastOperand) {
+-				unaryOperator := ast.KindUnknown
+-				// Unary expressions cannot be exposed on the left of '**', but update expressions can.
+-				switch lastOperand.Kind {
+-				case ast.KindBinaryExpression:
 -					lastPrecedence = ast.GetBinaryOperatorPrecedence(lastOperand.AsBinaryExpression().OperatorToken.Kind)
+-				case ast.KindPrefixUnaryExpression:
+-					if op := lastOperand.AsPrefixUnaryExpression().Operator; op != ast.KindPlusPlusToken && op != ast.KindMinusMinusToken {
+-						unaryOperator = op
+-					}
+-				case ast.KindDeleteExpression:
+-					unaryOperator = ast.KindDeleteKeyword
+-				case ast.KindTypeOfExpression:
+-					unaryOperator = ast.KindTypeOfKeyword
+-				case ast.KindVoidExpression:
+-					unaryOperator = ast.KindVoidKeyword
+-				case ast.KindAwaitExpression:
+-					unaryOperator = ast.KindAwaitKeyword
+-				case ast.KindTypeAssertionExpression:
+-					unaryOperator = ast.KindLessThanToken
 -				}
 +				// veslint: TypeScript 6's parser (typescript-estree's, so ESLint's) goes on after the
-+				// assertion whatever operator follows, so `x < 0 as any ** 2` is `((x < 0) as any) ** 2`;
-+				// 7.1 stops there when that operator would bind before the last one once the assertion
-+				// is erased (https://github.com/microsoft/TypeScript/issues/63527) and reports "';'
-+				// expected" for the rest.
++				// assertion whatever operator follows, so `x < 0 as any ** 2` is `((x < 0) as any) ** 2`
++				// and `-x as any ** 2` is `((-x) as any) ** 2`; 7.1 stops there when that operator would
++				// bind before the last one once the assertion is erased
++				// (https://github.com/microsoft/TypeScript/issues/63527) and reports "';' expected" for
++				// the rest, or the unary expression on the left of `**`.
  				if operator == ast.KindSatisfiesKeyword {
  					leftOperand = p.makeSatisfiesExpression(leftOperand, p.parseType())
  				} else {
@@ -32,6 +76,9 @@
 -				// Stop if the next operator would bind before the last operator when the assertion is erased.
 -				nextOperator := p.reScanGreaterThanToken()
 -				nextPrecedence := ast.GetBinaryOperatorPrecedence(nextOperator)
+-				if nextOperator == ast.KindAsteriskAsteriskToken && unaryOperator != ast.KindUnknown {
+-					p.reportInvalidExponentiationLeftOperand(lastOperand, unaryOperator)
+-				}
 -				if shouldConsumeBinaryOperator(nextOperator, nextPrecedence, lastPrecedence) {
 -					break
 -				}
@@ -42,3 +89,35 @@
  		}
  	}
  	return leftOperand
+@@ -5177,13 +5144,7 @@
+ }
+ 
+ func (p *Parser) parseJsxIdentifierName() *ast.Node {
+-	if p.token == ast.KindPrivateIdentifier {
+-		// '#' is not a valid JSX identifier character. Consume the private identifier and produce a missing
+-		// identifier, as parseRightSideOfDot does for `<a.#b />`.
+-		p.parseErrorAtCurrentToken(diagnostics.Identifier_expected)
+-		p.nextToken()
+-		return p.createMissingIdentifier()
+-	}
++	// veslint: 7.1.2 reports the private name of `<#a />`; TypeScript 6's parser takes it as an identifier.
+ 	return p.parseIdentifierNameErrorOnUnicodeEscapeSequence()
+ }
+ 
+@@ -5424,6 +5385,8 @@
+ 		startPos := p.nodePos()
+ 		typeArguments := p.tryParseTypeArgumentsInExpression()
+ 		if typeArguments != nil {
++			// veslint: before the template, as TypeScript 6's parser reports it: 7.1.2 leaves it out there.
++			p.parseErrorAt(startPos, p.nodePos(), diagnostics.X_super_may_not_use_type_arguments)
+ 			if p.isTemplateStartOfTaggedTemplate() {
+ 				// A template following `super<...>` parses as a tagged template whose tag is a recovered
+ 				// `super.` property access. End the property access at `super` with a missing identifier
+@@ -5435,7 +5398,6 @@
+ 				access := p.finishNodeWithEnd(p.factory.NewPropertyAccessExpression(expression, nil /*questionDotToken*/, name, ast.NodeFlagsNone), pos, startPos)
+ 				return p.parseTaggedTemplateRest(pos, access, nil /*questionDotToken*/, typeArguments)
+ 			}
+-			p.parseErrorAt(startPos, p.nodePos(), diagnostics.X_super_may_not_use_type_arguments)
+ 			expression = p.finishNode(p.factory.NewExpressionWithTypeArguments(expression, typeArguments), pos)
+ 		}
+ 	}

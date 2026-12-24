@@ -6,7 +6,7 @@ import json2
 import os
 import time
 
-// Port of the `import-x/no-self-package-import` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/no-self-package-import` rule of eslint-plugin-import-x 4.20.4, with its options.
 
 const ix_no_self_package_import_messages = {
 	'selfPackageImport': "'{{importPath}}' imports '{{packageName}}' through its own exports. Use a relative import instead."
