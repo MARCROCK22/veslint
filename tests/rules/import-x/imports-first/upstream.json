@@ -1,0 +1,5 @@
+{"rule": "import-x/imports-first", "upstream": "eslint-plugin-import-x v4.20.4", "files": [],
+"messages": {"absolute":"Absolute imports should come before relative imports.","order":"Import in body of module; reorder to top."},
+"cases": [
+
+]}

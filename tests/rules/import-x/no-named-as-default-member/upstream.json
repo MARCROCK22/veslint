@@ -1,4 +1,4 @@
-{"rule": "import-x/no-named-as-default-member", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-named-as-default-member.spec.ts"],
+{"rule": "import-x/no-named-as-default-member", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-named-as-default-member.spec.ts"],
 "messages": {"member":"Caution: `{{objectName}}` also has a named export `{{propName}}`. Check if you meant to write `import {{{propName}}} from '{{sourcePath}}'` instead."},
 "cases": [
 {"id":"import-x/no-named-as-default-member/v0","kind":"valid","code":"import bar, {foo} from \"./bar\";","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},

@@ -5,7 +5,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `import-x/dynamic-import-chunkname` rule of eslint-plugin-import-x 4.20.1, with its
+// Port of the `import-x/dynamic-import-chunkname` rule of eslint-plugin-import-x 4.20.4, with its
 // options.
 
 const ix_dynamic_import_chunkname_messages = {
@@ -44,7 +44,7 @@ fn ix_dynamic_import_chunkname_options(options []json2.Any) !IxChunkname {
 }
 
 const ix_padded_comment = '^ (\\S[\\S\\s]+\\S) $'
-const ix_webpack_comment = '^( (((webpackChunkName|webpackFetchPriority): .+)|((webpackPrefetch|webpackPreload): (true|false|-?\\d+))|(webpackIgnore: (true|false))|((webpackInclude|webpackExclude): \\/.+\\/)|(webpackMode: ["\'](lazy|lazy-once|eager|weak)["\'])|(webpackExports: (["\']\\w+["\']|\\[(["\']\\w+["\'], *)+(["\']\\w+["\']*)\\]))),?)+ $'
+const ix_webpack_comment = '^( (((webpackChunkName|webpackFetchPriority): .+)|((webpackPrefetch|webpackPreload): (true|false|-?\\d+))|(webpackIgnore: (true|false))|((webpackInclude|webpackExclude): \\/.+\\/)|(webpackMode: ["\'](lazy|lazy-once|eager|weak)["\'])|(webpackExports: (["\'][\\w$]+["\']|\\[(["\'][\\w$]+["\'], *)*["\'][\\w$]+["\']\\]))),?)+ $'
 const ix_eager_mode = 'webpackMode: ["\']eager["\'],?'
 
 // IxObjectText reads the text of a comment as webpack does, as the properties of an object: what
