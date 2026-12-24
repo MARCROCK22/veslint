@@ -8,13 +8,15 @@ import url from 'node:url';
 
 export const recorded = (globalThis.__veslintRecorded ??= []);
 
-// The parsers of test/utils/parsers.js, by name only: a case that names one keeps its name.
-export const parsers = {
-  typescript: { name: 'typescript', meta: { name: 'typescript' } },
-  vue: { name: 'vue', meta: { name: 'vue' } },
-  html: { name: 'html', meta: { name: 'html' } },
-  svelte: { name: 'svelte', meta: { name: 'svelte' } },
-};
+// The parsers of test/utils/parsers.js, by name only: a case that names one, or its implementation,
+// keeps its name.
+const parserNamed = name => ({
+  name,
+  meta: { name },
+  implementation: { name, meta: { name } },
+  mergeParserOptions: options => ({ ...options }),
+});
+export const parsers = Object.fromEntries(['typescript', 'vue', 'html', 'svelte'].map(name => [name, parserNamed(name)]));
 
 // scripts/parsers.js (v79: the test files import the parsers from it), by name only too.
 export const typescriptEslintParser = parsers.typescript;

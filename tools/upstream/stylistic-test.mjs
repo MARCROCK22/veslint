@@ -1,4 +1,4 @@
-// Stands in for shared/test-utils (`#test`) of eslint-stylistic v6.0.1 while
+// Stands in for shared/test-utils (`#test`) of eslint-stylistic v6.1.1 while
 // tools/gen_upstream_cases.mjs loads the test files of @stylistic/eslint-plugin: `run(…)` of
 // eslint-vitest-rule-tester 3.1.0 records the cases instead of running them, each normalized as
 // its normalizeTestCase and normalizeCaseError normalize them (a string error is a messageId; the
@@ -84,6 +84,11 @@ export function run(options) {
 // the features and the parser appended to the code and the outputs; @babel/eslint-parser is
 // skipped (skipBabel).
 export const TYPESCRIPT_ESLINT = parsers.typescript;
+
+// @babel/eslint-parser, by name only: the cases that name it are under `skipBabel`
+// (jsx-curly-brace-presence's).
+export const BABEL_ESLINT = { meta: { name: '@babel/eslint-parser' } };
+export const babelParserOptions = test => ({ ...test.parserOptions });
 
 function minEcmaVersion(features, parserOptions) {
   const minEcmaVersionForFeatures = { 'class fields': 2022, 'optional chaining': 2020, 'nullish coalescing': 2020 };

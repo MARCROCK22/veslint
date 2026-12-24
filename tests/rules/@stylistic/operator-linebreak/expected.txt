@@ -1,0 +1,432 @@
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:28:3	@stylistic/operator-linebreak	operatorAtEnd	'+=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:28:3	@stylistic/operator-linebreak	operatorAtEnd	'+=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:35:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:36:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:38:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:41:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:121:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:122:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:3:14	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:11:14	@stylistic/operator-linebreak	operatorAtBeginning	'&&' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:12:5	@stylistic/operator-linebreak	operatorAtBeginning	'||' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:19:10	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:21:3	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:29:3	@stylistic/operator-linebreak	operatorAtBeginning	'??=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:47:23	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:51:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:63:3	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:67:15	@stylistic/operator-linebreak	operatorAtBeginning	'instanceof' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:69:15	@stylistic/operator-linebreak	operatorAtBeginning	'in' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:73:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:75:15	@stylistic/operator-linebreak	operatorAtBeginning	'??' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:88:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:92:20	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:96:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:98:14	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:102:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:106:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:109:13	@stylistic/operator-linebreak	operatorAtBeginning	'|' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:113:13	@stylistic/operator-linebreak	operatorAtBeginning	'&' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:123:12	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:126:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:131:11	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:133:16	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:11:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:12:5	@stylistic/operator-linebreak	operatorAtBeginning	'||' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:15:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:29:3	@stylistic/operator-linebreak	operatorAtBeginning	'??=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:67:15	@stylistic/operator-linebreak	operatorAtBeginning	'instanceof' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:69:15	@stylistic/operator-linebreak	operatorAtBeginning	'in' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:75:15	@stylistic/operator-linebreak	operatorAtBeginning	'??' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:109:13	@stylistic/operator-linebreak	operatorAtBeginning	'|' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:113:13	@stylistic/operator-linebreak	operatorAtBeginning	'&' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:3:14	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:11:14	@stylistic/operator-linebreak	operatorAtBeginning	'&&' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:12:5	@stylistic/operator-linebreak	operatorAtBeginning	'||' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:29:3	@stylistic/operator-linebreak	operatorAtBeginning	'??=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:47:23	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:51:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:63:3	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:67:15	@stylistic/operator-linebreak	operatorAtBeginning	'instanceof' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:69:15	@stylistic/operator-linebreak	operatorAtBeginning	'in' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:73:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:75:15	@stylistic/operator-linebreak	operatorAtBeginning	'??' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:113:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:116:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:133:16	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:3:14	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:11:14	@stylistic/operator-linebreak	operatorAtBeginning	'&&' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:12:5	@stylistic/operator-linebreak	operatorAtBeginning	'||' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:19:10	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:21:3	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:29:3	@stylistic/operator-linebreak	operatorAtBeginning	'??=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:47:23	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:51:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:63:3	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:67:15	@stylistic/operator-linebreak	operatorAtBeginning	'instanceof' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:69:15	@stylistic/operator-linebreak	operatorAtBeginning	'in' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:73:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:75:15	@stylistic/operator-linebreak	operatorAtBeginning	'??' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:88:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:92:20	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:96:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:98:14	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:102:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:109:13	@stylistic/operator-linebreak	operatorAtBeginning	'|' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:113:13	@stylistic/operator-linebreak	operatorAtBeginning	'&' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:123:12	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:126:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:131:11	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:133:16	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:28:3	@stylistic/operator-linebreak	operatorAtEnd	'+=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/crlf-before/cases.ts:4:13	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/crlf-before/cases.ts:7:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/crlf-none/cases.ts:3:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/crlf-none/cases.ts:4:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/crlf-none/cases.ts:7:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/crlf/cases.ts:3:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/crlf/cases.ts:7:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:28:3	@stylistic/operator-linebreak	operatorAtEnd	'+=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:35:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:36:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:38:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:41:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:121:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:122:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:3:14	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:11:14	@stylistic/operator-linebreak	operatorAtBeginning	'&&' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:12:5	@stylistic/operator-linebreak	operatorAtBeginning	'||' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:19:10	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:21:3	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:29:3	@stylistic/operator-linebreak	operatorAtBeginning	'??=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:47:23	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:51:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:63:3	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:67:15	@stylistic/operator-linebreak	operatorAtBeginning	'instanceof' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:69:15	@stylistic/operator-linebreak	operatorAtBeginning	'in' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:73:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:75:15	@stylistic/operator-linebreak	operatorAtBeginning	'??' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:88:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:92:20	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:96:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:98:14	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:102:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:109:13	@stylistic/operator-linebreak	operatorAtBeginning	'|' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:113:13	@stylistic/operator-linebreak	operatorAtBeginning	'&' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:123:12	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:126:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:131:11	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:133:16	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/jsx-after/cases.tsx:27:7	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/jsx-after/cases.tsx:37:5	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/jsx-after/cases.tsx:45:5	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/jsx-after/cases.tsx:46:5	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/jsx/cases.tsx:27:7	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/jsx/cases.tsx:30:16	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/jsx/cases.tsx:37:5	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:3:14	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:11:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:12:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '||'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:15:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:16:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '||'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:25:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+='.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:28:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+='.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:29:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '??='.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:35:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:38:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:47:23	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:51:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:63:3	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:66:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'in'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:67:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'instanceof'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:69:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'in'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:73:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:75:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '??'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:78:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '**'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:108:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:109:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:112:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:113:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:116:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:121:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:133:16	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:3:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:6:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:11:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:12:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '||'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:15:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:16:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '||'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:18:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:19:10	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:21:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:24:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:25:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:28:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:29:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '??='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:31:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '?'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:32:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:35:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '?'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:36:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:38:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '?'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:38:7	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:41:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:47:23	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:50:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:51:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:63:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:66:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'in'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:67:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'instanceof'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:69:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'in'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:72:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:73:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:75:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '??'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:78:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '**'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:88:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:91:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:92:20	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:95:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:96:9	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:98:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:102:9	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:105:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:108:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:109:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:112:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:113:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:116:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:117:26	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '?'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:118:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:121:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '?'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:122:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:123:12	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:126:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:129:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:131:11	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:133:16	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:135:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:28:3	@stylistic/operator-linebreak	operatorAtEnd	'+=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:18:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:19:10	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:21:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:24:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:88:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:91:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:92:20	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:95:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:96:9	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:98:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:102:9	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:105:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:109:13	@stylistic/operator-linebreak	operatorAtBeginning	'|' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:123:12	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:126:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:129:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:131:11	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.

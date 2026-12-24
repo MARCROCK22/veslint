@@ -25,6 +25,10 @@ tests/rules/perfectionist/sort-union-types/cases.ts:32:20	perfectionist/sort-uni
 tests/rules/perfectionist/sort-union-types/cases.ts:33:16	perfectionist/sort-union-types	unexpectedUnionTypesOrder	Expected "A" to come before "B".
 tests/rules/perfectionist/sort-union-types/cases.ts:44:5	perfectionist/sort-union-types	unexpectedUnionTypesOrder	Expected "B" to come before "A".
 tests/rules/perfectionist/sort-union-types/configuration-if/cases.ts:5:16	perfectionist/sort-union-types	unexpectedUnionTypesOrder	Expected "B" to come before "A".
+tests/rules/perfectionist/sort-union-types/custom-group-named-as-predefined/cases.ts:1:21	perfectionist/sort-union-types	unexpectedUnionTypesGroupOrder	Expected "Date" (named) to come before "{ a: 1 }" (unknown).
+tests/rules/perfectionist/sort-union-types/custom-group-named-as-predefined/cases.ts:1:35	perfectionist/sort-union-types	unexpectedUnionTypesGroupOrder	Expected "string" (named) to come before "null" (nullish).
+tests/rules/perfectionist/sort-union-types/custom-group-named-as-predefined/cases.ts:1:44	perfectionist/sort-union-types	unexpectedUnionTypesGroupOrder	Expected "number" (keyword) to come before "string" (named).
+tests/rules/perfectionist/sort-union-types/custom-group-named-as-predefined/cases.ts:2:22	perfectionist/sort-union-types	unexpectedUnionTypesGroupOrder	Expected "boolean" (keyword) to come before "undefined" (nullish).
 tests/rules/perfectionist/sort-union-types/custom-groups/cases.ts:5:16	perfectionist/sort-union-types	unexpectedUnionTypesGroupOrder	Expected "null" (primitive) to come before "A" (unknown).
 tests/rules/perfectionist/sort-union-types/custom-groups/cases.ts:5:23	perfectionist/sort-union-types	unexpectedUnionTypesOrder	Expected "number" to come before "null".
 tests/rules/perfectionist/sort-union-types/groups-newlines/cases.ts:7:5	perfectionist/sort-union-types	unexpectedUnionTypesGroupOrder	Expected "A" (unknown) to come before "null" (nullish).

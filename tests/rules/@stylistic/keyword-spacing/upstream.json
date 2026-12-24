@@ -1,4 +1,4 @@
-{"rule": "@stylistic/keyword-spacing", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/keyword-spacing/keyword-spacing._js_.test.ts","packages/eslint-plugin/rules/keyword-spacing/keyword-spacing._ts_.test.ts"],
+{"rule": "@stylistic/keyword-spacing", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/keyword-spacing/keyword-spacing._js_.test.ts","packages/eslint-plugin/rules/keyword-spacing/keyword-spacing._ts_.test.ts"],
 "messages": {"expectedBefore":"Expected space(s) before \"{{value}}\".","expectedAfter":"Expected space(s) after \"{{value}}\".","unexpectedBefore":"Unexpected space(s) before \"{{value}}\".","unexpectedAfter":"Unexpected space(s) after \"{{value}}\"."},
 "cases": [
 {"id":"keyword-spacing._js_/v0","kind":"valid","code":"import { a } from \"foo\"","file":"file.ts","tsconfig":null,"parser":"espree"},

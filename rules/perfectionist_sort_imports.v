@@ -8,7 +8,7 @@ import os
 import time
 import tsgo
 
-// Port of the `perfectionist/sort-imports` rule of eslint-plugin-perfectionist 5.13.0 (with
+// Port of the `perfectionist/sort-imports` rule of eslint-plugin-perfectionist 5.14.0 (with
 // rules/sort-imports/): the imports (`import`, `import x = require()` and `const x = require()`)
 // of each run with nothing but comments between them, sorted with the shared engine
 // (perfectionist_utils*.v) by their groups (selectors and modifiers), in partitions, after the
@@ -38,10 +38,10 @@ const pfsi_message_ids = PfMessageIds{
 
 // pfsi_all_selectors and pfsi_all_modifiers are allSelectors and allModifiers of
 // sort-imports/types.ts.
-const pfsi_all_selectors = ['side-effect-style', 'tsconfig-path', 'side-effect', 'external', 'internal',
-	'builtin', 'sibling', 'subpath', 'import', 'parent', 'index', 'style', 'type']
-const pfsi_all_modifiers = ['default', 'multiline', 'named', 'require', 'side-effect', 'singleline',
-	'ts-equals', 'type', 'value', 'wildcard']
+const pfsi_all_selectors = ['type', 'side-effect-style', 'side-effect', 'style', 'tsconfig-path',
+	'index', 'sibling', 'parent', 'subpath', 'internal', 'builtin', 'external', 'import']
+const pfsi_all_modifiers = ['side-effect', 'type', 'value', 'ts-equals', 'require', 'default',
+	'wildcard', 'named', 'multiline', 'singleline']
 
 // The default options but maxLineLength (Infinity, which JSON has not): pfsi_max_line_length.
 const pfsi_default_options = '{"groups":["type-import",["value-builtin","value-external"],"type-internal","value-internal",["type-parent","type-sibling","type-index"],["value-parent","value-sibling","value-index"],"ts-equals-import","unknown"],"internalPattern":["^~/.+","^@/.+","^#.+"],"useExperimentalDependencyDetection":true,"fallbackSort":{"type":"unsorted"},"partitionByComment":false,"partitionByNewLine":false,"specialCharacters":"keep","tsconfig":{"rootDir":""},"sortSideEffects":false,"type":"alphabetical","environment":"node","newlinesBetween":1,"newlinesInside":0,"customGroups":[],"ignoreCase":true,"locales":"en-US","sortBy":"path","alphabet":"","order":"asc"}'
@@ -106,12 +106,13 @@ fn (mut c Checker) lint_perfectionist_sort_imports(root C.vt_node, abs_path stri
 		map[string]json2.Any{}
 	}
 	defaults := pf_decode_defaults(pfsi_default_options)
-	first := pfsi_complete(user_options, defaults, settings)!
+	common := pf_decode_defaults(pfsi_common_json_schemas)
+	first := pf_complete_with_schemas(user_options, defaults, settings, common)!
 	mut options := if pf_opt_truthy(first, 'partitionByNewLine') {
 		mut partition_defaults := defaults.clone()
 		partition_defaults['newlinesBetween'] = json2.Any('ignore')
 		partition_defaults['newlinesInside'] = json2.Any('ignore')
-		pfsi_complete(user_options, partition_defaults, settings)!
+		pf_complete_with_schemas(user_options, partition_defaults, settings, common)!
 	} else {
 		first
 	}
@@ -149,6 +150,7 @@ fn (mut c Checker) lint_perfectionist_sort_imports(root C.vt_node, abs_path stri
 	} else {
 		pfsi_infinity
 	}
+	group_matcher := pf_group_matcher(options, pfsi_all_selectors, pfsi_all_modifiers)
 	mut sorting_nodes := []PfSortingNode{}
 	mut imports := map[int]PfsiImport{}
 	for step in t.steps() {
@@ -209,12 +211,11 @@ fn (mut c Checker) lint_perfectionist_sort_imports(root C.vt_node, abs_path stri
 		} else {
 			'multiline'
 		}
-		group := pf_compute_group(options, pf_generate_predefined_groups(selectors, modifiers),
-			PfElement{
-				name:      name
-				selectors: selectors
-				modifiers: modifiers
-			})!
+		group := group_matcher.compute_group(PfElement{
+			name:      name
+			selectors: selectors
+			modifiers: modifiers
+		})!
 		specifiers := if t.typ(node) == .import_declaration {
 			t.list(node, .specifiers) or { []int{} }
 		} else {
@@ -257,22 +258,6 @@ fn (mut c Checker) lint_perfectionist_sort_imports(root C.vt_node, abs_path stri
 }
 
 const pfsi_infinity = math.inf(1)
-
-// pfsi_complete ports complete with the commonJsonSchemas of sort-imports.
-fn pfsi_complete(options map[string]json2.Any, defaults map[string]json2.Any, settings map[string]json2.Any) !map[string]json2.Any {
-	common := pf_decode_defaults(pfsi_common_json_schemas)
-	mut invalid := []string{}
-	for key, value in settings {
-		schema := common[key] or { pf_settings_schema_map[key] or { continue } }
-		if key in defaults && key !in options && !pf_matches_json_schema(value, schema) {
-			invalid << key
-		}
-	}
-	if invalid.len > 0 {
-		return error('Invalid value(s) for Perfectionist setting(s): ${invalid.join(', ')}')
-	}
-	return pf_spread(pf_spread(defaults, settings), options)
-}
 
 // pfsi_options_with_clean_groups ports getOptionsWithCleanGroups: no empty list of groups, and a
 // list of one group as that group.

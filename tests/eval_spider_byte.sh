@@ -7,7 +7,7 @@
 #   1. download the tarball of the commit (no git repository);
 #   2. `bun install --frozen-lockfile --ignore-scripts` (local, without install scripts), then the
 #      versions veslint ports on top of Spider-Byte's lockfile: ESLint 10.17.0, typescript-eslint
-#      8.72.2, eslint-plugin-unicorn 79.0.0 and @stylistic/eslint-plugin 6.0.1 (the versions of
+#      8.72.2, eslint-plugin-unicorn 79.0.0 and @stylistic/eslint-plugin 6.1.1 (the versions of
 #      @marcrock22/eslintcf). These
 #      packages are the oracle of the other test scripts too (tests/rules/*.sh, tools/).
 set -uo pipefail
@@ -50,9 +50,9 @@ if [[ ! -d $SB/node_modules ]]; then
 	(cd "$SB" && bun install --frozen-lockfile --ignore-scripts)
 fi
 ORACLES=(eslint@10.17.0 typescript-eslint@8.72.2 eslint-plugin-unicorn@79.0.0 @typescript-eslint/utils@8.72.2
-	@typescript-eslint/parser@8.72.2 @stylistic/eslint-plugin@6.0.1)
+	@typescript-eslint/parser@8.72.2 @stylistic/eslint-plugin@6.1.1)
 if [[ $(node -p "require('$SB/node_modules/eslint/package.json').version" 2> /dev/null) != 10.17.0 ||
-	$(node -p "require('$SB/node_modules/@stylistic/eslint-plugin/package.json').version" 2> /dev/null) != 6.0.1 ]]; then
+	$(node -p "require('$SB/node_modules/@stylistic/eslint-plugin/package.json').version" 2> /dev/null) != 6.1.1 ]]; then
 	(cd "$SB" && bun add -d --ignore-scripts "${ORACLES[@]}")
 fi
 [[ -x ./veslint ]] || make build

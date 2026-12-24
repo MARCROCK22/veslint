@@ -38,3 +38,28 @@ type T4 = I1<string>;
 type T5 = typeof call<string>;
 export type { T1, T2, T3, T4, T5 };
 export { a1, a2, a3, a4, a5, a6, a7, a8, a9, f1, f2, f3, f4, f5, C1, C2, C3 };
+// 6.1: comments between the brackets and the parameters stay, and nothing is fixed after a line
+// comment.
+type T27</* a */T> = T;
+type T28</* a */ T /* b */> = T;
+type T29< /* a */ /* b */ T/* c *//* d */> = T;
+type T30< /* a */
+	T /* b */
+> = T;
+type T31<T // comment
+> = T;
+type T32< // comment
+	T> = T;
+type T33<
+	// comment
+	T
+> = T;
+type T34 // comment
+<T> = T;
+type T35 // comment
+	<T> = T;
+type T36</* a *//* b */T> = T27</* a */string/* b */>;
+const a22 = call< /* a */ string // comment
+>();
+export type { T27, T28, T29, T30, T31, T32, T33, T34, T35, T36 };
+export { a22 };

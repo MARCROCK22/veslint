@@ -36,7 +36,7 @@ const SEYFERT_PLUGIN = path.join(ROOT, 'build/upstream/seyfert/node_modules/@sli
 const seyfert = fs.existsSync(SEYFERT_PLUGIN) ? require(SEYFERT_PLUGIN).plugin : null;
 const unicorn = (await import(require.resolve('eslint-plugin-unicorn'))).default;
 const stylistic = (await import(require.resolve('@stylistic/eslint-plugin'))).default;
-// eslint-plugin-perfectionist 5.13.0, outside build/eval (tests/upstream/README.md).
+// eslint-plugin-perfectionist 5.14.0, outside build/eval (tests/upstream/README.md).
 const perfectionist = (await import(path.join(ROOT, 'build/upstream/perfectionist-deps/node_modules/eslint-plugin-perfectionist/dist/index.js'))).default;
 // The rules of @marcrock22/eslintcf (`marcrock/*`), as build/eval has them.
 const marcrock = (await import(path.join(NM, '@marcrock22/eslint/dist/rules/_.js'))).default;
@@ -145,7 +145,7 @@ function configOf(rule, c, root, defaults = {}) {
       plugins: { ...standInPlugins(c.plugins), ...(prefix ? { [prefix]: plugin } : {}), ...(c.rule?.startsWith('@typescript-eslint/') ? { '@typescript-eslint': tseslint.plugin } : {}) },
       // A case of eslint-plugin-react's tests may test another rule (jsx-uses-vars' run
       // no-unused-vars, with the plugin's rule turned on by a comment).
-      rules: { [c.rule ?? rule]: ['error', ...(isImportX(rule) ? reviveOptions(c.options ?? []) : (c.options ?? []))] },
+      rules: { [c.rule ?? rule]: ['error', ...(isImportX(rule) || rule.startsWith('unicorn/') ? reviveOptions(c.options ?? []) : (c.options ?? []))] },
       settings: isImportX(rule) ? reviveSettings(c.settings) : (c.settings ?? {}),
     },
   ];

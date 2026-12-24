@@ -1,0 +1,15 @@
+{"rule": "@stylistic/no-tabs", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/no-tabs/no-tabs.test.ts"],
+"messages": {"unexpectedTab":"Unexpected tab character."},
+"cases": [
+{"id":"no-tabs/v0","kind":"valid","code":"function test(){\n}","file":"file.ts","tsconfig":null},
+{"id":"no-tabs/v1","kind":"valid","code":"function test(){\n  //   sdfdsf \n}","file":"file.ts","tsconfig":null},
+{"id":"no-tabs/v2","kind":"valid","code":"\tdoSomething();","options":[{"allowIndentationTabs":true}],"file":"file.ts","tsconfig":null},
+{"id":"no-tabs/v3","kind":"valid","code":"\t// comment","options":[{"allowIndentationTabs":true}],"file":"file.ts","tsconfig":null},
+{"id":"no-tabs/i0","kind":"invalid","code":"function test(){\t}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpectedTab","line":1,"column":17,"endLine":1,"endColumn":18}]},
+{"id":"no-tabs/i1","kind":"invalid","code":"/** \t comment test */","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpectedTab","line":1,"column":5,"endLine":1,"endColumn":6}]},
+{"id":"no-tabs/i2","kind":"invalid","code":"function test(){\n  //\tsdfdsf \n}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpectedTab","line":2,"column":5,"endLine":2,"endColumn":6}]},
+{"id":"no-tabs/i3","kind":"invalid","code":"function\ttest(){\n  //sdfdsf \n}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpectedTab","line":1,"column":9,"endLine":1,"endColumn":10}]},
+{"id":"no-tabs/i4","kind":"invalid","code":"function test(){\n  //\tsdfdsf \n\t}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpectedTab","line":2,"column":5,"endLine":2,"endColumn":6},{"messageId":"unexpectedTab","line":3,"column":1,"endLine":3,"endColumn":2}]},
+{"id":"no-tabs/i5","kind":"invalid","code":"\t// Comment with leading tab \t and inline tab","options":[{"allowIndentationTabs":true}],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpectedTab","line":1,"column":30,"endLine":1,"endColumn":31}]},
+{"id":"no-tabs/i6","kind":"invalid","code":"\t\ta =\t\t\tb +\tc\t\t;\t\t","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unexpectedTab","line":1,"column":1,"endLine":1,"endColumn":3},{"messageId":"unexpectedTab","line":1,"column":6,"endLine":1,"endColumn":9},{"messageId":"unexpectedTab","line":1,"column":12,"endLine":1,"endColumn":13},{"messageId":"unexpectedTab","line":1,"column":14,"endLine":1,"endColumn":16},{"messageId":"unexpectedTab","line":1,"column":17,"endLine":1,"endColumn":19}]}
+]}

@@ -15,3 +15,4 @@ tests/rules/@stylistic/object-property-newline/cases.ts:19:26	@stylistic/object-
 tests/rules/@stylistic/object-property-newline/cases.ts:21:14	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	482	483	\n	end	21	15
 tests/rules/@stylistic/object-property-newline/cases.ts:25:9	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	555	556	\n	end	25	10
 tests/rules/@stylistic/object-property-newline/cases.ts:28:15	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	641	642	\n	end	28	16
+tests/rules/@stylistic/object-property-newline/cases.ts:36:76	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	1072	1073	\n	end	36	80

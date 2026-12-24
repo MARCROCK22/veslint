@@ -1,0 +1,1 @@
+[{"useConfigurationIf":{"allNamesMatchPattern":"^[a-c]$"},"type":"unsorted"},{"useConfigurationIf":{"matchesAstSelector":"TSEnumDeclaration[id.name=/^Long/]"},"type":"line-length","order":"desc"},{"type":"alphabetical"}]

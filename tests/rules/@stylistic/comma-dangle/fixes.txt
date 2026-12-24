@@ -75,6 +75,8 @@ tests/rules/@stylistic/comma-dangle/cases.ts:66:32	@stylistic/comma-dangle	unexp
 tests/rules/@stylistic/comma-dangle/cases.ts:67:36	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	1227	1235	number)	end	67	37
 tests/rules/@stylistic/comma-dangle/cases.ts:69:43	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	1333	1341	number>	end	69	44
 tests/rules/@stylistic/comma-dangle/cases.ts:72:34	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	1449	1463	2 /* last */]	end	72	35
+tests/rules/@stylistic/comma-dangle/cases.ts:80:87	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	1766	1775	'json' }	end	80	88
+tests/rules/@stylistic/comma-dangle/cases.ts:80:90	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	1774	1778	} }	end	80	91
 tests/rules/@stylistic/comma-dangle/only-multiline/cases.ts:2:23	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	70	73	2]	end	2	24
 tests/rules/@stylistic/comma-dangle/only-multiline/cases.ts:12:24	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	185	189	1 }	end	12	25
 tests/rules/@stylistic/comma-dangle/only-multiline/cases.ts:16:19	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	237	240	h]	end	16	20

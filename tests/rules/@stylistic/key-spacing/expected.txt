@@ -988,6 +988,11 @@ tests/rules/@stylistic/key-spacing/cases.ts:128:14	@stylistic/key-spacing	extraK
 tests/rules/@stylistic/key-spacing/cases.ts:129:13	@stylistic/key-spacing	missingValue	Missing space before value for computed key '`a${c}`'.
 tests/rules/@stylistic/key-spacing/cases.ts:141:3	@stylistic/key-spacing	extraValue	Extra space before value for key 'aaa'.
 tests/rules/@stylistic/key-spacing/cases.ts:143:3	@stylistic/key-spacing	extraValue	Extra space before value for key 'cc'.
+tests/rules/@stylistic/key-spacing/cases.ts:152:67	@stylistic/key-spacing	extraKey	Extra space after key 'with'.
+tests/rules/@stylistic/key-spacing/cases.ts:152:69	@stylistic/key-spacing	missingValue	Missing space before value for key 'with'.
+tests/rules/@stylistic/key-spacing/cases.ts:152:77	@stylistic/key-spacing	extraKey	Extra space after key 'type'.
+tests/rules/@stylistic/key-spacing/cases.ts:157:81	@stylistic/key-spacing	missingValue	Missing space before value for key 'mode'.
+tests/rules/@stylistic/key-spacing/cases.ts:158:10	@stylistic/key-spacing	extraKey	Extra space after key 'other'.
 tests/rules/@stylistic/key-spacing/ignored-align/cases.ts:67:16	@stylistic/key-spacing	missingValue	Missing space before value for key 'a'.
 tests/rules/@stylistic/key-spacing/ignored-align/cases.ts:67:26	@stylistic/key-spacing	extraKey	Extra space after key 'b'.
 tests/rules/@stylistic/key-spacing/ignored-align/cases.ts:67:26	@stylistic/key-spacing	missingValue	Missing space before value for key 'b'.

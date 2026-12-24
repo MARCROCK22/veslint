@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": {"selector": "ClassDeclaration"}, "next": "*"}, {"blankLine": "always", "prev": "*", "next": {"selector": "ExportNamedDeclaration[declaration.type=\"TSInterfaceDeclaration\"]"}}]

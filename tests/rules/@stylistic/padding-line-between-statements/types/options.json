@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": "*", "next": ["interface", "type", "enum"]}, {"blankLine": "always", "prev": ["interface", "type", "enum"], "next": "*"}, {"blankLine": "never", "prev": "type", "next": "type"}]

@@ -2,7 +2,7 @@ module rules
 
 import jsregexp
 
-// sty_string_length ports getStringLength of @stylistic/eslint-plugin 6.0.1
+// sty_string_length ports getStringLength of @stylistic/eslint-plugin 6.1.1
 // (shared/utils/string.ts): the length of a string of printable ASCII characters, else its number
 // of graphemes as Intl.Segmenter counts them.
 fn sty_string_length(value string) int {

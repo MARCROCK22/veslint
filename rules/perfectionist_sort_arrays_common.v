@@ -4,7 +4,7 @@ import estree
 import json2
 import jsregexp
 
-// What the rules of eslint-plugin-perfectionist 5.13.0 that sort the elements of an array share
+// What the rules of eslint-plugin-perfectionist 5.14.0 that sort the elements of an array share
 // (rules/sort-arrays/: sortArray, computeArrayElements, computeNodeName,
 // computeMatchedContextOptions): sort-array-includes and sort-sets (and sort-arrays).
 
@@ -89,10 +89,10 @@ fn (mut ctx PfContext) pfsa_sort_array(node int, matched_ast_selectors []string,
 	pf_validate_custom_sort_config(options)!
 	pf_validate_groups_config(options, pfsa_all_selectors, [])!
 	pf_validate_newlines_and_partition_config(options)!
-	if !pf_can_report_errors(options, pf_default_comparator_computer, ids) {
+	if !pf_can_report_errors(options, pf_default_comparator_computer, ids, false) {
 		return
 	}
-	predefined_groups := pf_generate_predefined_groups(['literal'], [])
+	group_matcher := pf_group_matcher(options, pfsa_all_selectors, [])
 	mut formatted_members := [][]PfSortingNode{len: 1}
 	for element in elements {
 		if element < 0 {
@@ -103,7 +103,7 @@ fn (mut ctx PfContext) pfsa_sort_array(node int, matched_ast_selectors []string,
 			continue
 		}
 		name := ctx.pfsa_node_name(element)
-		group := pf_compute_group(options, predefined_groups, PfElement{
+		group := group_matcher.compute_group(PfElement{
 			name:      name
 			selectors: ['literal']
 		})!

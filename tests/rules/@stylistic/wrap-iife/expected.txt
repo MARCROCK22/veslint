@@ -1,0 +1,154 @@
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:8:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:9:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:10:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:12:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:44:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/any/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:3:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/cases.ts:6:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:13:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/cases.ts:17:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:28:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:31:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:38:60	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:2:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:14:12	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:16:13	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:24:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:32:20	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:38:38	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:39:5	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:40:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:41:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:42:15	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:50:8	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:51:17	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:2:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:5:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:8:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:9:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:10:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:12:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:14:12	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:16:13	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:24:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:32:20	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:38:38	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:39:5	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:40:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:41:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:42:15	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:44:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:47:13	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:50:8	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:51:17	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:2:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:14:12	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:16:13	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:24:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:32:20	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:38:38	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:39:5	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:40:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:41:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:42:15	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:50:8	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:51:17	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:3:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:4:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:6:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:8:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:9:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:10:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:12:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:13:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:17:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:28:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:31:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:38:60	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:44:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:45:12	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:48:12	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.

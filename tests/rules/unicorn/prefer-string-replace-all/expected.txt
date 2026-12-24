@@ -182,13 +182,11 @@ tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:238:17	unicorn/p
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:239:23	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:240:16	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:242:22	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
-tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:244:36	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
-tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:245:20	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:246:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:247:24	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
+tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:249:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:251:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:253:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
-tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:255:20	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:256:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:257:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:261:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
