@@ -13,7 +13,7 @@ tests/rules/unicorn/no-for-each/cases.ts:30:6	unicorn/no-for-each	no-for-each/er
 tests/rules/unicorn/no-for-each/cases.ts:31:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	31	13
 tests/rules/unicorn/no-for-each/cases.ts:32:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	32	13
 tests/rules/unicorn/no-for-each/cases.ts:33:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	33	13
-tests/rules/unicorn/no-for-each/cases.ts:38:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	847	889	for (const x of list) { use(this); }	end	38	13
+tests/rules/unicorn/no-for-each/cases.ts:38:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	38	13
 tests/rules/unicorn/no-for-each/cases.ts:39:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	39	13
 tests/rules/unicorn/no-for-each/cases.ts:41:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	936	966	for (const y of list) use(x + y);	end	41	13
 tests/rules/unicorn/no-for-each/cases.ts:42:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	967	993	for (const x of list) use(x);	end	42	13
