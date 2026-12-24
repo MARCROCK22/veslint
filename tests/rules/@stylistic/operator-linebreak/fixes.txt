@@ -1,0 +1,432 @@
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	79	84	 +\n  	end	6	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	  +\n  	end	8	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.	fix	163	169	 &&\n  	end	15	5
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.	fix	170	176	 ||\n  	end	16	5
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	186	191	 =\n  	end	18	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	218	223	 =\n  	end	24	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:28:3	@stylistic/operator-linebreak	operatorAtEnd	'+=' should be placed at the end of the line.	fix	235	241	 +=\n  	end	28	5
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	265	270	\n  ? 	end	31	15
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	271	276	\n  : 	end	32	6
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	323	328	\n  : 	end	38	8
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	\n  ?  	end	43	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	\n  :  	end	45	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	425	435	 + // x\n  	end	50	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.	fix	568	574	 in\n  	end	66	5
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	641	646	 +\n  	end	72	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.	fix	703	709	 **\n  	end	78	5
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	832	839	 =\n    	end	91	6
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	889	896	 =\n    	end	95	6
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	973	978	 =\n  	end	105	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	995	1000	 |\n  	end	108	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	1031	1036	 |\n  	end	112	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.	fix	1067	1072	 &\n  	end	116	4
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	1098	1103	\n  ? 	end	117	27
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	1104	1109	\n  : 	end	118	6
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	1195	1202	 =\n    	end	129	6
+tests/rules/@stylistic/operator-linebreak/after-overrides/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	1256	1261	 +\n  	end	135	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	79	84	 +\n  	end	6	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	  +\n  	end	8	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.	fix	163	169	 &&\n  	end	15	5
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.	fix	170	176	 ||\n  	end	16	5
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	186	191	 =\n  	end	18	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	218	223	 =\n  	end	24	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:28:3	@stylistic/operator-linebreak	operatorAtEnd	'+=' should be placed at the end of the line.	fix	235	241	 +=\n  	end	28	5
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:35:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.	fix	291	296	 ?\n  	end	35	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:36:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.	fix	297	302	 :\n  	end	36	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:38:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.	fix	317	322	 ?\n  	end	38	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:41:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.	fix	347	352	 :\n  	end	41	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	  ?\n  	end	43	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	  :\n  	end	45	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	425	435	 + // x\n  	end	50	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.	fix	568	574	 in\n  	end	66	5
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	641	646	 +\n  	end	72	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.	fix	703	709	 **\n  	end	78	5
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	832	839	 =\n    	end	91	6
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	889	896	 =\n    	end	95	6
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	973	978	 =\n  	end	105	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	995	1000	 |\n  	end	108	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	1031	1036	 |\n  	end	112	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.	fix	1067	1072	 &\n  	end	116	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:121:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.	fix	1135	1140	 ?\n  	end	121	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:122:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.	fix	1141	1146	 :\n  	end	122	4
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	1195	1202	 =\n    	end	129	6
+tests/rules/@stylistic/operator-linebreak/after/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	1256	1261	 +\n  	end	135	4
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:3:14	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	60	65	\n  + 	end	3	15
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	\n  +  	end	8	4
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:11:14	@stylistic/operator-linebreak	operatorAtBeginning	'&&' should be placed at the beginning of the line.	fix	136	142	\n  && 	end	11	16
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:12:5	@stylistic/operator-linebreak	operatorAtBeginning	'||' should be placed at the beginning of the line.	fix	143	149	\n  || 	end	12	7
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:19:10	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	201	206	\n  = 	end	19	11
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:21:3	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	209	215	 \n  = 	end	21	4
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.	fix	226	232	\n  += 	end	25	5
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:29:3	@stylistic/operator-linebreak	operatorAtBeginning	'??=' should be placed at the beginning of the line.	fix	244	251	\n  ??= 	end	29	6
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	265	270	\n  ? 	end	31	15
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	271	276	\n  : 	end	32	6
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	323	328	\n  : 	end	38	8
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	\n  ?  	end	43	4
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	\n  :  	end	45	4
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:47:23	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	397	410	\n  + /* x */ 	end	47	24
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:51:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	450	462	\n  // x\n  + 	end	51	16
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:63:3	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	548	553	\n  + 	end	63	4
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:67:15	@stylistic/operator-linebreak	operatorAtBeginning	'instanceof' should be placed at the beginning of the line.	fix	589	603	\n  instanceof 	end	67	25
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:69:15	@stylistic/operator-linebreak	operatorAtBeginning	'in' should be placed at the beginning of the line.	fix	618	624	\n  in 	end	69	17
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:73:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	661	666	\n  + 	end	73	16
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:75:15	@stylistic/operator-linebreak	operatorAtBeginning	'??' should be placed at the beginning of the line.	fix	682	688	\n  ?? 	end	75	17
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:88:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	820	827	\n    = 	end	88	6
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:92:20	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	859	866	\n    = 	end	92	21
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:96:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	905	912	\n    = 	end	96	10
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:98:14	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	926	933	\n    = 	end	98	15
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:102:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	959	964	\n  = 	end	102	10
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:106:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	987	992	\n  = 	end	106	10
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:109:13	@stylistic/operator-linebreak	operatorAtBeginning	'|' should be placed at the beginning of the line.	fix	1013	1018	\n  | 	end	109	14
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:113:13	@stylistic/operator-linebreak	operatorAtBeginning	'&' should be placed at the beginning of the line.	fix	1049	1054	\n  & 	end	113	14
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	1098	1103	\n  ? 	end	117	27
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	1104	1109	\n  : 	end	118	6
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:123:12	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	1158	1163	\n  = 	end	123	13
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:126:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	1182	1189	\n    = 	end	126	6
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:131:11	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	1216	1221	\n  = 	end	131	12
+tests/rules/@stylistic/operator-linebreak/before-equals/cases.ts:133:16	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	1248	1253	\n  + 	end	133	17
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:11:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.	fix	136	142	 &&  	end	11	16
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:12:5	@stylistic/operator-linebreak	operatorAtBeginning	'||' should be placed at the beginning of the line.	fix	143	149	\n  || 	end	12	7
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:15:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.	fix	163	169	  && 	end	15	5
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	186	191	 =\n  	end	18	4
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	218	223	 =\n  	end	24	4
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.	fix	226	232	\n  += 	end	25	5
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:29:3	@stylistic/operator-linebreak	operatorAtBeginning	'??=' should be placed at the beginning of the line.	fix	244	251	\n  ??= 	end	29	6
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	265	270	\n  ? 	end	31	15
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	271	276	\n  : 	end	32	6
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	323	328	\n  : 	end	38	8
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	\n  ?  	end	43	4
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	\n  :  	end	45	4
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:67:15	@stylistic/operator-linebreak	operatorAtBeginning	'instanceof' should be placed at the beginning of the line.	fix	589	603	\n  instanceof 	end	67	25
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:69:15	@stylistic/operator-linebreak	operatorAtBeginning	'in' should be placed at the beginning of the line.	fix	618	624	\n  in 	end	69	17
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:75:15	@stylistic/operator-linebreak	operatorAtBeginning	'??' should be placed at the beginning of the line.	fix	682	688	\n  ?? 	end	75	17
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	832	839	 =\n    	end	91	6
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	889	896	 =\n    	end	95	6
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	973	978	 =\n  	end	105	4
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:109:13	@stylistic/operator-linebreak	operatorAtBeginning	'|' should be placed at the beginning of the line.	fix	1013	1018	\n  | 	end	109	14
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:113:13	@stylistic/operator-linebreak	operatorAtBeginning	'&' should be placed at the beginning of the line.	fix	1049	1054	\n  & 	end	113	14
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	1098	1103	\n  ? 	end	117	27
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	1104	1109	\n  : 	end	118	6
+tests/rules/@stylistic/operator-linebreak/before-overrides/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	1195	1202	 =\n    	end	129	6
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:3:14	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	60	65	\n  + 	end	3	15
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	\n  +  	end	8	4
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:11:14	@stylistic/operator-linebreak	operatorAtBeginning	'&&' should be placed at the beginning of the line.	fix	136	142	\n  && 	end	11	16
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:12:5	@stylistic/operator-linebreak	operatorAtBeginning	'||' should be placed at the beginning of the line.	fix	143	149	\n  || 	end	12	7
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.	fix	226	232	\n  += 	end	25	5
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:29:3	@stylistic/operator-linebreak	operatorAtBeginning	'??=' should be placed at the beginning of the line.	fix	244	251	\n  ??= 	end	29	6
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	265	270	\n  ? 	end	31	15
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	271	276	\n  : 	end	32	6
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	323	328	\n  : 	end	38	8
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	\n  ?  	end	43	4
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	\n  :  	end	45	4
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:47:23	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	397	410	\n  + /* x */ 	end	47	24
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:51:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	450	462	\n  // x\n  + 	end	51	16
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:63:3	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	548	553	\n  + 	end	63	4
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:67:15	@stylistic/operator-linebreak	operatorAtBeginning	'instanceof' should be placed at the beginning of the line.	fix	589	603	\n  instanceof 	end	67	25
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:69:15	@stylistic/operator-linebreak	operatorAtBeginning	'in' should be placed at the beginning of the line.	fix	618	624	\n  in 	end	69	17
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:73:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	661	666	\n  + 	end	73	16
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:75:15	@stylistic/operator-linebreak	operatorAtBeginning	'??' should be placed at the beginning of the line.	fix	682	688	\n  ?? 	end	75	17
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	995	1000	 |\n  	end	108	4
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	1031	1036	 |\n  	end	112	4
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:113:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.	fix	1049	1054	 &  	end	113	14
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:116:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.	fix	1067	1072	  & 	end	116	4
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	1098	1103	\n  ? 	end	117	27
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	1104	1109	\n  : 	end	118	6
+tests/rules/@stylistic/operator-linebreak/before-pipe-none/cases.ts:133:16	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	1248	1253	\n  + 	end	133	17
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:3:14	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	60	65	\n  + 	end	3	15
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	\n  +  	end	8	4
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:11:14	@stylistic/operator-linebreak	operatorAtBeginning	'&&' should be placed at the beginning of the line.	fix	136	142	\n  && 	end	11	16
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:12:5	@stylistic/operator-linebreak	operatorAtBeginning	'||' should be placed at the beginning of the line.	fix	143	149	\n  || 	end	12	7
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:19:10	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	201	206	\n  = 	end	19	11
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:21:3	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	209	215	 \n  = 	end	21	4
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.	fix	226	232	\n  += 	end	25	5
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:29:3	@stylistic/operator-linebreak	operatorAtBeginning	'??=' should be placed at the beginning of the line.	fix	244	251	\n  ??= 	end	29	6
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	265	270	\n  ? 	end	31	15
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	271	276	\n  : 	end	32	6
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	323	328	\n  : 	end	38	8
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	\n  ?  	end	43	4
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	\n  :  	end	45	4
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:47:23	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	397	410	\n  + /* x */ 	end	47	24
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:51:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	450	462	\n  // x\n  + 	end	51	16
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:63:3	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	548	553	\n  + 	end	63	4
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:67:15	@stylistic/operator-linebreak	operatorAtBeginning	'instanceof' should be placed at the beginning of the line.	fix	589	603	\n  instanceof 	end	67	25
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:69:15	@stylistic/operator-linebreak	operatorAtBeginning	'in' should be placed at the beginning of the line.	fix	618	624	\n  in 	end	69	17
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:73:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	661	666	\n  + 	end	73	16
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:75:15	@stylistic/operator-linebreak	operatorAtBeginning	'??' should be placed at the beginning of the line.	fix	682	688	\n  ?? 	end	75	17
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:88:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	820	827	\n    = 	end	88	6
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:92:20	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	859	866	\n    = 	end	92	21
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:96:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	905	912	\n    = 	end	96	10
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:98:14	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	926	933	\n    = 	end	98	15
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:102:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	959	964	\n  = 	end	102	10
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:109:13	@stylistic/operator-linebreak	operatorAtBeginning	'|' should be placed at the beginning of the line.	fix	1013	1018	\n  | 	end	109	14
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:113:13	@stylistic/operator-linebreak	operatorAtBeginning	'&' should be placed at the beginning of the line.	fix	1049	1054	\n  & 	end	113	14
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	1098	1103	\n  ? 	end	117	27
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	1104	1109	\n  : 	end	118	6
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:123:12	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	1158	1163	\n  = 	end	123	13
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:126:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	1182	1189	\n    = 	end	126	6
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:131:11	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	1216	1221	\n  = 	end	131	12
+tests/rules/@stylistic/operator-linebreak/before/cases.ts:133:16	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	1248	1253	\n  + 	end	133	17
+tests/rules/@stylistic/operator-linebreak/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	79	84	 +\n  	end	6	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	  +\n  	end	8	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.	fix	163	169	 &&\n  	end	15	5
+tests/rules/@stylistic/operator-linebreak/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.	fix	170	176	 ||\n  	end	16	5
+tests/rules/@stylistic/operator-linebreak/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	186	191	 =\n  	end	18	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	218	223	 =\n  	end	24	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:28:3	@stylistic/operator-linebreak	operatorAtEnd	'+=' should be placed at the end of the line.	fix	235	241	 +=\n  	end	28	5
+tests/rules/@stylistic/operator-linebreak/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	265	270	\n  ? 	end	31	15
+tests/rules/@stylistic/operator-linebreak/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	271	276	\n  : 	end	32	6
+tests/rules/@stylistic/operator-linebreak/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	323	328	\n  : 	end	38	8
+tests/rules/@stylistic/operator-linebreak/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	\n  ?  	end	43	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	\n  :  	end	45	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	425	435	 + // x\n  	end	50	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.	fix	568	574	 in\n  	end	66	5
+tests/rules/@stylistic/operator-linebreak/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	641	646	 +\n  	end	72	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.	fix	703	709	 **\n  	end	78	5
+tests/rules/@stylistic/operator-linebreak/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	832	839	 =\n    	end	91	6
+tests/rules/@stylistic/operator-linebreak/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	889	896	 =\n    	end	95	6
+tests/rules/@stylistic/operator-linebreak/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	973	978	 =\n  	end	105	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	995	1000	 |\n  	end	108	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	1031	1036	 |\n  	end	112	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.	fix	1067	1072	 &\n  	end	116	4
+tests/rules/@stylistic/operator-linebreak/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	1098	1103	\n  ? 	end	117	27
+tests/rules/@stylistic/operator-linebreak/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	1104	1109	\n  : 	end	118	6
+tests/rules/@stylistic/operator-linebreak/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	1195	1202	 =\n    	end	129	6
+tests/rules/@stylistic/operator-linebreak/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	1256	1261	 +\n  	end	135	4
+tests/rules/@stylistic/operator-linebreak/crlf-before/cases.ts:4:13	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	61	67	\r\n  + 	end	4	14
+tests/rules/@stylistic/operator-linebreak/crlf-before/cases.ts:7:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	81	90	\r\n  +  	end	7	4
+tests/rules/@stylistic/operator-linebreak/crlf-none/cases.ts:3:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	fix	41	47	  + 	end	3	4
+tests/rules/@stylistic/operator-linebreak/crlf-none/cases.ts:4:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	fix	61	67	 +  	end	4	14
+tests/rules/@stylistic/operator-linebreak/crlf-none/cases.ts:7:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	81	90	  +  	end	7	4
+tests/rules/@stylistic/operator-linebreak/crlf/cases.ts:3:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	41	47	 +\r\n  	end	3	4
+tests/rules/@stylistic/operator-linebreak/crlf/cases.ts:7:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	81	90	  +\r\n  	end	7	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	79	84	 +\n  	end	6	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	  +\n  	end	8	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.	fix	163	169	 &&\n  	end	15	5
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.	fix	170	176	 ||\n  	end	16	5
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	186	191	 =\n  	end	18	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	218	223	 =\n  	end	24	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:28:3	@stylistic/operator-linebreak	operatorAtEnd	'+=' should be placed at the end of the line.	fix	235	241	 +=\n  	end	28	5
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:35:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.	fix	291	296	 ?\n  	end	35	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:36:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.	fix	297	302	 :\n  	end	36	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:38:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.	fix	317	322	 ?\n  	end	38	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:41:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.	fix	347	352	 :\n  	end	41	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	  ?\n  	end	43	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	  :\n  	end	45	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	425	435	 + // x\n  	end	50	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.	fix	568	574	 in\n  	end	66	5
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	641	646	 +\n  	end	72	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.	fix	703	709	 **\n  	end	78	5
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	832	839	 =\n    	end	91	6
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	889	896	 =\n    	end	95	6
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	973	978	 =\n  	end	105	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	995	1000	 |\n  	end	108	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	1031	1036	 |\n  	end	112	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.	fix	1067	1072	 &\n  	end	116	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:121:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.	fix	1135	1140	 ?\n  	end	121	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:122:3	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.	fix	1141	1146	 :\n  	end	122	4
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	1195	1202	 =\n    	end	129	6
+tests/rules/@stylistic/operator-linebreak/empty-object/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	1256	1261	 +\n  	end	135	4
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:3:14	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	60	65	\n  + 	end	3	15
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	\n  +  	end	8	4
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:11:14	@stylistic/operator-linebreak	operatorAtBeginning	'&&' should be placed at the beginning of the line.	fix	136	142	\n  && 	end	11	16
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:12:5	@stylistic/operator-linebreak	operatorAtBeginning	'||' should be placed at the beginning of the line.	fix	143	149	\n  || 	end	12	7
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:19:10	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	201	206	\n  = 	end	19	11
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:21:3	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	209	215	 \n  = 	end	21	4
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.	fix	226	232	\n  += 	end	25	5
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:29:3	@stylistic/operator-linebreak	operatorAtBeginning	'??=' should be placed at the beginning of the line.	fix	244	251	\n  ??= 	end	29	6
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	265	270	\n  ? 	end	31	15
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	271	276	\n  : 	end	32	6
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	323	328	\n  : 	end	38	8
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	\n  ?  	end	43	4
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	\n  :  	end	45	4
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:47:23	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	397	410	\n  + /* x */ 	end	47	24
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:51:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	450	462	\n  // x\n  + 	end	51	16
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:63:3	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	548	553	\n  + 	end	63	4
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:67:15	@stylistic/operator-linebreak	operatorAtBeginning	'instanceof' should be placed at the beginning of the line.	fix	589	603	\n  instanceof 	end	67	25
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:69:15	@stylistic/operator-linebreak	operatorAtBeginning	'in' should be placed at the beginning of the line.	fix	618	624	\n  in 	end	69	17
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:73:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	661	666	\n  + 	end	73	16
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:75:15	@stylistic/operator-linebreak	operatorAtBeginning	'??' should be placed at the beginning of the line.	fix	682	688	\n  ?? 	end	75	17
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:88:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	820	827	\n    = 	end	88	6
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:92:20	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	859	866	\n    = 	end	92	21
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:96:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	905	912	\n    = 	end	96	10
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:98:14	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	926	933	\n    = 	end	98	15
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:102:9	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	959	964	\n  = 	end	102	10
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:109:13	@stylistic/operator-linebreak	operatorAtBeginning	'|' should be placed at the beginning of the line.	fix	1013	1018	\n  | 	end	109	14
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:113:13	@stylistic/operator-linebreak	operatorAtBeginning	'&' should be placed at the beginning of the line.	fix	1049	1054	\n  & 	end	113	14
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	1098	1103	\n  ? 	end	117	27
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	1104	1109	\n  : 	end	118	6
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:123:12	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	1158	1163	\n  = 	end	123	13
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:126:5	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	1182	1189	\n    = 	end	126	6
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:131:11	@stylistic/operator-linebreak	operatorAtBeginning	'=' should be placed at the beginning of the line.	fix	1216	1221	\n  = 	end	131	12
+tests/rules/@stylistic/operator-linebreak/empty-overrides/cases.ts:133:16	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	1248	1253	\n  + 	end	133	17
+tests/rules/@stylistic/operator-linebreak/jsx-after/cases.tsx:27:7	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.	fix	418	428	 &&\n      	end	27	9
+tests/rules/@stylistic/operator-linebreak/jsx-after/cases.tsx:37:5	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.	fix	518	526	 ||\n    	end	37	7
+tests/rules/@stylistic/operator-linebreak/jsx-after/cases.tsx:45:5	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.	fix	586	593	 ?\n    	end	45	6
+tests/rules/@stylistic/operator-linebreak/jsx-after/cases.tsx:46:5	@stylistic/operator-linebreak	operatorAtEnd	':' should be placed at the end of the line.	fix	598	605	 :\n    	end	46	6
+tests/rules/@stylistic/operator-linebreak/jsx/cases.tsx:27:7	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.	fix	418	428	 &&\n      	end	27	9
+tests/rules/@stylistic/operator-linebreak/jsx/cases.tsx:30:16	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	474	483	\n      : 	end	30	17
+tests/rules/@stylistic/operator-linebreak/jsx/cases.tsx:37:5	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.	fix	518	526	 ||\n    	end	37	7
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:3:14	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	60	65	\n  + 	end	3	15
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	\n  +  	end	8	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:11:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.	fix	136	142	 &&  	end	11	16
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:12:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '||'.	fix	143	149	 ||  	end	12	7
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:15:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.	fix	163	169	  && 	end	15	5
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:16:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '||'.	fix	170	176	  || 	end	16	5
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	186	191	 =\n  	end	18	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	218	223	 =\n  	end	24	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:25:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+='.	fix	226	232	 +=  	end	25	5
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:28:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+='.	fix	235	241	  += 	end	28	5
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:29:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '??='.	fix	244	251	 ??=  	end	29	6
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:35:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.	fix	291	296	 ?\n  	end	35	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:38:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.	fix	317	322	 ?\n  	end	38	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	  ?\n  	end	43	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:47:23	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	397	410	\n  + /* x */ 	end	47	24
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:51:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	450	462	\n  // x\n  + 	end	51	16
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:63:3	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	548	553	\n  + 	end	63	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:66:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'in'.	fix	568	574	  in 	end	66	5
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:67:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'instanceof'.	fix	589	603	 instanceof  	end	67	25
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:69:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'in'.	fix	618	624	 in  	end	69	17
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:73:15	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	661	666	\n  + 	end	73	16
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:75:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '??'.	fix	682	688	 ??  	end	75	17
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:78:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '**'.	fix	703	709	  ** 	end	78	5
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	832	839	 =\n    	end	91	6
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	889	896	 =\n    	end	95	6
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	973	978	 =\n  	end	105	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:108:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.	fix	995	1000	  | 	end	108	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:109:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.	fix	1013	1018	 |  	end	109	14
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:112:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.	fix	1031	1036	  | 	end	112	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:113:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.	fix	1049	1054	 &  	end	113	14
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:116:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.	fix	1067	1072	  & 	end	116	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:121:3	@stylistic/operator-linebreak	operatorAtEnd	'?' should be placed at the end of the line.	fix	1135	1140	 ?\n  	end	121	4
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	1195	1202	 =\n    	end	129	6
+tests/rules/@stylistic/operator-linebreak/none-overrides/cases.ts:133:16	@stylistic/operator-linebreak	operatorAtBeginning	'+' should be placed at the beginning of the line.	fix	1248	1253	\n  + 	end	133	17
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:3:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	fix	60	65	 +  	end	3	15
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:6:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	fix	79	84	  + 	end	6	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	  +  	end	8	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:11:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.	fix	136	142	 &&  	end	11	16
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:12:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '||'.	fix	143	149	 ||  	end	12	7
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:15:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&&'.	fix	163	169	  && 	end	15	5
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:16:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '||'.	fix	170	176	  || 	end	16	5
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:18:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	186	191	  = 	end	18	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:19:10	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	201	206	 =  	end	19	11
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:21:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	209	215	 =   	end	21	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:24:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	218	223	  = 	end	24	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:25:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+='.	fix	226	232	 +=  	end	25	5
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:28:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+='.	fix	235	241	  += 	end	28	5
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:29:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '??='.	fix	244	251	 ??=  	end	29	6
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:31:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '?'.	fix	265	270	 ?  	end	31	15
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:32:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.	fix	271	276	 :  	end	32	6
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:35:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '?'.	fix	291	296	  ? 	end	35	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:36:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.	fix	297	302	  : 	end	36	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:38:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '?'.	fix	317	322	  ? 	end	38	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:38:7	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.	fix	323	328	 :  	end	38	8
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:41:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.	fix	347	352	  : 	end	41	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	  ?  	end	43	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	  :  	end	45	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:47:23	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	fix	397	410	 /* x */ +  	end	47	24
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:50:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	end	50	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:51:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	end	51	16
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:63:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	fix	548	553	 +  	end	63	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:66:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'in'.	fix	568	574	  in 	end	66	5
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:67:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'instanceof'.	fix	589	603	 instanceof  	end	67	25
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:69:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after 'in'.	fix	618	624	 in  	end	69	17
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:72:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	fix	641	646	  + 	end	72	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:73:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	fix	661	666	 +  	end	73	16
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:75:15	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '??'.	fix	682	688	 ??  	end	75	17
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:78:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '**'.	fix	703	709	  ** 	end	78	5
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:88:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	820	827	 =    	end	88	6
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:91:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	832	839	    = 	end	91	6
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:92:20	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	859	866	 =    	end	92	21
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:95:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	889	896	    = 	end	95	6
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:96:9	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	905	912	 =    	end	96	10
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:98:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	926	933	 =    	end	98	15
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:102:9	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	959	964	 =  	end	102	10
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:105:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	973	978	  = 	end	105	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:108:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.	fix	995	1000	  | 	end	108	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:109:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.	fix	1013	1018	 |  	end	109	14
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:112:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '|'.	fix	1031	1036	  | 	end	112	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:113:13	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.	fix	1049	1054	 &  	end	113	14
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:116:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '&'.	fix	1067	1072	  & 	end	116	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:117:26	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '?'.	fix	1098	1103	 ?  	end	117	27
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:118:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.	fix	1104	1109	 :  	end	118	6
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:121:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '?'.	fix	1135	1140	  ? 	end	121	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:122:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after ':'.	fix	1141	1146	  : 	end	122	4
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:123:12	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	1158	1163	 =  	end	123	13
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:126:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	1182	1189	 =    	end	126	6
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:129:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	1195	1202	    = 	end	129	6
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:131:11	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	1216	1221	 =  	end	131	12
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:133:16	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	fix	1248	1253	 +  	end	133	17
+tests/rules/@stylistic/operator-linebreak/none/cases.ts:135:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '+'.	fix	1256	1261	  + 	end	135	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	79	84	 +\n  	end	6	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	  +\n  	end	8	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.	fix	163	169	 &&\n  	end	15	5
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.	fix	170	176	 ||\n  	end	16	5
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:18:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	186	191	 =\n  	end	18	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:24:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	218	223	 =\n  	end	24	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:28:3	@stylistic/operator-linebreak	operatorAtEnd	'+=' should be placed at the end of the line.	fix	235	241	 +=\n  	end	28	5
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	265	270	\n  ? 	end	31	15
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	271	276	\n  : 	end	32	6
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	323	328	\n  : 	end	38	8
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	\n  ?  	end	43	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	\n  :  	end	45	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	425	435	 + // x\n  	end	50	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.	fix	568	574	 in\n  	end	66	5
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	641	646	 +\n  	end	72	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.	fix	703	709	 **\n  	end	78	5
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:91:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	832	839	 =\n    	end	91	6
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:95:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	889	896	 =\n    	end	95	6
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:105:3	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	973	978	 =\n  	end	105	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:108:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	995	1000	 |\n  	end	108	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:112:3	@stylistic/operator-linebreak	operatorAtEnd	'|' should be placed at the end of the line.	fix	1031	1036	 |\n  	end	112	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.	fix	1067	1072	 &\n  	end	116	4
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	1098	1103	\n  ? 	end	117	27
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	1104	1109	\n  : 	end	118	6
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:129:5	@stylistic/operator-linebreak	operatorAtEnd	'=' should be placed at the end of the line.	fix	1195	1202	 =\n    	end	129	6
+tests/rules/@stylistic/operator-linebreak/null/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	1256	1261	 +\n  	end	135	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:6:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	79	84	 +\n  	end	6	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:8:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	fix	98	105	  +\n  	end	8	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:15:3	@stylistic/operator-linebreak	operatorAtEnd	'&&' should be placed at the end of the line.	fix	163	169	 &&\n  	end	15	5
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:16:3	@stylistic/operator-linebreak	operatorAtEnd	'||' should be placed at the end of the line.	fix	170	176	 ||\n  	end	16	5
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:18:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	186	191	  = 	end	18	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:19:10	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	201	206	 =  	end	19	11
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:21:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	209	215	 =   	end	21	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:24:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	218	223	  = 	end	24	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:25:3	@stylistic/operator-linebreak	operatorAtBeginning	'+=' should be placed at the beginning of the line.	fix	226	232	\n  += 	end	25	5
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:31:14	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	265	270	\n  ? 	end	31	15
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:32:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	271	276	\n  : 	end	32	6
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:38:7	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	323	328	\n  : 	end	38	8
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:43:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '?'.	fix	367	374	\n  ?  	end	43	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:45:3	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after ':'.	fix	375	382	\n  :  	end	45	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:50:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	425	435	 + // x\n  	end	50	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:55:11	@stylistic/operator-linebreak	badLinebreak	Bad line breaking before and after '+'.	end	55	12
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:66:3	@stylistic/operator-linebreak	operatorAtEnd	'in' should be placed at the end of the line.	fix	568	574	 in\n  	end	66	5
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:72:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	641	646	 +\n  	end	72	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:78:3	@stylistic/operator-linebreak	operatorAtEnd	'**' should be placed at the end of the line.	fix	703	709	 **\n  	end	78	5
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:88:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	820	827	 =    	end	88	6
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:91:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	832	839	    = 	end	91	6
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:92:20	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	859	866	 =    	end	92	21
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:95:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	889	896	    = 	end	95	6
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:96:9	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	905	912	 =    	end	96	10
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:98:14	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	926	933	 =    	end	98	15
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:102:9	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	959	964	 =  	end	102	10
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:105:3	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	973	978	  = 	end	105	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:109:13	@stylistic/operator-linebreak	operatorAtBeginning	'|' should be placed at the beginning of the line.	fix	1013	1018	\n  | 	end	109	14
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:116:3	@stylistic/operator-linebreak	operatorAtEnd	'&' should be placed at the end of the line.	fix	1067	1072	 &\n  	end	116	4
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:117:26	@stylistic/operator-linebreak	operatorAtBeginning	'?' should be placed at the beginning of the line.	fix	1098	1103	\n  ? 	end	117	27
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:118:5	@stylistic/operator-linebreak	operatorAtBeginning	':' should be placed at the beginning of the line.	fix	1104	1109	\n  : 	end	118	6
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:123:12	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	1158	1163	 =  	end	123	13
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:126:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	1182	1189	 =    	end	126	6
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:129:5	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	1195	1202	    = 	end	129	6
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:131:11	@stylistic/operator-linebreak	noLinebreak	There should be no line break before or after '='.	fix	1216	1221	 =  	end	131	12
+tests/rules/@stylistic/operator-linebreak/only-overrides/cases.ts:135:3	@stylistic/operator-linebreak	operatorAtEnd	'+' should be placed at the end of the line.	fix	1256	1261	 +\n  	end	135	4
