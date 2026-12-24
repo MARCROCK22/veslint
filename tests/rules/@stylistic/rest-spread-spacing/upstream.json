@@ -1,4 +1,4 @@
-{"rule": "@stylistic/rest-spread-spacing", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/rest-spread-spacing/rest-spread-spacing.test.ts"],
+{"rule": "@stylistic/rest-spread-spacing", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/rest-spread-spacing/rest-spread-spacing.test.ts"],
 "messages": {"unexpectedWhitespace":"Unexpected whitespace after {{type}} operator.","expectedWhitespace":"Expected whitespace after {{type}} operator."},
 "cases": [
 {"id":"rest-spread-spacing/v0","kind":"valid","code":"fn(...args)","file":"file.ts","tsconfig":null},

@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/block-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its option
+// Port of the `@stylistic/block-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its option
 // (`"always"`, the default, or `"never"`) and its fixes: the spaces after the `{` and before the `}`
 // of blocks, static blocks and switch statements.
 

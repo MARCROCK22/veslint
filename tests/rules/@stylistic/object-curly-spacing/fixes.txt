@@ -306,6 +306,13 @@ tests/rules/@stylistic/object-curly-spacing/cases.ts:91:31	@stylistic/object-cur
 tests/rules/@stylistic/object-curly-spacing/cases.ts:91:41	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	3039	3040		end	91	42
 tests/rules/@stylistic/object-curly-spacing/cases.ts:91:47	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	3045	3046		end	91	48
 tests/rules/@stylistic/object-curly-spacing/cases.ts:91:52	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	3050	3051		end	91	53
+tests/rules/@stylistic/object-curly-spacing/cases.ts:94:62	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	3299	3300		end	94	63
+tests/rules/@stylistic/object-curly-spacing/cases.ts:94:70	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	3307	3308		end	94	71
+tests/rules/@stylistic/object-curly-spacing/cases.ts:98:4	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	3433	3434		end	98	5
+tests/rules/@stylistic/object-curly-spacing/cases.ts:99:53	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	3490	3491		end	99	54
+tests/rules/@stylistic/object-curly-spacing/cases.ts:99:61	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	3498	3499		end	99	62
+tests/rules/@stylistic/object-curly-spacing/cases.ts:100:17	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	3539	3540		end	100	18
+tests/rules/@stylistic/object-curly-spacing/cases.ts:100:19	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	3541	3542		end	100	20
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:2:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	52	53		end	2	10
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:2:23	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	66	67		end	2	24
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:3:19	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	103	104		end	3	20

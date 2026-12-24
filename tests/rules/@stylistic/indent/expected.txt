@@ -47,6 +47,15 @@ tests/rules/@stylistic/indent/cases.ts:416:1	@stylistic/indent	wrongIndentation	
 tests/rules/@stylistic/indent/cases.ts:417:1	@stylistic/indent	wrongIndentation	Expected indentation of 0 spaces but found 4.
 tests/rules/@stylistic/indent/cases.ts:420:1	@stylistic/indent	wrongIndentation	Expected indentation of 0 spaces but found 4.
 tests/rules/@stylistic/indent/cases.ts:437:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.
+tests/rules/@stylistic/indent/cases.ts:462:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 8.
+tests/rules/@stylistic/indent/cases.ts:463:1	@stylistic/indent	wrongIndentation	Expected indentation of 0 spaces but found 4.
+tests/rules/@stylistic/indent/cases.ts:466:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 8.
+tests/rules/@stylistic/indent/cases.ts:472:1	@stylistic/indent	wrongIndentation	Expected indentation of 0 spaces but found 4.
+tests/rules/@stylistic/indent/cases.ts:480:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 8.
+tests/rules/@stylistic/indent/cases.ts:507:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 8.
+tests/rules/@stylistic/indent/cases.ts:522:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.
+tests/rules/@stylistic/indent/cases.ts:523:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 6.
+tests/rules/@stylistic/indent/cases.ts:524:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.
 tests/rules/@stylistic/indent/flat-ternary/cases.ts:8:1	@stylistic/indent	wrongIndentation	Expected indentation of 2 spaces but found 4.
 tests/rules/@stylistic/indent/function-declaration-off/cases.ts:9:1	@stylistic/indent	wrongIndentation	Expected indentation of 2 spaces but found 6.
 tests/rules/@stylistic/indent/function-declaration/cases.ts:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 11 spaces but found 2.

@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/brace-style` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/brace-style` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`"1tbs"`, the default, `"stroustrup"` or `"allman"`, and `allowSingleLine`) and its fixes.
 
 const sbs_messages = {
@@ -47,7 +47,8 @@ fn (mut c Checker) lint_stylistic_brace_style(root C.vt_node, abs_path string, m
 		match t.typ(node) {
 			.block_statement {
 				parent := t.nodes[node].parent
-				if parent >= 0 && t.typ(parent) in [.program, .block_statement, .static_block, .switch_case] {
+				if parent >= 0 && t.typ(parent) in [.program, .block_statement, .static_block,
+					.switch_case] {
 					continue
 				}
 				stats.checked++

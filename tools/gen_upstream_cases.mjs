@@ -113,13 +113,13 @@ const SOURCES = {
       ['@eslint/css', '@eslint/json', '@eslint/markdown', '@html-eslint/eslint-plugin', 'eslint-plugin-toml', 'eslint-plugin-yml', 'eslint-soml'].map(name => [name, 'unicorn-language.mjs']),
     ),
   },
-  // @stylistic/eslint-plugin v6.0.1 (the `@stylistic/*` rules): rules/<rule>/*.test.ts of
+  // @stylistic/eslint-plugin v6.1.1 (the `@stylistic/*` rules): rules/<rule>/*.test.ts of
   // packages/eslint-plugin in eslint-stylistic, run by eslint-vitest-rule-tester 3.1.0 with
   // typescript-eslint's parser without types (`lang: 'ts'`, the default) or espree (`lang: 'js'`),
   // linted as TypeScript in the file.ts (react.tsx with JSX) of typescript-eslint's fixtures, one pass
   // of fixes, and an output checked only when the case gives one.
   '@stylistic/': {
-    label: '@stylistic/eslint-plugin v6.0.1',
+    label: '@stylistic/eslint-plugin v6.1.1',
     stylistic: true,
     clone: STYLISTIC,
     tests: path.join(STYLISTIC, 'packages/eslint-plugin/rules'),
