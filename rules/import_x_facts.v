@@ -10,7 +10,7 @@ import tsgo
 import tsparse
 import vue
 
-// The parser's reading of a module for the rules of eslint-plugin-import-x 4.20.1: a port of
+// The parser's reading of a module for the rules of eslint-plugin-import-x 4.20.4: a port of
 // src/core/ast-module.ts, which says what the module exports and imports (importx.ModuleFacts). The
 // modules it names are not looked for here. No closure may capture the tree of a module here: V keeps it
 // until the lint of the file that asked ends, and one file can ask for all the modules of the project.
@@ -514,6 +514,21 @@ fn (mut w IxModuleWalk) export_named(node int) {
 						})
 					}
 				}
+			}
+			.ts_import_equals_declaration {
+				// What the name stands for is not followed, so it is a value, unless it is a
+				// `export import type A = require('./a')`.
+				type_only := ix_is_type_import(t, declaration)
+				w.add(importx.OwnExport{
+					name:      prm_name(t, prm_child(t, declaration, .id)).clone()
+					kind:      if type_only {
+						importx.ExportKind.type
+					} else {
+						importx.ExportKind.value
+					}
+					type_only: type_only
+					comments:  w.comments([node])
+				})
 			}
 			else {}
 		}

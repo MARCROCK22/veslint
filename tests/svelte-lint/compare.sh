@@ -44,7 +44,7 @@ mkdir -p "$WORK/node_modules"
 count=$(python3 tests/svelte-lint/corpus.py "$WORK") || exit 2
 # ESLint runs in WORK, with `typescript` in its node_modules, as in a project: svelte-eslint-parser
 # makes the JavaScript program of a file without `lang` with the newest `typescript` it reaches from
-# the current directory, which, without it, can be veslint's own (7.1.0-beta in the node_modules of
+# the current directory, which, without it, can be veslint's own (7.1.2 in the node_modules of
 # the checkout, the native compiler, without the JavaScript API: "Cannot read properties of
 # undefined (reading 'JavaScriptFile')" on every such file when WORK is under build/).
 ln -sfn "$ROOT/build/upstream/svelte-deps/node_modules/typescript" "$WORK/node_modules/typescript"

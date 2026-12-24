@@ -3,6 +3,7 @@ tests/rules/import-x/prefer-default-export/cases.ts:2:1	import-x/prefer-default-
 tests/rules/import-x/prefer-default-export/enum/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.
 tests/rules/import-x/prefer-default-export/holes/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.
 tests/rules/import-x/prefer-default-export/import-equals/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.
+tests/rules/import-x/prefer-default-export/named-star/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.
 tests/rules/import-x/prefer-default-export/rest/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.
 tests/rules/import-x/prefer-default-export/single/cases.ts:1:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.
 tests/rules/import-x/prefer-default-export/specifier/cases.ts:2:10	import-x/prefer-default-export	single	Prefer default export on a file with single export.

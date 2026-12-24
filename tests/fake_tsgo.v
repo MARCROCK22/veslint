@@ -60,11 +60,11 @@ fn main() {
 			}
 			'version-linger' {
 				// Answers, and neither closes its output nor exits.
-				say('Version 7.1.0-beta')
+				say('Version 7.1.2')
 				time.sleep(600 * time.second)
 			}
 			else {
-				say('Version 7.1.0-beta')
+				say('Version 7.1.2')
 			}
 		}
 		exit(0)
@@ -89,7 +89,7 @@ fn main() {
 			// Answers initialize and createSnapshot without reading anything, and stops reading stdin.
 			cfg := '${cwd}/tsconfig.json'
 			frame(4, 'initialize', initialize)
-			frame(4, 'createSnapshot', '{"snapshot":1,"projects":[{"id":"${cfg}","configFileName":"${cfg}","parsedCommandLine":{"options":{}}}]}')
+			frame(4, 'createSnapshot', '{"snapshot":1,"projects":[{"id":"${cfg}","handle":1,"configFileName":"${cfg}","parsedCommandLine":{"options":{}}}]}')
 			time.sleep(600 * time.second)
 		}
 		'flood' {

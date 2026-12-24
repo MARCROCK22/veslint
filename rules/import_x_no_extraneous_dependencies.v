@@ -6,7 +6,7 @@ import os
 import time
 import treesitter { Ident }
 
-// Port of the `import-x/no-extraneous-dependencies` rule of eslint-plugin-import-x 4.20.1, with its
+// Port of the `import-x/no-extraneous-dependencies` rule of eslint-plugin-import-x 4.20.4, with its
 // options.
 
 const ix_no_extraneous_dependencies_messages = {

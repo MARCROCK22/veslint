@@ -41,7 +41,7 @@ const nutp_type_flag_indexed_access = u32(33554432)
 const nutp_object_flag_tuple = u32(8)
 const nutp_object_flag_mapped = u32(32)
 const nutp_object_flag_instantiated = u32(64)
-const nutp_kind_mapped_type = u32(202)
+const nutp_kind_mapped_type = u32(201)
 
 // NutpParameter is a type parameter that is not repeated in the signature as written.
 struct NutpParameter {
@@ -563,9 +563,8 @@ fn (mut c Checker) nutp_fixes(check NutpCheck, parameter NutpParameter, tree &Sc
 				constraint_text = c.text(constraint)
 			}
 			// isWeakPrecedenceConstraint (TSTypeOperator: `keyof`, `readonly`, `unique symbol`).
-			is_complex = node_kind(constraint) in ['union_type', 'intersection_type',
-				'conditional_type', 'index_type_query', 'readonly_type', 'function_type',
-				'constructor_type'] || (node_kind(constraint) == 'predefined_type'
+			is_complex = node_kind(constraint) in ['union_type', 'intersection_type', 'conditional_type',
+				'index_type_query', 'readonly_type', 'function_type', 'constructor_type'] || (node_kind(constraint) == 'predefined_type'
 				&& c.text(constraint).starts_with('unique'))
 		}
 	}

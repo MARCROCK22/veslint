@@ -6,7 +6,7 @@ import json2
 import os
 import time
 
-// Port of the `import-x/no-restricted-paths` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/no-restricted-paths` rule of eslint-plugin-import-x 4.20.4, with its options.
 
 const ix_no_restricted_paths_messages = {
 	'path':      'Restricted path exceptions must be descendants of the configured `from` path for that zone.'

@@ -16,11 +16,11 @@ const pinc_messages = {
 	'preferStringIncludes': 'Use `String#includes()` method with a string instead.'
 }
 
-// SyntaxKinds of ts.isFunctionLike (TypeScript 7.1.0-beta): MethodSignature, MethodDeclaration,
+// SyntaxKinds of ts.isFunctionLike (TypeScript 7.1.2): MethodSignature, MethodDeclaration,
 // Constructor, GetAccessor, SetAccessor, CallSignature, ConstructSignature, IndexSignature,
 // FunctionType, ConstructorType, FunctionExpression, ArrowFunction and FunctionDeclaration.
-const pinc_function_like_kinds = [u32(175), 176, 178, 179, 180, 181, 182, 183, 186, 187, 220, 221,
-	264]
+const pinc_function_like_kinds = [u32(174), 175, 177, 178, 179, 180, 181, 182, 185, 186, 219, 220,
+	263]
 
 // PincIndexOf is a `x.indexOf(y)` compared like `includes`, pending the declarations of `indexOf`.
 struct PincIndexOf {

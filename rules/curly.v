@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `curly` rule of ESLint 10.15.0, with its options and its fixes.
+// Port of the `curly` rule of ESLint 10.17.0, with its options and its fixes.
 
 const cu_messages = {
 	'missingCurlyAfter':             "Expected { after '{{name}}'."

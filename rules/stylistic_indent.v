@@ -770,7 +770,7 @@ fn (s &StiState) sv_selector_matches(sel esquery.EslintSelector, node int, ances
 			return true
 		}
 		.identifier {
-			return sel.root.value == s.type_name(node)
+			return esquery.js_lower(sel.root.value) == esquery.js_lower(s.type_name(node))
 		}
 		else {}
 	}
@@ -778,7 +778,7 @@ fn (s &StiState) sv_selector_matches(sel esquery.EslintSelector, node int, ances
 		return false
 	}
 	if types := sel.node_types {
-		if s.type_name(node) !in types {
+		if esquery.js_lower(s.type_name(node)) !in types {
 			return false
 		}
 	}

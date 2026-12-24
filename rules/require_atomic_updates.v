@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `require-atomic-updates` rule of ESLint 10.15.0, with its option `allowProperties`,
+// Port of the `require-atomic-updates` rule of ESLint 10.17.0, with its option `allowProperties`,
 // on the code path events of the codepath module and on veslint's scope tree (rules/scope.v).
 
 const rau_messages = {

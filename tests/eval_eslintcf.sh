@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # eval_eslintcf.sh [PROJECT...]: the whole configuration of @marcrock22/eslintcf, as a project that
-# uses it gets it, on the sources of real projects, with ESLint 10.15.0 and with veslint. For each
+# uses it gets it, on the sources of real projects, with ESLint 10.17.0 and with veslint. For each
 # project it compares
 #   1. what each tool reports (path, line, column, rule, messageId and message);
 #   2. the files `eslint --fix` and `veslint --fix` leave;

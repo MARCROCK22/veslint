@@ -1,4 +1,4 @@
-{"rule": "import-x/newline-after-import", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/newline-after-import.spec.ts"],
+{"rule": "import-x/newline-after-import", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/newline-after-import.spec.ts"],
 "messages": {"newline":"Expected {{count}} empty line{{lineSuffix}} after {{type}} statement not followed by another {{type}}."},
 "cases": [
 {"id":"import-x/newline-after-import/v0","kind":"valid","code":"import foo from 'foo'\n\n;(() => {})()","file":"repo/file.ts","tsconfig":null},

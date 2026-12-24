@@ -1,4 +1,4 @@
-{"rule": "import-x/no-relative-packages", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-relative-packages.spec.ts"],
+{"rule": "import-x/no-relative-packages", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-relative-packages.spec.ts"],
 "messages": {"noAllowed":"Relative import from another package is not allowed. Use `{{properImport}}` instead of `{{importPath}}`","noAllowedNoFix":"Relative import from another package is not allowed. No safe package import could be determined for \"{{importPath}}\"."},
 "cases": [
 {"id":"import-x/no-relative-packages/v0","kind":"valid","code":"import foo from \"./index.js\"","file":"repo/test/fixtures/package/index.ts","tsconfig":null,"filename":"repo/test/fixtures/package/index.js"},

@@ -5,7 +5,7 @@ import jsregexp
 import offsets
 import treesitter { Ident, node_end, node_start, nodes_of_kind, position_of }
 
-// The comments that configure ESLint, like ESLint 10.15.0 applies them (its JS language's
+// The comments that configure ESLint, like ESLint 10.17.0 applies them (its JS language's
 // getInlineConfigNodes, applyInlineConfig and getDisableDirectives, @eslint/plugin-kit's
 // ConfigCommentParser and lib/linter/apply-disable-directives.js):
 //   - `/* eslint rule: value */` changes the rules of the file;
@@ -319,9 +319,9 @@ fn (mut c Checker) apply_inline_rules(mut result InlineConfig, config LintConfig
 						options = config.base_options[name].clone()
 					} else if items.len == 1 && name in config.off_problems {
 						reason = config.off_problems[name]
-					} else {
+					} else if severity > 0 {
 						reason = js_trim(rule_options_problems(name, items[1..]))
-						if reason == '' && severity > 0 {
+						if reason == '' {
 							// What veslint itself cannot take (a pattern that is not a regular
 							// expression, which makes the rule throw in ESLint).
 							options = effective_options(name, items[1..]) or {
@@ -330,8 +330,8 @@ fn (mut c Checker) apply_inline_rules(mut result InlineConfig, config LintConfig
 							}
 						}
 					}
-					// validateRulesConfig skips a rule whose severity is the number 0 ("off" is not).
-					if reason != '' && !(json_kind(items[0]) == .number && json_number(items[0]) == 0) {
+					// validateRulesConfig skips a rule that is turned off.
+					if reason != '' && severity > 0 {
 						result.problems << directive_problem(comment, 'error', id, 'Inline configuration for rule "${id}" is invalid:\n\t${reason}\n')
 						continue
 					}

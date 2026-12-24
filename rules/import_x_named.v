@@ -5,7 +5,7 @@ import importx
 import json2
 import time
 
-// Port of the `import-x/named` rule of eslint-plugin-import-x 4.20.1, with its option.
+// Port of the `import-x/named` rule of eslint-plugin-import-x 4.20.4, with its option.
 
 const ix_named_messages = {
 	'notFound':     "{{name}} not found in '{{path}}'"
