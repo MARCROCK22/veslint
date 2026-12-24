@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { Ident, has_child_kind, node_end, node_field, node_kind, node_start, nodes_of_kinds, position_of }
 
-// Port of the `strict-boolean-expressions` rule of typescript-eslint 8.72.2, with its options
+// Port of the `strict-boolean-expressions` rule of typescript-eslint 8.77.0, with its options
 // and its suggestions.
 
 const sbe_messages = {
@@ -44,6 +44,7 @@ const sbe_type_flag_boolean = u32(256)
 
 struct SbeOptions {
 	allow_any              bool
+	allow_enum             bool
 	allow_nullable_boolean bool
 	allow_nullable_enum    bool
 	allow_nullable_number  bool
@@ -55,11 +56,12 @@ struct SbeOptions {
 }
 
 fn sbe_options(options []json2.Any) !SbeOptions {
-	o := option_object(strict_boolean_expressions, options, ['allowAny', 'allowNullableBoolean',
+	o := option_object(strict_boolean_expressions, options, ['allowAny', 'allowEnum', 'allowNullableBoolean',
 		'allowNullableEnum', 'allowNullableNumber', 'allowNullableObject', 'allowNullableString',
 		'allowNumber', 'allowString', 'allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing'])!
 	return SbeOptions{
 		allow_any:              o.bool_value('allowAny')!
+		allow_enum:             o.bool_value('allowEnum')!
 		allow_nullable_boolean: o.bool_value('allowNullableBoolean')!
 		allow_nullable_enum:    o.bool_value('allowNullableEnum')!
 		allow_nullable_number:  o.bool_value('allowNullableNumber')!
@@ -366,7 +368,8 @@ fn (mut c Checker) sbe_variant_types(types []TypeResponse) ![]string {
 	if numbers.len > 0 {
 		variants << if numbers.all(sbe_is_truthy_number(it)) { 'truthy number' } else { 'number' }
 	}
-	if types.any(it.flags & sbe_type_flags_enum_like != 0) {
+	if strings.len + numbers.len > 0 && strings.all(it.flags & sbe_type_flags_enum_like != 0)
+		&& numbers.all(it.flags & sbe_type_flags_enum_like != 0) {
 		variants << 'enum'
 	}
 	known := nullish | type_flag_boolean_like | type_flag_string_like | type_flag_number_like | type_flag_bigint_like | type_flag_type_parameter | type_flag_any | type_flag_unknown | type_flag_never
@@ -463,6 +466,16 @@ fn sbe_report_type(variants []string, options SbeOptions) string {
 		|| sbe_is(variants, ['nullish', 'truthy string', 'number', 'enum'])
 		|| sbe_is(variants, ['nullish', 'number', 'string', 'enum']) {
 		return if !options.allow_nullable_enum { 'conditionErrorNullableEnum' } else { '' }
+	}
+	if options.allow_enum && (sbe_is(variants, ['number', 'enum'])
+		|| sbe_is(variants, ['string', 'enum'])
+		|| sbe_is(variants, ['truthy number', 'enum'])
+		|| sbe_is(variants, ['truthy string', 'enum'])
+		|| sbe_is(variants, ['truthy number', 'truthy string', 'enum'])
+		|| sbe_is(variants, ['truthy number', 'string', 'enum'])
+		|| sbe_is(variants, ['truthy string', 'number', 'enum'])
+		|| sbe_is(variants, ['number', 'string', 'enum'])) {
+		return ''
 	}
 	if sbe_is(variants, ['any']) {
 		return if !options.allow_any { 'conditionErrorAny' } else { '' }
