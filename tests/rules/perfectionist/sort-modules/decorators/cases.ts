@@ -11,4 +11,12 @@ class Z {}
 @make(X)
 export class W {}
 class X {}
+class V { method(@make(U) one, @make(T) two = 1, @make(S) ...rest) {} }
+class U {}
+class T {}
+class S {}
+@make(Q.name)
+export default class R {}
+class Q { static name2 = 1; later() { return P; } }
+class P {}
 export { A, B };

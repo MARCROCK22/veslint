@@ -249,7 +249,39 @@ fn pf_sorting_node_containing(t &estree.EsTree, sorting_nodes []PfSortingNode, s
 // pf_estree_identifier_at is the ESTree node of a reference's identifier: the innermost node at
 // its start.
 fn pf_estree_identifier_at(t &estree.EsTree, start int) ?int {
-	return un_node_by_range_index(t, start)
+	mut current := t.root
+	outer: for {
+		for child in t.children(current) {
+			if pf_node_holds(t, child, start) {
+				current = child
+				continue outer
+			}
+		}
+		break
+	}
+	if t.typ(current) !in [.identifier, .jsx_identifier] {
+		return none
+	}
+	return current
+}
+
+// pf_node_holds: the offset is in the node or in one of its decorators, which the range of a
+// parameter, or of a class exported after them, leaves out.
+fn pf_node_holds(t &estree.EsTree, node int, offset int) bool {
+	if t.nodes[node].start <= offset && offset < t.nodes[node].end {
+		return true
+	}
+	if decorators := t.list(node, .decorators) {
+		if decorators.any(t.nodes[it].start <= offset && offset < t.nodes[it].end) {
+			return true
+		}
+	}
+	if t.typ(node) in [.export_named_declaration, .export_default_declaration] {
+		if declaration := t.node(node, .declaration) {
+			return pf_node_holds(t, declaration, offset)
+		}
+	}
+	return false
 }
 
 // pf_deep_scope_references ports computeDeepScopeReferences: the references in the range of the

@@ -19,7 +19,7 @@ tests/rules/perfectionist/sort-modules/cases.ts:53:17	perfectionist/sort-modules
 tests/rules/perfectionist/sort-modules/custom-groups/cases.ts:3:1	perfectionist/sort-modules	unexpectedModulesOrder	Expected "Zebra" to come before "Zed".
 tests/rules/perfectionist/sort-modules/custom-groups/cases.ts:4:1	perfectionist/sort-modules	unexpectedModulesGroupOrder	Expected "Zoo" (unknown) to come before "Zebra" (last).
 tests/rules/perfectionist/sort-modules/custom-groups/cases.ts:5:1	perfectionist/sort-modules	unexpectedModulesGroupOrder	Expected "run" (async-function) to come before "Zoo" (unknown).
-tests/rules/perfectionist/sort-modules/custom-groups/cases.ts:7:1	perfectionist/sort-modules	unexpectedModulesGroupOrder	Expected "T10" (unknown) to come before "Decorated" (last).
+tests/rules/perfectionist/sort-modules/custom-groups/cases.ts:6:1	perfectionist/sort-modules	unexpectedModulesGroupOrder	Expected "Decorated" (decorated) to come before "run" (async-function).
 tests/rules/perfectionist/sort-modules/custom-groups/cases.ts:8:1	perfectionist/sort-modules	unexpectedModulesOrder	Expected "T9" to come before "T10".
 tests/rules/perfectionist/sort-modules/decorators/cases.ts:3:1	perfectionist/sort-modules	unexpectedModulesGroupOrder	Expected "B" (class) to come before "make" (declare-function).
 tests/rules/perfectionist/sort-modules/decorators/cases.ts:5:1	perfectionist/sort-modules	unexpectedModulesDependencyOrder	Expected dependency "A" to come before "B".

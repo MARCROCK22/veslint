@@ -12,23 +12,22 @@ tests/rules/perfectionist/sort-objects/cases.ts:18:53	perfectionist/sort-objects
 tests/rules/perfectionist/sort-objects/cases.ts:19:36	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "c" to come before "d".	fix	446	456	c: 2, d: 1	end	19	40
 tests/rules/perfectionist/sort-objects/cases.ts:19:44	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	441	479	a: [{ f: 1, e: 2 }], b: { d: 1, c: 2 }	end	19	63
 tests/rules/perfectionist/sort-objects/cases.ts:19:56	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "e" to come before "f".	fix	466	476	e: 2, f: 1	end	19	60
-tests/rules/perfectionist/sort-objects/cases.ts:24:3	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	511	634	/** a */\n  a: 2, // after a\n  // b\n  b: 1,\n  // eslint-disable-next-line perfectionist/sort-objects\n  z: 3,\n  c: 5,\n\n  d: 4	end	24	7
-tests/rules/perfectionist/sort-objects/cases.ts:25:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'perfectionist/sort-objects').	fix	556	610	 	warning
-tests/rules/perfectionist/sort-objects/cases.ts:27:3	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "d" to come before "z".	fix	511	634	/** a */\n  a: 2, // after a\n  // b\n  b: 1,\n  // eslint-disable-next-line perfectionist/sort-objects\n  z: 3,\n  c: 5,\n\n  d: 4	end	27	7
-tests/rules/perfectionist/sort-objects/cases.ts:29:3	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "c" to come before "d".	fix	511	634	/** a */\n  a: 2, // after a\n  // b\n  b: 1,\n  // eslint-disable-next-line perfectionist/sort-objects\n  z: 3,\n  c: 5,\n\n  d: 4	end	29	7
-tests/rules/perfectionist/sort-objects/cases.ts:31:12	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "q" to come before "r".	fix	646	650	q, r	end	31	13
-tests/rules/perfectionist/sort-objects/cases.ts:32:23	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "l" to come before "m".	fix	670	685	l, n = 1, m = n	end	32	24
-tests/rules/perfectionist/sort-objects/cases.ts:33:16	perfectionist/sort-objects	unexpectedObjectsDependencyOrder	Expected dependency "j" to come before "k".	fix	705	713	j, k = j	end	33	17
-tests/rules/perfectionist/sort-objects/cases.ts:35:22	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "e" to come before "f".	fix	779	793	e, f = () => e	end	35	23
-tests/rules/perfectionist/sort-objects/cases.ts:38:8	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a1" to come before "b1".	fix	871	882	a1 = b1, b1	end	38	15
-tests/rules/perfectionist/sort-objects/cases.ts:39:8	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a1" to come before "b1".	fix	898	904	a1, b1	end	39	10
-tests/rules/perfectionist/sort-objects/cases.ts:40:26	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	939	943	a, b	end	40	27
-tests/rules/perfectionist/sort-objects/cases.ts:42:17	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "s" to come before "t".	fix	1051	1055	s, t	end	42	18
-tests/rules/perfectionist/sort-objects/cases.ts:42:40	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "s" to come before "t".	fix	1074	1078	s, t	end	42	41
-tests/rules/perfectionist/sort-objects/cases.ts:43:24	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "message" to come before "stack".	fix	1099	1113	message, stack	end	43	31
-tests/rules/perfectionist/sort-objects/cases.ts:44:13	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	1126	1136	a: 2, b: 1	end	44	17
-tests/rules/perfectionist/sort-objects/cases.ts:47:41	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	1254	1294	a: () => circular.b, b: () => circular.a	end	47	60
-tests/rules/perfectionist/sort-objects/cases.ts:48:16	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "u" to come before "v".	fix	1306	1318	u = v, v = u	end	48	21
+tests/rules/perfectionist/sort-objects/cases.ts:24:3	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	511	643	/** a */\n  a: 2, // after a\n  // b\n  b: 1,\n  c: 5,\n  // eslint-disable-next-line perfectionist/sort-objects\n  z: 3,\n  d: 4,\n\n  zz: 0	end	24	7
+tests/rules/perfectionist/sort-objects/cases.ts:28:3	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "d" to come before "z".	fix	511	643	/** a */\n  a: 2, // after a\n  // b\n  b: 1,\n  c: 5,\n  // eslint-disable-next-line perfectionist/sort-objects\n  z: 3,\n  d: 4,\n\n  zz: 0	end	28	7
+tests/rules/perfectionist/sort-objects/cases.ts:30:3	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "c" to come before "d".	fix	511	643	/** a */\n  a: 2, // after a\n  // b\n  b: 1,\n  c: 5,\n  // eslint-disable-next-line perfectionist/sort-objects\n  z: 3,\n  d: 4,\n\n  zz: 0	end	30	7
+tests/rules/perfectionist/sort-objects/cases.ts:32:12	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "q" to come before "r".	fix	655	659	q, r	end	32	13
+tests/rules/perfectionist/sort-objects/cases.ts:33:23	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "l" to come before "m".	fix	679	694	l, n = 1, m = n	end	33	24
+tests/rules/perfectionist/sort-objects/cases.ts:34:16	perfectionist/sort-objects	unexpectedObjectsDependencyOrder	Expected dependency "j" to come before "k".	fix	714	722	j, k = j	end	34	17
+tests/rules/perfectionist/sort-objects/cases.ts:36:22	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "e" to come before "f".	fix	788	802	e, f = () => e	end	36	23
+tests/rules/perfectionist/sort-objects/cases.ts:39:8	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a1" to come before "b1".	fix	880	891	a1 = b1, b1	end	39	15
+tests/rules/perfectionist/sort-objects/cases.ts:40:8	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a1" to come before "b1".	fix	907	913	a1, b1	end	40	10
+tests/rules/perfectionist/sort-objects/cases.ts:41:26	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	948	952	a, b	end	41	27
+tests/rules/perfectionist/sort-objects/cases.ts:43:17	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "s" to come before "t".	fix	1060	1064	s, t	end	43	18
+tests/rules/perfectionist/sort-objects/cases.ts:43:40	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "s" to come before "t".	fix	1083	1087	s, t	end	43	41
+tests/rules/perfectionist/sort-objects/cases.ts:44:24	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "message" to come before "stack".	fix	1108	1122	message, stack	end	44	31
+tests/rules/perfectionist/sort-objects/cases.ts:45:13	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	1135	1145	a: 2, b: 1	end	45	17
+tests/rules/perfectionist/sort-objects/cases.ts:48:41	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	1263	1303	a: () => circular.b, b: () => circular.a	end	48	60
+tests/rules/perfectionist/sort-objects/cases.ts:49:16	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "u" to come before "v".	fix	1315	1327	u = v, v = u	end	49	21
 tests/rules/perfectionist/sort-objects/configuration-if/cases.ts:6:14	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	185	220	c: { d: 1, eeee: 2 }, a: 2222, b: 1	end	6	21
 tests/rules/perfectionist/sort-objects/configuration-if/cases.ts:6:23	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "c" to come before "a".	fix	185	220	c: { d: 1, eeee: 2 }, a: 2222, b: 1	end	6	43
 tests/rules/perfectionist/sort-objects/configuration-if/cases.ts:6:34	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "eeee" to come before "d".	fix	205	218	eeee: 2, d: 1	end	6	41

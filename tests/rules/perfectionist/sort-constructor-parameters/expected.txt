@@ -10,10 +10,9 @@ tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:16:54	perfe
 tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:19:42	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "c" to come before "d".
 tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:22:41	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "[x, w]" to come before "{ z, y }: { z: 1; y: 2 }".
 tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:28:13	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
-tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:29:5	eslint	warning	Unused eslint-disable directive (no problems were reported from 'perfectionist/sort-constructor-parameters').	warning
-tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:31:5	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "c" to come before "d".
-tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:46:49	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
-tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:47:26	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:32:5	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "c" to come before "d".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:47:49	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-constructor-parameters/names/cases.ts:48:26	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersOrder	Expected "a" to come before "b".
 tests/rules/perfectionist/sort-constructor-parameters/newlines/cases.ts:5:5	perfectionist/sort-constructor-parameters	extraSpacingBetweenConstructorParametersMembers	Extra spacing between "b2" and "b10".
 tests/rules/perfectionist/sort-constructor-parameters/newlines/cases.ts:6:5	perfectionist/sort-constructor-parameters	missedSpacingBetweenConstructorParametersMembers	Missed spacing between "b10" and "c".
 tests/rules/perfectionist/sort-constructor-parameters/not-in-groups/cases.ts:2:45	perfectionist/sort-constructor-parameters	unexpectedConstructorParametersGroupOrder	Expected "b" (unknown) to come before "c" (private-parameter).
