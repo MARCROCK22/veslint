@@ -99,3 +99,37 @@ export class WithPrivateName {
 		return { value: this.#signal};
 	}
 }
+// 6.1: the indentation of the line breaks that the fix adds, the parentheses around an item, and no
+// delimiter after the opening brace.
+log(
+    1, 2,
+    3);
+	log(
+		1, (2), 3);
+  log(
+  (1), 2, ((3)));
+log((1),
+  (2));
+log(((1)), 2,
+  (3));
+export const wrappedParens = [
+  (1), (2), ((3)) ];
+export const wrappedObject = {
+    a: 1, b: 2, c: {
+      d: 3, e: 4 } };
+export const commentedParens = [
+  1, /* before */ (2), ( /* inside */ 3), // after
+  4 ];
+interface WrappedOne {
+  a: string }
+interface WrappedTwo {
+  a: string, b: number; c: boolean }
+interface Unwrapped { a: string
+  b: number
+}
+type UnwrappedOne = { a: string
+};
+export type { WrappedOne, WrappedTwo, Unwrapped, UnwrappedOne };
+export const functions = [(() => 1),
+  (function () { return 2; }), ((3) as number)];
+log((1), (2)); log( (1), (2) );
