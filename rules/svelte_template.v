@@ -6,7 +6,7 @@ import svelte
 import tsgo
 
 // The document side of the svelte/* rules: what eslint-plugin-svelte 3.24.1's rules get from
-// ESLint's traversal of svelte-eslint-parser 1.10.1's AST and from src/utils, on the
+// ESLint's traversal of svelte-eslint-parser 1.13.0's AST and from src/utils, on the
 // svelte.Document of the .svelte file being linted (c.svelte.doc, set by set_svelte). Every
 // position is a byte offset of the file (the Svelte nodes', and those of doc.es, the ESTree of the
 // script and of the template expressions); the line and column ESLint prints come from the
@@ -376,16 +376,12 @@ fn sv_file_type(path string) SvelteFileType {
 	}
 }
 
-// sv_rune_names are svelte-eslint-parser's runeSymbols (hasRunesSymbol).
-const sv_rune_names = ['\$state', '\$derived', '\$effect', '\$props', '\$bindable', '\$inspect',
-	'\$host']
-
 // sv_runes is svelteParseContext.runes of the file being linted, as getSvelteContext gives it (the
 // installed Svelte is 5): a component's from parserOptions.svelteFeatures.runes, else from
 // `<svelte:options runes={…}>`, else from the svelteConfig's compilerOptions.runes
-// (svelte_config.v), else whether an Identifier of the document has a rune's name (the compiler
-// decides after parsing); a `.svelte.[js|ts]` module is always in runes mode; other files have
-// none (false here).
+// (svelte_config.v), else whether the component references a rune or has an `await` outside
+// functions (svelte/runes.v; the compiler decides after parsing); a `.svelte.[js|ts]` module is
+// always in runes mode; other files have none (false here).
 fn (c &Checker) sv_runes() bool {
 	if c.svelte_module.on {
 		return true
@@ -406,15 +402,7 @@ fn (c &Checker) sv_runes() bool {
 	if config_runes >= 0 {
 		return config_runes == 1
 	}
-	for i, n in doc.es.nodes {
-		if n.typ == .identifier {
-			name := doc.es.string_of(i, .name) or { continue }
-			if name in sv_rune_names {
-				return true
-			}
-		}
-	}
-	return false
+	return doc.runes_by_code()
 }
 
 // SvelteKitFileType is svelteKitFileType (getSvelteKitFileTypeFromFilePath).

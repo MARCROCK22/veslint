@@ -9,11 +9,12 @@ import treesitter
 import tsparse
 import tsgo
 
-// svelte.config.js as svelte-eslint-parser 1.10.1 reads it (src/svelte-config/): without running
+// svelte.config.js as svelte-eslint-parser 1.13.0 reads it (src/svelte-config/): without running
 // it. From the linted file's directory up (the root excluded), the first `svelte.config.js` is
 // parsed and its `export default` evaluated statically: literals, identifiers bound by a `const`
 // (destructuring and defaults included) and object literals (spreads included); anything else is
-// unknown. Only two things are taken from it: compilerOptions.runes (as a boolean) and kit.files
+// unknown. What is taken from it: compilerOptions.runes (as a boolean),
+// compilerOptions.experimental.async (a boolean; `customRenderer` is read by no rule) and kit.files
 // (when wholly static), whose `routes` getSvelteContext reads. parserOptions.svelteConfig, when
 // given, replaces the file (which is then not read). svelte-eslint-parser hands the result to the
 // rules in svelteParseContext.svelteConfig: getSvelteContext's routes, the compiler options of
@@ -25,7 +26,7 @@ import tsgo
 // SvelteConfigValues is what the rules read of svelteParseContext.svelteConfig.
 struct SvelteConfigValues {
 	// runes: compilerOptions.runes (-1 unset, 0 false, 1 true); routes: kit.files.routes ('' when
-	// not a string); async: compilerOptions.experimental.async (parserOptions.svelteConfig only).
+	// not a string); async: compilerOptions.experimental.async.
 	runes  int = -1
 	routes string
 	async  bool
@@ -226,11 +227,26 @@ fn (v SvcfgValue) get(key string) ?SvcfgValue {
 	return none
 }
 
-// SvcfgEval is an Evaluated: a literal (`value`) or an object literal (its node).
+// SvcfgEval is an Evaluated: a literal (`value`) or an object literal (its node), without the
+// properties `omitted` when it is the rest of a pattern (`rest` in `const {a, ...rest} = obj`).
 struct SvcfgEval {
 	is_object bool
 	value     SvcfgValue
 	node      int = -1
+	omitted   []string
+}
+
+enum SvcfgState as u8 {
+	found
+	maybe   // it is not known whether the object has the property
+	absent  // the object surely does not have it
+	unknown // the object surely has it, but its value is unknown
+}
+
+// SvcfgFound is what is known of a property of an object.
+struct SvcfgFound {
+	state SvcfgState
+	value SvcfgEval
 }
 
 // SvcfgDef is a definition of a name in the config's scopes: a `Variable` one has its declarator
@@ -243,19 +259,17 @@ struct SvcfgDef {
 	name       int = -1
 }
 
-struct SvcfgCacheEntry {
-	found bool
-	value SvcfgEval
-}
-
 struct SvcfgEvaluator {
 mut:
 	t &estree.EsTree = unsafe { nil }
-	// cached: EvaluatedObject's cache, by object node and key (a null result included).
-	cached map[string]SvcfgCacheEntry
+	// cached: the properties of the objects, by object node and key; statics: the static objects
+	// (`none` for one that is not, and for one being evaluated: a cyclic object).
+	cached  map[string]SvcfgFound
+	statics map[int]?SvcfgValue
 	// tracked: getIdentifierDefinitions' map.
 	tracked map[int][]SvcfgDef
-	depth   int
+	// resolving: the names being evaluated (a variable that refers to itself is unknown).
+	resolving map[int]bool
 }
 
 // config is parseAst and parseSvelteConfigExpression.
@@ -277,12 +291,22 @@ fn (mut ev SvcfgEvaluator) config() SvelteConfigValues {
 		return SvelteConfigValues{}
 	}
 	mut runes := -1
+	mut async := false
 	if compiler := ev.property(evaluated, 'compilerOptions') {
 		if compiler.is_object {
 			if r := ev.property(compiler, 'runes') {
 				if value := ev.static_of(r) {
 					if value.kind !in [.undefined, .null] {
 						runes = if value.truthy() { 1 } else { 0 }
+					}
+				}
+			}
+			if experimental := ev.property(compiler, 'experimental') {
+				if experimental.is_object {
+					if option := ev.property(experimental, 'async') {
+						if value := ev.static_of(option) {
+							async = value.kind == .boolean && value.b
+						}
 					}
 				}
 			}
@@ -305,6 +329,7 @@ fn (mut ev SvcfgEvaluator) config() SvelteConfigValues {
 	return SvelteConfigValues{
 		runes:  runes
 		routes: routes
+		async:  async
 	}
 }
 
@@ -376,51 +401,37 @@ fn (mut ev SvcfgEvaluator) expression(i int) ?SvcfgEval {
 	}
 }
 
-// with_cache is EvaluatedObject.withCache.
-fn (mut ev SvcfgEvaluator) with_cache(object int, key string, value_node int) ?SvcfgEval {
-	cache_key := '${object}:${key}'
-	if entry := ev.cached[cache_key] {
-		return if entry.found { entry.value } else { none }
-	}
-	result := ev.expression(value_node)
-	ev.cached[cache_key] = if r := result {
-		SvcfgCacheEntry{
-			found: true
-			value: r
-		}
-	} else {
-		SvcfgCacheEntry{}
-	}
-	return result
-}
-
 // property is EvaluatedObject.getProperty: the value of the last property with that key (from
-// spreads too), unknown when a key cannot be told, undefined when there is none.
+// spreads too), none when it is unknown, undefined when there is none.
 fn (mut ev SvcfgEvaluator) property(object SvcfgEval, key string) ?SvcfgEval {
-	cache_key := '${object.node}:${key}'
-	if entry := ev.cached[cache_key] {
-		return if entry.found { entry.value } else { none }
+	found := ev.find_property(object, key)
+	return match found.state {
+		.found { found.value }
+		.absent { SvcfgEval{} }
+		.maybe, .unknown { none }
 	}
-	result := ev.property_uncached(object.node, key)
-	ev.cached[cache_key] = if r := result {
-		SvcfgCacheEntry{
-			found: true
-			value: r
-		}
-	} else {
-		SvcfgCacheEntry{}
-	}
-	return result
 }
 
-fn (mut ev SvcfgEvaluator) property_uncached(node int, key string) ?SvcfgEval {
-	ev.depth++
-	defer {
-		ev.depth--
+fn (mut ev SvcfgEvaluator) find_property(object SvcfgEval, key string) SvcfgFound {
+	if key in object.omitted {
+		return SvcfgFound{
+			state: .absent
+		}
 	}
-	if ev.depth > 200 {
-		return none
+	cache_key := '${object.node}:${key}'
+	if found := ev.cached[cache_key] {
+		return found
 	}
+	// A cyclic lookup gives unknown.
+	ev.cached[cache_key] = SvcfgFound{
+		state: .maybe
+	}
+	found := ev.scan_property(object.node, key)
+	ev.cached[cache_key] = found
+	return found
+}
+
+fn (mut ev SvcfgEvaluator) scan_property(node int, key string) SvcfgFound {
 	t := ev.t
 	properties := t.list(node, .properties) or { []int{} }
 	mut unknown := false
@@ -433,15 +444,29 @@ fn (mut ev SvcfgEvaluator) property_uncached(node int, key string) ?SvcfgEval {
 					continue
 				}
 				if name == key {
-					return ev.expression(t.node(prop, .value) or { -1 })
+					value := ev.expression(t.node(prop, .value) or { -1 }) or {
+						return SvcfgFound{
+							state: .unknown
+						}
+					}
+					return SvcfgFound{
+						value: value
+					}
 				}
 			}
 			.spread_element {
 				if evaluated := ev.expression(t.node(prop, .argument) or { -1 }) {
 					if evaluated.is_object {
-						if value := ev.property(evaluated, key) {
-							return value
+						found := ev.find_property(evaluated, key)
+						if found.state == .absent {
+							continue
 						}
+						if found.state != .maybe {
+							return found
+						}
+					} else if evaluated.value.kind in [.null, .undefined] {
+						// Spreading `null` or `undefined` adds no properties.
+						continue
 					}
 				}
 				unknown = true
@@ -449,13 +474,12 @@ fn (mut ev SvcfgEvaluator) property_uncached(node int, key string) ?SvcfgEval {
 			else {}
 		}
 	}
-	if unknown {
-		return none
+	return SvcfgFound{
+		state: if unknown { .maybe } else { .absent }
 	}
-	return SvcfgEval{}
 }
 
-// key_of is EvaluatedObject.getKey.
+// key_of is getPropertyKey.
 fn (mut ev SvcfgEvaluator) key_of(prop int) ?string {
 	t := ev.t
 	key := t.node(prop, .key) or { return none }
@@ -473,21 +497,39 @@ fn (mut ev SvcfgEvaluator) static_of(e SvcfgEval) ?SvcfgValue {
 	if !e.is_object {
 		return e.value
 	}
-	ev.depth++
-	defer {
-		ev.depth--
+	if e.node !in ev.statics {
+		// A cyclic object gives unknown.
+		ev.statics[e.node] = ?SvcfgValue(none)
+		ev.statics[e.node] = ev.evaluate_static(e.node)
 	}
-	if ev.depth > 200 {
-		return none
+	value := (ev.statics[e.node] or { return none })?
+	if e.omitted.len == 0 {
+		return value
 	}
+	mut keys := []string{}
+	mut values := []SvcfgValue{}
+	for k, name in value.keys {
+		if name !in e.omitted {
+			keys << name
+			values << value.values[k]
+		}
+	}
+	return SvcfgValue{
+		kind:   .object
+		keys:   keys
+		values: values
+	}
+}
+
+fn (mut ev SvcfgEvaluator) evaluate_static(node int) ?SvcfgValue {
 	t := ev.t
 	mut keys := []string{}
 	mut values := []SvcfgValue{}
-	for prop in t.list(e.node, .properties) or { []int{} } {
+	for prop in t.list(node, .properties) or { []int{} } {
 		match t.typ(prop) {
 			.property {
 				name := ev.key_of(prop)?
-				evaluated := ev.with_cache(e.node, name, t.node(prop, .value) or { -1 })?
+				evaluated := ev.expression(t.node(prop, .value) or { -1 })?
 				value := ev.static_of(evaluated)?
 				svcfg_assign(mut keys, mut values, name, value)
 			}
@@ -530,13 +572,6 @@ fn svcfg_assign(mut keys []string, mut values []SvcfgValue, key string, value Sv
 
 // identifier is parseIdentifier.
 fn (mut ev SvcfgEvaluator) identifier(i int) ?SvcfgEval {
-	ev.depth++
-	defer {
-		ev.depth--
-	}
-	if ev.depth > 200 {
-		return none
-	}
 	t := ev.t
 	defs := ev.definitions(i)
 	if defs.len != 1 {
@@ -549,92 +584,175 @@ fn (mut ev SvcfgEvaluator) identifier(i int) ?SvcfgEval {
 	if !def.variable || def.kind != 'const' {
 		return none
 	}
+	if ev.resolving[def.name] {
+		return none
+	}
+	ev.resolving[def.name] = true
+	defer {
+		ev.resolving.delete(def.name)
+	}
+	return ev.variable(def)
+}
+
+// variable is resolveVariable: the value of a name of a declarator.
+fn (mut ev SvcfgEvaluator) variable(def SvcfgDef) ?SvcfgEval {
+	t := ev.t
 	init := t.node(def.declarator, .init) or { return none }
 	mut result := ev.expression(init)?
-	id := t.node(def.declarator, .id) or { return none }
-	for step in ev.pattern_path(def.name, id) or { []SvcfgStep{} } {
-		if !step.assignment {
-			if !result.is_object {
-				return none
+	path := ev.pattern_path(def.name, t.node(def.declarator, .id) or { return none })
+	if path.state != .found {
+		return none
+	}
+	for step in path.steps {
+		match step.kind {
+			.member {
+				if !result.is_object {
+					return none
+				}
+				result = ev.property(result, step.member)?
 			}
-			result = ev.property(result, step.member)?
-		} else if !result.is_object && result.value.kind == .undefined {
-			result = ev.expression(t.node(step.node, .right) or { -1 })?
+			.assignment {
+				if !result.is_object && result.value.kind == .undefined {
+					result = ev.expression(t.node(step.node, .right) or { -1 })?
+				}
+			}
+			.rest {
+				if !result.is_object {
+					return none
+				}
+				mut omitted := result.omitted.clone()
+				omitted << step.omitted
+				result = SvcfgEval{
+					...result
+					omitted: omitted
+				}
+			}
 		}
 	}
 	return result
 }
 
-// SvcfgStep is a step of parsePatternAssign: a member (by name) or a default value (its
-// AssignmentPattern node).
+enum SvcfgStepKind as u8 {
+	member
+	assignment
+	rest
+}
+
+// SvcfgStep is a step of parsePatternAssign: a member (by name), a default value (its
+// AssignmentPattern node) or the rest of an object (without the names `omitted`).
 struct SvcfgStep {
-	member     string
-	assignment bool
-	node       int = -1
+	kind    SvcfgStepKind
+	member  string
+	node    int = -1
+	omitted []string
+}
+
+// SvcfgPath is what parsePatternAssign gives: the path, that the pattern does not have the name
+// (`absent`) or that the path is unknown.
+struct SvcfgPath {
+	state SvcfgState
+	steps []SvcfgStep
+}
+
+fn (p SvcfgPath) after(step SvcfgStep) SvcfgPath {
+	mut steps := [step]
+	steps << p.steps
+	return SvcfgPath{
+		steps: steps
+	}
+}
+
+const svcfg_no_path = SvcfgPath{
+	state: .absent
+}
+const svcfg_unknown_path = SvcfgPath{
+	state: .unknown
 }
 
 // pattern_path is parsePatternAssign: the path from the pattern `root` to the name `target`.
-fn (ev &SvcfgEvaluator) pattern_path(target int, root int) ?[]SvcfgStep {
+fn (mut ev SvcfgEvaluator) pattern_path(target int, root int) SvcfgPath {
 	t := ev.t
 	if root == target {
-		return []SvcfgStep{}
+		return SvcfgPath{}
+	}
+	if root < 0 {
+		return svcfg_unknown_path
 	}
 	match t.typ(root) {
 		.identifier {
-			return none
+			return svcfg_no_path
 		}
 		.assignment_pattern {
-			left := ev.pattern_path(target, t.node(root, .left) or { return none })?
-			mut out := [SvcfgStep{
-				assignment: true
-				node:       root
-			}]
-			out << left
-			return out
+			left := ev.pattern_path(target, t.node(root, .left) or { -1 })
+			if left.state != .found {
+				return left
+			}
+			return left.after(SvcfgStep{
+				kind: .assignment
+				node: root
+			})
 		}
 		.object_pattern {
+			mut omitted := []string{}
+			mut unknown_key := false
 			for prop in t.list(root, .properties) or { []int{} } {
-				if t.typ(prop) != .property {
+				if t.typ(prop) == .property {
+					name := ev.key_of(prop)
+					if key := name {
+						omitted << key
+					} else {
+						unknown_key = true
+					}
+					value := ev.pattern_path(target, t.node(prop, .value) or { -1 })
+					if value.state == .absent {
+						continue
+					}
+					member := name or { return svcfg_unknown_path }
+					if value.state != .found {
+						return svcfg_unknown_path
+					}
+					return value.after(SvcfgStep{
+						member: member
+					})
+				}
+				value := ev.pattern_path(target, t.node(prop, .argument) or { -1 })
+				if value.state == .absent {
 					continue
 				}
-				key := t.node(prop, .key) or { continue }
-				computed := t.flag(prop, .computed) or { false }
-				name := if !computed && t.typ(key) == .identifier {
-					t.string_of(key, .name) or { '' }
-				} else if t.typ(key) == .literal {
-					ev.literal(key).key_string()
-				} else {
-					''
+				if value.state != .found || unknown_key {
+					return svcfg_unknown_path
 				}
-				if name == '' {
-					continue
-				}
-				// The first property with a name decides (upstream returns from it).
-				value := ev.pattern_path(target, t.node(prop, .value) or { -1 })?
-				mut out := [SvcfgStep{
-					member: name
-				}]
-				out << value
-				return out
+				return value.after(SvcfgStep{
+					kind:    .rest
+					omitted: omitted
+				})
 			}
-			return none
+			return svcfg_no_path
 		}
 		.array_pattern {
 			for index, element in t.list(root, .elements) or { []int{} } {
 				if element < 0 {
 					continue
 				}
-				value := ev.pattern_path(target, element)?
-				mut out := [SvcfgStep{
+				value := ev.pattern_path(target, element)
+				if value.state == .absent {
+					continue
+				}
+				// An array rest gives an array, which is not evaluated.
+				if value.state != .found || t.typ(element) == .rest_element {
+					return svcfg_unknown_path
+				}
+				return value.after(SvcfgStep{
 					member: index.str()
-				}]
-				out << value
-				return out
+				})
 			}
-			return none
+			return svcfg_no_path
+		}
+		.rest_element {
+			return ev.pattern_path(target, t.node(root, .argument) or { -1 })
 		}
 		else {
-			return none
+			return svcfg_unknown_path
 		}
 	}
 }
