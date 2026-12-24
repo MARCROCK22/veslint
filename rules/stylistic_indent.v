@@ -8,7 +8,7 @@ import time
 import treesitter { Ident }
 import x.json2
 
-// Port of the `@stylistic/indent` rule of @stylistic/eslint-plugin 6.0.1 (rules/indent/indent.ts
+// Port of the `@stylistic/indent` rule of @stylistic/eslint-plugin 6.1.1 (rules/indent/indent.ts
 // and its utils: the OffsetStorage of the desired offsets of the tokens, TokenInfo, the handlers of
 // the node listeners and the validator), with all its options and its fixes. Tokens and comments
 // are their index in SourceTokens.all; offsets are bytes of the source (ESLint's are UTF-16 units:
@@ -48,7 +48,7 @@ const sti_known_nodes = ['AssignmentExpression', 'AssignmentPattern', 'ArrayExpr
 	'TSInterfaceBody', 'TSInterfaceDeclaration', 'TSInterfaceHeritage', 'TSImportEqualsDeclaration',
 	'TSLiteralType', 'TSMappedType', 'TSMethodSignature', 'TSModuleBlock', 'TSModuleDeclaration',
 	'TSNonNullExpression', 'TSParameterProperty', 'TSPropertySignature', 'TSQualifiedName', 'TSRestType',
-	'TSThisType', 'TSTupleType', 'TSTypeAliasDeclaration', 'TSTypeAnnotation', 'TSTypeLiteral',
+	'TSThisType', 'TSTupleType', 'TSTypeAliasDeclaration', 'TSTypeAnnotation', 'TSTypeAssertion', 'TSTypeLiteral',
 	'TSTypeOperator', 'TSTypeParameter', 'TSTypeParameterDeclaration', 'TSTypeParameterInstantiation',
 	'TSTypeReference', 'Decorator']
 
@@ -1307,7 +1307,11 @@ fn sti_last_char_start(text string) int {
 
 // add_element_list_indent ports addElementListIndent.
 fn (mut s StiState) add_element_list_indent(elements []int, start int, end int, offset StiOff) {
-	if start < 0 || end < 0 || s.same_line(start, end) {
+	if start < 0 || end < 0 {
+		return
+	}
+	if s.same_line(start, end) {
+		s.set_offset(end, start, 0)
 		return
 	}
 	// Offset every token in the list by one level (mainly for comments; the others are overridden).
@@ -2109,11 +2113,13 @@ fn (mut s StiState) enter(node int, mut findings []Finding) {
 			if s.type_name(s.parent(node)) in ['FunctionDeclaration', 'FunctionExpression'] {
 				return
 			}
-			colon := s.first_token(node)
-			if colon < 0 {
+			// The annotation of a type predicate starts at the type itself, without a delimiter.
+			delimiter := s.first_token(node)
+			if delimiter < 0 || s.value(delimiter) !in [':', '=>']
+				|| s.all[delimiter].kind != .punctuator {
 				return
 			}
-			s.set_offset(s.token_after(s.all[colon].end, .any, ''), colon, 1)
+			s.set_offset(s.token_after(s.all[delimiter].end, .any, ''), delimiter, 1)
 		}
 		.ts_type_alias_declaration {
 			if annotation := t.node(node, .type_annotation) {
@@ -2179,6 +2185,11 @@ fn (mut s StiState) enter(node int, mut findings []Finding) {
 			if default_ := t.node(node, .default_) {
 				s.check_assignment_operator(s.token_before(t.nodes[default_].start, .eq, ''))
 			}
+		}
+		.ts_type_assertion {
+			annotation := t.node(node, .type_annotation) or { return }
+			s.add_element_list_indent([annotation], s.first_token(node), s.token_after(t.nodes[annotation].end,
+				.value, '>'), StiOff{.number, 1})
 		}
 		.ts_type_parameter_declaration, .ts_type_parameter_instantiation {
 			params := t.list(node, .params) or { []int{} }

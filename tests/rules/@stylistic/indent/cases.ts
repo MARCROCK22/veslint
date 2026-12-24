@@ -453,3 +453,65 @@ line ${1} template`, {
 });
 
 using res = { [Symbol.dispose]() {} };
+
+// 6.1: type assertions, the annotation of a type predicate, and what follows a list on one line.
+const asserted = <
+    string
+>first;
+const asserted2 = <
+        string
+    >first;
+const asserted3 = <{
+    a: string;
+        b: number;
+}>first;
+const asserted4 = <Array<
+    string
+>>first;
+const asserted5 = <string>
+    first;
+
+function predicate(value: unknown): value is
+    string {
+    return typeof value === 'string';
+}
+function predicate2(value: unknown): value is {
+    a: string;
+        b: number;
+} {
+    return !!value;
+}
+function predicate3(value: unknown): asserts value is
+        string {}
+declare function predicate4(
+    value: unknown,
+): value is string
+    | number;
+const predicate5 = (value: unknown): value is
+    string => !!value;
+
+first.a().b(
+    1,
+    2,
+);
+first.a(1, 2)
+    .b(3)
+    .c({
+        d: 4,
+    });
+first
+    .a([1, 2]).b(function () {
+        return 1;
+    });
+first.a({ b: 1 }).c(
+        2,
+);
+sink([1, 2], {
+    a: 1,
+}, [3, 4]
+);
+sink(first(1), [
+    2,
+])
+    .a();
+export { asserted, asserted2, asserted3, asserted4, asserted5, predicate, predicate2, predicate3, predicate4, predicate5 };
