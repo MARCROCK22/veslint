@@ -962,7 +962,7 @@ fn svelte_syntax_problem(doc &svelte.Document) ?SyntaxProblem {
 	diagnostics := tsgo.syntax_errors(doc.pre_u16, doc.options.jsx && !doc.virtual_error)
 	if diagnostics.len > 0 {
 		if doc.inserted_line_breaks && diagnostics[0].pos <= doc.utf16(doc.src.len) {
-			loc := doc.lc.loc_u16(diagnostics[0].pos)
+			loc := doc.loc(doc.byte_offset(diagnostics[0].pos))
 			return SyntaxProblem{diagnostics[0].text, loc.line, loc.column}
 		}
 		line, column := ts_line_and_character(doc.pre_u16, diagnostics[0].pos)

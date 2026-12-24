@@ -123,7 +123,11 @@ const svcfg_cases = [
 		code: 'export default {compilerOptions: {runes: true, ...{runes: unknownThing}}}'
 	},
 	SvcfgCase{
-		code: 'export default {compilerOptions: {runes: true, ...unknownThing}}'
+		code:  'export default {compilerOptions: {runes: true, ...unknownThing}}'
+		runes: 1
+	},
+	SvcfgCase{
+		code: 'export default {compilerOptions: {...unknownThing}}'
 	},
 	// The rest of a pattern, computed keys, array patterns.
 	SvcfgCase{
@@ -131,7 +135,7 @@ const svcfg_cases = [
 		routes: 'r'
 	},
 	SvcfgCase{
-		code:  "const {'kit': kit, ...{compilerOptions}} = {compilerOptions: {runes: false}, kit: 1}; export default {compilerOptions}"
+		code:  "const {'kit': kit, a: {b, ...rest}} = {a: {b: 1, runes: false}, kit: 1}; export default {compilerOptions: rest}"
 		runes: 0
 	},
 	SvcfgCase{

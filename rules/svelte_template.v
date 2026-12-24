@@ -376,6 +376,10 @@ fn sv_file_type(path string) SvelteFileType {
 	}
 }
 
+// sv_rune_names are the names of the runes (runeSymbols).
+const sv_rune_names = ['\$state', '\$derived', '\$effect', '\$props', '\$bindable', '\$inspect',
+	'\$host']
+
 // sv_runes is svelteParseContext.runes of the file being linted, as getSvelteContext gives it (the
 // installed Svelte is 5): a component's from parserOptions.svelteFeatures.runes, else from
 // `<svelte:options runes={…}>`, else from the svelteConfig's compilerOptions.runes

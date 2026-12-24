@@ -231,8 +231,7 @@ fn (c &Checker) vmaxlen_svelte_range(l &VmaxlenLines) []int {
 		return [first, last]
 	}
 	if comments.len > 0 {
-		return [c.vmaxlen_line(l, comments[0].start),
-			c.vmaxlen_line(l, comments.last().end)]
+		return [c.vmaxlen_line(l, comments[0].start), c.vmaxlen_line(l, comments.last().end)]
 	}
 	return []
 }
