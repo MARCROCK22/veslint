@@ -446,7 +446,7 @@ A case is written as ESLint 10's RuleTester runs it: the tester's configuration 
 - `messages`: those of the published rule, which the generator checks are the source's.
 
 The rules that wrap a rule of ESLint Stylistic take it from the `@stylistic/eslint-plugin` they find
-from the current directory when the plugin loads (6.0.1, in the clone's node_modules), and ESLint
+from the current directory when the plugin loads (6.1.1, in the clone's node_modules), and ESLint
 core's without it; comma-style's and func-call-spacing's tests expect what the version of ESLint
 Stylistic and of Node (19, 20, 22 and later) give, eqeqeq's and jsx-uses-vars' what that of ESLint
 gives (10.17.0). Fixtures of html-indent and script-indent become cases (the valid text, and the

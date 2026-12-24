@@ -33,7 +33,7 @@ try {
   process.exit(2);
 }
 // eslint-plugin-vue makes its wrappers of ESLint Stylistic's rules when it loads, with the
-// @stylistic/eslint-plugin it finds from the current directory (6.0.1, in the clone's node_modules
+// @stylistic/eslint-plugin it finds from the current directory (6.1.1, in the clone's node_modules
 // that tools/gen_upstream_cases.mjs makes), and ESLint core's without it: it loads in the clone's root.
 export const CWD = fs.realpathSync(VUE);
 process.chdir(CWD);
