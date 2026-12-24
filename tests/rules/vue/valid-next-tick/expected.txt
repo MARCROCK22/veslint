@@ -4,3 +4,8 @@ tests/rules/vue/valid-next-tick/cases.vue:14:5	vue/valid-next-tick	tooManyParame
 tests/rules/vue/valid-next-tick/cases.vue:15:11	vue/valid-next-tick	eitherAwaitOrCallback	Either await the Promise or pass a callback function to `nextTick`.
 tests/rules/vue/valid-next-tick/cases.vue:20:43	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.
 tests/rules/vue/valid-next-tick/define/cases.ts:7:5	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:6:30	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:7:17	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:10:5	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:11:5	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:15:5	vue/valid-next-tick	missingCallbackOrAwait	Await the Promise returned by `nextTick` or pass a callback function.

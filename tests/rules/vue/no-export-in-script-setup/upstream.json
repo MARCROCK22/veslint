@@ -1,4 +1,4 @@
-{"rule": "vue/no-export-in-script-setup", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-export-in-script-setup.test.ts"],
+{"rule": "vue/no-export-in-script-setup", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-export-in-script-setup.test.ts"],
 "messages": {"forbidden":"`<script setup>` cannot contain ES module exports."},
 "cases": [
 {"id":"no-export-in-script-setup/v0","kind":"valid","code":"\n      <script>\n      export * from 'foo'\n      export default {}\n      export class A {}\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":6,"sourceType":"module"},"sfc":true,"script":"js"},

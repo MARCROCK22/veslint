@@ -10,7 +10,7 @@ import json2
 import time
 import tsgo
 
-// The wrapper rules of eslint-plugin-vue 10.12.1 (`vue/<rule>`: lib/utils/index.ts's wrapCoreRule
+// The wrapper rules of eslint-plugin-vue 10.14.0 (`vue/<rule>`: lib/utils/index.ts's wrapCoreRule
 // and wrapStylisticOrCoreRule): a rule of ESLint core or of ESLint Stylistic run on the
 // expressions of the template. veslint runs its own port of that rule (the `base`) on each
 // template expression, its snippet (vue.Snippet: the code vue-eslint-parser parses, with the
@@ -664,7 +664,7 @@ fn vue_wrap_of(rule string) VueWrap {
 		}
 		vue_operator_linebreak {
 			VueWrap{
-				base: vue_wrap_operator_linebreak
+				base: stylistic_operator_linebreak
 			}
 		}
 		vue_array_bracket_newline {
@@ -927,7 +927,6 @@ fn vue_wrap_core_message(rule string, f Finding) Finding {
 
 // The bases veslint has no rule of its own for (run by vue_wrap_base).
 const vue_wrap_camelcase = 'camelcase'
-const vue_wrap_operator_linebreak = '@stylistic/operator-linebreak'
 const vue_wrap_array_bracket_newline = '@stylistic/array-bracket-newline'
 const vue_wrap_array_element_newline = '@stylistic/array-element-newline'
 const vue_wrap_no_console = 'vue/no-console:base'
@@ -937,9 +936,6 @@ fn (mut c Checker) vue_wrap_base(base string, root C.vt_node, abs_path string, m
 	return match base {
 		vue_wrap_no_console { c.vue_wrap_no_console_base(root, abs_path, mut stats)! }
 		vue_wrap_camelcase { c.lint_camelcase_base(root, abs_path, mut stats)! }
-		vue_wrap_operator_linebreak {
-			c.lint_stylistic_operator_linebreak(root, abs_path, mut stats)!
-		}
 		vue_wrap_array_bracket_newline {
 			c.lint_stylistic_array_bracket_newline(root, abs_path, mut stats)!
 		}

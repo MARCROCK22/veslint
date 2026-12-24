@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-async-in-computed-properties` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-async-in-computed-properties` rule of eslint-plugin-vue 10.14.0 (option
 // `ignoredObjectNames`): an async getter, `await`, Promise method, `new Promise`, timer or
 // `nextTick` directly in the getter of a computed property of a Vue object or of a `computed(…)`
 // (in a Vue object, or in `<script setup>` for a file that has it).

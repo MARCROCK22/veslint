@@ -1,4 +1,4 @@
-{"rule": "vue/html-indent", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/html-indent.test.ts"],
+{"rule": "vue/html-indent", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/html-indent.test.ts"],
 "messages": {},
 "cases": [
 {"id":"html-indent/v0","kind":"valid","code":"<!--call-expression-04.vue-->\n<template>\n  <div\n    v-bind:d=\"\n      f(1, 2,\n        3, 4)\n    \"\n  ></div>\n</template>\n","filename":"call-expression-04.vue","parser":"vue-eslint-parser","parserOptions":{"ecmaFeatures":{"globalReturn":true}},"languageOptions":{"ecmaVersion":2020},"sfc":true,"script":"none"},

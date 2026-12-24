@@ -189,10 +189,139 @@ declare const type: unknown, namespace: unknown, module: unknown, global: unknow
 (type);
 (namespace).valueOf();
 (module)['exports'];
-// TypeScript reads `infer M[]` as `infer (M[])`: veslint keeps these parentheses (@stylistic removes
-// them, and the code no longer parses).
+// TypeScript reads `infer M[]` as `infer (M[])`: since 6.1 @stylistic keeps these parentheses, as
+// veslint does.
 type ElementOf<T> = T extends (infer M)[] ? M : never;
 type FirstOf<T> = T extends (infer M)['first'] ? M : never;
 // These may go.
 type Inner<T> = T extends Array<(infer M)> ? M : never;
 type KeysOf<T> = (keyof T)[];
+// 6.1: `infer` with a constraint.
+type Constrained<T> = T extends ((infer M extends string)) ? M : never;
+type ConstrainedArray<T> = T extends (infer M extends string)[] ? M : never;
+type ConstrainedUnion<T> = T extends (infer M extends string) | number ? M : never;
+type InferUnion<T> = T extends (infer M) | number ? M : never;
+// Instantiation expressions: what follows the parenthesis decides.
+declare function make<T>(value?: T): any;
+declare let other: any;
+export const i1 = (make<string>);
+export const i2 = ((make<string>));
+export const i3 = (make<string>)();
+export const i4 = (make<string>)(1);
+export const i5 = (make<string>).name;
+export const i6 = (make<string>)?.name;
+export const i7 = (make<string>)?.(1);
+export const i8 = (make<string>)?.['name'];
+export const i9 = (make<string>)['name'];
+export const i10 = (make<string>) + other;
+export const i11 = (make<string>) - other;
+export const i12 = (make<string>) < other;
+export const i13 = (make<string>) > other;
+export const i14 = (make<string>) >= other;
+export const i15 = (make<string>) * other;
+export const i16 = (make<string>) || other;
+export const i17 = (make<string>) as any;
+export const i18 = (make<string>) in other;
+export const i19 = (make<string>)!;
+export const i20 = (make<string>)`text`;
+export const i21 = new (make<string>)();
+export const i22 = new (make<string>);
+export const i23 = [(make<string>), (make<string>)];
+export const i24 = { a: (make<string>) };
+export const i25 = other ? (make<string>) : (make<number>);
+make((make<string>));
+i1 === (make<string>);
+export const i26 = (make<string>)
+(other);
+for (const value of (make<string>)) make(value);
+export const i27 = ((make<string>))();
+export const i28 = ((make<string>)).name;
+// The line break after `return`, `throw` and `yield`.
+export function returns(a: any, b: any) {
+	if (a) return (
+		a
+	);
+	if (b) return (a
+		+ b);
+	if (a === 1) return (
+		// comment
+		a
+	);
+	if (a === 2) return (
+		(a)
+	);
+	if (a === 3) return (((
+		a)));
+	if (a === 4) return (
+		a
+	) + b;
+	if (a === 5) return (
+		a
+	).name;
+	if (a === 6) return (
+		a, b
+	);
+	if (a === 7) return (a) + (
+		b
+	);
+	if (a === 8) return (
+		a && b
+	) || b;
+	if (a === 9) return /* comment */ (
+		a
+	);
+	if (a === 10) return ( /* comment
+		*/ a);
+	return (a);
+}
+export function throws(a: any) {
+	if (a) throw (
+		a
+	);
+	if (a === 1) throw ((
+		a
+	));
+	if (a === 2) throw (
+		a
+	).name;
+	throw (a);
+}
+export function* yields(a: any): any {
+	yield (
+		a
+	);
+	yield ((
+		a
+	));
+	yield (
+		a
+	).name;
+	yield* (
+		a
+	);
+	const x = yield (a);
+	return x;
+}
+// A leading `|` or `&` in the parentheses.
+type Lead1 = 'a' | (| 'b' | 'c');
+type Lead2 = | (| 'a' | 'b') | 'c';
+type Lead3 = A1 & (& B1 & C1);
+type Lead4 = 'a' | (
+	| 'b'
+	| 'c'
+);
+type Lead5 = 'a' | (/* comment */ | 'b' | 'c');
+type Lead6 = 'a' | (| /* comment */ 'b' | 'c');
+type Lead7 = 'a' | (& B1 & C1);
+type Lead8 = 'a' | ((| 'b' | 'c'));
+type Lead9 = (| 'a' | 'b');
+type A1 = { a: 1 };
+type B1 = { b: 1 };
+type C1 = { c: 1 };
+// import.defer: its first parenthesis is the one of the call.
+export const lazy1 = import(('node:fs'));
+export const lazy2 = import((String('node:fs')), {});
+export const lazy3 = import.defer(('node:fs'));
+export const lazy4 = import.defer('node:fs');
+export type { Constrained, ConstrainedArray, ConstrainedUnion, InferUnion };
+export type { Lead1, Lead2, Lead3, Lead4, Lead5, Lead6, Lead7, Lead8, Lead9 };

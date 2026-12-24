@@ -1,4 +1,4 @@
-{"rule": "vue/no-negated-v-if-condition", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-negated-v-if-condition.test.ts"],
+{"rule": "vue/no-negated-v-if-condition", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-negated-v-if-condition.test.ts"],
 "messages": {"negatedCondition":"Unexpected negated condition in v-if with v-else."},
 "cases": [
 {"id":"no-negated-v-if-condition/v0","kind":"valid","code":"\n      <template>\n        <div v-if=\"!foo\">Content</div>\n      </template>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

@@ -356,6 +356,9 @@ tests/rules/@stylistic/comma-spacing/cases.ts:58:25	@stylistic/comma-spacing	mis
 tests/rules/@stylistic/comma-spacing/cases.ts:58:31	@stylistic/comma-spacing	missing	A space is required after ','.	fix	1719	1719	 	end	58	32
 tests/rules/@stylistic/comma-spacing/cases.ts:59:24	@stylistic/comma-spacing	unexpected	There should be no space before ','.	fix	1747	1748		end	59	25
 tests/rules/@stylistic/comma-spacing/cases.ts:59:30	@stylistic/comma-spacing	unexpected	There should be no space before ','.	fix	1753	1754		end	59	31
+tests/rules/@stylistic/comma-spacing/cases.ts:62:59	@stylistic/comma-spacing	unexpected	There should be no space before ','.	fix	1966	1967		end	62	60
+tests/rules/@stylistic/comma-spacing/cases.ts:62:87	@stylistic/comma-spacing	unexpected	There should be no space before ','.	fix	1994	1995		end	62	88
+tests/rules/@stylistic/comma-spacing/cases.ts:62:90	@stylistic/comma-spacing	unexpected	There should be no space before ','.	fix	1997	1998		end	62	91
 tests/rules/@stylistic/comma-spacing/neither/cases.ts:7:7	@stylistic/comma-spacing	unexpected	There should be no space before ','.	fix	139	140		end	7	8
 tests/rules/@stylistic/comma-spacing/neither/cases.ts:7:7	@stylistic/comma-spacing	unexpected	There should be no space after ','.	fix	141	142		end	7	8
 tests/rules/@stylistic/comma-spacing/neither/cases.ts:8:7	@stylistic/comma-spacing	unexpected	There should be no space before ','.	fix	151	152		end	8	8

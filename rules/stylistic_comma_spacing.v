@@ -5,7 +5,7 @@ import treesitter { node_kind }
 import time
 import x.json2
 
-// Port of the `@stylistic/comma-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/comma-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`before`, false by default, and `after`, true by default) and its fixes.
 
 const scmsp_messages = {

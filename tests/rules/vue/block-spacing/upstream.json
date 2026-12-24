@@ -1,4 +1,4 @@
-{"rule": "vue/block-spacing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/block-spacing.test.ts"],
+{"rule": "vue/block-spacing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/block-spacing.test.ts"],
 "messages": {"missing":"Requires a space {{location}} '{{token}}'.","extra":"Unexpected space(s) {{location}} '{{token}}'."},
 "cases": [
 {"id":"block-spacing/v0","kind":"valid","code":"<template><div :attr=\"function foo() { return true; }\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

@@ -147,3 +147,12 @@ type Ksp6D = {
   longer: 2;
 };
 export type { Ksp6A, Ksp6B, Ksp6C, Ksp6D };
+// The options of an import type are an object expression.
+export type ImportOptions1 = import('./data.json', {with: {type: 'json'}}).Name<string>;
+export type ImportOptions2 = typeof import( './data.json' , { with :{ 'type' : 'json' ,} ,} );
+export type ImportOptions3 = import('./data.json', {
+  with: {
+      'resolution-mode': 'import'
+  } });
+export type ImportOptions4 = import('./data.json', { with: { type: 'json', mode:'x',
+    other  : 'y' } });

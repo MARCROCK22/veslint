@@ -1,4 +1,4 @@
-{"rule": "vue/prefer-single-event-payload", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/prefer-single-event-payload.test.ts"],
+{"rule": "vue/prefer-single-event-payload", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/prefer-single-event-payload.test.ts"],
 "messages": {"preferSinglePayload":"Pass a single payload object instead of multiple arguments when emitting the \"{{name}}\" event.","preferSinglePayloadInDeclaration":"Declare a single payload parameter instead of multiple parameters for the \"{{name}}\" event."},
 "cases": [
 {"id":"prefer-single-event-payload/v0","kind":"valid","code":"\n      <template>\n        <div @click=\"$emit('change')\" />\n      </template>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

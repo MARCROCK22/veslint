@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/define-macros-order` rule of eslint-plugin-vue 10.12.1 (options `order`, by
+// Port of the `vue/define-macros-order` rule of eslint-plugin-vue 10.14.0 (options `order`, by
 // default ["defineProps", "defineEmits"], and `defineExposeLast`): the statements of the
 // compiler macros (and of other calls the order names) of `<script setup>` must come first, in
 // that order, with the fix that moves them; with `defineExposeLast`, defineExpose must be the last

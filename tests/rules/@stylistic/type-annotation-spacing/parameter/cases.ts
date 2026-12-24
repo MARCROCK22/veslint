@@ -73,3 +73,15 @@ const o1 = { m(x :number) :void {} };
 for (const d1 of [] as number[]) {}
 export const e1 = (x? : number) :void => {};
 let i1: { a :number; b ? : string };
+// 6.1: the token after the colon, a parenthesis or a comment, and not the type.
+let j1 :( string );
+let j2:/* comment */ string;
+let j3: /* comment */ (string);
+let j4:((() => void));
+let j5:   ( /* comment */ string);
+let j6:// comment
+	string;
+let j7: // comment
+	string;
+function j8(x:(string), y?:(number), z ?: ( boolean )):(void) {}
+type T12 = { a:(string); b?:/* c */ number; readonly [K: string]:( unknown ) };

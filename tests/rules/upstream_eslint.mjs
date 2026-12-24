@@ -36,7 +36,7 @@ const SEYFERT_PLUGIN = path.join(ROOT, 'build/upstream/seyfert/node_modules/@sli
 const seyfert = fs.existsSync(SEYFERT_PLUGIN) ? require(SEYFERT_PLUGIN).plugin : null;
 const unicorn = (await import(require.resolve('eslint-plugin-unicorn'))).default;
 const stylistic = (await import(require.resolve('@stylistic/eslint-plugin'))).default;
-// eslint-plugin-perfectionist 5.13.0, outside build/eval (tests/upstream/README.md).
+// eslint-plugin-perfectionist 5.14.0, outside build/eval (tests/upstream/README.md).
 const perfectionist = (await import(path.join(ROOT, 'build/upstream/perfectionist-deps/node_modules/eslint-plugin-perfectionist/dist/index.js'))).default;
 // The rules of @marcrock22/eslintcf (`marcrock/*`), as build/eval has them.
 const marcrock = (await import(path.join(NM, '@marcrock22/eslint/dist/rules/_.js'))).default;

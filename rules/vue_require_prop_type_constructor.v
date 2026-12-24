@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-prop-type-constructor` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/require-prop-type-constructor` rule of eslint-plugin-vue 10.14.0 (no
 // options): a type of an object prop (its value, an item of it, or its `type`) that is a string,
 // a template, a binary or an update expression, with the fix that writes a string's text as the
 // constructor.

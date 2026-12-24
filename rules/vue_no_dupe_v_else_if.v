@@ -3,7 +3,7 @@ module rules
 import time
 import vue
 
-// Port of the `vue/no-dupe-v-else-if` rule of eslint-plugin-vue 10.12.1: the condition of a
+// Port of the `vue/no-dupe-v-else-if` rule of eslint-plugin-vue 10.14.0: the condition of a
 // `v-else-if` (or one of its `&&` operands) that a previous condition of its `v-if` /
 // `v-else-if` chain covers (as ESLint's no-dupe-else-if: equal tokens, `||` and `&&` commutative).
 

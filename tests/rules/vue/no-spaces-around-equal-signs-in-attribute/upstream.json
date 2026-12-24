@@ -1,4 +1,4 @@
-{"rule": "vue/no-spaces-around-equal-signs-in-attribute", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-spaces-around-equal-signs-in-attribute.test.ts"],
+{"rule": "vue/no-spaces-around-equal-signs-in-attribute", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-spaces-around-equal-signs-in-attribute.test.ts"],
 "messages": {"unexpectedSpaces":"Unexpected spaces found around equal signs."},
 "cases": [
 {"id":"no-spaces-around-equal-signs-in-attribute/v0","kind":"valid","code":"<template><div attr=\"value\" /></template>","parser":"vue-eslint-parser","sfc":true,"script":"none"},

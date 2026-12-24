@@ -1,0 +1,538 @@
+tests/rules/@stylistic/curly-newline/always/cases.ts:2:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	68	68	\n	end	2	19
+tests/rules/@stylistic/curly-newline/always/cases.ts:2:19	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	68	68	\n	end	2	20
+tests/rules/@stylistic/curly-newline/always/cases.ts:3:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	89	89	\n	end	3	20
+tests/rules/@stylistic/curly-newline/always/cases.ts:3:21	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	90	90	\n	end	3	22
+tests/rules/@stylistic/curly-newline/always/cases.ts:4:16	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	108	108	\n	end	4	17
+tests/rules/@stylistic/curly-newline/always/cases.ts:4:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	113	113	\n	end	4	23
+tests/rules/@stylistic/curly-newline/always/cases.ts:5:16	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	131	131	\n	end	5	17
+tests/rules/@stylistic/curly-newline/always/cases.ts:5:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	141	141	\n	end	5	28
+tests/rules/@stylistic/curly-newline/always/cases.ts:6:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	161	161	\n	end	6	19
+tests/rules/@stylistic/curly-newline/always/cases.ts:6:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	176	176	\n	end	6	35
+tests/rules/@stylistic/curly-newline/always/cases.ts:11:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	234	234	\n	end	11	8
+tests/rules/@stylistic/curly-newline/always/cases.ts:12:22	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	258	258	\n	end	12	23
+tests/rules/@stylistic/curly-newline/always/cases.ts:14:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	283	283	\n	end	14	19
+tests/rules/@stylistic/curly-newline/always/cases.ts:15:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	294	294	\n	end	15	8
+tests/rules/@stylistic/curly-newline/always/cases.ts:16:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	end	16	21
+tests/rules/@stylistic/curly-newline/always/cases.ts:16:33	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	end	16	34
+tests/rules/@stylistic/curly-newline/always/cases.ts:20:22	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	end	20	23
+tests/rules/@stylistic/curly-newline/always/cases.ts:20:44	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	end	20	45
+tests/rules/@stylistic/curly-newline/always/cases.ts:21:27	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	444	444	\n	end	21	28
+tests/rules/@stylistic/curly-newline/always/cases.ts:24:27	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	521	521	\n	end	24	28
+tests/rules/@stylistic/curly-newline/always/cases.ts:24:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	527	527	\n	end	24	35
+tests/rules/@stylistic/curly-newline/always/cases.ts:25:24	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	553	553	\n	end	25	25
+tests/rules/@stylistic/curly-newline/always/cases.ts:25:30	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	558	558	\n	end	25	31
+tests/rules/@stylistic/curly-newline/always/cases.ts:26:42	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	602	602	\n	end	26	43
+tests/rules/@stylistic/curly-newline/always/cases.ts:28:21	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	630	630	\n	end	28	22
+tests/rules/@stylistic/curly-newline/always/cases.ts:28:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	635	635	\n	end	28	28
+tests/rules/@stylistic/curly-newline/always/cases.ts:30:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	687	687	\n	end	30	15
+tests/rules/@stylistic/curly-newline/always/cases.ts:32:31	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	751	751	\n	end	32	32
+tests/rules/@stylistic/curly-newline/always/cases.ts:32:37	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	756	756	\n	end	32	38
+tests/rules/@stylistic/curly-newline/always/cases.ts:32:48	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	768	768	\n	end	32	49
+tests/rules/@stylistic/curly-newline/always/cases.ts:32:59	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	778	778	\n	end	32	60
+tests/rules/@stylistic/curly-newline/always/cases.ts:32:71	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	791	791	\n	end	32	72
+tests/rules/@stylistic/curly-newline/always/cases.ts:33:17	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	814	814	\n	end	33	18
+tests/rules/@stylistic/curly-newline/always/cases.ts:33:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	823	823	\n	end	33	28
+tests/rules/@stylistic/curly-newline/always/cases.ts:34:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	835	835	\n	end	34	9
+tests/rules/@stylistic/curly-newline/always/cases.ts:34:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	840	840	\n	end	34	15
+tests/rules/@stylistic/curly-newline/always/cases.ts:34:21	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	848	848	\n	end	34	22
+tests/rules/@stylistic/curly-newline/always/cases.ts:34:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	853	853	\n	end	34	28
+tests/rules/@stylistic/curly-newline/always/cases.ts:36:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	870	870	\n	end	36	8
+tests/rules/@stylistic/curly-newline/always/cases.ts:36:14	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	878	878	\n	end	36	15
+tests/rules/@stylistic/curly-newline/always/cases.ts:38:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	893	893	\n	end	38	9
+tests/rules/@stylistic/curly-newline/always/cases.ts:38:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	898	898	\n	end	38	15
+tests/rules/@stylistic/curly-newline/always/cases.ts:38:28	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	913	913	\n	end	38	29
+tests/rules/@stylistic/curly-newline/always/cases.ts:38:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	918	918	\n	end	38	35
+tests/rules/@stylistic/curly-newline/always/cases.ts:41:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	953	953	\n	end	41	19
+tests/rules/@stylistic/curly-newline/always/cases.ts:41:24	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	958	958	\n	end	41	25
+tests/rules/@stylistic/curly-newline/always/cases.ts:42:4	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	964	964	\n	end	42	5
+tests/rules/@stylistic/curly-newline/always/cases.ts:42:10	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	969	969	\n	end	42	11
+tests/rules/@stylistic/curly-newline/always/cases.ts:44:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	992	992	\n	end	44	8
+tests/rules/@stylistic/curly-newline/always/cases.ts:45:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1024	1024	\n	end	45	21
+tests/rules/@stylistic/curly-newline/always/cases.ts:45:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1030	1030	\n	end	45	28
+tests/rules/@stylistic/curly-newline/always/cases.ts:46:23	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1055	1055	\n	end	46	24
+tests/rules/@stylistic/curly-newline/always/cases.ts:48:29	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1092	1092	\n	end	48	30
+tests/rules/@stylistic/curly-newline/always/cases.ts:48:36	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1098	1098	\n	end	48	37
+tests/rules/@stylistic/curly-newline/always/cases.ts:50:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1117	1117	\n	end	50	8
+tests/rules/@stylistic/curly-newline/always/cases.ts:51:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1130	1130	\n	end	51	12
+tests/rules/@stylistic/curly-newline/always/cases.ts:51:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1140	1140	\n	end	51	23
+tests/rules/@stylistic/curly-newline/always/cases.ts:52:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1154	1154	\n	end	52	13
+tests/rules/@stylistic/curly-newline/always/cases.ts:52:33	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1174	1174	\n	end	52	34
+tests/rules/@stylistic/curly-newline/always/cases.ts:54:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1200	1200	\n	end	54	12
+tests/rules/@stylistic/curly-newline/always/cases.ts:54:17	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1205	1205	\n	end	54	18
+tests/rules/@stylistic/curly-newline/always/cases.ts:55:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1218	1218	\n	end	55	12
+tests/rules/@stylistic/curly-newline/always/cases.ts:57:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1244	1244	\n	end	57	13
+tests/rules/@stylistic/curly-newline/always/cases.ts:57:18	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1249	1249	\n	end	57	19
+tests/rules/@stylistic/curly-newline/always/cases.ts:57:20	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1251	1251	\n	end	57	21
+tests/rules/@stylistic/curly-newline/always/cases.ts:58:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1265	1265	\n	end	58	13
+tests/rules/@stylistic/curly-newline/always/cases.ts:58:13	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1265	1265	\n	end	58	14
+tests/rules/@stylistic/curly-newline/always/cases.ts:59:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1279	1279	\n	end	59	13
+tests/rules/@stylistic/curly-newline/always/cases.ts:59:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1280	1280	\n	end	59	15
+tests/rules/@stylistic/curly-newline/always/cases.ts:63:14	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1332	1332	\n	end	63	15
+tests/rules/@stylistic/curly-newline/always/cases.ts:63:24	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1341	1341	\n	end	63	25
+tests/rules/@stylistic/curly-newline/always/cases.ts:64:5	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1348	1348	\n	end	64	6
+tests/rules/@stylistic/curly-newline/always/cases.ts:64:11	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1353	1353	\n	end	64	12
+tests/rules/@stylistic/curly-newline/always/cases.ts:64:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1362	1362	\n	end	64	20
+tests/rules/@stylistic/curly-newline/always/cases.ts:64:25	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1367	1367	\n	end	64	26
+tests/rules/@stylistic/curly-newline/always/cases.ts:64:35	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1378	1378	\n	end	64	36
+tests/rules/@stylistic/curly-newline/always/cases.ts:64:41	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1383	1383	\n	end	64	42
+tests/rules/@stylistic/curly-newline/always/cases.ts:66:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1397	1397	\n	end	66	8
+tests/rules/@stylistic/curly-newline/always/cases.ts:66:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1410	1410	\n	end	66	20
+tests/rules/@stylistic/curly-newline/always/cases.ts:70:1	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1437	1437	\n	end	70	2
+tests/rules/@stylistic/curly-newline/always/cases.ts:70:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1442	1442	\n	end	70	8
+tests/rules/@stylistic/curly-newline/always/cases.ts:72:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1452	1452	\n	end	72	8
+tests/rules/@stylistic/curly-newline/always/cases.ts:73:1	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1455	1455	\n	end	73	2
+tests/rules/@stylistic/curly-newline/always/cases.ts:73:3	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1457	1457	\n	end	73	4
+tests/rules/@stylistic/curly-newline/always/cases.ts:73:9	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1462	1462	\n	end	73	10
+tests/rules/@stylistic/curly-newline/always/cases.ts:73:11	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1464	1464	\n	end	73	12
+tests/rules/@stylistic/curly-newline/always/cases.ts:74:13	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1479	1479	\n	end	74	14
+tests/rules/@stylistic/curly-newline/always/cases.ts:74:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1479	1479	\n	end	74	15
+tests/rules/@stylistic/curly-newline/always/cases.ts:75:9	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1490	1490	\n	end	75	10
+tests/rules/@stylistic/curly-newline/always/cases.ts:75:17	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1497	1497	\n	end	75	18
+tests/rules/@stylistic/curly-newline/always/cases.ts:76:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1509	1509	\n	end	76	11
+tests/rules/@stylistic/curly-newline/always/cases.ts:78:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1535	1535	\n	end	78	11
+tests/rules/@stylistic/curly-newline/always/cases.ts:78:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1544	1544	\n	end	78	20
+tests/rules/@stylistic/curly-newline/always/cases.ts:78:25	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1549	1549	\n	end	78	26
+tests/rules/@stylistic/curly-newline/always/cases.ts:78:36	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1561	1561	\n	end	78	37
+tests/rules/@stylistic/curly-newline/always/cases.ts:78:42	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1566	1566	\n	end	78	43
+tests/rules/@stylistic/curly-newline/always/cases.ts:78:75	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1600	1600	\n	end	78	76
+tests/rules/@stylistic/curly-newline/always/cases.ts:78:82	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1606	1606	\n	end	78	83
+tests/rules/@stylistic/curly-newline/always/cases.ts:79:21	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1628	1628	\n	end	79	22
+tests/rules/@stylistic/curly-newline/always/cases.ts:80:25	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1655	1655	\n	end	80	26
+tests/rules/@stylistic/curly-newline/always/cases.ts:80:33	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1662	1662	\n	end	80	34
+tests/rules/@stylistic/curly-newline/always/cases.ts:81:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1695	1695	\n	end	81	12
+tests/rules/@stylistic/curly-newline/always/cases.ts:81:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1705	1705	\n	end	81	23
+tests/rules/@stylistic/curly-newline/always/cases.ts:81:24	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1707	1707	\n	end	81	25
+tests/rules/@stylistic/curly-newline/always/cases.ts:82:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1727	1727	\n	end	82	19
+tests/rules/@stylistic/curly-newline/always/cases.ts:82:26	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1734	1734	\n	end	82	27
+tests/rules/@stylistic/curly-newline/always/cases.ts:86:13	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1816	1816	\n	end	86	14
+tests/rules/@stylistic/curly-newline/always/cases.ts:86:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1836	1836	\n	end	86	35
+tests/rules/@stylistic/curly-newline/always/cases.ts:88:42	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1894	1894	\n	end	88	43
+tests/rules/@stylistic/curly-newline/always/cases.ts:89:14	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1910	1910	\n	end	89	15
+tests/rules/@stylistic/curly-newline/always/cases.ts:89:15	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1910	1910	\n	end	89	16
+tests/rules/@stylistic/curly-newline/always/cases.ts:90:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1932	1932	\n	end	90	21
+tests/rules/@stylistic/curly-newline/always/cases.ts:90:45	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1956	1956	\n	end	90	46
+tests/rules/@stylistic/curly-newline/always/cases.ts:91:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1978	1978	\n	end	91	21
+tests/rules/@stylistic/curly-newline/always/cases.ts:92:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2019	2019	\n	end	92	23
+tests/rules/@stylistic/curly-newline/always/cases.ts:93:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	2029	2029	\n	end	93	9
+tests/rules/@stylistic/curly-newline/always/cases.ts:93:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2047	2047	\n	end	93	28
+tests/rules/@stylistic/curly-newline/always/cases.ts:94:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	2068	2068	\n	end	94	20
+tests/rules/@stylistic/curly-newline/always/cases.ts:94:30	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2078	2078	\n	end	94	31
+tests/rules/@stylistic/curly-newline/bom/cases.ts:2:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	18	19		end	2	2
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:2:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	68	68	\n	end	2	19
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:2:19	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	68	68	\n	end	2	20
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:3:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	89	89	\n	end	3	20
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:3:21	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	90	90	\n	end	3	22
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:4:16	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	108	108	\n	end	4	17
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:4:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	113	113	\n	end	4	23
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:5:16	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	131	131	\n	end	5	17
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:5:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	141	141	\n	end	5	28
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:6:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	161	161	\n	end	6	19
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:6:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	176	176	\n	end	6	35
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:11:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	234	234	\n	end	11	8
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:12:22	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	258	258	\n	end	12	23
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:14:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	283	283	\n	end	14	19
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:15:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	294	294	\n	end	15	8
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:16:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	end	16	21
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:16:33	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	end	16	34
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:20:22	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	end	20	23
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:20:44	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	end	20	45
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:21:27	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	444	444	\n	end	21	28
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:24:27	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	521	521	\n	end	24	28
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:24:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	527	527	\n	end	24	35
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:25:24	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	553	553	\n	end	25	25
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:25:30	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	558	558	\n	end	25	31
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:26:42	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	602	602	\n	end	26	43
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:29:36	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	673	676		end	29	37
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:32:48	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	768	768	\n	end	32	49
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:32:59	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	778	778	\n	end	32	60
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:32:71	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	791	791	\n	end	32	72
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:35:8	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	863	866		end	35	9
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:37:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	882	883		end	37	2
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:38:41	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	926	929		end	38	42
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:40:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	932	933		end	40	2
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:43:4	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	985	988		end	43	5
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:47:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1060	1061		end	47	2
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:49:10	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1110	1113		end	49	11
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:53:12	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1188	1191		end	53	13
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:56:3	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1227	1230		end	56	4
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:60:12	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	end	60	13
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:62:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1315	1316		end	62	2
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:65:5	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1390	1393		end	65	6
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:67:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1415	1416		end	67	2
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:67:11	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1427	1430		end	67	12
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:69:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1433	1434		end	69	2
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:71:1	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1445	1448		end	71	2
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:74:13	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1479	1479	\n	end	74	14
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:74:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1479	1479	\n	end	74	15
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:75:9	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1490	1490	\n	end	75	10
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:75:17	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1497	1497	\n	end	75	18
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:76:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1509	1509	\n	end	76	11
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:78:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1535	1535	\n	end	78	11
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:78:36	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1561	1561	\n	end	78	37
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:78:42	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1566	1566	\n	end	78	43
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:78:75	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1600	1600	\n	end	78	76
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:78:82	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1606	1606	\n	end	78	83
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:79:21	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1628	1628	\n	end	79	22
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:80:25	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1655	1655	\n	end	80	26
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:80:33	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1662	1662	\n	end	80	34
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:81:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1695	1695	\n	end	81	12
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:81:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1705	1705	\n	end	81	23
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:81:24	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1707	1707	\n	end	81	25
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:82:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1727	1727	\n	end	82	19
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:82:26	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1734	1734	\n	end	82	27
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:88:42	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1894	1894	\n	end	88	43
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:91:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1978	1978	\n	end	91	21
+tests/rules/@stylistic/curly-newline/by-node-functions/cases.ts:92:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2019	2019	\n	end	92	23
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:10:21	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	227	230		end	10	22
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:13:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	262	263		end	13	2
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:22:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	end	22	2
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:27:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	606	607		end	27	2
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:29:36	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	673	676		end	29	37
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:33:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	796	797		end	33	2
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:34:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	835	835	\n	end	34	9
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:34:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	840	840	\n	end	34	15
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:36:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	870	870	\n	end	36	8
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:37:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	882	883		end	37	2
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:38:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	893	893	\n	end	38	9
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:38:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	898	898	\n	end	38	15
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:38:28	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	913	913	\n	end	38	29
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:38:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	918	918	\n	end	38	35
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:38:41	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	926	929		end	38	42
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:40:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	932	933		end	40	2
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:42:4	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	964	964	\n	end	42	5
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:42:10	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	969	969	\n	end	42	11
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:44:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	992	992	\n	end	44	8
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:46:23	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1055	1055	\n	end	46	24
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:49:10	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1110	1113		end	49	11
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:51:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1130	1130	\n	end	51	12
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:51:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1140	1140	\n	end	51	23
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:52:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1154	1154	\n	end	52	13
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:52:33	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1174	1174	\n	end	52	34
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:56:3	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1227	1230		end	56	4
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:57:20	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1251	1251	\n	end	57	21
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:58:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1265	1265	\n	end	58	13
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:58:13	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1265	1265	\n	end	58	14
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:59:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1279	1279	\n	end	59	13
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:59:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1280	1280	\n	end	59	15
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:63:14	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1332	1332	\n	end	63	15
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:63:24	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1341	1341	\n	end	63	25
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:64:5	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1348	1348	\n	end	64	6
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:64:11	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1353	1353	\n	end	64	12
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:66:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1397	1397	\n	end	66	8
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:67:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1415	1416		end	67	2
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:70:1	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1437	1437	\n	end	70	2
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:70:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1442	1442	\n	end	70	8
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:72:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1452	1452	\n	end	72	8
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:73:1	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1455	1455	\n	end	73	2
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:73:3	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1457	1457	\n	end	73	4
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:73:9	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1462	1462	\n	end	73	10
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:73:11	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1464	1464	\n	end	73	12
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:77:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1522	1523		end	77	2
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:80:53	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1683	1686		end	80	54
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:87:14	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1852	1855		end	87	15
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:93:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	2029	2029	\n	end	93	9
+tests/rules/@stylistic/curly-newline/by-node/cases.ts:93:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2047	2047	\n	end	93	28
+tests/rules/@stylistic/curly-newline/cases.ts:10:21	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	227	230		end	10	22
+tests/rules/@stylistic/curly-newline/cases.ts:13:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	262	263		end	13	2
+tests/rules/@stylistic/curly-newline/cases.ts:22:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	end	22	2
+tests/rules/@stylistic/curly-newline/cases.ts:27:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	606	607		end	27	2
+tests/rules/@stylistic/curly-newline/cases.ts:29:36	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	673	676		end	29	37
+tests/rules/@stylistic/curly-newline/cases.ts:33:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	796	797		end	33	2
+tests/rules/@stylistic/curly-newline/cases.ts:35:8	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	863	866		end	35	9
+tests/rules/@stylistic/curly-newline/cases.ts:37:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	882	883		end	37	2
+tests/rules/@stylistic/curly-newline/cases.ts:43:4	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	985	988		end	43	5
+tests/rules/@stylistic/curly-newline/cases.ts:47:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1060	1061		end	47	2
+tests/rules/@stylistic/curly-newline/cases.ts:49:10	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1110	1113		end	49	11
+tests/rules/@stylistic/curly-newline/cases.ts:53:12	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1188	1191		end	53	13
+tests/rules/@stylistic/curly-newline/cases.ts:56:3	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1227	1230		end	56	4
+tests/rules/@stylistic/curly-newline/cases.ts:65:5	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1390	1393		end	65	6
+tests/rules/@stylistic/curly-newline/cases.ts:67:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1415	1416		end	67	2
+tests/rules/@stylistic/curly-newline/cases.ts:71:1	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1445	1448		end	71	2
+tests/rules/@stylistic/curly-newline/cases.ts:77:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1522	1523		end	77	2
+tests/rules/@stylistic/curly-newline/cases.ts:80:53	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1683	1686		end	80	54
+tests/rules/@stylistic/curly-newline/cases.ts:87:14	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1852	1855		end	87	15
+tests/rules/@stylistic/curly-newline/crlf/cases.ts:1:14	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	14	14	\n	end	1	15
+tests/rules/@stylistic/curly-newline/crlf/cases.ts:4:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	45	45	\n	end	4	8
+tests/rules/@stylistic/curly-newline/crlf/cases.ts:6:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	78	78	\n	end	6	9
+tests/rules/@stylistic/curly-newline/crlf/cases.ts:6:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	83	83	\n	end	6	15
+tests/rules/@stylistic/curly-newline/crlf/cases.ts:8:9	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	110	110	\n	end	8	10
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:6:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	161	161	\n	end	6	19
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:6:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	176	176	\n	end	6	35
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:7:19	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	197	200		end	7	20
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:9:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	203	204		end	9	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:10:21	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	227	230		end	10	22
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:13:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	262	263		end	13	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:14:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	283	283	\n	end	14	19
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:15:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	294	294	\n	end	15	8
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:22:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	end	22	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:27:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	606	607		end	27	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:29:36	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	673	676		end	29	37
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:33:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	796	797		end	33	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:35:8	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	863	866		end	35	9
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:37:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	882	883		end	37	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:38:41	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	926	929		end	38	42
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:40:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	932	933		end	40	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:43:4	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	985	988		end	43	5
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:47:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1060	1061		end	47	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:49:10	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1110	1113		end	49	11
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:56:3	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1227	1230		end	56	4
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:57:20	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1251	1251	\n	end	57	21
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:65:5	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1390	1393		end	65	6
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:67:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1415	1416		end	67	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:67:11	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1427	1430		end	67	12
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:69:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1433	1434		end	69	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:71:1	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1445	1448		end	71	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:77:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1522	1523		end	77	2
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:78:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1535	1535	\n	end	78	11
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:79:21	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1628	1628	\n	end	79	22
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:80:53	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1683	1686		end	80	54
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:87:14	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1852	1855		end	87	15
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:91:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1978	1978	\n	end	91	21
+tests/rules/@stylistic/curly-newline/min-elements-multiline/cases.ts:92:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2019	2019	\n	end	92	23
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:5:16	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	131	131	\n	end	5	17
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:5:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	141	141	\n	end	5	28
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:6:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	161	161	\n	end	6	19
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:6:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	176	176	\n	end	6	35
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:7:19	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	197	200		end	7	20
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:9:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	203	204		end	9	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:10:21	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	227	230		end	10	22
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:13:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	262	263		end	13	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:14:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	283	283	\n	end	14	19
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:15:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	294	294	\n	end	15	8
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:17:24	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	end	17	25
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:19:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	369	370		end	19	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:22:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	end	22	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:27:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	606	607		end	27	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:29:36	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	673	676		end	29	37
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:33:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	796	797		end	33	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:35:8	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	863	866		end	35	9
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:37:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	882	883		end	37	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:38:41	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	926	929		end	38	42
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:40:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	932	933		end	40	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:43:4	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	985	988		end	43	5
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:47:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1060	1061		end	47	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:49:10	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1110	1113		end	49	11
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:51:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1130	1130	\n	end	51	12
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:51:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1140	1140	\n	end	51	23
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:55:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1218	1218	\n	end	55	12
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:57:20	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1251	1251	\n	end	57	21
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:60:12	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	end	60	13
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:62:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1315	1316		end	62	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:65:5	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1390	1393		end	65	6
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:67:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1415	1416		end	67	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:67:11	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1427	1430		end	67	12
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:69:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1433	1434		end	69	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:71:1	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1445	1448		end	71	2
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:76:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1509	1509	\n	end	76	11
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:78:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1535	1535	\n	end	78	11
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:79:21	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1628	1628	\n	end	79	22
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:80:53	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1683	1686		end	80	54
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:88:42	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1894	1894	\n	end	88	43
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:91:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1978	1978	\n	end	91	21
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:92:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2019	2019	\n	end	92	23
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:93:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	2029	2029	\n	end	93	9
+tests/rules/@stylistic/curly-newline/min-elements/cases.ts:93:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2047	2047	\n	end	93	28
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:2:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	68	68	\n	end	2	19
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:2:19	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	68	68	\n	end	2	20
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:3:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	89	89	\n	end	3	20
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:3:21	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	90	90	\n	end	3	22
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:4:16	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	108	108	\n	end	4	17
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:4:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	113	113	\n	end	4	23
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:5:16	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	131	131	\n	end	5	17
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:5:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	141	141	\n	end	5	28
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:6:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	161	161	\n	end	6	19
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:6:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	176	176	\n	end	6	35
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:11:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	234	234	\n	end	11	8
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:12:22	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	258	258	\n	end	12	23
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:14:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	283	283	\n	end	14	19
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:15:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	294	294	\n	end	15	8
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:16:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	end	16	21
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:16:33	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	end	16	34
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:20:22	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	end	20	23
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:20:44	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	end	20	45
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:21:27	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	444	444	\n	end	21	28
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:24:27	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	521	521	\n	end	24	28
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:24:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	527	527	\n	end	24	35
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:25:24	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	553	553	\n	end	25	25
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:25:30	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	558	558	\n	end	25	31
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:26:42	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	602	602	\n	end	26	43
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:28:21	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	630	630	\n	end	28	22
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:28:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	635	635	\n	end	28	28
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:30:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	687	687	\n	end	30	15
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:32:31	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	751	751	\n	end	32	32
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:32:37	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	756	756	\n	end	32	38
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:32:48	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	768	768	\n	end	32	49
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:32:59	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	778	778	\n	end	32	60
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:32:71	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	791	791	\n	end	32	72
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:33:17	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	814	814	\n	end	33	18
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:33:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	823	823	\n	end	33	28
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:34:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	835	835	\n	end	34	9
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:34:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	840	840	\n	end	34	15
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:34:21	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	848	848	\n	end	34	22
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:34:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	853	853	\n	end	34	28
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:36:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	870	870	\n	end	36	8
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:36:14	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	878	878	\n	end	36	15
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:38:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	893	893	\n	end	38	9
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:38:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	898	898	\n	end	38	15
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:38:28	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	913	913	\n	end	38	29
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:38:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	918	918	\n	end	38	35
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:41:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	953	953	\n	end	41	19
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:41:24	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	958	958	\n	end	41	25
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:42:4	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	964	964	\n	end	42	5
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:42:10	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	969	969	\n	end	42	11
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:44:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	992	992	\n	end	44	8
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:45:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1024	1024	\n	end	45	21
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:45:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1030	1030	\n	end	45	28
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:46:23	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1055	1055	\n	end	46	24
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:48:29	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1092	1092	\n	end	48	30
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:48:36	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1098	1098	\n	end	48	37
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:50:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1117	1117	\n	end	50	8
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:51:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1130	1130	\n	end	51	12
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:51:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1140	1140	\n	end	51	23
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:52:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1154	1154	\n	end	52	13
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:52:33	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1174	1174	\n	end	52	34
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:54:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1200	1200	\n	end	54	12
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:54:17	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1205	1205	\n	end	54	18
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:55:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1218	1218	\n	end	55	12
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:57:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1244	1244	\n	end	57	13
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:57:18	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1249	1249	\n	end	57	19
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:57:20	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1251	1251	\n	end	57	21
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:58:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1265	1265	\n	end	58	13
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:58:13	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1265	1265	\n	end	58	14
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:59:12	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1279	1279	\n	end	59	13
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:59:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1280	1280	\n	end	59	15
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:63:14	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1332	1332	\n	end	63	15
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:63:24	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1341	1341	\n	end	63	25
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:64:5	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1348	1348	\n	end	64	6
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:64:11	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1353	1353	\n	end	64	12
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:64:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1362	1362	\n	end	64	20
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:64:25	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1367	1367	\n	end	64	26
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:64:35	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1378	1378	\n	end	64	36
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:64:41	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1383	1383	\n	end	64	42
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:66:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1397	1397	\n	end	66	8
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:66:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1410	1410	\n	end	66	20
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:70:1	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1437	1437	\n	end	70	2
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:70:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1442	1442	\n	end	70	8
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:72:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1452	1452	\n	end	72	8
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:73:1	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1455	1455	\n	end	73	2
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:73:3	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1457	1457	\n	end	73	4
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:73:9	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1462	1462	\n	end	73	10
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:73:11	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1464	1464	\n	end	73	12
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:74:13	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1479	1479	\n	end	74	14
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:74:14	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1479	1479	\n	end	74	15
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:75:9	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1490	1490	\n	end	75	10
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:75:17	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1497	1497	\n	end	75	18
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:76:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1509	1509	\n	end	76	11
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:78:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1535	1535	\n	end	78	11
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:78:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1544	1544	\n	end	78	20
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:78:25	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1549	1549	\n	end	78	26
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:78:36	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1561	1561	\n	end	78	37
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:78:42	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1566	1566	\n	end	78	43
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:78:75	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1600	1600	\n	end	78	76
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:78:82	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1606	1606	\n	end	78	83
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:79:21	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1628	1628	\n	end	79	22
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:80:25	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1655	1655	\n	end	80	26
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:80:33	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1662	1662	\n	end	80	34
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:81:11	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1695	1695	\n	end	81	12
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:81:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1705	1705	\n	end	81	23
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:81:24	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1707	1707	\n	end	81	25
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:82:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1727	1727	\n	end	82	19
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:82:26	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1734	1734	\n	end	82	27
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:86:13	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1816	1816	\n	end	86	14
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:86:34	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1836	1836	\n	end	86	35
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:88:42	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1894	1894	\n	end	88	43
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:89:14	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1910	1910	\n	end	89	15
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:89:15	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1910	1910	\n	end	89	16
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:90:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1932	1932	\n	end	90	21
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:90:45	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1956	1956	\n	end	90	46
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:91:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1978	1978	\n	end	91	21
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:92:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2019	2019	\n	end	92	23
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:93:8	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	2029	2029	\n	end	93	9
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:93:27	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2047	2047	\n	end	93	28
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:94:19	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	2068	2068	\n	end	94	20
+tests/rules/@stylistic/curly-newline/min-zero-consistent/cases.ts:94:30	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2078	2078	\n	end	94	31
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:10:21	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	227	230		end	10	22
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:13:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	262	263		end	13	2
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:14:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	283	283	\n	end	14	19
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:15:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	294	294	\n	end	15	8
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:22:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	end	22	2
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:27:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	606	607		end	27	2
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:29:36	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	673	676		end	29	37
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:33:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	796	797		end	33	2
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:35:8	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	863	866		end	35	9
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:37:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	882	883		end	37	2
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:43:4	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	985	988		end	43	5
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:47:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1060	1061		end	47	2
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:49:10	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1110	1113		end	49	11
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:56:3	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1227	1230		end	56	4
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:57:20	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1251	1251	\n	end	57	21
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:65:5	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1390	1393		end	65	6
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:67:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1415	1416		end	67	2
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:71:1	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1445	1448		end	71	2
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:77:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1522	1523		end	77	2
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:78:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1535	1535	\n	end	78	11
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:79:21	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1628	1628	\n	end	79	22
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:80:53	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1683	1686		end	80	54
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:87:14	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1852	1855		end	87	15
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:91:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1978	1978	\n	end	91	21
+tests/rules/@stylistic/curly-newline/multiline-consistent/cases.ts:92:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2019	2019	\n	end	92	23
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:7:19	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	197	200		end	7	20
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:9:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	203	204		end	9	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:10:21	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	227	230		end	10	22
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:13:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	262	263		end	13	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:14:18	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	283	283	\n	end	14	19
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:15:7	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	294	294	\n	end	15	8
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:22:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	end	22	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:27:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	606	607		end	27	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:29:36	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	673	676		end	29	37
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:33:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	796	797		end	33	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:35:8	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	863	866		end	35	9
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:37:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	882	883		end	37	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:38:41	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	926	929		end	38	42
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:40:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	932	933		end	40	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:43:4	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	985	988		end	43	5
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:47:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1060	1061		end	47	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:49:10	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1110	1113		end	49	11
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:56:3	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1227	1230		end	56	4
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:57:20	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1251	1251	\n	end	57	21
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:65:5	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1390	1393		end	65	6
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:67:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1415	1416		end	67	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:67:11	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1427	1430		end	67	12
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:69:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1433	1434		end	69	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:71:1	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1445	1448		end	71	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:77:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1522	1523		end	77	2
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:78:10	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1535	1535	\n	end	78	11
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:79:21	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	1628	1628	\n	end	79	22
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:80:53	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1683	1686		end	80	54
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:87:14	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1852	1855		end	87	15
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:91:20	@stylistic/curly-newline	expectedLinebreakAfterOpeningBrace	Expected a line break after this opening brace.	fix	1978	1978	\n	end	91	21
+tests/rules/@stylistic/curly-newline/multiline/cases.ts:92:22	@stylistic/curly-newline	expectedLinebreakBeforeClosingBrace	Expected a line break before this closing brace.	fix	2019	2019	\n	end	92	23
+tests/rules/@stylistic/curly-newline/never/cases.ts:7:19	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	197	200		end	7	20
+tests/rules/@stylistic/curly-newline/never/cases.ts:9:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	203	204		end	9	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:10:21	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	227	230		end	10	22
+tests/rules/@stylistic/curly-newline/never/cases.ts:13:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	262	263		end	13	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:17:24	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	end	17	25
+tests/rules/@stylistic/curly-newline/never/cases.ts:19:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	369	370		end	19	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:22:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	end	22	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:27:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	606	607		end	27	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:29:36	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	673	676		end	29	37
+tests/rules/@stylistic/curly-newline/never/cases.ts:33:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	796	797		end	33	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:35:8	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	863	866		end	35	9
+tests/rules/@stylistic/curly-newline/never/cases.ts:37:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	882	883		end	37	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:38:41	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	926	929		end	38	42
+tests/rules/@stylistic/curly-newline/never/cases.ts:40:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	932	933		end	40	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:43:4	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	985	988		end	43	5
+tests/rules/@stylistic/curly-newline/never/cases.ts:47:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1060	1061		end	47	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:49:10	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1110	1113		end	49	11
+tests/rules/@stylistic/curly-newline/never/cases.ts:53:12	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1188	1191		end	53	13
+tests/rules/@stylistic/curly-newline/never/cases.ts:56:3	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1227	1230		end	56	4
+tests/rules/@stylistic/curly-newline/never/cases.ts:60:12	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	end	60	13
+tests/rules/@stylistic/curly-newline/never/cases.ts:62:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1315	1316		end	62	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:65:5	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1390	1393		end	65	6
+tests/rules/@stylistic/curly-newline/never/cases.ts:67:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1415	1416		end	67	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:67:11	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1427	1430		end	67	12
+tests/rules/@stylistic/curly-newline/never/cases.ts:69:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1433	1434		end	69	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:71:1	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1445	1448		end	71	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:77:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1522	1523		end	77	2
+tests/rules/@stylistic/curly-newline/never/cases.ts:80:53	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1683	1686		end	80	54
+tests/rules/@stylistic/curly-newline/never/cases.ts:87:14	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1852	1855		end	87	15

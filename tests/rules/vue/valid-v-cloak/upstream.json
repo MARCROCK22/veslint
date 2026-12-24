@@ -1,4 +1,4 @@
-{"rule": "vue/valid-v-cloak", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-v-cloak.test.ts"],
+{"rule": "vue/valid-v-cloak", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-v-cloak.test.ts"],
 "messages": {"unexpectedArgument":"'v-cloak' directives require no argument.","unexpectedModifier":"'v-cloak' directives require no modifier.","unexpectedValue":"'v-cloak' directives require no attribute value."},
 "cases": [
 {"id":"valid-v-cloak/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/html-quotes` rule of eslint-plugin-vue 10.12.1 (option "double", the default, or
+// Port of the `vue/html-quotes` rule of eslint-plugin-vue 10.14.0 (option "double", the default, or
 // "single", and `avoidEscape`): an attribute value not enclosed by the expected quotes (with
 // `avoidEscape`, a quoted value that holds the expected quote is left), fixed by enclosing its
 // content in them, the quotes of that kind inside written as `&quot;` or `&apos;`; nothing when

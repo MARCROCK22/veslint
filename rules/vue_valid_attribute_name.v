@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/valid-attribute-name` rule of eslint-plugin-vue 10.12.1 (no options): on an
+// Port of the `vue/valid-attribute-name` rule of eslint-plugin-vue 10.14.0 (no options): on an
 // element that is not a custom component, a plain attribute, or the static argument of a `v-bind`,
 // whose name is not an XML Name (xml-name-validator's `name`).
 

@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-import-compiler-macros` rule of eslint-plugin-vue 10.12.1 (no options): an
+// Port of the `vue/no-import-compiler-macros` rule of eslint-plugin-vue 10.14.0 (no options): an
 // import of a compiler macro from `vue`, `@vue/runtime-core` or `@vue/runtime-dom`, with the fix
 // that removes it (the declaration when it is its only specifier, else the specifier and a comma).
 

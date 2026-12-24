@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/padding-lines-in-component-definition` rule of eslint-plugin-vue 10.12.1
+// Port of the `vue/padding-lines-in-component-definition` rule of eslint-plugin-vue 10.14.0
 // (option "always", the default, "never", or `{betweenOptions, withinOption,
 // groupSingleLineProperties}`): blank lines between the options of a Vue object (or of
 // defineOptions) and between the items of an option (and of defineProps and defineEmits), with

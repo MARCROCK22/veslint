@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/list-style` rule of @stylistic/eslint-plugin 6.0.1 (rules/list-style),
+// Port of the `@stylistic/list-style` rule of @stylistic/eslint-plugin 6.1.1 (rules/list-style),
 // with its options (`empty`, `singleLine` with `spacing` and `maxItems`, `multiLine` with
 // `minItems`, and `overrides` by kind of bracket or by node type, or `"off"`) and its fixes: the
 // spaces inside the brackets of a list on one line, the line breaks between the items of a list on
@@ -42,19 +42,12 @@ fn sls_options(given []json2.Any) !SlsOptions {
 	options := sty_options(given, [
 		json2.Any({
 			'empty':      json2.Any('ignore')
+			// `spacing` defaults to "always" for `{}` and "never" for other brackets.
 			'singleLine': json2.Any({
-				'spacing':  json2.Any('never')
 				'maxItems': json2.Any(json2.Null{})
 			})
 			'multiLine':  json2.Any({
 				'minItems': json2.Any(0)
-			})
-			'overrides':  json2.Any({
-				'{}': json2.Any({
-					'singleLine': json2.Any({
-						'spacing': json2.Any('always')
-					})
-				})
 			})
 		}),
 	])
@@ -126,10 +119,13 @@ fn sls_resolve(options SlsOptions, paren_type string, node_type string) SlsConfi
 	if value := multi_line['minItems'] {
 		min_items = sty_option_count(value)
 	}
-	spacing := single_line['spacing'] or { json2.Any(json2.Null{}) }
+	mut spacing_always := paren_type == '{}'
+	if value := single_line['spacing'] {
+		spacing_always = value is string && value == 'always'
+	}
 	return SlsConfig{
 		empty:          empty
-		spacing_always: spacing is string && spacing == 'always'
+		spacing_always: spacing_always
 		max_items:      max_items
 		min_items:      min_items
 	}
@@ -375,7 +371,11 @@ fn (c &Checker) sls_check_key(mut ctx SlsCtx, paren_type string, node int, items
 
 // sls_value is the `value` of a token or of a comment.
 fn (c &Checker) sls_value(token SourceToken) string {
-	return if token.is_comment() { es_comment_value(c.token_text(token)) } else { c.sty_token_value(token) }
+	return if token.is_comment() {
+		es_comment_value(c.token_text(token))
+	} else {
+		c.sty_token_value(token)
+	}
 }
 
 fn (c &Checker) sls_report(prev SourceToken, next SourceToken, message_id string, has_fix bool, fix Fix) Finding {
@@ -438,6 +438,17 @@ fn (c &Checker) sls_check_empty_wrap(ctx SlsCtx, left SourceToken, right SourceT
 		right.start, replacement))
 }
 
+// sls_line_indent ports getLineIndent: the spaces and tabs at the start of the line of a token.
+fn (c &Checker) sls_line_indent(t &estree.EsTree, token SourceToken) string {
+	line, _ := t.line_column(token.start)
+	start := t.line_starts[line - 1]
+	mut end := start
+	for end < c.src.len && c.src[end] in [` `, `\t`] {
+		end++
+	}
+	return c.src[start..end]
+}
+
 // sls_check_wrap ports checkWrap.
 fn (c &Checker) sls_check_wrap(ctx SlsCtx, node int, items []int, left SourceToken, right SourceToken, config SlsConfig, mut findings []Finding) {
 	t := ctx.t
@@ -454,22 +465,31 @@ fn (c &Checker) sls_check_wrap(ctx SlsCtx, node int, items []int, left SourceTok
 		len >= config.min_items && !sty_same_line_offsets(t, left.end, first_start)
 	}
 	is_member_list := t.typ(node) in [.ts_interface_body, .ts_type_literal]
-	do_check := fn [c, ctx, t, need_wrap, items, is_member_list] (prev SourceToken, next SourceToken, mut findings []Finding) {
+	token_after_left := ctx.tokens.after(left.end, false) or { return }
+	do_check := fn [c, ctx, t, need_wrap, items, is_member_list, left, right, token_after_left] (prev SourceToken, next SourceToken, mut findings []Finding) {
 		if sty_same_line(t, prev, next) {
 			if !need_wrap {
 				return
 			}
 			has_fix := !ctx.tokens.comments_exist_between(prev.end, next.start)
-			findings << c.sls_report(prev, next, 'shouldWrap', has_fix, fix_insert_at(next.start,
-				'\n'))
+			indent := if next.start == right.start {
+				c.sls_line_indent(t, left)
+			} else if sty_same_line(t, left, token_after_left) {
+				''
+			} else {
+				c.sls_line_indent(t, token_after_left)
+			}
+			findings << c.sls_report(prev, next, 'shouldWrap', has_fix, fix_replace_range(prev.end,
+				next.start, '\n' + indent))
 		} else {
 			if need_wrap {
 				return
 			}
-			// safeReplaceTextBetween with getDelimiter.
+			// safeReplaceTextBetween with getDelimiter. No delimiter right after the opening
+			// brace: `{,a: 1}` does not parse.
 			has_fix := !ctx.tokens.comments_exist_between(prev.end, next.start)
 			mut replacement := ''
-			if items.len != 1 && is_member_list {
+			if items.len != 1 && prev.start != left.start && is_member_list {
 				value := c.token_text(prev)
 				if !(value.ends_with(',') || value.ends_with(';')) {
 					replacement = ','
@@ -479,29 +499,25 @@ fn (c &Checker) sls_check_wrap(ctx SlsCtx, node int, items []int, left SourceTok
 				next.start, replacement))
 		}
 	}
-	token_after_left := ctx.tokens.after(left.end, false) or { return }
 	do_check(left, token_after_left, mut findings)
 	for i, item in items {
 		if item < 0 {
 			continue
 		}
-		current_first := un_first_token(t, ctx.tokens, item, 0) or { continue }
+		mut index := source_tokens_index(ctx.tokens.tokens, t.nodes[item].start)
+		// The range of the item does not have the parentheses around it.
+		for index > 0 && ctx.tokens.tokens[index - 1].start != left.start
+			&& c.token_is(ctx.tokens.tokens[index - 1], '(') {
+			index--
+		}
+		if index <= 0 || index >= ctx.tokens.tokens.len {
+			continue
+		}
+		current_first := ctx.tokens.tokens[index]
 		if i == 0 && token_after_left.start == current_first.start {
 			continue
 		}
-		// getTokenBefore(currentItem, { filter: isNotOpeningParenToken || token === left }).
-		mut index := source_tokens_index(ctx.tokens.tokens, t.nodes[item].start) - 1
-		for index >= 0 {
-			token := ctx.tokens.tokens[index]
-			if !c.token_is(token, '(') || token.start == left.start {
-				break
-			}
-			index--
-		}
-		if index < 0 {
-			continue
-		}
-		do_check(ctx.tokens.tokens[index], current_first, mut findings)
+		do_check(ctx.tokens.tokens[index - 1], current_first, mut findings)
 	}
 	before_right := ctx.tokens.before(right.start, false) or { return }
 	do_check(before_right, right, mut findings)

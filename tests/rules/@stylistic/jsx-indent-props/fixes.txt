@@ -1,0 +1,200 @@
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:5:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 4.	fix	60	64	      	end	5	8
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:9:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 2.	fix	102	104	    	end	9	6
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:12:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 10 space characters but found 4.	fix	143	147	          	end	12	8
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:15:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 10 space characters but found 6.	fix	165	171	          	end	15	10
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:17:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 2.	fix	209	211	    	end	17	6
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:18:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	226	232	    	end	22	5
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:20:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 2.	fix	261	263	        	end	20	4
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:24:2	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 0.	fix	306	307	    	end	24	5
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:27:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 0.	fix	338	340	    	end	27	6
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:28:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 0.	fix	344	347	    	end	28	7
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:29:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 0.	fix	351	354	    	end	29	7
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:32:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 10 space characters but found 6.	fix	394	400	          	end	32	10
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:33:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 10 space characters but found 8.	fix	404	412	          	end	33	12
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:37:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 12 space characters but found 2.	fix	444	446	            	end	37	6
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:39:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 10 space characters but found 8.	fix	466	474	          	end	39	15
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:43:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 2.	fix	551	553	    	end	43	6
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:44:8	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 7.	fix	557	564	    	end	44	11
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:49:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 6.	fix	615	621	        	end	49	10
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:50:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 10.	fix	625	635	        	end	50	14
+tests/rules/@stylistic/jsx-indent-props/cases.tsx:52:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 6.	fix	653	659	        	end	52	21
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:5:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 4.	fix	64	68	      	end	5	8
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:9:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 2.	fix	110	112	    	end	9	6
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:12:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 10 space characters but found 4.	fix	154	158	          	end	12	8
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:15:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 10 space characters but found 6.	fix	179	185	          	end	15	10
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:17:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 2.	fix	225	227	    	end	17	6
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:18:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	243	249	    	end	22	5
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:20:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 2.	fix	280	282	        	end	20	4
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:24:2	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 0.	fix	329	330	    	end	24	5
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:27:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 0.	fix	364	366	    	end	27	6
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:28:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 0.	fix	371	374	    	end	28	7
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:29:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 0.	fix	379	382	    	end	29	7
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:32:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 10 space characters but found 6.	fix	425	431	          	end	32	10
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:33:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 10 space characters but found 8.	fix	436	444	          	end	33	12
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:37:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 12 space characters but found 2.	fix	480	482	            	end	37	6
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:39:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 10 space characters but found 8.	fix	504	512	          	end	39	15
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:43:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 2.	fix	593	595	    	end	43	6
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:44:8	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 7.	fix	600	607	    	end	44	11
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:49:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 6.	fix	663	669	        	end	49	10
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:50:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 10.	fix	674	684	        	end	50	14
+tests/rules/@stylistic/jsx-indent-props/crlf/cases.tsx:52:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 6.	fix	704	710	        	end	52	21
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:5:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 4.	fix	60	64	      	end	5	8
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:9:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 22 space characters but found 2.	fix	102	104	                      	end	9	6
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:18:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 6.	fix	226	232	  	end	22	5
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:21:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 8.	fix	265	273	  	end	21	10
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:23:19	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 4.	fix	284	302	  	end	23	22
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:24:2	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	306	307	  	end	24	5
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:27:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	338	340	  	end	27	6
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:28:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	344	347	  	end	28	7
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:29:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	351	354	  	end	29	7
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:33:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 8.	fix	404	412	      	end	33	12
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:40:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 10.	fix	481	491	        	end	40	18
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:43:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 30 space characters but found 2.	fix	551	553	                              	end	43	6
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:44:8	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 30 space characters but found 7.	fix	557	564	                              	end	44	11
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:50:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 10.	fix	625	635	      	end	50	14
+tests/rules/@stylistic/jsx-indent-props/first/cases.tsx:53:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 8.	fix	674	682	      	end	53	10
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:4:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 space character but found 6.	fix	50	56	 	end	4	10
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:5:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 space character but found 4.	fix	60	64	 	end	5	8
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:9:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of -1 space characters but found 2.	fix	102	104		end	9	6
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:12:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 0 space characters but found 4.	fix	143	147		end	12	8
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:15:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 0 space characters but found 6.	fix	165	171		end	15	10
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:17:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of -1 space characters but found 2.	fix	209	211		end	17	6
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:18:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of -1 space characters but found 6.	fix	226	232		end	22	5
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:20:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 3 space characters but found 2.	fix	261	263	   	end	20	4
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:21:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 3 space characters but found 8.	fix	265	273	   	end	21	10
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:23:19	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of -1 space characters but found 4.	fix	284	302		end	23	22
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:24:2	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of -1 space characters but found 0.	fix	306	307		end	24	5
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:27:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of -1 space characters but found 0.	fix	338	340		end	27	6
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:28:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of -1 space characters but found 0.	fix	344	347		end	28	7
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:29:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of -1 space characters but found 0.	fix	351	354		end	29	7
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:32:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 0 space characters but found 6.	fix	394	400		end	32	10
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:33:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 0 space characters but found 8.	fix	404	412		end	33	12
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:39:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 5 space characters but found 8.	fix	466	474	     	end	39	15
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:40:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 5 space characters but found 10.	fix	481	491	     	end	40	18
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:43:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of -1 space characters but found 2.	fix	551	553		end	43	6
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:44:8	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of -1 space characters but found 7.	fix	557	564		end	44	11
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:49:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 3 space characters but found 6.	fix	615	621	   	end	49	10
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:50:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 3 space characters but found 10.	fix	625	635	   	end	50	14
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:52:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 3 space characters but found 6.	fix	653	659	   	end	52	21
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:53:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 3 space characters but found 8.	fix	674	682	   	end	53	10
+tests/rules/@stylistic/jsx-indent-props/negative/cases.tsx:55:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 space character but found 6.	fix	695	701	 	end	55	10
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:5:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 4.	fix	60	64	      	end	5	8
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:9:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 22 space characters but found 2.	fix	102	104	                      	end	9	6
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:18:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 6.	fix	226	232	  	end	22	5
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:21:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 8.	fix	265	273	  	end	21	10
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:23:19	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 4.	fix	284	302	  	end	23	22
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:24:2	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	306	307	  	end	24	5
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:27:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	338	340	  	end	27	6
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:28:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	344	347	  	end	28	7
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:29:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	351	354	  	end	29	7
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:33:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 8.	fix	404	412	      	end	33	12
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:40:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 10.	fix	481	491	        	end	40	18
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:43:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 30 space characters but found 2.	fix	551	553	                              	end	43	6
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:44:8	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 30 space characters but found 7.	fix	557	564	                              	end	44	11
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:50:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 10.	fix	625	635	      	end	50	14
+tests/rules/@stylistic/jsx-indent-props/object-first/cases.tsx:53:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 8.	fix	674	682	      	end	53	10
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:4:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	50	56	\t	end	4	10
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:5:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	60	64	\t	end	5	8
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:9:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	102	104	\t	end	9	6
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:12:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	143	147	\t	end	12	8
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:15:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	165	171	\t	end	15	10
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:17:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	209	211	\t	end	17	6
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:18:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	226	232	\t	end	22	5
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:20:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	261	263	\t	end	20	4
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:21:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	265	273	\t	end	21	10
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:23:19	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	284	302	\t	end	23	22
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:28:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 tab characters but found 1.	fix	344	347	\t\t	end	28	7
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:29:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 tab characters but found 3.	fix	351	354	\t\t	end	29	7
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:32:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	394	400	\t	end	32	10
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:33:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	404	412	\t	end	33	12
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:37:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	444	446	\t	end	37	6
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:39:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	466	474	\t	end	39	15
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:40:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	481	491	\t	end	40	18
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:43:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	551	553	\t	end	43	6
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:44:8	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	557	564	\t	end	44	11
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:49:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	615	621	\t	end	49	10
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:50:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	625	635	\t	end	50	14
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:52:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	653	659	\t	end	52	21
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:53:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	674	682	\t	end	53	10
+tests/rules/@stylistic/jsx-indent-props/object-tab/cases.tsx:55:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	695	701	\t	end	55	10
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:4:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	50	56	    	end	4	10
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:15:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	165	171	    	end	15	10
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:18:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 6.	fix	226	232	  	end	22	5
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:20:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 2.	fix	261	263	      	end	20	4
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:21:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 8.	fix	265	273	      	end	21	10
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:23:19	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 4.	fix	284	302	  	end	23	22
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:24:2	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	306	307	  	end	24	5
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:27:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	338	340	  	end	27	6
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:28:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	344	347	  	end	28	7
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:29:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	351	354	  	end	29	7
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:32:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	394	400	    	end	32	10
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:33:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 8.	fix	404	412	    	end	33	12
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:37:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 2.	fix	444	446	      	end	37	6
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:40:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 10.	fix	481	491	        	end	40	18
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:44:8	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 7.	fix	557	564	  	end	44	11
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:50:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 10.	fix	625	635	      	end	50	14
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:53:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 8.	fix	674	682	      	end	53	10
+tests/rules/@stylistic/jsx-indent-props/object/cases.tsx:55:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	695	701	    	end	55	10
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:4:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	50	56	\t	end	4	10
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:5:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	60	64	\t	end	5	8
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:9:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	102	104	\t	end	9	6
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:12:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 tab characters but found 0.	fix	143	147	\t\t	end	12	8
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:15:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 tab characters but found 0.	fix	165	171	\t\t	end	15	10
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:17:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	209	211	\t	end	17	6
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:18:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	226	232	\t	end	22	5
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:20:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	261	263	\t	end	20	4
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:21:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	265	273	\t	end	21	10
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:23:19	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	284	302	\t	end	23	22
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:28:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 tab characters but found 1.	fix	344	347	\t\t	end	28	7
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:29:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 tab characters but found 3.	fix	351	354	\t\t	end	29	7
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:32:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 tab characters but found 0.	fix	394	400	\t\t	end	32	10
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:33:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 tab characters but found 0.	fix	404	412	\t\t	end	33	12
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:37:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 tab characters but found 0.	fix	444	446	\t\t	end	37	6
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:39:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	466	474	\t	end	39	15
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:40:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	481	491	\t	end	40	18
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:43:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	551	553	\t	end	43	6
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:44:8	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	557	564	\t	end	44	11
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:49:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	615	621	\t	end	49	10
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:50:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	625	635	\t	end	50	14
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:52:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	653	659	\t	end	52	21
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:53:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	674	682	\t	end	53	10
+tests/rules/@stylistic/jsx-indent-props/tab/cases.tsx:55:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 1 tab character but found 0.	fix	695	701	\t	end	55	10
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:4:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	50	56	    	end	4	10
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:12:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 4.	fix	143	147	      	end	12	8
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:18:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 6.	fix	226	232	  	end	22	5
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:20:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 2.	fix	261	263	      	end	20	4
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:21:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 8.	fix	265	273	      	end	21	10
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:23:19	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 4.	fix	284	302	  	end	23	22
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:24:2	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	306	307	  	end	24	5
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:27:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	338	340	  	end	27	6
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:28:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	344	347	  	end	28	7
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:29:4	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 0.	fix	351	354	  	end	29	7
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:33:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 8.	fix	404	412	      	end	33	12
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:37:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 2.	fix	444	446	        	end	37	6
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:40:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 8 space characters but found 10.	fix	481	491	        	end	40	18
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:44:8	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 7.	fix	557	564	  	end	44	11
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:50:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 10.	fix	625	635	      	end	50	14
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:53:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 8.	fix	674	682	      	end	53	10
+tests/rules/@stylistic/jsx-indent-props/two/cases.tsx:55:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	695	701	    	end	55	10
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:4:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 6.	fix	50	56	  	end	4	10
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:5:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 4.	fix	60	64	  	end	5	8
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:9:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 0 space characters but found 2.	fix	102	104		end	9	6
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:12:5	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 4.	fix	143	147	  	end	12	8
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:15:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 6.	fix	165	171	  	end	15	10
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:17:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 0 space characters but found 2.	fix	209	211		end	17	6
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:18:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 0 space characters but found 6.	fix	226	232		end	22	5
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:20:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 2.	fix	261	263	    	end	20	4
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:21:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 8.	fix	265	273	    	end	21	10
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:23:19	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 0 space characters but found 4.	fix	284	302		end	23	22
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:32:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 6.	fix	394	400	  	end	32	10
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:33:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 8.	fix	404	412	  	end	33	12
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:37:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 2.	fix	444	446	    	end	37	6
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:39:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 8.	fix	466	474	      	end	39	15
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:40:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 6 space characters but found 10.	fix	481	491	      	end	40	18
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:43:3	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 0 space characters but found 2.	fix	551	553		end	43	6
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:44:8	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 0 space characters but found 7.	fix	557	564		end	44	11
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:49:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	615	621	    	end	49	10
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:50:11	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 10.	fix	625	635	    	end	50	14
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:52:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 6.	fix	653	659	    	end	52	21
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:53:9	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 4 space characters but found 8.	fix	674	682	    	end	53	10
+tests/rules/@stylistic/jsx-indent-props/zero/cases.tsx:55:7	@stylistic/jsx-indent-props	wrongIndent	Expected indentation of 2 space characters but found 6.	fix	695	701	  	end	55	10

@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": "*", "next": "*"}, {"blankLine": "any", "prev": "expression", "next": "expression"}, {"blankLine": "any", "prev": ["const", "let", "var"], "next": ["const", "let", "var"]}]

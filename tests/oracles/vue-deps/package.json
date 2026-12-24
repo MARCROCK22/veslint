@@ -2,7 +2,7 @@
   "private": true,
   "description": "eslint-plugin-vue, vue-eslint-parser and what the tests of the plugin import",
   "dependencies": {
-    "@stylistic/eslint-plugin": "6.0.1",
+    "@stylistic/eslint-plugin": "6.1.1",
     "@typescript-eslint/parser": "8.77.0",
     "@typescript-eslint/types": "8.77.0",
     "eslint": "10.17.0",

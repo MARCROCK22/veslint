@@ -6,15 +6,15 @@ import jsregexp
 import time
 import x.json2
 
-// Port of the `@stylistic/no-extra-parens` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/no-extra-parens` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`"all"`, the default, or `"functions"`, and conditionalAssign,
 // ternaryOperandBinaryExpressions, nestedBinaryExpressions, returnAssign, ignoreJSX,
 // enforceForArrowConditionals, enforceForSequenceExpressions, enforceForNewInMemberExpressions,
 // enforceForFunctionPrototypeMethods, allowParensAfterCommentPattern,
 // nestedConditionalExpressions, allowNodesInSpreadElement and ignoredNodes) and its fixes.
 //
-// The rule queues its listeners and runs them at `Program:exit`, skipping the nodes of
-// `ignoredNodes`; this port does the same with the traversal's events.
+// With `ignoredNodes` the rule queues its listeners and runs them at `Program:exit`, skipping those
+// nodes; this port always does it, with the traversal's events.
 
 const snep_messages = {
 	'unexpected': 'Unnecessary parentheses around expression.'
@@ -241,12 +241,11 @@ fn (x &SnepCtx) precedence(node int) int {
 		.ts_type_operator {
 			return if x.operator(node) == 'keyof' { 10 } else { 16 }
 		}
-		// veslint gives `infer` the precedence of the other type operators on purpose (@stylistic
-		// 6.0.1 gives it none, the highest): TypeScript reads `infer M[]` as `infer (M[])`, so the
-		// parentheses of `(infer M)[]` and `(infer M)['k']` are needed, and removing them breaks the
-		// code ("'?' expected").
+		// `infer M[]` is `infer (M[])`, and what follows the constraint of `infer M extends C` would be
+		// part of it.
 		.ts_infer_type {
-			return 16
+			parameter := x.child(node, .type_parameter)
+			return if parameter >= 0 && x.child(parameter, .constraint) >= 0 { 1 } else { 16 }
 		}
 		.unary_expression, .await_expression {
 			return 16
@@ -274,7 +273,11 @@ fn (x &SnepCtx) layers(node int) int {
 	if parent < 0 || (t.typ(parent) == .catch_clause && x.child(parent, .param) == node) {
 		return 0
 	}
-	syntax := x.c.un_parent_syntax_paren(t, x.tokens, node)
+	mut syntax := x.c.un_parent_syntax_paren(t, x.tokens, node)
+	if t.typ(parent) == .import_expression && x.child(parent, .source) == node {
+		// The first `(`: `import.defer(...)` has two tokens more before it.
+		syntax = x.c.un_token_after_punctuator(x.tokens, t.nodes[parent].start, '(')
+	}
 	mut head := t.nodes[node].start
 	mut tail := t.nodes[node].end
 	mut count := 0
@@ -492,14 +495,6 @@ fn (x &SnepCtx) is_return_assign_exception(node int) bool {
 	return x.contains_assignment(node)
 }
 
-// has_excess_parens_no_line_terminator ports hasExcessParensNoLineTerminator.
-fn (x &SnepCtx) has_excess_parens_no_line_terminator(token SourceToken, node int) bool {
-	if sty_same_line_offsets(x.t, token.end, x.t.nodes[node].start) {
-		return x.has_excess_parens(node)
-	}
-	return x.has_double_excess_parens(node)
-}
-
 // requires_leading_space ports requiresLeadingSpace.
 fn (x &SnepCtx) requires_leading_space(node int) bool {
 	left := x.tokens.before(x.t.nodes[node].start, false) or { return false }
@@ -650,6 +645,76 @@ fn (x &SnepCtx) is_allowed_by_comment_directive(left SourceToken) bool {
 	return false
 }
 
+// can_end_instantiation_expression ports canEndInstantiationExpression: whether an instantiation
+// expression such as `a<T>` can lose its parentheses before the token that follows `right`, the
+// closing one. TypeScript only takes `<T>` as type arguments if the next token cannot continue the
+// expression: `a<T> + b` is `a < T > +b`, `a<T>()` a call with type arguments, and `a<T>.b` a syntax
+// error.
+fn (x &SnepCtx) can_end_instantiation_expression(node int, right SourceToken) bool {
+	t := x.t
+	parent := t.nodes[node].parent
+	if parent >= 0 && t.typ(parent) == .new_expression && x.child(parent, .callee) == node {
+		return false
+	}
+	next := x.tokens.after(right.end, false) or { return true }
+	if next.kind == .template {
+		return false
+	}
+	value := x.c.token_text(next)
+	// The line break that matters is the one after `>`, which stays without the parenthesis.
+	last := un_last_token(t, x.tokens, node) or { return true }
+	if next.kind == .identifier && value == 'of' {
+		return !sty_same_line(t, last, next)
+	}
+	if next.kind != .punctuator {
+		return true
+	}
+	if value in ['(', '+', '-', '<', '.'] {
+		return false
+	}
+	if value == '?.' {
+		after := x.tokens.after(next.end, false) or { return false }
+		return after.kind == .punctuator && x.c.token_text(after) in ['(', '[', '<']
+	}
+	if value in ['[', '++', '--', '!'] {
+		return !sty_same_line(t, last, next)
+	}
+	return !value.starts_with('>')
+}
+
+// redundant_leading_type_operator ports getRedundantLeadingTypeOperator: the leading `|` or `&` of a
+// parenthesized union or intersection type when the token before the parentheses is the same one.
+fn (x &SnepCtx) redundant_leading_type_operator(node int, left SourceToken) ?SourceToken {
+	typ := x.t.typ(node)
+	if typ !in [.ts_union_type, .ts_intersection_type] {
+		return none
+	}
+	operator := if typ == .ts_union_type { '|' } else { '&' }
+	first := un_first_token(x.t, x.tokens, node, 0)?
+	before := x.tokens.before(left.start, false)?
+	after := x.tokens.after(left.end, false)?
+	if x.c.token_text(first) == operator && x.c.token_text(before) == operator
+		&& after.start == first.start {
+		return first
+	}
+	return none
+}
+
+// ends_statement tells whether the line break inside the parenthesis `left`, after `return`, `throw`
+// or `yield`, would end the statement without it.
+fn (x &SnepCtx) ends_statement(node int, left SourceToken) bool {
+	before := x.tokens.before(left.start, false) or { return false }
+	if before.kind != .keyword || x.c.token_text(before) !in ['return', 'throw', 'yield'] {
+		return false
+	}
+	after := x.tokens.after(left.end, false) or { return false }
+	if sty_same_line(x.t, before, after) {
+		return false
+	}
+	owner := sty_node_by_range_index(x.t, before.start)
+	return owner >= 0 && x.t.nodes[owner].end >= x.t.nodes[node].end
+}
+
 // report ports report.
 fn (mut x SnepCtx) report(node int) {
 	t := x.t
@@ -666,6 +731,10 @@ fn (mut x SnepCtx) report(node int) {
 			if callee < 0 || !x.is_parenthesised(callee) {
 				return
 			}
+		}
+		if t.typ(node) == .ts_instantiation_expression
+			&& !x.can_end_instantiation_expression(node, right) {
+			return
 		}
 	}
 	mut paren_layers := 2
@@ -691,10 +760,13 @@ fn (mut x SnepCtx) report(node int) {
 		right = x.tokens.tokens[index]
 		paren_layers++
 	}
+	if x.ends_statement(node, left) {
+		return
+	}
 	mut has_fix := false
 	mut fix := Fix{}
 	if x.is_fixable(node) {
-		has_fix, fix = x.c.merge_fixes([
+		mut fixes := [
 			fix_replace_range(left.start, left.end, if x.requires_leading_space(node) {
 				' '
 			} else {
@@ -705,7 +777,14 @@ fn (mut x SnepCtx) report(node int) {
 			} else {
 				''
 			}),
-		]) or { false, Fix{} }
+		]
+		// `A | (| B | C)`: without the leading `|` too, as `A | | B | C` is a syntax error.
+		if operator := x.redundant_leading_type_operator(node, left) {
+			if after := x.tokens.after(operator.end, true) {
+				fixes << fix_remove_range(operator.start, after.start)
+			}
+		}
+		has_fix, fix = x.c.merge_fixes(fixes) or { false, Fix{} }
 	}
 	finding := Finding{
 		stmt:       x.c.position_range(left.start, left.end)
@@ -897,13 +976,8 @@ fn (mut x SnepCtx) check_binary_logical(node int) {
 	is_exponentiation := x.operator(node) == '**'
 	if !x.check_binary_logical_should_skip(left) {
 		left_precedence := x.precedence(left)
-		parent := t.nodes[node].parent
-		// The parent is a ReturnStatement spanning multiple lines without parentheses.
-		return_exception := parent >= 0 && t.typ(parent) == .return_statement
-			&& !sty_same_line_offsets(t, t.nodes[parent].start, t.nodes[left].start)
-			&& !x.is_parenthesised(node)
 		if (!(t.typ(left) in [.await_expression, .unary_expression] && is_exponentiation)
-			&& !return_exception && !x.is_mixed_logical_and_coalesce_expressions(left, node)
+			&& !x.is_mixed_logical_and_coalesce_expressions(left, node)
 			&& (left_precedence > node_precedence
 				|| (left_precedence == node_precedence && !is_exponentiation)))
 			|| x.is_parenthesised_twice(left) {
@@ -982,17 +1056,16 @@ fn (mut x SnepCtx) check_expression_or_export_statement(node int) {
 		third = x.tokens.after(s.end, false)
 		after_closing = x.token_after_not(s, ')')
 	}
+	parent := t.nodes[node].parent
+	is_export := parent >= 0 && t.typ(parent) == .export_default_declaration
 	if x.c.token_is(first, '(') {
 		if s := second {
 			value := x.c.token_text(s)
 			mut ignore := x.c.token_is(s, '{')
-			if !ignore && s.kind == .keyword {
-				if value in ['function', 'class'] {
-					ignore = true
-				} else if value == 'let' {
-					if a := after_closing {
-						ignore = x.c.token_is(a, '[') || a.kind == .identifier
-					}
+				|| (s.kind == .keyword && value in ['function', 'class'])
+			if !ignore && !is_export && value == 'let' && s.kind in [.keyword, .identifier] {
+				if a := after_closing {
+					ignore = x.c.token_is(a, '[') || a.kind == .identifier
 				}
 			}
 			if !ignore && s.kind == .identifier && value == 'async' {
@@ -1000,7 +1073,7 @@ fn (mut x SnepCtx) check_expression_or_export_statement(node int) {
 					ignore = th.kind == .keyword && x.c.token_text(th) == 'function'
 				}
 			}
-			// veslint keeps these parentheses on purpose (@stylistic 6.0.1 removes them): without
+			// veslint keeps these parentheses on purpose (@stylistic 6.1.1 removes them): without
 			// them, TypeScript parses `type satisfies never;` or `(namespace) as X;` as a declaration.
 			if !ignore {
 				if a := after_closing {
@@ -1012,8 +1085,7 @@ fn (mut x SnepCtx) check_expression_or_export_statement(node int) {
 			}
 		}
 	}
-	parent := t.nodes[node].parent
-	excess := if parent >= 0 && t.typ(parent) == .export_default_declaration {
+	excess := if is_export {
 		x.has_excess_parens_with_precedence(node, snep_precedence_assignment)
 	} else {
 		x.has_excess_parens(node)
@@ -1296,13 +1368,11 @@ fn (mut x SnepCtx) listen(node int) bool {
 			}
 		}
 		.return_statement {
-			return_token := un_first_token(t, x.tokens, node, 0) or { return true }
 			if x.is_return_assign_exception(node) {
 				return true
 			}
 			argument := x.child(node, .argument)
-			if argument >= 0 && x.has_excess_parens_no_line_terminator(return_token, argument)
-				&& !x.is_regexp_literal(argument) {
+			if argument >= 0 && x.has_excess_parens(argument) && !x.is_regexp_literal(argument) {
 				x.report(argument)
 			}
 		}
@@ -1331,10 +1401,7 @@ fn (mut x SnepCtx) listen(node int) bool {
 			if argument < 0 || x.is_type_assertion(argument) {
 				return true
 			}
-			throw_token := un_first_token(t, x.tokens, node, 0) or { return true }
-			if x.has_excess_parens_no_line_terminator(throw_token, argument) {
-				x.report(argument)
-			}
+			x.report_if_excess(argument)
 		}
 		.update_expression {
 			argument := x.child(node, .argument)
@@ -1367,13 +1434,8 @@ fn (mut x SnepCtx) listen(node int) bool {
 			if argument < 0 || x.is_type_assertion(argument) {
 				return true
 			}
-			mut matched := false
-			if x.precedence(argument) >= x.precedence(node) {
-				if yield_token := un_first_token(t, x.tokens, node, 0) {
-					matched = x.has_excess_parens_no_line_terminator(yield_token, argument)
-				}
-			}
-			if matched || x.has_double_excess_parens(argument) {
+			if (x.precedence(argument) >= x.precedence(node) && x.has_excess_parens(argument))
+				|| x.has_double_excess_parens(argument) {
 				x.report(argument)
 			}
 		}

@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-computed-properties-in-data` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-computed-properties-in-data` rule of eslint-plugin-vue 10.14.0 (no
 // options): `this.<computed>` directly in the `data` function of a Vue object (not in a nested
 // function), where the computed properties are not initialized yet.
 

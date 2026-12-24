@@ -1,4 +1,4 @@
-{"rule": "vue/require-typed-ref", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-typed-ref.test.ts"],
+{"rule": "vue/require-typed-ref", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-typed-ref.test.ts"],
 "messages": {"noType":"Specify type parameter for `{{name}}` function, otherwise the created variable will not be type-checked."},
 "cases": [
 {"id":"require-typed-ref/v0","kind":"valid","code":"\n        import { ref } from 'vue'\n        const count = ref<number>()\n      ","filename":"test.tsx","parser":"@typescript-eslint/parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":false,"script":"tsx"},

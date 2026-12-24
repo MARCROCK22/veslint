@@ -113,13 +113,13 @@ const SOURCES = {
       ['@eslint/css', '@eslint/json', '@eslint/markdown', '@html-eslint/eslint-plugin', 'eslint-plugin-toml', 'eslint-plugin-yml', 'eslint-soml'].map(name => [name, 'unicorn-language.mjs']),
     ),
   },
-  // @stylistic/eslint-plugin v6.0.1 (the `@stylistic/*` rules): rules/<rule>/*.test.ts of
+  // @stylistic/eslint-plugin v6.1.1 (the `@stylistic/*` rules): rules/<rule>/*.test.ts of
   // packages/eslint-plugin in eslint-stylistic, run by eslint-vitest-rule-tester 3.1.0 with
   // typescript-eslint's parser without types (`lang: 'ts'`, the default) or espree (`lang: 'js'`),
   // linted as TypeScript in the file.ts (react.tsx with JSX) of typescript-eslint's fixtures, one pass
   // of fixes, and an output checked only when the case gives one.
   '@stylistic/': {
-    label: '@stylistic/eslint-plugin v6.0.1',
+    label: '@stylistic/eslint-plugin v6.1.1',
     stylistic: true,
     clone: STYLISTIC,
     tests: path.join(STYLISTIC, 'packages/eslint-plugin/rules'),
@@ -127,14 +127,14 @@ const SOURCES = {
     modules: path.join(STYLISTIC, 'node_modules'),
     needs: [path.join(STYLISTIC, 'packages/eslint-plugin/rules'), path.join(STYLISTIC, 'shared/test-utils')],
   },
-  // eslint-plugin-perfectionist v5.13.0 (the `perfectionist/*` rules): test/rules/<rule>.test.ts
+  // eslint-plugin-perfectionist v5.14.0 (the `perfectionist/*` rules): test/rules/<rule>.test.ts
   // (and test/rules/<rule>/*.test.ts), whose `it` blocks call `valid` and `invalid` of
   // eslint-vitest-rule-tester 3.1.0's createRuleTester (tools/upstream/perfectionist-test.mjs):
   // espree without a parser, typescript-eslint's parser without types when the case names it, linted
   // as TypeScript in the file.ts (react.tsx with JSX) of typescript-eslint's fixtures; the fixes make
   // up to 11 passes and the output checked is the last one.
   'perfectionist/': {
-    label: 'eslint-plugin-perfectionist v5.13.0',
+    label: 'eslint-plugin-perfectionist v5.14.0',
     perfectionist: true,
     clone: PERFECTIONIST,
     tests: path.join(PERFECTIONIST, 'test/rules'),
@@ -197,7 +197,7 @@ const SOURCES = {
     modules: path.join(ESLINTCF, 'node_modules'),
     needs: [path.join(ESLINTCF, 'src/rules/__test__')],
   },
-  // eslint-plugin-vue v10.12.1 (the `vue/*` rules): tests/lib/rules/<rule>.test.ts (and
+  // eslint-plugin-vue v10.14.0 (the `vue/*` rules): tests/lib/rules/<rule>.test.ts (and
   // tests/lib/rules/<rule>/*.test.ts) of vuejs/eslint-plugin-vue, run by vitest with ESLint 10's
   // RuleTester through tests/eslint-compat.ts (tools/upstream/vue-test.mjs), with the packages of
   // build/upstream/vue-deps in place of the clone's devDependencies. The tests run in the clone's
@@ -206,7 +206,7 @@ const SOURCES = {
   // are Vue files, or JavaScript and TypeScript files parsed by vue-eslint-parser, espree or
   // typescript-eslint's parser: each one names its parsers and says what its script is.
   'vue/': {
-    label: 'eslint-plugin-vue v10.12.1',
+    label: 'eslint-plugin-vue v10.14.0',
     vue: true,
     clone: VUE,
     tests: path.join(VUE, 'tests/lib/rules'),
@@ -424,6 +424,9 @@ function normalize(run, raw, kind, index, prefix, source) {
   const unicornFixture = file => (source?.unicorn && typeof file === 'string' && file.startsWith('test/fixtures/') ? `unicorn/${file.slice('test/fixtures/'.length)}` : null);
   const unicornProject = unicornFixture(parserOptions.project);
   if (unicornProject) Object.assign(parserOptions, { project: unicornProject, tsconfigRootDir: fixtures });
+  // A case of perfectionist's tests whose rule reads `emitDecoratorMetadata` in the (mocked) closest
+  // tsconfig.json: one of the fixtures that has it.
+  if (test.emitDecoratorMetadata) Object.assign(parserOptions, { project: './tsconfig.json', tsconfigRootDir: path.join(fixtures, 'withmeta') });
   const root = parserOptions.tsconfigRootDir ?? process.cwd();
   // The cases of ESLint core are JavaScript, linted as TypeScript: file.ts, or react.tsx with JSX
   // (the file name the test gives, a .js one, stays in `filename`).
@@ -567,6 +570,7 @@ function normalize(run, raw, kind, index, prefix, source) {
   else if (out.parser === 'vue') out.skip = 'vue-eslint-parser: a Vue file, not TypeScript';
   else if (out.parser === 'html' || out.parser === 'svelte') out.skip = `the ${out.parser} parser: not TypeScript`;
   else if (out.parser === 'babel-flow') out.skip = 'Flow (@babel/eslint-parser): not TypeScript';
+  else if (source.perfectionist && parserOptions.nodeTypeToReplace) out.skip = 'a parser of the test that renames the type of a node: no TypeScript gives it';
   else if (source.stylistic && !['ts', 'js'].includes(run.lang)) out.skip = `the ${run.lang} language: not TypeScript`;
   else if (source.stylistic && run.language) out.skip = `the ${run.language} language of the test's configs, not TypeScript`;
   else if (test.language) out.skip = `the ${test.language.name ?? test.language} language of ESLint, not TypeScript`;
@@ -860,7 +864,8 @@ Bun.plugin({
       const text = fs.readFileSync(file, 'utf8')
         .replaceAll(/from 'eslint-vitest-rule-tester'/g, `from ${stub}`)
         .replaceAll(/from '(?:\.\.?\/)+(?:rules\/)?build-oxlint-rule-tester'/g, `from ${stub}`)
-        .replaceAll(/from '(?:\.\.?\/)+utils\/validate-rule-json-schema'/g, `from ${stub}`);
+        .replaceAll(/from '(?:\.\.?\/)+utils\/validate-rule-json-schema'/g, `from ${stub}`)
+        .replaceAll(/from '(?:\.\.?\/)+(?:rules\/)?mock-read-closest-ts-config-by-path-with'/g, `from ${stub}`);
       return { contents: text, loader: 'ts' };
     });
     build.onLoad({ filter: /[\\/]perfectionist[\\/]rules[\\/][^\\/]+\.ts$/ }, () => ({ contents: 'export default {};', loader: 'js' }));
@@ -1739,6 +1744,7 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
     const before = recorded.length;
     const tests = source === SOURCES['seyfert/'] || source.perfectionist || source.vue || source.svelte ? [] : undefined;
     globalThis.__veslintTests = tests;
+    globalThis.__veslintBeforeEach = source.perfectionist ? [] : undefined;
     globalThis.__veslintSvelteSkipped = source.svelte ? [] : undefined;
     if (source.react) {
       reactTester.loadTestFile(file, source.react, ts);
@@ -1761,6 +1767,7 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
       const start = globalThis.__veslintProjects.length;
       const lintStart = globalThis.__veslintLints.length;
       try {
+        for (const hook of globalThis.__veslintBeforeEach ?? []) if (test.name.startsWith(hook.name)) await hook.fn();
         await test.fn();
       } catch (error) {
         // perfectionist's tests of the schema read the rule, which is not loaded: they make no case.
@@ -1776,6 +1783,7 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
       }
     }
     globalThis.__veslintTests = undefined;
+    globalThis.__veslintBeforeEach = undefined;
     globalThis.__veslintProjects = undefined;
     globalThis.__veslintLints = undefined;
     // eslint-plugin-react-hooks runs its cases once per parser: one run with each case once.
@@ -1892,9 +1900,11 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
       } else if (source.react && run.name !== name) {
         console.log(`${rule}: ${stem} runs the rule as ${run.name}`);
       }
-      // indent's JSX tests (indent._jsx_.test.ts) run it under the label `jsx-indent`.
-      const jsxIndent = source.stylistic && name === 'indent' && run.name === 'jsx-indent';
-      if (!run.tested && run.rule !== ruleObject && run.name !== runName && !run.name.startsWith(`${runName} `) && !jsxIndent) {
+      // indent's JSX tests (indent._jsx_.test.ts) run it under the label `jsx-indent`, and those of
+      // jsx-self-closing-comp under the name the rule has in eslint-plugin-react.
+      const labels = { indent: 'jsx-indent', 'jsx-self-closing-comp': 'self-closing-comp' };
+      const isLabeled = source.stylistic && run.name === labels[name];
+      if (!run.tested && run.rule !== ruleObject && run.name !== runName && !run.name.startsWith(`${runName} `) && !isLabeled) {
         console.error(`${rule}: ${stem} runs ${run.name}; left out`);
         return;
       }

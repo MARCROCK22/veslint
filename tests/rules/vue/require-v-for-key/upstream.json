@@ -1,4 +1,4 @@
-{"rule": "vue/require-v-for-key", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-v-for-key.test.ts"],
+{"rule": "vue/require-v-for-key", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-v-for-key.test.ts"],
 "messages": {"requireKey":"Elements in iteration expect to have 'v-bind:key' directives."},
 "cases": [
 {"id":"require-v-for-key/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

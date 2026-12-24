@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/space-infix-ops` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/space-infix-ops` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`int32Hint`, `ignoreOperators` and `ignoreTypes`) and its fixes: the spaces around the
 // operators of binary, logical and assignment expressions, assignment patterns, conditional
 // expressions and types, variable declarators, class properties, enum members, type aliases,

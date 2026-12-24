@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `perfectionist/sort-heritage-clauses` rule of eslint-plugin-perfectionist 5.13.0
+// Port of the `perfectionist/sort-heritage-clauses` rule of eslint-plugin-perfectionist 5.14.0
 // (with rules/sort-heritage-clauses/): the types of the `extends` of an interface and of the
 // `implements` of a class declaration sorted by their names with the shared engine
 // (perfectionist_utils*.v), with all its options, the `perfectionist` settings and the fixes.
@@ -68,13 +68,14 @@ fn (mut ctx PfContext) pfhc_sort_heritage_clause(node int, matched_ast_selectors
 	pf_validate_custom_sort_config(options)!
 	pf_validate_groups_config(options, [], [])!
 	pf_validate_newlines_and_partition_config(options)!
-	if !pf_can_report_errors(options, pf_default_comparator_computer, pfhc_message_ids) {
+	if !pf_can_report_errors(options, pf_default_comparator_computer, pfhc_message_ids, false) {
 		return
 	}
+	group_matcher := pf_group_matcher(options, [], [])
 	mut formatted_members := [][]PfSortingNode{len: 1}
 	for clause in heritage_clauses {
 		name := ctx.pfhc_node_name(clause)
-		group := pf_compute_group(options, [], PfElement{
+		group := group_matcher.compute_group(PfElement{
 			name: name
 		})!
 		mut last_node := ?int(none)

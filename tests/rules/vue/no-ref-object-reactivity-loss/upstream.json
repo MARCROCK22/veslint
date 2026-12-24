@@ -1,4 +1,4 @@
-{"rule": "vue/no-ref-object-reactivity-loss", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-ref-object-reactivity-loss.test.ts"],
+{"rule": "vue/no-ref-object-reactivity-loss", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-ref-object-reactivity-loss.test.ts"],
 "messages": {"getValueInSameScope":"Getting a value from the ref object in the same scope will cause the value to lose reactivity."},
 "cases": [
 {"id":"no-ref-object-reactivity-loss/v0","kind":"valid","code":"\n    import { ref } from 'vue'\n    const count = ref(0)\n    const value1 = computed(() => count.value)\n    const value2 = fn(count)\n    const value3 = computed(() => fn(count.value))\n    ","parser":"espree","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":false,"script":"js"},

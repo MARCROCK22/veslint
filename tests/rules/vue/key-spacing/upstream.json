@@ -1,4 +1,4 @@
-{"rule": "vue/key-spacing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/key-spacing.test.ts"],
+{"rule": "vue/key-spacing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/key-spacing.test.ts"],
 "messages": {"extraKey":"Extra space after {{computed}}key '{{key}}'.","extraValue":"Extra space before value for {{computed}}key '{{key}}'.","missingKey":"Missing space after {{computed}}key '{{key}}'.","missingValue":"Missing space before value for {{computed}}key '{{key}}'."},
 "cases": [
 {"id":"key-spacing/v0","kind":"valid","code":"<template><div :attr=\"{a: 1}\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

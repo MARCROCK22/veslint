@@ -2,8 +2,8 @@
 # comparison differs, with the reason. None is a difference of vue/ itself:
 # - "fatal": vue-eslint-parser throws the TypeScript parse error of the <script> (no document);
 #   vue/ parses on, and veslint reports script syntax errors from tsgo.
-4cd176bb700a.vue	fatal: TypeScript parse error in the <script> [script-indent/v52]
-b83be9cc9306.vue	fatal: TypeScript parse error in the <script> [script-indent/v93]
+4cd176bb700a.vue	fatal: TypeScript parse error in the <script> [script-indent/v233]
+b83be9cc9306.vue	fatal: TypeScript parse error in the <script> [script-indent/v54]
 0c2ceedf2fca.vue	fatal: TypeScript parse error in the <script> [.claude/vue-parser-probes/cases/bad1.vue]
 383bb64f3f02.vue	fatal: TypeScript parse error in the <script> [.claude/vue-parser-probes/cases/bad2.vue]
 770f10cdb33e.vue	fatal: TypeScript parse error in the <script> [.claude/vue-parser-probes/cases/bad3.vue]

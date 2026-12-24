@@ -3,3 +3,8 @@ tests/rules/vue/no-restricted-component-names/opts/cases.ts:6:29	vue/no-restrict
 tests/rules/vue/no-restricted-component-names/opts/cases.vue:3:9	vue/no-restricted-component-names	disallow	Using component name `foo-bar` is not allowed.	end	3	18
 tests/rules/vue/no-restricted-component-names/opts/cases.vue:7:23	vue/no-restricted-component-names	disallow	No Baz.	suggestion	suggest	Instead, change to `Quux`.	114	122	"Quux"	end	7	31
 tests/rules/vue/no-restricted-component-names/suggest/cases.ts:2:25	vue/no-restricted-component-names	disallow	Using component name `Old` is not allowed.	suggestion	suggest	Instead, change to `New "one"`.	62	67	"New \\"one\\""	end	2	30
+tests/rules/vue/no-restricted-component-names/v10-14-literals/cases.ts:2:28	vue/no-restricted-component-names	disallow	Using component name `12` is not allowed.	suggestion	suggest	Instead, change to `Num`.	49	51	"Num"	end	2	30
+tests/rules/vue/no-restricted-component-names/v10-14-literals/cases.ts:3:28	vue/no-restricted-component-names	disallow	no x	end	3	31
+tests/rules/vue/no-restricted-component-names/v10-14-literals/cases.ts:5:28	vue/no-restricted-component-names	disallow	Using component name `Disallowed` is not allowed.	end	5	40
+tests/rules/vue/no-restricted-component-names/v10-14-literals/cases.ts:7:28	vue/no-restricted-component-names	disallow	Using component name `true` is not allowed.	end	7	32
+tests/rules/vue/no-restricted-component-names/v10-14/cases.vue:3:9	vue/no-restricted-component-names	disallow	Using component name `Disallowed` is not allowed.	end	3	21

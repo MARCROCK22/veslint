@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": "multiline-const", "next": "*"}, {"blankLine": "always", "prev": "*", "next": "multiline-const"}, {"blankLine": "always", "prev": ["multiline-let", "multiline-var"], "next": "*"}, {"blankLine": "always", "prev": "*", "next": ["multiline-expression", "multiline-export", "multiline-return"]}]
