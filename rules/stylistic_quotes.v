@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/quotes` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/quotes` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`"double"`, the default, `"single"` or `"backtick"`, and `avoidEscape`,
 // `allowTemplateLiterals` — `"never"`, `"avoidEscape"` or `"always"` — and
 // `ignoreStringLiterals`) and its fixes.

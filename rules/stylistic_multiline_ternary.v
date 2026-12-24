@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/multiline-ternary` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/multiline-ternary` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`"always"`, the default, `"always-multiline"` or `"never"`, and `ignoreJSX`) and its
 // fixes.
 

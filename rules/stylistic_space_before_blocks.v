@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/space-before-blocks` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/space-before-blocks` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`"always"`, the default, `"never"`, or an object with `keywords`, `functions`,
 // `classes` and `modules`, each `"always"`, `"never"` or `"off"`) and its fixes.
 

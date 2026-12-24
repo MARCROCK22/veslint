@@ -5,7 +5,7 @@ import math
 import time
 import x.json2
 
-// Port of the `@stylistic/key-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/key-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`beforeColon`, `afterColon`, `mode`, `align` as a string or an object, `singleLine`,
 // `multiLine` and `ignoredNodes`) and its fixes: the spaces around the colon of the properties of
 // objects and object patterns and of import attributes, and before and after the type annotation

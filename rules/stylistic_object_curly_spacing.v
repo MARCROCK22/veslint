@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/object-curly-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/object-curly-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`"always"` or `"never"`, the default, and `arraysInObjects`, `objectsInObjects`,
 // `overrides` and `emptyObjects`) and its fixes: the spaces inside the braces of objects, object
 // patterns, imports, exports, import attributes, mapped types, type literals, interface bodies and

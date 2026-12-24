@@ -5,7 +5,7 @@ import time
 import treesitter { node_kind, node_parent }
 import x.json2
 
-// Port of the `@stylistic/keyword-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/keyword-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`before` and `after`, true by default, and `overrides` per keyword) and its fixes.
 
 const skwsp_messages = {
