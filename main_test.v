@@ -332,7 +332,7 @@ fn test_resolved_svelte_config_runes() {
 	base := os.join_path(os.temp_dir(), 'veslint-runes-${os.getpid()}')
 	text := '{"configs": [{"rules": {"prefer-const": "error"}, "languageOptions": {"parserOptions": {"svelteConfig": {"compilerOptions": {}}}}}], "files": [{"path": "a.svelte", "config": 0, "svelteConfigRunes": true}, {"path": "b.svelte", "config": 0, "svelteConfigRunes": false}, {"path": "c.svelte", "config": 0}]}'
 	files := ['a.svelte', 'b.svelte', 'c.svelte'].map(os.join_path(base, it))
-	loaded := loaded_from_resolved(text, 'veslint.json', base, files) or { panic(err) }
+	loaded := loaded_from_resolved(text, 'veslint.json', base, files, []string{}) or { panic(err) }
 	assert loaded.svelte_parse_options(files[0]) == svelte.ParseOptions{
 		config: .on
 	}

@@ -22,13 +22,18 @@ pub fn css_rule_name(id string, plugin string) string {
 // has, for TypeScript, these are the ones that read only the text or the comments, or that are for CSS
 // too; it is not known of the others.
 pub fn reports_on_css(id string) bool {
-	return id !in names || id in ['@stylistic/eol-last', '@stylistic/linebreak-style', '@stylistic/no-trailing-spaces']
+	return id !in names || id in ['@stylistic/eol-last', '@stylistic/linebreak-style',
+		'@stylistic/no-trailing-spaces']
 		|| id.starts_with('@eslint-community/eslint-comments/') || id in unicorn_css_rules
 }
 
+// css_rule_places is rule_places for a .css file, by the names veslint has for the rules.
+pub fn css_rule_places(section map[string]json2.Any, plugin string) map[string]int {
+	return first_indexes(section.keys().map(css_rule_name(it, plugin)))
+}
+
 // css_syntax_parsers are the parts of a customSyntax that change css-tree's parser.
-const css_syntax_parsers = ['parseContext', 'scope', 'features', 'atrule', 'pseudo', 'node',
-	'tokenize']
+const css_syntax_parsers = ['parseContext', 'scope', 'features', 'atrule', 'pseudo', 'node', 'tokenize']
 
 // css_options reads the languageOptions of a configuration, where `true` is what is written in the
 // place of a function (CSSLanguage's normalizeLanguageOptions). The text says why veslint cannot lint

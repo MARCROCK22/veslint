@@ -3,6 +3,7 @@ module main
 import crypto.sha256
 import json2
 import os
+import rules
 import time
 import tsgo
 
@@ -20,7 +21,9 @@ import tsgo
 //   each with its size, times and inode, and the small ones of the project with the hash of their
 //   content (file_stamp); the environment variables it read, with their values; and with lookup,
 //   the closest eslint.config.* of the directory of each file (a new one in a subdirectory changes
-//   which applies).
+//   which applies);
+// - when the configuration has a language that is not JavaScript's, the .css files of the directories
+//   to lint, which are resolved after the files (css_files.v).
 //
 // A resolution ESLint rejects is not saved. VESLINT_CONFIG_CACHE=0 turns the cache off.
 //
@@ -160,7 +163,7 @@ fn (d &DecodedEntry) valid(files []string, lookup bool) bool {
 			}
 		}
 	}
-	return entry_environment_valid(d.entry, files, lookup)
+	return entry_environment_valid(d.entry, files, []string{}, lookup)
 }
 
 // keep remembers the resolution of the entry `entry_path` out of `source`.
@@ -222,10 +225,10 @@ fn config_entry_path(dir string, base string, config_path string, files []string
 
 // resolve_cached is resolve_with_bun through the cache; with `reuse` (and without lookup), out of
 // the entry of more files when there is no entry of these files. With a `memo`, out of a
-// resolution it keeps while it is valid.
-fn resolve_cached(config_path string, files []string, lookup bool, reuse bool, mut memo ResolutionMemo) !string {
+// resolution it keeps while it is valid. `others` are load_config_with's.
+fn resolve_cached(config_path string, files []string, others []string, lookup bool, reuse bool, mut memo ResolutionMemo) !string {
 	if os.getenv('VESLINT_CONFIG_CACHE') == '0' {
-		return resolve_with_bun(config_path, files, lookup)
+		return resolve_with_bun(config_path, files, others, lookup)
 	}
 	request_key := entry_key(config_path, files, lookup)
 	if entry_path := memo.paths[request_key] {
@@ -238,7 +241,9 @@ fn resolve_cached(config_path string, files []string, lookup bool, reuse bool, m
 			memo.entries.delete(entry_path)
 		}
 	}
-	dir := config_cache_dir(config_path) or { return resolve_with_bun(config_path, files, lookup) }
+	dir := config_cache_dir(config_path) or {
+		return resolve_with_bun(config_path, files, others, lookup)
+	}
 	base := config_cache_base(config_path, lookup)
 	entry_path := config_entry_path(dir, base, config_path, files, lookup)
 	if memo.paths.len >= memo_resolutions {
@@ -246,7 +251,7 @@ fn resolve_cached(config_path string, files []string, lookup bool, reuse bool, m
 	}
 	memo.paths[request_key] = entry_path
 	if entry := read_entry(entry_path) {
-		if entry_valid(entry, files, lookup) {
+		if entry_valid(entry, files, others, lookup) && (reuse || others_valid(entry, others)) {
 			if resolved := entry['resolved'] {
 				touch_entry(entry_path)
 				memo.keep(entry_path, resolved.str(), entry_path, entry)
@@ -264,9 +269,9 @@ fn resolve_cached(config_path string, files []string, lookup bool, reuse bool, m
 	defer {
 		os.rm(inputs_path) or {}
 	}
-	resolved := resolve_with_bun_inputs(config_path, files, lookup, inputs_path)!
+	resolved := resolve_with_bun_inputs(config_path, files, others, lookup, inputs_path)!
 	inputs := os.read_file(inputs_path) or { return resolved }
-	save_resolution(dir, entry_path, files, lookup, resolved, inputs)
+	save_resolution(dir, entry_path, files, others, lookup, resolved, inputs)
 	return resolved
 }
 
@@ -330,8 +335,9 @@ fn read_entry(entry_path string) ?map[string]json2.Any {
 	return entry
 }
 
-// entry_valid: nothing the resolution of the entry came from changed (for `files`, with lookup).
-fn entry_valid(entry map[string]json2.Any, files []string, lookup bool) bool {
+// entry_valid: nothing the resolution of the entry came from changed (for `files` and `others`, with
+// lookup).
+fn entry_valid(entry map[string]json2.Any, files []string, others []string, lookup bool) bool {
 	for item in (entry['inputs'] or { return false }).as_array() {
 		input := item.as_map()
 		path := (input['path'] or { return false }).str()
@@ -339,12 +345,39 @@ fn entry_valid(entry map[string]json2.Any, files []string, lookup bool) bool {
 			return false
 		}
 	}
-	return entry_environment_valid(entry, files, lookup)
+	return entry_environment_valid(entry, files, others, lookup)
+}
+
+// others_valid: the resolution of the entry looked at the same files of another language, if it
+// looked at them.
+fn others_valid(entry map[string]json2.Any, others []string) bool {
+	kept := entry['others'] or { return true }
+	return kept.str() == others_key(others)
+}
+
+// others_key stands for the files of other languages of a run: the .css files, and the extensions of
+// the rest, of which one says what there is to say.
+fn others_key(others []string) string {
+	mut parts := []string{}
+	mut extensions := []string{}
+	for file in others {
+		if rules.is_css_path(file) {
+			parts << file
+			continue
+		}
+		extension := os.file_ext(file).to_lower()
+		if extension !in extensions {
+			extensions << extension
+		}
+	}
+	extensions.sort()
+	parts << extensions
+	return sha256.hexhash(parts.join('\n'))[..32]
 }
 
 // entry_environment_valid: the environment variables the resolution of the entry read have the
-// values they had, and with lookup, `files` have the closest configurations they had.
-fn entry_environment_valid(entry map[string]json2.Any, files []string, lookup bool) bool {
+// values they had, and with lookup, the files have the closest configurations they had.
+fn entry_environment_valid(entry map[string]json2.Any, files []string, others []string, lookup bool) bool {
 	for name, value in (entry['env'] or { return false }).as_map() {
 		current := os.getenv_opt(name)
 		if value is json2.Null {
@@ -355,7 +388,7 @@ fn entry_environment_valid(entry map[string]json2.Any, files []string, lookup bo
 			return false
 		}
 	}
-	if lookup && config_lookups(files) != (entry['lookups'] or { return false }).str() {
+	if lookup && config_lookups(files, others) != (entry['lookups'] or { return false }).str() {
 		return false
 	}
 	return true
@@ -394,7 +427,7 @@ fn subset_resolution(dir string, base string, files []string) ?(string, string, 
 				index[file] = i
 			}
 		}
-		if files.any(it !in index) || !entry_valid(entry, files, false) {
+		if files.any(it !in index) || !entry_valid(entry, files, []string{}, false) {
 			continue
 		}
 		resolved := compose_resolution(entry, index, files) or { continue }
@@ -502,7 +535,7 @@ fn compose_resolution(entry map[string]json2.Any, index map[string]int, files []
 // save_resolution writes the entry of a resolution, with what the resolver says it read, unless
 // ESLint rejected the configuration. A failure to write it is not an error: the cache only makes
 // the next run faster.
-fn save_resolution(dir string, entry_path string, files []string, lookup bool, resolved string, inputs_text string) {
+fn save_resolution(dir string, entry_path string, files []string, others []string, lookup bool, resolved string, inputs_text string) {
 	parsed := json2.decode[json2.Any](resolved) or { return }
 	if parsed !is map[string]json2.Any || 'error' in parsed.as_map() {
 		return
@@ -531,11 +564,17 @@ fn save_resolution(dir string, entry_path string, files []string, lookup bool, r
 	entry['inputs'] = json2.Any(stamps)
 	entry['env'] = inputs.as_map()['env'] or { json2.Any(map[string]json2.Any{}) }
 	// What subset_resolution needs to take some of the files out of this resolution.
-	entry['files'] = json2.Any(files.map(json2.Any(it)))
+	mut listed := files.map(json2.Any(it))
+	if found := inputs.as_map()['others'] {
+		// The ones of `others` that are in the resolution, after the files.
+		listed << found.as_array()
+		entry['others'] = json2.Any(others_key(others))
+	}
+	entry['files'] = json2.Any(listed)
 	entry['parts'] = inputs.as_map()['parts'] or { json2.Any([]json2.Any{}) }
 	entry['file_parts'] = inputs.as_map()['fileParts'] or { json2.Any([]json2.Any{}) }
 	if lookup {
-		entry['lookups'] = json2.Any(config_lookups(files))
+		entry['lookups'] = json2.Any(config_lookups(files, others))
 	}
 	entry['resolved'] = json2.Any(resolved)
 	os.mkdir_all(dir) or { return }
@@ -715,9 +754,10 @@ fn file_stamp(path string) string {
 }
 
 // config_lookups is the closest eslint.config.* of the directory of each file, which ESLint
-// finds for it in lookup mode.
-fn config_lookups(files []string) string {
+// finds for it in lookup mode; of the .css files among `others`, only the ones no other file has.
+fn config_lookups(files []string, others []string) string {
 	mut seen := map[string]bool{}
+	mut found := map[string]bool{}
 	mut lines := []string{}
 	for file in files {
 		dir := os.dir(file)
@@ -725,7 +765,21 @@ fn config_lookups(files []string) string {
 			continue
 		}
 		seen[dir] = true
-		lines << '${dir}\t${find_flat_config(dir) or { '' }}'
+		config := find_flat_config(dir) or { '' }
+		found[config] = true
+		lines << '${dir}\t${config}'
+	}
+	for file in others {
+		dir := os.dir(file)
+		if dir in seen || !rules.is_css_path(file) {
+			continue
+		}
+		seen[dir] = true
+		config := find_flat_config(dir) or { '' }
+		if config !in found {
+			found[config] = true
+			lines << '${dir}\t${config}'
+		}
 	}
 	return lines.join('\n')
 }

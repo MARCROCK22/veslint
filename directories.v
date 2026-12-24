@@ -5,7 +5,8 @@ import tsgo
 
 // Directories on the command line (`veslint .`, `veslint src`): veslint lists the TypeScript, Vue
 // and Svelte files under each one as ESLint walks a directory, and ESLint's configuration then drops the
-// ones it does not lint (see parse_args).
+// ones it does not lint (see parse_args). It also lists the ones a configuration may lint in another
+// language (css_files.v).
 
 // typescript_extensions are the extensions of the files a directory brings: TypeScript, and Vue
 // single-file components and Svelte components, whose TypeScript scripts are linted (vue_files.v,
@@ -20,14 +21,24 @@ fn is_typescript_path(path string) bool {
 }
 
 // only_typescript is the error for a file veslint does not read.
-const only_typescript = 'veslint only reads TypeScript (.ts, .mts, .cts, .tsx), and Vue and Svelte files with TypeScript scripts (.vue, .svelte)'
+const only_typescript = 'veslint only reads TypeScript (.ts, .mts, .cts, .tsx), and Vue and Svelte files with TypeScript scripts (.vue, .svelte); with --rule or --config, also CSS (.css)'
 
-// directory_files lists the TypeScript files under `dir`, sorted, each as `dir` joined to its path
-// inside it (`.` is left out: `veslint .` prints `src/a.ts`). The directories ESLint never enters
-// by default (`node_modules` and `.git`, its default ignores) are not entered, and neither are
-// symbolic links to directories, which could make a cycle.
-fn directory_files(dir string) []string {
-	mut out := []string{}
+// DirectoryFiles is what veslint finds under a directory.
+struct DirectoryFiles {
+mut:
+	files []string // sorted
+	// The ones among them that ESLint lints only in another language (other_language_extensions), and
+	// how many are not.
+	others     map[string]bool
+	typescript int
+}
+
+// directory_files lists the TypeScript files under `dir`, and the ones in other languages, each as
+// `dir` joined to its path inside it (`.` is left out: `veslint .` prints `src/a.ts`). The directories
+// ESLint never enters by default (`node_modules` and `.git`, its default ignores) are not entered, and
+// neither are symbolic links to directories, which could make a cycle.
+fn directory_files(dir string) DirectoryFiles {
+	mut out := DirectoryFiles{}
 	mut pending := [dir]
 	for pending.len > 0 {
 		current := pending.pop()
@@ -38,12 +49,19 @@ fn directory_files(dir string) []string {
 				if name !in ['node_modules', '.git'] && !os.is_link(path) {
 					pending << path
 				}
-			} else if os.file_ext(name).to_lower() in typescript_extensions {
-				out << path
+				continue
+			}
+			extension := os.file_ext(name).to_lower()
+			if extension in typescript_extensions {
+				out.files << path
+				out.typescript++
+			} else if extension in other_language_extensions {
+				out.files << path
+				out.others[path] = true
 			}
 		}
 	}
-	out.sort()
+	out.files.sort()
 	return out
 }
 

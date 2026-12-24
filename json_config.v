@@ -22,8 +22,10 @@ struct JsonOverride {
 
 // json_configuration is the configuration of the files of the run in a JSON with a `rules` section:
 // its sections, with those of each element of `overrides` that is for the file merged over them in
-// order, as ESLint merges the objects of its configuration.
-fn json_configuration(root json2.Any, path string, files []string) !LoadedConfig {
+// order, as ESLint merges the objects of its configuration. A .css file has the configuration only when
+// it turns on rules of @eslint/css there, or has their language (json_css_plugin); `others` are files
+// of directories, of which only the .css ones are looked at.
+fn json_configuration(root json2.Any, path string, files []string, others []string) !LoadedConfig {
 	load_config(path)!
 	object := root.as_map()
 	mut ignores := globs.new_ignores(json_patterns(object, 'ignores', path)!) or {
@@ -32,39 +34,63 @@ fn json_configuration(root json2.Any, path string, files []string) !LoadedConfig
 	overrides := json_overrides(object, path)!
 	base_dir := os.dir(os.abs_path(path))
 	mut configs := [json_config_entry(object, path)!]
-	// The configuration of the files that the same elements of `overrides` are for.
+	// The configuration of the files that the same elements of `overrides` are for; the one of the
+	// .css files among them has a name of its own, and -1 is that there is none for them.
 	mut merged := {
 		'': 0
 	}
 	mut file_config := map[string]int{}
 	mut file_notes := map[string]string{}
-	for file in files {
+	mut unlinted := Unlinted{}
+	mut all := files.clone()
+	all << others.filter(rules.is_css_path(it))
+	for position, file in all {
 		abs := os.abs_path(file)
-		// A file outside the directory of the JSON has no path its patterns could match.
-		relative := relative_to(base_dir, abs) or {
-			file_config[abs] = 0
-			continue
-		}
-		if ignores.ignores(relative) {
-			file_notes[abs] = json_ignored_note
-			continue
-		}
+		css := rules.is_css_path(file)
 		mut indexes := []string{}
-		for i, override in overrides {
-			if override.is_for(relative) {
-				indexes << i.str()
+		// A file outside the directory of the JSON has no path its patterns could match.
+		if relative := relative_to(base_dir, abs) {
+			if ignores.ignores(relative) {
+				if position < files.len {
+					file_notes[abs] = json_ignored_note
+				}
+				continue
+			}
+			for i, override in overrides {
+				if override.is_for(relative) {
+					indexes << i.str()
+				}
 			}
 		}
-		key := indexes.join(',')
+		key := (if css { 'css ' } else { '' }) + indexes.join(',')
 		if key !in merged {
 			mut config := object.clone()
 			for index in indexes {
 				config = merge_configs(config, overrides[index.int()].config)
 			}
-			merged[key] = configs.len
-			configs << json_config_entry(config, path)!
+			plugin := if css { json_css_plugin(config) } else { '' }
+			if css && plugin == '' {
+				merged[key] = -1
+			} else {
+				merged[key] = configs.len
+				entry := if css {
+					css_config_entry(config, path, plugin, false)!
+				} else {
+					json_config_entry(config, path)!
+				}
+				configs << entry
+			}
 		}
-		file_config[abs] = merged[key]
+		index := merged[key]
+		if index < 0 {
+			if position < files.len {
+				file_notes[abs] = no_configuration_note
+			}
+		} else if configs[index].css_problem != '' {
+			unlinted.add_syntax(file, abs, configs[index].css_problem)
+		} else {
+			file_config[abs] = index
+		}
 	}
 	if configs.all(it.setup.rules.len == 0) {
 		// The rules of the other files: there are rules, though these files have no problems.
@@ -76,6 +102,8 @@ fn json_configuration(root json2.Any, path string, files []string) !LoadedConfig
 		configs:     configs
 		file_config: file_config
 		file_notes:  file_notes
+		unlinted:    unlinted.files
+		notices:     unlinted.notices
 		warning:     unread_sections_warning(path, object)
 	}
 }
@@ -90,6 +118,12 @@ fn (o &JsonOverride) is_for(relative string) bool {
 // the default ones of the rule, which veslint has for the rules of ESLint and of typescript-eslint):
 // what a configuration comment is compared with.
 fn json_config_entry(config map[string]json2.Any, path string) !ConfigEntry {
+	if language := config['language'] {
+		if language.str().ends_with('/css') {
+			// It is for .css files alone (css_config_entry).
+			return ConfigEntry{}
+		}
+	}
 	linter := (config['linterOptions'] or { json2.Any(map[string]json2.Any{}) }).as_map()
 	section := (config['rules'] or { json2.Any(map[string]json2.Any{}) }).as_map()
 	mut all_rules := map[string]json2.Any{}
@@ -225,6 +259,9 @@ fn merge_configs(first map[string]json2.Any, second map[string]json2.Any) map[st
 		section[name] = json2.Any(kept)
 	}
 	out['rules'] = json2.Any(section)
+	if language := second['language'] {
+		out['language'] = language
+	}
 	return out
 }
 
@@ -257,7 +294,7 @@ const json_config_sections = ['\$schema', 'rules', 'ignores', 'overrides', 'lang
 	'linterOptions', 'settings', 'plugins', 'language', 'processor']
 
 // json_override_sections are those of an element of `overrides`.
-const json_override_sections = ['name', 'files', 'ignores', 'rules', 'languageOptions',
+const json_override_sections = ['name', 'files', 'ignores', 'rules', 'language', 'languageOptions',
 	'linterOptions', 'settings']
 
 // unread_sections_warning names the sections of such a JSON, and of its `overrides`, that veslint does
