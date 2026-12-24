@@ -193,7 +193,7 @@ node node_modules/eslint/bin/eslint.js --print-config src/index.ts > "$OUT/spide
 t0=$(now)
 "$ROOT/node_modules/@typescript/typescript-linux-x64/lib/tsc" --noEmit -p . > /dev/null 2>&1
 t1=$(now)
-echo "baseline: tsc --noEmit with TS 7.1.0-beta $(secs "$t0" "$t1") s"
+echo "baseline: tsc --noEmit with TS 7.1.2 $(secs "$t0" "$t1") s"
 t0=$(now)
 node node_modules/typescript/bin/tsc --noEmit -p . > /dev/null 2>&1
 t1=$(now)

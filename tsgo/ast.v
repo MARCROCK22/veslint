@@ -5,7 +5,7 @@ module tsgo
 // "index.kind.path", where the index is the position of the node in this table) and, through
 // AstTree (ast_tree.v), to look at declarations in any file of the program.
 //
-// TypeScript 7.1.0-beta format (dist/api/node/protocol.js and node.js): a 64-byte header with
+// TypeScript 7.1.2 format (dist/api/node/protocol.js and node.js): a 64-byte header with
 // little-endian u32 offsets (7.0.2 had 44 bytes: 7.1 adds the source file id, its lease and the
 // binder data after them) and, from `offset_nodes` to the end, a table of 28-byte nodes (kind,
 // pos, end, next, parent, data, flags) in preorder. `pos` and `end` are in UTF-16 units and `pos`

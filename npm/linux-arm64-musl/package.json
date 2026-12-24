@@ -15,7 +15,7 @@
     "musl"
   ],
   "dependencies": {
-    "@typescript/typescript-linux-arm64": "7.1.0-beta"
+    "@typescript/typescript-linux-arm64": "7.1.2"
   },
   "author": "MARCROCK22",
   "repository": {

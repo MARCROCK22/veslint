@@ -2,7 +2,7 @@ module tsgo
 
 import json2
 
-// Symbols by reference (TypeScript 7.1.0-beta: dist/api/proto.generated.d.ts and
+// Symbols by reference (TypeScript 7.1.2: dist/api/proto.generated.d.ts and
 // dist/api/sync/api.js). tsgo names a symbol with a SymbolReference: the symbols of the binder of
 // a file by the descriptor of that file (SymbolOwnerKind File), and those the checker makes (the
 // properties of a union, of a mapped type…) by their snapshot and project (SymbolOwnerKind

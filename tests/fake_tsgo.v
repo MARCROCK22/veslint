@@ -60,11 +60,11 @@ fn main() {
 			}
 			'version-linger' {
 				// Answers, and neither closes its output nor exits.
-				say('Version 7.1.0-beta')
+				say('Version 7.1.2')
 				time.sleep(600 * time.second)
 			}
 			else {
-				say('Version 7.1.0-beta')
+				say('Version 7.1.2')
 			}
 		}
 		exit(0)

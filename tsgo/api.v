@@ -4,7 +4,7 @@ import json2
 import os
 
 // tsgo API methods and their types. Names and fields from dist/api/sync/api.js and
-// dist/api/proto.generated.d.ts (APIMethodInfo) of TypeScript 7.1.0-beta.
+// dist/api/proto.generated.d.ts (APIMethodInfo) of TypeScript 7.1.2.
 
 pub struct InitializeResponse {
 pub:
@@ -546,7 +546,7 @@ pub fn (mut c Client) base_type_of_literal(snapshot int, project string, type_id
 		type_id))!
 }
 
-// Methods the rules use. Names and fields from dist/api/sync/api.js of TypeScript 7.1.0-beta.
+// Methods the rules use. Names and fields from dist/api/sync/api.js of TypeScript 7.1.2.
 
 struct SignatureParams {
 	snapshot  int

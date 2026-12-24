@@ -2,7 +2,7 @@
 module tsgo
 
 // child_properties are the child properties of each SyntaxKind in the binary AST of TypeScript
-// 7.1.0-beta, in order (childProperties of dist/api/node/protocol.generated.js); the child mask of a
+// 7.1.2, in order (childProperties of dist/api/node/protocol.generated.js); the child mask of a
 // node tells which of them it has (see AstTree.node_child).
 const child_properties = {
 	u32(168): ['left', 'right'] // QualifiedName

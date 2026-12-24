@@ -4,7 +4,7 @@ import json2
 
 // More methods of the tsgo API the rules use: the tables of a symbol, the parameter types of a
 // signature and the intrinsic types. Names and fields from dist/api/sync/api.js of TypeScript
-// 7.1.0-beta (the server side is internal/api/session.go).
+// 7.1.2 (the server side is internal/api/session.go).
 
 // members_of_symbol gives `symbol.members`: what a class, an interface or a type literal declares
 // (properties and methods, and also its type parameters, `__constructor`, `__call`, `__index`…),
