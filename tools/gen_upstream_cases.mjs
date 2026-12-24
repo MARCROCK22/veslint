@@ -400,6 +400,11 @@ const writtenRegexps = value =>
         ? Object.fromEntries(Object.entries(value).map(([key, v]) => [key, writtenRegexps(v)]))
         : value;
 
+// The parser of the scripts that a case of unicorn's tests gives the Vue or the Svelte parser
+// (`parserOptions.parser`: a parser, or one by language), by name.
+const unicornParserNames = parser =>
+  parser?.meta?.name ?? (isObject(parser) ? Object.fromEntries(Object.entries(parser).map(([lang, p]) => [lang, unicornParserNames(p)])) : parser);
+
 function normalize(run, raw, kind, index, prefix, source) {
   const fixtures = source.fixtures;
   const fixtureRelative = file => path.relative(fixtures, file).split(path.sep).join('/');
@@ -414,6 +419,11 @@ function normalize(run, raw, kind, index, prefix, source) {
     : {};
   const languageOptions = deepMerge(runLanguageOptions, caseLanguageOptions);
   const parserOptions = deepMerge(run.config.languageOptions?.parserOptions, caseParserOptions);
+  // A case of unicorn's tests with the program of one of their own fixtures
+  // (test/fixtures/<name>/tsconfig.json): unicorn/<name> of tests/upstream/fixtures.
+  const unicornFixture = file => (source?.unicorn && typeof file === 'string' && file.startsWith('test/fixtures/') ? `unicorn/${file.slice('test/fixtures/'.length)}` : null);
+  const unicornProject = unicornFixture(parserOptions.project);
+  if (unicornProject) Object.assign(parserOptions, { project: unicornProject, tsconfigRootDir: fixtures });
   const root = parserOptions.tsconfigRootDir ?? process.cwd();
   // The cases of ESLint core are JavaScript, linted as TypeScript: file.ts, or react.tsx with JSX
   // (the file name the test gives, a .js one, stays in `filename`).
@@ -430,6 +440,7 @@ function normalize(run, raw, kind, index, prefix, source) {
   const unicornDefault = Boolean((source?.unicorn || source?.marcrock) && isObject(parserOptions.projectService)
     && parserOptions.projectService.allowDefaultProject && filename === 'file.ts');
   if (unicornDefault) filename = 'default-project.ts';
+  if (unicornProject) filename = unicornFixture(test.filename) ?? filename;
   // eslint-plugin-regexp's cases with espree, or with typescript-eslint's parser and a `project`,
   // have the program of the fixtures; those with typescript-eslint's parser alone have none.
   const regexpParser = source.regexp ? (caseParser ?? runParser) : null;
@@ -497,6 +508,7 @@ function normalize(run, raw, kind, index, prefix, source) {
       allowDefaultProject: projectService.allowDefaultProject.map(glob => glob === 'file.ts' ? 'default-project.ts' : glob),
     };
   }
+  if (source?.unicorn && otherParserOptions.parser) otherParserOptions.parser = unicornParserNames(otherParserOptions.parser);
   if (Object.keys(otherParserOptions).length) out.parserOptions = otherParserOptions;
   if (Object.keys(languageOptions).length) out.languageOptions = languageOptions;
   if (jsTests && test.filename && !programs) out.filename = test.filename;
@@ -562,8 +574,9 @@ function normalize(run, raw, kind, index, prefix, source) {
   else if (source.unicorn && run.config.language) out.skip = `the ${run.config.language.name ?? run.config.language} language of ESLint, not TypeScript`;
   else if (!satisfies(test.dependencyConstraints)) out.skip = `dependencyConstraints ${JSON.stringify(test.dependencyConstraints)}`;
   if (source.react && !out.skip) reactExpectation(out, source);
-  // Written for JavaScript: neither with typescript-eslint's parser nor with types.
-  if (source.unicorn && !out.skip && !out.parser && !out.tsconfig) unicornExpectation(out, run.name);
+  // Written for JavaScript, or with typescript-eslint's parser in a file of another name (the rules
+  // look at the extension): without types.
+  if (source.unicorn && !out.skip && (!out.parser || out.parser === 'typescript') && !out.tsconfig) unicornExpectation(out, run.name);
   if (source.unicorn && out.options) out.options = writtenRegexps(out.options);
   assertPlain(out, id);
   return out;
@@ -1405,6 +1418,8 @@ function unicornSnapshotExpectation(run, test, source) {
   if (parserName === 'vue' || parserName === 'html' || parserName === 'svelte' || test.language) return { errors: [] };
   const languageOptions = deepMerge(deepMerge({ globals: UNICORN_GLOBALS }, runLanguageOptions), caseLanguageOptions);
   if (parserName === 'typescript') languageOptions.parser = requireDependency('@typescript-eslint/parser');
+  // The projects of its fixtures (`test/fixtures/<name>/tsconfig.json`) are from the clone.
+  if (languageOptions.parserOptions?.project) languageOptions.parserOptions = { tsconfigRootDir: realDir(UNICORN), ...languageOptions.parserOptions };
   // `parserOptions: {sourceType: 'script'}` of a case: its snapshot was taken with the code parsed as
   // a script (ESLint 10.15.0 passes languageOptions.sourceType, `module` by default, over it).
   if (!caseLanguageOptions.sourceType && caseLanguageOptions.parserOptions?.sourceType) {
@@ -1792,7 +1807,8 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
       const snapshots = fs.existsSync(snapshotFile)
         ? (fs.readFileSync(snapshotFile, 'utf8').match(/^exports\[`[^\n]* > invalid\(\d+\): [^\n]* 1`\] = `$/gmu) ?? []).length
         : 0;
-      const invalid = runs.filter(r => r.mode === 'snapshot').reduce((n, r) => n + (r.tests.invalid?.length ?? 0), 0);
+      // Two cases with the same code in the same place of two `test.snapshot` share the name.
+      const invalid = new Set(runs.filter(r => r.mode === 'snapshot').flatMap(r => (r.tests.invalid ?? []).map((c, i) => `${i} ${c.code}`))).size;
       if (snapshots !== invalid) {
         console.error(`${rule}: ${invalid} invalid snapshot cases, ${snapshots} in ${path.relative(ROOT, snapshotFile)}`);
         failed = true;
