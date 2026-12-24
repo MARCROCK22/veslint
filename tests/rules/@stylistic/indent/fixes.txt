@@ -53,6 +53,9 @@ tests/rules/@stylistic/indent/cases.ts:466:1	@stylistic/indent	wrongIndentation	
 tests/rules/@stylistic/indent/cases.ts:472:1	@stylistic/indent	wrongIndentation	Expected indentation of 0 spaces but found 4.	fix	5590	5594		end	472	5
 tests/rules/@stylistic/indent/cases.ts:480:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 8.	fix	5763	5771	    	end	480	9
 tests/rules/@stylistic/indent/cases.ts:507:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 8.	fix	6201	6209	    	end	507	9
+tests/rules/@stylistic/indent/cases.ts:522:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	6710	6712	    	end	522	3
+tests/rules/@stylistic/indent/cases.ts:523:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 6.	fix	6720	6726	        	end	523	7
+tests/rules/@stylistic/indent/cases.ts:524:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	6754	6756	    	end	524	3
 tests/rules/@stylistic/indent/flat-ternary/cases.ts:8:1	@stylistic/indent	wrongIndentation	Expected indentation of 2 spaces but found 4.	fix	127	131	  	end	8	5
 tests/rules/@stylistic/indent/function-declaration-off/cases.ts:9:1	@stylistic/indent	wrongIndentation	Expected indentation of 2 spaces but found 6.	fix	104	110	  	end	9	7
 tests/rules/@stylistic/indent/function-declaration/cases.ts:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 11 spaces but found 2.	fix	44	46	           	end	3	3

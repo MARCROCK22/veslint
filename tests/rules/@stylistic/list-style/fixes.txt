@@ -92,6 +92,14 @@ tests/rules/@stylistic/list-style/cases.ts:130:32	@stylistic/list-style	shouldNo
 tests/rules/@stylistic/list-style/cases.ts:133:37	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	3158	3161		end	134	3
 tests/rules/@stylistic/list-style/cases.ts:135:20	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between '(' and '('	fix	3227	3228		end	135	21
 tests/rules/@stylistic/list-style/cases.ts:135:29	@stylistic/list-style	shouldNotSpacing	Should not have space(s) between ')' and ')'	fix	3236	3237		end	135	30
+tests/rules/@stylistic/list-style/cases.ts:137:53	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'with'	fix	3351	3351	 	end	137	53
+tests/rules/@stylistic/list-style/cases.ts:137:60	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'type'	fix	3358	3358	 	end	137	60
+tests/rules/@stylistic/list-style/cases.ts:137:72	@stylistic/list-style	shouldSpacing	Should have space between ''json'' and '}'	fix	3370	3370	 	end	137	72
+tests/rules/@stylistic/list-style/cases.ts:137:73	@stylistic/list-style	shouldSpacing	Should have space between '}' and '}'	fix	3371	3371	 	end	137	73
+tests/rules/@stylistic/list-style/cases.ts:138:88	@stylistic/list-style	shouldSpacing	Should have space between ',' and '}'	fix	3475	3475	 	end	138	88
+tests/rules/@stylistic/list-style/cases.ts:138:91	@stylistic/list-style	shouldSpacing	Should have space between ',' and '}'	fix	3478	3478	 	end	138	91
+tests/rules/@stylistic/list-style/cases.ts:142:4	@stylistic/list-style	shouldWrap	Should have line break between '}' and '}'	fix	3583	3584	\n	end	142	5
+tests/rules/@stylistic/list-style/cases.ts:143:85	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'other'	fix	3672	3677		end	144	5
 tests/rules/@stylistic/list-style/empty-multiline/cases.ts:5:24	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '{' and '}'	fix	177	178	 	end	6	1
 tests/rules/@stylistic/list-style/empty-multiline/cases.ts:7:25	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '{' and '}'	fix	205	207	 	end	9	1
 tests/rules/@stylistic/list-style/empty-multiline/cases.ts:14:18	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between '{' and '}'	fix	261	262	 	end	15	1
