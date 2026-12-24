@@ -175,6 +175,42 @@ fn test_convert_reports_parse_diagnostics() {
 	got.free()
 }
 
+// The errors of syntax TypeScript 7.1.2 changed, as TypeScript 6.0.3 has them (parser.patch): the
+// code and position of the first of its parse diagnostics, none for `<#a />`.
+fn test_convert_reports_the_errors_of_typescript_6() {
+	C.veslint_tsgo_convert_languages()
+	for c in [
+		// Keywords cannot contain escape characters, not the end of the expression before.
+		SyntaxErrorCase{'a\n\\u0069n b;\n', false, 1260, 2},
+		// Type expected, not a qualified name.
+		SyntaxErrorCase{'type T = keyof.a;\n', false, 1110, 14},
+		// 'super' may not use type arguments, before the missing member.
+		SyntaxErrorCase{'class A extends B { m() { super<T>`x`; } }\n', false, 2754, 31},
+		SyntaxErrorCase{'<#a />;\n', true, 0, 0},
+	] {
+		mut got := convert(c.text, c.tsx, false)
+		defer {
+			got.free()
+		}
+		assert got.status == if c.code == 0 {
+			ConvertStatus.rows
+		} else {
+			ConvertStatus.diagnostics
+		}, c.text
+		if c.code != 0 {
+			assert got.diagnostics[0].code == c.code, c.text
+			assert got.diagnostics[0].pos == c.pos, c.text
+		}
+	}
+}
+
+struct SyntaxErrorCase {
+	text string
+	tsx  bool
+	code int
+	pos  int
+}
+
 fn test_convert_reads_top_level_await_by_source_type() {
 	C.veslint_tsgo_convert_languages()
 	// In a module (ESLint's default sourceType) `await (1)` is an await expression; in a script

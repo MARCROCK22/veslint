@@ -18,7 +18,7 @@ const srep_messages = {
 	'nonPrefixedFunction': 'Component event name must start with "on".'
 }
 
-// TypeScript 7.1's SyntaxKind and SymbolFlags values this rule reads.
+// TypeScript 7.1.2's SyntaxKind and SymbolFlags values this rule reads.
 const srep_kind_property_signature = u32(172)
 const srep_kind_function_type = u32(185)
 const srep_kind_parenthesized_type = u32(197)
