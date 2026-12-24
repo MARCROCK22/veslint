@@ -76,6 +76,9 @@ mut:
 	es5       bool
 	es5_temps int
 	in_script bool
+	// separator, script_token_end: see svelte.Document.
+	separator        int
+	script_token_end int
 }
 
 fn (mut b Builder) ts_fail(d Diag, start int, end int) {
@@ -112,6 +115,9 @@ pub fn build_component_with(doc &svelte.Document, transpiled bool, es5 bool) !&C
 		es:         &doc.es
 		transpiled: transpiled
 		es5:        transpiled && es5
+
+		separator:        doc.separator
+		script_token_end: doc.script_token_end
 	}
 	for i, n in doc.es.nodes {
 		key := (u64(u32(n.start)) << 32) | u64(u32(n.end))
@@ -747,6 +753,10 @@ fn (mut b Builder) js(e int) !int {
 	}
 	mut start := n.start
 	mut end := n.end
+	if end == b.separator && b.script_token_end > start {
+		// The last statement of the scripts without `;`: acorn ends it at its last token.
+		end = b.script_token_end
+	}
 	if typ == 'Identifier' && b.transpiled && b.in_script {
 		// TypeScript's output has no annotation: the name alone (typescript-estree's range covers
 		// `name?: T`).

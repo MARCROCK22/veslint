@@ -235,6 +235,35 @@ fn (mut a CAst) add_expr(e CExpr) int {
 	return a.exprs.len - 1
 }
 
+// starts_in is hasTemplateNodeIn: a node of the template, or a top-level block, starts strictly inside
+// one of the ranges (sorted, without overlaps).
+fn (a &CAst) starts_in(ranges [][2]int) bool {
+	inside := fn [ranges] (at int) bool {
+		return ranges.any(it[0] < at && at < it[1])
+	}
+	for block in [a.instance, a.module, a.css, a.options] {
+		if block >= 0 && inside(a.nodes[block].start) {
+			return true
+		}
+	}
+	mut fragments := [a.fragment]
+	for fragments.len > 0 {
+		f := fragments.pop()
+		if f < 0 {
+			continue
+		}
+		for n in a.fragments[f] {
+			node := a.nodes[n]
+			if inside(node.start) {
+				return true
+			}
+			fragments << [node.fragment, node.consequent, node.alternate, node.body, node.fallback,
+				node.pending, node.then, node.catch_]
+		}
+	}
+	return false
+}
+
 // CompileError is a parse error of the compiler: `code`, `message` (ending with
 // `\nhttps://svelte.dev/e/<code>`) and the start of its position (a byte offset).
 pub struct CompileError {

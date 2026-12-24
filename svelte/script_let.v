@@ -77,6 +77,11 @@ fn (mut c Conv) restore() ! {
 		doc.lets_index = new_text_index(pre[prefix..])
 	}
 	jsx := doc.options.jsx
+	for l in c.lets {
+		for seg in l.segments {
+			doc.segments << seg
+		}
+	}
 	parsed := parse_ts(if jsx { c.parsers.tsx } else { c.parsers.ts }, pre)!
 	tree := parsed.rows
 	doc.tree = tree
@@ -119,8 +124,20 @@ fn (mut c Conv) restore() ! {
 		return
 	}
 	doc.es = es
+	if !c.ca.ts {
+		if at := c.typescript_syntax() {
+			e := typescript_hint('Unexpected token', at)
+			doc.error = ParseError{
+				message: e.msg()
+				index:   at
+				code:    'js_parse_error'
+			}
+			return
+		}
+	}
+	all_toks, comms := snippet_tokens(root, pre, jsx)
+	toks := c.remove_inserted_semicolons(all_toks)
 	pre_starts := doc.es.nodes.map(it.start)
-	toks, comms := snippet_tokens(root, pre, jsx)
 	c.build_virtual(toks, comms)
 	first_let := if c.lets.len > 0 { c.lets[0].start } else { pre.len + 1 }
 	sep := c.trimmed_len
@@ -138,12 +155,13 @@ fn (mut c Conv) restore() ! {
 			end:   t.end
 			value: token_value(pre, t)
 		}
+		doc.script_token_end = t.end
 	}
 	for t in comms {
 		if t.start >= first_let {
 			break
 		}
-		doc.comments << comment_token(pre, t, t.start, t.end)
+		doc.comments << c.cut_at_script_end(comment_token(pre, t, t.start, t.end))
 	}
 	// Match each let to its statement, in order of a pre-order walk.
 	mut matched := []int{len: c.lets.len, init: -1}
@@ -183,11 +201,6 @@ fn (mut c Conv) restore() ! {
 	if e := c.err {
 		doc.error = e
 		return
-	}
-	for l in c.lets {
-		for s in l.segments {
-			doc.segments << s
-		}
 	}
 	// The statements of the script.
 	mut statements := []int{}
@@ -241,13 +254,12 @@ fn (mut c Conv) restore() ! {
 			continue
 		}
 		c.lets[i].scope_node = match l.kind {
-			.block_params, .each_block {
-				mut call := c.es_node(m, .expression)
-				if l.kind == .each_block {
-					args := c.es_list(call, .arguments)
-					call = if args.len > 0 { args[0] } else { -1 }
-				}
-				call
+			.block_params {
+				c.es_node(m, .expression)
+			}
+			.each_block {
+				_, arrow := c.each_nodes(m)
+				arrow
 			}
 			.if_block {
 				c.es_node(m, .consequent)
@@ -257,28 +269,168 @@ fn (mut c Conv) restore() ! {
 			}
 		}
 	}
-	typed := c.lets.filter(it.typed)
-	an := c.an
-	c.build_scope(&an, pre_starts, typed)
+	mut an := c.an
+	c.each_keys_scope(mut an, pre_starts)
+	c.build_scope(&an, pre_starts)
 	for script in scripts {
-		if !c.is_context_module(script) {
+		if c.ca.instance >= 0 && doc.nodes[script].start == c.ca.nodes[c.ca.instance].start {
 			c.props_scope(script)
 		}
 	}
 }
 
-// is_context_module: the script element has `context="module"`.
-fn (c &Conv) is_context_module(script int) bool {
-	st := c.doc.nodes[c.doc.nodes[script].start_tag]
-	for a in st.attributes {
-		an := c.doc.nodes[a]
-		if an.typ == .attribute && !an.key.es && an.key.idx >= 0
-			&& c.doc.nodes[an.key.idx].name == 'context' && an.values.len == 1
-			&& c.doc.nodes[an.values[0]].typ == .literal && c.doc.nodes[an.values[0]].value == 'module' {
-			return true
+// each_nodes are the nodes of the statement of an {#each}: the `Array.from((list))` call and the
+// arrow function that has the body.
+fn (c &Conv) each_nodes(statement int) (int, int) {
+	logical := c.es_node(statement, .expression)
+	return c.es_node(logical, .left), c.es_node(c.es_node(logical, .right), .callee)
+}
+
+// remove_inserted_semicolons is removeInsertedSemicolons: the `;` split_document puts between two
+// scripts goes, with the empty statement it makes; a node that it ended is ended at the token
+// before it. The `;` that is the body of a statement (a script that ends with `$:` or `if (a)`)
+// is kept: the statement runs into the next script, and is reported as unterminated.
+fn (mut c Conv) remove_inserted_semicolons(toks []SnipToken) []SnipToken {
+	indexes := c.sc.inserted_semicolons
+	if indexes.len == 0 {
+		return toks
+	}
+	mut doc := c.doc
+	pre := doc.pre
+	is_inserted := fn [indexes, pre] (t SnipToken) bool {
+		return t.start in indexes && t.end == t.start + 1 && pre[t.start] == `;`
+	}
+	// The end of the token before each of them, by where it ends.
+	mut previous_ends := map[int]int{}
+	mut previous := -1
+	for t in toks {
+		if !is_inserted(t) {
+			previous = t.end
+		} else if previous >= 0 {
+			previous_ends[t.end] = previous
 		}
 	}
-	return false
+	mut order := []int{cap: doc.es.nodes.len}
+	mut stack := [doc.es.root]
+	for stack.len > 0 {
+		n := stack.pop()
+		order << n
+		stack << doc.es.children(n)
+	}
+	mut kept_ends := map[int]bool{}
+	mut removed := map[int]bool{}
+	// A node comes after its children.
+	for k := order.len - 1; k >= 0; k-- {
+		n := order[k]
+		en := doc.es.nodes[n]
+		if en.typ == .empty_statement && en.start in indexes {
+			if en.parent != doc.es.root {
+				kept_ends[en.end] = true
+			} else {
+				removed[n] = true
+			}
+			continue
+		}
+		if en.end in kept_ends {
+			continue
+		}
+		if end := previous_ends[en.end] {
+			doc.es.nodes[n].end = end
+		}
+	}
+	if removed.len > 0 {
+		for p in doc.es.nodes[doc.es.root].props {
+			if p.key == .body && p.kind == .list {
+				doc.es.lists[p.idx] = doc.es.lists[p.idx].filter(it !in removed)
+			}
+		}
+	}
+	return toks.filter(!is_inserted(it) || it.end in kept_ends)
+}
+
+// cut_at_script_end is fixLineCommentsAtScriptEnd: markup is white space in the script code, so a
+// line comment at the end of a script runs over it.
+fn (c &Conv) cut_at_script_end(comment Token) Token {
+	if comment.typ != 'Line' {
+		return comment
+	}
+	for b in c.sc.blocks {
+		if b.tag == 'script' && !b.self_closing && b.content_s <= comment.start
+			&& comment.start < b.content_e {
+			if comment.end <= b.content_e {
+				return comment
+			}
+			return Token{
+				...comment
+				end:   b.content_e
+				value: c.code[comment.start + 2..b.content_e]
+			}
+		}
+	}
+	return comment
+}
+
+// typescript_syntax is where acorn stops in the template of a component without `lang="ts"` that has
+// TypeScript syntax, which svelte-eslint-parser's script parser takes: the first in the file. (Type
+// arguments of a call with arguments are comparisons for JavaScript: no error.)
+fn (c &Conv) typescript_syntax() ?int {
+	es := &c.doc.es
+	pre := c.doc.pre
+	mut first := -1
+	for k, n in es.nodes {
+		if n.start < c.trimmed_len || !c.in_user_text(n.start) || !n.typ.type_name().starts_with('TS') {
+			continue
+		}
+		parent := if n.parent >= 0 { es.nodes[n.parent] } else { n }
+		at := match n.typ {
+			.ts_type_annotation {
+				if parent.typ == .arrow_function_expression && !(es.flag(n.parent, .async) or { false })
+					&& (es.list(n.parent, .params) or { []int{} }).len == 0 {
+					// `(): T =>`: the `)` of the empty parentheses.
+					js_trim_end_len(pre[..n.start]) - 1
+				} else {
+					n.start
+				}
+			}
+			.ts_as_expression, .ts_satisfies_expression {
+				expression := es.nodes[es.node(k, .expression) or { continue }]
+				skip_closing(pre, expression.end)
+			}
+			.ts_non_null_expression {
+				n.end - 1
+			}
+			.ts_type_assertion, .ts_type_parameter_declaration {
+				n.start
+			}
+			.ts_type_parameter_instantiation {
+				if parent.typ in [.call_expression, .new_expression] {
+					if (es.list(n.parent, .arguments) or { []int{} }).len > 0 {
+						continue
+					}
+					parent.end - 1
+				} else {
+					skip_closing(pre, n.end)
+				}
+			}
+			else {
+				continue
+			}
+		}
+		file := map_pos(at, c.doc.segments, false)
+		if first < 0 || file < first {
+			first = file
+		}
+	}
+	return if first < 0 { none } else { first }
+}
+
+// skip_closing is the first character of the code after `i` that is no white space, comment nor `)`.
+fn skip_closing(code string, from int) int {
+	mut i := skip_trivia(code, from)
+	for i < code.len && code[i] == `)` {
+		i = skip_trivia(code, i + 1)
+	}
+	return i
 }
 
 fn comment_token(src string, t SnipToken, start int, end int) Token {
@@ -337,6 +489,14 @@ fn (mut c Conv) syntax_error(at int) {
 				}
 			}
 		}
+	}
+	if at in c.sc.inserted_semicolons {
+		// fixInsertedSemicolonError: the script before it ends in the middle of a statement.
+		c.doc.error = ParseError{
+			message: 'The script is unterminated'
+			index:   at
+		}
+		return
 	}
 	c.doc.error = ParseError{
 		message:    'Parsing error.'
@@ -508,8 +668,6 @@ fn (mut c Conv) restore_let(l ScriptLet, m int, toks []SnipToken, comms []SnipTo
 		.expression {
 			mut node := c.es_node(m, .expression)
 			if l.typed {
-				// The typing moves with the expression (its references stay, shifted).
-				c.remap(c.es_node(node, .type_annotation), l.segments)
 				node = c.es_node(node, .expression)
 			}
 			c.remap(node, l.segments)
@@ -553,13 +711,9 @@ fn (mut c Conv) restore_let(l ScriptLet, m int, toks []SnipToken, comms []SnipTo
 			c.set_parent(test, l.target)
 		}
 		.each_block {
-			call := c.es_node(m, .expression)
-			callee := c.es_node(call, .callee)
-			from_call := c.es_node(callee, .object)
+			from_call, arrow := c.each_nodes(m)
 			args := c.es_list(from_call, .arguments)
 			expr := if args.len > 0 { args[0] } else { -1 }
-			fn_args := c.es_list(call, .arguments)
-			arrow := if fn_args.len > 0 { fn_args[0] } else { -1 }
 			params := c.es_list(arrow, .params)
 			c.remap(expr, [l.segments[0]])
 			c.doc.nodes[l.target].expression = eref(expr)
@@ -607,14 +761,12 @@ fn (mut c Conv) restore_let(l ScriptLet, m int, toks []SnipToken, comms []SnipTo
 				if l.has_constraint {
 					c.remap(ta, [l.segments[1]])
 					c.set_prop_node(param, .constraint, ta)
-					// The `=` of `type T =     C;` is the `extends` keyword, with a stale loc.
+					// The `=` of `type T =     C;` is the `extends` keyword.
 					c.doc.tokens << Token{
-						typ:       'Keyword'
-						start:     l.part_start
-						end:       l.part_start + 7
-						value:     'extends'
-						loc_start: l.part_start + 1
-						loc_end:   l.part_start + 2
+						typ:   'Keyword'
+						start: l.part_start
+						end:   l.part_start + 7
+						value: 'extends'
 					}
 				}
 			} else {
@@ -656,10 +808,12 @@ fn (mut c Conv) set_expression(l ScriptLet, node int) {
 	}
 	typ := c.doc.es.nodes[node].typ
 	match l.check {
-		'Identifier', 'Identifier, or MemberExpression' {
-			ok := typ == .identifier || (l.check != 'Identifier' && typ == .member_expression)
-			if !ok {
-				c.fail('Expected JS ${l.check}, but ${typ.type_name()} found.', c.doc.es.nodes[node].start)
+		'Identifier, or MemberExpression' {
+			// The name in a chain (`t?.fade`).
+			name := if typ == .chain_expression { c.es_node(node, .expression) } else { node }
+			nn := c.doc.es.nodes[name]
+			if nn.typ !in [.identifier, .member_expression] {
+				c.fail('Expected JS ${l.check}, but ${nn.typ.type_name()} found.', nn.start)
 				return
 			}
 		}

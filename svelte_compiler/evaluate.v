@@ -1,6 +1,7 @@
 module svelte_compiler
 
 import math
+import svelte
 
 // phases/scope.js: the Evaluation class (Scope.evaluate): the values an expression may have, as
 // far as the compiler works them out.
@@ -144,7 +145,7 @@ fn (v EvalValue) to_str() string {
 		.boolean {
 			if v.b { 'true' } else { 'false' }
 		}
-		.number { js_number_string(v.n) }
+		.number { svelte.js_number_string(v.n) }
 		else { v.s }
 	}
 }

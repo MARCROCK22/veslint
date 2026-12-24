@@ -98,10 +98,35 @@ fn last_index_in(t string, needle string, lo int, hi int) ?int {
 
 // compile_parse parses the template code (the file with script and style contents blanked).
 fn compile_parse(template string) !CAst {
+	ts := compiler_ts(template)
+	return compile_parse_as(template, ts) or {
+		if !ts && err is CompileError {
+			if err.code in ['js_parse_error', 'expected_token'] {
+				// `lang="ts"` is only suggested when the component parses with it.
+				if _ := compile_parse_as(template, true) {
+					message := if err.code == 'js_parse_error' {
+						err.message.all_before('\n')
+					} else {
+						'Unexpected token'
+					}
+					return typescript_hint(message, err.pos)
+				}
+			}
+		}
+		return err
+	}
+}
+
+// typescript_hint is the error of a component whose template has TypeScript without `lang="ts"`.
+fn typescript_hint(message string, pos int) IError {
+	return compile_error('js_parse_error', '${message} (did you forget to add `lang="ts"`?)', pos)
+}
+
+fn compile_parse_as(template string, ts bool) !CAst {
 	trimmed := template[..js_trim_end_len(template)]
 	mut p := CParser{
 		src: trimmed
-		ts:  compiler_ts(template)
+		ts:  ts
 		js:  JsScanner{
 			src: trimmed
 		}

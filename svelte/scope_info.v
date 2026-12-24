@@ -4,14 +4,13 @@ module svelte
 // scopes, variables and references of typescript-eslint's analysis of the pre-virtual code
 // (scope.v; the virtual code's render function, declarations and `$:`/`$derived` wrappers are
 // merged away upstream, which gives the same tree), without what the restore removes (the
-// wrappers' `__$ctx__` and `Array`, the typings of block params and snippet params, the
-// snippets' `return`, the preparation scripts of `{:then}`), with the scopes of the blocks
+// wrappers' `__$ctx__` and `Array`, every typing, the snippets' `return`, the statements that only
+// feed types), with the scopes of the blocks
 // registered to the Svelte nodes, and the edits of src/parser/analyze-scope.ts and index.ts:
 // the Svelte globals in the global scope, `$store` references resolved to the store variable,
 // `$: x = …` variables, the virtual references of props, of write-only stores and of snippets.
 // A variable's references are in the order of their resolution (the order the analysis gives).
-// Open (tests/svelte/known.txt): where upstream puts the references of the typings of `use:`
-// (shifted virtual positions), and the order of a through list when the virtual code's
+// Open (tests/svelte/known.txt): the order of a through list when the virtual code's
 // declarations (`$props`, `$$props`…) are removed before the render function is merged.
 
 pub struct SScope {
@@ -94,11 +93,11 @@ fn (c &Conv) in_user_text(p int) bool {
 
 // build_scope builds Document.scope from the analysis of the pre-virtual code (pre_starts: the
 // pre offsets of the ESTree nodes before the restore moved them to the file).
-fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptLet) {
+fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int) {
 	mut doc := c.doc
 	mut info := ScopeInfo{}
 	// Scopes made by the parser's own text are removed with their content, but those of the
-	// lets (registered to the Svelte blocks) and of the typings of typed expressions.
+	// lets (registered to the Svelte blocks).
 	mut block_of := map[int]int{} // es block node -> Svelte node
 	for l in c.lets {
 		if l.matched < 0 {
@@ -122,21 +121,6 @@ fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptL
 	}
 	mut keep := []bool{len: an.scopes.len, init: true}
 	mut new_index := []int{len: an.scopes.len, init: -1}
-	// The scopes of the conditional, function, mapped and constructor types of the typings go
-	// with their references (extractTypeNodeScopes + removeScope).
-	mut scope_of_block := map[int]int{}
-	for k, sc in an.scopes {
-		if sc.block !in scope_of_block {
-			scope_of_block[sc.block] = k
-		}
-	}
-	for l in typed_lets {
-		if l.matched < 0 {
-			continue
-		}
-		tsas := c.es_node(l.matched, .expression)
-		c.mark_type_scopes(c.es_node(tsas, .type_annotation), scope_of_block, mut keep)
-	}
 	for k, s in an.scopes {
 		if k < 2 {
 			continue
@@ -146,7 +130,7 @@ fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptL
 			continue
 		}
 		start := pre_starts[s.block]
-		if !c.in_user_text(start) && s.block !in block_of && !c.in_typing(start, typed_lets) {
+		if !c.in_user_text(start) && s.block !in block_of {
 			keep[k] = false
 		}
 	}
@@ -203,16 +187,14 @@ fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptL
 		}
 		info.scopes[si].variables << info.variables.len - 1
 	}
-	// References: those of the parser's text go (`Array`, typings of params), but those of
-	// the typings of typed expressions (kept upstream, at shifted positions).
+	// References: those of the parser's text go (`Array`, the typings).
 	mut ref_index := []int{len: an.refs.len, init: -1}
 	for k, r in an.refs {
 		from := new_index[r.from]
 		if from < 0 {
 			continue
 		}
-		p := pre_starts[r.id]
-		if !c.in_user_text(p) && !c.in_typing(p, typed_lets) {
+		if !c.in_user_text(pre_starts[r.id]) {
 			continue
 		}
 		ref_index[k] = info.references.len
@@ -271,25 +253,72 @@ fn (mut c Conv) build_scope(an &Analyzer, pre_starts []int, typed_lets []ScriptL
 	c.scope_edits()
 }
 
-// in_typing: the offset is in the typing of a typed expression (`(e)as (typing);`).
-fn (c &Conv) in_typing(p int, typed []ScriptLet) bool {
-	// The typed lets are in pre order: the last one starting at or before p.
-	mut lo := 0
-	mut hi := typed.len
-	for lo < hi {
-		mid := (lo + hi) / 2
-		if typed[mid].start <= p {
-			lo = mid + 1
-		} else {
-			hi = mid
+// each_keys_scope is what addEachBlockKey does to the scopes: the key of an {#each} sees the item and
+// the index, but not the declarations of the body, such as {@const}: a reference to one of them is
+// resolved in the scopes above.
+fn (c &Conv) each_keys_scope(mut an Analyzer, pre_starts []int) {
+	for l in c.lets {
+		if l.setter != .each_key || l.kind != .expression {
+			continue
+		}
+		start := l.segments[0].pre_start
+		end := start + l.segments[0].len
+		each := c.lets.filter(it.kind == .each_block && it.target == l.target)
+		if each.len == 0 {
+			continue
+		}
+		mut scope := -1
+		for k, sc in an.scopes {
+			if sc.block == each[0].scope_node {
+				scope = k
+			}
+		}
+		if scope < 0 {
+			continue
+		}
+		position := fn [an, pre_starts] (r int) int {
+			return pre_starts[an.refs[r].id]
+		}
+		for v in an.scopes[scope].variables {
+			variable := an.vars[v]
+			// (The parameters are in the text that opens the let.)
+			if variable.defs.any(it.name >= 0 && pre_starts[it.name] < each[0].head_end) {
+				continue
+			}
+			for r in variable.references {
+				if position(r) < start || position(r) >= end {
+					continue
+				}
+				an.vars[v].references = an.vars[v].references.filter(it != r)
+				an.refs[r].resolved = -1
+				an.scopes[scope].through = insert_by(an.scopes[scope].through, r, position)
+				mut upper := an.scopes[scope].upper
+				for upper >= 0 {
+					if an.resolve(upper, r) {
+						if an.refs[r].resolved >= 0 {
+							found := an.refs[r].resolved
+							references := an.vars[found].references.filter(it != r)
+							an.vars[found].references = insert_by(references, r, position)
+						}
+						break
+					}
+					an.scopes[upper].through = insert_by(an.scopes[upper].through, r, position)
+					upper = an.scopes[upper].upper
+				}
+			}
 		}
 	}
-	if lo == 0 {
-		return false
+}
+
+// insert_by inserts an element in a list sorted by position, after those at its own.
+fn insert_by(list []int, element int, position fn (i int) int) []int {
+	mut at := list.len
+	for at > 0 && position(list[at - 1]) > position(element) {
+		at--
 	}
-	l := typed[lo - 1]
-	s := l.segments[0]
-	return p >= s.pre_start + s.len && p < l.end
+	mut out := list.clone()
+	out.insert(at, element)
+	return out
 }
 
 // scope_edits are svelte-eslint-parser's edits after the restore (index.ts parseAsSvelte):
@@ -575,32 +604,6 @@ fn (mut c Conv) add_global_variables() {
 			through << r
 		}
 		c.doc.scope.scopes[0].through = through
-	}
-}
-
-// mark_type_scopes is extractTypeNodeScopes: the scopes a typing's type nodes make.
-fn (c &Conv) mark_type_scopes(n int, scope_of_block map[int]int, mut keep []bool) {
-	if n < 0 {
-		return
-	}
-	typ := c.doc.es.nodes[n].typ
-	match typ {
-		.ts_conditional_type {
-			if s := scope_of_block[n] {
-				keep[s] = false
-			}
-			c.mark_type_scopes(c.es_node(n, .false_type), scope_of_block, mut keep)
-		}
-		.ts_function_type, .ts_mapped_type, .ts_constructor_type {
-			if s := scope_of_block[n] {
-				keep[s] = false
-			}
-		}
-		else {
-			for ch in c.doc.es.children(n) {
-				c.mark_type_scopes(ch, scope_of_block, mut keep)
-			}
-		}
 	}
 }
 

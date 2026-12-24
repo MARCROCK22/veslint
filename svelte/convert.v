@@ -21,7 +21,8 @@ enum LetKind as u8 {
 	snippet_block       // nestSnippetBlock
 	block               // nestBlock without params
 	block_params        // nestBlock with params
-	prep                // a preparation script of a typed {:then v} (all removed)
+	prep                // a statement that only feeds types: a preparation script of a typed {:then v},
+	// addTypeOnlyStatement, addGenericPropsInference (all removed)
 }
 
 // Setter tells where the node a let gives goes, and what to check.
@@ -68,6 +69,8 @@ mut:
 	// Each: whether there is a context and an index.
 	has_context bool
 	has_index   bool
+	// close_len: the length of the text that closes the let's scope.
+	close_len int
 	// Generics: the TSTypeParameter (an ESTree index) and whether it has a constraint.
 	param          int = -1
 	has_constraint bool
@@ -135,6 +138,17 @@ mut:
 	slots           []int
 	elements        map[int]int // Svelte element → compiler node
 	snippets        []int
+	// comment_starts and comment_ends: the compiler's comments by where they start and end.
+	comment_starts map[int]int
+	comment_ends   map[int]int
+	// slotted: the children (compiler nodes) moved out of the scope of a component's let: names,
+	// each with a scope of its own (Context.slottedChildren).
+	slotted map[int]bool
+	// props_types: the props type of the components whose props are inferred
+	// (Context.componentPropsTypes), by Svelte element.
+	props_types map[int]string
+	// instance_generics: the `generics` of the instance script (Context.instanceGenerics).
+	instance_generics ?InstanceGenerics
 	// else_starts: where each `else ` of an {:else} is in the pre-virtual code.
 	else_starts []int
 	err         ?ParseError
@@ -260,64 +274,119 @@ fn (mut c Conv) close_scope() {
 	c.add_let(cs.token, cs.kind)
 	c.current_kind = cs.upper
 	c.lets[cs.let_index].end = c.current_length()
+	c.lets[cs.let_index].close_len = cs.token.len
 }
 
 // ---------------------------------------------------------------------------------------------
 // Ranges (getNodeRange).
 
-// node_range is getNodeRange of a compiler expression: widened over its leading and trailing
-// comments, then "balanced" (a buggy loop kept as it is).
+// node_range is getNodeRange of a compiler expression.
 fn (c &Conv) node_range(e int) (int, int) {
 	ex := c.ca.exprs[e]
-	mut start := ex.start
-	mut end := ex.end
+	return c.comment_range(ex.start, ex.end, ex.leading, ex.trailing)
+}
+
+// comment_end is getCommentEnd: with the line break after a line comment, so that the code added
+// after the range is not commented out.
+fn (c &Conv) comment_end(comment CComment) int {
+	return comment.end + if comment.block { 0 } else { line_break_len(c.code, comment.end) }
+}
+
+// comment_range is getNodeRange: a range widened over the comments the compiler attached to the node
+// and over those around it, then balanced in parentheses.
+fn (c &Conv) comment_range(node_start int, node_end int, leading []int, trailing []int) (int, int) {
+	code := c.code
+	mut start := node_start
+	mut end := node_end
 	mut open := 0
 	mut close := 0
-	code := c.code
-	if ex.leading.len > 0 {
-		cs := c.ca.comments[ex.leading[0]].start
-		if cs < start {
-			start = cs
-			mut leading_end := ex.start
-			for k := ex.leading.len - 1; k >= 0; k-- {
-				cm := c.ca.comments[ex.leading[k]]
-				gap := js_trim(code[cm.end..leading_end])
-				open += gap.count('(')
-				leading_end = cm.start
-			}
-		}
-	}
-	if ex.trailing.len > 0 {
-		ce := c.ca.comments[ex.trailing.last()].end
-		if end < ce {
-			end = ce
-			mut trailing_start := ex.end
-			for t in ex.trailing {
-				cm := c.ca.comments[t]
-				if cm.start >= trailing_start {
-					gap := js_trim(code[trailing_start..cm.start])
-					close += gap.count(')')
+	if leading.len > 0 {
+		first := c.ca.comments[leading[0]].start
+		if first < start {
+			start = first
+			mut leading_end := node_start
+			for k := leading.len - 1; k >= 0; k-- {
+				comment := c.ca.comments[leading[k]]
+				if comment.end < leading_end {
+					open += code[comment.end..leading_end].count('(')
 				}
-				trailing_start = cm.end
+				leading_end = comment.start
 			}
 		}
 	}
-	if open < close {
-		for open < close && start >= 0 {
-			if start < code.len && !is_space_at(code, start) {
-				start--
+	if trailing.len > 0 {
+		last := c.ca.comments[trailing.last()]
+		if end < last.end {
+			end = c.comment_end(last)
+			mut trailing_start := node_end
+			for k in trailing {
+				comment := c.ca.comments[k]
+				if trailing_start < comment.start {
+					close += code[trailing_start..comment.start].count(')')
+				}
+				trailing_start = comment.end
+			}
+		}
+	}
+	// The compiler may not attach the comments around the expression to it. The names in a start tag
+	// (`<Name`, `bind:name`) have none.
+	if !(node_start > 0 && code[node_start - 1] in [`<`, `:`]) {
+		mut parens := 0
+		mut i := start - 1
+		for i >= 0 {
+			if code[i] == `(` {
+				parens++
+				i--
 				continue
 			}
-			break
-		}
-	} else if open > close {
-		for open > close && end < code.len {
-			if !is_space_at(code, end) {
-				end++
+			mut at := i
+			for at > 0 && code[at] & 0xc0 == 0x80 {
+				at--
+			}
+			if is_space_at(code, at) {
+				i = at - 1
 				continue
 			}
+			k := c.comment_ends[i + 1] or { break }
+			start = c.ca.comments[k].start
+			i = start - 1
+			open += parens
+			parens = 0
+		}
+		parens = 0
+		mut j := end
+		for j < code.len {
+			if code[j] == `)` {
+				parens++
+				j++
+				continue
+			}
+			if is_space_at(code, j) {
+				j += utf8_len(code[j])
+				continue
+			}
+			k := c.comment_starts[j] or { break }
+			end = c.comment_end(c.ca.comments[k])
+			j = end
+			close += parens
+			parens = 0
+		}
+	}
+	for open < close {
+		i := js_trim_end_len(code[..start]) - 1
+		if i < 0 || code[i] != `(` {
 			break
 		}
+		start = i
+		open++
+	}
+	for open > close {
+		i := end + js_trim_start_len(code[end..])
+		if i >= code.len || code[i] != `)` {
+			break
+		}
+		end = i + 1
+		close++
 	}
 	return start, end
 }
@@ -742,7 +811,7 @@ fn (mut c Conv) convert_child(ch int, parent int) int {
 				end:    cn.end
 				parent: parent
 			})
-			c.add_variable_declarator(cn.decl_id, cn.decl_init, d)
+			c.add_variable_declarator(cn.decl_id, d)
 			at := c.index_of_from('@const', cn.start)
 			c.add_token('MustacheKeyword', at, at + 6)
 			return d
@@ -764,8 +833,7 @@ fn (mut c Conv) convert_child(ch int, parent int) int {
 				end:    cn.end
 				parent: parent
 			})
-			ex := c.ca.exprs[cn.expression]
-			c.add_expression_from_range(ex.start, ex.end, d, '', .expression, '')
+			c.add_expression(cn.expression, d, '', .expression, '')
 			at := c.index_of_from('@render', cn.start)
 			c.add_token('MustacheKeyword', at, at + 7)
 			return d
@@ -838,6 +906,9 @@ fn (mut c Conv) convert_element(ch int, parent int, kind string) int {
 	st := c.new_start_tag(el, cn.start)
 	c.doc.nodes[el].start_tag = st
 	c.elements[el] = ch
+	if kind == 'component' {
+		c.prepare_generic_component_props(el)
+	}
 	mut let_dirs := []int{}
 	mut attrs := []int{}
 	for a in cn.attributes {
@@ -854,12 +925,12 @@ fn (mut c Conv) convert_element(ch int, parent int, kind string) int {
 		c.doc.nodes[st].attributes << converted
 		let_params = c.letdir_stack.pop()
 	}
-	if let_params.len == 0 && !c.need_scope_by_children(cn.fragment) {
+	if let_params.len == 0 && !c.need_scope_by_children(cn.fragment) && ch !in c.slotted {
 		converted := c.convert_attributes(attrs, st)
 		c.doc.nodes[st].attributes << converted
 		kids := c.convert_children(c.ca.fragments[cn.fragment], el)
 		c.doc.nodes[el].children << kids
-	} else {
+	} else if kind == 'html' {
 		c.nest_block(el, let_params)
 		converted := c.convert_attributes(attrs, st)
 		c.doc.nodes[st].attributes << converted
@@ -867,6 +938,8 @@ fn (mut c Conv) convert_element(ch int, parent int, kind string) int {
 		kids := c.convert_children(c.ca.fragments[cn.fragment], el)
 		c.doc.nodes[el].children << kids
 		c.close_scope()
+	} else {
+		c.convert_scoped_content(cn, el, attrs, let_params)
 	}
 	if kind == 'special' && cn.expression >= 0
 		&& (cn.typ == .svelte_component || cn.typ == .svelte_element) {
@@ -906,14 +979,84 @@ fn (mut c Conv) convert_element(ch int, parent int, kind string) int {
 			}
 		}
 		stn := c.doc.nodes[st]
-		if stn.self_closing && name.ends_with('-') && name.len >= 2 && name[0].is_letter()
-			&& name[1..].bytes().all(it == `-`) {
+		if stn.self_closing && name.ends_with('-') && name.len >= 2 && name[0] >= `a`
+			&& name[0] <= `z` && name[1..].bytes().all(it == `-`) {
 			if b := c.sc.find_self_closing_block(stn.start, stn.end) {
-				c.doc.nodes[c.doc.nodes[el].name_ref.idx].name = b.original_tag
+				c.doc.nodes[c.doc.nodes[el].name_ref.idx].name = b.tag
 			}
 		}
 	}
 	return el
+}
+
+// static_slot_name is getStaticSlotName: the value of the static `slot` attribute, as the compiler's
+// determine_slot reads it.
+fn (c &Conv) static_slot_name(attrs []int) ?string {
+	for a in attrs {
+		an := c.ca.nodes[a]
+		if an.typ == .attribute && an.name == 'slot' && an.value_kind == .array && an.value.len == 1
+			&& c.ca.nodes[an.value[0]].typ == .text {
+			return c.ca.nodes[an.value[0]].data
+		}
+	}
+	return none
+}
+
+// convert_scoped_content is convertScopedContent: the attributes and children of a special element
+// or a component with let: directives, or whose children need a scope. A component's own
+// attributes are in the outer scope, and its let: names only in the slot content: a child with a
+// static `slot` (but `default`) does not see them, and gets a scope of its own; the {#snippet}
+// children go to a block around the component. A component that has a static `slot` itself gets its
+// let: names from the slot of its parent: they reach its attributes and all its children.
+fn (mut c Conv) convert_scoped_content(cn CNode, el int, attrs []int, let_params []LetParam) {
+	st := c.doc.nodes[el].start_tag
+	outer := cn.typ in [.component, .svelte_component, .svelte_self]
+		&& c.static_slot_name(attrs) == none
+	mut scoped := []int{}
+	mut slotted := []int{}
+	mut has_snippet := false
+	for child in c.ca.fragments[cn.fragment] {
+		child_node := c.ca.nodes[child]
+		if outer && child_node.typ == .snippet_block {
+			has_snippet = true
+			slotted << child
+			continue
+		}
+		if outer && let_params.len > 0 && child_node.typ in [.regular_element, .svelte_element,
+			.svelte_fragment, .component, .svelte_component, .svelte_self, .slot_element] {
+			slot_name := c.static_slot_name(child_node.attributes) or { 'default' }
+			if slot_name != 'default' {
+				slotted << child
+				c.slotted[child] = true
+				continue
+			}
+		}
+		scoped << child
+	}
+	if has_snippet {
+		c.nest_block(el, [])
+	}
+	if outer {
+		converted := c.convert_attributes(attrs, st)
+		c.doc.nodes[st].attributes << converted
+	}
+	c.nest_block(el, let_params)
+	if !outer {
+		converted := c.convert_attributes(attrs, st)
+		c.doc.nodes[st].attributes << converted
+	}
+	sort_snodes(mut c.doc.nodes[st].attributes, c.doc.nodes)
+	kids := c.convert_children(scoped, el)
+	c.doc.nodes[el].children << kids
+	c.close_scope()
+	if slotted.len > 0 {
+		slotted_kids := c.convert_children(slotted, el)
+		c.doc.nodes[el].children << slotted_kids
+		sort_snodes(mut c.doc.nodes[el].children, c.doc.nodes)
+	}
+	if has_snippet {
+		c.close_scope()
+	}
 }
 
 // strip_script_code is ScriptsSourceCode.stripCode: blanks a range of the script code (and of
@@ -923,14 +1066,14 @@ fn (mut c Conv) strip_script_code(start int, end int) {
 		return
 	}
 	raw := c.sc.script_raw
-	c.sc.script_raw = raw[..start] + blank_bytes(raw[start..end]) + raw[end..]
+	c.sc.script_raw = raw[..start] + blank_script_bytes(raw[start..end]) + raw[end..]
 	// The JavaScript-blanked copy: the same characters, at UTF-16-blanked positions.
 	text16 := c.sc.script_u16
 	us := c.doc.index.to_u16(start)
 	ue := c.doc.index.to_u16(end)
 	bs := u16_byte_offset(text16, us)
 	be := u16_byte_offset(text16, ue)
-	c.sc.script_u16 = text16[..bs] + blank_u16(text16[bs..be]) + text16[be..]
+	c.sc.script_u16 = text16[..bs] + blank_script_u16(text16[bs..be]) + text16[be..]
 }
 
 // u16_byte_offset is the byte offset of a UTF-16 offset of a string.
@@ -1201,7 +1344,7 @@ fn (mut c Conv) add_expression(expr int, target int, typing string, setter Sette
 }
 
 fn (mut c Conv) add_expression_from_range(s int, e int, target int, typing string, setter Setter, check string) {
-	part := js_slice(c.code, s, e)
+	part := c.code[s..e]
 	typed := typing != '' && c.is_ts()
 	text := if typed { '(${part})as (${typing});' } else { '(${part});' }
 	c.append_let(ScriptLet{
@@ -1218,10 +1361,12 @@ fn (mut c Conv) add_expression_from_range(s int, e int, target int, typing strin
 // add_name_expression is addExpression of a SvelteName (its range).
 fn (mut c Conv) add_name_expression(name int, target int, setter Setter, check string) {
 	n := c.doc.nodes[name]
-	c.add_expression_from_range(n.start, n.end, target, '', setter, check)
+	s, e := c.comment_range(n.start, n.end, [], [])
+	c.add_expression_from_range(s, e, target, '', setter, check)
 }
 
-fn (mut c Conv) add_object_shorthand_property(s int, e int, target int) {
+fn (mut c Conv) add_object_shorthand_property(start int, end int, target int) {
+	s, e := c.comment_range(start, end, [], [])
 	part := c.code[s..e]
 	c.append_let(ScriptLet{
 		kind:      .shorthand_property
@@ -1231,19 +1376,30 @@ fn (mut c Conv) add_object_shorthand_property(s int, e int, target int) {
 	}, '({${part}});', c.current_kind)
 }
 
-fn (mut c Conv) add_variable_declarator(id int, init int, target int) {
+// add_variable_declarator is addVariableDeclarator of a {@const}: from the pattern to the `}` of the
+// tag (the end of the initializer does not have the parentheses and the comments around it). What
+// the lint code leaves out, the white space before the `}`, is a segment of its own.
+fn (mut c Conv) add_variable_declarator(id int, target int) {
 	s, _ := c.node_range(id)
-	_, e := c.node_range(init)
-	part := c.code[s..e]
+	part := c.code[s..c.doc.nodes[target].end - 1]
+	mut kept := js_trim_end_len(part)
+	if k := c.comment_ends[s + kept] {
+		kept = c.comment_end(c.ca.comments[k]) - s
+	}
+	mut segments := [Segment{6, kept, s}]
+	if kept < part.len {
+		segments << Segment{6 + kept, part.len - kept, s + kept}
+	}
 	c.append_let(ScriptLet{
 		kind:      .variable_declarator
 		node_type: 'VariableDeclaration'
-		segments:  [Segment{6, part.len, s}]
+		segments:  segments
 		target:    target
 	}, 'const ${part};', c.current_kind)
 }
 
-fn (mut c Conv) add_declaration(s int, e int, target int) {
+fn (mut c Conv) add_declaration(start int, end int, target int) {
+	s, e := c.comment_range(start, end, [], [])
 	part := c.code[s..e]
 	c.append_let(ScriptLet{
 		kind:       .declaration
@@ -1275,11 +1431,14 @@ fn (mut c Conv) begin_else(if_let int) {
 	c.push_scope(if_let, '', c.current_kind)
 }
 
+// nest_each_block is nestEachBlock for TypeScript: the body runs in a function invoked with an
+// element of the list (TypeScript keeps the narrowing of a property path there, not in a callback).
 fn (mut c Conv) nest_each_block(expr int, context int, idx_start int, idx_end int, each int) {
 	es, ee := c.node_range(expr)
-	mut source := 'Array.from('
+	expr_text := c.code[es..ee]
+	mut source := 'Array.from(('
 	mut segs := [Segment{source.len, ee - es, es}]
-	source += c.code[es..ee] + ').forEach(('
+	source += expr_text + '))&&(('
 	if context >= 0 {
 		cs, ce := c.node_range(context)
 		segs << Segment{source.len, ce - cs, cs}
@@ -1301,7 +1460,9 @@ fn (mut c Conv) nest_each_block(expr int, context int, idx_start int, idx_end in
 		has_context: context >= 0
 		has_index:   idx_start >= 0
 	}, source, c.current_kind)
-	c.push_scope(i, '});', c.current_kind)
+	index_argument := if idx_start >= 0 { ',0' } else { '' }
+	c.push_scope(i, '})((<A extends readonly unknown[]>(array: A): A[number] => null!)(Array.from((${expr_text})))${index_argument});',
+		c.current_kind)
 }
 
 // nest_block is nestBlock: `{…}` without params, `(p1: (t1),…)=>{…};` with.
@@ -1346,6 +1507,7 @@ fn (mut c Conv) nest_block(block int, params []LetParam) {
 	c.push_scope(i, '};', c.current_kind)
 }
 
+// append_prep adds a statement that only feeds types (addTypeOnlyStatement): nothing of it stays.
 fn (mut c Conv) append_prep(script string, node_type string) {
 	c.append_let(ScriptLet{
 		kind:      .prep
@@ -1393,7 +1555,8 @@ fn (c &Conv) build_event_handler_type(element int, event string) string {
 		native), 'never')
 }
 
-// build_attribute_type is buildAttributeType.
+// build_attribute_type is buildAttributeType: the prop is looked up in each member of a union of
+// props.
 fn (c &Conv) build_attribute_type(element int, attr_name string) string {
 	en := c.doc.nodes[element]
 	if attr_name.starts_with('on') && (en.typ != .element || en.kind == 'html') {
@@ -1402,9 +1565,9 @@ fn (c &Conv) build_attribute_type(element int, attr_name string) string {
 	if en.typ != .element || en.kind != 'component' {
 		return ''
 	}
-	props := "import('svelte').ComponentProps<typeof ${c.element_name_of(element)}>"
-	return conditional("'${attr_name}'", 'infer PROP', conditional('PROP', 'keyof ${props}',
-		'${props}[PROP]', 'never'), 'never')
+	return conditional(c.component_props_type(element), 'infer MEMBER', conditional('MEMBER',
+		'unknown', conditional("'${attr_name}'", 'keyof MEMBER', "MEMBER['${attr_name}']",
+			'never'), 'never'), 'never')
 }
 
 // build_let_directive_type is buildLetDirectiveType.
@@ -1485,21 +1648,4 @@ fn json_quote(s string) string {
 	}
 	b.write_u8(`"`)
 	return b.str()
-}
-
-// js_slice is String#slice: a negative index counts from the end; an empty string when start
-// is not before end (getNodeRange's balancing loop can leave start at -1).
-fn js_slice(s string, start int, end int) string {
-	mut a := if start < 0 { s.len + start } else { start }
-	mut b := if end < 0 { s.len + end } else { end }
-	if a < 0 {
-		a = 0
-	}
-	if b > s.len {
-		b = s.len
-	}
-	if a >= b {
-		return ''
-	}
-	return s[a..b]
 }

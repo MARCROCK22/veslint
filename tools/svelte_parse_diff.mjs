@@ -337,13 +337,15 @@ for (let i = 0; i < shards.length; i++)
 // pre-virtual code (tree-sitter has none) and gives that code; veslint's integration asks tsgo.
 // The same is done here with the TypeScript of build/upstream/svelte-deps.
 const ts = createRequire(path.join(NM, 'x.js'))('typescript');
-function withTsDiagnostics(value) {
+function withTsDiagnostics(value, file) {
   const f = value?.fatal;
   if (!f?.ts) return;
   const sf = ts.createSourceFile('x.svelte', f.code, { languageVersion: ts.ScriptTarget.Latest }, true, ts.ScriptKind.TS);
   const d = sf.parseDiagnostics[0];
+  const { sourceLines } = f;
   delete f.ts;
   delete f.code;
+  delete f.sourceLines;
   if (!d) {
     f.message = '(no TypeScript diagnostic)';
     return;
@@ -353,11 +355,20 @@ function withTsDiagnostics(value) {
   f.index = d.start;
   f.lineNumber = lc.line + 1;
   f.column = lc.character;
+  if (sourceLines) {
+    // The code has line breaks the file does not have: svelte-eslint-parser gives the file's lines.
+    const text = fs.readFileSync(file, 'utf8').replace(/^\ufeff/, '');
+    if (d.start <= text.length) {
+      const lines = text.slice(0, d.start).split(/\r\n|[\r\n\u2028\u2029]/);
+      f.lineNumber = lines.length;
+      f.column = lines.at(-1).length;
+    }
+  }
 }
 const vValues = new Map();
 for (const line of fs.readFileSync(path.join(out, 'v.jsonl'), 'utf8').split('\n').filter(Boolean)) {
   const { path: p, value } = JSON.parse(line);
-  withTsDiagnostics(value);
+  withTsDiagnostics(value, p);
   vValues.set(p, value);
 }
 

@@ -240,6 +240,11 @@ fn (mut c Conv) convert_directive(a int, parent int, kind string) int {
 		match kind {
 			'Binding' {
 				c.doc.nodes[d].shorthand = shorthand
+				if ex.kind == .identifier {
+					// The write of the binding: TypeScript keeps a `let` narrowed inside closures
+					// unless it sees one.
+					c.append_prep('${ex.name} = ${ex.name};', 'ExpressionStatement')
+				}
 				typing := c.build_function_bindings_type(cn, element, cn.expression)
 				s, e := c.node_range(cn.expression)
 				part := c.code[s..e]
@@ -266,7 +271,12 @@ fn (mut c Conv) convert_directive(a int, parent int, kind string) int {
 				c.add_expression(cn.expression, d, '', .expression, check)
 			}
 			'Action' {
-				typing := 'Parameters<typeof ${cn.name}>[1]'
+				// A type query cannot have `?.`, and `?.[` has no such form.
+				typing := if cn.name.contains('?.[') {
+					''
+				} else {
+					'Parameters<typeof ${cn.name.replace('?.', '.')}>[1]'
+				}
 				t := if c.has_type_info(cn.expression) { '' } else { typing }
 				c.add_expression(cn.expression, d, t, .expression, '')
 			}
@@ -285,10 +295,7 @@ fn (mut c Conv) convert_directive(a int, parent int, kind string) int {
 	}
 	if !shorthand {
 		match kind {
-			'Transition', 'Animation' {
-				c.add_name_expression(key_name, key, .key_name, 'Identifier')
-			}
-			'Action' {
+			'Transition', 'Animation', 'Action' {
 				c.add_name_expression(key_name, key, .key_name, 'Identifier, or MemberExpression')
 			}
 			'Let' {
@@ -323,21 +330,53 @@ fn (mut c Conv) add_let_param(s int, e int, typing string, setter ParamSetter, p
 	}
 }
 
-// build_function_bindings_type is buildFunctionBindingsType.
-fn (c &Conv) build_function_bindings_type(cn CNode, element int, expr int) string {
+// build_function_bindings_type is buildFunctionBindingsType: function bindings are typed as a setter
+// of the bound value ('': no type).
+fn (mut c Conv) build_function_bindings_type(cn CNode, element int, expr int) string {
 	en := c.doc.nodes[element]
-	if en.typ != .element || en.kind != 'component' {
-		return ''
-	}
 	ex := c.ca.exprs[expr]
-	if ex.kind != .sequence || ex.elems.len != 2 || !c.is_function_bindings_text(ex.start) {
+	if en.typ != .element || ex.kind != .sequence || ex.elems.len != 2
+		|| !c.is_function_bindings_text(ex.start) {
 		return ''
 	}
+	if cn.name == 'this' {
+		instance := c.build_bind_this_type(element)
+		// The binding is reset to `null` when the element or component goes away.
+		return if instance == '' { '' } else { '(value: ${instance} | null) => void' }
+	}
+	if en.kind != 'component' {
+		return c.build_bound_value_type(ex.elems[0], 'any')
+	}
+	// An undeclared prop resolves to `never`, which would poison the parameter.
 	prop := c.build_attribute_type(element, cn.name)
-	if prop == '' {
-		return ''
+	return c.build_bound_value_type(ex.elems[0], '[${prop}] extends [never] ? any : (${prop})')
+}
+
+// build_bound_value_type is buildBoundValueType: what the getter returns, inferred by a statement
+// of its own whose contextual type is the bound prop.
+fn (mut c Conv) build_bound_value_type(getter int, contextual string) string {
+	ex := c.ca.exprs[getter]
+	id := c.generate_unique_id('boundValue')
+	c.append_prep('const ${id} = (<T,>(get: (() => T) | null | undefined, set: (value: T) => void): T => null!)((${c.code[ex.start..ex.end]}), (_) => {}) satisfies (${contextual});',
+		'VariableDeclaration')
+	return '(value: typeof ${id}) => void'
+}
+
+// build_bind_this_type is buildBindThisType: the element or the component instance ('': none).
+fn (c &Conv) build_bind_this_type(element int) string {
+	name := c.element_name_of(element)
+	match c.doc.nodes[element].kind {
+		'component' {
+			// A Svelte 5 component instance is the object of its exports.
+			return "(typeof ${name} extends import('svelte').Component<any, infer E extends Record<string, any>> ? E : typeof ${name} extends new (...args: any[]) => infer I ? I : any)"
+		}
+		'special' {
+			return if name == 'svelte:element' { 'Element' } else { '' }
+		}
+		else {
+			return '(${json_quote(name)} extends infer K ? K extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[K] : K extends keyof SVGElementTagNameMap ? SVGElementTagNameMap[K] : Element : never)'
+		}
 	}
-	return '(value: [${prop}] extends [never] ? any : (${prop})) => void'
 }
 
 // is_function_bindings_text: the text between the `{` before the expression and the expression
