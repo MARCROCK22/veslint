@@ -5,7 +5,6 @@ tests/rules/unicorn/prefer-array-index-of/cases.ts:9:17	unicorn/prefer-array-ind
 tests/rules/unicorn/prefer-array-index-of/cases.ts:10:17	unicorn/prefer-array-index-of	prefer-indexOf-over-findIndex/error	Use `.indexOf()` instead of `.findIndex()` when looking for the index of an item.
 tests/rules/unicorn/prefer-array-index-of/cases.ts:11:17	unicorn/prefer-array-index-of	prefer-indexOf-over-findIndex/error	Use `.indexOf()` instead of `.findIndex()` when looking for the index of an item.
 tests/rules/unicorn/prefer-array-index-of/cases.ts:12:17	unicorn/prefer-array-index-of	prefer-indexOf-over-findIndex/error	Use `.indexOf()` instead of `.findIndex()` when looking for the index of an item.
-tests/rules/unicorn/prefer-array-index-of/cases.ts:19:17	unicorn/prefer-array-index-of	prefer-indexOf-over-findIndex/error	Use `.indexOf()` instead of `.findIndex()` when looking for the index of an item.
 tests/rules/unicorn/prefer-array-index-of/cases.ts:32:6	unicorn/prefer-array-index-of	prefer-indexOf-over-findIndex/error	Use `.indexOf()` instead of `.findIndex()` when looking for the index of an item.
 tests/rules/unicorn/prefer-array-index-of/cases.ts:35:6	unicorn/prefer-array-index-of	prefer-indexOf-over-findIndex/error	Use `.indexOf()` instead of `.findIndex()` when looking for the index of an item.
 tests/rules/unicorn/prefer-array-index-of/cases.ts:36:6	unicorn/prefer-array-index-of	prefer-indexOf-over-findIndex/error	Use `.indexOf()` instead of `.findIndex()` when looking for the index of an item.

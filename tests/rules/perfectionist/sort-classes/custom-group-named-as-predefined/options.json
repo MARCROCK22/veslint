@@ -1,0 +1,1 @@
+[{"groups": ["static-property", "property", "method", "unknown"], "customGroups": [{"groupName": "property", "elementNamePattern": "^z"}, {"groupName": "method", "selector": "method", "modifiers": ["async"]}]}]

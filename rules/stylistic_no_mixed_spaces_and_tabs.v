@@ -3,7 +3,7 @@ module rules
 import time
 import x.json2
 
-// Port of the `@stylistic/no-mixed-spaces-and-tabs` rule of @stylistic/eslint-plugin 6.0.1,
+// Port of the `@stylistic/no-mixed-spaces-and-tabs` rule of @stylistic/eslint-plugin 6.1.1,
 // with its option (`"smart-tabs"`).
 
 const snmst_messages = {

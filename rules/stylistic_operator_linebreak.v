@@ -3,9 +3,9 @@ module rules
 import estree
 import json2
 
-// Port of the `operator-linebreak` rule of @stylistic/eslint-plugin 6.0.1 (`"after"`, `"before"`,
-// `"none"` or null, and `overrides` per operator, `"ignore"` among them), with its fixes, for
-// vue/operator-linebreak (vue_wrap.v), which has it as its base and not as a rule of its own. With
+// Port of the `@stylistic/operator-linebreak` rule of @stylistic/eslint-plugin 6.1.1 (`"after"`,
+// `"before"`, `"none"` or null, and `overrides` per operator, `"ignore"` among them), with its
+// fixes. It is the base of vue/operator-linebreak too (vue_wrap.v). With
 // `c.vue_wrap_core` it gives what ESLint core's operator-linebreak gives: the node types of
 // JavaScript only, and its fix, which does not move the operator across a block comment.
 
@@ -21,7 +21,7 @@ struct SolbOptions {
 	overrides map[string]string
 }
 
-fn solb_options(given []json2.Any) SolbOptions {
+fn solb_options(given []json2.Any) !SolbOptions {
 	first := if given.len > 0 { given[0] } else { json2.Any(json2.Null{}) }
 	used_default := !(first is string && first != '')
 	mut overrides := map[string]string{}
@@ -97,12 +97,12 @@ fn (c &Checker) solb_fix(x SolbCtx, operator SourceToken, desired string) ?Fix {
 		new_before = text_after
 		new_after = text_before
 	} else {
-		new_before = if desired == 'before' || text_before.trim_space() != '' {
+		new_before = if desired == 'before' || !slay_is_white_spaces(text_before) {
 			text_before
 		} else {
 			solb_strip_linebreaks(text_before)
 		}
-		new_after = if desired == 'after' || text_after.trim_space() != '' {
+		new_after = if desired == 'after' || !slay_is_white_spaces(text_after) {
 			text_after
 		} else {
 			solb_strip_linebreaks(text_after)
@@ -139,8 +139,9 @@ fn (c &Checker) solb_validate(x SolbCtx, node int, right_side int, operator stri
 	right := x.tokens.after(op_token.end, false) or { return }
 	override := x.options.overrides[operator] or { '' }
 	mut style := if override != '' { override } else { x.options.global }
-	if !x.core && style != 'ignore' && t.typ(node) == .ts_type_alias_declaration
-		&& c.token_text(right) in ['|', '&'] {
+	// The `=` of a type alias stays next to its leading `|` or `&`, but with an override `before`.
+	if !x.core && override != 'before' && style != 'ignore'
+		&& t.typ(node) == .ts_type_alias_declaration && c.token_text(right) in ['|', '&'] {
 		style = 'after'
 	}
 	same_left := sty_same_line(t, left, op_token)
@@ -175,7 +176,7 @@ fn (c &Checker) solb_validate(x SolbCtx, node int, right_side int, operator stri
 
 fn (mut c Checker) lint_stylistic_operator_linebreak(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	mut findings := []Finding{}
-	options := solb_options(c.rule_options(vue_wrap_operator_linebreak))
+	options := solb_options(c.rule_options(stylistic_operator_linebreak))!
 	t := c.es_tree(root, abs_path) or { return findings }
 	x := SolbCtx{
 		t:       t

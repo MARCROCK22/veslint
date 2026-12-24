@@ -29,6 +29,17 @@ fn upsr_unescape(text string, quote string) string {
 	return out.bytestr()
 }
 
+// upsr_is_import_type_attribute ports isTypeScriptImportAttribute: a property of the `with` of
+// `import('…', {with: {…}})` as a type.
+fn upsr_is_import_type_attribute(t &estree.EsTree, property int) bool {
+	attributes := t.nodes[property].parent
+	container := if attributes >= 0 { t.nodes[attributes].parent } else { -1 }
+	options := if container >= 0 { t.nodes[container].parent } else { -1 }
+	import_type := if options >= 0 { t.nodes[options].parent } else { -1 }
+	return un_is_type(t, import_type, .ts_import_type)
+		&& t.node(import_type, .options) or { -1 } == options
+}
+
 // upsr_restricted ports isStringLiteralRequired (utils/is-string-literal-required.js): where
 // another expression cannot take the place of the string (a directive, a key, a module source, a
 // literal type…).
@@ -44,7 +55,11 @@ fn upsr_restricted(t &estree.EsTree, node int) bool {
 		.expression_statement {
 			t.string_of(parent, .directive) != none
 		}
-		.property, .property_definition, .method_definition, .accessor_property {
+		.property {
+			(!(t.flag(parent, .computed) or { false }) && at(.key))
+				|| (at(.value) && upsr_is_import_type_attribute(t, parent))
+		}
+		.property_definition, .method_definition, .accessor_property {
 			!(t.flag(parent, .computed) or { false }) && at(.key)
 		}
 		.ts_abstract_property_definition, .ts_abstract_method_definition,

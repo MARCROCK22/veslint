@@ -156,3 +156,14 @@ pub fn (mut c Client) config_path_keys(tsconfig string) ![]string {
 	}
 	return paths.as_map().keys()
 }
+
+// config_emits_decorator_metadata is the emitDecoratorMetadata compiler option of a tsconfig
+// (parseConfigFile), false without it.
+pub fn (mut c Client) config_emits_decorator_metadata(tsconfig string) !bool {
+	options := json2.decode[json2.Any](c.project_options_json(tsconfig)!)!
+	if options !is map[string]json2.Any {
+		return false
+	}
+	value := options.as_map()['emitDecoratorMetadata'] or { return false }
+	return value is bool && value.bool()
+}

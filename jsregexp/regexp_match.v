@@ -121,6 +121,7 @@ mut:
 	// - a class in brackets ignores case only if both flags are set: `/(?i:(?-i:x)|[a])/u` does
 	//   not match `A`, and `/(?i:(?-i:x)|a)/u` and `/(?i:(?-i:x)|(?:[a]))/u` do.
 	last_group_icase bool
+	sets             bool // the `v` mode (regexp_sets.v)
 }
 
 // regexp_compile compiles `pattern` as `new RegExp(pattern, 'u')`. It fails for a pattern V8
@@ -426,6 +427,12 @@ fn (mut p RxParser) class_escape(c u32) !(bool, []u32) {
 		`p`, `P` { set = p.property()! }
 		else { return false, set }
 	}
+	// In the `v` mode the case classes come before the complement. V8 does not add them to the
+	// property `ASCII` (`/\p{ASCII}/iv` does not match U+212A).
+	is_ascii := c in [u32(`p`), `P`] && set == [u32(0), 0x7F]
+	if p.sets && p.icase && !is_ascii {
+		set = rx_case_closure(set)
+	}
 	return true, if c in [u32(`D`), `W`, `S`, `P`] { rx_complement(set) } else { set }
 }
 
@@ -687,6 +694,9 @@ fn (mut p RxParser) hex(count int) u32 {
 
 // class reads a character class after its `[`.
 fn (mut p RxParser) class() !RxNode {
+	if p.sets {
+		return p.class_v_node(p.class_v()!)
+	}
 	negated := p.eat(`^`)
 	mut ranges := []u32{}
 	for p.peek(0) != `]` {

@@ -173,7 +173,7 @@ export function stylisticPlugin(root) {
   return module.default ?? module;
 }
 
-// perfectionistPlugin is eslint-plugin-perfectionist 5.13.0, the plugin of the `perfectionist/*`
+// perfectionistPlugin is eslint-plugin-perfectionist 5.14.0, the plugin of the `perfectionist/*`
 // rules, from build/upstream/perfectionist-deps (an ES module: imported).
 export async function perfectionistPlugin(root) {
   return (await import(path.join(root, 'build/upstream/perfectionist-deps/node_modules/eslint-plugin-perfectionist/dist/index.js'))).default;

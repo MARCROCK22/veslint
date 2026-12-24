@@ -1,4 +1,4 @@
-{"rule": "@stylistic/no-extra-parens", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/no-extra-parens/no-extra-parens._js_.test.ts","packages/eslint-plugin/rules/no-extra-parens/no-extra-parens._ts_.test.ts"],
+{"rule": "@stylistic/no-extra-parens", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/no-extra-parens/no-extra-parens._js_.test.ts","packages/eslint-plugin/rules/no-extra-parens/no-extra-parens._ts_.test.ts"],
 "messages": {"unexpected":"Unnecessary parentheses around expression."},
 "cases": [
 {"id":"no-extra-parens._js_/v0","kind":"valid","code":"foo","file":"react.tsx","tsconfig":null,"parserOptions":{"sourceType":"script","ecmaFeatures":{"jsx":true}},"parser":"espree"},

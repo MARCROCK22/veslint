@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": {"selector": "VariableDeclaration[kind=\"const\"]", "lineMode": "multiline"}, "next": "*"}, {"blankLine": "never", "prev": {"selector": "VariableDeclaration[kind=\"const\"]", "lineMode": "singleline"}, "next": {"selector": "VariableDeclaration", "lineMode": "any"}}]

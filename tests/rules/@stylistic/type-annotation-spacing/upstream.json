@@ -1,4 +1,4 @@
-{"rule": "@stylistic/type-annotation-spacing", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/type-annotation-spacing/type-annotation-spacing.test.ts"],
+{"rule": "@stylistic/type-annotation-spacing", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/type-annotation-spacing/type-annotation-spacing.test.ts"],
 "messages": {"expectedSpaceAfter":"Expected a space after the '{{type}}'.","expectedSpaceBefore":"Expected a space before the '{{type}}'.","unexpectedSpaceAfter":"Unexpected space after the '{{type}}'.","unexpectedSpaceBefore":"Unexpected space before the '{{type}}'.","expectedSpaceBetween":"Expected a space between the '{{previousToken}}' and the '{{type}}'.","unexpectedSpaceBetween":"Unexpected space between the '{{previousToken}}' and the '{{type}}'."},
 "cases": [
 {"id":"type-annotation-spacing/r0/v0","kind":"valid","code":"interface resolve {\n    resolver: (() => PromiseLike<T>) | PromiseLike<T>;\n}","file":"file.ts","tsconfig":null},

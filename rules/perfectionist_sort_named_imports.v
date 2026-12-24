@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `perfectionist/sort-named-imports` rule of eslint-plugin-perfectionist 5.13.0 (with
+// Port of the `perfectionist/sort-named-imports` rule of eslint-plugin-perfectionist 5.14.0 (with
 // rules/sort-named-imports/): the named specifiers of an import sorted by their names with the shared engine
 // (perfectionist_utils*.v, perfectionist_sort_named_imports_or_exports.v), with all its options
 // (ignoreAlias, the `import` selector and the `value` and `type` modifiers), the

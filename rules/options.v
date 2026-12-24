@@ -536,6 +536,51 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_hooks_gating { rcc_check_options(options)! }
 		react_hooks_rule_suppression { rcc_check_options(options)! }
 		react_hooks_fbt { rcc_check_options(options)! }
+		stylistic_curly_newline { sscn_options(options)! }
+		stylistic_generator_star_spacing { sgss_options(options)! }
+		stylistic_indent_binary_ops { sibo_options(options)! }
+		stylistic_line_comment_position { slcp_options(options)! }
+		stylistic_linebreak_style { slbs_options(options)! }
+		stylistic_lines_around_comment { slac_options(options)! }
+		stylistic_max_len { smxl_options(options)! }
+		stylistic_max_statements_per_line { smsl_options(options)! }
+		stylistic_multiline_comment_style { smcs_options(options)! }
+		stylistic_newline_per_chained_call { snpc_options(options)! }
+		stylistic_no_confusing_arrow { snca_options(options)! }
+		stylistic_no_mixed_operators { snmo_options(options)! }
+		stylistic_no_multiple_empty_lines { snme_options(options)! }
+		stylistic_no_tabs { sntab_options(options)! }
+		stylistic_operator_linebreak { solb_options(options)! }
+		stylistic_padded_blocks { spbl_options(options)! }
+		stylistic_padding_line_between_statements { spls_options(options)! }
+		stylistic_wrap_iife { swif_options(options)! }
+		stylistic_jsx_closing_bracket_location { sjcbl_options(options)! }
+		stylistic_jsx_closing_tag_location { sjctl_line_aligned(options)! }
+		stylistic_jsx_curly_brace_presence { sjcbp_options(options)! }
+		stylistic_jsx_curly_newline { sjcn_options(options)! }
+		stylistic_jsx_curly_spacing { sjcs_options(options)! }
+		stylistic_jsx_equals_spacing { sjes_always(options)! }
+		stylistic_jsx_first_prop_new_line { sjfp_mode(options)! }
+		stylistic_jsx_function_call_newline { sjfc_always(options)! }
+		stylistic_jsx_indent_props { sjip_options(options)! }
+		stylistic_jsx_max_props_per_line { sjmp_options(options)! }
+		stylistic_jsx_newline { sjnl_options(options)! }
+		stylistic_jsx_one_expression_per_line { sjoe_allow(options)! }
+		stylistic_jsx_pascal_case { sjpc_options(options)! }
+		stylistic_jsx_quotes { sjqu_prefers_single(options)! }
+		stylistic_jsx_self_closing_comp { sjsc_options(options)! }
+		stylistic_jsx_tag_spacing { sjts_options(options)! }
+		stylistic_jsx_wrap_multilines { sjwm_options(options)! }
+		perfectionist_sort_interfaces { pf_options(options)! }
+		perfectionist_sort_object_types { pf_options(options)! }
+		perfectionist_sort_enums { pf_options(options)! }
+		perfectionist_sort_variable_declarations { pf_options(options)! }
+		perfectionist_sort_arrays { pf_options(options)! }
+		perfectionist_sort_decorators { pf_options(options)! }
+		perfectionist_sort_constructor_parameters { pf_options(options)! }
+		perfectionist_sort_jsx_props { pf_options(options)! }
+		perfectionist_sort_objects { pf_options(options)! }
+		perfectionist_sort_modules { pf_options(options)! }
 		vue_no_deprecated_html_elements { vndhe_options(options)! }
 		else { return false }
 	}

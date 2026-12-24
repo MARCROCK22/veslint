@@ -1,4 +1,4 @@
-{"rule": "perfectionist/sort-exports", "upstream": "eslint-plugin-perfectionist v5.13.0", "files": ["test/rules/sort-exports.test.ts"],
+{"rule": "perfectionist/sort-exports", "upstream": "eslint-plugin-perfectionist v5.14.0", "files": ["test/rules/sort-exports.test.ts"],
 "messages": {"missedCommentAboveExport":"Missed comment \"{{missedCommentAbove}}\" above \"{{right}}\".","missedSpacingBetweenExports":"Missed spacing between \"{{left}}\" and \"{{right}}\".","extraSpacingBetweenExports":"Extra spacing between \"{{left}}\" and \"{{right}}\".","unexpectedExportsGroupOrder":"Expected \"{{right}}\" ({{rightGroup}}) to come before \"{{left}}\" ({{leftGroup}}).","unexpectedExportsOrder":"Expected \"{{right}}\" to come before \"{{left}}\"."},
 "cases": [
 {"id":"sort-exports/r0/v0","kind":"valid","code":"export { a1 } from 'a'\nexport { b1, b2 } from 'b'\nexport { c1, c2, c3 } from 'c'\nexport { d1, d2 } from 'd'","options":[{"type":"alphabetical","order":"asc"}],"file":"file.ts","tsconfig":null},

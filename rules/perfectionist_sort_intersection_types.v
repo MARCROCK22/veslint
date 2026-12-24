@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `perfectionist/sort-intersection-types` rule of eslint-plugin-perfectionist 5.13.0:
+// Port of the `perfectionist/sort-intersection-types` rule of eslint-plugin-perfectionist 5.14.0:
 // the types of an intersection sorted with the shared engine (perfectionist_utils*.v,
 // perfectionist_sort_union_or_intersection_types.v), with all its options (ignoreCallableTypes,
 // true by default, leaves an intersection with a callable type as it is), the `perfectionist`

@@ -3,7 +3,7 @@ module rules
 import estree
 import json2
 
-// What sort-named-imports and sort-named-exports of eslint-plugin-perfectionist 5.13.0 have in
+// What sort-named-imports and sort-named-exports of eslint-plugin-perfectionist 5.14.0 have in
 // common (rules/sort-named-imports/sort-named-import.ts, rules/sort-named-exports/
 // sort-named-export.ts, their computeNodeName, computeImportKindModifier and
 // computeExportKindModifier, and their own computeMatchedContextOptions): the specifiers of an
@@ -73,20 +73,20 @@ fn (mut ctx PfContext) pfne_sort(specifiers []int, matched_ast_selectors []strin
 	pf_validate_custom_sort_config(options)!
 	pf_validate_groups_config(options, [selector], pfne_all_modifiers)!
 	pf_validate_newlines_and_partition_config(options)!
-	if !pf_can_report_errors(options, pf_default_comparator_computer, ids) {
+	if !pf_can_report_errors(options, pf_default_comparator_computer, ids, false) {
 		return
 	}
 	ignore_alias := pf_opt_truthy(options, 'ignoreAlias')
+	group_matcher := pf_group_matcher(options, [selector], pfne_all_modifiers)
 	mut formatted_members := [][]PfSortingNode{len: 1}
 	for specifier in specifiers {
 		name := ctx.pfne_node_name(specifier, is_import, ignore_alias)
 		modifiers := [ctx.pfne_kind_modifier(specifier, is_import)]
-		group := pf_compute_group(options, pf_generate_predefined_groups([selector], modifiers),
-			PfElement{
-				name:      name
-				selectors: [selector]
-				modifiers: modifiers
-			})!
+		group := group_matcher.compute_group(PfElement{
+			name:      name
+			selectors: [selector]
+			modifiers: modifiers
+		})!
 		mut last_node := ?int(none)
 		last_part := formatted_members.last()
 		if last_part.len > 0 {

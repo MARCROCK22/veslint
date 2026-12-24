@@ -1,0 +1,13 @@
+{"rule": "@stylistic/wrap-regex", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/wrap-regex/wrap-regex.test.ts"],
+"messages": {"requireParens":"Wrap the regexp literal in parens to disambiguate the slash."},
+"cases": [
+{"id":"wrap-regex/v0","kind":"valid","code":"(/foo/).test(bar);","file":"file.ts","tsconfig":null},
+{"id":"wrap-regex/v1","kind":"valid","code":"(/foo/ig).test(bar);","file":"file.ts","tsconfig":null},
+{"id":"wrap-regex/v2","kind":"valid","code":"/foo/;","file":"file.ts","tsconfig":null},
+{"id":"wrap-regex/v3","kind":"valid","code":"var f = 0;","file":"file.ts","tsconfig":null},
+{"id":"wrap-regex/v4","kind":"valid","code":"var f = 0 / 1;","file":"file.ts","tsconfig":null},
+{"id":"wrap-regex/v5","kind":"valid","code":"a[/b/];","file":"file.ts","tsconfig":null},
+{"id":"wrap-regex/i0","kind":"invalid","code":"/foo/.test(bar);","file":"file.ts","tsconfig":null,"errors":[{"messageId":"requireParens"}],"output":"(/foo/).test(bar);"},
+{"id":"wrap-regex/i1","kind":"invalid","code":"/foo/ig.test(bar);","file":"file.ts","tsconfig":null,"errors":[{"messageId":"requireParens"}],"output":"(/foo/ig).test(bar);"},
+{"id":"wrap-regex/i2","kind":"invalid","code":"if(/foo/ig.test(bar));","file":"file.ts","tsconfig":null,"errors":[{"messageId":"requireParens"}],"output":"if((/foo/ig).test(bar));"}
+]}

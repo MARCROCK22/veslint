@@ -1,4 +1,4 @@
-{"rule": "@stylistic/multiline-ternary", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/multiline-ternary/multiline-ternary.test.ts"],
+{"rule": "@stylistic/multiline-ternary", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/multiline-ternary/multiline-ternary.test.ts"],
 "messages": {"expectedTestCons":"Expected newline between test and consequent of ternary expression.","expectedConsAlt":"Expected newline between consequent and alternate of ternary expression.","unexpectedTestCons":"Unexpected newline between test and consequent of ternary expression.","unexpectedConsAlt":"Unexpected newline between consequent and alternate of ternary expression."},
 "cases": [
 {"id":"multiline-ternary/v0","kind":"valid","code":"a\n? b\n: c","file":"file.ts","tsconfig":null},
