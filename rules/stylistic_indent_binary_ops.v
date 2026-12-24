@@ -212,7 +212,7 @@ fn (mut x SiboCtx) check(node int, right int) {
 	is_member_chain_close := closes_more && first_value in ['.', '?.']
 	mut add := (first.kind == .keyword && first_value !in sibo_excluded_keywords)
 		|| (first.kind == .identifier && first_value == 'type'
-		&& x.is_type_keyword_of_node(first, node))
+			&& x.is_type_keyword_of_node(first, node))
 		|| last_value in [':', '[', '(', '<'] || last_value in sibo_assignment_operators
 	if !add {
 		if before := x.tokens.before(t.nodes[node].start, false) {
