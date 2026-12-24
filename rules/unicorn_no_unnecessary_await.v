@@ -32,19 +32,32 @@ fn (mut c Checker) lint_unicorn_no_unnecessary_await(root C.vt_node, abs_path st
 		}
 		// Removing `await` may turn a function or class into a declaration; an `await` that is
 		// not the last thing its function runs still delays what follows.
+		could_create_directive := un_is_string_literal(t, unwrapped)
+			&& unc_is_in_directive_statement_list(t, node)
+		// TypeScript may erase the wrapper and its parentheses, leaving a bare directive in the
+		// emitted JavaScript.
 		if t.typ(unwrapped) !in [.function_expression, .class_expression]
+			&& !(could_create_directive && value != unwrapped)
 			&& unua_is_last_evaluated(t, node) {
 			mut fixes := []Fix{}
-			if !un_same_line(t, await_token.start, t.nodes[value].start)
-				&& !c.un_is_parenthesized(t, tokens, node) {
+			await_parenthesized := c.un_is_parenthesized(t, tokens, node)
+			if !un_same_line(t, await_token.start, t.nodes[value].start) && !await_parenthesized {
 				fixes << c.un_add_parens_to_return_or_throw(t, tokens, t.nodes[node].parent)
 			}
 			fixes << fix_remove_range(await_token.start, await_token.end)
 			fixes << c.un_remove_spaces_after(await_token.end)
+			// Keep a bare string from becoming a directive after removing `await`.
+			needs_parens := could_create_directive && !await_parenthesized
+				&& !c.un_is_parenthesized(t, tokens, value)
 			if next := tokens.after(await_token.end, false) {
+				next_text := if needs_parens { '(' } else { c.src[next.start..next.end] }
 				if c.un_needs_semicolon(t, tokens, tokens.before(await_token.start, false),
-					c.src[next.start..next.end]) {
+					next_text) {
 					fixes << fix_insert_at(next.start, ';')
+				}
+				if needs_parens {
+					fixes << fix_insert_at(next.start, '(')
+					fixes << fix_insert_at(t.nodes[value].end, ')')
 				}
 			}
 			has_fix, fix := c.merge_fixes(fixes)!
@@ -90,12 +103,13 @@ fn unua_is_last_evaluated(t &estree.EsTree, node int) bool {
 			(t.node(parent, .body) or { -1 }) == node
 		}
 		.program {
+			// Disposal runs when leaving this statement list, after its final statement.
 			body := t.list(parent, .body) or { return false }
-			body.len > 0 && body.last() == node
+			body.len > 0 && body.last() == node && !body.any(unc_is_using_declaration(t, it))
 		}
 		.block_statement {
 			body := t.list(parent, .body) or { return false }
-			body.len > 0 && body.last() == node
+			body.len > 0 && body.last() == node && !body.any(unc_is_using_declaration(t, it))
 				&& (unb_is_function(t, t.nodes[parent].parent) || unua_is_last_evaluated(t, parent))
 		}
 		.if_statement {

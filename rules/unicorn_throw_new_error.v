@@ -29,12 +29,13 @@ fn (mut c Checker) lint_unicorn_throw_new_error(root C.vt_node, abs_path string,
 			continue
 		}
 		stats.checked++
-		// Decorators, template tags, and calls used as callees rely on the return value; `new`
-		// produces the constructed instance instead.
-		parent := t.nodes[node].parent
+		// A factory call can supply a decorator, template tag, callee, or superclass.
+		expression := unb_outermost_ts(t, node)
+		parent := t.nodes[expression].parent
 		if parent >= 0 && (t.typ(parent) == .decorator
-			|| (t.typ(parent) == .tagged_template_expression && t.node(parent, .tag) or { -1 } == node)
-			|| (t.typ(parent) == .call_expression && t.node(parent, .callee) or { -1 } == node)) {
+			|| (t.typ(parent) == .tagged_template_expression && t.node(parent, .tag) or { -1 } == expression)
+			|| t.node(parent, .callee) or { -1 } == expression
+			|| t.node(parent, .super_class) or { -1 } == expression) {
 			continue
 		}
 		callee := t.node(node, .callee) or { continue }
@@ -58,6 +59,12 @@ fn (mut c Checker) lint_unicorn_throw_new_error(root C.vt_node, abs_path string,
 			}
 		}
 		if !utne_is_error_name(name) {
+			continue
+		}
+		function := c.unc_function_from_identifier(root, t, callee)
+		if function >= 0 && (t.typ(function) == .arrow_function_expression
+			|| (t.flag(function, .async) or { false })
+			|| (t.flag(function, .generator) or { false })) {
 			continue
 		}
 		// Effect's `Data.TaggedError`.

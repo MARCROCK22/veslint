@@ -49,6 +49,21 @@ fn (mut c Checker) lint_unicorn_no_thenable(root C.vt_node, abs_path string, mut
 				stats.checked++
 				c.unt_call(mut ctx, node, mut findings)
 			}
+			// `export {resolve as then}` and `export {resolve as "then"}` expose the same name.
+			.export_specifier {
+				stats.checked++
+				if (t.string_of(node, .export_kind) or { '' }) == 'type'
+					|| (t.string_of(t.nodes[node].parent, .export_kind) or { '' }) == 'type' {
+					continue
+				}
+				exported := t.node(node, .exported) or { continue }
+				if (t.typ(exported) == .identifier
+					&& (t.string_of(exported, .name) or { '' }) == 'then')
+					|| (un_is_string_literal(t, exported)
+						&& (un_static_string_value(t, exported) or { '' }) == 'then') {
+					findings << c.unt_finding(t, exported, 'no-thenable-export')
+				}
+			}
 			.identifier {
 				if (t.string_of(node, .name) or { '' }) != 'then' {
 					continue
@@ -56,11 +71,6 @@ fn (mut c Checker) lint_unicorn_no_thenable(root C.vt_node, abs_path string, mut
 				stats.checked++
 				parent := t.nodes[node].parent
 				if parent < 0 {
-					continue
-				}
-				// `export {then}`
-				if t.typ(parent) == .export_specifier && (t.node(parent, .exported) or { -1 }) == node {
-					findings << c.unt_finding(t, node, 'no-thenable-export')
 					continue
 				}
 				// `export function then() {}`, `export class then {}`

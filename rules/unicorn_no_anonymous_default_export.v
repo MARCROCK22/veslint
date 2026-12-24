@@ -21,14 +21,14 @@ fn (mut c Checker) lint_unicorn_no_anonymous_default_export(root C.vt_node, abs_
 		match t.typ(node) {
 			.export_default_declaration {
 				stats.checked++
-				declaration := t.node(node, .declaration) or { continue }
+				declaration := unb_unwrap_ts(t, t.node(node, .declaration) or { continue })
 				if unade_is_anonymous(t, declaration) {
 					findings << c.unade_problem(root, t, tokens, declaration, abs_path)
 				}
 			}
 			.assignment_expression {
 				stats.checked++
-				right := t.node(node, .right) or { continue }
+				right := unb_unwrap_ts(t, t.node(node, .right) or { continue })
 				parent := t.nodes[node].parent
 				left := t.node(node, .left) or { continue }
 				if !unade_is_anonymous(t, right) || parent < 0
@@ -69,7 +69,7 @@ fn unade_is_class(t &estree.EsTree, node int) bool {
 // unade_export_statement ports getExportStatement: `export default …` or the `module.exports = …;`
 // statement.
 fn unade_export_statement(t &estree.EsTree, node int) int {
-	parent := t.nodes[node].parent
+	parent := t.nodes[unb_outermost_ts(t, node)].parent
 	if t.typ(parent) == .export_default_declaration {
 		return parent
 	}
@@ -179,20 +179,32 @@ fn (c &Checker) unade_add_name(t &estree.EsTree, tokens &SourceTokens, node int,
 			}
 		}
 		.function_declaration, .function_expression {
-			for token in tokens.inside(t.nodes[node].start, t.nodes[node].end, false) {
-				if c.token_is(token, '(') {
-					before := if token.start > 0 { c.src[token.start - 1] } else { u8(0) }
-					return [fix_insert_at(token.start, '${if before == ` ` { '' } else { ' ' }}${name} ')]
+			mut target := -1
+			mut after := ''
+			if type_parameters := t.node(node, .type_parameters) {
+				target = t.nodes[type_parameters].start
+			} else {
+				after = ' '
+				for token in tokens.inside(t.nodes[node].start, t.nodes[node].end, false) {
+					if c.token_is(token, '(') {
+						target = token.start
+						break
+					}
 				}
 			}
-			return []
+			if target < 0 {
+				return []
+			}
+			before := if target > 0 && c.src[target - 1] == ` ` { '' } else { ' ' }
+			return [fix_insert_at(target, '${before}${name}${after}')]
 		}
 		.arrow_function_expression {
 			statement := unade_export_statement(t, node)
 			statement_start, statement_end := t.nodes[statement].start, t.nodes[statement].end
-			arrow_start, arrow_end := c.un_parenthesized_range(t, tokens, node)
-			mut before := c.src[statement_start..arrow_start]
-			mut after := c.src[arrow_end..statement_end]
+			expression_start, expression_end := c.un_parenthesized_range(t, tokens, unb_outermost_ts(t,
+				node))
+			mut before := c.src[statement_start..expression_start]
+			mut after := c.src[expression_end..statement_end]
 			// The statement is re-emitted on its own line, with the indentation of its line.
 			before = un_linebreak(c.src) + c.un_line_indent(statement_start) + before
 			// `/\s$/`
@@ -204,8 +216,8 @@ fn (c &Checker) unade_add_name(t &estree.EsTree, tokens &SourceTokens, node int,
 				after += ';'
 			}
 			return [
-				fix_replace_range(statement_start, arrow_start, 'const ${name} = '),
-				fix_replace_range(arrow_end, statement_end, ';'),
+				fix_replace_range(statement_start, expression_start, 'const ${name} = '),
+				fix_replace_range(expression_end, statement_end, ';'),
 				fix_insert_at(statement_end, '${before}${name}${after}'),
 			]
 		}

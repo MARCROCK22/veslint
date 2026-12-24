@@ -7,8 +7,8 @@ import time
 // with its fix.
 
 const updn_messages = {
-	'prefer-date':                            'Prefer `Date.now()` over `new Date()`.'
-	'prefer-date-now-over-methods':           'Prefer `Date.now()` over `Date#{{method}}()`.'
+	'prefer-date':                             'Prefer `Date.now()` over `new Date()`.'
+	'prefer-date-now-over-methods':            'Prefer `Date.now()` over `Date#{{method}}()`.'
 	'prefer-date-now-over-number-data-object': 'Prefer `Date.now()` over `Number(new Date())`.'
 }
 
@@ -37,12 +37,16 @@ fn (mut c Checker) lint_unicorn_prefer_date_now(root C.vt_node, abs_path string,
 					method := t.node(callee, .property) or { continue }
 					findings << c.updn_problem(t, tokens, node, method, 'prefer-date-now-over-methods',
 						{
-						'method': t.string_of(method, .name) or { '' }
-					})!
+							'method': t.string_of(method, .name) or { '' }
+						})!
 					continue
 				}
 				// `{Number,BigInt}(new Date())`
-				if un_is_call(t, node, names: ['Number', 'BigInt'], arguments_length: 1, optional: false) {
+				if un_is_call(t, node,
+					names:            ['Number', 'BigInt']
+					arguments_length: 1
+					optional:         false
+				) {
 					argument := (t.list(node, .arguments) or { continue })[0]
 					if !updn_is_new_date(t, argument) {
 						continue
@@ -101,9 +105,7 @@ fn (c &Checker) updn_problem(t &estree.EsTree, tokens &SourceTokens, node int, a
 		}
 	}
 	mut fixes := [fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'Date.now()')]
-	if t.typ(node) == .unary_expression {
-		fixes << c.un_fix_space_around_keyword(t, tokens, node)
-	}
+	fixes << c.un_fix_space_around_keyword(t, tokens, node)
 	has_fix, fix := c.merge_fixes(fixes)!
 	return Finding{
 		stmt:       c.es_tree_position(t, at)

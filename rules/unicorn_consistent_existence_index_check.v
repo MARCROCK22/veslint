@@ -44,6 +44,7 @@ fn (mut c Checker) lint_unicorn_consistent_existence_index_check(root C.vt_node,
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
+	mut ctx := c.un_ctx(root, t, tokens, abs_path)
 	for node in 0 .. t.nodes.len {
 		if t.typ(node) != .variable_declarator {
 			continue
@@ -55,6 +56,13 @@ fn (mut c Checker) lint_unicorn_consistent_existence_index_check(root C.vt_node,
 			&& t.typ(id) == .identifier && un_is_method_call(t, t.node(node, .init) or { -1 },
 			methods: ['indexOf', 'lastIndexOf', 'findIndex', 'findLastIndex']
 		)) {
+			continue
+		}
+		object := t.node(t.node(t.node(node, .init) or { continue }, .callee) or { continue }, .object) or {
+			continue
+		}
+		if c.un_is_known_non_indexed_collection(mut ctx, object)
+			&& !c.un_is_string(mut ctx, object) {
 			continue
 		}
 		tree := c.scope_tree(root)
@@ -101,7 +109,11 @@ fn (mut c Checker) lint_unicorn_consistent_existence_index_check(root C.vt_node,
 					'replacementValue':        replacement_value
 					'originalOperator':        original_operator
 					'originalValue':           original_value
-					'existenceOrNonExistence': '${if replacement_operator == '===' { 'non-' } else { '' }}existence'
+					'existenceOrNonExistence': '${if replacement_operator == '===' {
+						'non-'
+					} else {
+						''
+					}}existence'
 				}
 				has_fix:    has_fix
 				fix:        fix

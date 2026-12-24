@@ -67,6 +67,7 @@ fn (mut c Checker) uppm_problem(t &estree.EsTree, tokens &SourceTokens, call int
 	if method_node < 0 {
 		return none
 	}
+	method_node = unb_unwrap_ts(t, method_node)
 	// getConstructorAndMethodName
 	mut is_global_reference := false
 	mut constructor_name := ''

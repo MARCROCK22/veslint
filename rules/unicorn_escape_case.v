@@ -25,9 +25,17 @@ fn uec_is_hex(b u8) bool {
 	return b.is_digit() || (b >= `a` && b <= `f`) || (b >= `A` && b <= `F`)
 }
 
+// UecSyntax is what the text is: a string or a template (escapeCase), a pattern with the `u` or `v`
+// flag (escapePatternCase) or one without them (legacyEscapePatternCase).
+enum UecSyntax {
+	text
+	pattern
+	legacy_pattern
+}
+
 // uec_match is the length of the escape data that starts at `i` (`x41`, `u0041`, `u{41}` and, in a
-// pattern, `cA`), 0 if none.
-fn uec_match(text string, i int, pattern bool) int {
+// pattern, `cA`), 0 if none. In a legacy pattern `\u{41}` is literal text, whose case matters.
+fn uec_match(text string, i int, syntax UecSyntax) int {
 	rest := text[i..]
 	if rest.len >= 3 && rest[0] == `x` && uec_is_hex(rest[1]) && uec_is_hex(rest[2]) {
 		return 3
@@ -35,7 +43,7 @@ fn uec_match(text string, i int, pattern bool) int {
 	if rest.len >= 5 && rest[0] == `u` && rest[1..5].bytes().all(uec_is_hex(it)) {
 		return 5
 	}
-	if rest.len >= 4 && rest[0] == `u` && rest[1] == `{` && uec_is_hex(rest[2]) {
+	if syntax != .legacy_pattern && rest.len >= 4 && rest[0] == `u` && rest[1] == `{` && uec_is_hex(rest[2]) {
 		mut j := 2
 		for j < rest.len && uec_is_hex(rest[j]) {
 			j++
@@ -44,19 +52,19 @@ fn uec_match(text string, i int, pattern bool) int {
 			return j + 1
 		}
 	}
-	if pattern && rest.len >= 2 && rest[0] == `c` && rest[1].is_letter() {
+	if syntax != .text && rest.len >= 2 && rest[0] == `c` && rest[1].is_letter() {
 		return 2
 	}
 	return 0
 }
 
-// uec_fixed is `original.replace(regex, data => data[0] + data.slice(1)[case]())`.
-fn uec_fixed(original string, pattern bool, lowercase bool) string {
+// uec_fixed is `original.replace(regex, …)`: the escapes after an odd number of backslashes.
+fn uec_fixed(original string, syntax UecSyntax, lowercase bool) string {
 	mut out := []u8{cap: original.len}
 	mut i := 0
 	for i < original.len {
 		if un_is_escaped_at(original, i) {
-			length := uec_match(original, i, pattern)
+			length := uec_match(original, i, syntax)
 			if length > 0 {
 				data := original[i..i + length]
 				out << data[0]
@@ -80,12 +88,19 @@ fn (mut c Checker) lint_unicorn_escape_case(root C.vt_node, abs_path string, mut
 		match t.typ(node) {
 			.literal {
 				stats.checked++
-				regex := un_is_regex_literal(t, node)
-				if !un_is_string_literal(t, node) && !regex {
+				mut syntax := UecSyntax.text
+				value := t.get(node, .value)
+				if un_is_regex_literal(t, node) {
+					regex := t.get(node, .regex)
+					flags := if regex is estree.RegexInfo { regex.flags } else { '' }
+					syntax = if flags.contains_any('uv') { .pattern } else { .legacy_pattern }
+				} else if value !is string
+					|| un_is_type(t, t.nodes[node].parent, .jsx_attribute) {
+					// In quoted JSX attributes, backslashes are literal characters.
 					continue
 				}
 				raw := un_raw(t, node)
-				fixed := uec_fixed(raw, regex, lowercase)
+				fixed := uec_fixed(raw, syntax, lowercase)
 				if fixed != raw {
 					findings << c.uec_finding(t, node, lowercase, fix_replace_range(t.nodes[node].start,
 						t.nodes[node].end, fixed))
@@ -98,7 +113,7 @@ fn (mut c Checker) lint_unicorn_escape_case(root C.vt_node, abs_path string, mut
 					continue
 				}
 				raw := c.unb_template_element_raw(t, node)
-				fixed := uec_fixed(raw, false, lowercase)
+				fixed := uec_fixed(raw, .text, lowercase)
 				if fixed != raw {
 					findings << c.uec_finding(t, node, lowercase, un_replace_template_element(t,
 						node, fixed))

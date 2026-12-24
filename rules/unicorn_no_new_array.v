@@ -29,6 +29,11 @@ fn (mut c Checker) lint_unicorn_no_new_array(root C.vt_node, abs_path string, mu
 			stmt:       c.es_tree_position(t, node)
 			message_id: 'error'
 		}
+		// An array literal infers its element type and can lose the constructor's explicit type.
+		if unb_has_type_arguments(t, node) {
+			findings << finding
+			continue
+		}
 		start, end := t.nodes[node].start, t.nodes[node].end
 		// Every replacement is built from the argument alone: comments outside it would be lost.
 		if un_would_remove_comments(tokens, start, end, [un_range(t, argument)]) {

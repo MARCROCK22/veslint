@@ -46,6 +46,9 @@ fn (mut c Checker) lint_unicorn_prefer_node_protocol(root C.vt_node, abs_path st
 		is_source := t.typ(parent) in [.import_declaration, .export_named_declaration,
 			.export_all_declaration, .import_expression, .ts_import_type]
 			&& (t.node(parent, .source) or { -1 }) == node
+		// `import fs = require('fs')`
+		is_external := t.typ(parent) == .ts_external_module_reference
+			&& (t.node(parent, .expression) or { -1 }) == node
 		is_argument := (un_is_method_call(t, parent,
 			objects:          ['process']
 			methods:          ['getBuiltinModule']
@@ -54,7 +57,7 @@ fn (mut c Checker) lint_unicorn_prefer_node_protocol(root C.vt_node, abs_path st
 			optional_member:  false
 		) || un_is_call(t, parent, names: ['require'], arguments_length: 1, optional: false))
 			&& (t.list(parent, .arguments) or { []int{} })[0] == node
-		if !is_source && !is_argument {
+		if !is_source && !is_external && !is_argument {
 			continue
 		}
 		value := un_static_string_value(t, node) or { continue }

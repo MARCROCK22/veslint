@@ -56,7 +56,7 @@ fn (mut c Checker) lint_unicorn_prefer_module(root C.vt_node, abs_path string, m
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	filename := abs_path.to_lower()
-	if filename.ends_with('.cjs') {
+	if filename.ends_with('.cjs') || filename.ends_with('.cts') {
 		return findings
 	}
 	t := c.es_tree(root, abs_path) or { return findings }
@@ -136,9 +136,9 @@ fn (mut c Checker) upm_is_global_reference(root C.vt_node, t &estree.EsTree, nod
 	if parent >= 0 && ((t.typ(parent) == .property && t.node(parent, .key) or { -1 } == node
 		&& t.node(parent, .value) or { -1 } != node)
 		|| (t.typ(parent) == .export_specifier && t.node(parent, .exported) or { -1 } == node
-		&& t.node(parent, .local) or { -1 } != node)
+			&& t.node(parent, .local) or { -1 } != node)
 		|| (t.typ(parent) == .import_specifier && t.node(parent, .imported) or { -1 } == node
-		&& t.node(parent, .local) or { -1 } != node)) {
+			&& t.node(parent, .local) or { -1 } != node)) {
 		return false
 	}
 	ts := t.ts_node(node) or { return false }
@@ -235,14 +235,20 @@ fn (c &Checker) upm_fix_require_call(t &estree.EsTree, tokens &SourceTokens, nod
 	import_attributes := if is_json { ' with {type: ${quote}json${quote}}' } else { '' }
 	call_tokens := c.un_call_tokens(t, tokens, require_call)?
 	mut fixes := []Fix{}
+	// fixCallEnd
+	mut call_end := []Fix{}
+	if trailing := call_tokens.trailing {
+		call_end << fix_remove_range(trailing.start, trailing.end)
+	}
+	call_end << fix_replace_range(call_tokens.closing.start, call_tokens.closing.end,
+		import_attributes)
 	// `require("foo")`
 	if parent >= 0 && t.typ(parent) == .expression_statement
 		&& t.typ(t.nodes[parent].parent) == .program {
 		fixes << fix_replace_range(t.nodes[source].start, t.nodes[source].end, source_text)
 		fixes << fix_replace_range(t.nodes[callee].start, t.nodes[callee].end, 'import')
 		fixes << fix_replace_range(call_tokens.opening.start, call_tokens.opening.end, ' ')
-		fixes << fix_replace_range(call_tokens.closing.start, call_tokens.closing.end,
-			import_attributes)
+		fixes << call_end
 		for n in [callee, require_call, source] {
 			fixes << c.un_remove_parentheses(t, tokens, n)
 		}
@@ -286,7 +292,7 @@ fn (c &Checker) upm_fix_require_call(t &estree.EsTree, tokens &SourceTokens, nod
 	fixes << fix_replace_range(equal_token.start, equal_token.end, ' from ')
 	fixes << fix_remove_range(t.nodes[callee].start, t.nodes[callee].end)
 	fixes << fix_remove_range(call_tokens.opening.start, call_tokens.opening.end)
-	fixes << fix_replace_range(call_tokens.closing.start, call_tokens.closing.end, import_attributes)
+	fixes << call_end
 	for n in [callee, require_call, source] {
 		fixes << c.un_remove_parentheses(t, tokens, n)
 	}

@@ -2222,7 +2222,7 @@ pub const default_options = {
 	unicorn_consistent_function_scoping:                    '[{"checkArrowFunctions":true}]'
 	unicorn_isolated_functions:                             '[{"functions":["makeSynchronous","workerize"],"selectors":[],"comments":["@isolated"],"overrideGlobals":{}}]'
 	unicorn_no_useless_undefined:                           '[{"checkArguments":true,"checkArrowFunctionBody":true}]'
-	unicorn_no_keyword_prefix:                              '[{}]'
+	unicorn_no_keyword_prefix:                              '[{"disallowedPrefixes":["new","class"],"checkProperties":true,"onlyCamelCase":true}]'
 	unicorn_prefer_object_from_entries:                     '[{"functions":[]}]'
 	unicorn_prefer_default_parameters:                      '[{"checkFallbackExpressions":true}]'
 	unicorn_no_unused_properties:                           '[]'
