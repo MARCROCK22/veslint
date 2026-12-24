@@ -12,7 +12,6 @@ import time
 import tsparse
 import tsgo { Client, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
 import treesitter { Ident, Parser, TokenEnds, children, first_named_child, named_children, node_end, node_field, node_kind, node_start, root_node, token_ends, tree_has_error }
-import offsets
 import os
 
 // Lint rules ported to V. Each rule lives in its own file of this module and shares what is
