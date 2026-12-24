@@ -1199,7 +1199,8 @@ fn (mut c Checker) upsp_has_array_range_length(mut ctx UnCtx, from int) bool {
 		!upsp_is_valid_array_length(value.value)
 	} else {
 		mut visited := map[int]bool{}
-		c.un_has_potentially_mutable_member_access(mut ctx, length, mut visited)
+		c.unb_is_known_non_target(t, length, unb_number_options(), mut ctx.types)
+			|| c.un_has_potentially_mutable_member_access(mut ctx, length, mut visited)
 	}
 	return !invalid
 }

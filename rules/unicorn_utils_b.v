@@ -5,11 +5,11 @@ import json2
 import jsregexp
 import regexpp
 import treesitter
-import tsgo { TypeResponse }
+import tsgo { SignatureResponse, SymbolResponse, TypeResponse, handle_index, handle_path }
 
-// Helpers of eslint-plugin-unicorn 79.0.0 (rules/utils, rules/fix, rules/ast and rules/shared)
-// that are new in it or changed since 64.0.0, for the rules that were brought to 79.0.0 (see
-// unicorn_utils.v for the ones that did not change). Offsets are bytes of the source.
+// Helpers of eslint-plugin-unicorn 81.0.2 (rules/utils, rules/fix, rules/ast and rules/shared), with
+// those of unicorn_utils.v, unicorn_utils_types.v and unicorn_utils_c.v. Offsets are bytes of the
+// source.
 
 // UnbRange is a range of the source, in bytes.
 struct UnbRange {
@@ -108,7 +108,7 @@ fn (c &Checker) unb_linebreak() string {
 	return '\n'
 }
 
-// unb_needs_semicolon ports needsSemicolon (utils/needs-semicolon.js) of 79.0.0: whether code that
+// unb_needs_semicolon ports needsSemicolon (utils/needs-semicolon.js): whether code that
 // starts with `code` and goes right after the token `before` needs a `;` first. An empty `code`
 // never does; none is any code.
 fn (c &Checker) unb_needs_semicolon(t &estree.EsTree, tokens &SourceTokens, before ?SourceToken, code ?string) bool {
@@ -378,7 +378,7 @@ fn (c &Checker) unb_problematic_token(token SourceToken) bool {
 	return token.kind == .identifier && text in ['of', 'await', 'as', 'satisfies']
 }
 
-// unb_fix_space_around_keyword ports fixSpaceAroundKeyword of 79.0.0: a space between the node
+// unb_fix_space_around_keyword ports fixSpaceAroundKeyword: a space between the node
 // (with its parentheses) and a keyword right before or after it.
 fn (c &Checker) unb_fix_space_around_keyword(t &estree.EsTree, tokens &SourceTokens, node int) []Fix {
 	start, end := c.un_parenthesized_range(t, tokens, node)
@@ -401,7 +401,7 @@ fn (c &Checker) unb_fix_space_around_range(tokens &SourceTokens, start int, end 
 	return fixes
 }
 
-// unb_new_callee_needs_parens ports shouldAddParenthesesToNewExpressionCallee of 79.0.0: a member
+// unb_new_callee_needs_parens ports shouldAddParenthesesToNewExpressionCallee: a member
 // expression whose object chain (through template tags and TypeScript wrappers) has a call.
 fn (c &Checker) unb_new_callee_needs_parens(t &estree.EsTree, tokens &SourceTokens, node int) bool {
 	if t.typ(node) != .member_expression {
@@ -425,7 +425,7 @@ fn (c &Checker) unb_new_callee_needs_parens(t &estree.EsTree, tokens &SourceToke
 	return false
 }
 
-// unb_switch_call_to_new ports switchCallExpressionToNewExpression of 79.0.0: `Error()` becomes
+// unb_switch_call_to_new ports switchCallExpressionToNewExpression: `Error()` becomes
 // `new Error()`.
 fn (c &Checker) unb_switch_call_to_new(t &estree.EsTree, tokens &SourceTokens, node int) []Fix {
 	mut fixes := c.unb_fix_space_around_keyword(t, tokens, node)
@@ -984,7 +984,7 @@ fn (c &Checker) unb_starts_with_declaration_like_token(t &estree.EsTree, tokens 
 }
 
 // unb_should_add_parens_to_expression_statement_expression ports
-// shouldAddParenthesesToExpressionStatementExpression of 79.0.0.
+// shouldAddParenthesesToExpressionStatementExpression.
 fn (c &Checker) unb_should_add_parens_to_expression_statement_expression(t &estree.EsTree, tokens &SourceTokens, node int) bool {
 	return !c.un_is_parenthesized(t, tokens, node)
 		&& c.unb_starts_with_declaration_like_token(t, tokens, node)
@@ -1140,7 +1140,7 @@ fn (mut c Checker) unb_is_global_boolean_call(root C.vt_node, t &estree.EsTree, 
 		&& c.unb_is_global_reference_or_undefined(root, t, callee)
 }
 
-// unb_is_boolean_expression ports isBooleanExpression of utils/boolean.js of 79.0.0.
+// unb_is_boolean_expression ports isBooleanExpression of utils/boolean.js.
 fn (mut c Checker) unb_is_boolean_expression(root C.vt_node, t &estree.EsTree, node int) bool {
 	parent := t.nodes[node].parent
 	if un_is_logic_not(t, node) || (un_is_logic_not(t, parent) && t.node(parent, .argument) or { -1 } == node)
@@ -1178,7 +1178,7 @@ fn unb_has_static_string(t &estree.EsTree, node int) bool {
 }
 
 // unb_should_add_parens_to_unary_argument ports shouldAddParenthesesToUnaryExpressionArgument of
-// 79.0.0 (any prefix operator): the node binds more loosely than a unary operator, or is an
+// 81.0.2 (any prefix operator): the node binds more loosely than a unary operator, or is an
 // update, a `!` or a `<T>` assertion.
 fn unb_should_add_parens_to_unary_argument(t &estree.EsTree, node int) bool {
 	return unb_precedence(t, node) < unb_precedence_unary
@@ -3917,7 +3917,7 @@ fn (c &Checker) unb_jsdoc_kind(annotation UnbJsdocAnnotation, o UnbTypeOptions) 
 	return if annotation.optional { unb_combine_union([kind, .nullish], o) } else { kind }
 }
 
-// unb_argument_removal_range ports getArgumentRemovalRange (fix/remove-argument.js of 79.0.0):
+// unb_argument_removal_range ports getArgumentRemovalRange (fix/remove-argument.js):
 // the argument with its parentheses, and the comma that goes with it.
 fn (c &Checker) unb_argument_removal_range(t &estree.EsTree, tokens &SourceTokens, node int) ?UnbRange {
 	call := t.nodes[node].parent
@@ -3945,7 +3945,7 @@ fn (c &Checker) unb_argument_removal_range(t &estree.EsTree, tokens &SourceToken
 	return UnbRange{start, end}
 }
 
-// unb_remove_argument ports removeArgument of 79.0.0: the comments of the removed range stay.
+// unb_remove_argument ports removeArgument: the comments of the removed range stay.
 fn (c &Checker) unb_remove_argument(t &estree.EsTree, tokens &SourceTokens, node int) ?Fix {
 	removal := c.unb_argument_removal_range(t, tokens, node)?
 	call := t.nodes[node].parent
@@ -3973,7 +3973,7 @@ fn (c &Checker) unb_remove_argument(t &estree.EsTree, tokens &SourceTokens, node
 	return fix_replace_range(removal.start, removal.end, comments.map(' ${comment_text(it)}').join(''))
 }
 
-// unb_member_object_needs_parens ports shouldAddParenthesesToMemberExpressionObject of 79.0.0:
+// unb_member_object_needs_parens ports shouldAddParenthesesToMemberExpressionObject:
 // the node as the object of a member expression, where `replacement` is (-1: the node itself).
 fn (c &Checker) unb_member_object_needs_parens(t &estree.EsTree, tokens &SourceTokens, node int, replacement int) bool {
 	if c.unb_should_add_parens_to_expression_start(t, tokens, node, replacement) {
@@ -4031,7 +4031,7 @@ fn unb_parent_pattern(t &estree.EsTree, node int) int {
 	return -1
 }
 
-// unb_is_left_hand_side ports isLeftHandSide of 79.0.0: the node (through optional chains and
+// unb_is_left_hand_side ports isLeftHandSide: the node (through optional chains and
 // TypeScript wrappers) is written: assigned, updated, destructured into, iterated into or deleted.
 fn unb_is_left_hand_side(t &estree.EsTree, n int) bool {
 	node := unb_outermost_chain_and_ts(t, n)
@@ -4544,7 +4544,7 @@ fn (mut c Checker) unb_is_numeric_property(t &estree.EsTree, node int, mut ctx U
 	}
 }
 
-// unb_is_number ports isNumber of utils/is-number.js (79.0.0): the expression is surely a number
+// unb_is_number ports isNumber of utils/is-number.js: the expression is surely a number
 // (not a BigInt), from its syntax, its annotations, its static value or its type.
 fn (mut c Checker) unb_is_number(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
 	if node < 0 {
@@ -4703,7 +4703,7 @@ fn (mut c Checker) unb_static_regexp(root C.vt_node, t &estree.EsTree, node int)
 	return if result.found && result.value.kind == .regexp_ { result.value.regexp } else { none }
 }
 
-// unb_escape_string ports escapeString (utils/escape-string.js) of 79.0.0, which is
+// unb_escape_string ports escapeString (utils/escape-string.js), which is
 // quote-js-string: the string quoted with `quote`, with backslashes, the quote, control
 // characters, DEL, U+2028, U+2029 and lone surrogates escaped (code points of the WTF-8 text).
 fn unb_escape_string(s string, quote string) string {
@@ -5056,7 +5056,7 @@ fn unb_identifier_regex_test(name string) bool {
 }
 
 // unb_is_reference_identifier ports isReferenceIdentifier (ast/is-reference-identifier.js) of
-// 79.0.0 without names: the non-computed key of a TSPropertySignature or a TSMethodSignature is
+// 81.0.2 without names: the non-computed key of a TSPropertySignature or a TSMethodSignature is
 // not a reference.
 fn unb_is_reference_identifier(t &estree.EsTree, node int) bool {
 	if t.typ(node) != .identifier {
@@ -5072,7 +5072,7 @@ fn unb_is_reference_identifier(t &estree.EsTree, node int) bool {
 	return un_is_reference_identifier(t, node)
 }
 
-// unb_call_callee_needs_parens ports shouldAddParenthesesToCallExpressionCallee of 79.0.0
+// unb_call_callee_needs_parens ports shouldAddParenthesesToCallExpressionCallee
 // (utils/should-add-parentheses-to-call-expression-callee.js): a precedence lower than a call's,
 // or a `new` expression.
 fn unb_call_callee_needs_parens(t &estree.EsTree, node int) bool {
@@ -5113,7 +5113,7 @@ fn (c &Checker) unb_should_add_parens_to_unary_replacement(t &estree.EsTree, tok
 			&& t.node(parent, .super_class) or { -1 } == expression)
 }
 
-// unb_is_same_reference ports isSameReference (utils/is-same-reference.js) of 79.0.0: two
+// unb_is_same_reference ports isSameReference (utils/is-same-reference.js): two
 // expressions that reference the same value, through optional chains and TypeScript wrappers;
 // static strings (template literals without expressions too) compare by their value.
 fn (mut c Checker) unb_is_same_reference(t &estree.EsTree, left_node int, right_node int) bool {
@@ -5381,7 +5381,7 @@ fn unb_jsdoc_boolean_state(annotation UnbJsdocAnnotation, allow_nullish bool, fu
 	return unb_jsdoc_type_boolean_state(typ, allow_nullish, function_types_are_boolean)
 }
 
-// isBoolean (utils/is-boolean.js of 79.0.0): an expression known to evaluate to a boolean, from
+// isBoolean (utils/is-boolean.js): an expression known to evaluate to a boolean, from
 // its annotations (TypeScript and JSDoc), its static value, its syntax, the functions it calls,
 // the constants it reads and, when the parser has a program, its type. Where JavaScript's call
 // stack would overflow (alias chains thousands of constants long), the check fails with an error,
@@ -5392,7 +5392,7 @@ const unb_boolean_max_depth = 100
 
 const unb_boolean_binary_operators = ['>', '>=', '<', '<=', '==', '===', '!=', '!==', 'in', 'instanceof']
 
-const unb_boolean_global_functions = ['isFinite', 'isNaN']
+const unb_boolean_global_functions = ['Boolean', 'isFinite', 'isNaN']
 
 const unb_boolean_static_methods = {
 	'Array':       ['isArray']
@@ -5420,10 +5420,21 @@ const unb_boolean_properties_by_expression_kind = {
 		'unicodeSets']
 }
 
-// The static value of these is never a primitive boolean (nonBooleanStaticValueTypes).
-const unb_non_boolean_static_value_types = [estree.NodeType.array_expression,
-	.arrow_function_expression, .class_expression, .function_expression, .new_expression,
+// Identifiers use their binding types, and the others cannot produce primitive booleans
+// (excludedStaticBooleanNodeTypes).
+const unb_excluded_static_boolean_types = [estree.NodeType.array_expression,
+	.arrow_function_expression, .class_expression, .function_expression, .identifier, .new_expression,
 	.object_expression, .tagged_template_expression, .template_literal]
+
+// unb_is_boolean_operator_expression ports isBooleanOperatorExpression: a comparison, `!` or `delete`.
+fn unb_is_boolean_operator_expression(t &estree.EsTree, node int) bool {
+	operator := t.string_of(node, .operator) or { return false }
+	return match t.typ(node) {
+		.binary_expression { operator in unb_boolean_binary_operators }
+		.unary_expression { operator in ['!', 'delete'] }
+		else { false }
+	}
+}
 
 // unb_boolean_options are those of isKnownNonBoolean.
 fn unb_boolean_options() UnbTypeOptions {
@@ -5463,8 +5474,8 @@ fn unb_is_boolean_target_type_annotation(t &estree.EsTree, node int) bool {
 	return t.typ(node) == .ts_literal_type && t.get(t.node(node, .literal) or { return false }, .value) is bool
 }
 
-// unb_is_boolean_ts_type ports isBooleanTypeScriptType: a union of booleans, the base constraint
-// of one, or a type TypeScript writes `boolean`, `true` or `false`.
+// unb_is_boolean_ts_type ports isBooleanTypeScriptType: `boolean`, `true` or `false`, a union of them
+// or what is constrained to them.
 fn (mut c Checker) unb_is_boolean_ts_type(t TypeResponse) !bool {
 	if t.flags & type_flag_union != 0 {
 		for part in c.members_of(t)! {
@@ -5478,11 +5489,169 @@ fn (mut c Checker) unb_is_boolean_ts_type(t TypeResponse) !bool {
 	if !constraint.is_null() && constraint.id != t.id {
 		return c.unb_is_boolean_ts_type(constraint)
 	}
-	return c.type_string(t)! in ['boolean', 'true', 'false']
+	return t.flags & type_flag_boolean_like != 0
 }
 
-// unb_is_boolean_type_information ports isBooleanTypeInformation.
-fn (mut c Checker) unb_is_boolean_type_information(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
+// unb_symbol_at ports checker.getSymbolAtLocation for a node of the file.
+fn (mut c Checker) unb_symbol_at(t &estree.EsTree, node int, mut ctx UnbTypeContext) ?SymbolResponse {
+	ts := t.ts_node(node)?
+	c.resolve_node_types([ts], ctx.abs_path, mut ctx.stats) or { return none }
+	symbols := c.name_symbols([c.nodes.handle(node_key(ts))?]) or { return none }
+	return if symbols.len == 1 && !symbols[0].is_null() { symbols[0] } else { none }
+}
+
+// unb_stable_property_name ports getStablePropertyName: the static name of the property of a member
+// expression.
+fn (mut c Checker) unb_stable_property_name(root C.vt_node, t &estree.EsTree, member int) ?string {
+	property := t.node(member, .property)?
+	if !(t.flag(member, .computed) or { false }) {
+		return if t.typ(property) == .private_identifier {
+			none
+		} else {
+			t.string_of(property, .name)
+		}
+	}
+	result := c.unb_static_value_for_control_flow(root, t, property)?
+	return if result.value.kind in [.string_, .number_] {
+		js_any_string_value(result.value)
+	} else {
+		none
+	}
+}
+
+// unb_ts_property_names ports getTypeScriptPropertyNames: the names of the properties a member
+// expression can read.
+fn (mut c Checker) unb_ts_property_names(t &estree.EsTree, member int, mut ctx UnbTypeContext) ?[]string {
+	if name := c.unb_stable_property_name(ctx.root, t, member) {
+		return [name]
+	}
+	property := t.node(member, .property)?
+	if !c.unc_has_strict_null_checks() || t.typ(property) != .identifier {
+		return none
+	}
+	// Use the type only for keys supplied by the caller. An unchecked read can infer a literal key type.
+	if !c.unc_is_unassigned_parameter(ctx.root, t, c.unb_find_variable(ctx.root, t, property)) {
+		return none
+	}
+	key := c.unb_symbol_at(t, property, mut ctx)?
+	key_type := c.symbol_type(key.id) or { return none }
+	types := if key_type.flags & type_flag_union != 0 {
+		c.members_of(key_type) or { return none }
+	} else {
+		[key_type]
+	}
+	mut names := []string{}
+	for typ in types {
+		if typ.flags & (type_flag_string_literal | type_flag_number_literal) == 0 {
+			return none
+		}
+		value := typ.value
+		names << if value is string { value } else { js_number_to_string(value.f64()) }
+	}
+	return names
+}
+
+// unb_declared_type_node is the ESTree node of the type of a declaration
+// (`tsNodeToESTreeNodeMap.get(declaration.type)`), -1 when it has none or is in another file.
+fn (mut c Checker) unb_declared_type_node(t &estree.EsTree, declaration string) int {
+	if declaration == '' || c.ast_path == '' || handle_path(declaration) != c.ast.path {
+		return -1
+	}
+	tree := c.file_ast_tree() or { return -1 }
+	node := skip_type_parentheses(tree, tree.node_child(handle_index(declaration), 'type'))
+	if node == 0 {
+		return -1
+	}
+	start := c.file_offset_of_ts_byte(tree.node_token_start(node))
+	end := c.file_offset_of_ts_end(tree.node_end_byte(node))
+	for i, candidate in t.nodes {
+		parent := candidate.parent
+		if candidate.start == start && candidate.end == end
+			&& !(parent >= 0 && t.nodes[parent].start == start && t.nodes[parent].end == end) {
+			return i
+		}
+	}
+	return -1
+}
+
+// unb_is_known_boolean_property is isKnownProperty of hasBooleanPropertyType: a property whose type is
+// boolean, the way `expression` reads it.
+fn (mut c Checker) unb_is_known_boolean_property(t &estree.EsTree, expression int, property SymbolResponse, mut ctx UnbTypeContext) !bool {
+	has_fallback := t.typ(expression) == .logical_expression
+	if property.is_null() || (!has_fallback && unc_is_optional_symbol(property)) {
+		return false
+	}
+	if c.unc_has_strict_null_checks() {
+		// A call can change a property without invalidating TypeScript's narrowing at the read.
+		mut typ := c.symbol_type(property.id)!
+		if t.typ(expression) == .await_expression {
+			awaited := c.awaited_type(typ)!
+			if !awaited.found {
+				return false
+			}
+			typ = awaited.typ
+		} else if has_fallback {
+			typ = c.unc_non_nullable_type(typ)!
+		}
+		return c.unb_is_boolean_ts_type(typ)!
+	}
+	// Without strict null checks, only the source annotation distinguishes `boolean` from `boolean | undefined`.
+	annotation := c.unb_declared_type_node(t, property.value_declaration)
+	mut visited := map[int]bool{}
+	return c.unb_is_boolean_type_annotation(t, annotation, mut ctx, mut visited)
+}
+
+// unb_has_boolean_property_type ports hasBooleanPropertyType: every property the member expression
+// `operand` can read, for `expression` (itself, its `await` or its fallback), is boolean.
+fn (mut c Checker) unb_has_boolean_property_type(t &estree.EsTree, expression int, operand int, mut ctx UnbTypeContext) !bool {
+	property := t.node(operand, .property) or { return false }
+	if t.typ(property) == .private_identifier {
+		symbol := c.unb_symbol_at(t, property, mut ctx) or { return false }
+		return c.unb_is_known_boolean_property(t, expression, symbol, mut ctx)!
+	}
+	names := c.unb_ts_property_names(t, operand, mut ctx) or { return false }
+	receiver := unb_unwrap_ts(t, t.node(operand, .object) or { return false })
+	// TypeScript can keep a nested receiver narrowed after a call changes it.
+	if t.typ(receiver) in [.member_expression, .chain_expression] {
+		return false
+	}
+	mut receiver_type := TypeResponse{}
+	if t.typ(receiver) == .identifier {
+		if symbol := c.unb_symbol_at(t, receiver, mut ctx) {
+			receiver_type = c.symbol_type(symbol.id)!
+		}
+	}
+	if receiver_type.is_null() {
+		receiver_type = c.unb_type_of(t, receiver, ctx.abs_path, mut ctx.stats) or { return false }
+	}
+	if t.typ(expression) == .logical_expression {
+		receiver_type = c.unc_non_nullable_type(receiver_type)!
+	}
+	receiver_type = c.apparent_of(receiver_type)!
+	receiver_types := if receiver_type.flags & type_flag_union != 0 {
+		c.members_of(receiver_type)!
+	} else {
+		[receiver_type]
+	}
+	// Array methods can remove or shift tuple elements without updating their declared types.
+	reads_index := (t.flag(operand, .computed) or { false })
+		&& names.any(it != '' && it.bytes().all(it.is_digit()))
+	for typ in receiver_types {
+		if reads_index && c.client.is_array_like_type(c.snapshot, c.project, typ.id)! {
+			return false
+		}
+		for name in names {
+			if !c.unb_is_known_boolean_property(t, expression, c.property(typ, name)!, mut ctx)! {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// unb_has_boolean_type ports hasBooleanType. The checker can assign a boolean type even when an
+// unchecked read may return `undefined`.
+fn (mut c Checker) unb_has_boolean_type(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
 	typ := c.unb_type_of(t, node, ctx.abs_path, mut ctx.stats) or { return false }
 	if !(c.unb_is_boolean_ts_type(typ) or { false }) {
 		return false
@@ -5490,16 +5659,126 @@ fn (mut c Checker) unb_is_boolean_type_information(t &estree.EsTree, node int, m
 	return !c.unb_is_known_non_target(t, node, unb_boolean_options(), mut ctx)
 }
 
-// unb_is_boolean_static_value ports isBooleanStaticValue.
+// unb_function_of_declaration is the ESTree function of a declaration of the file with a body
+// (`tsNodeToESTreeNodeMap.get(declaration)`, and its `value`), -1 for none.
+fn (mut c Checker) unb_function_of_declaration(t &estree.EsTree, tree tsgo.AstTree, declaration int) int {
+	body := tree.node_child(declaration, 'body')
+	start := c.file_offset_of_ts_byte(tree.node_token_start(body))
+	end := c.file_offset_of_ts_end(tree.node_end_byte(body))
+	mut found := -1
+	mut found_start := end
+	for i in 0 .. t.nodes.len {
+		if !unb_is_function(t, i) {
+			continue
+		}
+		function_body := t.node(i, .body) or { continue }
+		// The body of an arrow function has no parentheses in the ESTree.
+		if t.nodes[function_body].start >= start && t.nodes[function_body].end <= end
+			&& t.nodes[function_body].start < found_start {
+			found = i
+			found_start = t.nodes[function_body].start
+		}
+	}
+	return found
+}
+
+// unb_is_boolean_call_type is what isBooleanTypeInformation asks of a call with a boolean type.
+fn (mut c Checker) unb_is_boolean_call_type(t &estree.EsTree, node int, mut ctx UnbTypeContext) !bool {
+	ts := t.ts_node(node) or { return true }
+	declaration := c.resolved_signature(ts)!.declaration
+	if declaration == '' || c.ast_path == '' || handle_path(declaration) != c.ast.path {
+		return true
+	}
+	tree := c.file_ast_tree()!
+	index := handle_index(declaration)
+	if tree.node_child(index, 'body') == 0 || tree.node_child(index, 'type') != 0 {
+		return true
+	}
+	// An inferred return type can hide an unchecked read in a local function.
+	function := c.unb_function_of_declaration(t, tree, index)
+	if function < 0 {
+		return true
+	}
+	if annotation := c.unb_jsdoc_return_type(ctx.root, t, function) {
+		if unb_jsdoc_boolean_state(annotation, false, false) == 'boolean' {
+			return true
+		}
+	}
+	// The resolved signature can still refer to a replaced function, including script globals written through `globalThis`.
+	callee := unb_unwrap_ts(t, t.node(node, .callee) or { return false })
+	if callee != function && !(c.ix_source_type() == 'module'
+		&& c.unc_function_from_identifier(ctx.root, t, callee) == function) {
+		return false
+	}
+	expression := unb_function_return_expression(t, function)
+	return expression >= 0 && (unb_is_boolean_operator_expression(t, expression)
+		|| c.unb_is_boolean_static_value(t, expression, mut ctx))
+}
+
+// unb_is_boolean_type_information ports isBooleanTypeInformation: the type of the expression is boolean,
+// and nothing that could make it `undefined` at run time is hidden from the checker.
+fn (mut c Checker) unb_is_boolean_type_information(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
+	if !c.unb_has_boolean_type(t, node, mut ctx) {
+		return false
+	}
+	if t.typ(node) == .call_expression {
+		return c.unb_is_boolean_call_type(t, node, mut ctx) or { false }
+	}
+	operand := if t.typ(node) == .await_expression {
+		t.node(node, .argument) or { return false }
+	} else {
+		node
+	}
+	binding := if t.typ(operand) == .logical_expression {
+		unb_unwrap_chain_and_ts(t, t.node(operand, .left) or { return false })
+	} else {
+		operand
+	}
+	if t.typ(binding) == .identifier {
+		v := c.unb_find_variable(ctx.root, t, binding)
+		tree := c.scope_tree(ctx.root)
+		if v >= 0 {
+			own := tree.scopes[tree.variables[v].scope].variable_scope
+			// TypeScript can retain a narrowed type across a call that writes to the binding.
+			for r in tree.variables[v].references {
+				reference := tree.references[r]
+				if reference.write && tree.scopes[reference.from].variable_scope != own {
+					return false
+				}
+			}
+		}
+		if binding == operand && !c.unc_has_strict_null_checks() {
+			// Loose checker types can erase nullability from explicit annotations.
+			for def in if v >= 0 { tree.variables[v].defs } else { []ScopeDefinition{} } {
+				name := c.es_index_of(t, def.name) or { continue }
+				mut visited := map[int]bool{}
+				if (t.flag(name, .optional) or { false }) || c.unb_has_nullish_type_annotation(t,
+					t.node(name, .type_annotation) or { -1 }, mut ctx, mut visited) {
+					return false
+				}
+			}
+			if annotation := c.unb_jsdoc_type_annotation(ctx.root, t, binding) {
+				return unb_jsdoc_boolean_state(annotation, true, false) != 'boolean'
+			}
+			return true
+		}
+	}
+	return t.typ(binding) != .member_expression
+		|| c.unb_has_boolean_property_type(t, node, binding, mut ctx) or { false }
+}
+
+// unb_is_boolean_static_value ports isBooleanStaticValue. veslint only lints TypeScript, where a folded
+// boolean can still have a wider type: it takes type information.
 fn (mut c Checker) unb_is_boolean_static_value(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
 	if t.typ(node) == .literal {
 		return t.get(node, .value) is bool
 	}
-	if t.typ(node) in unb_non_boolean_static_value_types {
+	if t.typ(node) in unb_excluded_static_boolean_types || !c.scope_setup.type_information {
 		return false
 	}
-	value := c.unb_static_value_if_no_side_effects(ctx.root, t, node) or { return false }
-	return value.value.kind == .boolean_ && !c.unb_has_jsdoc_type_reference(ctx.root, t, node)
+	result := c.unb_static_value_for_control_flow(ctx.root, t, node) or { return false }
+	return result.value.kind == .boolean_ && !c.unb_has_jsdoc_type_reference(ctx.root, t, node)
+		&& c.unb_has_boolean_type(t, node, mut ctx)
 }
 
 fn unb_call_signatures(t &estree.EsTree, members []int) []int {
@@ -5525,6 +5804,7 @@ enum UnbTypeReferencePredicate {
 	boolean_
 	boolean_function
 	function
+	nullish
 }
 
 // unb_is_type_reference ports isTypeReference and its predicates (isBooleanTypeReference,
@@ -5577,6 +5857,10 @@ fn (mut c Checker) unb_is_type_reference(t &estree.EsTree, node int, predicate U
 						&& c.unb_is_function_type_annotation(t, annotation, mut ctx, mut visited))
 						|| (typ == .ts_interface_declaration && unb_call_signatures(t, members).len > 0)
 				}
+				.nullish {
+					typ == .ts_type_alias_declaration
+						&& c.unb_has_nullish_type_annotation(t, annotation, mut ctx, mut visited)
+				}
 			}
 		}
 	}
@@ -5616,6 +5900,39 @@ fn (mut c Checker) unb_is_boolean_type_annotation(t &estree.EsTree, node int, mu
 		}
 		else {
 			return false
+		}
+	}
+}
+
+// unb_has_nullish_type_annotation ports hasNullishTypeAnnotation: null, undefined or void is one of the
+// types.
+fn (mut c Checker) unb_has_nullish_type_annotation(t &estree.EsTree, node int, mut ctx UnbTypeContext, mut visited map[int]bool) bool {
+	if node < 0 {
+		return false
+	}
+	match t.typ(node) {
+		.ts_type_annotation {
+			return c.unb_has_nullish_type_annotation(t, t.node(node, .type_annotation) or { -1 }, mut
+				ctx, mut visited)
+		}
+		.ts_union_type {
+			for typ in t.list(node, .types) or { []int{} } {
+				if c.unb_has_nullish_type_annotation(t, typ, mut ctx, mut visited) {
+					return true
+				}
+			}
+			return false
+		}
+		.ts_type_reference {
+			return c.unb_is_type_reference(t, node, .nullish, mut ctx, mut visited)
+		}
+		.ts_literal_type {
+			literal := t.node(node, .literal) or { return false }
+			return t.typ(literal) == .literal && t.get(literal, .value) is estree.Null
+				&& t.get(literal, .regex) !is estree.RegexInfo && t.string_of(literal, .bigint) == none
+		}
+		else {
+			return t.typ(node) in [.ts_null_keyword, .ts_undefined_keyword, .ts_void_keyword]
 		}
 	}
 }
@@ -5778,7 +6095,7 @@ fn (mut c Checker) unb_is_boolean_function_reference(t &estree.EsTree, node int,
 				|| (t.flag(value, .generator) or { false })))
 				&& !(def.kind == .parameter && (value_return_type >= 0
 					|| unb_has_type_assertion(t, initializer)))
-				&& references.all(!it.write || it.init) {
+				&& !unb_has_write_after_initialization(tree, v) {
 				is_boolean = if value_return_type >= 0 {
 					c.unb_has_boolean_return_annotation(t, value, mut ctx)
 				} else if rt := return_type {
@@ -5824,40 +6141,31 @@ fn (mut c Checker) unb_is_boolean_function_reference(t &estree.EsTree, node int,
 	return is_boolean
 }
 
-// unb_is_boolean_variable_value ports isBooleanVariableValue.
-fn (mut c Checker) unb_is_boolean_variable_value(t &estree.EsTree, v int, depth int, mut ctx UnbTypeContext, mut visited map[int]bool) !bool {
-	if v < 0 || visited[v] {
-		return false
-	}
-	tree := c.scope_tree(ctx.root)
-	if tree.variables[v].defs.len != 1 {
-		return false
-	}
-	visited[v] = true
-	def := tree.variables[v].defs[0]
-	name := c.es_index_of(t, def.name) or { -1 }
-	if name >= 0 {
-		if annotation := t.node(name, .type_annotation) {
-			visited.delete(v)
-			mut type_visited := map[int]bool{}
-			return !(t.flag(name, .optional) or { false })
-				&& c.unb_is_boolean_type_annotation(t, annotation, mut ctx, mut type_visited)
-		}
-	}
-	mut is_boolean := false
-	if unb_is_simple_const_variable_definition(def) {
-		init := if i := def.init { c.es_index_of(t, i) or { -1 } } else { -1 }
-		is_boolean = c.unb_isb_expression(t, init, depth, mut ctx, mut visited)!
-	}
-	visited.delete(v)
-	return is_boolean
-}
-
-// unb_is_boolean_identifier ports isBooleanIdentifier.
+// unb_is_boolean_identifier ports isBooleanIdentifier: a constant with a boolean value, or a binding with
+// a boolean annotation or type.
 fn (mut c Checker) unb_is_boolean_identifier(t &estree.EsTree, node int, depth int, mut ctx UnbTypeContext, mut visited map[int]bool) !bool {
 	v := c.unb_find_variable(ctx.root, t, node)
-	return c.unb_is_boolean_variable_value(t, v, depth, mut ctx, mut visited)!
-		|| c.unb_is_boolean_type_information(t, node, mut ctx)
+	if def := c.unb_single_definition(ctx.root, v) {
+		name := c.es_index_of(t, def.name) or { -1 }
+		annotation := if name >= 0 { t.node(name, .type_annotation) or { -1 } } else { -1 }
+		if annotation < 0 && unb_is_simple_const_variable_definition(def) {
+			if visited[v] {
+				return false
+			}
+			// An unchecked read can return `undefined` despite the inferred type of its alias.
+			visited[v] = true
+			init := if i := def.init { c.es_index_of(t, i) or { -1 } } else { -1 }
+			is_boolean := c.unb_isb_expression(t, init, depth, mut ctx, mut visited)!
+			visited.delete(v)
+			return is_boolean
+		}
+		mut type_visited := map[int]bool{}
+		if annotation >= 0 && !(t.flag(name, .optional) or { false })
+			&& c.unb_is_boolean_type_annotation(t, annotation, mut ctx, mut type_visited) {
+			return true
+		}
+	}
+	return c.unb_is_boolean_type_information(t, node, mut ctx)
 }
 
 // unb_is_boolean_ts_expression ports isBooleanTypeScriptExpression: `as`, `<T>` and `satisfies`.
@@ -5893,6 +6201,9 @@ fn (mut c Checker) unb_known_constructor_expression_kind(t &estree.EsTree, node 
 		return ''
 	}
 	name := t.string_of(callee, .name) or { '' }
+	if name == 'Array' || name in unb_typed_arrays {
+		return 'array'
+	}
 	return match name {
 		'RegExp' { 'regexp' }
 		'Map', 'WeakMap', 'URLSearchParams', 'Headers', 'FormData' { 'keyedCollection' }
@@ -5900,6 +6211,30 @@ fn (mut c Checker) unb_known_constructor_expression_kind(t &estree.EsTree, node 
 		'WeakSet' { 'weakSet' }
 		else { '' }
 	}
+}
+
+// unb_direct_builtin_receiver ports getDirectBuiltinReceiver: the array, string, regular expression or
+// `new` of a builtin class the node is, itself or through constants written before it; -1 for none. Its
+// runtime syntax, since TypeScript can keep a receiver narrowed after it changes.
+fn (mut c Checker) unb_direct_builtin_receiver(t &estree.EsTree, from int, mut ctx UnbTypeContext) int {
+	node := unb_unwrap_ts(t, from)
+	if node < 0 {
+		return -1
+	}
+	if initializer := c.un_const_initializer(ctx.root, t, node) {
+		return if t.nodes[initializer].end <= t.nodes[node].start {
+			c.unb_direct_builtin_receiver(t, initializer, mut ctx)
+		} else {
+			-1
+		}
+	}
+	is_builtin := match t.typ(node) {
+		.array_expression, .template_literal { true }
+		.literal { unb_known_literal_expression_kind(t, node) != '' }
+		.new_expression { c.unb_known_constructor_expression_kind(t, node, mut ctx) != '' }
+		else { false }
+	}
+	return if is_builtin { node } else { -1 }
 }
 
 // unb_type_checked_expression_kind ports getTypeCheckedExpressionKind: the first of the
@@ -5989,8 +6324,10 @@ fn (mut c Checker) unb_known_expression_kind(t &estree.EsTree, node int, mut ctx
 // answer).
 fn (mut c Checker) unb_is_boolean_wrapped_expression(t &estree.EsTree, node int, depth int, mut ctx UnbTypeContext, mut visited map[int]bool) !(bool, bool) {
 	match t.typ(node) {
-		// A `yield` expression evaluates to the value sent back into the generator, so its type is
-		// unknown.
+		.yield_expression {
+			// Plain `yield` receives the argument to `.next()`, which can be omitted. `yield*` returns the delegate's completion value.
+			return !(t.flag(node, .delegate) or { false }), false
+		}
 		.await_expression {
 			return true, c.unb_isb_expression(t, t.node(node, .argument) or { -1 }, depth, mut ctx, mut
 				visited)!
@@ -6017,73 +6354,81 @@ fn (mut c Checker) unb_is_boolean_wrapped_expression(t &estree.EsTree, node int,
 	}
 }
 
-// unb_member_property_name is getPropertyName(member, sourceCode.getScope(member)) of eslint-utils.
-fn (mut c Checker) unb_member_property_name(t &estree.EsTree, member int) ?string {
-	return c.property_name(t.ts_node(member)?)
-}
-
-// unb_is_known_boolean_static_method_call ports isKnownBooleanStaticMethodCall: `Array.isArray()`…
-fn (mut c Checker) unb_is_known_boolean_static_method_call(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
-	callee := t.node(node, .callee) or { return false }
-	if t.typ(callee) != .member_expression {
+// unb_is_known_boolean_function_reference ports isKnownBooleanFunctionReference: `Boolean`, `isNaN`,
+// `globalThis.isNaN`, `Array.isArray`…
+fn (mut c Checker) unb_is_known_boolean_function_reference(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
+	if un_is_type(t, node, .identifier) {
+		return (t.string_of(node, .name) or { '' }) in unb_boolean_global_functions
+			&& c.es_is_global_reference(ctx.root, t.ts_node(node) or { return false })
+	}
+	if !un_is_type(t, node, .member_expression) || (t.flag(node, .optional) or { false }) {
 		return false
 	}
-	object := t.node(callee, .object) or { return false }
+	object := t.node(node, .object) or { return false }
 	if t.typ(object) != .identifier || !c.es_is_global_reference(ctx.root, t.ts_node(object) or {
 		return false
 	}) {
 		return false
 	}
-	methods := unb_boolean_static_methods[t.string_of(object, .name) or { '' }] or { return false }
-	method := c.unb_member_property_name(t, callee) or { return false }
-	return method in methods
+	name := t.string_of(object, .name) or { '' }
+	methods := if name == 'globalThis' {
+		unb_boolean_global_functions
+	} else {
+		unb_boolean_static_methods[name] or { return false }
+	}
+	return (c.unb_stable_property_name(ctx.root, t, node) or { return false }) in methods
 }
 
 // unb_is_known_boolean_instance_method_call ports isKnownBooleanInstanceMethodCall: `set.has()`,
-// `string.startsWith()`, `map.delete()`…
-fn (mut c Checker) unb_is_known_boolean_instance_method_call(t &estree.EsTree, node int, mut ctx UnbTypeContext) !bool {
-	callee := t.node(node, .callee) or { return false }
-	if t.typ(callee) != .member_expression {
+// `string.startsWith()`, `map.delete()`…, by the callee and the receiver (-1: none).
+fn (mut c Checker) unb_is_known_boolean_instance_method_call(t &estree.EsTree, callee int, receiver int, mut ctx UnbTypeContext) !bool {
+	if !un_is_type(t, callee, .member_expression) || receiver < 0 {
 		return false
 	}
-	method := c.unb_member_property_name(t, callee)
-	object := t.node(callee, .object) or { return false }
-	if (method or { '' }) == 'delete' {
-		return c.unb_is_target(t, object, unb_mutable_keyed_collection_options(), mut ctx)
+	method := c.unb_stable_property_name(ctx.root, t, callee) or { '' }
+	if method == 'delete' {
+		return c.unb_is_target(t, receiver, unb_mutable_keyed_collection_options(), mut ctx)
 	}
 	mut visited := map[int]bool{}
-	methods := unb_boolean_methods_by_expression_kind[c.unb_known_expression_kind(t, object, mut
+	methods := unb_boolean_methods_by_expression_kind[c.unb_known_expression_kind(t, receiver, mut
 		ctx, mut visited)!] or { return false }
-	return (method or { return false }) in methods
+	return method in methods
 }
 
-// unb_is_known_boolean_property_read ports isKnownBooleanPropertyRead: `regexp.global`…
-fn (mut c Checker) unb_is_known_boolean_property_read(t &estree.EsTree, node int, mut ctx UnbTypeContext) !bool {
-	if t.typ(node) != .member_expression || (t.flag(node, .optional) or { false }) {
+// unb_is_known_boolean_property_read ports isKnownBooleanPropertyRead: `regexp.global`…, by the member
+// expression and the receiver (-1: none).
+fn (mut c Checker) unb_is_known_boolean_property_read(t &estree.EsTree, node int, receiver int, mut ctx UnbTypeContext) !bool {
+	if !un_is_type(t, node, .member_expression) || (t.flag(node, .optional) or { false })
+		|| receiver < 0 {
 		return false
 	}
 	mut visited := map[int]bool{}
-	properties := unb_boolean_properties_by_expression_kind[c.unb_known_expression_kind(t,
-		t.node(node, .object) or { -1 }, mut ctx, mut visited)!] or { return false }
-	return (c.unb_member_property_name(t, node) or { return false }) in properties
+	properties := unb_boolean_properties_by_expression_kind[c.unb_known_expression_kind(t, receiver, mut
+		ctx, mut visited)!] or { return false }
+	return (c.unb_stable_property_name(ctx.root, t, node) or { return false }) in properties
 }
 
-// unb_is_boolean_call_expression ports isBooleanCallExpression.
-fn (mut c Checker) unb_is_boolean_call_expression(t &estree.EsTree, node int, depth int, mut ctx UnbTypeContext, mut visited map[int]bool) !bool {
-	if c.unb_is_known_boolean_static_method_call(t, node, mut ctx)
-		|| c.unb_is_known_boolean_instance_method_call(t, node, mut ctx)! {
-		return true
-	}
+// unb_is_builtin_boolean_call_expression ports isBuiltinBooleanCallExpression: a call of a function of
+// JavaScript that returns a boolean, told by its syntax.
+fn (mut c Checker) unb_is_builtin_boolean_call_expression(t &estree.EsTree, node int, mut ctx UnbTypeContext) !bool {
 	callee := t.node(node, .callee) or { return false }
-	if t.typ(callee) != .identifier {
-		return c.unb_is_boolean_type_information(t, node, mut ctx)
-	}
-	name := t.string_of(callee, .name) or { '' }
-	if (name == 'Boolean' || name in unb_boolean_global_functions)
-		&& c.es_is_global_reference(ctx.root, t.ts_node(callee) or { return false }) {
-		return true
-	}
-	return c.unb_is_boolean_function_reference(t, callee, depth, mut ctx, mut visited)!
+	return c.unb_is_known_boolean_function_reference(t, callee, mut ctx)
+		|| c.unb_is_known_boolean_instance_method_call(t, callee, c.unb_direct_builtin_receiver(t,
+			t.node(callee, .object) or { -1 }, mut ctx), mut ctx)!
+}
+
+// unb_is_builtin_boolean_property_read ports isBuiltinBooleanPropertyRead.
+fn (mut c Checker) unb_is_builtin_boolean_property_read(t &estree.EsTree, node int, mut ctx UnbTypeContext) !bool {
+	return c.unb_is_known_boolean_property_read(t, node, c.unb_direct_builtin_receiver(t,
+		t.node(node, .object) or { -1 }, mut ctx), mut ctx)!
+}
+
+// unb_is_boolean_call_expression: the CallExpression of isBooleanExpressionBySyntax.
+fn (mut c Checker) unb_is_boolean_call_expression(t &estree.EsTree, node int, depth int, mut ctx UnbTypeContext, mut visited map[int]bool) !bool {
+	callee := t.node(node, .callee) or { return false }
+	return c.unb_is_known_boolean_function_reference(t, callee, mut ctx)
+		|| c.unb_is_known_boolean_instance_method_call(t, callee, t.node(callee, .object) or { -1 }, mut
+			ctx)! || c.unb_is_boolean_function_reference(t, callee, depth, mut ctx, mut visited)!
 		|| c.unb_is_boolean_type_information(t, node, mut ctx)
 }
 
@@ -6094,16 +6439,13 @@ fn (mut c Checker) unb_is_boolean_expression_by_syntax(t &estree.EsTree, node in
 		.identifier {
 			return true, c.unb_is_boolean_identifier(t, node, depth, mut ctx, mut visited)!
 		}
-		.unary_expression {
-			return true, (t.string_of(node, .operator) or { '' }) in ['!', 'delete']
+		.unary_expression, .binary_expression {
+			return true, unb_is_boolean_operator_expression(t, node)
 		}
 		.logical_expression {
 			return true, c.unb_isb_expression(t, t.node(node, .left) or { -1 }, depth, mut ctx, mut
 				visited)! && c.unb_isb_expression(t, t.node(node, .right) or { -1 }, depth, mut ctx, mut
 				visited)!
-		}
-		.binary_expression {
-			return true, (t.string_of(node, .operator) or { '' }) in unb_boolean_binary_operators
 		}
 		.conditional_expression {
 			return true, c.unb_isb_expression(t, t.node(node, .consequent) or { -1 }, depth, mut ctx, mut
@@ -6118,7 +6460,8 @@ fn (mut c Checker) unb_is_boolean_expression_by_syntax(t &estree.EsTree, node in
 		}
 		.member_expression {
 			// `isKnownBooleanPropertyRead(node, context) || undefined`
-			return if c.unb_is_known_boolean_property_read(t, node, mut ctx)! {
+			return if c.unb_is_known_boolean_property_read(t, node, t.node(node, .object) or { -1 }, mut
+				ctx)! {
 				true, true
 			} else {
 				false, false
@@ -6138,6 +6481,10 @@ fn (mut c Checker) unb_isb_expression(t &estree.EsTree, node int, depth int, mut
 	}
 	if depth >= unb_boolean_max_depth {
 		return error('Maximum call stack size exceeded')
+	}
+	// An optional chain can produce `undefined` even when wrapped in a TypeScript assertion.
+	if un_is_type(t, unb_unwrap_ts(t, node), .chain_expression) {
+		return c.unb_is_boolean_static_value(t, node, mut ctx)
 	}
 	if annotation := c.unb_jsdoc_type_annotation(ctx.root, t, node) {
 		return unb_jsdoc_boolean_state(annotation, false, false) == 'boolean'
@@ -6199,16 +6546,22 @@ fn (c &Checker) unb_has_same_type_arguments(t &estree.EsTree, tokens &SourceToke
 // parentheses, and the ones it needs as a branch or the test of a ternary.
 fn (c &Checker) unb_conditional_child_text(t &estree.EsTree, tokens &SourceTokens, node int) string {
 	text := c.un_parenthesized_text(t, tokens, node)
-	if !c.un_is_parenthesized(t, tokens, node) && t.typ(node) in [.await_expression,
-		.assignment_expression, .yield_expression, .sequence_expression, .ts_as_expression,
-		.ts_type_assertion] {
+	if !c.un_is_parenthesized(t, tokens, node) && t.typ(node) in [
+		.conditional_expression,
+		.await_expression,
+		.assignment_expression,
+		.yield_expression,
+		.sequence_expression,
+		.ts_as_expression,
+		.ts_type_assertion,
+	] {
 		return '(${text})'
 	}
 	return text
 }
 
-// unb_should_add_parens_to_await_argument ports shouldAddParenthesesToAwaitExpressionArgument of
-// 79.0.0: what binds looser than `await`.
+// unb_should_add_parens_to_await_argument ports shouldAddParenthesesToAwaitExpressionArgument: what
+// binds looser than `await`.
 fn unb_should_add_parens_to_await_argument(t &estree.EsTree, node int) bool {
 	return unb_precedence(t, node) < unb_precedence_unary
 }
@@ -6232,14 +6585,14 @@ fn unb_sibling(t &estree.EsTree, node int, offset int) int {
 }
 
 // unb_last_trailing_comment_on_same_line ports getLastTrailingCommentOnSameLine (utils/
-// comments.js) without ignoreDirectives: the last comment right after the node that starts on the
-// line where the node ends.
-fn (c &Checker) unb_last_trailing_comment_on_same_line(t &estree.EsTree, tokens &SourceTokens, node int) ?SourceToken {
+// comments.js): the last comment right after the node that starts on the line where the node ends
+// (`ignore_directives`: and does not disable or enable rules).
+fn (c &Checker) unb_last_trailing_comment_on_same_line(t &estree.EsTree, tokens &SourceTokens, node int, ignore_directives bool) ?SourceToken {
 	end_line, _ := t.line_column(t.nodes[node].end)
 	comments := tokens.comments_after(t.nodes[node].end)
 	for i := comments.len - 1; i >= 0; i-- {
 		line, _ := t.line_column(comments[i].start)
-		if line == end_line {
+		if line == end_line && !(ignore_directives && c.unb_is_disable_or_enable_directive(comments[i])) {
 			return comments[i]
 		}
 	}
@@ -6269,7 +6622,7 @@ fn (mut c Checker) unb_is_const_enum_reference(t &estree.EsTree, node int, mut c
 	return symbol.flags & u32(128) != 0
 }
 
-// The helpers of shared/minimal-ternary.js (new in 79.0.0): isMinimalTernary,
+// The helpers of shared/minimal-ternary.js: isMinimalTernary,
 // isTypeSafeToMinimize and getMinimalExpressionText, for branches that share a shape with one
 // varying part (`call(a)` and `call(b)` are `call(test ? a : b)`).
 
@@ -6318,18 +6671,12 @@ fn (c &Checker) unb_is_same_expression(t &estree.EsTree, tokens &SourceTokens, l
 		return true
 	}
 	if t.typ(left) == .member_expression && t.typ(right) == .member_expression
-		&& (t.flag(left, .computed) or { false }) && (t.flag(right, .computed) or { false })
-		&& (t.flag(left, .optional) or { false }) == (t.flag(right, .optional) or { false }) {
-		left_property := t.node(left, .property) or { -1 }
-		right_property := t.node(right, .property) or { -1 }
-		if left_name := unb_static_string_value(t, left_property) {
-			if right_name := unb_static_string_value(t, right_property) {
-				if left_name == right_name {
-					return c.unb_is_same_expression(t, tokens, t.node(left, .object) or { -1 },
-						t.node(right, .object) or { -1 })
-				}
-			}
-		}
+		&& (t.flag(left, .computed) or { false }) == (t.flag(right, .computed) or { false })
+		&& (t.flag(left, .optional) or { false }) == (t.flag(right, .optional) or { false })
+		&& c.unb_is_same_expression(t, tokens, t.node(left, .property) or { -1 }, t.node(right,
+			.property) or { -1 }) {
+		return c.unb_is_same_expression(t, tokens, t.node(left, .object) or { -1 }, t.node(right,
+			.object) or { -1 })
 	}
 	// Line breaks can change behavior inside statement bodies through automatic semicolon insertion.
 	return c.unb_is_same_tokens(unb_minimal_expression_tokens(c, t, tokens, left), unb_minimal_expression_tokens(c,
@@ -6343,8 +6690,8 @@ fn unb_is_safe_shared_expression(t &estree.EsTree, node int) bool {
 		|| unb_static_string_value(t, node) != none
 }
 
-// unb_is_safe_shared_callee ports isSafeSharedCallee.
-fn unb_is_safe_shared_callee(t &estree.EsTree, node int) bool {
+// unb_is_safe_shared_access ports isSafeSharedAccess: a safe expression or a chain of members of one.
+fn unb_is_safe_shared_access(t &estree.EsTree, node int) bool {
 	if unb_is_safe_shared_expression(t, node) {
 		return true
 	}
@@ -6353,8 +6700,8 @@ fn unb_is_safe_shared_callee(t &estree.EsTree, node int) bool {
 	}
 	object := t.node(node, .object) or { return false }
 	property := t.node(node, .property) or { return false }
-	return unb_is_safe_shared_expression(t, object) && (!(t.flag(node, .computed) or { false })
-		|| t.typ(property) == .literal || unb_static_string_value(t, property) != none)
+	return unb_is_safe_shared_access(t, object) && (!(t.flag(node, .computed) or { false })
+		|| unb_is_safe_shared_expression(t, property))
 }
 
 // unb_minimal_property_name ports getStaticPropertyName (shared/minimal-ternary.js):
@@ -6377,7 +6724,7 @@ fn (mut c Checker) unb_has_same_object_with_different_static_property(t &estree.
 	}
 	left_object := t.node(left, .object) or { return false }
 	right_object := t.node(right, .object) or { return false }
-	if !unb_is_safe_shared_expression(t, left_object)
+	if !unb_is_safe_shared_access(t, left_object)
 		|| !c.unb_is_same_expression(t, tokens, left_object, right_object)
 		|| c.unb_is_const_enum_reference(t, left_object, mut ctx) {
 		return false
@@ -6454,7 +6801,7 @@ fn (c &Checker) unb_has_one_minimal_value_difference(t &estree.EsTree, tokens &S
 	different := c.unb_minimal_different_item_index(t, tokens, left_items, right_items) or {
 		return false
 	}
-	return left_items[..different].all(unb_is_safe_shared_expression(t, it))
+	return left_items[..different].all(unb_is_safe_shared_access(t, it))
 }
 
 // unb_minimal_items ports getExpressionItems: the values of the properties of an object, the
@@ -6550,7 +6897,7 @@ fn (mut c Checker) unb_is_minimal_call_expression(t &estree.EsTree, tokens &Sour
 	left_arguments := t.list(left, .arguments) or { []int{} }
 	right_arguments := t.list(right, .arguments) or { []int{} }
 	if c.unb_is_same_expression(t, tokens, left_callee, right_callee)
-		&& unb_is_safe_shared_callee(t, left_callee)
+		&& unb_is_safe_shared_access(t, left_callee)
 		&& c.unb_minimal_different_item_index(t, tokens, left_arguments, right_arguments) != none {
 		return true
 	}
@@ -6576,7 +6923,7 @@ fn (c &Checker) unb_is_minimal_binary_expression(t &estree.EsTree, tokens &Sourc
 	if is_left_same == is_right_same {
 		return false
 	}
-	return is_right_same || unb_is_safe_shared_expression(t, left_left)
+	return is_right_same || unb_is_safe_shared_access(t, left_left)
 }
 
 // unb_has_same_object_with_different_dynamic_key ports hasSameObjectWithDifferentDynamicKey
@@ -6588,7 +6935,7 @@ fn (mut c Checker) unb_has_same_object_with_different_dynamic_key(t &estree.EsTr
 		return false
 	}
 	left_object := t.node(left, .object) or { return false }
-	if !unb_is_safe_shared_expression(t, left_object)
+	if !unb_is_safe_shared_access(t, left_object)
 		|| !c.unb_is_same_expression(t, tokens, left_object, t.node(right, .object) or { -1 }) {
 		return false
 	}
@@ -6634,8 +6981,7 @@ fn unb_is_safe_to_reorder_expression(t &estree.EsTree, n int) bool {
 		.member_expression {
 			property := t.node(node, .property) or { return false }
 			return unb_is_safe_to_reorder_expression(t, t.node(node, .object) or { return false })
-				&& (!(t.flag(node, .computed) or { false }) || t.typ(property) == .literal
-					|| unb_static_string_value(t, property) != none)
+				&& (!(t.flag(node, .computed) or { false }) || unb_is_safe_shared_expression(t, property))
 		}
 		.chain_expression {
 			return unb_is_safe_to_reorder_expression(t, t.node(node, .expression) or { return false })
@@ -6711,6 +7057,70 @@ fn unb_minimal_expression_parts(t &estree.EsTree, node int) []int {
 	return unb_minimal_items(t, node)
 }
 
+// unb_can_affect_call_control_flow ports canAffectCallControlFlow: the call asserts, never returns or
+// narrows what uses its result.
+fn (mut c Checker) unb_can_affect_call_control_flow(t &estree.EsTree, node int, signature SignatureResponse, typ TypeResponse) ?bool {
+	if t.typ(node) != .call_expression || signature.id == 0 {
+		return false
+	}
+	predicate := c.type_predicate(signature.id) or { return none }
+	// AssertsThis and AssertsIdentifier.
+	if (predicate.found && predicate.kind in [2, 3]) || typ.flags & type_flag_never != 0 {
+		return true
+	}
+	parent := t.nodes[node].parent
+	expression := if un_is_type(t, parent, .conditional_expression) { parent } else { node }
+	return predicate.found && !unc_is_value_not_usable(t, expression)
+}
+
+// unb_is_independently_checked_rest_type ports isIndependentlyCheckedRestType: TypeScript checks each
+// of the arguments of the rest parameter by itself.
+fn (mut c Checker) unb_is_independently_checked_rest_type(typ TypeResponse) !bool {
+	if !typ.is_tuple_type {
+		return typ.intrinsic_name == 'any' || c.is_array(typ)!
+	}
+	flags := c.target_of(typ)!.element_flags
+	mut fixed := 0
+	for fixed < flags.len && flags[fixed] & element_flags_variable == 0 {
+		fixed++
+	}
+	// ElementFlags.Rest
+	return fixed == flags.len || (fixed == flags.len - 1 && flags.last() == 4)
+}
+
+// unb_can_minimize_rest_call ports canMinimizeRestCall, for two calls with the same signature.
+fn (mut c Checker) unb_can_minimize_rest_call(t &estree.EsTree, consequent int, alternate int, resolved SignatureResponse, mut ctx UnbTypeContext) ?bool {
+	declared := c.signature_parameters(resolved) or { return none }
+	if declared.len == 0 {
+		return none
+	}
+	for call in [consequent, alternate] {
+		callee := t.node(call, .callee)?
+		callee_type := c.unb_type_of(t, callee, ctx.abs_path, mut ctx.stats)?
+		is_super := t.typ(callee) == .super
+		visible := c.signatures_of(callee_type, if is_super || t.typ(call) == .new_expression {
+			signature_kind_construct
+		} else {
+			signature_kind_call
+		}) or { return none }
+		// A combined argument may select another overload even if the original calls selected the same one.
+		if visible.len != 1 {
+			return false
+		}
+		signature := if is_super || unb_has_type_arguments(t, call) { resolved } else { visible[0] }
+		parameters := c.signature_parameters(signature) or { return none }
+		if parameters.len == 0 || parameters.last().value_declaration == ''
+			|| parameters.last().value_declaration != declared.last().value_declaration {
+			return false
+		}
+		rest_type := c.symbol_type(parameters.last().id) or { return none }
+		if !(c.unb_is_independently_checked_rest_type(rest_type) or { return none }) {
+			return false
+		}
+	}
+	return true
+}
+
 // unb_type_safety_to_minimize ports getTypeSafetyToMinimize: whether factoring the branches
 // preserves their types; none without type information (or where upstream it would throw).
 fn (mut c Checker) unb_type_safety_to_minimize(t &estree.EsTree, tokens &SourceTokens, consequent int, alternate int, mut ctx UnbTypeContext) ?bool {
@@ -6744,21 +7154,6 @@ fn (mut c Checker) unb_type_safety_to_minimize(t &estree.EsTree, tokens &SourceT
 	if t.typ(consequent) == .member_expression {
 		return true
 	}
-	if t.typ(consequent) == .call_expression {
-		left := t.node(consequent, .callee)?
-		right := t.node(alternate, .callee)?
-		if t.typ(left) == .member_expression && t.typ(right) == .member_expression {
-			left_object := t.node(left, .object)?
-			right_object := t.node(right, .object)?
-			if c.unb_is_same_expression(t, tokens, left_object, right_object) {
-				left_type := c.unb_type_of(t, left_object, ctx.abs_path, mut ctx.stats)?
-				right_type := c.unb_type_of(t, right_object, ctx.abs_path, mut ctx.stats)?
-				if !(c.unb_are_types_compatible(left_type, right_type) or { return none }) {
-					return false
-				}
-			}
-		}
-	}
 	alternate_type := c.unb_type_of(t, alternate, ctx.abs_path, mut ctx.stats)?
 	// Combining distinct branch types can lose discriminant correlations and generic or tuple inference.
 	if !(c.unb_are_types_compatible(typ, alternate_type) or { return none }) {
@@ -6767,6 +7162,24 @@ fn (mut c Checker) unb_type_safety_to_minimize(t &estree.EsTree, tokens &SourceT
 	if t.typ(consequent) in [.call_expression, .new_expression] {
 		consequent_callee := t.node(consequent, .callee)?
 		alternate_callee := t.node(alternate, .callee)?
+		// hasCompatibleMemberReceivers
+		if t.typ(consequent_callee) == .member_expression
+			&& t.typ(alternate_callee) == .member_expression {
+			left_object := t.node(consequent_callee, .object)?
+			right_object := t.node(alternate_callee, .object)?
+			if c.unb_is_same_expression(t, tokens, left_object, right_object)
+				&& !c.unb_has_compatible_expression_types(t, left_object, right_object, mut ctx)? {
+				return false
+			}
+		}
+		consequent_node := t.ts_node(consequent)?
+		alternate_node := t.ts_node(alternate)?
+		consequent_signature := c.resolved_signature(consequent_node) or { return none }
+		alternate_signature := c.resolved_signature(alternate_node) or { return none }
+		if c.unb_can_affect_call_control_flow(t, consequent, consequent_signature, typ)?
+			|| c.unb_can_affect_call_control_flow(t, alternate, alternate_signature, alternate_type)? {
+			return false
+		}
 		if !c.unb_is_same_expression(t, tokens, consequent_callee, alternate_callee) {
 			consequent_callee_type := c.unb_type_of(t, consequent_callee, ctx.abs_path, mut
 				ctx.stats)?
@@ -6776,16 +7189,18 @@ fn (mut c Checker) unb_type_safety_to_minimize(t &estree.EsTree, tokens &SourceT
 			}
 		}
 		// Separate overloads or generic instantiations can accept each branch while rejecting their combined arguments.
-		consequent_node := t.ts_node(consequent)?
-		alternate_node := t.ts_node(alternate)?
-		consequent_signature := c.resolved_signature(consequent_node) or { return none }
-		alternate_signature := c.resolved_signature(alternate_node) or { return none }
 		if consequent_signature.id == 0 || consequent_signature.declaration == ''
 			|| alternate_signature.id == 0
 			|| consequent_signature.declaration != alternate_signature.declaration
-			|| consequent_signature.parameters.len != alternate_signature.parameters.len
-			|| consequent_signature.flags & signature_flag_has_rest_parameter != 0 {
+			|| consequent_signature.parameters.len != alternate_signature.parameters.len {
 			return false
+		}
+		// Rest parameters checked as a group can correlate argument types that lose their relationship when combined.
+		if consequent_signature.flags & signature_flag_has_rest_parameter != 0 {
+			if consequent_signature.id != alternate_signature.id {
+				return false
+			}
+			return c.unb_can_minimize_rest_call(t, consequent, alternate, consequent_signature, mut ctx)
 		}
 		consequent_handle := c.nodes.handle(node_key(consequent_node)) or { return none }
 		alternate_handle := c.nodes.handle(node_key(alternate_node)) or { return none }
@@ -6836,10 +7251,11 @@ fn (mut c Checker) unb_is_type_safe_to_minimize(t &estree.EsTree, tokens &Source
 }
 
 // unb_minimal_text is getText of getMinimalExpressionText: the parenthesized text, and parentheses
-// for a sequence.
+// for a sequence or a ternary.
 fn (c &Checker) unb_minimal_text(t &estree.EsTree, tokens &SourceTokens, node int) string {
 	text := c.un_parenthesized_text(t, tokens, node)
-	if t.typ(node) == .sequence_expression && !c.un_is_parenthesized(t, tokens, node) {
+	if t.typ(node) in [.sequence_expression, .conditional_expression]
+		&& !c.un_is_parenthesized(t, tokens, node) {
 		return '(${text})'
 	}
 	return text

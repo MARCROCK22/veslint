@@ -2,8 +2,9 @@ module rules
 
 import estree
 import time
+import tsgo { ParameterResponse, TypeResponse }
 
-// Port of the `unicorn/prefer-array-index-of` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-array-index-of` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options; rules/shared/simple-array-search-rule.js), with its fix and suggestion.
 
 const upaio_messages = {
@@ -22,7 +23,7 @@ fn un_is_simple_compare(t &estree.EsTree, node int, compare int) bool {
 	return node >= 0 && t.typ(node) == .binary_expression
 		&& (t.string_of(node, .operator) or { '' }) == '==='
 		&& (un_is_same_identifier(t, t.node(node, .left) or { -1 }, compare)
-		|| un_is_same_identifier(t, t.node(node, .right) or { -1 }, compare))
+			|| un_is_same_identifier(t, t.node(node, .right) or { -1 }, compare))
 }
 
 // un_single_return_expression ports getSingleReturnExpression: the returned expression of
@@ -49,32 +50,39 @@ fn un_simple_compare_body(t &estree.EsTree, node int) ?int {
 }
 
 // un_search_value_not_assignable is the type check of the search value: with types, the value is
-// not assignable to the parameter of the replacement method of the receiver.
-fn (mut c Checker) un_search_value_not_assignable(mut ctx UnCtx, call int, search_value int, replacement string) bool {
+// not assignable to the parameter of the replacement method of the receiver, or the receiver has the
+// method and not its replacement.
+fn (mut c Checker) un_search_value_not_assignable(mut ctx UnCtx, call int, search_value int, method string, replacement string) bool {
 	t := ctx.t
 	search_type := c.un_ts_type(ctx, search_value) or { return false }
 	object := t.node(t.node(call, .callee) or { return false }, .object) or { return false }
 	receiver := c.un_ts_type(ctx, object) or { return false }
 	non_nullable := c.client.non_nullable_type(c.snapshot, c.project, receiver.id) or { return false }
-	method := c.property(non_nullable, replacement) or { return false }
-	if method.id == 0 {
-		return false
+	parameter := c.un_search_parameter(non_nullable, replacement) or {
+		// Without the replacement the receiver is no array, unless nothing is known of it.
+		searched := c.property(non_nullable, method) or { return false }
+		return searched.id != 0
 	}
 	call_ts := t.ts_node(call) or { return false }
 	mut stats := Stats{}
 	c.resolve_node_types([call_ts], ctx.abs_path, mut stats) or { return false }
-	location := c.symbol_location(call_ts)
-	method_type := c.symbol_type_at(method, location) or { return false }
-	signatures := c.signatures_of(method_type, signature_kind_call) or { return false }
-	if signatures.len == 0 {
-		return false
-	}
-	parameters := c.signature_parameters(signatures[0]) or { return false }
-	if parameters.len == 0 {
-		return false
-	}
-	parameter_type := c.parameter_type_at(parameters[0], location) or { return false }
+	parameter_type := c.parameter_type_at(parameter, c.symbol_location(call_ts)) or { return false }
 	return !(c.assignable(search_type.id, parameter_type.id) or { return false })
+}
+
+// un_search_parameter is the first parameter of the first signature of a method of the type.
+fn (mut c Checker) un_search_parameter(receiver TypeResponse, method string) ?ParameterResponse {
+	property := c.property(receiver, method) or { return none }
+	if property.id == 0 {
+		return none
+	}
+	method_type := c.symbol_type(property.id) or { return none }
+	signatures := c.signatures_of(method_type, signature_kind_call) or { return none }
+	if signatures.len == 0 {
+		return none
+	}
+	parameters := c.signature_parameters(signatures[0]) or { return none }
+	return if parameters.len > 0 { parameters[0] } else { none }
 }
 
 fn (mut c Checker) lint_unicorn_prefer_array_index_of(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
@@ -131,7 +139,7 @@ fn (mut c Checker) un_simple_array_search(mut ctx UnCtx, node int, method string
 	} else {
 		return none
 	}
-	if c.un_search_value_not_assignable(mut ctx, node, search_value, replacement) {
+	if c.un_search_value_not_assignable(mut ctx, node, search_value, method, replacement) {
 		return none
 	}
 	tree := c.scope_tree(root)
