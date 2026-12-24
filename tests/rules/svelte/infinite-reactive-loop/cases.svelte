@@ -46,7 +46,9 @@
 		tick().then(() => e = 4);
 	}
 	$: if (a) {
-		e = await later() ? 1 : 0;
+		(async () => {
+			e = (await later()) ? 1 : 0;
+		})();
 	}
 	$: c = c + 1;
 </script>
