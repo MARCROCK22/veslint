@@ -266,7 +266,11 @@ fn (mut c Checker) readonlyness_is_method(declaration string) !bool {
 	}
 	tree := c.declaration_ast(tsgo.handle_path(declaration))!
 	node := tsgo.handle_index(declaration)
-	assignment := if kind == readonly_kind_binary_expression { node } else { tree.node_parent(node) }
+	assignment := if kind == readonly_kind_binary_expression {
+		node
+	} else {
+		tree.node_parent(node)
+	}
 	if tree.node_kind(assignment) != readonly_kind_binary_expression
 		|| tree.node_kind(tree.node_child(assignment, 'operatorToken')) != readonly_kind_equals_token {
 		return false
@@ -285,7 +289,10 @@ fn (mut c Checker) readonlyness_is_method(declaration string) !bool {
 		return true
 	}
 	return tree.node_kind(right) == readonly_kind_binary_expression
-		&& tree.node_kind(tree.node_child(right, 'operatorToken')) in [readonly_kind_bar_bar_token, readonly_kind_question_question_token]
+		&& tree.node_kind(tree.node_child(right, 'operatorToken')) in [
+			readonly_kind_bar_bar_token,
+			readonly_kind_question_question_token,
+		]
 		&& readonly_same_entity_name(tree, left, tree.node_child(right, 'left'))
 		&& readonly_is_function_initializer(tree, tree.node_child(right, 'right'))
 }

@@ -566,9 +566,8 @@ fn (mut c Checker) nutp_fixes(check NutpCheck, parameter NutpParameter, tree &Sc
 				constraint_text = c.text(constraint)
 			}
 			// isWeakPrecedenceConstraint (TSTypeOperator: `keyof`, `readonly`, `unique symbol`).
-			is_complex = node_kind(constraint) in ['union_type', 'intersection_type',
-				'conditional_type', 'index_type_query', 'readonly_type', 'function_type',
-				'constructor_type'] || (node_kind(constraint) == 'predefined_type'
+			is_complex = node_kind(constraint) in ['union_type', 'intersection_type', 'conditional_type',
+				'index_type_query', 'readonly_type', 'function_type', 'constructor_type'] || (node_kind(constraint) == 'predefined_type'
 				&& c.text(constraint).starts_with('unique'))
 		}
 	}

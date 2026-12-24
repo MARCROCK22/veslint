@@ -595,7 +595,8 @@ fn (mut c Checker) nuv_report(mut s NuvState, v int, message_id string, data map
 				}
 			}
 		}
-	} else if removable && node_kind(variable.defs[0].node) in ['interface_declaration', 'type_alias_declaration'] {
+	} else if removable && node_kind(variable.defs[0].node) in ['interface_declaration',
+		'type_alias_declaration'] {
 		mut node := variable.defs[0].node
 		if parent := node_parent(node) {
 			if node_kind(parent) == 'ambient_declaration' {

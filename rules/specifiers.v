@@ -53,9 +53,11 @@ struct SpecifierPattern {
 // specifier_pattern ports parsePattern: a regex literal (`"/^Foo/u"`) is a regular expression, and
 // any other text itself. ESLint gives the error when a rule first compares with the pattern.
 fn specifier_pattern(text string) !SpecifierPattern {
-	source, flags := svrx_parts(text) or { return SpecifierPattern{
-		text: text
-	} }
+	source, flags := svrx_parts(text) or {
+		return SpecifierPattern{
+			text: text
+		}
+	}
 	if flags.trim('dgimsuvy') != '' {
 		return SpecifierPattern{
 			text: text

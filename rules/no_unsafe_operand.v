@@ -11,8 +11,8 @@ const nuop_messages = {
 }
 
 // CHECKED_BINARY_AND_ASSIGNMENT_OPERATORS.
-const nuop_operators = ['-', '*', '/', '%', '**', '&', '|', '^', '<<', '>>', '>>>', '<', '<=', '>',
-	'>=', '-=', '*=', '/=', '%=', '**=', '&=', '|=', '^=', '<<=', '>>=', '>>>=']
+const nuop_operators = ['-', '*', '/', '%', '**', '&', '|', '^', '<<', '>>', '>>>', '<', '<=',
+	'>', '>=', '-=', '*=', '/=', '%=', '**=', '&=', '|=', '^=', '<<=', '>>=', '>>>=']
 
 // NuopOperand is a call of checkOperand.
 struct NuopOperand {

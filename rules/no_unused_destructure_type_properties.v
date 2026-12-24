@@ -488,8 +488,8 @@ fn (mut c Checker) nudt_check_object_on_type_literal(mut s NudtState, pattern in
 				for index_type in signatures[i].index {
 					if index_type.flags & type_flag_string == 0
 						&& (c.nudt_key_matches_type(key, index_type)!
-						|| (index_type.flags & type_flag_number != 0 && key.is_text()
-						&& js_number_to_string(js_string_to_number(key.name)) == key.name)) {
+							|| (index_type.flags & type_flag_number != 0 && key.is_text()
+								&& js_number_to_string(js_string_to_number(key.name)) == key.name)) {
 						matched = true
 						nudt_mark_used(t, mut signatures[i], property.node, mut nested)
 						break
@@ -774,17 +774,17 @@ fn (mut c Checker) nudt_might_be_key(member NudtKey, key_type TypeResponse) !boo
 	}
 	return c.nudt_name_matches_type(member.name, false, key_type)!
 		|| (key_type.flags & type_flag_template_literal == 0
-		&& (c.assignable(key_type.id, c.intrinsic('getStringType')!.id)!
-		|| c.assignable(key_type.id, c.intrinsic('getNumberType')!.id)!))
+			&& (c.assignable(key_type.id, c.intrinsic('getStringType')!.id)!
+				|| c.assignable(key_type.id, c.intrinsic('getNumberType')!.id)!))
 }
 
 // nudt_types_overlap ports typesOverlap.
 fn (mut c Checker) nudt_types_overlap(a TypeResponse, b TypeResponse) !bool {
 	return c.assignable(a.id, b.id)! || c.assignable(b.id, a.id)!
 		|| (b.flags & type_flag_string != 0
-		&& c.assignable(a.id, c.intrinsic('getNumberType')!.id)!)
+			&& c.assignable(a.id, c.intrinsic('getNumberType')!.id)!)
 		|| (b.flags & type_flag_number != 0
-		&& c.assignable(a.id, c.intrinsic('getStringType')!.id)!)
+			&& c.assignable(a.id, c.intrinsic('getStringType')!.id)!)
 }
 
 // nudt_name_matches_type ports nameMatchesType: a key literal with this name is assignable to a key

@@ -16,36 +16,34 @@ const mord_messages = {
 }
 
 const mord_default_order = ['signature', 'call-signature', 'public-static-field',
-	'protected-static-field', 'private-static-field', '#private-static-field',
-	'public-decorated-field', 'protected-decorated-field', 'private-decorated-field',
-	'public-instance-field', 'protected-instance-field', 'private-instance-field',
-	'#private-instance-field', 'public-abstract-field', 'protected-abstract-field', 'public-field',
-	'protected-field', 'private-field', '#private-field', 'static-field', 'instance-field',
-	'abstract-field', 'decorated-field', 'field', 'static-initialization', 'public-constructor',
-	'protected-constructor', 'private-constructor', 'constructor', 'public-static-accessor',
-	'protected-static-accessor', 'private-static-accessor', '#private-static-accessor',
-	'public-decorated-accessor', 'protected-decorated-accessor', 'private-decorated-accessor',
-	'public-instance-accessor', 'protected-instance-accessor', 'private-instance-accessor',
-	'#private-instance-accessor', 'public-abstract-accessor', 'protected-abstract-accessor',
-	'public-accessor', 'protected-accessor', 'private-accessor', '#private-accessor',
-	'static-accessor', 'instance-accessor', 'abstract-accessor', 'decorated-accessor', 'accessor',
-	'public-static-get', 'protected-static-get', 'private-static-get', '#private-static-get',
-	'public-decorated-get', 'protected-decorated-get', 'private-decorated-get',
-	'public-instance-get', 'protected-instance-get', 'private-instance-get',
-	'#private-instance-get', 'public-abstract-get', 'protected-abstract-get', 'public-get',
-	'protected-get', 'private-get', '#private-get', 'static-get', 'instance-get', 'abstract-get',
-	'decorated-get', 'get', 'public-static-set', 'protected-static-set', 'private-static-set',
-	'#private-static-set', 'public-decorated-set', 'protected-decorated-set',
-	'private-decorated-set', 'public-instance-set', 'protected-instance-set',
-	'private-instance-set', '#private-instance-set', 'public-abstract-set', 'protected-abstract-set',
-	'public-set', 'protected-set', 'private-set', '#private-set', 'static-set', 'instance-set',
-	'abstract-set', 'decorated-set', 'set', 'public-static-method', 'protected-static-method',
-	'private-static-method', '#private-static-method', 'public-decorated-method',
-	'protected-decorated-method', 'private-decorated-method', 'public-instance-method',
-	'protected-instance-method', 'private-instance-method', '#private-instance-method',
-	'public-abstract-method', 'protected-abstract-method', 'public-method', 'protected-method',
-	'private-method', '#private-method', 'static-method', 'instance-method', 'abstract-method',
-	'decorated-method', 'method']
+	'protected-static-field', 'private-static-field', '#private-static-field', 'public-decorated-field',
+	'protected-decorated-field', 'private-decorated-field', 'public-instance-field',
+	'protected-instance-field', 'private-instance-field', '#private-instance-field',
+	'public-abstract-field', 'protected-abstract-field', 'public-field', 'protected-field',
+	'private-field', '#private-field', 'static-field', 'instance-field', 'abstract-field',
+	'decorated-field', 'field', 'static-initialization', 'public-constructor', 'protected-constructor',
+	'private-constructor', 'constructor', 'public-static-accessor', 'protected-static-accessor',
+	'private-static-accessor', '#private-static-accessor', 'public-decorated-accessor',
+	'protected-decorated-accessor', 'private-decorated-accessor', 'public-instance-accessor',
+	'protected-instance-accessor', 'private-instance-accessor', '#private-instance-accessor',
+	'public-abstract-accessor', 'protected-abstract-accessor', 'public-accessor', 'protected-accessor',
+	'private-accessor', '#private-accessor', 'static-accessor', 'instance-accessor', 'abstract-accessor',
+	'decorated-accessor', 'accessor', 'public-static-get', 'protected-static-get', 'private-static-get',
+	'#private-static-get', 'public-decorated-get', 'protected-decorated-get', 'private-decorated-get',
+	'public-instance-get', 'protected-instance-get', 'private-instance-get', '#private-instance-get',
+	'public-abstract-get', 'protected-abstract-get', 'public-get', 'protected-get', 'private-get',
+	'#private-get', 'static-get', 'instance-get', 'abstract-get', 'decorated-get', 'get',
+	'public-static-set', 'protected-static-set', 'private-static-set', '#private-static-set',
+	'public-decorated-set', 'protected-decorated-set', 'private-decorated-set', 'public-instance-set',
+	'protected-instance-set', 'private-instance-set', '#private-instance-set', 'public-abstract-set',
+	'protected-abstract-set', 'public-set', 'protected-set', 'private-set', '#private-set', 'static-set',
+	'instance-set', 'abstract-set', 'decorated-set', 'set', 'public-static-method',
+	'protected-static-method', 'private-static-method', '#private-static-method',
+	'public-decorated-method', 'protected-decorated-method', 'private-decorated-method',
+	'public-instance-method', 'protected-instance-method', 'private-instance-method',
+	'#private-instance-method', 'public-abstract-method', 'protected-abstract-method', 'public-method',
+	'protected-method', 'private-method', '#private-method', 'static-method', 'instance-method',
+	'abstract-method', 'decorated-method', 'method']
 
 const mord_type_items = ['readonly-signature', 'signature', 'readonly-field', 'field', 'method',
 	'constructor']
@@ -56,8 +54,8 @@ const mord_orders = ['alphabetically', 'alphabetically-case-insensitive', 'as-wr
 // mord_all_member_types ports allMemberTypes.
 fn mord_all_member_types() []string {
 	mut out := []string{}
-	for typ in ['readonly-signature', 'signature', 'readonly-field', 'field', 'method',
-		'call-signature', 'constructor', 'accessor', 'get', 'set', 'static-initialization'] {
+	for typ in ['readonly-signature', 'signature', 'readonly-field', 'field', 'method', 'call-signature',
+		'constructor', 'accessor', 'get', 'set', 'static-initialization'] {
 		out << typ
 		for accessibility in ['public', 'protected', 'private', '#private'] {
 			if typ !in ['readonly-signature', 'signature', 'static-initialization', 'call-signature']
@@ -87,11 +85,11 @@ fn mord_all_member_types() []string {
 // MordConfig is an OrderConfig: `never`, or the member types (each a list of one or more
 // names, empty when not given or `never`), the order and the optionality order.
 struct MordConfig {
-	never              bool
-	has_member_types   bool
-	member_types       [][]string
-	order              string
-	optionality_order  string
+	never             bool
+	has_member_types  bool
+	member_types      [][]string
+	order             string
+	optionality_order string
 }
 
 fn mord_member_types(value json2.Any, allowed []string) ![][]string {
@@ -197,8 +195,8 @@ struct MordOptions {
 }
 
 fn mord_options(options []json2.Any) !MordOptions {
-	o := option_object(member_ordering, options, ['classes', 'classExpressions', 'default',
-		'interfaces', 'typeLiterals'])!
+	o := option_object(member_ordering, options, ['classes', 'classExpressions', 'default', 'interfaces',
+		'typeLiterals'])!
 	all := mord_all_member_types()
 	mut configs := map[string]MordConfig{}
 	for key, value in o.values {
@@ -233,7 +231,11 @@ fn (mut c Checker) lint_member_ordering(root C.vt_node, abs_path string, mut sta
 			.class_declaration, .class_expression {
 				body := t.node(node, .body) or { continue }
 				members = t.list(body, .body) or { []int{} }
-				config = if t.typ(node) == .class_declaration { o.classes } else { o.class_expressions }
+				config = if t.typ(node) == .class_declaration {
+					o.classes
+				} else {
+					o.class_expressions
+				}
 				supports_modifiers = true
 			}
 			.ts_interface_declaration {

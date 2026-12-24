@@ -27,9 +27,13 @@ struct EmbtOptions {
 
 fn embt_options(options []json2.Any) !EmbtOptions {
 	o := option_object(explicit_module_boundary_types, options, [
-		'allowArgumentsExplicitlyTypedAsAny', 'allowDirectConstAssertionInArrowFunctions',
-		'allowedNames', 'allowHigherOrderFunctions', 'allowOverloadFunctions',
-		'allowTypedFunctionExpressions'])!
+		'allowArgumentsExplicitlyTypedAsAny',
+		'allowDirectConstAssertionInArrowFunctions',
+		'allowedNames',
+		'allowHigherOrderFunctions',
+		'allowOverloadFunctions',
+		'allowTypedFunctionExpressions',
+	])!
 	return EmbtOptions{
 		allow_arguments_explicitly_typed_as_any: o.bool_value('allowArgumentsExplicitlyTypedAsAny') or {
 			false
@@ -469,7 +473,7 @@ fn (mut c Checker) embt_has_overload_signatures(s &EmbtState, node int) bool {
 	for member in t.list(parent, .body) or { []int{} } {
 		is_signature := t.typ(member) == .ts_declare_function
 			|| (t.typ(member) == .method_definition
-			&& t.node(t.node(member, .value) or { continue }, .body) == none)
+				&& t.node(t.node(member, .value) or { continue }, .body) == none)
 		if is_signature && embt_same_name(name, c.embt_function_declaration_name(t, member)) {
 			return true
 		}

@@ -25,8 +25,8 @@ struct EmaOptions {
 }
 
 fn ema_options(options []json2.Any) !EmaOptions {
-	o := option_object(explicit_member_accessibility, options, ['accessibility',
-		'ignoredMethodNames', 'overrides'])!
+	o := option_object(explicit_member_accessibility, options, ['accessibility', 'ignoredMethodNames',
+		'overrides'])!
 	mut base := o.string_value('accessibility', ema_levels)!
 	if base == '' {
 		base = 'explicit'

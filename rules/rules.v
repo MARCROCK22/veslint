@@ -1542,8 +1542,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex,
-	no_unsafe_class_instance_assignment, no_unsafe_operand, no_unused_destructure_type_properties]
+	stylistic_wrap_regex, no_unsafe_class_instance_assignment, no_unsafe_operand,
+	no_unused_destructure_type_properties]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a

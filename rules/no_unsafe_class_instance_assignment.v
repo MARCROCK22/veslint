@@ -22,8 +22,8 @@ const nucia_max_depth = 100
 // NuciaState is what the rule keeps while it lints a file.
 struct NuciaState {
 mut:
-	active   []u64 // activeComparisons: the ids of the source and of the target
-	contains map[int]bool // containsClass of the types asked
+	active   []u64                // activeComparisons: the ids of the source and of the target
+	contains map[int]bool         // containsClass of the types asked
 	nominal  map[int]TypeResponse // getNominalClass of the types asked
 }
 
@@ -261,7 +261,11 @@ fn (mut c Checker) nucia_class_inside(mut s NuciaState, t TypeResponse, mut seen
 // nucia_is_instance_of ports isInstanceOf.
 fn (mut c Checker) nucia_is_instance_of(source TypeResponse, class_type TypeResponse) !bool {
 	wanted := c.nucia_class_target(class_type)!
-	parts := if source.flags & type_flag_intersection != 0 { c.members_of(source)! } else { [source] }
+	parts := if source.flags & type_flag_intersection != 0 {
+		c.members_of(source)!
+	} else {
+		[source]
+	}
 	for part in parts {
 		if part.flags & type_flag_object != 0 && part.object_flags & object_flag_mapped != 0 {
 			return true
