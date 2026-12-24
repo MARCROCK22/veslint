@@ -98,8 +98,8 @@ of every rule with an `expected.txt`). The same seyfert and types are linked by
 
 ## ESLint core
 
-The 98 rules of ESLint core of batches C1 to C8 come with the cases of their tests in ESLint
-v10.17.0 (`tests/lib/rules/<rule>.js`), in the same `upstream.json` form: 7,391 cases. ESLint's
+The 139 rules of ESLint core come with the cases of their tests in ESLint
+v10.17.0 (`tests/lib/rules/<rule>.js`), in the same `upstream.json` form: 14,310 cases. ESLint's
 RuleTester makes one pass of fixes (an `output` is the text after it), typescript-eslint's up to 10:
 both scripts make the passes of the rule's own RuleTester. The cases are
 JavaScript and veslint lints only TypeScript, so they run in the fixtures of typescript-eslint
@@ -283,7 +283,7 @@ bun tools/gen_upstream_cases.mjs regexp/no-empty-group
 ## eslint-plugin-import-x (the `import-x/*` rules)
 
 The `import-x/*` rules carry the cases of `test/rules/<rule>*.spec.ts` of eslint-plugin-import-x
-v4.20.4, with ids that carry the plugin (`import-x/first/i0`): 3,611 cases of 51 rules, each once
+v4.20.4, with ids that carry the plugin (`import-x/first/i0`): 3,713 cases of 51 rules, each once
 (the tests of some rules run the same case with several parsers and resolvers: 233 more repeat one of
 these). `imports-first`, the old name of `first`, has no test. `tools/gen_upstream_cases.mjs` runs
 `tools/upstream/import-x-cases.mjs` (node) for them, whose comment says how: the test files run with
@@ -298,7 +298,7 @@ test files make). ESLint and veslint run in `DIR/repo`. A file with the extensio
 are, JavaScript or not. In the cases `<root>` is DIR.
 
 What a case expects is what its test says when ESLint gives it for that file with typescript-eslint's
-parser; otherwise it is what ESLint gives, and the case says so (`"expectation": "eslint"`, 140 cases:
+parser; otherwise it is what ESLint gives, and the case says so (`"expectation": "eslint"`, 147 cases:
 the ones of other parsers; the ones where the name of the file counts, as in a cycle or a `src` that
 has the `.js` file; and the ones that import a module with syntax of Flow or of Babel's proposals).
 The resolver objects of the settings are written as veslint reads them from an `eslint.config.*`:
@@ -307,8 +307,8 @@ ESLint, with the regular expressions (`{"regexp", "flags"}`). A `resolve` functi
 node resolver with the modules of the code as aliases (`aliased`), when ESLint gives what the test
 says with it.
 
-3,435 cases are checked. The other 176 have a `skip` with the reason: the resolver of webpack (71) or
-one of the test itself (8), which are JavaScript; code typescript-eslint's parser rejects (82: the
+3,534 cases are checked. The other 179 have a `skip` with the reason: the resolver of webpack (71) or
+one of the test itself (8), which are JavaScript; code typescript-eslint's parser rejects (85: the
 syntax of Flow and of Babel's proposals); 5 that upstream skips; 4 for an `.mdx` file; 2 that parse the
 modules with Babel; 3 that hide every package.json from the file system; and one for a file named
 `<text>`.
@@ -331,7 +331,8 @@ The resolvers have tests of their own on random trees of packages, whose expecta
 unrs-resolver 1.13.0 and the plugin give (`importx/resolver_test.v`): `tests/resolver_cases.json`
 (`tools/gen_resolver_cases.mjs`) and `tests/module_cases.json` (`tools/gen_module_cases.mjs`). So have
 the globs of the options, against minimatch (`globs/minimatch_test.v`, `tests/minimatch_cases.json`,
-`tools/gen_minimatch_cases.mjs`).
+`tools/gen_minimatch_cases.mjs`), and the files of a tsconfig.json, against get-tsconfig
+(`importx/files_matcher_test.v`, `tests/files_matcher_cases.json`, `tools/gen_files_matcher_cases.mjs`).
 
 `tests/import-x-lint` has a project whose TypeScript, Vue and Svelte modules import each other, and what
 ESLint gives for it with all the rules (`tests/import-x-lint/pin.sh`).
