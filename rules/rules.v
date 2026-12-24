@@ -1532,7 +1532,14 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops, stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment, stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style, stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators, stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak, stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife, stylistic_wrap_regex]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
+	stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops,
+	stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment,
+	stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style,
+	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
+	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
+	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
+	stylistic_wrap_regex]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1851,7 +1858,14 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops, stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment, stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style, stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators, stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak, stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife, stylistic_wrap_regex]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
+	stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops,
+	stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment,
+	stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style,
+	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
+	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
+	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
+	stylistic_wrap_regex]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3010,25 +3024,25 @@ pub const default_options = {
 	react_hooks_rule_suppression:                           '[]'
 	react_hooks_fbt:                                        '[]'
 	react_hooks_component_hook_factories:                   '[]'
-	stylistic_curly_newline: '[]'
-	stylistic_generator_star_spacing: '[{"before":true,"after":false}]'
-	stylistic_indent_binary_ops: '[2]'
-	stylistic_line_comment_position: '["above"]'
-	stylistic_linebreak_style: '["unix"]'
-	stylistic_lines_around_comment: '[{"beforeBlockComment":true}]'
-	stylistic_max_len: '[{"code":80,"tabWidth":4}]'
-	stylistic_max_statements_per_line: '[{"max":1}]'
-	stylistic_multiline_comment_style: '["starred-block"]'
-	stylistic_newline_per_chained_call: '[{"ignoreChainWithDepth":2}]'
-	stylistic_no_confusing_arrow: '[{"allowParens":true,"onlyOneSimpleParam":false}]'
-	stylistic_no_mixed_operators: '[{"groups":[["+","-","*","/","%","**"],["&","|","^","~","<<",">>",">>>"],["==","!=","===","!==",">",">=","<","<="],["&&","||"],["in","instanceof"]],"allowSamePrecedence":true}]'
-	stylistic_no_multiple_empty_lines: '[{"max":2}]'
-	stylistic_no_tabs: '[{"allowIndentationTabs":false}]'
-	stylistic_operator_linebreak: '[null]'
-	stylistic_padded_blocks: '["always",{"allowSingleLineBlocks":false}]'
-	stylistic_padding_line_between_statements: '[]'
-	stylistic_wrap_iife: '["outside",{"functionPrototypeMethods":false}]'
-	stylistic_wrap_regex: '[]'
+	stylistic_curly_newline:                                '[]'
+	stylistic_generator_star_spacing:                       '[{"before":true,"after":false}]'
+	stylistic_indent_binary_ops:                            '[2]'
+	stylistic_line_comment_position:                        '["above"]'
+	stylistic_linebreak_style:                              '["unix"]'
+	stylistic_lines_around_comment:                         '[{"beforeBlockComment":true}]'
+	stylistic_max_len:                                      '[{"code":80,"tabWidth":4}]'
+	stylistic_max_statements_per_line:                      '[{"max":1}]'
+	stylistic_multiline_comment_style:                      '["starred-block"]'
+	stylistic_newline_per_chained_call:                     '[{"ignoreChainWithDepth":2}]'
+	stylistic_no_confusing_arrow:                           '[{"allowParens":true,"onlyOneSimpleParam":false}]'
+	stylistic_no_mixed_operators:                           '[{"groups":[["+","-","*","/","%","**"],["&","|","^","~","<<",">>",">>>"],["==","!=","===","!==",">",">=","<","<="],["&&","||"],["in","instanceof"]],"allowSamePrecedence":true}]'
+	stylistic_no_multiple_empty_lines:                      '[{"max":2}]'
+	stylistic_no_tabs:                                      '[{"allowIndentationTabs":false}]'
+	stylistic_operator_linebreak:                           '[null]'
+	stylistic_padded_blocks:                                '["always",{"allowSingleLineBlocks":false}]'
+	stylistic_padding_line_between_statements:              '[]'
+	stylistic_wrap_iife:                                    '["outside",{"functionPrototypeMethods":false}]'
+	stylistic_wrap_regex:                                   '[]'
 }
 
 // Finding is a problem a rule found at a node.

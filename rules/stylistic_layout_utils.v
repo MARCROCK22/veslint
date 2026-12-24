@@ -223,8 +223,8 @@ fn slay_is_directive_comment(value string) bool {
 	// /^\s*webpack(?:ChunkName|FetchPriority|Mode|Exports|Include|Exclude|Prefetch|Preload|Ignore)\s*:/u
 	if text.starts_with('webpack') {
 		option := text['webpack'.len..]
-		for name in ['ChunkName', 'FetchPriority', 'Mode', 'Exports', 'Include', 'Exclude',
-			'Prefetch', 'Preload', 'Ignore'] {
+		for name in ['ChunkName', 'FetchPriority', 'Mode', 'Exports', 'Include', 'Exclude', 'Prefetch',
+			'Preload', 'Ignore'] {
 			if option.starts_with(name) {
 				rest := option[name.len..]
 				if rest[slay_space_prefix(rest)..].starts_with(':') {
