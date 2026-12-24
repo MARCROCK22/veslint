@@ -107,8 +107,11 @@ const SOURCES = {
     tests: path.join(UNICORN, 'test'),
     fixtures: realDir(path.join(TYPESCRIPT_ESLINT, 'packages/eslint-plugin/tests/fixtures')),
     modules: path.join(UNICORN, 'node_modules'),
-    needs: [path.join(UNICORN, 'test'), path.join(UNICORN_DEPS, 'outdent')],
+    needs: [path.join(UNICORN, 'test'), path.join(UNICORN, 'scripts'), path.join(UNICORN_DEPS, 'outdent')],
     extra: { outdent: path.join(UNICORN_DEPS, 'outdent') },
+    stubs: Object.fromEntries(
+      ['@eslint/css', '@eslint/json', '@eslint/markdown', '@html-eslint/eslint-plugin', 'eslint-plugin-toml', 'eslint-plugin-yml'].map(name => [name, 'unicorn-language.mjs']),
+    ),
   },
   // @stylistic/eslint-plugin v6.0.1 (the `@stylistic/*` rules): rules/<rule>/*.test.ts of
   // packages/eslint-plugin in eslint-stylistic, run by eslint-vitest-rule-tester 3.1.0 with
@@ -297,6 +300,8 @@ function overlay(source) {
   fs.mkdirSync(nm);
   const stub = (name, file) => {
     const dir = path.join(nm, name);
+    // In the place of the link to the package, if there is one.
+    fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name, type: 'module', main: 'index.mjs' }));
     fs.symlinkSync(path.join(ROOT, 'tools/upstream', file), path.join(dir, 'index.mjs'));
@@ -452,6 +457,9 @@ function normalize(run, raw, kind, index, prefix, source) {
   } else if (parserOptions.project) {
     throw new Error(`${id}: project ${JSON.stringify(parserOptions.project)} is not handled`);
   }
+  // unicorn's test/utils/checked-javascript.js: a program of its own, with `checkJs`.
+  const { programs } = parserOptions;
+  if (programs) delete parserOptions.programs;
   const {
     project: _project,
     projectService,
@@ -479,7 +487,7 @@ function normalize(run, raw, kind, index, prefix, source) {
   }
   if (Object.keys(otherParserOptions).length) out.parserOptions = otherParserOptions;
   if (Object.keys(languageOptions).length) out.languageOptions = languageOptions;
-  if (jsTests && test.filename) out.filename = test.filename;
+  if (jsTests && test.filename && !programs) out.filename = test.filename;
   // A case of ESLint core with a parser of its own (one of its fixtures, often for TypeScript), or
   // one of unicorn's with the parser of `test.typescript` or `test.vue`.
   if (source.core && caseParser) out.parser = caseParser.meta?.name ?? 'custom';
@@ -530,6 +538,7 @@ function normalize(run, raw, kind, index, prefix, source) {
   if (test.before || test.after) out.hooks = true;
   if (test.only) out.only = true;
   if (test.skip) out.skip = 'skipped upstream';
+  else if (programs) out.skip = 'types of JavaScript (checkJs): not TypeScript';
   else if (out.parser === 'vue') out.skip = 'vue-eslint-parser: a Vue file, not TypeScript';
   else if (out.parser === 'html' || out.parser === 'svelte') out.skip = `the ${out.parser} parser: not TypeScript`;
   else if (out.parser === 'babel-flow') out.skip = 'Flow (@babel/eslint-parser): not TypeScript';
