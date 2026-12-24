@@ -541,7 +541,7 @@ fn (mut z Analyzer) v_let(node int) ! {
 			|| (t.typ(expression) == 'Identifier' && t.name(expression) == name) {
 			name
 		} else {
-			'\${name}: \${z.c.src[t.nodes[expression].start..t.nodes[expression].end]}'
+			'${name}: ${z.c.src[t.nodes[expression].start..t.nodes[expression].end]}'
 		}
 		return z.error_at(node, e_let_directive_snippet_conflict(pattern))
 	}

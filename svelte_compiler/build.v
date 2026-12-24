@@ -510,7 +510,12 @@ fn (mut b Builder) expr(e int) !int {
 		}
 		if found >= 0 {
 			i := b.js(found)!
-			b.attach_comments(i, b.read_start(ce.start), ce.end, false)
+			mut start := b.read_start(ce.start)
+			if ce.leading.len > 0 && b.ca.comments[ce.leading[0]].start < start {
+				// Before the parentheses around it (remove_parens).
+				start = b.ca.comments[ce.leading[0]].start
+			}
+			b.attach_comments(i, start, ce.end, false)
 			b.parse_fail(check_redeclarations(b.c.t, i))
 			return i
 		}
