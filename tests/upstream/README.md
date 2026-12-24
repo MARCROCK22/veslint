@@ -3,8 +3,8 @@
 Every rule veslint ports carries the test cases of its own upstream test, besides its fixtures in
 `tests/rules/<rule>/`. For the 130 rules of typescript-eslint they are the cases of
 `packages/eslint-plugin/tests/rules/<rule>.test.ts` (and of the test files under
-`packages/eslint-plugin/tests/rules/<rule>/`) at v8.77.0: 26,825 cases, 2 of which upstream skips
-through `dependencyConstraints`.
+`packages/eslint-plugin/tests/rules/<rule>/`) at v8.77.0: 30,664 cases, 10 of which do not run (9 lint
+JavaScript files, and upstream skips the other).
 
 - `tests/rules/<rule>/upstream.json`: the cases of the rule, one per line, as RuleTester receives
   them (code, options, file name, how the parser gets the types, the errors and the output the test
