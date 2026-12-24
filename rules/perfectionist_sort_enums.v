@@ -110,21 +110,21 @@ fn (mut ctx PfContext) pfen_sort_enum(tree &ScopeTree, node int, members []int, 
 	}
 	if use_experimental {
 		nodes := pf_flat(partitions)
-		additional := fn [ctx, tree, nodes, node_names, members, enum_name] (reference int, referencing PfSortingNode) []PfSortingNode {
+		additional := fn [t, tree, nodes, enum_name] (reference int, referencing PfSortingNode) []PfSortingNode {
 			ref := tree.references[reference]
 			if ref.name != enum_name {
 				return []PfSortingNode{}
 			}
-			identifier := pf_estree_identifier_at(ctx.t, node_start(ref.identifier)) or {
+			identifier := pf_estree_identifier_at(t, node_start(ref.identifier)) or {
 				return []PfSortingNode{}
 			}
-			related := pfen_member_expression_identifiers(ctx.t, identifier, referencing.node)
+			related := pfen_member_expression_identifiers(t, identifier, referencing.node)
 			return nodes.filter(it.name in related)
 		}
 		dependencies.pf_populate_dependencies(nodes, ctx.pf_dependencies_by_sorting_node(tree,
 			nodes, PfDependencyComputers{
-			additional: additional
-		}))
+				additional: additional
+			}))
 	}
 	computer := fn [is_numeric_enum] (options map[string]json2.Any) PfComparator {
 		return pfen_comparator(options, is_numeric_enum)

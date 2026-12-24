@@ -1156,64 +1156,128 @@ fn (ctx &PfContext) pf_should_partition(options map[string]json2.Any, last_node 
 
 // --- Sort --------------------------------------------------------------------------------------
 
-// pf_stable_sort sorts the indexes of `nodes` by the comparators, keeping the order of equal ones
-// (Array.prototype.toSorted is stable): a merge sort.
+// pf_stable_sort is Array.prototype.toSorted with the comparators: V8's sort, a TimSort. The
+// comparators of `usage` with a fallbackSort do not give an order (a node goes before the ones that
+// use it, and is only compared by name with the others), so that the result depends on which nodes
+// are compared: up to 63 nodes they are the ones V8 compares, as it only counts the nodes already in
+// order and inserts the others one by one. With more, the runs are merged without V8's galloping.
 fn pf_stable_sort(nodes []PfSortingNode, comparators []PfComparator) []PfSortingNode {
 	if nodes.len < 2 || comparators.len == 0 {
 		return nodes.clone()
 	}
-	cmp := fn [comparators] (a &PfSortingNode, b &PfSortingNode) int {
-		for comparator in comparators {
-			// unsortedComparator gives 0.
-			if comparator.unsorted {
-				continue
-			}
-			result := comparator.cmp(a, b)
-			if result != 0 {
-				return result
-			}
-		}
-		return 0
+	mut order := []int{len: nodes.len, init: index}
+	mut minimum := nodes.len
+	mut odd := 0
+	for minimum >= 64 {
+		odd |= minimum & 1
+		minimum >>= 1
 	}
-	mut items := nodes.clone()
-	mut buffer := []PfSortingNode{len: items.len}
-	mut width := 1
-	for width < items.len {
-		mut lo := 0
-		for lo < items.len {
-			mid := if lo + width < items.len { lo + width } else { items.len }
-			hi := if lo + 2 * width < items.len { lo + 2 * width } else { items.len }
-			mut i := lo
+	minimum += odd
+	mut starts := []int{}
+	mut low := 0
+	for low < order.len {
+		mut end := pf_make_run(nodes, comparators, mut order, low)
+		if end - low < minimum {
+			start := end
+			end = if low + minimum < order.len { low + minimum } else { order.len }
+			pf_insert_into_run(nodes, comparators, mut order, low, start, end)
+		}
+		starts << low
+		low = end
+	}
+	starts << order.len
+	mut buffer := []int{len: order.len}
+	for starts.len > 2 {
+		mut merged := []int{}
+		mut k := 0
+		for run := 0; run < starts.len - 1; run += 2 {
+			mid := starts[run + 1]
+			end := if run + 2 < starts.len { starts[run + 2] } else { mid }
+			mut i := starts[run]
 			mut j := mid
-			mut k := lo
-			for i < mid && j < hi {
-				if unsafe { cmp(&items[j], &items[i]) } < 0 {
-					buffer[k] = items[j]
-					j++
-				} else {
-					buffer[k] = items[i]
+			merged << i
+			for i < mid || j < end {
+				if j >= end || (i < mid
+					&& pf_compare_nodes(comparators, &nodes[order[j]], &nodes[order[i]]) >= 0) {
+					buffer[k] = order[i]
 					i++
+				} else {
+					buffer[k] = order[j]
+					j++
 				}
 				k++
 			}
-			for i < mid {
-				buffer[k] = items[i]
-				i++
-				k++
-			}
-			for j < hi {
-				buffer[k] = items[j]
-				j++
-				k++
-			}
-			lo = hi
 		}
+		merged << order.len
+		starts = merged.clone()
 		unsafe {
-			items, buffer = buffer, items
+			order, buffer = buffer, order
 		}
-		width *= 2
 	}
-	return items
+	return order.map(nodes[it])
+}
+
+// pf_compare_nodes is the callback of sortNodes: the first comparator that tells the nodes apart
+// (unsortedComparator gives 0).
+fn pf_compare_nodes(comparators []PfComparator, a &PfSortingNode, b &PfSortingNode) int {
+	for comparator in comparators {
+		if comparator.unsorted {
+			continue
+		}
+		result := comparator.cmp(a, b)
+		if result != 0 {
+			return result
+		}
+	}
+	return 0
+}
+
+// pf_make_run is CountAndMakeRun: the end of the run at `low`, the nodes already in order or in the
+// strict opposite one, which it reverses.
+fn pf_make_run(nodes []PfSortingNode, comparators []PfComparator, mut order []int, low int) int {
+	if low + 1 >= order.len {
+		return low + 1
+	}
+	is_descending := pf_compare_nodes(comparators, &nodes[order[low + 1]], &nodes[order[low]]) < 0
+	mut end := low + 2
+	for end < order.len {
+		is_lower := pf_compare_nodes(comparators, &nodes[order[end]], &nodes[order[end - 1]]) < 0
+		if is_lower != is_descending {
+			break
+		}
+		end++
+	}
+	if is_descending {
+		mut i := low
+		mut j := end - 1
+		for i < j {
+			order[i], order[j] = order[j], order[i]
+			i++
+			j--
+		}
+	}
+	return end
+}
+
+// pf_insert_into_run is BinaryInsertionSort: the nodes from `start` inserted in the run at `low`.
+fn pf_insert_into_run(nodes []PfSortingNode, comparators []PfComparator, mut order []int, low int, start int, end int) {
+	for at := start; at < end; at++ {
+		pivot := order[at]
+		mut left := low
+		mut right := at
+		for left < right {
+			mid := left + (right - left) / 2
+			if pf_compare_nodes(comparators, &nodes[pivot], &nodes[order[mid]]) < 0 {
+				right = mid
+			} else {
+				left = mid + 1
+			}
+		}
+		for i := at; i > left; i-- {
+			order[i] = order[i - 1]
+		}
+		order[left] = pivot
+	}
 }
 
 // pf_sort_nodes ports sortNodes: the nodes sorted by the comparators of the options, the ignored

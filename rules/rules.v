@@ -1158,6 +1158,10 @@ pub const perfectionist_sort_enums = 'perfectionist/sort-enums'
 pub const perfectionist_sort_variable_declarations = 'perfectionist/sort-variable-declarations'
 pub const perfectionist_sort_arrays = 'perfectionist/sort-arrays'
 pub const perfectionist_sort_decorators = 'perfectionist/sort-decorators'
+pub const perfectionist_sort_constructor_parameters = 'perfectionist/sort-constructor-parameters'
+pub const perfectionist_sort_jsx_props = 'perfectionist/sort-jsx-props'
+pub const perfectionist_sort_objects = 'perfectionist/sort-objects'
+pub const perfectionist_sort_modules = 'perfectionist/sort-modules'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1520,7 +1524,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
 	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
-	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators]
+	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums,
+	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators, perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1840,7 +1845,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
 	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
-	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators]
+	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums,
+	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators, perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3001,10 +3007,14 @@ pub const default_options = {
 	react_hooks_component_hook_factories:                   '[]'
 	perfectionist_sort_interfaces:                          '[]'
 	perfectionist_sort_object_types:                        '[]'
-	perfectionist_sort_enums: '[]'
-	perfectionist_sort_variable_declarations: '[]'
-	perfectionist_sort_arrays: '[]'
-	perfectionist_sort_decorators: '[]'
+	perfectionist_sort_enums:                               '[]'
+	perfectionist_sort_variable_declarations:               '[]'
+	perfectionist_sort_arrays:                              '[]'
+	perfectionist_sort_decorators:                          '[]'
+	perfectionist_sort_constructor_parameters: '[]'
+	perfectionist_sort_jsx_props: '[]'
+	perfectionist_sort_objects: '[]'
+	perfectionist_sort_modules: '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4363,6 +4373,10 @@ pub fn message(rule string, finding Finding) string {
 		perfectionist_sort_variable_declarations { pfvd_messages }
 		perfectionist_sort_arrays { pfar_messages }
 		perfectionist_sort_decorators { pfde_messages }
+		perfectionist_sort_constructor_parameters { pfcp_messages }
+		perfectionist_sort_jsx_props { pfjx_messages }
+		perfectionist_sort_objects { pfob_messages }
+		perfectionist_sort_modules { pfmo_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8165,6 +8179,18 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		perfectionist_sort_decorators {
 			return c.lint_perfectionist_sort_decorators(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_constructor_parameters {
+			return c.lint_perfectionist_sort_constructor_parameters(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_jsx_props {
+			return c.lint_perfectionist_sort_jsx_props(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_objects {
+			return c.lint_perfectionist_sort_objects(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_modules {
+			return c.lint_perfectionist_sort_modules(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

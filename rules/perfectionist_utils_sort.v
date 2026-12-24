@@ -53,3 +53,22 @@ fn pf_flat(partitions [][]PfSortingNode) []PfSortingNode {
 	}
 	return out
 }
+
+// pf_overload_signature_newlines_getter ports buildOverloadSignatureNewlinesBetweenValueGetter: the
+// newlinesBetweenOverloadSignatures option between two nodes with the same implementation, which
+// `implementation_of` has for the overload signatures and for the implementations with some.
+fn pf_overload_signature_newlines_getter(implementation_of map[int]int, options map[string]json2.Any) PfNewlinesGetter {
+	newlines_between_overload_signatures := pf_newlines_value(options['newlinesBetweenOverloadSignatures'] or {
+		json2.Any('ignore')
+	})
+	return fn [implementation_of, newlines_between_overload_signatures] (computed f64, left PfSortingNode, right PfSortingNode) f64 {
+		if left_implementation := implementation_of[left.node] {
+			if right_implementation := implementation_of[right.node] {
+				if left_implementation == right_implementation {
+					return newlines_between_overload_signatures
+				}
+			}
+		}
+		return computed
+	}
+}

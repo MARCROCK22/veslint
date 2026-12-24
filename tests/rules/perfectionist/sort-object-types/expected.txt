@@ -41,7 +41,6 @@ tests/rules/perfectionist/sort-object-types/groups/cases.ts:7:5	perfectionist/so
 tests/rules/perfectionist/sort-object-types/groups/cases.ts:11:3	perfectionist/sort-object-types	missedSpacingBetweenObjectTypeMembers	Missed spacing between "optionalMethod" and "[key: string]".
 tests/rules/perfectionist/sort-object-types/partition-comment-object/cases.ts:8:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "_" to come before "A".
 tests/rules/perfectionist/sort-object-types/partition-comment/cases.ts:6:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "c" to come before "d".
-tests/rules/perfectionist/sort-object-types/partition-comment/cases.ts:7:3	some-rule	error	Definition for rule 'some-rule' was not found.
-tests/rules/perfectionist/sort-object-types/partition-comment/cases.ts:8:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "A" to come before "c".
+tests/rules/perfectionist/sort-object-types/partition-comment/cases.ts:7:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "A" to come before "c".
 tests/rules/perfectionist/sort-object-types/sort-by-value/cases.ts:3:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "b" to come before "a".
 tests/rules/perfectionist/sort-object-types/sort-by-value/cases.ts:7:3	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "f" to come before "e".

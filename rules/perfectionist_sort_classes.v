@@ -411,23 +411,10 @@ fn (mut ctx PfContext) pfsc_sort_class(tree &ScopeTree, node int, matched_ast_se
 	sorted = dependencies.pf_sort_nodes_by_dependencies(sorted, false)
 	sorted_excluding_disabled = dependencies.pf_sort_nodes_by_dependencies(sorted_excluding_disabled,
 		true)
-	newlines_between_overload_signatures := pf_newlines_value(options['newlinesBetweenOverloadSignatures'] or {
-		json2.Any('ignore')
-	})
-	newlines_getter := fn [implementation_of, newlines_between_overload_signatures] (computed f64, left PfSortingNode, right PfSortingNode) f64 {
-		if left_implementation := implementation_of[left.node] {
-			if right_implementation := implementation_of[right.node] {
-				if left_implementation == right_implementation {
-					return newlines_between_overload_signatures
-				}
-			}
-		}
-		return computed
-	}
 	ctx.pf_report_all_errors_full(flat, sorted, sorted_excluding_disabled, options, pfsc_message_ids,
 		PfReportExtras{
 			dependencies:    dependencies
-			newlines_getter: newlines_getter
+			newlines_getter: pf_overload_signature_newlines_getter(implementation_of, options)
 		})!
 }
 

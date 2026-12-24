@@ -112,6 +112,6 @@ fn (mut ctx PfContext) pfde_sort(decorators []int, options map[string]json2.Any,
 	}
 	ctx.pf_report_all_errors_full(pf_flat(partitions), sorted, sorted_excluding_disabled,
 		options, pfde_message_ids, PfReportExtras{
-		ignore_first_node_highest_block_comment: true
-	})!
+			ignore_first_node_highest_block_comment: true
+		})!
 }

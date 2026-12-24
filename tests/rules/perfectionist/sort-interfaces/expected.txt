@@ -19,6 +19,8 @@ tests/rules/perfectionist/sort-interfaces/cases.ts:69:5	perfectionist/sort-inter
 tests/rules/perfectionist/sort-interfaces/cases.ts:70:5	perfectionist/sort-interfaces	unexpectedInterfacePropertiesOrder	Expected "e" to come before "é".
 tests/rules/perfectionist/sort-interfaces/cases.ts:71:5	perfectionist/sort-interfaces	unexpectedInterfacePropertiesOrder	Expected "😀" to come before "e".
 tests/rules/perfectionist/sort-interfaces/cases.ts:78:3	perfectionist/sort-interfaces	unexpectedInterfacePropertiesOrder	Expected "[a: string]" to come before "[b: number]".
+tests/rules/perfectionist/sort-interfaces/cases.ts:84:3	perfectionist/sort-interfaces	unexpectedInterfacePropertiesOrder	Expected "[b, a]" to come before "c".
+tests/rules/perfectionist/sort-interfaces/cases.ts:85:3	perfectionist/sort-interfaces	unexpectedInterfacePropertiesOrder	Expected "[...rest]" to come before "[b, a]".
 tests/rules/perfectionist/sort-interfaces/configuration-if/cases.ts:1:29	perfectionist/sort-interfaces	unexpectedInterfacePropertiesOrder	Expected "b" to come before "a".
 tests/rules/perfectionist/sort-interfaces/configuration-if/cases.ts:3:31	perfectionist/sort-interfaces	unexpectedInterfacePropertiesOrder	Expected "1" to come before "a".
 tests/rules/perfectionist/sort-interfaces/configuration-if/cases.ts:6:24	perfectionist/sort-interfaces	unexpectedInterfacePropertiesOrder	Expected "x9" to come before "x10".

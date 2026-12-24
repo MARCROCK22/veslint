@@ -47,6 +47,7 @@ enum Comments {
   b = 'b',
   /** a */
   a = 'a', // after a
+  zz = 'zz',
   // eslint-disable-next-line perfectionist/sort-enums
   zero = 'zero',
   d = 'd',

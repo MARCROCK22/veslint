@@ -1,0 +1,1 @@
+[{"groups":["decorated","async-function","unknown","last"],"customGroups":[{"groupName":"last","elementNamePattern":"^Z","anyOf":[{"selector":"class"},{"selector":"interface","modifiers":["export"]}]},{"groupName":"decorated","decoratorNamePattern":"^Dec$"}],"type":"natural"}]
