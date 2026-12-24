@@ -1,0 +1,12 @@
+tests/rules/@stylistic/wrap-regex/cases.ts:1:1	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:3:3	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:5:2	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:7:11	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:9:12	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:9:25	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:14:19	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:16:14	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:18:11	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:20:11	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:21:13	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.
+tests/rules/@stylistic/wrap-regex/cases.ts:22:6	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.

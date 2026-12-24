@@ -1,0 +1,125 @@
+tests/rules/@stylistic/max-statements-per-line/cases.ts:2:14	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	41	42	\n	end	2	25
+tests/rules/@stylistic/max-statements-per-line/cases.ts:3:14	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	66	67	\n	end	3	26
+tests/rules/@stylistic/max-statements-per-line/cases.ts:4:16	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	4	19
+tests/rules/@stylistic/max-statements-per-line/cases.ts:5:16	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	5	20
+tests/rules/@stylistic/max-statements-per-line/cases.ts:6:16	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 1.	end	6	20
+tests/rules/@stylistic/max-statements-per-line/cases.ts:7:19	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	7	23
+tests/rules/@stylistic/max-statements-per-line/cases.ts:8:25	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	8	28
+tests/rules/@stylistic/max-statements-per-line/cases.ts:10:18	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	10	21
+tests/rules/@stylistic/max-statements-per-line/cases.ts:11:10	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	11	13
+tests/rules/@stylistic/max-statements-per-line/cases.ts:12:10	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	12	13
+tests/rules/@stylistic/max-statements-per-line/cases.ts:13:10	@stylistic/max-statements-per-line	exceed	This line has 5 statements. Maximum allowed is 1.	end	13	14
+tests/rules/@stylistic/max-statements-per-line/cases.ts:15:22	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	15	26
+tests/rules/@stylistic/max-statements-per-line/cases.ts:19:6	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	19	9
+tests/rules/@stylistic/max-statements-per-line/cases.ts:20:22	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 1.	end	20	26
+tests/rules/@stylistic/max-statements-per-line/cases.ts:22:7	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 1.	end	22	10
+tests/rules/@stylistic/max-statements-per-line/cases.ts:23:19	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	23	30
+tests/rules/@stylistic/max-statements-per-line/cases.ts:26:10	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	656	657	\n	end	26	13
+tests/rules/@stylistic/max-statements-per-line/cases.ts:27:11	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	670	671	\n	end	27	14
+tests/rules/@stylistic/max-statements-per-line/cases.ts:28:10	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	683	684	\n	end	28	13
+tests/rules/@stylistic/max-statements-per-line/cases.ts:30:21	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 1.	end	30	25
+tests/rules/@stylistic/max-statements-per-line/cases.ts:31:21	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	793	794	\n	end	31	39
+tests/rules/@stylistic/max-statements-per-line/cases.ts:32:23	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 1.	end	32	26
+tests/rules/@stylistic/max-statements-per-line/cases.ts:33:15	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	889	890	\n	end	33	33
+tests/rules/@stylistic/max-statements-per-line/cases.ts:34:20	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	938	939	\n	end	34	41
+tests/rules/@stylistic/max-statements-per-line/cases.ts:39:28	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	39	39
+tests/rules/@stylistic/max-statements-per-line/cases.ts:40:23	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	1174	1175	\n	end	40	43
+tests/rules/@stylistic/max-statements-per-line/cases.ts:41:8	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	41	11
+tests/rules/@stylistic/max-statements-per-line/cases.ts:42:11	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	42	14
+tests/rules/@stylistic/max-statements-per-line/cases.ts:43:19	@stylistic/max-statements-per-line	exceed	This line has 5 statements. Maximum allowed is 1.	end	43	23
+tests/rules/@stylistic/max-statements-per-line/cases.ts:44:16	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	44	41
+tests/rules/@stylistic/max-statements-per-line/cases.ts:45:14	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	1326	1327	\n	end	45	17
+tests/rules/@stylistic/max-statements-per-line/cases.ts:46:17	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	1359	1360	\n	end	46	29
+tests/rules/@stylistic/max-statements-per-line/cases.ts:47:17	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 1.	end	47	21
+tests/rules/@stylistic/max-statements-per-line/cases.ts:49:8	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	1446	1447	\n  	end	49	11
+tests/rules/@stylistic/max-statements-per-line/cases.ts:51:23	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	51	31
+tests/rules/@stylistic/max-statements-per-line/crlf/cases.ts:1:14	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	12	13	\n	end	1	25
+tests/rules/@stylistic/max-statements-per-line/crlf/cases.ts:3:14	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	52	53	\n	end	3	26
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:2:14	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	41	42	\n	end	2	25
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:3:14	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	66	67	\n	end	3	26
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:4:16	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	4	19
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:5:16	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	5	20
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:6:16	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 1.	end	6	20
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:7:19	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	7	23
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:8:25	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	8	28
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:10:18	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	10	21
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:11:10	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	11	13
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:12:10	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	12	13
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:13:10	@stylistic/max-statements-per-line	exceed	This line has 5 statements. Maximum allowed is 1.	end	13	14
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:15:22	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	15	26
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:19:6	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	19	9
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:20:22	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 1.	end	20	26
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:22:7	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 1.	end	22	10
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:23:19	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	23	30
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:26:10	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	656	657	\n	end	26	13
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:27:11	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	670	671	\n	end	27	14
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:28:10	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	683	684	\n	end	28	13
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:30:21	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 1.	end	30	25
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:31:21	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	793	794	\n	end	31	39
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:32:23	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 1.	end	32	26
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:33:15	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	889	890	\n	end	33	33
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:34:20	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	938	939	\n	end	34	41
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:39:28	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	39	39
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:40:23	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	1174	1175	\n	end	40	43
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:41:8	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	41	11
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:42:11	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	42	14
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:43:19	@stylistic/max-statements-per-line	exceed	This line has 5 statements. Maximum allowed is 1.	end	43	23
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:44:16	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	44	41
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:45:14	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	1326	1327	\n	end	45	17
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:46:17	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	1359	1360	\n	end	46	29
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:47:17	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 1.	end	47	21
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:49:8	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	1446	1447	\n  	end	49	11
+tests/rules/@stylistic/max-statements-per-line/empty-options/cases.ts:51:23	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	51	31
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:5:21	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	end	5	24
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:6:21	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	end	6	24
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:13:35	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	end	13	38
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:19:23	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	fix	482	483	\n	end	19	26
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:20:27	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 2.	end	20	33
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:22:21	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 2.	end	22	24
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:30:26	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 2.	end	30	29
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:32:58	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	end	32	61
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:43:42	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 2.	end	43	45
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:47:22	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 2.	end	47	25
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:49:14	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	fix	1452	1453	\n  	end	49	17
+tests/rules/@stylistic/max-statements-per-line/ignored-more/cases.ts:51:32	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	end	51	61
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:2:14	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	41	42	\n	end	2	25
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:3:14	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	66	67	\n	end	3	26
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:6:27	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	164	165	\n	end	6	38
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:8:32	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	236	237	\n	end	8	43
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:13:26	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	13	40
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:31:21	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	793	794	\n	end	31	39
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:32:29	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	840	841	\n	end	32	63
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:33:15	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	fix	889	890	\n	end	33	33
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:34:20	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	938	939	\n	end	34	41
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:39:28	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	39	39
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:40:23	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	1174	1175	\n	end	40	43
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:44:16	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	44	41
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:46:17	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	fix	1359	1360	\n	end	46	29
+tests/rules/@stylistic/max-statements-per-line/ignored/cases.ts:51:32	@stylistic/max-statements-per-line	exceed	This line has 2 statements. Maximum allowed is 1.	end	51	61
+tests/rules/@stylistic/max-statements-per-line/three/cases.ts:6:27	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 3.	fix	164	165	\n	end	6	38
+tests/rules/@stylistic/max-statements-per-line/three/cases.ts:13:26	@stylistic/max-statements-per-line	exceed	This line has 5 statements. Maximum allowed is 3.	end	13	40
+tests/rules/@stylistic/max-statements-per-line/three/cases.ts:20:43	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 3.	end	20	46
+tests/rules/@stylistic/max-statements-per-line/three/cases.ts:22:37	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 3.	end	22	40
+tests/rules/@stylistic/max-statements-per-line/three/cases.ts:30:38	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 3.	end	30	42
+tests/rules/@stylistic/max-statements-per-line/three/cases.ts:32:58	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 3.	end	32	61
+tests/rules/@stylistic/max-statements-per-line/three/cases.ts:43:42	@stylistic/max-statements-per-line	exceed	This line has 5 statements. Maximum allowed is 3.	end	43	45
+tests/rules/@stylistic/max-statements-per-line/three/cases.ts:47:37	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 3.	end	47	41
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:3:27	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	fix	79	80	\n	end	3	38
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:5:21	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	end	5	24
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:6:21	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 2.	end	6	24
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:7:24	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	end	7	27
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:8:32	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	fix	236	237	\n	end	8	43
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:12:23	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	end	12	26
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:13:15	@stylistic/max-statements-per-line	exceed	This line has 5 statements. Maximum allowed is 2.	end	13	18
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:19:23	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	fix	482	483	\n	end	19	26
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:20:27	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 2.	end	20	33
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:22:21	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 2.	end	22	24
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:30:26	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 2.	end	30	29
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:32:29	@stylistic/max-statements-per-line	exceed	This line has 4 statements. Maximum allowed is 2.	fix	840	841	\n	end	32	63
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:33:34	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	fix	908	909	\n	end	33	44
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:43:24	@stylistic/max-statements-per-line	exceed	This line has 5 statements. Maximum allowed is 2.	end	43	27
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:44:31	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	end	44	39
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:46:30	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	fix	1372	1373	\n	end	46	34
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:47:22	@stylistic/max-statements-per-line	exceed	This line has 6 statements. Maximum allowed is 2.	end	47	25
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:49:14	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	fix	1452	1453	\n  	end	49	17
+tests/rules/@stylistic/max-statements-per-line/two/cases.ts:51:32	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 2.	end	51	61

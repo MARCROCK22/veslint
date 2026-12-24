@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": "multiline-block-like", "next": "*"}, {"blankLine": "never", "prev": "*", "next": "multiline-block-like"}]

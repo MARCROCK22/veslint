@@ -1,0 +1,12 @@
+tests/rules/@stylistic/wrap-regex/cases.ts:1:1	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	0	5	(/foo/)	end	1	6
+tests/rules/@stylistic/wrap-regex/cases.ts:3:3	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	37	42	(/foo/)	end	3	8
+tests/rules/@stylistic/wrap-regex/cases.ts:5:2	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	75	80	(/foo/)	end	5	7
+tests/rules/@stylistic/wrap-regex/cases.ts:7:11	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	119	124	(/foo/)	end	7	16
+tests/rules/@stylistic/wrap-regex/cases.ts:9:12	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	159	164	(/foo/)	end	9	17
+tests/rules/@stylistic/wrap-regex/cases.ts:9:25	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	172	178	(/bar/u)	end	9	31
+tests/rules/@stylistic/wrap-regex/cases.ts:14:19	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	333	339	(/ñ𝒳/u)	end	14	25
+tests/rules/@stylistic/wrap-regex/cases.ts:16:14	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	393	398	(/foo/)	end	16	19
+tests/rules/@stylistic/wrap-regex/cases.ts:18:11	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	451	456	(/foo/)	end	18	16
+tests/rules/@stylistic/wrap-regex/cases.ts:20:11	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	480	490	(/[/]\\/(a)/)	end	20	21
+tests/rules/@stylistic/wrap-regex/cases.ts:21:13	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	518	523	(/foo/)	end	21	18
+tests/rules/@stylistic/wrap-regex/cases.ts:22:6	@stylistic/wrap-regex	requireParens	Wrap the regexp literal in parens to disambiguate the slash.	fix	540	545	(/foo/)	end	22	11

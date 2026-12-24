@@ -1,0 +1,1 @@
+[{"blankLine": "never", "prev": ["singleline-expression", "singleline-export", "singleline-type"], "next": "*"}, {"blankLine": "always", "prev": "*", "next": ["singleline-block-like", "singleline-return"]}]

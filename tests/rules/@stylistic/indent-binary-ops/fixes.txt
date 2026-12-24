@@ -1,0 +1,189 @@
+tests/rules/@stylistic/indent-binary-ops/cases.ts:4:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	54	58	  	end	4	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:8:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	80	84	  	end	8	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:9:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	89	95	    	end	9	7
+tests/rules/@stylistic/indent-binary-ops/cases.ts:18:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	153	153	  	end	18	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:19:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	157	161		end	19	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:22:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	182	186	  	end	22	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:25:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	205	209	  	end	25	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:29:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	238	242	  	end	29	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:33:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	269	271	    	end	33	3
+tests/rules/@stylistic/indent-binary-ops/cases.ts:39:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	336	338	    	end	39	3
+tests/rules/@stylistic/indent-binary-ops/cases.ts:40:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	343	347	  	end	40	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:45:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	386	392	    	end	45	7
+tests/rules/@stylistic/indent-binary-ops/cases.ts:46:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	402	406	      	end	46	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:51:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	435	439	  	end	51	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:53:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	459	459	  	end	53	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:54:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	465	469	  	end	54	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:57:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	496	498	    	end	57	3
+tests/rules/@stylistic/indent-binary-ops/cases.ts:60:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	525	525	  	end	60	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:61:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	536	540	  	end	61	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:64:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	574	580	  	end	64	7
+tests/rules/@stylistic/indent-binary-ops/cases.ts:67:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	616	622	  	end	67	7
+tests/rules/@stylistic/indent-binary-ops/cases.ts:69:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	667	667	  	end	69	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:71:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	701	701	  	end	71	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:76:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	737	743	  	end	76	7
+tests/rules/@stylistic/indent-binary-ops/cases.ts:79:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	765	765	  	end	79	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:80:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	772	776	  	end	80	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:82:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	797	797	  	end	82	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:84:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	825	831	  	end	84	7
+tests/rules/@stylistic/indent-binary-ops/cases.ts:87:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	873	873	  	end	87	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:89:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	891	897	  	end	89	7
+tests/rules/@stylistic/indent-binary-ops/cases.ts:91:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	916	916	  	end	91	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:93:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	953	957	  	end	93	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:95:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	976	980	  	end	95	5
+tests/rules/@stylistic/indent-binary-ops/cases.ts:96:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	989	995	    	end	96	7
+tests/rules/@stylistic/indent-binary-ops/cases.ts:98:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	1013	1021	  	end	98	9
+tests/rules/@stylistic/indent-binary-ops/cases.ts:99:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 8 spaces	fix	1026	1028	        	end	99	3
+tests/rules/@stylistic/indent-binary-ops/cases.ts:102:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 spaces	fix	1044	1046	\t  	end	102	3
+tests/rules/@stylistic/indent-binary-ops/cases.ts:105:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	1066	1072	  	end	105	7
+tests/rules/@stylistic/indent-binary-ops/cases.ts:107:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	1105	1105	  	end	107	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:109:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	1130	1130	  	end	109	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:112:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	1159	1161	    	end	112	3
+tests/rules/@stylistic/indent-binary-ops/cases.ts:114:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	1174	1180	  	end	114	7
+tests/rules/@stylistic/indent-binary-ops/cases.ts:117:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	1203	1205	    	end	117	3
+tests/rules/@stylistic/indent-binary-ops/cases.ts:120:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	1221	1223	    	end	120	3
+tests/rules/@stylistic/indent-binary-ops/cases.ts:124:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	1261	1263	    	end	124	3
+tests/rules/@stylistic/indent-binary-ops/cases.ts:128:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	1310	1310	  	end	128	1
+tests/rules/@stylistic/indent-binary-ops/cases.ts:129:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	1330	1336		end	129	7
+tests/rules/@stylistic/indent-binary-ops/crlf/cases.ts:4:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	49	53	  	end	4	5
+tests/rules/@stylistic/indent-binary-ops/crlf/cases.ts:5:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	59	65	    	end	5	7
+tests/rules/@stylistic/indent-binary-ops/crlf/cases.ts:9:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	96	102	  	end	9	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:4:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	54	58	  	end	4	5
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:8:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	80	84	  	end	8	5
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:9:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	89	95	    	end	9	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:12:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	108	110	    	end	12	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:15:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	129	131	    	end	15	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:18:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	153	153	    	end	18	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:19:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	157	161		end	19	5
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:21:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	176	178	    	end	21	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:22:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	182	186	  	end	22	5
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:25:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	205	209	  	end	25	5
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:29:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	238	242	  	end	29	5
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:33:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	269	271	      	end	33	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:35:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	284	288	      	end	35	5
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:39:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	336	338	      	end	39	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:40:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	343	347	  	end	40	5
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:45:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	386	392	    	end	45	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:46:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	402	406	      	end	46	5
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:50:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	427	429	    	end	50	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:53:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	459	459	    	end	53	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:57:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	496	498	      	end	57	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:60:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	525	525	    	end	60	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:63:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	561	563	    	end	63	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:64:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	574	580	    	end	64	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:66:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	605	607	    	end	66	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:67:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	616	622	    	end	67	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:69:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	667	667	    	end	69	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:71:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	701	701	    	end	71	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:76:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	737	743	  	end	76	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:79:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	765	765	    	end	79	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:82:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	797	797	    	end	82	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:84:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	825	831	    	end	84	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:87:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	873	873	    	end	87	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:89:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	891	897	    	end	89	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:91:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	916	916	    	end	91	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:96:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	989	995	    	end	96	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:98:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	1013	1021	    	end	98	9
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:99:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 8 spaces	fix	1026	1028	        	end	99	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:102:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 spaces	fix	1044	1046	\t  	end	102	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:105:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	1066	1072	    	end	105	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:107:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	1105	1105	    	end	107	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:109:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	1130	1130	    	end	109	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:112:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	1159	1161	      	end	112	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:114:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	1174	1180	  	end	114	7
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:117:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	1203	1205	      	end	117	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:120:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	1221	1223	      	end	120	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:124:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	1261	1263	      	end	124	3
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:128:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	1310	1310	    	end	128	1
+tests/rules/@stylistic/indent-binary-ops/four/cases.ts:129:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	1330	1336		end	129	7
+tests/rules/@stylistic/indent-binary-ops/jsx/cases.tsx:29:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	445	453	      	end	29	9
+tests/rules/@stylistic/indent-binary-ops/jsx/cases.tsx:37:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	519	523	      	end	37	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:4:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 tabs	fix	54	58	  	end	4	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:8:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 tabs	fix	80	84	  	end	8	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:9:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 tabs	fix	89	95	    	end	9	7
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:12:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	108	110	\t	end	12	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:15:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	129	131	\t	end	15	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:18:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	153	153	\t	end	18	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:19:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 tabs	fix	157	161		end	19	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:21:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	176	178	\t	end	21	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:22:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 tabs	fix	182	186	  	end	22	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:25:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 tabs	fix	205	209	  	end	25	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:29:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 tabs	fix	238	242	  	end	29	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:33:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 tabs	fix	269	271	  \t	end	33	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:35:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 tabs	fix	284	288	  \t	end	35	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:39:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 tabs	fix	336	338	  \t	end	39	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:40:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 tabs	fix	343	347	  	end	40	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:45:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 tabs	fix	386	392	    	end	45	7
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:46:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 tabs	fix	402	406	      	end	46	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:50:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	427	429	\t	end	50	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:51:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	435	439	\t	end	51	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:53:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	459	459	\t	end	53	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:54:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	465	469	\t	end	54	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:57:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 tabs	fix	496	498	  \t	end	57	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:60:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	525	525	\t	end	60	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:61:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	536	540	\t	end	61	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:63:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	561	563	\t	end	63	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:64:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	574	580	\t	end	64	7
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:66:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	605	607	\t	end	66	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:67:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	616	622	\t	end	67	7
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:69:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	667	667	\t	end	69	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:71:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	701	701	\t	end	71	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:76:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 tabs	fix	737	743	  	end	76	7
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:79:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	765	765	\t	end	79	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:80:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	772	776	\t	end	80	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:82:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	797	797	\t	end	82	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:84:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	825	831	\t	end	84	7
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:87:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	873	873	\t	end	87	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:89:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	891	897	\t	end	89	7
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:91:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	916	916	\t	end	91	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:93:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	953	957	\t	end	93	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:95:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	976	980	\t	end	95	5
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:96:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 tabs	fix	989	995	    	end	96	7
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:98:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	1013	1021	\t	end	98	9
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:99:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 8 tabs	fix	1026	1028	        	end	99	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:102:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 tabs	fix	1044	1046	\t  	end	102	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:105:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	1066	1072	\t	end	105	7
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:107:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	1105	1105	\t	end	107	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:109:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	1130	1130	\t	end	109	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:112:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 tabs	fix	1159	1161	  \t	end	112	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:114:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 tabs	fix	1174	1180	  	end	114	7
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:117:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 tabs	fix	1203	1205	  \t	end	117	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:120:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 tabs	fix	1221	1223	  \t	end	120	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:124:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 tabs	fix	1261	1263	  \t	end	124	3
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:128:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 1 tab	fix	1310	1310	\t	end	128	1
+tests/rules/@stylistic/indent-binary-ops/tab/cases.ts:129:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 tabs	fix	1330	1336		end	129	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:4:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	54	58	  	end	4	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:8:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	80	84	  	end	8	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:9:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	89	95	    	end	9	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:12:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	108	110		end	12	3
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:15:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	129	131		end	15	3
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:19:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	157	161		end	19	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:21:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	176	178		end	21	3
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:22:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	182	186	  	end	22	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:25:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	205	209	  	end	25	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:29:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	238	242	  	end	29	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:35:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	284	288	  	end	35	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:40:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	343	347	  	end	40	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:45:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	386	392	    	end	45	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:46:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 6 spaces	fix	402	406	      	end	46	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:50:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	427	429		end	50	3
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:51:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	435	439		end	51	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:54:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	465	469		end	54	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:61:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	536	540		end	61	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:63:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	561	563		end	63	3
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:64:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	574	580		end	64	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:66:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	605	607		end	66	3
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:67:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	616	622		end	67	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:76:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	737	743	  	end	76	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:80:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	772	776		end	80	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:84:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	825	831		end	84	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:89:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	891	897		end	89	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:93:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	953	957		end	93	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:95:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	976	980		end	95	5
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:96:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 4 spaces	fix	989	995	    	end	96	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:98:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	1013	1021		end	98	9
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:99:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 8 spaces	fix	1026	1028	        	end	99	3
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:102:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 3 spaces	fix	1044	1046	\t  	end	102	3
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:105:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	1066	1072		end	105	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:114:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 2 spaces	fix	1174	1180	  	end	114	7
+tests/rules/@stylistic/indent-binary-ops/zero/cases.ts:129:1	@stylistic/indent-binary-ops	wrongIndentation	Expected indentation of 0 spaces	fix	1330	1336		end	129	7
