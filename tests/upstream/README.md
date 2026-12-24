@@ -122,7 +122,7 @@ The test files are loaded with a stub of ESLint's RuleTester and of `tests/_util
 
 ## eslint-plugin-unicorn (the `unicorn/*` rules)
 
-The `unicorn/*` rules carry the cases of `test/<rule>.js` of eslint-plugin-unicorn v79.0.0, the
+The `unicorn/*` rules carry the cases of `test/<rule>.js` of eslint-plugin-unicorn v81.0.2, the
 version of `build/eval`. Its tests run with AVA through `test/utils/test.js`, which
 `tools/upstream/unicorn-test.mjs` stands in for while `tools/gen_upstream_cases.mjs` loads them:
 `test(…)` and `test.typescript(…)` record their cases with the errors they expect, and
@@ -132,13 +132,15 @@ gives with the configuration of those tests (espree and the globals of
 the snapshots of the file (`test/snapshots/<rule>.js.md`) are as many as those cases, and
 `upstream.json` carries those globals for every case. The cases are JavaScript, linted as
 TypeScript in the fixtures of typescript-eslint, like those of ESLint core:
-`tests/rules/reference.sh` checks that ESLint with typescript-eslint's parser gives there what
-espree gave, and that veslint prints what ESLint gives. ESLint's RuleTester, which these tests use,
+many rules look at whether the file is TypeScript, so a case that ESLint, with typescript-eslint's
+parser, reports there otherwise than its test says has what ESLint gives (`expectation: "eslint"`),
+and one that parser rejects is skipped. `tests/rules/reference.sh` checks that ESLint gives what each
+case expects, and that veslint prints what ESLint gives. ESLint's RuleTester, which these tests use,
 makes one pass of fixes and does not report unused disable directives. A case of `test.vue(…)` is
 skipped. They need a sparse clone of the plugin and `outdent`, which the tests import:
 
 ```sh
-git clone --depth 1 --branch v79.0.0 --filter=blob:none --sparse \
+git clone --depth 1 --branch v81.0.2 --filter=blob:none --sparse \
   https://github.com/sindresorhus/eslint-plugin-unicorn build/upstream/unicorn
 git -C build/upstream/unicorn sparse-checkout set test rules /package.json /license
 mkdir -p build/upstream/unicorn-deps
