@@ -2,10 +2,9 @@ module globs
 
 import jsregexp
 
-// Port of minimatch 10.2.6 (the one of eslint-plugin-import-x 4.20.4), with its options: unlike Glob,
+// Port of minimatch 11.0.22 (the one of eslint-plugin-import-x 4.20.4), with its options: unlike Glob,
 // which only knows the paths ESLint's `ignores` see, it takes any path (`../a`, `./a`, `/a`, `C:/a`)
-// and any pattern. A part of a pattern becomes the regular expression minimatch makes of it
-// (minimatch_ast.v), run by jsregexp.
+// and any pattern. What it gets wrong with a class without characters in a set is not here either.
 
 // MinimatchOptions are the options of minimatch, with its names in snake case.
 pub struct MinimatchOptions {
@@ -30,22 +29,14 @@ const on_windows = $if windows { true } $else { false }
 
 enum MmKind {
 	text     // the name is `text`
-	regex    // the name matches `regex`
+	segment  // the name matches `segment`
 	globstar // `**`
-	// The tests minimatch has for the most common parts (`fastTest`), which take the place of the
-	// regular expression: what they say of `.`, `..` and the empty name is not always the same.
-	star          // `*`
-	star_dot_ext  // `*.ts`: `text` is what follows the stars
-	qmarks        // `???.ts`: `count` characters in all, the last ones `text`
-	star_dot_star // `*.*`
-	dot_star      // `.*`
 }
 
 struct MmPart {
-	kind  MmKind
-	text  string
-	count int
-	regex jsregexp.JsRegex
+	kind    MmKind
+	text    string
+	segment Segment
 }
 
 // Minimatch is a pattern, compiled.
@@ -63,8 +54,7 @@ pub fn minimatch(path string, pattern string, options MinimatchOptions) !bool {
 	return m.matches(path)
 }
 
-// new_minimatch ports `new Minimatch(pattern, options)`: an error when a part of the pattern makes a
-// regular expression that does not compile, as there.
+// new_minimatch ports `new Minimatch(pattern, options)`: an error for a class that jsregexp cannot read.
 pub fn new_minimatch(pattern_text string, options MinimatchOptions) !Minimatch {
 	mut pattern := pattern_text
 	if options.windows_paths_no_escape {
@@ -89,17 +79,18 @@ pub fn new_minimatch(pattern_text string, options MinimatchOptions) !Minimatch {
 			pattern = pattern[1..]
 		}
 	}
+	if options.windows_paths_no_escape && !options.nobrace {
+		// There a class is how a brace is written that is not one of a set.
+		pattern = pattern.replace('[{]', '[\\{]').replace('[}]', '[\\}]')
+	}
 	mut set := [][]MmPart{}
 	for expanded in if options.nobrace { [pattern] } else { brace_expand(pattern) } {
 		mut parts := mm_split(expanded, options)
 		if options.noglobstar {
 			parts = parts.map(if it == '**' { '*' } else { it })
 		}
-		mut row := []MmPart{}
-		for part in joined_parts(parts) {
-			row << mm_part(part, options)!
-		}
-		set << row
+		root := if options.windows { mm_root(parts) } else { 0 }
+		set << mm_row(joined_parts(parts, root), options)!
 	}
 	return Minimatch{
 		options: options
@@ -131,6 +122,70 @@ fn mm_split(path string, options MinimatchOptions) []string {
 	return out
 }
 
+// mm_row compiles the parts of a pattern without braces.
+fn mm_row(parts []string, options MinimatchOptions) ![]MmPart {
+	mut row := []MmPart{cap: parts.len}
+	plain := if options.windows && options.nocase { mm_plain_root(parts) } else { 0 }
+	for i, part in parts {
+		if i < plain {
+			row << MmPart{
+				text: part
+			}
+		} else {
+			row << mm_part(part, options)!
+		}
+	}
+	if options.windows && parts.len > 3 && parts[0] == '' && parts[1] == '' && parts[2] == '?' {
+		// The `?` of `//?/c:/a` is not a wildcard.
+		long := parts[3].to_lower_ascii() == 'unc'
+		if long || (row[3].kind == .text && mm_is_drive(row[3].text)) {
+			row[2] = MmPart{
+				text: '?'
+			}
+		}
+		if long {
+			row[3] = MmPart{
+				text: 'UNC'
+			}
+		}
+	}
+	return row
+}
+
+// mm_plain_root is how many parts of a pattern are the root of a path of Windows, which the option
+// `nocase` leaves as it is written (windowsNoMagicRoot).
+fn mm_plain_root(parts []string) int {
+	if parts[0].len > 1 && parts[0][0].is_letter() && parts[0][1] == `:` {
+		return 1
+	}
+	if parts.len < 2 || parts[0] != '' || parts[1] != '' {
+		return 0
+	}
+	question := parts.len > 2 && parts[2] == '?'
+	long := question && parts.len > 3 && parts[3].to_lower_ascii() == 'unc'
+	count := if long { 6 } else { 4 }
+	end := if count < parts.len { count } else { parts.len }
+	for i in 2 .. end {
+		if !(i == 2 && question) && mm_has_magic(parts[i]) {
+			return 0
+		}
+	}
+	return end
+}
+
+// mm_has_magic is `/[?*]|[+@!]\(.*?\)|\[|\]/.test(part)`.
+fn mm_has_magic(part string) bool {
+	if part.contains_any('?*[]') {
+		return true
+	}
+	for i in 0 .. part.len {
+		if part[i] in [`+`, `@`, `!`] && part[i + 1..].starts_with('(') && part[i + 2..].contains(')') {
+			return true
+		}
+	}
+	return false
+}
+
 // mm_part ports parse.
 fn mm_part(pattern string, options MinimatchOptions) !MmPart {
 	if pattern == '**' {
@@ -141,119 +196,82 @@ fn mm_part(pattern string, options MinimatchOptions) !MmPart {
 	if pattern == '' {
 		return MmPart{}
 	}
-	magic, text, flags := mm_pattern(pattern, options)
-	if !magic {
-		return MmPart{
-			text: text
-		}
-	}
-	rest := pattern.trim_left('*')
-	stars := pattern.len - rest.len
-	if stars > 0 && rest == '' {
-		return MmPart{
-			kind: .star
-		}
-	}
-	if stars > 0 && !rest.contains_any('+@!?*[(') {
-		return MmPart{
-			kind: .star_dot_ext
-			text: if options.nocase { mm_lower(rest) } else { rest }
-		}
-	}
-	after := pattern.trim_left('?')
-	marks := pattern.len - after.len
-	if marks > 0 && !after.contains_any('+@!?*[(') {
-		return MmPart{
-			kind:  .qmarks
-			text:  if options.nocase { mm_lower(after) } else { after }
-			count: utf16_length(pattern)
-		}
-	}
-	if rest.starts_with('.') && rest.len > 1 && rest[1..].trim_left('*') == '' {
-		return MmPart{
-			kind: if stars > 0 { .star_dot_star } else { .dot_star }
+	if !options.nocase || !has_case(pattern) {
+		if text := literal_text(pattern, options.noext) {
+			return MmPart{
+				text: text
+			}
 		}
 	}
 	return MmPart{
-		kind:  .regex
-		regex: jsregexp.js_regex_new('^${text}$', flags)!
+		kind:    .segment
+		segment: new_segment(pattern, options.nocase, options.noext)!
 	}
 }
 
-fn utf16_length(text string) int {
-	mut length := 0
-	for r in text.runes() {
-		length += if r > 0xffff { 2 } else { 1 }
+// literal_text ports literal: the text that a part without wildcards is. A class of one character is that
+// character.
+fn literal_text(pattern string, noext bool) ?string {
+	if !noext && pattern in empty_groups {
+		return pattern
 	}
-	return length
-}
-
-fn mm_units(text string) []u16 {
-	mut units := []u16{cap: text.len}
-	for r in text.runes() {
-		jsregexp.append_utf16(mut units, u32(r))
+	text := pattern.runes()
+	mut out := []rune{cap: text.len}
+	for i := 0; i < text.len; i++ {
+		c := text[i]
+		if c == `\\` {
+			// One at the end is itself.
+			i++
+			out << if i < text.len { text[i] } else { c }
+		} else if c == `*` || c == `?` {
+			return none
+		} else if c == `[` {
+			close := class_end(text, i) or {
+				out << c
+				continue
+			}
+			mut body := text[i + 1..close].clone()
+			if body[0] == `\\` {
+				body.delete(0)
+			}
+			if body.len != 1 || text[i + 1] in [`!`, `^`] {
+				return none
+			}
+			out << body[0]
+			i = close
+		} else if !noext && c in [`+`, `@`, `!`] && i + 1 < text.len && text[i + 1] == `(`
+			&& `)` in text[i + 2..] {
+			return none
+		} else {
+			out << c
+		}
 	}
-	return units
+	return out.string()
 }
 
-fn mm_lower(text string) string {
-	return string_of_units(jsregexp.js_to_lower(mm_units(text)))
-}
-
-fn string_of_units(units []u16) string {
-	mut runes := []rune{cap: units.len}
-	for point in jsregexp.utf16_code_points(units) {
-		runes << rune(point)
+// class_end ports classEnd: where the class that starts at `at` closes.
+fn class_end(text []rune, at int) ?int {
+	mut i := at + 1
+	if i < text.len && text[i] in [`!`, `^`] {
+		i++
 	}
-	return runes.string()
+	first := i
+	for i < text.len {
+		if text[i] == `]` && i > first {
+			return i
+		}
+		i += if text[i] == `\\` { 2 } else { 1 }
+	}
+	return none
 }
 
+// part_matches ports portionMatch: an empty name is only an empty part.
 fn (m &Minimatch) part_matches(part MmPart, name string) bool {
-	match part.kind {
-		.text {
-			return name == part.text
-		}
-		.regex {
-			return part.regex.test(mm_units(name)) or { false }
-		}
-		.globstar {
-			return false
-		}
-		.star {
-			return name != '' && m.visible(name)
-		}
-		.star_dot_ext {
-			if !m.options.dot && name.starts_with('.') {
-				return false
-			}
-			return if m.options.nocase {
-				mm_lower(name).ends_with(part.text)
-			} else {
-				name.ends_with(part.text)
-			}
-		}
-		.qmarks {
-			if utf16_length(name) != part.count || !m.visible(name) {
-				return false
-			}
-			return if m.options.nocase {
-				mm_lower(name).ends_with(part.text)
-			} else {
-				name.ends_with(part.text)
-			}
-		}
-		.star_dot_star {
-			return m.visible(name) && name.contains('.')
-		}
-		.dot_star {
-			return name !in ['.', '..'] && name.starts_with('.')
-		}
+	return match part.kind {
+		.text { name == part.text }
+		.segment { name != '' && part.segment.matches(name, m.options.dot) }
+		.globstar { false }
 	}
-}
-
-// visible: the name is not `.` nor `..` and, without the option `dot`, does not start with `.`.
-fn (m &Minimatch) visible(name string) bool {
-	return if m.options.dot { name !in ['.', '..'] } else { !name.starts_with('.') }
 }
 
 // matches ports match.
@@ -278,7 +296,7 @@ pub fn (m &Minimatch) matches(path_text string) bool {
 	}
 	for row in m.set {
 		file := if m.options.match_base && row.len == 1 { [base] } else { names }
-		if m.match_one(file, row) {
+		if m.match_row(file, row) {
 			return if m.options.flip_negate { true } else { !m.negate }
 		}
 	}
@@ -289,60 +307,119 @@ fn mm_is_drive(name string) bool {
 	return name.len == 2 && name[0].is_letter() && name[1] == `:`
 }
 
-// mm_drive_index is where a path or a pattern has its drive: 0 for `c:/a`, 3 for `//?/c:/a`, else -1.
-fn mm_drive_index(names []string) int {
-	if names.len > 0 && mm_is_drive(names[0]) {
+// mm_drive_index is where a path or a pattern of Windows has its drive: 0 for `c:/a`, 3 for `//?/c:/a`.
+fn mm_drive_index(parts []string) ?int {
+	if mm_is_drive(parts[0]) {
 		return 0
 	}
-	if names.len > 3 && names[0] == '' && names[1] == '' && names[2] == '?' && mm_is_drive(names[3]) {
+	if parts.len > 3 && parts[0] == '' && parts[1] == '' && parts[2] == '?' && mm_is_drive(parts[3]) {
 		return 3
 	}
-	return -1
+	return none
 }
 
-// match_one ports matchOne.
-fn (m &Minimatch) match_one(file []string, pattern []MmPart) bool {
-	mut row := unsafe { pattern }
+// mm_server_index ports uncHost: where it has the name of its server, before the one of what it shares: 2
+// for `//host/share`, 4 for `//?/UNC/host/share`.
+fn mm_server_index(parts []string) ?int {
+	if parts.len < 4 || parts[0] != '' || parts[1] != '' {
+		return none
+	}
+	index := if parts[2] != '?' {
+		2
+	} else if parts[3].to_lower_ascii() == 'unc' {
+		4
+	} else {
+		return none
+	}
+	if index + 1 >= parts.len || parts[index] in ['', '**'] || parts[index + 1] in ['', '**'] {
+		return none
+	}
+	return index
+}
+
+// mm_root is how many parts are the root of a path or a pattern of Windows (#rootIndex).
+fn mm_root(parts []string) int {
+	if drive := mm_drive_index(parts) {
+		return drive + 1
+	}
+	server := mm_server_index(parts) or { return 0 }
+	return server + 2
+}
+
+// after_root gives where to start to match in the names of a path of Windows and in the parts of a
+// pattern: after a drive, or a server and what it shares, which are the same in any case and with and
+// without the `//?/` before them.
+fn after_root(file []string, row []MmPart) (int, int) {
+	// A wildcard is only a name that is not one of those.
+	mut texts := []string{cap: row.len}
+	for part in row {
+		texts << match part.kind {
+			.text { part.text }
+			.segment { '*' }
+			.globstar { '**' }
+		}
+	}
+	if server := mm_server_index(file) {
+		if index := mm_server_index(texts) {
+			if row[index].kind != .text || row[index + 1].kind != .text {
+				return server, index
+			}
+			if mm_lower(file[server]) == mm_lower(texts[index])
+				&& mm_lower(file[server + 1]) == mm_lower(texts[index + 1]) {
+				return server + 2, index + 2
+			}
+			return 0, 0
+		}
+	}
+	drive := mm_drive_index(file) or { return 0, 0 }
+	index := mm_drive_index(texts) or { return 0, 0 }
+	if file[drive].to_lower_ascii() != texts[index].to_lower_ascii() {
+		return 0, 0
+	}
+	return drive + 1, index + 1
+}
+
+fn mm_lower(text string) string {
+	mut units := []u16{cap: text.len}
+	for r in text.runes() {
+		jsregexp.append_utf16(mut units, u32(r))
+	}
+	mut runes := []rune{cap: units.len}
+	for point in jsregexp.utf16_code_points(jsregexp.js_to_lower(units)) {
+		runes << rune(point)
+	}
+	return runes.string()
+}
+
+// match_row ports #matchRow.
+fn (m &Minimatch) match_row(file []string, row []MmPart) bool {
 	mut file_start := 0
 	mut row_start := 0
 	if m.options.windows {
-		texts := pattern.map(if it.kind == .text { it.text } else { '*' })
-		file_drive := mm_drive_index(file)
-		row_drive := mm_drive_index(texts)
-		if file_drive >= 0 && row_drive >= 0
-			&& file[file_drive].to_lower_ascii() == texts[row_drive].to_lower_ascii() {
-			row = pattern.clone()
-			row[row_drive] = MmPart{
-				text: file[file_drive]
-			}
-			file_start = file_drive
-			row_start = row_drive
-		}
+		file_start, row_start = after_root(file, row)
 	}
 	if row.any(it.kind == .globstar) {
-		return m.match_globstar(file, row, file_start, row_start)
+		return m.match_globstar(file, row[row_start..], file_start)
 	}
-	return m.match_run(file, row, file_start, row_start)
+	return m.match_run(file, row[row_start..], file_start, file.len)
 }
 
-// match_run ports #matchOne.
-fn (m &Minimatch) match_run(file []string, pattern []MmPart, file_start int, pattern_start int) bool {
-	mut i := file_start
-	mut j := pattern_start
-	for i < file.len && j < pattern.len {
-		if !m.part_matches(pattern[j], file[i]) {
+// match_run ports #matchOne: the parts match the names from `start` on, up to `end`.
+fn (m &Minimatch) match_run(file []string, parts []MmPart, start int, end int) bool {
+	last := if end < file.len { end } else { file.len }
+	mut i := start
+	mut j := 0
+	for i < last && j < parts.len {
+		if !m.part_matches(parts[j], file[i]) {
 			return false
 		}
 		i++
 		j++
 	}
-	if i == file.len && j == pattern.len {
-		return true
-	}
-	if i == file.len {
+	if j < parts.len {
 		return m.options.partial
 	}
-	return i == file.len - 1 && file[i] == ''
+	return i == last || (i == last - 1 && file[i] == '')
 }
 
 // hidden tells the names `**` does not go through.
@@ -351,39 +428,36 @@ fn (m &Minimatch) hidden(name string) bool {
 }
 
 struct MmSection {
-	parts []MmPart
 mut:
-	after int // the last place it can be at
+	parts []MmPart
+	need  int // how many parts it and the ones after it have
 }
 
 // match_globstar ports #matchGlobstar.
-fn (m &Minimatch) match_globstar(file []string, pattern []MmPart, file_start int, pattern_start int) bool {
+fn (m &Minimatch) match_globstar(file []string, row []MmPart, start int) bool {
 	mut first := -1
 	mut last := -1
-	for i in pattern_start .. pattern.len {
-		if pattern[i].kind == .globstar {
+	for i, part in row {
+		if part.kind == .globstar {
 			if first < 0 {
 				first = i
 			}
 			last = i
 		}
 	}
-	head := pattern[pattern_start..first]
 	partial := m.options.partial
+	head := row[..first]
 	body := if partial {
-		pattern[first + 1..]
+		row[first + 1..]
+	} else if last > first {
+		row[first + 1..last]
 	} else {
-		pattern[first + 1..if last > first {
-			last
-		} else {
-			first + 1
-		}]
+		[]MmPart{}
 	}
-	tail := if partial { []MmPart{} } else { pattern[last + 1..] }
-	mut index := file_start
+	tail := if partial { []MmPart{} } else { row[last + 1..] }
+	mut index := start
 	if head.len > 0 {
-		end := if index + head.len > file.len { file.len } else { index + head.len }
-		if !m.match_run(file[index..end], head, 0, 0) {
+		if !m.match_run(file, head, index, index + head.len) {
 			return false
 		}
 		index += head.len
@@ -393,90 +467,93 @@ fn (m &Minimatch) match_globstar(file []string, pattern []MmPart, file_start int
 		if tail.len + index > file.len {
 			return false
 		}
-		mut tail_start := file.len - tail.len
-		if m.match_run(file, tail, tail_start, 0) {
+		if m.match_run(file, tail, file.len - tail.len, file.len) {
 			tail_match = tail.len
 		} else {
-			if file[file.len - 1] != '' || index + tail.len == file.len {
-				return false
-			}
-			tail_start--
-			if !m.match_run(file, tail, tail_start, 0) {
+			// `a/**/*` matches `a/b/`: without the empty name.
+			if file.last() != '' || index + tail.len == file.len
+				|| !m.match_run(file, tail, file.len - tail.len - 1, file.len) {
 				return false
 			}
 			tail_match = tail.len + 1
 		}
 	}
+	end := file.len - tail_match
 	if body.len == 0 {
-		mut saw_some := tail_match > 0
-		for i := index; i < file.len - tail_match; i++ {
-			saw_some = true
+		for i in index .. end {
 			if m.hidden(file[i]) {
 				return false
 			}
 		}
-		return partial || saw_some
+		return partial || tail_match > 0 || index < end
 	}
-	mut sections := []MmSection{}
-	mut section := []MmPart{}
+	mut sections := [MmSection{}]
 	for part in body {
 		if part.kind == .globstar {
-			sections << MmSection{
-				parts: section
-			}
-			section = []MmPart{}
+			sections << MmSection{}
 		} else {
-			section << part
+			sections[sections.len - 1].parts << part
 		}
 	}
-	sections << MmSection{
-		parts: section
+	mut need := 0
+	for i := sections.len - 1; i >= 0; i-- {
+		need += sections[i].parts.len
+		sections[i].need = need
 	}
-	// The last place of a section leaves room for the ones after it. minimatch numbers the sums of the
-	// lengths from the end: the place of each section takes the sum of as many sections as there are
-	// after it, but of the first ones.
-	mut sums := [0]
-	for s in sections[..sections.len - 1] {
-		sums << sums.last() + s.parts.len
+	mut walk := MmWalk{
+		file:     file
+		sections: sections
+		end:      end
+		has_tail: tail_match > 0
+		tried:    []int{len: sections.len, init: -1}
 	}
-	length := file.len - tail_match
-	for i in 0 .. sections.len {
-		sections[i].after = length - (sums[sections.len - 1 - i] + sections[i].parts.len)
-	}
-	found, _ := m.match_sections(file, sections, index, 0, 0, tail_match > 0)
+	found, _ := m.match_sections(mut walk, index, 0)
 	return found
 }
 
-// match_sections ports #matchGlobStarBodySections: whether it matches, and whether it is of use to go
-// on looking (`false`, and not `null`, when a name stops `**`).
-fn (m &Minimatch) match_sections(file []string, sections []MmSection, start int, index int, depth int, tail bool) (bool, bool) {
-	if index >= sections.len {
-		mut saw_tail := tail
-		for i := start; i < file.len; i++ {
-			saw_tail = true
-			if m.hidden(file[i]) {
+struct MmWalk {
+	file     []string
+	sections []MmSection
+	end      int // where the names of the sections end
+	has_tail bool
+mut:
+	tried []int // the last place each section was looked at
+}
+
+// match_sections ports #matchGlobStarBodySections: whether the sections from `index` on are in the names
+// from `start` on, and whether it is of use to go on looking (`false`, and not `null`, when a name stops
+// `**`).
+fn (m &Minimatch) match_sections(mut w MmWalk, start int, index int) (bool, bool) {
+	partial := m.options.partial
+	if index >= w.sections.len {
+		if partial {
+			return start >= w.end || (start == w.end - 1 && w.file[start] == ''), true
+		}
+		for i in start .. w.end {
+			if m.hidden(w.file[i]) {
 				return false, true
 			}
 		}
-		return saw_tail, true
+		return w.has_tail || start < w.end, true
 	}
-	section := sections[index]
-	mut at := start
-	for at <= section.after {
-		end := if at + section.parts.len > file.len { file.len } else { at + section.parts.len }
-		if depth < globstar_limit && m.match_run(file[..end], section.parts, at, 0) {
-			found, goes_on := m.match_sections(file, sections, at + section.parts.len, index + 1,
-				depth + 1, tail)
+	section := w.sections[index]
+	after := if partial { w.end } else { w.end - section.need }
+	for at := start; at <= after; at++ {
+		if at <= w.tried[index] {
+			return false, true
+		}
+		w.tried[index] = at
+		if m.match_run(w.file, section.parts, at, at + section.parts.len) && index < globstar_limit {
+			found, goes_on := m.match_sections(mut w, at + section.parts.len, index + 1)
 			if found || !goes_on {
 				return found, goes_on
 			}
 		}
-		if at < file.len && m.hidden(file[at]) {
+		if at < after && m.hidden(w.file[at]) {
 			return false, true
 		}
-		at++
 	}
-	return m.options.partial, m.options.partial
+	return partial, false
 }
 
 // glob_set is globSet of a pattern: its alternatives, without the `!`s before it. A comment and an empty
