@@ -1,0 +1,154 @@
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	151	177	(function () { return 1 }())	end	7	37
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:8:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	188	223	(function () { return 1 }.call(null))	end	8	46
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:9:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	234	274	(function () { return 1 }.apply(null, []))	end	9	51
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:10:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	285	323	(function () { return 1 }['call'](null))	end	10	49
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:12:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	380	419	(function () { return 1 }[`apply`](null))	end	12	50
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	668	684	(function () {}())	end	20	22
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	686	702	(function () {}())	end	21	18
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	814	830	(function () {}())	end	26	35
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	842	886	(function <T>(t: T) { return t }<string>('a'))	end	27	55
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	954	976	(async function () {}())	end	29	33
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	987	1013	(function* () { yield 1 }())	end	30	37
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1114	1139	(function () {} /* c */ ())	end	33	36
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1262	1278	(function () {}())	end	37	28
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1295	1311	(function () {}())	end	38	32
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1528	1558	(function () { return 'ñ𝒳' }())	end	43	42
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:44:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1570	1607	((function () { return 1 }.call)(null))	end	44	49
+tests/rules/@stylistic/wrap-iife/any-prototype/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1822	1848	(function () { return 1 }())	end	49	41
+tests/rules/@stylistic/wrap-iife/any/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	151	177	(function () { return 1 }())	end	7	37
+tests/rules/@stylistic/wrap-iife/any/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	668	684	(function () {}())	end	20	22
+tests/rules/@stylistic/wrap-iife/any/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	686	702	(function () {}())	end	21	18
+tests/rules/@stylistic/wrap-iife/any/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	814	830	(function () {}())	end	26	35
+tests/rules/@stylistic/wrap-iife/any/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	842	886	(function <T>(t: T) { return t }<string>('a'))	end	27	55
+tests/rules/@stylistic/wrap-iife/any/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	954	976	(async function () {}())	end	29	33
+tests/rules/@stylistic/wrap-iife/any/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	987	1013	(function* () { yield 1 }())	end	30	37
+tests/rules/@stylistic/wrap-iife/any/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1114	1139	(function () {} /* c */ ())	end	33	36
+tests/rules/@stylistic/wrap-iife/any/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1262	1278	(function () {}())	end	37	28
+tests/rules/@stylistic/wrap-iife/any/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1295	1311	(function () {}())	end	38	32
+tests/rules/@stylistic/wrap-iife/any/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1528	1558	(function () { return 'ñ𝒳' }())	end	43	42
+tests/rules/@stylistic/wrap-iife/any/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1822	1848	(function () { return 1 }())	end	49	41
+tests/rules/@stylistic/wrap-iife/cases.ts:3:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	57	60	())	end	3	20
+tests/rules/@stylistic/wrap-iife/cases.ts:6:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	135	140	?.())	end	6	22
+tests/rules/@stylistic/wrap-iife/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	151	177	(function () { return 1 }())	end	7	37
+tests/rules/@stylistic/wrap-iife/cases.ts:13:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	455	458	())	end	13	39
+tests/rules/@stylistic/wrap-iife/cases.ts:17:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	616	620	)())	end	17	41
+tests/rules/@stylistic/wrap-iife/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	668	684	(function () {}())	end	20	22
+tests/rules/@stylistic/wrap-iife/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	686	702	(function () {}())	end	21	18
+tests/rules/@stylistic/wrap-iife/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	814	830	(function () {}())	end	26	35
+tests/rules/@stylistic/wrap-iife/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	842	886	(function <T>(t: T) { return t }<string>('a'))	end	27	55
+tests/rules/@stylistic/wrap-iife/cases.ts:28:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	929	943	<string>('a'))	end	28	57
+tests/rules/@stylistic/wrap-iife/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	954	976	(async function () {}())	end	29	33
+tests/rules/@stylistic/wrap-iife/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	987	1013	(function* () { yield 1 }())	end	30	37
+tests/rules/@stylistic/wrap-iife/cases.ts:31:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	1055	1058	())	end	31	45
+tests/rules/@stylistic/wrap-iife/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1114	1139	(function () {} /* c */ ())	end	33	36
+tests/rules/@stylistic/wrap-iife/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1262	1278	(function () {}())	end	37	28
+tests/rules/@stylistic/wrap-iife/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1295	1311	(function () {}())	end	38	32
+tests/rules/@stylistic/wrap-iife/cases.ts:38:60	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	1354	1357	())	end	38	78
+tests/rules/@stylistic/wrap-iife/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1528	1558	(function () { return 'ñ𝒳' }())	end	43	42
+tests/rules/@stylistic/wrap-iife/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1822	1848	(function () { return 1 }())	end	49	41
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:2:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	37	40	)()	end	2	19
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	151	175	(function () { return 1 })	end	7	37
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:14:12	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	494	497	)()	end	14	38
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:16:13	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	575	578	)()	end	16	39
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	668	682	(function () {})	end	20	22
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	686	700	(function () {})	end	21	18
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:24:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	756	770	(function () {})	end	24	19
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	814	828	(function () {})	end	26	35
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	842	873	(function <T>(t: T) { return t })	end	27	55
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	954	974	(async function () {})	end	29	33
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	987	1011	(function* () { yield 1 })	end	30	37
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:32:20	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1092	1103	)() /* b */	end	32	36
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1114	1128	(function () {})	end	33	36
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1262	1276	(function () {})	end	37	28
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1295	1309	(function () {})	end	38	32
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:38:38	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1331	1334	)()	end	38	54
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:39:5	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1364	1388	(function () { return 1 })	end	39	31
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:40:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1427	1430	)()	end	40	35
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:41:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1443	1467	(function () { return 1 })	end	41	35
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:42:15	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1512	1515	)()	end	42	41
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1528	1556	(function () { return 'ñ𝒳' })	end	43	42
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1822	1846	(function () { return 1 })	end	49	41
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:50:8	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1858	1884	(function () { return 'x' })	end	50	36
+tests/rules/@stylistic/wrap-iife/inside-no-prototype/cases.ts:51:17	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1928	1931	)()	end	51	43
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:2:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	37	40	)()	end	2	19
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:5:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	106	118	).call(null)	end	5	28
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	151	175	(function () { return 1 })	end	7	37
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:8:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	188	212	(function () { return 1 })	end	8	46
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:9:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	234	258	(function () { return 1 })	end	9	51
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:10:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	285	309	(function () { return 1 })	end	10	49
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:12:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	380	404	(function () { return 1 })	end	12	50
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:14:12	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	494	497	)()	end	14	38
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:16:13	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	575	578	)()	end	16	39
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	668	682	(function () {})	end	20	22
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	686	700	(function () {})	end	21	18
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:24:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	756	770	(function () {})	end	24	19
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	814	828	(function () {})	end	26	35
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	842	873	(function <T>(t: T) { return t })	end	27	55
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	954	974	(async function () {})	end	29	33
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	987	1011	(function* () { yield 1 })	end	30	37
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:32:20	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1092	1103	)() /* b */	end	32	36
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1114	1128	(function () {})	end	33	36
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1262	1276	(function () {})	end	37	28
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1295	1309	(function () {})	end	38	32
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:38:38	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1331	1334	)()	end	38	54
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:39:5	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1364	1388	(function () { return 1 })	end	39	31
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:40:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1427	1430	)()	end	40	35
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:41:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1443	1467	(function () { return 1 })	end	41	35
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:42:15	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1512	1515	)()	end	42	41
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1528	1556	(function () { return 'ñ𝒳' })	end	43	42
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:44:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1571	1595	(function () { return 1 })	end	44	49
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:47:13	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1744	1757	)?.call(null)	end	47	49
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1822	1846	(function () { return 1 })	end	49	41
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:50:8	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1858	1884	(function () { return 'x' })	end	50	36
+tests/rules/@stylistic/wrap-iife/inside-prototype/cases.ts:51:17	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1928	1931	)()	end	51	43
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:2:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	37	40	)()	end	2	19
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	151	175	(function () { return 1 })	end	7	37
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:14:12	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	494	497	)()	end	14	38
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:16:13	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	575	578	)()	end	16	39
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	668	682	(function () {})	end	20	22
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	686	700	(function () {})	end	21	18
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:24:3	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	756	770	(function () {})	end	24	19
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	814	828	(function () {})	end	26	35
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	842	873	(function <T>(t: T) { return t })	end	27	55
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	954	974	(async function () {})	end	29	33
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	987	1011	(function* () { yield 1 })	end	30	37
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:32:20	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1092	1103	)() /* b */	end	32	36
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1114	1128	(function () {})	end	33	36
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1262	1276	(function () {})	end	37	28
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1295	1309	(function () {})	end	38	32
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:38:38	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1331	1334	)()	end	38	54
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:39:5	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1364	1388	(function () { return 1 })	end	39	31
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:40:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1427	1430	)()	end	40	35
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:41:9	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1443	1467	(function () { return 1 })	end	41	35
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:42:15	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1512	1515	)()	end	42	41
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1528	1556	(function () { return 'ñ𝒳' })	end	43	42
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1822	1846	(function () { return 1 })	end	49	41
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:50:8	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1858	1884	(function () { return 'x' })	end	50	36
+tests/rules/@stylistic/wrap-iife/inside/cases.ts:51:17	@stylistic/wrap-iife	wrapExpression	Wrap only the function expression in parens.	fix	1928	1931	)()	end	51	43
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:3:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	57	60	())	end	3	20
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:4:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	77	89	.call(null))	end	4	29
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:6:2	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	135	140	?.())	end	6	22
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:7:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	151	177	(function () { return 1 }())	end	7	37
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:8:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	188	223	(function () { return 1 }.call(null))	end	8	46
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:9:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	234	274	(function () { return 1 }.apply(null, []))	end	9	51
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:10:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	285	323	(function () { return 1 }['call'](null))	end	10	49
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:12:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	380	419	(function () { return 1 }[`apply`](null))	end	12	50
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:13:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	455	458	())	end	13	39
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:17:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	616	620	)())	end	17	41
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:20:6	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	668	684	(function () {}())	end	20	22
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:21:2	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	686	702	(function () {}())	end	21	18
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:26:19	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	814	830	(function () {}())	end	26	35
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:27:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	842	886	(function <T>(t: T) { return t }<string>('a'))	end	27	55
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:28:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	929	943	<string>('a'))	end	28	57
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:29:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	954	976	(async function () {}())	end	29	33
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:30:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	987	1013	(function* () { yield 1 }())	end	30	37
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:31:11	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	1055	1058	())	end	31	45
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:33:11	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1114	1139	(function () {} /* c */ ())	end	33	36
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:37:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1262	1278	(function () {}())	end	37	28
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:38:16	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1295	1311	(function () {}())	end	38	32
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:38:60	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	1354	1357	())	end	38	78
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:43:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1528	1558	(function () { return 'ñ𝒳' }())	end	43	42
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:44:12	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1570	1607	((function () { return 1 }.call)(null))	end	44	49
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:45:12	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	1644	1656	.call(null))	end	45	49
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:48:12	@stylistic/wrap-iife	moveInvocation	Move the invocation into the parens that contain the function.	fix	1794	1807	?.call(null))	end	48	50
+tests/rules/@stylistic/wrap-iife/outside-prototype/cases.ts:49:15	@stylistic/wrap-iife	wrapInvocation	Wrap an immediate function invocation in parentheses.	fix	1822	1848	(function () { return 1 }())	end	49	41
