@@ -1,3 +1,11 @@
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow-regexes/cases.ts:11:24	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	11	33
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow-regexes/cases.ts:11:35	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	11	46
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow-regexes/cases.ts:11:48	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	11	56
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow-regexes/cases.ts:13:61	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	13	87
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow-regexes/cases.ts:13:89	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	13	96
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow-regexes/cases.ts:14:24	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	14	77
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow-regexes/cases.ts:14:109	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	14	129
+tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow-regexes/cases.ts:19:43	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	19	69
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow/cases.ts:73:17	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	73	28
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow/cases.ts:73:52	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	73	68
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/allow/cases.ts:73:96	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	73	118
@@ -235,7 +243,6 @@ tests/rules/@typescript-eslint/prefer-readonly-parameter-types/grammar/cases.ts:
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/grammar/cases.ts:36:3	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	36	49
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/mapped-modifiers/cases.ts:20:3	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	20	35
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/mapped-modifiers/cases.ts:29:3	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	29	19
-tests/rules/@typescript-eslint/prefer-readonly-parameter-types/mapped-modifiers/cases.ts:33:3	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	33	54
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/mapped-modifiers/cases.ts:35:3	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	35	25
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/mapped-modifiers/cases.ts:37:3	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	37	80
 tests/rules/@typescript-eslint/prefer-readonly-parameter-types/mapped-modifiers/cases.ts:62:3	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	62	20

@@ -2,7 +2,7 @@
 // the named character references of src/compiler/phases/1-parse/utils/entities.js in their
 // order (decode_character_references tries them in that order: the first that matches wins), and
 // the reserved words of src/utils.js (read_identifier rejects them); and the implicit variables of
-// @typescript-eslint/scope-manager 8.72.2's global scope.
+// @typescript-eslint/scope-manager 8.77.0's global scope.
 //
 //   node tools/gen_svelte_tables.mjs svelte/tables.v && v fmt -w svelte/tables.v
 import fs from 'node:fs';

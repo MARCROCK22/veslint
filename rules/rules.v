@@ -1200,6 +1200,9 @@ pub const perfectionist_sort_constructor_parameters = 'perfectionist/sort-constr
 pub const perfectionist_sort_jsx_props = 'perfectionist/sort-jsx-props'
 pub const perfectionist_sort_objects = 'perfectionist/sort-objects'
 pub const perfectionist_sort_modules = 'perfectionist/sort-modules'
+pub const no_unsafe_class_instance_assignment = '@typescript-eslint/no-unsafe-class-instance-assignment'
+pub const no_unsafe_operand = '@typescript-eslint/no-unsafe-operand'
+pub const no_unused_destructure_type_properties = '@typescript-eslint/no-unused-destructure-type-properties'
 pub const vue_no_deprecated_html_elements = 'vue/no-deprecated-html-elements'
 pub const vue_no_dollar_el = 'vue/no-dollar-el'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
@@ -1581,6 +1584,7 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
 	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
 	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
+	no_unsafe_class_instance_assignment, no_unsafe_operand, no_unused_destructure_type_properties,
 	vue_no_deprecated_html_elements, vue_no_dollar_el]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
@@ -1943,7 +1947,7 @@ fn first_indexes(list []string) map[string]int {
 }
 
 // default_options are the default options of each rule (`defaultOptions` of typescript-eslint
-// 8.72.2, as JSON). For the rules that do not read options (see check_options), veslint only
+// 8.77.0, as JSON). For the rules that do not read options (see check_options), veslint only
 // applies these.
 pub const default_options = {
 	no_floating_promises:                                   '[{"allowForKnownSafeCalls":[],"allowForKnownSafePromises":[],"checkThenables":false,"ignoreIIFE":false,"ignoreVoid":true}]'
@@ -2004,7 +2008,7 @@ pub const default_options = {
 	consistent_return:                                      '[{"treatUndefinedAsUnspecified":false}]'
 	prefer_destructuring:                                   '[{"AssignmentExpression":{"array":true,"object":true},"VariableDeclarator":{"array":true,"object":true}},{}]'
 	prefer_readonly:                                        '[{"onlyInlineLambdas":false}]'
-	strict_boolean_expressions:                             '[{"allowAny":false,"allowNullableBoolean":false,"allowNullableEnum":false,"allowNullableNumber":false,"allowNullableObject":true,"allowNullableString":false,"allowNumber":true,"allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing":false,"allowString":true}]'
+	strict_boolean_expressions:                             '[{"allowAny":false,"allowEnum":false,"allowNullableBoolean":false,"allowNullableEnum":false,"allowNullableNumber":false,"allowNullableObject":true,"allowNullableString":false,"allowNumber":true,"allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing":false,"allowString":true}]'
 	no_unnecessary_type_parameters:                         '[]'
 	naming_convention:                                      '[{"format":["camelCase"],"leadingUnderscore":"allow","selector":"default","trailingUnderscore":"allow"},{"format":["camelCase","PascalCase"],"selector":"import"},{"format":["camelCase","UPPER_CASE"],"leadingUnderscore":"allow","selector":"variable","trailingUnderscore":"allow"},{"format":["PascalCase"],"selector":"typeLike"}]'
 	no_duplicate_enum_values:                               '[]'
@@ -2022,7 +2026,7 @@ pub const default_options = {
 	no_misused_new:                                         '[]'
 	no_useless_empty_export:                                '[]'
 	no_extraneous_class:                                    '[{"allowConstructorOnly":false,"allowEmpty":false,"allowStaticOnly":false,"allowWithDecorator":false}]'
-	adjacent_overload_signatures:                           '[]'
+	adjacent_overload_signatures:                           '[{"ignoreAccessors":false}]'
 	no_dupe_class_members:                                  '[]'
 	class_literal_property_style:                           '["fields"]'
 	no_empty_function:                                      '[{"allow":[]}]'
@@ -3126,6 +3130,9 @@ pub const default_options = {
 	perfectionist_sort_jsx_props:                           '[]'
 	perfectionist_sort_objects:                             '[]'
 	perfectionist_sort_modules:                             '[]'
+	no_unsafe_class_instance_assignment:                    '[]'
+	no_unsafe_operand:                                      '[]'
+	no_unused_destructure_type_properties:                  '[]'
 	vue_no_deprecated_html_elements:                        '[]'
 	vue_no_dollar_el:                                       '[]'
 }
@@ -4529,6 +4536,9 @@ pub fn message(rule string, finding Finding) string {
 		perfectionist_sort_jsx_props { pfjx_messages }
 		perfectionist_sort_objects { pfob_messages }
 		perfectionist_sort_modules { pfmo_messages }
+		no_unsafe_class_instance_assignment { nucia_messages }
+		no_unsafe_operand { nuop_messages }
+		no_unused_destructure_type_properties { nudt_messages }
 		vue_no_deprecated_html_elements { vndhe_messages }
 		vue_no_dollar_el { vnde_messages }
 		else { map[string]string{} }
@@ -8462,6 +8472,15 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		perfectionist_sort_modules {
 			return c.lint_perfectionist_sort_modules(root, abs_path, mut stats)!
+		}
+		no_unsafe_class_instance_assignment {
+			return c.lint_no_unsafe_class_instance_assignment(root, abs_path, mut stats)!
+		}
+		no_unsafe_operand {
+			return c.lint_no_unsafe_operand(root, abs_path, mut stats)!
+		}
+		no_unused_destructure_type_properties {
+			return c.lint_no_unused_destructure_type_properties(root, abs_path, mut stats)!
 		}
 		vue_no_deprecated_html_elements {
 			return c.lint_vue_no_deprecated_html_elements(root, abs_path, mut stats)!

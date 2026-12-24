@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/no-unnecessary-type-parameters", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/no-unnecessary-type-parameters.test.ts"],
+{"rule": "@typescript-eslint/no-unnecessary-type-parameters", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/no-unnecessary-type-parameters.test.ts"],
 "messages": {"replaceUsagesWithConstraint":"Replace all usages of type parameter with its constraint.","sole":"Type parameter {{name}} is {{uses}} in the {{descriptor}} signature."},
 "cases": [
 {"id":"no-unnecessary-type-parameters/v0","kind":"valid","code":"\ntype Tree<T> = { value: T; children: Tree<T>[] };\ndeclare function build<R>(make: () => R): R;\n\nconst mapTree =\n  <T, U>(fn: (value: T) => U) =>\n  (tree: Tree<T>) =>\n    build<Tree<U>>(() => ({\n      value: fn(tree.value),\n      children: tree.children.map(mapTree(fn)),\n    }));\n    ","file":"file.ts","tsconfig":"tsconfig.json","via":"service"},

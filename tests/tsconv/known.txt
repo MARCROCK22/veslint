@@ -15,7 +15,6 @@ tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts	`awai
 tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 tests/rules/@typescript-eslint/restrict-template-expressions/await-outside-async/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 tests/scope/await-outside.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
-tests/scope/patterns-invalid.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/0011a62ef8dd94fd.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/02610384a37b5acb.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/074b37d68dd15492.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly

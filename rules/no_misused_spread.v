@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse, handle_kind }
 import treesitter { named_children, node_kind, node_parent, nodes_of_kind, position_of }
 
-// Port of the `no-misused-spread` rule of typescript-eslint 8.72.2, with its `allow` option (bare
+// Port of the `no-misused-spread` rule of typescript-eslint 8.77.0, with its `allow` option (bare
 // names and `from: "lib"` specifiers) and its `addAwait` and `replaceMapSpreadInObject` suggestions.
 
 const nms_messages = {

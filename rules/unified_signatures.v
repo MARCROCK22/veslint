@@ -5,7 +5,7 @@ import offsets
 import time
 import treesitter { has_child_kind, named_children, node_field, node_kind, node_parent, node_start }
 
-// Port of the `unified-signatures` rule of typescript-eslint 8.72.2, with its options
+// Port of the `unified-signatures` rule of typescript-eslint 8.77.0, with its options
 // `ignoreDifferentlyNamedParameters` and `ignoreOverloadsWithDifferentJSDoc`.
 
 const us_messages = {

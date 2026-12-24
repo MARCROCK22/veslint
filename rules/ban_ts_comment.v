@@ -5,7 +5,7 @@ import jsregexp
 import regexpp
 import time
 
-// Port of the `ban-ts-comment` rule of typescript-eslint 8.72.2, with its options
+// Port of the `ban-ts-comment` rule of typescript-eslint 8.77.0, with its options
 // `minimumDescriptionLength`, `ts-check`, `ts-expect-error`, `ts-ignore` and `ts-nocheck` (true,
 // false, 'allow-with-description' or `{ descriptionFormat }`) and its suggestion to replace
 // `@ts-ignore` with `@ts-expect-error`. The regular expressions run on the UTF-16 units of the

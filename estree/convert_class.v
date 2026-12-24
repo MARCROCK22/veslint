@@ -20,7 +20,8 @@ fn (mut c Converter) class(s C.vt_node, declaration bool, ctx Ctx) int {
 		c.plist(body, .body, c.class_members(b.n))
 		c.pnode(i, .body, body)
 	}
-	c.pbool(i, .declare_, ctx.declare)
+	// `@a declare class {}` (TypeScript's rows only): the `declare` is a token of the class.
+	c.pbool(i, .declare_, ctx.declare || has_tok(kids, 'declare'))
 	c.plist(i, .decorators, fields_of(kids, 'decorator').map(c.decorator(it.n)))
 	if name := field_of(kids, 'name') {
 		c.pnode(i, .id, c.ident(name.n))
