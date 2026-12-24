@@ -1152,6 +1152,25 @@ pub const react_hooks_gating = 'react-hooks/gating'
 pub const react_hooks_rule_suppression = 'react-hooks/rule-suppression'
 pub const react_hooks_fbt = 'react-hooks/fbt'
 pub const react_hooks_component_hook_factories = 'react-hooks/component-hook-factories'
+pub const stylistic_curly_newline = '@stylistic/curly-newline'
+pub const stylistic_generator_star_spacing = '@stylistic/generator-star-spacing'
+pub const stylistic_indent_binary_ops = '@stylistic/indent-binary-ops'
+pub const stylistic_line_comment_position = '@stylistic/line-comment-position'
+pub const stylistic_linebreak_style = '@stylistic/linebreak-style'
+pub const stylistic_lines_around_comment = '@stylistic/lines-around-comment'
+pub const stylistic_max_len = '@stylistic/max-len'
+pub const stylistic_max_statements_per_line = '@stylistic/max-statements-per-line'
+pub const stylistic_multiline_comment_style = '@stylistic/multiline-comment-style'
+pub const stylistic_newline_per_chained_call = '@stylistic/newline-per-chained-call'
+pub const stylistic_no_confusing_arrow = '@stylistic/no-confusing-arrow'
+pub const stylistic_no_mixed_operators = '@stylistic/no-mixed-operators'
+pub const stylistic_no_multiple_empty_lines = '@stylistic/no-multiple-empty-lines'
+pub const stylistic_no_tabs = '@stylistic/no-tabs'
+pub const stylistic_operator_linebreak = '@stylistic/operator-linebreak'
+pub const stylistic_padded_blocks = '@stylistic/padded-blocks'
+pub const stylistic_padding_line_between_statements = '@stylistic/padding-line-between-statements'
+pub const stylistic_wrap_iife = '@stylistic/wrap-iife'
+pub const stylistic_wrap_regex = '@stylistic/wrap-regex'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1513,7 +1532,7 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops, stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment, stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style, stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators, stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak, stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife, stylistic_wrap_regex]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1832,7 +1851,7 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops, stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment, stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style, stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators, stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak, stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife, stylistic_wrap_regex]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2991,6 +3010,25 @@ pub const default_options = {
 	react_hooks_rule_suppression:                           '[]'
 	react_hooks_fbt:                                        '[]'
 	react_hooks_component_hook_factories:                   '[]'
+	stylistic_curly_newline: '[]'
+	stylistic_generator_star_spacing: '[{"before":true,"after":false}]'
+	stylistic_indent_binary_ops: '[2]'
+	stylistic_line_comment_position: '["above"]'
+	stylistic_linebreak_style: '["unix"]'
+	stylistic_lines_around_comment: '[{"beforeBlockComment":true}]'
+	stylistic_max_len: '[{"code":80,"tabWidth":4}]'
+	stylistic_max_statements_per_line: '[{"max":1}]'
+	stylistic_multiline_comment_style: '["starred-block"]'
+	stylistic_newline_per_chained_call: '[{"ignoreChainWithDepth":2}]'
+	stylistic_no_confusing_arrow: '[{"allowParens":true,"onlyOneSimpleParam":false}]'
+	stylistic_no_mixed_operators: '[{"groups":[["+","-","*","/","%","**"],["&","|","^","~","<<",">>",">>>"],["==","!=","===","!==",">",">=","<","<="],["&&","||"],["in","instanceof"]],"allowSamePrecedence":true}]'
+	stylistic_no_multiple_empty_lines: '[{"max":2}]'
+	stylistic_no_tabs: '[{"allowIndentationTabs":false}]'
+	stylistic_operator_linebreak: '[null]'
+	stylistic_padded_blocks: '["always",{"allowSingleLineBlocks":false}]'
+	stylistic_padding_line_between_statements: '[]'
+	stylistic_wrap_iife: '["outside",{"functionPrototypeMethods":false}]'
+	stylistic_wrap_regex: '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4343,6 +4381,25 @@ pub fn message(rule string, finding Finding) string {
 		react_hooks_rule_suppression { rcc_messages }
 		react_hooks_fbt { rcc_messages }
 		react_hooks_component_hook_factories { rcc_messages }
+		stylistic_curly_newline { sscn_messages }
+		stylistic_generator_star_spacing { sgss_messages }
+		stylistic_indent_binary_ops { sibo_messages }
+		stylistic_line_comment_position { slcp_messages }
+		stylistic_linebreak_style { slbs_messages }
+		stylistic_lines_around_comment { slac_messages }
+		stylistic_max_len { smxl_messages }
+		stylistic_max_statements_per_line { smsl_messages }
+		stylistic_multiline_comment_style { smcs_messages }
+		stylistic_newline_per_chained_call { snpc_messages }
+		stylistic_no_confusing_arrow { snca_messages }
+		stylistic_no_mixed_operators { snmo_messages }
+		stylistic_no_multiple_empty_lines { snme_messages }
+		stylistic_no_tabs { sntab_messages }
+		stylistic_operator_linebreak { solb_messages }
+		stylistic_padded_blocks { spbl_messages }
+		stylistic_padding_line_between_statements { spls_messages }
+		stylistic_wrap_iife { swif_messages }
+		stylistic_wrap_regex { swrx_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8127,6 +8184,63 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		react_hooks_component_hook_factories {
 			return c.lint_react_hooks_component_hook_factories(root, abs_path, mut stats)!
+		}
+		stylistic_curly_newline {
+			return c.lint_stylistic_curly_newline(root, abs_path, mut stats)!
+		}
+		stylistic_generator_star_spacing {
+			return c.lint_stylistic_generator_star_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_indent_binary_ops {
+			return c.lint_stylistic_indent_binary_ops(root, abs_path, mut stats)!
+		}
+		stylistic_line_comment_position {
+			return c.lint_stylistic_line_comment_position(root, abs_path, mut stats)!
+		}
+		stylistic_linebreak_style {
+			return c.lint_stylistic_linebreak_style(root, abs_path, mut stats)!
+		}
+		stylistic_lines_around_comment {
+			return c.lint_stylistic_lines_around_comment(root, abs_path, mut stats)!
+		}
+		stylistic_max_len {
+			return c.lint_stylistic_max_len(root, abs_path, mut stats)!
+		}
+		stylistic_max_statements_per_line {
+			return c.lint_stylistic_max_statements_per_line(root, abs_path, mut stats)!
+		}
+		stylistic_multiline_comment_style {
+			return c.lint_stylistic_multiline_comment_style(root, abs_path, mut stats)!
+		}
+		stylistic_newline_per_chained_call {
+			return c.lint_stylistic_newline_per_chained_call(root, abs_path, mut stats)!
+		}
+		stylistic_no_confusing_arrow {
+			return c.lint_stylistic_no_confusing_arrow(root, abs_path, mut stats)!
+		}
+		stylistic_no_mixed_operators {
+			return c.lint_stylistic_no_mixed_operators(root, abs_path, mut stats)!
+		}
+		stylistic_no_multiple_empty_lines {
+			return c.lint_stylistic_no_multiple_empty_lines(root, abs_path, mut stats)!
+		}
+		stylistic_no_tabs {
+			return c.lint_stylistic_no_tabs(root, abs_path, mut stats)!
+		}
+		stylistic_operator_linebreak {
+			return c.lint_stylistic_operator_linebreak(root, abs_path, mut stats)!
+		}
+		stylistic_padded_blocks {
+			return c.lint_stylistic_padded_blocks(root, abs_path, mut stats)!
+		}
+		stylistic_padding_line_between_statements {
+			return c.lint_stylistic_padding_line_between_statements(root, abs_path, mut stats)!
+		}
+		stylistic_wrap_iife {
+			return c.lint_stylistic_wrap_iife(root, abs_path, mut stats)!
+		}
+		stylistic_wrap_regex {
+			return c.lint_stylistic_wrap_regex(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
