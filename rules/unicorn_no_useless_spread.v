@@ -146,9 +146,11 @@ fn (mut c Checker) unus_conditional_push_spread(mut ctx UnCtx, conditional int) 
 	receiver := t.node(t.node(call, .callee)?, .object)?
 	if elements.any(it < 0 || t.typ(it) == .spread_element)
 		|| t.typ(un_unwrap_ts_expression(t, receiver)) != .identifier
-		|| !c.un_is_array(mut ctx, receiver) || unb_has_possible_side_effect(t, test) || 
+		|| !c.un_is_array(mut ctx, receiver) || unb_has_possible_side_effect(t, test) {
+		return none
+	}
 	// Evaluating JSX can call a factory before the method lookup in the suggested `if`.
-	unb_contains_type(t, test, [.jsx_element, .jsx_fragment]) {
+	if unb_contains_type(t, test, [.jsx_element, .jsx_fragment]) {
 		return none
 	}
 	finding := Finding{
