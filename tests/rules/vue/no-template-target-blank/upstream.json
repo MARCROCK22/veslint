@@ -1,4 +1,4 @@
-{"rule": "vue/no-template-target-blank", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-template-target-blank.test.ts"],
+{"rule": "vue/no-template-target-blank", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-template-target-blank.test.ts"],
 "messages": {"missingRel":"Using target=\"_blank\" without rel=\"noopener noreferrer\" is a security risk."},
 "cases": [
 {"id":"no-template-target-blank/v0","kind":"valid","code":"<template><a>link</a></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

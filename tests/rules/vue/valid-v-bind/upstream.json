@@ -1,4 +1,4 @@
-{"rule": "vue/valid-v-bind", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-v-bind.test.ts"],
+{"rule": "vue/valid-v-bind", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-v-bind.test.ts"],
 "messages": {"unsupportedModifier":"'v-bind' directives don't support the modifier '{{name}}'.","expectedValue":"'v-bind' directives require an attribute value."},
 "cases": [
 {"id":"valid-v-bind/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

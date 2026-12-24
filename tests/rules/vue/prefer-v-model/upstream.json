@@ -1,4 +1,4 @@
-{"rule": "vue/prefer-v-model", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/prefer-v-model.test.ts"],
+{"rule": "vue/prefer-v-model", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/prefer-v-model.test.ts"],
 "messages": {"preferVModel":"Prefer `{{ vModelName }}` over the `:{{ propName }}`/`@update:{{ eventName }}` pair.","replaceWithVModel":"Replace with `{{ vModelName }}`."},
 "cases": [
 {"id":"prefer-v-model/v0","kind":"valid","code":"<template><my-component v-model=\"foo\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

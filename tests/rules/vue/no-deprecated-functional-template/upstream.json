@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-functional-template", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-functional-template.test.ts"],
+{"rule": "vue/no-deprecated-functional-template", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-functional-template.test.ts"],
 "messages": {"unexpected":"The `functional` template is deprecated."},
 "cases": [
 {"id":"no-deprecated-functional-template/v0","kind":"valid","code":"<template></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2019},"sfc":true,"script":"none"},

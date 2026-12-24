@@ -1,4 +1,4 @@
-{"rule": "vue/valid-v-text", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-v-text.test.ts"],
+{"rule": "vue/valid-v-text", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-v-text.test.ts"],
 "messages": {"unexpectedArgument":"'v-text' directives require no argument.","unexpectedModifier":"'v-text' directives require no modifier.","expectedValue":"'v-text' directives require an attribute value."},
 "cases": [
 {"id":"valid-v-text/v0","kind":"valid","code":"test","filename":"test.js","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":false,"script":"js"},

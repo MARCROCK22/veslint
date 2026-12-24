@@ -1,4 +1,4 @@
-{"rule": "vue/no-import-compiler-macros", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-import-compiler-macros.test.ts"],
+{"rule": "vue/no-import-compiler-macros", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-import-compiler-macros.test.ts"],
 "messages": {"noImportCompilerMacros":"'{{name}}' is a compiler macro and doesn't need to be imported.","onlyValidInScriptSetup":"'{{name}}' is a compiler macro and can only be used inside <script setup>."},
 "cases": [
 {"id":"no-import-compiler-macros/v0","kind":"valid","code":"\n      <script setup>\n      import { ref, computed } from 'vue'\n      import { someFunction } from '@vue/runtime-core'\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

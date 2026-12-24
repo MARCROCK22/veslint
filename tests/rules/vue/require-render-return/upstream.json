@@ -1,4 +1,4 @@
-{"rule": "vue/require-render-return", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-render-return.test.ts"],
+{"rule": "vue/require-render-return", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-render-return.test.ts"],
 "messages": {"expectedReturn":"Expected to return a value in render function."},
 "cases": [
 {"id":"require-render-return/v0","kind":"valid","code":"Vue.component('test', {\n        ...foo,\n        render() {\n          return {}\n        }\n      })","parser":"espree","parserOptions":{"ecmaFeatures":{"jsx":true}},"languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

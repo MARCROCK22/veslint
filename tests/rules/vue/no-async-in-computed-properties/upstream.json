@@ -1,4 +1,4 @@
-{"rule": "vue/no-async-in-computed-properties", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-async-in-computed-properties.test.ts"],
+{"rule": "vue/no-async-in-computed-properties", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-async-in-computed-properties.test.ts"],
 "messages": {"unexpectedInFunction":"Unexpected {{expressionName}} in computed function.","unexpectedInProperty":"Unexpected {{expressionName}} in \"{{propertyName}}\" computed property."},
 "cases": [
 {"id":"no-async-in-computed-properties/v0","kind":"valid","code":"\n        export default {\n          computed: {\n            foo: function () {\n              return;\n            },\n          }\n        }\n      ","filename":"test.vue","parser":"espree","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":false,"script":"js"},

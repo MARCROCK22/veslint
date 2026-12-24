@@ -1,4 +1,4 @@
-{"rule": "vue/require-direct-export", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-direct-export.test.ts"],
+{"rule": "vue/require-direct-export", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-direct-export.test.ts"],
 "messages": {"expectedDirectExport":"Expected the component literal to be directly exported."},
 "cases": [
 {"id":"require-direct-export/v0","kind":"valid","code":"","filename":"test.vue","parser":"espree","parserOptions":{"ecmaFeatures":{"jsx":true}},"languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

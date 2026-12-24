@@ -1,4 +1,4 @@
-{"rule": "vue/require-typed-object-prop", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-typed-object-prop.test.ts"],
+{"rule": "vue/require-typed-object-prop", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-typed-object-prop.test.ts"],
 "messages": {"expectedTypeAnnotation":"Expected type annotation on object prop.","addTypeAnnotation":"Add `{{ type }}` type annotation."},
 "cases": [
 {"id":"require-typed-object-prop/v0","kind":"valid","code":"\n      <script lang=\"ts\">\n      export default {\n        props: {}\n      }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","parserOptions":{"parser":"@typescript-eslint/parser"},"languageOptions":{"ecmaVersion":6,"sourceType":"module"},"sfc":true,"script":"ts"},

@@ -1,4 +1,4 @@
-{"rule": "vue/multi-word-component-names", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/multi-word-component-names.test.ts"],
+{"rule": "vue/multi-word-component-names", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/multi-word-component-names.test.ts"],
 "messages": {"unexpected":"Component name \"{{value}}\" should always be multi-word."},
 "cases": [
 {"id":"multi-word-component-names/v0","kind":"valid","code":"","filename":"App.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

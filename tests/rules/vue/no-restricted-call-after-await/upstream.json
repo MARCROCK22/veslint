@@ -1,4 +1,4 @@
-{"rule": "vue/no-restricted-call-after-await", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-restricted-call-after-await.test.ts"],
+{"rule": "vue/no-restricted-call-after-await", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-restricted-call-after-await.test.ts"],
 "messages": {"restricted":"{{message}}"},
 "cases": [
 {"id":"no-restricted-call-after-await/v0","kind":"valid","code":"\n      <script>\n      import { useI18n } from 'vue-i18n'\n      export default {\n        async setup() {\n          const { t } = useI18n({ })\n          return { t }\n        }\n      }\n      </script>\n      ","options":[{"module":"vue-i18n","path":"useI18n"}],"filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

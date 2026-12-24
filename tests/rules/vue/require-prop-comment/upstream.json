@@ -1,4 +1,4 @@
-{"rule": "vue/require-prop-comment", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-prop-comment.test.ts"],
+{"rule": "vue/require-prop-comment", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-prop-comment.test.ts"],
 "messages": {"requireAnyComment":"The \"{{name}}\" property should have a comment.","requireLineComment":"The \"{{name}}\" property should have a line comment.","requireBlockComment":"The \"{{name}}\" property should have a block comment.","requireJSDocComment":"The \"{{name}}\" property should have a JSDoc comment."},
 "cases": [
 {"id":"require-prop-comment/v0","kind":"valid","code":"\n      <script setup>\n      export default defineComponent({\n        props: {\n          /** JSDoc comment */\n          a: Number,\n        }\n      })\n      </script>\n    ","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},
