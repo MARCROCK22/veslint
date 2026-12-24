@@ -1,0 +1,138 @@
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:13:23	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	577	578	{"a"}	end	13	24
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:17:51	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	802	805	{"w"}	end	17	54
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:23:13	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1057	1076	 {"text "}&amp;{" more"}\n  	end	24	3
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:27:10	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1114	1122	 {"text"}\n  	end	28	3
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:28:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1130	1143	\n  {"// text"}\n  	end	30	3
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1312	1324	{"x &quot; y"}	end	33	39
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:42	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1327	1336	{"x \\"y\\" z"}	end	33	51
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:54	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1339	1345	{"it's"}	end	33	60
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:63	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1348	1353	{"a\\\\b"}	end	33	68
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:71	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1356	1359	{"é"}	end	33	74
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:77	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1362	1364	{""}	end	33	79
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:34:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1424	1428	{"one "}	end	34	29
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:34:34	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1433	1439	{" three"}	end	34	40
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:35:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	end	36	8
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:36:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	end	37	8
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:37:9	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1509	1543	\n  {"one"}\n  {"two \\"x\\" 'y' `z`"}\n\n  {"three"}\n	end	42	1
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:43:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1575	1576	{"x"}	end	43	26
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:43:30	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1580	1587	{"y &lt; "}	end	43	37
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:3:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	79	86	"bar"	end	3	34
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:3:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	87	95	text	end	3	43
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:4:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	129	136	"bar"	end	4	34
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:4:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	137	145	text	end	4	43
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:5:62	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	214	227	a "quote"	end	5	75
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:10:23	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	426	433	<b />	end	10	30
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:13:34	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	588	593	c	end	13	39
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:14:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	627	631	""	end	14	31
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:14:46	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	646	653	" a "	end	14	53
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:14:54	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	654	658		end	14	58
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:17:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	778	783	"x"	end	17	32
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:17:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	786	791	"y"	end	17	40
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:17:43	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	794	799	"z"	end	17	48
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:28:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1122	1130	é 𝒜	end	28	11
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:30:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1143	1156	https://x	end	30	16
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:30:17	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1157	1163	//	end	30	23
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:33:82	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1367	1371	""	end	33	86
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:33:104	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1389	1395	"en"	end	33	110
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:43:37	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1587	1592	z	end	43	42
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:44:28	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1624	1629	a	end	44	33
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:3:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	79	86	"bar"	end	3	34
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:4:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	129	136	"bar"	end	4	34
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:13:23	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	577	578	{"a"}	end	13	24
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:14:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	627	631	""	end	14	31
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:14:46	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	646	653	" a "	end	14	53
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:17:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	778	783	"x"	end	17	32
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:17:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	786	791	"y"	end	17	40
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:17:43	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	794	799	"z"	end	17	48
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:23:13	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1057	1076	 {"text "}&amp;{" more"}\n  	end	24	3
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:27:10	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1114	1122	 {"text"}\n  	end	28	3
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:28:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1130	1143	\n  {"// text"}\n  	end	30	3
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:33:82	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1367	1371	""	end	33	86
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:33:104	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1389	1395	"en"	end	33	110
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:34:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1424	1428	{"one "}	end	34	29
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:34:34	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1433	1439	{" three"}	end	34	40
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:37:9	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1509	1543	\n  {"one"}\n  {"two \\"x\\" 'y' `z`"}\n\n  {"three"}\n	end	42	1
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:43:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1575	1576	{"x"}	end	43	26
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:43:30	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1580	1587	{"y &lt; "}	end	43	37
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:13:23	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	589	590	{"a"}	end	13	24
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:17:51	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	818	821	{"w"}	end	17	54
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:23:13	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1079	1099	 {"text "}&amp;{" more\\r"}\n  	end	24	3
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:27:10	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1140	1149	 {"text\\r"}\n  	end	28	3
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:28:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1157	1172	\r\n  {"// text\\r"}\n  	end	30	3
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1344	1356	{"x &quot; y"}	end	33	39
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:42	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1359	1368	{"x \\"y\\" z"}	end	33	51
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:54	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1371	1377	{"it's"}	end	33	60
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:63	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1380	1385	{"a\\\\b"}	end	33	68
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:71	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1388	1391	{"é"}	end	33	74
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:77	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1394	1396	{""}	end	33	79
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:34:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1457	1461	{"one "}	end	34	29
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:34:34	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1466	1472	{" three"}	end	34	40
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:35:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	end	36	8
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:36:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	end	37	8
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:37:9	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1545	1584	\r\n  {"one\\r"}\n  {"two \\"x\\" 'y' `z`\\r"}\n\r\n  {"three\\r"}\n	end	42	1
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:43:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1617	1618	{"x"}	end	43	26
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:43:30	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1622	1629	{"y &lt; "}	end	43	37
+tests/rules/@stylistic/jsx-curly-brace-presence/elements/cases.tsx:32:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1210	1217	{<App />}	end	32	34
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:3:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	79	86	"bar"	end	3	34
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:3:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	87	95	text	end	3	43
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:4:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	129	136	"bar"	end	4	34
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:4:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	137	145	text	end	4	43
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:5:62	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	214	227	a "quote"	end	5	75
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:10:23	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	426	433	<b />	end	10	30
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:13:34	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	588	593	c	end	13	39
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:14:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	627	631	""	end	14	31
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:14:46	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	646	653	" a "	end	14	53
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:14:54	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	654	658		end	14	58
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:17:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	778	783	"x"	end	17	32
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:17:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	786	791	"y"	end	17	40
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:17:43	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	794	799	"z"	end	17	48
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:28:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1122	1130	é 𝒜	end	28	11
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:30:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1143	1156	https://x	end	30	16
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:30:17	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1157	1163	//	end	30	23
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:33:82	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1367	1371	""	end	33	86
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:33:104	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1389	1395	"en"	end	33	110
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:43:37	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1587	1592	z	end	43	42
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:44:28	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1624	1629	a	end	44	33
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:3:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	79	86	"bar"	end	3	34
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:3:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	87	95	text	end	3	43
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:4:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	129	136	"bar"	end	4	34
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:4:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	137	145	text	end	4	43
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:5:62	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	214	227	a "quote"	end	5	75
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:10:23	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	426	433	<b />	end	10	30
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:11:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	467	474	<b />	end	11	34
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:13:34	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	588	593	c	end	13	39
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:14:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	627	631	""	end	14	31
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:14:46	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	646	653	" a "	end	14	53
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:14:54	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	654	658		end	14	58
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:17:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	778	783	"x"	end	17	32
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:17:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	786	791	"y"	end	17	40
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:17:43	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	794	799	"z"	end	17	48
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:28:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1122	1130	é 𝒜	end	28	11
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:30:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1143	1156	https://x	end	30	16
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:30:17	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1157	1163	//	end	30	23
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:32:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1210	1217	{<App />}	end	32	34
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:32:37	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1220	1229	<App />	end	32	46
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:33:82	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1367	1371	""	end	33	86
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:33:104	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1389	1395	"en"	end	33	110
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:43:37	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1587	1592	z	end	43	42
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:44:28	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1624	1629	a	end	44	33
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:3:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	87	95	text	end	3	43
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:4:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	137	145	text	end	4	43
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:5:62	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	214	227	a "quote"	end	5	75
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:10:23	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	426	433	<b />	end	10	30
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:13:34	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	588	593	c	end	13	39
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:14:54	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	654	658		end	14	58
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:17:51	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	802	805	{"w"}	end	17	54
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:28:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1122	1130	é 𝒜	end	28	11
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:30:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1143	1156	https://x	end	30	16
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:30:17	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1157	1163	//	end	30	23
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1312	1324	{"x &quot; y"}	end	33	39
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:42	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1327	1336	{"x \\"y\\" z"}	end	33	51
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:54	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1339	1345	{"it's"}	end	33	60
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:63	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1348	1353	{"a\\\\b"}	end	33	68
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:71	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1356	1359	{"é"}	end	33	74
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:77	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	fix	1362	1364	{""}	end	33	79
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:35:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	end	36	8
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:36:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.	end	37	8
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:43:37	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1587	1592	z	end	43	42
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:44:28	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.	fix	1624	1629	a	end	44	33

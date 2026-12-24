@@ -1,0 +1,135 @@
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:7:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component Test_Component must be in PascalCase or SCREAMING_SNAKE_CASE	end	7	36
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:30:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component _Leading must be in PascalCase or SCREAMING_SNAKE_CASE	end	30	30
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:31:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component _LEADING must be in PascalCase or SCREAMING_SNAKE_CASE	end	31	30
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:32:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component __Two must be in PascalCase or SCREAMING_SNAKE_CASE	end	32	27
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:36:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component TEST_ must be in PascalCase or SCREAMING_SNAKE_CASE	end	36	27
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:39:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component BAD_x must be in PascalCase or SCREAMING_SNAKE_CASE	end	39	32
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:40:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component BAD_x must be in PascalCase or SCREAMING_SNAKE_CASE	end	40	32
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:42:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component IGNORED_Too must be in PascalCase or SCREAMING_SNAKE_CASE	end	42	33
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:43:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component FOO_bar must be in PascalCase or SCREAMING_SNAKE_CASE	end	43	27
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:44:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component FOO_baz must be in PascalCase or SCREAMING_SNAKE_CASE	end	44	39
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:45:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component $Dollar must be in PascalCase or SCREAMING_SNAKE_CASE	end	45	29
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:47:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component 𝒜b must be in PascalCase or SCREAMING_SNAKE_CASE	end	47	25
+tests/rules/@stylistic/jsx-pascal-case/caps/cases.tsx:49:19	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component Test-Component must be in PascalCase or SCREAMING_SNAKE_CASE	end	49	37
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:7:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test_Component must be in PascalCase	end	7	36
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:8:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST must be in PascalCase	end	8	26
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:30:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _Leading must be in PascalCase	end	30	30
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:31:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _LEADING must be in PascalCase	end	31	30
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:32:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component __Two must be in PascalCase	end	32	27
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:34:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component AB must be in PascalCase	end	34	24
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:35:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_COMPONENT must be in PascalCase	end	35	36
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:36:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_ must be in PascalCase	end	36	27
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:39:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	39	32
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:40:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	40	32
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:41:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component IGNORED must be in PascalCase	end	41	29
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:42:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component IGNORED_Too must be in PascalCase	end	42	33
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:43:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component FOO_bar must be in PascalCase	end	43	27
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:44:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component FOO_baz must be in PascalCase	end	44	39
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:45:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component $Dollar must be in PascalCase	end	45	29
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:47:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component 𝒜b must be in PascalCase	end	47	25
+tests/rules/@stylistic/jsx-pascal-case/cases.tsx:49:19	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test-Component must be in PascalCase	end	49	37
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:7:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component Test_Component must be in PascalCase or SCREAMING_SNAKE_CASE	end	7	36
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:30:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component _Leading must be in PascalCase or SCREAMING_SNAKE_CASE	end	30	30
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:31:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component _LEADING must be in PascalCase or SCREAMING_SNAKE_CASE	end	31	30
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:32:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component __Two must be in PascalCase or SCREAMING_SNAKE_CASE	end	32	27
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:36:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component TEST_ must be in PascalCase or SCREAMING_SNAKE_CASE	end	36	27
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:39:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component BAD_x must be in PascalCase or SCREAMING_SNAKE_CASE	end	39	32
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:40:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component BAD_x must be in PascalCase or SCREAMING_SNAKE_CASE	end	40	32
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:42:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component IGNORED_Too must be in PascalCase or SCREAMING_SNAKE_CASE	end	42	33
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:43:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component FOO_bar must be in PascalCase or SCREAMING_SNAKE_CASE	end	43	27
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:44:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component FOO_baz must be in PascalCase or SCREAMING_SNAKE_CASE	end	44	39
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:45:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component $Dollar must be in PascalCase or SCREAMING_SNAKE_CASE	end	45	29
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:47:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component 𝒜b must be in PascalCase or SCREAMING_SNAKE_CASE	end	47	25
+tests/rules/@stylistic/jsx-pascal-case/crlf/cases.tsx:49:19	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component Test-Component must be in PascalCase or SCREAMING_SNAKE_CASE	end	49	37
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:7:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test_Component must be in PascalCase	end	7	36
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:8:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST must be in PascalCase	end	8	26
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:30:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _Leading must be in PascalCase	end	30	30
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:31:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _LEADING must be in PascalCase	end	31	30
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:34:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component AB must be in PascalCase	end	34	24
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:35:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_COMPONENT must be in PascalCase	end	35	36
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:36:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_ must be in PascalCase	end	36	27
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:39:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	39	32
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:40:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	40	32
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:47:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component 𝒜b must be in PascalCase	end	47	25
+tests/rules/@stylistic/jsx-pascal-case/ignore-braces/cases.tsx:49:19	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test-Component must be in PascalCase	end	49	37
+tests/rules/@stylistic/jsx-pascal-case/ignore-class/cases.tsx:30:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _Leading must be in PascalCase	end	30	30
+tests/rules/@stylistic/jsx-pascal-case/ignore-class/cases.tsx:31:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _LEADING must be in PascalCase	end	31	30
+tests/rules/@stylistic/jsx-pascal-case/ignore-class/cases.tsx:32:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component __Two must be in PascalCase	end	32	27
+tests/rules/@stylistic/jsx-pascal-case/ignore-class/cases.tsx:45:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component $Dollar must be in PascalCase	end	45	29
+tests/rules/@stylistic/jsx-pascal-case/ignore-class/cases.tsx:47:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component 𝒜b must be in PascalCase	end	47	25
+tests/rules/@stylistic/jsx-pascal-case/ignore-extglob/cases.tsx:7:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test_Component must be in PascalCase	end	7	36
+tests/rules/@stylistic/jsx-pascal-case/ignore-extglob/cases.tsx:30:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _Leading must be in PascalCase	end	30	30
+tests/rules/@stylistic/jsx-pascal-case/ignore-extglob/cases.tsx:31:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _LEADING must be in PascalCase	end	31	30
+tests/rules/@stylistic/jsx-pascal-case/ignore-extglob/cases.tsx:32:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component __Two must be in PascalCase	end	32	27
+tests/rules/@stylistic/jsx-pascal-case/ignore-extglob/cases.tsx:35:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_COMPONENT must be in PascalCase	end	35	36
+tests/rules/@stylistic/jsx-pascal-case/ignore-extglob/cases.tsx:36:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_ must be in PascalCase	end	36	27
+tests/rules/@stylistic/jsx-pascal-case/ignore-extglob/cases.tsx:39:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	39	32
+tests/rules/@stylistic/jsx-pascal-case/ignore-extglob/cases.tsx:40:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	40	32
+tests/rules/@stylistic/jsx-pascal-case/ignore-negated/cases.tsx:43:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component FOO_bar must be in PascalCase	end	43	27
+tests/rules/@stylistic/jsx-pascal-case/ignore-negated/cases.tsx:44:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component FOO_baz must be in PascalCase	end	44	39
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:7:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test_Component must be in PascalCase	end	7	36
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:8:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST must be in PascalCase	end	8	26
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:30:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _Leading must be in PascalCase	end	30	30
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:31:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _LEADING must be in PascalCase	end	31	30
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:34:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component AB must be in PascalCase	end	34	24
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:35:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_COMPONENT must be in PascalCase	end	35	36
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:36:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_ must be in PascalCase	end	36	27
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:39:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	39	32
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:40:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	40	32
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:47:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component 𝒜b must be in PascalCase	end	47	25
+tests/rules/@stylistic/jsx-pascal-case/ignore-ranges/cases.tsx:49:19	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test-Component must be in PascalCase	end	49	37
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:8:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST must be in PascalCase	end	8	26
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:30:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _Leading must be in PascalCase	end	30	30
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:31:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _LEADING must be in PascalCase	end	31	30
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:32:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component __Two must be in PascalCase	end	32	27
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:34:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component AB must be in PascalCase	end	34	24
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:35:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_COMPONENT must be in PascalCase	end	35	36
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:36:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_ must be in PascalCase	end	36	27
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:39:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	39	32
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:40:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	40	32
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:42:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component IGNORED_Too must be in PascalCase	end	42	33
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:45:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component $Dollar must be in PascalCase	end	45	29
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:47:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component 𝒜b must be in PascalCase	end	47	25
+tests/rules/@stylistic/jsx-pascal-case/ignore/cases.tsx:49:19	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test-Component must be in PascalCase	end	49	37
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:7:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test_Component must be in PascalCase	end	7	36
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:8:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST must be in PascalCase	end	8	26
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:30:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _Leading must be in PascalCase	end	30	30
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:31:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _LEADING must be in PascalCase	end	31	30
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:32:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component __Two must be in PascalCase	end	32	27
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:34:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component AB must be in PascalCase	end	34	24
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:35:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_COMPONENT must be in PascalCase	end	35	36
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:36:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_ must be in PascalCase	end	36	27
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:40:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	40	32
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:41:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component IGNORED must be in PascalCase	end	41	29
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:42:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component IGNORED_Too must be in PascalCase	end	42	33
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:43:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component FOO_bar must be in PascalCase	end	43	27
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:44:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component FOO_baz must be in PascalCase	end	44	39
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:45:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component $Dollar must be in PascalCase	end	45	29
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:47:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component 𝒜b must be in PascalCase	end	47	25
+tests/rules/@stylistic/jsx-pascal-case/namespace/cases.tsx:49:19	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test-Component must be in PascalCase	end	49	37
+tests/rules/@stylistic/jsx-pascal-case/options/cases.tsx:32:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component __Two must be in PascalCase or SCREAMING_SNAKE_CASE	end	32	27
+tests/rules/@stylistic/jsx-pascal-case/options/cases.tsx:36:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component TEST_ must be in PascalCase or SCREAMING_SNAKE_CASE	end	36	27
+tests/rules/@stylistic/jsx-pascal-case/options/cases.tsx:39:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component BAD_x must be in PascalCase or SCREAMING_SNAKE_CASE	end	39	32
+tests/rules/@stylistic/jsx-pascal-case/options/cases.tsx:40:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component BAD_x must be in PascalCase or SCREAMING_SNAKE_CASE	end	40	32
+tests/rules/@stylistic/jsx-pascal-case/options/cases.tsx:42:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component IGNORED_Too must be in PascalCase or SCREAMING_SNAKE_CASE	end	42	33
+tests/rules/@stylistic/jsx-pascal-case/options/cases.tsx:43:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component FOO_bar must be in PascalCase or SCREAMING_SNAKE_CASE	end	43	27
+tests/rules/@stylistic/jsx-pascal-case/options/cases.tsx:44:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component FOO_baz must be in PascalCase or SCREAMING_SNAKE_CASE	end	44	39
+tests/rules/@stylistic/jsx-pascal-case/options/cases.tsx:45:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component $Dollar must be in PascalCase or SCREAMING_SNAKE_CASE	end	45	29
+tests/rules/@stylistic/jsx-pascal-case/options/cases.tsx:47:18	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component 𝒜b must be in PascalCase or SCREAMING_SNAKE_CASE	end	47	25
+tests/rules/@stylistic/jsx-pascal-case/options/cases.tsx:49:19	@stylistic/jsx-pascal-case	usePascalOrSnakeCase	Imported JSX component Test-Component must be in PascalCase or SCREAMING_SNAKE_CASE	end	49	37
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:7:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test_Component must be in PascalCase	end	7	36
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:8:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST must be in PascalCase	end	8	26
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:31:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component _LEADING must be in PascalCase	end	31	30
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:32:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component __Two must be in PascalCase	end	32	27
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:34:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component AB must be in PascalCase	end	34	24
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:35:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_COMPONENT must be in PascalCase	end	35	36
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:36:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component TEST_ must be in PascalCase	end	36	27
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:39:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	39	32
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:40:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component BAD_x must be in PascalCase	end	40	32
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:41:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component IGNORED must be in PascalCase	end	41	29
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:42:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component IGNORED_Too must be in PascalCase	end	42	33
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:43:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component FOO_bar must be in PascalCase	end	43	27
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:44:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component FOO_baz must be in PascalCase	end	44	39
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:45:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component $Dollar must be in PascalCase	end	45	29
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:47:18	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component 𝒜b must be in PascalCase	end	47	25
+tests/rules/@stylistic/jsx-pascal-case/underscore/cases.tsx:49:19	@stylistic/jsx-pascal-case	usePascalCase	Imported JSX component Test-Component must be in PascalCase	end	49	37

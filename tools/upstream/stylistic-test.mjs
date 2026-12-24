@@ -85,6 +85,11 @@ export function run(options) {
 // skipped (skipBabel).
 export const TYPESCRIPT_ESLINT = parsers.typescript;
 
+// @babel/eslint-parser, by name only: the cases that name it are under `skipBabel`
+// (jsx-curly-brace-presence's).
+export const BABEL_ESLINT = { meta: { name: '@babel/eslint-parser' } };
+export const babelParserOptions = test => ({ ...test.parserOptions });
+
 function minEcmaVersion(features, parserOptions) {
   const minEcmaVersionForFeatures = { 'class fields': 2022, 'optional chaining': 2020, 'nullish coalescing': 2020 };
   const result = Math.max(

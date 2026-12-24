@@ -1171,6 +1171,36 @@ pub const stylistic_padded_blocks = '@stylistic/padded-blocks'
 pub const stylistic_padding_line_between_statements = '@stylistic/padding-line-between-statements'
 pub const stylistic_wrap_iife = '@stylistic/wrap-iife'
 pub const stylistic_wrap_regex = '@stylistic/wrap-regex'
+pub const stylistic_jsx_child_element_spacing = '@stylistic/jsx-child-element-spacing'
+pub const stylistic_jsx_closing_bracket_location = '@stylistic/jsx-closing-bracket-location'
+pub const stylistic_jsx_closing_tag_location = '@stylistic/jsx-closing-tag-location'
+pub const stylistic_jsx_curly_brace_presence = '@stylistic/jsx-curly-brace-presence'
+pub const stylistic_jsx_curly_newline = '@stylistic/jsx-curly-newline'
+pub const stylistic_jsx_curly_spacing = '@stylistic/jsx-curly-spacing'
+pub const stylistic_jsx_equals_spacing = '@stylistic/jsx-equals-spacing'
+pub const stylistic_jsx_first_prop_new_line = '@stylistic/jsx-first-prop-new-line'
+pub const stylistic_jsx_function_call_newline = '@stylistic/jsx-function-call-newline'
+pub const stylistic_jsx_indent_props = '@stylistic/jsx-indent-props'
+pub const stylistic_jsx_max_props_per_line = '@stylistic/jsx-max-props-per-line'
+pub const stylistic_jsx_newline = '@stylistic/jsx-newline'
+pub const stylistic_jsx_one_expression_per_line = '@stylistic/jsx-one-expression-per-line'
+pub const stylistic_jsx_pascal_case = '@stylistic/jsx-pascal-case'
+pub const stylistic_jsx_quotes = '@stylistic/jsx-quotes'
+pub const stylistic_jsx_self_closing_comp = '@stylistic/jsx-self-closing-comp'
+pub const stylistic_jsx_shorthand_boolean = '@stylistic/jsx-shorthand-boolean'
+pub const stylistic_jsx_shorthand_fragment = '@stylistic/jsx-shorthand-fragment'
+pub const stylistic_jsx_tag_spacing = '@stylistic/jsx-tag-spacing'
+pub const stylistic_jsx_wrap_multilines = '@stylistic/jsx-wrap-multilines'
+pub const perfectionist_sort_interfaces = 'perfectionist/sort-interfaces'
+pub const perfectionist_sort_object_types = 'perfectionist/sort-object-types'
+pub const perfectionist_sort_enums = 'perfectionist/sort-enums'
+pub const perfectionist_sort_variable_declarations = 'perfectionist/sort-variable-declarations'
+pub const perfectionist_sort_arrays = 'perfectionist/sort-arrays'
+pub const perfectionist_sort_decorators = 'perfectionist/sort-decorators'
+pub const perfectionist_sort_constructor_parameters = 'perfectionist/sort-constructor-parameters'
+pub const perfectionist_sort_jsx_props = 'perfectionist/sort-jsx-props'
+pub const perfectionist_sort_objects = 'perfectionist/sort-objects'
+pub const perfectionist_sort_modules = 'perfectionist/sort-modules'
 pub const no_unsafe_class_instance_assignment = '@typescript-eslint/no-unsafe-class-instance-assignment'
 pub const no_unsafe_operand = '@typescript-eslint/no-unsafe-operand'
 pub const no_unused_destructure_type_properties = '@typescript-eslint/no-unused-destructure-type-properties'
@@ -1542,8 +1572,19 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex, no_unsafe_class_instance_assignment, no_unsafe_operand,
-	no_unused_destructure_type_properties]
+	stylistic_wrap_regex, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
+	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
+	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
+	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
+	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
+	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
+	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
+	stylistic_jsx_wrap_multilines,
+	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums,
+	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators,
+	perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props,
+	perfectionist_sort_objects, perfectionist_sort_modules,
+	no_unsafe_class_instance_assignment, no_unsafe_operand, no_unused_destructure_type_properties]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1869,7 +1910,18 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex]
+	stylistic_wrap_regex, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
+	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
+	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
+	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
+	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
+	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
+	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
+	stylistic_jsx_wrap_multilines,
+	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums,
+	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators,
+	perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props,
+	perfectionist_sort_objects, perfectionist_sort_modules]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3047,6 +3099,36 @@ pub const default_options = {
 	stylistic_padding_line_between_statements:              '[]'
 	stylistic_wrap_iife:                                    '["outside",{"functionPrototypeMethods":false}]'
 	stylistic_wrap_regex:                                   '[]'
+	stylistic_jsx_child_element_spacing:                    '[]'
+	stylistic_jsx_closing_bracket_location:                 '["tag-aligned"]'
+	stylistic_jsx_closing_tag_location:                     '["tag-aligned"]'
+	stylistic_jsx_curly_brace_presence:                     '[{"props":"never","children":"never","propElementValues":"ignore"}]'
+	stylistic_jsx_curly_newline:                            '["consistent"]'
+	stylistic_jsx_curly_spacing:                            '[{"when":"never","allowMultiline":true}]'
+	stylistic_jsx_equals_spacing:                           '["never"]'
+	stylistic_jsx_first_prop_new_line:                      '["multiline-multiprop"]'
+	stylistic_jsx_function_call_newline:                    '["multiline"]'
+	stylistic_jsx_indent_props:                             '[4]'
+	stylistic_jsx_max_props_per_line:                       '[{"maximum":1}]'
+	stylistic_jsx_newline:                                  '[{"prevent":false,"allowMultilines":false}]'
+	stylistic_jsx_one_expression_per_line:                  '[{"allow":"none"}]'
+	stylistic_jsx_pascal_case:                              '[{"allowAllCaps":false,"allowLeadingUnderscore":false,"allowNamespace":false}]'
+	stylistic_jsx_quotes:                                   '["prefer-double"]'
+	stylistic_jsx_self_closing_comp:                        '[{"component":true,"html":true}]'
+	stylistic_jsx_shorthand_boolean:                        '[]'
+	stylistic_jsx_shorthand_fragment:                       '[]'
+	stylistic_jsx_tag_spacing:                              '[{"closingSlash":"never","beforeSelfClosing":"always","afterOpening":"never","beforeClosing":"allow"}]'
+	stylistic_jsx_wrap_multilines:                          '[{"declaration":"parens","assignment":"parens","return":"parens","arrow":"parens","condition":"ignore","logical":"ignore","prop":"ignore","propertyValue":"ignore"}]'
+	perfectionist_sort_interfaces:                          '[]'
+	perfectionist_sort_object_types:                        '[]'
+	perfectionist_sort_enums:                               '[]'
+	perfectionist_sort_variable_declarations:               '[]'
+	perfectionist_sort_arrays:                              '[]'
+	perfectionist_sort_decorators:                          '[]'
+	perfectionist_sort_constructor_parameters:              '[]'
+	perfectionist_sort_jsx_props:                           '[]'
+	perfectionist_sort_objects:                             '[]'
+	perfectionist_sort_modules:                             '[]'
 	no_unsafe_class_instance_assignment:                    '[]'
 	no_unsafe_operand:                                      '[]'
 	no_unused_destructure_type_properties:                  '[]'
@@ -4421,6 +4503,36 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_padding_line_between_statements { spls_messages }
 		stylistic_wrap_iife { swif_messages }
 		stylistic_wrap_regex { swrx_messages }
+		stylistic_jsx_child_element_spacing { sjces_messages }
+		stylistic_jsx_closing_bracket_location { sjcbl_messages }
+		stylistic_jsx_closing_tag_location { sjctl_messages }
+		stylistic_jsx_curly_brace_presence { sjcbp_messages }
+		stylistic_jsx_curly_newline { sjcn_messages }
+		stylistic_jsx_curly_spacing { sjcs_messages }
+		stylistic_jsx_equals_spacing { sjes_messages }
+		stylistic_jsx_first_prop_new_line { sjfp_messages }
+		stylistic_jsx_function_call_newline { sjfc_messages }
+		stylistic_jsx_indent_props { sjip_messages }
+		stylistic_jsx_max_props_per_line { sjmp_messages }
+		stylistic_jsx_newline { sjnl_messages }
+		stylistic_jsx_one_expression_per_line { sjoe_messages }
+		stylistic_jsx_pascal_case { sjpc_messages }
+		stylistic_jsx_quotes { sjqu_messages }
+		stylistic_jsx_self_closing_comp { sjsc_messages }
+		stylistic_jsx_shorthand_boolean { sjsb_messages }
+		stylistic_jsx_shorthand_fragment { sjsf_messages }
+		stylistic_jsx_tag_spacing { sjts_messages }
+		stylistic_jsx_wrap_multilines { sjwm_messages }
+		perfectionist_sort_interfaces { pfit_messages }
+		perfectionist_sort_object_types { pfot_messages }
+		perfectionist_sort_enums { pfen_messages }
+		perfectionist_sort_variable_declarations { pfvd_messages }
+		perfectionist_sort_arrays { pfar_messages }
+		perfectionist_sort_decorators { pfde_messages }
+		perfectionist_sort_constructor_parameters { pfcp_messages }
+		perfectionist_sort_jsx_props { pfjx_messages }
+		perfectionist_sort_objects { pfob_messages }
+		perfectionist_sort_modules { pfmo_messages }
 		no_unsafe_class_instance_assignment { nucia_messages }
 		no_unsafe_operand { nuop_messages }
 		no_unused_destructure_type_properties { nudt_messages }
@@ -8266,6 +8378,96 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		stylistic_wrap_regex {
 			return c.lint_stylistic_wrap_regex(root, abs_path, mut stats)!
 		}
+		stylistic_jsx_child_element_spacing {
+			return c.lint_stylistic_jsx_child_element_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_closing_bracket_location {
+			return c.lint_stylistic_jsx_closing_bracket_location(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_closing_tag_location {
+			return c.lint_stylistic_jsx_closing_tag_location(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_brace_presence {
+			return c.lint_stylistic_jsx_curly_brace_presence(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_newline {
+			return c.lint_stylistic_jsx_curly_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_spacing {
+			return c.lint_stylistic_jsx_curly_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_equals_spacing {
+			return c.lint_stylistic_jsx_equals_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_first_prop_new_line {
+			return c.lint_stylistic_jsx_first_prop_new_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_function_call_newline {
+			return c.lint_stylistic_jsx_function_call_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_indent_props {
+			return c.lint_stylistic_jsx_indent_props(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_max_props_per_line {
+			return c.lint_stylistic_jsx_max_props_per_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_newline {
+			return c.lint_stylistic_jsx_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_one_expression_per_line {
+			return c.lint_stylistic_jsx_one_expression_per_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_pascal_case {
+			return c.lint_stylistic_jsx_pascal_case(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_quotes {
+			return c.lint_stylistic_jsx_quotes(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_self_closing_comp {
+			return c.lint_stylistic_jsx_self_closing_comp(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_shorthand_boolean {
+			return c.lint_stylistic_jsx_shorthand_boolean(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_shorthand_fragment {
+			return c.lint_stylistic_jsx_shorthand_fragment(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_tag_spacing {
+			return c.lint_stylistic_jsx_tag_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_wrap_multilines {
+			return c.lint_stylistic_jsx_wrap_multilines(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_interfaces {
+			return c.lint_perfectionist_sort_interfaces(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_object_types {
+			return c.lint_perfectionist_sort_object_types(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_enums {
+			return c.lint_perfectionist_sort_enums(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_variable_declarations {
+			return c.lint_perfectionist_sort_variable_declarations(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_arrays {
+			return c.lint_perfectionist_sort_arrays(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_decorators {
+			return c.lint_perfectionist_sort_decorators(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_constructor_parameters {
+			return c.lint_perfectionist_sort_constructor_parameters(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_jsx_props {
+			return c.lint_perfectionist_sort_jsx_props(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_objects {
+			return c.lint_perfectionist_sort_objects(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_modules {
+			return c.lint_perfectionist_sort_modules(root, abs_path, mut stats)!
+		}
 		no_unsafe_class_instance_assignment {
 			return c.lint_no_unsafe_class_instance_assignment(root, abs_path, mut stats)!
 		}
@@ -8432,6 +8634,8 @@ mut:
 	// file_jxa is what the `jsx-a11y/*` rules share of the file (jsx_a11y_utils.v), built on first
 	// use.
 	file_jxa &JxaFile = unsafe { nil }
+	// file_unb is what the helpers of the `unicorn/*` rules remember of the file (unicorn_utils_b.v).
+	file_unb UnbFile
 	// jxa_emoji is the regular expression of `jsx-a11y/accessible-emoji`, compiled on first use.
 	jxa_emoji       jsregexp.JsRegex
 	jxa_emoji_ready bool

@@ -6,7 +6,7 @@ import treesitter { Ident }
 
 // Helpers of eslint-plugin-unicorn (rules/utils, rules/fix and rules/ast) that its ported rules
 // share, on the ESTree of the estree module and the tokens of fix_tokens.v. Offsets are bytes of
-// the source. They were ported from 64.0.0; those that 79.0.0 changed, and the new ones, say so
+// the source. They were ported from 64.0.0; those that 81.0.2 changed, and the new ones, say so
 // (the ones that read static values, JSDoc and types are in unicorn_utils_types.v).
 
 // un_tokens are the tokens of the file of the tree.
@@ -181,7 +181,7 @@ fn un_node_by_range_index(t &estree.EsTree, offset int) ?int {
 }
 
 // un_needs_semicolon ports needsSemicolon: whether code that starts with `code` and goes right
-// after the token `before` needs a `;` first; the needsSemicolon of 79.0.0 (unb_needs_semicolon).
+// after the token `before` needs a `;` first; the needsSemicolon of 81.0.2 (unb_needs_semicolon).
 fn (c &Checker) un_needs_semicolon(t &estree.EsTree, tokens &SourceTokens, before ?SourceToken, code ?string) bool {
 	return c.unb_needs_semicolon(t, tokens, before, code)
 }
@@ -252,12 +252,7 @@ fn (mut c Checker) un_static_property_name(t &estree.EsTree, node int) ?string {
 	if t.typ(property) == .identifier && !(t.flag(node, .computed) or { false }) {
 		return t.string_of(property, .name)
 	}
-	ts := t.ts_node(property)?
-	result := c.get_static_value_unscoped(ts)
-	if !result.found {
-		return none
-	}
-	return js_any_string_value(result.value)
+	return c.un_string_if_constant(t, property)
 }
 
 // un_equal_literal_value ports equalLiteralValue: the same regular expression, BigInt or value
@@ -287,7 +282,7 @@ fn un_equal_literal_value(t &estree.EsTree, left int, right int) bool {
 	}
 }
 
-// un_is_same_reference ports isSameReference (eslint-plugin-unicorn 79.0.0): two expressions that
+// un_is_same_reference ports isSameReference (eslint-plugin-unicorn 81.0.2): two expressions that
 // reference the same value (`a`, `a.b`, `a['b']`, `a[0]`, `this`…), without `?.` chains and
 // TypeScript wrappers; static strings are compared by their value.
 fn (mut c Checker) un_is_same_reference(t &estree.EsTree, left_node int, right_node int) bool {
@@ -516,25 +511,27 @@ fn (c &Checker) un_replace_node_and_spaces_before(t &estree.EsTree, tokens &Sour
 	return fixes
 }
 
+// un_replace_range_and_spaces_before is the last step of replaceNodeOrTokenAndSpacesBefore: the white
+// space before the range goes too, but its first line break and what is before it.
 fn (c &Checker) un_replace_range_and_spaces_before(start int, end int, replacement string) Fix {
-	token := SourceToken{
-		start: start
-		end:   end
-	}
-	before := c.src[..token.start].runes()
+	before := c.src[..start].runes()
 	mut i := before.len
 	for i > 0 && is_js_space(before[i - 1]) {
 		i--
 	}
-	spaces := before[i..].string()
-	line_break := if spaces.starts_with('\r\n') {
-		'\r\n'
-	} else if spaces.starts_with('\n') || spaces.starts_with('\r') {
-		spaces[..1]
-	} else {
-		''
+	spaces := before[i..]
+	mut kept := 0
+	for j, r in spaces {
+		if r in [`\n`, `\r`, 0x2028, 0x2029] {
+			kept = if r == `\r` && j + 1 < spaces.len && spaces[j + 1] == `\n` {
+				j + 2
+			} else {
+				j + 1
+			}
+			break
+		}
 	}
-	return fix_replace_range(token.start - spaces.len, token.end, line_break + replacement)
+	return fix_replace_range(start - spaces[kept..].string().len, end, replacement)
 }
 
 // un_is_empty_node ports isEmptyNode (without `additionalEmpty`): an empty statement, or a block
@@ -698,7 +695,7 @@ fn un_is_method_call(t &estree.EsTree, node int, o UnMethodCall) bool {
 }
 
 // un_new_callee_needs_parens ports shouldAddParenthesesToNewExpressionCallee (eslint-plugin-unicorn
-// 79.0.0): a member expression whose object chain (through template tags and TypeScript
+// 81.0.2): a member expression whose object chain (through template tags and TypeScript
 // wrappers, up to a parenthesized one) ends with a call (`new (a().b)()`).
 fn (c &Checker) un_new_callee_needs_parens(t &estree.EsTree, tokens &SourceTokens, node int) bool {
 	if t.typ(node) != .member_expression {
@@ -897,7 +894,7 @@ fn (c &Checker) un_new_with_parentheses(t &estree.EsTree, tokens &SourceTokens, 
 		&& t.nodes[callee].end < t.nodes[node].end
 }
 
-// un_switch_new_to_call ports switchNewExpressionToCallExpression (eslint-plugin-unicorn 79.0.0):
+// un_switch_new_to_call ports switchNewExpressionToCallExpression (eslint-plugin-unicorn 81.0.2):
 // `new Foo()` becomes `Foo()`, in parentheses when the call would become the arguments of an
 // outer `new`, or when the callee on another line would leave a `return`, `throw` or `yield`
 // alone.
@@ -989,7 +986,7 @@ fn un_is_string_literal(t &estree.EsTree, node int) bool {
 }
 
 // un_static_string_value ports getStaticStringValue of ast/literal.js (eslint-plugin-unicorn
-// 79.0.0): the value of a string literal, or the cooked text of a template literal without
+// 81.0.2): the value of a string literal, or the cooked text of a template literal without
 // expressions (none when its cooked value is undefined).
 fn un_static_string_value(t &estree.EsTree, node int) ?string {
 	if node < 0 {
@@ -1083,7 +1080,7 @@ fn (mut c Checker) un_reference_node(t &estree.EsTree, ts C.vt_node) ?int {
 // un_is_left_hand_side ports isLeftHandSide: the node is written (assigned, updated, destructured
 // into or deleted).
 fn un_is_left_hand_side(t &estree.EsTree, from int) bool {
-	// eslint-plugin-unicorn 79.0.0: through optional chains and TypeScript wrappers.
+	// eslint-plugin-unicorn 81.0.2: through optional chains and TypeScript wrappers.
 	node := un_outermost_chain_and_ts_expression(t, from)
 	parent := t.nodes[node].parent
 	if parent < 0 {
@@ -1352,7 +1349,7 @@ fn un_is_boolean_call(t &estree.EsTree, node int) bool {
 }
 
 // un_is_boolean_expression ports isBooleanExpression of utils/boolean.js of 64.0.0 (any `Boolean`
-// call; un_is_boolean_expression_in is the one of 79.0.0, with the global `Boolean` only).
+// call; un_is_boolean_expression_in is the one, with the global `Boolean` only).
 fn un_is_boolean_expression(t &estree.EsTree, node int) bool {
 	parent := t.nodes[node].parent
 	if un_is_logic_not(t, node) || (un_is_logic_not(t, parent) && t.node(parent, .argument) or { -1 } == node)
@@ -1390,22 +1387,29 @@ fn (c &Checker) un_replace_member_property(t &estree.EsTree, tokens &SourceToken
 	return fix_replace_range(start, t.nodes[member].end, text)
 }
 
-// un_is_function_self_used_inside ports isFunctionSelfUsedInside: `this`, `arguments` or the name of
-// the function is used inside it.
+// un_is_function_self_used_inside ports isFunctionSelfUsedInside: the function uses its own `this`,
+// `super`, `new.target`, `arguments` or name.
 fn (mut c Checker) un_is_function_self_used_inside(root C.vt_node, t &estree.EsTree, function int) bool {
 	if t.typ(function) == .arrow_function_expression {
 		return false
 	}
-	// functionScope.thisFound: typescript-eslint's scope manager never sets it, so a `this` inside
-	// does not count.
+	if body := t.node(function, .body) {
+		if ucfs_is_node_contains_lexical_this(t, body) {
+			return true
+		}
+	}
+	if (t.list(function, .params) or { []int{} }).any(ucfs_is_node_contains_lexical_this(t, it)) {
+		return true
+	}
 	tree := c.scope_tree(root)
 	scope := tree.function_scope_of(t.ts_node(function) or { return false })
 	if scope < 0 {
 		return false
 	}
-	arguments := tree.find_variable(scope, 'arguments', -1)
-	if arguments >= 0 && tree.variables[arguments].references.any(tree.references[it].from == scope) {
-		return true
+	if arguments := tree.set_get(scope, 'arguments') {
+		if tree.variables[arguments].references.len > 0 {
+			return true
+		}
 	}
 	if id := t.node(function, .id) {
 		v := tree.find_variable(scope, t.string_of(id, .name) or { '' }, -1)
@@ -1417,7 +1421,7 @@ fn (mut c Checker) un_is_function_self_used_inside(root C.vt_node, t &estree.EsT
 }
 
 // un_member_object_needs_parens ports shouldAddParenthesesToMemberExpressionObject(node, context)
-// (eslint-plugin-unicorn 79.0.0), where the node stays where it is.
+// (eslint-plugin-unicorn 81.0.2), where the node stays where it is.
 fn (c &Checker) un_member_object_needs_parens(t &estree.EsTree, tokens &SourceTokens, node int) bool {
 	return c.un_member_object_needs_parens_at(t, tokens, node, node)
 }
@@ -1465,7 +1469,7 @@ fn un_is_node_matches(t &estree.EsTree, node int, names_or_paths []string) bool 
 }
 
 // un_const_initializer ports getConstVariableInitializer (utils/get-const-variable-initializer.js
-// of eslint-plugin-unicorn 79.0.0): the initializer of
+// of eslint-plugin-unicorn 81.0.2): the initializer of
 // the only definition of the variable of an identifier, a `const` declarator.
 fn (mut c Checker) un_const_initializer(root C.vt_node, t &estree.EsTree, node int) ?int {
 	if t.typ(node) != .identifier {
@@ -1490,7 +1494,7 @@ fn (mut c Checker) un_const_initializer(root C.vt_node, t &estree.EsTree, node i
 }
 
 // un_argument_removal_range ports getArgumentRemovalRange (fix/remove-argument.js of
-// eslint-plugin-unicorn 79.0.0): the range removing an argument removes, with its parentheses and
+// eslint-plugin-unicorn 81.0.2): the range removing an argument removes, with its parentheses and
 // the comma (the following one and the gap after it for the first of several).
 fn (c &Checker) un_argument_removal_range(t &estree.EsTree, tokens &SourceTokens, node int) ?UnRange {
 	call := t.nodes[node].parent
@@ -1638,7 +1642,7 @@ fn un_range(t &estree.EsTree, node int) UnRange {
 }
 
 // un_would_remove_comments ports wouldRemoveComments of utils/comments.js (eslint-plugin-unicorn
-// 79.0.0): a comment entirely in [start, end) that is in none of the preserved ranges.
+// 81.0.2): a comment entirely in [start, end) that is in none of the preserved ranges.
 fn un_would_remove_comments(tokens &SourceTokens, start int, end int, preserved []UnRange) bool {
 	for comment in tokens.comments_inside(start, end) {
 		if comment.end > end {
@@ -1712,7 +1716,7 @@ fn (c &Checker) un_starts_with_declaration_like_token(t &estree.EsTree, tokens &
 }
 
 // un_expression_statement_needs_parens ports shouldAddParenthesesToExpressionStatementExpression
-// (eslint-plugin-unicorn 79.0.0): an expression statement cannot start with `{`, `class`,
+// (eslint-plugin-unicorn 81.0.2): an expression statement cannot start with `{`, `class`,
 // `function`, `async function` or `let [`.
 fn (c &Checker) un_expression_statement_needs_parens(t &estree.EsTree, tokens &SourceTokens, node int) bool {
 	return !c.un_is_parenthesized(t, tokens, node)

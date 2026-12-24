@@ -1,0 +1,39 @@
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:4:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	146	153	\n<App />\n	end	4	32
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:5:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	180	193	\n<App\n  foo />\n	end	6	9
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:11:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	266	279	\n<App\n  foo />	end	12	9
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:12:14	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	284	297	\n<App\n  bar\n/>\n	end	14	3
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:15:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	324	337	\n<App\n  foo\n/>	end	17	3
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:23:27	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	417	436	\n<App>\n  text\n</App>\n	end	25	7
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:26:27	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	465	470	\n<></>	end	26	32
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:26:34	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	472	488	\n<>\n  text 𝒜\n</>\n	end	28	4
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:29:41	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	531	544	\n<App\n  foo\n/>\n	end	31	3
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:32:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	583	596	\n<App\n  foo\n/>	end	34	3
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:35:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	624	637	\n<App\n  foo\n/>	end	37	3
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:39:26	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	671	684	\n<App\n  foo\n/>\n	end	41	3
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:42:33	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	720	733	\n<App\n  foo\n/>\n	end	44	3
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:44:7	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	737	744	\n<App />\n	end	44	14
+tests/rules/@stylistic/jsx-function-call-newline/always/cases.tsx:44:16	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	746	753	\n<App\n/>\n	end	45	3
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:5:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	180	193	\n<App\n  foo />\n	end	6	9
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:11:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	266	279	\n<App\n  foo />	end	12	9
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:12:14	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	284	297	\n<App\n  bar\n/>\n	end	14	3
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:15:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	324	337	\n<App\n  foo\n/>	end	17	3
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:23:27	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	417	436	\n<App>\n  text\n</App>\n	end	25	7
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:26:34	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	472	488	\n<>\n  text 𝒜\n</>\n	end	28	4
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:29:41	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	531	544	\n<App\n  foo\n/>\n	end	31	3
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:32:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	583	596	\n<App\n  foo\n/>	end	34	3
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:35:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	624	637	\n<App\n  foo\n/>	end	37	3
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:39:26	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	671	684	\n<App\n  foo\n/>\n	end	41	3
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:42:33	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	720	733	\n<App\n  foo\n/>\n	end	44	3
+tests/rules/@stylistic/jsx-function-call-newline/cases.tsx:44:16	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	746	753	\n<App\n/>\n	end	45	3
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:5:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	184	198	\n<App\r\n  foo />\n	end	6	9
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:11:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	276	290	\n<App\r\n  foo />	end	12	9
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:12:14	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	295	310	\n<App\r\n  bar\r\n/>\n	end	14	3
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:15:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	338	353	\n<App\r\n  foo\r\n/>	end	17	3
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:23:27	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	439	460	\n<App>\r\n  text\r\n</App>\n	end	25	7
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:26:34	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	497	515	\n<>\r\n  text 𝒜\r\n</>\n	end	28	4
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:29:41	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	559	574	\n<App\r\n  foo\r\n/>\n	end	31	3
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:32:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	614	629	\n<App\r\n  foo\r\n/>	end	34	3
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:35:25	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	658	673	\n<App\r\n  foo\r\n/>	end	37	3
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:39:26	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	709	724	\n<App\r\n  foo\r\n/>\n	end	41	3
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:42:33	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	761	776	\n<App\r\n  foo\r\n/>\n	end	44	3
+tests/rules/@stylistic/jsx-function-call-newline/crlf/cases.tsx:44:16	@stylistic/jsx-function-call-newline	missingLineBreak	Missing line break around JSX	fix	789	797	\n<App\r\n/>\n	end	45	3

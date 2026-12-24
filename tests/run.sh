@@ -2031,7 +2031,7 @@ mapfile -t unicorn_upstream < <(upstream_rules_of unicorn)
 # rules/<rule>/*.test.ts of eslint-stylistic v6.1.1), the same way.
 mapfile -t stylistic_upstream < <([[ -d tests/rules/@stylistic ]] && upstream_rules_of @stylistic)
 # The rules of eslint-plugin-perfectionist (tests/rules/perfectionist/<rule>/upstream.json, from
-# test/rules/<rule>.test.ts of v5.13.0), the same way.
+# test/rules/<rule>.test.ts of v5.14.0), the same way.
 mapfile -t perfectionist_upstream < <([[ -d tests/rules/perfectionist ]] && upstream_rules_of perfectionist)
 # The rules of @marcrock22/eslintcf (tests/rules/marcrock/<rule>/upstream.json, from
 # src/rules/__test__/<rule>.test.ts of MARCROCK22/eslintcf at 0c25278), the same way.

@@ -1141,9 +1141,24 @@ func (c *VeslintConverter) indexSignature(m *ast.Node, mods []*ast.Node) {
 	c.tok(0) // [
 	for _, p := range s.Parameters.Nodes {
 		pd := p.AsParameterDeclaration()
+		if pd.DotDotDotToken != nil || pd.Initializer != nil || pd.Name().Kind != ast.KindIdentifier {
+			// `[...rest]`: an error of TypeScript's checker, not of its parser. It is written as
+			// the parameter of a function.
+			c.parameter(p)
+			continue
+		}
 		c.identifier(pd.Name(), c.named(sIdentifier), c.field(fName))
+		if pd.QuestionToken != nil {
+			c.tokNode(pd.QuestionToken, 0)
+		}
+		// `[a, b]: T` too.
+		if pd.Type != nil {
+			c.tok(0)
+			c.typ(pd.Type, c.field(fIndexType))
+		}
+	}
+	if kind, _, _ := c.peek(); kind == ast.KindCommaToken {
 		c.tok(0)
-		c.typ(pd.Type, c.field(fIndexType))
 	}
 	c.tok(0) // ]
 	if s.Type != nil {

@@ -1,0 +1,1 @@
+[{"groups":["ids","multiline-method",{"newlinesBetween":1},["property","last"],"unknown","method"],"customGroups":[{"groupName":"ids","elementNamePattern":"^(id|key)$","type":"unsorted"},{"groupName":"last","elementValuePattern":"^null$","selector":"property"}],"newlinesBetween":"ignore","type":"natural"}]

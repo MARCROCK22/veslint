@@ -406,26 +406,31 @@ fn (mut c Converter) index_signature(n C.vt_node, start int, end int) int {
 	m := c.modifiers(kids)
 	i := c.mk(.ts_index_signature, n, start, end)
 	c.set_accessibility(i, m)
-	// Each parameter (TypeScript parses more than one): its name, the `:` after it and its type.
+	// Each parameter: its name, the `?` and the `:` after it, and its type. TypeScript parses more
+	// than one, and those without a type; the ones an index signature cannot have, as `[...rest]`,
+	// are the parameters of a function.
 	mut params := []int{}
-	names := fields_of(kids, 'name')
-	types := fields_of(kids, 'index_type')
-	colons := kids.filter(it.is_tok(':'))
-	for k, name in names {
-		id := c.ident(name.n)
-		// `[i?: number]` (TypeScript's rows only): an optional parameter.
-		next := C.vt_node_next_sibling(name.n)
-		if !C.vt_node_is_null(next) && kind_of(next) == '?' {
-			c.set_bool_prop(id, .optional, true)
-		}
-		if k < types.len && k < colons.len {
-			t := types[k]
-			ta := c.mk(.ts_type_annotation, t.n, c.start(colons[k].n), c.end(t.n))
-			c.pnode(ta, .type_annotation, c.typ(t.n))
+	mut colon := -1
+	for k in kids {
+		if k.kind in ['required_parameter', 'optional_parameter'] {
+			params << c.param(k.n, k.kind == 'optional_parameter', false)
+		} else if k.field == 'name' {
+			params << c.ident(k.n)
+		} else if k.is_tok(']') {
+			break
+		} else if k.is_tok('?') && params.len > 0 {
+			// `[i?: number]` (TypeScript's rows only): an optional parameter.
+			c.set_bool_prop(params.last(), .optional, true)
+			c.extend(params.last(), c.start(k.n), c.end(k.n))
+		} else if k.is_tok(':') {
+			colon = c.start(k.n)
+		} else if k.field == 'index_type' && params.len > 0 && colon >= 0 {
+			id := params.last()
+			ta := c.mk(.ts_type_annotation, k.n, colon, c.end(k.n))
+			c.pnode(ta, .type_annotation, c.typ(k.n))
 			c.pnode(id, .type_annotation, ta)
 			c.extend(id, c.t.nodes[ta].start, c.t.nodes[ta].end)
 		}
-		params << id
 	}
 	c.plist(i, .parameters, params)
 	c.pbool(i, .readonly, m.readonly)

@@ -1,1 +1,1 @@
-{"svelte/no-restricted-html-elements": ["marquee", "blink"]}
+{"svelte/no-restricted-html-elements": ["marquee", "blink"], "perfectionist/sort-arrays": [{"useConfigurationIf": {"allNamesMatchPattern": "."}}], "perfectionist/sort-constructor-parameters": [{"useConfigurationIf": {"allNamesMatchPattern": "."}}]}
