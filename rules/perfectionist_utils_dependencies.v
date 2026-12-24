@@ -305,8 +305,21 @@ fn (ctx &PfContext) pf_deep_scope_references(tree &ScopeTree, nodes []int) []int
 	mut references := []int{}
 	for node in nodes {
 		ts := ctx.t.ts_node(node) or { continue }
-		pf_collect_scope_references(tree, pf_declaration_scope(tree, ts), range_start, range_end, mut
-			visited, mut references)
+		scope := pf_declaration_scope(tree, ts)
+		pf_collect_scope_references(tree, scope, range_start, range_end, mut visited, mut references)
+		// The block vue-eslint-parser takes out of the scope tree (vue_detach_setup_scopes) is still
+		// the upper scope of the ones its statements create, and has them as its children.
+		own := tree.get_scope(ts)
+		if own == scope || own in tree.scopes[scope].children {
+			continue
+		}
+		for detached, detached_scope in tree.scopes {
+			if detached_scope.upper == scope && detached !in tree.scopes[scope].children
+				&& range_start < detached_scope.end && detached_scope.start < range_end {
+				pf_collect_scope_references(tree, detached, range_start, range_end, mut visited, mut
+					references)
+			}
+		}
 	}
 	return references
 }

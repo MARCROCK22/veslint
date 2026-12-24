@@ -60,3 +60,15 @@ tests/rules/perfectionist/sort-objects/styled/cases.tsx:10:64	perfectionist/sort
 tests/rules/perfectionist/sort-objects/styled/cases.tsx:11:38	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".
 tests/rules/perfectionist/sort-objects/styled/cases.tsx:12:39	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "c" to come before "d".
 tests/rules/perfectionist/sort-objects/styled/cases.tsx:13:35	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:2:23	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "b" to come before "c".
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:2:26	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:3:27	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "e" to come before "f".
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:6:19	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "g" to come before "h".
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:6:39	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "i" to come before "j".
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:6:77	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "k" to come before "l".
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:7:17	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "x" to come before "y".
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:7:33	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "x" to come before "y".
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:8:20	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "m" to come before "n".
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:9:22	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "m" to come before "n".
+tests/rules/perfectionist/sort-objects/vue/cases.vue:3:25	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "e" to come before "f".
+tests/rules/perfectionist/sort-objects/vue/cases.vue:4:22	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "g" to come before "h".

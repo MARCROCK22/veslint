@@ -60,3 +60,15 @@ tests/rules/perfectionist/sort-objects/styled/cases.tsx:10:64	perfectionist/sort
 tests/rules/perfectionist/sort-objects/styled/cases.tsx:11:38	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	473	483	a: 2, b: 1	end	11	42
 tests/rules/perfectionist/sort-objects/styled/cases.tsx:12:39	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "c" to come before "d".	fix	523	527	c, d	end	12	40
 tests/rules/perfectionist/sort-objects/styled/cases.tsx:13:35	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	586	596	a: 2, b: 1	end	13	39
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:2:23	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "b" to come before "c".	fix	27	45	a, b, d = 1, c = d	end	2	24
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:2:26	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "a" to come before "b".	fix	27	45	a, b, d = 1, c = d	end	2	27
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:3:27	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "e" to come before "f".	fix	130	140	e: 2, f: 1	end	3	31
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:6:19	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "g" to come before "h".	fix	167	177	g: 2, h: 1	end	6	23
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:6:39	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "i" to come before "j".	fix	187	197	i: 2, j: 1	end	6	43
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:6:77	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "k" to come before "l".	fix	219	243	k: a + b + c, l: options	end	6	89
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:7:17	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "x" to come before "y".	fix	262	272	x: 2, y: 1	end	7	21
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:7:33	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "x" to come before "y".	fix	281	285	x, y	end	7	34
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:8:20	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "m" to come before "n".	fix	318	322	m, n	end	8	21
+tests/rules/perfectionist/sort-objects/svelte/cases.svelte:9:22	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "m" to come before "n".	fix	381	391	m: 2, n: 1	end	9	26
+tests/rules/perfectionist/sort-objects/vue/cases.vue:3:25	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "e" to come before "f".	fix	111	121	e: 2, f: 1	end	3	29
+tests/rules/perfectionist/sort-objects/vue/cases.vue:4:22	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "g" to come before "h".	fix	140	150	g: 2, h: 1	end	4	26
