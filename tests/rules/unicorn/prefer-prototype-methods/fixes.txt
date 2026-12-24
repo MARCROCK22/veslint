@@ -9,3 +9,5 @@ tests/rules/unicorn/prefer-prototype-methods/cases.ts:13:11	unicorn/prefer-proto
 tests/rules/unicorn/prefer-prototype-methods/cases.ts:14:11	unicorn/prefer-prototype-methods	known-method	Prefer using `Object.prototype.propertyIsEnumerable`.	fix	482	513	Object.prototype.propertyIsEnumerable	end	14	42
 tests/rules/unicorn/prefer-prototype-methods/cases.ts:15:17	unicorn/prefer-prototype-methods	known-method	Prefer using `Array.prototype.slice`.	fix	549	551	 Array.prototype	end	15	25
 tests/rules/unicorn/prefer-prototype-methods/cases.ts:17:8	unicorn/prefer-prototype-methods	known-method	Prefer using `Array.prototype.slice`.	fix	594	596	 Array.prototype	end	17	16
+tests/rules/unicorn/prefer-prototype-methods/cases.ts:33:3	unicorn/prefer-prototype-methods	known-method	Prefer using `Array.prototype.push`.	fix	1186	1188	Array.prototype	end	33	10
+tests/rules/unicorn/prefer-prototype-methods/cases.ts:34:16	unicorn/prefer-prototype-methods	known-method	Prefer using `Object.prototype.hasOwnProperty`.	fix	1241	1243	Object.prototype	end	34	35
