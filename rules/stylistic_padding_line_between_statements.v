@@ -436,7 +436,8 @@ fn (x &SplsCtx) is_directive(node int) bool {
 	if t.typ(parent) != .program {
 		holder := t.nodes[parent].parent
 		if t.typ(parent) != .block_statement || holder < 0
-			|| t.typ(holder) !in [.arrow_function_expression, .function_declaration, .function_expression] {
+			|| t.typ(holder) !in [.arrow_function_expression, .function_declaration,
+				.function_expression] {
 			return false
 		}
 	}
@@ -487,7 +488,7 @@ fn (x &SplsCtx) is_cjs_export(node int) bool {
 	}
 	return es_tree_is_specific_id(t, object, 'exports')
 		|| (es_tree_is_specific_id(t, object, 'module')
-		&& es_tree_is_specific_id(t, t.node(left, .property) or { -1 }, 'exports'))
+			&& es_tree_is_specific_id(t, t.node(left, .property) or { -1 }, 'exports'))
 }
 
 // is_cjs_export_text is CJS_EXPORT on the text of the left side of an assignment:

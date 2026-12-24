@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": "singleline-const", "next": "*"}, {"blankLine": "never", "prev": "singleline-const", "next": "singleline-const"}, {"blankLine": "always", "prev": "*", "next": "singleline-let"}, {"blankLine": "never", "prev": "singleline-var", "next": "*"}]
