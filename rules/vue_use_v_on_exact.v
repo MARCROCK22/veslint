@@ -8,7 +8,7 @@ import time
 // not the same) without `.exact`, reported at its directive key.
 
 const vuvoe_messages = {
-	'considerExact': "Consider to use '.exact' modifier."
+	'considerExact': "Consider using the '.exact' modifier."
 }
 
 const vuvoe_system_modifiers = ['ctrl', 'shift', 'alt', 'meta']

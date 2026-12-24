@@ -7,7 +7,7 @@ import time
 // element; nothing when the document has an `eof-*` parse error (hasInvalidEOF).
 
 const vhet_messages = {
-	'missingEndTag': "'<{{name}}>' should have end tag."
+	'missingEndTag': "'<{{name}}>' should have an end tag."
 }
 
 fn (mut c Checker) lint_vue_html_end_tags(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

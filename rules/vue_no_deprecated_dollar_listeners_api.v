@@ -7,7 +7,7 @@ import time
 // and `this.$listeners` in a Vue object of the script.
 
 const vue_no_deprecated_dollar_listeners_api_messages = {
-	'deprecated': 'The `$listeners` is deprecated.'
+	'deprecated': '`$listeners` is deprecated.'
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_dollar_listeners_api(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

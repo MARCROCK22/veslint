@@ -9,7 +9,7 @@ import time
 // `del` of `vue` (imported, or from its require()).
 
 const vue_no_deprecated_delete_set_messages = {
-	'deprecated': 'The `$delete`, `$set` is deprecated.'
+	'deprecated': 'The `$delete` and `$set` methods are deprecated.'
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_delete_set(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

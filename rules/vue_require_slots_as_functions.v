@@ -9,7 +9,7 @@ import time
 // property (once per such use).
 
 const vue_require_slots_as_functions_messages = {
-	'unexpected': 'Property in `$slots` should be used as function.'
+	'unexpected': 'Property in `$slots` should be used as a function.'
 }
 
 fn (mut c Checker) lint_vue_require_slots_as_functions(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

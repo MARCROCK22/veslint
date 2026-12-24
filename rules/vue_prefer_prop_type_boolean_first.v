@@ -8,7 +8,7 @@ import time
 // its `type`), with the suggestion that moves it first.
 
 const vue_prefer_prop_type_boolean_first_messages = {
-	'shouldBeFirst': 'Type `Boolean` should be at first in prop types.'
+	'shouldBeFirst': 'Type `Boolean` should be first in prop types.'
 	'moveToFirst':   'Move `Boolean` to be first in prop types.'
 }
 

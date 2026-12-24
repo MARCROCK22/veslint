@@ -7,7 +7,7 @@ import time
 // element.
 
 const vndhei_messages = {
-	'unexpected': 'The `is` attribute on HTML element are deprecated.'
+	'unexpected': 'The `is` attribute on HTML elements is deprecated.'
 }
 
 // vndhei_is_valid_element is isValidElement: not a well-known element name.

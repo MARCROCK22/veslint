@@ -278,11 +278,8 @@ fn vndk_aliased_prop_name(t &estree.EsTree, node int, refs []int) ?string {
 		args := t.list(expression, .arguments) or { []int{} }
 		if t.typ(callee) == .identifier && (t.string_of(callee, .name) or { '' }) == 'toRef'
 			&& args.len > 0 && args[0] in refs {
-			if args.len > 1 && t.typ(args[1]) == .literal {
-				value := t.get(args[1], .value)
-				if value is string {
-					return value
-				}
+			if args.len > 1 && vue_is_string_literal(t, args[1]) {
+				return vue_string_literal_value(t, args[1], false)
 			}
 			return none
 		}

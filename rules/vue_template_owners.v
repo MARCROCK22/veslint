@@ -3,7 +3,7 @@ module rules
 
 // vue_template_owners are the rules whose create() calls defineTemplateBodyVisitor on a .vue file
 // with a templateBody: always (''), or with a condition: 'options' (any options), 'version' (a
-// truthy `version` option), 'ts_script' (a top-level <script lang="ts">).
+// truthy `version` option), 'ts_script' (a top-level <script> with lang="ts" or "tsx").
 const vue_template_owners = {
 	'vue/array-bracket-newline':                     ''
 	'vue/array-bracket-spacing':                     ''

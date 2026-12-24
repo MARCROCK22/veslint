@@ -17,7 +17,7 @@ const vvslot_messages = {
 	'disallowDuplicateSlotsOnChildren': "An element cannot have multiple '<template>' elements which are distributed to the same slot."
 	'disallowArgumentUseSlotParams':    "Dynamic argument of 'v-slot' directive cannot use that slot parameter."
 	'disallowAnyModifier':              "'v-slot' directive doesn't support any modifier."
-	'requireAttributeValue':            "'v-slot' directive on a custom element requires that attribute value."
+	'requireAttributeValue':            "'v-slot' directive on a custom element requires an attribute value."
 }
 
 fn vvslot_options(options []json2.Any) !bool {

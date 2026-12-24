@@ -9,7 +9,7 @@ import time
 // ignoreAccessible, an `id` or a `ref` (or their v-binds).
 
 const vnlt_messages = {
-	'requireDirective': '`<template>` require directive.'
+	'requireDirective': '`<template>` requires a directive.'
 }
 
 fn vnlt_options(options []json2.Any) !bool {

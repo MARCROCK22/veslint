@@ -75,10 +75,10 @@ fn (mut c Checker) lint_vue_multi_word_component_names(root C.vt_node, abs_path 
 	}
 	for node in name_nodes {
 		stats.checked++
-		if node < 0 || t.typ(node) != .literal {
+		if !vue_is_string_literal(t, node) {
 			continue
 		}
-		value := vue_literal_string(t, node)
+		value := vue_string_literal_value(t, node, false) or { continue }
 		if !vmwc_is_valid_name(ignores, value) {
 			findings << Finding{
 				stmt:       c.es_tree_position(t, node)

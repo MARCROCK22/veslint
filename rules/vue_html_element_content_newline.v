@@ -6,9 +6,10 @@ import time
 // Ports of the `vue/singleline-html-element-content-newline` and
 // `vue/multiline-html-element-content-newline` rules of eslint-plugin-vue 10.12.1: the line breaks
 // after the start tag and before the end tag of an element with content, on one line (none found,
-// one expected; options `ignores`, `externalIgnores`, `ignoreWhenNoAttributes`, `ignoreWhenEmpty`)
-// or on several (exactly one expected, or at least one with `allowEmptyLines`; options `ignores`,
-// `ignoreWhenEmpty`), fixed to one line break. The elements of `ignores` (by default pre, textarea,
+// one expected; options `ignores`, `externalIgnores`, `ignoreWhenNoAttributes`, `ignoreWhenEmpty`,
+// `ignoreComments`) or on several (exactly one expected, or at least one with `allowEmptyLines`;
+// options `ignores`, `ignoreWhenEmpty`, `ignoreComments`), fixed to one line break. With
+// `ignoreComments` the comments on the line of a tag are part of the tag. The elements of `ignores` (by default pre, textarea,
 // router-link, nuxt-link and the inline elements) are skipped with everything inside them.
 
 const vhecn_single_messages = {
@@ -26,6 +27,7 @@ struct VhecnOptions {
 	ignore_when_no_attributes bool
 	ignore_when_empty         bool
 	allow_empty_lines         bool
+	ignore_comments           bool
 }
 
 fn vhecn_default_ignores() []string {
@@ -56,17 +58,18 @@ fn vhecn_parse(rule string, options []json2.Any, keys []string) !VhecnOptions {
 		ignore_when_no_attributes: vhecn_bool(o, 'ignoreWhenNoAttributes', true)!
 		ignore_when_empty:         vhecn_bool(o, 'ignoreWhenEmpty', true)!
 		allow_empty_lines:         vhecn_bool(o, 'allowEmptyLines', false)!
+		ignore_comments:           vhecn_bool(o, 'ignoreComments', false)!
 	}
 }
 
 fn vhecn_single_options(options []json2.Any) !VhecnOptions {
 	return vhecn_parse(vue_singleline_html_element_content_newline, options, ['ignores',
-		'externalIgnores', 'ignoreWhenNoAttributes', 'ignoreWhenEmpty'])
+		'externalIgnores', 'ignoreWhenNoAttributes', 'ignoreWhenEmpty', 'ignoreComments'])
 }
 
 fn vhecn_multi_options(options []json2.Any) !VhecnOptions {
 	return vhecn_parse(vue_multiline_html_element_content_newline, options, ['ignores',
-		'ignoreWhenEmpty', 'allowEmptyLines'])
+		'ignoreWhenEmpty', 'allowEmptyLines', 'ignoreComments'])
 }
 
 fn vhecn_phrase(line_breaks int) string {
@@ -132,13 +135,28 @@ fn (mut c Checker) vhecn_lint(opts VhecnOptions, multiline bool, mut stats Stats
 			|| (opts.ignore_when_no_attributes && start_tag.attributes.len == 0) {
 			continue
 		}
-		content_first := c.vue_token_after(start_tag.end, true, true) or { continue }
-		content_last := c.vue_token_before(end_tag.start, true, true) or { continue }
-		if opts.ignore_when_empty && node.children.len == 0 && content_first.start >= end_tag.start {
+		mut content_first := c.vue_token_after(start_tag.end, true, true) or { continue }
+		mut content_last := c.vue_token_before(end_tag.start, true, true) or { continue }
+		// The end of startTagOrComment and the start of endTagOrComment.
+		mut content_start := start_tag.end
+		mut content_end := end_tag.start
+		if opts.ignore_comments {
+			for content_first.typ == 'HTMLComment' && (!multiline
+				|| c.vu4_line(content_first.start) == c.vu4_line(content_start)) {
+				content_start = content_first.end
+				content_first = c.vue_token_after(content_start, true, true) or { break }
+			}
+			for content_last.typ == 'HTMLComment' && (!multiline
+				|| c.vu4_line(content_last.end) == c.vu4_line(content_end)) {
+				content_end = content_last.start
+				content_last = c.vue_token_before(content_end, true, true) or { break }
+			}
+		}
+		if opts.ignore_when_empty && node.children.len == 0 && content_first.start >= content_end {
 			continue
 		}
-		before := c.vu4_line(content_first.start) - c.vu4_line(start_tag.end)
-		after := end_tag_line - c.vu4_line(content_last.end)
+		before := c.vu4_line(content_first.start) - c.vu4_line(content_start)
+		after := c.vu4_line(content_end) - c.vu4_line(content_last.end)
 		invalid_before := if !multiline {
 			true
 		} else if opts.allow_empty_lines {
@@ -153,10 +171,11 @@ fn (mut c Checker) vhecn_lint(opts VhecnOptions, multiline bool, mut stats Stats
 			if multiline {
 				data['actual'] = vhecn_phrase(before)
 			}
-			findings << c.with_fixes(c.vue_report(start_tag.end, content_first.start, 'unexpectedAfterClosingBracket',
-				data), [fix_replace_range(start_tag.end, content_first.start, '\n')])!
+			findings << c.with_fixes(c.vue_report(content_start, content_first.start, 'unexpectedAfterClosingBracket',
+				data), [fix_replace_range(content_start, content_first.start, '\n')])!
 		}
-		if js_trim(c.vue_text(start_tag.end, end_tag.start)) == '' {
+		// The comments of both ends can be the same: nothing between them then.
+		if content_start >= content_end || js_trim(c.vue_text(content_start, content_end)) == '' {
 			continue
 		}
 		invalid_after := if !multiline {
@@ -173,8 +192,8 @@ fn (mut c Checker) vhecn_lint(opts VhecnOptions, multiline bool, mut stats Stats
 			if multiline {
 				data['actual'] = vhecn_phrase(after)
 			}
-			findings << c.with_fixes(c.vue_report(content_last.end, end_tag.start, 'unexpectedBeforeOpeningBracket',
-				data), [fix_replace_range(content_last.end, end_tag.start, '\n')])!
+			findings << c.with_fixes(c.vue_report(content_last.end, content_end, 'unexpectedBeforeOpeningBracket',
+				data), [fix_replace_range(content_last.end, content_end, '\n')])!
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())

@@ -49,7 +49,7 @@ fn (mut c Checker) lint_vue_no_template_target_blank(root C.vt_node, abs_path st
 	for i in c.vue_template_vnodes() {
 		node := &c.vue.doc.nodes[i]
 		if node.typ != .v_attribute || node.directive || c.vue.doc.nodes[node.key].name != 'target'
-			|| node.value < 0 || c.vue.doc.nodes[node.value].text != '_blank' {
+			|| node.value < 0 || vue_js_to_lower(c.vue.doc.nodes[node.value].text) != '_blank' {
 			continue
 		}
 		stats.checked++

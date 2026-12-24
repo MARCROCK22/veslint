@@ -106,7 +106,7 @@ fn (mut c Checker) lint_vue_html_self_closing(root C.vt_node, abs_path string, m
 			} else {
 				c.vue.doc.nodes[node.end_tag].start
 			}
-			if js_trim(c.vue_text(start_tag.end, content_end)) == '' {
+			if c.vue_text(start_tag.end, content_end).bytes().all(it in [`\t`, `\n`, `\f`, `\r`, ` `]) {
 				finding := if node.end_tag >= 0 {
 					c.vue_report_vnode(node.end_tag, 'requireSelfClosing', data)
 				} else {

@@ -10,7 +10,7 @@ import time
 // as strings of elements to leave).
 //
 // attribute-hyphenation: on a custom component or a <slot>, a plain attribute, or the argument of
-// a `v-bind` or `v-model`, not hyphenated ("always") or hyphenated ("never"); `data-`, `aria-`,
+// a `v-bind` (without the modifiers `.prop` and `.attr`) or `v-model`, not hyphenated ("always") or hyphenated ("never"); `data-`, `aria-`,
 // `slot-scope` and the SVG attributes that are not kebab-case are always left. Fixed by the name
 // in the other case (getExactConverter) but for names with `_`, a `.sync` key or a name that
 // starts with a capital letter.
@@ -111,6 +111,11 @@ fn (mut c Checker) lint_vue_attribute_hyphenation(root C.vt_node, abs_path strin
 			name = c.vue.doc.nodes[node.key].raw_name
 		} else {
 			directive := c.vue_directive_name(i)
+			// Vue 3 uses the names of `.prop` and `.attr` bindings as they are.
+			if directive == 'bind'
+				&& c.vue_directive_modifiers(i).any(c.vue.doc.nodes[it].name in ['prop', 'attr']) {
+				continue
+			}
 			argument := c.vue_directive_argument(i)
 			if (directive != 'bind' && directive != 'model') || argument < 0
 				|| c.vue.doc.nodes[argument].typ != .v_identifier {

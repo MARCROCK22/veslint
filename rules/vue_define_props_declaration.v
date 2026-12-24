@@ -5,11 +5,13 @@ import time
 
 // Port of the `vue/define-props-declaration` rule of eslint-plugin-vue 10.12.1 (option
 // "type-based", the default, or "runtime"): in a `<script setup lang="ts">`, a `defineProps` with
-// arguments (type-based) or with type arguments (runtime).
+// arguments (type-based) or with type arguments (runtime), and a `defineModel` without a type
+// argument (type-based) or with one (runtime).
 
 const vue_define_props_declaration_messages = {
-	'hasArg':     'Use type-based declaration instead of runtime declaration.'
-	'hasTypeArg': 'Use runtime declaration instead of type-based declaration.'
+	'hasArg':       'Use type-based declaration instead of runtime declaration.'
+	'hasNoTypeArg': 'Use type-based declaration with a type argument.'
+	'hasTypeArg':   'Use runtime declaration instead of type-based declaration.'
 }
 
 fn vue_define_props_declaration_options(options []json2.Any) !string {
@@ -42,7 +44,27 @@ fn (mut c Checker) lint_vue_define_props_declaration(root C.vt_node, abs_path st
 		return findings
 	}
 	t := c.es_tree(root, abs_path) or { return findings }
-	for call in c.vue_macros_named(t, 'defineProps') {
+	for macro in c.vue_macros(t) {
+		call := macro.call
+		if macro.name == 'defineModel' {
+			stats.checked++
+			model := vue_define_model(t, call)
+			if define_type == 'type-based' && model.type_node < 0 {
+				findings << Finding{
+					stmt:       c.es_tree_position(t, call)
+					message_id: if model.options >= 0 { 'hasArg' } else { 'hasNoTypeArg' }
+				}
+			} else if define_type == 'runtime' && model.type_node >= 0 {
+				findings << Finding{
+					stmt:       c.es_tree_position(t, call)
+					message_id: 'hasTypeArg'
+				}
+			}
+			continue
+		}
+		if macro.name != 'defineProps' {
+			continue
+		}
 		stats.checked++
 		if define_type == 'type-based' {
 			if (t.list(call, .arguments) or { []int{} }).len > 0 {

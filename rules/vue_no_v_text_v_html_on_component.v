@@ -8,7 +8,7 @@ import time
 // component that `allow` does not name (as written, in PascalCase or in kebab-case).
 
 const vnvtvhoc_messages = {
-	'disallow': "Using {{directiveName}} on component may break component's content."
+	'disallow': "Using {{directiveName}} on a component may break the component's content."
 }
 
 struct VnvtvhocOptions {

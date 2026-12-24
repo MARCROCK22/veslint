@@ -7,7 +7,7 @@ import time
 // that wraps it in one (no-shared-component-data's, for every Vue object).
 
 const vue_no_deprecated_data_object_declaration_messages = {
-	'objectDeclarationIsDeprecated': "Object declaration on 'data' property is deprecated. Using function declaration instead."
+	'objectDeclarationIsDeprecated': "Object declaration on 'data' property is deprecated. Use a function declaration instead."
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_data_object_declaration(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

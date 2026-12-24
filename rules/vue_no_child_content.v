@@ -79,9 +79,9 @@ fn (mut c Checker) lint_vue_no_child_content(root C.vt_node, abs_path string, mu
 		mut report := c.vue_report(start, end, 'disallowedChildContent', {
 			'directiveName': name
 		})
-		// Overlapping removals (a comment inside a child) make ESLint throw: no suggestion then.
-		ok, suggestion := c.suggestion('removeChildContent', {}, ranges.map(fix_remove_range(it[0],
-			it[1]))) or { false, Suggestion{} }
+		ok, suggestion := c.suggestion('removeChildContent', {}, [
+			fix_remove_range(after, before),
+		])!
 		if ok {
 			report = Finding{
 				...report

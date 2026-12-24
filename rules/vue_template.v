@@ -95,7 +95,7 @@ fn (c &Checker) vue_template_owner_of(config LintConfig, inline InlineConfig) st
 			'ts_script' {
 				doc := c.vue.doc
 				doc.nodes[0].children.any(doc.nodes[it].typ == .v_element
-					&& doc.nodes[it].name == 'script' && c.vue_has_attribute(it, 'lang', 'ts'))
+					&& doc.nodes[it].name == 'script' && c.vue_is_ts_script(it))
 			}
 			else {
 				true
@@ -525,6 +525,11 @@ fn (c &Checker) vue_get_directive(element int, name string, argument ?string) in
 // vue_has_directive is hasDirective.
 fn (c &Checker) vue_has_directive(element int, name string, argument ?string) bool {
 	return c.vue_get_directive(element, name, argument) >= 0
+}
+
+// vue_is_ts_script: a `<script>` with `lang="ts"` or `lang="tsx"`.
+fn (c &Checker) vue_is_ts_script(element int) bool {
+	return c.vue_has_attribute(element, 'lang', 'ts') || c.vue_has_attribute(element, 'lang', 'tsx')
 }
 
 // vue_is_vbind_same_name_shorthand is isVBindSameNameShorthand: `:foo` without a value, whose

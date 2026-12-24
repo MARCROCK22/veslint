@@ -96,14 +96,11 @@ fn (c &Checker) vrcn_verify(t &estree.EsTree, object int, options []VrcnOption, 
 		return
 	}
 	value := vue_property_value(t, property)
-	if (vue_static_property_name(t, property) or { '' }) != 'name' || t.typ(value) != .literal {
+	if (vue_static_property_name(t, property) or { '' }) != 'name'
+		|| (t.typ(value) != .literal && !vue_is_string_literal(t, value)) {
 		return
 	}
-	// `property.value.value?.toString()`: nothing for null.
-	if t.get(value, .value) is estree.Null {
-		return
-	}
-	name := vue_literal_string(t, value)
+	name := vue_string_literal_value(t, value, false) or { return }
 	if name == '' {
 		return
 	}

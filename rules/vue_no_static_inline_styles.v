@@ -9,7 +9,7 @@ import time
 // computed key or object that is not all static, or the whole directive when every property is.
 
 const vnsis_messages = {
-	'forbiddenStaticInlineStyle': 'Static inline `style` are forbidden.'
+	'forbiddenStaticInlineStyle': 'Static inline `style` is forbidden.'
 	'forbiddenStyleAttr':         '`style` attributes are forbidden.'
 }
 

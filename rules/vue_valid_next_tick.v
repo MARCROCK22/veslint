@@ -94,7 +94,23 @@ fn (mut c Checker) vvnt_next_tick_node(root C.vt_node, t &estree.EsTree, id int)
 		&& c.vnts_is_vue_next_tick_member(root, t, id, parent) {
 		return parent
 	}
-	return if c.vnts_is_vue_next_tick_import(root, t, id) { id } else { -1 }
+	return if c.vnts_is_vue_next_tick_import(root, t, id) && c.vvnt_is_reference(root, t, id) {
+		id
+	} else {
+		-1
+	}
+}
+
+// vvnt_is_reference: the identifier is one of the references of the variable of its name (and not,
+// say, a key called like it).
+fn (mut c Checker) vvnt_is_reference(root C.vt_node, t &estree.EsTree, id int) bool {
+	v := c.unb_find_variable(root, t, id)
+	if v < 0 {
+		return false
+	}
+	tree := c.scope_tree(root)
+	key := vneaa_key(t, id)
+	return tree.variables[v].references.any(node_key(tree.references[it].identifier) == key)
 }
 
 // vvnt_is_awaited_promise is valid-next-tick's isAwaitedPromise.

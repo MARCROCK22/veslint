@@ -5,7 +5,7 @@ import time
 
 // Port of the `vue/padding-line-between-tags` rule of eslint-plugin-vue 10.12.1 (option: a list of
 // `{blankLine, prev, next}`, the last matching one applies; selectors `*`, a name, and
-// `:single-line` / `:multi-line`): between an element of the template and its next sibling
+// `:single-line` / `:multi-line`; `betweenConditionalTags` for the pairs of a `v-if` chain): between an element of the template and its next sibling
 // element, a blank line expected ("always", fixed by line breaks after the element), not
 // expected ("never", fixed by dropping the blank lines between them) or as between the first
 // pair of the parent ("consistent").
@@ -19,11 +19,17 @@ struct VplbtConfigure {
 	blank_line string
 	prev       string
 	next       string
+	// conditional is betweenConditionalTags.
+	conditional bool
 }
 
 fn vplbt_options(options []json2.Any) ![]VplbtConfigure {
 	if options.len == 0 {
-		return [VplbtConfigure{'always', '*', '*'}]
+		return [VplbtConfigure{
+			blank_line: 'always'
+			prev:       '*'
+			next:       '*'
+		}]
 	}
 	list := options[0]
 	if list !is []json2.Any {
@@ -31,7 +37,8 @@ fn vplbt_options(options []json2.Any) ![]VplbtConfigure {
 	}
 	mut out := []VplbtConfigure{}
 	for item in list.as_array() {
-		o := option_object(vue_padding_line_between_tags, [item], ['blankLine', 'prev', 'next'])!
+		o := option_object(vue_padding_line_between_tags, [item], ['blankLine', 'prev', 'next',
+			'betweenConditionalTags'])!
 		prev := o.values['prev'] or { return error('`prev` is required') }
 		next := o.values['next'] or { return error('`next` is required') }
 		if prev !is string || next !is string {
@@ -41,6 +48,7 @@ fn vplbt_options(options []json2.Any) ![]VplbtConfigure {
 			blank_line: o.string_value('blankLine', ['always', 'never', 'consistent'])!
 			prev:       prev as string
 			next:       next as string
+			conditional: o.bool_value('betweenConditionalTags')!
 		}
 	}
 	return out
@@ -75,6 +83,12 @@ fn (c &Checker) vplbt_matches(selector string, element int) bool {
 	return selector == '*' || name == selector
 }
 
+// vplbt_conditional_pair is isConditionalTagPair: `next` goes on with the `v-if` chain of `prev`.
+fn (c &Checker) vplbt_conditional_pair(prev int, next int) bool {
+	return (c.vue_has_directive(prev, 'if', none) || c.vue_has_directive(prev, 'else-if', none))
+		&& (c.vue_has_directive(next, 'else-if', none) || c.vue_has_directive(next, 'else', none))
+}
+
 // vplbt_blank is /^\s*$/.test(line).
 fn vplbt_blank(line string) bool {
 	return line.runes().all(is_js_space(it))
@@ -99,7 +113,10 @@ fn (mut c Checker) lint_vue_padding_line_between_tags(root C.vt_node, abs_path s
 	mut findings := []Finding{}
 	mut lines := []string{}
 	mut has_lines := false
+	// The first pair of each parent, and the first pair of a `v-if` chain under
+	// `betweenConditionalTags`.
 	mut first_consistent := map[int]string{}
+	mut first_conditional := map[int]string{}
 	for block in c.vue_template_vnodes() {
 		node := &c.vue.doc.nodes[block]
 		if node.typ != .v_element || node.parent < 0 || c.vue.doc.nodes[node.parent].parent < 0 {
@@ -120,7 +137,9 @@ fn (mut c Checker) lint_vue_padding_line_between_tags(root C.vt_node, abs_path s
 		}
 		mut configure := ?VplbtConfigure(none)
 		for k := configures.len - 1; k >= 0; k-- {
-			if c.vplbt_matches(configures[k].prev, block) && c.vplbt_matches(configures[k].next, sibling) {
+			if (!configures[k].conditional || c.vplbt_conditional_pair(block, sibling))
+				&& c.vplbt_matches(configures[k].prev, block)
+				&& c.vplbt_matches(configures[k].next, sibling) {
 				configure = configures[k]
 				break
 			}
@@ -130,8 +149,18 @@ fn (mut c Checker) lint_vue_padding_line_between_tags(root C.vt_node, abs_path s
 		diff := c.vu4_line(sib.start) - c.vu4_line(end_tag.end)
 		mut blank_line := conf.blank_line
 		if blank_line == 'consistent' {
-			first := first_consistent[node.parent] or {
-				first_consistent[node.parent] = if diff > 1 { 'always' } else { 'never' }
+			first := if conf.conditional {
+				first_conditional[node.parent] or { '' }
+			} else {
+				first_consistent[node.parent] or { '' }
+			}
+			if first == '' {
+				style := if diff > 1 { 'always' } else { 'never' }
+				if conf.conditional {
+					first_conditional[node.parent] = style
+				} else {
+					first_consistent[node.parent] = style
+				}
 				continue
 			}
 			blank_line = first

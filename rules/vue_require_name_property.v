@@ -1,25 +1,65 @@
 module rules
 
+import estree
+import json2
 import os
 import time
 
-// Port of the `vue/require-name-property` rule of eslint-plugin-vue 10.12.1 (no options): a Vue
-// object (not a mixin) without a `name` property, in a file without `<script setup>`, with the
-// suggestion that adds one named after the file.
+// Port of the `vue/require-name-property` rule of eslint-plugin-vue 10.12.1 (option
+// `checkScriptSetup`): a Vue object (not a mixin) without a `name` property, in a file without
+// `<script setup>`, with the suggestion that adds one named after the file; with `checkScriptSetup`,
+// also a file with `<script setup>` where neither `defineOptions` nor a Vue object of the other
+// script has a `name`.
 
 const vue_require_name_property_messages = {
 	'missingName': 'Required name property is not set.'
 	'addName':     'Add name property to component.'
 }
 
+fn vrnp_options(options []json2.Any) !bool {
+	o := option_object(vue_require_name_property, options, ['checkScriptSetup'])!
+	return o.bool_value('checkScriptSetup')!
+}
+
+// vrnp_has_name: some property of the object is isNameProperty.
+fn vrnp_has_name(t &estree.EsTree, object int) bool {
+	return (t.list(object, .properties) or { []int{} }).any(t.typ(it) == .property
+		&& !(t.flag(it, .computed) or { false })
+		&& (vue_static_property_name(t, it) or { '' }) == 'name')
+}
+
 fn (mut c Checker) lint_vue_require_name_property(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
+	check_script_setup := vrnp_options(c.rule_options(vue_require_name_property))!
 	mut findings := []Finding{}
 	s := c.vue_script(root, abs_path) or { return findings }
-	if s.has_setup {
+	if s.has_setup && !check_script_setup {
 		return findings
 	}
 	t := c.es_tree(root, abs_path) or { return findings }
+	if s.has_setup {
+		stats.checked++
+		calls := c.vue_macros_named(t, 'defineOptions')
+		mut objects := s.objects_of(vue_all_object_types).filter(!s.in_script_setup(t, it))
+		for call in calls {
+			args := t.list(call, .arguments) or { []int{} }
+			if args.len > 0 && t.typ(args[0]) == .object_expression {
+				objects << args[0]
+			}
+		}
+		if !objects.any(vrnp_has_name(t, it)) {
+			findings << if calls.len > 0 {
+				Finding{
+					stmt:       c.es_tree_position(t, calls.last())
+					message_id: 'missingName'
+				}
+			} else {
+				c.vue_report_vnode(c.vue.doc.nodes[s.setup_element].start_tag, 'missingName', {})
+			}
+		}
+		stats.eval_ms += ms(sw.elapsed())
+		return findings
+	}
 	base := os.base(s.filename)
 	dot := base.last_index('.') or { -1 }
 	// path.basename(filename, path.extname(filename))
@@ -32,8 +72,7 @@ fn (mut c Checker) lint_vue_require_name_property(root C.vt_node, abs_path strin
 			continue
 		}
 		properties := t.list(component, .properties) or { []int{} }
-		if properties.any(t.typ(it) == .property && !(t.flag(it, .computed) or { false })
-			&& (vue_static_property_name(t, it) or { '' }) == 'name') {
+		if vrnp_has_name(t, component) {
 			continue
 		}
 		mut fixes := []Fix{}

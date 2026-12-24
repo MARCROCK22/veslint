@@ -5,7 +5,7 @@ import time
 
 // Port of the `vue/no-unused-refs` rule of eslint-plugin-vue 10.12.1 (no options): a `ref="name"`
 // of the template whose name no `$refs.name` (or destructuring of `$refs`) of the template or the
-// script uses, nor `useTemplateRef('name')`, a `setup` name of a Vue object or (with
+// script uses, nor `useTemplateRef('name')` (also imported under another name), a `setup` name of a Vue object or (with
 // `<script setup>`) a variable of the global or module scope; nothing at all once `$refs` is used
 // in a way that does not tell which refs (passed, returned, assigned whole, iterated, a dynamic
 // property).
@@ -51,9 +51,24 @@ fn (mut c Checker) lint_vue_no_unused_refs(root C.vt_node, abs_path string, mut 
 				uses.used[p.name] = true
 			}
 		}
+		mut traced := map[int]bool{}
+		mut has_traced := false
 		for node in 0 .. t.nodes.len {
 			if t.typ(node) == .identifier && (t.string_of(node, .name) or { '' }) == r'$refs' {
 				parent := t.nodes[node].parent
+				if parent >= 0 && t.typ(parent) == .property && (t.node(parent, .key) or { -1 }) == node
+					&& !(t.flag(parent, .computed) or { false }) && t.nodes[parent].parent >= 0
+					&& t.typ(t.nodes[parent].parent) == .object_pattern {
+					value := vue_property_value(t, parent)
+					if value >= 0 && t.typ(value) == .object_pattern {
+						// `const { $refs: { foo } } = this`
+						vnur_extract_object_pattern(t, value, mut uses)
+					} else if !(t.flag(parent, .shorthand) or { false }) {
+						// `const { $refs: refs } = this`
+						uses.unknown = true
+					}
+					continue
+				}
 				refs := if parent >= 0 && t.typ(parent) == .member_expression
 					&& (t.node(parent, .property) or { -1 }) == node {
 					parent
@@ -63,9 +78,20 @@ fn (mut c Checker) lint_vue_no_unused_refs(root C.vt_node, abs_path string, mut 
 				vnur_extract(t, refs, vnur_es_parent, mut uses)
 			} else if t.typ(node) == .call_expression {
 				args := t.list(node, .arguments) or { continue }
-				if args.len == 0 || !vue_is_string_literal(t, args[0])
-					|| vue_callee_name(t, node) != 'useTemplateRef' {
+				if args.len == 0 || !vue_is_string_literal(t, args[0]) {
 					continue
+				}
+				if vue_callee_name(t, node) != 'useTemplateRef' {
+					// An alias, or a member of an imported namespace.
+					if !has_traced {
+						has_traced = true
+						for call in c.vue_composition_api_calls(root, t, ['useTemplateRef']) {
+							traced[call.call] = true
+						}
+					}
+					if node !in traced {
+						continue
+					}
 				}
 				if name := vue_string_literal_value(t, args[0], false) {
 					uses.used[name] = true

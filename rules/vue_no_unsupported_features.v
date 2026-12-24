@@ -11,17 +11,17 @@ import time
 // v-bind-prop-modifier-shorthand, v-bind-same-name-shorthand and define-options have fixes.
 
 const vnuf_messages = {
-	'forbiddenSlotScopeAttribute':         '`slot-scope` are not supported except Vue.js ">=2.5.0 <3.0.0".'
+	'forbiddenSlotScopeAttribute':         '`slot-scope` is not supported outside Vue.js ">=2.5.0 <3.0.0".'
 	'forbiddenDynamicDirectiveArguments':  'Dynamic arguments are not supported until Vue.js "2.6.0".'
-	'forbiddenVSlot':                      '`v-slot` are not supported until Vue.js "2.6.0".'
+	'forbiddenVSlot':                      '`v-slot` is not supported until Vue.js "2.6.0".'
 	'forbiddenScriptSetup':                '`<script setup>` is not supported until Vue.js "2.7.0".'
 	'forbiddenStyleCssVarsInjection':      'SFC CSS variable injection is not supported until Vue.js ">=3.0.3 || >=2.7.0 <3.0.0".'
 	'forbiddenVModelArgument':             'Argument on `v-model` is not supported until Vue.js "3.0.0".'
 	'forbiddenVModelCustomModifiers':      'Custom modifiers on `v-model` are not supported until Vue.js "3.0.0".'
-	'forbiddenVIs':                        '`v-is` are not supported until Vue.js "3.0.0".'
-	'forbiddenIsAttributeWithVuePrefix':   '`is="vue:"` are not supported until Vue.js "3.1.0".'
-	'forbiddenVMemo':                      '`v-memo` are not supported until Vue.js "3.2.0".'
-	'forbiddenVBindPropModifierShorthand': '`.prop` shorthand are not supported until Vue.js "3.2.0".'
+	'forbiddenVIs':                        '`v-is` is not supported until Vue.js "3.0.0".'
+	'forbiddenIsAttributeWithVuePrefix':   '`is="vue:"` is not supported until Vue.js "3.1.0".'
+	'forbiddenVMemo':                      '`v-memo` is not supported until Vue.js "3.2.0".'
+	'forbiddenVBindPropModifierShorthand': '`.prop` shorthand is not supported until Vue.js "3.2.0".'
 	'forbiddenVBindAttrModifier':          '`.attr` modifiers on `v-bind` are not supported until Vue.js "3.2.0".'
 	'forbiddenDefineOptions':              '`defineOptions()` macros are not supported until Vue.js "3.3.0".'
 	'forbiddenDefineSlots':                '`defineSlots()` macros are not supported until Vue.js "3.3.0".'

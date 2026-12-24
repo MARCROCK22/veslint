@@ -6,7 +6,7 @@ import time
 // options): `Vue.config.keyCodes`.
 
 const vue_no_deprecated_vue_config_keycodes_messages = {
-	'unexpected': '`Vue.config.keyCodes` are deprecated.'
+	'unexpected': '`Vue.config.keyCodes` is deprecated.'
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_vue_config_keycodes(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

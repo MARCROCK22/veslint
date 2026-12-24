@@ -11,8 +11,9 @@ import time
 
 const vbtn_messages = {
 	'unexpectedOpeningLinebreak': "There should be no line break after '<{{tag}}>'."
+	'unexpectedClosingLinebreak': "There should be no line break before '</{{tag}}>'."
 	'expectedOpeningLinebreak':   "Expected {{expected}} after '<{{tag}}>', but {{actual}} found."
-	'expectedClosingLinebreak':   "Expected {{expected}}  before '</{{tag}}>', but {{actual}} found."
+	'expectedClosingLinebreak':   "Expected {{expected}} before '</{{tag}}>', but {{actual}} found."
 	'missingOpeningLinebreak':    "A line break is required after '<{{tag}}>'."
 	'missingClosingLinebreak':    "A line break is required before '</{{tag}}>'."
 }
@@ -201,8 +202,7 @@ fn (c &Checker) vbtn_verify(element int, o VbtnContents, mut findings []Finding)
 				}), [fix_replace_range(after_begin, end_tag.start, '\n'.repeat(max_empty + 1))])!
 		}
 	} else if after_count > 0 {
-		// The rule reports this one with the message of the start tag's.
-		findings << c.with_fixes(c.vbtn_report(after_begin, end_tag.start, true, 'unexpectedOpeningLinebreak',
+		findings << c.with_fixes(c.vbtn_report(after_begin, end_tag.start, true, 'unexpectedClosingLinebreak',
 			{
 				'tag': tag
 			}), [fix_remove_range(after_begin, end_tag.start)])!

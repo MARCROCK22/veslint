@@ -95,9 +95,11 @@ pub fn (d &Document) has_plain_attribute(element int, name string) bool {
 	return false
 }
 
-// is_script_setup is isScriptSetupElement.
+// is_script_setup is isScriptSetupElement: `<script setup>`, and `<script vapor>` as in
+// @vue/compiler-sfc (eslint-plugin-vue's rules take only `setup`: vue_build_script_setup).
 pub fn (d &Document) is_script_setup(element int) bool {
-	return d.nodes[element].name == 'script' && d.has_plain_attribute(element, 'setup')
+	return d.nodes[element].name == 'script'
+		&& (d.has_plain_attribute(element, 'setup') || d.has_plain_attribute(element, 'vapor'))
 }
 
 // top_elements are the top-level elements named `name` (lower-cased), in order.

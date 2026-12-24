@@ -326,6 +326,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		}
 		vue_no_deprecated_model_definition { vue_no_deprecated_model_definition_options(options)! }
 		vue_match_component_file_name { vue_match_component_file_name_options(options)! }
+		vue_match_component_import_name { vmcin_options(options)! }
+		vue_require_name_property { vrnp_options(options)! }
 		vue_enforce_style_attribute { vue_enforce_style_attribute_options(options)! }
 		vue_require_direct_export { vue_require_direct_export_options(options)! }
 		vue_no_restricted_component_names { vue_no_restricted_component_names_options(options)! }
@@ -534,6 +536,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_hooks_gating { rcc_check_options(options)! }
 		react_hooks_rule_suppression { rcc_check_options(options)! }
 		react_hooks_fbt { rcc_check_options(options)! }
+		vue_no_deprecated_html_elements { vndhe_options(options)! }
 		else { return false }
 	}
 	return true

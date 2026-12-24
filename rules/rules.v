@@ -1152,6 +1152,8 @@ pub const react_hooks_gating = 'react-hooks/gating'
 pub const react_hooks_rule_suppression = 'react-hooks/rule-suppression'
 pub const react_hooks_fbt = 'react-hooks/fbt'
 pub const react_hooks_component_hook_factories = 'react-hooks/component-hook-factories'
+pub const vue_no_deprecated_html_elements = 'vue/no-deprecated-html-elements'
+pub const vue_no_dollar_el = 'vue/no-dollar-el'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1513,7 +1515,7 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, vue_no_deprecated_html_elements, vue_no_dollar_el]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1832,7 +1834,7 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_hooks_no_deriving_state_in_effects, react_hooks_error_boundaries, react_hooks_purity,
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
-	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories]
+	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories, vue_no_deprecated_html_elements, vue_no_dollar_el]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2991,6 +2993,8 @@ pub const default_options = {
 	react_hooks_rule_suppression:                           '[]'
 	react_hooks_fbt:                                        '[]'
 	react_hooks_component_hook_factories:                   '[]'
+	vue_no_deprecated_html_elements: '[]'
+	vue_no_dollar_el: '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4343,6 +4347,8 @@ pub fn message(rule string, finding Finding) string {
 		react_hooks_rule_suppression { rcc_messages }
 		react_hooks_fbt { rcc_messages }
 		react_hooks_component_hook_factories { rcc_messages }
+		vue_no_deprecated_html_elements { vndhe_messages }
+		vue_no_dollar_el { vnde_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8127,6 +8133,12 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		react_hooks_component_hook_factories {
 			return c.lint_react_hooks_component_hook_factories(root, abs_path, mut stats)!
+		}
+		vue_no_deprecated_html_elements {
+			return c.lint_vue_no_deprecated_html_elements(root, abs_path, mut stats)!
+		}
+		vue_no_dollar_el {
+			return c.lint_vue_no_dollar_el(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

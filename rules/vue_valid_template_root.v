@@ -8,7 +8,7 @@ import time
 
 const vue_valid_template_root_messages = {
 	'emptySrc': "The template root with 'src' attribute is required to be empty."
-	'noChild':  'The template requires child element.'
+	'noChild':  'The template requires a child element.'
 }
 
 fn (mut c Checker) lint_vue_valid_template_root(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

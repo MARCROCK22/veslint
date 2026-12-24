@@ -7,7 +7,7 @@ import time
 // and `this.$scopedSlots` in a Vue object of the script, fixed to `$slots`.
 
 const vue_no_deprecated_dollar_scopedslots_api_messages = {
-	'deprecated': 'The `$scopedSlots` is deprecated.'
+	'deprecated': '`$scopedSlots` is deprecated.'
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_dollar_scopedslots_api(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

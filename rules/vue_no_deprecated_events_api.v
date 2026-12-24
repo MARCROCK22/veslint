@@ -7,7 +7,7 @@ import time
 // reported at the property.
 
 const vue_no_deprecated_events_api_messages = {
-	'noDeprecatedEventsApi': 'The Events api `$on`, `$off` `$once` is deprecated. Using external library instead, for example mitt.'
+	'noDeprecatedEventsApi': 'The events API (`$on`, `$off` and `$once`) is deprecated. Use an external library instead, for example mitt.'
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_events_api(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

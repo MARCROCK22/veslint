@@ -21,7 +21,7 @@ const vndslota_messages = {
 }
 
 const vndslotsa_messages = {
-	'forbiddenSlotScopeAttribute': '`slot-scope` are deprecated.'
+	'forbiddenSlotScopeAttribute': '`slot-scope` attributes are deprecated.'
 }
 
 // VueSlotVForVars is SlotVForVariables (VSlotVForVariables of vue/valid-v-slot): the VForExpression of the element's `v-for` and its

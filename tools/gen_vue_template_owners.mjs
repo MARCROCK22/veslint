@@ -30,7 +30,7 @@ const CONDITIONS = {
   'no-restricted-static-attribute': 'options', // `if (context.options.length === 0) return {}`
   'no-restricted-v-on': 'options', // the same
   'no-unsupported-features': 'version', // `if (!version) return {}`
-  'require-explicit-slots': 'ts_script', // some top-level <script> with lang="ts"
+  'require-explicit-slots': 'ts_script', // some top-level <script> with lang="ts" or "tsx"
 };
 
 let log;
@@ -87,7 +87,7 @@ const out = [
   '',
   '// vue_template_owners are the rules whose create() calls defineTemplateBodyVisitor on a .vue file',
   "// with a templateBody: always (''), or with a condition: 'options' (any options), 'version' (a",
-  "// truthy `version` option), 'ts_script' (a top-level <script lang=\"ts\">).",
+  "// truthy `version` option), 'ts_script' (a top-level <script> with lang=\"ts\" or \"tsx\").",
   'const vue_template_owners = {',
   ...always.map(rule => `\t'vue/${rule}': ''`),
   ...conditional.map(rule => `\t'vue/${rule}': '${CONDITIONS[rule]}'`),
