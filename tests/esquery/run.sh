@@ -22,7 +22,8 @@ JOBS=${JOBS:-$(nproc)}
 mkdir -p "$OUT"
 {
 	find tests/rules -name 'cases.ts' -o -name 'cases.tsx' | LC_ALL=C sort | awk 'NR % 3 == 1'
-	find build/eval/*/src -name '*.ts' -o -name '*.tsx' 2> /dev/null | LC_ALL=C sort | awk 'NR % 400 == 1'
+	# The projects of build/eval, those that are there.
+	{ find build/eval/*/src -name '*.ts' -o -name '*.tsx' 2> /dev/null || true; } | LC_ALL=C sort | awk 'NR % 400 == 1'
 } > "$OUT/files.txt"
 node tests/esquery/selectors.mjs "$OUT"
 "$V" -prod -cc gcc -o "$OUT/esq_dump" tests/esquery/main.v
