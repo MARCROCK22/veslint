@@ -164,13 +164,13 @@ fn (t &Tree) unwrap_optional(node int) int {
 	return if t.typ(node) == 'ChainExpression' { t.get(node, .expression) } else { node }
 }
 
-// has_await_expression: an `await` outside nested functions.
+// has_await_expression: an `await` (or a `for await`) outside nested functions.
 fn (t &Tree) has_await_expression(node int) bool {
 	if node < 0 {
 		return false
 	}
 	typ := t.typ(node)
-	if typ == 'AwaitExpression' {
+	if typ == 'AwaitExpression' || (typ == 'ForOfStatement' && t.flag(node, .await_)) {
 		return true
 	}
 	if typ in ['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression'] {
@@ -290,7 +290,16 @@ fn is_rune(name string) bool {
 }
 
 fn is_state_creation_rune(name string) bool {
-	return name in ['$state', '$state.raw', '$derived', '$derived.by']
+	return name in state_creation_runes
+}
+
+// is_derived_rune: `$derived`, `$derived.by` or `$derived.deep`.
+fn is_derived_rune(name string) bool {
+	return is_state_creation_rune(name) && name.starts_with('$derived')
+}
+
+fn max_int(a int, b int) int {
+	return if a > b { a } else { b }
 }
 
 fn is_reserved(word string) bool {

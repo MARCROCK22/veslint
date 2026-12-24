@@ -158,22 +158,6 @@ fn (mut s Scopes) generate(scope int, preferred string) string {
 
 // ---------------------------------------------------------------------------------------------
 
-// ScopeBuilder is create_scopes' walk.
-struct ScopeBuilder {
-mut:
-	t                              &Tree
-	s                              &Scopes
-	allow_reactive_declarations    bool
-	path                           []int
-	references                     []ScopedRef
-	updates                        []Update
-	possible_implicit_declarations []int
-	has_await                      bool
-	err                            ?IError
-	// component metadata filled here (Component.metadata.scopes, EachBlock declarations).
-	component_scopes map[int]map[string]int
-}
-
 struct ScopedRef {
 	scope int
 	node  int
@@ -422,7 +406,7 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 			z.scope_next(node, child)!
 		}
 		'ForStatement', 'ForInStatement', 'ForOfStatement', 'SwitchStatement' {
-			if typ == 'ForOfStatement' && t.flag(node, .await) {
+			if typ == 'ForOfStatement' && t.flag(node, .await_) {
 				z.scope_check_await()
 				if z.sw.has_parent && z.s.scopes[scope].function_depth == 1
 					&& t.typ(t.get(node, .left)) != 'VariableDeclaration' {
@@ -462,7 +446,11 @@ fn (mut z Analyzer) scope_visit(node int, scope int) ! {
 			for declarator in t.list(node, .declarations) {
 				mut bindings := []int{}
 				pattern := t.get(declarator, .id)
-				initial := if t.typ(pattern) == 'Identifier' { t.get(declarator, .init) } else { -1 }
+				initial := if t.typ(pattern) == 'Identifier' {
+					t.get(declarator, .init)
+				} else {
+					-1
+				}
 				for id in t.extract_identifiers(pattern) {
 					b := z.declare(scope, id, if is_const_tag { 'template' } else { 'normal' },
 						kind, initial)!

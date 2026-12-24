@@ -1,7 +1,8 @@
 module svelte_compiler
 
-// read/options.js: the checks of <svelte:options customElement> that svelte/ does not make
-// (svelte-eslint-parser accepts what they reject; compile() runs them at the end of parsing).
+// read/options.js: the checks of <svelte:options customElement> and customRenderer that svelte/
+// does not make (svelte-eslint-parser accepts what they reject; compile() runs them at the end
+// of parsing).
 
 fn (b &Builder) validate_options() ! {
 	t := &b.c.t
@@ -9,6 +10,9 @@ fn (b &Builder) validate_options() ! {
 		return
 	}
 	for a in t.list(b.c.options, .attributes) {
+		if t.typ(a) == 'Attribute' && t.name(a) == 'customRenderer' && t.custom_renderer(a) == none {
+			return b.at(a, e_svelte_options_invalid_attribute_value('a string or null'))
+		}
 		if t.typ(a) != 'Attribute' || t.name(a) != 'customElement' {
 			continue
 		}
@@ -107,6 +111,23 @@ fn (b &Builder) validate_options() ! {
 			}
 		}
 	}
+}
+
+// custom_renderer is the value of <svelte:options customRenderer>: a module, '' for `null`, none
+// when it is invalid.
+fn (t &Tree) custom_renderer(a int) ?string {
+	chunks := t.get_attribute_chunks(a)
+	if chunks.len != 1 {
+		return none
+	}
+	if t.typ(chunks[0]) == 'Text' {
+		return t.text(chunks[0], .data)
+	}
+	expr := t.get(chunks[0], .expression)
+	if t.typ(expr) == 'Literal' && t.lit_kind(expr) in [.string, .null_] {
+		return t.text(expr, .value)
+	}
+	return none
 }
 
 fn (b &Builder) at(node int, d Diag) IError {

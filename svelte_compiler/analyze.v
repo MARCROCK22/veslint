@@ -4,9 +4,10 @@ module svelte_compiler
 // compile() (index.js) before it. What only feeds code generation (expression metadata other
 // than its presence, blockers, binding groups…) is not ported.
 
-// Options are the compile options eslint-plugin-svelte gives (svelte.config.js is not read):
-// `runes` undefined, `customElement` when <svelte:options> has `tag` or `customElement`,
-// experimental.async off, generate false.
+// Options are the compile options eslint-plugin-svelte gives: `runes` and `experimental.async` of
+// the Svelte config, `customElement` when <svelte:options> has `tag` or `customElement`, generate
+// false. `experimental.customRenderer` is never given: <svelte:options customRenderer> is an error
+// and what depends on a custom renderer is not ported.
 pub struct Options {
 pub:
 	custom_element bool
@@ -41,6 +42,15 @@ struct StateField {
 	value int
 }
 
+// StateFields are the state fields of a class: the public ones by name (`computed`: those with a
+// computed key, by node) and the private ones.
+struct StateFields {
+mut:
+	public   map[string]StateField
+	computed map[int]StateField
+	private  map[string]StateField
+}
+
 struct ReactiveStatement {
 mut:
 	assignments  []int
@@ -51,19 +61,21 @@ mut:
 // and mutates `has_props_rune` in place: that flag lives in a box (`props_box`) a copy gets anew.
 struct State {
 mut:
-	scope                  int
-	ast_type               string
-	fragment               int = -1
-	parent_element         string
-	has_parent_element     bool
-	in_declaration_tag     bool
-	props_box              int
-	component_slots        int
-	expression             bool
-	state_fields           int
-	function_depth         int
-	reactive_statement     int = -1
-	derived_function_depth int = -1
+	scope              int
+	ast_type           string
+	fragment           int = -1
+	parent_element     string
+	has_parent_element bool
+	in_declaration_tag bool
+	props_box          int
+	component_slots    int
+	expression         bool
+	// state_fields: those of the class around (Analyzer.state_field_maps), -1 outside classes.
+	state_fields       int = -1
+	function_depth     int
+	reactive_statement int = -1
+	// declaration_tag_function_depth: the function depth of the DeclarationTag around, -1.
+	declaration_tag_function_depth int = -1
 }
 
 @[heap]
@@ -85,32 +97,35 @@ pub mut:
 	positions      map[u64]int
 	positions_done map[int]bool
 	// analysis
-	runes                 bool
-	maybe_runes           bool
-	custom_element        bool
-	custom_element_props  bool
-	module_scope          int
-	instance_scope        int
-	template_scope        int
-	module_ast            int
-	instance_ast          int
-	component_scopes      map[int]map[string]int
-	props_boxes           []bool
-	slot_sets             []map[string]bool
-	state_field_maps      []map[string]StateField
-	reactive_statements   []ReactiveStatement
-	reactive_nodes        []int
-	snippets              []int
-	snippet_renderers     []int
-	snippet_resolved      []bool
-	event_directive_node  int = -1
-	uses_event_attributes bool
-	uses_slots            bool
-	uses_render_tags      bool
-	slot_names            map[string]int
-	props_id              int = -1
-	exports               []string
-	elements              []int
+	runes                bool
+	maybe_runes          bool
+	custom_element       bool
+	custom_element_props bool
+	module_scope         int
+	instance_scope       int
+	template_scope       int
+	module_ast           int
+	instance_ast         int
+	component_scopes     map[int]map[string]int
+	props_boxes          []bool
+	slot_sets            []map[string]bool
+	state_field_maps     []StateFields
+	current_evaluations  map[int]&Evaluation
+	// legacy_each_assignment: the first assignment to an each block's item in legacy mode.
+	legacy_each_assignment int = -1
+	reactive_statements    []ReactiveStatement
+	reactive_nodes         []int
+	snippets               []int
+	snippet_renderers      []int
+	snippet_resolved       []bool
+	event_directive_node   int = -1
+	uses_event_attributes  bool
+	uses_slots             bool
+	uses_render_tags       bool
+	slot_names             map[string]int
+	props_id               int = -1
+	exports                []string
+	elements               []int
 	// element metadata
 	meta_path   map[int][]int
 	meta_svg    map[int]bool
@@ -358,6 +373,20 @@ pub fn analyze(c &Component, opts Options) Result {
 			end:     w.end
 		}
 	}
+	z.check_custom_renderer() or {
+		if err is CompileError {
+			return Result{
+				warnings: z.warnings
+				error:    err
+			}
+		}
+	}
+	if e := c.ts_error {
+		return Result{
+			warnings: z.warnings
+			error:    e
+		}
+	}
 	z.analyze_component() or {
 		if err is CompileError {
 			return Result{
@@ -379,6 +408,18 @@ pub fn analyze(c &Component, opts Options) Result {
 	return Result{
 		warnings: z.warnings
 		runes:    z.runes
+	}
+}
+
+// check_custom_renderer: <svelte:options customRenderer> needs the compiler option (compile()).
+fn (mut z Analyzer) check_custom_renderer() ! {
+	if z.c.options < 0 {
+		return
+	}
+	for a in z.t.list(z.c.options, .attributes) {
+		if z.t.name(a) == 'customRenderer' {
+			return z.error_at(a, e_svelte_options_customrenderer_disabled())
+		}
 	}
 }
 
@@ -416,10 +457,18 @@ fn (mut z Analyzer) analyze_component() ! {
 		}
 		store_name := name[1..]
 		declaration := z.s.get(inst.scope, store_name)
-		init := if declaration >= 0 { z.s.bindings[declaration].initial } else { -1 }
+		mut rname := ''
+		if declaration >= 0 && is_rune(name) {
+			for declarator, bindings in z.s.scopes[z.s.bindings[declaration].scope].declarators {
+				if z.t.typ(declarator) == 'VariableDeclarator' && declaration in bindings {
+					rname = z.get_rune(z.t.get(declarator, .init), inst.scope)
+					break
+				}
+			}
+		}
 		mut subscription := runes_option == 0 || !is_rune(name)
 		if !subscription && declaration >= 0 {
-			rname := z.get_rune(init, inst.scope)
+			init := z.s.bindings[declaration].initial
 			subscription = (rname == '' || (store_name != 'props' && rname == '$props'))
 				&& !(name == '$derived' && z.t.typ(init) == 'ImportDeclaration'
 					&& z.lit_value_str(z.t.get(init, .source)) == 'svelte/store')
@@ -427,8 +476,37 @@ fn (mut z Analyzer) analyze_component() ! {
 		if !subscription {
 			continue
 		}
+		// A store in the instance script does not shadow a rune in <script module>: the module's
+		// calls stay in the module scope, so that they still turn runes on.
+		store_references := z.s.scopes[inst.scope].references[name] or { []Reference{} }
+		if store_references.len != references.len {
+			module_references := references.filter(it.path.len > 0 && it.path[0] == z.module_ast)
+			for ref in module_references {
+				parent := ref.path.last()
+				member := runes_option != 0 && z.t.typ(parent) == 'MemberExpression'
+					&& z.t.get(parent, .object) == ref.node
+				call := if !member {
+					parent
+				} else if ref.path.len > 1 {
+					ref.path[ref.path.len - 2]
+				} else {
+					-1
+				}
+				if z.t.typ(call) != 'CallExpression'
+					|| z.t.get(call, .callee) != (if member { parent } else { ref.node })
+					|| z.get_rune(call, m.scope) == '' {
+					return z.error_at(ref.node, e_store_invalid_subscription())
+				}
+			}
+			z.s.scopes[m.scope].references[name] = module_references
+			if store_references.len == 0 {
+				continue
+			}
+		} else {
+			z.s.scopes[m.scope].references.delete(name)
+		}
 		mut nested := -1
-		search: for reference in references {
+		search: for reference in store_references {
 			for i := reference.path.len - 1; i >= 0; i-- {
 				if scope := z.s.of[reference.path[i]] {
 					owner := z.s.owner(scope, store_name)
@@ -445,23 +523,12 @@ fn (mut z Analyzer) analyze_component() ! {
 		}
 		if runes_option != 0 {
 			if declaration < 0 && store_name.len > 0 && store_name[0] >= `a` && store_name[0] <= `z` {
-				return z.error_at(references[0].node, e_global_reference_invalid(name))
+				return z.error_at(store_references[0].node, e_global_reference_invalid(name))
 			} else if declaration >= 0 && is_rune(name) {
-				for r in references {
-					if r.path.len > 0 && z.t.typ(r.path.last()) == 'CallExpression' {
-						z.warn(r.node, w_store_rune_conflict(store_name))
+				for ref in store_references {
+					if ref.path.len > 0 && z.t.typ(ref.path.last()) == 'CallExpression' {
+						z.warn(ref.node, w_store_rune_conflict(store_name))
 					}
-				}
-			}
-		}
-		if c.module >= 0 {
-			mod_start := z.t.nodes[z.module_ast].start
-			mod_end := z.t.nodes[z.module_ast].end
-			for r in references {
-				n := z.t.nodes[r.node]
-				if n.start > mod_start && n.end < mod_end
-					&& z.get_rune(if r.path.len > 0 { r.path.last() } else { -1 }, m.scope) == '' {
-					return z.error_at(r.node, e_store_invalid_subscription())
 				}
 			}
 		}
@@ -469,9 +536,7 @@ fn (mut z Analyzer) analyze_component() ! {
 			synthetic_checks << declaration
 		}
 		binding := z.declare(inst.scope, z.t.id(name), 'store_sub', 'synthetic', -1)!
-		z.s.bindings[binding].references = references
-		z.s.scopes[inst.scope].references[name] = references
-		z.s.scopes[m.scope].references.delete(name)
+		z.s.bindings[binding].references = store_references
 	}
 
 	mut has_rune_ref := false
@@ -495,14 +560,6 @@ fn (mut z Analyzer) analyze_component() ! {
 			}
 		}
 	}
-	if runes && c.module >= 0 {
-		for a in z.t.list(c.module, .attributes) {
-			if z.t.name(a) == 'context' {
-				z.warn(a, w_script_context_deprecated())
-				break
-			}
-		}
-	}
 	ce_options := z.custom_element_options()
 	z.custom_element = z.opts.custom_element || ce_options
 	// Scope.generate for the component name: it only reserves a name.
@@ -515,63 +572,53 @@ fn (mut z Analyzer) analyze_component() ! {
 	z.maybe_runes = !runes && runes_option != 0 && '\$\$props' !in z.s.scopes[m.scope].references
 		&& '\$\$restProps' !in z.s.scopes[m.scope].references && !z.instance_has_legacy()
 
+	mut legacy_node := -1
 	if !runes {
-		z.legacy_props()
+		legacy_node = z.legacy_props()
 		z.legacy_state()!
 	}
+	fragment_nodes := z.t.list(c.fragment, .nodes)
 	if c.options >= 0 {
+		start := z.t.nodes[c.options].start
+		mut index := -1
+		for k, n in fragment_nodes {
+			if z.t.nodes[n].end == start {
+				index = k
+				break
+			}
+		}
+		z.push_ignore(z.template_ignores(fragment_nodes, index, start))
 		for a in z.t.list(c.options, .attributes) {
 			name := z.t.name(a)
-			if name == 'accessors' && runes {
+			if name == 'accessors' {
 				z.warn(a, w_options_deprecated_accessors())
 			}
 			if name == 'customElement' && !z.opts.custom_element {
 				z.warn(a, w_options_missing_custom_element())
 			}
-			if name == 'immutable' && runes {
+			if name == 'immutable' {
 				z.warn(a, w_options_deprecated_immutable())
 			}
 		}
+		z.pop_ignore()
 	}
+	props := z.first_reference(m.scope, '\$\$props')
+	rest_props := z.first_reference(m.scope, '\$\$restProps')
 	if runes {
-		if refs := z.s.scopes[m.scope].references['\$\$props'] {
-			return z.error_at(refs[0].node, e_legacy_props_invalid())
+		if props >= 0 {
+			return z.error_at(props, e_legacy_props_invalid())
 		}
-		if refs := z.s.scopes[m.scope].references['\$\$restProps'] {
-			return z.error_at(refs[0].node, e_legacy_rest_props_invalid())
+		if rest_props >= 0 {
+			return z.error_at(rest_props, e_legacy_rest_props_invalid())
 		}
 		z.walk_all()!
 		// warn on any nonstate declarations that are a) reassigned and b) referenced in the template
 		for scope in [m.scope, inst.scope] {
 			decls := z.s.scopes[scope].declarations.clone()
-			outer: for name, b in decls {
+			for name, b in decls {
 				binding := z.s.bindings[b]
-				if binding.kind != 'normal' || !binding.reassigned {
-					continue
-				}
-				inner: for r in binding.references {
-					if r.path.len == 0 || z.t.typ(r.path[0]) != 'Fragment' {
-						continue
-					}
-					for i := 1; i < r.path.len; i++ {
-						typ := z.t.typ(r.path[i])
-						if typ in ['FunctionDeclaration', 'FunctionExpression',
-							'ArrowFunctionExpression'] {
-							continue inner
-						}
-						if typ == 'BindDirective' && z.t.name(r.path[i]) == 'this' {
-							for j := i - 1; j >= 0; j-- {
-								if z.t.typ(r.path[j]) in ['IfBlock', 'EachBlock', 'AwaitBlock',
-									'KeyBlock'] {
-									z.warn(binding.node, w_non_reactive_update(name))
-									continue outer
-								}
-							}
-							continue inner
-						}
-					}
+				if binding.kind == 'normal' && binding.reassigned && z.is_referenced_in_template(b) {
 					z.warn(binding.node, w_non_reactive_update(name))
-					continue outer
 				}
 			}
 		}
@@ -579,6 +626,15 @@ fn (mut z Analyzer) analyze_component() ! {
 		z.declare(inst.scope, z.t.id('\$\$props'), 'rest_prop', 'synthetic', -1)!
 		z.declare(inst.scope, z.t.id('\$\$restProps'), 'rest_prop', 'synthetic', -1)!
 		z.walk_all()!
+		// Explicit legacy syntax before implicit reactivity, wherever it is.
+		for ref in [props, rest_props] {
+			if ref >= 0 && (legacy_node < 0 || z.t.nodes[ref].start < z.t.nodes[legacy_node].start) {
+				legacy_node = ref
+			}
+		}
+		if legacy_node < 0 && z.legacy_each_assignment < 0 && runes_option != 0 {
+			legacy_node = z.implicit_legacy_state()
+		}
 		decls := z.s.scopes[inst.scope].declarations.clone()
 		for name, b in decls {
 			binding := z.s.bindings[b]
@@ -597,7 +653,18 @@ fn (mut z Analyzer) analyze_component() ! {
 				}
 			}
 		}
+		z.warn_legacy_mode(runes_option, legacy_node, legacy_node in [props, rest_props])
 		z.order_reactive_statements()!
+	}
+	if c.module >= 0 {
+		for a in z.t.list(c.module, .attributes) {
+			if z.t.name(a) == 'context' {
+				// The comments before the <script> are those of its Program.
+				z.ignore_map[a] = z.ignore_map[z.module_ast] or { []string{} }
+				z.warn(a, w_script_context_deprecated())
+				break
+			}
+		}
 	}
 	for node in z.t.list(z.module_ast, .body) {
 		if z.t.typ(node) == 'ExportNamedDeclaration' && z.t.get(node, .source) < 0 {
@@ -616,6 +683,11 @@ fn (mut z Analyzer) analyze_component() ! {
 					return z.error_at(spec, e_export_undefined(name))
 				}
 			}
+		}
+	}
+	if !z.custom_element {
+		for ref in z.s.scopes[m.scope].references['\$\$slots'] or { []Reference{} } {
+			z.warn(ref.node, w_slots_deprecated())
 		}
 	}
 	if z.event_directive_node >= 0 && z.uses_event_attributes {
@@ -646,6 +718,171 @@ fn (mut z Analyzer) analyze_component() ! {
 		if !z.css_ignored() {
 			z.warn_unused()
 		}
+	}
+}
+
+fn (z &Analyzer) first_reference(scope int, name string) int {
+	refs := z.s.scopes[scope].references[name] or { return -1 }
+	return if refs.len > 0 { refs[0].node } else { -1 }
+}
+
+// template_ignores is get_template_ignores: the codes of the comments before a node, from
+// `nodes[index]` back; with a `start` (not -1), a gap between the nodes stops them (a <script>,
+// <style> or <svelte:options> was there).
+fn (mut z Analyzer) template_ignores(nodes []int, index int, start int) []string {
+	mut ignores := []string{}
+	mut at := start
+	for i := index; i >= 0; i-- {
+		prev := nodes[i]
+		if start >= 0 {
+			if z.t.nodes[prev].end != at {
+				break
+			}
+			at = z.t.nodes[prev].start
+		}
+		if z.t.typ(prev) == 'Comment' {
+			ignores << z.extract_svelte_ignore(z.t.nodes[prev].start + 4, z.t.text(prev, .data),
+				z.runes)
+		} else if z.t.typ(prev) != 'Text' {
+			break
+		}
+	}
+	return ignores
+}
+
+// options_ignores is get_options_ignores: the codes of the comments right before
+// <svelte:options> (legacy mode's reading).
+fn (mut z Analyzer) options_ignores(options int) []string {
+	nodes := z.t.list(z.c.fragment, .nodes)
+	mut ignores := []string{}
+	mut start := z.t.nodes[options].start
+	mut i := nodes.len - 1
+	for i >= 0 && z.t.nodes[nodes[i]].end != start {
+		i--
+	}
+	for ; i >= 0; i-- {
+		prev := nodes[i]
+		if z.t.nodes[prev].end != start {
+			break
+		}
+		if z.t.typ(prev) == 'Comment' {
+			ignores << z.extract_svelte_ignore(z.t.nodes[prev].start + 4, z.t.text(prev, .data),
+				false)
+		} else if z.t.typ(prev) != 'Text' || z.t.text(prev, .data).trim_space() != '' {
+			break
+		}
+		start = z.t.nodes[prev].start
+	}
+	return ignores
+}
+
+// is_referenced_in_template tells whether the template reads the binding outside functions.
+fn (z &Analyzer) is_referenced_in_template(binding int) bool {
+	t := z.t
+	search: for r in z.s.bindings[binding].references {
+		if r.path.len == 0 || t.typ(r.path[0]) != 'Fragment' {
+			continue
+		}
+		for i := 1; i < r.path.len; i++ {
+			node := r.path[i]
+			match t.typ(node) {
+				'FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression' {
+					continue search
+				}
+				'BindDirective' {
+					if t.name(node) == 'this' {
+						// In runes mode `bind:this` needs state if the element can change.
+						if z.runes && r.path.any(t.typ(it) in ['IfBlock', 'EachBlock', 'AwaitBlock',
+							'KeyBlock']) {
+							return true
+						}
+						continue search
+					}
+				}
+				// Legacy state: only reactive reads count, not one-time reads or writes.
+				'DeclarationTag', 'OnDirective' {
+					if !z.runes {
+						continue search
+					}
+				}
+				'Attribute' {
+					if !z.runes && t.is_event_attribute(node) && !t.is_component_node(r.path[i - 1]) {
+						continue search
+					}
+				}
+				'AssignmentExpression' {
+					if !z.runes && t.text(node, .operator) == '=' && t.get(node, .left) == r.node {
+						continue search
+					}
+				}
+				else {}
+			}
+		}
+		return true
+	}
+	return false
+}
+
+// implicit_legacy_state: the first reassigned variable the template reads (legacy mode makes it
+// reactive), -1 if none.
+fn (z &Analyzer) implicit_legacy_state() int {
+	for scope in [z.instance_scope, z.module_scope] {
+		for name, b in z.s.scopes[scope].declarations {
+			binding := z.s.bindings[b]
+			if binding.kind != 'state' || !binding.reassigned {
+				continue
+			}
+			if z.is_referenced_in_template(b) {
+				return binding.node
+			}
+			// The `$store` binding is always the instance's.
+			subscription := z.s.scopes[z.instance_scope].declarations['$' + name] or { continue }
+			if z.s.bindings[subscription].kind == 'store_sub'
+				&& z.is_referenced_in_template(subscription) {
+				return binding.node
+			}
+		}
+	}
+	return -1
+}
+
+fn (mut z Analyzer) warn_legacy_mode(runes_option int, legacy_node int, is_props bool) {
+	if runes_option == 0 {
+		mut attribute := -1
+		if z.c.options >= 0 {
+			for a in z.t.list(z.c.options, .attributes) {
+				if z.t.name(a) == 'runes' {
+					attribute = a
+					z.ignore_map[a] = z.options_ignores(z.c.options)
+					break
+				}
+			}
+		}
+		z.warn(attribute, w_legacy_mode_deprecated(if attribute >= 0 {
+			'Remove `runes={false}` from `<svelte:options>`'
+		} else {
+			'Remove the `runes: false` compiler option'
+		}))
+		return
+	}
+	if legacy_node >= 0 {
+		z.warn(legacy_node, w_legacy_mode_deprecated(match z.t.typ(legacy_node) {
+			'LabeledStatement' {
+				'Replace `$:` statements with `$derived(...)` or `$effect(...)`'
+			}
+			'ExportNamedDeclaration' {
+				'Declare props with `$props()` instead of exporting variables'
+			}
+			else {
+				if is_props {
+					'Replace `' + z.t.name(legacy_node) + '` with `$props()`'
+				} else {
+					'Declare `' + z.t.name(legacy_node) + '` with `$state(...)` to make it reactive'
+				}
+			}
+		}))
+	} else if z.legacy_each_assignment >= 0 {
+		z.warn(z.legacy_each_assignment, w_legacy_mode_deprecated('Assign or bind to the array by index (e.g. `items[i]`) instead of the each block argument'))
 	}
 }
 
@@ -729,15 +966,24 @@ fn (z &Analyzer) instance_has_legacy() bool {
 	return false
 }
 
-// legacy_props: every exported `let` or `var` declaration becomes a prop.
-fn (mut z Analyzer) legacy_props() {
+// legacy_props: every exported `let` or `var` declaration becomes a prop. It gives the first
+// statement of legacy mode (a `$:` or one of these exports), -1 if none.
+fn (mut z Analyzer) legacy_props() int {
+	mut legacy_node := -1
 	for node in z.t.list(z.instance_ast, .body) {
+		if legacy_node < 0 && z.t.typ(node) == 'LabeledStatement'
+			&& z.t.name(z.t.get(node, .label)) == '$' {
+			legacy_node = node
+		}
 		if z.t.typ(node) != 'ExportNamedDeclaration' {
 			continue
 		}
 		decl := z.t.get(node, .declaration)
 		if decl >= 0 {
 			if z.t.typ(decl) == 'VariableDeclaration' && z.t.text(decl, .kind) != 'const' {
+				if legacy_node < 0 {
+					legacy_node = node
+				}
 				for d in z.t.list(decl, .declarations) {
 					for id in z.t.extract_identifiers(z.t.get(d, .id)) {
 						b := z.s.get(z.instance_scope, z.t.name(id))
@@ -756,6 +1002,9 @@ fn (mut z Analyzer) legacy_props() {
 				}
 				b := z.s.get(z.instance_scope, z.t.name(local))
 				if b >= 0 && z.s.bindings[b].declaration_kind in ['var', 'let'] {
+					if legacy_node < 0 {
+						legacy_node = node
+					}
 					z.s.bindings[b].kind = 'bindable_prop'
 					if z.t.name(exported) != z.t.name(local) {
 						z.s.bindings[b].prop_alias = z.t.name(exported)
@@ -765,6 +1014,7 @@ fn (mut z Analyzer) legacy_props() {
 			}
 		}
 	}
+	return legacy_node
 }
 
 // legacy_state: reassigned/mutated bindings referenced in `$:` blocks or the template become

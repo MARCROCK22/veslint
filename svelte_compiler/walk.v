@@ -79,7 +79,7 @@ fn child_keys(typ string) []Key {
 		'Atrule' { [Key.block] }
 		'Block', 'SelectorList', 'ComplexSelector' { [Key.children] }
 		'RelativeSelector' { [Key.combinator, .selectors] }
-		'PseudoClassSelector' { [Key.args] }
+		'PseudoClassSelector', 'PseudoElementSelector' { [Key.args] }
 		else { []Key{} }
 	}
 }
