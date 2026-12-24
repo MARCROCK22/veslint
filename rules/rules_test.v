@@ -2841,6 +2841,10 @@ fn test_parser_options() {
 	assert pragma == 'preact' && fragment == 'Fragment'
 	default_pragma, no_fragment := scope_jsx_names(ScopeProject{}, options('{}'))
 	assert default_pragma == 'React' && no_fragment == ''
+	automatic_pragma, _ := scope_jsx_names(ScopeProject{ jsx_automatic: true }, options('{}'))
+	assert automatic_pragma == ''
+	factory_pragma, _ := scope_jsx_names(ScopeProject{ ...project, jsx_automatic: true }, options('{}'))
+	assert factory_pragma == 'preact'
 	null_pragma, own_fragment := scope_jsx_names(project, options('{"parserOptions": {"jsxPragma": null, "jsxFragmentName": "Frag"}}'))
 	assert null_pragma == '' && own_fragment == 'Frag'
 	own_pragma, null_fragment := scope_jsx_names(project, options('{"parserOptions": {"jsxPragma": "h", "jsxFragmentName": null}}'))
