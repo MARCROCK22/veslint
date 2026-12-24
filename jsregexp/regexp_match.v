@@ -427,8 +427,10 @@ fn (mut p RxParser) class_escape(c u32) !(bool, []u32) {
 		`p`, `P` { set = p.property()! }
 		else { return false, set }
 	}
-	if p.sets && p.icase {
-		// In the `v` mode the case classes come before the complement.
+	// In the `v` mode the case classes come before the complement. V8 does not add them to the
+	// property `ASCII` (`/\p{ASCII}/iv` does not match U+212A).
+	is_ascii := c in [u32(`p`), `P`] && set == [u32(0), 0x7F]
+	if p.sets && p.icase && !is_ascii {
 		set = rx_case_closure(set)
 	}
 	return true, if c in [u32(`D`), `W`, `S`, `P`] { rx_complement(set) } else { set }

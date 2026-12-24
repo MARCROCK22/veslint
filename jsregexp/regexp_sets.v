@@ -3,7 +3,8 @@ module jsregexp
 // The classes of the `v` mode (unicode sets): nested classes, `--`, `&&` and `\q{…}`. A class is a
 // set of code points and of strings that are not one code point; ignoring case, every operand gets
 // the code points of the case classes of its members before the operations, which gives the same as
-// MaybeSimpleCaseFolding of the specification. There is no data for the properties of strings
+// MaybeSimpleCaseFolding of the specification. V8, which this follows, does not do it for `\p{ASCII}`
+// nor for the strings of one character of `\q{…}`. There is no data for the properties of strings
 // (`\p{RGI_Emoji}`): compiling a pattern with one fails.
 
 struct RxClassSet {
@@ -74,7 +75,7 @@ fn (mut p RxParser) class_v_operand() !RxClassOperand {
 	if is_set {
 		return RxClassOperand{
 			set: RxClassSet{
-				ranges: p.closed(ranges)
+				ranges: rx_normalize(ranges)
 			}
 		}
 	}
@@ -112,7 +113,8 @@ fn (mut p RxParser) class_v_strings() RxClassSet {
 		p.pos++
 		if c == `|` || c == `}` {
 			if text.len == 1 {
-				set.ranges << p.closed([text[0], text[0]])
+				// V8 does not add the case classes of a string of one character.
+				set.ranges << [text[0], text[0]]
 			} else {
 				set.strings << text
 			}
