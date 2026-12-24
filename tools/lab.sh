@@ -6,7 +6,7 @@
 #   tools/lab.sh 'rule unicorn/no-new-array'
 #   tools/lab.sh $'pin unicorn/no-new-array\nvtest rules/rules_test.v'
 #
-# It pushes a commit with the files to the branch lab/<this branch>, waits for its run of
+# It pushes a commit with the files to the branch labs/<this branch>, waits for its run of
 # .github/workflows/lab.yml, prints its log, applies its changes here and deletes the branch. The
 # commits of this branch are left alone. Nothing runs in this machine.
 #
@@ -18,7 +18,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 repository=$(git remote get-url origin | sed -E 's|^.*github\.com[:/]||; s|\.git$||')
 name=${LAB_NAME:-$(git branch --show-current)}
-branch=lab/${name//\//-}
+branch=labs/${name//\//-}
 
 if [[ ${1:-} == --wait ]]; then
 	run=$2

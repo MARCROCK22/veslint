@@ -1,12 +1,12 @@
 name: Lab
 
 # The commands of tools/lab.sh, in a machine with everything the tests compare veslint with: ESLint
-# and its plugins, their sources and their tests (tests/oracles/setup.sh all). A push to lab/<name>
+# and its plugins, their sources and their tests (tests/oracles/setup.sh all). A push to labs/<name>
 # runs the commands in the message of its last commit (tools/lab/run.sh), and the files they change
 # go back in the artifact `lab`. On main it only fills the caches, which every branch reads.
 on:
   push:
-    branches: ['lab/**']
+    branches: ['labs/**']
   workflow_dispatch:
 
 permissions:
@@ -62,9 +62,9 @@ jobs:
         run: make deps V=vendor/v/v
       - run: test -f tsgo/inproc/out/libveslint_tsgo.a || tsgo/inproc/build.sh
       - name: Commands
-        if: startsWith(github.ref, 'refs/heads/lab/')
+        if: startsWith(github.ref, 'refs/heads/labs/')
         run: tools/lab/run.sh "$RUNNER_TEMP/lab"
-      - if: always() && startsWith(github.ref, 'refs/heads/lab/')
+      - if: always() && startsWith(github.ref, 'refs/heads/labs/')
         uses: actions/upload-artifact@v4
         with:
           name: lab

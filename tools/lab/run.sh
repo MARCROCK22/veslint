@@ -183,7 +183,16 @@ pin() {
 	step 'pin' each pin_rule "$@"
 }
 
-cases() { step 'cases' bun tools/gen_upstream_cases.mjs "$@"; }
+cases() {
+	local code=0 plugin rules
+	step 'cases' bun tools/gen_upstream_cases.mjs "$@" || code=1
+	# The cases of Vue and Svelte as TypeScript, upstream.ts.json.
+	for plugin in vue svelte; do
+		mapfile -t rules < <(printf '%s\n' "$@" | grep "^$plugin/")
+		[[ ${#rules[@]} -eq 0 ]] || step "cases of $plugin as TypeScript" node "tests/rules/$plugin/upstream_ts.mjs" "${rules[@]}" || code=1
+	done
+	return $code
+}
 
 upstream_fixtures() { # rule: makes the directory its upstream cases are linted in, and prints it
 	local setup=tests/upstream/setup.sh dir
@@ -224,7 +233,7 @@ upcmp_rule() {
 	dir=$(upstream_fixtures "$rule")
 	case $rule in
 		vue/* | svelte/*)
-			node "tests/rules/${rule%%/*}/upstream_ts.mjs" --out "$o/eslint" "$rule" > "$o/eslint.out" 2>&1 || code=1
+			node "tests/rules/${rule%%/*}/upstream_ts.mjs" --check --out "$o/eslint" "$rule" > "$o/eslint.out" 2>&1 || code=1
 			;;
 		*) node tests/rules/upstream_eslint.mjs "$dir" "$o/eslint" "$rule" > "$o/eslint.out" 2>&1 || code=1 ;;
 	esac
