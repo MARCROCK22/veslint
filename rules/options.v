@@ -536,6 +536,10 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_hooks_fbt { rcc_check_options(options)! }
 		perfectionist_sort_interfaces { pf_options(options)! }
 		perfectionist_sort_object_types { pf_options(options)! }
+		perfectionist_sort_enums { pf_options(options)! }
+		perfectionist_sort_variable_declarations { pf_options(options)! }
+		perfectionist_sort_arrays { pf_options(options)! }
+		perfectionist_sort_decorators { pf_options(options)! }
 		else { return false }
 	}
 	return true

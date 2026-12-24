@@ -1803,6 +1803,40 @@ eslint	sort-imports/r0/v142	the test mocks the tsconfig the rule reads
 veslint	sort-imports/r0/v142	the test mocks the tsconfig the rule reads
 eslint	sort-imports/r0/i257	the test expects the rule without the settings partitionByNewLine it has
 veslint	sort-imports/r0/i257	the test expects the rule without the settings partitionByNewLine it has
+# perfectionist/sort-interfaces: as for sort-array-includes.
+eslint	sort-interfaces/i215	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i215	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i216	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i216	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i217	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i217	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i218	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i218	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i219	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i219	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i220	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i220	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+eslint	sort-interfaces/i222	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/i222	disables rule-to-test/sort-interfaces, the name the tester gives the rule
+veslint	sort-interfaces/v22	locales: zh-CN, which veslint does not collate
+veslint	sort-interfaces/v56	locales: zh-CN, which veslint does not collate
+# perfectionist/sort-object-types: as for sort-array-includes.
+eslint	sort-object-types/i217	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i217	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i218	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i218	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i219	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i219	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i220	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i220	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i221	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i221	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i222	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i222	disables rule-to-test/sort-object-types, the name the tester gives the rule
+eslint	sort-object-types/i224	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/i224	disables rule-to-test/sort-object-types, the name the tester gives the rule
+veslint	sort-object-types/v18	locales: zh-CN, which veslint does not collate
+veslint	sort-object-types/v76	locales: zh-CN, which veslint does not collate
 # eslint-plugin-vue's tests (tests/rules/vue/<rule>/upstream.ts.json, converted to TypeScript):
 # vue/no-restricted-syntax runs ESLint core's rule on the template's snippets (rules/vue_wrap.v):
 # its selectors match the ESTree nodes of the expressions, with their ESTree ancestors; a selector

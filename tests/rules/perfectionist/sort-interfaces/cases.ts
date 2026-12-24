@@ -77,3 +77,12 @@ export default interface Exported {
   [b: number]: string;
   [a: string]: string;
 }
+
+// Members TypeScript parses with errors of its checker only.
+interface NotTyped {
+  c: string;
+  [b, a]: string;
+  [...rest]: number;
+  [e?]: string;
+  a: 1;
+}
