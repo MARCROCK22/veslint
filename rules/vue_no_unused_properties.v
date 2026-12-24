@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-unused-properties` rule of eslint-plugin-vue 10.12.1 (options groups,
+// Port of the `vue/no-unused-properties` rule of eslint-plugin-vue 10.14.0 (options groups,
 // default ['props'], deepData, ignorePublicMembers, unreferencedOptions): a property of a
 // component (a prop, data, async data, computed property, method, property returned from setup()
 // or inject of the groups chosen, the props of defineProps and defineModel, and what Vuex or Pinia

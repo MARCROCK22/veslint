@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pin.sh: pins expected.txt, what ESLint 10.15.0 + vue-eslint-parser 10.4.2 + typescript-eslint
+# pin.sh: pins expected.txt, what ESLint 10.17.0 + vue-eslint-parser 10.5.1 + typescript-eslint
 # 8.77.0 give for the .vue files of this directory with each JSON configuration (its rules and its
 # parserOptions.vueFeatures): one `<config>: <line>` per problem, as `veslint --config <config>.json
 # --fixes` prints it. The "Vue files" section of tests/run.sh compares veslint with it.

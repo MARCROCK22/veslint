@@ -1,4 +1,4 @@
-{"rule": "vue/html-self-closing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/html-self-closing.test.ts"],
+{"rule": "vue/html-self-closing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/html-self-closing.test.ts"],
 "messages": {"requireSelfClosing":"Require self-closing on {{elementType}} (<{{name}}>).","disallowSelfClosing":"Disallow self-closing on {{elementType}} (<{{name}}/>)."},
 "cases": [
 {"id":"html-self-closing/v0","kind":"valid","code":"<template><div/></template>","parser":"vue-eslint-parser","sfc":true,"script":"none"},

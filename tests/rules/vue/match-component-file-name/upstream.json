@@ -1,4 +1,4 @@
-{"rule": "vue/match-component-file-name", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/match-component-file-name.test.ts"],
+{"rule": "vue/match-component-file-name", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/match-component-file-name.test.ts"],
 "messages": {"shouldMatchFileName":"Component name `{{name}}` should match file name `{{filename}}`."},
 "cases": [
 {"id":"match-component-file-name/v0","kind":"valid","code":"\n        export default {\n          render() { return <div /> }\n        }\n      ","filename":"MyComponent.jsx","parser":"espree","parserOptions":{"ecmaFeatures":{"jsx":true}},"languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"jsx"},

@@ -1,5 +1,5 @@
 // Differential test of the vue/ module (veslint's parser of .vue files) against vue-eslint-parser
-// 10.4.2 driven by typescript-eslint's parser 8.77.0, without types, as ESLint 10 calls it:
+// 10.5.1 driven by typescript-eslint's parser 8.77.0, without types, as ESLint 10 calls it:
 //
 //   node tools/vue_parse_diff.mjs --out DIR [--v BIN] [--jobs N] [--keep] [file.vue...]
 //

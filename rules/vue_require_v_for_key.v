@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/require-v-for-key` rule of eslint-plugin-vue 10.12.1 (no options): the start tag
+// Port of the `vue/require-v-for-key` rule of eslint-plugin-vue 10.14.0 (no options): the start tag
 // of an element with a `v-for` and without a `v-bind:key`, unless it is a custom component; a
 // <template> or a <slot> passes the check on to its child elements.
 

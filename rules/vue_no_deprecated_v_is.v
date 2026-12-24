@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-v-is` rule of eslint-plugin-vue 10.12.1 (syntaxes/v-is.ts; no
+// Port of the `vue/no-deprecated-v-is` rule of eslint-plugin-vue 10.14.0 (syntaxes/v-is.ts; no
 // options): every `v-is` directive, on its key.
 
 const vndvi_messages = {

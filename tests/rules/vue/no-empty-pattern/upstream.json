@@ -1,4 +1,4 @@
-{"rule": "vue/no-empty-pattern", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-empty-pattern.test.ts"],
+{"rule": "vue/no-empty-pattern", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-empty-pattern.test.ts"],
 "messages": {"unexpected":"Unexpected empty {{type}} pattern."},
 "cases": [
 {"id":"no-empty-pattern/v0","kind":"valid","code":"<template>\n      <div\n        @attr=\"() => {\n          var {a = {}} = foo;\n          var {a = []} = foo;\n        }\"\n      />\n    </template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2018},"sfc":true,"script":"none"},

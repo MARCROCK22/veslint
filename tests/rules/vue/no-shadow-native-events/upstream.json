@@ -1,4 +1,4 @@
-{"rule": "vue/no-shadow-native-events", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-shadow-native-events.test.ts"],
+{"rule": "vue/no-shadow-native-events", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-shadow-native-events.test.ts"],
 "messages": {"violation":"Avoid shadowing the native event \"{{ name }}\"."},
 "cases": [
 {"id":"no-shadow-native-events/v0","kind":"valid","code":"\n      <template>\n        <div @click=\"$emit('buttonClick')\"/>\n      </template>\n      <script>\n      export default {\n        emits: ['inputClick']\n      }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

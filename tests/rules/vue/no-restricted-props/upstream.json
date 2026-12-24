@@ -1,4 +1,4 @@
-{"rule": "vue/no-restricted-props", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-restricted-props.test.ts"],
+{"rule": "vue/no-restricted-props", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-restricted-props.test.ts"],
 "messages": {"restrictedProp":"{{message}}","instead":"Instead, change to `{{suggest}}`."},
 "cases": [
 {"id":"no-restricted-props/v0","kind":"valid","code":"\n      <script>\n      export default {\n        props: {\n          /* ✗ BAD */\n          bad: {},\n          /* ✓ GOOD */\n          good: {}\n        }\n      }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

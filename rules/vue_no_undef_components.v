@@ -6,13 +6,13 @@ import json2
 import os
 import time
 
-// Port of the `vue/no-undef-components` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-undef-components` rule of eslint-plugin-vue 10.14.0 (option
 // ignorePatterns): a component of the template (an element that is not a well-known HTML, SVG or
 // MathML element nor a built-in component, or the value of an `is` attribute) that is not defined:
 // with `<script setup>`, by a variable of the global or module scope that is not only a type (by
 // its name, camelized or PascalCase, or the part before a `.`), the file's name, or the `name` of
 // the exported object or defineOptions; otherwise by the components the Vue objects register or
-// their `name` (also checking `:is`/`v-is` literals).
+// their `name` (also checking the strings of `:is`/`v-is`).
 
 const vue_no_undef_components_messages = {
 	'undef':    "The '<{{name}}>' component has been used, but not defined."
@@ -35,30 +35,9 @@ mut:
 	kebab map[string]bool
 }
 
-// vnuco_camelize is camelize: `-x` becomes `X` (x a word character).
-fn vnuco_camelize(s string) string {
-	mut out := []u8{cap: s.len}
-	mut i := 0
-	for i < s.len {
-		if s[i] == `-` && i + 1 < s.len
-			&& (s[i + 1].is_letter() || s[i + 1].is_digit() || s[i + 1] == `_`) {
-			out << s[i + 1].ascii_str().to_upper()[0]
-			i += 2
-			continue
-		}
-		out << s[i]
-		i++
-	}
-	return out.bytestr()
-}
-
 // is_defined_in_setup is DefinedInSetupComponents.isDefinedComponent.
 fn (n &VnucoNames) is_defined_in_setup(raw string) bool {
-	if raw in n.names {
-		return true
-	}
-	camel := vnuco_camelize(raw)
-	if camel in n.names || vue_capitalize(camel) in n.names {
+	if vue_component_name_candidates(raw).any(it in n.names) {
 		return true
 	}
 	dot := raw.index('.') or { -1 }
@@ -99,8 +78,7 @@ fn (mut c Checker) lint_vue_no_undef_components(root C.vt_node, abs_path string,
 			if module >= 0 {
 				for v in tree.scopes[module].variables {
 					variable := tree.variables[v]
-					if (variable.is_type_variable() && !variable.is_value_variable())
-						|| c.vcnitc_is_type_only_import(t, variable) {
+					if c.vue_is_type_only_variable(t, variable) {
 						type_only[variable.name] = true
 					} else {
 						in_setup.names[variable.name] = true
@@ -155,10 +133,14 @@ fn (mut c Checker) lint_vue_no_undef_components(root C.vt_node, abs_path string,
 				continue
 			}
 			expression := doc.nodes[node.value].expression
-			if expression.kind != .estree || c.vue_expr_type(expression) != 'Literal' {
+			if expression.kind != .estree {
 				continue
 			}
-			name = vue_literal_string(&doc.snippets[expression.snippet].es, expression.node)
+			es := &doc.snippets[expression.snippet].es
+			if !vue_is_string_literal(es, expression.node) {
+				continue
+			}
+			name = vue_string_literal_value(es, expression.node, false) or { continue }
 			report = v
 		} else {
 			continue

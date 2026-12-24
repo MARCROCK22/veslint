@@ -1,4 +1,4 @@
-{"rule": "vue/padding-line-between-tags", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/padding-line-between-tags.test.ts"],
+{"rule": "vue/padding-line-between-tags", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/padding-line-between-tags.test.ts"],
 "messages": {"never":"Unexpected blank line before this tag.","always":"Expected blank line before this tag."},
 "cases": [
 {"id":"padding-line-between-tags/v0","kind":"valid","code":"\n      <template>\n        <div>\n          <div v-if=\"foo\">Foo</div>\n          <div v-else-if=\"bar\">Bar</div>\n          <div v-else>Baz</div>\n\n          <p>unconditional</p>\n\n          <p>another unconditional</p>\n        </div>\n      </template>\n      ","options":[[{"blankLine":"always","prev":"*","next":"*"},{"blankLine":"never","prev":"*","next":"*","betweenConditionalTags":true}]],"filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

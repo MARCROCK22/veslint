@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/max-attributes-per-line` rule of eslint-plugin-vue 10.12.1 (options `singleline`
+// Port of the `vue/max-attributes-per-line` rule of eslint-plugin-vue 10.14.0 (options `singleline`
 // and `multiline`, a number or `{max}`): the attributes of a start tag past the maximum of its
 // kind, a single-line tag counted as a whole and a multiline one line by line (attributes on the
 // line another ends on). The first attribute reported in a group is fixed by a line break before

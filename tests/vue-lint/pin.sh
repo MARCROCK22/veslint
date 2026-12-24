@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pin.sh: pins what ESLint 10.15.0 + vue-eslint-parser 10.4.2 + typescript-eslint 8.77.0 give for
+# pin.sh: pins what ESLint 10.17.0 + vue-eslint-parser 10.5.1 + typescript-eslint 8.77.0 give for
 # the .vue files of tests/vue-lint/fixtures (their project: tsconfig.json, env.d.ts, util.ts), which
 # the "Vue files" section of tests/run.sh compares veslint with:
 #   - rules.json: the rules (every rule veslint has when it is pinned), with their default options;

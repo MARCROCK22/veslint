@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/prop-name-casing` rule of eslint-plugin-vue 10.12.1 (options "camelCase", the
+// Port of the `vue/prop-name-casing` rule of eslint-plugin-vue 10.14.0 (options "camelCase", the
 // default, or "snake_case", and `ignoreProps`, names or `/regexp/` strings): a prop of the
 // options or of `defineProps` whose name is not in that case.
 

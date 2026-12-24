@@ -15,3 +15,12 @@ tests/rules/vue/no-ref-as-operand/cases.vue:22:9	vue/no-ref-as-operand	requireDo
 tests/rules/vue/no-ref-as-operand/cases.vue:23:1	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
 tests/rules/vue/no-ref-as-operand/options/cases.ts:5:20	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
 tests/rules/vue/no-ref-as-operand/options/cases.ts:6:17	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
+tests/rules/vue/no-ref-as-operand/v10-14/cases.vue:6:14	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
+tests/rules/vue/no-ref-as-operand/v10-14/cases.vue:7:24	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
+tests/rules/vue/no-ref-as-operand/v10-14/cases.vue:10:12	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
+tests/rules/vue/no-ref-as-operand/v10-14/cases.vue:12:21	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
+tests/rules/vue/no-ref-as-operand/v10-14/cases.vue:14:23	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
+tests/rules/vue/no-ref-as-operand/v10-14/cases.vue:16:21	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
+tests/rules/vue/no-ref-as-operand/v10-14/cases.vue:17:18	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
+tests/rules/vue/no-ref-as-operand/v10-14/cases.vue:19:11	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.
+tests/rules/vue/no-ref-as-operand/v10-14/cases.vue:21:18	vue/no-ref-as-operand	requireDotValue	Must use `.value` to read or write the value wrapped by `ref()`.

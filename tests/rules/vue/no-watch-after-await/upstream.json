@@ -1,4 +1,4 @@
-{"rule": "vue/no-watch-after-await", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-watch-after-await.test.ts"],
+{"rule": "vue/no-watch-after-await", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-watch-after-await.test.ts"],
 "messages": {"forbidden":"`watch` is forbidden after an `await` expression."},
 "cases": [
 {"id":"no-watch-after-await/v0","kind":"valid","code":"\n      <script>\n      import {watch} from 'vue'\n      export default {\n        async setup() {\n          watch(foo, () => { /* ... */ }) // ok\n\n          await doSomething()\n        }\n      }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

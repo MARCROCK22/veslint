@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-reserved-keys` rule of eslint-plugin-vue 10.12.1 (options `reserved`, more
+// Port of the `vue/no-reserved-keys` rule of eslint-plugin-vue 10.14.0 (options `reserved`, more
 // reserved names, and `groups`, more groups): a name a group of a Vue object (`props`,
 // `computed`, `data`, `asyncData`, `methods`, `setup`) or `defineProps` defines that Vue
 // reserves (lib/utils/vue-reserved.json), or a `data`/`asyncData` name that starts with `_`.

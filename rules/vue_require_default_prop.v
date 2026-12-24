@@ -3,12 +3,12 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-default-prop` rule of eslint-plugin-vue 10.12.1 (no options): a prop
+// Port of the `vue/require-default-prop` rule of eslint-plugin-vue 10.14.0 (no options): a prop
 // that is not required, not Boolean and has no default, in the options of a Vue object or in
 // defineProps (where a type prop counts only with withDefaults or a props destructure).
 
 const vue_require_default_prop_messages = {
-	'missingDefault': "Prop '{{propName}}' requires default value to be set."
+	'missingDefault': "Prop '{{propName}}' requires a default value to be set."
 }
 
 const vrdp_native_types = ['String', 'Number', 'Boolean', 'Function', 'Object', 'Array', 'Symbol']
@@ -75,7 +75,7 @@ fn (mut c Checker) vrdp_process(root C.vt_node, t &estree.EsTree, prop VueProp, 
 		}
 	} else if prop.kind == .type_ {
 		info := c.vx6_type_prop(root, t, prop.node, abs_path, mut stats)
-		if info.required || info.types == ['Boolean'] || should_ignore(prop) {
+		if info.required || 'Boolean' in info.types || should_ignore(prop) {
 			return
 		}
 		findings << Finding{
@@ -126,6 +126,7 @@ fn vrdp_has_property(t &estree.EsTree, object int, name string, literal_true boo
 	return false
 }
 
+// vrdp_is_boolean_type_value is isValueNodeOfBooleanType: `Boolean`, or a list with it.
 fn vrdp_is_boolean_type_value(t &estree.EsTree, value int) bool {
 	if value < 0 {
 		return false
@@ -134,9 +135,8 @@ fn vrdp_is_boolean_type_value(t &estree.EsTree, value int) bool {
 		return (t.string_of(value, .name) or { '' }) == 'Boolean'
 	}
 	if t.typ(value) == .array_expression {
-		elements := (t.list(value, .elements) or { []int{} }).filter(it >= 0)
-		return elements.len == 1 && t.typ(elements[0]) == .identifier
-			&& (t.string_of(elements[0], .name) or { '' }) == 'Boolean'
+		return (t.list(value, .elements) or { []int{} }).any(it >= 0 && t.typ(it) == .identifier
+			&& (t.string_of(it, .name) or { '' }) == 'Boolean')
 	}
 	return false
 }

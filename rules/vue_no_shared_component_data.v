@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-shared-component-data` rule of eslint-plugin-vue 10.12.1 (no options): the
+// Port of the `vue/no-shared-component-data` rule of eslint-plugin-vue 10.14.0 (no options): the
 // `data` of a component that is not a function (or an identifier), with the fix that wraps it in
 // one.
 

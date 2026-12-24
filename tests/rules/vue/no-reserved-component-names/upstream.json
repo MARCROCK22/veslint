@@ -1,4 +1,4 @@
-{"rule": "vue/no-reserved-component-names", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-reserved-component-names.test.ts"],
+{"rule": "vue/no-reserved-component-names", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-reserved-component-names.test.ts"],
 "messages": {"reserved":"Name \"{{name}}\" is reserved.","reservedInHtml":"Name \"{{name}}\" is reserved in HTML.","reservedInVue":"Name \"{{name}}\" is reserved in Vue.js.","reservedInVue3":"Name \"{{name}}\" is reserved in Vue.js 3.x."},
 "cases": [
 {"id":"no-reserved-component-names/v0","kind":"valid","code":"\n        export default {\n        }\n      ","filename":"test.vue","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},
