@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # compare.sh [WORK]: every rule veslint has, with its default options and the types on, on
-# thousands of .svelte files, with ESLint 10.15.0 + svelte-eslint-parser 1.13.0 + typescript-eslint's
-# parser 8.72.2 (an object, so every file is TypeScript; projectService, extraFileExtensions
+# thousands of .svelte files, with ESLint 10.17.0 + svelte-eslint-parser 1.13.0 + typescript-eslint's
+# parser 8.77.0 (an object, so every file is TypeScript; projectService, extraFileExtensions
 # ['.svelte']) and with veslint, compared finding by finding: position, rule, messageId, message,
 # fix, suggestions and end (`--fixes` lines). The corpus (tests/svelte-lint/corpus.py, written to
 # WORK, build/svelte-lint by default) is the .svelte files of the tests of eslint-plugin-svelte

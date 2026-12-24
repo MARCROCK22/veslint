@@ -1,5 +1,6 @@
 <script lang="ts" generics="T extends { id: string }, U = number">
-	const {rows, pick}: { "rows": T[]; pick: (row: T) => U} = $props();
+	const {rows, pick}: {"pick": (row: T) => U;
+"rows": T[] } = $props();
 	let selected: T | undefined = $state();
 </script>
 
