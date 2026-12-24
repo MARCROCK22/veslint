@@ -184,48 +184,11 @@ fn (c &Checker) unim_terminator_length(offset int) int {
 	return 0
 }
 
-// unim_remove_statement ports removeStatement (fix/remove-statement.js): removes the statements
-// from `first` to `last` with the whitespace of their own line, or replaces them with `;` when the
-// expression before them needs a boundary.
-fn (c &Checker) unim_remove_statement(t &estree.EsTree, tokens &SourceTokens, first int, last int, preserve_semicolon bool) Fix {
-	if c.un_needs_semicolon(t, tokens, tokens.before(t.nodes[first].start, false), none) {
-		return fix_replace_range(t.nodes[first].start, t.nodes[last].end, ';')
-	}
-	mut end := t.nodes[last].end
-	if preserve_semicolon {
-		inside := tokens.inside(t.nodes[last].start, t.nodes[last].end, false)
-		if inside.len >= 2 && c.token_is(inside.last(), ';') {
-			end = inside[inside.len - 2].end
-		}
-	}
-	mut start := t.nodes[first].start
-	line_start := c.unim_line_start(start)
-	line_end := c.unim_line_end(end)
-	if js_trim(c.src[line_start..start]) == '' && js_trim(c.src[end..line_end]) == '' {
-		end = line_end
-		start = line_start
-		if start == 0 {
-			// No preceding line terminator: the trailing one, unless it is the end of the file.
-			end += c.unim_terminator_length(end)
-		} else {
-			// The line terminator before the line.
-			if start >= 2 && c.src[start - 2] == `\r` && c.src[start - 1] == `\n` {
-				start -= 2
-			} else if start >= 3 && c.src[start - 3] == 0xe2 && c.src[start - 2] == 0x80 {
-				start -= 3
-			} else {
-				start--
-			}
-		}
-	}
-	return fix_remove_range(start, end)
-}
-
 // unim_remove_statement_after_assign ports removeStatementAfterAssign.
 fn (c &Checker) unim_remove_statement_after_assign(t &estree.EsTree, tokens &SourceTokens, statement int) Fix {
 	before := tokens.before(t.nodes[statement].start, false)
 	preserve := if token := before { !c.token_is(token, ';') } else { true }
-	return c.unim_remove_statement(t, tokens, statement, statement, preserve)
+	return c.unc_remove_statement(t, tokens, statement, statement, preserve)
 }
 
 // unim_append_list ports appendListTextToArrayExpressionOrObjectExpression.
@@ -934,7 +897,7 @@ fn (mut c Checker) unim_initialization_problem(mut ctx UnCtx, declaration int) ?
 		texts := remaining.map(c.src[t.nodes[it].start..t.nodes[it].end])
 		fixes << fix_replace_range(t.nodes[declaration].start, t.nodes[declaration].end, '${kind} ${texts.join(', ')};')
 	} else {
-		fixes << c.unim_remove_statement(t, tokens, declaration, declaration, false)
+		fixes << c.unc_remove_statement(t, tokens, declaration, declaration, false)
 	}
 	target := if t.typ(left) == .identifier { t.node(declarators[0], .id)? } else { left }
 	target_text := c.src[t.nodes[target].start..t.nodes[target].end]
