@@ -194,6 +194,8 @@ pin_rule() {
 		diff <(root_paths < "$o/before.txt") <(root_paths < "$dir/fixes.txt") > /dev/null; then
 		cp "$o/before.txt" "$dir/fixes.txt"
 	fi
+	# A rule without findings has no fixes.txt.
+	[[ -s $dir/fixes.txt ]] || rm -- "$dir/fixes.txt"
 	if diff <(cat "$dir/expected.txt" "$dir/limitations.txt" 2> /dev/null | LC_ALL=C sort) "$o/eslint.txt" > "$o/diff" &&
 		diff <(LC_ALL=C sort "$o/fixes.txt") "$o/eslint.fixes.txt" >> "$o/diff"; then
 		echo "ok     $rule: $(wc -l < "$dir/expected.txt") findings on its fixtures, as ESLint"
