@@ -549,7 +549,7 @@ fn (mut z Analyzer) analyze_component() ! {
 	runes := if runes_option >= 0 {
 		runes_option == 1
 	} else {
-		m.has_await || inst.has_await || has_rune_ref
+		tmpl.has_await || inst.has_await || has_rune_ref
 	}
 	z.runes = runes
 	if !runes {

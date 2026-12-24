@@ -6,7 +6,7 @@ import treesitter
 import tsparse
 
 // Document is a parsed .svelte file: svelte-eslint-parser 1.13.0's result for it, as ESLint 10
-// gets it with `parserOptions.parser` set to typescript-eslint's parser 8.72.2 (an object, so
+// gets it with `parserOptions.parser` set to typescript-eslint's parser 8.77.0 (an object, so
 // every file is TypeScript: the script, its template expressions and the virtual code). Call
 // free() when done (it holds tree-sitter trees).
 //

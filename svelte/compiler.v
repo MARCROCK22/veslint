@@ -104,9 +104,11 @@ fn compile_parse(template string) !CAst {
 			if err.code in ['js_parse_error', 'expected_token'] {
 				// `lang="ts"` is only suggested when the component parses with it.
 				if mut ast := compile_parse_as(template, true) {
-					if err.message.starts_with('Expected token (\n') {
-						// The type parameters of a snippet are text in the AST: the suggestion needs
-						// other TypeScript syntax (Conv.restore tells).
+					if err.message.starts_with('Expected token (\n')
+						|| (err.pos < template.len && template[err.pos] == `?`) {
+						// The type parameters of a snippet are text in the AST and an optional parameter
+						// is an identifier: the suggestion needs other TypeScript syntax (Conv.restore
+						// tells).
 						ast.snippet_error = CompileError{
 							code:    err.code
 							message: err.message
@@ -554,6 +556,34 @@ fn (mut p CParser) read_expression(stop_words []string) !int {
 	start := p.index
 	sc := p.js.scan_expression(start, stop_words, [])
 	return p.expr_from_scan(sc)
+}
+
+// read_first_expression is read_expression for a tag that checks its expression: it ends where another
+// operand follows, which is not the token the compiler expects then.
+fn (mut p CParser) read_first_expression() !int {
+	sc := p.js.scan_expression(p.index, [], [])
+	mut last := operand_end(p.src, sc.tokens, 0, sc.tokens.len - 1, false)
+	if !p.ts {
+		// `a!`, `a as T` and `a satisfies T` are no JavaScript.
+		for k in 0 .. last {
+			next := sc.tokens[k + 1]
+			if ends_operand(p.src, sc.tokens[k]) && depth_at(p.src, sc.tokens, k + 1) == 0
+				&& p.src[next.start..next.end] in ['!', 'as', 'satisfies'] {
+				last = k
+				break
+			}
+		}
+	}
+	if last >= sc.tokens.len - 1 {
+		return p.expr_from_scan(sc)
+	}
+	next := sc.tokens[last + 1]
+	return p.expr_from_scan(ExprScan{
+		tokens:   sc.tokens[..last + 1]
+		stop:     next.start
+		stop_tok: next
+		comments: sc.comments.filter(it.start < next.start)
+	})
 }
 
 // js_error is what the compiler makes of an error of acorn: what runs to the end of the source
@@ -2143,6 +2173,15 @@ fn (mut p CParser) read_declaration(tag_start int) !bool {
 		}
 		return compile_error('declaration_tag_invalid_type', declaration_tag_invalid_type, start)
 	}
+	if p.match_word('let') {
+		// `let` is a name when no pattern follows it (isLet), a reserved one in a module.
+		sc := p.js.scan_expression(start, [], [])
+		if sc.tokens.len < 2 || !(tok_is(src, sc.tokens[1], '{') || tok_is(src, sc.tokens[1], '[')
+			|| (sc.tokens[1].kind == .ident
+				&& src[sc.tokens[1].start..sc.tokens[1].end] !in ['in', 'instanceof'])) {
+			return p.js_error("The keyword 'let' is reserved", start)
+		}
+	}
 	kind := if p.match_word('let') {
 		'let'
 	} else if p.match_word('const') {
@@ -2159,7 +2198,7 @@ fn (mut p CParser) read_declaration(tag_start int) !bool {
 			break
 		}
 	}
-	last = inserted_semicolon(src, sc.tokens, last)
+	last = operand_end(src, sc.tokens, 1, last, true)
 	if last == sc.tokens.len - 1 {
 		p.check_scan(sc)!
 	}
@@ -2191,9 +2230,9 @@ fn (mut p CParser) read_declaration(tag_start int) !bool {
 	return true
 }
 
-// inserted_semicolon is the last token of a declaration (tokens[last] or one before): it ends at a line
-// break between two operands (insertSemicolon).
-fn inserted_semicolon(src string, tokens []Tok, last int) int {
+// operand_end is the first token from `from` that ends an operand another one follows, `last` when there
+// is none. With `lines`, only at a line break: there a statement ends (insertSemicolon).
+fn operand_end(src string, tokens []Tok, from int, last int, lines bool) int {
 	mut depth := 0
 	for k in 0 .. last {
 		t := tokens[k]
@@ -2204,8 +2243,16 @@ fn inserted_semicolon(src string, tokens []Tok, last int) int {
 				depth--
 			}
 		}
-		if depth == 0 && k > 0 && ends_operand(src, t) && starts_operand(src, tokens[k + 1])
-			&& has_line_break(src[t.end..tokens[k + 1].start]) {
+		if depth != 0 || k < from || !ends_operand(src, t) {
+			continue
+		}
+		next := tokens[k + 1]
+		if lines {
+			if starts_operand(src, next) && has_line_break(src[t.end..next.start]) {
+				return k
+			}
+		} else if next.kind != .punct && starts_operand(src, next)
+			&& src[next.start..next.end] !in ['as', 'satisfies'] {
 			return k
 		}
 	}
@@ -2264,18 +2311,12 @@ fn (mut p CParser) check_declarators(kind string, sc ExprScan, last int) ! {
 			}
 		}
 		if after > last || tok_at(src, sc.tokens, after, ',') || tok_at(src, sc.tokens, after, ';') {
-			if kind == 'const' {
-				return p.js_error('Unexpected token', if after < sc.tokens.len {
-					sc.tokens[after].start
-				} else if sc.stop_tok.kind == .eof {
-					src.len
-				} else {
-					sc.stop
-				})
-			}
 			if pattern {
 				return p.js_error('Complex binding patterns require an initialization value',
 					sc.tokens[after - 1].end)
+			}
+			if kind == 'const' {
+				return p.js_error('Missing initializer in const declaration', sc.tokens[after - 1].end)
 			}
 		} else if !tok_at(src, sc.tokens, after, '=') {
 			return
@@ -2834,7 +2875,7 @@ fn (mut p CParser) special() ! {
 			p.allow_whitespace()
 			p.index++
 		} else {
-			expression := p.read_expression([])!
+			expression := p.read_first_expression()!
 			ex := p.ast.exprs[expression]
 			identifiers = if ex.kind == .sequence { ex.elems } else { [expression] }
 			for id in identifiers {
@@ -2882,7 +2923,7 @@ fn (mut p CParser) special() ! {
 	}
 	if p.eat('render') {
 		p.require_whitespace()!
-		expression := p.read_expression([])!
+		expression := p.read_first_expression()!
 		ex := p.ast.exprs[expression]
 		if ex.kind != .call && ex.kind != .chain_call {
 			return compile_error('render_tag_invalid_expression', '`{@render ...}` tags can only contain call expressions',

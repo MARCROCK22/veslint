@@ -818,14 +818,20 @@ fn (mut c Conv) add_prop_reference(id int) {
 }
 
 fn (c &Conv) var_position(v int) int {
+	id := c.first_id(v)
+	return if id >= 0 { c.doc.es.nodes[id].start } else { 0 }
+}
+
+// first_id is getFirstId: the identifier that tells where a variable goes, -1 when it has none.
+fn (c &Conv) first_id(v int) int {
 	variable := c.doc.scope.variables[v]
 	if variable.defs.len > 0 && variable.defs[0].name >= 0 {
-		return c.doc.es.nodes[variable.defs[0].name].start
+		return variable.defs[0].name
 	}
 	if variable.references.len > 0 {
-		return c.doc.es.nodes[c.doc.scope.references[variable.references[0]].identifier].start
+		return c.doc.scope.references[variable.references[0]].identifier
 	}
-	return 0
+	return -1
 }
 
 // sorted_insert is addElementsToSortedArray: each element goes after the items whose position
@@ -892,8 +898,10 @@ fn (mut c Conv) merge_order(pre_starts []int) {
 		}
 	}
 	if vextra.len > 0 {
-		c.doc.scope.scopes[1].variables = c.sorted_insert(vbase, vextra, fn [c] (i int) int {
-			return c.var_position(i)
+		// (By their positions in the virtual code, where the snippets are after the rest.)
+		c.doc.scope.scopes[1].variables = c.sorted_insert(vbase, vextra, fn [c, pre_starts] (i int) int {
+			id := c.first_id(i)
+			return if id >= 0 { pre_starts[id] } else { 0 }
 		})
 	}
 }
