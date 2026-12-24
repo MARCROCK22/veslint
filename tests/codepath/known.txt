@@ -1,4 +1,10 @@
 # Files of the corpus of tests/codepath/run.sh whose code path events differ from ESLint's, with the
-# reason (paths relative to the corpus directory; up/ holds the code of the upstream cases).
-up/1c2abd520cb29f92.ts	its ESTree differs (tests/estree/known.txt)
-up/1fb4d0f5d103cd90.ts	its ESTree differs (tests/estree/known.txt)
+# reason (paths relative to the corpus directory; up/ holds the code of the upstream cases). The test
+# builds the ESTree from tree-sitter's rows: in all of them that tree is the one that differs.
+tests/rules/jsx-a11y/aria-props/cases.tsx	tree-sitter ends the name of the JSX attribute `aria-é` before the é
+up/12dd7cb668e0f1e9.ts	tree-sitter reads `new new C()(⏎)` as a call of `new new C()`; TypeScript as `new (new C())()` (a test case of @stylistic/new-parens)
+up/1462b54c25ca434b.ts	tree-sitter reads `yield` in a template outside a generator as a yield expression; TypeScript as the identifier `yield` (a test case of @stylistic/template-curly-spacing)
+up/4bcd50792f29d244.ts	tree-sitter reads `yield` in a template outside a generator as a yield expression; TypeScript as the identifier `yield` (a test case of @stylistic/template-curly-spacing)
+up/94f43adbcd990d9b.ts	TypeScript makes an empty statement of the `;` after `(await {a: 1})[0]` in a script; tree-sitter, the end of the declaration
+up/e5355ccac8f62474.ts	TypeScript makes an empty statement of the `;` after `(await {0: 1, length: 1})[0]` in a script; tree-sitter, the end of the declaration
+up/ef5e47bf7ecc6500.ts	TypeScript makes an empty statement of the `;` after `(await {/* keep */ 0: 1, length: 1})[0]` in a script; tree-sitter, the end of the declaration
