@@ -6,7 +6,7 @@ import time
 import tsgo
 import vue
 
-// Port of the `vue/no-parsing-error` rule of eslint-plugin-vue 10.12.1: the errors of the document
+// Port of the `vue/no-parsing-error` rule of eslint-plugin-vue 10.14.0: the errors of the document
 // (templateBody.errors: the HTML parse errors of the whole file, with their codes, and the errors of
 // the template expressions), each code on or off by its option (the defaults of DEFAULT_OPTIONS;
 // an error whose code is not there is never reported).

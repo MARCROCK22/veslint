@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/html-comment-indent` rule of eslint-plugin-vue 10.12.1 (option: the size of an
+// Port of the `vue/html-comment-indent` rule of eslint-plugin-vue 10.14.0 (option: the size of an
 // indentation, 2 by default, or "tab"): the lines of a multi-line HTML comment of the template
 // are indented one level more than the line of its `<!--`, and its `-->` on a line of its own as
 // much as that line, with the fixes that reindent them.
@@ -90,7 +90,11 @@ fn (c &Checker) vhci_line_text(ctx &VhciCtx, line int) (int, string) {
 fn (c &Checker) vhci_indent(ctx &VhciCtx, line int) string {
 	_, text := c.vhci_line_text(ctx, line)
 	index := vhc_first_non_space(text)
-	return if index >= 0 { text[..index] } else { text[..if text.len > 0 { text.len - 1 } else { 0 }] }
+	return if index >= 0 {
+		text[..index]
+	} else {
+		text[..if text.len > 0 { text.len - 1 } else { 0 }]
+	}
 }
 
 fn (mut c Checker) lint_vue_html_comment_indent(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
@@ -170,9 +174,9 @@ fn (c &Checker) vhci_validate(ctx &VhciCtx, line int, base string, offset int, m
 		if ch != ctx.o.indent_char {
 			findings << c.with_fixes(c.vhc_report(at, at + ch.len, 'unexpectedIndentationCharacter',
 				{
-				'expected': vhci_unit(ctx.o.indent_char)
-				'actual':   vhci_unit(ch)
-			}), [fix]) or { return }
+					'expected': vhci_unit(ctx.o.indent_char)
+					'actual':   vhci_unit(ch)
+				}), [fix]) or { return }
 			return
 		}
 		at += ch.len
@@ -180,8 +184,8 @@ fn (c &Checker) vhci_validate(ctx &VhciCtx, line int, base string, offset int, m
 	if utf16_units(actual_offset).len != utf16_units(expected_offset).len {
 		findings << c.with_fixes(c.vhc_report(line_start + base.len, line_start + actual.len,
 			if base != '' { 'unexpectedRelativeIndentation' } else { 'unexpectedIndentation' }, {
-			'expected': vhci_display(expected_offset, ctx.o.indent_char)
-			'actual':   vhci_display(actual_offset, ctx.o.indent_char)
-		}), [fix]) or { return }
+				'expected': vhci_display(expected_offset, ctx.o.indent_char)
+				'actual':   vhci_display(actual_offset, ctx.o.indent_char)
+			}), [fix]) or { return }
 	}
 }

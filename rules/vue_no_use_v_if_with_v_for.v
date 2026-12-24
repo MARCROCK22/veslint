@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-use-v-if-with-v-for` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-use-v-if-with-v-for` rule of eslint-plugin-vue 10.14.0 (option
 // `allowUsingIterationVar`, false by default): a `v-if` on an element with a `v-for`, which should
 // be on a wrapper element, or, when its value uses a variable of the `v-for`, be a computed property
 // that filters the array.

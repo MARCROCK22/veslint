@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/block-tag-newline` rule of eslint-plugin-vue 10.12.1 (options `singleline`
+// Port of the `vue/block-tag-newline` rule of eslint-plugin-vue 10.14.0 (options `singleline`
 // ("consistent" by default), `multiline` ("always"), `maxEmptyLines` (0) and `blocks` with the
 // same options by block name): the line breaks after the start tag and before the end tag of each
 // top-level element with content, fixed by adding, removing or limiting them. Nothing when the

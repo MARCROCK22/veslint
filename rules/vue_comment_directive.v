@@ -4,7 +4,7 @@ import json2
 import offsets
 import vue
 
-// Port of the `vue/comment-directive` rule of eslint-plugin-vue 10.12.1 together with the
+// Port of the `vue/comment-directive` rule of eslint-plugin-vue 10.14.0 together with the
 // postprocess of its processor (`vue/vue`): the `<!-- eslint-disable -->`, `<!-- eslint-enable -->`,
 // `<!-- eslint-disable-line -->` and `<!-- eslint-disable-next-line -->` comments of a .vue file
 // (and those comments in the JavaScript comments of template expressions), with or without rule

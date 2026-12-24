@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-useless-v-bind` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-useless-v-bind` rule of eslint-plugin-vue 10.14.0 (options
 // `ignoreIncludesComment` and `ignoreStringEscape`): a `v-bind` with a static argument, no modifiers and
 // a string literal (or a template literal without expressions) as its value, fixed into a plain
 // attribute unless the value has a comment or a useful escape.

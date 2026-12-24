@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-slots-as-functions` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/require-slots-as-functions` rule of eslint-plugin-vue 10.14.0 (no options): a
 // slot of `this.$slots` in a Vue object used as a value (its property read, destructured, spread
 // or put in an array), directly or through the variable it is assigned to, reported at its
 // property (once per such use).

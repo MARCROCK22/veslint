@@ -10,7 +10,7 @@ import json2
 import time
 import tsgo
 
-// The wrapper rules of eslint-plugin-vue 10.12.1 (`vue/<rule>`: lib/utils/index.ts's wrapCoreRule
+// The wrapper rules of eslint-plugin-vue 10.14.0 (`vue/<rule>`: lib/utils/index.ts's wrapCoreRule
 // and wrapStylisticOrCoreRule): a rule of ESLint core or of ESLint Stylistic run on the
 // expressions of the template. veslint runs its own port of that rule (the `base`) on each
 // template expression, its snippet (vue.Snippet: the code vue-eslint-parser parses, with the

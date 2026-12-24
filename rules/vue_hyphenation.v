@@ -5,7 +5,7 @@ import jsregexp
 import time
 
 // Ports of the `vue/attribute-hyphenation` and `vue/v-on-event-hyphenation` rules of
-// eslint-plugin-vue 10.12.1 (first option "always", the default, or "never"; then `ignore`, names
+// eslint-plugin-vue 10.14.0 (first option "always", the default, or "never"; then `ignore`, names
 // that may appear anywhere in the name to leave it, and `ignoreTags`, names or regular expressions
 // as strings of elements to leave).
 //

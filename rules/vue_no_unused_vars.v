@@ -4,7 +4,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `vue/no-unused-vars` rule of eslint-plugin-vue 10.12.1 (option `ignorePattern`, a
+// Port of the `vue/no-unused-vars` rule of eslint-plugin-vue 10.14.0 (option `ignorePattern`, a
 // regular expression of names to leave), on the template's scope: a variable of a `v-for` or a
 // slot scope without references, unless a later variable of the same directive is used (and it
 // is not destructured), or an element inside uses its name as a tag. With the pattern `^_`, a

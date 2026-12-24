@@ -4,7 +4,7 @@ import json2
 import time
 import vue
 
-// Port of the `vue/valid-v-for` rule of eslint-plugin-vue 10.12.1 (option `allowEmptyAlias`): a
+// Port of the `vue/valid-v-for` rule of eslint-plugin-vue 10.14.0 (option `allowEmptyAlias`): a
 // `v-for` with an argument, modifiers, no value or not `<alias> in <expression>`, with empty or
 // non-identifier aliases, and the `:key` of its element (or of a `<template>`'s children) that is
 // missing on a custom component or does not use the variables of the `v-for`.

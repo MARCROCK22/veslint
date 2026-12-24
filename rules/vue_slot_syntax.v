@@ -5,7 +5,7 @@ import time
 import vue
 
 // Ports of the `vue/no-deprecated-slot-attribute` and `vue/no-deprecated-slot-scope-attribute`
-// rules of eslint-plugin-vue 10.12.1 (lib/rules/syntaxes/slot-attribute.ts and
+// rules of eslint-plugin-vue 10.14.0 (lib/rules/syntaxes/slot-attribute.ts and
 // slot-scope-attribute.ts, with syntaxes/utils/can-convert-to-v-slot.ts):
 //
 // no-deprecated-slot-attribute (options `ignore`, element names, and `ignoreParents`, names of the

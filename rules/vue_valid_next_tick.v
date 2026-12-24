@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/valid-next-tick` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/valid-next-tick` rule of eslint-plugin-vue 10.14.0 (no options): a
 // `this.$nextTick`, `Vue.nextTick` or `nextTick` imported from `vue`, inside a Vue object, that
 // is not called (fix: `()`), called without a callback and not awaited (suggestion: `await`),
 // with more than one argument, or with a callback and awaited.
@@ -102,8 +102,14 @@ fn (mut c Checker) vvnt_next_tick_node(root C.vt_node, t &estree.EsTree, id int)
 }
 
 // vvnt_is_reference: the identifier is one of the references of the variable of its name (and not,
-// say, a key called like it).
+// say, a key called like it: that of a shorthand property is the same token as its value, which is
+// the reference).
 fn (mut c Checker) vvnt_is_reference(root C.vt_node, t &estree.EsTree, id int) bool {
+	parent := t.nodes[id].parent
+	if parent >= 0 && t.typ(parent) == .property && (t.node(parent, .key) or { -1 }) == id
+		&& !(t.flag(parent, .computed) or { false }) {
+		return false
+	}
 	v := c.unb_find_variable(root, t, id)
 	if v < 0 {
 		return false

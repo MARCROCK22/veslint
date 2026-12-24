@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Ports of the `vue/valid-v-*` rules of eslint-plugin-vue 10.12.1 for the directives whose checks
+// Ports of the `vue/valid-v-*` rules of eslint-plugin-vue 10.14.0 for the directives whose checks
 // are the same few ones (none has options): valid-v-bind, valid-v-cloak, valid-v-html,
 // valid-v-once, valid-v-pre, valid-v-text, valid-v-show, valid-v-if, valid-v-else-if, valid-v-else
 // and valid-v-is. Each runs on every directive of its name, in the template's order, and makes its

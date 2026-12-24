@@ -5,7 +5,7 @@ import jsregexp
 import time
 
 // Ports of the `vue/no-restricted-v-bind` and `vue/no-restricted-v-on` rules of eslint-plugin-vue
-// 10.12.1 (options: each an argument (a name or a regular expression as a string), null (no
+// 10.14.0 (options: each an argument (a name or a regular expression as a string), null (no
 // argument), or an object with `argument`, `modifiers` (all present), `element` and `message`):
 // the key of a `v-bind` / `v-on` the first matching option restricts. no-restricted-v-bind
 // restricts `:v-xxx` without options; no-restricted-v-on nothing.

@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-unsupported-features` rule of eslint-plugin-vue 10.12.1 (options `version`
+// Port of the `vue/no-unsupported-features` rule of eslint-plugin-vue 10.14.0 (options `version`
 // and `ignores`): the syntaxes of lib/rules/syntaxes/*.ts a Vue.js version range (node-semver,
 // rules/vue_semver.v) does not entirely support. slot-scope-attribute is reported without its
 // fix (fixToUpgrade is only vue/no-deprecated-slot-scope-attribute's); v-slot,

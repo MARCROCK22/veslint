@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-default-prop` rule of eslint-plugin-vue 10.12.1 (no options): a prop
+// Port of the `vue/require-default-prop` rule of eslint-plugin-vue 10.14.0 (no options): a prop
 // that is not required, not Boolean and has no default, in the options of a Vue object or in
 // defineProps (where a type prop counts only with withDefaults or a props destructure).
 

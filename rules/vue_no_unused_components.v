@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-unused-components` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-unused-components` rule of eslint-plugin-vue 10.14.0 (option
 // ignoreWhenBindingPresent, default true): the components the last Vue object of the script
 // registers that no element, `is` attribute or `:is`/`v-is` string of the template uses (by its
 // name, camelized or with a capital, as Vue looks it up); nothing when the root <template> has a

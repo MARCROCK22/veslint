@@ -4,7 +4,7 @@ import jsregexp
 import json2
 import time
 
-// Port of the `vue/no-bare-strings-in-template` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-bare-strings-in-template` rule of eslint-plugin-vue 10.14.0 (options
 // `allowlist`, strings or `/regexps/`; `attributes`, the attributes to check by element name or
 // `/regexp/`; `directives`): a text of the template, a checked attribute's value or a checked
 // directive's string literal that is more than white space and allowed strings.

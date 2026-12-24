@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/define-props-declaration` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/define-props-declaration` rule of eslint-plugin-vue 10.14.0 (option
 // "type-based", the default, or "runtime"): in a `<script setup lang="ts">`, a `defineProps` with
 // arguments (type-based) or with type arguments (runtime), and a `defineModel` without a type
 // argument (type-based) or with one (runtime).

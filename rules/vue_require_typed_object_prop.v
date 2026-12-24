@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-typed-object-prop` rule of eslint-plugin-vue 10.12.1 (no options): in
+// Port of the `vue/require-typed-object-prop` rule of eslint-plugin-vue 10.14.0 (no options): in
 // a TypeScript file or a .vue with a `lang="ts"` or `lang="tsx"` script, a prop whose type is `Object` or `Array`
 // without a `PropType` annotation, with suggestions to add `as PropType<any>` or
 // `as PropType<unknown>`.

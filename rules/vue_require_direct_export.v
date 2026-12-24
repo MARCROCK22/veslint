@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/require-direct-export` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/require-direct-export` rule of eslint-plugin-vue 10.14.0 (option
 // `disallowFunctionalComponentFunction`): in a Vue file (.vue, .jsx, .tsx), an `export default`
 // of something else than an object literal, `defineComponent({…})` or `Vue.extend({…})`; a
 // function that returns something (a Vue 3 functional component) is allowed, unless the option

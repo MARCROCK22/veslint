@@ -6,7 +6,7 @@ import math
 import time
 import vue
 
-// Port of the `vue/v-on-handler-style` rule of eslint-plugin-vue 10.12.1 (options: "inline",
+// Port of the `vue/v-on-handler-style` rule of eslint-plugin-vue 10.14.0 (options: "inline",
 // "inline-function", ["method", one of them] or ["inline", "inline-function"], default ["method",
 // "inline-function"]; and ignoreIncludesComment): the value of a `v-on:x` written as an inline handler (`foo()`), a
 // method (`foo`) or an inline function (`() => foo()`) that the first allowed style that applies

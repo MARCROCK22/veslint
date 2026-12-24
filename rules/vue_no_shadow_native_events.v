@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-shadow-native-events` rule of eslint-plugin-vue 10.12.1 (no options), in a
+// Port of the `vue/no-shadow-native-events` rule of eslint-plugin-vue 10.14.0 (no options), in a
 // .vue file: an event name that is a native DOM event (in camelCase), declared by the `emits` of a
 // Vue object or by defineEmits, or emitted (`this.$emit`, `emit`/`context.emit` of a setup's
 // context or of defineEmits' variable, `$emit` and that variable in the template).

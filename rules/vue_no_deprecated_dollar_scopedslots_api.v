@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-dollar-scopedslots-api` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-deprecated-dollar-scopedslots-api` rule of eslint-plugin-vue 10.14.0 (no
 // options): in a .vue file, a reference of the template to `$scopedSlots` that no element defines,
 // and `this.$scopedSlots` in a Vue object of the script, fixed to `$slots`.
 

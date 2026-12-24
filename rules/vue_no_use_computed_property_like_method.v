@@ -4,7 +4,7 @@ import estree
 import time
 import vue
 
-// Port of the `vue/no-use-computed-property-like-method` rule of eslint-plugin-vue 10.12.1: a
+// Port of the `vue/no-use-computed-property-like-method` rule of eslint-plugin-vue 10.14.0: a
 // computed property called like a method (`this.foo()` in the Vue object, `foo()` in the template
 // of the exported component) when the computed property cannot return a function: what its
 // getter returns is decided through the variables it is assigned from, conditional and logical

@@ -6,7 +6,7 @@ import json2
 import os
 import time
 
-// Port of the `vue/no-undef-components` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-undef-components` rule of eslint-plugin-vue 10.14.0 (option
 // ignorePatterns): a component of the template (an element that is not a well-known HTML, SVG or
 // MathML element nor a built-in component, or the value of an `is` attribute) that is not defined:
 // with `<script setup>`, by a variable of the global or module scope that is not only a type (by

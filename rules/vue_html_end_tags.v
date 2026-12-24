@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/html-end-tags` rule of eslint-plugin-vue 10.12.1 (no options): the start tag of
+// Port of the `vue/html-end-tags` rule of eslint-plugin-vue 10.14.0 (no options): the start tag of
 // an element that is not void, not self-closing and has no end tag, fixed by an end tag after the
 // element; nothing when the document has an `eof-*` parse error (hasInvalidEOF).
 

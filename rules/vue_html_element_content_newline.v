@@ -4,7 +4,7 @@ import json2
 import time
 
 // Ports of the `vue/singleline-html-element-content-newline` and
-// `vue/multiline-html-element-content-newline` rules of eslint-plugin-vue 10.12.1: the line breaks
+// `vue/multiline-html-element-content-newline` rules of eslint-plugin-vue 10.14.0: the line breaks
 // after the start tag and before the end tag of an element with content, on one line (none found,
 // one expected; options `ignores`, `externalIgnores`, `ignoreWhenNoAttributes`, `ignoreWhenEmpty`,
 // `ignoreComments`) or on several (exactly one expected, or at least one with `allowEmptyLines`;

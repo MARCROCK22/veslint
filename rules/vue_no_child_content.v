@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-child-content` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-child-content` rule of eslint-plugin-vue 10.14.0 (option
 // `additionalDirectives`: directive names besides `html` and `text`): the child content (children
 // and HTML comments, unless all blank text) of an element with an end tag and one of those
 // directives, with a suggestion that removes it.

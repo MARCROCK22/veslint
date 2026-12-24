@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-functional-template` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-deprecated-functional-template` rule of eslint-plugin-vue 10.14.0 (no
 // options): a `functional` attribute on the `<template>` of the file.
 
 const vue_no_deprecated_functional_template_messages = {

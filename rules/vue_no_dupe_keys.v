@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_end, node_start }
 
-// Port of the `vue/no-dupe-keys` rule of eslint-plugin-vue 10.12.1 (option `groups`): a name that
+// Port of the `vue/no-dupe-keys` rule of eslint-plugin-vue 10.14.0 (option `groups`): a name that
 // two groups of a Vue object define, and in `<script setup>` a prop or model whose name a
 // top-level declaration also uses (unless it is the destructured or aliased prop itself).
 

@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/max-props` rule of eslint-plugin-vue 10.12.1 (option `maxProps`): a component
+// Port of the `vue/max-props` rule of eslint-plugin-vue 10.14.0 (option `maxProps`): a component
 // with more distinct prop names than the maximum (an unnamed prop counts as one name), reported
 // at its `props` property or at its `defineProps`.
 

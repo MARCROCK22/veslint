@@ -1,6 +1,6 @@
 // Shared by tests/rules/vue/upstream_eslint.mjs and tests/rules/vue/upstream_ts.mjs: how a case of
-// tests/rules/vue/<rule>/upstream.json (or of upstream.ts.json) runs in ESLint 10.15.0 with the
-// published eslint-plugin-vue 10.12.1 of build/upstream/vue-deps, through ESLint's own RuleTester as
+// tests/rules/vue/<rule>/upstream.json (or of upstream.ts.json) runs in ESLint 10.17.0 with the
+// published eslint-plugin-vue 10.14.0 of build/upstream/vue-deps, through ESLint's own RuleTester as
 // the upstream tests run them (tests/eslint-compat.ts hands them that class), and how a `lint` of an
 // `it` block runs again.
 //
@@ -33,7 +33,7 @@ try {
   process.exit(2);
 }
 // eslint-plugin-vue makes its wrappers of ESLint Stylistic's rules when it loads, with the
-// @stylistic/eslint-plugin it finds from the current directory (5.10.0, in the clone's node_modules
+// @stylistic/eslint-plugin it finds from the current directory (6.0.1, in the clone's node_modules
 // that tools/gen_upstream_cases.mjs makes), and ESLint core's without it: it loads in the clone's root.
 export const CWD = fs.realpathSync(VUE);
 process.chdir(CWD);

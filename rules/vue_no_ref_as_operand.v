@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-ref-as-operand` rule of eslint-plugin-vue 10.12.1 (no options): a variable
+// Port of the `vue/no-ref-as-operand` rule of eslint-plugin-vue 10.14.0 (no options): a variable
 // initialized with a ref of the composition API (or whose type is a ref) used as an operand
 // without `.value`, with the fix that adds it; also the refs passed to `emit(…)`.
 

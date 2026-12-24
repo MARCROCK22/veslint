@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-static-inline-styles` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-static-inline-styles` rule of eslint-plugin-vue 10.14.0 (option
 // `allowBinding`): a plain `style` attribute, and (without `allowBinding`) the static parts of a
 // `:style` binding: the properties with a literal value and a plain key up to the first spread,
 // computed key or object that is not all static, or the whole directive when every property is.

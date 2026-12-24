@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-duplicate-class-names` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/no-duplicate-class-names` rule of eslint-plugin-vue 10.14.0 (no options): a
 // class name twice in a static `class`, in a string or a template element of a `:class` (both
 // fixed), in a `:class` and the static `class`, and in two parts of a `:class` that can apply
 // together.

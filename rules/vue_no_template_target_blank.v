@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-template-target-blank` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-template-target-blank` rule of eslint-plugin-vue 10.14.0 (options
 // `allowReferrer` and `enforceDynamicLinks`, "always" by default or "never"): a `target="_blank"`
 // on a tag with an external `href` (or a `:href`, unless "never") and without a `rel` with
 // `noopener` and (unless `allowReferrer`) `noreferrer`, with a suggestion that changes or adds the

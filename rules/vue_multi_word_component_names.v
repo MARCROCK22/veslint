@@ -4,7 +4,7 @@ import json2
 import os
 import time
 
-// Port of the `vue/multi-word-component-names` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/multi-word-component-names` rule of eslint-plugin-vue 10.14.0 (option
 // `ignores`): a component name of one word (`x.component('name', …)`, the `name` of a Vue object
 // or of defineOptions), or, for a component without a name, the file's name.
 

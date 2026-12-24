@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-typed-ref` rule of eslint-plugin-vue 10.12.1 (no options): a `ref()`
+// Port of the `vue/require-typed-ref` rule of eslint-plugin-vue 10.14.0 (no options): a `ref()`
 // or `shallowRef()` of the composition API without a type argument and without a value (or with
 // null or undefined), outside a typed position, in a TypeScript file or a .vue file with a
 // `lang="ts"` or `lang="tsx"` script.

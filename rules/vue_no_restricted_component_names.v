@@ -5,7 +5,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `vue/no-restricted-component-names` rule of eslint-plugin-vue 10.12.1 (options:
+// Port of the `vue/no-restricted-component-names` rule of eslint-plugin-vue 10.14.0 (options:
 // names, as strings or `{name, message, suggest}`; a name is a regular expression `/…/` or a
 // name matched in PascalCase and kebab-case): the `name` of a Vue object or of defineOptions
 // that a restriction matches, with a suggestion to the `suggest` name.

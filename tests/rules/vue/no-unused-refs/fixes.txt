@@ -2,3 +2,8 @@ tests/rules/vue/no-unused-refs/cases.vue:3:12	vue/no-unused-refs	unused	'unused'
 tests/rules/vue/no-unused-refs/cases.vue:10:12	vue/no-unused-refs	unused	'' is defined as ref, but never used.	end	10	14
 tests/rules/vue/no-unused-refs/setup/cases.vue:3:12	vue/no-unused-refs	unused	'other' is defined as ref, but never used.	end	3	19
 tests/rules/vue/no-unused-refs/setup/cases.vue:5:27	vue/no-unused-refs	unused	'loop' is defined as ref, but never used.	end	5	33
+tests/rules/vue/no-unused-refs/v10-14-shorthand/cases.vue:4:12	vue/no-unused-refs	unused	'aliased' is defined as ref, but never used.	end	4	21
+tests/rules/vue/no-unused-refs/v10-14-shorthand/cases.vue:5:12	vue/no-unused-refs	unused	'byNamespace' is defined as ref, but never used.	end	5	25
+tests/rules/vue/no-unused-refs/v10-14-shorthand/cases.vue:6:12	vue/no-unused-refs	unused	'bare' is defined as ref, but never used.	end	6	18
+tests/rules/vue/no-unused-refs/v10-14-shorthand/cases.vue:7:12	vue/no-unused-refs	unused	'unused' is defined as ref, but never used.	end	7	20
+tests/rules/vue/no-unused-refs/v10-14/cases.vue:7:12	vue/no-unused-refs	unused	'unused' is defined as ref, but never used.	end	7	20

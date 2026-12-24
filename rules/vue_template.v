@@ -4,7 +4,7 @@ import estree
 import json2
 import vue
 
-// The template side of the vue/* rules: what eslint-plugin-vue 10.12.1's rules get from
+// The template side of the vue/* rules: what eslint-plugin-vue 10.14.0's rules get from
 // vue-eslint-parser's parser services (defineTemplateBodyVisitor, defineDocumentVisitor,
 // getTemplateBodyTokenStore) and from lib/utils/index.ts, on the vue.Document of the .vue file
 // being linted (c.vue.doc, set by set_vue). Every position is a byte offset of the file, as for the

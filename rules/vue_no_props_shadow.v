@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-props-shadow` rule of eslint-plugin-vue 10.12.1 (no options): a top-level
+// Port of the `vue/no-props-shadow` rule of eslint-plugin-vue 10.14.0 (no options): a top-level
 // declaration of `<script setup>` (of the module scope) named like a prop of its `defineProps`,
 // other than a type-only one and than the variables the props are destructured into.
 

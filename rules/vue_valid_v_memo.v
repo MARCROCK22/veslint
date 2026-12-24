@@ -3,7 +3,7 @@ module rules
 import time
 import vue
 
-// Port of the `vue/valid-v-memo` rule of eslint-plugin-vue 10.12.1: a `v-memo` inside an element
+// Port of the `vue/valid-v-memo` rule of eslint-plugin-vue 10.14.0: a `v-memo` inside an element
 // with `v-for` (not on it), with an argument, with modifiers, without a value, or whose value is
 // (or ends in, through `=`, `as`, `,` and `?:`) an expression that cannot be an array.
 

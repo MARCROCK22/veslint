@@ -4,3 +4,10 @@ tests/rules/vue/valid-next-tick/cases.vue:14:5	vue/valid-next-tick	tooManyParame
 tests/rules/vue/valid-next-tick/cases.vue:15:11	vue/valid-next-tick	eitherAwaitOrCallback	Either await the Promise or pass a callback function to `nextTick`.	end	15	19
 tests/rules/vue/valid-next-tick/cases.vue:20:43	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.	fix	497	497	()	end	20	51
 tests/rules/vue/valid-next-tick/define/cases.ts:7:5	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.	fix	206	206	()	end	7	13
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:6:30	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.	fix	156	156	()	end	6	32
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:6:30	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.	fix	156	156	()	end	6	32
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:7:17	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.	fix	183	183	()	end	7	25
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:7:17	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.	fix	183	183	()	end	7	25
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:10:5	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.	fix	235	235	()	end	10	13
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:11:5	vue/valid-next-tick	shouldBeFunction	`nextTick` is a function.	fix	242	242	()	end	11	7
+tests/rules/vue/valid-next-tick/v10-14/cases.vue:15:5	vue/valid-next-tick	missingCallbackOrAwait	Await the Promise returned by `nextTick` or pass a callback function.	suggestion	addAwait	Add missing `await` statement.	285	285	await 	end	15	13

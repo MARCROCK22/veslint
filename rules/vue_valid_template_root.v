@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/valid-template-root` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/valid-template-root` rule of eslint-plugin-vue 10.14.0 (no options): a
 // `<template src>` with content (each child whose text is not blank), or a `<template>` without
 // it.
 

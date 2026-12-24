@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-vue-config-keycodes` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-deprecated-vue-config-keycodes` rule of eslint-plugin-vue 10.14.0 (no
 // options): `Vue.config.keyCodes`.
 
 const vue_no_deprecated_vue_config_keycodes_messages = {

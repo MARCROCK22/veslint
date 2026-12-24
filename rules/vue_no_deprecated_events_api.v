@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-events-api` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/no-deprecated-events-api` rule of eslint-plugin-vue 10.14.0 (no options): a
 // call of `this.$on`, `this.$off` or `this.$once` (not an optional call) in a Vue object,
 // reported at the property.
 

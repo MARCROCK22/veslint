@@ -1,7 +1,7 @@
 // node tests/rules/vue/upstream_eslint.mjs [--out DIR] [vue/<rule>...]
 //
 // Runs the cases of tests/rules/vue/<rule>/upstream.json (every rule without names) with ESLint
-// 10.15.0 and the published eslint-plugin-vue 10.12.1 of build/upstream/vue-deps, through ESLint's
+// 10.17.0 and the published eslint-plugin-vue 10.14.0 of build/upstream/vue-deps, through ESLint's
 // own RuleTester, as the upstream tests run them (tests/eslint-compat.ts hands them that class):
 // each case is given back its parsers (vue-eslint-parser, typescript-eslint's parser, espree), its
 // parserOptions, languageOptions, settings and plugins, and RuleTester checks it as upstream does

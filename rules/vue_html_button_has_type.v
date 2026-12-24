@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/html-button-has-type` rule of eslint-plugin-vue 10.12.1 (options `button`,
+// Port of the `vue/html-button-has-type` rule of eslint-plugin-vue 10.14.0 (options `button`,
 // `submit` and `reset`, each true by default: whether that type is allowed): a <button> (by its
 // rawName) without a `type` or a `:type`, with an empty one, with a value that is not a button
 // type, or with a type the options forbid.

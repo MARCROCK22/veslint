@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-boolean-default` rule of eslint-plugin-vue 10.12.1 (option "no-default",
+// Port of the `vue/no-boolean-default` rule of eslint-plugin-vue 10.14.0 (option "no-default",
 // the default, or "default-false"): the default of a Boolean prop of a component's options or of
 // defineProps (its `default`, the `withDefaults` one, or the props destructure's), or, with
 // "default-false", a default that is not `false`. Of a prop that can also be of other types only

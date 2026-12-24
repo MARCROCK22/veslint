@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/match-component-import-name` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/match-component-import-name` rule of eslint-plugin-vue 10.14.0 (option
 // `ignoreConflictingNames`: not when the name is that of another declaration of the file): a
 // property of the `components` option of a component whose value is an Identifier and whose name
 // is neither its PascalCase nor its kebab-case.

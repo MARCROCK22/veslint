@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-useless-template-attributes` rule of eslint-plugin-vue 10.12.1 (no options):
+// Port of the `vue/no-useless-template-attributes` rule of eslint-plugin-vue 10.14.0 (no options):
 // on a <template> inside an element that has a directive that makes it a fragment (v-if, v-else,
 // v-else-if, v-for, v-slot, slot-scope, scope, or a `slot`), every other attribute but `key`.
 

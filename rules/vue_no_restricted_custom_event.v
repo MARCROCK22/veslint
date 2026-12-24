@@ -5,7 +5,7 @@ import jsregexp
 import json2
 import time
 
-// Port of the `vue/no-restricted-custom-event` rule of eslint-plugin-vue 10.12.1 (options: event
+// Port of the `vue/no-restricted-custom-event` rule of eslint-plugin-vue 10.14.0 (options: event
 // names or /regexps/, or {event, message, suggest}): in a .vue file, an emitted event (the calls
 // of vue_emit_calls_of_script without defineEmits, and `$emit` of the template) whose string name
 // the first matching option restricts, with its message and a suggestion of its `suggest` name.

@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-inline-template` rule of eslint-plugin-vue 10.12.1 (no options):
+// Port of the `vue/no-deprecated-inline-template` rule of eslint-plugin-vue 10.14.0 (no options):
 // the name of every plain attribute written `inline-template` (its rawName).
 
 const vndit_messages = {

@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/valid-v-slot` rule of eslint-plugin-vue 10.12.1 (option `allowModifiers`): a
+// Port of the `vue/valid-v-slot` rule of eslint-plugin-vue 10.14.0 (option `allowModifiers`): a
 // `v-slot` not owned by a custom component, a named slot not on a `<template>`, a default slot on
 // the component when `<template>`s have slots, several on one element or on sibling templates for
 // the same slot (by name, and by the v-for variables a dynamic name uses), a dynamic name that uses

@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/padding-line-between-tags` rule of eslint-plugin-vue 10.12.1 (option: a list of
+// Port of the `vue/padding-line-between-tags` rule of eslint-plugin-vue 10.14.0 (option: a list of
 // `{blankLine, prev, next}`, the last matching one applies; selectors `*`, a name, and
 // `:single-line` / `:multi-line`; `betweenConditionalTags` for the pairs of a `v-if` chain): between an element of the template and its next sibling
 // element, a blank line expected ("always", fixed by line breaks after the element), not
@@ -45,9 +45,9 @@ fn vplbt_options(options []json2.Any) ![]VplbtConfigure {
 			return error('`prev` and `next` of `${vue_padding_line_between_tags}` must be texts')
 		}
 		out << VplbtConfigure{
-			blank_line: o.string_value('blankLine', ['always', 'never', 'consistent'])!
-			prev:       prev as string
-			next:       next as string
+			blank_line:  o.string_value('blankLine', ['always', 'never', 'consistent'])!
+			prev:        prev as string
+			next:        next as string
 			conditional: o.bool_value('betweenConditionalTags')!
 		}
 	}

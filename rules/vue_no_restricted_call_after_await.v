@@ -5,7 +5,7 @@ import os
 import time
 import treesitter { named_children, node_field, node_kind }
 
-// Port of the `vue/no-restricted-call-after-await` rule of eslint-plugin-vue 10.12.1 (options:
+// Port of the `vue/no-restricted-call-after-await` rule of eslint-plugin-vue 10.14.0 (options:
 // `{module, path, message}` objects): a call of a restricted export of a module in a `setup`
 // function after an `await` of that function. A relative or absolute `module` names a file,
 // matched against the relative imports of the file (path.join, require.resolve of a directory).
@@ -136,8 +136,7 @@ fn (mut c Checker) lint_vue_no_restricted_call_after_await(root C.vt_node, abs_p
 			}
 			for r in c.es_esm_references(root, {
 				module: trace
-			})
-			{
+			}) {
 				if r.kind != 'call' {
 					continue
 				}

@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-unused-refs` rule of eslint-plugin-vue 10.12.1 (no options): a `ref="name"`
+// Port of the `vue/no-unused-refs` rule of eslint-plugin-vue 10.14.0 (no options): a `ref="name"`
 // of the template whose name no `$refs.name` (or destructuring of `$refs`) of the template or the
 // script uses, nor `useTemplateRef('name')` (also imported under another name), a `setup` name of a Vue object or (with
 // `<script setup>`) a variable of the global or module scope; nothing at all once `$refs` is used

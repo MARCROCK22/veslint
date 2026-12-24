@@ -5,7 +5,7 @@ import json2
 import os
 import time
 
-// Port of the `vue/require-name-property` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/require-name-property` rule of eslint-plugin-vue 10.14.0 (option
 // `checkScriptSetup`): a Vue object (not a mixin) without a `name` property, in a file without
 // `<script setup>`, with the suggestion that adds one named after the file; with `checkScriptSetup`,
 // also a file with `<script setup>` where neither `defineOptions` nor a Vue object of the other

@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/valid-v-model` rule of eslint-plugin-vue 10.12.1: a `v-model` on an element that
+// Port of the `vue/valid-v-model` rule of eslint-plugin-vue 10.14.0: a `v-model` on an element that
 // does not support it, on a file input, with an argument or a modifier other than lazy, number
 // and trim (not on a custom component), without a value, whose value is an optional chain, not a
 // left-hand side or a member of a possibly null object, or the iteration variable itself.

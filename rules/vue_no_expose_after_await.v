@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-expose-after-await` rule of eslint-plugin-vue 10.12.1 (no options): a call
+// Port of the `vue/no-expose-after-await` rule of eslint-plugin-vue 10.14.0 (no options): a call
 // of `expose` (the context's, or the destructured `expose` of a `setup` function) after an
 // `await` of that function, and a top-level `defineExpose(…)` of `<script setup>` after a
 // top-level `await` of it.

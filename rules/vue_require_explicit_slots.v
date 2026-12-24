@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-explicit-slots` rule of eslint-plugin-vue 10.12.1 (no options), in a
+// Port of the `vue/require-explicit-slots` rule of eslint-plugin-vue 10.14.0 (no options), in a
 // .vue file with a `<script>` in TypeScript: a <slot> of the template whose name (`name`, or a string
 // literal `:name`; "default" without one) neither defineSlots nor the `slots: Object as
 // SlotsType<{…}>` of a Vue object defines, and a slot these define twice.
