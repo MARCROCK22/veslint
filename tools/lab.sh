@@ -50,7 +50,9 @@ while [[ $(gh api "repos/$repository/actions/runs/$run" -q .status 2> /dev/null 
 	sleep 15
 done
 conclusion=$(gh api "repos/$repository/actions/runs/$run" -q .conclusion)
-result=$(mktemp -d)
+# The log and the patch of the last run of the branch stay there.
+result=${TMPDIR:-/tmp}/veslint-lab-${name//\//-}
+rm -f "$result/log.txt" "$result/changes.patch" "$result/build.txt"
 if gh run download "$run" -R "$repository" -n lab -D "$result" 2> /dev/null; then
 	log=$result/log.txt
 	lines=${LAB_LINES:-300}

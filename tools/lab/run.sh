@@ -29,6 +29,9 @@ NM=build/eval/spider-byte/node_modules
 JOBS=$(nproc)
 export JOBS V
 failed=0
+# A V built from its C sources has no libgc.a (the Makefile's TEST_VFLAGS): V compiles the collector.
+bundled=()
+[[ -f vendor/v/thirdparty/tcc/lib/libgc.a ]] || bundled=(-d use_bundled_libgc)
 
 git log -1 --format=%B | tail -n +2 > "$tmp/message"
 # The V files the branch changes, which tools/lab.sh lists: `#v FILE`.
@@ -58,13 +61,21 @@ build() {
 	if [[ ${#v_files[@]} -gt 0 ]]; then
 		"$V" fmt -w "${v_files[@]}" > "$tmp/fmt" 2>&1 || cat "$tmp/fmt"
 	fi
-	if ! step build "$V" -d gc_parallel_mark -cc gcc -cflags -DLARGE_CONFIG=1 -o veslint . > "$tmp/build" 2>&1; then
-		sed -E 's/\x1b\[[0-9;]*m//g' "$tmp/build" | head -400
-		echo 'FAIL   veslint does not build'
+	local code=0
+	step build "$V" "${bundled[@]}" -d gc_parallel_mark -cc gcc -cflags -DLARGE_CONFIG=1 -o veslint . > "$tmp/build" 2>&1 || code=1
+	sed -E 's/\x1b\[[0-9;]*m//g' "$tmp/build" > "$out/build.txt"
+	if [[ $code -ne 0 ]]; then
+		grep -A8 -E ' error: |^cc: |C error' "$out/build.txt" | head -400
+		echo "FAIL   veslint does not build: the last lines of V"
+		tail -n 25 "$out/build.txt"
 		finish 1
 	fi
-	grep -E '^time' "$tmp/build"
-	grep -A6 -E 'warning:' "$tmp/build" | sed -E 's/\x1b\[[0-9;]*m//g' | head -40
+	grep -E '^time' "$out/build.txt"
+	# The warnings of the files of the branch.
+	local file
+	for file in "${v_files[@]}"; do
+		grep -F -A5 "$file:" "$out/build.txt" | head -20
+	done
 	tests/rules/seyfert/setup.sh > /dev/null
 }
 
@@ -95,6 +106,10 @@ each() { # function rule...: the function on each rule, JOBS at a time, what eac
 eslint_on() { # rule prefix: ESLint's lines in prefix.txt and prefix.fixes.txt; other messages printed
 	local rule=$1 o=$2 files others
 	mapfile -t files < <(fixtures_of "$rule")
+	if [[ ${#files[@]} -eq 0 ]]; then
+		echo "FAIL   $rule: no cases.ts in tests/rules/$rule"
+		return 1
+	fi
 	node "$NM/eslint/bin/eslint.js" --config tests/rules/eslint.reference.config.mjs --format json "${files[@]}" \
 		> "$o.json" 2> "$o.err"
 	if [[ ! -s $o.json ]]; then
@@ -123,7 +138,7 @@ eslint_rule() {
 }
 eslint() {
 	local rule
-	for rule in "$@"; do : >> "tests/rules/$rule/expected.txt"; done
+	for rule in "$@"; do [[ ! -d tests/rules/$rule ]] || : >> "tests/rules/$rule/expected.txt"; done
 	each eslint_rule "$@"
 }
 
@@ -179,7 +194,7 @@ pin() {
 	local rule
 	build
 	# The reference configuration takes the rules from the directories with an expected.txt.
-	for rule in "$@"; do : >> "tests/rules/$rule/expected.txt"; done
+	for rule in "$@"; do [[ ! -d tests/rules/$rule ]] || : >> "tests/rules/$rule/expected.txt"; done
 	step 'pin' each pin_rule "$@"
 }
 
@@ -278,11 +293,7 @@ tables() {
 	return $code
 }
 
-vtest() {
-	local flags=()
-	[[ -f vendor/v/thirdparty/tcc/lib/libgc.a ]] || flags=(-d use_bundled_libgc)
-	"$V" "${flags[@]}" -cc gcc test "$@"
-}
+vtest() { "$V" "${bundled[@]}" -cc gcc test "$@"; }
 
 ves() {
 	build
