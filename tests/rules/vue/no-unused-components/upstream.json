@@ -1,4 +1,4 @@
-{"rule": "vue/no-unused-components", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-unused-components.test.ts"],
+{"rule": "vue/no-unused-components", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-unused-components.test.ts"],
 "messages": {"unused":"The \"{{name}}\" component has been registered but not used."},
 "cases": [
 {"id":"no-unused-components/v0","kind":"valid","code":"<template><div>Lorem ipsum</div></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":true,"script":"none"},

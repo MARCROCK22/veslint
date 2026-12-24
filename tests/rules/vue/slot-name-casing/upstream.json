@@ -1,4 +1,4 @@
-{"rule": "vue/slot-name-casing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/slot-name-casing.test.ts"],
+{"rule": "vue/slot-name-casing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/slot-name-casing.test.ts"],
 "messages": {"invalidCase":"Slot name \"{{name}}\" is not {{caseType}}."},
 "cases": [
 {"id":"slot-name-casing/v0","kind":"valid","code":"<template><slot key=\"foo\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

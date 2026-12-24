@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-filter` rule of eslint-plugin-vue 10.12.1 (no options): every
+// Port of the `vue/no-deprecated-filter` rule of eslint-plugin-vue 10.14.0 (no options): every
 // VFilterSequenceExpression (`{{ a | f }}`, `:x="a | f"`).
 
 const vndf_messages = {

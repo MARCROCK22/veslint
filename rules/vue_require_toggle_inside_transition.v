@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/require-toggle-inside-transition` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/require-toggle-inside-transition` rule of eslint-plugin-vue 10.14.0 (option
 // `additionalDirectives`: directive names besides `if` and `show`): the start tag of the first
 // child element of a <transition> without `appear` (or a `:appear` not `false`) that is not a
 // custom component, not a <slot>, and has none of those directives nor a `:key`.

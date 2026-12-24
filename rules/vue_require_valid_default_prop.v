@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-valid-default-prop` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/require-valid-default-prop` rule of eslint-plugin-vue 10.14.0 (no options): a
 // default of a prop (its `default`, the `withDefaults` one, the props destructure's, or a
 // defineModel's) whose value, or the value a default function returns, is not of the prop's
 // native types (an object, array or function default must be a function, except in a props

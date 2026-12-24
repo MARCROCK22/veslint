@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-root-v-if` rule of eslint-plugin-vue 10.12.1 (no options): a `<template>`
+// Port of the `vue/no-root-v-if` rule of eslint-plugin-vue 10.14.0 (no options): a `<template>`
 // whose only root element has `v-if`, reported at the template.
 
 const vue_no_root_v_if_messages = {

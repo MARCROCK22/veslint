@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/max-lines-per-block` rule of eslint-plugin-vue 10.12.1 (options `template`,
+// Port of the `vue/max-lines-per-block` rule of eslint-plugin-vue 10.14.0 (options `template`,
 // `script`, `style`: the maximum lines of each top-level block, its tags left out; and
 // `skipBlankLines`): a block with more lines.
 

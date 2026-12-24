@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/valid-v-bind-sync` rule of eslint-plugin-vue 10.12.1 (deprecated): a `v-bind`
+// Port of the `vue/valid-v-bind-sync` rule of eslint-plugin-vue 10.14.0 (deprecated): a `v-bind`
 // with the `.sync` modifier on an element that is not a custom component, or whose value is an
 // optional chain, not valid as the left-hand side of an assignment, a member access of a possibly
 // null object, or an iteration variable itself.

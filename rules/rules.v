@@ -1201,6 +1201,8 @@ pub const perfectionist_sort_constructor_parameters = 'perfectionist/sort-constr
 pub const perfectionist_sort_jsx_props = 'perfectionist/sort-jsx-props'
 pub const perfectionist_sort_objects = 'perfectionist/sort-objects'
 pub const perfectionist_sort_modules = 'perfectionist/sort-modules'
+pub const vue_no_deprecated_html_elements = 'vue/no-deprecated-html-elements'
+pub const vue_no_dollar_el = 'vue/no-dollar-el'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1579,7 +1581,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types,
 	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
 	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
-	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules]
+	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
+	vue_no_deprecated_html_elements, vue_no_dollar_el]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1915,7 +1918,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types,
 	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
 	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
-	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules]
+	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
+	vue_no_deprecated_html_elements, vue_no_dollar_el]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3123,6 +3127,8 @@ pub const default_options = {
 	perfectionist_sort_jsx_props:                           '[]'
 	perfectionist_sort_objects:                             '[]'
 	perfectionist_sort_modules:                             '[]'
+	vue_no_deprecated_html_elements:                        '[]'
+	vue_no_dollar_el:                                       '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4524,6 +4530,8 @@ pub fn message(rule string, finding Finding) string {
 		perfectionist_sort_jsx_props { pfjx_messages }
 		perfectionist_sort_objects { pfob_messages }
 		perfectionist_sort_modules { pfmo_messages }
+		vue_no_deprecated_html_elements { vndhe_messages }
+		vue_no_dollar_el { vnde_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8455,6 +8463,12 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		perfectionist_sort_modules {
 			return c.lint_perfectionist_sort_modules(root, abs_path, mut stats)!
+		}
+		vue_no_deprecated_html_elements {
+			return c.lint_vue_no_deprecated_html_elements(root, abs_path, mut stats)!
+		}
+		vue_no_dollar_el {
+			return c.lint_vue_no_dollar_el(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

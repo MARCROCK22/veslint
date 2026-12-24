@@ -1,4 +1,4 @@
-{"rule": "vue/no-implicit-coercion", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-implicit-coercion.test.ts"],
+{"rule": "vue/no-implicit-coercion", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-implicit-coercion.test.ts"],
 "messages": {"implicitCoercion":"Unexpected implicit coercion encountered. Use `{{recommendation}}` instead.","useRecommendation":"Use `{{recommendation}}` instead."},
 "cases": [
 {"id":"no-implicit-coercion/v0","kind":"valid","code":"<template><div :data-foo=\"Boolean(foo)\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

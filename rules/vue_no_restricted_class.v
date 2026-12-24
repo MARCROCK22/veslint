@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-restricted-class` rule of eslint-plugin-vue 10.12.1 (options: class names or
+// Port of the `vue/no-restricted-class` rule of eslint-plugin-vue 10.14.0 (options: class names or
 // regular expressions as strings): a restricted class name in a static `class` attribute, or in
 // the value of a `:class` (string literals, template literals, `+` concatenations, the keys of an
 // object and the elements of an array).

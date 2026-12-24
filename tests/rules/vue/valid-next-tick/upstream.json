@@ -1,4 +1,4 @@
-{"rule": "vue/valid-next-tick", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-next-tick.test.ts"],
+{"rule": "vue/valid-next-tick", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-next-tick.test.ts"],
 "messages": {"shouldBeFunction":"`nextTick` is a function.","missingCallbackOrAwait":"Await the Promise returned by `nextTick` or pass a callback function.","addAwait":"Add missing `await` statement.","tooManyParameters":"`nextTick` expects zero or one parameters.","eitherAwaitOrCallback":"Either await the Promise or pass a callback function to `nextTick`."},
 "cases": [
 {"id":"valid-next-tick/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2017,"sourceType":"module"},"sfc":true,"script":"none"},

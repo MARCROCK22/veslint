@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-custom-modifiers-on-v-model` rule of eslint-plugin-vue 10.12.1 (no options):
+// Port of the `vue/no-custom-modifiers-on-v-model` rule of eslint-plugin-vue 10.14.0 (no options):
 // on a custom component, each modifier of a `v-model` other than lazy, number and trim, reported on
 // the directive.
 

@@ -3,12 +3,12 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-v-text-v-html-on-component` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-v-text-v-html-on-component` rule of eslint-plugin-vue 10.14.0 (options
 // `allow`, component names, and `ignoreElementNamespaces`): a `v-text` or a `v-html` on a custom
 // component that `allow` does not name (as written, in PascalCase or in kebab-case).
 
 const vnvtvhoc_messages = {
-	'disallow': "Using {{directiveName}} on component may break component's content."
+	'disallow': "Using {{directiveName}} on a component may break the component's content."
 }
 
 struct VnvtvhocOptions {

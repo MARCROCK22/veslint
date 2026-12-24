@@ -1,4 +1,4 @@
-{"rule": "vue/space-unary-ops", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/space-unary-ops.test.ts"],
+{"rule": "vue/space-unary-ops", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/space-unary-ops.test.ts"],
 "messages": {"unexpectedBefore":"Unexpected space before unary operator '{{operator}}'.","unexpectedAfter":"Unexpected space after unary operator '{{operator}}'.","unexpectedAfterWord":"Unexpected space after unary word operator '{{word}}'.","requireAfterWord":"Unary word operator '{{word}}' must be followed by whitespace.","requireAfter":"Unary operator '{{operator}}' must be followed by whitespace.","requireBefore":"Space is required before unary operator '{{operator}}'."},
 "cases": [
 {"id":"space-unary-ops/v0","kind":"valid","code":"<template><div :attr=\"-a\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

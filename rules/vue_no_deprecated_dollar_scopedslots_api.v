@@ -2,12 +2,12 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-dollar-scopedslots-api` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-deprecated-dollar-scopedslots-api` rule of eslint-plugin-vue 10.14.0 (no
 // options): in a .vue file, a reference of the template to `$scopedSlots` that no element defines,
 // and `this.$scopedSlots` in a Vue object of the script, fixed to `$slots`.
 
 const vue_no_deprecated_dollar_scopedslots_api_messages = {
-	'deprecated': 'The `$scopedSlots` is deprecated.'
+	'deprecated': '`$scopedSlots` is deprecated.'
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_dollar_scopedslots_api(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

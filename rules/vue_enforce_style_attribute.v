@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/enforce-style-attribute` rule of eslint-plugin-vue 10.12.1 (option `allow`:
+// Port of the `vue/enforce-style-attribute` rule of eslint-plugin-vue 10.14.0 (option `allow`:
 // some of "plain", "scoped" and "module", by default ["scoped"]): the first top-level `<style>`
 // whose kind (`scoped`, `module` or neither) is not allowed.
 

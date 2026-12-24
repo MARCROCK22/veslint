@@ -1,4 +1,4 @@
-{"rule": "vue/valid-v-show", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-v-show.test.ts"],
+{"rule": "vue/valid-v-show", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-v-show.test.ts"],
 "messages": {"unexpectedArgument":"'v-show' directives require no argument.","unexpectedModifier":"'v-show' directives require no modifier.","expectedValue":"'v-show' directives require an attribute value.","unexpectedTemplate":"'v-show' directives cannot be put on <template> tags."},
 "cases": [
 {"id":"valid-v-show/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

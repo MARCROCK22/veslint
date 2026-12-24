@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-v-on-native-modifier", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-v-on-native-modifier.test.ts"],
+{"rule": "vue/no-deprecated-v-on-native-modifier", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-v-on-native-modifier.test.ts"],
 "messages": {"deprecated":"'.native' modifier on 'v-on' directive is deprecated."},
 "cases": [
 {"id":"no-deprecated-v-on-native-modifier/v0","kind":"valid","code":"<template><input v-on:keyup.enter='fire'></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

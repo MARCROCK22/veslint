@@ -2,7 +2,7 @@ module rules
 
 import estree
 
-// What the "…-after-await" rules of eslint-plugin-vue 10.12.1 share (no-lifecycle-after-await,
+// What the "…-after-await" rules of eslint-plugin-vue 10.14.0 share (no-lifecycle-after-await,
 // no-watch-after-await, no-expose-after-await, no-restricted-call-after-await): a scope stack of
 // the functions (`:function` / `:function:exit`), the `setup` functions of the Vue objects as
 // setup scopes, and an `afterAwait` flag that the first AwaitExpression whose innermost function

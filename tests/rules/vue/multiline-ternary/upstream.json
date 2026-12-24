@@ -1,4 +1,4 @@
-{"rule": "vue/multiline-ternary", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/multiline-ternary.test.ts"],
+{"rule": "vue/multiline-ternary", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/multiline-ternary.test.ts"],
 "messages": {"expectedTestCons":"Expected newline between test and consequent of ternary expression.","expectedConsAlt":"Expected newline between consequent and alternate of ternary expression.","unexpectedTestCons":"Unexpected newline between test and consequent of ternary expression.","unexpectedConsAlt":"Unexpected newline between consequent and alternate of ternary expression."},
 "cases": [
 {"id":"multiline-ternary/v0","kind":"valid","code":"\n      <template>\n        <div :class=\"{\n          'test': someReallyLongCondition ?\n            aVeryLongOutput :\n            thisCantFitOnASingleLine\n        }\">\n        </div>\n      </template>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

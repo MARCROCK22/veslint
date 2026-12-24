@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/require-explicit-emits` rule of eslint-plugin-vue 10.12.1 (options allowProps
+// Port of the `vue/require-explicit-emits` rule of eslint-plugin-vue 10.14.0 (options allowProps
 // and ignoreMixins, default false): in a .vue file, an event emitted (`this.$emit`, `emit` or
 // `context.emit` of a setup's context or of defineEmits' variable, `$emit` and that variable in
 // the template, which takes the `<script setup>`'s defineEmits or the emits of the component the

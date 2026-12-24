@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/custom-event-name-casing` rule of eslint-plugin-vue 10.12.1 (options:
+// Port of the `vue/custom-event-name-casing` rule of eslint-plugin-vue 10.14.0 (options:
 // "camelCase", the default, or "kebab-case"; ignores): in a .vue file, the string name of an
 // emitted event (`this.$emit`/`x.$emit`, `emit` or `context.emit` of a setup's context, the
 // variable of `const emit = defineEmits()`, `$emit` and that variable in the template) whose

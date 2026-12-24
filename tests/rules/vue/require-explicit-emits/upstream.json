@@ -1,4 +1,4 @@
-{"rule": "vue/require-explicit-emits", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-explicit-emits.test.ts"],
+{"rule": "vue/require-explicit-emits", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-explicit-emits.test.ts"],
 "messages": {"missing":"The \"{{name}}\" event has been triggered but not declared on {{emitsKind}}.","addOneOption":"Add the \"{{name}}\" to {{emitsKind}}.","addArrayEmitsOption":"Add the {{emitsKind}} with array syntax and define \"{{name}}\" event.","addObjectEmitsOption":"Add the {{emitsKind}} with object syntax and define \"{{name}}\" event."},
 "cases": [
 {"id":"require-explicit-emits/v0","kind":"valid","code":"\n      <template>\n        <div @click=\"$emit('welcome')\"/>\n      </template>\n      <script>\n      export default {\n        emits: ['welcome']\n      }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

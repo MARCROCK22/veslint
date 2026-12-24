@@ -52,8 +52,8 @@ export default [
     plugins,
     rules: Object.fromEntries(ported.map(rule => [rule, required[rule] ? ['error', ...required[rule]] : 'error'])),
   },
-  // The .vue fixtures (of the vue/* rules), as a Vue project reads them: vue-eslint-parser 10.4.2 with
-  // typescript-eslint's parser and eslint-plugin-vue 10.12.1's processor.
+  // The .vue fixtures (of the vue/* rules), as a Vue project reads them: vue-eslint-parser 10.5.1 with
+  // typescript-eslint's parser and eslint-plugin-vue 10.14.0's processor.
   {
     files: ['**/cases.vue'],
     languageOptions: {
