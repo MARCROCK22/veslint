@@ -534,6 +534,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_hooks_gating { rcc_check_options(options)! }
 		react_hooks_rule_suppression { rcc_check_options(options)! }
 		react_hooks_fbt { rcc_check_options(options)! }
+		perfectionist_sort_interfaces { pf_options(options)! }
+		perfectionist_sort_object_types { pf_options(options)! }
 		else { return false }
 	}
 	return true
