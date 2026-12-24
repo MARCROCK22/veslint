@@ -1579,11 +1579,10 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
 	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
 	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines,
-	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums,
-	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators,
-	perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props,
-	perfectionist_sort_objects, perfectionist_sort_modules,
+	stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types,
+	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
+	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
+	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
 	no_unsafe_class_instance_assignment, no_unsafe_operand, no_unused_destructure_type_properties]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
@@ -1917,11 +1916,10 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
 	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
 	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
-	stylistic_jsx_wrap_multilines,
-	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums,
-	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators,
-	perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props,
-	perfectionist_sort_objects, perfectionist_sort_modules]
+	stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types,
+	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
+	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
+	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
