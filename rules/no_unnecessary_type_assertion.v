@@ -2,10 +2,10 @@ module rules
 
 import json2
 import time
-import tsgo { AstTree, SymbolResponse, TypeResponse, handle_index, handle_kind, handle_path }
+import tsgo { AstTree, SignatureResponse, SymbolResponse, TypeResponse, handle_index, handle_kind, handle_path }
 import treesitter { children, has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 
-// Port of the `no-unnecessary-type-assertion` rule of typescript-eslint 8.72.2, with its options
+// Port of the `no-unnecessary-type-assertion` rule of typescript-eslint 8.77.0, with its options
 // and its fixes.
 //
 // In ts-api-utils' isPropertyReadonlyInType (hasSameProperties), isReadonlyPropertyFromMappedType
@@ -304,7 +304,9 @@ fn (mut c Checker) nuta_check_non_null(node C.vt_node, declarators []C.vt_node, 
 	actual := c.node_type(expression) or { return }
 	constrained := c.constrained(actual)!
 	constrained_nullable := c.type_flags(constrained)! & nuta_nullable_flags != 0
-	actual_nullable := c.type_flags(actual)! & nuta_nullable_flags != 0
+	// Also when getNonNullableType changes it: for an unconstrained `T`, `value!` is `NonNullable<T>`.
+	actual_nullable := c.type_flags(actual)! & nuta_nullable_flags != 0 || (!constrained_nullable
+		&& c.client.non_nullable_type(c.snapshot, c.project, actual.id)!.id != actual.id)
 	if !constrained_nullable && !actual_nullable {
 		if node_kind(expression) in ['identifier', 'undefined']
 			&& c.nuta_possibly_used_before_assigned(expression, constrained, declarators, mut cache)! {
@@ -443,7 +445,7 @@ fn (mut c Checker) nuta_check_assertion(a NutaAssertion, o NutaOptions, mut cach
 	if uncast.is_null() {
 		return
 	}
-	unchanged := c.nuta_type_unchanged(a, a.expression, uncast, cast, mut cache)!
+	unchanged := c.nuta_type_unchanged(uncast, cast, a.expression, mut cache)!
 	same_inferred := if cast_is_literal {
 		c.nuta_implicitly_narrowed_literal(a)
 	} else {
@@ -483,8 +485,8 @@ fn (mut c Checker) nuta_check_assertion(a NutaAssertion, o NutaOptions, mut cach
 				|| (node_kind(a.expression) == 'identifier' && c.text(a.expression) == 'undefined'))
 		if !a.is_const && !c.nuta_contains_any(uncast, mut cache)! && any_involved
 			&& !c.nuta_phantom_mismatch(a, uncast, contextual, mut cache)!
-			&& (cast_is_any || !c.nuta_generics_mismatch(uncast, contextual)!)
 			&& (contextual_is_any || c.nuta_assignable(uncast, contextual)!)
+			&& (cast_is_any || !c.nuta_generics_mismatch(uncast, contextual)!)
 			&& !nullish_literal_to_union {
 			findings << c.with_fixes(Finding{
 				stmt:       position_of(a.node)
@@ -616,8 +618,8 @@ fn (mut c Checker) nuta_double_assertion(a NutaAssertion, contextual TypeRespons
 	original := nuta_original_expression(a.node)
 	original_type := c.node_type(original) or { return '' }
 	cast := c.node_type(a.node) or { return '' }
-	if c.nuta_type_unchanged(a, inner, original_type, cast, mut cache)!
-		&& c.type_flags(cast)! & type_flag_any == 0 {
+	if c.type_flags(cast)! & type_flag_any == 0
+		&& c.nuta_type_unchanged(original_type, cast, inner, mut cache)! {
 		return 'unnecessaryAssertion'
 	}
 	if !contextual.is_null() {
@@ -704,12 +706,41 @@ fn nuta_is_conceptually_literal(n C.vt_node) bool {
 }
 
 // nuta_type_unchanged ports isTypeUnchanged.
-fn (mut c Checker) nuta_type_unchanged(a NutaAssertion, expression C.vt_node, uncast TypeResponse, cast TypeResponse, mut cache NutaCache) !bool {
+fn (mut c Checker) nuta_type_unchanged(uncast TypeResponse, cast TypeResponse, expression C.vt_node, mut cache NutaCache) !bool {
 	if uncast.id == cast.id {
 		return true
 	}
-	if node_kind(a.type_node) == 'intersection_type' && c.nuta_contains_type_variable(cast, mut cache)! {
+	if nuta_is_conceptually_literal(expression) {
+		if node_kind(expression) != 'object'
+			|| !named_children(expression).any(node_kind(it) != 'comment') {
+			return false
+		}
+		for prop in c.properties(cast)! {
+			if nuta_is_type_literal(c.symbol_type(prop.id)!) {
+				return false
+			}
+		}
+	}
+	return c.nuta_type_equivalent(uncast, cast, []NutaPair{}, mut cache)!
+}
+
+// NutaPair is a pair of types being compared (comparisonStack), by their ids.
+struct NutaPair {
+	uncast int
+	cast   int
+}
+
+// nuta_type_equivalent ports isTypeEquivalent.
+fn (mut c Checker) nuta_type_equivalent(uncast TypeResponse, cast TypeResponse, stack []NutaPair, mut cache NutaCache) !bool {
+	if stack.len > nuta_max_type_depth {
 		return false
+	}
+	if uncast.id == cast.id {
+		return true
+	}
+	pair := NutaPair{uncast.id, cast.id}
+	if pair in stack {
+		return true
 	}
 	uncast_flags := c.type_flags(uncast)!
 	cast_flags := c.type_flags(cast)!
@@ -724,16 +755,6 @@ fn (mut c Checker) nuta_type_unchanged(a NutaAssertion, expression C.vt_node, un
 		|| (c.nuta_contains_type_variable(cast, mut cache)!
 			&& !c.nuta_contains_type_variable(uncast, mut cache)!) {
 		return false
-	}
-	if nuta_is_conceptually_literal(expression) {
-		if node_kind(expression) != 'object' || named_children(expression).len == 0 {
-			return false
-		}
-		for prop in c.properties(cast)! {
-			if nuta_is_type_literal(c.symbol_type(prop.id)!) {
-				return false
-			}
-		}
 	}
 	if cast.flags & type_flag_intersection != 0 && uncast.flags & type_flag_intersection == 0 {
 		parts := c.members_of(cast)!
@@ -750,11 +771,72 @@ fn (mut c Checker) nuta_type_unchanged(a NutaAssertion, expression C.vt_node, un
 		}
 		return false
 	}
-	if !c.nuta_same_properties(uncast, cast, mut cache)!
-		|| !c.nuta_same_type_arguments(uncast, cast, mut cache)! {
+	// Of functions, `T & U` and `U & T` pick different overloads: the same parts in the same order.
+	if uncast.flags & type_flag_intersection != 0 && cast.flags & type_flag_intersection != 0
+		&& (c.nuta_contains_type_variable(uncast, mut cache)!
+		|| c.nuta_contains_type_variable(cast, mut cache)!) {
+		return c.members_of(uncast)!.map(it.id) == c.members_of(cast)!.map(it.id)
+	}
+	if !c.nuta_same_type_arguments(uncast, cast, mut cache)!
+		|| !c.nuta_same_properties(uncast, cast, mut cache)! {
+		return false
+	}
+	mut inner := stack.clone()
+	inner << pair
+	if !c.nuta_same_signatures(uncast, cast, inner, mut cache)! {
 		return false
 	}
 	return c.nuta_assignable(uncast, cast)! && c.nuta_assignable(cast, uncast)!
+}
+
+// nuta_same_signatures ports hasSameSignatures: the overloads must match in count and order.
+fn (mut c Checker) nuta_same_signatures(uncast TypeResponse, cast TypeResponse, stack []NutaPair, mut cache NutaCache) !bool {
+	for kind in [signature_kind_call, signature_kind_construct] {
+		uncast_signatures := c.signatures_of(uncast, kind)!
+		cast_signatures := c.signatures_of(cast, kind)!
+		if uncast_signatures.len != cast_signatures.len {
+			return false
+		}
+		for i, signature in uncast_signatures {
+			if !c.nuta_signature_equivalent(signature, cast_signatures[i], stack, mut cache)! {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// nuta_signature_equivalent ports isSignatureEquivalent. Generic signatures count as different.
+fn (mut c Checker) nuta_signature_equivalent(uncast SignatureResponse, cast SignatureResponse, stack []NutaPair, mut cache NutaCache) !bool {
+	if uncast.type_parameters.len > 0 || cast.type_parameters.len > 0 {
+		return false
+	}
+	uncast_parameters := c.signature_parameters(uncast)!
+	cast_parameters := c.signature_parameters(cast)!
+	if uncast_parameters.len != cast_parameters.len {
+		return false
+	}
+	for i, u in uncast_parameters {
+		v := cast_parameters[i]
+		// hasSameOptionality
+		if u.value_declaration == '' || v.value_declaration == ''
+			|| c.nuta_is_optional_parameter(u.value_declaration, mut cache)! != c.nuta_is_optional_parameter(v.value_declaration, mut cache)!
+			|| !c.nuta_type_equivalent(c.symbol_type(u.id)!, c.symbol_type(v.id)!, stack, mut cache)! {
+			return false
+		}
+	}
+	return c.nuta_type_equivalent(c.return_type(uncast.id)!, c.return_type(cast.id)!, stack, mut
+		cache)!
+}
+
+// nuta_is_optional_parameter ports isOptionalParameterDeclaration.
+fn (mut c Checker) nuta_is_optional_parameter(declaration string, mut cache NutaCache) !bool {
+	if handle_kind(declaration) != syntax_kind_parameter {
+		return false
+	}
+	tree := c.nuta_tree(handle_path(declaration), mut cache)!
+	index := handle_index(declaration)
+	return tree.node_child(index, 'questionToken') != 0 || tree.node_child(index, 'initializer') != 0
 }
 
 fn (mut c Checker) nuta_assignable(source TypeResponse, target TypeResponse) !bool {
@@ -834,13 +916,13 @@ fn (mut c Checker) nuta_type_arguments(t TypeResponse, mut cache NutaCache) ![]T
 	return []TypeResponse{}
 }
 
-// nuta_max_type_contains_depth is MAX_TYPE_CONTAINS_DEPTH: recursive generic types instantiate
-// new types forever, so typeContains gives up past a fixed depth (typescript-eslint #12705).
-const nuta_max_type_contains_depth = 50
+// nuta_max_type_depth is MAX_TYPE_DEPTH: recursive generic types instantiate new types forever, so
+// typeContains and isTypeEquivalent give up past a fixed depth (typescript-eslint #12705).
+const nuta_max_type_depth = 50
 
 // nuta_contains ports typeContains with the predicate `flags` (the union-aware isTypeFlagSet).
 fn (mut c Checker) nuta_contains(t TypeResponse, flags u32, mut seen map[int]bool, mut cache NutaCache, depth int) !bool {
-	if t.id in seen || depth > nuta_max_type_contains_depth {
+	if t.id in seen || depth > nuta_max_type_depth {
 		return false
 	}
 	seen[t.id] = true
@@ -922,17 +1004,25 @@ fn (mut c Checker) nuta_same_properties(uncast TypeResponse, cast TypeResponse, 
 	if uncast_props.len != cast_props.len {
 		return false
 	}
-	cast_names := cast_props.map(it.name)
+	mut cast_by_name := map[string]int{}
+	for i, prop in cast_props {
+		cast_by_name[prop.name] = i
+	}
 	for prop in uncast_props {
-		if prop.name !in cast_names {
-			return false
-		}
-		if c.nuta_readonly_in_type(uncast, prop.name, mut cache, 0)! !=
-			c.nuta_readonly_in_type(cast, prop.name, mut cache, 0)! {
+		cast_prop := cast_props[cast_by_name[prop.name] or { return false }]
+		if c.nuta_property_readonly(uncast, prop, mut cache)! != c.nuta_property_readonly(cast,
+			cast_prop, mut cache)! {
 			return false
 		}
 	}
 	return true
+}
+
+// nuta_property_readonly ports isPropertyReadonlyInType of type-utils: a property the checker marks
+// as readonly (that of a mapped type), or the one of ts-api-utils.
+fn (mut c Checker) nuta_property_readonly(t TypeResponse, prop SymbolResponse, mut cache NutaCache) !bool {
+	return prop.check_flags & nuta_check_flag_readonly != 0
+		|| c.nuta_readonly_in_type(t, prop.name, mut cache, 0)!
 }
 
 // nuta_readonly_in_type ports isPropertyReadonlyInType of ts-api-utils.
@@ -1070,7 +1160,7 @@ fn nuta_is_index_name(name string) bool {
 //   class) the type arguments are not known: it reads the CheckFlags.Readonly of the property,
 //   which TypeScript sets from the same modifiersType. The flag is unset where the original still
 //   answers true (a property that is readonly in only some parts of an intersection, or one that
-//   is a namespace) and set where it answers false (the `length` of a readonly tuple).
+//   is a namespace).
 fn (mut c Checker) nuta_readonly_from_mapped_type(t TypeResponse, name string, prop SymbolResponse, mut cache NutaCache, depth int) !int {
 	if t.flags & type_flag_object == 0 || t.object_flags & nuta_object_flag_mapped == 0 {
 		return -1
@@ -1399,52 +1489,65 @@ fn (mut c Checker) nuta_is_rest_parameter(handle string, mut cache NutaCache) !b
 	return tree.node_child(handle_index(handle), 'dotDotDotToken') != 0
 }
 
-// nuta_in_generic_context ports isInGenericContext: the node is (through at most one arrow
-// function with an expression body) an argument of a call or `new` of a generic function without
-// explicit type arguments.
+// nuta_in_generic_context ports isInGenericContext: the value is, maybe through functions that
+// return it, inside a call or `new` of a generic function without type arguments, which infers them
+// from the value.
 fn (mut c Checker) nuta_in_generic_context(node C.vt_node) !bool {
-	mut seen_function := false
+	// Whether the value is returned from the function it is in.
+	mut seen_return := false
+	mut previous := node
 	mut current := node
 	for depth := 0; depth < max_expression_depth; depth++ {
+		previous = current
 		current = node_parent(current) or { return false }
 		match node_kind(current) {
-			'function_declaration', 'generator_function_declaration', 'function_expression',
-			'generator_function', 'method_definition' {
+			'return_statement' {
+				seen_return = true
+			}
+			'function_declaration', 'generator_function_declaration' {
 				return false
 			}
-			'arrow_function' {
+			'function_expression', 'generator_function', 'arrow_function', 'method_definition' {
+				if node_kind(current) == 'method_definition' && (node_kind(previous) == 'decorator'
+					|| nuta_is_field(current, 'name', previous)) {
+					// The key and the decorators of a method are outside of its function.
+					continue
+				}
 				body := node_field(current, 'body') or { return false }
-				if node_kind(body) == 'statement_block' || seen_function {
+				if node_kind(body) == 'statement_block' && !seen_return {
 					return false
 				}
-				seen_function = true
+				seen_return = false
 			}
 			'call_expression', 'new_expression' {
 				callee := nuta_callee(current) or { continue }
-				if _ := node_field(current, 'type_arguments') {
+				if node_kind(callee) == 'import' {
 					continue
 				}
-				if node_kind(current) == 'call_expression' && is_member(callee)
-					&& nuta_argument_index(node) >= 0 {
-					if args := estree_parent(node) {
-						if call := node_parent(args) {
-							if node_key(call) == node_key(current) {
-								continue
+				if node_field(current, 'type_arguments') == none {
+					if callee_type := c.node_type(callee) {
+						for sig in c.signatures_of(callee_type, signature_kind_call)! {
+							if sig.type_parameters.len > 0 {
+								return true
 							}
 						}
 					}
 				}
-				callee_type := c.node_type(callee) or { continue }
-				for sig in c.signatures_of(callee_type, signature_kind_call)! {
-					if sig.type_parameters.len > 0 {
-						return true
-					}
+				// An argument of a call that infers nothing from it.
+				if node_kind(previous) == 'arguments' {
+					return false
 				}
 			}
 			else {}
 		}
 	}
 	return false
+}
+
+// nuta_is_field tells whether a node is that field of its parent.
+fn nuta_is_field(parent C.vt_node, field string, node C.vt_node) bool {
+	child := node_field(parent, field) or { return false }
+	return node_key(child) == node_key(node)
 }
 
 // nuta_phantom_mismatch ports hasPhantomTypeArgumentMismatch.
