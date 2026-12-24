@@ -124,7 +124,7 @@ fn run_until_error(t &estree.EsTree, selectors []esquery.EslintSelector, indexes
 		if step.leave {
 			ancestry.delete(0)
 		}
-		typ := t.typ(step.node).type_name()
+		typ := esquery.js_lower(t.typ(step.node).type_name())
 		for k in order {
 			s := &selectors[k]
 			if s.is_exit != step.leave {

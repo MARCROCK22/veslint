@@ -486,7 +486,7 @@ fn (c &Checker) es_function_name_with_kind(f C.vt_node) string {
 	parent_kind := node_kind(parent)
 	is_method := kind == 'method_definition'
 	in_class := is_method && node_kind(node_parent(f) or { f }) == 'class_body'
-	is_field := parent_kind == 'public_field_definition' && !es_is_accessor_field(parent)
+	is_field := parent_kind == 'public_field_definition'
 	is_property := (is_method && !in_class) || parent_kind == 'pair'
 	mut private := false
 	mut computed := false
@@ -646,18 +646,19 @@ fn es_is_accessor_field(n C.vt_node) bool {
 }
 
 // es_function_head ports getFunctionHeadLoc of ESLint's ast-utils: from the Property,
-// MethodDefinition or PropertyDefinition the function is the value of (its decorators included),
-// or from the function, to the opening paren of its parameters; or the `=>` of another arrow.
+// MethodDefinition, PropertyDefinition or AccessorProperty the function is the value of (its
+// decorators included), or from the function, to the opening paren of its parameters; or the `=>`
+// of another arrow.
 fn (mut c Checker) es_function_head(f C.vt_node) Ident {
 	if node_kind(f) == 'method_definition' {
-		return c.position_range(es_member_start(f), c.es_params_paren(f))
+		return c.position_range(es_member_start(f), c.es_opening_paren(f))
 	}
 	if parent := cti_estree_parent(f) {
 		kind := node_kind(parent)
-		if kind == 'pair' || (kind == 'public_field_definition' && !es_is_accessor_field(parent)) {
+		if kind in ['pair', 'public_field_definition'] {
 			if value := node_field(parent, 'value') {
 				if node_key(unwrap_parens(value)) == node_key(f) {
-					return c.position_range(node_start(parent), c.es_params_paren(f))
+					return c.position_range(node_start(parent), c.es_opening_paren(f))
 				}
 			}
 		}
@@ -669,12 +670,23 @@ fn (mut c Checker) es_function_head(f C.vt_node) Ident {
 			}
 		}
 	}
-	return c.position_range(node_start(f), c.es_params_paren(f))
+	return c.position_range(node_start(f), c.es_opening_paren(f))
 }
 
-// es_params_paren ports the start of getOpeningParenOfParams: for an arrow function with a single
-// parameter, the `(` before it or the parameter itself; otherwise the first `(` after the name of
-// the function, or in the function.
+// es_opening_paren ports the start of getOpeningParenOfParams of ESLint's ast-utils: as
+// es_params_paren, but the `(` after the type parameters, which may have others.
+fn (mut c Checker) es_opening_paren(f C.vt_node) int {
+	if _ := node_field(f, 'type_parameters') {
+		if params := node_field(f, 'parameters') {
+			return node_start(params)
+		}
+	}
+	return c.es_params_paren(f)
+}
+
+// es_params_paren ports the start of getOpeningParenOfParams of typescript-eslint: for an arrow
+// function with a single parameter, the `(` before it or the parameter itself; otherwise the first
+// `(` after the name of the function, or in the function.
 fn (mut c Checker) es_params_paren(f C.vt_node) int {
 	tokens := c.source_tokens(f)
 	if node_kind(f) == 'arrow_function' {

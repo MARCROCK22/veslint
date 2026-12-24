@@ -5,7 +5,7 @@ import jsregexp
 import time
 import treesitter { named_children, node_field, node_kind, node_parent, position_of }
 
-// Port of the `func-name-matching` rule of ESLint 10.15.0, with its options.
+// Port of the `func-name-matching` rule of ESLint 10.17.0, with its options.
 
 const fnm_messages = {
 	'matchProperty':    'Function name `{{funcName}}` should match property name `{{name}}`.'
@@ -90,8 +90,7 @@ fn (mut c Checker) lint_func_name_matching(root C.vt_node, abs_path string, mut 
 					c.identifier_name(left)
 				}
 				id := es_function_id(function) or { continue }
-				// isIdentifier(name) is called without the ecmaVersion: ES5's rules.
-				if name != '' && fnm_is_identifier(name, true)
+				if name != '' && fnm_is_identifier(name, c.ecma_version < 2015)
 					&& fnm_should_warn(o, name, c.text(id)) {
 					c.fnm_report(o, node, name, c.text(id), is_prop, mut findings)
 				}
@@ -149,6 +148,10 @@ fn (mut c Checker) fnm_report(o FnmOptions, node C.vt_node, name string, func_na
 // identifier name that is not a reserved word (`yield` is one only in ES6).
 fn fnm_is_identifier(name string, es5 bool) bool {
 	if name in fnm_reserved_words && !(es5 && name == 'yield') {
+		return false
+	}
+	// ES5's check goes by UTF-16 units, and no surrogate is a letter.
+	if es5 && name.runes().any(it > 0xFFFF) {
 		return false
 	}
 	// ES5's identifiers are of Unicode letters, ES6's of ID_Start and ID_Continue.

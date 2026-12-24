@@ -2,7 +2,7 @@ module esquery
 
 import estree
 
-// ESLint 10.15.0's handling of selectors (lib/linter/esquery.js and source-code-traverser.js): a
+// ESLint 10.17.0's handling of selectors (lib/linter/esquery.js and source-code-traverser.js): a
 // listener name may end with `:exit`, `*` and plain names skip esquery's parser, every selector
 // has a specificity, and on each node the selectors that may match its type are tried in order of
 // specificity.
@@ -13,7 +13,7 @@ pub:
 	source  string // the listener name, `:exit` included
 	is_exit bool
 	root    Selector
-	// node_types are the types a matched node may have; none: any type.
+	// node_types are the types a matched node may have, in lower case; none: any type.
 	node_types       ?[]string
 	attribute_count  int
 	identifier_count int
@@ -79,7 +79,7 @@ fn (mut a Analysis) analyze(sel &Selector) ?[]string {
 	match sel.kind {
 		.identifier {
 			a.identifiers++
-			return [sel.value]
+			return [js_lower(sel.value)]
 		}
 		.not {
 			for s in sel.selectors {
@@ -142,7 +142,7 @@ fn (mut a Analysis) analyze(sel &Selector) ?[]string {
 		}
 		.class {
 			if sel.name == 'function' {
-				return ['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression']
+				return ['functiondeclaration', 'functionexpression', 'arrowfunctionexpression']
 			}
 			return none
 		}
@@ -152,7 +152,7 @@ fn (mut a Analysis) analyze(sel &Selector) ?[]string {
 	}
 }
 
-// may_match: ESLint tries the selector on a node of that type.
+// may_match: ESLint tries the selector on a node of that type (in lower case).
 fn (s &EslintSelector) may_match(typ string) bool {
 	if types := s.node_types {
 		return typ in types
@@ -202,7 +202,7 @@ pub fn run_parsed(t &estree.EsTree, selectors []EslintSelector, indexes []int) !
 		if step.leave {
 			ancestry.delete(0)
 		}
-		typ := t.typ(node).type_name()
+		typ := js_lower(t.typ(node).type_name())
 		for k in order {
 			s := &selectors[k]
 			if s.is_exit != step.leave || !s.may_match(typ) {

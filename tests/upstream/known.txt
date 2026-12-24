@@ -455,6 +455,8 @@ eslint	no-misleading-character-class/i113	ESLint 10.15 and veslint resolve the g
 veslint	no-misleading-character-class/i113	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
 eslint	no-misleading-character-class/i116	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-misleading-character-class/i116	TypeScript does not allow octal escapes in strings: veslint gives the string no value
+eslint	arrow-body-style/i60	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
+veslint	arrow-body-style/i60	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
 # C11: typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict, and reads a 'use strict'
 # directive in ECMAScript 3 too (no-invalid-this asks whether the scope is strict).
 eslint	no-invalid-this/r0/i2	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
@@ -513,32 +515,44 @@ eslint	no-invalid-this/r0/i102	typescript-eslint's scope manager ignores ecmaFea
 veslint	no-invalid-this/r0/i102	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
 eslint	no-invalid-this/r0/i105	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
 veslint	no-invalid-this/r0/i105	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i108	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i108	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i111	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i111	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i114	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i114	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i117	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i117	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i120	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i120	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i123	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i123	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i126	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i126	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i129	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i129	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i132	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i132	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/i135	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/i135	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-eslint	no-invalid-this/r0/v351	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
-veslint	no-invalid-this/r0/v351	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
-eslint	no-invalid-this/r0/v352	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
-veslint	no-invalid-this/r0/v352	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
-eslint	no-invalid-this/r0/v353	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
-veslint	no-invalid-this/r0/v353	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i109	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i109	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i112	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i112	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i115	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i115	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i118	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i118	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i121	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i121	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i124	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i124	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i127	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i127	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i130	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i130	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i133	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i133	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i136	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i136	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i139	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i139	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i142	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i142	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i145	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i145	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i148	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i148	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/i151	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/i151	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r0/v375	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+veslint	no-invalid-this/r0/v375	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+eslint	no-invalid-this/r0/v376	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+veslint	no-invalid-this/r0/v376	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+eslint	no-invalid-this/r0/v377	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-invalid-this/r0/v377	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-invalid-this/r1/v105	typescript-eslint's parser: The left-hand side of an assignment expression must be a variable or a property access.
+eslint	no-invalid-this/r1/i78	typescript-eslint's parser: The left-hand side of an assignment expression must be a variable or a property access.
 # C11: cases that disable the rule by the name RuleTester gives it, or turn on rules their test file
 # defines.
 eslint	no-fallthrough/v38	disables rule-to-test/no-fallthrough, the name RuleTester gives the rule

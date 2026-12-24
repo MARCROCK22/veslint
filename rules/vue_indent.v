@@ -1451,7 +1451,7 @@ fn (x &VindCtx) ignore_matches(sel esquery.EslintSelector, n VindNode, typ strin
 			return true
 		}
 		.identifier {
-			return sel.root.value.to_lower() == typ.to_lower()
+			return esquery.js_lower(sel.root.value) == esquery.js_lower(typ)
 		}
 		else {}
 	}
@@ -1459,7 +1459,7 @@ fn (x &VindCtx) ignore_matches(sel esquery.EslintSelector, n VindNode, typ strin
 		return false
 	}
 	if types := sel.node_types {
-		if typ !in types {
+		if esquery.js_lower(typ) !in types {
 			return false
 		}
 	}
