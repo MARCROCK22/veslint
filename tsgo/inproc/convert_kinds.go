@@ -1260,7 +1260,8 @@ func (c *VeslintConverter) importDeclaration(n *ast.Node, field uint16) {
 	c.tok(0)
 	if s.ImportClause != nil {
 		ic := s.ImportClause.AsImportClause()
-		if ic.IsTypeOnly() {
+		if ic.PhaseModifier != ast.KindUnknown {
+			// `type`, or `defer`: a leaf without a symbol, as the grammar has none for it.
 			c.tok(0)
 		}
 		c.openNext(c.named(sImportClause), 0)
@@ -1513,6 +1514,13 @@ func (c *VeslintConverter) expression(n *ast.Node, field uint16) {
 		c.open(c.named(sCallExpression), field, c.start(n))
 		if e.Expression.Kind == ast.KindImportKeyword {
 			c.open(c.named(sImport), c.field(fFunction), c.start(e.Expression))
+			c.tok(0)
+			c.close(e.Expression.End())
+		} else if e.Expression.Kind == ast.KindMetaProperty && e.Expression.AsMetaProperty().KeywordToken == ast.KindImportKeyword && e.Expression.Name().Text() == "defer" {
+			// `import.defer(…)`: an ImportExpression too, its `import` with the three tokens.
+			c.open(c.named(sImport), c.field(fFunction), c.start(e.Expression))
+			c.tok(0)
+			c.tok(0)
 			c.tok(0)
 			c.close(e.Expression.End())
 		} else {
