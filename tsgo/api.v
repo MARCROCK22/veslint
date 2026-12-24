@@ -331,6 +331,9 @@ pub:
 	// them (part_of_type gives the types).
 	check_type   int @[json: 'checkType']
 	extends_type int @[json: 'extendsType']
+	// In a template literal type, the texts around its placeholders (types_of_type gives their
+	// types): one more than them.
+	texts []string
 	// Value of a literal type: a string, a number, or a BigInt as a decimal string. json2 leaves an
 	// empty array when it is absent (see has_value).
 	value json2.Any
