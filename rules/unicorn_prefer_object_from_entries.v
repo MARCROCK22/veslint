@@ -5,7 +5,7 @@ import time
 import x.json2
 import treesitter { node_end, node_start }
 
-// Port of the `unicorn/prefer-object-from-entries` rule of eslint-plugin-unicorn 79.0.0, with its
+// Port of the `unicorn/prefer-object-from-entries` rule of eslint-plugin-unicorn 81.0.2, with its
 // `functions` option and its fixes.
 
 const upofe_messages = {

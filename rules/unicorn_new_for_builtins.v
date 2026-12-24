@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `unicorn/new-for-builtins` rule of eslint-plugin-unicorn 79.0.0 (it has no options),
+// Port of the `unicorn/new-for-builtins` rule of eslint-plugin-unicorn 81.0.2 (it has no options),
 // with its fixes and its suggestion, on the ReferenceTracker of eslint_utils.v.
 
 const unfb_messages = {

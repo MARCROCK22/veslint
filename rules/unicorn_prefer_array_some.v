@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-array-some` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-array-some` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fixes and suggestions. It reads types through the type checkers of
 // utils/type-helpers.js (isIndexedCollection, isKnownNonIndexedCollection).
 

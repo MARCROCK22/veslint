@@ -7,7 +7,7 @@ import treesitter
 import time
 import tsgo { TypeResponse }
 
-// Port of the `unicorn/prefer-spread` rule of eslint-plugin-unicorn 79.0.0 (it has no options),
+// Port of the `unicorn/prefer-spread` rule of eslint-plugin-unicorn 81.0.2 (it has no options),
 // with its fixes and suggestions, and of the helpers it imports from rules/shared/
 // (array-concat-in-loop.js, array-range.js, buffer-reference.js, for-of-collection-loop.js and
 // typed-array.js). Like unicorn, it reads TypeScript's types (here tsgo's) only when the parser

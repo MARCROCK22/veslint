@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `unicorn/no-unreadable-array-destructuring` rule of eslint-plugin-unicorn 79.0.0,
+// Port of the `unicorn/no-unreadable-array-destructuring` rule of eslint-plugin-unicorn 81.0.2,
 // with its fix.
 
 const unuad_messages = {

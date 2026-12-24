@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-type-error` rule of eslint-plugin-unicorn 79.0.0 (it has no options),
+// Port of the `unicorn/prefer-type-error` rule of eslint-plugin-unicorn 81.0.2 (it has no options),
 // with its fix.
 
 const upte_messages = {

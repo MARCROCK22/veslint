@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter
 
-// Port of the `unicorn/prefer-ternary` rule of eslint-plugin-unicorn 79.0.0, with its fix and its
+// Port of the `unicorn/prefer-ternary` rule of eslint-plugin-unicorn 81.0.2, with its fix and its
 // suggestions. Branches that share a shape with one varying part become a minimal ternary
 // (shared/minimal-ternary.js, the unb_minimal_* helpers of unicorn_utils_b.v), and a `let` with an
 // initializer followed by an `if` that reassigns it gets a suggestion. It reads types through

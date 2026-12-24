@@ -50,7 +50,7 @@ const z3 = a.b ? a.c : c;
 const z4 = /re/g ? /re/i : b;
 const z5 = a ? b : c;
 
-// eslint-plugin-unicorn 79.0.0: a boolean constant in one branch and a boolean in the other is
+// eslint-plugin-unicorn 81.0.2: a boolean constant in one branch and a boolean in the other is
 // reported, without a fix in a TypeScript file.
 declare const p: boolean, q: boolean, s: string, n: number;
 declare function yes(): true;

@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/no-typeof-undefined` rule of eslint-plugin-unicorn 79.0.0, with its fix and
+// Port of the `unicorn/no-typeof-undefined` rule of eslint-plugin-unicorn 81.0.2, with its fix and
 // its suggestion.
 
 const unty_messages = {

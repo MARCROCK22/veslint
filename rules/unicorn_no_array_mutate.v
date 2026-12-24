@@ -5,7 +5,7 @@ import json2
 import time
 
 // Port of the `unicorn/no-array-reverse` and `unicorn/no-array-sort` rules of eslint-plugin-unicorn
-// 79.0.0 (rules/shared/no-array-mutate-rule.js), with their option and suggestions.
+// 81.0.2 (rules/shared/no-array-mutate-rule.js), with their option and suggestions.
 
 const unar_messages = {
 	'error':                          'Use `Array#toReversed()` instead of `Array#reverse()`.'

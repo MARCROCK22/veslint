@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-module` rule of eslint-plugin-unicorn 79.0.0 (it has no options),
+// Port of the `unicorn/prefer-module` rule of eslint-plugin-unicorn 81.0.2 (it has no options),
 // with its fix (of a "use strict" directive in a `.mjs` file) and its suggestions.
 
 const upm_messages = {

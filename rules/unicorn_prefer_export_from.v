@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/prefer-export-from` rule of eslint-plugin-unicorn 79.0.0 (option
+// Port of the `unicorn/prefer-export-from` rule of eslint-plugin-unicorn 81.0.2 (option
 // `checkUsedVariables`), with its fix and its suggestion.
 
 const upef_messages = {

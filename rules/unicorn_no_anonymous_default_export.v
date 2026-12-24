@@ -4,7 +4,7 @@ import estree
 import os
 import time
 
-// Port of the `unicorn/no-anonymous-default-export` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/no-anonymous-default-export` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its suggestion.
 
 const unade_messages = {

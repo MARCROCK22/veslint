@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/escape-case` rule of eslint-plugin-unicorn 79.0.0, with its fix, for
+// Port of the `unicorn/escape-case` rule of eslint-plugin-unicorn 81.0.2, with its fix, for
 // JavaScript strings, regular expressions and templates (its CSS, SOML, TOML and YAML handlers are
 // for other languages).
 

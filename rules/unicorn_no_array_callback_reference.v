@@ -5,7 +5,7 @@ import math
 import time
 import x.json2
 
-// Port of the `unicorn/no-array-callback-reference` rule of eslint-plugin-unicorn 79.0.0, with its
+// Port of the `unicorn/no-array-callback-reference` rule of eslint-plugin-unicorn 81.0.2, with its
 // option `ignore` and its suggestions.
 
 const unacr_messages = {

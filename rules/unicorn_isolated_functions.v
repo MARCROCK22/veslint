@@ -6,7 +6,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `unicorn/isolated-functions` rule of eslint-plugin-unicorn 79.0.0, with its options
+// Port of the `unicorn/isolated-functions` rule of eslint-plugin-unicorn 81.0.2, with its options
 // (`functions`, `selectors`, `comments` and `overrideGlobals`). The selectors run on the ESTree
 // with the esquery module, as ESLint's traverser runs listeners.
 

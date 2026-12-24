@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-string-raw` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-string-raw` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fixes and suggestion. veslint lints TypeScript files only (isTypeScriptFile).
 
 const upsr_messages = {

@@ -4,7 +4,7 @@ import estree
 import time
 import treesitter { node_end, node_start }
 
-// Port of the `unicorn/no-thenable` rule of eslint-plugin-unicorn 79.0.0 (it has no options).
+// Port of the `unicorn/no-thenable` rule of eslint-plugin-unicorn 81.0.2 (it has no options).
 
 const unt_messages = {
 	'no-thenable-object': 'Do not add `then` to an object.'

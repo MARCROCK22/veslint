@@ -2025,7 +2025,7 @@ mapfile -t seyfert_upstream < <(upstream_rules_of seyfert)
 # ESLint 10.17.0): their JavaScript cases are linted as TypeScript in typescript-eslint's fixtures.
 mapfile -t core_upstream < <(find tests/rules -mindepth 2 -maxdepth 2 -name upstream.json | sed -E 's|^tests/rules/(.*)/upstream\.json$|\1|' | sorted)
 # The rules of eslint-plugin-unicorn (tests/rules/unicorn/<rule>/upstream.json, from test/<rule>.js
-# of v79.0.0), the same way.
+# of v81.0.2), the same way.
 mapfile -t unicorn_upstream < <(upstream_rules_of unicorn)
 # The rules of @stylistic/eslint-plugin (tests/rules/@stylistic/<rule>/upstream.json, from
 # rules/<rule>/*.test.ts of eslint-stylistic v6.1.1), the same way.

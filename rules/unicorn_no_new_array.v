@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `unicorn/no-new-array` rule of eslint-plugin-unicorn 79.0.0 (it has no options),
+// Port of the `unicorn/no-new-array` rule of eslint-plugin-unicorn 81.0.2 (it has no options),
 // with its fix and suggestion.
 
 const unna_messages = {

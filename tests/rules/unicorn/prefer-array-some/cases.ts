@@ -24,7 +24,7 @@ const z4 = list.filter(x => x > 1).length >= 1;
 const z5 = list.filter(undefined).length > 0;
 const z6 = list.find(x => x) ?? 1;
 
-// eslint-plugin-unicorn 79.0.0: results kept in a `const` only read as booleans.
+// eslint-plugin-unicorn 81.0.2: results kept in a `const` only read as booleans.
 declare const predicate: (value: number) => boolean;
 declare const receiver: object;
 declare const unknownValues: { find(predicate: unknown): unknown; filter(predicate: unknown): unknown[] };

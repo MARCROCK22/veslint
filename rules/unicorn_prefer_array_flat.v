@@ -5,7 +5,7 @@ import jsregexp
 import json2
 import time
 
-// Port of the `unicorn/prefer-array-flat` rule of eslint-plugin-unicorn 79.0.0, with its option
+// Port of the `unicorn/prefer-array-flat` rule of eslint-plugin-unicorn 81.0.2, with its option
 // and fix.
 
 const upaf_messages = {

@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_end, node_start }
 
-// Port of the `unicorn/no-immediate-mutation` rule of eslint-plugin-unicorn 79.0.0, with its
+// Port of the `unicorn/no-immediate-mutation` rule of eslint-plugin-unicorn 81.0.2, with its
 // option `checkConditionals`, its fixes and its suggestions. veslint lints TypeScript only, where
 // the rule never fixes a conditional mutation (isTypeScriptFile).
 

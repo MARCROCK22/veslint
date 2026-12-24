@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/no-useless-error-capture-stack-trace` rule of eslint-plugin-unicorn 79.0.0
+// Port of the `unicorn/no-useless-error-capture-stack-trace` rule of eslint-plugin-unicorn 81.0.2
 // (it has no options), with its fix.
 
 const unuecst_messages = {

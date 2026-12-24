@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-native-coercion-functions` rule of eslint-plugin-unicorn 79.0.0 (it
+// Port of the `unicorn/prefer-native-coercion-functions` rule of eslint-plugin-unicorn 81.0.2 (it
 // has no options), with its fix and its suggestion.
 
 const upncf_messages = {

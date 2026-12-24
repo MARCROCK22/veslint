@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/require-module-attributes` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/require-module-attributes` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fix.
 
 const urma_messages = {

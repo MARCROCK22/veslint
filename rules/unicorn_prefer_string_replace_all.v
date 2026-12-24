@@ -4,7 +4,7 @@ import estree
 import regexpp
 import time
 
-// Port of the `unicorn/prefer-string-replace-all` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-string-replace-all` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fixes. Patterns are read with regexpp/ where the plugin uses regjsparser
 // 0.13.4: upsra_parse turns regexpp's tree into the one regjsparser gives (its node types and
 // value kinds, its greedy three-digit octal escapes, `\k<name>` as a reference without named

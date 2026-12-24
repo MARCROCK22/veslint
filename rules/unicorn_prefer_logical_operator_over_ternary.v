@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-logical-operator-over-ternary` rule of eslint-plugin-unicorn 79.0.0
+// Port of the `unicorn/prefer-logical-operator-over-ternary` rule of eslint-plugin-unicorn 81.0.2
 // (it has no options), with its suggestions. It reads types through withTypeInformation and isBoolean
 // (utils/is-boolean.js). The fix of a boolean ternary (`a ? true : b` to `Boolean(a) || b`) is only
 // given outside TypeScript files (canFixBooleanTernary), so never in veslint; it is ported anyway.

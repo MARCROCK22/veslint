@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_start }
 
-// Port of the `unicorn/switch-case-braces` rule of eslint-plugin-unicorn 79.0.0, with its fix.
+// Port of the `unicorn/switch-case-braces` rule of eslint-plugin-unicorn 81.0.2, with its fix.
 
 const uscb_messages = {
 	'switch-case-braces/empty':       'Unexpected braces in empty case clause.'

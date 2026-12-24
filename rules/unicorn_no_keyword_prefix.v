@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/no-keyword-prefix` rule of eslint-plugin-unicorn 79.0.0, with its options
+// Port of the `unicorn/no-keyword-prefix` rule of eslint-plugin-unicorn 81.0.2, with its options
 // (`disallowedPrefixes`, `checkProperties`, `onlyCamelCase`).
 
 const unkp_messages = {

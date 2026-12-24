@@ -4,7 +4,7 @@ import estree
 import time
 import treesitter { node_end, node_start }
 
-// Port of the `unicorn/no-static-only-class` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/no-static-only-class` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fix.
 
 const unsoc_messages = {
