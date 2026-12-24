@@ -1171,6 +1171,12 @@ pub const stylistic_padded_blocks = '@stylistic/padded-blocks'
 pub const stylistic_padding_line_between_statements = '@stylistic/padding-line-between-statements'
 pub const stylistic_wrap_iife = '@stylistic/wrap-iife'
 pub const stylistic_wrap_regex = '@stylistic/wrap-regex'
+pub const unicorn_string_content = 'unicorn/string-content'
+pub const unicorn_prefer_literal_ascii = 'unicorn/prefer-literal-ascii'
+pub const unicorn_prefer_escaped_irregular_whitespace = 'unicorn/prefer-escaped-irregular-whitespace'
+pub const unicorn_prefer_short_escape_sequences = 'unicorn/prefer-short-escape-sequences'
+pub const unicorn_prefer_named_character_references = 'unicorn/prefer-named-character-references'
+pub const unicorn_no_magic_escape_sequences = 'unicorn/no-magic-escape-sequences'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1539,7 +1545,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex]
+	stylistic_wrap_regex, unicorn_string_content, unicorn_prefer_literal_ascii,
+	unicorn_prefer_escaped_irregular_whitespace, unicorn_prefer_short_escape_sequences,
+	unicorn_prefer_named_character_references, unicorn_no_magic_escape_sequences]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1865,7 +1873,9 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex]
+	stylistic_wrap_regex, unicorn_string_content, unicorn_prefer_literal_ascii,
+	unicorn_prefer_escaped_irregular_whitespace, unicorn_prefer_short_escape_sequences,
+	unicorn_prefer_named_character_references, unicorn_no_magic_escape_sequences]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3043,6 +3053,12 @@ pub const default_options = {
 	stylistic_padding_line_between_statements:              '[]'
 	stylistic_wrap_iife:                                    '["outside",{"functionPrototypeMethods":false}]'
 	stylistic_wrap_regex:                                   '[]'
+	unicorn_string_content:                                 '[{"patterns":{},"selectors":[]}]'
+	unicorn_prefer_literal_ascii:                           '[]'
+	unicorn_prefer_escaped_irregular_whitespace:            '[]'
+	unicorn_prefer_short_escape_sequences:                  '[]'
+	unicorn_prefer_named_character_references:              '[{"checkStrings":false}]'
+	unicorn_no_magic_escape_sequences:                      '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4414,6 +4430,12 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_padding_line_between_statements { spls_messages }
 		stylistic_wrap_iife { swif_messages }
 		stylistic_wrap_regex { swrx_messages }
+		unicorn_string_content { untxsc_messages }
+		unicorn_prefer_literal_ascii { untxla_messages }
+		unicorn_prefer_escaped_irregular_whitespace { untxiw_messages }
+		unicorn_prefer_short_escape_sequences { untxse_messages }
+		unicorn_prefer_named_character_references { untxnc_messages }
+		unicorn_no_magic_escape_sequences { untxme_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8255,6 +8277,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		stylistic_wrap_regex {
 			return c.lint_stylistic_wrap_regex(root, abs_path, mut stats)!
+		}
+		unicorn_string_content {
+			return c.lint_unicorn_string_content(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_literal_ascii {
+			return c.lint_unicorn_prefer_literal_ascii(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_escaped_irregular_whitespace {
+			return c.lint_unicorn_prefer_escaped_irregular_whitespace(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_short_escape_sequences {
+			return c.lint_unicorn_prefer_short_escape_sequences(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_named_character_references {
+			return c.lint_unicorn_prefer_named_character_references(root, abs_path, mut stats)!
+		}
+		unicorn_no_magic_escape_sequences {
+			return c.lint_unicorn_no_magic_escape_sequences(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

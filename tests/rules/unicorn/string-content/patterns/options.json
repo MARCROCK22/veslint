@@ -1,0 +1,11 @@
+[{"patterns": {
+  "no": "yes",
+  "\\.\\.\\.": {"suggest": "…"},
+  "->": {"suggest": "→", "fix": false},
+  "unicorn": {"suggest": "🦄", "caseSensitive": false},
+  "forbidden": {"suggest": "forbidden", "message": "Do not write {{match}}, but {{ suggest }} or {{other}}."},
+  "\"|'": {"suggest": "\\\"'`${", "message": "A quote."},
+  "(?<=a)X(?=b)": "Y",
+  "\\$": "$",
+  "\t": "\n\r"
+}}]
