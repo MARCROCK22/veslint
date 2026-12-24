@@ -6,7 +6,7 @@ import time
 import treesitter { Ident, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 import tsgo { SymbolResponse, TypeResponse, handle_index, handle_path }
 
-// Port of the `dot-notation` rule of typescript-eslint 8.72.2, which extends the ESLint 10.15.0
+// Port of the `dot-notation` rule of typescript-eslint 8.77.0, which extends the ESLint 10.15.0
 // core rule of the same name, with its options and its fixes.
 
 const dotn_messages = {

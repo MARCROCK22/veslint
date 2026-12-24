@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `@typescript-eslint/explicit-function-return-type` rule of typescript-eslint 8.72.2,
+// Port of the `@typescript-eslint/explicit-function-return-type` rule of typescript-eslint 8.77.0,
 // with all its options (util/explicitReturnTypeUtils.ts in rules/ts_explicit_return_type_utils.v).
 
 const efrt_messages = {

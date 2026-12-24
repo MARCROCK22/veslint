@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { Ident }
 
-// Port of the `@typescript-eslint/class-methods-use-this` rule of typescript-eslint 8.72.2 (which
+// Port of the `@typescript-eslint/class-methods-use-this` rule of typescript-eslint 8.77.0 (which
 // extends ESLint's rule of the same name), with all its options.
 
 const cmut_messages = {

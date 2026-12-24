@@ -1,7 +1,7 @@
 // Extracts the test cases of the upstream tests of the rules veslint ports, so that the fixtures
 // carry every case the rule has upstream: typescript-eslint's own tests and those of
 // @slipher/eslint-plugin (the `seyfert/*` rules). Run with bun from the project root, after the
-// sparse clones of typescript-eslint v8.72.2 in build/upstream/typescript-eslint and of
+// sparse clones of typescript-eslint v8.77.0 in build/upstream/typescript-eslint and of
 // tiramisulabs/extra at 221401c7c2 in build/upstream/extra, with seyfert 5.2.0 in
 // build/upstream/seyfert (see tests/upstream/README.md):
 //
@@ -63,7 +63,7 @@ const REACT_HOOKS = path.join(ROOT, 'build/upstream/react-repo/packages/eslint-p
 // the files of the cases are written relative to.
 const SOURCES = {
   '@typescript-eslint/': {
-    label: 'typescript-eslint v8.72.2',
+    label: 'typescript-eslint v8.77.0',
     clone: TYPESCRIPT_ESLINT,
     tests: path.join(TYPESCRIPT_ESLINT, 'packages/eslint-plugin/tests'),
     fixtures: realDir(path.join(TYPESCRIPT_ESLINT, 'packages/eslint-plugin/tests/fixtures')),
@@ -292,7 +292,7 @@ const sourceOf = rule =>
   rule.includes('/') ? Object.entries(SOURCES).find(([prefix]) => prefix && rule.startsWith(prefix)) : ['', SOURCES['']];
 
 // <clone>/node_modules (for @slipher/eslint-plugin, its package's): the packages of build/eval
-// (typescript-eslint 8.72.2, TypeScript 6.0.3), or those of the source's own `dependencies`
+// (typescript-eslint 8.77.0, TypeScript 6.0.3), or those of the source's own `dependencies`
 // (eslint-plugin-vue's), with the two stubs in place of the test framework.
 function overlay(source) {
   const nm = source.modules;

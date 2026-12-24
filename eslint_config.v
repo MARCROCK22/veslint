@@ -560,7 +560,7 @@ fn uses_project_programs(config map[string]json2.Any) bool {
 
 // single_run_program_root ports the options part of when typescript-estree takes a file of the
 // project service from a Program made for its tsconfig in a single run
-// (useSingleRunProgramForProjectService and inferSingleRun of typescript-estree 8.72.2): with
+// (useSingleRunProgramForProjectService and inferSingleRun of typescript-estree 8.77.0): with
 // the project service, no `allowDefaultProject`, no `extraFileExtensions` and no `programs`,
 // unless `TSESTREE_SINGLE_RUN` is "false", or `disallowAutomaticSingleRunInference`
 // without `TSESTREE_SINGLE_RUN` "true" (is_single_run decides the rest). It gives the

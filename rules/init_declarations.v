@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `init-declarations` rule of typescript-eslint 8.72.2, which extends the rule of
+// Port of the `init-declarations` rule of typescript-eslint 8.77.0, which extends the rule of
 // ESLint 10.15.0 with the same name (ported here too): in mode 'always' the wrapper also skips the
 // declarations in a declared namespace, and reports an uninitialized declarator on its name only.
 // The wrapper has no meta.defaultOptions, so the core rule reads the options as written: without

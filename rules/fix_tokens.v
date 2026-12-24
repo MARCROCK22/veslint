@@ -2,7 +2,7 @@ module rules
 
 import treesitter { children, named_children, node_end, node_field, node_kind, node_parent, node_start }
 
-// The tokens and comments of a file as ESLint's SourceCode has them with typescript-estree 8.72.2
+// The tokens and comments of a file as ESLint's SourceCode has them with typescript-estree 8.77.0
 // (convertTokens, convertComments), built from the tree-sitter tree on first use, and what fixers
 // do with them: the token queries of SourceCode, eslint-utils' isParenthesized, and
 // typescript-eslint's getTextWithParentheses, isStartOfExpressionStatement and
@@ -709,14 +709,14 @@ fn is_start_of_expression_statement(n C.vt_node) bool {
 }
 
 // is_start_of_expression_statement_needing_parentheses ports
-// isStartOfExpressionStatementNeedingParentheses of typescript-eslint 8.72.2: the node starts an
+// isStartOfExpressionStatementNeedingParentheses of typescript-eslint 8.77.0: the node starts an
 // expression statement and its first token (`first`) is `{`, `class` or `function`.
 fn (mut c Checker) is_start_of_expression_statement_needing_parentheses(n C.vt_node, first SourceToken) bool {
 	return c.token_text(first) in ['{', 'class', 'function'] && is_start_of_expression_statement(n)
 }
 
 // is_start_of_arrow_function_body_needing_parentheses ports
-// isStartOfArrowFunctionBodyNeedingParentheses of typescript-eslint 8.72.2: the first token
+// isStartOfArrowFunctionBodyNeedingParentheses of typescript-eslint 8.77.0: the first token
 // (`first`) is `{`, and the node starts the body of an arrow function, with no parentheses around
 // it or around the ancestors in between, which start where it does.
 fn (mut c Checker) is_start_of_arrow_function_body_needing_parentheses(e EsNode, first SourceToken) bool {
@@ -741,7 +741,7 @@ fn (mut c Checker) is_start_of_arrow_function_body_needing_parentheses(e EsNode,
 	return false
 }
 
-// await_token_removal ports getAwaitTokenRemovalRange of typescript-eslint 8.72.2: the fix that
+// await_token_removal ports getAwaitTokenRemovalRange of typescript-eslint 8.77.0: the fix that
 // removes an `await` token and what follows it up to the next token or comment.
 fn (mut c Checker) await_token_removal(n C.vt_node, await_start int, await_end int) Fix {
 	next := c.source_tokens(n).after(await_end, true) or {

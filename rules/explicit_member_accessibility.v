@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `@typescript-eslint/explicit-member-accessibility` rule of typescript-eslint 8.72.2,
+// Port of the `@typescript-eslint/explicit-member-accessibility` rule of typescript-eslint 8.77.0,
 // with all its options, its fix (no-public) and its suggestions (explicit).
 
 const ema_messages = {

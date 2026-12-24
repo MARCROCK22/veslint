@@ -5,7 +5,7 @@ import json2
 import time
 
 // Port of the `@typescript-eslint/explicit-module-boundary-types` rule of typescript-eslint
-// 8.72.2, with all its options (util/explicitReturnTypeUtils.ts in
+// 8.77.0, with all its options (util/explicitReturnTypeUtils.ts in
 // rules/ts_explicit_return_type_utils.v). Like the rule, it checks the exports when it leaves them
 // in ESLint's traversal, with the return statements of the functions it has entered so far, and
 // the higher-order functions at the end of the program.

@@ -3,7 +3,7 @@
 // Windows-1252 replacements of numeric references (alternative-cr.ts), the tag name sets of
 // tag-names.ts and the name maps of attribute-names.ts, read from the sources embedded in the
 // source map of the published package in build/upstream/vue-deps; and the implicit variables
-// typescript-eslint's scope manager 8.72.2 puts in the global scope of a template expression (the
+// typescript-eslint's scope manager 8.77.0 puts in the global scope of a template expression (the
 // lib `esnext` with its dependencies, the default of `analyze`, and `const`).
 //
 //   node tools/gen_vue_tables.mjs vue/tables.v && v fmt -w vue/tables.v

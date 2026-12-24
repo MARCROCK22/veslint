@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `@typescript-eslint/prefer-literal-enum-member` rule of typescript-eslint 8.72.2,
+// Port of the `@typescript-eslint/prefer-literal-enum-member` rule of typescript-eslint 8.77.0,
 // with its option `allowBitwiseExpressions`.
 
 const plem_messages = {

@@ -5,7 +5,7 @@ import time
 import tsgo { ParameterResponse, SymbolResponse, TypeResponse }
 import treesitter { Ident, first_named_child, has_child_kind, named_children, next_sibling, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kind, position_of, prev_sibling }
 
-// Port of the `no-misused-promises` rule of typescript-eslint 8.72.2 with its default options:
+// Port of the `no-misused-promises` rule of typescript-eslint 8.77.0 with its default options:
 // checksConditionals, checksSpreads and checksVoidReturn (arguments, properties, return values,
 // variables and inherited methods; not JSX attributes, since veslint does not read .tsx). Limits
 // of the port: internals.md, "Rules" section.

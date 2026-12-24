@@ -5,7 +5,7 @@ import jsregexp
 import time
 import treesitter { node_kind, node_start }
 
-// Port of the `no-empty-object-type` rule of typescript-eslint 8.72.2, with its options
+// Port of the `no-empty-object-type` rule of typescript-eslint 8.77.0, with its options
 // `allowInterfaces`, `allowObjectTypes` and `allowWithName`, and its suggestions, on the ESTree
 // (the scope of an interface from the scope tree).
 

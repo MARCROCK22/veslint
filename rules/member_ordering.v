@@ -5,7 +5,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `@typescript-eslint/member-ordering` rule of typescript-eslint 8.72.2, with all its
+// Port of the `@typescript-eslint/member-ordering` rule of typescript-eslint 8.77.0, with all its
 // options. Its natural orders compare names with natural-compare 1.4.0 (mord_natural_compare),
 // its alphabetical orders with JavaScript's `<` on the UTF-16 code units (not localeCompare).
 
