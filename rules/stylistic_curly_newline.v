@@ -18,9 +18,9 @@ const sscn_messages = {
 // The kinds of block with an option of their own (Specialization).
 const sscn_specializations = ['IfStatementConsequent', 'IfStatementAlternative', 'DoWhileStatement',
 	'ForInStatement', 'ForOfStatement', 'ForStatement', 'WhileStatement', 'SwitchStatement',
-	'SwitchCase', 'TryStatementBlock', 'TryStatementHandler', 'TryStatementFinalizer',
-	'BlockStatement', 'ArrowFunctionExpression', 'FunctionDeclaration', 'FunctionExpression',
-	'Property', 'ClassBody', 'StaticBlock', 'WithStatement', 'TSModuleBlock']
+	'SwitchCase', 'TryStatementBlock', 'TryStatementHandler', 'TryStatementFinalizer', 'BlockStatement',
+	'ArrowFunctionExpression', 'FunctionDeclaration', 'FunctionExpression', 'Property', 'ClassBody',
+	'StaticBlock', 'WithStatement', 'TSModuleBlock']
 
 // SscnStyle is a normalized option; min_elements is max_i32 for Infinity.
 struct SscnStyle {
