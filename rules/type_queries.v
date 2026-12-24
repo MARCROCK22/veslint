@@ -7,7 +7,7 @@ import treesitter { children, has_child_kind, node_end, node_field, node_kind, n
 // Type queries to tsgo, with caches by id. The type of each expression is requested per node
 // (getTypeAtLocations), and it is the exact one, like checker.getTypeAtLocation in typescript-eslint.
 
-// Values of TypeScript 7.1.0-beta (node_modules/typescript/dist/enums/*.enum.js).
+// Values of TypeScript 7.1.2 (node_modules/typescript/enums/*.js).
 const type_flag_any = u32(1)
 
 const type_flag_unknown = u32(2)
@@ -90,50 +90,50 @@ const signature_kind_construct = 1
 
 const max_type_depth = 8
 
-// SyntaxKind of TypeScript 7.1.0-beta (dist/enums/syntaxKind.enum.js).
-const syntax_kind_await_expression = u32(225)
+// SyntaxKind of TypeScript 7.1.2 (enums/syntaxKind.js).
+const syntax_kind_await_expression = u32(224)
 
-const syntax_kind_element_access_expression = u32(214)
+const syntax_kind_element_access_expression = u32(213)
 
-const syntax_kind_call_expression = u32(215)
+const syntax_kind_call_expression = u32(214)
 
-const syntax_kind_tagged_template_expression = u32(217)
+const syntax_kind_tagged_template_expression = u32(216)
 
-const syntax_kind_method_declaration = u32(176)
+const syntax_kind_method_declaration = u32(175)
 
-const syntax_kind_object_literal_expression = u32(212)
+const syntax_kind_object_literal_expression = u32(211)
 
-const syntax_kind_expression_with_type_arguments = u32(235)
+const syntax_kind_expression_with_type_arguments = u32(234)
 
-const syntax_kind_type_reference = u32(185)
+const syntax_kind_type_reference = u32(184)
 
-const syntax_kind_literal_type = u32(203)
+const syntax_kind_literal_type = u32(202)
 
 // SyntaxKind of declarations and their parts, to look at them in the AstTree of their file
-// (declaration_ast): TypeScript 7.1.0-beta values.
+// (declaration_ast): TypeScript 7.1.2 values.
 const syntax_kind_identifier = u32(79)
 const syntax_kind_void_keyword = u32(115)
 const syntax_kind_private_keyword = u32(122)
 const syntax_kind_protected_keyword = u32(123)
 const syntax_kind_static_keyword = u32(125)
-const syntax_kind_computed_property_name = u32(169)
-const syntax_kind_type_parameter = u32(170)
-const syntax_kind_parameter = u32(171)
-const syntax_kind_decorator = u32(172)
-const syntax_kind_property_declaration = u32(174)
-const syntax_kind_method_signature = u32(175)
-const syntax_kind_property_access_expression = u32(213)
-const syntax_kind_function_expression = u32(220)
-const syntax_kind_class_expression = u32(233)
-const syntax_kind_function_declaration = u32(264)
-const syntax_kind_class_declaration = u32(265)
-const syntax_kind_interface_declaration = u32(266)
-const syntax_kind_type_alias_declaration = u32(267)
-const syntax_kind_enum_declaration = u32(268)
-const syntax_kind_property_assignment = u32(304)
-const syntax_kind_enum_member = u32(307)
-const syntax_kind_jsdoc = u32(316)
-const syntax_kind_jsdoc_deprecated_tag = u32(326)
+const syntax_kind_computed_property_name = u32(168)
+const syntax_kind_type_parameter = u32(169)
+const syntax_kind_parameter = u32(170)
+const syntax_kind_decorator = u32(171)
+const syntax_kind_property_declaration = u32(173)
+const syntax_kind_method_signature = u32(174)
+const syntax_kind_property_access_expression = u32(212)
+const syntax_kind_function_expression = u32(219)
+const syntax_kind_class_expression = u32(232)
+const syntax_kind_function_declaration = u32(263)
+const syntax_kind_class_declaration = u32(264)
+const syntax_kind_interface_declaration = u32(265)
+const syntax_kind_type_alias_declaration = u32(266)
+const syntax_kind_enum_declaration = u32(267)
+const syntax_kind_property_assignment = u32(303)
+const syntax_kind_enum_member = u32(306)
+const syntax_kind_jsdoc = u32(315)
+const syntax_kind_jsdoc_deprecated_tag = u32(325)
 
 fn (mut c Checker) constituents(t TypeResponse) ![]TypeResponse {
 	if (t.flags & type_flag_union) != 0 {
@@ -755,8 +755,8 @@ fn (mut c Checker) contextual_type(n C.vt_node) !TypeResponse {
 
 // The kinds of node checker.resolveSignature takes: a call, a `new`, a tagged template, a
 // decorator and the opening of a JSX element. tsgo panics on a node of another kind.
-const resolvable_kinds = [u32(172), 215, 216, 217, 287, 288]
-const syntax_kind_import_type = u32(207)
+const resolvable_kinds = [u32(171), 214, 215, 216, 286, 287]
+const syntax_kind_import_type = u32(206)
 
 // resolved_signature ports checker.getResolvedSignature for a call of the file: asked once,
 // whichever rules ask. Without a tsgo node for the call, a signature with id 0. The same when
@@ -1026,7 +1026,7 @@ fn (mut c Checker) number_index_type(t TypeResponse) !TypeResponse {
 
 // well_known_property_name gives the name of the `[Symbol.<name>]` property: "__@<name>@<id>",
 // where id is the one tsgo gives the symbol of `SymbolConstructor.<name>` (the id of its
-// reference, not the int of the client; checked with 7.1.0-beta).
+// reference, not the int of the client; checked with 7.1.2).
 fn (mut c Checker) well_known_property_name(name string) !string {
 	if name in c.well_known_names {
 		return c.well_known_names[name]

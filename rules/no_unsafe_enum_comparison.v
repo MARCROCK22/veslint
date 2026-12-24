@@ -16,14 +16,14 @@ const nuec_messages = {
 // The operators of `BinaryExpression[operator=/^[<>!=]?={0,2}$/]`.
 const nuec_operators = ['<', '>', '<=', '>=', '==', '!=', '===', '!==']
 
-// TypeFlags.EnumLike and TypeFlags.EnumLiteral of TypeScript 7.1.0-beta.
+// TypeFlags.EnumLike and TypeFlags.EnumLiteral of TypeScript 7.1.2.
 const nuec_enum_like = u32(98304)
 const nuec_enum_literal = u32(32768)
 
-// SymbolFlags.EnumMember of TypeScript 7.1.0-beta.
+// SymbolFlags.EnumMember of TypeScript 7.1.2.
 const nuec_symbol_enum_member = u32(8)
 
-// SyntaxKind.StringLiteral of TypeScript 7.1.0-beta.
+// SyntaxKind.StringLiteral of TypeScript 7.1.2.
 const nuec_kind_string_literal = u32(10)
 
 // NuecComparison is a comparison or a `case`, with the ESTree nodes of both sides.

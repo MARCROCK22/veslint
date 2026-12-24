@@ -17,7 +17,7 @@ const nuda_messages = {
 	'uselessUndefined':         'Default value is useless because it is undefined. Optional {{ type }}s are already undefined by default.'
 }
 
-// SymbolFlags.Optional of TypeScript 7.1.0-beta.
+// SymbolFlags.Optional of TypeScript 7.1.2.
 const nuda_symbol_flag_optional = u32(16777216)
 
 // The tree-sitter kinds of ESTree's isFunction (ArrowFunctionExpression, FunctionDeclaration,

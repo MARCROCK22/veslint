@@ -1,7 +1,7 @@
 module tsgo
 
 // Navigation of the binary AST of any file of the program (lib.*.d.ts and packages included), like
-// the RemoteNode of TypeScript 7.1.0-beta (dist/api/node/node.generated.js and node.js): each row of the
+// the RemoteNode of TypeScript 7.1.2 (dist/api/node/node.generated.js and node.js): each row of the
 // node table has the index of its next sibling and of its parent; the children of a node start at
 // the next row (when that row's parent is the node) and follow `next` until 0. A NodeList row (kind
 // 0xFFFFFFFF, whose data is its length) holds the elements of a list property; JSDoc rows are
@@ -15,25 +15,25 @@ const node_data_type_string = u32(0x40000000)
 const node_string_index_mask = u32(0x00FFFFFF)
 const node_child_mask = u32(0xFF)
 
-// SyntaxKind values of TypeScript 7.1.0-beta (dist/enums/syntaxKind.enum.js) the navigation needs.
+// SyntaxKind values of TypeScript 7.1.2 (enums/syntaxKind.js) the navigation needs.
 const kind_end_of_file = u32(1)
 const kind_identifier = u32(79)
 const kind_private_identifier = u32(80)
-const kind_first_jsdoc_node = u32(309)
-const kind_jsdoc = u32(316)
-const kind_jsdoc_text = u32(317)
-const kind_jsdoc_link = u32(320)
-const kind_jsdoc_link_code = u32(321)
-const kind_jsdoc_link_plain = u32(322)
-const kind_last_jsdoc_node = u32(344)
+const kind_first_jsdoc_node = u32(308)
+const kind_jsdoc = u32(315)
+const kind_jsdoc_text = u32(316)
+const kind_jsdoc_link = u32(319)
+const kind_jsdoc_link_code = u32(320)
+const kind_jsdoc_link_plain = u32(321)
+const kind_last_jsdoc_node = u32(343)
 const kind_extends_keyword = u32(95)
 const kind_with_keyword = u32(117)
 const kind_implements_keyword = u32(118)
 const kind_assert_keyword = u32(131)
-const kind_heritage_clause = u32(300)
-const kind_import_attributes = u32(302)
+const kind_heritage_clause = u32(299)
+const kind_import_attributes = u32(301)
 
-// NodeFlags.JSDoc of TypeScript 7.1.0-beta (dist/enums/nodeFlags.enum.js).
+// NodeFlags.JSDoc of TypeScript 7.1.2 (enums/nodeFlags.js).
 const node_flag_jsdoc = u32(4194304)
 
 // AstTree is the node table of a file, navigated by node index (the `index` of a handle). It only
@@ -113,7 +113,7 @@ pub fn (t &AstTree) node_kind(index int) u32 {
 	return t.field(index, 0)
 }
 
-// node_flags are the NodeFlags of a node (Let, Const, Ambient…: dist/enums/nodeFlags.enum.js).
+// node_flags are the NodeFlags of a node (Let, Const, Ambient…: enums/nodeFlags.js).
 pub fn (t &AstTree) node_flags(index int) u32 {
 	if !t.valid(index) {
 		return 0
@@ -258,13 +258,13 @@ pub fn (t &AstTree) node_token(index int) u32 {
 }
 
 // Kinds of the import and export nodes that may be type-only.
-const kind_import_equals_declaration = u32(273)
-const kind_import_clause = u32(275)
-const kind_namespace_import = u32(276)
-const kind_import_specifier = u32(278)
-const kind_export_declaration = u32(280)
-const kind_namespace_export = u32(282)
-const kind_export_specifier = u32(283)
+const kind_import_equals_declaration = u32(272)
+const kind_import_clause = u32(274)
+const kind_namespace_import = u32(275)
+const kind_import_specifier = u32(277)
+const kind_export_declaration = u32(279)
+const kind_namespace_export = u32(281)
+const kind_export_specifier = u32(282)
 
 // node_is_type_only is the `isTypeOnly` of an ImportEqualsDeclaration, an ImportSpecifier, an
 // ExportDeclaration or an ExportSpecifier, and for an ImportClause whether its phase modifier is
@@ -329,7 +329,7 @@ fn (t &AstTree) string_range(index int) (int, int) {
 	return first, last
 }
 
-// The literals whose text is in their extended data (TypeScript 7.1.0-beta's SyntaxKind):
+// The literals whose text is in their extended data (TypeScript 7.1.2's SyntaxKind):
 // NumericLiteral, BigIntLiteral, StringLiteral, RegularExpressionLiteral,
 // NoSubstitutionTemplateLiteral, TemplateHead, TemplateMiddle and TemplateTail.
 const literal_kinds = [u32(8), 9, 10, 13, 14, 15, 16, 17]
@@ -354,7 +354,7 @@ pub fn (t &AstTree) node_literal_text(index int) string {
 // node_is_export_equals is the `isExportEquals` of an ExportAssignment (`export =`, not `export
 // default`), like RemoteNode.isExportEquals.
 pub fn (t &AstTree) node_is_export_equals(index int) bool {
-	return t.node_kind(index) == 279 && (t.field(index, node_offset_data) >> 24) & 1 != 0
+	return t.node_kind(index) == 278 && (t.field(index, node_offset_data) >> 24) & 1 != 0
 }
 
 // node_end_byte is the byte offset in the source text of the file where a node ends (its `end`,

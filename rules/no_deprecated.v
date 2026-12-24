@@ -34,13 +34,13 @@ const ndep_messages = {
 	'deprecatedWithReason': '`{{name}}` is deprecated. {{reason}}'
 }
 
-// SymbolFlags.Alias of TypeScript 7.1.0-beta.
+// SymbolFlags.Alias of TypeScript 7.1.2.
 const ndep_symbol_flag_alias = u32(2097152)
 
 // Value of jsdoc_deprecation_cache for a symbol without @deprecated tag (a JSDoc text has no NUL).
 const ndep_not_deprecated = '\x00'
 
-// SyntaxKind of TypeScript 7.1.0-beta (dist/enums/syntaxKind.enum.js).
+// SyntaxKind of TypeScript 7.1.2 (enums/syntaxKind.js).
 const ndep_kind_numeric_literal = u32(8)
 const ndep_kind_string_literal = u32(10)
 const ndep_kind_no_substitution_template = u32(14)
@@ -51,56 +51,56 @@ const ndep_kind_last_assignment = u32(78)
 const ndep_kind_extends_keyword = u32(95)
 const ndep_kind_this_keyword = u32(109)
 const ndep_kind_implements_keyword = u32(118)
-const ndep_kind_constructor = u32(178)
-const ndep_kind_get_accessor = u32(179)
-const ndep_kind_set_accessor = u32(180)
-const ndep_kind_new_expression = u32(216)
-const ndep_kind_parenthesized_expression = u32(219)
-const ndep_kind_void_expression = u32(224)
-const ndep_kind_prefix_unary_expression = u32(226)
-const ndep_kind_arrow_function = u32(221)
-const ndep_kind_binary_expression = u32(228)
-const ndep_kind_meta_property = u32(238)
-const ndep_kind_variable_statement = u32(245)
-const ndep_kind_expression_statement = u32(246)
-const ndep_kind_return_statement = u32(255)
-const ndep_kind_variable_declaration = u32(262)
-const ndep_kind_module_declaration = u32(269)
-const ndep_kind_export_assignment = u32(279)
-const ndep_kind_jsx_self_closing_element = u32(287)
-const ndep_kind_jsx_opening_element = u32(288)
-const ndep_kind_shorthand_property_assignment = u32(305)
-const ndep_kind_source_file = u32(308)
-const ndep_kind_jsdoc_text = u32(317)
-const ndep_kind_jsdoc_link = u32(320)
-const ndep_kind_jsdoc_link_code = u32(321)
-const ndep_kind_jsdoc_link_plain = u32(322)
-const ndep_kind_jsdoc_callback_tag = u32(332)
-const ndep_kind_jsdoc_overload_tag = u32(333)
-const ndep_kind_jsdoc_parameter_tag = u32(334)
-const ndep_kind_jsdoc_return_tag = u32(335)
-const ndep_kind_jsdoc_type_tag = u32(337)
-const ndep_kind_jsdoc_template_tag = u32(338)
-const ndep_kind_jsdoc_typedef_tag = u32(339)
-const ndep_kind_jsdoc_satisfies_tag = u32(343)
+const ndep_kind_constructor = u32(177)
+const ndep_kind_get_accessor = u32(178)
+const ndep_kind_set_accessor = u32(179)
+const ndep_kind_new_expression = u32(215)
+const ndep_kind_parenthesized_expression = u32(218)
+const ndep_kind_void_expression = u32(223)
+const ndep_kind_prefix_unary_expression = u32(225)
+const ndep_kind_arrow_function = u32(220)
+const ndep_kind_binary_expression = u32(227)
+const ndep_kind_meta_property = u32(237)
+const ndep_kind_variable_statement = u32(244)
+const ndep_kind_expression_statement = u32(245)
+const ndep_kind_return_statement = u32(254)
+const ndep_kind_variable_declaration = u32(261)
+const ndep_kind_module_declaration = u32(268)
+const ndep_kind_export_assignment = u32(278)
+const ndep_kind_jsx_self_closing_element = u32(286)
+const ndep_kind_jsx_opening_element = u32(287)
+const ndep_kind_shorthand_property_assignment = u32(304)
+const ndep_kind_source_file = u32(307)
+const ndep_kind_jsdoc_text = u32(316)
+const ndep_kind_jsdoc_link = u32(319)
+const ndep_kind_jsdoc_link_code = u32(320)
+const ndep_kind_jsdoc_link_plain = u32(321)
+const ndep_kind_jsdoc_callback_tag = u32(331)
+const ndep_kind_jsdoc_overload_tag = u32(332)
+const ndep_kind_jsdoc_parameter_tag = u32(333)
+const ndep_kind_jsdoc_return_tag = u32(334)
+const ndep_kind_jsdoc_type_tag = u32(336)
+const ndep_kind_jsdoc_template_tag = u32(337)
+const ndep_kind_jsdoc_typedef_tag = u32(338)
+const ndep_kind_jsdoc_satisfies_tag = u32(342)
 
 // canHaveJSDoc.
-const ndep_can_have_jsdoc = [u32(79), 170, 171, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182,
-	183, 186, 187, 204, 212, 213, 214, 219, 220, 221, 228, 233, 242, 243, 244, 245, 246, 247, 248,
-	249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 264, 265, 266, 267, 268,
-	269, 272, 273, 274, 279, 280, 283, 298, 304, 305, 306, 307, 319]
+const ndep_can_have_jsdoc = [u32(79), 169, 170, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181,
+	182, 185, 186, 203, 211, 212, 213, 218, 219, 220, 227, 232, 241, 242, 243, 244, 245, 246, 247,
+	248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 263, 264, 265, 266, 267,
+	268, 271, 272, 273, 278, 279, 282, 297, 303, 304, 305, 306, 318]
 
 // isLeftHandSideExpressionKind.
 const ndep_left_hand_side_kinds = [u32(8), 9, 10, 13, 14, 79, 80, 96, 101, 105, 107, 109, 111,
-	211, 212, 213, 214, 215, 216, 217, 219, 220, 230, 233, 235, 237, 238, 284, 286, 287, 290]
+	210, 211, 212, 213, 214, 215, 216, 218, 219, 229, 232, 234, 236, 237, 283, 285, 286, 289]
 
 // isVariableLike: BindingElement, EnumMember, Parameter, PropertyAssignment, PropertyDeclaration,
 // PropertySignature, ShorthandPropertyAssignment, VariableDeclaration.
-const ndep_variable_like_kinds = [u32(210), 307, 171, 304, 174, 173, 305, 262]
+const ndep_variable_like_kinds = [u32(209), 306, 170, 303, 173, 172, 304, 261]
 
 // isFunctionLike: the declarations a signature comes from.
-const ndep_function_like_kinds = [u32(175), 181, 319, 182, 183, 186, 187, 264, 176, 178, 179, 180,
-	220, 221]
+const ndep_function_like_kinds = [u32(174), 180, 318, 181, 182, 185, 186, 263, 175, 177, 178, 179,
+	219, 220]
 
 // The tree-sitter nodes the rule looks at: those of the ESTree Identifiers (with the `target` of
 // `new.target`, a meta_property), PrivateIdentifiers and Supers, and the MemberExpressions with a
