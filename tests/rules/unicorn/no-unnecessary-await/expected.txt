@@ -10,3 +10,10 @@ tests/rules/unicorn/no-unnecessary-await/cases.ts:18:23	unicorn/no-unnecessary-a
 tests/rules/unicorn/no-unnecessary-await/cases.ts:19:23	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
 tests/rules/unicorn/no-unnecessary-await/cases.ts:20:34	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
 tests/rules/unicorn/no-unnecessary-await/cases.ts:21:23	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/cases.ts:31:39	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/cases.ts:32:49	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/cases.ts:33:39	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/cases.ts:34:60	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/cases.ts:35:45	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/cases.ts:36:60	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/cases.ts:39:2	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.

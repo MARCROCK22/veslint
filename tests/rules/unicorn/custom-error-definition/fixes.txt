@@ -20,3 +20,8 @@ tests/rules/unicorn/custom-error-definition/cases.ts:113:5	unicorn/custom-error-
 tests/rules/unicorn/custom-error-definition/cases.ts:123:5	unicorn/custom-error-definition	error	Pass the error message to `super()` instead of setting `this.message`.	fix	3027	3071	, options?: ErrorOptions) {\n    super(message, options);	end	123	13
 tests/rules/unicorn/custom-error-definition/cases.ts:135:10	unicorn/custom-error-definition	error	The `name` property should be set to `FieldNameError`.	fix	3367	3374	'FieldNameError'	end	135	26
 tests/rules/unicorn/custom-error-definition/cases.ts:137:8	unicorn/custom-error-definition	error	The `name` property should be set to `EmptyNameError`.	fix	3430	3430	\n  name = 'EmptyNameError';	end	138	2
+tests/rules/unicorn/custom-error-definition/cases.ts:150:67	unicorn/custom-error-definition	error	The `name` property should be set to `OtherGetterError`.	end	150	80
+tests/rules/unicorn/custom-error-definition/cases.ts:151:68	unicorn/custom-error-definition	error	The `name` property should be set to `CalledGetterError`.	end	151	79
+tests/rules/unicorn/custom-error-definition/cases.ts:154:8	unicorn/custom-error-definition	error	The `name` property should be set to `OnlySetterError`.	fix	4256	4256	\nname = 'OnlySetterError';\n	end	154	75
+tests/rules/unicorn/custom-error-definition/cases.ts:155:8	unicorn/custom-error-definition	error	The `name` property should be set to `StaticGetterError`.	fix	4333	4333	\nname = 'StaticGetterError';\n	end	155	99
+tests/rules/unicorn/custom-error-definition/cases.ts:164:70	unicorn/custom-error-definition	error	The `name` property should be set to `ReplacedGetterError`.	end	164	82

@@ -13,6 +13,11 @@ tests/rules/unicorn/prefer-single-call/cases.ts:32:6	unicorn/prefer-single-call	
 tests/rules/unicorn/prefer-single-call/cases.ts:34:6	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.	end	34	10
 tests/rules/unicorn/prefer-single-call/cases.ts:37:6	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.	end	37	10
 tests/rules/unicorn/prefer-single-call/cases.ts:45:7	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.	fix	839	856	, 2);	end	45	11
+tests/rules/unicorn/prefer-single-call/cases.ts:51:21	unicorn/prefer-single-call	error/array-push	Do not call `Element#classList.add()` multiple times.	suggestion	suggestion	Merge with previous one.	1046	1090	, 'invalid token');	end	51	24
+tests/rules/unicorn/prefer-single-call/cases.ts:53:21	unicorn/prefer-single-call	error/array-push	Do not call `Element#classList.remove()` multiple times.	suggestion	suggestion	Merge with previous one.	1125	1159	, '');	end	53	27
+tests/rules/unicorn/prefer-single-call/cases.ts:55:21	unicorn/prefer-single-call	error/array-push	Do not call `Element#classList.add()` multiple times.	suggestion	suggestion	Merge with previous one.	1191	1227	, token81);	end	55	24
+tests/rules/unicorn/prefer-single-call/cases.ts:56:21	unicorn/prefer-single-call	error/array-push	Do not call `Element#classList.add()` multiple times.	fix	1225	1261	, 'ready');	end	56	24
+tests/rules/unicorn/prefer-single-call/cases.ts:57:21	unicorn/prefer-single-call	error/array-push	Do not call `Element#classList.add()` multiple times.	fix	1259	1295	, 'valid');	end	57	24
 tests/rules/unicorn/prefer-single-call/ignore/cases.ts:13:6	unicorn/prefer-single-call	error/array-push	Do not call `Array#unshift()` multiple times.	fix	278	309	list.unshift(2, 1	end	13	13
 tests/rules/unicorn/prefer-single-call/ignore/cases.ts:17:19	unicorn/prefer-single-call	error/array-push	Do not call `Element#classList.remove()` multiple times.	fix	396	429	, 'b');	end	17	25
 tests/rules/unicorn/prefer-single-call/ignore/cases.ts:19:1	unicorn/prefer-single-call	error/array-push	Do not call `importScripts()` multiple times.	fix	450	475	, 'b.js');	end	19	14

@@ -13,3 +13,7 @@ tests/rules/unicorn/no-useless-collection-argument/cases.ts:16:21	unicorn/no-use
 tests/rules/unicorn/no-useless-collection-argument/cases.ts:17:31	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.	fix	480	486		end	17	33
 tests/rules/unicorn/no-useless-collection-argument/cases.ts:20:20	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.	suggestion	no-useless-collection-argument/suggestion	Remove the empty array	553	568	 /* nothing */	end	20	35
 tests/rules/unicorn/no-useless-collection-argument/cases.ts:21:39	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.	end	21	41
+tests/rules/unicorn/no-useless-collection-argument/cases.ts:36:22	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.	fix	1189	1195		end	36	24
+tests/rules/unicorn/no-useless-collection-argument/cases.ts:37:31	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.	fix	1224	1230		end	37	33
+tests/rules/unicorn/no-useless-collection-argument/cases.ts:38:21	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.	end	38	33
+tests/rules/unicorn/no-useless-collection-argument/cases.ts:39:21	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.	fix	1284	1290		end	39	23

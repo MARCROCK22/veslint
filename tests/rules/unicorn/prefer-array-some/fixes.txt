@@ -35,3 +35,4 @@ tests/rules/unicorn/prefer-array-some/cases.ts:99:20	unicorn/prefer-array-some	s
 tests/rules/unicorn/prefer-array-some/cases.ts:102:6	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	4010	4040	;(!list.some(x => x > 1))	end	102	15
 tests/rules/unicorn/prefer-array-some/cases.ts:103:7	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	4055	4085	(!list.some(x => x > 1))	end	103	16
 tests/rules/unicorn/prefer-array-some/cases.ts:104:6	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	fix	4100	4147	(!list.some(x => x === /* keep */ 1))	end	104	19
+tests/rules/unicorn/prefer-array-some/cases.ts:110:28	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	fix	4534	4606	some((value): value is string => typeof value === 'string')	end	110	34

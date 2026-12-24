@@ -35,3 +35,4 @@ tests/rules/unicorn/prefer-array-some/cases.ts:99:20	unicorn/prefer-array-some	s
 tests/rules/unicorn/prefer-array-some/cases.ts:102:6	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.
 tests/rules/unicorn/prefer-array-some/cases.ts:103:7	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.
 tests/rules/unicorn/prefer-array-some/cases.ts:104:6	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.
+tests/rules/unicorn/prefer-array-some/cases.ts:110:28	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.

@@ -16,3 +16,20 @@ tests/rules/unicorn/no-static-only-class/cases.ts:69:1	unicorn/no-static-only-cl
 tests/rules/unicorn/no-static-only-class/cases.ts:72:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	72	16
 tests/rules/unicorn/no-static-only-class/cases.ts:115:9	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	fix	1502	1538	{ // keep\n\t\n\t\tvalue : 1,	end	115	14
 tests/rules/unicorn/no-static-only-class/cases.ts:122:16	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	122	21
+tests/rules/unicorn/no-static-only-class/cases.ts:128:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	128	13
+tests/rules/unicorn/no-static-only-class/cases.ts:130:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	130	13
+tests/rules/unicorn/no-static-only-class/cases.ts:132:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	132	16
+tests/rules/unicorn/no-static-only-class/cases.ts:134:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	fix	1916	1951	const Called81 = { make() {}, };	end	134	15
+tests/rules/unicorn/no-static-only-class/cases.ts:136:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	136	14
+tests/rules/unicorn/no-static-only-class/cases.ts:138:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	138	17
+tests/rules/unicorn/no-static-only-class/cases.ts:140:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	140	14
+tests/rules/unicorn/no-static-only-class/cases.ts:141:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	fix	2149	2231	const Sibling81 = { a() { return this.b(); }, b() { return 'super'; }, };	end	141	16
+tests/rules/unicorn/no-static-only-class/cases.ts:142:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	142	18
+tests/rules/unicorn/no-static-only-class/cases.ts:143:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	143	14
+tests/rules/unicorn/no-static-only-class/cases.ts:145:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	145	22
+tests/rules/unicorn/no-static-only-class/cases.ts:147:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	147	14
+tests/rules/unicorn/no-static-only-class/cases.ts:148:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	fix	2562	2604	const Proto81 = { ['__proto__'] : null, };	end	148	14
+tests/rules/unicorn/no-static-only-class/cases.ts:149:1	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	149	14
+tests/rules/unicorn/no-static-only-class/cases.ts:150:22	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	fix	2699	2723	{ make() {},	end	150	27
+tests/rules/unicorn/no-static-only-class/cases.ts:152:8	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	152	13
+tests/rules/unicorn/no-static-only-class/cases.ts:153:8	unicorn/no-static-only-class	no-static-only-class	Use an object instead of a class with only static members.	end	153	24

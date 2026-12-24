@@ -1,2 +1,7 @@
 tests/rules/unicorn/prefer-native-coercion-functions/cases.ts:16:28	unicorn/prefer-native-coercion-functions	prefer-native-coercion-functions	arrow function is equivalent to `Boolean`. Use `Boolean` directly.
 tests/rules/unicorn/prefer-native-coercion-functions/cases.ts:17:22	unicorn/prefer-native-coercion-functions	prefer-native-coercion-functions	function is equivalent to `Boolean`. Use `Boolean` directly.
+tests/rules/unicorn/prefer-native-coercion-functions/cases.ts:94:24	unicorn/prefer-native-coercion-functions	prefer-native-coercion-functions	arrow function is equivalent to `String`. Use `String` directly.
+tests/rules/unicorn/prefer-native-coercion-functions/cases.ts:94:63	unicorn/prefer-native-coercion-functions	prefer-native-coercion-functions	arrow function is equivalent to `Boolean`. Use `Boolean` directly.
+tests/rules/unicorn/prefer-native-coercion-functions/cases.ts:94:92	unicorn/prefer-native-coercion-functions	prefer-native-coercion-functions	arrow function is equivalent to `Boolean`. Use `Boolean` directly.
+tests/rules/unicorn/prefer-native-coercion-functions/cases.ts:95:23	unicorn/prefer-native-coercion-functions	prefer-native-coercion-functions	arrow function is equivalent to `Number`. Use `Number` directly.
+tests/rules/unicorn/prefer-native-coercion-functions/cases.ts:95:59	unicorn/prefer-native-coercion-functions	prefer-native-coercion-functions	arrow function is equivalent to `Boolean`. Use `Boolean` directly.

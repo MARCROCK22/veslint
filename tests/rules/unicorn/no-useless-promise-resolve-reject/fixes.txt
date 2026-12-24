@@ -15,3 +15,10 @@ tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:21:36	unicorn/no-
 tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:22:30	unicorn/no-useless-promise-resolve-reject	resolve	Prefer `return value` over `return Promise.resolve(value)`.	end	22	45
 tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:23:30	unicorn/no-useless-promise-resolve-reject	resolve	Prefer `return value` over `return Promise.resolve(value)`.	end	23	45
 tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:24:40	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `yield Promise.reject(error)`.	end	24	54
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:37:72	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `return Promise.reject(error)`.	end	37	86
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:38:83	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `return Promise.reject(error)`.	end	38	97
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:39:60	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `return Promise.reject(error)`.	fix	1986	2017	throw error81;	end	39	74
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:40:73	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `return Promise.reject(error)`.	end	40	87
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:41:73	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `yield Promise.reject(error)`.	end	41	87
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:42:43	unicorn/no-useless-promise-resolve-reject	resolve	Prefer `return value` over `return Promise.resolve(value)`.	fix	2280	2300	 1	end	42	58
+tests/rules/unicorn/no-useless-promise-resolve-reject/cases.ts:44:36	unicorn/no-useless-promise-resolve-reject	reject	Prefer `throw error` over `return Promise.reject(error)`.	fix	2440	2456	{ throw undefined; }	end	44	50
