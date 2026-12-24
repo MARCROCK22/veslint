@@ -1,4 +1,4 @@
-{"rule": "import-x/namespace", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/namespace.spec.ts"],
+{"rule": "import-x/namespace", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/namespace.spec.ts"],
 "messages": {"noNamesFound":"No exported names found in module '{{module}}'.","computedReference":"Unable to validate computed reference to imported namespace '{{namespace}}'.","namespaceMember":"Assignment to member of namespace '{{namespace}}'.","topLevelNames":"Only destructure top-level names.","notFoundInNamespace":"'{{name}}' not found in imported namespace '{{namepath}}'.","notFoundInNamespaceDeep":"'{{name}}' not found in deeply imported namespace '{{namepath}}'."},
 "cases": [
 {"id":"import-x/namespace/r1/v0","kind":"valid","code":"import \"./malformed.js\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"parserOptions":{"env":{"es6":true}},"filename":"repo/test/fixtures/foo.js"},

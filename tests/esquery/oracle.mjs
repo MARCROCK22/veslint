@@ -1,4 +1,4 @@
-// Oracle of the esquery differential test: esquery 1.7.0 with the options ESLint 10.15.0 gives it
+// Oracle of the esquery differential test: esquery 1.7.0 with the options ESLint 10.17.0 gives it
 // (typescript-eslint's visitor keys, eslint-visitor-keys' getKeys as fallback, the JavaScript
 // language's matchesSelectorClass, nodeTypeKey 'type') on typescript-estree's tree, with the
 // ancestry of ESLint's traversal and every node's `parent` set (as ESLint does before running
@@ -139,7 +139,7 @@ function runGroup(f, sources) {
 			if (step.leave) ancestry.shift();
 			for (const p of parsed) {
 				if (p.sel.isExit !== step.leave) continue;
-				if (p.sel.nodeTypes && !p.sel.nodeTypes.includes(node.type)) continue;
+				if (p.sel.nodeTypes && !p.sel.nodeTypes.includes(node.type.toLowerCase())) continue;
 				if (eslintEsquery.matches(node, p.sel.root, ancestry, options)) lines.push(`${step.leave ? '-' : '+'}${p.index} ${f.label(node)}`);
 			}
 			if (!step.leave) ancestry.unshift(node);

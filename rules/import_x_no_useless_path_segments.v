@@ -6,7 +6,7 @@ import jsregexp
 import os
 import time
 
-// Port of the `import-x/no-useless-path-segments` rule of eslint-plugin-import-x 4.20.1, with its options
+// Port of the `import-x/no-useless-path-segments` rule of eslint-plugin-import-x 4.20.4, with its options
 // and its fix.
 
 const ix_no_useless_path_segments_messages = {

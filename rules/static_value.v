@@ -5,7 +5,7 @@ import math
 import math.big
 import treesitter { children, named_children, node_end, node_field, node_kind, node_parent, node_start }
 
-// Port of getStaticValue from @eslint-community/eslint-utils 4.9.1 (what typescript-eslint's
+// Port of getStaticValue from @eslint-community/eslint-utils 4.10.1 (what typescript-eslint's
 // util.getStaticValue is), with getStaticPropertyNameValue, getStringIfConstant and
 // getPropertyName, and the typescript-eslint entry points getStaticMemberAccessValue and
 // isStaticMemberAccessOfValue (util/misc.js). It evaluates an ESTree expression on the

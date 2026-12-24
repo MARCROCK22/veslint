@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `import-x/consistent-type-specifier-style` rule of eslint-plugin-import-x 4.20.1, with
+// Port of the `import-x/consistent-type-specifier-style` rule of eslint-plugin-import-x 4.20.4, with
 // its option.
 
 const ix_consistent_type_specifier_style_messages = {

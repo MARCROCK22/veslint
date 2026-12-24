@@ -250,7 +250,7 @@ mut:
 }
 
 // es_module_interop ports what the plugin asks of getTsconfigWithContext (eslint-import-context, over
-// get-tsconfig 4.14.7): `esModuleInterop` of the first tsconfig.json found from one of the paths up.
+// get-tsconfig 4.14.8): `esModuleInterop` of the first tsconfig.json found from one of the paths up.
 fn (mut m Modules) es_module_interop(paths []string) bool {
 	for path in paths {
 		if known := m.interop[path] {

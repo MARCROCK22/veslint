@@ -2,7 +2,7 @@ module rules
 
 import tsgo { TypeResponse }
 
-// The modifiersType of a mapped type, which the tsgo API does not give (7.1.0-beta included), read
+// The modifiersType of a mapped type, which the tsgo API does not give (7.1.2 included), read
 // from its declaration and the type arguments of the type (type_sources.v), or from the parts of
 // the instance that 7.1 gives (mapped_parts_of_instance).
 

@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `no-unmodified-loop-condition` rule of ESLint 10.15.0, with its option.
+// Port of the `no-unmodified-loop-condition` rule of ESLint 10.17.0, with its option.
 
 const nulc_messages = {
 	'loopConditionNotModified': "'{{name}}' is not modified in this loop."

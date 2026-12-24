@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `import-x/no-named-as-default` rule of eslint-plugin-import-x 4.20.1.
+// Port of the `import-x/no-named-as-default` rule of eslint-plugin-import-x 4.20.4.
 
 const ix_no_named_as_default_messages = {
 	'default': "Using exported name '{{name}}' as identifier for default export."

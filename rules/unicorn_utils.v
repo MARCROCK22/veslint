@@ -2163,16 +2163,17 @@ fn (mut c Checker) un_is_length_minus_one_of(t &estree.EsTree, from int, object 
 fn (mut c Checker) un_function_head_location(t &estree.EsTree, node int) Ident {
 	if t.typ(node) == .arrow_function_expression {
 		if body := t.node(node, .body) {
-			tokens := c.source_tokens(t.nodes[t.root].ts)
-			mut at := t.nodes[body].start
-			for {
-				token := tokens.before(at, false) or { break }
-				if c.src[token.start..token.end] == '=>' {
-					return c.position_range(token.start, token.end)
-				}
-				at = token.start
+			if arrow := c.es_tree_arrow_before(t, body) {
+				return arrow
 			}
 		}
 	}
-	return c.es_tree_function_head(t, node)
+	parent := t.nodes[node].parent
+	start := if parent >= 0
+		&& t.typ(parent) in [.property, .method_definition, .property_definition] {
+		t.nodes[parent].start
+	} else {
+		t.nodes[node].start
+	}
+	return c.position_range(start, c.es_tree_params_paren(t, node))
 }

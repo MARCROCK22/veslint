@@ -11,7 +11,7 @@ struct AppExpected {
 	col      int
 }
 
-// Table and output of PROMPT.md §5, verified with tsgo 7.0.2 and 7.1.0-beta on app.ts.
+// Table and output of PROMPT.md §5, verified with tsgo 7.0.2 and 7.1.2 on app.ts.
 const app_expected = [
 	AppExpected{
 		name:     'saludo'

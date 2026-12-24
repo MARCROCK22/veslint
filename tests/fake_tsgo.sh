@@ -18,11 +18,11 @@ if [[ ${1:-} == --version ]]; then
 		;;
 	version-linger)
 		# Answers, and neither closes its output nor exits.
-		echo "Version 7.1.0-beta"
+		echo "Version 7.1.2"
 		exec -a "fake-tsgo-${FAKE_TSGO_TAG:-untagged}-version" sleep 600
 		;;
 	*)
-		echo "Version 7.1.0-beta"
+		echo "Version 7.1.2"
 		;;
 	esac
 	exit 0

@@ -1,4 +1,4 @@
-{"rule": "import-x/consistent-type-specifier-style", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/consistent-type-specifier-style.spec.ts"],
+{"rule": "import-x/consistent-type-specifier-style", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/consistent-type-specifier-style.spec.ts"],
 "messages": {"inline":"Prefer using inline {{kind}} specifiers instead of a top-level {{kind}}-only import.","topLevel":"Prefer using a top-level {{kind}}-only import instead of inline {{kind}} specifiers.","topLevelIfOnlyType":"Prefer using a top-level {{kind}}-only import instead of inline {{kind}} specifiers when there are only type imports."},
 "cases": [
 {"id":"import-x/consistent-type-specifier-style/r1/v0","kind":"valid","code":"import Foo from 'Foo';","options":["prefer-top-level"],"file":"repo/test/fixtures/foo.ts","tsconfig":null,"parserOptions":{"ecmaVersion":6,"sourceType":"module"},"filename":"repo/test/fixtures/foo.js"},

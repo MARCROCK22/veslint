@@ -11,9 +11,9 @@ const prtt_messages = {
 	'useThisType': 'Use `this` type instead.'
 }
 
-// SyntaxKind.ClassDeclaration and ClassExpression of TypeScript 7.1.0-beta.
-const prtt_syntax_kind_class_declaration = u32(265)
-const prtt_syntax_kind_class_expression = u32(233)
+// SyntaxKind.ClassDeclaration and ClassExpression of TypeScript 7.1.2.
+const prtt_syntax_kind_class_declaration = u32(264)
+const prtt_syntax_kind_class_expression = u32(232)
 
 // ObjectFlags.Class: the declared type of a class, the only one with a `thisType`.
 const prtt_object_flag_class = u32(1)

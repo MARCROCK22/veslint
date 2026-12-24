@@ -1,9 +1,9 @@
 module rules
 
 import time
-import treesitter { node_kind, node_parent, position_of }
+import treesitter { named_children, node_kind, node_parent, position_of }
 
-// Port of the `no-proto` rule of ESLint 10.15.0 (it has no options).
+// Port of the `no-proto` rule of ESLint 10.17.0 (it has no options).
 
 const nprt_messages = {
 	'unexpectedProto': "The '__proto__' property is deprecated."
@@ -12,8 +12,23 @@ const nprt_messages = {
 fn (mut c Checker) lint_no_proto(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
-	for node in c.nodes_of_kinds(root, ['member_expression', 'subscript_expression'], []) {
+	for node in c.nodes_of_kinds(root, ['member_expression', 'subscript_expression', 'object_pattern'], []) {
 		stats.checked++
+		if node_kind(node) == 'object_pattern' {
+			for property in named_children(node) {
+				if node_kind(property) in ['comment', 'rest_pattern'] {
+					continue
+				}
+				if (c.es_static_key_name(property) or { continue }) == '__proto__' {
+					key, _ := es_property_key(property) or { continue }
+					findings << Finding{
+						stmt:       position_of(key)
+						message_id: 'unexpectedProto'
+					}
+				}
+			}
+			continue
+		}
 		if in_type_name(node) {
 			continue
 		}

@@ -45,3 +45,18 @@ declare global {
 	export const g: number;
 	export const g: string;
 }
+// A namespace alias is a value (4.20.4), also with `export type` or the name as a string.
+export * as x from './lib/esm.mjs';
+export * as alone from './lib/esm.mjs';
+export * as twice from './lib/esm.mjs';
+export type * as twice from './lib/more.mjs';
+export * as 'a name' from './lib/esm.mjs';
+export { x as 'a name' };
+export * as default from './lib/esm.mjs';
+export * as Typed from './lib/esm.mjs';
+export interface Typed {}
+export type Typed2 = string;
+export type * as Typed2 from './lib/esm.mjs';
+export * as Space from './lib/esm.mjs';
+export namespace Space { export type A = 1; }
+export namespace Space.Inner { export type A = 1; }

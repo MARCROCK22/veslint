@@ -1,4 +1,4 @@
-{"rule": "import-x/no-namespace", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-namespace.spec.ts"],
+{"rule": "import-x/no-namespace", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-namespace.spec.ts"],
 "messages": {"noNamespace":"Unexpected namespace import."},
 "cases": [
 {"id":"import-x/no-namespace/v0","kind":"valid","code":"import { a, b } from 'foo';","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},

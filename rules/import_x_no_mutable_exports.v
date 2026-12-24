@@ -4,7 +4,7 @@ import estree
 import time
 import treesitter { Ident }
 
-// Port of the `import-x/no-mutable-exports` rule of eslint-plugin-import-x 4.20.1, which has no options.
+// Port of the `import-x/no-mutable-exports` rule of eslint-plugin-import-x 4.20.4, which has no options.
 
 const ix_no_mutable_exports_messages = {
 	'noMutable': "Exporting mutable '{{kind}}' binding, use 'const' instead."
