@@ -145,20 +145,26 @@ eslint() {
 # lint_fixtures RULE OUT [--fixes]: veslint on the fixtures of the rule, grouped by their options.json
 # as tests/run.sh does.
 lint_fixtures() {
-	local rule=$1 file=$2 mode=${3:-} key group_key='' group=() f o args options
+	local rule=$1 file=$2 mode=${3:-} key group_key='' group=() f o args options linter
 	o=$(mktemp -d -p "$tmp")
 	: > "$file"
 	run_group() {
 		[[ ${#group[@]} -gt 0 ]] || return 0
 		args=(--rule "$rule")
-		if [[ -n $group_key ]]; then
-			options=$(< "$group_key")
-			printf '{"rules": {"%s": ["error", %s}}' "$rule" "${options#\[}" > "$o/config.json"
+		linter=''
+		[[ $rule != @eslint-community/eslint-comments/* ]] || linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
+		if [[ -n $group_key || -n $linter ]]; then
+			options='[]'
+			[[ -z $group_key ]] || options=$(< "$group_key")
+			options=${options#\[}
+			[[ $options == ']' ]] || options=", $options"
+			printf '{%s"rules": {"%s": ["error"%s}}' "$linter" "$rule" "$options" > "$o/config.json"
 			args=(--config "$o/config.json")
 		fi
 		[[ -z $mode ]] || args+=("$mode")
-		./veslint "${args[@]}" "${group[@]}" >> "$file" 2> "$o/err"
+		./veslint "${args[@]}" "${group[@]}" > "$o/out" 2> "$o/err"
 		[[ $? -le 1 ]] || { echo "FAIL   $rule: veslint ends with an error"; head -20 "$o/err"; }
+		python3 tests/own_paths.py < "$o/out" >> "$file"
 		group=()
 	}
 	while read -r f; do
@@ -173,6 +179,8 @@ lint_fixtures() {
 	run_group
 }
 
+root_paths() { sed -E 's#"(\.\./){3,}(\.\.)?#"<root>/#g'; }
+
 pin_rule() {
 	local rule=$1 dir=tests/rules/$1 o code=0
 	o=$(mktemp -d -p "$tmp")
@@ -180,8 +188,14 @@ pin_rule() {
 	lint_fixtures "$rule" "$dir/fixes.txt" --fixes
 	eslint_on "$rule" "$o/eslint" || code=1
 	[[ -f $o/eslint.txt ]] || return 1
+	cp "$dir/fixes.txt" "$o/fixes.txt"
+	# Its fixes have as many ../ as folders above this one: the file stays if only that changes.
+	if [[ $rule == import-x/no-absolute-path ]] && git show "HEAD:$dir/fixes.txt" > "$o/before.txt" 2> /dev/null &&
+		diff <(root_paths < "$o/before.txt") <(root_paths < "$dir/fixes.txt") > /dev/null; then
+		cp "$o/before.txt" "$dir/fixes.txt"
+	fi
 	if diff <(cat "$dir/expected.txt" "$dir/limitations.txt" 2> /dev/null | LC_ALL=C sort) "$o/eslint.txt" > "$o/diff" &&
-		diff <(LC_ALL=C sort "$dir/fixes.txt") "$o/eslint.fixes.txt" >> "$o/diff"; then
+		diff <(LC_ALL=C sort "$o/fixes.txt") "$o/eslint.fixes.txt" >> "$o/diff"; then
 		echo "ok     $rule: $(wc -l < "$dir/expected.txt") findings on its fixtures, as ESLint"
 	else
 		echo "FAIL   $rule: its fixtures (< veslint, > ESLint)"
