@@ -68,7 +68,7 @@ pub const eslint_core_rule_names = ['accessor-pairs', 'array-bracket-newline', '
 	'symbol-description', 'template-curly-spacing', 'template-tag-spacing', 'unicode-bom', 'use-isnan',
 	'valid-typeof', 'vars-on-top', 'wrap-iife', 'wrap-regex', 'yield-star-spacing', 'yoda']
 
-// typescript_eslint_rule_names are the rules of typescript-eslint 8.72.2, without the
+// typescript_eslint_rule_names are the rules of typescript-eslint 8.77.0, without the
 // `@typescript-eslint/` prefix.
 pub const typescript_eslint_rule_names = ['adjacent-overload-signatures', 'array-type', 'await-thenable',
 	'ban-ts-comment', 'ban-tslint-comment', 'class-literal-property-style', 'class-methods-use-this',
