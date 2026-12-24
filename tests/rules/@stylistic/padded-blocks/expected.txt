@@ -1,0 +1,335 @@
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:2:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:3:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:28:13	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:30:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:46:18	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:49:16	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:49:26	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:53:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:54:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:60:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:63:12	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:65:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:78:21	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:83:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:84:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:88:11	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:89:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:90:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:102:42	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:103:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:104:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:117:7	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:120:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:125:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:149:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:155:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:161:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:162:9	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/always-single-line/cases.ts:172:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:2:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:3:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:23:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:23:20	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:28:13	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:30:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:46:18	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:49:16	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:49:26	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:53:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:54:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:60:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:62:1	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:62:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:83:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:103:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:104:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:117:7	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:149:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:155:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:161:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:162:9	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-always/cases.ts:172:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:5:15	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:7:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:10:15	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:13:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:24:17	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:34:16	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:37:16	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:43:9	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:46:29	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:51:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:55:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:58:1	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:81:11	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:107:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:109:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:118:13	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:147:21	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:153:7	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:159:5	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:163:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:165:11	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:167:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:170:4	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:174:17	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-never/cases.ts:176:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:2:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:3:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:28:13	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:30:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:46:18	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:49:16	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:49:26	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:53:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:54:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:60:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:63:12	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:65:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:78:21	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:83:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:84:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:88:11	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:89:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:90:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:102:42	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:103:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:104:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:117:7	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:120:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:125:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:149:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:155:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:161:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:162:9	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/blocks-single-line/cases.ts:172:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/bom/cases.ts:1:14	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/bom/cases.ts:2:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:2:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:3:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:23:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:23:20	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:28:13	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:30:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:46:18	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:49:16	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:49:26	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:53:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:54:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:60:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:62:1	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:62:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:63:12	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:65:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:77:12	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:77:25	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:78:21	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:83:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:84:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:88:11	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:89:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:90:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:101:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:101:17	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:102:42	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:103:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:104:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:117:7	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:120:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:125:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:149:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:155:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:161:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:162:9	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/cases.ts:172:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-always/cases.ts:89:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-always/cases.ts:90:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-always/cases.ts:101:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-always/cases.ts:101:17	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-always/cases.ts:102:42	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-always/cases.ts:120:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-always/cases.ts:125:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-never/cases.ts:92:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-never/cases.ts:94:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-never/cases.ts:122:18	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:3:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:5:15	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:10:15	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:23:20	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:24:17	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:28:13	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:37:16	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:49:26	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:51:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:53:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:58:1	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:60:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:62:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:67:12	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:70:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:81:11	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:83:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:86:14	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:89:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:94:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:101:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:102:42	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:104:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:107:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:147:21	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:149:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:153:7	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:155:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:159:5	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:161:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:165:11	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:170:4	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:172:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/classes-start-blocks-end/cases.ts:174:17	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/crlf-never/cases.ts:4:14	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/crlf-never/cases.ts:6:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/crlf-never/cases.ts:9:9	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/crlf-never/cases.ts:11:13	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/crlf/cases.ts:1:14	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/crlf/cases.ts:2:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:3:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:5:15	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:10:15	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:23:20	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:24:17	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:28:13	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:37:16	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:49:26	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:51:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:53:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:58:1	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:60:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:62:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:65:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:67:12	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:77:25	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:81:11	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:83:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:84:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:86:14	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:88:11	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:90:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:92:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:101:17	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:104:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:107:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:120:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:122:18	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:125:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:147:21	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:149:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:153:7	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:155:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:159:5	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:161:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:165:11	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:170:4	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:172:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/end/cases.ts:174:17	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:5:15	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:7:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:10:15	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:13:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:24:17	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:34:16	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:37:16	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:43:9	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:46:29	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:51:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:55:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:58:1	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:67:12	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:70:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:81:11	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:86:14	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:92:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:94:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:107:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:109:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:118:13	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:122:18	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:147:21	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:153:7	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:159:5	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:163:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:165:11	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:167:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:170:4	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:174:17	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never-single-line/cases.ts:176:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:5:15	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:7:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:10:15	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:13:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:24:17	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:34:16	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:37:16	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:43:9	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:46:29	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:51:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:55:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:58:1	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:67:12	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:70:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:81:11	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:86:14	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:92:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:94:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:107:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:109:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:118:13	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:122:18	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:147:21	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:153:7	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:159:5	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:163:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:165:11	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:167:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:170:4	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:174:17	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/never/cases.ts:176:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:2:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:7:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:13:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:23:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:30:15	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:34:16	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:43:9	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:46:18	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:46:29	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:49:16	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:54:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:55:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:62:1	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:63:12	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:70:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:77:12	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:78:21	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:89:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:94:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:101:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:102:42	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:103:10	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:109:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:117:7	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:118:13	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:162:9	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:163:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:167:6	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/start/cases.ts:176:10	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/switches-always/cases.ts:63:12	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/switches-always/cases.ts:65:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/switches-always/cases.ts:77:12	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/switches-always/cases.ts:77:25	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/switches-always/cases.ts:78:21	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/switches-always/cases.ts:84:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/switches-always/cases.ts:88:11	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/switches-never/cases.ts:67:12	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/switches-never/cases.ts:70:8	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
+tests/rules/@stylistic/padded-blocks/switches-never/cases.ts:86:14	@stylistic/padded-blocks	extraPadBlock	Block must not be padded by blank lines.
