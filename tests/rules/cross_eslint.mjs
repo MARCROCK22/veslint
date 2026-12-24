@@ -1,6 +1,7 @@
 // cross_eslint.mjs CONFIG FILE...: lints each file on its own with ESLint's API, so that a rule
-// that throws on one file only loses that file. Prints ESLint's JSON results; a file a rule threw
-// on has one fatal message with the rule `crash`.
+// that throws on one file is only lost there: the file is linted again without it, and the results
+// have one more problem of the rule `crash`, which names the rule and what it threw. Prints ESLint's
+// JSON results.
 import { createRequire } from 'node:module';
 import path from 'node:path';
 const require = createRequire(path.resolve('build/eval/spider-byte/node_modules/eslint/package.json'));
@@ -8,15 +9,35 @@ const { ESLint } = require('eslint');
 const [config, ...files] = process.argv.slice(2);
 // What a rule prints (a rule of eslint-plugin-react warns that it is deprecated) is not part of the JSON.
 console.log = console.error;
-const eslint = new ESLint({ overrideConfigFile: config });
+const linters = new Map();
+const linterWithout = rules => {
+  const key = rules.join(' ');
+  if (!linters.has(key)) {
+    linters.set(key, new ESLint({ overrideConfigFile: config, ...(rules.length ? { overrideConfig: { rules: Object.fromEntries(rules.map(rule => [rule, 'off'])) } } : {}) }));
+  }
+  return linters.get(key);
+};
+const crash = (message, fatal) => ({ ruleId: 'crash', severity: 2, line: 0, column: 0, message, ...(fatal ? { fatal: true } : { messageId: 'crash' }) });
 const results = [];
 for (const file of files) {
-  try {
-    results.push(...(await eslint.lintFiles([file])));
-  } catch (error) {
-    const message = String(error?.message ?? error).split('\n')[0];
-    const rule = /Rule: "([^"]+)"/.exec(String(error?.message ?? ''))?.[1] ?? 'unknown';
-    results.push({ filePath: path.resolve(file), messages: [{ ruleId: 'crash', fatal: true, severity: 2, line: 0, column: 0, message: `${rule}: ${message}` }] });
+  const without = [];
+  const crashes = [];
+  for (;;) {
+    try {
+      const [result] = await linterWithout(without).lintFiles([file]);
+      results.push(crashes.length ? { ...result, messages: [...crashes, ...result.messages] } : result);
+      break;
+    } catch (error) {
+      const text = String(error?.message ?? error);
+      const message = text.split('\n')[0];
+      const rule = /Rule: "([^"]+)"/.exec(text)?.[1];
+      if (!rule || without.includes(rule)) {
+        results.push({ filePath: path.resolve(file), messages: [crash(`${rule ?? 'unknown'}: ${message}`, true)] });
+        break;
+      }
+      without.push(rule);
+      crashes.push(crash(`${rule}: ${message}`, false));
+    }
   }
 }
 process.stdout.write(JSON.stringify(results));
