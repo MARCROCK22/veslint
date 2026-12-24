@@ -26,11 +26,11 @@ const nuea_bitwise_operators = ['&', '^', '|']
 
 const nuea_maximum_depth = 5
 
-const nuea_syntax_kind_get_accessor = u32(179)
-const nuea_syntax_kind_property_signature = u32(173)
-const nuea_syntax_kind_variable_declaration = u32(262)
-const nuea_syntax_kind_mapped_type = u32(202)
-const nuea_syntax_kind_type_literal = u32(189)
+const nuea_syntax_kind_get_accessor = u32(178)
+const nuea_syntax_kind_property_signature = u32(172)
+const nuea_syntax_kind_variable_declaration = u32(261)
+const nuea_syntax_kind_mapped_type = u32(201)
+const nuea_syntax_kind_type_literal = u32(188)
 
 // NueaState is what the rule keeps while it lints a file.
 struct NueaState {

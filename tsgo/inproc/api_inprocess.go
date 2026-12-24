@@ -101,7 +101,7 @@ func (p *InProcess) Files() *InProcessFiles {
 	return p.files
 }
 
-// Request answers a request as SyncConn.handleRequest and MessagePackProtocol write it: the
+// Request answers a request as SyncConn.handleRequest and TupleProtocol write it: the
 // message type (MessageTypeResponse or MessageTypeError) and the payload. A panic is an error
 // whose payload is "panic: <value>\n<stack>", as the stdio server sends it. MessageTypeUnknown
 // means that the stdio server would have failed writing the answer and closed the connection.
@@ -394,47 +394,46 @@ func inProcessJoin(dir string, name string) string {
 // workers have: a program hands out several checkers (its checker pool does), each with its own
 // types. The session keeps its types and signatures by project, since their ids are those of the
 // checker that made them (registerType), so a worker's requests name a project of their own: the
-// project's id, veslintWorkerSeparator and the worker's number. HandleRequest gives that name to
-// the project of each request of a worker (veslintTagProject, a line veslint's build patches into
-// session.go, see tsgo/inproc/session.patch); getProject looks the project up by its id
-// (veslintProject), setupChecker answers with the worker's checker (veslintWorkerOf), and
-// registerSymbol keeps the project's id as a symbol's canonical project, so that the answers are
-// the ones the session's own checker gives. A type or signature handle is then never resolved by
-// another checker than the one that made it.
+// project's handle with the worker's number in its high bits (veslintWorkerProject). HandleRequest
+// gives that handle to the project of each request of a worker (veslintTagProject, a line veslint's
+// build patches into session.go, see tsgo/inproc/session.patch); getProject looks the project up by
+// its own handle (veslintProject), setupChecker answers with the worker's checker (veslintWorkerOf),
+// and registerSymbol keeps the project's own handle as a symbol's canonical project, so that the
+// answers are the ones the session's own checker gives. A type or signature handle is then never
+// resolved by another checker than the one that made it.
 
-// veslintWorkerSeparator cannot be in a project's id, which is a path or a name made of letters.
-const veslintWorkerSeparator = "\x00"
+// veslintWorkerShift is where the worker's number starts in a project handle. TypeScript numbers the
+// projects of a process from 1 (project.NewProject), far below it.
+const veslintWorkerShift = 48
 
 type veslintWorkerKey struct{}
 
 // veslintProject is the project of a project handle that may name a worker.
-func veslintProject(id project.ID) project.ID {
-	if i := strings.IndexByte(string(id), 0); i >= 0 {
-		return id[:i]
-	}
-	return id
+func veslintProject(handle project.Handle) project.Handle {
+	return handle & (1<<veslintWorkerShift - 1)
 }
 
 // veslintWorkerOf is the worker a project handle names, or 0.
-func veslintWorkerOf(id project.ID) int {
-	i := strings.IndexByte(string(id), 0)
-	if i < 0 {
-		return 0
+func veslintWorkerOf(handle project.Handle) int {
+	return int(handle >> veslintWorkerShift)
+}
+
+// veslintWorkerProject is the handle the requests of `worker` name a project with: the project's own
+// without a worker, and for no project (0).
+func veslintWorkerProject(handle project.Handle, worker int) project.Handle {
+	if worker <= 0 || handle == 0 {
+		return handle
 	}
-	worker, err := strconv.Atoi(string(id[i+1:]))
-	if err != nil || worker < 0 {
-		return 0
-	}
-	return worker
+	return veslintProject(handle) | project.Handle(worker)<<veslintWorkerShift
 }
 
 var (
-	projectIDType      = reflect.TypeFor[project.ID]()
+	projectHandleType  = reflect.TypeFor[project.Handle]()
 	projectFieldsMu    sync.RWMutex
 	projectFieldByType = map[reflect.Type][]int{}
 )
 
-// projectField is the index of the field `Project` of type project.ID of the parameters of a
+// projectField is the index of the field `Project` of type project.Handle of the parameters of a
 // request, or nil when they have none.
 func projectField(t reflect.Type) []int {
 	projectFieldsMu.RLock()
@@ -443,7 +442,7 @@ func projectField(t reflect.Type) []int {
 	if ok {
 		return index
 	}
-	if field, found := t.FieldByName("Project"); found && field.Type == projectIDType {
+	if field, found := t.FieldByName("Project"); found && field.Type == projectHandleType {
 		index = field.Index
 	}
 	projectFieldsMu.Lock()
@@ -459,31 +458,29 @@ func veslintTagProject(ctx context.Context, params any) {
 		return
 	}
 	// The parameters of the requests a lint sends most, without reflection.
-	var id *project.ID
+	var handle *project.Handle
 	switch p := params.(type) {
 	case *GetTypeAtLocationsParams:
-		id = &p.Project
+		handle = &p.Project
 	case *GetSymbolsAtLocationsParams:
-		id = &p.Project
+		handle = &p.Project
 	case *GetPropertyOfTypeParams:
-		id = &p.Project
+		handle = &p.Project
 	case *GetSignaturesOfTypeParams:
-		id = &p.Project
+		handle = &p.Project
 	case *CheckerTypeParams:
-		id = &p.Project
+		handle = &p.Project
 	case *GetTypePropertyParams:
-		id = &p.Project
+		handle = &p.Project
 	case *GetSignaturePropertyParams:
-		id = &p.Project
+		handle = &p.Project
 	case *GetContextualTypeParams:
-		id = &p.Project
+		handle = &p.Project
 	case *IsTypeAssignableToParams:
-		id = &p.Project
+		handle = &p.Project
 	}
-	if id != nil {
-		if *id != "" {
-			*id += project.ID(veslintWorkerSeparator + strconv.Itoa(worker))
-		}
+	if handle != nil {
+		*handle = veslintWorkerProject(*handle, worker)
 		return
 	}
 	value := reflect.ValueOf(params)
@@ -495,19 +492,21 @@ func veslintTagProject(ctx context.Context, params any) {
 		return
 	}
 	field, err := value.Elem().FieldByIndexErr(index)
-	if err != nil || field.String() == "" || !field.CanSet() {
+	if err != nil || !field.CanSet() {
 		return
 	}
-	field.SetString(field.String() + veslintWorkerSeparator + strconv.Itoa(worker))
+	field.SetUint(uint64(veslintWorkerProject(project.Handle(field.Uint()), worker)))
 }
 
-// veslintNodeHandle is the handle nodeHandleFrom gives a node, `index.kind.path`, without the cost
-// of fmt.Sprintf: every declaration of every symbol of an answer has one.
-func veslintNodeHandle(index uint32, kind ast.Kind, path tspath.PathKey) NodeHandle {
-	b := make([]byte, 0, 16+len(path))
+// veslintNodeHandle is the handle nodeHandleFrom gives a node, `index.kind.#fileID.path`, without the
+// cost of fmt.Sprintf: every declaration of every symbol of an answer has one.
+func veslintNodeHandle(index uint32, kind ast.Kind, fileID uint64, path tspath.PathKey) NodeHandle {
+	b := make([]byte, 0, 32+len(path))
 	b = strconv.AppendUint(b, uint64(index), 10)
 	b = append(b, '.')
 	b = strconv.AppendInt(b, int64(kind), 10)
+	b = append(b, '.', '#')
+	b = strconv.AppendUint(b, fileID, 10)
 	b = append(b, '.')
 	b = append(b, path...)
 	return NodeHandle(b)

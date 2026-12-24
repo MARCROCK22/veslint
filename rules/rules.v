@@ -10,7 +10,7 @@ import jsregexp
 import refa
 import time
 import tsparse
-import tsgo { Client, CompilerOptions, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
+import tsgo { Client, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
 import treesitter { Ident, Parser, TokenEnds, children, first_named_child, named_children, node_end, node_field, node_kind, node_start, root_node, token_ends, tree_has_error }
 import offsets
 import os
@@ -8488,13 +8488,14 @@ mut:
 	syntax_baseline int = -1
 	// rows_from_typescript: the file's rows are TypeScript's parse (parser_source.v).
 	rows_from_typescript                    bool
-	no_implicit_this                        bool // isStrictCompilerOptionEnabled(…, 'noImplicitThis') of the project
-	strict_null_checks                      bool // isStrictCompilerOptionEnabled(…, 'strictNullChecks') of the project
-	no_unchecked_indexed_access             bool // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
-	no_property_access_from_index_signature bool // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
-	exact_optional_property_types           bool // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
-	decorator_metadata                      bool // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
-	project                                 string
+	no_implicit_this                        bool   // isStrictCompilerOptionEnabled(…, 'noImplicitThis') of the project
+	strict_null_checks                      bool   // isStrictCompilerOptionEnabled(…, 'strictNullChecks') of the project
+	no_unchecked_indexed_access             bool   // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
+	no_property_access_from_index_signature bool   // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
+	exact_optional_property_types           bool   // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
+	decorator_metadata                      bool   // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
+	project                                 u64    // the project's handle, which the requests take
+	project_id                              string // its id: the path of its tsconfig
 	src                                     string
 	tokens                                  TokenEnds                          // token ends of the file (per file)
 	node_index                              treesitter.NodeIndex               // nodes of the file by kind (per file)
@@ -8713,11 +8714,14 @@ pub fn (mut c Checker) share_declaration_asts(asts &DeclarationAsts) {
 	c.shared_asts = asts
 }
 
-pub fn new_checker(client &Client, snapshot int, project string, options CompilerOptions) !&Checker {
+// new_checker is a checker for the files of a project of the snapshot.
+pub fn new_checker(client &Client, snapshot int, project tsgo.ProjectResponse) !&Checker {
+	options := project.compiler_options()
 	mut checker := &Checker{
 		client:                                  client
 		snapshot:                                snapshot
-		project:                                 project
+		project:                                 project.handle
+		project_id:                              project.id
 		no_implicit_this:                        options.no_implicit_this_enabled()
 		strict_null_checks:                      options.strict_null_checks_enabled()
 		no_unchecked_indexed_access:             options.no_unchecked_indexed_access_enabled()
@@ -8849,7 +8853,8 @@ fn (mut c Checker) make_snapshot() ! {
 	for p in snap.projects {
 		if tsgo.path_key(p.id) == key || tsgo.path_key(p.config_file_name) == key {
 			c.snapshot = snap.snapshot
-			c.project = p.id
+			c.project = p.handle
+			c.project_id = p.id
 			c.snapshot_tsconfig = ''
 			c.snapshot_made = true
 			return

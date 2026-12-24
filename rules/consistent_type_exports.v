@@ -18,7 +18,7 @@ const cte_messages = {
 // of a SourceFile.
 const cte_symbol_flag_alias = u32(2097152)
 const cte_symbol_flag_property = u32(4)
-const cte_kind_source_file = u32(308)
+const cte_kind_source_file = u32(307)
 
 struct CteOptions {
 	fix_mixed_exports_with_inline_type_specifier bool

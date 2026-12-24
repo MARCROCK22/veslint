@@ -749,7 +749,7 @@ else
 	ko "--rule warns about unanalyzed nodes"
 	cat "$TMP/deep.err"
 fi
-# tsgo 7.0.2 panicked on the empty array literals whose type is the empty tuple; 7.1.0-beta answers
+# tsgo 7.0.2 panicked on the empty array literals whose type is the empty tuple; 7.1.2 answers
 # them, so their fixtures are analyzed whole.
 : > "$TMP/empty-tuple.err"
 ./veslint --rule @typescript-eslint/no-unsafe-assignment \
@@ -1631,7 +1631,7 @@ sandbox() {
 }
 
 expect_error "missing binary" "make deps" "$(sandbox missing)" app.ts
-expect_error "different version" "\`Version 7.1.0-beta\` was expected" "$(sandbox version-mismatch)" app.ts
+expect_error "different version" "\`Version 7.1.2\` was expected" "$(sandbox version-mismatch)" app.ts
 # The version check has the timeout of a request: a binary that never answers `--version`, or that
 # answers and does not exit, is killed (the check for fake tsgo processes below finds it otherwise).
 expect_error "timeout of a --version that never answers" "--version\` did not finish within" \

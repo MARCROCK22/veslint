@@ -912,7 +912,7 @@ fn (mut c Checker) poc_includes_type(v PocNode, flag u32) !bool {
 }
 
 // MAYBE_UNDEFINED_FLAGS of typescript-eslint 8.72: Any, Unknown, InstantiableNonPrimitive,
-// Undefined and Void (TypeScript 7.1.0-beta values).
+// Undefined and Void (TypeScript 7.1.2 values).
 const poc_maybe_undefined_flags = type_flag_any | type_flag_unknown | u32(117964800) | type_flag_undefined | type_flag_void
 
 // poc_valid_last ports isValidAndLastChainOperand and isValidOrLastChainOperand, on the constrained

@@ -10,7 +10,7 @@ import treesitter { node_field, node_kind }
 // of tsgo's AST of the file (SyNode); the handle of a requested tree-sitter node leads to its
 // counterpart in the file being linted.
 
-// TypeScript 7.1.0-beta's SyntaxKind of the nodes the rules look at (dist/enums/syntaxKind.enum.js).
+// TypeScript 7.1.2's SyntaxKind of the nodes the rules look at (enums/syntaxKind.js).
 const sy_kind_numeric_literal = u32(8)
 const sy_kind_string_literal = u32(10)
 const sy_kind_no_substitution_template_literal = u32(14)
@@ -20,26 +20,26 @@ const sy_kind_export_keyword = u32(94)
 const sy_kind_false_keyword = u32(96)
 const sy_kind_true_keyword = u32(111)
 const sy_kind_declare_keyword = u32(137)
-const sy_kind_computed_property_name = u32(169)
-const sy_kind_decorator = u32(172)
-const sy_kind_array_literal_expression = u32(211)
-const sy_kind_object_literal_expression = u32(212)
-const sy_kind_property_access_expression = u32(213)
-const sy_kind_call_expression = u32(215)
-const sy_kind_parenthesized_expression = u32(219)
-const sy_kind_spread_element = u32(232)
-const sy_kind_class_expression = u32(233)
-const sy_kind_as_expression = u32(236)
-const sy_kind_non_null_expression = u32(237)
-const sy_kind_satisfies_expression = u32(240)
-const sy_kind_variable_declaration = u32(262)
-const sy_kind_class_declaration = u32(265)
-const sy_kind_export_assignment = u32(279)
-const sy_kind_property_assignment = u32(304)
-const sy_kind_shorthand_property_assignment = u32(305)
-const sy_kind_spread_assignment = u32(306)
+const sy_kind_computed_property_name = u32(168)
+const sy_kind_decorator = u32(171)
+const sy_kind_array_literal_expression = u32(210)
+const sy_kind_object_literal_expression = u32(211)
+const sy_kind_property_access_expression = u32(212)
+const sy_kind_call_expression = u32(214)
+const sy_kind_parenthesized_expression = u32(218)
+const sy_kind_spread_element = u32(231)
+const sy_kind_class_expression = u32(232)
+const sy_kind_as_expression = u32(235)
+const sy_kind_non_null_expression = u32(236)
+const sy_kind_satisfies_expression = u32(239)
+const sy_kind_variable_declaration = u32(261)
+const sy_kind_class_declaration = u32(264)
+const sy_kind_export_assignment = u32(278)
+const sy_kind_property_assignment = u32(303)
+const sy_kind_shorthand_property_assignment = u32(304)
+const sy_kind_spread_assignment = u32(305)
 
-// NodeFlags.Const (dist/enums/nodeFlags.enum.js).
+// NodeFlags.Const (enums/nodeFlags.js).
 const sy_node_flag_const = u32(2)
 
 // The seyfert base classes that carry the command lifecycle (COMMAND_BASES).
@@ -114,14 +114,14 @@ fn (n SyNode) has_modifier(kind u32) bool {
 	return n.list('modifiers').any(it.kind() == kind)
 }
 
-// sy_node_of_handle is the node of a tsgo handle (`index.kind.path`).
+// sy_node_of_handle is the node of a tsgo handle (tsgo.handle_path).
 fn (mut c Checker) sy_node_of_handle(handle string) !SyNode {
 	if handle == '' {
 		return SyNode{}
 	}
 	return SyNode{
 		tree:  c.declaration_ast(handle_path(handle))!
-		index: handle.all_before('.').int()
+		index: tsgo.handle_index(handle)
 	}
 }
 

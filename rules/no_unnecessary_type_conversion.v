@@ -14,7 +14,7 @@ const nutc_messages = {
 	'unnecessaryTypeConversion': '{{violation}} does not change the type or value of the {{type}}.'
 }
 
-// TypeFlags.EnumLike (Enum | EnumLiteral) and SymbolFlags.EnumMember of TypeScript 7.1.0-beta.
+// TypeFlags.EnumLike (Enum | EnumLiteral) and SymbolFlags.EnumMember of TypeScript 7.1.2.
 const nutc_enum_like = u32(98304)
 const nutc_symbol_flag_enum_member = u32(8)
 

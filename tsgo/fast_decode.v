@@ -532,7 +532,7 @@ fn (mut r FastReader) symbol_reference() !SymbolReference {
 	mut kind := 0
 	mut file := SourceFileDescriptor{}
 	mut snapshot := 0
-	mut project := ''
+	mut project := u64(0)
 	mut id := i64(0)
 	if r.open_object()! {
 		for {
@@ -540,7 +540,7 @@ fn (mut r FastReader) symbol_reference() !SymbolReference {
 				'kind' { kind = r.int_value()! }
 				'file' { file = r.file_descriptor()! }
 				'snapshot' { snapshot = r.int_value()! }
-				'project' { project = r.string()! }
+				'project' { project = u64(r.integer()!) }
 				'id' { id = r.integer()! }
 				else { r.skip()! }
 			}
