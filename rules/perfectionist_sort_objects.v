@@ -12,7 +12,7 @@ import time
 // `perfectionist` settings and the fixes.
 
 const pfob_messages = {
-	'unexpectedObjectsDependencyOrder': 'Expected dependency "{{right}}" to come before "{{nodeDependentOnRight}}".'
+	'unexpectedObjectsDependencyOrder':  'Expected dependency "{{right}}" to come before "{{nodeDependentOnRight}}".'
 	'missedSpacingBetweenObjectMembers': 'Missed spacing between "{{left}}" and "{{right}}".'
 	'extraSpacingBetweenObjectMembers':  'Extra spacing between "{{left}}" and "{{right}}".'
 	'unexpectedObjectsGroupOrder':       'Expected "{{right}}" ({{rightGroup}}) to come before "{{left}}" ({{leftGroup}}).'
@@ -117,8 +117,8 @@ fn (ctx &PfContext) pfob_matched_context_options(node int, properties []int, mat
 		}
 		if !ctx.pf_matches_scoped_expressions(condition['declarationMatchesPattern'] or { no_option },
 			parent_nodes, [.variable_declarator, .property], fn (ctx &PfContext, node int) []string {
-			return [pfob_name(ctx, node)]
-		})! {
+				return [pfob_name(ctx, node)]
+			})! {
 			continue
 		}
 		has_only_numeric_keys := !is_destructured

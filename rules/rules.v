@@ -1525,7 +1525,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
 	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
 	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums,
-	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators, perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules]
+	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators,
+	perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props,
+	perfectionist_sort_objects, perfectionist_sort_modules]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1846,7 +1848,9 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
 	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
 	perfectionist_sort_interfaces, perfectionist_sort_object_types, perfectionist_sort_enums,
-	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators, perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules]
+	perfectionist_sort_variable_declarations, perfectionist_sort_arrays, perfectionist_sort_decorators,
+	perfectionist_sort_constructor_parameters, perfectionist_sort_jsx_props,
+	perfectionist_sort_objects, perfectionist_sort_modules]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3011,10 +3015,10 @@ pub const default_options = {
 	perfectionist_sort_variable_declarations:               '[]'
 	perfectionist_sort_arrays:                              '[]'
 	perfectionist_sort_decorators:                          '[]'
-	perfectionist_sort_constructor_parameters: '[]'
-	perfectionist_sort_jsx_props: '[]'
-	perfectionist_sort_objects: '[]'
-	perfectionist_sort_modules: '[]'
+	perfectionist_sort_constructor_parameters:              '[]'
+	perfectionist_sort_jsx_props:                           '[]'
+	perfectionist_sort_objects:                             '[]'
+	perfectionist_sort_modules:                             '[]'
 }
 
 // Finding is a problem a rule found at a node.

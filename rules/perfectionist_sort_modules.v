@@ -161,7 +161,8 @@ fn (mut ctx PfContext) pfmo_analyze_module(mut c Checker, root C.vt_node, body [
 		match t.typ(node) {
 			.export_default_declaration, .export_named_declaration, .ts_interface_declaration,
 			.ts_type_alias_declaration, .function_declaration, .ts_module_declaration,
-			.variable_declaration, .ts_declare_function, .ts_enum_declaration, .class_declaration {}
+			.variable_declaration, .ts_declare_function, .ts_enum_declaration, .class_declaration {
+			}
 			.ts_import_equals_declaration, .expression_statement, .ts_export_assignment,
 			.do_while_statement, .labeled_statement, .return_statement, .switch_statement,
 			.while_statement, .for_in_statement, .for_of_statement, .throw_statement,
@@ -260,9 +261,9 @@ fn (mut ctx PfContext) pfmo_analyze_module(mut c Checker, root C.vt_node, body [
 		true)
 	ctx.pf_report_all_errors_full(nodes, sorted, sorted_excluding_disabled, options, pfmo_message_ids,
 		PfReportExtras{
-		dependencies:    dependencies
-		newlines_getter: pf_overload_signature_newlines_getter(implementation_of, options)
-	})!
+			dependencies:    dependencies
+			newlines_getter: pf_overload_signature_newlines_getter(implementation_of, options)
+		})!
 }
 
 // pfmo_node_details ports computeNodeDetails.
@@ -592,8 +593,11 @@ fn pfmo_is_type_reference_name(t &estree.EsTree, identifier int) bool {
 // pfmo_is_in_relevant_class_context ports isInRelevantClassContext: none of the class members around
 // the identifier runs later than the class.
 fn pfmo_is_in_relevant_class_context(t &estree.EsTree, identifier int, max_parent int) bool {
-	elements := pf_parent_nodes_with_types(t, identifier, max_parent, [.property_definition,
-		.accessor_property, .method_definition], false)
+	elements := pf_parent_nodes_with_types(t, identifier, max_parent, [
+		.property_definition,
+		.accessor_property,
+		.method_definition,
+	], false)
 	return elements.all(pfmo_is_class_element_relevant(t, it, identifier))
 }
 
@@ -853,8 +857,8 @@ fn (ctx &PfContext) pfmo_usage(tree &ScopeTree, nodes []PfSortingNode, use_exper
 	if use_experimental {
 		usage.dependencies.pf_populate_dependencies(nodes, ctx.pf_dependencies_by_sorting_node(tree,
 			nodes, PfDependencyComputers{
-			additional: pfmo_additional_dependencies(ctx.t, tree, nodes)
-		}))
+				additional: pfmo_additional_dependencies(ctx.t, tree, nodes)
+			}))
 	} else {
 		for sorting_node in nodes {
 			mut soft := []string{}

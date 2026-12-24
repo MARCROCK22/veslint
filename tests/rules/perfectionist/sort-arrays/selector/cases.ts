@@ -11,6 +11,7 @@ export const sortedComments = [
   'b', // b
   // a
   'a',
+  'zz',
   // eslint-disable-next-line perfectionist/sort-arrays
   'z',
   'c',

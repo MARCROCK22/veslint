@@ -22,6 +22,7 @@ export const comments = {
   b: 1,
   /** a */
   a: 2, // after a
+  zz: 0,
   // eslint-disable-next-line perfectionist/sort-objects
   z: 3,
   d: 4,

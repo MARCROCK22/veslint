@@ -15,9 +15,8 @@ tests/rules/perfectionist/sort-enums/cases.ts:39:3	perfectionist/sort-enums	unex
 tests/rules/perfectionist/sort-enums/cases.ts:42:31	perfectionist/sort-enums	unexpectedEnumsOrder	Expected "a" to come before "b".
 tests/rules/perfectionist/sort-enums/cases.ts:43:40	perfectionist/sort-enums	unexpectedEnumsOrder	Expected "a" to come before "b".
 tests/rules/perfectionist/sort-enums/cases.ts:49:3	perfectionist/sort-enums	unexpectedEnumsOrder	Expected "a" to come before "b".
-tests/rules/perfectionist/sort-enums/cases.ts:50:3	eslint	warning	Unused eslint-disable directive (no problems were reported from 'perfectionist/sort-enums').	warning
-tests/rules/perfectionist/sort-enums/cases.ts:52:3	perfectionist/sort-enums	unexpectedEnumsOrder	Expected "d" to come before "zero".
-tests/rules/perfectionist/sort-enums/cases.ts:53:3	perfectionist/sort-enums	unexpectedEnumsOrder	Expected "c" to come before "d".
+tests/rules/perfectionist/sort-enums/cases.ts:53:3	perfectionist/sort-enums	unexpectedEnumsOrder	Expected "d" to come before "zero".
+tests/rules/perfectionist/sort-enums/cases.ts:54:3	perfectionist/sort-enums	unexpectedEnumsOrder	Expected "c" to come before "d".
 tests/rules/perfectionist/sort-enums/configuration-if/cases.ts:2:27	perfectionist/sort-enums	unexpectedEnumsOrder	Expected "yyyyyyyy" to come before "x".
 tests/rules/perfectionist/sort-enums/configuration-if/cases.ts:3:24	perfectionist/sort-enums	unexpectedEnumsOrder	Expected "a" to come before "z".
 tests/rules/perfectionist/sort-enums/groups/cases.ts:5:3	perfectionist/sort-enums	unexpectedEnumsGroupOrder	Expected "b" (unknown) to come before "aDoc" (docs).

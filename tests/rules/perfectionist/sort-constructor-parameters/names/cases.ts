@@ -26,6 +26,7 @@ class Decorated {
     // b
     @B() b: string,
     /* a */ @A @B private a: string, // after a
+    zz: string,
     // eslint-disable-next-line perfectionist/sort-constructor-parameters
     d: string,
     c: string,
