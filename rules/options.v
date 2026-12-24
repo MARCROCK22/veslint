@@ -585,6 +585,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		vue_no_deprecated_html_elements { vndhe_options(options)! }
 		unicorn_string_content { untxsc_options(options)! }
 		unicorn_prefer_named_character_references { untxnc_options(options)! }
+		unicorn_number_literal_case { untxnl_options(options)! }
+		unicorn_numeric_separators_style { untxns_options(options)! }
 		else { return false }
 	}
 	return true

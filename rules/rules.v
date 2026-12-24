@@ -1211,6 +1211,12 @@ pub const unicorn_prefer_escaped_irregular_whitespace = 'unicorn/prefer-escaped-
 pub const unicorn_prefer_short_escape_sequences = 'unicorn/prefer-short-escape-sequences'
 pub const unicorn_prefer_named_character_references = 'unicorn/prefer-named-character-references'
 pub const unicorn_no_magic_escape_sequences = 'unicorn/no-magic-escape-sequences'
+pub const unicorn_prefer_unicode_code_point_escapes = 'unicorn/prefer-unicode-code-point-escapes'
+pub const unicorn_number_literal_case = 'unicorn/number-literal-case'
+pub const unicorn_numeric_separators_style = 'unicorn/numeric-separators-style'
+pub const unicorn_no_useless_concat = 'unicorn/no-useless-concat'
+pub const unicorn_no_useless_template_literals = 'unicorn/no-useless-template-literals'
+pub const unicorn_no_incorrect_template_string_interpolation = 'unicorn/no-incorrect-template-string-interpolation'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1591,10 +1597,12 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
 	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
 	no_unsafe_class_instance_assignment, no_unsafe_operand, no_unused_destructure_type_properties,
-	vue_no_deprecated_html_elements, vue_no_dollar_el,
-	unicorn_string_content, unicorn_prefer_literal_ascii,
-	unicorn_prefer_escaped_irregular_whitespace, unicorn_prefer_short_escape_sequences,
-	unicorn_prefer_named_character_references, unicorn_no_magic_escape_sequences]
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_string_content,
+	unicorn_prefer_literal_ascii, unicorn_prefer_escaped_irregular_whitespace,
+	unicorn_prefer_short_escape_sequences, unicorn_prefer_named_character_references,
+	unicorn_no_magic_escape_sequences, unicorn_prefer_unicode_code_point_escapes,
+	unicorn_number_literal_case, unicorn_numeric_separators_style, unicorn_no_useless_concat,
+	unicorn_no_useless_template_literals, unicorn_no_incorrect_template_string_interpolation]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1931,10 +1939,12 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
 	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
 	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
-	vue_no_deprecated_html_elements, vue_no_dollar_el,
-	unicorn_string_content, unicorn_prefer_literal_ascii,
-	unicorn_prefer_escaped_irregular_whitespace, unicorn_prefer_short_escape_sequences,
-	unicorn_prefer_named_character_references, unicorn_no_magic_escape_sequences]
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_string_content,
+	unicorn_prefer_literal_ascii, unicorn_prefer_escaped_irregular_whitespace,
+	unicorn_prefer_short_escape_sequences, unicorn_prefer_named_character_references,
+	unicorn_no_magic_escape_sequences, unicorn_prefer_unicode_code_point_escapes,
+	unicorn_number_literal_case, unicorn_numeric_separators_style, unicorn_no_useless_concat,
+	unicorn_no_incorrect_template_string_interpolation]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3153,6 +3163,12 @@ pub const default_options = {
 	unicorn_prefer_short_escape_sequences:                  '[]'
 	unicorn_prefer_named_character_references:              '[{"checkStrings":false}]'
 	unicorn_no_magic_escape_sequences:                      '[]'
+	unicorn_prefer_unicode_code_point_escapes:              '[]'
+	unicorn_number_literal_case:                            '[{"hexadecimalValue":"uppercase"}]'
+	unicorn_numeric_separators_style:                       '[{"onlyIfContainsSeparator":false,"binary":{"minimumDigits":0,"groupLength":4},"octal":{"minimumDigits":0,"groupLength":4},"hexadecimal":{"minimumDigits":0,"groupLength":2},"number":{"minimumDigits":5,"groupLength":3}}]'
+	unicorn_no_useless_concat:                              '[]'
+	unicorn_no_useless_template_literals:                   '[]'
+	unicorn_no_incorrect_template_string_interpolation:     '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4565,6 +4581,12 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_short_escape_sequences { untxse_messages }
 		unicorn_prefer_named_character_references { untxnc_messages }
 		unicorn_no_magic_escape_sequences { untxme_messages }
+		unicorn_prefer_unicode_code_point_escapes { untxcp_messages }
+		unicorn_number_literal_case { untxnl_messages }
+		unicorn_numeric_separators_style { untxns_messages }
+		unicorn_no_useless_concat { untxuc_messages }
+		unicorn_no_useless_template_literals { untxtl_messages }
+		unicorn_no_incorrect_template_string_interpolation { untxti_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8511,6 +8533,7 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		vue_no_dollar_el {
 			return c.lint_vue_no_dollar_el(root, abs_path, mut stats)!
+		}
 		unicorn_string_content {
 			return c.lint_unicorn_string_content(root, abs_path, mut stats)!
 		}
@@ -8528,6 +8551,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_no_magic_escape_sequences {
 			return c.lint_unicorn_no_magic_escape_sequences(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_unicode_code_point_escapes {
+			return c.lint_unicorn_prefer_unicode_code_point_escapes(root, abs_path, mut stats)!
+		}
+		unicorn_number_literal_case {
+			return c.lint_unicorn_number_literal_case(root, abs_path, mut stats)!
+		}
+		unicorn_numeric_separators_style {
+			return c.lint_unicorn_numeric_separators_style(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_concat {
+			return c.lint_unicorn_no_useless_concat(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_template_literals {
+			return c.lint_unicorn_no_useless_template_literals(root, abs_path, mut stats)!
+		}
+		unicorn_no_incorrect_template_string_interpolation {
+			return c.lint_unicorn_no_incorrect_template_string_interpolation(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

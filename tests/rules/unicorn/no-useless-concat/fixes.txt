@@ -1,0 +1,8 @@
+tests/rules/unicorn/no-useless-concat/cases.ts:7:42	eslint	fatal	Parsing error: Octal escape sequences are not allowed. Use the syntax '\\x01'.
+tests/rules/unicorn/no-useless-concat/crlf/cases.ts:3:9	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	45	62	`é\r\n${foo}b`	end	3	10
+tests/rules/unicorn/no-useless-concat/crlf/cases.ts:4:22	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	82	98	`c\r\n${foo}`	end	4	23
+tests/rules/unicorn/no-useless-concat/crlf/cases.ts:6:22	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	118	127	'ab'	end	6	23
+tests/rules/unicorn/no-useless-concat/jsx/cases.tsx:2:32	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	54	63	'ab'	end	2	33
+tests/rules/unicorn/no-useless-concat/jsx/cases.tsx:2:55	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	77	86	'ab'	end	2	56
+tests/rules/unicorn/no-useless-concat/jsx/cases.tsx:2:67	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	89	98	'ab'	end	2	68
+tests/rules/unicorn/no-useless-concat/jsx/cases.tsx:2:79	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	101	115	`a${foo}`	end	2	80

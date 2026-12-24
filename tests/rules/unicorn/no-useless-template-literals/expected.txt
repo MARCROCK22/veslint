@@ -1,0 +1,20 @@
+tests/rules/unicorn/no-useless-template-literals/cases.ts:14:27	eslint	fatal	Parsing error: Octal escape sequences are not allowed. Use the syntax '\\x01'.
+tests/rules/unicorn/no-useless-template-literals/crlf/cases.ts:2:18	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/crlf/cases.ts:5:18	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/crlf/cases.ts:7:18	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/directives/cases.ts:1:1	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/directives/cases.ts:2:1	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/directives/cases.ts:4:1	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/directives/cases.ts:5:1	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/directives/cases.ts:6:1	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/directives/cases.ts:8:1	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/directives/cases.ts:10:2	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/directives/cases.ts:11:2	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/directives/cases.ts:14:3	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/jsx/cases.tsx:3:24	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/jsx/cases.tsx:3:48	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/jsx/cases.tsx:3:59	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/jsx/cases.tsx:3:70	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/jsx/cases.tsx:3:82	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/jsx/cases.tsx:4:28	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
+tests/rules/unicorn/no-useless-template-literals/jsx/cases.tsx:4:44	unicorn/no-useless-template-literals	no-useless-template-literals	Do not use unnecessary template literal expressions.
