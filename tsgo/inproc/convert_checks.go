@@ -351,7 +351,16 @@ func (c *syntaxChecker) children(node *ast.Node, pattern bool) bool {
 		return c.child(node.Type())
 	case ast.KindImportType:
 		n := node.AsImportTypeNode()
-		return c.importAttributes(n.Attributes) || c.child(n.Argument) || c.typeArguments(n.TypeArguments)
+		// The attributes are converted as the properties of an object, by their name and value: any
+		// expression is a value there.
+		if n.Attributes != nil {
+			for _, attribute := range n.Attributes.AsImportAttributes().Attributes.Nodes {
+				if c.child(attribute.Name(), attribute.AsImportAttribute().Value) {
+					return true
+				}
+			}
+		}
+		return c.child(n.Argument) || c.typeArguments(n.TypeArguments)
 	}
 	return node.ForEachChild(func(child *ast.Node) bool { return c.convert(child, false) })
 }
