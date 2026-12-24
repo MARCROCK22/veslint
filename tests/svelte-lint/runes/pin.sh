@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pin.sh: pins expected.txt, what ESLint 10.15.0 + svelte-eslint-parser 1.10.1 + typescript-eslint
+# pin.sh: pins expected.txt, what ESLint 10.15.0 + svelte-eslint-parser 1.13.0 + typescript-eslint
 # 8.72.2 give for the .svelte files of this directory with each JSON configuration (its rules and
 # its parserOptions.svelteFeatures / svelteConfig; svelte.config.js says runes: false): one
 # `<config>: <line>` per problem, as `veslint --config <config>.json --fixes` prints it. The "Svelte files"

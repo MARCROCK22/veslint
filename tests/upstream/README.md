@@ -587,7 +587,7 @@ alone, in place) and lints the `lints` again: all of them give what their test e
 (`tests/upstream/svelte/known.txt` would list those that do not), also with svelte 5.57.3. It
 takes about 45 seconds and 1.5 GB.
 
-They need the clone and the packages of the tests (svelte 5.56.0 and the rest as the monorepo's
+They need the clone and the packages of the tests (svelte 5.63.0 and the rest as the monorepo's
 lockfile has them; ESLint 10.15.0, typescript-eslint 8.72.2 and TypeScript 6.0.3 instead of
 9.39.1, 8.57.0 and 5.9.3):
 
@@ -597,7 +597,7 @@ mkdir -p build/upstream/svelte-deps && cd build/upstream/svelte-deps
 # package.json: {"private": true, "dependencies": {"@typescript-eslint/parser": "8.72.2",
 #   "eslint": "10.15.0", "eslint-plugin-svelte": "3.24.1", "globals": "16.4.0", "less": "4.4.2",
 #   "postcss-nested": "7.0.2", "sass": "1.93.2", "semver": "7.7.3", "stylus": "0.64.0",
-#   "svelte": "5.56.0", "svelte-eslint-parser": "1.10.1", "svelte-i18n": "4.0.1",
+#   "svelte": "5.63.0", "svelte-eslint-parser": "1.13.0", "svelte-i18n": "4.0.1",
 #   "typescript": "6.0.3", "yaml": "2.9.0"}}
 npm install --ignore-scripts --no-audit --no-fund
 cd ../../..

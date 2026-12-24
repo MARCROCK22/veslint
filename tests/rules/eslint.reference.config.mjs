@@ -5,7 +5,7 @@
 // files: with its default options or, in a subdirectory with options.json, with those. A .vue file is
 // read as a Vue project reads it: vue-eslint-parser 10.4.2 with typescript-eslint's parser and
 // eslint-plugin-vue 10.12.1's processor (build/upstream/vue-deps); a .svelte file as a Svelte project
-// reads it: svelte-eslint-parser 1.10.1 with typescript-eslint's parser and eslint-plugin-svelte
+// reads it: svelte-eslint-parser 1.13.0 with typescript-eslint's parser and eslint-plugin-svelte
 // 3.24.1's processor (build/upstream/svelte-deps).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
