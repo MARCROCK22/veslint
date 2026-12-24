@@ -1,8 +1,8 @@
 {
   "private": true,
   "dependencies": {
-    "@typescript-eslint/parser": "8.72.2",
-    "eslint": "10.15.0",
+    "@typescript-eslint/parser": "8.77.0",
+    "eslint": "10.17.0",
     "eslint-plugin-svelte": "3.24.1",
     "globals": "16.4.0",
     "less": "4.4.2",
@@ -10,8 +10,8 @@
     "sass": "1.93.2",
     "semver": "7.7.3",
     "stylus": "0.64.0",
-    "svelte": "5.56.0",
-    "svelte-eslint-parser": "1.10.1",
+    "svelte": "5.63.0",
+    "svelte-eslint-parser": "1.13.0",
     "svelte-i18n": "4.0.1",
     "typescript": "6.0.3",
     "yaml": "2.9.0"

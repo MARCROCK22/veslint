@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "description": "ESLint with eslint-plugin-regexp, eslint-plugin-eslint-comments and eslint-plugin-promise",
+  "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-promise": "7.3.0",
+    "eslint-plugin-regexp": "3.3.3"
+  }
+}

@@ -1,0 +1,290 @@
+#!/usr/bin/env bash
+# tools/lab/run.sh OUT: runs the commands of a push of tools/lab.sh, those in the message of the last
+# commit after its first line, in the machine of .github/workflows/lab.yml. They are lines of bash
+# with these commands (a RULE is a directory of tests/rules: `unicorn/no-new-array`):
+#
+#   cases RULE...    writes tests/rules/RULE/upstream.json, the cases of the rule's own tests
+#   eslint RULE...   prints what ESLint gives on the fixtures of the rule (cases.ts…), with its fixes
+#   pin RULE...      writes expected.txt and fixes.txt with veslint and compares them with ESLint
+#   upr RULE...      the cases of upstream.json with veslint, as RuleTester checks them
+#   upcmp RULE...    ESLint and veslint on the same cases, line by line
+#   rule RULE...     cases, pin, upr and upcmp
+#   tables           generates again what depends on the list of rules (schemas, names, phases…)
+#   vtest FILE...    `v test`
+#   ves ARGS...      ./veslint ARGS
+#   #locks           (a comment for bash) before anything else, writes again the package-lock.json of
+#                    each directory of tests/oracles from its package.json
+#
+# veslint is built (without optimizing, 2 minutes) before the first command that needs it; the V files
+# of the branch are formatted first. OUT gets log.txt, what this prints, and changes.patch, what the
+# commands changed in the files of the commit.
+set -uo pipefail
+cd "$(dirname "$0")/../.."
+out=$1
+mkdir -p "$out"
+exec > >(tee "$out/log.txt") 2>&1
+tmp=$(mktemp -d)
+V=$PWD/vendor/v/v
+NM=build/eval/spider-byte/node_modules
+JOBS=$(nproc)
+export JOBS V
+failed=0
+
+git log -1 --format=%B | tail -n +2 > "$tmp/message"
+# The V files the branch changes, which tools/lab.sh lists: `#v FILE`.
+mapfile -t v_files < <(sed -n 's/^#v //p' "$tmp/message")
+grep -v '^#v ' "$tmp/message" > "$tmp/commands"
+
+step() { # label command...: the command with its time
+	local label=$1 start=$SECONDS code=0
+	shift
+	"$@" || code=$?
+	echo "time   $label: $((SECONDS - start)) s"
+	return $code
+}
+
+finish() { # code
+	git add -A -N . 2> /dev/null
+	git diff --binary > "$out/changes.patch"
+	echo "changed: $(git diff --name-only | wc -l) files"
+	if [[ $1 -eq 0 ]]; then echo 'LAB OK'; else echo 'LAB FAILED'; fi
+	exit "$1"
+}
+
+built=''
+build() {
+	[[ -z $built ]] || return 0
+	built=1
+	if [[ ${#v_files[@]} -gt 0 ]]; then
+		"$V" fmt -w "${v_files[@]}" > "$tmp/fmt" 2>&1 || cat "$tmp/fmt"
+	fi
+	if ! step build "$V" -d gc_parallel_mark -cc gcc -cflags -DLARGE_CONFIG=1 -o veslint . > "$tmp/build" 2>&1; then
+		sed -E 's/\x1b\[[0-9;]*m//g' "$tmp/build" | head -400
+		echo 'FAIL   veslint does not build'
+		finish 1
+	fi
+	grep -E '^time' "$tmp/build"
+	grep -A6 -E 'warning:' "$tmp/build" | sed -E 's/\x1b\[[0-9;]*m//g' | head -40
+	tests/rules/seyfert/setup.sh > /dev/null
+}
+
+fixtures_of() { # rule: its cases files
+	find "tests/rules/$1" \( -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte \) \
+		-not -path '*/node_modules/*' | LC_ALL=C sort
+}
+
+each() { # function rule...: the function on each rule, JOBS at a time, what each prints together
+	local f=$1 k=0 rule code=0 pids=() pid dir
+	shift
+	dir=$(mktemp -d -p "$tmp")
+	for rule in "$@"; do
+		while [[ $(jobs -rp | wc -l) -ge $JOBS ]]; do wait -n || true; done
+		"$f" "$rule" > "$dir/$k" 2>&1 &
+		pids+=($!)
+		k=$((k + 1))
+	done
+	k=0
+	for pid in "${pids[@]}"; do
+		wait "$pid" || code=1
+		cat "$dir/$k"
+		k=$((k + 1))
+	done
+	return $code
+}
+
+eslint_on() { # rule prefix: ESLint's lines in prefix.txt and prefix.fixes.txt; other messages printed
+	local rule=$1 o=$2 files others
+	mapfile -t files < <(fixtures_of "$rule")
+	node "$NM/eslint/bin/eslint.js" --config tests/rules/eslint.reference.config.mjs --format json "${files[@]}" \
+		> "$o.json" 2> "$o.err"
+	if [[ ! -s $o.json ]]; then
+		echo "FAIL   $rule: ESLint gives no results"
+		head -40 "$o.err"
+		return 1
+	fi
+	python3 tests/eslint_lines.py < "$o.json" | python3 tests/own_paths.py > "$o.all"
+	grep -P "\t\Q$rule\E\t" "$o.all" | LC_ALL=C sort > "$o.txt"
+	python3 tests/eslint_lines.py fixes < "$o.json" | python3 tests/own_paths.py | grep -P "\t\Q$rule\E\t" | LC_ALL=C sort > "$o.fixes.txt"
+	others=$(grep -vP "\t\Q$rule\E\t" "$o.all" | head -10)
+	if [[ -n $others ]]; then
+		echo "FAIL   $rule: other messages of ESLint on its fixtures"
+		echo "$others"
+		return 1
+	fi
+}
+
+eslint_rule() {
+	local o code=0
+	o=$(mktemp -d -p "$tmp")
+	eslint_on "$1" "$o/eslint" || code=1
+	echo "== ESLint on the fixtures of $1"
+	cat "$o/eslint.fixes.txt" 2> /dev/null
+	return $code
+}
+eslint() {
+	local rule
+	for rule in "$@"; do : >> "tests/rules/$rule/expected.txt"; done
+	each eslint_rule "$@"
+}
+
+# lint_fixtures RULE OUT [--fixes]: veslint on the fixtures of the rule, grouped by their options.json
+# as tests/run.sh does.
+lint_fixtures() {
+	local rule=$1 file=$2 mode=${3:-} key group_key='' group=() f o args options
+	o=$(mktemp -d -p "$tmp")
+	: > "$file"
+	run_group() {
+		[[ ${#group[@]} -gt 0 ]] || return 0
+		args=(--rule "$rule")
+		if [[ -n $group_key ]]; then
+			options=$(< "$group_key")
+			printf '{"rules": {"%s": ["error", %s}}' "$rule" "${options#\[}" > "$o/config.json"
+			args=(--config "$o/config.json")
+		fi
+		[[ -z $mode ]] || args+=("$mode")
+		./veslint "${args[@]}" "${group[@]}" >> "$file" 2> "$o/err"
+		[[ $? -le 1 ]] || { echo "FAIL   $rule: veslint ends with an error"; head -20 "$o/err"; }
+		group=()
+	}
+	while read -r f; do
+		key=$(dirname "$f")/options.json
+		[[ -f $key ]] || key=''
+		if [[ $key != "$group_key" ]]; then
+			run_group
+			group_key=$key
+		fi
+		group+=("$f")
+	done < <(fixtures_of "$rule")
+	run_group
+}
+
+pin_rule() {
+	local rule=$1 dir=tests/rules/$1 o code=0
+	o=$(mktemp -d -p "$tmp")
+	lint_fixtures "$rule" "$dir/expected.txt"
+	lint_fixtures "$rule" "$dir/fixes.txt" --fixes
+	eslint_on "$rule" "$o/eslint" || code=1
+	[[ -f $o/eslint.txt ]] || return 1
+	if diff <(cat "$dir/expected.txt" "$dir/limitations.txt" 2> /dev/null | LC_ALL=C sort) "$o/eslint.txt" > "$o/diff" &&
+		diff <(LC_ALL=C sort "$dir/fixes.txt") "$o/eslint.fixes.txt" >> "$o/diff"; then
+		echo "ok     $rule: $(wc -l < "$dir/expected.txt") findings on its fixtures, as ESLint"
+	else
+		echo "FAIL   $rule: its fixtures (< veslint, > ESLint)"
+		head -60 "$o/diff"
+		code=1
+	fi
+	return $code
+}
+pin() {
+	local rule
+	build
+	# The reference configuration takes the rules from the directories with an expected.txt.
+	for rule in "$@"; do : >> "tests/rules/$rule/expected.txt"; done
+	step 'pin' each pin_rule "$@"
+}
+
+cases() { step 'cases' bun tools/gen_upstream_cases.mjs "$@"; }
+
+upstream_fixtures() { # rule: makes the directory its upstream cases are linted in, and prints it
+	local setup=tests/upstream/setup.sh dir
+	case $1 in
+		seyfert/*) setup=tests/upstream/seyfert/setup.sh ;;
+		import-x/*) setup=tests/upstream/import-x/setup.sh ;;
+		vue/*) setup=tests/upstream/vue/setup.sh ;;
+		svelte/*)
+			echo build/upstream/svelte/packages/eslint-plugin-svelte/tests/fixtures/rules
+			return
+			;;
+	esac
+	dir=$(mktemp -d -p "$tmp")/fixtures
+	"$setup" "$dir" 1>&2
+	echo "$dir"
+}
+
+upr_rule() {
+	local rule=$1 o code=0
+	o=$(mktemp -d -p "$tmp")
+	python3 tests/upstream_check.py ./veslint "$(upstream_fixtures "$rule")" "$o/configs" "$rule" > "$o/out" 2>&1 || code=1
+	if [[ $code -eq 0 ]]; then
+		tail -1 "$o/out" | sed "s|^|ok     $rule: |"
+	else
+		echo "FAIL   $rule: its own tests"
+		grep -v '^ok' "$o/out" | head -120
+	fi
+	return $code
+}
+upr() {
+	build
+	step 'upr' each upr_rule "$@"
+}
+
+upcmp_rule() {
+	local rule=$1 o dir code=0
+	o=$(mktemp -d -p "$tmp")
+	dir=$(upstream_fixtures "$rule")
+	case $rule in
+		vue/* | svelte/*)
+			node "tests/rules/${rule%%/*}/upstream_ts.mjs" --out "$o/eslint" "$rule" > "$o/eslint.out" 2>&1 || code=1
+			;;
+		*) node tests/rules/upstream_eslint.mjs "$dir" "$o/eslint" "$rule" > "$o/eslint.out" 2>&1 || code=1 ;;
+	esac
+	if [[ $code -ne 0 ]]; then
+		echo "FAIL   $rule: ESLint does not give what its tests expect"
+		grep -v '^ok' "$o/eslint.out" | head -60
+	fi
+	python3 tests/upstream_check.py ./veslint "$dir" "$o/configs" --lines "$o/veslint.txt" "$rule" > /dev/null 2>&1
+	if python3 tests/upstream_compare.py "$o/eslint" "$o/veslint.txt" "$rule" > "$o/compare" 2>&1; then
+		tail -1 "$o/compare" | sed "s|^|ok     $rule: |"
+	else
+		echo "FAIL   $rule: the cases of its tests, veslint against ESLint"
+		head -80 "$o/compare"
+		code=1
+	fi
+	return $code
+}
+upcmp() {
+	build
+	step 'upcmp' each upcmp_rule "$@"
+}
+
+rule() {
+	local code=0
+	cases "$@" || code=1
+	pin "$@" || code=1
+	upr "$@" || code=1
+	upcmp "$@" || code=1
+	return $code
+}
+
+tables() {
+	build
+	local code=0 script
+	for script in gen_rule_schemas gen_eslint_rule_names gen_config_schema gen_rule_phases gen_rule_option_cases; do
+		step "$script" node "tools/$script.mjs" > "$tmp/$script" 2>&1 || {
+			code=1
+			echo "FAIL   $script"
+		}
+		tail -15 "$tmp/$script"
+	done
+	return $code
+}
+
+vtest() {
+	local flags=()
+	[[ -f vendor/v/thirdparty/tcc/lib/libgc.a ]] || flags=(-d use_bundled_libgc)
+	"$V" "${flags[@]}" -cc gcc test "$@"
+}
+
+ves() {
+	build
+	./veslint "$@"
+}
+
+echo '--- commands'
+cat "$tmp/commands"
+echo '---'
+trap 'failed=1' ERR
+# shellcheck disable=SC1091
+source "$tmp/commands"
+trap - ERR
+finish $failed

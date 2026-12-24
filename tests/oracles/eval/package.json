@@ -1,9 +1,15 @@
 {
   "private": true,
-  "description": "The ESLint tests/run.sh resolves the configurations with, in build/eval/spider-byte (tests/oracles/setup.sh); tests/eval_spider_byte.sh installs there the whole project it compares with.",
+  "description": "What the tests compare veslint with, in build/eval/spider-byte (tests/oracles/setup.sh): ESLint, typescript-eslint, TypeScript 6 and the plugins that need no packages of their own. tests/eval_spider_byte.sh installs there the whole project it compares with.",
   "dependencies": {
-    "eslint": "10.15.0",
+    "@marcrock22/eslint": "npm:@marcrock22/eslintcf@0.0.3",
+    "@stylistic/eslint-plugin": "6.1.1",
+    "@typescript-eslint/parser": "8.77.0",
+    "@typescript-eslint/utils": "8.77.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-unicorn": "81.0.2",
+    "globals": "17.15.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.72.2"
+    "typescript-eslint": "8.77.0"
   }
 }
