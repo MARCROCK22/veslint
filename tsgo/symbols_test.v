@@ -34,7 +34,10 @@ fn test_full_and_compact_references_share_the_int() {
 	// No reference is no symbol.
 	assert t.intern_compact(CompactSymbolReference{}, 1) == 0
 	// The descriptor of a file is kept once, for all its symbols.
-	assert t.intern_reference(SymbolReference{ kind: 0, file: symbols_test_file, id: 2 }, 1) !in [0, box]
+	assert t.intern_reference(SymbolReference{ kind: 0, file: symbols_test_file, id: 2 }, 1) !in [
+		0,
+		box,
+	]
 	assert t.files.len == 1
 }
 

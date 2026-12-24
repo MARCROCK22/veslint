@@ -8,11 +8,13 @@ import time
 
 #flag -I @VMODROOT/vendor/tree-sitter/lib/include
 #flag @VMODROOT/build/libtree-sitter-typescript.a
+
 $if windows {
 	#flag @VMODROOT/vendor/tree-sitter/libtree-sitter.a
 } $else {
 	#flag @VMODROOT/treesitter/out/libtree-sitter.a
 }
+
 #include "@VMODROOT/tsgo/inproc/veslint_tsgo_languages.h"
 
 @[typedef]
