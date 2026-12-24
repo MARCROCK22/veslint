@@ -1892,9 +1892,11 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
       } else if (source.react && run.name !== name) {
         console.log(`${rule}: ${stem} runs the rule as ${run.name}`);
       }
-      // indent's JSX tests (indent._jsx_.test.ts) run it under the label `jsx-indent`.
-      const jsxIndent = source.stylistic && name === 'indent' && run.name === 'jsx-indent';
-      if (!run.tested && run.rule !== ruleObject && run.name !== runName && !run.name.startsWith(`${runName} `) && !jsxIndent) {
+      // indent's JSX tests (indent._jsx_.test.ts) run it under the label `jsx-indent`, and those of
+      // jsx-self-closing-comp under the name the rule has in eslint-plugin-react.
+      const labels = { indent: 'jsx-indent', 'jsx-self-closing-comp': 'self-closing-comp' };
+      const isLabeled = source.stylistic && run.name === labels[name];
+      if (!run.tested && run.rule !== ruleObject && run.name !== runName && !run.name.startsWith(`${runName} `) && !isLabeled) {
         console.error(`${rule}: ${stem} runs ${run.name}; left out`);
         return;
       }

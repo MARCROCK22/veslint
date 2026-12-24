@@ -1,0 +1,11 @@
+{"rule": "@stylistic/jsx-shorthand-boolean", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/jsx-shorthand-boolean/jsx-shorthand-boolean.test.ts"],
+"messages": {"omitBooleanValue":"Omit the value for boolean attributes."},
+"cases": [
+{"id":"jsx-shorthand-boolean/v0","kind":"valid","code":"<div disabled />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-boolean/v1","kind":"valid","code":"<div disabled={false} />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-boolean/v2","kind":"valid","code":"<div disabled={variable} />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-boolean/v3","kind":"valid","code":"<div disabled=\"string\" />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-boolean/v4","kind":"valid","code":"<div disabled={condition ? true : false} />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-shorthand-boolean/i0","kind":"invalid","code":"<div disabled={true} />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"omitBooleanValue"}],"output":"<div disabled />"},
+{"id":"jsx-shorthand-boolean/i1","kind":"invalid","code":"<input readOnly={true} />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"omitBooleanValue"}],"output":"<input readOnly />"}
+]}

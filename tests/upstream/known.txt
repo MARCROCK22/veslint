@@ -1095,3 +1095,21 @@ veslint	react/jsx-no-undef/i1	turns on no-undef, which veslint does not port
 veslint	react/jsx-no-undef/i2	turns on no-undef, which veslint does not port
 veslint	react/jsx-no-undef/i3	turns on no-undef, which veslint does not port
 veslint	react/jsx-no-undef/i5	turns on no-undef, which veslint does not port
+# @stylistic/jsx-tag-spacing: a closing tag written `< /App>`, which espree reads (the test leaves these cases out for
+# TypeScript's parser: `no-ts`), is a syntax error for TypeScript ("Identifier expected").
+eslint	jsx-tag-spacing/v44	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+veslint	jsx-tag-spacing/v44	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+eslint	jsx-tag-spacing/i32	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+veslint	jsx-tag-spacing/i32	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+eslint	jsx-tag-spacing/i33	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+veslint	jsx-tag-spacing/i33	TypeScript rejects a closing tag written `< /App>` (Identifier expected)
+# @stylistic/jsx-one-expression-per-line: cases with `recursive: 10`, whose expected output is that of several passes
+# of fixes (the ones of a pass that touch are left for the next); the fixtures of the rule have the text of each pass.
+eslint	jsx-one-expression-per-line/i135	the expected output takes several passes of fixes
+veslint	jsx-one-expression-per-line/i135	the expected output takes several passes of fixes
+eslint	jsx-one-expression-per-line/i136	the expected output takes several passes of fixes
+veslint	jsx-one-expression-per-line/i136	the expected output takes several passes of fixes
+eslint	jsx-one-expression-per-line/i137	the expected output takes several passes of fixes
+veslint	jsx-one-expression-per-line/i137	the expected output takes several passes of fixes
+eslint	jsx-one-expression-per-line/i138	the expected output takes several passes of fixes
+veslint	jsx-one-expression-per-line/i138	the expected output takes several passes of fixes

@@ -1,0 +1,14 @@
+tests/rules/@stylistic/jsx-child-element-spacing/cases.tsx:4:5	@stylistic/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element a
+tests/rules/@stylistic/jsx-child-element-spacing/cases.tsx:4:25	@stylistic/jsx-child-element-spacing	spacingAfterPrev	Ambiguous spacing after previous element a
+tests/rules/@stylistic/jsx-child-element-spacing/cases.tsx:27:5	@stylistic/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element em
+tests/rules/@stylistic/jsx-child-element-spacing/cases.tsx:33:5	@stylistic/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element b
+tests/rules/@stylistic/jsx-child-element-spacing/cases.tsx:35:5	@stylistic/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element i
+tests/rules/@stylistic/jsx-child-element-spacing/cases.tsx:42:19	@stylistic/jsx-child-element-spacing	spacingAfterPrev	Ambiguous spacing after previous element span
+tests/rules/@stylistic/jsx-child-element-spacing/cases.tsx:48:3	@stylistic/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element input
+tests/rules/@stylistic/jsx-child-element-spacing/crlf/cases.tsx:4:5	@stylistic/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element a
+tests/rules/@stylistic/jsx-child-element-spacing/crlf/cases.tsx:4:25	@stylistic/jsx-child-element-spacing	spacingAfterPrev	Ambiguous spacing after previous element a
+tests/rules/@stylistic/jsx-child-element-spacing/crlf/cases.tsx:27:5	@stylistic/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element em
+tests/rules/@stylistic/jsx-child-element-spacing/crlf/cases.tsx:33:5	@stylistic/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element b
+tests/rules/@stylistic/jsx-child-element-spacing/crlf/cases.tsx:35:5	@stylistic/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element i
+tests/rules/@stylistic/jsx-child-element-spacing/crlf/cases.tsx:42:19	@stylistic/jsx-child-element-spacing	spacingAfterPrev	Ambiguous spacing after previous element span
+tests/rules/@stylistic/jsx-child-element-spacing/crlf/cases.tsx:48:3	@stylistic/jsx-child-element-spacing	spacingBeforeNext	Ambiguous spacing before next element input
