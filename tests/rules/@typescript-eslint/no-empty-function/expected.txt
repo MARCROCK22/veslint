@@ -88,8 +88,8 @@ tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:158:11
 tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:159:9	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '10'.
 tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:160:17	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
 tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:161:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
-tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty arrow function.
-tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty function.
+tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc2'.
 tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:164:28	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'field'.
 tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:165:30	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
 tests/rules/@typescript-eslint/no-empty-function/allow-accessors/cases.ts:166:22	@typescript-eslint/no-empty-function	unexpected	Unexpected empty private method #privField.
@@ -249,7 +249,7 @@ tests/rules/@typescript-eslint/no-empty-function/allow-arrow-functions/cases.ts:
 tests/rules/@typescript-eslint/no-empty-function/allow-arrow-functions/cases.ts:159:9	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '10'.
 tests/rules/@typescript-eslint/no-empty-function/allow-arrow-functions/cases.ts:160:17	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
 tests/rules/@typescript-eslint/no-empty-function/allow-arrow-functions/cases.ts:161:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
-tests/rules/@typescript-eslint/no-empty-function/allow-arrow-functions/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty function.
+tests/rules/@typescript-eslint/no-empty-function/allow-arrow-functions/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc2'.
 tests/rules/@typescript-eslint/no-empty-function/allow-arrow-functions/cases.ts:164:28	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'field'.
 tests/rules/@typescript-eslint/no-empty-function/allow-arrow-functions/cases.ts:167:20	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'decorated'.
 tests/rules/@typescript-eslint/no-empty-function/allow-arrow-functions/cases.ts:170:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'decorated2'.
@@ -399,8 +399,8 @@ tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:158:11	@ty
 tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:159:9	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '10'.
 tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:160:17	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
 tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:161:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
-tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty arrow function.
-tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty function.
+tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc2'.
 tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:164:28	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'field'.
 tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:165:30	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
 tests/rules/@typescript-eslint/no-empty-function/allow-async/cases.ts:166:22	@typescript-eslint/no-empty-function	unexpected	Unexpected empty private method #privField.
@@ -556,8 +556,8 @@ tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:158
 tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:159:9	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '10'.
 tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:160:17	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
 tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:161:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
-tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty arrow function.
-tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty function.
+tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc2'.
 tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:164:28	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'field'.
 tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:165:30	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
 tests/rules/@typescript-eslint/no-empty-function/allow-constructors/cases.ts:166:22	@typescript-eslint/no-empty-function	unexpected	Unexpected empty private method #privField.
@@ -698,8 +698,8 @@ tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:158:11
 tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:159:9	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '10'.
 tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:160:17	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
 tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:161:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
-tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty arrow function.
-tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty function.
+tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc2'.
 tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:164:28	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'field'.
 tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:165:30	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
 tests/rules/@typescript-eslint/no-empty-function/allow-decorated/cases.ts:166:22	@typescript-eslint/no-empty-function	unexpected	Unexpected empty private method #privField.
@@ -859,7 +859,7 @@ tests/rules/@typescript-eslint/no-empty-function/allow-functions/cases.ts:158:11
 tests/rules/@typescript-eslint/no-empty-function/allow-functions/cases.ts:159:9	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '10'.
 tests/rules/@typescript-eslint/no-empty-function/allow-functions/cases.ts:160:17	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
 tests/rules/@typescript-eslint/no-empty-function/allow-functions/cases.ts:161:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
-tests/rules/@typescript-eslint/no-empty-function/allow-functions/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty arrow function.
+tests/rules/@typescript-eslint/no-empty-function/allow-functions/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc'.
 tests/rules/@typescript-eslint/no-empty-function/allow-functions/cases.ts:165:30	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
 tests/rules/@typescript-eslint/no-empty-function/allow-functions/cases.ts:166:22	@typescript-eslint/no-empty-function	unexpected	Unexpected empty private method #privField.
 tests/rules/@typescript-eslint/no-empty-function/allow-functions/cases.ts:167:20	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'decorated'.
@@ -1005,8 +1005,8 @@ tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:158:1
 tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:159:9	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '10'.
 tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:160:17	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
 tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:161:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
-tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty arrow function.
-tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty function.
+tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc2'.
 tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:164:28	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'field'.
 tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:165:30	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
 tests/rules/@typescript-eslint/no-empty-function/allow-generators/cases.ts:166:22	@typescript-eslint/no-empty-function	unexpected	Unexpected empty private method #privField.
@@ -1135,8 +1135,8 @@ tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:138:60	@
 tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:139:67	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static setter 'foo'.
 tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:140:55	@typescript-eslint/no-empty-function	unexpected	Unexpected empty async method 'foo'.
 tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:154:23	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async generator method 'gen'.
-tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty arrow function.
-tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty function.
+tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc2'.
 tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:164:28	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'field'.
 tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:165:30	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
 tests/rules/@typescript-eslint/no-empty-function/allow-methods/cases.ts:166:22	@typescript-eslint/no-empty-function	unexpected	Unexpected empty private method #privField.
@@ -1273,8 +1273,8 @@ tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:158:11	
 tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:159:9	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '10'.
 tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:160:17	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
 tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:161:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
-tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty arrow function.
-tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty function.
+tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc2'.
 tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:164:28	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'field'.
 tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:165:30	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
 tests/rules/@typescript-eslint/no-empty-function/allow-override/cases.ts:166:22	@typescript-eslint/no-empty-function	unexpected	Unexpected empty private method #privField.
@@ -1433,8 +1433,8 @@ tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constru
 tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constructors/cases.ts:159:9	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '10'.
 tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constructors/cases.ts:160:17	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
 tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constructors/cases.ts:161:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
-tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constructors/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty arrow function.
-tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constructors/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty function.
+tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constructors/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constructors/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc2'.
 tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constructors/cases.ts:164:28	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'field'.
 tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constructors/cases.ts:165:30	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
 tests/rules/@typescript-eslint/no-empty-function/allow-private-protected-constructors/cases.ts:166:22	@typescript-eslint/no-empty-function	unexpected	Unexpected empty private method #privField.
@@ -1602,8 +1602,8 @@ tests/rules/@typescript-eslint/no-empty-function/cases.ts:158:11	@typescript-esl
 tests/rules/@typescript-eslint/no-empty-function/cases.ts:159:9	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '10'.
 tests/rules/@typescript-eslint/no-empty-function/cases.ts:160:17	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
 tests/rules/@typescript-eslint/no-empty-function/cases.ts:161:16	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method '😀'.
-tests/rules/@typescript-eslint/no-empty-function/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty arrow function.
-tests/rules/@typescript-eslint/no-empty-function/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty function.
+tests/rules/@typescript-eslint/no-empty-function/cases.ts:162:24	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc'.
+tests/rules/@typescript-eslint/no-empty-function/cases.ts:163:31	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'acc2'.
 tests/rules/@typescript-eslint/no-empty-function/cases.ts:164:28	@typescript-eslint/no-empty-function	unexpected	Unexpected empty method 'field'.
 tests/rules/@typescript-eslint/no-empty-function/cases.ts:165:30	@typescript-eslint/no-empty-function	unexpected	Unexpected empty static async method 'arrow'.
 tests/rules/@typescript-eslint/no-empty-function/cases.ts:166:22	@typescript-eslint/no-empty-function	unexpected	Unexpected empty private method #privField.

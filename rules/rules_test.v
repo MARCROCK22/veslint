@@ -923,12 +923,11 @@ fn test_schemas_are_validated_like_ajv() {
 			if config != case.config {
 				wrong << '${case.comment} in a configuration:\n  got ${json2.encode(config)}\n  ESLint gives ${json2.encode(case.config)}'
 			}
-			// In a comment the options are the ones ESLint's parser reads from it, and only the
-			// number 0 goes without validation.
+			// In a comment the options are the ones ESLint's parser reads from it.
 			_, values := parse_inline_rules(case.comment) or { panic(case.comment) }
 			read := values[0].as_array()
 			inline_problems := schema_problem_lines(schema, json2.Any(read[1..]))
-			inline := if inline_problems == '' || (json_is_number(read[0]) && severity == 0) {
+			inline := if inline_problems == '' || severity == 0 {
 				''
 			} else {
 				'Inline configuration for rule "${id}" is invalid:\n\t${js_trim(inline_problems)}\n'
