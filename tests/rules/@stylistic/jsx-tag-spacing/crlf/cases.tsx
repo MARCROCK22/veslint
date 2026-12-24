@@ -11,7 +11,6 @@ export const ts2 = <Ts   />;
 export const ts3 = <Ts / >;
 export const ts4 = < Ts></ Ts>;
 export const ts5 = <Ts ></Ts >;
-export const ts6 = <Ts>< / Ts>;
 export const ts7 = <
   Ts a
 />;
@@ -44,3 +43,6 @@ export const ts23 = <Ts
   a
 >text</Ts>;
 export const ts24 = <Ts a="x	"	/>;
+export const ts25 = <Ts a / /* c */ >;
+export const ts26 = <Ts a/ // c
+  >;

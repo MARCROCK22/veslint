@@ -62,3 +62,11 @@ export const r = <App
     return 1;
   }}
     ></App>;
+export const s = <App
+  foo / // c
+  >;
+export const t = <App
+  foo
+    / /* a */ /* b */ >;
+export const u = <App
+  / /* c */ >;

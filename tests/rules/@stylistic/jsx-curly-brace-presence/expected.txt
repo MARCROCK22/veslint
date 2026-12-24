@@ -1,0 +1,138 @@
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:13:23	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:17:51	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:23:13	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:27:10	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:28:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:42	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:54	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:63	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:71	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:33:77	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:34:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:34:34	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:35:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:36:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:37:9	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:43:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/always/cases.tsx:43:30	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:3:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:3:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:4:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:4:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:5:62	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:10:23	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:13:34	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:14:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:14:46	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:14:54	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:17:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:17:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:17:43	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:28:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:30:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:30:17	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:33:82	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:33:104	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:43:37	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/cases.tsx:44:28	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:3:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:4:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:13:23	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:14:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:14:46	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:17:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:17:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:17:43	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:23:13	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:27:10	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:28:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:33:82	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:33:104	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:34:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:34:34	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:37:9	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:43:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/children/cases.tsx:43:30	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:13:23	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:17:51	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:23:13	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:27:10	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:28:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:42	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:54	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:63	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:71	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:33:77	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:34:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:34:34	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:35:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:36:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:37:9	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:43:25	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/crlf/cases.tsx:43:30	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/elements/cases.tsx:32:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:3:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:3:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:4:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:4:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:5:62	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:10:23	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:13:34	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:14:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:14:46	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:14:54	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:17:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:17:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:17:43	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:28:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:30:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:30:17	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:33:82	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:33:104	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:43:37	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never-text/cases.tsx:44:28	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:3:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:3:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:4:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:4:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:5:62	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:10:23	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:11:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:13:34	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:14:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:14:46	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:14:54	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:17:27	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:17:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:17:43	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:28:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:30:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:30:17	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:32:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:32:37	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:33:82	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:33:104	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:43:37	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/never/cases.tsx:44:28	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:3:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:4:35	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:5:62	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:10:23	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:13:34	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:14:54	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:17:51	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:28:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:30:3	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:30:17	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:42	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:54	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:63	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:71	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:33:77	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:35:27	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:36:11	@stylistic/jsx-curly-brace-presence	missingCurly	Need to wrap this literal in a JSX expression.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:43:37	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.
+tests/rules/@stylistic/jsx-curly-brace-presence/props/cases.tsx:44:28	@stylistic/jsx-curly-brace-presence	unnecessaryCurly	Curly braces are unnecessary here.

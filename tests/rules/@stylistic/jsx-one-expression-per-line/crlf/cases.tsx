@@ -62,3 +62,14 @@ export const y = <App>{
 } text {
   2
 }</App>;
+export const z = <App>The params are {1}</App>;
+export const z2 = <App>
+The params are
+{' '}{1}</App>;
+export const z3 = <App>before <b /> after</App>;
+export const z4 = <App>
+before
+{' '}<b />
+{' '}
+after
+</App>;
