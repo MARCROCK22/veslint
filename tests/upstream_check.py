@@ -243,7 +243,9 @@ class Runner:
         # The shared settings of the case (eslint-plugin-perfectionist's tests set `settings`).
         if case.get('settings'):
             config['settings'] = case['settings']
-        text = json.dumps(config, sort_keys=True)
+        # The keys as the case has them: the order of an option's is that of unicorn/string-content's
+        # patterns.
+        text = json.dumps(config)
         path = os.path.join(self.configs, hashlib.sha1(text.encode()).hexdigest()[:16] + '.json')
         if not os.path.exists(path):
             with open(path, 'w', encoding='utf-8') as f:
