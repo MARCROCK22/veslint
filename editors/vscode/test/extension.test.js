@@ -8,7 +8,7 @@ const os = require('node:os');
 const path = require('node:path');
 const Module = require('node:module');
 const { create, memento } = require('./vscode-stub');
-const { runVeslint, findConfig, isTypeScriptPath } = require('../lib/runner');
+const { runVeslint, findConfig, isTypeScriptPath, isCssPath } = require('../lib/runner');
 
 const root = path.resolve(__dirname, '../../..');
 const binary = path.join(root, process.platform === 'win32' ? 'veslint.exe' : 'veslint');
@@ -47,6 +47,7 @@ test('which files are TypeScript, and which configuration a folder has', () => {
   assert.ok(isTypeScriptPath('App.vue'));
   assert.ok(isTypeScriptPath('App.svelte'));
   assert.ok(!isTypeScriptPath('a.js') && !isTypeScriptPath('a.jsx') && !isTypeScriptPath('a.json'));
+  assert.ok(isCssPath('a.css') && isCssPath('B.CSS') && !isCssPath('a.scss') && !isTypeScriptPath('a.css'));
   assert.equal(findConfig(fixture, ''), path.join(fixture, 'eslint.config.mjs'));
   assert.equal(findConfig(fixture, 'resolved.json'), path.join(fixture, 'resolved.json'));
   assert.equal(findConfig(fixture, 'missing.json'), null);
@@ -275,6 +276,30 @@ test('a file ESLint does not lint has no problems, only a status; a problem of t
   assert.equal(shown.length, 1);
   assert.match(shown[0].message, /^Parsing error: /);
   assert.deepEqual([shown[0].range.start.line, shown[0].range.start.character], [0, 0]);
+});
+
+test('a CSS file: its problems, the comment that disables one, and its text while typing', { skip: !built }, async t => {
+  const folder = path.join(root, 'tests/css-lint/json');
+  const { vscode, state, TextDocument, activate } = loadExtension(t);
+  state.folder = folder;
+  state.settings = { path: binary, config: 'rules.json' };
+  const document = new TextDocument(path.join(folder, 'a.css'));
+  const typescript = new TextDocument(path.join(folder, 'a.ts'));
+  state.documents.push(document, typescript);
+  activate();
+  await state.commands['veslint.lintOpenFiles']();
+  const shown = state.diagnostics.get(document.uri.toString());
+  assert.deepEqual(shown.map(diagnostic => [diagnostic.code.value, diagnostic.range.start.line, diagnostic.range.start.character]), [['css/no-important', 0, 15]]);
+  assert.equal(state.diagnostics.get(typescript.uri.toString()).length, 1);
+  const actions = state.provider.provideCodeActions(document, shown[0].range, { diagnostics: [shown[0]] });
+  assert.equal(actions.at(-2).title, 'Disable css/no-important for this line');
+  assert.equal(actions.at(-2).edit.edits[0].text, '/* eslint-disable-next-line css/no-important */\n');
+  document.text = `${document.text}b { margin: 0 !important; }\n`;
+  document.version++;
+  document.isDirty = true;
+  vscode.window.activeTextEditor = { document };
+  await state.commands['veslint.lintFile']();
+  assert.equal(state.diagnostics.get(document.uri.toString()).length, 2);
 });
 
 test('the unsaved text of a file is seen by the files that import it, until it is saved or reverted', { skip: !built }, async t => {

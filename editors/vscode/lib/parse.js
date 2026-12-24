@@ -106,14 +106,16 @@ function parseStderr(stderr) {
 
 /** The typescript-eslint rules veslint has are documented under this address. */
 // The page of a rule, by its ESLint id: typescript-eslint's for `@typescript-eslint/<name>`, the
-// one of @slipher/eslint-plugin (its `docs` of `meta`) for `seyfert/<name>`, ESLint's for a rule of
-// ESLint core (an id without a plugin); none for a problem without a rule.
+// one of @slipher/eslint-plugin (its `docs` of `meta`) for `seyfert/<name>`, the one of @eslint/css for
+// `css/<name>`, ESLint's for a rule of ESLint core (an id without a plugin); none for a problem without
+// a rule.
 function ruleDocumentation(rule) {
   if (rule === 'eslint') return null;
   if (rule.startsWith('@typescript-eslint/')) return `https://typescript-eslint.io/rules/${rule.slice('@typescript-eslint/'.length)}`;
   if (rule.startsWith('seyfert/')) {
     return `https://github.com/tiramisulabs/extra/tree/main/packages/eslint-plugin/docs/${rule.slice('seyfert/'.length)}.md`;
   }
+  if (rule.startsWith('css/')) return `https://github.com/eslint/css/blob/main/docs/rules/${rule.slice('css/'.length)}.md`;
   if (!rule.includes('/')) return `https://eslint.org/docs/latest/rules/${rule}`;
   return null;
 }

@@ -29,6 +29,7 @@
     "typescript-eslint",
     "vue",
     "svelte",
+    "css",
     "veslint"
   ],
   "main": "./extension.js",
@@ -36,7 +37,8 @@
     "onLanguage:typescript",
     "onLanguage:typescriptreact",
     "onLanguage:vue",
-    "onLanguage:svelte"
+    "onLanguage:svelte",
+    "onLanguage:css"
   ],
   "contributes": {
     "commands": [
