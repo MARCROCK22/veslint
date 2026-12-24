@@ -4,7 +4,7 @@ import estree
 import time
 
 // Port of the `unicorn/no-unnecessary-array-splice-count` and `unicorn/no-unnecessary-slice-end`
-// rules of eslint-plugin-unicorn 79.0.0 (rules/shared/no-unnecessary-length-or-infinity-rule.js;
+// rules of eslint-plugin-unicorn 81.0.2 (rules/shared/no-unnecessary-length-or-infinity-rule.js;
 // they have no options), with their fix.
 
 const unuasc_messages = {
@@ -25,14 +25,19 @@ fn (mut c Checker) lint_unicorn_no_unnecessary_slice_end(root C.vt_node, abs_pat
 		false)
 }
 
-// un_length_or_infinity_description ports getObjectLengthOrInfinityDescription.
+// un_length_or_infinity_description ports getObjectLengthDescription and getInfinityDescription.
 fn (c &Checker) un_length_or_infinity_description(t &estree.EsTree, node int, object int) ?string {
 	// `Infinity`
 	if t.typ(node) == .identifier && (t.string_of(node, .name) or { '' }) == 'Infinity' {
 		return 'Infinity'
 	}
 	// `Number.POSITIVE_INFINITY`
-	if un_is_member(t, node, objects: ['Number'], properties: ['POSITIVE_INFINITY'], computed: false, optional: false) {
+	if un_is_member(t, node,
+		objects:    ['Number']
+		properties: ['POSITIVE_INFINITY']
+		computed:   false
+		optional:   false
+	) {
 		return 'Number.POSITIVE_INFINITY'
 	}
 	// `object?.length`
@@ -45,6 +50,23 @@ fn (c &Checker) un_length_or_infinity_description(t &estree.EsTree, node int, ob
 	}
 	name := if t.typ(object) == .identifier { t.string_of(object, .name) or { '' } } else { '…' }
 	return '${name}${if optional { '?.' } else { '.' }}length'
+}
+
+// un_has_constant_binding ports hasConstantBinding: a variable declared with `const`, once.
+fn (mut c Checker) un_has_constant_binding(root C.vt_node, t &estree.EsTree, from int) bool {
+	node := un_unwrap_ts_expression(t, from)
+	if !un_is_type(t, node, .identifier) {
+		return false
+	}
+	reference := unc_identifier_reference(c.scope_tree(root), t.ts_node(node) or { return false }, c.unb_scope_of(root,
+		t, node))
+	if reference < 0 {
+		return false
+	}
+	definition := c.unb_single_definition(root, c.scope_tree(root).references[reference].resolved) or {
+		return false
+	}
+	return definition.parent_kind == 'const'
 }
 
 // un_contains_node ports containsNode (without shouldSkip): the node or a descendant matches.
@@ -88,13 +110,12 @@ fn (mut c Checker) un_length_or_infinity(root C.vt_node, abs_path string, mut st
 			'toSpliced' { data['argumentName'] = 'skipCount' }
 			else {}
 		}
-		// The first argument can reassign the receiver before `.length` is read.
+		// The first argument can change the receiver before `.length` is read.
 		first := (t.list(node, .arguments) or { continue })[0]
 		mut has_fix := false
 		mut fix := Fix{}
-		if !(description.ends_with('length') && un_contains_node(t, first, fn [t] (n int) bool {
-			return t.typ(n) in [.assignment_expression, .update_expression]
-		})) {
+		if !(description.ends_with('length') && unb_has_possible_side_effect(t, first)
+			&& !c.un_has_constant_binding(root, t, t.node(callee, .object) or { -1 })) {
 			if f := c.un_remove_argument(t, tokens, second) {
 				has_fix = true
 				fix = f

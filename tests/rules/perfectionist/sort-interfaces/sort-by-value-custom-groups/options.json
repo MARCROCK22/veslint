@@ -1,0 +1,1 @@
+[{"groups": ["dates", "handlers", "unknown"], "customGroups": [{"groupName": "dates", "elementValuePattern": "^Date$", "type": "line-length", "order": "desc"}, {"groupName": "handlers", "anyOf": [{"elementNamePattern": "^on", "selector": "method"}, {"elementNamePattern": {"pattern": "handler$", "flags": "i"}, "modifiers": ["optional"]}], "fallbackSort": {"type": "natural"}}]}]

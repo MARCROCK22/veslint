@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/dot-location` rule of @stylistic/eslint-plugin 6.0.1, with its option
+// Port of the `@stylistic/dot-location` rule of @stylistic/eslint-plugin 6.1.1, with its option
 // (`"property"`, the default since 6.0.0, or `"object"`) and its fixes.
 
 const sdl_messages = {

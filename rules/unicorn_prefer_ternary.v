@@ -459,7 +459,7 @@ fn (mut c Checker) upt_if_branches_problem(t &estree.EsTree, tokens &SourceToken
 	}
 	mut comment_range := replacement
 	if is_flat_return {
-		if trailing_comment := c.unb_last_trailing_comment_on_same_line(t, tokens, alternate_node) {
+		if trailing_comment := c.unb_last_trailing_comment_on_same_line(t, tokens, alternate_node, false) {
 			comment_range = UnbRange{replacement.start, trailing_comment.end}
 		}
 	}

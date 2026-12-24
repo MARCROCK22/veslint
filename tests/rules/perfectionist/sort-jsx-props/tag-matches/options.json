@@ -1,0 +1,1 @@
+[{"useConfigurationIf":{"tagMatchesPattern":"^T"},"type":"unsorted"},{"useConfigurationIf":{"tagMatchesPattern":["^Name\\.","^x-"],"allNamesMatchPattern":"^[a-c]$"},"type":"natural","order":"desc"},{"useConfigurationIf":{"matchesAstSelector":"JSXElement[children.length>0]"},"type":"line-length","order":"desc"}]

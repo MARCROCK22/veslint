@@ -55,7 +55,7 @@ tests/rules/unicorn/prefer-ternary/minimal/cases.ts:84:1	unicorn/prefer-ternary	
 tests/rules/unicorn/prefer-ternary/minimal/cases.ts:110:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.	fix	3971	4009	one(test ? a : b);	end	110	39
 tests/rules/unicorn/prefer-ternary/minimal/cases.ts:111:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.	end	111	43
 tests/rules/unicorn/prefer-ternary/minimal/cases.ts:112:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.	end	112	41
-tests/rules/unicorn/prefer-ternary/minimal/cases.ts:113:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.	end	113	41
+tests/rules/unicorn/prefer-ternary/minimal/cases.ts:113:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.	fix	4094	4134	rest(test ? 1 : 2);	end	113	41
 tests/rules/unicorn/prefer-ternary/minimal/cases.ts:116:3	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.	suggestion	prefer-ternary/suggestion	Use a ternary expression.	4252	4337	throw {type, property: type === 'a' ? 0 : ''};	end	116	88
 tests/rules/unicorn/prefer-ternary/minimal/cases.ts:119:3	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.	fix	4384	4471	return type === 'a' ? {type, property: 0} : {type, property: ''};	end	119	90
 tests/rules/unicorn/prefer-ternary/minimal/cases.ts:122:3	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.	end	122	90

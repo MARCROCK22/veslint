@@ -4,7 +4,7 @@ import json2
 import jsregexp
 import treesitter { Ident }
 
-// reportAllErrors and makeFixes of eslint-plugin-perfectionist 5.13.0 with what
+// reportAllErrors and makeFixes of eslint-plugin-perfectionist 5.14.0 with what
 // pf_report_all_errors and pf_make_fixes (perfectionist_utils.v) leave out: the dependencies
 // (unexpectedDependencyOrder), a newlinesBetweenValueGetter (the overload signatures), the
 // comments above groups (getCommentAboveThatShouldExist, makeCommentAboveFixes) and
@@ -35,7 +35,12 @@ fn (mut ctx PfContext) pf_report_all_errors_full(nodes []PfSortingNode, sorted [
 	} else {
 		map[int]bool{}
 	}
-	sorted_excluding_disabled_nodes := sorted_excluding_disabled.map(it.node)
+	// Without dependencies there is nothing to look for in each node.
+	has_dependencies := ids.unexpected_dependency_order != '' && !extras.dependencies.is_empty()
+	mut index_excluding_disabled := map[int]int{}
+	for index, node in sorted_excluding_disabled {
+		index_excluding_disabled[node.node] = index
+	}
 	// The fixes, made once for each value of hasCommentAboveMissing (createFixProvider).
 	mut fix_done := [false, false]
 	mut has_fix := [false, false]
@@ -44,9 +49,9 @@ fn (mut ctx PfContext) pf_report_all_errors_full(nodes []PfSortingNode, sorted [
 		mut message_ids := []string{}
 		right_group_index := pf_get_group_index(groups, right.group)
 		right_index := index_of[right.node] or { 0 }
-		index_of_right_excluding_disabled := sorted_excluding_disabled_nodes.index(right.node)
+		index_of_right_excluding_disabled := index_excluding_disabled[right.node] or { -1 }
 		mut first_unordered := ?PfSortingNode(none)
-		if ids.unexpected_dependency_order != '' {
+		if has_dependencies {
 			first_unordered = extras.dependencies.pf_first_unordered_node_dependent_on(right,
 				nodes, circular)
 		}

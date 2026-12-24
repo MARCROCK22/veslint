@@ -170,6 +170,8 @@ tests/rules/@stylistic/space-in-parens/cases.ts:51:21	@stylistic/space-in-parens
 tests/rules/@stylistic/space-in-parens/cases.ts:51:29	@stylistic/space-in-parens	rejectedClosingSpace	There should be no space before this paren.	fix	984	985		end	51	30
 tests/rules/@stylistic/space-in-parens/cases.ts:52:21	@stylistic/space-in-parens	rejectedOpeningSpace	There should be no space after this paren.	fix	1008	1009		end	52	22
 tests/rules/@stylistic/space-in-parens/cases.ts:52:21	@stylistic/space-in-parens	rejectedClosingSpace	There should be no space before this paren.	fix	1008	1009		end	52	22
+tests/rules/@stylistic/space-in-parens/cases.ts:57:44	@stylistic/space-in-parens	rejectedOpeningSpace	There should be no space after this paren.	fix	1286	1287		end	57	45
+tests/rules/@stylistic/space-in-parens/cases.ts:57:92	@stylistic/space-in-parens	rejectedClosingSpace	There should be no space before this paren.	fix	1334	1335		end	57	93
 tests/rules/@stylistic/space-in-parens/jsx/cases.tsx:9:12	@stylistic/space-in-parens	rejectedOpeningSpace	There should be no space after this paren.	fix	179	180		end	9	13
 tests/rules/@stylistic/space-in-parens/jsx/cases.tsx:9:25	@stylistic/space-in-parens	rejectedClosingSpace	There should be no space before this paren.	fix	192	193		end	9	26
 tests/rules/@stylistic/space-in-parens/jsx/cases.tsx:10:29	@stylistic/space-in-parens	rejectedOpeningSpace	There should be no space after this paren.	fix	224	225		end	10	30

@@ -26,6 +26,26 @@ tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:32:9	@stylisti
 tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:33:12	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	940	940	 	end	33	12
 tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:37:13	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	997	997	 	end	37	13
 tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:38:22	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1028	1028	 	end	38	22
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:43:9	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1270	1270	 	end	43	9
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:44:9	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1294	1294	 	end	44	9
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:44:10	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1295	1303	/* a */	end	44	18
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:44:19	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1304	1312	/* b */	end	44	27
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:45:9	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1327	1327	 	end	45	9
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:45:10	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1328	1345	/* a *//* b */	end	45	27
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:46:9	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1375	1375	 	end	46	9
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:46:10	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1376	1386	/* a */	end	47	2
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:47:3	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1387	1396	/* b */	end	48	1
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:49:9	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1411	1411	 	end	49	9
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:49:11	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	end	50	1
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:51:9	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1440	1440	 	end	51	9
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:51:10	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	end	52	2
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:53:9	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1470	1470	 	end	53	9
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:61:9	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1561	1561	 	end	61	9
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:61:32	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1584	1584	 	end	61	32
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:62:17	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1624	1624	 	end	62	17
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:62:18	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1625	1634	/* a */	end	62	27
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:62:33	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	end	63	1
+tests/rules/@stylistic/type-generic-spacing/before-after/cases.ts:63:2	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	1653	1653	 	end	63	2
 tests/rules/@stylistic/type-generic-spacing/cases.ts:4:15	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	199	200		end	4	16
 tests/rules/@stylistic/type-generic-spacing/cases.ts:5:29	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	249	250		end	5	30
 tests/rules/@stylistic/type-generic-spacing/cases.ts:5:42	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	262	263		end	5	43
@@ -34,9 +54,9 @@ tests/rules/@stylistic/type-generic-spacing/cases.ts:6:17	@stylistic/type-generi
 tests/rules/@stylistic/type-generic-spacing/cases.ts:6:24	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	306	308		end	6	26
 tests/rules/@stylistic/type-generic-spacing/cases.ts:7:16	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	328	329		end	7	17
 tests/rules/@stylistic/type-generic-spacing/cases.ts:7:23	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	335	336		end	7	24
-tests/rules/@stylistic/type-generic-spacing/cases.ts:8:17	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	357	371		end	8	31
+tests/rules/@stylistic/type-generic-spacing/cases.ts:8:17	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	357	371	/* comment */	end	8	31
 tests/rules/@stylistic/type-generic-spacing/cases.ts:11:17	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	433	436		end	12	2
-tests/rules/@stylistic/type-generic-spacing/cases.ts:13:23	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	472	486		end	13	37
+tests/rules/@stylistic/type-generic-spacing/cases.ts:13:23	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	472	486	/* comment */	end	13	37
 tests/rules/@stylistic/type-generic-spacing/cases.ts:18:24	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	616	617		end	18	25
 tests/rules/@stylistic/type-generic-spacing/cases.ts:19:9	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	633	634		end	19	10
 tests/rules/@stylistic/type-generic-spacing/cases.ts:20:10	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	651	652		end	20	11
@@ -90,3 +110,14 @@ tests/rules/@stylistic/type-generic-spacing/cases.ts:93:18	@stylistic/type-gener
 tests/rules/@stylistic/type-generic-spacing/cases.ts:95:26	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	2554	2555		end	95	27
 tests/rules/@stylistic/type-generic-spacing/cases.ts:97:23	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	2660	2661		end	97	24
 tests/rules/@stylistic/type-generic-spacing/cases.ts:100:13	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	2757	2758		end	101	1
+tests/rules/@stylistic/type-generic-spacing/cases.ts:108:10	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	3066	3074	/* a */	end	108	18
+tests/rules/@stylistic/type-generic-spacing/cases.ts:108:19	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	3075	3083	/* b */	end	108	27
+tests/rules/@stylistic/type-generic-spacing/cases.ts:109:10	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	3099	3116	/* a *//* b */	end	109	27
+tests/rules/@stylistic/type-generic-spacing/cases.ts:110:10	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	3147	3157	/* a */	end	111	2
+tests/rules/@stylistic/type-generic-spacing/cases.ts:111:3	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	3158	3167	/* b */	end	112	1
+tests/rules/@stylistic/type-generic-spacing/cases.ts:113:11	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	end	114	1
+tests/rules/@stylistic/type-generic-spacing/cases.ts:115:10	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	end	116	2
+tests/rules/@stylistic/type-generic-spacing/cases.ts:121:20	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	end	122	1
+tests/rules/@stylistic/type-generic-spacing/cases.ts:123:20	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	end	124	2
+tests/rules/@stylistic/type-generic-spacing/cases.ts:126:18	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	fix	3396	3405	/* a */	end	126	27
+tests/rules/@stylistic/type-generic-spacing/cases.ts:126:33	@stylistic/type-generic-spacing	genericSpacingMismatch	Generic spaces mismatch	end	127	1

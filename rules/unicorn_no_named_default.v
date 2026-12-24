@@ -131,12 +131,15 @@ fn (c &Checker) un_remove_specifier(t &estree.EsTree, tokens &SourceTokens, spec
 	declaration := t.nodes[specifier].parent
 	specifiers := t.list(declaration, .specifiers) or { return [] }
 	if specifiers.len == 1 && !keep_declaration {
-		needs := c.unb_needs_semicolon(t, tokens, tokens.before(t.nodes[declaration].start, false), none)
-		return [fix_replace_range(t.nodes[declaration].start, t.nodes[declaration].end, if needs {
-			';'
-		} else {
-			''
-		})]
+		return [
+			fix_replace_range(t.nodes[declaration].start, t.nodes[declaration].end, c.unc_statement_separator(t,
+				tokens, declaration, declaration)),
+		]
+	}
+	if t.typ(specifier) == .import_namespace_specifier {
+		// A namespace import can only follow a default import: the comma goes with it.
+		comma := tokens.before(t.nodes[specifier].start, false) or { return [] }
+		return [fix_remove_range(comma.start, t.nodes[specifier].end)]
 	}
 	if t.typ(specifier) == .import_specifier
 		&& specifiers.all(it == specifier || t.typ(it) != .import_specifier) {

@@ -1,4 +1,4 @@
-{"rule": "@stylistic/list-style", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/list-style/list-style._json_.test.ts","packages/eslint-plugin/rules/list-style/list-style.test.ts"],
+{"rule": "@stylistic/list-style", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/list-style/list-style._json_.test.ts","packages/eslint-plugin/rules/list-style/list-style.test.ts"],
 "messages": {"shouldSpacing":"Should have space between '{{prev}}' and '{{next}}'","shouldNotSpacing":"Should not have space(s) between '{{prev}}' and '{{next}}'","shouldWrap":"Should have line break between '{{prev}}' and '{{next}}'","shouldNotWrap":"Should not have line break(s) between '{{prev}}' and '{{next}}'"},
 "cases": [
 {"id":"list-style._json_/v0","kind":"valid","code":"{\n  \"foo\": [\"bar\", \"baz\"]\n}","file":"file.ts","tsconfig":null,"parser":"espree","skip":"the json language: not TypeScript"},

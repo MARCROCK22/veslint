@@ -86,8 +86,8 @@ fn (mut c Checker) lint_unicorn_prefer_math_min_max(root C.vt_node, abs_path str
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	mut ctx := c.un_ctx(root, t, tokens, abs_path)
-	bigint_options := UnTypeOptions{
-		...un_type_options(.bigint)
+	bigint_options := UnbTypeOptions{
+		...unb_bigint_options()
 		treat_mixed_union_as_target: true
 	}
 	for node in 0 .. t.nodes.len {
@@ -168,7 +168,7 @@ fn (mut c Checker) lint_unicorn_prefer_math_min_max(root C.vt_node, abs_path str
 
 // upmmm_numbers: neither operand is asserted or declared to be something other than a number
 // (the checks of the loop over `[left, right]`).
-fn (mut c Checker) upmmm_numbers(mut ctx UnCtx, operands []int, bigint_options UnTypeOptions) bool {
+fn (mut c Checker) upmmm_numbers(mut ctx UnCtx, operands []int, bigint_options UnbTypeOptions) bool {
 	t := ctx.t
 	for node in operands {
 		expression := upmmm_unwrap(t, node)
