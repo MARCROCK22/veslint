@@ -32,3 +32,6 @@ tests/rules/unicorn/prefer-module/cases.ts:41:1	unicorn/prefer-module	error/iden
 tests/rules/unicorn/prefer-module/cases.ts:42:1	unicorn/prefer-module	error/identifier	Do not use "exports".	end	42	8
 tests/rules/unicorn/prefer-module/cases.ts:43:16	unicorn/prefer-module	error/identifier	Do not use "module".	end	43	22
 tests/rules/unicorn/prefer-module/cases.ts:44:18	unicorn/prefer-module	error/identifier	Do not use "module".	end	44	24
+tests/rules/unicorn/prefer-module/commas/cases.ts:3:14	unicorn/prefer-module	error/identifier	Do not use "require".	suggestion	suggestion/import	Switch to `import`.	107	136	import file from 'file'	end	3	21
+tests/rules/unicorn/prefer-module/commas/cases.ts:4:18	unicorn/prefer-module	error/identifier	Do not use "require".	end	4	25
+tests/rules/unicorn/prefer-module/commas/cases.ts:5:1	unicorn/prefer-module	error/identifier	Do not use "require".	suggestion	suggestion/import	Switch to `import`.	180	203	import 'side-effect'	end	5	8

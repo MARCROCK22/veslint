@@ -14,3 +14,4 @@ tests/rules/unicorn/prefer-reflect-apply/cases.ts:17:1	unicorn/prefer-reflect-ap
 tests/rules/unicorn/prefer-reflect-apply/cases.ts:19:1	unicorn/prefer-reflect-apply	prefer-reflect-apply	Prefer `Reflect.apply()` over `Function#apply()`.
 tests/rules/unicorn/prefer-reflect-apply/cases.ts:21:9	unicorn/prefer-reflect-apply	prefer-reflect-apply	Prefer `Reflect.apply()` over `Function#apply()`.
 tests/rules/unicorn/prefer-reflect-apply/cases.ts:23:27	unicorn/prefer-reflect-apply	prefer-reflect-apply	Prefer `Reflect.apply()` over `Function#apply()`.
+tests/rules/unicorn/prefer-reflect-apply/cases.ts:47:2	unicorn/prefer-reflect-apply	prefer-reflect-apply	Prefer `Reflect.apply()` over `Function#apply()`.

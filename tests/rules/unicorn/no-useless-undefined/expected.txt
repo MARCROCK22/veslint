@@ -28,3 +28,5 @@ tests/rules/unicorn/no-useless-undefined/cases.ts:131:31	unicorn/no-useless-unde
 tests/rules/unicorn/no-useless-undefined/cases.ts:138:37	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.
 tests/rules/unicorn/no-useless-undefined/cases.ts:139:60	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.
 tests/rules/unicorn/no-useless-undefined/cases.ts:151:52	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.
+tests/rules/unicorn/no-useless-undefined/cases.ts:189:37	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.
+tests/rules/unicorn/no-useless-undefined/cases.ts:190:2	unicorn/no-useless-undefined	no-useless-undefined	Do not use useless `undefined`.

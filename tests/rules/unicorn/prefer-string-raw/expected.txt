@@ -6,3 +6,8 @@ tests/rules/unicorn/prefer-string-raw/cases.ts:38:12	unicorn/prefer-string-raw	u
 tests/rules/unicorn/prefer-string-raw/cases.ts:39:12	unicorn/prefer-string-raw	unnecessary-string-raw	Using `String.raw` is unnecessary as the string does not contain any `\\`.
 tests/rules/unicorn/prefer-string-raw/cases.ts:41:12	unicorn/prefer-string-raw	unnecessary-string-raw	Using `String.raw` is unnecessary as the string does not contain any `\\`.
 tests/rules/unicorn/prefer-string-raw/cases.ts:43:10	unicorn/prefer-string-raw	unnecessary-string-raw	Using `String.raw` is unnecessary as the string does not contain any `\\`.
+tests/rules/unicorn/prefer-string-raw/cases.ts:49:33	unicorn/prefer-string-raw	unnecessary-string-raw	Using `String.raw` is unnecessary as the string does not contain any `\\`.
+tests/rules/unicorn/prefer-string-raw/cases.ts:50:39	unicorn/prefer-string-raw	unnecessary-string-raw	Using `String.raw` is unnecessary as the string does not contain any `\\`.
+tests/rules/unicorn/prefer-string-raw/cases.ts:51:43	unicorn/prefer-string-raw	unnecessary-string-raw	Using `String.raw` is unnecessary as the string does not contain any `\\`.
+tests/rules/unicorn/prefer-string-raw/cases.ts:52:50	unicorn/prefer-string-raw	unnecessary-string-raw	Using `String.raw` is unnecessary as the string does not contain any `\\`.
+tests/rules/unicorn/prefer-string-raw/cases.ts:53:24	unicorn/prefer-string-raw	unnecessary-string-raw	Using `String.raw` is unnecessary as the string does not contain any `\\`.
