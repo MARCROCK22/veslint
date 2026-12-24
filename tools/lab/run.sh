@@ -288,7 +288,14 @@ upcmp_rule() {
 	return $code
 }
 upcmp() {
+	local rule
 	build
+	# The packages of the clone of eslint-plugin-vue, which the generator links.
+	for rule in "$@"; do
+		if [[ $rule == vue/* && ! -d build/upstream/vue/node_modules/@stylistic/eslint-plugin ]]; then
+			bun tools/gen_upstream_cases.mjs "$rule" > /dev/null
+		fi
+	done
 	step 'upcmp' each upcmp_rule "$@"
 }
 
