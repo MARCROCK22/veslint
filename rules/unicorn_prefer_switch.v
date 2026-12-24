@@ -43,27 +43,6 @@ fn ups_is_constant(t &estree.EsTree, node int) bool {
 		|| un_is_undefined(t, node)
 }
 
-// ups_equality_comparisons ports getEqualityComparisons: the `===` comparisons joined by `||`, in
-// order; none if something else is joined.
-fn ups_equality_comparisons(t &estree.EsTree, test int) []int {
-	mut nodes := [test]
-	mut out := []int{}
-	for nodes.len > 0 {
-		node := nodes.pop()
-		operator := t.string_of(node, .operator) or { '' }
-		if t.typ(node) == .logical_expression && operator == '||' {
-			nodes << t.node(node, .right) or { return [] }
-			nodes << t.node(node, .left) or { return [] }
-			continue
-		}
-		if t.typ(node) != .binary_expression || operator != '===' {
-			return []
-		}
-		out << node
-	}
-	return out
-}
-
 // ups_statements ports getStatements: the `if`s of the chain that compare a common reference with
 // `===`, and that reference (-1 if none).
 fn (mut c Checker) ups_statements(t &estree.EsTree, first int) ([]UpsIf, int) {
@@ -71,7 +50,8 @@ fn (mut c Checker) ups_statements(t &estree.EsTree, first int) ([]UpsIf, int) {
 	mut ifs := []UpsIf{}
 	mut statement := first
 	for statement >= 0 && t.typ(statement) == .if_statement {
-		compares := ups_equality_comparisons(t, t.node(statement, .test) or { break })
+		compares := unc_logical_equality_comparisons(t, t.node(statement, .test) or { break }, '||',
+			['==='])
 		if compares.len == 0 {
 			break
 		}
@@ -196,6 +176,9 @@ fn (mut c Checker) lint_unicorn_prefer_switch(root C.vt_node, abs_path string, m
 		if discriminant < 0 || ifs.len < opts.minimum_cases {
 			continue
 		}
+		if un_is_type(t, t.node(ifs.last().statement, .alternate) or { -1 }, .if_statement) {
+			continue
+		}
 		for item in ifs {
 			checked[item.statement] = true
 		}
@@ -204,8 +187,7 @@ fn (mut c Checker) lint_unicorn_prefer_switch(root C.vt_node, abs_path string, m
 			stmt:       c.position_range(t.nodes[node].start, t.nodes[consequent].start)
 			message_id: 'prefer-switch'
 		}
-		if !un_has_side_effect(t, discriminant)
-			&& ifs.all(!ups_has_break_inside(t, breaks, it.statement)) {
+		if !unb_has_possible_side_effect(t, discriminant) && !ups_has_break_inside(t, breaks, node) {
 			fixes := c.ups_fix(t, tokens, ifs, discriminant, opts)
 			// The fix reads the discriminant once where the chain reads it once per branch, and a
 			// case value with side effects can change it before a later branch: then only a
@@ -213,7 +195,7 @@ fn (mut c Checker) lint_unicorn_prefer_switch(root C.vt_node, abs_path string, m
 			if fixes.len > 0 {
 				has_fix, fix := c.merge_fixes(fixes)!
 				if un_has_side_effect(t, discriminant, consider_getters: true)
-					|| ifs.any(un_has_side_effect(t, t.node(it.statement, .test) or { -1 })) {
+					|| ifs.any(unb_has_possible_side_effect(t, t.node(it.statement, .test) or { -1 })) {
 					finding = Finding{
 						...finding
 						suggestions: [
@@ -258,8 +240,8 @@ fn (mut c Checker) ups_fix(t &estree.EsTree, tokens &SourceTokens, ifs []UpsIf, 
 			}
 		}
 	}
-	// A repeated `case` label is unreachable: no fix that makes one. Labels are compared by
-	// their value.
+	// A repeated `case` label is unreachable: no fix that makes one. The static primitives are
+	// compared by their value, the others by their text.
 	mut labels := map[string]bool{}
 	for item in ifs {
 		for compare in item.compares {
@@ -268,7 +250,7 @@ fn (mut c Checker) ups_fix(t &estree.EsTree, tokens &SourceTokens, ifs []UpsIf, 
 			value := if c.ups_is_same(t, left, discriminant) { right } else { left }
 			result := c.un_static_value(t, value)
 			text_label := 'text:${c.un_text(t, value)}'
-			label := if result.found {
+			label := if result.found && unc_is_comparable_static_value(result.value) {
 				if text := js_any_string_value(result.value) {
 					'value:${stv_typeof(result.value)}:${text}'
 				} else {
@@ -299,8 +281,7 @@ fn (mut c Checker) ups_fix(t &estree.EsTree, tokens &SourceTokens, ifs []UpsIf, 
 			left := t.node(compare, .left) or { continue }
 			right := t.node(compare, .right) or { continue }
 			value := if c.ups_is_same(t, left, discriminant) { right } else { left }
-			fixes << fix_insert_at(t.nodes[consequent].start, '${linebreak}${indent}case ${c.un_text(t,
-				value)}: ')
+			fixes << fix_insert_at(t.nodes[consequent].start, '${linebreak}${indent}case ${c.un_text(t, value)}: ')
 		}
 		if ups_should_insert_break(t, consequent) {
 			if t.typ(consequent) == .block_statement {

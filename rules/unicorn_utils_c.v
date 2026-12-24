@@ -570,6 +570,142 @@ fn unc_module_relative_url_argument(t &estree.EsTree, node int) int {
 	return if un_node_matches_name_or_path(t, base, 'import.meta.url') { arguments[0] } else { -1 }
 }
 
+// ---- literal values
+
+// unc_is_literal_property_key ports isLiteralPropertyKey: a literal but a regular expression, a static
+// string or a signed number.
+fn unc_is_literal_property_key(t &estree.EsTree, node int) bool {
+	if node < 0 {
+		return false
+	}
+	if t.typ(node) == .literal {
+		return !un_is_regex_literal(t, node)
+	}
+	return un_static_string_value(t, node) != none || unc_is_signed_numeric_literal(t, node)
+}
+
+// unc_is_signed_numeric_literal ports isSignedNumericLiteral: `-1`, `-1n` or `+1`.
+fn unc_is_signed_numeric_literal(t &estree.EsTree, node int) bool {
+	if !un_is_type(t, node, .unary_expression) {
+		return false
+	}
+	argument := t.node(node, .argument) or { return false }
+	if t.typ(argument) != .literal {
+		return false
+	}
+	is_number := t.get(argument, .value) is f64
+	return match t.string_of(node, .operator) or { '' } {
+		'-' { is_number || t.string_of(argument, .bigint) != none }
+		'+' { is_number }
+		else { false }
+	}
+}
+
+// unc_is_property_with_static_key ports isPropertyWithStaticKey.
+fn unc_is_property_with_static_key(t &estree.EsTree, node int) bool {
+	return un_is_type(t, node, .property) && (!(t.flag(node, .computed) or { false })
+		|| unc_is_literal_property_key(t, t.node(node, .key) or { -1 }))
+}
+
+// unc_is_literal_value ports isLiteralValue: a literal, or an array or object made of literals.
+fn unc_is_literal_value(t &estree.EsTree, node int) bool {
+	if node < 0 {
+		return false
+	}
+	return match t.typ(node) {
+		.array_expression {
+			(t.list(node, .elements) or { []int{} }).all(it < 0 || unc_is_literal_value(t, it))
+		}
+		.object_expression {
+			(t.list(node, .properties) or { []int{} }).all(unc_is_property_with_static_key(t, it)
+				&& (t.string_of(it, .kind) or { '' }) == 'init'
+				&& unc_is_literal_value(t, t.node(it, .value) or { -1 }))
+		}
+		.ts_as_expression, .ts_type_assertion {
+			unb_is_const_assertion(t, node)
+				&& unc_is_literal_value(t, t.node(node, .expression) or { -1 })
+		}
+		else {
+			un_is_regex_literal(t, node) || unc_is_literal_property_key(t, node)
+		}
+	}
+}
+
+// unc_is_comparable_static_value ports isComparableStaticValue (utils/get-duplicate-array-elements.js):
+// neither an object nor a function.
+fn unc_is_comparable_static_value(value JsAny) bool {
+	return value.kind in [.undefined_, .hole_, .null_, .boolean_, .number_, .string_, .bigint_,
+		.symbol_]
+}
+
+// ---- files
+
+// unc_is_declaration_file ports isTypeScriptDeclarationFile, asset declarations such as
+// `styles.d.css.ts` included.
+fn unc_is_declaration_file(path string) bool {
+	return path.ends_with('.d.mts') || path.ends_with('.d.cts')
+		|| (path.ends_with('.ts') && path.replace('\\', '/').all_after_last('/').contains('.d.'))
+}
+
+// ---- names
+
+// unc_static_property_name ports getStaticPropertyName(node, context) of utils/member-expression.js: the
+// name of a MemberExpression, Property, PropertyDefinition or MethodDefinition, resolved without a
+// scope; none for an unknown or private name, or a computed key with side effects.
+fn (mut c Checker) unc_static_property_name(t &estree.EsTree, node int) ?string {
+	is_member := t.typ(node) == .member_expression
+	key := t.node(node, if is_member { estree.Key.property } else { estree.Key.key })?
+	computed := t.flag(node, .computed) or { false }
+	if computed && unb_has_possible_side_effect(t, key) {
+		return none
+	}
+	if !is_member {
+		return c.un_property_name(t, node)
+	}
+	if computed {
+		return c.un_string_if_constant(t, key)
+	}
+	return if t.typ(key) == .private_identifier { none } else { t.string_of(key, .name) }
+}
+
+// unc_static_property_name_in ports getStaticPropertyName(node, context, scope): the constants and the
+// built-ins of the scope of the node count too.
+fn (mut c Checker) unc_static_property_name_in(t &estree.EsTree, node int) ?string {
+	key := t.node(node, if t.typ(node) == .member_expression {
+		estree.Key.property
+	} else {
+		estree.Key.key
+	})?
+	if (t.flag(node, .computed) or { false }) && unb_has_possible_side_effect(t, key) {
+		return none
+	}
+	return c.un_property_name_in(t, node)
+}
+
+// ---- directives
+
+// UncDisableDirective is a directive of ESLint that disables rules: `disable`, `disable-line` or
+// `disable-next-line`.
+struct UncDisableDirective {
+	kind    string
+	comment SourceToken
+}
+
+// unc_disable_directives ports getEslintDisableDirectives.
+fn (c &Checker) unc_disable_directives(tokens &SourceTokens) []UncDisableDirective {
+	mut out := []UncDisableDirective{}
+	for comment in tokens.comments {
+		if !c.unb_is_disable_or_enable_directive(comment) {
+			continue
+		}
+		label, _, _ := parse_directive(c.unb_comment_value(comment)) or { continue }
+		if label != 'eslint-enable' {
+			out << UncDisableDirective{label['eslint-'.len..], comment}
+		}
+	}
+	return out
+}
+
 // ---- scopes
 
 // unc_is_type_import_specifier ports isTypeImportSpecifier: `import type` or `import {type A}`;

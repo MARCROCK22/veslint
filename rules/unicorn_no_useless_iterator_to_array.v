@@ -98,19 +98,25 @@ fn (mut c Checker) unuita_is_known_non_iterator(mut ctx UnCtx, from int) bool {
 		)
 }
 
-// unuita_is_to_array_call ports isToArrayCall.
-fn (mut c Checker) unuita_is_to_array_call(mut ctx UnCtx, node int) bool {
-	t := ctx.t
-	if !un_is_method_call(t, node,
+// unuita_is_plain_to_array_call ports isToArrayCall: `.toArray()` without optional access or call.
+fn unuita_is_plain_to_array_call(t &estree.EsTree, node int) bool {
+	return un_is_method_call(t, node,
 		methods:          ['toArray']
 		arguments_length: 0
 		optional_call:    false
 		optional_member:  false
-	) {
+	)
+}
+
+// unuita_is_removable_to_array_call ports isRemovableToArrayCall: the call throws for a missing
+// receiver, but consumers like `Set` accept `undefined`.
+fn (mut c Checker) unuita_is_removable_to_array_call(mut ctx UnCtx, node int) bool {
+	t := ctx.t
+	if !unuita_is_plain_to_array_call(t, node) {
 		return false
 	}
-	callee := t.node(node, .callee) or { return false }
-	return !c.unuita_is_known_non_iterator(mut ctx, t.node(callee, .object) or { return false })
+	object := t.node(t.node(node, .callee) or { return false }, .object) or { return false }
+	return !unb_has_optional_chain_element(t, object) && !c.unuita_is_known_non_iterator(mut ctx, object)
 }
 
 // unuita_remove_fix ports getRemoveToArrayFix: none when a comment would go.
@@ -159,20 +165,27 @@ fn (c &Checker) unuita_problem(ctx &UnCtx, call int, message_id string, data map
 	return finding
 }
 
-// unuita_iterable_argument is the problem of a call or `new` whose first argument is a `toArray()`
-// call: fixed when it is the only argument, suggested otherwise (or always, `suggest_only`).
-fn (mut c Checker) unuita_iterable_argument(mut ctx UnCtx, node int, description string, suggest_only bool) ?Finding {
+// UnuitaArgument is what an iterable-accepting call or `new` gets: a fix when its first argument is the
+// only one and a suggestion otherwise, or always a suggestion.
+enum UnuitaArgument {
+	fix_the_only_argument
+	suggest
+}
+
+// unuita_iterable_argument is the problem of a call or `new` whose first argument is a `toArray()` call.
+fn (mut c Checker) unuita_iterable_argument(mut ctx UnCtx, node int, description string, mode UnuitaArgument) ?Finding {
 	t := ctx.t
 	arguments := t.list(node, .arguments) or { return none }
 	call := arguments[0]
-	if !c.unuita_is_to_array_call(mut ctx, call) {
+	if !c.unuita_is_removable_to_array_call(mut ctx, call) {
 		return none
 	}
-	fix := if arguments.len == 1 && !suggest_only { c.unuita_remove_fix(ctx, call) } else { none }
-	suggestions := if arguments.len > 1 || suggest_only {
-		c.unuita_suggestion(ctx, call, 'iterable-accepting/suggestion', map[string]string{})
-	} else {
+	can_fix := mode == .fix_the_only_argument && arguments.len == 1
+	fix := if can_fix { c.unuita_remove_fix(ctx, call) } else { none }
+	suggestions := if can_fix {
 		[]Suggestion{}
+	} else {
+		c.unuita_suggestion(ctx, call, 'iterable-accepting/suggestion', map[string]string{})
 	}
 	return c.unuita_problem(ctx, call, 'iterable-accepting', {
 		'description': description
@@ -186,9 +199,14 @@ fn (mut c Checker) unuita_new(mut ctx UnCtx, node int) ?Finding {
 		|| un_is_new(t, node, names: un_typed_arrays, minimum_arguments: 1)) {
 		return none
 	}
-	callee := t.node(node, .callee)?
-	return c.unuita_iterable_argument(mut ctx, node, 'new ${t.string_of(callee, .name)?}(…)',
-		false)
+	name := t.string_of(t.node(node, .callee)?, .name)?
+	// Map constructors read keys and values during iteration. WeakSet can stop at an invalid value.
+	mode := if name in ['Map', 'WeakMap', 'WeakSet'] {
+		UnuitaArgument.suggest
+	} else {
+		UnuitaArgument.fix_the_only_argument
+	}
+	return c.unuita_iterable_argument(mut ctx, node, 'new ${name}(…)', mode)
 }
 
 // unuita_static_description is `${node.callee.object.name}.${node.callee.property.name}(…)`.
@@ -212,10 +230,11 @@ fn (mut c Checker) unuita_call(mut ctx UnCtx, node int) ?Finding {
 		optional_call:     false
 		optional_member:   false
 	) {
-		if f := c.unuita_iterable_argument(mut ctx, node, unuita_static_description(t, node), false) {
+		if f := c.unuita_iterable_argument(mut ctx, node, unuita_static_description(t, node), .fix_the_only_argument) {
 			return f
 		}
 	}
+	// `.toArray()` drains the source before `Object.fromEntries()` reads any key or value.
 	if un_is_method_call(t, node,
 		objects:           ['Object']
 		methods:           ['fromEntries']
@@ -223,7 +242,7 @@ fn (mut c Checker) unuita_call(mut ctx UnCtx, node int) ?Finding {
 		optional_call:     false
 		optional_member:   false
 	) {
-		if f := c.unuita_iterable_argument(mut ctx, node, unuita_static_description(t, node), false) {
+		if f := c.unuita_iterable_argument(mut ctx, node, unuita_static_description(t, node), .suggest) {
 			return f
 		}
 	}
@@ -235,7 +254,7 @@ fn (mut c Checker) unuita_call(mut ctx UnCtx, node int) ?Finding {
 		optional_call:    false
 		optional_member:  false
 	) {
-		if f := c.unuita_iterable_argument(mut ctx, node, unuita_static_description(t, node), true) {
+		if f := c.unuita_iterable_argument(mut ctx, node, unuita_static_description(t, node), .suggest) {
 			return f
 		}
 	}
@@ -282,7 +301,7 @@ fn (mut c Checker) unuita_iterator_method(mut ctx UnCtx, node int) ?Finding {
 	}
 	callee := t.node(node, .callee)?
 	to_array := t.node(callee, .object)?
-	if !c.unuita_is_to_array_call(mut ctx, to_array) {
+	if !c.unuita_is_removable_to_array_call(mut ctx, to_array) {
 		return none
 	}
 	arguments := t.list(node, .arguments) or { []int{} }
@@ -302,7 +321,7 @@ fn (mut c Checker) unuita_iterator_method(mut ctx UnCtx, node int) ?Finding {
 // unuita_for_of is case 3: `for (const x of iterator.toArray())`, a suggestion only.
 fn (mut c Checker) unuita_for_of(mut ctx UnCtx, node int) ?Finding {
 	right := ctx.t.node(node, .right)?
-	if !c.unuita_is_to_array_call(mut ctx, right) {
+	if !c.unuita_is_removable_to_array_call(mut ctx, right) {
 		return none
 	}
 	return c.unuita_problem(ctx, right, 'for-of', map[string]string{}, none, c.unuita_suggestion(ctx,
@@ -316,7 +335,7 @@ fn (mut c Checker) unuita_yield(mut ctx UnCtx, node int) ?Finding {
 		return none
 	}
 	argument := t.node(node, .argument)?
-	if !c.unuita_is_to_array_call(mut ctx, argument) {
+	if !c.unuita_is_removable_to_array_call(mut ctx, argument) {
 		return none
 	}
 	return c.unuita_problem(ctx, argument, 'yield-star', map[string]string{}, none, c.unuita_suggestion(ctx,
@@ -327,7 +346,7 @@ fn (mut c Checker) unuita_yield(mut ctx UnCtx, node int) ?Finding {
 fn (mut c Checker) unuita_spread(mut ctx UnCtx, node int) ?Finding {
 	t := ctx.t
 	argument := t.node(node, .argument)?
-	if !c.unuita_is_to_array_call(mut ctx, argument) {
+	if !c.unuita_is_removable_to_array_call(mut ctx, argument) {
 		return none
 	}
 	parent := t.nodes[node].parent
@@ -336,4 +355,162 @@ fn (mut c Checker) unuita_spread(mut ctx UnCtx, node int) ?Finding {
 	}
 	return c.unuita_problem(ctx, argument, 'spread', map[string]string{}, c.unuita_remove_fix(ctx,
 		argument), []Suggestion{})
+}
+
+// The names of the types of an iterator (iteratorTypeNames of shared/iterator-helpers.js).
+const unuita_iterator_type_names = ['ArrayIterator', 'Generator', 'IterableIterator', 'Iterator',
+	'IteratorObject', 'MapIterator', 'RegExpStringIterator', 'SetIterator', 'StringIterator']
+
+const unuita_iterator_helper_methods = ['drop', 'filter', 'flatMap', 'map', 'take']
+
+// unuita_is_global_iterator_reference ports isGlobalIteratorReference: `Iterator` or
+// `globalThis.Iterator`.
+fn (mut c Checker) unuita_is_global_iterator_reference(ctx &UnCtx, from int) bool {
+	t := ctx.t
+	node := unuita_unwrap(t, from)
+	if node < 0 {
+		return false
+	}
+	if t.typ(node) == .identifier {
+		return (t.string_of(node, .name) or { '' }) == 'Iterator'
+			&& c.es_is_global_reference(ctx.root, t.ts_node(node) or { return false })
+	}
+	if !un_is_member(t, node, properties: ['Iterator'], optional: false, computed: false) {
+		return false
+	}
+	object := unuita_unwrap(t, t.node(node, .object) or { return false })
+	return un_is_type(t, object, .identifier)
+		&& (t.string_of(object, .name) or { '' }) == 'globalThis'
+		&& c.es_is_global_reference(ctx.root, t.ts_node(object) or { return false })
+}
+
+// unuita_is_iterator_helper_method_call ports isIteratorHelperMethodCall; `computed_name` is the name
+// of a computed property, '' for none.
+fn unuita_is_iterator_helper_method_call(t &estree.EsTree, node int, computed_name string) bool {
+	return un_is_method_call(t, node,
+		methods:           unuita_iterator_helper_methods
+		minimum_arguments: 1
+		computed:          false
+	) || (computed_name in unuita_iterator_helper_methods
+		&& un_is_method_call(t, node, minimum_arguments: 1, computed: true))
+}
+
+// unuita_is_lazy_iterator_helper_call ports isLazyIteratorHelperCall.
+fn (mut c Checker) unuita_is_lazy_iterator_helper_call(mut ctx UnCtx, node int, mut visited map[int]bool) bool {
+	t := ctx.t
+	return unuita_is_iterator_helper_method_call(t, node, '')
+		&& c.unuita_is_iterator_expression(mut ctx, t.node(t.node(node, .callee) or { return false }, .object) or {
+			return false
+		}, mut visited)
+}
+
+// unuita_immutable_value ports getImmutableValue: the function declaration, or the initializer of the
+// plain `const` without a type annotation, an identifier refers to; -1 for none.
+fn (mut c Checker) unuita_immutable_value(ctx &UnCtx, node int) int {
+	t := ctx.t
+	if !un_is_type(t, node, .identifier) {
+		return -1
+	}
+	v := c.unb_find_variable(ctx.root, t, node)
+	tree := c.scope_tree(ctx.root)
+	if v < 0 || tree.variables[v].defs.len != 1 || unb_has_write_after_initialization(tree, v) {
+		return -1
+	}
+	def := tree.variables[v].defs[0]
+	if def.kind == .function_name {
+		function := c.es_index_of(t, def.node) or { return -1 }
+		return if t.typ(function) == .function_declaration { function } else { -1 }
+	}
+	if def.kind == .variable {
+		if name := c.es_index_of(t, def.name) {
+			if t.node(name, .type_annotation) != none {
+				return -1
+			}
+		}
+	}
+	return c.un_const_initializer(ctx.root, t, node) or { -1 }
+}
+
+// unuita_is_synchronous_generator_function ports isSynchronousGeneratorFunction.
+fn (mut c Checker) unuita_is_synchronous_generator_function(ctx &UnCtx, from int, mut visited map[int]bool) bool {
+	t := ctx.t
+	mut node := from
+	for node >= 0 {
+		node = unuita_unwrap(t, node)
+		if node < 0 || node in visited {
+			return false
+		}
+		visited[node] = true
+		if t.typ(node) in [.function_declaration, .function_expression] {
+			return (t.flag(node, .generator) or { false }) && !(t.flag(node, .async) or { false })
+		}
+		node = c.unuita_immutable_value(ctx, node)
+	}
+	return false
+}
+
+// unuita_is_known_iterator_type_expression ports isKnownIteratorTypeExpression: the type of the
+// expression is an iterator of the libs (a name the file declares is another type).
+fn (mut c Checker) unuita_is_known_iterator_type_expression(mut ctx UnCtx, node int) bool {
+	if c.un_is_array(mut ctx, node) {
+		return false
+	}
+	mut names_left := unuita_iterator_type_names.clone()
+	tree := c.scope_tree(ctx.root)
+	for scope := c.unb_scope_of(ctx.root, ctx.t, node); scope >= 0; scope = tree.scopes[scope].upper {
+		mut left := []string{}
+		for name in names_left {
+			v := tree.set_get(scope, name) or { -1 }
+			if v < 0 || tree.variables[v].defs.len == 0 {
+				left << name
+			}
+		}
+		names_left = left.clone()
+	}
+	return c.unb_is_target(ctx.t, node, UnbTypeOptions{
+		allow_nullish_in_mixed_union:      true
+		prefer_type_reference_definitions: true
+		target_type_names:                 names_left
+	}, mut ctx.types)
+}
+
+// unuita_is_iterator_expression ports isIteratorExpression; `visited` starts empty.
+fn (mut c Checker) unuita_is_iterator_expression(mut ctx UnCtx, expression int, mut visited map[int]bool) bool {
+	t := ctx.t
+	node := unuita_unwrap(t, expression)
+	if node < 0 || node in visited {
+		return false
+	}
+	visited[node] = true
+	immutable_value := c.unuita_immutable_value(ctx, node)
+	// isGlobalIteratorMethodCall
+	if un_is_method_call(t, node, methods: ['concat', 'from', 'zip', 'zipKeyed'], computed: false) {
+		object := t.node(t.node(node, .callee) or { return false }, .object) or { return false }
+		if c.unuita_is_global_iterator_reference(ctx, object) {
+			return true
+		}
+	}
+	// isIteratorMethodCall
+	if un_is_method_call(t, node,
+		methods:          ['entries', 'keys', 'values']
+		arguments_length: 0
+		computed:         false
+	) || un_is_method_call(t, node, methods: ['matchAll'], maximum_arguments: 1, computed: false) {
+		return true
+	}
+	if c.unuita_is_lazy_iterator_helper_call(mut ctx, node, mut visited) {
+		return true
+	}
+	if immutable_value >= 0
+		&& c.unuita_is_iterator_expression(mut ctx, immutable_value, mut visited) {
+		return true
+	}
+	if t.typ(node) == .call_expression && !(t.flag(node, .optional) or { false }) {
+		if callee := t.node(node, .callee) {
+			if c.unuita_is_synchronous_generator_function(ctx, callee, mut visited) {
+				return true
+			}
+		}
+	}
+	return c.unuita_is_known_iterator_type_expression(mut ctx, expression)
 }

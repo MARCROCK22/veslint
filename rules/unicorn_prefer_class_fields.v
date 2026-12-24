@@ -11,7 +11,7 @@ const upcfl_messages = {
 	'prefer-class-fields/suggestion': 'Encountered same-named class field declaration and `this` assignment in constructor. Replace the class field declaration with the value from `this` assignment.'
 }
 
-// `TSAbstractPropertyDefinition` is a declaration only field, it can not get an initializer.
+// `TSAbstractPropertyDefinition` is a declaration-only field, it cannot have an initializer.
 const upcfl_field_types = [estree.NodeType.accessor_property, .property_definition,
 	.ts_abstract_property_definition]
 
@@ -26,201 +26,326 @@ fn (mut c Checker) lint_unicorn_prefer_class_fields(root C.vt_node, abs_path str
 		}
 		stats.checked++
 		members := t.list(class_body, .body) or { continue }
-		mut constructor := -1
-		for member in members {
-			if t.string_of(member, .kind) or { '' } == 'constructor'
-				&& !(t.flag(member, .computed) or { false })
-				&& !(t.flag(member, .static_) or { false }) && t.typ(member) == .method_definition {
-				value := t.node(member, .value) or { continue }
-				if t.typ(value) == .function_expression {
-					constructor = member
-					break
-				}
-			}
-		}
+		constructor := upcfl_constructor(t, members)
 		if constructor < 0 {
 			continue
 		}
 		function := t.node(constructor, .value) or { continue }
+		parameters := t.list(function, .params) or { []int{} }
+		mut seen := []string{}
 		function_body := t.node(function, .body) or { continue }
-		mut node := -1
-		for statement in t.list(function_body, .body) or { []int{} } {
-			if t.typ(statement) != .empty_statement {
-				node = statement
-				break
-			}
-		}
-		if node < 0 || t.typ(node) != .expression_statement {
-			continue
-		}
-		expression := t.node(node, .expression) or { continue }
-		if t.typ(expression) != .assignment_expression
-			|| t.string_of(expression, .operator) or { '' } != '=' {
-			continue
-		}
-		left := t.node(expression, .left) or { continue }
-		right := t.node(expression, .right) or { continue }
-		if t.typ(left) != .member_expression || t.flag(left, .computed) or { false } {
-			continue
-		}
-		object := t.node(left, .object) or { continue }
-		property := t.node(left, .property) or { continue }
-		if t.typ(object) != .this_expression
-			|| t.typ(property) !in [.identifier, .private_identifier] {
-			continue
-		}
-		if t.typ(right) != .literal && un_static_string_value(t, right) == none {
-			continue
-		}
-		property_name := t.string_of(property, .name) or { continue }
-		property_value := c.un_text(t, right)
-		property_type := t.typ(property)
-		// TypeScript emits the assignment of a parameter property at the top of the constructor,
-		// after the class field initializers, so `constructor(private x) { this.x = 0; }` must not
-		// become a field, and a field named like a parameter property would be a duplicate.
-		mut has_parameter_property := false
-		for parameter in t.list(function, .params) or { []int{} } {
-			if t.typ(parameter) != .ts_parameter_property {
+		for node in t.list(function_body, .body) or { []int{} } {
+			if t.typ(node) == .empty_statement {
 				continue
 			}
-			inner := t.node(parameter, .parameter) or { continue }
-			// `private x = 1` is an `AssignmentPattern`.
-			name := t.node(inner, .left) or { inner }
-			if upcfl_is_same_key(t, name, property_type, property_name) {
-				has_parameter_property = true
+			left := upcfl_literal_assignment_target(t, node)
+			if left < 0 {
 				break
 			}
-		}
-		if has_parameter_property {
-			continue
-		}
-		// A `get`/`set` accessor or a method defines the property on the prototype, a data field
-		// would shadow it. A private name is unique in the whole class, a `static` member with that
-		// name is already the declaration.
-		has_conflicting_member := members.any((t.typ(it) == .method_definition
-			|| t.typ(it) in upcfl_field_types) && !(t.flag(it, .computed) or { false })
-			&& upcfl_is_same_key(t, t.node(it, .key) or { -1 }, property_type, property_name)
-			&& ((property_type == .private_identifier && (t.flag(it, .static_) or { false }))
-				|| (t.typ(it) == .method_definition && !(t.flag(it, .static_) or { false }))))
-		existing_properties := members.filter(t.typ(it) in upcfl_field_types
-			&& !(t.flag(it, .computed) or { false }) && !(t.flag(it, .static_) or { false })
-			&& upcfl_is_same_key(t, t.node(it, .key) or { -1 }, property_type, property_name))
-		existing := if existing_properties.len > 0 { existing_properties[0] } else { -1 }
-		mut finding := Finding{
-			stmt:       c.es_tree_position(t, node)
-			message_id: 'prefer-class-fields/error'
-		}
-		// An `abstract` or `declare` field has no initializer, and a definite assignment assertion
-		// can not have one either. With duplicate fields, the later ones would still reset the
-		// value to `undefined`.
-		if existing_properties.len > 1 || (existing >= 0 && upcfl_has_no_initializer(t, existing)) {
-			findings << finding
-			continue
-		}
-		// The assignment is rebuilt as a field, a comment inside it would be lost.
-		if has_conflicting_member
-			|| tokens.comments_inside(t.nodes[node].start, t.nodes[node].end).len > 0 {
-			findings << finding
-			continue
-		}
-		mut fixes := [c.upcfl_remove_field_assignment(t, node)]
-		existing_value := if existing >= 0 { t.node(existing, .value) or { -1 } } else { -1 }
-		if existing >= 0 {
-			if existing_value >= 0 {
-				fixes << fix_replace_range(t.nodes[existing_value].start, t.nodes[existing_value].end,
-					property_value)
-			} else {
-				text := ' = ${property_value}'
-				last_token := un_last_token(t, tokens, existing) or { continue }
-				fixes << if c.token_is(last_token, ';') {
-					fix_insert_at(last_token.start, text)
-				} else {
-					fix_insert_at(t.nodes[existing].end, '${text};')
+			property := t.node(left, .property) or { break }
+			key := c.upcfl_property_key(t, property, t.flag(left, .computed) or { false })
+			// A public `__proto__` assignment may call the inherited setter.
+			if key == '' || key == '.__proto__' || key in seen {
+				break
+			}
+			// A TypeScript parameter property already declares and initializes the field.
+			if c.upcfl_has_parameter_property(t, parameters, key) {
+				break
+			}
+			mut matching := []int{}
+			for member in members {
+				if (t.typ(member) == .method_definition || t.typ(member) in upcfl_field_types)
+					&& c.upcfl_member_key(t, member) == key {
+					matching << member
 				}
 			}
-		} else {
-			closing_brace := un_last_token(t, tokens, class_body) or { continue }
-			indent := c.un_indent_string(t, constructor)
-			linebreak := c.unb_linebreak()
-			mut text := '${indent}${property_name} = ${property_value};${linebreak}'
-			if closing_brace.start == 0 || c.src[closing_brace.start - 1] != `\n` {
-				text = '${linebreak}${text}'
+			is_private := t.typ(property) == .private_identifier
+			if is_private && matching.len == 0 {
+				break
 			}
-			last_property := members.last()
-			if t.typ(last_property) == .property_definition {
-				last_token := un_last_token(t, tokens, last_property) or { continue }
-				if c.token_text(last_token) != ';' {
-					text = ';${text}'
+			mut finding := Finding{
+				stmt:       c.es_tree_position(t, node)
+				message_id: 'prefer-class-fields/error'
+			}
+			// A `get`/`set` accessor or a method defines the property on the prototype, a data field
+			// would shadow it. A private name is unique in the whole class, a `static` member with
+			// that name is already the declaration.
+			if matching.any((is_private && (t.flag(it, .static_) or { false }))
+				|| (t.typ(it) == .method_definition && !(t.flag(it, .static_) or { false }))) {
+				if seen.len == 0 {
+					findings << finding
 				}
+				break
 			}
-			fixes << fix_insert_at(closing_brace.start, text)
+			// Only the first assignment has a fix, so that applying one cannot move it ahead of
+			// another assignment.
+			if seen.len == 0 {
+				finding = c.upcfl_with_fix(t, tokens, finding, UpcflAssignment{
+					node:        node
+					left:        left
+					constructor: constructor
+					class_body:  class_body
+					members:     members
+					parameters:  parameters
+					matching:    matching
+				})!
+			}
+			findings << finding
+			seen << key
 		}
-		_, fix := c.merge_fixes(fixes)!
-		if existing_value >= 0 {
-			finding = Finding{
-				...finding
-				suggestions: [
-					Suggestion{
-						message_id: 'prefer-class-fields/suggestion'
-						fix:        fix
-					},
-				]
-			}
-		} else {
-			finding = Finding{
-				...finding
-				has_fix: true
-				fix:     fix
-			}
-		}
-		findings << finding
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
 }
 
-// upcfl_is_same_key ports isSameKey: `get 'bar'()` is the same accessor as `get bar()`.
-fn upcfl_is_same_key(t &estree.EsTree, key int, property_type estree.NodeType, property_name string) bool {
-	if key < 0 {
-		return false
+// upcfl_constructor is the constructor with a body among the members of a class, -1 for none.
+fn upcfl_constructor(t &estree.EsTree, members []int) int {
+	for member in members {
+		if t.typ(member) == .method_definition && (t.string_of(member, .kind) or { '' }) == 'constructor'
+			&& !(t.flag(member, .computed) or { false }) && !(t.flag(member, .static_) or { false })
+			&& un_is_type(t, t.node(member, .value) or { -1 }, .function_expression) {
+			return member
+		}
 	}
-	if t.typ(key) == property_type && t.string_of(key, .name) or { return false } == property_name {
-		return true
+	return -1
+}
+
+// upcfl_literal_assignment_target is the `this.key` of a statement `this.key = <literal value>`, -1 for
+// any other statement.
+fn upcfl_literal_assignment_target(t &estree.EsTree, statement int) int {
+	if t.typ(statement) != .expression_statement {
+		return -1
 	}
-	if property_type == .identifier && t.typ(key) == .literal {
-		value := t.get(key, .value)
-		return value is string && value == property_name
+	expression := t.node(statement, .expression) or { return -1 }
+	if t.typ(expression) != .assignment_expression
+		|| (t.string_of(expression, .operator) or { '' }) != '=' {
+		return -1
+	}
+	left := t.node(expression, .left) or { return -1 }
+	if t.typ(left) != .member_expression
+		|| !un_is_type(t, t.node(left, .object) or { -1 }, .this_expression)
+		|| !unc_is_literal_value(t, t.node(expression, .right) or { -1 }) {
+		return -1
+	}
+	return left
+}
+
+// upcfl_property_key ports getPropertyKey: `.name` or `#name`, '' for an unknown key.
+fn (mut c Checker) upcfl_property_key(t &estree.EsTree, node int, computed bool) string {
+	if !computed && t.typ(node) == .identifier {
+		return '.' + (t.string_of(node, .name) or { return '' })
+	}
+	if t.typ(node) == .private_identifier {
+		return '#' + (t.string_of(node, .name) or { return '' })
+	}
+	if unc_is_literal_property_key(t, node) {
+		return '.' + (c.un_string_if_constant(t, node) or { return '' })
+	}
+	return ''
+}
+
+fn (mut c Checker) upcfl_member_key(t &estree.EsTree, member int) string {
+	key := t.node(member, .key) or { return '' }
+	return c.upcfl_property_key(t, key, t.flag(member, .computed) or { false })
+}
+
+// upcfl_has_parameter_property: a parameter property of the constructor declares the key.
+fn (mut c Checker) upcfl_has_parameter_property(t &estree.EsTree, parameters []int, key string) bool {
+	for parameter in parameters {
+		if t.typ(parameter) != .ts_parameter_property {
+			continue
+		}
+		inner := t.node(parameter, .parameter) or { continue }
+		// `private x = 1` is an `AssignmentPattern`.
+		name := t.node(inner, .left) or { inner }
+		if c.upcfl_property_key(t, name, false) == key {
+			return true
+		}
 	}
 	return false
 }
 
-// upcfl_has_no_initializer ports hasNoInitializer.
-fn upcfl_has_no_initializer(t &estree.EsTree, property int) bool {
+// UpcflAssignment is the first assignment of a constructor and where it is.
+struct UpcflAssignment {
+	node        int // its statement
+	left        int
+	constructor int
+	class_body  int
+	members     []int
+	parameters  []int
+	matching    []int // the members with the same key
+}
+
+// upcfl_with_fix ports addFixOrSuggestion: the problem with a fix, or with a suggestion when the class
+// has a field with that name and an initializer.
+fn (mut c Checker) upcfl_with_fix(t &estree.EsTree, tokens &SourceTokens, problem Finding, a UpcflAssignment) !Finding {
+	right := t.node(t.node(a.node, .expression) or { return problem }, .right) or { return problem }
+	existing_fields := a.matching.filter(t.typ(it) in upcfl_field_types
+		&& !(t.flag(it, .static_) or { false }))
+	existing := if existing_fields.len > 0 { existing_fields[0] } else { -1 }
+	// A field with `abstract`, `declare`, or a definite assignment assertion cannot have an
+	// initializer. With duplicate fields, a later field could reset the value to `undefined`.
+	// Decorators can transform initializers and intercept writes to auto-accessors.
+	if existing_fields.len > 1 || (existing >= 0 && (upcfl_cannot_have_initializer(t, existing)
+		|| (t.list(existing, .decorators) or { []int{} }).len > 0)) {
+		return problem
+	}
+	// Moving a default can change the inferred field type or narrow its type differently within the
+	// constructor, so in TypeScript only the simplest assignments are moved.
+	if (t.flag(a.left, .computed) or { false })
+		|| (existing >= 0 && (t.flag(existing, .computed) or { false }))
+		|| t.typ(right) !in [.literal, .template_literal] {
+		return problem
+	}
+	// Base-class fields initialize before constructor parameter defaults.
+	if a.parameters.any(ucfs_is_node_contains_lexical_this(t, it)) {
+		return problem
+	}
+	if existing >= 0 && c.upcfl_later_field_can_observe(t, a, existing) {
+		return problem
+	}
+	if c.upcfl_has_comments_affected_by_edit(t, tokens, a, existing) {
+		return problem
+	}
+	_, fix := c.merge_fixes(c.upcfl_fixes(t, tokens, a, existing, right) or { return problem })!
+	if existing >= 0 && t.node(existing, .value) != none {
+		return Finding{
+			...problem
+			suggestions: [
+				Suggestion{
+					message_id: 'prefer-class-fields/suggestion'
+					fix:        fix
+				},
+			]
+		}
+	}
+	return Finding{
+		...problem
+		has_fix: true
+		fix:     fix
+	}
+}
+
+// upcfl_cannot_have_initializer ports cannotHaveInitializer.
+fn upcfl_cannot_have_initializer(t &estree.EsTree, property int) bool {
 	return (t.flag(property, .declare_) or { false }) || (t.flag(property, .definite) or { false })
 		|| t.typ(property) == .ts_abstract_property_definition
 }
 
-// upcfl_remove_field_assignment ports removeFieldAssignment: the statement, with its whole line
-// when it is alone on it.
-fn (c &Checker) upcfl_remove_field_assignment(t &estree.EsTree, node int) Fix {
-	start := t.nodes[node].start
-	line, _ := t.line_column(start)
-	line_start := t.line_starts[line - 1]
-	mut line_end := c.src.len
-	if line < t.line_starts.len {
-		line_end = t.line_starts[line]
-		// The line ends before its line break.
-		for line_end > line_start && c.src[line_end - 1] in [`\n`, `\r`] {
-			line_end--
+// upcfl_later_field_can_observe: a later field can observe the moved value in an initializer or
+// decorator, or overwrite a public field through an unknown key.
+fn (mut c Checker) upcfl_later_field_can_observe(t &estree.EsTree, a UpcflAssignment, existing int) bool {
+	is_private := un_is_type(t, t.node(a.left, .property) or { -1 }, .private_identifier)
+	for member in a.members[a.members.index(existing) + 1..] {
+		if t.typ(member) !in upcfl_field_types || (t.flag(member, .static_) or { false }) {
+			continue
 		}
-		if line_end >= line_start + 3 && c.src[line_end - 3] == 0xe2 && c.src[line_end - 2] == 0x80
-			&& c.src[line_end - 1] in [u8(0xa8), 0xa9] {
-			line_end -= 3
+		if (t.list(member, .decorators) or { []int{} }).len > 0 {
+			return true
+		}
+		if value := t.node(member, .value) {
+			if !unc_is_literal_value(t, value) {
+				return true
+			}
+		}
+		if (t.flag(member, .computed) or { false }) && !is_private
+			&& c.upcfl_member_key(t, member) == '' {
+			return true
 		}
 	}
-	if js_trim(c.src[line_start..line_end]) == c.un_text(t, node) {
-		next_start := if line < t.line_starts.len { t.line_starts[line] } else { c.src.len }
-		return fix_remove_range(line_start, next_start)
+	return false
+}
+
+// upcfl_has_comments_affected_by_edit ports hasCommentsAffectedByEdit: moving the assignment can detach
+// line-based comments, replacing an initializer can remove the comments inside it, and an edit can
+// split a line directive from the line it covers.
+fn (c &Checker) upcfl_has_comments_affected_by_edit(t &estree.EsTree, tokens &SourceTokens, a UpcflAssignment, existing int) bool {
+	start_line, _ := t.line_column(t.nodes[a.node].start)
+	end_line, _ := t.line_column(t.nodes[a.node].end)
+	if tokens.comments_before(t.nodes[a.node].start).len > 0 {
+		return true
 	}
-	return fix_remove_range(start, t.nodes[node].end)
+	for comment in tokens.comments {
+		comment_start, _ := t.line_column(comment.start)
+		comment_end, _ := t.line_column(comment.end)
+		if comment_end >= start_line - 1 && comment_start <= end_line {
+			return true
+		}
+	}
+	mut destination_start := t.nodes[a.class_body].end - 1 // the closing brace
+	mut destination_end := t.nodes[a.class_body].end
+	if existing >= 0 {
+		if value := t.node(existing, .value) {
+			if tokens.comments_inside(t.nodes[value].start, t.nodes[value].end).len > 0 {
+				return true
+			}
+		}
+		destination_start = t.nodes[existing].start
+		destination_end = t.nodes[existing].end
+	}
+	first_line, _ := t.line_column(destination_start)
+	last_line, _ := t.line_column(destination_end)
+	for directive in c.unc_disable_directives(tokens) {
+		if directive.kind !in ['disable-line', 'disable-next-line'] {
+			continue
+		}
+		directive_line, _ := t.line_column(directive.comment.start)
+		mut last_affected_line, _ := t.line_column(directive.comment.end)
+		if directive.kind == 'disable-next-line' {
+			last_affected_line++
+		}
+		if directive_line <= last_line && last_affected_line >= first_line {
+			return true
+		}
+	}
+	return false
+}
+
+// upcfl_fixes is the generator `fix` of addFixOrSuggestion: the statement goes away and its value
+// becomes the initializer of the field, a new one at the end of the class when it has none.
+fn (c &Checker) upcfl_fixes(t &estree.EsTree, tokens &SourceTokens, a UpcflAssignment, existing int, right int) ?[]Fix {
+	mut fixes := [c.unc_remove_statement(t, tokens, a.node, a.node, false)]
+	indent := if existing >= 0 {
+		c.un_line_indent(t.nodes[existing].start)
+	} else {
+		c.un_indent_string(t, a.constructor)
+	}
+	mut value := c.un_text(t, right)
+	if !un_has_multiline_token(t, tokens, right) {
+		value = un_reindent_text(value, c.un_line_indent(t.nodes[right].start), indent)
+	}
+	if existing >= 0 {
+		end := t.nodes[existing].end
+		last_token := un_last_token(t, tokens, existing)?
+		has_semicolon := c.token_is(last_token, ';')
+		if old_value := t.node(existing, .value) {
+			fixes << fix_replace_range(t.nodes[old_value].start, t.nodes[old_value].end, value)
+			// A following computed member can become part of the new initializer.
+			if !has_semicolon {
+				fixes << fix_insert_at(end, ';')
+			}
+		} else if has_semicolon {
+			fixes << fix_insert_at(last_token.start, ' = ${value}')
+		} else {
+			fixes << fix_insert_at(end, ' = ${value};')
+		}
+		return fixes
+	}
+	last_member := a.members.last()
+	if t.typ(last_member) in upcfl_field_types
+		&& !c.token_is(un_last_token(t, tokens, last_member)?, ';') {
+		fixes << fix_insert_at(t.nodes[last_member].end, ';')
+	}
+	closing_brace := t.nodes[a.class_body].end - 1
+	line_start := un_line_start(c.src, closing_brace)
+	is_on_own_line := js_trim(c.src[line_start..closing_brace]) == ''
+	linebreak := c.unb_linebreak()
+	field := '${indent}${c.un_text(t, t.node(a.left, .property)?)} = ${value};${linebreak}'
+	if is_on_own_line {
+		fixes << fix_insert_at(line_start, field)
+	} else {
+		class_indent := c.un_line_indent(t.nodes[t.nodes[a.class_body].parent].start)
+		fixes << fix_insert_at(closing_brace, '${linebreak}${field}${class_indent}')
+	}
+	return fixes
 }

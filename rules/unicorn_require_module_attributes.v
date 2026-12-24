@@ -73,31 +73,34 @@ fn (c &Checker) urma_declaration(t &estree.EsTree, tokens &SourceTokens, declara
 	return finding
 }
 
-// urma_is_empty_with: a `with: {}` property.
-fn urma_is_empty_with(t &estree.EsTree, property int) bool {
-	if t.typ(property) != .property || (t.flag(property, .method) or { false })
-		|| (t.flag(property, .shorthand) or { false }) || (t.flag(property, .computed) or { false })
-		|| (t.string_of(property, .kind) or { '' }) != 'init' {
-		return false
-	}
-	key := t.node(property, .key) or { return false }
-	named := (t.typ(key) == .identifier && (t.string_of(key, .name) or { '' }) == 'with')
-		|| (t.typ(key) == .literal && t.get(key, .value) is string && t.get(key, .value) as string == 'with')
-	return named && un_is_empty_object(t, t.node(property, .value) or { -1 })
+// urma_property_name ports getPropertyName: the static name of a Property, none for a spread or an
+// unknown key.
+fn (mut c Checker) urma_property_name(t &estree.EsTree, property int) ?string {
+	return if t.typ(property) == .property { c.unc_static_property_name(t, property) } else { none }
 }
 
-fn (c &Checker) urma_import_expression(t &estree.EsTree, tokens &SourceTokens, expression int) ?Finding {
+fn (mut c Checker) urma_import_expression(t &estree.EsTree, tokens &SourceTokens, expression int) ?Finding {
 	options := t.node(expression, .options)?
 	if t.typ(options) != .object_expression {
 		return none
 	}
 	properties := t.list(options, .properties) or { []int{} }
+	// Only the effective `with` property: a later spread or unknown key can replace it.
 	mut empty_with := -1
-	for property in properties {
-		if urma_is_empty_with(t, property) {
-			empty_with = property
-			break
+	for i := properties.len - 1; i >= 0; i-- {
+		property := properties[i]
+		if name := c.urma_property_name(t, property) {
+			if name != 'with' {
+				continue
+			}
+			if !(t.flag(property, .method) or { false })
+				&& !(t.flag(property, .shorthand) or { false })
+				&& (t.string_of(property, .kind) or { '' }) == 'init'
+				&& un_is_empty_object(t, t.node(property, .value) or { -1 }) {
+				empty_with = property
+			}
 		}
+		break
 	}
 	to_remove := if properties.len == 0 || (empty_with >= 0 && properties.len == 1) {
 		options
@@ -120,19 +123,16 @@ fn (c &Checker) urma_import_expression(t &estree.EsTree, tokens &SourceTokens, e
 	}
 	mut fixes := []Fix{}
 	if t.typ(to_remove) == .property {
-		// removeObjectProperty
-		for token in tokens.inside(t.nodes[to_remove].start, t.nodes[to_remove].end, false) {
-			fixes << fix_remove_range(token.start, token.end)
-		}
-		after := tokens.after(t.nodes[to_remove].end, false)
-		if a := after {
-			if c.token_is(a, ',') {
-				fixes << fix_remove_range(a.start, a.end)
-			} else if properties.len > 1 && properties.last() == to_remove {
-				comma := tokens.before(t.nodes[to_remove].start, false)?
-				fixes << fix_remove_range(comma.start, comma.end)
+		// Removing `with` can expose another value, including one inherited through `__proto__`.
+		for property in properties {
+			if property != to_remove && (c.urma_property_name(t, property) or { 'with' }) in [
+				'with',
+				'__proto__',
+			] {
+				return finding
 			}
 		}
+		fixes << c.unc_remove_object_property(t, tokens, to_remove)
 	} else {
 		mut at := t.nodes[to_remove].start
 		for {
