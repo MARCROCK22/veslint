@@ -1,12 +1,16 @@
 A patch of V for veslint (tools/build-v.sh and build-windows.ps1 apply it to the pinned commit).
 
 V's copy of the collector lets the heap grow by up to a quarter of its size at a time
-(gc_max_heap_increment), not by 16 MiB at most as the collector itself does. It collects less often:
-a large lint took 5 to 25 % less time and 20 to 45 % more memory (TypeScript's compiler with every
-rule, on Linux, from 6.4 to 9.3 GB). The patch puts the limit of the collector back, and with it the
-time and the memory. GC_FREE_SPACE_DIVISOR does not replace it: at 6, recharts and TypeScript's
-compiler still took 16 to 20 % more memory, and 3 to 10 % more time. A growth of a sixteenth took 2
-to 20 % less time and up to 30 % more memory.
+(gc_max_heap_increment): a large lint is fast, and takes 20 to 45 % more memory than with the limit
+of the collector itself, 16 MiB. The patch makes it a sixteenth, between the two. Against 16 MiB,
+on Linux with all the rules (the median of the alternated runs):
+
+  zod                        2 % less time,   8 % more memory
+  recharts                   5 % less time,  11 % more memory
+  TypeScript's compiler     20 % less time,  32 % more memory (6.4 -> 8.4 GB)
+
+A lint without types changes by less than 2 % in both. A quarter took 6 to 22 % less time and 19 to
+46 % more memory (TypeScript's compiler: 9.3 GB). GC_FREE_SPACE_DIVISOR does not replace the patch.
 
 diff --git a/thirdparty/libgc/gc.c b/thirdparty/libgc/gc.c
 index 30e8e28..1e7ed8b 100644
@@ -17,7 +21,7 @@ index 30e8e28..1e7ed8b 100644
  static word gc_max_heap_increment(void) {
    word maxincr = MAXHINCR;
 -  word proportional = GC_heapsize / HBLKSIZE / 4;
-+  word proportional = 0;
++  word proportional = GC_heapsize / HBLKSIZE / 16;
    if (proportional > maxincr)
      maxincr = proportional;
    return maxincr;
