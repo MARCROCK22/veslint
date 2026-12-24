@@ -1,5 +1,9 @@
 # Files of the corpus of tests/estree/run.sh whose ESTree built from tree-sitter's rows differs from typescript-estree's, with the
 # reason (paths relative to the corpus directory; up/ holds the code of the upstream cases).
-up/1462b54c25ca434b.ts	tree-sitter reads `yield` in a template outside a generator as a yield expression; TypeScript as the identifier `yield` (a test case of @stylistic/template-curly-spacing)
-up/4bcd50792f29d244.ts	tree-sitter reads `yield` in a template outside a generator as a yield expression; TypeScript as the identifier `yield` (a test case of @stylistic/template-curly-spacing)
-up/12dd7cb668e0f1e9.ts	tree-sitter reads `new new C()(⏎)` as a call of `new new C()`; TypeScript as `new (new C())()` (a test case of @stylistic/new-parens)
+up/1462b54c25ca434b.ts	tree-sitter reads `yield` in a template outside a generator as a yield expression; TypeScript as the identifier `yield` (a test case of @stylistic/keyword-spacing)
+up/4bcd50792f29d244.ts	tree-sitter reads `yield` in a template outside a generator as a yield expression; TypeScript as the identifier `yield` (a test case of @stylistic/keyword-spacing)
+up/12dd7cb668e0f1e9.ts	tree-sitter reads `new new C()(⏎)` as a call of `new new C()`; TypeScript as `new (new C())()` (a test case of @stylistic/function-paren-newline)
+tests/rules/jsx-a11y/aria-props/cases.tsx	tree-sitter ends the name of the JSX attribute `aria-é` before the `é`
+up/082061ef1280cdc5.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(`; TypeScript ends the statement there (a test case of unicorn/prefer-default-parameters)
+up/78a794d35f7f0b2d.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(`; TypeScript ends the statement there (a test case of unicorn/prefer-default-parameters)
+up/8edfa7f47ef4db81.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(`; TypeScript ends the statement there (a test case of unicorn/prefer-default-parameters)

@@ -1,4 +1,12 @@
 # Files of the corpus of tests/codepath/run.sh whose code path events differ from ESLint's, with the
 # reason (paths relative to the corpus directory; up/ holds the code of the upstream cases).
-up/1c2abd520cb29f92.ts	its ESTree differs (tests/estree/known.txt)
-up/1fb4d0f5d103cd90.ts	its ESTree differs (tests/estree/known.txt)
+tests/rules/jsx-a11y/aria-props/cases.tsx	its ESTree differs (tests/estree/known.txt)
+up/082061ef1280cdc5.ts	its ESTree differs (tests/estree/known.txt)
+up/12dd7cb668e0f1e9.ts	its ESTree differs (tests/estree/known.txt)
+up/1462b54c25ca434b.ts	its ESTree differs (tests/estree/known.txt)
+up/4bcd50792f29d244.ts	its ESTree differs (tests/estree/known.txt)
+up/78a794d35f7f0b2d.ts	its ESTree differs (tests/estree/known.txt)
+up/8edfa7f47ef4db81.ts	its ESTree differs (tests/estree/known.txt)
+up/94f43adbcd990d9b.ts	ESLint has one more EmptyStatement, for the last `;`, when TypeScript 6 parses again a statement with a top-level `await` (a test case of unicorn/no-await-expression-member)
+up/e5355ccac8f62474.ts	ESLint has one more EmptyStatement, for the last `;`, when TypeScript 6 parses again a statement with a top-level `await` (a test case of unicorn/no-await-expression-member)
+up/ef5e47bf7ecc6500.ts	ESLint has one more EmptyStatement, for the last `;`, when TypeScript 6 parses again a statement with a top-level `await` (a test case of unicorn/no-await-expression-member)
