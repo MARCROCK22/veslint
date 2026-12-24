@@ -2,7 +2,7 @@ module rules
 
 import tsgo { TypeResponse }
 
-// Port of isTypeReadonly and isTypeBrandedLiteralLike from typescript-eslint's type-utils 8.72.2.
+// Port of isTypeReadonly and isTypeBrandedLiteralLike from typescript-eslint's type-utils 8.77.0.
 //
 // For a conditional type the original looks at the types of the two branches as they are written
 // in its declaration (getTypeFromTypeNode of root.node.trueType and falseType). The tsgo API has
@@ -67,11 +67,10 @@ fn (mut c Checker) type_readonlyness(t TypeResponse, options ReadonlynessOptions
 		return .readonly
 	}
 	if t.alias_symbol != 0 {
-		// The name of the alias, and since type-utils 8.72 where it is declared (a specifier with
-		// a `from`).
+		// The name of the alias, and where it is declared (a specifier with a `from`).
 		alias := c.alias_symbol_of(t)!
 		for specifier in options.allow {
-			if alias.name in specifier.names
+			if specifier_pattern_matches(specifier.names, alias.name)!
 				&& (specifier.from == '' || c.specifier_source_matches(specifier, alias)!) {
 				return .readonly
 			}
@@ -245,7 +244,7 @@ fn (mut c Checker) array_or_tuple_readonlyness(t TypeResponse, options Readonlyn
 	return .readonly
 }
 
-// readonlyness_is_method ports isMethodDeclaration of type-utils 8.72.2: the declaration (a tsgo
+// readonlyness_is_method ports isMethodDeclaration of type-utils 8.77.0: the declaration (a tsgo
 // node handle) is a method of a class, an object literal or an interface, or the assignment of a
 // function to a property (`obj.m = function () {}`, `obj['m'] = () => {}`, `obj.m = obj.m ||
 // function () {}`) that is not on `this`, `exports` or `module.exports`: the declarations
@@ -347,7 +346,7 @@ fn (mut c Checker) object_readonlyness(t TypeResponse, options ReadonlynessOptio
 				continue
 			}
 		}
-		if c.nuta_readonly_in_type(t, property.name, mut state.cache, 0)! {
+		if c.nuta_property_readonly(t, property, mut state.cache)! {
 			continue
 		}
 		// A private identifier (`#name`), whose symbol has a name of its own.
