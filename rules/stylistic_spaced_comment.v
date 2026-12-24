@@ -4,7 +4,7 @@ import jsregexp
 import time
 import x.json2
 
-// Port of the `@stylistic/spaced-comment` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/spaced-comment` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`"always"`, the default, or `"never"`, and `exceptions`, `markers`, and per comment type
 // `line` and `block`, with `balanced`) and its fixes. The regular expressions are built as the rule
 // builds them and run by jsregexp.

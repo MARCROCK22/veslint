@@ -1318,7 +1318,13 @@ func (c *VeslintConverter) importAttributes(n *ast.Node) {
 	a := n.AsImportAttributes()
 	c.open(c.named(sImportAttribute), 0, c.start(n))
 	c.tok(0) // with / assert
-	c.openNext(c.named(sObject), 0)
+	c.attributesObject(a, 0)
+	c.close(n.End())
+}
+
+// attributesObject writes the object of import attributes: `{ type: "json" }`.
+func (c *VeslintConverter) attributesObject(a *ast.ImportAttributes, field uint16) {
+	c.openNext(c.named(sObject), field)
 	c.tok(0)
 	for _, at := range a.Attributes.Nodes {
 		ia := at.AsImportAttribute()
@@ -1329,7 +1335,6 @@ func (c *VeslintConverter) importAttributes(n *ast.Node) {
 		c.close(at.End())
 	}
 	c.closeAfter(ast.KindCloseBraceToken)
-	c.close(n.End())
 }
 
 func (c *VeslintConverter) exportDeclaration(n *ast.Node, field uint16) {
@@ -2308,6 +2313,18 @@ func (c *VeslintConverter) importType(n *ast.Node, field uint16) {
 		c.entityAsExpression(lt.AsTypeReferenceNode().TypeName, 0)
 	} else {
 		c.typ(lt, 0)
+	}
+	if t.Attributes != nil {
+		// The options, `{ with: { type: "json" } }`: the AST only has the object of the attributes.
+		c.tok(0) // ,
+		c.openNext(c.named(sObject), 0)
+		c.tok(0)
+		c.openNext(c.named(sPair), 0)
+		c.tokAs(c.named(sPropertyIdentifier), c.field(fKey), VeslintNamed) // with / assert
+		c.tok(0)
+		c.attributesObject(t.Attributes.AsImportAttributes(), c.field(fValue))
+		c.closeHere()
+		c.closeAfter(ast.KindCloseBraceToken)
 	}
 	c.closeAfter(ast.KindCloseParenToken)
 	c.closeHere()

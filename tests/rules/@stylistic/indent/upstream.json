@@ -1,4 +1,4 @@
-{"rule": "@stylistic/indent", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/indent/indent._css_.test.ts","packages/eslint-plugin/rules/indent/indent._js_.test.ts","packages/eslint-plugin/rules/indent/indent._jsx_.test.ts","packages/eslint-plugin/rules/indent/indent._ts_.test.ts"],
+{"rule": "@stylistic/indent", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/indent/indent._css_.test.ts","packages/eslint-plugin/rules/indent/indent._js_.test.ts","packages/eslint-plugin/rules/indent/indent._jsx_.test.ts","packages/eslint-plugin/rules/indent/indent._ts_.test.ts"],
 "messages": {"wrongIndentation":"Expected indentation of {{expected}} but found {{actual}}."},
 "cases": [
 {"id":"indent._css_/v0","kind":"valid","code":"a { color: red; }","file":"file.ts","tsconfig":null,"parser":"espree","skip":"the css language: not TypeScript"},

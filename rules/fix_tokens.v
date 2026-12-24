@@ -351,6 +351,8 @@ fn source_tokens_visit(node C.vt_node, src string, mut out []SourceToken) bool {
 	}
 	out << SourceToken{start, end, if source_token_is_name(node, text) {
 		.identifier
+	} else if kind == 'property_identifier' && text == 'with' && source_token_is_import_with(node) {
+		.keyword
 	} else {
 		source_token_kind(kind, text)
 	}, node}
@@ -375,6 +377,23 @@ fn source_token_is_name(leaf C.vt_node, text string) bool {
 		parent = node_parent(parent) or { return false }
 	}
 	return node_kind(parent) == 'type_query'
+}
+
+// source_token_is_import_with tells whether the key `leaf` is the `with` of the options of an import
+// type (`import('./x', { with: { type: 'json' } })`), a keyword and not a name for TypeScript.
+fn source_token_is_import_with(leaf C.vt_node) bool {
+	mut node := leaf
+	for kind in ['pair', 'object', 'arguments', 'call_expression'] {
+		node = node_parent(node) or { return false }
+		if node_kind(node) != kind {
+			return false
+		}
+	}
+	node = node_parent(node) or { return false }
+	for node_kind(node) == 'member_expression' {
+		node = node_parent(node) or { return false }
+	}
+	return node_kind(node) == 'import_type'
 }
 
 // source_tokens_template appends the tokens of a template: its text up to each `${`, the tokens of

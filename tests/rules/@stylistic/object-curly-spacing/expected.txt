@@ -306,6 +306,13 @@ tests/rules/@stylistic/object-curly-spacing/cases.ts:91:31	@stylistic/object-cur
 tests/rules/@stylistic/object-curly-spacing/cases.ts:91:41	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.
 tests/rules/@stylistic/object-curly-spacing/cases.ts:91:47	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.
 tests/rules/@stylistic/object-curly-spacing/cases.ts:91:52	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.
+tests/rules/@stylistic/object-curly-spacing/cases.ts:94:62	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.
+tests/rules/@stylistic/object-curly-spacing/cases.ts:94:70	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.
+tests/rules/@stylistic/object-curly-spacing/cases.ts:98:4	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.
+tests/rules/@stylistic/object-curly-spacing/cases.ts:99:53	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.
+tests/rules/@stylistic/object-curly-spacing/cases.ts:99:61	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.
+tests/rules/@stylistic/object-curly-spacing/cases.ts:100:17	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.
+tests/rules/@stylistic/object-curly-spacing/cases.ts:100:19	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:2:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:2:23	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:3:19	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.

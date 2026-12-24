@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/object-curly-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/object-curly-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`"always"` or `"never"`, the default, and `arraysInObjects`, `objectsInObjects`,
 // `overrides` and `emptyObjects`) and its fixes: the spaces inside the braces of objects, object
 // patterns, imports, exports, import attributes, mapped types, type literals, interface bodies and
@@ -262,7 +262,7 @@ fn (c &Checker) socsp_validate(ctx SocspCtx, opening SourceToken, closing Source
 			exception = (options.arrays_in_objects_exception
 				&& typ in [.array_expression, .ts_tuple_type])
 				|| (options.objects_in_objects_exception
-				&& typ in [.object_expression, .object_pattern, .ts_mapped_type, .ts_type_literal])
+					&& typ in [.object_expression, .object_pattern, .ts_mapped_type, .ts_type_literal])
 		}
 		closing_must_be_spaced := if exception { !spaced } else { spaced }
 		last_spaced := ctx.tokens.is_space_between(before_closing.end, closing.start)
