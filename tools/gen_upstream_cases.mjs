@@ -110,7 +110,7 @@ const SOURCES = {
     needs: [path.join(UNICORN, 'test'), path.join(UNICORN, 'scripts'), path.join(UNICORN_DEPS, 'outdent')],
     extra: { outdent: path.join(UNICORN_DEPS, 'outdent') },
     stubs: Object.fromEntries(
-      ['@eslint/css', '@eslint/json', '@eslint/markdown', '@html-eslint/eslint-plugin', 'eslint-plugin-toml', 'eslint-plugin-yml'].map(name => [name, 'unicorn-language.mjs']),
+      ['@eslint/css', '@eslint/json', '@eslint/markdown', '@html-eslint/eslint-plugin', 'eslint-plugin-toml', 'eslint-plugin-yml', 'eslint-soml'].map(name => [name, 'unicorn-language.mjs']),
     ),
   },
   // @stylistic/eslint-plugin v6.0.1 (the `@stylistic/*` rules): rules/<rule>/*.test.ts of
@@ -388,6 +388,18 @@ function assertPlain(value, where) {
   else if (isObject(value)) for (const [k, v] of Object.entries(value)) assertPlain(v, `${where}.${k}`);
 }
 
+// The regular expressions of the options of a case as JSON: their source and their flags, as
+// eslint_config.v writes those of an eslint.config.* (reviveOptions of tests/rules/import_x_plugin.mjs
+// makes them again).
+const writtenRegexps = value =>
+  value instanceof RegExp
+    ? { regexp: value.source, flags: value.flags }
+    : Array.isArray(value)
+      ? value.map(writtenRegexps)
+      : isObject(value)
+        ? Object.fromEntries(Object.entries(value).map(([key, v]) => [key, writtenRegexps(v)]))
+        : value;
+
 function normalize(run, raw, kind, index, prefix, source) {
   const fixtures = source.fixtures;
   const fixtureRelative = file => path.relative(fixtures, file).split(path.sep).join('/');
@@ -546,10 +558,13 @@ function normalize(run, raw, kind, index, prefix, source) {
   else if (source.stylistic && !['ts', 'js'].includes(run.lang)) out.skip = `the ${run.lang} language: not TypeScript`;
   else if (source.stylistic && run.language) out.skip = `the ${run.language} language of the test's configs, not TypeScript`;
   else if (test.language) out.skip = `the ${test.language.name ?? test.language} language of ESLint, not TypeScript`;
+  // unicorn's tests give the language of all the cases in their testerOptions too.
+  else if (source.unicorn && run.config.language) out.skip = `the ${run.config.language.name ?? run.config.language} language of ESLint, not TypeScript`;
   else if (!satisfies(test.dependencyConstraints)) out.skip = `dependencyConstraints ${JSON.stringify(test.dependencyConstraints)}`;
   if (source.react && !out.skip) reactExpectation(out, source);
   // Written for JavaScript: neither with typescript-eslint's parser nor with types.
   if (source.unicorn && !out.skip && !out.parser && !out.tsconfig) unicornExpectation(out, run.name);
+  if (source.unicorn && out.options) out.options = writtenRegexps(out.options);
   assertPlain(out, id);
   return out;
 }
@@ -772,7 +787,14 @@ Bun.plugin({
       contents: fs.readFileSync(file, 'utf8').replaceAll(
         /from 'node:test'/g,
         `from ${JSON.stringify(path.join(ROOT, 'tools/upstream/node-test-stub.mjs'))}`,
-      ),
+      )
+        // Only those tests use it, and Bun does not have it.
+        .replaceAll(/import \{stripTypeScriptTypes\} from 'node:module'/g, 'const stripTypeScriptTypes = code => code'),
+      loader: 'js',
+    }));
+    // The plugin itself, which only those tests use: its rules import packages of its own.
+    build.onLoad({ filter: /[\\/]upstream[\\/]unicorn[\\/](?:index|create-plugin)\.js$/ }, () => ({
+      contents: `export { default } from ${JSON.stringify(path.join(ROOT, 'tools/upstream/unicorn-language.mjs'))};`,
       loader: 'js',
     }));
     // scripts/parsers.js, from which the test files of v79 import the parsers: the stub's.

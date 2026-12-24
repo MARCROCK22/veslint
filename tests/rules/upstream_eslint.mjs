@@ -145,7 +145,7 @@ function configOf(rule, c, root, defaults = {}) {
       plugins: { ...standInPlugins(c.plugins), ...(prefix ? { [prefix]: plugin } : {}), ...(c.rule?.startsWith('@typescript-eslint/') ? { '@typescript-eslint': tseslint.plugin } : {}) },
       // A case of eslint-plugin-react's tests may test another rule (jsx-uses-vars' run
       // no-unused-vars, with the plugin's rule turned on by a comment).
-      rules: { [c.rule ?? rule]: ['error', ...(isImportX(rule) ? reviveOptions(c.options ?? []) : (c.options ?? []))] },
+      rules: { [c.rule ?? rule]: ['error', ...(isImportX(rule) || rule.startsWith('unicorn/') ? reviveOptions(c.options ?? []) : (c.options ?? []))] },
       settings: isImportX(rule) ? reviveSettings(c.settings) : (c.settings ?? {}),
     },
   ];
