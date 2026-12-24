@@ -21,9 +21,10 @@ module svelte
 // wrapper is where the file has nothing (lint_to_file gives -1). The script part is the
 // pre-virtual code's: at the file's offsets, markup blank, but without the separator `;` of the
 // pre-virtual code (which svelte-eslint-parser drops: a last statement without `;` has none for
-// the rules either) nor the `;` between two scripts, unless the second would continue the first. The template part follows it, with its own segments (lint_segments) back to
-// the file, after an empty block `{}`, which no expression can continue (so the last statement of
-// the script ends there, by automatic semicolon insertion, without a token of its own).
+// the rules either) nor the `;` between two scripts (an empty block when the second would continue the
+// first). The template part follows it, with its own segments (lint_segments) back to the file, after
+// an empty block `{}`, which no expression can continue (so the last statement of the script ends
+// there, by automatic semicolon insertion, without a token of its own).
 
 // LintEdit replaces [start, end) of the pre-virtual code with `text`.
 struct LintEdit {
@@ -38,7 +39,7 @@ fn (mut c Conv) build_lint_code() {
 	pre := doc.pre
 	if !c.started || c.lets.len == 0 {
 		mut code := pre.bytes()
-		c.blank_inserted_semicolons(mut code)
+		c.replace_inserted_semicolons(mut code)
 		doc.lint_code = code.bytestr()
 		// Every offset up to the end of the file is the file's.
 		doc.lint_start = pre.len + 1
@@ -152,7 +153,7 @@ fn (mut c Conv) build_lint_code() {
 	if sep < out.len && out[sep] == `;` {
 		out[sep] = ` `
 	}
-	c.blank_inserted_semicolons(mut out)
+	c.replace_inserted_semicolons(mut out)
 	// After a space: the end of the file is not where the template part starts.
 	out << ` `
 	out << `{`
@@ -181,15 +182,31 @@ fn (mut c Conv) build_lint_code() {
 	doc.lint_segments = lint_segments
 }
 
-// blank_inserted_semicolons takes the `;` between two scripts away from the lint code (it is no token
-// for ESLint), but where the second script would continue the last statement of the first.
-fn (c &Conv) blank_inserted_semicolons(mut out []u8) {
+// replace_inserted_semicolons takes the `;` between two scripts away from the lint code (it is no token
+// for ESLint). Where the second script would continue the last statement of the first, an empty block
+// in place of the last two characters of the start tag ends it, on another line (split_document puts a
+// line break between the scripts when they have none).
+fn (mut c Conv) replace_inserted_semicolons(mut out []u8) {
+	mut doc := c.doc
 	for at in c.sc.inserted_semicolons {
-		next := skip_trivia(c.doc.pre, at + 1)
-		if next < c.doc.pre.len && c.doc.pre[next] in [`(`, `[`, `\``, `/`, `+`, `-`, `*`, `<`] {
+		out[at] = ` `
+		next := skip_trivia(doc.pre, at + 1)
+		if next >= doc.pre.len
+			|| doc.pre[next] !in [`(`, `[`, `\``, `/`, `+`, `-`, `*`, `<`] {
 			continue
 		}
-		out[at] = ` `
+		mut last := at
+		if out[at - 1] != ` ` {
+			// `<script`, a line break and `>`: the block goes before it, with a line break of its own.
+			last--
+			for out[last] != ` ` {
+				last--
+			}
+			out[last - 2] = `\n`
+		}
+		out[last - 1] = `{`
+		out[last] = `}`
+		doc.lint_blocks << last - 1
 	}
 }
 
@@ -338,6 +355,13 @@ pub fn (d &Document) lint_text() string {
 // segments; -1 for a wrapper's character.
 pub fn (d &Document) lint_to_file(offset int, end bool) int {
 	if offset < d.lint_start {
+		if !end {
+			for block in d.lint_blocks {
+				if offset == block || offset == block + 1 {
+					return -1
+				}
+			}
+		}
 		return if offset <= d.src.len { offset } else { -1 }
 	}
 	segs := d.lint_segments

@@ -698,7 +698,7 @@ fn sti_new_state(t &estree.EsTree, all []SourceToken, src string, line_starts []
 
 // sti_svelte_state is the state of the rule on a .svelte file: its document's ESTree (in offsets
 // of the file), its tokens and comments (svelte-eslint-parser's, with their values) and its lines
-// (svelte-eslint-parser's: they end at LF, CRLF and CR).
+// (svelte-eslint-parser's: they end at LF, CRLF, CR, U+2028 and U+2029).
 fn sti_svelte_state(doc &svelte.Document, opts StiOptions) StiState {
 	mut all := []SourceToken{cap: doc.tokens.len + doc.comments.len}
 	mut values := []string{cap: doc.tokens.len + doc.comments.len}
@@ -729,6 +729,10 @@ fn sti_svelte_state(doc &svelte.Document, opts StiOptions) StiState {
 			}
 			starts << k + 1
 		} else if src[k] == `\n` {
+			starts << k + 1
+		} else if src[k] == 0xe2 && k + 2 < src.len && src[k + 1] == 0x80
+			&& src[k + 2] in [u8(0xa8), 0xa9] {
+			k += 2
 			starts << k + 1
 		}
 	}

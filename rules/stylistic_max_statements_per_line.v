@@ -44,6 +44,7 @@ fn smsl_options(given []json2.Any) !SmslOptions {
 
 struct SmslCtx {
 	c      &Checker
+	lint   &estree.EsTree // the tree of the code veslint parses, for a .svelte file
 	t      &estree.EsTree
 	tokens &SourceTokens
 	max    int
@@ -57,15 +58,22 @@ mut:
 fn (mut c Checker) lint_stylistic_max_statements_per_line(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	options := smsl_options(c.rule_options(stylistic_max_statements_per_line))!
-	t := c.es_tree(root, abs_path) or { return []Finding{} }
+	lint := c.es_tree(root, abs_path) or { return []Finding{} }
+	t, tokens := c.file_view(lint)
 	mut x := SmslCtx{
 		c:      c
+		lint:   lint
 		t:      t
-		tokens: c.un_tokens(t)
+		tokens: tokens
 		max:    options.max
 	}
 	for step in t.steps() {
 		if t.typ(step.node).type_name() !in options.nodes {
+			continue
+		}
+		// A `$:` statement is a SvelteReactiveStatement, and a template expression in no statement.
+		if c.svelte_wrapper_es_statement(lint, step.node)
+			|| c.svelte_reactive_es_statement(lint, step.node) {
 			continue
 		}
 		if step.leave {
@@ -93,9 +101,15 @@ fn (mut x SmslCtx) report() {
 	if previous := x.tokens.before(start, false) {
 		// Only after a previous statement, and not in a block that starts on the same line.
 		parent := t.nodes[node].parent
+		in_program := t.typ(parent) == .program
+		// The parent of a script's statement is its SvelteScriptElement in a .svelte file.
+		parent_start := if in_program {
+			x.c.svelte_script_start(start)
+		} else {
+			t.nodes[parent].start
+		}
 		if (x.c.token_is(previous, ';') || x.c.token_is(previous, '}'))
-			&& (t.typ(parent) == .program
-				|| slay_line(t, t.nodes[parent].start) < slay_line(t, start)) {
+			&& ((in_program && !x.c.is_svelte()) || slay_line(t, parent_start) < slay_line(t, start)) {
 			if next := x.tokens.after(previous.end, true) {
 				line := x.c.src[t.line_starts[t.line_of(start)]..]
 				fix = fix_replace_range(previous.end, next.start, '\n' +
@@ -124,7 +138,8 @@ fn (mut x SmslCtx) enter(node int) {
 	if parent >= 0 && t.typ(parent) in [.do_while_statement, .for_statement, .for_in_statement,
 		.for_of_statement, .if_statement, .labeled_statement, .while_statement,
 		.export_default_declaration, .export_named_declaration]
-		&& t.node(parent, .alternate) or { -1 } != node {
+		&& t.node(parent, .alternate) or { -1 } != node
+		&& !x.c.svelte_reactive_es_statement(x.lint, parent) {
 		return
 	}
 	line := slay_line(t, t.nodes[node].start)

@@ -239,5 +239,32 @@ fn (mut c Checker) lint_stylistic_operator_linebreak(root C.vt_node, abs_path st
 			else {}
 		}
 	}
+	if c.is_svelte() {
+		c.solb_svelte_generics(x, mut findings)
+	}
 	return findings
+}
+
+// solb_svelte_generics checks the type parameters of the `generics` attribute of a .svelte file, which
+// are type aliases in the code veslint parses.
+fn (mut c Checker) solb_svelte_generics(x SolbCtx, mut findings []Finding) {
+	doc := c.svelte.doc
+	for attribute in doc.nodes {
+		if attribute.generic_params.len == 0 {
+			continue
+		}
+		file := SolbCtx{
+			...x
+			t:      &estree.EsTree{
+				...doc.es
+				src:         x.t.src
+				line_starts: x.t.line_starts
+				line_units:  x.t.line_units
+			}
+			tokens: c.svelte_source_tokens()
+		}
+		for param in attribute.generic_params {
+			c.solb_validate(file, param, doc.es.node(param, .default_) or { -1 }, '=', mut findings)
+		}
+	}
 }

@@ -70,13 +70,14 @@ fn utf16_column(src string, offset int) int {
 // between them kept. They are sorted by start and then by end, keeping the order of the ones with
 // the same range; none for no fixes, and an error if
 // two overlap ("Fix objects must not be overlapped in a report.", which ESLint throws).
-fn (c &Checker) merge_fixes(fixes []Fix) !(bool, Fix) {
-	if fixes.len == 0 {
+fn (c &Checker) merge_fixes(given []Fix) !(bool, Fix) {
+	if given.len == 0 {
 		return false, Fix{}
 	}
-	if fixes.len == 1 {
-		return true, fixes[0]
+	if given.len == 1 {
+		return true, given[0]
 	}
+	fixes := if c.is_svelte() { c.svelte_file_fixes(given) } else { given }
 	// ESLint sorts with a stable sort: fixes with the same range keep the order of the fixer.
 	mut order := []int{len: fixes.len, init: index}
 	order.sort_with_compare(fn [fixes] (a &int, b &int) int {
@@ -151,7 +152,13 @@ pub fn apply_fixes(src string, findings []Finding) (bool, string) {
 		last = fix.end
 	}
 	// A fix may end past the end of the text, like a range of ESLint (`text.slice` stops there).
-	out << src[if last < 0 { 0 } else if last > src.len { src.len } else { last }..].bytes()
+	out << src[if last < 0 {
+		0
+	} else if last > src.len {
+		src.len
+	} else {
+		last
+	}..].bytes()
 	return true, out.bytestr()
 }
 

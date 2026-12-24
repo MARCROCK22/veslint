@@ -89,6 +89,8 @@ pub mut:
 	lint_code     string
 	lint_start    int
 	lint_segments []Segment
+	// lint_blocks: where the empty blocks between two scripts are in the lint code (lint.v).
+	lint_blocks []int
 	// lint_bindings: the file offsets of the names a bind: directive is given (`bind:x={name}`,
 	// wrapped as `[(name)+=0];`).
 	lint_bindings []int
