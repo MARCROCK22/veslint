@@ -6,12 +6,12 @@ import offsets
 import time
 import treesitter { has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `no-unused-vars` rule of typescript-eslint 8.72.2, with its options (`'all'`,
+// Port of the `no-unused-vars` rule of typescript-eslint 8.77.0, with its options (`'all'`,
 // `'local'`, or an object with `args`, `argsIgnorePattern`, `caughtErrors`,
 // `caughtErrorsIgnorePattern`, `destructuredArrayIgnorePattern`, `enableAutofixRemoval`,
 // `ignoreClassWithStaticInitBlock`, `ignoreRestSiblings`, `ignoreUsingDeclarations`,
 // `reportUsedIgnorePattern`, `vars` and `varsIgnorePattern`), its suggestions and its fixes (for
-// imports). It is built on unused_variables.v (util/collectUnusedVariables); the patterns are
+// imports, interfaces and type aliases). It is built on unused_variables.v (util/collectUnusedVariables); the patterns are
 // regular expressions with the `u` flag, matched by regexp_match.v.
 
 const nuv_messages = {
@@ -186,7 +186,7 @@ enum NuvType {
 }
 
 // NuvState is what the rule keeps while it reports: the scope tree, the variables marked as
-// used (`eslintUsed`) and the ones reported so far (reportedUnusedVariables).
+// used (`eslintUsed`) and the unused ones reported so far (reportedUnusedVariables).
 struct NuvState {
 	tree &ScopeTree = unsafe { nil }
 	o    NuvOptions
@@ -545,9 +545,13 @@ fn (s &NuvState) nuv_is_after_last_used_arg(v int) bool {
 }
 
 // nuv_report ports the rule's report: at the last write of the variable made from its variable
-// scope, or else at its first identifier; with the fix or the suggestion of an import.
+// scope, or else at its first identifier; an unused one, with the fix or the suggestion of an
+// import or the suggestion of an interface or a type alias. A used one (reported for its name, or
+// for being used only as a type) is not counted as unused by the fixes of its import.
 fn (mut c Checker) nuv_report(mut s NuvState, v int, message_id string, data map[string]string) ! {
-	s.reported[v] = true
+	if message_id == 'unusedVar' {
+		s.reported[v] = true
+	}
 	tree := s.tree
 	variable := tree.variables[v]
 	variable_scope := tree.scopes[variable.scope].variable_scope
@@ -567,7 +571,8 @@ fn (mut c Checker) nuv_report(mut s NuvState, v int, message_id string, data map
 		message_id: message_id
 		data:       data
 	}
-	if variable.defs.len == 1 && s.nuv_type(variable.defs[0]) == .import_binding {
+	removable := message_id == 'unusedVar' && variable.defs.len == 1
+	if removable && s.nuv_type(variable.defs[0]) == .import_binding {
 		if import_fix := c.nuv_import_fix(mut s, v) {
 			if s.o.autofix_imports {
 				finding = Finding{
@@ -589,6 +594,25 @@ fn (mut c Checker) nuv_report(mut s NuvState, v int, message_id string, data map
 					]
 				}
 			}
+		}
+	} else if removable && node_kind(variable.defs[0].node) in ['interface_declaration', 'type_alias_declaration'] {
+		mut node := variable.defs[0].node
+		if parent := node_parent(node) {
+			if node_kind(parent) == 'ambient_declaration' {
+				node = parent
+			}
+		}
+		finding = Finding{
+			...finding
+			suggestions: [
+				Suggestion{
+					message_id: 'removeUnusedVar'
+					data:       {
+						'varName': variable.name
+					}
+					fix:        c.nuv_remove_with_newline(node)
+				},
+			]
 		}
 	}
 	s.findings << finding
@@ -732,12 +756,19 @@ fn nuv_remove_with(node C.vt_node, comma SourceToken) Fix {
 fn (mut c Checker) nuv_remove_with_newline(node C.vt_node) Fix {
 	start := node_start(node)
 	end := c.tokens.last_end(node_end(node))
+	line_start, line_end := c.full_lines_range(start, end) or { start, end }
+	return fix_remove_range(line_start, line_end)
+}
+
+// full_lines_range ports getFullLinesRange (util): the whole lines of a range, with the line break
+// after them, when nothing else is on those lines.
+fn (c &Checker) full_lines_range(start int, end int) ?(int, int) {
 	line_start := offsets.line_start_before(c.src, start)
 	line_end := nuv_next_line_start(c.src, end)
-	if c.src[start..end] == js_trim(c.src[line_start..line_end]) {
-		return fix_remove_range(line_start, line_end)
+	if js_trim(c.src[start..end]) != js_trim(c.src[line_start..line_end]) {
+		return none
 	}
-	return fix_remove_range(start, end)
+	return line_start, line_end
 }
 
 // nuv_next_line_start is where the line after the one of `offset` starts (ESLint's line breaks:

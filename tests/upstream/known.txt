@@ -26,12 +26,12 @@ veslint	consistent-type-imports/r3/v13	without a program typescript-eslint reads
 # These cases of no-unused-vars turn on a rule their test file defines with RuleTester.defineRule:
 # `@rule-tester/use-every-a` marks every variable `a` as used, `@rule-tester/collect-unused-vars`
 # runs collectVariables before no-unused-vars. Neither ESLint's run here nor veslint has them
-# (veslint gives v128 what its test expects anyway).
+# (veslint gives v133 what its test expects anyway).
 eslint	no-unused-vars/no-unused-vars-eslint/v73	turns on @rule-tester/use-every-a, a rule of the test file
 eslint	no-unused-vars/no-unused-vars-eslint/v74	turns on @rule-tester/use-every-a, a rule of the test file
 eslint	no-unused-vars/no-unused-vars-eslint/v75	turns on @rule-tester/use-every-a, a rule of the test file
 eslint	no-unused-vars/no-unused-vars-eslint/v137	turns on @rule-tester/use-every-a, a rule of the test file
-eslint	no-unused-vars/no-unused-vars/v128	turns on @rule-tester/collect-unused-vars, a rule of the test file
+eslint	no-unused-vars/no-unused-vars/v133	turns on @rule-tester/collect-unused-vars, a rule of the test file
 veslint	no-unused-vars/no-unused-vars-eslint/v73	turns on @rule-tester/use-every-a, a rule of the test file
 veslint	no-unused-vars/no-unused-vars-eslint/v74	turns on @rule-tester/use-every-a, a rule of the test file
 veslint	no-unused-vars/no-unused-vars-eslint/v75	turns on @rule-tester/use-every-a, a rule of the test file

@@ -4,7 +4,7 @@ import estree
 import time
 import tsgo { TypeResponse, handle_index, handle_path }
 
-// Port of the `@typescript-eslint/no-unsafe-enum-assignment` rule of typescript-eslint 8.72.2 (it
+// Port of the `@typescript-eslint/no-unsafe-enum-assignment` rule of typescript-eslint 8.77.0 (it
 // has no options), with its FunctionSignature (util/FunctionSignature.ts) and the getEnumTypes of
 // rules/enum-utils/shared.ts (nuec_enum_types of rules/no_unsafe_enum_comparison.v). The listeners
 // run in ESLint's traversal order, as markChecked depends on it. Types are asked to tsgo for the
@@ -678,7 +678,14 @@ fn (mut c Checker) nuea_check_computed_member(mut s NueaState, node int) ! {
 	for declaration in symbol.declarations {
 		receivers << c.nuea_mapped_key_constraint_types(declaration)!
 	}
-	if receivers.len == 0 {
+	mut has_enum := false
+	for receiver in receivers {
+		if c.nuea_enum_types(mut s, receiver)!.len > 0 {
+			has_enum = true
+			break
+		}
+	}
+	if !has_enum {
 		return
 	}
 	sender := c.nuea_type(mut s, property)!
