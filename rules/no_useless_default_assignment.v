@@ -311,14 +311,14 @@ fn (mut c Checker) nuda_check(p NudaPattern, mut findings []Finding) ! {
 				node_parent(p.node) or { return }
 			}
 			// A computed key can point to more than one property: all of them are looked at.
-			names := c.nuda_property_names(property)!
-			for name in names {
+			key_names := c.nuda_property_names(property)!
+			for name in key_names {
 				property_type := c.nuda_property_type(property, name, 0)!
 				if property_type.is_null() || c.nuda_can_be_undefined(property_type)! {
 					return
 				}
 			}
-			if names.len > 0 {
+			if key_names.len > 0 {
 				findings << c.nuda_useless(p, 'property')!
 			}
 		}
