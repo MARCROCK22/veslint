@@ -1587,7 +1587,10 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
 	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
 	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
-	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods, unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members, unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class, unicorn_no_incomplete_accessor_override]
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods,
+	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
+	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
+	unicorn_no_incomplete_accessor_override]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1924,7 +1927,10 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
 	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
 	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
-	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods, unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members, unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class, unicorn_no_incomplete_accessor_override]
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods,
+	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
+	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
+	unicorn_no_incomplete_accessor_override]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3134,12 +3140,12 @@ pub const default_options = {
 	perfectionist_sort_modules:                             '[]'
 	vue_no_deprecated_html_elements:                        '[]'
 	vue_no_dollar_el:                                       '[]'
-	unicorn_class_reference_in_static_methods: '[{"preferThis":true,"preferSuper":true}]'
-	unicorn_consistent_class_member_order: '[{"order":["static-field","static-block","static-method","private-field","public-field","constructor","private-method","public-method"]}]'
-	unicorn_no_undeclared_class_members: '[]'
-	unicorn_prefer_private_class_fields: '[]'
-	unicorn_no_this_outside_of_class: '[]'
-	unicorn_no_incomplete_accessor_override: '[]'
+	unicorn_class_reference_in_static_methods:              '[{"preferThis":true,"preferSuper":true}]'
+	unicorn_consistent_class_member_order:                  '[{"order":["static-field","static-block","static-method","private-field","public-field","constructor","private-method","public-method"]}]'
+	unicorn_no_undeclared_class_members:                    '[]'
+	unicorn_prefer_private_class_fields:                    '[]'
+	unicorn_no_this_outside_of_class:                       '[]'
+	unicorn_no_incomplete_accessor_override:                '[]'
 }
 
 // Finding is a problem a rule found at a node.

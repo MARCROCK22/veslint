@@ -1,0 +1,28 @@
+tests/rules/unicorn/consistent-class-member-order/cases.ts:3:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected static field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:8:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before constructor.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:19:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `quoted name` to come before private method `#method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:21:27	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `1.5` to come before public method `a`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:24:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `1.5` to come before public method `a`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:28:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `computed` to come before public method `a`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:32:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field to come before public method `a`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:36:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field to come before public method `a`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:40:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `Symbol(Symbol.iterator)` to come before public method `a`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:44:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `10` to come before public method `a`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:49:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected static field `a` to come before static block.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:55:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected static block to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:60:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected static block to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:65:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:69:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:72:14	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:76:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected constructor to come before public method `instanceof`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:81:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `in`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:85:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `in`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:90:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `value`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:96:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:104:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:108:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `other` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:125:5	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `x` to come before public method `m`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:130:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:137:4	unicorn/consistent-class-member-order	consistent-class-member-order	Expected static field `x` to come before public method `inner`.
+tests/rules/unicorn/consistent-class-member-order/cases.ts:140:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before public method `method`.
+tests/rules/unicorn/consistent-class-member-order/order/cases.ts:3:2	unicorn/consistent-class-member-order	consistent-class-member-order	Expected public field `field` to come before private field `#field`.
