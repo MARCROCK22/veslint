@@ -538,6 +538,7 @@ function normalize(run, raw, kind, index, prefix, source) {
   if (test.before || test.after) out.hooks = true;
   if (test.only) out.only = true;
   if (test.skip) out.skip = 'skipped upstream';
+  else if (!jsTests && /\.[cm]?jsx?$/.test(filename)) out.skip = 'a JavaScript file: not TypeScript';
   else if (programs) out.skip = 'types of JavaScript (checkJs): not TypeScript';
   else if (out.parser === 'vue') out.skip = 'vue-eslint-parser: a Vue file, not TypeScript';
   else if (out.parser === 'html' || out.parser === 'svelte') out.skip = `the ${out.parser} parser: not TypeScript`;
