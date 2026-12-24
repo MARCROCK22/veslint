@@ -98,7 +98,7 @@ fn (mut c Checker) lint_stylistic_no_mixed_operators(root C.vt_node, abs_path st
 		if operator == parent_operator || c.slay_is_parenthesised(t, tokens, node)
 			|| !options.groups.any(operator in it && parent_operator in it)
 			|| (options.allow_same_precedence
-			&& snmo_precedence(t, node) == snmo_precedence(t, parent)) {
+				&& snmo_precedence(t, node) == snmo_precedence(t, parent)) {
 			continue
 		}
 		// reportBothOperators
