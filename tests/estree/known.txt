@@ -7,3 +7,4 @@ tests/rules/jsx-a11y/aria-props/cases.tsx	tree-sitter ends the name of the JSX a
 up/082061ef1280cdc5.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(`; TypeScript ends the statement there (a test case of unicorn/prefer-default-parameters)
 up/78a794d35f7f0b2d.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(`; TypeScript ends the statement there (a test case of unicorn/prefer-default-parameters)
 up/8edfa7f47ef4db81.ts	tree-sitter goes on after `as const` when the next line starts with `[` or `(`; TypeScript ends the statement there (a test case of unicorn/prefer-default-parameters)
+up/b9d7119a11920f82.ts	tree-sitter reads `[key in Object]: string` in an interface as an index signature; TypeScript as a property with a computed name (a test case of perfectionist/sort-interfaces)

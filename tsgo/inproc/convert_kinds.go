@@ -549,7 +549,15 @@ func (c *VeslintConverter) declarationStatement(n *ast.Node, field uint16) {
 			break
 		}
 		inner = c.field(fDeclaration)
-		if isDefault && consumed < len(mods.Nodes) && mods.Nodes[consumed].Kind == ast.KindDefaultKeyword {
+		// `export @a default class {}`: the decorators before `default` are the export's too.
+		next := consumed
+		for next < len(mods.Nodes) && mods.Nodes[next].Kind == ast.KindDecorator {
+			next++
+		}
+		if isDefault && next < len(mods.Nodes) && mods.Nodes[next].Kind == ast.KindDefaultKeyword {
+			for ; consumed < next; consumed++ {
+				c.decorator(mods.Nodes[consumed], c.field(fDecorator))
+			}
 			c.tokNode(mods.Nodes[consumed], 0)
 			consumed++
 			if anonymousDefault(n) {
