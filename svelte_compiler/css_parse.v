@@ -609,8 +609,12 @@ fn (mut p CssParser) read_identifier() !string {
 				} else if k < s.len && is_js_space(s, k) {
 					k += js_space_len(s, k)
 				}
+				if cp > 0x10ffff {
+					// String.fromCodePoint throws: an error without code nor position.
+					return css_error(Diag{ message: 'Invalid code point ${cp}' }, no_pos)
+				}
 				// An escaped backslash stays escaped.
-				character := utf8_encode(cp)
+				character := rune(cp).str()
 				if character == '\\' {
 					identifier << `\\`
 				}
@@ -651,14 +655,6 @@ fn (mut p CssParser) read_identifier() !string {
 
 fn is_hex_digit(c u8) bool {
 	return (c >= `0` && c <= `9`) || (c >= `a` && c <= `f`) || (c >= `A` && c <= `F`)
-}
-
-fn utf8_encode(cp u32) string {
-	if cp == 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff) {
-		// String.fromCodePoint throws for > 0x10ffff; a lone surrogate stays as is.
-		return rune(cp).str()
-	}
-	return rune(cp).str()
 }
 
 fn (mut p CssParser) allow_comment_or_whitespace() ! {
