@@ -554,14 +554,14 @@ fn (mut c Checker) un_is_conditionally_executed(mut ctx UnCtx, node int) bool {
 			|| (typ == .for_statement && (is_key(.body) || is_key(.update)))
 			|| (typ in [.while_statement, .for_in_statement, .for_of_statement] && is_key(.body))
 			|| (typ == .switch_case && current in (t.list(parent, .consequent) or { []int{} })
-			&& !un_is_unconditional_switch_case(t, current))
+				&& !un_is_unconditional_switch_case(t, current))
 			|| (typ == .catch_clause && is_key(.body)) || (typ == .try_statement && is_key(.block))
 			|| (typ == .assignment_pattern && is_key(.right))
 			|| (typ == .member_expression && (t.flag(parent, .computed) or { false })
-			&& is_key(.property) && un_has_optional_chain_element(t, parent))
+				&& is_key(.property) && un_has_optional_chain_element(t, parent))
 			|| (typ == .call_expression && ((t.flag(parent, .optional) or { false })
-			|| un_has_optional_chain_element(t, t.node(parent, .callee) or { -1 }))
-			&& current in (t.list(parent, .arguments) or { []int{} })) {
+				|| un_has_optional_chain_element(t, t.node(parent, .callee) or { -1 }))
+				&& current in (t.list(parent, .arguments) or { []int{} })) {
 			return true
 		}
 		current = parent
@@ -673,7 +673,10 @@ fn (mut c Checker) un_is_known_non_collection_length_or_size(mut ctx UnCtx, memb
 	name := c.un_property_name_in(t, member) or { '\x00none' }
 	// A getter or setter of the object literal itself.
 	for property in t.list(init, .properties) or { []int{} } {
-		if t.typ(property) == .property && (t.string_of(property, .kind) or { '' }) in ['get', 'set']
+		if t.typ(property) == .property && (t.string_of(property, .kind) or { '' }) in [
+			'get',
+			'set',
+		]
 			&& (c.un_property_name_in(t, property) or { '\x00other' }) == name {
 			return true
 		}

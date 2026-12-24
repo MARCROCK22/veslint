@@ -95,7 +95,10 @@ fn (c &Checker) unb_linebreak() string {
 			}
 			0xe2 {
 				// U+2028 and U+2029: E2 80 A8 and E2 80 A9.
-				if i + 2 < c.src.len && c.src[i + 1] == 0x80 && c.src[i + 2] in [u8(0xa8), 0xa9] {
+				if i + 2 < c.src.len && c.src[i + 1] == 0x80 && c.src[i + 2] in [
+					u8(0xa8),
+					0xa9,
+				] {
 					return c.src[i..i + 3]
 				}
 			}
@@ -128,7 +131,11 @@ fn (c &Checker) unb_needs_semicolon(t &estree.EsTree, tokens &SourceTokens, befo
 		}
 	}
 	last_block_parent := t.nodes[last_block].parent
-	parent_type := if last_block_parent >= 0 { t.typ(last_block_parent) } else { estree.NodeType.program }
+	parent_type := if last_block_parent >= 0 {
+		t.typ(last_block_parent)
+	} else {
+		estree.NodeType.program
+	}
 	if token.kind == .punctuator {
 		if value == ']' {
 			return true
@@ -172,7 +179,7 @@ fn (c &Checker) unb_needs_semicolon(t &estree.EsTree, tokens &SourceTokens, befo
 	if t.typ(last_block) == .object_expression
 		|| (t.typ(last_block) == .ts_non_null_expression && value == '!')
 		|| (t.typ(last_block) == .ts_type_parameter_instantiation
-		&& parent_type == .ts_instantiation_expression) {
+			&& parent_type == .ts_instantiation_expression) {
 		return true
 	}
 	if token.kind == .identifier {
@@ -344,8 +351,8 @@ fn (c &Checker) unb_has_unparenthesized_optional_chain_element(t &estree.EsTree,
 	if unb_is_ts_wrapper(t, node) || t.typ(node) == .chain_expression {
 		return !c.un_is_parenthesized(t, tokens, node)
 			&& c.unb_has_unparenthesized_optional_chain_element(t, tokens, t.node(node, .expression) or {
-			return false
-		})
+				return false
+			})
 	}
 	if t.typ(node) !in [.member_expression, .call_expression] {
 		return false
@@ -692,7 +699,7 @@ fn (mut c Checker) unb_is_safe_static_object_member(root C.vt_node, t &estree.Es
 		key := t.node(p, .key) or { return false }
 		if (t.string_of(key, .name) or { '' }) == '__proto__'
 			|| (t.typ(key) == .literal && t.get(key, .value) is string
-			&& (t.get(key, .value) as string) == '__proto__') {
+				&& (t.get(key, .value) as string) == '__proto__') {
 			return false
 		}
 		if c.unb_has_potentially_mutable_member_access(root, t, t.node(p, .value) or { return false }, mut
@@ -1029,7 +1036,7 @@ fn (c &Checker) unb_unparenthesized_keyword_argument_parent(t &estree.EsTree, to
 		parent := t.nodes[node].parent
 		if parent >= 0 && t.node(parent, .argument) or { -1 } == node
 			&& (t.typ(parent) in [.return_statement, .throw_statement]
-			|| (t.typ(parent) == .yield_expression && !(t.flag(parent, .delegate) or { false }))) {
+				|| (t.typ(parent) == .yield_expression && !(t.flag(parent, .delegate) or { false }))) {
 			return parent
 		}
 		if parent < 0 || t.nodes[parent].start != t.nodes[node].start {
@@ -1650,8 +1657,10 @@ fn unb_is_target_annotation(t &estree.EsTree, node int, o UnbTypeOptions) bool {
 		.number_ { unb_is_number_type_annotation(t, node) }
 		.bigint_ { unb_is_bigint_type_annotation(t, node) }
 		.string_ { unb_is_string_type_annotation(t, node) }
-		.possible_string { t.typ(node) == .ts_template_literal_type
-				|| unb_is_string_type_annotation(t, node) }
+		.possible_string {
+			t.typ(node) == .ts_template_literal_type
+				|| unb_is_string_type_annotation(t, node)
+		}
 		.boolean_ { unb_is_boolean_target_type_annotation(t, node) }
 		else { false }
 	}
@@ -1886,8 +1895,11 @@ fn (mut c Checker) unb_is_rest_parameter(root C.vt_node, t &estree.EsTree, node 
 	name := c.es_index_of(t, def.name) or { return false }
 	rest := t.nodes[name].parent
 	function := c.es_index_of(t, def.node) or { return false }
-	if rest < 0 || t.typ(rest) != .rest_element || t.typ(function) !in [.function_declaration,
-		.function_expression, .arrow_function_expression] || rest !in (t.list(function, .params) or {
+	if rest < 0 || t.typ(rest) != .rest_element || t.typ(function) !in [
+		.function_declaration,
+		.function_expression,
+		.arrow_function_expression,
+	] || rest !in (t.list(function, .params) or {
 		[]int{}
 	}) {
 		return false
@@ -1910,11 +1922,11 @@ fn unb_is_typed_array_factory(t &estree.EsTree, node int) bool {
 fn (mut c Checker) unb_is_array_node(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
 	if t.typ(node) == .array_expression || c.unb_is_rest_parameter(ctx.root, t, node)
 		|| un_is_method_call(t, node,
-		objects:         ['Array']
-		methods:         ['from', 'of']
-		optional_call:   false
-		optional_member: false
-	) || un_is_method_call(t, node,
+			objects:         ['Array']
+			methods:         ['from', 'of']
+			optional_call:   false
+			optional_member: false
+		) || un_is_method_call(t, node,
 		objects:         ['Object']
 		methods:         ['keys', 'values', 'entries', 'getOwnPropertyNames', 'getOwnPropertySymbols']
 		optional_call:   false
@@ -2181,7 +2193,7 @@ fn (mut c Checker) unb_type_from_function_call(t &estree.EsTree, node int, o Unb
 	}
 	if value >= 0 && ((t.flag(value, .async) or { false }) || (t.flag(value, .generator) or { false })
 		|| (def.kind == .parameter && (t.node(value, .return_type) != none
-		|| unb_has_type_assertion(t, initializer)))) {
+			|| unb_has_type_assertion(t, initializer)))) {
 		return .unknown
 	}
 	mut function := -1
@@ -2278,7 +2290,8 @@ fn (mut c Checker) unb_super_type(t &estree.EsTree, node int, o UnbTypeOptions, 
 	mut parent := t.nodes[node].parent
 	for parent >= 0 {
 		typ := t.typ(parent)
-		if typ == .static_block || (typ in [.accessor_property, .property_definition, .method_definition]
+		if typ == .static_block || (typ in [.accessor_property, .property_definition,
+			.method_definition]
 			&& (t.flag(parent, .static_) or { false })) {
 			return .non_target
 		}
@@ -2310,10 +2323,18 @@ fn (mut c Checker) unb_type_from_expression(t &estree.EsTree, node int, o UnbTyp
 			}
 		}
 		.this_expression {
-			return if o.check_class_syntax { c.unb_this_type(t, node, o, mut ctx) } else { UnbKind.unknown }
+			return if o.check_class_syntax {
+				c.unb_this_type(t, node, o, mut ctx)
+			} else {
+				UnbKind.unknown
+			}
 		}
 		.super {
-			return if o.check_class_syntax { c.unb_super_type(t, node, o, mut ctx) } else { UnbKind.unknown }
+			return if o.check_class_syntax {
+				c.unb_super_type(t, node, o, mut ctx)
+			} else {
+				UnbKind.unknown
+			}
 		}
 		.new_expression {
 			if !o.check_class_syntax {
@@ -2417,7 +2438,11 @@ fn (mut c Checker) unb_get_type(t &estree.EsTree, node int, o UnbTypeOptions, mu
 	if from_types != .unknown {
 		return from_types
 	}
-	return if c.unb_is_non_target_node(t, node, o, mut ctx) { UnbKind.non_target } else { UnbKind.unknown }
+	return if c.unb_is_non_target_node(t, node, o, mut ctx) {
+		UnbKind.non_target
+	} else {
+		UnbKind.unknown
+	}
 }
 
 // unb_kind_of is the normalized kind of the node (getType of createTypeCheckers).
@@ -2478,8 +2503,8 @@ const unb_jsdoc_aliases = {
 	'Undefined': 'undefined'
 }
 const unb_jsdoc_reserved = ['import', 'typeof', 'extends', 'new']
-const unb_jsdoc_unsupported = ['import', 'typeof', 'extends', 'new', 'keyof', 'infer', 'asserts', 'is',
-	'readonly']
+const unb_jsdoc_unsupported = ['import', 'typeof', 'extends', 'new', 'keyof', 'infer', 'asserts',
+	'is', 'readonly']
 const unb_jsdoc_primitive_names = ['boolean', 'string', 'number', 'bigint', 'symbol', 'void', 'null',
 	'undefined', 'true', 'false', 'Boolean', 'String', 'Number', 'Void', 'Null', 'Undefined', 'any',
 	'unknown', 'never']
@@ -2579,12 +2604,16 @@ fn unb_number_token(runes []rune, i int) int {
 	if i + 1 < runes.len && runes[i] == `0` && runes[i + 1] in [`x`, `X`, `b`, `B`, `o`, `O`] {
 		digit := match runes[i + 1] {
 			`x`, `X` { unb_is_hex_digit }
-			`b`, `B` { fn (r rune) bool {
+			`b`, `B` {
+				fn (r rune) bool {
 					return r in [`0`, `1`]
-				} }
-			else { fn (r rune) bool {
+				}
+			}
+			else {
+				fn (r rune) bool {
 					return r >= `0` && r <= `7`
-				} }
+				}
+			}
 		}
 		k := unb_digits(runes, i + 2, digit)
 		if k > i + 2 {
@@ -2811,7 +2840,8 @@ fn (mut p UnbJsdocParser) parse_postfix() !UnbJsdocType {
 		if p.at(p.index) in ['?', '!'] && p.index < p.tokens.len {
 			return error('Unsupported JSDoc type')
 		}
-		typ = if p.index >= p.tokens.len || p.at(p.index) in [')', '>', ']', '}', ',', ';', '|', '&'] {
+		typ = if p.index >= p.tokens.len || p.at(p.index) in [')', '>', ']', '}', ',', ';', '|',
+			'&'] {
 			unb_jsdoc_unknown
 		} else {
 			UnbJsdocType{
@@ -3647,9 +3677,9 @@ fn (mut c Checker) unb_jsdoc_parameter_annotation(t &estree.EsTree, tokens &Sour
 	annotation := if unb_jsdoc_has_type(inline) { inline? } else { named? }
 	optional := (t.flag(node, .optional) or { false })
 		|| [inline, named].any(fn (a ?UnbJsdocAnnotation) bool {
-		x := a or { return false }
-		return x.optional || unb_jsdoc_is_optional_type(x)
-	}(it))
+			x := a or { return false }
+			return x.optional || unb_jsdoc_is_optional_type(x)
+		}(it))
 	mut typ := annotation.typ
 	if inner := annotation.typ {
 		if inner.kind == 'optional' {
@@ -4206,8 +4236,11 @@ const unb_date_string_returning_methods = ['toDateString', 'toISOString', 'toLoc
 fn (mut c Checker) unb_is_string_node(t &estree.EsTree, node int, o UnbTypeOptions, mut ctx UnbTypeContext, mut visited map[int]bool) bool {
 	if un_is_string_literal(t, node) || un_is_function_call(t, node, 'String')
 		|| (t.typ(node) == .call_expression && !(t.flag(node, .optional) or { false })
-		&& un_is_static_properties(t, t.node(node, .callee) or { -1 }, 'String', ['fromCharCode',
-		'fromCodePoint', 'raw'])) {
+			&& un_is_static_properties(t, t.node(node, .callee) or { -1 }, 'String', [
+				'fromCharCode',
+				'fromCodePoint',
+				'raw',
+			])) {
 		return true
 	}
 	match t.typ(node) {
@@ -4352,8 +4385,10 @@ fn (mut c Checker) unb_is_bigint_node(t &estree.EsTree, node int, o UnbTypeOptio
 	match t.typ(node) {
 		.call_expression {
 			return !(t.flag(node, .optional) or { false })
-				&& un_is_static_properties(t, t.node(node, .callee) or { -1 }, 'BigInt', ['asIntN',
-				'asUintN'])
+				&& un_is_static_properties(t, t.node(node, .callee) or { -1 }, 'BigInt', [
+					'asIntN',
+					'asUintN',
+				])
 		}
 		.unary_expression {
 			return operator in ['-', '~']
@@ -4451,11 +4486,10 @@ const unb_math_methods = ['abs', 'acos', 'acosh', 'asin', 'asinh', 'atan', 'atan
 
 const unb_date_number_returning_methods = ['getDate', 'getDay', 'getFullYear', 'getHours',
 	'getMilliseconds', 'getMinutes', 'getMonth', 'getSeconds', 'getTime', 'getTimezoneOffset',
-	'getUTCDate', 'getUTCDay', 'getUTCFullYear', 'getUTCHours', 'getUTCMilliseconds',
-	'getUTCMinutes', 'getUTCMonth', 'getUTCSeconds', 'setDate', 'setFullYear', 'setHours',
-	'setMilliseconds', 'setMinutes', 'setMonth', 'setSeconds', 'setTime', 'setUTCDate',
-	'setUTCFullYear', 'setUTCHours', 'setUTCMilliseconds', 'setUTCMinutes', 'setUTCMonth',
-	'setUTCSeconds', 'valueOf']
+	'getUTCDate', 'getUTCDay', 'getUTCFullYear', 'getUTCHours', 'getUTCMilliseconds', 'getUTCMinutes',
+	'getUTCMonth', 'getUTCSeconds', 'setDate', 'setFullYear', 'setHours', 'setMilliseconds',
+	'setMinutes', 'setMonth', 'setSeconds', 'setTime', 'setUTCDate', 'setUTCFullYear', 'setUTCHours',
+	'setUTCMilliseconds', 'setUTCMinutes', 'setUTCMonth', 'setUTCSeconds', 'valueOf']
 
 // unb_is_number_returning_method_call ports isNumberReturningMethodCall of utils/is-number.js:
 // `string.indexOf()`, `array.push()`, `indexed.findIndex()`, `date.getTime()`…
@@ -4478,9 +4512,9 @@ fn (mut c Checker) unb_is_number_returning_method_call(t &estree.EsTree, node in
 		&& c.unb_is_string(t, object, mut ctx))
 		|| (name in ['push', 'unshift'] && c.unb_is_target(t, object, unb_array_options(), mut ctx))
 		|| (name in ['indexOf', 'lastIndexOf', 'findIndex', 'findLastIndex']
-		&& c.unb_is_target(t, object, unb_indexed_collection_options(), mut ctx))
+			&& c.unb_is_target(t, object, unb_indexed_collection_options(), mut ctx))
 		|| (name in unb_date_number_returning_methods
-		&& c.unb_is_target(t, object, unb_date_options(), mut ctx))
+			&& c.unb_is_target(t, object, unb_date_options(), mut ctx))
 }
 
 // unb_is_numeric_property ports isNumericProperty of utils/is-number.js: the `length` of a
@@ -4526,7 +4560,7 @@ fn (mut c Checker) unb_is_number(t &estree.EsTree, node int, mut ctx UnbTypeCont
 		|| c.unb_is_number_returning_method_call(t, node, mut ctx)
 		|| un_is_static_properties(t, node, 'Number', un_number_properties)
 		|| (is_call && (un_is_static_properties(t, callee, 'Number', ['parseFloat', 'parseInt'])
-		|| un_is_static_properties(t, callee, 'Date', ['now', 'parse', 'UTC'])))
+			|| un_is_static_properties(t, callee, 'Date', ['now', 'parse', 'UTC'])))
 		|| un_is_function_call(t, node, 'parseInt') || un_is_function_call(t, node, 'parseFloat')
 		|| c.unb_is_numeric_property(t, node, mut ctx) {
 		return true
@@ -4581,7 +4615,7 @@ fn (mut c Checker) unb_is_number(t &estree.EsTree, node int, mut ctx UnbTypeCont
 			if value := c.unb_static_value_for_control_flow(ctx.root, t, test) {
 				if !c.unb_has_jsdoc_type_reference(ctx.root, t, test)
 					&& ((consequent && stv_to_boolean(value.value))
-					|| (alternate && !stv_to_boolean(value.value))) {
+						|| (alternate && !stv_to_boolean(value.value))) {
 					return true
 				}
 			}
@@ -4827,7 +4861,7 @@ const unb_pluralize_irregulars = [
 	['thief', 'thieves'],
 	['groove', 'grooves'],
 	['pickaxe', 'pickaxes'],
-	['passerby', 'passersby']
+	['passerby', 'passersby'],
 ]
 const unb_pluralize_singular_rules = [
 	[r'S$', r''],
@@ -4839,13 +4873,17 @@ const unb_pluralize_singular_rules = [
 	[r'\b(MON|SMIL)IES$', r'$1ey'],
 	[r'\b((?:TIT)?M|L)ICE$', r'$1ouse'],
 	[r'(SERAPH|CHERUB)IM$', r'$1'],
-	[r'(X|CH|SS|SH|ZZ|TTO|GO|CHO|ALIAS|[^AOU]US|T[LM]AS|GAS|(?:HER|AT|GR)O|[AEIOU]RIS)(?:ES)?$', r'$1'],
+	[r'(X|CH|SS|SH|ZZ|TTO|GO|CHO|ALIAS|[^AOU]US|T[LM]AS|GAS|(?:HER|AT|GR)O|[AEIOU]RIS)(?:ES)?$',
+		r'$1'],
 	[r'(ANALY|DIAGNO|PARENTHE|PROGNO|SYNOP|THE|EMPHA|CRI|NE)(?:SIS|SES)$', r'$1sis'],
 	[r'(MOVIE|TWELVE|ABUSE|E[MN]U)S$', r'$1'],
 	[r'(TEST)(?:IS|ES)$', r'$1is'],
-	[r'(ALUMN|SYLLAB|VIR|RADI|NUCLE|FUNG|CACT|STIMUL|TERMIN|BACILL|FOC|UTER|LOC|STRAT)(?:US|I)$', r'$1us'],
-	[r'(AGEND|ADDEND|MILLENNI|DAT|EXTREM|BACTERI|DESIDERAT|STRAT|CANDELABR|ERRAT|OV|SYMPOSI|CURRICUL|QUOR)A$', r'$1um'],
-	[r'(APHELI|HYPERBAT|PERIHELI|ASYNDET|NOUMEN|PHENOMEN|CRITERI|ORGAN|PROLEGOMEN|HEDR|AUTOMAT)A$', r'$1on'],
+	[r'(ALUMN|SYLLAB|VIR|RADI|NUCLE|FUNG|CACT|STIMUL|TERMIN|BACILL|FOC|UTER|LOC|STRAT)(?:US|I)$',
+		r'$1us'],
+	[r'(AGEND|ADDEND|MILLENNI|DAT|EXTREM|BACTERI|DESIDERAT|STRAT|CANDELABR|ERRAT|OV|SYMPOSI|CURRICUL|QUOR)A$',
+		r'$1um'],
+	[r'(APHELI|HYPERBAT|PERIHELI|ASYNDET|NOUMEN|PHENOMEN|CRITERI|ORGAN|PROLEGOMEN|HEDR|AUTOMAT)A$',
+		r'$1on'],
 	[r'(ALUMN|ALG|VERTEBR)AE$', r'$1a'],
 	[r'(COD|MUR|SIL|VERT|IND)ICES$', r'$1ex'],
 	[r'(MATR|APPEND)ICES$', r'$1ix'],
@@ -4860,20 +4898,19 @@ const unb_pluralize_singular_rules = [
 	[r'MEASLES$', r'$0'],
 	[r'O[IU]S$', r'$0'],
 	[r'POX$', r'$0'],
-	[r'SHEEP$', r'$0']
+	[r'SHEEP$', r'$0'],
 ]
-const unb_pluralize_uncountables = ['adulthood', 'advice', 'agenda', 'aid', 'aircraft', 'alcohol', 'ammo',
-	'analytics', 'anime', 'athletics', 'audio', 'bison', 'blood', 'bream', 'buffalo', 'butter', 'carp', 'cash',
-	'chassis', 'chess', 'clothing', 'cod', 'commerce', 'cooperation', 'corps', 'debris',
-	'diabetes', 'digestion', 'elk', 'energy', 'equipment', 'excretion', 'expertise', 'firmware',
-	'flounder', 'fun', 'gallows', 'garbage', 'graffiti', 'hardware', 'headquarters', 'health',
-	'herpes', 'highjinks', 'homework', 'housework', 'information', 'jeans', 'justice', 'kudos',
-	'labour', 'literature', 'machinery', 'mackerel', 'mail', 'media', 'mews', 'moose', 'music',
-	'mud', 'manga', 'news', 'only', 'personnel', 'pike', 'plankton', 'pliers', 'police',
+const unb_pluralize_uncountables = ['adulthood', 'advice', 'agenda', 'aid', 'aircraft', 'alcohol',
+	'ammo', 'analytics', 'anime', 'athletics', 'audio', 'bison', 'blood', 'bream', 'buffalo', 'butter',
+	'carp', 'cash', 'chassis', 'chess', 'clothing', 'cod', 'commerce', 'cooperation', 'corps',
+	'debris', 'diabetes', 'digestion', 'elk', 'energy', 'equipment', 'excretion', 'expertise',
+	'firmware', 'flounder', 'fun', 'gallows', 'garbage', 'graffiti', 'hardware', 'headquarters',
+	'health', 'herpes', 'highjinks', 'homework', 'housework', 'information', 'jeans', 'justice',
+	'kudos', 'labour', 'literature', 'machinery', 'mackerel', 'mail', 'media', 'mews', 'moose',
+	'music', 'mud', 'manga', 'news', 'only', 'personnel', 'pike', 'plankton', 'pliers', 'police',
 	'pollution', 'premises', 'rain', 'research', 'rice', 'salmon', 'scissors', 'series', 'sewage',
-	'shambles', 'shrimp', 'software', 'species', 'staff', 'swine', 'tennis', 'traffic',
-	'transportation', 'trout', 'tuna', 'wealth', 'welfare', 'whiting', 'wildebeest', 'wildlife',
-	'you']
+	'shambles', 'shrimp', 'software', 'species', 'staff', 'swine', 'tennis', 'traffic', 'transportation',
+	'trout', 'tuna', 'wealth', 'welfare', 'whiting', 'wildebeest', 'wildlife', 'you']
 
 // unb_restore_case ports restoreCase of pluralize: `token` in the case of `word` (UTF-16 units).
 fn unb_restore_case(word []u16, token []u16) []u16 {
@@ -5005,10 +5042,10 @@ fn unb_singular(original string) ?string {
 // properties of the global object.
 const unb_reserved_identifiers = ['await', 'break', 'case', 'catch', 'class', 'const', 'continue',
 	'debugger', 'default', 'delete', 'do', 'else', 'enum', 'export', 'extends', 'false', 'finally',
-	'for', 'function', 'if', 'import', 'in', 'instanceof', 'new', 'null', 'return', 'super',
-	'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with', 'yield',
-	'implements', 'interface', 'let', 'package', 'private', 'protected', 'public', 'static',
-	'arguments', 'eval', 'globalThis', 'Infinity', 'NaN', 'undefined']
+	'for', 'function', 'if', 'import', 'in', 'instanceof', 'new', 'null', 'return', 'super', 'switch',
+	'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with', 'yield', 'implements',
+	'interface', 'let', 'package', 'private', 'protected', 'public', 'static', 'arguments', 'eval',
+	'globalThis', 'Infinity', 'NaN', 'undefined']
 
 // unb_identifier_regex_test ports `identifierRegex().test(name)` of identifier-regex 1.1.0 (exact,
 // checking the reserved words): the regular expression it builds, with the `u` flag.
@@ -5070,10 +5107,10 @@ fn (c &Checker) unb_should_add_parens_to_unary_replacement(t &estree.EsTree, tok
 	return is_exponentiation_left_operand
 		|| (parent_type == .member_expression && t.node(parent, .object) or { -1 } == expression)
 		|| (parent_type in [.call_expression, .new_expression]
-		&& t.node(parent, .callee) or { -1 } == expression)
+			&& t.node(parent, .callee) or { -1 } == expression)
 		|| (parent_type == .tagged_template_expression && t.node(parent, .tag) or { -1 } == expression)
 		|| (parent_type in [.class_declaration, .class_expression]
-		&& t.node(parent, .super_class) or { -1 } == expression)
+			&& t.node(parent, .super_class) or { -1 } == expression)
 }
 
 // unb_is_same_reference ports isSameReference (utils/is-same-reference.js) of 79.0.0: two
@@ -6373,9 +6410,9 @@ fn (mut c Checker) unb_has_same_static_property_with_different_object(t &estree.
 fn (mut c Checker) unb_has_minimal_callee_difference(t &estree.EsTree, tokens &SourceTokens, left int, right int, o UnbMinimalOptions, mut ctx UnbTypeContext) bool {
 	return (o.check_varying_base && unb_is_different_identifier(t, left, right))
 		|| (o.check_computed_member_access
-		&& c.unb_has_same_object_with_different_static_property(t, tokens, left, right, mut ctx))
+			&& c.unb_has_same_object_with_different_static_property(t, tokens, left, right, mut ctx))
 		|| (o.check_varying_base
-		&& c.unb_has_same_static_property_with_different_object(t, tokens, left, right, mut ctx))
+			&& c.unb_has_same_static_property_with_different_object(t, tokens, left, right, mut ctx))
 }
 
 // unb_minimal_different_item_index ports getMinimalDifferentItemIndex: the index of the only
@@ -6499,7 +6536,7 @@ fn (c &Checker) unb_is_minimal_new_expression(t &estree.EsTree, tokens &SourceTo
 	}
 	return c.unb_has_same_type_arguments(t, tokens, left, right)
 		&& c.unb_has_one_minimal_value_difference(t, tokens, t.list(left, .arguments) or { []int{} },
-		t.list(right, .arguments) or { []int{} })
+			t.list(right, .arguments) or { []int{} })
 }
 
 fn (mut c Checker) unb_is_minimal_call_expression(t &estree.EsTree, tokens &SourceTokens, left int, right int, o UnbMinimalOptions, mut ctx UnbTypeContext) bool {
@@ -6558,15 +6595,15 @@ fn (mut c Checker) unb_has_same_object_with_different_dynamic_key(t &estree.EsTr
 	return c.unb_minimal_property_name(t, left) == none
 		&& c.unb_minimal_property_name(t, right) == none
 		&& !c.unb_is_same_expression(t, tokens, t.node(left, .property) or { -1 }, t.node(right,
-		.property) or { -1 })
+			.property) or { -1 })
 }
 
 fn (mut c Checker) unb_is_minimal_member_expression(t &estree.EsTree, tokens &SourceTokens, left int, right int, o UnbMinimalOptions, mut ctx UnbTypeContext) bool {
 	return c.unb_has_same_object_with_different_dynamic_key(t, tokens, left, right)
 		|| (o.check_computed_member_access
-		&& c.unb_has_same_object_with_different_static_property(t, tokens, left, right, mut ctx))
+			&& c.unb_has_same_object_with_different_static_property(t, tokens, left, right, mut ctx))
 		|| (o.check_varying_base
-		&& c.unb_has_same_static_property_with_different_object(t, tokens, left, right, mut ctx))
+			&& c.unb_has_same_static_property_with_different_object(t, tokens, left, right, mut ctx))
 }
 
 // unb_is_minimal_ternary ports isMinimalTernary: the expressions share a supported shape with one
@@ -6598,7 +6635,7 @@ fn unb_is_safe_to_reorder_expression(t &estree.EsTree, n int) bool {
 			property := t.node(node, .property) or { return false }
 			return unb_is_safe_to_reorder_expression(t, t.node(node, .object) or { return false })
 				&& (!(t.flag(node, .computed) or { false }) || t.typ(property) == .literal
-				|| unb_static_string_value(t, property) != none)
+					|| unb_static_string_value(t, property) != none)
 		}
 		.chain_expression {
 			return unb_is_safe_to_reorder_expression(t, t.node(node, .expression) or { return false })
@@ -6817,8 +6854,7 @@ fn unb_is_literal_or_static_string(t &estree.EsTree, node int) bool {
 fn (c &Checker) unb_minimal_expression_text(t &estree.EsTree, tokens &SourceTokens, left int, right int, condition int) ?string {
 	condition_text := c.unb_conditional_child_text(t, tokens, condition)
 	conditional_text := fn [c, t, tokens, condition_text] (consequent int, alternate int) string {
-		return '${condition_text} ? ${c.unb_minimal_text(t, tokens, consequent)} : ${c.unb_minimal_text(t,
-			tokens, alternate)}'
+		return '${condition_text} ? ${c.unb_minimal_text(t, tokens, consequent)} : ${c.unb_minimal_text(t, tokens, alternate)}'
 	}
 	if t.typ(left) == .identifier {
 		if t.string_of(left, .name) or { '' } == 'eval' || t.string_of(right, .name) or { '' } == 'eval' {
@@ -6834,7 +6870,7 @@ fn (c &Checker) unb_minimal_expression_text(t &estree.EsTree, tokens &SourceToke
 	can_move_before_test := fn [t, condition] (expressions []int) bool {
 		return expressions.all(unb_is_literal_or_static_string(t, it))
 			|| (unb_can_move_before_condition(t, condition)
-			&& expressions.all(unb_can_move_before_condition(t, it)))
+				&& expressions.all(unb_can_move_before_condition(t, it)))
 	}
 	if t.typ(left) == .member_expression {
 		left_object := t.node(left, .object)?
