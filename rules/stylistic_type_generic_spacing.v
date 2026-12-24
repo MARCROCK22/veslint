@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/type-generic-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/type-generic-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`before` and `after`: the space before a type parameter declaration or instantiation and
 // the one after it) and its fixes. The spaces around the `=` of a default of a type parameter
 // moved to `@stylistic/space-infix-ops` in 6.0.
@@ -101,7 +101,8 @@ fn (c &Checker) stgs_check_before(t &estree.EsTree, tokens &SourceTokens, node i
 	findings << Finding{
 		stmt:       c.position_range(pre_token.end, start)
 		message_id: 'genericSpacingMismatch'
-		has_fix:    true
+		// Without the line break after a line comment the type parameters would be in the comment.
+		has_fix:    options.before || pre_token.kind != .line_comment
 		fix:        if options.before {
 			fix_insert_at(start, ' ')
 		} else {
@@ -143,31 +144,37 @@ fn (c &Checker) stgs_check_params(t &estree.EsTree, tokens &SourceTokens, node i
 	}
 	if open := tokens.before(t.nodes[params[0]].start, false) {
 		if first := tokens.after(open.end, false) {
-			c.stgs_remove_space_between(open.end, first.start, mut findings)
+			c.stgs_remove_space_between(tokens, open.end, first.start, mut findings)
 		}
 	}
 	if close := tokens.after(t.nodes[params.last()].end, false) {
 		if last := tokens.before(close.start, false) {
-			c.stgs_remove_space_between(last.end, close.start, mut findings)
+			c.stgs_remove_space_between(tokens, last.end, close.start, mut findings)
 		}
 	}
 }
 
 // stgs_remove_space_between ports removeSpaceBetween for what ends at `left_end` and what starts
 // at `right_start`.
-fn (c &Checker) stgs_remove_space_between(left_end int, right_start int, mut findings []Finding) {
-	if left_end > right_start {
+fn (c &Checker) stgs_remove_space_between(tokens &SourceTokens, left_end int, right_start int, mut findings []Finding) {
+	if left_end >= right_start {
 		return
 	}
 	between := c.src[left_end..right_start]
-	if !between.runes().any(is_js_space(it)) || between.starts_with('\r')
-		|| between.starts_with('\n') {
+	// Only without a line break.
+	if between.starts_with('\r') || between.starts_with('\n') {
+		return
+	}
+	// getCommentsBefore(right)
+	comments := tokens.comments_before(right_start)
+	without_spaces := comments.map(c.token_text(it)).join('')
+	if between == without_spaces {
 		return
 	}
 	findings << Finding{
 		stmt:       c.position_range(left_end, right_start)
 		message_id: 'genericSpacingMismatch'
-		has_fix:    true
-		fix:        fix_remove_range(left_end, right_start)
+		has_fix:    !comments.any(it.kind == .line_comment)
+		fix:        fix_replace_range(left_end, right_start, without_spaces)
 	}
 }
