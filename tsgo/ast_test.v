@@ -14,7 +14,7 @@ fn test_source_file_ast_names_nodes_that_tsgo_accepts() {
 	}
 	_ = client.initialize() or { panic(err) }
 	snap := client.create_snapshot([os.join_path(dir, 'tsconfig.json')]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	ast := client.source_file_ast(snap.snapshot, project, file) or { panic(err) }
 	assert path_key(ast.path) == path_key(file)
 	assert ast.nodes > 10
@@ -101,7 +101,7 @@ fn assert_protocol_error(data string) {
 // getText() and handles tsgo accepts, also in a lib file. ast_walk_expected is the output of
 // forEachChild over the same file with typescript/sync (7.1.2): `index kind parent=… text
 // jsdoc=…`. Since 7.1 the types of `implements` and of an interface's `extends` are TypeReferences
-// (185), and only a class's `extends` has an ExpressionWithTypeArguments (235).
+// (184), and only a class's `extends` has an ExpressionWithTypeArguments (234).
 fn test_ast_tree_navigation_matches_for_each_child() {
 	dir := os.join_path(os.temp_dir(), 'veslint-ast-${os.getpid()}')
 	os.mkdir_all(dir) or { panic(err) }
@@ -119,7 +119,7 @@ fn test_ast_tree_navigation_matches_for_each_child() {
 	}
 	_ = client.initialize() or { panic(err) }
 	snap := client.create_snapshot([os.join_path(dir, 'tsconfig.json')]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	ast := client.source_file_ast(snap.snapshot, project, file) or { panic(err) }
 	tree := ast.tree
 	mut lines := []string{}
@@ -183,7 +183,7 @@ fn test_ast_tree_navigation_matches_for_each_child() {
 	assert tree.node_token(137) == 0
 	// Handles: tsgo accepts them and they name the same node.
 	handle := tree.node_handle(24)
-	assert handle == '24.265.${tree.path}'
+	assert handle == '24.264.#${tree.source_id}.${tree.path}'
 	assert handle_index(handle) == 24 && handle_kind(handle) == 264 && handle_path(handle) == tree.path
 	// The symbol of `Array` is declared in lib.es5.d.ts, which can be navigated too.
 	symbols := client.symbols_at_locations(snap.snapshot, project, [tree.node_handle(83)]) or {
@@ -413,7 +413,7 @@ fn test_nodes_at_ranges_finds_what_the_source_file_ast_finds() {
 	}
 	_ = client.initialize() or { panic(err) }
 	snap := client.create_snapshot([os.join_path(dir, 'tsconfig.json')]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	mut unordered := 0
 	for name, _ in files {
 		file := os.join_path(dir, name)
@@ -436,10 +436,10 @@ fn test_nodes_at_ranges_finds_what_the_source_file_ast_finds() {
 		}
 		// Past the end of the file.
 		ranges << [1_000_000, 1_000_001, 0]
-		path, nodes := client.nodes_at_ranges(snap.snapshot, project, file, ranges) or {
+		path, source_id, nodes := client.nodes_at_ranges(snap.snapshot, project, file, ranges) or {
 			panic(err)
 		}
-		assert path == ast.path
+		assert path == ast.path && source_id == ast.source_id
 		assert nodes.len == ranges.len / 3
 		mut found := 0
 		for i, node in nodes {
@@ -454,7 +454,7 @@ fn test_nodes_at_ranges_finds_what_the_source_file_ast_finds() {
 		assert found > 10
 	}
 	assert unordered > 0
-	if _, _ := client.nodes_at_ranges(snap.snapshot, project, os.join_path(dir, 'none.ts'),
+	if _, _, _ := client.nodes_at_ranges(snap.snapshot, project, os.join_path(dir, 'none.ts'),
 		[0, 1, 0])
 	{
 		assert false, 'a file the program does not have'

@@ -266,7 +266,7 @@ fn test_convert_in_gives_the_rows_of_convert() {
 		program := ProgramFile{
 			client:   c
 			snapshot: snap.snapshot
-			project:  snap.projects[0].id
+			project:  snap.projects[0].handle
 			path:     os.join_path(dir, case[0])
 		}
 		for script in [false, true] {
@@ -285,7 +285,7 @@ fn test_convert_in_gives_the_rows_of_convert() {
 		mut whole := convert_in(ProgramFile{
 			client:      c
 			snapshot:    snap.snapshot
-			project:     snap.projects[0].id
+			project:     snap.projects[0].handle
 			path:        os.join_path(dir, 'b.ts')
 			program_ast: true
 		}, files['b.ts'], false, script)
@@ -296,7 +296,7 @@ fn test_convert_in_gives_the_rows_of_convert() {
 		mut error := convert_in(ProgramFile{
 			client:      c
 			snapshot:    snap.snapshot
-			project:     snap.projects[0].id
+			project:     snap.projects[0].handle
 			path:        os.join_path(dir, 'f.ts')
 			program_ast: true
 		}, 'await [];\n', false, script)

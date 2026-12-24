@@ -110,7 +110,7 @@ pub struct ProgramFile {
 pub:
 	client      &Client = unsafe { nil }
 	snapshot    int     = -1
-	project     string
+	project     u64
 	path        string
 	program_ast bool
 }

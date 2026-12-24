@@ -39,16 +39,17 @@ pub fn (mut c Client) resolve_module_name(tsconfig string, name string, director
 	return file.str()
 }
 
-// module_export_names are the names `file` exports as a module, asked once for each file.
-pub fn (mut c Client) module_export_names(snapshot int, project string, file string) ![]string {
+// module_export_names are the names `file` exports as a module, asked once for each file, with the
+// project `project` of the snapshot, whose tsconfig is `tsconfig`.
+pub fn (mut c Client) module_export_names(snapshot int, project u64, tsconfig string, file string) ![]string {
 	if file !in c.module_exports {
-		c.module_exports[file] = c.ask_module_export_names(snapshot, project, file)!
+		c.module_exports[file] = c.ask_module_export_names(snapshot, project, tsconfig, file)!
 	}
 	return c.module_exports[file]
 }
 
-fn (mut c Client) ask_module_export_names(snapshot int, project string, file string) ![]string {
-	file_params := '{"snapshot":${snapshot},"project":${json2.encode(project)},"file":${json2.encode(file)}}'
+fn (mut c Client) ask_module_export_names(snapshot int, project u64, tsconfig string, file string) ![]string {
+	file_params := '{"snapshot":${snapshot},"project":${project},"file":${json2.encode(file)}}'
 	// tsgo rejects a file that is not in the program.
 	if symbol := c.symbol_request(snapshot, 'getSymbolOfSourceFile', file_params) {
 		if !symbol.is_null() {
@@ -56,7 +57,7 @@ fn (mut c Client) ask_module_export_names(snapshot int, project string, file str
 		}
 	}
 	// A program of its own, in a snapshot made for it and released after.
-	mut options := json2.decode[json2.Any](c.project_options_json(project)!)!.as_map()
+	mut options := json2.decode[json2.Any](c.project_options_json(tsconfig)!)!.as_map()
 	options['noEmit'] = json2.Any(true)
 	options['skipLibCheck'] = json2.Any(true)
 	program_params := '{"snapshot":${snapshot},"changes":{"createPrograms":[{"rootFiles":[${json2.encode(file)}],"compilerOptions":${json2.Any(options).json_str()}}]}}'
@@ -73,8 +74,19 @@ fn (mut c Client) ask_module_export_names(snapshot int, project string, file str
 	if created.len == 0 {
 		return []string{}
 	}
-	program := created[0].str()
-	symbol := c.symbol_request(program_snapshot, 'getSymbolOfSourceFile', '{"snapshot":${program_snapshot},"project":${json2.encode(program)},"file":${json2.encode(file)}}') or {
+	// createdPrograms has the id of the program; its handle is in the projects of the answer.
+	id := created[0].str()
+	mut program := u64(0)
+	projects := (response['projects'] or { return []string{} }).as_array()
+	for candidate in projects {
+		fields := candidate.as_map()
+		name := fields['id'] or { continue }
+		handle := fields['handle'] or { continue }
+		if name.str() == id {
+			program = handle.u64()
+		}
+	}
+	symbol := c.symbol_request(program_snapshot, 'getSymbolOfSourceFile', '{"snapshot":${program_snapshot},"project":${program},"file":${json2.encode(file)}}') or {
 		return []string{}
 	}
 	if symbol.is_null() {
@@ -84,7 +96,7 @@ fn (mut c Client) ask_module_export_names(snapshot int, project string, file str
 }
 
 // export_names are the names of getExportsOfModule of a module symbol, unescaped.
-fn (mut c Client) export_names(snapshot int, project string, symbol_id int) ![]string {
+fn (mut c Client) export_names(snapshot int, project u64, symbol_id int) ![]string {
 	symbols := c.symbols_request(snapshot, 'getExportsOfModule', c.symbol_params(snapshot,
 		project, symbol_id)!)!
 	return symbols.map(if it.name.starts_with('___') { it.name[1..] } else { it.name })
@@ -93,10 +105,10 @@ fn (mut c Client) export_names(snapshot int, project string, symbol_id int) ![]s
 // source_file_names are the files of the program of a project (getSourceFileNames), asked once for
 // each snapshot and project: the `group-exists` rule looks only at files the program has
 // (program.getSourceFile).
-pub fn (mut c Client) source_file_names(snapshot int, project string) ![]string {
+pub fn (mut c Client) source_file_names(snapshot int, project u64) ![]string {
 	key := '${snapshot}:${project}'
 	if key !in c.program_files {
-		names := json2.decode[[]string](c.request('getSourceFileNames', '{"snapshot":${snapshot},"project":${json2.encode(project)}}')!)!
+		names := json2.decode[[]string](c.request('getSourceFileNames', '{"snapshot":${snapshot},"project":${project}}')!)!
 		c.program_files[key] = names
 	}
 	return c.program_files[key]

@@ -114,14 +114,14 @@ fn (n SyNode) has_modifier(kind u32) bool {
 	return n.list('modifiers').any(it.kind() == kind)
 }
 
-// sy_node_of_handle is the node of a tsgo handle (`index.kind.path`).
+// sy_node_of_handle is the node of a tsgo handle (tsgo.handle_path).
 fn (mut c Checker) sy_node_of_handle(handle string) !SyNode {
 	if handle == '' {
 		return SyNode{}
 	}
 	return SyNode{
 		tree:  c.declaration_ast(handle_path(handle))!
-		index: handle.all_before('.').int()
+		index: tsgo.handle_index(handle)
 	}
 }
 

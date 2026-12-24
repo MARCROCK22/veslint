@@ -40,7 +40,8 @@ const node_flag_jsdoc = u32(4194304)
 // holds the binary and offsets, so copying it is cheap.
 pub struct AstTree {
 pub:
-	path string // path tsgo identifies the file with
+	path      string // path tsgo identifies the file with
+	source_id u64    // id of this AST of the file in tsgo, which the handles of its nodes have: another parse of the file gets another
 mut:
 	data           string
 	offset_nodes   int
@@ -74,6 +75,7 @@ pub fn decode_source_file_tree(data string) !AstTree {
 	}
 	mut tree := AstTree{
 		path:           source_file_path(data, offset_nodes)!
+		source_id:      u64_at(data, header_offset_source_id)
 		data:           data
 		offset_nodes:   offset_nodes
 		count:          count
@@ -310,9 +312,9 @@ pub fn (t &AstTree) is_type_only_import_or_export(index int) bool {
 	}
 }
 
-// node_handle is the handle of a node ("index.kind.path"), which tsgo accepts as a location.
+// node_handle is the handle of a node (node_handle_text), as the declarations of a symbol have it.
 pub fn (t &AstTree) node_handle(index int) string {
-	return '${index}.${t.node_kind(index)}.${t.path}'
+	return node_handle_text(index, t.node_kind(index), t.source_id, t.path)
 }
 
 // string_range is the byte range of a string of the table in `data` (empty when out of bounds).

@@ -49,7 +49,7 @@ fn test_symbol_and_signature_requests() {
 	}
 	c.initialize() or { panic(err) }
 	snap := c.create_snapshot([tsconfig]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	s := snap.snapshot
 	ast := c.source_file_ast(s, project, file) or { panic(err) }
 
@@ -140,7 +140,7 @@ fn test_type_details() {
 	}
 	c.initialize() or { panic(err) }
 	snap := c.create_snapshot([tsconfig]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	s := snap.snapshot
 	ast := c.source_file_ast(s, project, file) or { panic(err) }
 	mut handles := []string{}
@@ -328,7 +328,7 @@ fn test_alias_and_shorthand_requests() {
 	}
 	c.initialize() or { panic(err) }
 	snap := c.create_snapshot([tsconfig]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	s := snap.snapshot
 	tree := c.source_file_ast(s, project, file) or { panic(err) }.tree
 	imports := c.source_file_ast(s, project, importer) or { panic(err) }.tree

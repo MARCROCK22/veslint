@@ -522,6 +522,7 @@ fn (mut c Checker) resolve_new(spans []Span, abs_path string, mut stats Stats) !
 	}
 	found_nodes := c.file_nodes(abs_path, ranges)!
 	c.nodes.path = c.ast.path
+	c.nodes.source_id = c.ast.source_id
 	mut keys := []u64{cap: order.len}
 	mut nodes := []tsgo.AstNode{cap: order.len}
 	mut i := 0
@@ -619,7 +620,8 @@ fn (mut c Checker) late_type(n C.vt_node) !TypeResponse {
 // fixed in 7.1), so the nodes are split in halves until the ones it panics on are alone. `failed`
 // gets their indexes, counted from `offset`, and their types stay empty.
 fn (mut c Checker) request_types(nodes []tsgo.AstNode, offset int, mut failed map[int]bool) ![]&TypeResponse {
-	return c.client.types_at_nodes(c.snapshot, c.project, c.nodes.path, nodes) or {
+	return c.client.types_at_nodes(c.snapshot, c.project, c.nodes.path, c.nodes.source_id,
+		nodes) or {
 		if !tsgo.is_panic(err) {
 			return err
 		}
@@ -663,10 +665,11 @@ fn (mut c Checker) file_nodes(abs_path string, ranges []int) ![]tsgo.AstNode {
 			sent << ranges[i + 2]
 		}
 	}
-	path, found := c.client.nodes_at_ranges(c.snapshot, c.project, abs_path, sent)!
+	path, source_id, found := c.client.nodes_at_ranges(c.snapshot, c.project, abs_path, sent)!
 	if c.ast_path != abs_path {
 		c.ast = SourceFileAst{
-			path: path
+			path:      path
+			source_id: source_id
 		}
 		c.ast_path = abs_path
 		c.file_tree_loaded = false
@@ -680,7 +683,7 @@ fn (mut c Checker) file_nodes(abs_path string, ranges []int) ![]tsgo.AstNode {
 		}
 	}
 	if check_file_nodes {
-		c.check_file_nodes(abs_path, path, ranges, nodes)!
+		c.check_file_nodes(abs_path, path, source_id, ranges, nodes)!
 	}
 	return nodes
 }
@@ -689,13 +692,13 @@ fn (mut c Checker) file_nodes(abs_path string, ranges []int) ![]tsgo.AstNode {
 // AST of the file.
 const check_file_nodes = os.getenv('VESLINT_CHECK_DECODE') != ''
 
-fn (mut c Checker) check_file_nodes(abs_path string, path string, ranges []int, nodes []tsgo.AstNode) ! {
+fn (mut c Checker) check_file_nodes(abs_path string, path string, source_id u64, ranges []int, nodes []tsgo.AstNode) ! {
 	if c.check_ast_path != abs_path {
 		c.check_ast = c.client.source_file_ast(c.snapshot, c.project, abs_path)!
 		c.check_ast_path = abs_path
 	}
-	if c.check_ast.path != path {
-		return error('veslint/nodesAtRanges gave the path `${path}` for `${abs_path}`, the AST `${c.check_ast.path}`')
+	if c.check_ast.path != path || c.check_ast.source_id != source_id {
+		return error('veslint/nodesAtRanges gave the file `${path}` (${source_id}) for `${abs_path}`, the AST `${c.check_ast.path}` (${c.check_ast.source_id})')
 	}
 	for i, node in nodes {
 		want := c.check_ast.find(ranges[3 * i], ranges[3 * i + 1], u32(ranges[3 * i + 2])) or {

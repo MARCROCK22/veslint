@@ -62,6 +62,8 @@ mut:
 	virtual_fs   bool
 	// symbols are the symbols tsgo sent, by the int the rules know them by (see symbols.v).
 	symbols SymbolTable
+	// The id of each project tsgo sent (ProjectResponse), by its handle: errors name a project by it.
+	project_ids map[u64]string
 	// The module resolver of each project and the names each module file exports (modules.v).
 	module_resolvers map[string]int
 	module_exports   map[string][]string

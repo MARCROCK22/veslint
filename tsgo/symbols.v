@@ -30,13 +30,14 @@ pub:
 }
 
 // SymbolReference is how tsgo names a symbol: kind 0 (File) with its file, kind 1 (Snapshot) with
-// its snapshot and project. The ids of the symbols of the checker do not fit in 32 bits.
+// its snapshot and project (its handle, 0 when tsgo sends none). The ids of the symbols of the
+// checker do not fit in 32 bits.
 pub struct SymbolReference {
 pub:
 	kind     int
 	file     SourceFileDescriptor
 	snapshot int
-	project  string
+	project  u64
 	id       i64
 }
 
@@ -55,7 +56,7 @@ struct WholeReference {
 	kind     int
 	node_id  string
 	snapshot int
-	project  string
+	project  u64
 	id       i64
 }
 
@@ -138,11 +139,7 @@ fn (t &SymbolTable) reference(id int) !string {
 		if whole.kind == symbol_owner_file {
 			return '{"kind":${whole.kind},"file":${t.files[whole.node_id]},"id":${whole.id}}'
 		}
-		project := if whole.project == '' {
-			''
-		} else {
-			',"project":${json2.encode(whole.project)}'
-		}
+		project := if whole.project == 0 { '' } else { ',"project":${whole.project}' }
 		return '{"kind":${whole.kind},"snapshot":${whole.snapshot}${project},"id":${whole.id}}'
 	}
 	if id in t.keys {
@@ -237,8 +234,8 @@ fn (mut c Client) intern_signature(snapshot int, s SignatureResponse) SignatureR
 
 // symbol_params are the params of a method of the checker on a symbol (CheckerSymbolParams,
 // GetTypeOfSymbolParams): the snapshot, the project and the full reference.
-fn (c &Client) symbol_params(snapshot int, project string, symbol_id int) !string {
-	return '{"snapshot":${snapshot},"project":${json2.encode(project)},"symbol":${c.symbols.reference(symbol_id)!}}'
+fn (c &Client) symbol_params(snapshot int, project u64, symbol_id int) !string {
+	return '{"snapshot":${snapshot},"project":${project},"symbol":${c.symbols.reference(symbol_id)!}}'
 }
 
 // symbol_property_params are those of a property of a symbol (GetSymbolPropertyParams): the
