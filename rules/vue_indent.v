@@ -8,7 +8,7 @@ import time
 import treesitter { Ident }
 import vue
 
-// Port of eslint-plugin-vue 10.12.1's indentation engine (lib/utils/indent-common.ts,
+// Port of eslint-plugin-vue 10.14.0's indentation engine (lib/utils/indent-common.ts,
 // indent-ts.ts and indent-utils.ts), shared by `vue/html-indent` (the template of a .vue file,
 // through defineTemplateBodyVisitor and the template token store) and `vue/script-indent` (the
 // <script> of a .vue file, through ESLint's traversal and sourceCode's token store). Like upstream

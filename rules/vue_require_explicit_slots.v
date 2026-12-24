@@ -3,8 +3,8 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-explicit-slots` rule of eslint-plugin-vue 10.12.1 (no options), in a
-// .vue file with a `<script lang="ts">`: a <slot> of the template whose name (`name`, or a string
+// Port of the `vue/require-explicit-slots` rule of eslint-plugin-vue 10.14.0 (no options), in a
+// .vue file with a `<script>` in TypeScript: a <slot> of the template whose name (`name`, or a string
 // literal `:name`; "default" without one) neither defineSlots nor the `slots: Object as
 // SlotsType<{…}>` of a Vue object defines, and a slot these define twice.
 
@@ -20,7 +20,7 @@ fn (mut c Checker) lint_vue_require_explicit_slots(root C.vt_node, abs_path stri
 	doc := c.vue.doc
 	scripts := doc.nodes[0].children.filter(doc.nodes[it].typ == .v_element
 		&& doc.nodes[it].name == 'script')
-	if scripts.all(!c.vue_has_attribute(it, 'lang', 'ts')) {
+	if !scripts.any(c.vue_is_ts_script(it)) {
 		return []
 	}
 	sw := time.new_stopwatch()

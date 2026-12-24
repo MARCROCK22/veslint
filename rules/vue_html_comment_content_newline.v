@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/html-comment-content-newline` rule of eslint-plugin-vue 10.12.1 (options:
+// Port of the `vue/html-comment-content-newline` rule of eslint-plugin-vue 10.14.0 (options:
 // "always", "never" or `{singleline, multiline}` (by default "never" and "always"), and
 // `{exceptions}`): the line break after `<!--` (or its decoration) and before `-->` of the HTML
 // comments of the template, with the fixes that add or remove it.
@@ -83,7 +83,11 @@ fn (mut c Checker) lint_vue_html_comment_content_newline(root C.vt_node, abs_pat
 		}
 		requires := newline_type != 'never'
 		// After `<!--`.
-		before := if comment.open_decoration.present { comment.open_decoration } else { comment.open }
+		before := if comment.open_decoration.present {
+			comment.open_decoration
+		} else {
+			comment.open
+		}
 		before_line := vhc_line(lines, before.end)
 		value_start_line := vhc_line(lines, value.start)
 		if requires {
@@ -104,7 +108,11 @@ fn (mut c Checker) lint_vue_html_comment_content_newline(root C.vt_node, abs_pat
 				{}), [fix_replace_range(before.end, value.start, ' ')])!
 		}
 		// Before `-->`.
-		after := if comment.close_decoration.present { comment.close_decoration } else { comment.close }
+		after := if comment.close_decoration.present {
+			comment.close_decoration
+		} else {
+			comment.close
+		}
 		value_end_line := vhc_line(lines, value.end)
 		after_line := vhc_line(lines, after.start)
 		if requires {

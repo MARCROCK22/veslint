@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/static-class-names-order` rule of eslint-plugin-vue 10.12.1: a static `class`
+// Port of the `vue/static-class-names-order` rule of eslint-plugin-vue 10.14.0: a static `class`
 // attribute whose class names are not in the order of String.prototype.localeCompare, fixed by
 // sorting them, joined with the first run of white space of the value.
 

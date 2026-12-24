@@ -1,4 +1,4 @@
-{"rule": "vue/comment-directive", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/comment-directive.test.ts"],
+{"rule": "vue/comment-directive", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/comment-directive.test.ts"],
 "messages": {"disableBlock":"--block {{key}}","enableBlock":"++block","disableLine":"--line {{key}}","enableLine":"++line","disableBlockRule":"-block {{rule}} {{key}}","enableBlockRule":"+block {{rule}}","disableLineRule":"-line {{rule}} {{key}}","enableLineRule":"+line {{rule}}","clear":"clear","unused":"Unused {{kind}} directive (no problems were reported).","unusedRule":"Unused {{kind}} directive (no problems were reported from '{{rule}}')."},
 "cases": [
 

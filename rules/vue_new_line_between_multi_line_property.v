@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/new-line-between-multi-line-property` rule of eslint-plugin-vue 10.12.1
+// Port of the `vue/new-line-between-multi-line-property` rule of eslint-plugin-vue 10.14.0
 // (option `minLineOfMultilineProperty`, 2 by default): in an object of a Vue object that is not
 // inside a call, a property of that many lines or more with no empty line after it before the
 // next property, with the fix that adds one.

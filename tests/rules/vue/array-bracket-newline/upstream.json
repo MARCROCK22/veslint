@@ -1,4 +1,4 @@
-{"rule": "vue/array-bracket-newline", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/array-bracket-newline.test.ts"],
+{"rule": "vue/array-bracket-newline", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/array-bracket-newline.test.ts"],
 "messages": {"unexpectedOpeningLinebreak":"There should be no linebreak after '['.","unexpectedClosingLinebreak":"There should be no linebreak before ']'.","missingOpeningLinebreak":"A linebreak is required after '['.","missingClosingLinebreak":"A linebreak is required before ']'."},
 "cases": [
 {"id":"array-bracket-newline/v0","kind":"valid","code":"<template><div :attr=\"[a]\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

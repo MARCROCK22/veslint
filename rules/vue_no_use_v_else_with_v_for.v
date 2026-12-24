@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-use-v-else-with-v-for` rule of eslint-plugin-vue 10.12.1 (no options): an
+// Port of the `vue/no-use-v-else-with-v-for` rule of eslint-plugin-vue 10.14.0 (no options): an
 // element with a `v-for` and a `v-else-if` or a `v-else`, reported for each of its `v-for`s.
 
 const vnuvewvf_messages = {

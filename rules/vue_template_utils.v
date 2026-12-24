@@ -3,7 +3,7 @@ module rules
 import estree
 import vue
 
-// Parts of eslint-plugin-vue 10.12.1's lib/utils (index.ts) for the ESTree nodes of template
+// Parts of eslint-plugin-vue 10.14.0's lib/utils (index.ts) for the ESTree nodes of template
 // expressions (a node of the EsTree of a snippet: Document.snippets[s].es) and for the template's
 // elements, beyond those of vue_template.v.
 

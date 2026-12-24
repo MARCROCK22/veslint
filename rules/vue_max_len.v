@@ -6,7 +6,7 @@ import offsets
 import time
 import treesitter { node_kind }
 
-// Port of the `vue/max-len` rule of eslint-plugin-vue 10.12.1 (options: the code length and the
+// Port of the `vue/max-len` rule of eslint-plugin-vue 10.14.0 (options: the code length and the
 // tab width as numbers, then an object with `code`, `template`, `comments`, `tabWidth`,
 // `ignorePattern`, `ignoreComments`, `ignoreTrailingComments`, `ignoreUrls`, `ignoreStrings`,
 // `ignoreTemplateLiterals`, `ignoreRegExpLiterals`, `ignoreHTMLAttributeValues`,

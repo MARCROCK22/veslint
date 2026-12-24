@@ -13,3 +13,7 @@ tests/rules/vue/no-child-content/extra/cases.vue:5:21	vue/no-child-content	disal
 tests/rules/vue/no-child-content/extra/cases.vue:11:29	vue/no-child-content	disallowedChildContent	Child content is disallowed because it will be overwritten by the v-html directive.
 tests/rules/vue/no-child-content/options-a84f3aea/cases.vue:3:23	vue/no-child-content	disallowedChildContent	Child content is disallowed because it will be overwritten by the v-t directive.
 tests/rules/vue/no-child-content/options-a84f3aea/cases.vue:4:26	vue/no-child-content	disallowedChildContent	Child content is disallowed because it will be overwritten by the v-html directive.
+tests/rules/vue/no-child-content/v10-14/cases.vue:3:19	vue/no-child-content	disallowedChildContent	Child content is disallowed because it will be overwritten by the v-html directive.
+tests/rules/vue/no-child-content/v10-14/cases.vue:4:19	vue/no-child-content	disallowedChildContent	Child content is disallowed because it will be overwritten by the v-html directive.
+tests/rules/vue/no-child-content/v10-14/cases.vue:5:19	vue/no-child-content	disallowedChildContent	Child content is disallowed because it will be overwritten by the v-text directive.
+tests/rules/vue/no-child-content/v10-14/cases.vue:6:19	vue/no-child-content	disallowedChildContent	Child content is disallowed because it will be overwritten by the v-text directive.

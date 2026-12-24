@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-v-on-native-modifier` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-deprecated-v-on-native-modifier` rule of eslint-plugin-vue 10.14.0 (no
 // options): every `native` modifier of a `v-on` directive.
 
 const vndvonm_messages = {

@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-potential-component-option-typo` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-potential-component-option-typo` rule of eslint-plugin-vue 10.14.0 (options
 // `presets`, `custom` and `threshold`): a property of a Vue object whose name is not an option
 // but is within `threshold` edits of some (lib/utils/vue-component-options.json), with a
 // suggestion per option to rename it.

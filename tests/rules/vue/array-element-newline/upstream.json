@@ -1,4 +1,4 @@
-{"rule": "vue/array-element-newline", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/array-element-newline.test.ts"],
+{"rule": "vue/array-element-newline", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/array-element-newline.test.ts"],
 "messages": {"unexpectedLineBreak":"There should be no linebreak here.","missingLineBreak":"There should be a linebreak after this element."},
 "cases": [
 {"id":"array-element-newline/v0","kind":"valid","code":"<template><div :attr=\"[]\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

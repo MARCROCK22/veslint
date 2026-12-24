@@ -6,3 +6,15 @@ tests/rules/vue/component-options-name-casing/options-camel/cases.vue:4:5	vue/co
 tests/rules/vue/component-options-name-casing/options-camel/cases.vue:5:5	vue/component-options-name-casing	caseNotMatched	Component name "foo-bar" is not camelCase.
 tests/rules/vue/component-options-name-casing/options-kebab/cases.vue:4:5	vue/component-options-name-casing	caseNotMatched	Component name "FooBar" is not kebab-case.
 tests/rules/vue/component-options-name-casing/options-kebab/cases.vue:5:5	vue/component-options-name-casing	caseNotMatched	Component name "fooBar" is not kebab-case.
+tests/rules/vue/component-options-name-casing/v10-14-kebab/cases.vue:4:6	vue/component-options-name-casing	caseNotMatched	Component name "fooBar" is not kebab-case.
+tests/rules/vue/component-options-name-casing/v10-14-kebab/cases.vue:5:6	vue/component-options-name-casing	caseNotMatched	Component name "FooQux" is not kebab-case.
+tests/rules/vue/component-options-name-casing/v10-14-kebab/cases.vue:6:15	vue/component-options-name-casing	caseNotMatched	Component name "FooC" is not kebab-case.
+tests/rules/vue/component-options-name-casing/v10-14-kebab/cases.vue:7:5	vue/component-options-name-casing	caseNotMatched	Component name "FooShort" is not kebab-case.
+tests/rules/vue/component-options-name-casing/v10-14-kebab/cases.vue:8:5	vue/component-options-name-casing	caseNotMatched	Component name "FooKey" is not kebab-case.
+tests/rules/vue/component-options-name-casing/v10-14/cases.vue:5:6	vue/component-options-name-casing	caseNotMatched	Component name "fooBar" is not PascalCase.
+tests/rules/vue/component-options-name-casing/v10-14/cases.vue:6:7	vue/component-options-name-casing	caseNotMatched	Component name "foo-baz" is not PascalCase.
+tests/rules/vue/component-options-name-casing/v10-14/cases.vue:7:6	vue/component-options-name-casing	caseNotMatched	Component name "foo-qux" is not PascalCase.
+tests/rules/vue/component-options-name-casing/v10-14/cases.vue:8:6	vue/component-options-name-casing	caseNotMatched	Component name "foo_bar" is not PascalCase.
+tests/rules/vue/component-options-name-casing/v10-14/cases.vue:10:6	vue/component-options-name-casing	caseNotMatched	Component name "with-method" is not PascalCase.
+tests/rules/vue/component-options-name-casing/v10-14/cases.vue:11:5	vue/component-options-name-casing	caseNotMatched	Component name "foo_bar" is not PascalCase.
+tests/rules/vue/component-options-name-casing/v10-14/cases.vue:12:5	vue/component-options-name-casing	caseNotMatched	Component name "plain-key" is not PascalCase.

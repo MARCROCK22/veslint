@@ -1,4 +1,4 @@
-{"rule": "vue/require-component-is", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-component-is.test.ts"],
+{"rule": "vue/require-component-is", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-component-is.test.ts"],
 "messages": {"requireComponentIs":"Expected '<component>' elements to have 'v-bind:is' attribute."},
 "cases": [
 {"id":"require-component-is/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

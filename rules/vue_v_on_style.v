@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/v-on-style` rule of eslint-plugin-vue 10.12.1 (option "shorthand", the default,
+// Port of the `vue/v-on-style` rule of eslint-plugin-vue 10.14.0 (option "shorthand", the default,
 // or "longform"): a `v-on` with an argument written the other way, fixed by replacing its first 5
 // characters (`v-on:`) with `@`, or its first one (`@`) with `v-on:`.
 

@@ -6,7 +6,7 @@
 // directories of tests/rules with an expected.txt, as in tests/rules/eslint.cross.config.mjs, or
 // those of the JSON file SVELTE_LINT_RULES names (a `rules` section); the `seyfert/*` rules are
 // those of @slipher/eslint-plugin 1.1.0 (build/upstream/seyfert), the `vue/*` rules those of
-// eslint-plugin-vue 10.12.1 (build/upstream/vue-deps).
+// eslint-plugin-vue 10.14.0 (build/upstream/vue-deps).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';

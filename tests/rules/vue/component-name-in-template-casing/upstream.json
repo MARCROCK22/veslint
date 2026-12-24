@@ -1,4 +1,4 @@
-{"rule": "vue/component-name-in-template-casing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/component-name-in-template-casing.test.ts"],
+{"rule": "vue/component-name-in-template-casing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/component-name-in-template-casing.test.ts"],
 "messages": {"incorrectCase":"Component name \"{{name}}\" is not {{caseType}}."},
 "cases": [
 {"id":"component-name-in-template-casing/v0","kind":"valid","code":"\n        <template>\n          <!-- ✓ GOOD -->\n          <CoolComponent />\n          <UnregisteredComponent />\n          <unregistered-component />\n        </template>\n        <script>\n        export default {\n          components: {\n            CoolComponent\n          }\n        }\n        </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":true,"script":"js"},

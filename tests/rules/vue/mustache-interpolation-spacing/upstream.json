@@ -1,4 +1,4 @@
-{"rule": "vue/mustache-interpolation-spacing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/mustache-interpolation-spacing.test.ts"],
+{"rule": "vue/mustache-interpolation-spacing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/mustache-interpolation-spacing.test.ts"],
 "messages": {"expectedSpaceAfter":"Expected 1 space after '{{', but not found.","expectedSpaceBefore":"Expected 1 space before '}}', but not found.","unexpectedSpaceAfter":"Expected no space after '{{', but found.","unexpectedSpaceBefore":"Expected no space before '}}', but found."},
 "cases": [
 {"id":"mustache-interpolation-spacing/v0","kind":"valid","code":"<template></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

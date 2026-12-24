@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-events-api", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-events-api.test.ts"],
+{"rule": "vue/no-deprecated-events-api", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-events-api.test.ts"],
 "messages": {"noDeprecatedEventsApi":"The events API (`$on`, `$off` and `$once`) is deprecated. Use an external library instead, for example mitt."},
 "cases": [
 {"id":"no-deprecated-events-api/v0","kind":"valid","code":"\n        createApp({\n          mounted () {\n            this.$emit('start')\n          }\n        })\n      ","filename":"test.js","parser":"espree","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":false,"script":"js"},

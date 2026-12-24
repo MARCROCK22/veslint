@@ -412,9 +412,10 @@ bun tools/gen_upstream_cases.mjs react-hooks/
 ## eslint-plugin-vue (the `vue/*` rules)
 
 The cases of `tests/lib/rules/<rule>.test.ts` (and `tests/lib/rules/<rule>/*.test.ts`, the test file
-of each feature of no-unsupported-features) of vuejs/eslint-plugin-vue v10.12.1 (`d33df42`), for
-all its 256 rules, in `tests/rules/vue/<rule>/upstream.json`: 10,899 cases and 31 lints. The tests run with vitest and ESLint 10's own RuleTester, which `tests/eslint-compat.ts`
-hands them (eslint-compat-utils); `tools/upstream/vue-test.mjs` stands in for that module while
+of each feature of no-unsupported-features) of vuejs/eslint-plugin-vue v10.14.0 (`3009378`), for
+all its 258 rules, in `tests/rules/vue/<rule>/upstream.json`: 11,068 cases and 35 lints. The tests
+run with vitest and ESLint 10's own RuleTester, which `tests/eslint-compat.ts` hands them
+(eslint-compat-utils); `tools/upstream/vue-test.mjs` stands in for that module while
 `tools/gen_upstream_cases.mjs` loads them: `RuleTester.run` records the cases, and `ESLint` and
 `Linter` are the real classes, which record what the `it` blocks of comment-directive, block-order
 and no-unused-properties lint (run for real, with ESLint): those are the `lints` of upstream.json,
@@ -446,13 +447,13 @@ A case is written as ESLint 10's RuleTester runs it: the tester's configuration 
 - `messages`: those of the published rule, which the generator checks are the source's.
 
 The rules that wrap a rule of ESLint Stylistic take it from the `@stylistic/eslint-plugin` they find
-from the current directory when the plugin loads (5.10.0, in the clone's node_modules), and ESLint
+from the current directory when the plugin loads (6.1.1, in the clone's node_modules), and ESLint
 core's without it; comma-style's and func-call-spacing's tests expect what the version of ESLint
 Stylistic and of Node (19, 20, 22 and later) give, eqeqeq's and jsx-uses-vars' what that of ESLint
-gives (10.15.0). Fixtures of html-indent and script-indent become cases (the valid text, and the
+gives (10.17.0). Fixtures of html-indent and script-indent become cases (the valid text, and the
 same text without indentation as an invalid case), with the options of their first line.
 
-`node tests/rules/vue/upstream_eslint.mjs [vue/<rule>...]` runs every case with ESLint 10.15.0 and
+`node tests/rules/vue/upstream_eslint.mjs [vue/<rule>...]` runs every case with ESLint 10.17.0 and
 the published eslint-plugin-vue through ESLint's own RuleTester (each case alone, in the clone's
 root, the typed ones in the directory `tests/upstream/vue/setup.sh` makes), and lints the `lints`
 again: all of them give what their test expects (`tests/upstream/vue/known.txt` would list those
@@ -463,14 +464,10 @@ no-restricted-call-after-await resolves the clone's package to it), and the pack
 (`tests/upstream/vue/eslint-plugin-vue.LICENSE` is the license of the tests and fixtures, MIT):
 
 ```sh
-git clone --depth 1 --branch v10.12.1 https://github.com/vuejs/eslint-plugin-vue build/upstream/vue
+git clone --depth 1 --branch v10.14.0 https://github.com/vuejs/eslint-plugin-vue build/upstream/vue
 mkdir -p build/upstream/vue-deps && cd build/upstream/vue-deps
-# package.json: {"private": true, "dependencies": {"@stylistic/eslint-plugin": "^5.10.0",
-#   "@typescript-eslint/parser": "^8.72.2", "@typescript-eslint/types": "^8.72.2", "eslint": "^10.15.0",
-#   "eslint-compat-utils": "^0.6.5", "eslint-plugin-vue": "^10.12.1", "espree": "^11.2.0",
-#   "globals": "^17.7.0", "semver": "^7.8.6", "typescript": "^6.0.3", "vue": "3.5",
-#   "vue-eslint-parser": "^10.4.2"}}
-npm install --ignore-scripts --no-audit --no-fund
+cp ../../../tests/oracles/vue-deps/package*.json .
+npm ci --ignore-scripts --no-audit --no-fund
 cd ../../..
 cp -r build/upstream/vue-deps/node_modules/eslint-plugin-vue/dist build/upstream/vue/dist
 bun tools/gen_upstream_cases.mjs vue/        # every rule; or name some: vue/html-indent
@@ -498,7 +495,7 @@ for a `vue/` rule:
   converted case (`"expectation": "eslint"`: every problem with its messageId, message, location,
   end and suggestions, and the output of one pass of fixes);
 - a `.vue` file ESLint reads as a script (espree or typescript-eslint's parser without
-  vue-eslint-parser: 2,984 cases of 26 script rules, the cases of `Vue.component(…)`,
+  vue-eslint-parser: 2,994 cases of 26 script rules, the cases of `Vue.component(…)`,
   `export default {…}` and the like of the script rules) stays a `.vue` file of the same name, as
   veslint reads every `.vue` file, an SFC: its text becomes the content of a
   `<script lang="ts">…</script>` (and so does the text of its expected output and of the outputs of

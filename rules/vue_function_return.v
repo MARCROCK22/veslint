@@ -2,7 +2,7 @@ module rules
 
 import estree
 
-// executeOnFunctionsWithoutReturn of eslint-plugin-vue 10.12.1's lib/utils/index.ts, on the code
+// executeOnFunctionsWithoutReturn of eslint-plugin-vue 10.14.0's lib/utils/index.ts, on the code
 // path events of the codepath module, with isExhaustiveSwitch of lib/utils/ts-utils/ts-types.ts
 // (which reads the types when the parser has a program): the functions that do not always return
 // a value.

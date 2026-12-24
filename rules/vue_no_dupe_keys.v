@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_end, node_start }
 
-// Port of the `vue/no-dupe-keys` rule of eslint-plugin-vue 10.12.1 (option `groups`): a name that
+// Port of the `vue/no-dupe-keys` rule of eslint-plugin-vue 10.14.0 (option `groups`): a name that
 // two groups of a Vue object define, and in `<script setup>` a prop or model whose name a
 // top-level declaration also uses (unless it is the destructured or aliased prop itself).
 
@@ -278,11 +278,8 @@ fn vndk_aliased_prop_name(t &estree.EsTree, node int, refs []int) ?string {
 		args := t.list(expression, .arguments) or { []int{} }
 		if t.typ(callee) == .identifier && (t.string_of(callee, .name) or { '' }) == 'toRef'
 			&& args.len > 0 && args[0] in refs {
-			if args.len > 1 && t.typ(args[1]) == .literal {
-				value := t.get(args[1], .value)
-				if value is string {
-					return value
-				}
+			if args.len > 1 && vue_is_string_literal(t, args[1]) {
+				return vue_string_literal_value(t, args[1], false)
 			}
 			return none
 		}
