@@ -57,9 +57,9 @@ mut:
 	// The end of the last statement of the script, and the one svelte-eslint-parser gives it when
 	// comments follow it (svelte_extend_last_statement); -1 without them.
 	last_end     int = -1
+	extended_end int = -1
 	// The SvelteFunctionBindingsExpressions of the lint tree (svelte_function_bindings).
 	function_bindings []int
-	extended_end int = -1
 }
 
 // set_svelte makes the next lint_file lint `doc`, a parsed .svelte file whose text is the one
@@ -307,8 +307,10 @@ fn (c &Checker) svelte_move_findings(findings []Finding) []Finding {
 	mut seen := map[string]bool{} // whether the report kept is of the template's copy
 	for f in findings {
 		// The svelte/* rules report on the document (svelte_template.v): offsets of the file; so
-		// does @stylistic/indent, which runs on the document as ESLint does (stylistic_indent.v).
-		if f.rule.starts_with(svelte_rule_prefix) || f.rule == stylistic_indent {
+		// do @stylistic/indent and no-restricted-syntax, which run on the document as ESLint does
+		// (stylistic_indent.v, svelte_selectors.v).
+		if f.rule.starts_with(svelte_rule_prefix)
+			|| f.rule in [stylistic_indent, no_restricted_syntax] {
 			out << f
 			continue
 		}

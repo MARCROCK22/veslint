@@ -75,6 +75,37 @@ pub mut:
 	// .svelte file's template expressions are under (`SvelteIfBlock`…), whose `typ` is a
 	// placeholder no rule handles (rules/svelte_file.v).
 	foreign map[int]string
+	// foreign_props are the properties of the nodes of `foreign` a selector may read (esquery), by
+	// index: they are named by the parser of the file, not by Key (rules/svelte_selectors.v).
+	foreign_props map[int][]ForeignProp
+}
+
+const no_foreign_props = []ForeignProp{}
+
+// ForeignProp is a property of a node that is not ESTree's (its `prop.key` says nothing).
+pub struct ForeignProp {
+pub:
+	name string
+	prop Prop
+}
+
+// foreign_props_of are the properties of a node that is not ESTree's (EsTree.foreign_props).
+pub fn (t &EsTree) foreign_props_of(i int) []ForeignProp {
+	return if t.foreign_props.len == 0 {
+		no_foreign_props
+	} else {
+		t.foreign_props[i] or { no_foreign_props }
+	}
+}
+
+// type_name is the `type` of a node, that of a node that is not ESTree's included (EsTree.foreign).
+pub fn (t &EsTree) type_name(i int) string {
+	if t.foreign.len > 0 {
+		if name := t.foreign[i] {
+			return name
+		}
+	}
+	return t.nodes[i].typ.type_name()
 }
 
 // visits: a rule's listeners get the node (see EsTree.visit).
