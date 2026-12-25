@@ -157,3 +157,12 @@ fn (mut c Checker) untext_import_specifier(t &estree.EsTree, def ScopeDefinition
 	}
 	return node
 }
+
+// untext_line_endings ports `text.replaceAll(/\r\n?/g, '\n')`.
+fn untext_line_endings(text string) string {
+	return if text.contains_u8(`\r`) {
+		text.replace('\r\n', '\n').replace('\r', '\n')
+	} else {
+		text
+	}
+}
