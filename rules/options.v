@@ -599,6 +599,10 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
 		unicorn_prefer_query_selector { updqs_options(options)! }
 		unicorn_require_css_escape { udce_options(options)! }
+		unicorn_comment_content { uncoco_options(options)! }
+		unicorn_expiring_todo_comments { unetc_options(options)! }
+		unicorn_no_adjacent_block_comments { unnabc_options(options)! }
+		unicorn_single_line_block_comment_style { unslbcs_check_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)
