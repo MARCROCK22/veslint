@@ -2520,12 +2520,15 @@ fn (mut b ScopeBuilder) visit_parameters(function C.vt_node, decorators bool) {
 		pattern := node_field(p, 'pattern') or { node_field(p, 'name') or { continue } }
 		mut targets := []ScopeTarget{}
 		mut rhs := []C.vt_node{}
-		if value := node_field(p, 'value') {
-			b.collect_pattern(pattern, [value], -1, mut targets, mut rhs)
-			rhs << value
-		} else {
-			b.collect_pattern(pattern, []C.vt_node{}, -1, mut targets, mut rhs)
+		mut defaults := []C.vt_node{}
+		// The default value of a rest parameter, an error, is not in the ESTree.
+		if node_kind(pattern) != 'rest_pattern' {
+			if value := node_field(p, 'value') {
+				defaults << value
+			}
 		}
+		b.collect_pattern(pattern, defaults, -1, mut targets, mut rhs)
+		rhs << defaults
 		for t in targets {
 			b.define(b.current, t.ident, ScopeDefinition{
 				kind: .parameter
