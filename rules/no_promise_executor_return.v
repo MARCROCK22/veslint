@@ -24,7 +24,7 @@ fn (mut c Checker) lint_no_promise_executor_return(root C.vt_node, abs_path stri
 	sw := time.new_stopwatch()
 	allow_void := npe_options(c.rule_options(no_promise_executor_return))!
 	mut findings := []Finding{}
-	for node in c.nodes_of_kinds(root, ['function_expression', 'arrow_function', 'return_statement'], []) {
+	for node in c.nodes_of_kinds(root, ['arrow_function', 'return_statement'], []) {
 		stats.checked++
 		if node_kind(node) == 'return_statement' {
 			argument := named_children(node).filter(node_kind(it) != 'comment')[0] or { continue }
@@ -36,7 +36,7 @@ fn (mut c Checker) lint_no_promise_executor_return(root C.vt_node, abs_path stri
 					break
 				}
 			}
-			if node_kind(current) !in ['function_expression', 'arrow_function']
+			if node_kind(current) !in ['function_expression', 'generator_function', 'arrow_function']
 				|| !c.npe_is_executor(root, current) {
 				continue
 			}

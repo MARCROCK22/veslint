@@ -497,8 +497,12 @@ fn (x &SnepCtx) is_return_assign_exception(node int) bool {
 // requires_leading_space ports requiresLeadingSpace.
 fn (x &SnepCtx) requires_leading_space(node int) bool {
 	left := x.tokens.before(x.t.nodes[node].start, false) or { return false }
-	before := x.tokens.before(left.start, true) or { return false }
 	after := x.tokens.after(left.end, true) or { return false }
+	before := x.tokens.before(left.start, true) or { SourceToken{ end: -1 } }
+	if before.end != left.start && x.c.vue_wrap_html_before(left.start) {
+		return left.end == after.start
+			&& !x.c.es_can_tokens_be_adjacent(SourceToken{ kind: .identifier }, after)
+	}
 	return before.end == left.start && left.end == after.start
 		&& !x.c.es_can_tokens_be_adjacent(before, after)
 }
@@ -506,8 +510,14 @@ fn (x &SnepCtx) requires_leading_space(node int) bool {
 // requires_trailing_space ports requiresTrailingSpace.
 fn (x &SnepCtx) requires_trailing_space(node int) bool {
 	right := x.tokens.after(x.t.nodes[node].end, false) or { return false }
-	after := x.tokens.after(right.end, false) or { return false }
 	before := un_last_token(x.t, x.tokens, node) or { return false }
+	after := x.tokens.after(right.end, false) or { SourceToken{ start: -1 } }
+	if after.start != right.end && x.c.vue_wrap_html_after(right.end) {
+		return !x.c.es_can_tokens_be_adjacent(before, SourceToken{ kind: .identifier })
+	}
+	if after.start < 0 {
+		return false
+	}
 	return !x.tokens.is_space_between(right.end, after.start)
 		&& !x.c.es_can_tokens_be_adjacent(before, after)
 }
