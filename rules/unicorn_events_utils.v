@@ -101,6 +101,13 @@ fn (mut c Checker) unevents_parameter_definition(root C.vt_node, t &estree.EsTre
 	return none
 }
 
+// unevents_definition_name is the `name` of a definition: its Identifier, the one a pattern binds
+// for a shorthand property (`{a}`, `{a = 1}`); -1 for none.
+fn (mut c Checker) unevents_definition_name(t &estree.EsTree, def ScopeDefinition) int {
+	node := c.un_reference_node(t, def.name) or { return -1 }
+	return if t.typ(node) == .assignment_pattern { t.node(node, .left) or { -1 } } else { node }
+}
+
 // unevents_function_of is the `node` of the definition of a parameter when it is a function
 // (isFunction), else -1.
 fn (mut c Checker) unevents_function_of(t &estree.EsTree, def ScopeDefinition) int {

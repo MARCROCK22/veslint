@@ -49,7 +49,10 @@ fn (mut c Checker) lint_unicorn_no_late_event_control(root C.vt_node, abs_path s
 		if handler < 0 {
 			continue
 		}
-		parameter := c.un_reference_node(t, definition.name) or { continue }
+		parameter := c.unevents_definition_name(t, definition)
+		if parameter < 0 {
+			continue
+		}
 		if c.unb_is_known_non_target(t, parameter, event_options, mut types) {
 			continue
 		}

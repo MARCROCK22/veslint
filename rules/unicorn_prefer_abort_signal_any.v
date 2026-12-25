@@ -2,6 +2,7 @@ module rules
 
 import estree
 import time
+import tsgo { TypeResponse }
 
 // Port of the `unicorn/prefer-abort-signal-any` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its suggestion.
@@ -185,11 +186,11 @@ fn (mut c Checker) unevasa_is_readonly_array_type(typ TypeResponse, mut seen map
 fn unevasa_is_static_call(t &estree.EsTree, node int, properties []string) bool {
 	return un_is_call(t, node, optional: false)
 		&& un_is_member(t, t.node(node, .callee) or { -1 },
-		objects:    ['AbortSignal']
-		properties: properties
-		computed:   false
-		optional:   false
-	)
+			objects:    ['AbortSignal']
+			properties: properties
+			computed:   false
+			optional:   false
+		)
 }
 
 // unevasa_is_controller_signal ports isControllerSignal.
@@ -353,7 +354,7 @@ fn (mut c Checker) unevasa_is_direct_source(mut r UnevasaRule, from int) bool {
 	}
 	return unevasa_is_static_call(t, node, ['any', 'timeout'])
 		&& (t.list(node, .arguments) or { []int{} }).all(t.typ(it) != .spread_element
-		&& !un_has_side_effect(t, it))
+			&& !un_has_side_effect(t, it))
 }
 
 // unevasa_known_array_from_source ports getKnownArrayFromSource: the array of `Array.from(array)`,
@@ -753,8 +754,7 @@ fn unevasa_is_boolean(t &estree.EsTree, node int) bool {
 	if t.typ(node) != .literal {
 		return false
 	}
-	value := t.get(node, .value) or { return false }
-	return value is bool
+	return t.get(node, .value) is bool
 }
 
 // unevasa_listener ports getAbortEventListenerCall: the `source.addEventListener('abort', …)` a

@@ -74,7 +74,7 @@ fn (mut c Checker) unevpdpl_is_event_parameter(root C.vt_node, t &estree.EsTree,
 	tree := c.scope_tree(root)
 	mut found := false
 	for def in tree.variables[v].defs {
-		if def.kind == .parameter && c.un_reference_node(t, def.name) or { -1 } == parameter
+		if def.kind == .parameter && c.unevents_definition_name(t, def) == parameter
 			&& c.unevents_function_of(t, def) == listener {
 			found = true
 			break
