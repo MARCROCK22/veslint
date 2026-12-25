@@ -155,7 +155,7 @@ fn (c &Checker) un_parenthesized_range(t &estree.EsTree, tokens &SourceTokens, n
 // un_parenthesized_text ports getParenthesizedText.
 fn (c &Checker) un_parenthesized_text(t &estree.EsTree, tokens &SourceTokens, node int) string {
 	start, end := c.un_parenthesized_range(t, tokens, node)
-	return c.src[start..end]
+	return c.vue_wrap_source(start, end)
 }
 
 // un_remove_spaces_after ports removeSpacesAfter: removes the white space (`\s`) that follows the
