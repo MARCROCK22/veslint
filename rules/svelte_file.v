@@ -303,7 +303,7 @@ fn (c &Checker) svelte_move_findings(findings []Finding) []Finding {
 		}
 		mut fix := f.fix
 		mut has_fix := f.has_fix
-		if has_fix {
+		if has_fix && !f.fix_in_file {
 			fix = svelte_move_fix(doc, f.fix) or {
 				has_fix = false
 				Fix{}
@@ -371,6 +371,19 @@ fn svelte_move_fix(doc &svelte.Document, fix Fix) ?Fix {
 		start: start
 		end:   end
 	}
+}
+
+// svelte_merge_fixes is merge_fixes for a report of a .svelte file whose fixes are in several pieces
+// of the lint code (the script and a template expression): each one moves to the file, and the text
+// between them is the file's. The report says it with `fix_in_file`.
+fn (c &Checker) svelte_merge_fixes(fixes []Fix) !(bool, Fix) {
+	doc := c.svelte.doc
+	mut moved := []Fix{cap: fixes.len}
+	for fix in fixes {
+		moved_fix := svelte_move_fix(doc, fix) or { return false, Fix{} }
+		moved << moved_fix
+	}
+	return merge_fixes_in(doc.src, moved)
 }
 
 // svelte_parsing_error is ESLint's fatal problem for a .svelte file svelte-eslint-parser rejects
