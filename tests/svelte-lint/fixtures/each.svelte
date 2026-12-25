@@ -3,6 +3,7 @@
 	const total = items.length;
 	let chosen = $state<number[]>([]);
 	let last = $state(0);
+	const unit = 'px';
 </script>
 
 {#each items as item,index ( item.id )}
@@ -16,4 +17,4 @@
 	{@const doubled = size * 2 }
 	<b>{label} {doubled}</b>
 {/snippet}
-{@render row( 'total',total )}{last}
+{@render row( 'total',total )}{last}{`${unit}`}
