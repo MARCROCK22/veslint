@@ -433,6 +433,7 @@ const UNICORN_DOM_TESTS = new Set([
   'no-invalid-url-protocol-comparison',
   'no-transition-all',
   'no-unnecessary-fetch-options',
+  'no-unused-iterator-helper',
   'no-url-in-search-params',
   'prefer-dom-node-replace-children',
   'prefer-modern-dom-apis',
