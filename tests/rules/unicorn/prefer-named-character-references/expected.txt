@@ -131,6 +131,14 @@ tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:31:24	
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:31:32	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:32:21	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:32:50	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:34:16	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:34:29	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:35:20	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:35:37	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:36:22	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:36:41	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:37:26	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:37:49	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:38:17	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:38:31	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:39:18	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
@@ -142,6 +150,10 @@ tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:40:32	
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:40:43	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&euro;` over `&#x80;`.
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:40:49	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&Yuml;` over `&#x9F;`.
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:40:55	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#000169;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:41:11	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&euro;` over `&#X20AC;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:41:20	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:41:28	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&euro;` over `&#X20AC;`.
+tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:41:37	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:42:34	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:42:40	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&nbsp;` over `&#160`.
 tests/rules/unicorn/prefer-named-character-references/svelte/cases.svelte:42:70	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
@@ -179,7 +191,6 @@ tests/rules/unicorn/prefer-named-character-references/vue-strings/cases.vue:1:21
 tests/rules/unicorn/prefer-named-character-references/vue-strings/cases.vue:1:54	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&euro;` over `&#128`.
 tests/rules/unicorn/prefer-named-character-references/vue-strings/cases.vue:1:79	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169`.
 tests/rules/unicorn/prefer-named-character-references/vue-strings/cases.vue:1:146	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&nbsp;` over `&#160;`.
-tests/rules/unicorn/prefer-named-character-references/vue-tsx/cases.vue:2:37	eslint	fatal	Parsing error: '>' expected.
 tests/rules/unicorn/prefer-named-character-references/vue/cases.vue:4:18	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
 tests/rules/unicorn/prefer-named-character-references/vue/cases.vue:9:23	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.
 tests/rules/unicorn/prefer-named-character-references/vue/cases.vue:9:42	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&nbsp;` over `&#160`.

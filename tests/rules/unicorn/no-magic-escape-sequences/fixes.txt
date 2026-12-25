@@ -123,7 +123,6 @@ tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:8:1	unicorn
 tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:10:1	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{2B24}` into a named constant.	end	10	9
 tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:11:73	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{2B24}` into a named constant.	end	11	81
 tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:11:89	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{2B24}` into a named constant.	end	11	97
-tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:11:108	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{2B24}` into a named constant.	end	11	116
 tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:12:22	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{2B24}` into a named constant.	end	12	30
 tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:12:73	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{2B24}` into a named constant.	end	12	81
 tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:12:140	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u2060` into a named constant.	end	12	146
@@ -134,7 +133,6 @@ tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:14:25	unico
 tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:14:67	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{2B24}` into a named constant.	end	14	75
 tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:15:30	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{2B24}` into a named constant.	end	15	38
 tests/rules/unicorn/no-magic-escape-sequences/vue-template/cases.vue:16:25	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{2B24}` into a named constant.	end	16	33
-tests/rules/unicorn/no-magic-escape-sequences/vue-tsx/cases.vue:2:40	eslint	fatal	Parsing error: '>' expected.
 tests/rules/unicorn/no-magic-escape-sequences/vue/cases.vue:2:29	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u00A0` into a named constant.	end	2	35
 tests/rules/unicorn/no-magic-escape-sequences/vue/cases.vue:2:39	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u00A0` into a named constant.	end	2	45
 tests/rules/unicorn/no-magic-escape-sequences/vue/cases.vue:2:63	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u00A0` into a named constant.	end	2	69
