@@ -1,0 +1,63 @@
+data.css:1:56	css/no-invalid-properties	invalidPropertyValue	Invalid value '3x' for property 'my-size'. Expected <my-length> | auto.	end	1	58
+data.css:1:93	css/no-invalid-properties	invalidPropertyValue	Invalid value 'nope' for property 'color'. Expected <color> | <my-color>.	end	1	97
+data.css:1:99	css/no-invalid-properties	unknownProperty	Unknown property 'gone' found.	end	1	103
+data.css:2:24	css/no-invalid-properties	invalidPropertyValue	Invalid value '1em' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	27
+data.css:2:49	css/no-invalid-properties	invalidPropertyValue	Invalid value 'other' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	54
+data.css:3:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'name' found for at-rule '@my-rule'.	end	3	29
+data.css:3:34	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'other' found for at-rule '@my-rule'.	end	3	39
+data.css:3:50	css/no-invalid-at-rules	invalidDescriptor	Invalid value 'red' for descriptor 'size' found for at-rule '@my-rule'. Expected <length>.	end	3	53
+data.css:4:1	css/no-invalid-at-rules	missingPrelude	At-rule '@my-rule' should contain a prelude.	end	4	9
+data.css:5:10	css/no-invalid-at-rules	invalidPrelude	Invalid prelude '1px' found for at-rule '@my-rule'. Expected '<custom-ident>'.	end	5	13
+data.css:5:14	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	262	278		end	5	17
+data.css:6:8	css/no-invalid-at-rules	invalidExtraPrelude	At-rule '@bare' should not contain a prelude.	end	6	13
+data.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
+data.css:8:51	css/no-invalid-at-rules	invalidDescriptor	Invalid value 'blue' for descriptor 'shade' found for at-rule '@font-face'. Expected light | dark.	end	8	55
+function.css:1:28	css/no-invalid-properties	invalidPropertyValue	Invalid value '1x' for property 'my-size'. Expected <length>.	end	1	30
+function.css:1:41	css/no-invalid-properties	invalidPropertyValue	Invalid value 'auto' for property 'my-size'. Expected <length>.	end	1	45
+function.css:1:56	css/no-invalid-properties	invalidPropertyValue	Invalid value '3x' for property 'my-size'. Expected <length>.	end	1	58
+function.css:1:67	css/no-invalid-properties	invalidPropertyValue	Invalid value 'brand' for property 'color'. Expected <color>.	end	1	72
+function.css:1:93	css/no-invalid-properties	invalidPropertyValue	Invalid value 'nope' for property 'color'. Expected <color>.	end	1	97
+function.css:1:99	css/no-invalid-properties	unknownProperty	Unknown property 'gone' found.	end	1	103
+function.css:2:12	css/no-invalid-properties	invalidPropertyValue	Invalid value '1zz' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	15
+function.css:2:36	css/no-invalid-properties	invalidPropertyValue	Invalid value 'mine' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	40
+function.css:2:49	css/no-invalid-properties	invalidPropertyValue	Invalid value 'other' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	54
+function.css:3:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@my-rule' found.	end	3	9
+function.css:3:14	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'size' found for at-rule '@my-rule'.	end	3	18
+function.css:3:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'name' found for at-rule '@my-rule'.	end	3	29
+function.css:3:34	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'other' found for at-rule '@my-rule'.	end	3	39
+function.css:3:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'size' found for at-rule '@my-rule'.	end	3	48
+function.css:4:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@my-rule' found.	end	4	9
+function.css:4:12	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'size' found for at-rule '@my-rule'.	end	4	16
+function.css:5:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@my-rule' found.	end	5	9
+function.css:5:14	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	262	278		end	5	17
+function.css:6:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' found.	end	6	6
+function.css:6:8	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' found.	end	6	13
+function.css:6:17	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' found.	end	6	22
+function.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
+function.css:8:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	35
+function.css:8:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	49
+plain.css:1:5	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	12
+plain.css:1:19	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	26
+plain.css:1:32	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	39
+plain.css:1:47	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	54
+plain.css:1:67	css/no-invalid-properties	invalidPropertyValue	Invalid value 'brand' for property 'color'. Expected <color>.	end	1	72
+plain.css:1:93	css/no-invalid-properties	invalidPropertyValue	Invalid value 'nope' for property 'color'. Expected <color>.	end	1	97
+plain.css:1:99	css/no-invalid-properties	unknownProperty	Unknown property 'gone' found.	end	1	103
+plain.css:2:12	css/no-invalid-properties	invalidPropertyValue	Invalid value '1zz' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	15
+plain.css:2:36	css/no-invalid-properties	invalidPropertyValue	Invalid value 'mine' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	40
+plain.css:2:49	css/no-invalid-properties	invalidPropertyValue	Invalid value 'other' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	54
+plain.css:3:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@my-rule' found.	end	3	9
+plain.css:3:14	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'size' found for at-rule '@my-rule'.	end	3	18
+plain.css:3:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'name' found for at-rule '@my-rule'.	end	3	29
+plain.css:3:34	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'other' found for at-rule '@my-rule'.	end	3	39
+plain.css:3:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'size' found for at-rule '@my-rule'.	end	3	48
+plain.css:4:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@my-rule' found.	end	4	9
+plain.css:4:12	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'size' found for at-rule '@my-rule'.	end	4	16
+plain.css:5:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@my-rule' found.	end	5	9
+plain.css:5:14	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	262	278		end	5	17
+plain.css:6:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' found.	end	6	6
+plain.css:6:8	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' found.	end	6	13
+plain.css:6:17	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' found.	end	6	22
+plain.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
+plain.css:8:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	35
+plain.css:8:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	49

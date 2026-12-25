@@ -1335,6 +1335,18 @@ else
 	cat "$TMP/import-x.err"
 fi
 
+# CSS files (css_files.v, rules/css_file.v): the projects of tests/css-lint give what ESLint gives with
+# @eslint/css, as pinned by tests/css-lint/pin.sh; their configurations need its packages.
+if command -v bun > /dev/null && [[ -d build/upstream/css-deps/node_modules && -d build/eval/spider-byte/node_modules ]]; then
+	mkdir -p "$TMP/css-lint"
+	code=0
+	python3 tests/css-lint/check.py ./veslint "$TMP/css-lint" > "$TMP/css-lint.log" 2>&1 || code=$?
+	report "$TMP/css-lint.log"
+	[[ $code -eq 0 ]] || ko "CSS files: tests/css-lint/check.py (code $code)"
+else
+	echo "skip   CSS files with their configurations: they need bun and build/upstream/css-deps (tests/oracles/setup.sh)"
+fi
+
 # The React Compiler's own test cases, with every rule of the compiler (tests/react-compiler-lint): what
 # ESLint gives (pinned by its pin.mjs).
 mkdir -p "$TMP/react-compiler"
@@ -1389,6 +1401,14 @@ alone_args() {
 		echo --rule "$1" --no-config-lookup
 	fi
 }
+# alone_cases rule: the fixtures one rule alone is run on: --rule takes the .css files for a rule of
+# @eslint/css and the others for the rest.
+alone_cases() {
+	case $1 in
+		css/*) printf '%s\n' "${all_cases[@]}" | grep '\.css$' ;;
+		*) printf '%s\n' "${all_cases[@]}" | grep -v '\.css$' ;;
+	esac
+}
 jobs_started=0
 for dir in "${matrix_dirs[@]}"; do
 	throttle
@@ -1396,7 +1416,8 @@ for dir in "${matrix_dirs[@]}"; do
 	: > "$TMP/per-rule.$jobs_started.err"
 	(
 		code=0
-		veslint_batched "$TMP/per-rule.$jobs_started.out" "$TMP/per-rule.$jobs_started.err" $(alone_args "${dir#tests/rules/}" $jobs_started) -- "${all_cases[@]}" || code=$?
+		mapfile -t cases < <(alone_cases "${dir#tests/rules/}")
+		veslint_batched "$TMP/per-rule.$jobs_started.out" "$TMP/per-rule.$jobs_started.err" $(alone_args "${dir#tests/rules/}" $jobs_started) -- "${cases[@]}" || code=$?
 		echo "$code" > "$TMP/per-rule.$jobs_started.code"
 	) &
 	jobs_started=$((jobs_started + 1))
@@ -1427,7 +1448,8 @@ for ((n = 0; n < jobs_started; n++)); do
 	: > "$TMP/per-rule.$n.out"
 	: > "$TMP/per-rule.$n.err"
 	c=0
-	veslint_batched "$TMP/per-rule.$n.out" "$TMP/per-rule.$n.err" $(alone_args "${dir#tests/rules/}" $n) -- "${all_cases[@]}" || c=$?
+	mapfile -t cases < <(alone_cases "${dir#tests/rules/}")
+	veslint_batched "$TMP/per-rule.$n.out" "$TMP/per-rule.$n.err" $(alone_args "${dir#tests/rules/}" $n) -- "${cases[@]}" || c=$?
 	if run_failed "$c" "$TMP/per-rule.$n.err"; then
 		rerun_failed=1
 		echo "--rule ${dir#tests/rules/} failed twice (code $c):"

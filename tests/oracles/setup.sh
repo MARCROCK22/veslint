@@ -19,7 +19,7 @@
 #
 #   perfectionist-deps, plugins-new, react-plugins
 #                build/upstream/<name>: the other plugins
-#   css-corpus   build/upstream/css-corpus: published stylesheets for tools/css_parse_diff.mjs
+#   css-corpus   build/upstream/css-corpus: published stylesheets for tools/css_diff.mjs
 #   clones       build/upstream/<name>: the sources and the tests of ESLint and of the plugins (the
 #                table below; `clone:NAME` for one)
 #

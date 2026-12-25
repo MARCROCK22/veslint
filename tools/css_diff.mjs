@@ -4,7 +4,8 @@
 // stylesheets of build/upstream/css-corpus, css-tree's own fixtures (build/upstream/csstree, whose
 // declarations, values, selectors… are put in a stylesheet), the cases of the css/* rules, a list of
 // odd ones, and pieces of all of them cut and mixed with a fixed seed.
-// `V=<path to v> node tools/css_diff.mjs [number of mixed texts]`
+// `V=<path to v> node tools/css_diff.mjs [number of mixed texts]`; with TEXTS=<file> it only writes there
+// the stylesheets, for tests/css-lint/compare.mjs.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -104,6 +105,10 @@ for (let i = 0; i < mixed; i++) {
   if (random(3) === 0) parts.unshift('a{b:c;');
   add('sheet', parts.join(''));
   if (i % 4 === 0) add('match', parts.join(''));
+}
+if (process.env.TEXTS) {
+  fs.writeFileSync(process.env.TEXTS, JSON.stringify(inputs.filter(input => input.mode === 'sheet').map(input => input.css)));
+  process.exit();
 }
 
 // Every property with values of its own and of others: those of the corpus, and of css-tree's tests of

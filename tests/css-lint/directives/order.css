@@ -1,0 +1,5 @@
+/* eslint css/use-layers: "error", css/selector-complexity: ["error", { "maxTypes": 0 }], css/no-unmatchable-selectors: "error" */
+a:nth-child(0) { }
+/* eslint css/no-invalid-properties: "error", css/font-family-fallbacks: "error", css/relative-font-units: "error" */
+b { font: 1px x y !important; font-family: 1px; }
+@import;
