@@ -1,0 +1,6 @@
+tests/rules/unicorn/no-array-concat-in-loop/cases.ts:8:16	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.
+tests/rules/unicorn/no-array-concat-in-loop/cases.ts:12:69	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.
+tests/rules/unicorn/no-array-concat-in-loop/cases.ts:18:18	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.
+tests/rules/unicorn/no-array-concat-in-loop/cases.ts:25:18	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.
+tests/rules/unicorn/no-array-concat-in-loop/cases.ts:30:30	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.
+tests/rules/unicorn/no-array-concat-in-loop/cases.ts:36:17	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.

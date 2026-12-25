@@ -1,0 +1,10 @@
+tests/rules/unicorn/no-array-from-fill/cases.ts:5:25	unicorn/no-array-from-fill	no-array-from-fill	Use the `Array.from(…, mapFunction)` argument instead of chaining `.fill()`.
+tests/rules/unicorn/no-array-from-fill/cases.ts:6:28	unicorn/no-array-from-fill	no-array-from-fill	Use the `Array.from(…, mapFunction)` argument instead of chaining `.fill()`.
+tests/rules/unicorn/no-array-from-fill/cases.ts:7:30	unicorn/no-array-from-fill	no-array-from-fill	Use the `Array.from(…, mapFunction)` argument instead of chaining `.fill()`.
+tests/rules/unicorn/no-array-from-fill/cases.ts:8:33	unicorn/no-array-from-fill	no-array-from-fill	Use the `Array.from(…, mapFunction)` argument instead of chaining `.fill()`.
+tests/rules/unicorn/no-array-from-fill/cases.ts:9:27	unicorn/no-array-from-fill	no-array-from-fill	Use the `Array.from(…, mapFunction)` argument instead of chaining `.fill()`.
+tests/rules/unicorn/no-array-from-fill/cases.ts:12:3	unicorn/no-array-from-fill	no-array-from-fill	Use the `Array.from(…, mapFunction)` argument instead of chaining `.fill()`.
+tests/rules/unicorn/no-array-from-fill/cases.ts:13:25	unicorn/no-array-from-fill	no-array-from-fill	Use the `Array.from(…, mapFunction)` argument instead of chaining `.fill()`.
+tests/rules/unicorn/no-array-from-fill/cases.ts:14:45	unicorn/no-array-from-fill	no-array-from-fill	Use the `Array.from(…, mapFunction)` argument instead of chaining `.fill()`.
+tests/rules/unicorn/no-array-from-fill/cases.ts:14:62	unicorn/no-array-from-fill	no-array-from-fill	Use the `Array.from(…, mapFunction)` argument instead of chaining `.fill()`.
+tests/rules/unicorn/no-array-from-fill/cases.ts:42:22	unicorn/no-array-from-fill	no-array-from-fill	Use the `Array.from(…, mapFunction)` argument instead of chaining `.fill()`.

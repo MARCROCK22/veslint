@@ -1171,6 +1171,12 @@ pub const stylistic_padded_blocks = '@stylistic/padded-blocks'
 pub const stylistic_padding_line_between_statements = '@stylistic/padding-line-between-statements'
 pub const stylistic_wrap_iife = '@stylistic/wrap-iife'
 pub const stylistic_wrap_regex = '@stylistic/wrap-regex'
+pub const unicorn_no_array_concat_in_loop = 'unicorn/no-array-concat-in-loop'
+pub const unicorn_no_array_fill_with_reference_type = 'unicorn/no-array-fill-with-reference-type'
+pub const unicorn_no_array_from_fill = 'unicorn/no-array-from-fill'
+pub const unicorn_no_array_front_mutation = 'unicorn/no-array-front-mutation'
+pub const unicorn_no_array_reduce = 'unicorn/no-array-reduce'
+pub const unicorn_no_array_sort_for_min_max = 'unicorn/no-array-sort-for-min-max'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1539,7 +1545,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex]
+	stylistic_wrap_regex, unicorn_no_array_concat_in_loop, unicorn_no_array_fill_with_reference_type,
+	unicorn_no_array_from_fill, unicorn_no_array_front_mutation, unicorn_no_array_reduce,
+	unicorn_no_array_sort_for_min_max]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1865,7 +1873,7 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex]
+	stylistic_wrap_regex, unicorn_no_array_concat_in_loop, unicorn_no_array_from_fill]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3043,6 +3051,12 @@ pub const default_options = {
 	stylistic_padding_line_between_statements:              '[]'
 	stylistic_wrap_iife:                                    '["outside",{"functionPrototypeMethods":false}]'
 	stylistic_wrap_regex:                                   '[]'
+	unicorn_no_array_concat_in_loop:                        '[]'
+	unicorn_no_array_fill_with_reference_type:              '[]'
+	unicorn_no_array_from_fill:                             '[]'
+	unicorn_no_array_front_mutation:                        '[]'
+	unicorn_no_array_reduce:                                '[{"allowSimpleOperations":true}]'
+	unicorn_no_array_sort_for_min_max:                      '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4414,6 +4428,12 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_padding_line_between_statements { spls_messages }
 		stylistic_wrap_iife { swif_messages }
 		stylistic_wrap_regex { swrx_messages }
+		unicorn_no_array_concat_in_loop { unacil_messages }
+		unicorn_no_array_fill_with_reference_type { unafrt_messages }
+		unicorn_no_array_from_fill { unaff_messages }
+		unicorn_no_array_front_mutation { unafm_messages }
+		unicorn_no_array_reduce { unared_messages }
+		unicorn_no_array_sort_for_min_max { unasmm_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8255,6 +8275,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		stylistic_wrap_regex {
 			return c.lint_stylistic_wrap_regex(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_concat_in_loop {
+			return c.lint_unicorn_no_array_concat_in_loop(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_fill_with_reference_type {
+			return c.lint_unicorn_no_array_fill_with_reference_type(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_from_fill {
+			return c.lint_unicorn_no_array_from_fill(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_front_mutation {
+			return c.lint_unicorn_no_array_front_mutation(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_reduce {
+			return c.lint_unicorn_no_array_reduce(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_sort_for_min_max {
+			return c.lint_unicorn_no_array_sort_for_min_max(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
