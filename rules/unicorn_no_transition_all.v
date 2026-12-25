@@ -1,5 +1,6 @@
 module rules
 
+import css
 import estree
 import time
 import tsgo { TypeResponse }
@@ -55,8 +56,9 @@ fn (mut c Checker) lint_unicorn_no_transition_all(root C.vt_node, abs_path strin
 
 		stats.checked++
 		text := untra_static_string(t, value) or { continue }
-		identifiers := unweb_css_value_identifiers(text) or { continue }
-		if !identifiers.any(unweb_js_lower(it) == 'all') {
+		parsed := css.parse_value(text) or { continue }
+		if !parsed.children.any(it.kind == .identifier
+			&& unweb_js_lower(css.decode_ident(it.name)) == 'all') {
 			continue
 		}
 		typ := c.unb_type_of(t, receiver, abs_path, mut stats) or { continue }
