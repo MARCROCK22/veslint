@@ -1,5 +1,6 @@
 module svelte_compiler
 
+import jsregexp
 import math
 import svelte
 
@@ -629,7 +630,7 @@ fn eval_global(name string, args []EvalValue) EvalValue {
 					rs << rune(eval_uint32(n) & 0xffff)
 				}
 			}
-			return eval_str(rs.string())
+			return eval_str(jsregexp.string_of_runes(rs))
 		}
 		else {}
 	}

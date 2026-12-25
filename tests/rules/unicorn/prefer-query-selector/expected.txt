@@ -70,6 +70,8 @@ tests/rules/unicorn/prefer-query-selector/cases.ts:68:10	unicorn/prefer-query-se
 tests/rules/unicorn/prefer-query-selector/cases.ts:70:10	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelectorAll()` over `.getElementsByName()`.
 tests/rules/unicorn/prefer-query-selector/cases.ts:71:10	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelectorAll()` over `.getElementsByName()`.
 tests/rules/unicorn/prefer-query-selector/cases.ts:72:14	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelector()` over `.getElementById()`.
+tests/rules/unicorn/prefer-query-selector/cases.ts:85:10	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelectorAll()` over `.getElementsByClassName()`.
+tests/rules/unicorn/prefer-query-selector/cases.ts:86:10	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelector()` over `.getElementById()`.
 tests/rules/unicorn/prefer-query-selector/svelte/cases.svelte:2:26	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelector()` over `.getElementById()`.
 tests/rules/unicorn/prefer-query-selector/svelte/cases.svelte:6:25	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelectorAll()` over `.getElementsByClassName()`.
 tests/rules/unicorn/prefer-query-selector/svelte/cases.svelte:7:25	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelector()` over `.getElementsByTagName()`.

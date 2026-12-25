@@ -14,6 +14,7 @@ tests/rules/seyfert/declare-description/cases.ts:75:10	seyfert/declare-descripti
 tests/rules/seyfert/declare-description/cases.ts:79:35	seyfert/declare-description	descriptionTooLong	Option description must be at most 100 characters (got 101).
 tests/rules/seyfert/declare-description/cases.ts:82:44	seyfert/declare-description	emptyDescription	Option description must not be empty.
 tests/rules/seyfert/declare-description/cases.ts:83:44	seyfert/declare-description	descriptionTooLong	Option description must be at most 100 characters (got 101).
-tests/rules/seyfert/declare-description/cases.ts:85:32	seyfert/declare-description	emptyDescription	Option description must not be empty.
-tests/rules/seyfert/declare-description/cases.ts:86:58	seyfert/declare-description	emptyDescription	Option description must not be empty.
-tests/rules/seyfert/declare-description/cases.ts:88:11	seyfert/declare-description	emptyDescription	Option description must not be empty.
+tests/rules/seyfert/declare-description/cases.ts:86:49	seyfert/declare-description	descriptionTooLong	Option description must be at most 100 characters (got 101).
+tests/rules/seyfert/declare-description/cases.ts:87:32	seyfert/declare-description	emptyDescription	Option description must not be empty.
+tests/rules/seyfert/declare-description/cases.ts:88:58	seyfert/declare-description	emptyDescription	Option description must not be empty.
+tests/rules/seyfert/declare-description/cases.ts:90:11	seyfert/declare-description	emptyDescription	Option description must not be empty.

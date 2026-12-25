@@ -27,8 +27,8 @@ fn (mut c Checker) lint_regexp_no_non_standard_flag(root C.vt_node, abs_path str
 			if !'dgimsuvy'.contains(flag.str()) {
 				findings << c.rx_flags_report(t, re.regexp_node, re.flags_node, 'unexpected',
 					{
-					'flag': flag.str()
-				})
+						'flag': flag.str()
+					})
 				break
 			}
 		}

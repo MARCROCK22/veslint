@@ -60,6 +60,8 @@ tests/rules/perfectionist/sort-array-includes/natural/cases.ts:7:15	perfectionis
 tests/rules/perfectionist/sort-array-includes/natural/cases.ts:8:10	perfectionist/sort-array-includes	unexpectedArrayIncludesOrder	Expected "0x9" to come before "0x10".
 tests/rules/perfectionist/sort-array-includes/natural/cases.ts:9:16	perfectionist/sort-array-includes	unexpectedArrayIncludesOrder	Expected "2020-01-01" to come before "2020-01-02".
 tests/rules/perfectionist/sort-array-includes/natural/cases.ts:11:8	perfectionist/sort-array-includes	unexpectedArrayIncludesOrder	Expected "e10" to come before "é2".
+tests/rules/perfectionist/sort-array-includes/natural/cases.ts:12:12	perfectionist/sort-array-includes	unexpectedArrayIncludesOrder	Expected "�" to come before "�".
+tests/rules/perfectionist/sort-array-includes/natural/cases.ts:14:14	perfectionist/sort-array-includes	unexpectedArrayIncludesOrder	Expected "a�" to come before "a �".
 tests/rules/perfectionist/sort-array-includes/newlines-inside/cases.ts:7:3	perfectionist/sort-array-includes	extraSpacingBetweenArrayIncludesMembers	Extra spacing between "topA" and "topB".
 tests/rules/perfectionist/sort-array-includes/newlines-inside/cases.ts:9:3	perfectionist/sort-array-includes	missedSpacingBetweenArrayIncludesMembers	Missed spacing between "a" and "b".
 tests/rules/perfectionist/sort-array-includes/partition-comment/cases.ts:6:3	perfectionist/sort-array-includes	unexpectedArrayIncludesOrder	Expected "a" to come before "b".

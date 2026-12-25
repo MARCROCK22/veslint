@@ -1,6 +1,7 @@
 module rules
 
 import json2
+import jsregexp
 
 // Port of the `svelte/prefer-class-directive` rule of eslint-plugin-svelte 3.24.1: a mustache tag
 // of the `class` attribute of an HTML element whose expression is a conditional choosing between
@@ -163,7 +164,7 @@ fn (c &Checker) spcd_starts_with_non_word(values []int, index int) bool {
 
 // spcd_trim is String.prototype.trim (trimStart, trimEnd with `start`, `end`).
 fn spcd_trim(s string, start bool, end bool) string {
-	runes := s.runes()
+	runes := jsregexp.runes_of_string(s)
 	mut a := 0
 	mut b := runes.len
 	if start {
@@ -176,7 +177,7 @@ fn spcd_trim(s string, start bool, end bool) string {
 			b--
 		}
 	}
-	return runes[a..b].string()
+	return jsregexp.string_of_runes(runes[a..b])
 }
 
 // spcd_is_class_word is /^[\w-]*$/.

@@ -57,6 +57,8 @@ tests/rules/vue/no-duplicate-class-names/extra/cases.vue:16:5	vue/no-duplicate-c
 tests/rules/vue/no-duplicate-class-names/extra/cases.vue:16:5	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'a'.	end	16	59
 tests/rules/vue/no-duplicate-class-names/extra/cases.vue:16:31	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'a'.	end	16	34
 tests/rules/vue/no-duplicate-class-names/extra/cases.vue:16:36	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'b'.	fix	583	588	'b'	end	16	41
+tests/rules/vue/no-duplicate-class-names/extra/cases.vue:17:18	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name '���'.	fix	624	639	'\\ud83d \\ud83e'	end	17	33
+tests/rules/vue/no-duplicate-class-names/extra/cases.vue:18:18	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name '���'.	fix	661	678	'\\ud83d x'	end	18	35
 tests/rules/vue/no-duplicate-class-names/v10-14/cases.vue:3:19	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'a'.	fix	37	42	'a'	end	3	24
 tests/rules/vue/no-duplicate-class-names/v10-14/cases.vue:4:19	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'a'.	fix	71	76	`a`	end	4	24
 tests/rules/vue/no-duplicate-class-names/v10-14/cases.vue:6:16	vue/no-duplicate-class-names	duplicateClassNames	Duplicate class name 'd'.	end	6	35

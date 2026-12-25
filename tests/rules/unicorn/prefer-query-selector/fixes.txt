@@ -70,6 +70,8 @@ tests/rules/unicorn/prefer-query-selector/cases.ts:68:10	unicorn/prefer-query-se
 tests/rules/unicorn/prefer-query-selector/cases.ts:70:10	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelectorAll()` over `.getElementsByName()`.	fix	2448	2471	querySelectorAll('[name="a.b"]'	end	70	27
 tests/rules/unicorn/prefer-query-selector/cases.ts:71:10	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelectorAll()` over `.getElementsByName()`.	fix	2483	2506	querySelectorAll('[name="ñ é"]'	end	71	27
 tests/rules/unicorn/prefer-query-selector/cases.ts:72:14	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelector()` over `.getElementById()`.	fix	2522	2542	querySelector(':scope #foo'	end	72	28
+tests/rules/unicorn/prefer-query-selector/cases.ts:85:10	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelectorAll()` over `.getElementsByClassName()`.	end	85	32
+tests/rules/unicorn/prefer-query-selector/cases.ts:86:10	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelector()` over `.getElementById()`.	end	86	24
 tests/rules/unicorn/prefer-query-selector/svelte/cases.svelte:2:26	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelector()` over `.getElementById()`.	fix	51	69	querySelector('#a'	end	2	40
 tests/rules/unicorn/prefer-query-selector/svelte/cases.svelte:6:25	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelectorAll()` over `.getElementsByClassName()`.	fix	156	184	querySelectorAll(':scope .a.b'	end	6	47
 tests/rules/unicorn/prefer-query-selector/svelte/cases.svelte:7:25	unicorn/prefer-query-selector	prefer-query-selector	Prefer `.querySelector()` over `.getElementsByTagName()`.	fix	211	240	querySelector('li')	end	7	45

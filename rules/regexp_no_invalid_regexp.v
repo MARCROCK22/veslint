@@ -46,8 +46,8 @@ fn (mut c Checker) lint_regexp_no_invalid_regexp(root C.vt_node, abs_path string
 				if flag in seen {
 					findings << c.rx_flags_report(t, re.regexp_node, re.flags_node, 'duplicateFlag',
 						{
-						'flag': flag.str()
-					})
+							'flag': flag.str()
+						})
 					duplicate = true
 					break
 				}

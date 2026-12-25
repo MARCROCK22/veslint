@@ -1,5 +1,6 @@
 module rules
 
+import jsregexp
 import regexpp
 import time
 
@@ -17,7 +18,7 @@ fn rxgsl_is_multiple_graphemes(ast &regexpp.Ast, alternative int) bool {
 	if elements.len <= 1 {
 		return false
 	}
-	text := elements.map(rune(ast.nodes[it].value)).string()
+	text := jsregexp.string_of_runes(elements.map(rune(ast.nodes[it].value)))
 	return sty_string_length(text) > 1
 }
 
