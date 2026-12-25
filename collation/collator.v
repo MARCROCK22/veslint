@@ -60,9 +60,10 @@ fn (c &Collator) compare_text(a string, b string) int {
 	t := tables()
 	left := code_points(a)
 	right := code_points(b)
-	// ICU compares from where the strings differ on. That only matters where what is ignored after a
+	// ICU compares from where the strings differ on, which shows in some orders: with the weights of the
+	// accents from the end, with the digits that are not of the prefix, and where what is ignored after a
 	// variable character starts there.
-	from := if c.shifted { c.equal_prefix(left, right) } else { 0 }
+	from := c.equal_prefix(left, right)
 	mut ca := left[..from].clone()
 	ca << t.fcd(left[from..])
 	mut cb := right[..from].clone()
@@ -72,6 +73,7 @@ fn (c &Collator) compare_text(a string, b string) int {
 
 // equal_prefix is how many code points the strings have equal before the first one that is compared
 // (RuleBasedCollator::doCompare): up to the start of a contraction or of a sequence that is put in order.
+// ICU counts UTF-16 units: the second one of a pair is always unsafe, so it never starts there.
 fn (c &Collator) equal_prefix(a []u32, b []u32) int {
 	mut n := 0
 	for n < a.len && n < b.len && a[n] == b[n] {
@@ -87,19 +89,33 @@ fn (c &Collator) equal_prefix(a []u32, b []u32) int {
 	return n
 }
 
-// is_unsafe_backward: the elements of the code point may depend on the ones before it.
+// is_unsafe_backward ports CollationData::isUnsafeBackward for the first UTF-16 unit of a code point: its
+// elements may depend on the ones before it.
 fn (c &Collator) is_unsafe_backward(cp u32) bool {
 	t := tables()
-	if t.lccc(cp) != 0 || (c.numeric && digit_value(cp) >= 0) {
+	unit := first_unit(cp)
+	if (unit >= 0xdc00 && unit <= 0xdfff) || unit in t.unsafe_backward
+		|| (!isnil(c.tailoring) && unit in c.tailoring.unsafe_backward) {
 		return true
 	}
-	for _, contexts in t.contexts {
-		if contexts.any(it.suffixes.any(cp in it.points)) {
-			return true
-		}
+	if cp >= 0x10000 {
+		return false
 	}
-	return !isnil(c.tailoring)
-		&& c.tailoring.contexts.any(it.any(it.suffixes.any(cp in it.points)))
+	if t.lccc(cp) != 0 {
+		return true
+	}
+	// The mappings of a locale do not have the digits that are not ASCII, and there ICU does not see them.
+	return c.numeric && (if cp < 0x660 {
+		cp >= `0` && cp <= `9`
+	} else {
+		(isnil(c.tailoring) || c.tailoring.cps.len == 0) && digit_value(cp) >= 0
+	})
+}
+
+// first_unit is the first UTF-16 unit of a code point.
+@[inline]
+fn first_unit(cp u32) u32 {
+	return if cp >= 0x10000 { 0xd800 + ((cp - 0x10000) >> 10) } else { cp }
 }
 
 // elements are the collation elements of the code points of a string (fcd) from one on, as ICU's

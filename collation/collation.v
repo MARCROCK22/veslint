@@ -318,6 +318,9 @@ mut:
 	ces       []u64
 	// The code points with contexts: the ones after a prefix (the longest one first), then without one.
 	contexts map[u32][]Context
+	// The first UTF-16 units of the code points that are not first in a contraction, and those of the
+	// non-starters that have two.
+	unsafe_backward map[u32]bool
 	// The order of the root.
 	root Collator
 }
@@ -514,6 +517,22 @@ fn (mut t Tables) load() {
 			}
 		}
 		t.contexts[cp] = contexts
+	}
+	for _, contexts in t.contexts {
+		for context in contexts {
+			for suffix in context.suffixes {
+				for cp in suffix.points {
+					t.unsafe_backward[first_unit(cp)] = true
+				}
+			}
+		}
+	}
+	for k, start in t.ccc_start {
+		for unit in first_unit(start) .. first_unit(t.ccc_end[k]) + 1 {
+			if unit >= 0xd800 && unit <= 0xdbff {
+				t.unsafe_backward[unit] = true
+			}
+		}
 	}
 	mut latin := []u64{cap: int(latin_limit)}
 	for cp in u32(0) .. latin_limit {

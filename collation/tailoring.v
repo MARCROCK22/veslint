@@ -85,6 +85,8 @@ mut:
 	elements []u64
 	contexts [][]Context
 	latin    []u64
+	// As Tables.unsafe_backward, for its own contractions.
+	unsafe_backward map[u32]bool
 	// Two ASCII strings compare as in the root.
 	plain_ascii bool
 }
@@ -236,6 +238,9 @@ fn (all &Tailorings) load_tailoring(number int) &Tailoring {
 					suffixes << Suffix{
 						points:   suffix
 						elements: elements
+					}
+					for point in suffix {
+						t.unsafe_backward[first_unit(point)] = true
 					}
 				}
 			}
