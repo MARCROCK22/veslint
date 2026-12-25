@@ -471,16 +471,23 @@ fn (p &Parser) identifier_start_here() bool {
 fn (mut p Parser) read_radix_number(radix int) ! {
 	start := p.pos
 	p.pos += 2
-	_, found := p.read_int(radix, -1, false)!
+	total, found := p.read_int(radix, -1, false)!
 	if !found {
 		return p.error_at(p.start + 2, 'Expected number in radix ${radix}')
 	}
 	if p.byte_at(p.pos) == `n` {
 		p.pos++
-	} else if p.identifier_start_here() {
+		p.finish_number(start)
+		return
+	}
+	if p.identifier_start_here() {
 		return p.error_at(p.pos, 'Identifier directly after number')
 	}
 	p.finish_number(start)
+	// acorn adds digit by digit, which rounds what is past 2 ** 53 in another way.
+	p.value = Value{
+		n: total
+	}
 }
 
 fn (mut p Parser) read_number(starts_with_dot bool) ! {

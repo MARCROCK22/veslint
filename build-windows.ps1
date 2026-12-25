@@ -89,7 +89,7 @@ if (-not (Test-Path build/libtree-sitter-typescript.a) -or -not (Test-Path $buil
 # TypeScript's API session, linked into veslint.exe (tsgo/inproc.c.v), as tsgo/inproc/build.sh builds
 # it on Linux: the Go module `tsc` of the commit of the npm package veslint uses (fetched without
 # its tests when there is no checkout), compiled with Go 1.27 and this gcc as a C archive, with
-# tsgo/inproc/main.go as a module of its own, api_*.go added to internal/api and convert*.go to internal/parser by an overlay (with parser.go patched)
+# tsgo/inproc/main.go as a module of its own, api_*.go added to internal/api and convert*.go to internal/parser by an overlay (with parser.go, the printer and four transformers patched)
 # and internal/api/session.go replaced by a copy with session.patch applied. Rebuilt when one of
 # tsgo/inproc's sources is newer than the archive.
 $tsCommit = '715a8bf8d11b6ffac48be74167ea8caefa09e7a7'

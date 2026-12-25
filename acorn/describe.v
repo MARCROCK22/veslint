@@ -38,13 +38,23 @@ fn (p &Parser) describe_tree(node int, mut b strings.Builder) {
 	for prop in n.props {
 		match prop.kind {
 			.null_ {}
-			.node, .list { children << prop }
+			.node { children << prop }
+			.list {
+				if prop.key != .attributes || prop.list.len > 0 {
+					children << prop
+				}
+			}
 			.boolean {
 				if prop.b {
 					names[describe_key(prop.key)] = prop
 				}
 			}
-			else { names[describe_key(prop.key)] = prop }
+			else {
+				if !(prop.key in [.import_kind, .export_kind] && prop.s == 'value'
+					&& n.typ in ['ImportSpecifier', 'ExportSpecifier']) {
+					names[describe_key(prop.key)] = prop
+				}
+			}
 		}
 	}
 	mut sorted := names.keys()
