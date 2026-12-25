@@ -648,6 +648,15 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_temporal { uptemp_options(options)! }
 		unicorn_prefer_uint8array_base64 { uu8b_options(options)! }
 		unicorn_prefer_uint8array_hex { uu8h_options(options)! }
+		camelcase { ccase_options(camelcase, options)! }
+		id_match { idm_options(id_match, options)! }
+		id_denylist { idd_options(options)! }
+		id_length { idl_options(options)! }
+		no_underscore_dangle { nudg_options(options)! }
+		new_cap { ncap_options(options)! }
+		func_style { fsty_options(options)! }
+		no_inline_comments { nilc_options(options)! }
+		capitalized_comments { capc_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

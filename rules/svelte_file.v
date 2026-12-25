@@ -362,12 +362,12 @@ fn (c &Checker) svelte_move_findings(findings []Finding) []Finding {
 	mut seen := map[string]bool{} // whether the report kept is of the template's copy
 	for f in findings {
 		// The svelte/* rules report on the document (svelte_template.v): offsets of the file, but for
-		// the two that are a rule of ESLint's on the lint code; so do @stylistic/indent and
-		// no-restricted-syntax, which run on the document as ESLint does (stylistic_indent.v,
-		// svelte_selectors.v).
+		// the two that are a rule of ESLint's on the lint code; so do @stylistic/indent,
+		// no-restricted-syntax and the rules about names, which run on the document as ESLint does
+		// (stylistic_indent.v, svelte_selectors.v, eslint_names_utils.v).
 		if (f.rule.starts_with(svelte_rule_prefix)
 			&& f.rule !in [svelte_prefer_const, svelte_no_inner_declarations])
-			|| f.rule in [stylistic_indent, no_restricted_syntax] {
+			|| f.rule in [stylistic_indent, no_restricted_syntax] || f.rule in cna_document_rules {
 			out << f
 			continue
 		}

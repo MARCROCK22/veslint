@@ -1457,3 +1457,34 @@ eslint	no-unsafe-buffer-conversion/i76	its interface Buffer merges with the one 
 veslint	no-unsafe-buffer-conversion/v46	its interface Buffer merges with the one of @types/node, which the fixtures have
 veslint	no-unsafe-buffer-conversion/v52	its interface Buffer merges with the one of @types/node, which the fixtures have
 veslint	no-unsafe-buffer-conversion/i76	its interface Buffer merges with the one of @types/node, which the fixtures have
+# id-denylist of ESLint: names that are no globals with espree and `ecmaVersion: 5`. typescript-eslint's parser declares the
+# values of the tsconfig's `lib` in the global scope, and the rule leaves the references to globals alone.
+eslint	id-denylist/i81	a `globals Number: off` comment does not remove the Number of the tsconfig's `lib`
+eslint	id-denylist/i82	Map is a global of the tsconfig's `lib`
+veslint	id-denylist/i81	a `globals Number: off` comment does not remove the Number of the tsconfig's `lib`
+veslint	id-denylist/i82	Map is a global of the tsconfig's `lib`
+# new-cap: String is a global of the tsconfig's `lib` for typescript-eslint's parser, whatever `languageOptions.globals` says.
+eslint	new-cap/i39	String is a global of the tsconfig's `lib`, also with `globals: { String: 'off' }`
+veslint	new-cap/i39	String is a global of the tsconfig's `lib`, also with `globals: { String: 'off' }`
+# capitalized-comments and no-inline-comments: directive comments that suppress nothing, which ESLint reports as unused
+# directives (reportUnusedDisableDirectives), and HTML-like comments, which only a script in JavaScript has.
+eslint	capitalized-comments/v31	ESLint reports the unused eslint-disable directive of the case
+veslint	capitalized-comments/v31	ESLint reports the unused eslint-disable directive of the case
+eslint	capitalized-comments/v32	ESLint reports the unused eslint-disable directive of the case
+veslint	capitalized-comments/v32	ESLint reports the unused eslint-disable directive of the case
+eslint	capitalized-comments/v34	ESLint reports the unused eslint-enable directive of the case
+veslint	capitalized-comments/v34	ESLint reports the unused eslint-enable directive of the case
+eslint	capitalized-comments/v81	ESLint reports the unused eslint-disable directive of the case
+veslint	capitalized-comments/v81	ESLint reports the unused eslint-disable directive of the case
+eslint	capitalized-comments/v82	ESLint reports the unused eslint-disable directive of the case
+veslint	capitalized-comments/v82	ESLint reports the unused eslint-disable directive of the case
+eslint	capitalized-comments/v84	ESLint reports the unused eslint-enable directive of the case
+veslint	capitalized-comments/v84	ESLint reports the unused eslint-enable directive of the case
+eslint	capitalized-comments/i63	TypeScript has no HTML-like comments: `<!--` is a syntax error
+veslint	capitalized-comments/i63	TypeScript has no HTML-like comments: `<!--` is a syntax error
+eslint	capitalized-comments/i64	TypeScript has no HTML-like comments: `<!--` is a syntax error
+veslint	capitalized-comments/i64	TypeScript has no HTML-like comments: `<!--` is a syntax error
+eslint	no-inline-comments/v3	ESLint reports the unused eslint-disable directive of the case
+veslint	no-inline-comments/v3	ESLint reports the unused eslint-disable directive of the case
+eslint	no-inline-comments/v4	ESLint reports the unused eslint-disable directive of the case
+veslint	no-inline-comments/v4	ESLint reports the unused eslint-disable directive of the case

@@ -1,0 +1,1 @@
+[{"allow":["_a","_member","_function","_field","_private","_method","_param","_key","_x","__proto__"],"allowFunctionParams":false,"enforceInClassFields":true,"enforceInMethodNames":true,"allowInObjectDestructuring":false}]

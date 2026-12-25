@@ -1497,6 +1497,15 @@ pub const unicorn_prefer_uint8array_base64 = 'unicorn/prefer-uint8array-base64'
 pub const unicorn_prefer_uint8array_hex = 'unicorn/prefer-uint8array-hex'
 pub const unicorn_no_unsafe_buffer_conversion = 'unicorn/no-unsafe-buffer-conversion'
 pub const unicorn_require_text_decoder_streaming = 'unicorn/require-text-decoder-streaming'
+pub const camelcase = 'camelcase'
+pub const id_denylist = 'id-denylist'
+pub const id_length = 'id-length'
+pub const id_match = 'id-match'
+pub const no_underscore_dangle = 'no-underscore-dangle'
+pub const new_cap = 'new-cap'
+pub const func_style = 'func-style'
+pub const no_inline_comments = 'no-inline-comments'
+pub const capitalized_comments = 'capitalized-comments'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2000,7 +2009,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_invalid_intl_options, unicorn_no_invalid_temporal_arithmetic, unicorn_prefer_temporal,
 	unicorn_prefer_temporal_conversion, unicorn_prefer_uint8array_base64,
 	unicorn_prefer_uint8array_hex, unicorn_no_unsafe_buffer_conversion,
-	unicorn_require_text_decoder_streaming]
+	unicorn_require_text_decoder_streaming, camelcase, id_denylist, id_length, id_match,
+	no_underscore_dangle, new_cap, func_style, no_inline_comments, capitalized_comments]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2404,7 +2414,9 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_filename_case, unicorn_max_nested_calls, unicorn_no_negated_comparison,
 	unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches,
 	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
-	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming]
+	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming, camelcase,
+	id_denylist, id_length, id_match, no_underscore_dangle, new_cap, func_style, no_inline_comments,
+	capitalized_comments]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3909,6 +3921,15 @@ pub const default_options = {
 	unicorn_prefer_uint8array_hex:                          '[{"checkBufferDecoding":true}]'
 	unicorn_no_unsafe_buffer_conversion:                    '[]'
 	unicorn_require_text_decoder_streaming:                 '[]'
+	camelcase:                                              '[{"allow":[],"ignoreDestructuring":false,"ignoreGlobals":false,"ignoreImports":false,"properties":"always"}]'
+	id_denylist:                                            '[]'
+	id_length:                                              '[{"exceptionPatterns":[],"exceptions":[],"min":2,"properties":"always"}]'
+	id_match:                                               '["^.+$",{"classFields":false,"ignoreDestructuring":false,"onlyDeclarations":false,"properties":false}]'
+	no_underscore_dangle:                                   '[{"allow":[],"allowAfterSuper":false,"allowAfterThis":false,"allowAfterThisConstructor":false,"allowFunctionParams":true,"allowInArrayDestructuring":true,"allowInObjectDestructuring":true,"enforceInClassFields":false,"enforceInMethodNames":false}]'
+	new_cap:                                                '[{"capIsNew":true,"capIsNewExceptions":[],"newIsCap":true,"newIsCapExceptions":[],"properties":true}]'
+	func_style:                                             '["expression",{"allowArrowFunctions":false,"allowTypeAnnotation":false,"overrides":{}}]'
+	no_inline_comments:                                     '[{}]'
+	capitalized_comments:                                   '["always"]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5592,7 +5613,7 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_catch_error_name { uncen_messages }
 		unicorn_consistent_compound_words { unccw_messages }
 		unicorn_name_replacements { unnr_messages }
-		unicorn_id_match { unidm_messages }
+		unicorn_id_match { idm_messages }
 		unicorn_filename_case { unfnc_messages }
 		unicorn_no_non_function_verb_prefix { unnfv_messages }
 		unicorn_max_nested_calls { unmnc_messages }
@@ -5623,6 +5644,15 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_uint8array_hex { uu8h_messages }
 		unicorn_no_unsafe_buffer_conversion { unubuf_messages }
 		unicorn_require_text_decoder_streaming { urtds_messages }
+		camelcase { ccase_messages }
+		id_denylist { idd_messages }
+		id_length { idl_messages }
+		id_match { idm_messages }
+		no_underscore_dangle { nudg_messages }
+		new_cap { ncap_messages }
+		func_style { fsty_messages }
+		no_inline_comments { nilc_messages }
+		capitalized_comments { capc_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -10410,6 +10440,33 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_require_text_decoder_streaming {
 			return c.lint_unicorn_require_text_decoder_streaming(root, abs_path, mut stats)!
+		}
+		camelcase {
+			return c.lint_camelcase(root, abs_path, mut stats)!
+		}
+		id_denylist {
+			return c.lint_id_denylist(root, abs_path, mut stats)!
+		}
+		id_length {
+			return c.lint_id_length(root, abs_path, mut stats)!
+		}
+		id_match {
+			return c.lint_id_match(root, abs_path, mut stats)!
+		}
+		no_underscore_dangle {
+			return c.lint_no_underscore_dangle(root, abs_path, mut stats)!
+		}
+		new_cap {
+			return c.lint_new_cap(root, abs_path, mut stats)!
+		}
+		func_style {
+			return c.lint_func_style(root, abs_path, mut stats)!
+		}
+		no_inline_comments {
+			return c.lint_no_inline_comments(root, abs_path, mut stats)!
+		}
+		capitalized_comments {
+			return c.lint_capitalized_comments(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
