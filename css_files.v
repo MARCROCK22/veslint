@@ -44,9 +44,9 @@ fn (mut u Unlinted) add_language(file FilePath, language string) {
 	})
 }
 
-// add_syntax adds a CSS file whose customSyntax is not only data.
+// add_syntax adds a CSS file whose customSyntax has functions that veslint does not know.
 fn (mut u Unlinted) add_syntax(file FilePath, problem string) {
-	u.add(file, problem, 'warning: veslint reads `customSyntax` only as data, and ${problem}: it does not lint the files with that configuration (${file.path}, for one)')
+	u.add(file, problem, 'warning: veslint reads `customSyntax` as data, or with the parsers of tailwind-csstree, and ${problem}: it does not lint the files with that configuration (${file.path}, for one)')
 }
 
 // css_config_entry is the configuration of .css files, where the plugin of @eslint/css has the name

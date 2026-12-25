@@ -93,7 +93,8 @@ fn test_tailwind() {
 	}
 	assert syntax.missing_tailwind() == none
 	assert !syntax.add_tailwind('atrule.media.parse.prelude')
-	for place in ['atrule.apply.parse.prelude', 'types.tw-theme-number', 'scope.Value.theme'] {
+	for place in ['atrule.apply.parse.prelude', 'atrule.theme.parse.block', 'types.tw-theme-number',
+		'scope.Value.theme'] {
 		assert syntax.add_tailwind(place)
 	}
 	assert syntax.missing_tailwind()? == 'TailwindUtilityClass'
@@ -102,7 +103,7 @@ fn test_tailwind() {
 		assert syntax.add_tailwind(place)
 	}
 	assert syntax.missing_tailwind() == none
-	result := parse_tailwind_style_sheet('a { @apply flex !mt-2 hover:focus:p-0.5 w-[1px]! bg-(--c)/50 !important; margin: theme(spacing.4) theme(spacing[2.5]); --c-*: 1 }', false,
+	result := parse_tailwind_style_sheet('a { @apply flex !mt-2 hover:focus:p-0.5 w-[1px]! bg-(--c)/50 !important; margin: theme(spacing.4) theme(spacing[2.5]); }', false,
 		syntax.tailwind)
 	assert result.errors.map(it.message) == []string{}
 	block := result.root.children[0].second
@@ -119,7 +120,14 @@ fn test_tailwind() {
 		'operator:.',
 		'number:4',
 	]
-	assert block.children[2].name == '--c-*'
+	theme := parse_tailwind_style_sheet('@theme { --c-*: initial; }', false, syntax.tailwind)
+	assert theme.errors.map(it.message) == []string{}
+	assert theme.root.children[0].second.children[0].name == '--c-*'
+	// A rule takes it for a selector.
+	assert parse_tailwind_style_sheet('a { --c-*: 1 }', false, syntax.tailwind).errors.map(it.message) == [
+		'Identifier is expected',
+		'"{" is expected',
+	]
 	mut lexer := new_lexer(syntax)
 	value := parse_tailwind_style_sheet('a { margin: theme(spacing.4) }', false, syntax.tailwind).root.children[0].second.children[0].first
 	assert lexer.match_property('margin', Operand{ node: value })!.error == .no_error
