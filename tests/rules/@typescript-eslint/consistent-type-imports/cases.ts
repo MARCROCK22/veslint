@@ -113,10 +113,11 @@ let x35: V2.T;
 let x36: import('a36').T;
 type T37 = typeof import('a37');
 type T38 = import('a38').G<import('a39').H>;
+type T41 = typeof import('a41').b<string>;
 
 // `import x = require()` is not an ImportDeclaration.
 import W1 = require('a40');
 let x40: W1;
 
 export { x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x28, x29, x30, x31, x33, x34, x35, x36, shadow, X24, X25 };
-export type { T16, T17, T18, T19, T37, T38 };
+export type { T16, T17, T18, T19, T37, T38, T41 };

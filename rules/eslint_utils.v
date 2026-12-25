@@ -346,7 +346,7 @@ fn is_import_attributes(object C.vt_node) bool {
 
 // es_text ports sourceCode.getText(node): the text of the node without a trailing comment.
 fn (c &Checker) es_text(n C.vt_node) string {
-	return c.src[node_start(n)..c.es_end(n)]
+	return c.vue_wrap_source(node_start(n), c.es_end(n))
 }
 
 // es_property_key is the key of an ESTree Property, MethodDefinition, PropertyDefinition,

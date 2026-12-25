@@ -15,5 +15,8 @@ let value = a + b + c;
 const other = 4;
 
 const unusedDirective = value + other;
-export default { "data": () => ({ unusedDirective, value }) };
+export default {"data": () => {
+  return {value,
+          unusedDirective};
+}};
 </script>

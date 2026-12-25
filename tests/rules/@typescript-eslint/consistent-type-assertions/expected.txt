@@ -181,6 +181,9 @@ tests/rules/@typescript-eslint/consistent-type-assertions/cases.ts:130:17	@types
 tests/rules/@typescript-eslint/consistent-type-assertions/cases.ts:132:7	@typescript-eslint/consistent-type-assertions	as	Use 'as Foo' instead of '<Foo>'.
 tests/rules/@typescript-eslint/consistent-type-assertions/cases.ts:133:4	@typescript-eslint/consistent-type-assertions	as	Use 'as Foo' instead of '<Foo>'.
 tests/rules/@typescript-eslint/consistent-type-assertions/cases.ts:136:7	@typescript-eslint/consistent-type-assertions	as	Use 'as any' instead of '<any>'.
+tests/rules/@typescript-eslint/consistent-type-assertions/cases.ts:145:2	@typescript-eslint/consistent-type-assertions	as	Use 'as any' instead of '<any>'.
+tests/rules/@typescript-eslint/consistent-type-assertions/cases.ts:145:11	@typescript-eslint/consistent-type-assertions	as	Use 'as any' instead of '<any>'.
+tests/rules/@typescript-eslint/consistent-type-assertions/cases.ts:146:7	@typescript-eslint/consistent-type-assertions	as	Use 'as any' instead of '<any>'.
 tests/rules/@typescript-eslint/consistent-type-assertions/crlf/cases.ts:3:12	@typescript-eslint/consistent-type-assertions	as	Use 'as Foo' instead of '<Foo>'.
 tests/rules/@typescript-eslint/consistent-type-assertions/crlf/cases.ts:6:12	@typescript-eslint/consistent-type-assertions	unexpectedObjectTypeAssertion	Always prefer const x: T = { ... }.
 tests/rules/@typescript-eslint/consistent-type-assertions/crlf/cases.ts:9:12	@typescript-eslint/consistent-type-assertions	as	Use 'as Foo' instead of '<Foo>'.

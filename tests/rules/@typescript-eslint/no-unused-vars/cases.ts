@@ -182,5 +182,8 @@ function hasKeys(object: object) {
   return false;
 }
 hasKeys({});
+// The report ends where the name would without its escapes.
+const \u0061bc = 1;
+function \u{62}cd(\u0065f: number) {}
 
 export {};

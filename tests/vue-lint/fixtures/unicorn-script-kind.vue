@@ -60,4 +60,10 @@ export class View {
     return count ?? this.size;
   }
 }
+
+export function mapped(source: Record<string, number>, key: string) {
+  const entries = Object.fromEntries(Object.entries(source));
+  const kept = Object.fromEntries([['a', /* kept */ 1]]);
+  return [entries.a, entries[key], Object.keys(entries), kept.a];
+}
 </script>

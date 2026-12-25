@@ -279,8 +279,9 @@ fn (c &Checker) scd_force(ctx ScdCtx, node int, last_item int, mut findings []Fi
 	}
 	has_fix, fix := c.merge_fixes([fix_insert_at(trailing.end, ','), fix_insert_at(trailing.start, ''),
 		fix_insert_at(next.end, '')])!
+	place := c.sty_to_next_location(trailing.end)
 	findings << Finding{
-		stmt:       c.position_range(trailing.end, sty_next_location(t, trailing.end))
+		...place
 		message_id: 'missing'
 		has_fix:    has_fix
 		fix:        fix

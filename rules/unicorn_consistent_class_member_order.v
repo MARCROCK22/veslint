@@ -157,14 +157,14 @@ fn unccm_reordered(t &estree.EsTree, members []int, order []string) ?[]int {
 // unccm_line_leading_text ports getMemberLineLeadingText.
 fn (c &Checker) unccm_line_leading_text(t &estree.EsTree, member int) string {
 	start := t.nodes[member].start
-	return c.src[un_line_start(c.src, start)..start]
+	return c.src[c.parser_line_start(start)..start]
 }
 
 // unccm_member_start ports getMemberStart: the start of its line when only white space is before it.
 fn (c &Checker) unccm_member_start(t &estree.EsTree, member int) int {
 	start := t.nodes[member].start
 	return if c.unccm_line_leading_text(t, member).runes().all(is_js_space(it)) {
-		un_line_start(c.src, start)
+		c.parser_line_start(start)
 	} else {
 		start
 	}

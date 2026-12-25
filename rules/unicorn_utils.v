@@ -155,7 +155,7 @@ fn (c &Checker) un_parenthesized_range(t &estree.EsTree, tokens &SourceTokens, n
 // un_parenthesized_text ports getParenthesizedText.
 fn (c &Checker) un_parenthesized_text(t &estree.EsTree, tokens &SourceTokens, node int) string {
 	start, end := c.un_parenthesized_range(t, tokens, node)
-	return c.src[start..end]
+	return c.vue_wrap_source(start, end)
 }
 
 // un_remove_spaces_after ports removeSpacesAfter: removes the white space (`\s`) that follows the
@@ -363,12 +363,31 @@ fn (c &Checker) un_indent_string(t &estree.EsTree, node int) string {
 	for line_start > 0 && c.src[line_start - 1] !in [`\n`, `\r`] {
 		line_start--
 	}
-	before := c.src[line_start..start].runes()
+	mut before := c.src[line_start..start].runes()
+	if c.is_vue() && c.parser_line_start(start) != line_start {
+		// `lines[line - 1].slice(0, column)` of another line.
+		before = c.un_parser_line_before(start)
+	}
 	mut i := before.len
 	for i > 0 && is_js_space(before[i - 1]) {
 		i--
 	}
 	return before[i..].string()
+}
+
+// un_parser_line_before is `sourceCode.lines[line - 1].slice(0, column)` for the place of a node of a
+// .vue file (parser_line_start).
+fn (c &Checker) un_parser_line_before(offset int) []rune {
+	mut left := c.vue.doc.loc(offset).column
+	mut out := []rune{}
+	for r in c.src[c.parser_line_start(offset)..].runes() {
+		if left <= 0 || uncomments_is_line_ending(r) {
+			break
+		}
+		out << r
+		left -= if r > 0xffff { 2 } else { 1 }
+	}
+	return out
 }
 
 // Words getAvailableVariableName never gives: those of identifier-regex (the keywords, the reserved
@@ -1938,7 +1957,7 @@ fn (c &Checker) un_line_indent(offset int) string {
 			at = in_file
 		}
 	}
-	start := un_line_start(src, at)
+	start := if c.is_vue() { c.parser_line_start(at) } else { un_line_start(src, at) }
 	mut end := start
 	for end < src.len && src[end] in [` `, `\t`] {
 		end++

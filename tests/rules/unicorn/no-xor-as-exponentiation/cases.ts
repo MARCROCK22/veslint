@@ -1,0 +1,21 @@
+declare const n: number;
+const a = 2 ^ 8;
+const b = 1_0 ^ 2;
+const c = (2) ^ (8);
+const d = 2 /* ^ */ ^ 8;
+const e = 0x2 ^ 8;
+const f = 2 ^ 1.5;
+const g = 2n ^ 8n;
+const h = n ^ 2;
+const i = 0 ^ 1;
+const j = -2 ^ 2;
+const k = 2 ^ 3 ^ 4;
+const l = 'ñ 😀' + (10 ^ 6);
+const m = 2 as number ^ 2;
+const o = 10
+  ^ 3;
+const p = 1e3 ^ 2;
+let q = 2;
+q ^= 2;
+type T = 2;
+const r = `${2 ^ 8}`;

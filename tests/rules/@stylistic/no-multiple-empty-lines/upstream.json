@@ -1,4 +1,4 @@
-{"rule": "@stylistic/no-multiple-empty-lines", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/no-multiple-empty-lines/no-multiple-empty-lines.test.ts"],
+{"rule": "@stylistic/no-multiple-empty-lines", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/no-multiple-empty-lines/no-multiple-empty-lines.test.ts"],
 "messages": {"blankBeginningOfFile":"Too many blank lines at the beginning of file. Max of {{max}} allowed.","blankEndOfFile":"Too many blank lines at the end of file. Max of {{max}} allowed.","consecutiveBlank":"More than {{max}} blank {{pluralizedLines}} not allowed."},
 "cases": [
 {"id":"no-multiple-empty-lines/v0","kind":"valid","code":"// valid 1\nvar a = 5;\nvar b = 3;\n\n","options":[{"max":1}],"file":"file.ts","tsconfig":null},
