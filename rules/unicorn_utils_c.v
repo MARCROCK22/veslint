@@ -278,11 +278,17 @@ fn unc_is_node_value_not_dom_node(t &estree.EsTree, node int) bool {
 		|| un_is_undefined(t, node)
 }
 
+// unc_is_expression_statement ports isExpressionStatement: a statement, or the chain that is one.
+fn unc_is_expression_statement(t &estree.EsTree, node int) bool {
+	return un_is_type(t, node, .expression_statement) || (un_is_type(t, node, .chain_expression)
+		&& un_is_type(t, t.nodes[node].parent, .expression_statement))
+}
+
 // unc_is_value_not_usable ports isValueNotUsable: the value is directly discarded, in a statement or a
 // sequence.
 fn unc_is_value_not_usable(t &estree.EsTree, node int) bool {
 	parent := t.nodes[node].parent
-	if un_is_type(t, parent, .expression_statement) {
+	if unc_is_expression_statement(t, parent) {
 		return true
 	}
 	if !un_is_type(t, parent, .sequence_expression) {
@@ -861,14 +867,18 @@ fn unc_weak_set_options() UnbTypeOptions {
 
 // unc_dom_node_options are the options of isKnownNonDomNode (unb_is_known_non_target).
 fn unc_dom_node_options() UnbTypeOptions {
-	return unb_named_type_options(['CharacterData', 'Document', 'DocumentFragment', 'Element',
-		'HTMLElement', 'Node', 'SVGElement', 'Text'])
+	return UnbTypeOptions{
+		family:            .builtin
+		target_type_names: ['CharacterData', 'Document', 'DocumentFragment', 'Element', 'HTMLElement',
+			'Node', 'SVGElement', 'Text']
+	}
 }
 
 // unc_keyboard_event_options are the options of isKnownNonKeyboardEvent (unb_is_known_non_target).
 fn unc_keyboard_event_options() UnbTypeOptions {
 	return UnbTypeOptions{
-		...unb_named_type_options(['KeyboardEvent', 'React.KeyboardEvent'])
+		family:                .builtin
+		target_type_names:     ['KeyboardEvent', 'React.KeyboardEvent']
 		non_target_type_names: ['Event', 'MouseEvent', 'PointerEvent', 'React.MouseEvent',
 			'React.PointerEvent']
 	}

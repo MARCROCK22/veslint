@@ -1,0 +1,47 @@
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:7:17	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:8:9	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:9:8	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:10:8	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:11:39	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:12:18	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:13:17	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:14:17	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:15:14	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:16:15	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:17:16	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:20:10	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:21:10	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:22:14	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:23:10	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:24:11	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/cases.ts:25:12	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:6:9	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:7:9	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:8:20	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:9:24	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:10:22	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:12:12	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:13:15	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:14:14	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:15:20	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:16:14	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:19:17	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:20:9	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:21:9	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:22:9	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/set-html/cases.ts:23:29	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/write	Prefer `.setHTML()` over assigning to `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:2:31	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:7:24	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:10:20	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:10:41	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:13:32	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:15:39	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:16:14	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:17:27	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:18:20	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:18:46	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/svelte/cases.svelte:20:30	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/vue/cases.vue:2:29	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/vue/cases.vue:7:22	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/vue/cases.vue:10:18	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
+tests/rules/unicorn/prefer-dom-node-html-methods/vue/cases.vue:10:39	unicorn/prefer-dom-node-html-methods	prefer-dom-node-html-methods/read	Prefer `.getHTML()` over `.innerHTML`.
