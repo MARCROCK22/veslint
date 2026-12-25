@@ -210,7 +210,9 @@ fn (mut c Checker) sy_symbol_at(n C.vt_node) !SymbolResponse {
 }
 
 fn (mut c Checker) sy_symbol_of(n SyNode) !SymbolResponse {
-	if !n.exists() {
+	// `import.meta` and `new.target` are no export of seyfert, and TypeScript panics on the
+	// `import.defer` of a call.
+	if !n.exists() || n.kind() == syntax_kind_meta_property {
 		return SymbolResponse{}
 	}
 	return c.sy_symbol_at_handle(n.handle())!
