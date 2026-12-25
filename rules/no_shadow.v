@@ -438,7 +438,9 @@ fn (c &Checker) nsh_is_in_tdz(variable ScopeVariable, shadowed ScopeVariable, o 
 		return false
 	}
 	outer := node_kind(shadowed.defs[0].node)
+	// The name of a `{#snippet}` is defined by a SvelteSnippetBlock: its `function` is only in the lint code.
 	is_function := outer in ['function_declaration', 'generator_function_declaration']
+		&& c.file_has(node_start(shadowed.defs[0].node))
 	is_type := outer in ['interface_declaration', 'type_alias_declaration']
 	return match o.hoist {
 		'functions' { !is_function }

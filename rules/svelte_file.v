@@ -824,6 +824,13 @@ fn (c &Checker) file_offset(offset int, end bool) int {
 	return if at < 0 { offset } else { at }
 }
 
+// file_has tells whether the character at a byte offset of the tree is in the file, not in the wrapper of
+// a block or a tag of a .svelte file's template.
+fn (c &Checker) file_has(offset int) bool {
+	return !c.is_svelte() || offset < c.svelte.doc.lint_start
+		|| c.svelte.doc.lint_to_file(offset, false) >= 0
+}
+
 // svelte_tree_in_file_order is the lint tree with the statements of its Program in the order ESLint's
 // traversal visits them, that of the file: what the template has before a script comes before it.
 fn (mut c Checker) svelte_tree_in_file_order(t &estree.EsTree) &estree.EsTree {
