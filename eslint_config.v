@@ -39,7 +39,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-const [, cwd, configPath, listPath, mode, inputsPath] = process.argv;
+// Before them there is a `-`, or a path in older versions of bun.
+const [cwd, configPath, listPath, mode, inputsPath] = process.argv.slice(-5);
 // What the configuration or a plugin prints while it loads (eslint-plugin-vue loads
 // @stylistic/eslint-plugin-js, whose deprecation notice is a console.log) would corrupt the JSON
 // veslint reads from stdout: it goes to stderr, and only the result is written to stdout.
@@ -84,7 +85,7 @@ if (inputsPath) {
     Error.prepareStackTrace = prepareStackTrace;
     for (const line of stack.split('\\n')) {
       const file = /(?:^|[ (@])((?:\\/|[A-Za-z]:[\\\\/]).*?):\\d+:\\d+\\)?$/.exec(line)?.[1];
-      if (file && !file.endsWith('[eval]')) return file;
+      if (file && !file.endsWith('[stdin]')) return file;
     }
     return '';
   };
@@ -1410,10 +1411,20 @@ fn resolve_with_bun_inputs(config_path string, files []string, others []OtherFil
 	defer {
 		os.rm(list_path) or {}
 	}
+	// The script goes in through the standard input: it does not fit in a command line of Windows, which
+	// has 32,767 characters. Its modules are resolved from the directory bun runs in, as with `-e`.
+	script_path := os.join_path(os.temp_dir(), 'veslint-resolver-${os.getpid()}.mjs')
+	os.write_file(script_path, eslint_resolver) or {
+		return error('cannot write ${script_path}: ${err.msg()}')
+	}
+	defer {
+		os.rm(script_path) or {}
+	}
 	mut process := os.new_process(bun)
 	eslint_dir := os.getenv_opt('VESLINT_ESLINT_DIR') or { os.dir(config_path) }
-	process.set_args(['--cwd=${os.abs_path(eslint_dir)}', '-e', eslint_resolver, '--', os.getwd(),
-		config_path, list_path, if lookup { 'lookup' } else { 'config' }, inputs_path])
+	process.set_args(['--cwd=${os.abs_path(eslint_dir)}', '-', os.getwd(), config_path, list_path,
+		if lookup { 'lookup' } else { 'config' }, inputs_path])
+	process.set_stdin_path(script_path)
 	process.set_redirect_stdio()
 	process.run()
 	output := process.stdout_slurp()

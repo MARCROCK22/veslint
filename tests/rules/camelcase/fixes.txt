@@ -708,14 +708,14 @@ tests/rules/camelcase/vue-ignore/cases.vue:10:79	camelcase	notCamelCase	Identifi
 tests/rules/camelcase/vue-ignore/cases.vue:11:1	camelcase	notCamelCase	Identifier 'some_global' is not in camel case.	end	11	12
 tests/rules/camelcase/vue-ignore/cases.vue:11:13	camelcase	notCamelCase	Identifier 'some_property' is not in camel case.	end	11	26
 tests/rules/camelcase/vue-ignore/cases.vue:11:29	camelcase	notCamelCase	Identifier 'undeclared_name' is not in camel case.	end	11	44
-tests/rules/camelcase/vue-separators/cases.vue:6:29	camelcase	notCamelCase	Identifier 'y_b' is not in camel case.	end	6	32
 tests/rules/camelcase/vue-separators/cases.vue:6:14	camelcase	notCamelCase	Identifier 'x_a' is not in camel case.	end	6	17
+tests/rules/camelcase/vue-separators/cases.vue:6:29	camelcase	notCamelCase	Identifier 'y_b' is not in camel case.	end	6	32
 tests/rules/camelcase/vue-separators/cases.vue:6:69	camelcase	notCamelCase	Identifier 'z_c' is not in camel case.	end	6	72
 tests/rules/camelcase/vue-separators/cases.vue:9:19	camelcase	notCamelCase	Identifier 'w_d' is not in camel case.	end	9	22
-tests/rules/camelcase/vue-separators/cases.vue:10:34	camelcase	notCamelCase	Identifier 'f_f' is not in camel case.	end	10	37
 tests/rules/camelcase/vue-separators/cases.vue:10:28	camelcase	notCamelCase	Identifier 'e_e' is not in camel case.	end	10	31
-tests/rules/camelcase/vue-separators/cases.vue:13:19	camelcase	notCamelCase	Identifier 'h_h' is not in camel case.	end	13	22
+tests/rules/camelcase/vue-separators/cases.vue:10:34	camelcase	notCamelCase	Identifier 'f_f' is not in camel case.	end	10	37
 tests/rules/camelcase/vue-separators/cases.vue:13:5	camelcase	notCamelCase	Identifier 'g_g' is not in camel case.	end	13	8
+tests/rules/camelcase/vue-separators/cases.vue:13:19	camelcase	notCamelCase	Identifier 'h_h' is not in camel case.	end	13	22
 tests/rules/camelcase/vue-template-first/cases.vue:6:10	camelcase	notCamelCase	Identifier 'z_z' is not in camel case.	end	6	13
 tests/rules/camelcase/vue-template-first/cases.vue:6:15	camelcase	notCamelCase	Identifier 'y_y' is not in camel case.	end	6	18
 tests/rules/camelcase/vue-template-first/cases.vue:8:7	camelcase	notCamelCase	Identifier 'first_name' is not in camel case.	end	8	17
