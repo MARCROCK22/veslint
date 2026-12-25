@@ -1,0 +1,737 @@
+a.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	2		end	3	1
+a.css:1:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	31	warning
+a.css:3:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	3	23	warning
+a.css:3:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	3	23
+a.css:3:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	23	warning
+a.css:3:9	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	11	13		end	3	22
+a.css:3:9	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	3	22	warning
+a.css:3:9	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	22	warning
+a.css:3:9	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	22	warning
+a.css:3:10	unicorn/no-missing-local-resource	missing	Resource `./theme.css` does not exist.	end	3	21
+a.css:4:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	4	39	warning
+a.css:4:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	4	39
+a.css:4:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	4	39	warning
+a.css:4:9	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	4	38	warning
+a.css:4:9	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	4	38	warning
+a.css:4:13	unicorn/prefer-https	prefer-https	Prefer HTTPS over HTTP.	fix	37	41	https	end	4	31
+a.css:5:1	css/no-invalid-at-rule-placement	invalidCharsetPlacement	@charset must be placed at the very beginning of the stylesheet, before any rules, comments, or whitespace.	end	5	17
+a.css:5:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	5	17	warning
+a.css:5:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	5	17	warning
+a.css:5:10	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf-8` over `utf8`.	suggestion	text-encoding-identifier/suggestion	Replace `utf8` with `utf-8`.	74	78	utf-8	end	5	16
+a.css:5:10	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	5	16	warning
+a.css:5:10	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	5	16	warning
+a.css:5:10	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	5	16	warning
+a.css:6:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	81	124	/*\nTODO [2000-01-01]: the api of the css\n*/	end	6	44
+a.css:6:27	unicorn/comment-content	comment-content	Prefer `API` over `api`.	fix	107	110	API	end	6	30
+a.css:7:1	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	125	151	/**\nWith asterisks.\n*/	end	9	4
+a.css:10:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	10	69
+a.css:10:1	unicorn/consistent-compound-words	consistent-compound-words/error	Prefer `website` over `webSite`.	end	10	9
+a.css:10:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	9	warning
+a.css:10:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	9	warning
+a.css:10:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	19	warning
+a.css:10:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	69	warning
+a.css:10:11	unicorn/name-replacements	replace	The identifier `btn_err` should be named `button_error`. A more descriptive name will do too.	end	10	19
+a.css:10:11	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	19	warning
+a.css:10:11	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	19	warning
+a.css:10:20	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	10	69	warning
+a.css:10:20	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	69	warning
+a.css:10:22	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	10	44	warning
+a.css:10:22	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	44	warning
+a.css:10:29	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	33	warning
+a.css:10:29	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	34	warning
+a.css:10:34	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	184	195		end	10	44
+a.css:10:46	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	10	66	warning
+a.css:10:46	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	66	warning
+a.css:10:58	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	10	61
+a.css:10:58	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	61	warning
+a.css:10:58	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	66	warning
+a.css:10:62	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	66	warning
+a.css:10:63	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	213	216	1	end	10	65
+a.css:11:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	11	6
+a.css:11:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	11	3	warning
+a.css:11:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	11	3	warning
+a.css:11:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	11	3	warning
+a.css:11:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	11	6	warning
+a.css:11:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	221	226		end	11	6
+a.css:11:3	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	11	6	warning
+a.css:11:3	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	11	6	warning
+a.css:11:4	unicorn/empty-brace-spaces	empty-brace-spaces	Do not add spaces between braces.	fix	224	225		end	11	5
+a.css:12:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	12	105	warning
+a.css:12:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	105	warning
+a.css:12:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	26	warning
+a.css:12:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	51	warning
+a.css:12:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	52	warning
+a.css:12:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	52	warning
+a.css:12:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	52	warning
+a.css:12:20	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	25	warning
+a.css:12:27	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	30	warning
+a.css:12:31	unicorn/no-conflicting-constraints	no-conflicting-constraints/css	Conflicting constraints for `width`: `(min-width: 600px)` and `(max-width: 500.0px)` cannot both be satisfied.	end	12	51
+a.css:12:31	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	51	warning
+a.css:12:43	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	50	warning
+a.css:12:46	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	269	274	500	end	12	48
+a.css:12:52	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	105	warning
+a.css:12:54	css/use-layers	missingLayer	Expected rule to be within a layer.	end	12	103
+a.css:12:54	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	61	warning
+a.css:12:54	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	61	warning
+a.css:12:54	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	61	warning
+a.css:12:54	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	103	warning
+a.css:12:62	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	12	103	warning
+a.css:12:62	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	103	warning
+a.css:12:64	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'padding-inline-start' instead of 'padding-left'.	suggestion	replaceWithLogicalProperty	Replace 'padding-left' with logical property 'padding-inline-start'.	290	302	padding-inline-start	end	12	83
+a.css:12:64	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	12	83	warning
+a.css:12:64	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	83	warning
+a.css:12:78	unicorn/number-literal-case	number-literal-case	Invalid number literal casing.	fix	304	307	1e3	end	12	81
+a.css:12:78	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	83	warning
+a.css:12:78	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	83	warning
+a.css:12:85	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `padding` overrides the previously declared `padding-left` property.	end	12	100
+a.css:12:85	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	12	100	warning
+a.css:12:85	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	100	warning
+a.css:12:94	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	100	warning
+a.css:12:94	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	100	warning
+a.css:12:97	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	320	324	0.5	end	12	98
+a.css:13:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	13	93
+a.css:13:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	2	warning
+a.css:13:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	10	warning
+a.css:13:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	10	warning
+a.css:13:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	93	warning
+a.css:13:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	10	warning
+a.css:13:11	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	13	93	warning
+a.css:13:11	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	93	warning
+a.css:13:13	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	13	31	warning
+a.css:13:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	31	warning
+a.css:13:22	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	353	362	"\\A9 \\41"	end	13	31
+a.css:13:22	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	353	362	"\\a9 A"	end	13	31
+a.css:13:22	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	13	31	warning
+a.css:13:22	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	31	warning
+a.css:13:22	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	31	warning
+a.css:13:33	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	13	63	warning
+a.css:13:33	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	63	warning
+a.css:13:45	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	380	382		end	13	63
+a.css:13:45	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	63	warning
+a.css:13:45	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	63	warning
+a.css:13:49	unicorn/no-missing-local-resource	missing	Resource `./missing.png` does not exist.	end	13	62
+a.css:13:65	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	396	401	inline-size	end	13	90
+a.css:13:65	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	13	90	warning
+a.css:13:65	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	90	warning
+a.css:13:72	unicorn/no-loss-of-precision	no-loss-of-precision	This numeric literal loses precision when represented as an IEEE 754 binary64 value.	end	13	90
+a.css:13:72	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	90	warning
+a.css:13:72	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	90	warning
+a.css:14:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	14	22	warning
+a.css:14:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	14	22	warning
+a.css:14:8	unicorn/name-replacements	replace	The identifier `btn` should be named `button`. A more descriptive name will do too.	end	14	11
+a.css:14:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	14	11	warning
+a.css:14:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	14	21	warning
+a.css:14:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	14	21	warning
+a.css:14:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	14	21	warning
+a.css:15:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	15	64	warning
+a.css:15:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	64	warning
+a.css:15:12	unicorn/name-replacements	replace	The identifier `err` should be named `error`. A more descriptive name will do too.	end	15	15
+a.css:15:12	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	15	warning
+a.css:15:12	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	15	warning
+a.css:15:16	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	64	warning
+a.css:15:18	css/use-layers	missingLayer	Expected rule to be within a layer.	end	15	62
+a.css:15:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	23	warning
+a.css:15:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	23	warning
+a.css:15:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	23	warning
+a.css:15:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	62	warning
+a.css:15:20	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	464	468	50	end	15	22
+a.css:15:24	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	15	62	warning
+a.css:15:24	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	62	warning
+a.css:15:26	unicorn/consistent-compound-words	consistent-compound-words/error	Prefer `--website` over `--webSite`.	end	15	35
+a.css:15:26	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	15	42	warning
+a.css:15:26	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	42	warning
+a.css:15:36	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	42	warning
+a.css:15:38	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	483	486	1	end	15	40
+a.css:15:44	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	15	59	warning
+a.css:15:44	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	59	warning
+a.css:15:55	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	15	59
+a.css:15:55	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	59	warning
+a.css:15:55	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	59	warning
+a.css:16:1	unicorn/no-adjacent-block-comments	no-adjacent-block-comments	Merge adjacent block comments.	fix	511	532	/*\nOne.\nTwo.\n*/	end	16	11
+a.css:16:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	511	521	/*\nOne.\n*/	end	16	11
+a.css:17:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	522	532	/*\nTwo.\n*/	end	17	11
+a.css:18:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	18	56
+a.css:18:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	2	warning
+a.css:18:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	2	warning
+a.css:18:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	2	warning
+a.css:18:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	56	warning
+a.css:18:3	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	18	56	warning
+a.css:18:3	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	56	warning
+a.css:18:5	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	18	16	warning
+a.css:18:5	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	16	warning
+a.css:18:5	css/no-invalid-properties	unknownProperty	Unknown property 'colour' found.	end	18	11
+a.css:18:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	16	warning
+a.css:18:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	16	warning
+a.css:18:18	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	18	53	warning
+a.css:18:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	53	warning
+a.css:18:30	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	53	warning
+a.css:18:30	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	53	warning
+a.css:18:40	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	573	575		end	18	49
+a.css:18:40	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	18	49	warning
+a.css:18:40	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	49	warning
+a.css:18:41	unicorn/no-missing-local-resource	missing	Resource `./x.png` does not exist.	end	18	48
+a.css:18:50	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	52	warning
+a.css:18:55	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	588	590		end	18	57	warning
+a.css:19:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	591	593	\t	end	19	3
+a.css:22:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	22	53
+a.css:22:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	2	warning
+a.css:22:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	2	warning
+a.css:22:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	2	warning
+a.css:22:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	53	warning
+a.css:22:3	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	22	53	warning
+a.css:22:3	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	53	warning
+a.css:22:5	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'margin-block-start' instead of 'margin-top'.	suggestion	replaceWithLogicalProperty	Replace 'margin-top' with logical property 'margin-block-start'.	618	628	margin-block-start	end	22	22
+a.css:22:5	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	22	22	warning
+a.css:22:5	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	22	warning
+a.css:22:17	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	22	warning
+a.css:22:17	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	22	warning
+a.css:22:18	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	630	633	1	end	22	20
+a.css:22:24	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `margin` overrides the previously declared `margin-top` property.	end	22	37
+a.css:22:24	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	22	37	warning
+a.css:22:24	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	37	warning
+a.css:22:32	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	37	warning
+a.css:22:32	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	37	warning
+a.css:22:33	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	645	648	1	end	22	35
+a.css:22:39	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	22	50	warning
+a.css:22:39	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	50	warning
+a.css:22:46	css/prefer-logical-properties	notLogicalValue	Expected logical value 'inline-start' instead of 'left'.	suggestion	replaceWithLogicalValue	Replace 'left' with logical value 'inline-start'.	659	663	inline-start	end	22	50
+a.css:22:46	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	50	warning
+a.css:22:46	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	50	warning
+a.css:23:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	23	31
+a.css:23:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	3	warning
+a.css:23:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	3	warning
+a.css:23:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	3	warning
+a.css:23:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	31	warning
+a.css:23:4	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	23	31	warning
+a.css:23:4	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	31	warning
+a.css:23:6	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	23	16	warning
+a.css:23:6	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	16	warning
+a.css:23:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	16	warning
+a.css:23:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	16	warning
+a.css:23:18	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	23	30	warning
+a.css:23:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	30	warning
+a.css:23:25	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	29	warning
+a.css:23:25	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	30	warning
+a.css:23:31	@stylistic/eol-last	missing	Newline required at end of file but not found.	fix	697	697	\n	warning
+comments.css:1:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	0	46	/*\nhttp://example.com is the url of the api\n*/	end	1	47
+comments.css:1:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	17	1	warning
+comments.css:1:4	unicorn/prefer-https	prefer-https	Prefer HTTPS over HTTP.	fix	3	7	https	end	1	22
+comments.css:1:30	unicorn/comment-content	comment-content	Prefer `URL` over `url`.	fix	29	32	URL	end	1	33
+comments.css:2:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	47	62	/*\nTODO: css\n*/	end	2	16
+comments.css:3:1	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	63	145	/**\nhttp://example.com\n- TODO: the xml that goes on\nin the next line.\n*/	end	7	4
+comments.css:4:4	unicorn/prefer-https	prefer-https	Prefer HTTPS over HTTP.	fix	70	74	https	end	4	22
+comments.css:5:16	unicorn/comment-content	comment-content	Prefer `XML` over `xml`.	fix	104	107	XML	end	5	19
+comments.css:8:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	8	39
+comments.css:8:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	8	2	warning
+comments.css:8:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	8	2	warning
+comments.css:8:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	8	2	warning
+comments.css:8:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	8	39	warning
+comments.css:8:3	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	8	39	warning
+comments.css:8:3	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	8	39	warning
+comments.css:8:5	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	8	15	warning
+comments.css:8:5	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	8	15	warning
+comments.css:8:12	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	8	15	warning
+comments.css:8:12	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	8	15	warning
+comments.css:8:20	unicorn/comment-content	comment-content	Prefer `CSS` over `css`.	fix	165	168	CSS	end	8	23
+comments.css:8:30	unicorn/comment-content	comment-content	Prefer `HTML` over `html`.	fix	175	179	HTML	end	8	34
+comments.css:9:-1	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.	end	9	21
+comments.css:12:1	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	260	273	/*\napi\n*/	end	14	4
+comments.css:13:4	unicorn/comment-content	comment-content	Prefer `API` over `api`.	fix	266	269	API	end	13	7
+comments.css:15:4	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.	fix	277	311	A comment that is wrapped by hand.	end	16	9
+comments.css:16:11	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	314	317		end	16	14	warning
+crlf.css:1:1	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	0	2	\n	end	2	1	warning
+crlf.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	4		end	3	1
+crlf.css:1:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	31	warning
+crlf.css:2:1	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	2	4	\n	end	3	1	warning
+crlf.css:3:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	3	23	warning
+crlf.css:3:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	3	23
+crlf.css:3:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	23	warning
+crlf.css:3:9	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	13	15		end	3	22
+crlf.css:3:9	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	3	22	warning
+crlf.css:3:9	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	22	warning
+crlf.css:3:9	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	22	warning
+crlf.css:3:10	unicorn/no-missing-local-resource	missing	Resource `./theme.css` does not exist.	end	3	21
+crlf.css:3:23	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	26	28	\n	end	4	1	warning
+crlf.css:4:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	4	39	warning
+crlf.css:4:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	4	39
+crlf.css:4:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	4	39	warning
+crlf.css:4:9	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	4	38	warning
+crlf.css:4:9	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	4	38	warning
+crlf.css:4:13	unicorn/prefer-https	prefer-https	Prefer HTTPS over HTTP.	fix	40	44	https	end	4	31
+crlf.css:4:39	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	66	68	\n	end	5	1	warning
+crlf.css:5:1	css/no-invalid-at-rule-placement	invalidCharsetPlacement	@charset must be placed at the very beginning of the stylesheet, before any rules, comments, or whitespace.	end	5	17
+crlf.css:5:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	5	17	warning
+crlf.css:5:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	5	17	warning
+crlf.css:5:10	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf-8` over `utf8`.	suggestion	text-encoding-identifier/suggestion	Replace `utf8` with `utf-8`.	78	82	utf-8	end	5	16
+crlf.css:5:10	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	5	16	warning
+crlf.css:5:10	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	5	16	warning
+crlf.css:5:10	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	5	16	warning
+crlf.css:5:17	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	84	86	\n	end	6	1	warning
+crlf.css:6:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	86	129	/*\r\nTODO [2000-01-01]: the api of the css\r\n*/	end	6	44
+crlf.css:6:27	unicorn/comment-content	comment-content	Prefer `API` over `api`.	fix	112	115	API	end	6	30
+crlf.css:6:44	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	129	131	\n	end	7	1	warning
+crlf.css:7:1	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	131	159	/**\r\nWith asterisks.\r\n*/	end	9	4
+crlf.css:7:4	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	134	136	\n	end	8	1	warning
+crlf.css:8:19	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	154	156	\n	end	9	1	warning
+crlf.css:9:4	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	159	161	\n	end	10	1	warning
+crlf.css:10:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	10	69
+crlf.css:10:1	unicorn/consistent-compound-words	consistent-compound-words/error	Prefer `website` over `webSite`.	end	10	9
+crlf.css:10:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	9	warning
+crlf.css:10:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	9	warning
+crlf.css:10:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	19	warning
+crlf.css:10:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	69	warning
+crlf.css:10:11	unicorn/name-replacements	replace	The identifier `btn_err` should be named `button_error`. A more descriptive name will do too.	end	10	19
+crlf.css:10:11	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	19	warning
+crlf.css:10:11	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	19	warning
+crlf.css:10:20	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	10	69	warning
+crlf.css:10:20	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	69	warning
+crlf.css:10:22	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	10	44	warning
+crlf.css:10:22	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	44	warning
+crlf.css:10:29	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	33	warning
+crlf.css:10:29	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	34	warning
+crlf.css:10:34	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	193	204		end	10	44
+crlf.css:10:46	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	10	66	warning
+crlf.css:10:46	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	66	warning
+crlf.css:10:58	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	10	61
+crlf.css:10:58	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	61	warning
+crlf.css:10:58	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	66	warning
+crlf.css:10:62	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	10	66	warning
+crlf.css:10:63	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	222	225	1	end	10	65
+crlf.css:10:69	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	229	231	\n	end	11	1	warning
+crlf.css:11:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	11	6
+crlf.css:11:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	11	3	warning
+crlf.css:11:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	11	3	warning
+crlf.css:11:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	11	3	warning
+crlf.css:11:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	11	6	warning
+crlf.css:11:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	231	236		end	11	6
+crlf.css:11:3	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	11	6	warning
+crlf.css:11:3	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	11	6	warning
+crlf.css:11:4	unicorn/empty-brace-spaces	empty-brace-spaces	Do not add spaces between braces.	fix	234	235		end	11	5
+crlf.css:11:6	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	236	238	\n	end	12	1	warning
+crlf.css:12:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	12	105	warning
+crlf.css:12:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	105	warning
+crlf.css:12:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	26	warning
+crlf.css:12:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	51	warning
+crlf.css:12:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	52	warning
+crlf.css:12:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	52	warning
+crlf.css:12:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	52	warning
+crlf.css:12:20	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	25	warning
+crlf.css:12:27	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	30	warning
+crlf.css:12:31	unicorn/no-conflicting-constraints	no-conflicting-constraints/css	Conflicting constraints for `width`: `(min-width: 600px)` and `(max-width: 500.0px)` cannot both be satisfied.	end	12	51
+crlf.css:12:31	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	51	warning
+crlf.css:12:43	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	50	warning
+crlf.css:12:46	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	280	285	500	end	12	48
+crlf.css:12:52	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	105	warning
+crlf.css:12:54	css/use-layers	missingLayer	Expected rule to be within a layer.	end	12	103
+crlf.css:12:54	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	61	warning
+crlf.css:12:54	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	61	warning
+crlf.css:12:54	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	61	warning
+crlf.css:12:54	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	103	warning
+crlf.css:12:62	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	12	103	warning
+crlf.css:12:62	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	103	warning
+crlf.css:12:64	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'padding-inline-start' instead of 'padding-left'.	suggestion	replaceWithLogicalProperty	Replace 'padding-left' with logical property 'padding-inline-start'.	301	313	padding-inline-start	end	12	83
+crlf.css:12:64	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	12	83	warning
+crlf.css:12:64	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	83	warning
+crlf.css:12:78	unicorn/number-literal-case	number-literal-case	Invalid number literal casing.	fix	315	318	1e3	end	12	81
+crlf.css:12:78	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	83	warning
+crlf.css:12:78	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	83	warning
+crlf.css:12:85	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `padding` overrides the previously declared `padding-left` property.	end	12	100
+crlf.css:12:85	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	12	100	warning
+crlf.css:12:85	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	100	warning
+crlf.css:12:94	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	100	warning
+crlf.css:12:94	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	12	100	warning
+crlf.css:12:97	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	331	335	0.5	end	12	98
+crlf.css:12:105	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	342	344	\n	end	13	1	warning
+crlf.css:13:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	13	93
+crlf.css:13:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	2	warning
+crlf.css:13:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	10	warning
+crlf.css:13:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	10	warning
+crlf.css:13:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	93	warning
+crlf.css:13:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	10	warning
+crlf.css:13:11	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	13	93	warning
+crlf.css:13:11	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	93	warning
+crlf.css:13:13	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	13	31	warning
+crlf.css:13:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	31	warning
+crlf.css:13:22	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	365	374	"\\A9 \\41"	end	13	31
+crlf.css:13:22	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	365	374	"\\a9 A"	end	13	31
+crlf.css:13:22	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	13	31	warning
+crlf.css:13:22	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	31	warning
+crlf.css:13:22	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	31	warning
+crlf.css:13:33	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	13	63	warning
+crlf.css:13:33	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	63	warning
+crlf.css:13:45	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	392	394		end	13	63
+crlf.css:13:45	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	63	warning
+crlf.css:13:45	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	63	warning
+crlf.css:13:49	unicorn/no-missing-local-resource	missing	Resource `./missing.png` does not exist.	end	13	62
+crlf.css:13:65	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	408	413	inline-size	end	13	90
+crlf.css:13:65	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	13	90	warning
+crlf.css:13:65	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	90	warning
+crlf.css:13:72	unicorn/no-loss-of-precision	no-loss-of-precision	This numeric literal loses precision when represented as an IEEE 754 binary64 value.	end	13	90
+crlf.css:13:72	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	90	warning
+crlf.css:13:72	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	13	90	warning
+crlf.css:13:93	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	436	438	\n	end	14	1	warning
+crlf.css:14:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	14	22	warning
+crlf.css:14:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	14	22	warning
+crlf.css:14:8	unicorn/name-replacements	replace	The identifier `btn` should be named `button`. A more descriptive name will do too.	end	14	11
+crlf.css:14:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	14	11	warning
+crlf.css:14:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	14	21	warning
+crlf.css:14:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	14	21	warning
+crlf.css:14:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	14	21	warning
+crlf.css:14:22	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	459	461	\n	end	15	1	warning
+crlf.css:15:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	15	64	warning
+crlf.css:15:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	64	warning
+crlf.css:15:12	unicorn/name-replacements	replace	The identifier `err` should be named `error`. A more descriptive name will do too.	end	15	15
+crlf.css:15:12	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	15	warning
+crlf.css:15:12	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	15	warning
+crlf.css:15:16	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	64	warning
+crlf.css:15:18	css/use-layers	missingLayer	Expected rule to be within a layer.	end	15	62
+crlf.css:15:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	23	warning
+crlf.css:15:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	23	warning
+crlf.css:15:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	23	warning
+crlf.css:15:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	62	warning
+crlf.css:15:20	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	478	482	50	end	15	22
+crlf.css:15:24	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	15	62	warning
+crlf.css:15:24	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	62	warning
+crlf.css:15:26	unicorn/consistent-compound-words	consistent-compound-words/error	Prefer `--website` over `--webSite`.	end	15	35
+crlf.css:15:26	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	15	42	warning
+crlf.css:15:26	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	42	warning
+crlf.css:15:36	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	42	warning
+crlf.css:15:38	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	497	500	1	end	15	40
+crlf.css:15:44	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	15	59	warning
+crlf.css:15:44	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	59	warning
+crlf.css:15:55	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	15	59
+crlf.css:15:55	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	59	warning
+crlf.css:15:55	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	15	59	warning
+crlf.css:15:64	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	524	526	\n	end	16	1	warning
+crlf.css:16:1	unicorn/no-adjacent-block-comments	no-adjacent-block-comments	Merge adjacent block comments.	fix	526	548	/*\r\nOne.\r\nTwo.\r\n*/	end	16	11
+crlf.css:16:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	526	536	/*\r\nOne.\r\n*/	end	16	11
+crlf.css:16:11	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	536	538	\n	end	17	1	warning
+crlf.css:17:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	538	548	/*\r\nTwo.\r\n*/	end	17	11
+crlf.css:17:11	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	548	550	\n	end	18	1	warning
+crlf.css:18:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	18	56
+crlf.css:18:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	2	warning
+crlf.css:18:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	2	warning
+crlf.css:18:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	2	warning
+crlf.css:18:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	56	warning
+crlf.css:18:3	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	18	56	warning
+crlf.css:18:3	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	56	warning
+crlf.css:18:5	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	18	16	warning
+crlf.css:18:5	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	16	warning
+crlf.css:18:5	css/no-invalid-properties	unknownProperty	Unknown property 'colour' found.	end	18	11
+crlf.css:18:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	16	warning
+crlf.css:18:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	16	warning
+crlf.css:18:18	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	18	53	warning
+crlf.css:18:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	53	warning
+crlf.css:18:30	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	53	warning
+crlf.css:18:30	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	53	warning
+crlf.css:18:40	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	590	592		end	18	49
+crlf.css:18:40	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	18	49	warning
+crlf.css:18:40	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	49	warning
+crlf.css:18:41	unicorn/no-missing-local-resource	missing	Resource `./x.png` does not exist.	end	18	48
+crlf.css:18:50	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	18	52	warning
+crlf.css:18:55	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	605	607		end	18	57	warning
+crlf.css:18:58	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	607	609	\n	end	19	1	warning
+crlf.css:19:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	609	611	\t	end	19	3
+crlf.css:19:5	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	613	615	\n	end	20	1	warning
+crlf.css:20:13	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	627	629	\n	end	21	1	warning
+crlf.css:21:5	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	633	635	\n	end	22	1	warning
+crlf.css:22:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	22	53
+crlf.css:22:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	2	warning
+crlf.css:22:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	2	warning
+crlf.css:22:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	2	warning
+crlf.css:22:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	53	warning
+crlf.css:22:3	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	22	53	warning
+crlf.css:22:3	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	53	warning
+crlf.css:22:5	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'margin-block-start' instead of 'margin-top'.	suggestion	replaceWithLogicalProperty	Replace 'margin-top' with logical property 'margin-block-start'.	639	649	margin-block-start	end	22	22
+crlf.css:22:5	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	22	22	warning
+crlf.css:22:5	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	22	warning
+crlf.css:22:17	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	22	warning
+crlf.css:22:17	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	22	warning
+crlf.css:22:18	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	651	654	1	end	22	20
+crlf.css:22:24	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `margin` overrides the previously declared `margin-top` property.	end	22	37
+crlf.css:22:24	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	22	37	warning
+crlf.css:22:24	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	37	warning
+crlf.css:22:32	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	37	warning
+crlf.css:22:32	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	37	warning
+crlf.css:22:33	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	666	669	1	end	22	35
+crlf.css:22:39	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	22	50	warning
+crlf.css:22:39	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	50	warning
+crlf.css:22:46	css/prefer-logical-properties	notLogicalValue	Expected logical value 'inline-start' instead of 'left'.	suggestion	replaceWithLogicalValue	Replace 'left' with logical value 'inline-start'.	680	684	inline-start	end	22	50
+crlf.css:22:46	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	50	warning
+crlf.css:22:46	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	22	50	warning
+crlf.css:22:53	@stylistic/linebreak-style	expectedLF	Expected linebreaks to be 'LF' but found 'CRLF'.	fix	687	689	\n	end	23	1	warning
+crlf.css:23:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	23	31
+crlf.css:23:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	3	warning
+crlf.css:23:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	3	warning
+crlf.css:23:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	3	warning
+crlf.css:23:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	31	warning
+crlf.css:23:4	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	23	31	warning
+crlf.css:23:4	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	31	warning
+crlf.css:23:6	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	23	16	warning
+crlf.css:23:6	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	16	warning
+crlf.css:23:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	16	warning
+crlf.css:23:13	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	16	warning
+crlf.css:23:18	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	23	30	warning
+crlf.css:23:18	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	30	warning
+crlf.css:23:25	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	29	warning
+crlf.css:23:25	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	23	30	warning
+crlf.css:23:31	@stylistic/eol-last	missing	Newline required at end of file but not found.	fix	719	719	\n	warning
+directives.css:1:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	1	38
+directives.css:2:13	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	49	52	1	end	2	15
+directives.css:2:30	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	68	69		end	2	31
+directives.css:3:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	3	64
+directives.css:3:1	eslint	warning	Unused eslint-enable directive (no matching eslint-disable directives were found for 'unicorn/no-zero-fractions').	fix	103	130		warning
+directives.css:3:36	@eslint-community/eslint-comments/no-unused-enable	unusedRule	'unicorn/no-zero-fractions' rule is re-enabled but it has not been disabled.	end	3	61
+directives.css:4:18	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	150	161		end	4	28
+directives.css:5:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	5	106
+directives.css:6:42	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	6	45	warning
+directives.css:7:-1	@eslint-community/eslint-comments/no-unlimited-disable	unexpected	Unexpected unlimited 'eslint-disable-next-line' comment. Specify some rule names to disable.	end	7	31
+directives.css:7:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	7	31
+directives.css:7:-1	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.	end	7	31
+directives.css:9:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'unicorn/no-transition-all').	fix	461	517	 	warning
+directives.css:10:13	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	529	532	1	end	10	15
+directives.css:11:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	11	47
+directives.css:11:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'unicorn/no-zero-fractions').	fix	537	583	 	warning
+directives.css:12:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	12	47
+directives.css:12:19	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'unicorn/no-zero-fractions' rule has been disabled already.	end	12	44
+directives.css:14:-1	@eslint-community/eslint-comments/no-aggregating-enable	aggregatingEnable	This `eslint-enable` comment affects 2 `eslint-disable` comments. An `eslint-enable` comment should be for an `eslint-disable` comment.	end	14	20
+directives.css:14:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	14	20
+directives.css:15:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	15	101
+directives.css:15:13	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	681	684	1	end	15	15
+directives.css:15:20	unicorn/unknown	error	Definition for rule 'unicorn/unknown' was not found.	end	15	101
+directives.css:15:20	unicorn/no-array-for-each	error	Definition for rule 'unicorn/no-array-for-each' was not found.	end	15	101
+directives.css:15:20	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-debugger').	fix	712	725		warning
+inline.css:1:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	1	84
+inline.css:2:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	2	61
+inline.css:3:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	3	53
+inline.css:3:1	unicorn/no-transition-all	error	Inline configuration for rule "unicorn/no-transition-all" is invalid:\n\tValue [1] should NOT have more than 0 items.\n	end	3	53
+inline.css:4:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	4	48
+inline.css:4:1	unicorn/no-array-for-each	error	Definition for rule 'unicorn/no-array-for-each' was not found.	end	4	48
+inline.css:5:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	5	101
+inline.css:5:1	unicorn/unknown	error	Definition for rule 'unicorn/unknown' was not found.	end	5	101
+inline.css:6:-1	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	6	52
+inline.css:7:12	unicorn/number-literal-case	number-literal-case	Invalid number literal casing.	fix	410	413	1e3	end	7	15
+inline.css:7:45	unicorn/relative-url-style	always	Add a `./` prefix to the relative URL.	fix	447	447	./	end	7	55
+inline.css:7:45	no-restricted-syntax	restrictedSyntax	Using 'Url' is not allowed.	end	7	55
+inline.css:7:69	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	7	72	warning
+inline.css:9:1	unicorn/indent	indent	Expected indentation of 4 spaces.	fix	478	479	    	end	9	2	warning
+options.css:1:9	unicorn/relative-url-style	always	Add a `./` prefix to the relative URL.	fix	9	9	./	end	1	17
+options.css:2:1	unicorn/id-match	notMatch	Identifier 'fooBar' does not match the pattern '^[a-z]+$'.	end	2	8
+options.css:2:20	unicorn/string-content	error	Prefer `yes` over `no`.	fix	37	41	"yes"	end	2	24
+options.css:2:125	unicorn/prefer-https	prefer-https	Prefer HTTPS over HTTP.	fix	142	146	https	end	2	143
+options.css:3:13	unicorn/comment-content	comment-content	Prefer `API` over `api`.	fix	178	181	API	end	3	16
+options.css:4:8	unicorn/comment-content	comment-content	Prefer `API` over `api`.	fix	192	195	API	end	4	11
+options.css:5:12	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.	suggestion	replace	Replace `&#169;` with `&copy;`.	210	216	&copy;	end	5	18
+options.css:5:32	unicorn/string-content	error	Prefer `yes` over `no`.	fix	230	241	"&#169; yes"	end	5	43
+options.css:5:33	unicorn/prefer-named-character-references	prefer-named-character-references	Prefer `&copy;` over `&#169;`.	suggestion	replace	Replace `&#169;` with `&copy;`.	231	237	&copy;	end	5	39
+order.css:1:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	1	19	warning
+order.css:1:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	1	19
+order.css:1:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	19	warning
+order.css:1:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	4	1	warning
+order.css:1:9	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	8	17	"a.css"	end	1	18
+order.css:1:9	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	1	18	warning
+order.css:1:9	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	18	warning
+order.css:1:9	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	18	warning
+order.css:1:19	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	1	42	warning
+order.css:1:19	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	1	42
+order.css:1:19	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	42	warning
+order.css:1:27	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	31	33		end	1	41
+order.css:1:27	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	41	warning
+order.css:1:27	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	41	warning
+order.css:1:42	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	1	80	warning
+order.css:1:42	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	1	80
+order.css:1:42	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	80	warning
+order.css:1:50	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	79	warning
+order.css:1:50	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	79	warning
+order.css:1:54	unicorn/prefer-https	prefer-https	Prefer HTTPS over HTTP.	fix	53	57	https	end	1	72
+order.css:1:80	css/use-layers	missingLayer	Expected rule to be within a layer.	end	1	172
+order.css:1:80	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	89	warning
+order.css:1:80	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	89	warning
+order.css:1:80	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	89	warning
+order.css:1:80	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	172	warning
+order.css:1:89	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	1	172	warning
+order.css:1:89	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	172	warning
+order.css:1:90	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	1	119	warning
+order.css:1:90	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	119	warning
+order.css:1:101	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	1	104
+order.css:1:101	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	104	warning
+order.css:1:101	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	109	warning
+order.css:1:105	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	109	warning
+order.css:1:106	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	104	107	1	end	1	108
+order.css:1:109	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	108	118		end	1	119
+order.css:1:120	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	119	124	inline-size	end	1	133
+order.css:1:120	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	1	133	warning
+order.css:1:120	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	133	warning
+order.css:1:126	unicorn/number-literal-case	number-literal-case	Invalid number literal casing.	fix	125	130	1.0e3	end	1	131
+order.css:1:126	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	133	warning
+order.css:1:126	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	133	warning
+order.css:1:127	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	125	130	1E3	end	1	129
+order.css:1:134	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	1	171	warning
+order.css:1:134	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	171	warning
+order.css:1:142	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	141	170	"\\A9 http://example.com/ \\41"	end	1	171
+order.css:1:142	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	141	170	"\\a9 http://example.com/ A"	end	1	171
+order.css:1:142	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	1	171	warning
+order.css:1:142	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	171	warning
+order.css:1:142	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	171	warning
+order.css:1:147	unicorn/prefer-https	prefer-https	Prefer HTTPS over HTTP.	fix	146	150	https	end	1	165
+order.css:1:172	css/use-layers	missingLayer	Expected rule to be within a layer.	end	1	184
+order.css:1:172	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	181	warning
+order.css:1:172	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	181	warning
+order.css:1:172	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	181	warning
+order.css:1:172	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	184	warning
+order.css:1:181	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	171	183		end	1	184
+order.css:1:181	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	1	184	warning
+order.css:1:181	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	1	184	warning
+order.css:1:182	unicorn/empty-brace-spaces	empty-brace-spaces	Do not add spaces between braces.	fix	181	182		end	1	183
+order.css:2:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	2	98	warning
+order.css:2:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	98	warning
+order.css:2:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	25	warning
+order.css:2:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	47	warning
+order.css:2:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	47	warning
+order.css:2:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	47	warning
+order.css:2:8	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	47	warning
+order.css:2:19	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	24	warning
+order.css:2:20	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	202	205	2	end	2	22
+order.css:2:26	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	29	warning
+order.css:2:30	unicorn/no-conflicting-constraints	no-conflicting-constraints/css	Conflicting constraints for `width`: `(min-width:2.0PX)` and `(max-width:1.0PX)` cannot both be satisfied.	end	2	47
+order.css:2:30	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	47	warning
+order.css:2:41	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	46	warning
+order.css:2:42	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	224	227	1	end	2	44
+order.css:2:47	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	98	warning
+order.css:2:48	css/use-layers	missingLayer	Expected rule to be within a layer.	end	2	97
+order.css:2:48	unicorn/name-replacements	replace	The identifier `btn` should be named `button`. A more descriptive name will do too.	end	2	52
+order.css:2:48	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	52	warning
+order.css:2:48	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	52	warning
+order.css:2:48	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	52	warning
+order.css:2:48	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	97	warning
+order.css:2:52	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	2	97	warning
+order.css:2:52	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	97	warning
+order.css:2:53	unicorn/name-replacements	replace	The identifier `--btn` should be named `--button`. A more descriptive name will do too.	end	2	58
+order.css:2:53	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	2	64	warning
+order.css:2:53	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	64	warning
+order.css:2:59	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	64	warning
+order.css:2:60	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	242	245	1	end	2	62
+order.css:2:65	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	2	81	warning
+order.css:2:65	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	81	warning
+order.css:2:76	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	259	264	"\\A9"	end	2	81
+order.css:2:76	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	81	warning
+order.css:2:82	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	2	96	warning
+order.css:2:82	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	96	warning
+order.css:2:93	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	2	96
+order.css:2:93	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	96	warning
+order.css:2:93	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	2	96	warning
+order.css:3:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	3	75
+order.css:3:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	2	warning
+order.css:3:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	2	warning
+order.css:3:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	2	warning
+order.css:3:1	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	75	warning
+order.css:3:2	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block' is not allowed.	end	3	75	warning
+order.css:3:2	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	75	warning
+order.css:3:3	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'padding-inline-start' instead of 'padding-left'.	suggestion	replaceWithLogicalProperty	Replace 'padding-left' with logical property 'padding-inline-start'.	284	296	padding-inline-start	end	3	31
+order.css:3:3	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	3	31	warning
+order.css:3:3	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	31	warning
+order.css:3:16	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	21	warning
+order.css:3:16	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	21	warning
+order.css:3:17	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	297	300	1	end	3	19
+order.css:3:21	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	302	312		end	3	31
+order.css:3:32	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `padding` overrides the previously declared `padding-left` property.	end	3	55
+order.css:3:32	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	3	55	warning
+order.css:3:32	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	55	warning
+order.css:3:40	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	45	warning
+order.css:3:40	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	45	warning
+order.css:3:41	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	321	324	1	end	3	43
+order.css:3:45	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	326	336		end	3	55
+order.css:3:56	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'padding-inline-start' instead of 'padding-left'.	suggestion	replaceWithLogicalProperty	Replace 'padding-left' with logical property 'padding-inline-start'.	337	349	padding-inline-start	end	3	74
+order.css:3:56	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	3	74	warning
+order.css:3:56	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	74	warning
+order.css:3:69	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	74	warning
+order.css:3:69	no-restricted-syntax	restrictedSyntax	Using '*:exit' is not allowed.	end	3	74	warning
+order.css:3:70	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	350	353	1	end	3	72
+order.css:3:78	unicorn/prefer-https	prefer-https	Prefer HTTPS over HTTP.	fix	359	363	https	end	3	96
+order.css:3:97	unicorn/comment-content	comment-content	Prefer `API` over `api`.	fix	378	381	API	end	3	100
+order.css:3:106	unicorn/comment-content	comment-content	Prefer `API` over `api`.	fix	387	390	API	end	3	109
+reversed.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	2		end	3	1
+reversed.css:3:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	3	23	warning
+reversed.css:3:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	3	23
+reversed.css:3:9	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	11	13		end	3	22
+reversed.css:3:9	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	3	22	warning
+reversed.css:3:10	unicorn/no-missing-local-resource	missing	Resource `./theme.css` does not exist.	end	3	21
+reversed.css:4:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	4	39	warning
+reversed.css:4:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	4	39
+reversed.css:4:9	no-restricted-syntax	restrictedSyntax	Using 'Url:exit' is not allowed.	end	4	38	warning
+reversed.css:4:13	unicorn/prefer-https	prefer-https	Prefer HTTPS over HTTP.	fix	37	41	https	end	4	31
+reversed.css:5:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	5	17	warning
+reversed.css:5:1	css/no-invalid-at-rule-placement	invalidCharsetPlacement	@charset must be placed at the very beginning of the stylesheet, before any rules, comments, or whitespace.	end	5	17
+reversed.css:5:10	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf-8` over `utf8`.	suggestion	text-encoding-identifier/suggestion	Replace `utf8` with `utf-8`.	74	78	utf-8	end	5	16
+reversed.css:5:10	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	5	16	warning
+reversed.css:6:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	81	124	/*\nTODO [2000-01-01]: the api of the css\n*/	end	6	44
+reversed.css:6:27	unicorn/comment-content	comment-content	Prefer `API` over `api`.	fix	107	110	API	end	6	30
+reversed.css:7:1	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	125	151	/**\nWith asterisks.\n*/	end	9	4
+reversed.css:10:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	10	69
+reversed.css:10:1	unicorn/consistent-compound-words	consistent-compound-words/error	Prefer `website` over `webSite`.	end	10	9
+reversed.css:10:11	unicorn/name-replacements	replace	The identifier `btn_err` should be named `button_error`. A more descriptive name will do too.	end	10	19
+reversed.css:10:22	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	10	44	warning
+reversed.css:10:34	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	184	195		end	10	44
+reversed.css:10:46	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	10	66	warning
+reversed.css:10:58	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	10	61
+reversed.css:10:63	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	213	216	1	end	10	65
+reversed.css:11:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	11	6
+reversed.css:11:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	221	226		end	11	6
+reversed.css:11:4	unicorn/empty-brace-spaces	empty-brace-spaces	Do not add spaces between braces.	fix	224	225		end	11	5
+reversed.css:12:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	12	105	warning
+reversed.css:12:31	unicorn/no-conflicting-constraints	no-conflicting-constraints/css	Conflicting constraints for `width`: `(min-width: 600px)` and `(max-width: 500.0px)` cannot both be satisfied.	end	12	51
+reversed.css:12:46	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	269	274	500	end	12	48
+reversed.css:12:54	css/use-layers	missingLayer	Expected rule to be within a layer.	end	12	103
+reversed.css:12:64	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	12	83	warning
+reversed.css:12:64	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'padding-inline-start' instead of 'padding-left'.	suggestion	replaceWithLogicalProperty	Replace 'padding-left' with logical property 'padding-inline-start'.	290	302	padding-inline-start	end	12	83
+reversed.css:12:78	unicorn/number-literal-case	number-literal-case	Invalid number literal casing.	fix	304	307	1e3	end	12	81
+reversed.css:12:85	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `padding` overrides the previously declared `padding-left` property.	end	12	100
+reversed.css:12:85	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	12	100	warning
+reversed.css:12:97	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	320	324	0.5	end	12	98
+reversed.css:13:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	13	93
+reversed.css:13:13	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	13	31	warning
+reversed.css:13:22	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	353	362	"\\a9 A"	end	13	31
+reversed.css:13:22	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	353	362	"\\A9 \\41"	end	13	31
+reversed.css:13:22	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	13	31	warning
+reversed.css:13:33	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	13	63	warning
+reversed.css:13:45	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	380	382		end	13	63
+reversed.css:13:45	no-restricted-syntax	restrictedSyntax	Using 'Url:exit' is not allowed.	end	13	63	warning
+reversed.css:13:49	unicorn/no-missing-local-resource	missing	Resource `./missing.png` does not exist.	end	13	62
+reversed.css:13:65	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	13	90	warning
+reversed.css:13:65	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	396	401	inline-size	end	13	90
+reversed.css:13:72	unicorn/no-loss-of-precision	no-loss-of-precision	This numeric literal loses precision when represented as an IEEE 754 binary64 value.	end	13	90
+reversed.css:14:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	14	22	warning
+reversed.css:14:8	unicorn/name-replacements	replace	The identifier `btn` should be named `button`. A more descriptive name will do too.	end	14	11
+reversed.css:15:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule' is not allowed.	end	15	64	warning
+reversed.css:15:12	unicorn/name-replacements	replace	The identifier `err` should be named `error`. A more descriptive name will do too.	end	15	15
+reversed.css:15:18	css/use-layers	missingLayer	Expected rule to be within a layer.	end	15	62
+reversed.css:15:20	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	464	468	50	end	15	22
+reversed.css:15:26	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	15	42	warning
+reversed.css:15:26	unicorn/consistent-compound-words	consistent-compound-words/error	Prefer `--website` over `--webSite`.	end	15	35
+reversed.css:15:38	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	483	486	1	end	15	40
+reversed.css:15:44	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	15	59	warning
+reversed.css:15:55	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	15	59
+reversed.css:16:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	511	521	/*\nOne.\n*/	end	16	11
+reversed.css:16:1	unicorn/no-adjacent-block-comments	no-adjacent-block-comments	Merge adjacent block comments.	fix	511	532	/*\nOne.\nTwo.\n*/	end	16	11
+reversed.css:17:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	522	532	/*\nTwo.\n*/	end	17	11
+reversed.css:18:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	18	56
+reversed.css:18:5	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	18	16	warning
+reversed.css:18:5	css/no-invalid-properties	unknownProperty	Unknown property 'colour' found.	end	18	11
+reversed.css:18:18	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	18	53	warning
+reversed.css:18:40	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.	end	18	49	warning
+reversed.css:18:40	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	573	575		end	18	49
+reversed.css:18:41	unicorn/no-missing-local-resource	missing	Resource `./x.png` does not exist.	end	18	48
+reversed.css:18:55	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	588	590		end	18	57	warning
+reversed.css:19:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	591	593	\t	end	19	3
+reversed.css:22:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	22	53
+reversed.css:22:5	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	22	22	warning
+reversed.css:22:5	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'margin-block-start' instead of 'margin-top'.	suggestion	replaceWithLogicalProperty	Replace 'margin-top' with logical property 'margin-block-start'.	618	628	margin-block-start	end	22	22
+reversed.css:22:18	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	630	633	1	end	22	20
+reversed.css:22:24	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `margin` overrides the previously declared `margin-top` property.	end	22	37
+reversed.css:22:24	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	22	37	warning
+reversed.css:22:33	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	645	648	1	end	22	35
+reversed.css:22:39	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	22	50	warning
+reversed.css:22:46	css/prefer-logical-properties	notLogicalValue	Expected logical value 'inline-start' instead of 'left'.	suggestion	replaceWithLogicalValue	Replace 'left' with logical value 'inline-start'.	659	663	inline-start	end	22	50
+reversed.css:23:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	23	31
+reversed.css:23:6	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	23	16	warning
+reversed.css:23:18	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.	end	23	30	warning

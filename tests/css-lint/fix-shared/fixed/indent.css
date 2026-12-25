@@ -1,0 +1,14 @@
+a {
+	color: red;
+	& b {
+		width: 1px; /*
+      a comment
+      */
+	}
+	}
+/*
+One line.
+*/
+	@media print {
+c { background: url("yes.png"), url(x.png) }
+}

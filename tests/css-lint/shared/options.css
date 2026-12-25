@@ -1,0 +1,5 @@
+@import "no.css";
+.fooBar { content: "no"; background: url(no.png), url({{ x }}.png), url(http://example.org/), url(http://ignored.com/), url(http://example.com/); }
+/* keep the api */
+/* the api */
+[title="no &#169;"] { content: "&#169; no"; }

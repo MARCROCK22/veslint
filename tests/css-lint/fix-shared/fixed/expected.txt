@@ -1,0 +1,94 @@
+a.css:1:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	1	21
+a.css:1:10	unicorn/no-missing-local-resource	missing	Resource `theme.css` does not exist.	end	1	19
+a.css:2:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	2	40
+a.css:3:1	css/no-invalid-at-rule-placement	invalidCharsetPlacement	@charset must be placed at the very beginning of the stylesheet, before any rules, comments, or whitespace.	end	3	17
+a.css:3:10	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf-8` over `utf8`.	suggestion	text-encoding-identifier/suggestion	Replace `utf8` with `utf-8`.	71	75	utf-8	end	3	16
+a.css:10:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	10	67
+a.css:10:1	unicorn/consistent-compound-words	consistent-compound-words/error	Prefer `website` over `webSite`.	end	10	9
+a.css:10:11	unicorn/name-replacements	replace	The identifier `btn_err` should be named `button_error`. A more descriptive name will do too.	end	10	19
+a.css:10:34	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	177	188		end	10	44
+a.css:10:58	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	10	61
+a.css:11:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	11	5
+a.css:11:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	212	216		end	11	5
+a.css:12:31	unicorn/no-conflicting-constraints	no-conflicting-constraints/css	Conflicting constraints for `width`: `(min-width: 600px)` and `(max-width: 500px)` cannot both be satisfied.	end	12	49
+a.css:12:52	css/use-layers	missingLayer	Expected rule to be within a layer.	end	12	100
+a.css:12:62	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'padding-inline-start' instead of 'padding-left'.	suggestion	replaceWithLogicalProperty	Replace 'padding-left' with logical property 'padding-inline-start'.	278	290	padding-inline-start	end	12	81
+a.css:12:83	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `padding` overrides the previously declared `padding-left` property.	end	12	97
+a.css:13:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	13	89
+a.css:13:47	unicorn/no-missing-local-resource	missing	Resource `missing.png` does not exist.	end	13	58
+a.css:13:61	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	379	384	inline-size	end	13	86
+a.css:13:68	unicorn/no-loss-of-precision	no-loss-of-precision	This numeric literal loses precision when represented as an IEEE 754 binary64 value.	end	13	86
+a.css:14:8	unicorn/name-replacements	replace	The identifier `btn` should be named `button`. A more descriptive name will do too.	end	14	11
+a.css:15:12	unicorn/name-replacements	replace	The identifier `err` should be named `error`. A more descriptive name will do too.	end	15	15
+a.css:15:18	css/use-layers	missingLayer	Expected rule to be within a layer.	end	15	58
+a.css:15:24	unicorn/consistent-compound-words	consistent-compound-words/error	Prefer `--website` over `--webSite`.	end	15	33
+a.css:15:51	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	15	55
+a.css:20:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	20	54
+a.css:20:5	css/no-invalid-properties	unknownProperty	Unknown property 'colour' found.	end	20	11
+a.css:20:41	unicorn/no-missing-local-resource	missing	Resource `x.png` does not exist.	end	20	46
+a.css:24:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	24	49
+a.css:24:5	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'margin-block-start' instead of 'margin-top'.	suggestion	replaceWithLogicalProperty	Replace 'margin-top' with logical property 'margin-block-start'.	586	596	margin-block-start	end	24	20
+a.css:24:22	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `margin` overrides the previously declared `margin-top` property.	end	24	33
+a.css:24:42	css/prefer-logical-properties	notLogicalValue	Expected logical value 'inline-start' instead of 'left'.	suggestion	replaceWithLogicalValue	Replace 'left' with logical value 'inline-start'.	623	627	inline-start	end	24	46
+a.css:25:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	25	31
+bom.css:1:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	1	36
+bom.css:1:5	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	4	9	inline-size	end	1	15
+empty.css:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.	end	1	1
+indent.css:1:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	8	3
+indent.css:3:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	7	3
+indent.css:4:3	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	26	31	inline-size	end	4	13
+indent.css:13:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	13	45
+indent.css:13:22	unicorn/no-missing-local-resource	missing	Resource `yes.png` does not exist.	end	13	29
+indent.css:13:37	unicorn/no-missing-local-resource	missing	Resource `x.png` does not exist.	end	13	42
+line-breaks.css:1:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	1	21
+line-breaks.css:1:10	unicorn/no-missing-local-resource	missing	Resource `theme.css` does not exist.	end	1	19
+line-breaks.css:2:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	2	40
+line-breaks.css:3:1	css/no-invalid-at-rule-placement	invalidCharsetPlacement	@charset must be placed at the very beginning of the stylesheet, before any rules, comments, or whitespace.	end	3	17
+line-breaks.css:3:10	unicorn/text-encoding-identifier-case	text-encoding-identifier/error	Prefer `utf-8` over `utf8`.	suggestion	text-encoding-identifier/suggestion	Replace `utf8` with `utf-8`.	71	75	utf-8	end	3	16
+line-breaks.css:10:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	10	67
+line-breaks.css:10:1	unicorn/consistent-compound-words	consistent-compound-words/error	Prefer `website` over `webSite`.	end	10	9
+line-breaks.css:10:11	unicorn/name-replacements	replace	The identifier `btn_err` should be named `button_error`. A more descriptive name will do too.	end	10	19
+line-breaks.css:10:34	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	177	188		end	10	44
+line-breaks.css:10:58	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	10	61
+line-breaks.css:11:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	11	5
+line-breaks.css:11:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	212	216		end	11	5
+line-breaks.css:12:31	unicorn/no-conflicting-constraints	no-conflicting-constraints/css	Conflicting constraints for `width`: `(min-width: 600px)` and `(max-width: 500px)` cannot both be satisfied.	end	12	49
+line-breaks.css:12:52	css/use-layers	missingLayer	Expected rule to be within a layer.	end	12	100
+line-breaks.css:12:62	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'padding-inline-start' instead of 'padding-left'.	suggestion	replaceWithLogicalProperty	Replace 'padding-left' with logical property 'padding-inline-start'.	278	290	padding-inline-start	end	12	81
+line-breaks.css:12:83	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `padding` overrides the previously declared `padding-left` property.	end	12	97
+line-breaks.css:13:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	13	89
+line-breaks.css:13:47	unicorn/no-missing-local-resource	missing	Resource `missing.png` does not exist.	end	13	58
+line-breaks.css:13:61	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	379	384	inline-size	end	13	86
+line-breaks.css:13:68	unicorn/no-loss-of-precision	no-loss-of-precision	This numeric literal loses precision when represented as an IEEE 754 binary64 value.	end	13	86
+line-breaks.css:14:8	unicorn/name-replacements	replace	The identifier `btn` should be named `button`. A more descriptive name will do too.	end	14	11
+line-breaks.css:15:12	unicorn/name-replacements	replace	The identifier `err` should be named `error`. A more descriptive name will do too.	end	15	15
+line-breaks.css:15:18	css/use-layers	missingLayer	Expected rule to be within a layer.	end	15	58
+line-breaks.css:15:24	unicorn/consistent-compound-words	consistent-compound-words/error	Prefer `--website` over `--webSite`.	end	15	33
+line-breaks.css:15:51	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - rem.	end	15	55
+line-breaks.css:20:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	20	54
+line-breaks.css:20:5	css/no-invalid-properties	unknownProperty	Unknown property 'colour' found.	end	20	11
+line-breaks.css:20:41	unicorn/no-missing-local-resource	missing	Resource `x.png` does not exist.	end	20	46
+line-breaks.css:24:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	24	49
+line-breaks.css:24:5	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'margin-block-start' instead of 'margin-top'.	suggestion	replaceWithLogicalProperty	Replace 'margin-top' with logical property 'margin-block-start'.	586	596	margin-block-start	end	24	20
+line-breaks.css:24:22	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `margin` overrides the previously declared `margin-top` property.	end	24	33
+line-breaks.css:24:42	css/prefer-logical-properties	notLogicalValue	Expected logical value 'inline-start' instead of 'left'.	suggestion	replaceWithLogicalValue	Replace 'left' with logical value 'inline-start'.	623	627	inline-start	end	24	46
+line-breaks.css:25:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	25	31
+order.css:1:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	1	17
+order.css:1:17	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	1	56
+order.css:1:56	css/use-layers	missingLayer	Expected rule to be within a layer.	end	1	143
+order.css:1:77	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	1	80
+order.css:1:83	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	82	92		end	1	93
+order.css:1:94	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	93	98	inline-size	end	1	105
+order.css:1:143	css/use-layers	missingLayer	Expected rule to be within a layer.	end	1	154
+order.css:1:152	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	142	153		end	1	154
+order.css:2:28	unicorn/no-conflicting-constraints	no-conflicting-constraints/css	Conflicting constraints for `width`: `(min-width:2PX)` and `(max-width:1PX)` cannot both be satisfied.	end	2	43
+order.css:2:44	css/use-layers	missingLayer	Expected rule to be within a layer.	end	2	91
+order.css:2:44	unicorn/name-replacements	replace	The identifier `btn` should be named `button`. A more descriptive name will do too.	end	2	48
+order.css:2:49	unicorn/name-replacements	replace	The identifier `--btn` should be named `--button`. A more descriptive name will do too.	end	2	54
+order.css:2:87	unicorn/no-transition-all	no-transition-all	Do not use `all` as a transition property.	end	2	90
+order.css:3:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	3	69
+order.css:3:3	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'padding-inline-start' instead of 'padding-left'.	suggestion	replaceWithLogicalProperty	Replace 'padding-left' with logical property 'padding-inline-start'.	248	260	padding-inline-start	end	3	29
+order.css:3:19	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	264	274		end	3	29
+order.css:3:30	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `padding` overrides the previously declared `padding-left` property.	end	3	51
+order.css:3:41	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	286	296		end	3	51
+order.css:3:52	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'padding-inline-start' instead of 'padding-left'.	suggestion	replaceWithLogicalProperty	Replace 'padding-left' with logical property 'padding-inline-start'.	297	309	padding-inline-start	end	3	68

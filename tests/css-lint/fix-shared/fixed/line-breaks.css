@@ -1,0 +1,25 @@
+@import "theme.css";
+@import url(https://example.com/a.css);
+@charset "utf8";
+/*
+TODO [2000-01-01]: the API of the CSS
+*/
+/**
+With asterisks.
+*/
+.webSite, #btn_err { color: #ABC !important; transition: all 1s; }
+.a{}
+@media (min-width: 600px) and (max-width: 500px) { .fooBar { padding-left: 1e3px; padding: 0.5px; } }
+a::before { content: "\A9 A"; background: url(missing.png); width: 9007199254740993px; }
+@layer btn, fileName;
+@keyframes err { 50% { --webSite: 1px; font-size: 12px; } }
+/*
+One.
+Two.
+*/
+b { colour: red; background: image-set("x.png" 1x); }
+	/*
+  A comment.
+  */
+c { margin-top: 1px; margin: 1px; float: left; }
+	d { color: red; color: blue }

@@ -1,0 +1,4 @@
+a.css:1:13	unicorn/no-zero-fractions	zero-fraction	Don't use a zero fraction in the number.	fix	11	14	1	end	1	15
+a.css:1:19	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	19	20		end	1	20	warning
+sub/b.css:1:19	@stylistic/no-trailing-spaces	trailingSpace	Trailing spaces not allowed.	fix	19	20		end	1	20	warning
+sub/b.css:2:14	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.	fix	34	39	"\\A9"	end	2	19
