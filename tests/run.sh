@@ -290,7 +290,8 @@ check_rule() { # directory of the rule
 		lint_cases "$rule" "${cases[@]}" || code=$?
 		extra_args=()
 		message_paths "$rule" "$TMP/$out.out"
-		if [[ $code -eq 1 ]] && diff -u <(root_paths "$rule" "$dir/fixes.txt") <(root_paths "$rule" "$TMP/$out.out"); then
+		if { [[ $code -eq 1 ]] || [[ $code -eq 0 && ! -s $dir/fixes.txt ]]; } &&
+			diff -u <(root_paths "$rule" "$dir/fixes.txt") <(root_paths "$rule" "$TMP/$out.out"); then
 			ok "rule $rule: fixes and suggestions"
 		else
 			ko "rule $rule with --fixes (code $code)"
