@@ -1429,6 +1429,7 @@ pub const unicorn_prefer_options_parameter = 'unicorn/prefer-options-parameter'
 pub const unicorn_no_object_as_default_parameter = 'unicorn/no-object-as-default-parameter'
 pub const unicorn_no_unnecessary_parameters = 'unicorn/no-unnecessary-parameters'
 pub const unicorn_no_unnecessary_default_arguments = 'unicorn/no-unnecessary-default-arguments'
+pub const unicorn_no_unnecessary_polyfills = 'unicorn/no-unnecessary-polyfills'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1902,7 +1903,7 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_try_complexity, unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
 	unicorn_no_invalid_argument_count, unicorn_prefer_options_parameter,
 	unicorn_no_object_as_default_parameter, unicorn_no_unnecessary_parameters,
-	unicorn_no_unnecessary_default_arguments]
+	unicorn_no_unnecessary_default_arguments, unicorn_no_unnecessary_polyfills]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2289,7 +2290,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
 	unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
 	unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
-	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter]
+	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter,
+	unicorn_no_unnecessary_polyfills]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3726,6 +3728,7 @@ pub const default_options = {
 	unicorn_no_object_as_default_parameter:                 '[]'
 	unicorn_no_unnecessary_parameters:                      '[{"minimumCallCount":2}]'
 	unicorn_no_unnecessary_default_arguments:               '[]'
+	unicorn_no_unnecessary_polyfills:                       '[{}]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5369,6 +5372,7 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_object_as_default_parameter { unoadp_messages }
 		unicorn_no_unnecessary_parameters { unparams_messages }
 		unicorn_no_unnecessary_default_arguments { unuda_messages }
+		unicorn_no_unnecessary_polyfills { unnup_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9953,6 +9957,9 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		unicorn_no_unnecessary_default_arguments {
 			return c.lint_unicorn_no_unnecessary_default_arguments(root, abs_path, mut stats)!
 		}
+		unicorn_no_unnecessary_polyfills {
+			return c.lint_unicorn_no_unnecessary_polyfills(root, abs_path, mut stats)!
+		}
 		else { return error('unknown rule: ${rule}') }
 	}
 }
@@ -10110,6 +10117,8 @@ mut:
 	// rea_versions are the versions of React installed for each folder.
 	file_rea     &ReaFile = unsafe { nil }
 	rea_versions map[string]string
+	// unnup is what unicorn/no-unnecessary-polyfills has read of its data, kept for the whole run.
+	unnup &UnnupData = unsafe { nil }
 	// file_jxa is what the `jsx-a11y/*` rules share of the file (jsx_a11y_utils.v), built on first
 	// use.
 	file_jxa &JxaFile = unsafe { nil }

@@ -11,7 +11,16 @@
 	run();
 	(async () => {})();
 	promise.catch(use);
+	async function loadCached(): Promise<string> {
+		return 'cached';
+	}
+	let hotfixesPromise = $state(loadCached());
 </script>
 
 <button onclick={() => run()}>{promise.then(use)}</button>
 {run()}
+
+{#await hotfixesPromise}
+	fetching...
+{/await}
+{#await loadCached() then text}{text}{/await}
