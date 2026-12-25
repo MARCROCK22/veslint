@@ -412,7 +412,7 @@ fn (p Place) after(text string) Place {
 fn (l &Lexer) mismatch(syntax string, operand Operand, tokens []Token) MatchResult {
 	none_ := &Node(unsafe { nil })
 	longest := l.matcher.longest
-	bad := if longest < tokens.len && tokens[longest].node != operand.node {
+	bad := if longest < tokens.len && !same_node(tokens[longest].node, operand.node) {
 		tokens[longest].node
 	} else {
 		none_
@@ -426,7 +426,7 @@ fn (l &Lexer) mismatch(syntax string, operand Operand, tokens []Token) MatchResu
 			length = token.value.len
 			offset = written.len
 		}
-		if bad != none_ && token.node == bad {
+		if bad != none_ && same_node(token.node, bad) {
 			if i <= longest {
 				entries++
 			} else {

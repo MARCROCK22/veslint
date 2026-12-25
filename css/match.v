@@ -469,7 +469,7 @@ fn (m &Matcher) has_property(node &Node, name string) bool {
 				open.pop()
 			}
 			.token {
-				if m.tokens[item.token].node == node {
+				if same_node(m.tokens[item.token].node, node) {
 					return open.any(it.kind == .property && it.name == name)
 				}
 			}

@@ -19,11 +19,27 @@ struct CssNipDeclaration {
 mut:
 	value_parts    []string
 	function_parts [][]string
-	// segments are the nodes the parts of the rebuilt value come from.
-	segments    map[string]&Node
+	// segments are the parts of the rebuilt value with the nodes they come from; of two with the same
+	// text, the last one counts.
+	segments    []CssNipSegment
 	skipped     bool
 	substituted bool
 	resolved    map[string]string // the values of the variables seen so far
+}
+
+struct CssNipSegment {
+	text string
+	node &Node
+}
+
+// source_of is the node a part of the rebuilt value comes from.
+fn (d &CssNipDeclaration) source_of(text string) ?&Node {
+	for i := d.segments.len - 1; i >= 0; i-- {
+		if d.segments[i].text == text {
+			return d.segments[i].node
+		}
+	}
+	return none
 }
 
 // CssNipVariables are the custom properties declared so far.
@@ -39,6 +55,9 @@ fn (mut f CssFile) no_invalid_properties() ! {
 		src: f.src
 	}
 	mut declarations := []&CssNipDeclaration{}
+	plain := &CssNipDeclaration{
+		plain: true
+	}
 	mut depth := 0 // the blocks of rules around the node
 	for i, step in f.steps {
 		node := step.node
@@ -51,9 +70,7 @@ fn (mut f CssFile) no_invalid_properties() ! {
 				continue
 			}
 			if !step.leaves {
-				declarations << &CssNipDeclaration{
-					plain: !f.nip_has_var(i)
-				}
+				declarations << if f.nip_has_var(i) { &CssNipDeclaration{} } else { plain }
 				continue
 			}
 			f.at(i, '03Rule > Block Declaration')
@@ -107,11 +124,11 @@ fn (mut f CssFile) no_invalid_properties() ! {
 			if state.function_parts.len > 0 {
 				state.function_parts[state.function_parts.len - 1] << text
 			}
-			state.segments[text] = node
+			state.segments << CssNipSegment{text, node}
 		} else if css_is(node.parent, .value) && css_is(node.parent.parent, .declaration) {
 			text := js_trim(f.text(node))
 			state.value_parts << text
-			state.segments[text] = node
+			state.segments << CssNipSegment{text, node}
 		}
 	}
 }
@@ -119,7 +136,7 @@ fn (mut f CssFile) no_invalid_properties() ! {
 // nip_has_var: there is a `var()` in the declaration the traversal enters at a step.
 fn (f &CssFile) nip_has_var(step int) bool {
 	declaration := f.steps[step].node
-	for i := step + 1; f.steps[i].node != declaration; i++ {
+	for i := step + 1; !css.same_node(f.steps[i].node, declaration); i++ {
 		node := f.steps[i].node
 		if node.kind == .function && node.name.len == 3 && node.name.to_lower() == 'var' {
 			return true
@@ -133,10 +150,10 @@ fn (f &CssFile) nip_has_var(step int) bool {
 fn (mut f CssFile) nip_var(node &Node, mut state CssNipDeclaration, variables CssNipVariables, allow_unknown bool) (string, bool) {
 	name := node.children[0]
 	if name.name in variables.values {
-		mut seen := map[string]bool{}
+		mut seen := []string{}
 		value := variables.resolve(name.name, mut state.resolved, mut seen) or { '' }
 		if value != '' {
-			state.segments[value] = node
+			state.segments << CssNipSegment{value, node}
 			return value, true
 		}
 	}
@@ -145,12 +162,12 @@ fn (mut f CssFile) nip_var(node &Node, mut state CssNipDeclaration, variables Cs
 		if fallback.kind != .raw {
 			return '', true
 		}
-		mut seen := map[string]bool{}
+		mut seen := []string{}
 		value := variables.resolve_fallback(js_trim(fallback.value), mut state.resolved, mut seen) or {
 			''
 		}
 		if value != '' {
-			state.segments[value] = node
+			state.segments << CssNipSegment{value, node}
 			return value, true
 		}
 	}
@@ -208,7 +225,7 @@ fn (mut f CssFile) nip_check(node &Node, state &CssNipDeclaration, mut variables
 				}
 			}
 			if state.substituted {
-				f.report_node(state.segments[wrong] or { node.first }, problem)
+				f.report_node(state.source_of(wrong) or { node.first }, problem)
 			} else {
 				f.report(problem, node.first.start, result.start, result.end)
 			}
@@ -228,11 +245,11 @@ fn (mut f CssFile) nip_check(node &Node, state &CssNipDeclaration, mut variables
 
 // resolve ports resolveVariable: the value of a variable, following the ones it names and then their
 // fallbacks, the last one first.
-fn (v &CssNipVariables) resolve(name string, mut cache map[string]string, mut seen map[string]bool) ?string {
+fn (v &CssNipVariables) resolve(name string, mut cache map[string]string, mut seen []string) ?string {
 	mut fallbacks := []string{}
 	mut current := name
 	for current !in seen {
-		seen[current] = true
+		seen << current
 		if current in cache {
 			return cache[current]
 		}
@@ -256,7 +273,7 @@ fn (v &CssNipVariables) resolve(name string, mut cache map[string]string, mut se
 }
 
 // resolve_fallback ports resolveFallback: the text itself, or the first value its `var()` have.
-fn (v &CssNipVariables) resolve_fallback(text string, mut cache map[string]string, mut seen map[string]bool) ?string {
+fn (v &CssNipVariables) resolve_fallback(text string, mut cache map[string]string, mut seen []string) ?string {
 	candidates := css_var_fallbacks(text)
 	if candidates.len == 0 {
 		return text

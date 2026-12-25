@@ -265,6 +265,10 @@ fn js_string_to_number(s string) f64 {
 
 // js_trim removes JavaScript's white space and line terminators from both ends.
 fn js_trim(s string) string {
+	// Between two ASCII characters that are not white space there is nothing to remove.
+	if s.len == 0 || (is_ascii_mark(s[0]) && is_ascii_mark(s[s.len - 1])) {
+		return s
+	}
 	runes := s.runes()
 	mut start := 0
 	mut end := runes.len
@@ -275,6 +279,11 @@ fn js_trim(s string) string {
 		end--
 	}
 	return runes[start..end].string()
+}
+
+@[inline]
+fn is_ascii_mark(c u8) bool {
+	return c > ` ` && c < 0x7F
 }
 
 fn is_js_space(r rune) bool {
