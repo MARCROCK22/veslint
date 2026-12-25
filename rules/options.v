@@ -149,6 +149,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		no_explicit_any { nea_options(options)! }
 		unicorn_prefer_single_call { upsg_options(options)! }
 		unicorn_no_immediate_mutation { unim_options(options)! }
+		unicorn_no_useless_spread { unus_options(options)! }
+		unicorn_custom_error_definition { ucedf_options(options)! }
 		unicorn_prefer_export_from { upef_options(options)! }
 		unicorn_relative_url_style { rus_options(options)! }
 		stylistic_array_bracket_spacing { sabs_options(options)! }
