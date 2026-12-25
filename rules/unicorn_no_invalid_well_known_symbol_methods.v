@@ -187,6 +187,6 @@ fn (mut c Checker) uniwk_has_promise_type(t &estree.EsTree, function int, abs_pa
 		return false
 	}
 	typ := c.return_type(signature.id) or { return false }
-	kind := c.unc_promise_kind(t, function, typ) or { return false }
+	kind := c.unc_promise_kind(typ) or { return false }
 	return kind == .target
 }

@@ -1207,7 +1207,7 @@ fn (mut c Checker) unc_has_custom_signature(typ TypeResponse) !bool {
 
 // unc_promise_kind ports isPromiseType: .target for a promise, .non_target for a type that is not one,
 // .unknown for a type nothing is known of or a union of both.
-fn (mut c Checker) unc_promise_kind(t &estree.EsTree, node int, typ TypeResponse) !UnbKind {
+fn (mut c Checker) unc_promise_kind(typ TypeResponse) !UnbKind {
 	if unc_is_unknown_type(typ) {
 		return .unknown
 	}
@@ -1215,7 +1215,7 @@ fn (mut c Checker) unc_promise_kind(t &estree.EsTree, node int, typ TypeResponse
 	if non_nullable.flags & type_flag_union != 0 {
 		mut kinds := []UnbKind{}
 		for member in c.members_of(non_nullable)! {
-			kinds << c.unc_promise_kind(t, node, member)!
+			kinds << c.unc_promise_kind(member)!
 		}
 		return if kinds.all(it == .target) {
 			UnbKind.target
@@ -1225,52 +1225,61 @@ fn (mut c Checker) unc_promise_kind(t &estree.EsTree, node int, typ TypeResponse
 			UnbKind.unknown
 		}
 	}
-	at := c.symbol_location(t.ts_node(node) or { return .unknown })
-	return if c.unc_has_promised_type(non_nullable, at)! { .target } else { .non_target }
+	return if c.unc_has_promised_type(non_nullable)! { .target } else { .non_target }
 }
 
-// unc_has_promised_type tells whether checker.getPromisedTypeOfPromise(type) gives a type: `then` has a
-// signature whose first parameter, without null and undefined, can be called.
-fn (mut c Checker) unc_has_promised_type(typ TypeResponse, at SymbolLocation) !bool {
+// unc_has_promised_type tells whether checker.getPromisedTypeOfPromise(type) gives a type.
+fn (mut c Checker) unc_has_promised_type(typ TypeResponse) !bool {
+	return c.unc_promise_callbacks(typ)!.len > 0
+}
+
+// unc_promise_callbacks are the types of the first parameter of `then`, all its signatures together,
+// without null and undefined, when getPromisedTypeOfPromise takes the type for a promise: each one can
+// be called (a union has the signatures all its members have). None when it does not.
+fn (mut c Checker) unc_promise_callbacks(typ TypeResponse) ![]TypeResponse {
 	if typ.flags & type_flag_any != 0 {
-		return false
+		return []
 	}
 	// A primitive with a `then` is not unwrapped.
 	base := c.constrained(typ)!
 	primitive := type_flag_primitive | type_flag_never
 	if base.flags & type_flag_intersection != 0 {
 		if c.members_of(base)!.any(it.flags & primitive != 0) {
-			return false
+			return []
 		}
 	} else if c.constituents(base)!.all(it.flags & primitive != 0) {
-		return false
+		return []
 	}
 	then := c.property(c.apparent_of(typ)!, 'then')!
 	if then.is_null() {
-		return false
+		return []
 	}
-	for signature in c.signatures_of(c.symbol_type_at(then, at)!, signature_kind_call)! {
-		parameters := c.signature_parameters(signature)!
-		if parameters.len == 0 {
+	mut callbacks := []TypeResponse{}
+	for signature in c.signatures_of(c.symbol_type(then.id)!, signature_kind_call)! {
+		if c.signature_parameters(signature)!.len == 0 {
 			continue
 		}
-		callback := c.unc_non_nullable_type(c.parameter_type_at(parameters[0], at)!)!
+		callback := c.unc_non_nullable_type(c.client.parameter_type(c.snapshot, c.project, signature.id, 0)!)!
 		if callback.flags & type_flag_any != 0 {
-			return false
+			return []
 		}
 		for part in c.constituents(callback)! {
-			if c.signatures_of(part, signature_kind_call)!.len > 0 {
-				return true
+			if part.flags & type_flag_never != 0 {
+				continue
 			}
+			if c.signatures_of(part, signature_kind_call)!.len == 0 {
+				return []
+			}
+			callbacks << part
 		}
 	}
-	return false
+	return callbacks
 }
 
 // unc_is_known_non_promise ports isKnownNonPromise: false without type information.
 fn (mut c Checker) unc_is_known_non_promise(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
 	typ := c.unb_type_of(t, node, ctx.abs_path, mut ctx.stats) or { return false }
-	return c.unc_promise_kind(t, node, typ) or { UnbKind.unknown } == .non_target
+	return c.unc_promise_kind(typ) or { UnbKind.unknown } == .non_target
 }
 
 // ---- text and tokens

@@ -49,8 +49,9 @@ fn (mut c Checker) lint_import_x_no_unassigned_import(root C.vt_node, abs_path s
 			}
 			source = ix_source_value(t, node)
 		} else {
+			// An expression of a Svelte template is in no statement for ESLint.
 			place = prm_child(t, node, .expression)
-			if !ix_is_static_require(t, place) {
+			if !ix_is_static_require(t, place) || c.svelte_wrapper_es_statement(t, node) {
 				continue
 			}
 			args := t.list(place, .arguments) or { continue }

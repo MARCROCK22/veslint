@@ -48,8 +48,8 @@ const schema_rule_keywords = ['type', '\$comment', 'maximum', 'exclusiveMaximum'
 const schema_number_rules = ['maximum', 'minimum', 'exclusiveMaximum', 'exclusiveMinimum']
 const schema_string_rules = ['maxLength', 'minLength', 'pattern']
 const schema_array_rules = ['maxItems', 'minItems', 'items', 'uniqueItems']
-const schema_object_rules = ['maxProperties', 'minProperties', 'required', 'dependencies', 'properties',
-	'additionalProperties', 'patternProperties']
+const schema_object_rules = ['maxProperties', 'minProperties', 'required', 'dependencies',
+	'propertyNames', 'properties', 'additionalProperties', 'patternProperties']
 const schema_any_rules = ['const', 'enum', 'not', 'anyOf', 'oneOf', 'allOf', 'if']
 
 // rule_options_problems validates the options of a ported rule like ESLint does, under the
@@ -685,8 +685,8 @@ fn (mut v SchemaValidator) unique_items_rule(s map[string]json2.Any, data json2.
 	return false
 }
 
-// object_rules are maxProperties, minProperties (lib/dot/_limitProperties.jst), required and
-// properties.
+// object_rules are maxProperties, minProperties (lib/dot/_limitProperties.jst), required,
+// dependencies, propertyNames and properties.
 fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, composite bool) bool {
 	object := data.as_map()
 	if limit := schema_number(s, 'maxProperties') {
@@ -725,6 +725,18 @@ fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, 
 	for name, sub in schema_map(s, 'dependencies') {
 		if name in object && schema_has_rules(sub) && !v.validate(sub, data, composite) {
 			return false
+		}
+	}
+	// lib/dot/propertyNames.jst: each name against the schema, as a composite rule; the errors of
+	// the first one that does not fit are followed by one of the object.
+	if names := s['propertyNames'] {
+		if schema_has_rules(names) {
+			for key in js_object_keys(object) {
+				if !v.validate(names, json2.Any(key), true) {
+					v.add('propertyNames', "property name '${key}' is invalid", data)
+					return false
+				}
+			}
 		}
 	}
 	if 'properties' !in s && 'additionalProperties' !in s && 'patternProperties' !in s {

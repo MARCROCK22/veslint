@@ -13,9 +13,9 @@
 
 }
 var old = 1;
-function Not_camel (Some_arg: number): number {
+function Not_camel (Some_argument: number): number {
 
-    return Some_arg;
+    return Some_argument;
 
 }
 </script>
