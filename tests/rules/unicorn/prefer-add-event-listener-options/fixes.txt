@@ -1,0 +1,7 @@
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:6:44	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: true}` over `true`.	fix	159	163	{capture: true}	end	6	48
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:7:44	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: false}` over `false`.	fix	209	214	{capture: false}	end	7	49
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:8:45	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: true}` over `true`.	fix	261	265	{capture: true}	end	8	49
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:9:57	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: false}` over `false`.	fix	325	330	{capture: false}	end	9	62
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:10:45	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: true}` over `true`.	fix	389	393	{capture: true}	end	10	49
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:12:43	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: true}` over `true`.	fix	508	512	{capture: true}	end	12	47
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:13:4	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: false}` over `false`.	fix	518	523	{capture: false}	end	13	9

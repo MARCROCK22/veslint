@@ -1,0 +1,60 @@
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:8:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onclick`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:10:26	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `ondblclick`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:11:10	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onauxclick`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:12:24	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onkeydown`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:13:13	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onkeyup`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:14:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onkeypress`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:15:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onfocus`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:16:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onblur`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:17:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onmouseup`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:18:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `oncopy`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:19:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `oncut`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:20:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onanimationstart`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:21:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onwebkitTransitionEnd`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:22:25	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onpaste`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:22:58	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onreset`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:23:12	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onsubmit`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:24:41	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onselect`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:25:36	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `oninput`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:26:13	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onload`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:27:13	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onload`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:28:34	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onwheel`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:29:23	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onscroll`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:32:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `ondrag`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:33:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `ondragend`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:34:37	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `ondragenter`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:35:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `ondragleave`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:36:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `removeEventListener` over `ondragover`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:37:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `removeEventListener` over `ondragstart`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:38:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `removeEventListener` over `ondrop`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:39:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `removeEventListener` over `onpointerdown`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:40:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `removeEventListener` over `onpointerup`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:41:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `removeEventListener` over `onpointermove`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:42:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onpointerout`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:43:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onpointerover`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:44:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onpointerenter`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:44:34	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onpointerleave`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:45:24	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onplay`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:46:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onpause`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:47:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onplaying`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:48:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onprogress`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:49:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onseeked`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:50:22	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onseeking`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:51:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onstalled`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:52:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onsuspend`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:53:8	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onmessage`. Note that there is difference between `SharedWorker#onmessage` and `SharedWorker#addEventListener('message')`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:54:8	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onerror`. Note that there is difference between `{window,element}.onerror` and `{window,element}.addEventListener('error')`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:55:8	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onbeforeunload`. Use `event.preventDefault(); event.returnValue = 'foo'` to trigger the prompt.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:56:8	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onbeforeunload`. Use `event.preventDefault(); event.returnValue = 'foo'` to trigger the prompt.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:57:8	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onbeforeunload`. Use `event.preventDefault(); event.returnValue = 'foo'` to trigger the prompt.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:58:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `ontoggle`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:59:38	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `removeEventListener` over `ontoggle`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:63:23	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onclick`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:63:48	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onclick`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:64:15	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `removeEventListener` over `onclick`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:68:6	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onbeforeunload`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:69:12	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onbeforeunload`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:70:37	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `ontimeupdate`.
+tests/rules/unicorn/prefer-add-event-listener/cases.ts:71:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onvolumechange`.
+tests/rules/unicorn/prefer-add-event-listener/excluded/cases.ts:4:9	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onclick`.
+tests/rules/unicorn/prefer-add-event-listener/excluded/cases.ts:6:10	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onkeyup`.

@@ -1,0 +1,7 @@
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:6:44	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: true}` over `true`.
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:7:44	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: false}` over `false`.
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:8:45	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: true}` over `true`.
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:9:57	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: false}` over `false`.
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:10:45	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: true}` over `true`.
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:12:43	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: true}` over `true`.
+tests/rules/unicorn/prefer-add-event-listener-options/cases.ts:13:4	unicorn/prefer-add-event-listener-options	prefer-add-event-listener-options	Prefer `{capture: false}` over `false`.

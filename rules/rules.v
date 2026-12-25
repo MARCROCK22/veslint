@@ -1171,6 +1171,14 @@ pub const stylistic_padded_blocks = '@stylistic/padded-blocks'
 pub const stylistic_padding_line_between_statements = '@stylistic/padding-line-between-statements'
 pub const stylistic_wrap_iife = '@stylistic/wrap-iife'
 pub const stylistic_wrap_regex = '@stylistic/wrap-regex'
+pub const unicorn_prefer_add_event_listener = 'unicorn/prefer-add-event-listener'
+pub const unicorn_prefer_add_event_listener_options = 'unicorn/prefer-add-event-listener-options'
+pub const unicorn_no_invalid_remove_event_listener = 'unicorn/no-invalid-remove-event-listener'
+pub const unicorn_no_late_current_target_access = 'unicorn/no-late-current-target-access'
+pub const unicorn_no_late_event_control = 'unicorn/no-late-event-control'
+pub const unicorn_no_prevent_default_in_passive_listener = 'unicorn/no-prevent-default-in-passive-listener'
+pub const unicorn_require_passive_events = 'unicorn/require-passive-events'
+pub const unicorn_prefer_abort_signal_timeout = 'unicorn/prefer-abort-signal-timeout'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1539,7 +1547,10 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex]
+	stylistic_wrap_regex, unicorn_prefer_add_event_listener, unicorn_prefer_add_event_listener_options,
+	unicorn_no_invalid_remove_event_listener, unicorn_no_late_current_target_access,
+	unicorn_no_late_event_control, unicorn_no_prevent_default_in_passive_listener,
+	unicorn_require_passive_events, unicorn_prefer_abort_signal_timeout]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1865,7 +1876,9 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex]
+	stylistic_wrap_regex, unicorn_prefer_add_event_listener, unicorn_prefer_add_event_listener_options,
+	unicorn_no_invalid_remove_event_listener, unicorn_no_prevent_default_in_passive_listener,
+	unicorn_require_passive_events, unicorn_prefer_abort_signal_timeout]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3043,6 +3056,14 @@ pub const default_options = {
 	stylistic_padding_line_between_statements:              '[]'
 	stylistic_wrap_iife:                                    '["outside",{"functionPrototypeMethods":false}]'
 	stylistic_wrap_regex:                                   '[]'
+	unicorn_prefer_add_event_listener:                      '[{"excludedPackages":["koa","sax"]}]'
+	unicorn_prefer_add_event_listener_options:              '[]'
+	unicorn_no_invalid_remove_event_listener:               '[]'
+	unicorn_no_late_current_target_access:                  '[]'
+	unicorn_no_late_event_control:                          '[]'
+	unicorn_no_prevent_default_in_passive_listener:         '[]'
+	unicorn_require_passive_events:                         '[]'
+	unicorn_prefer_abort_signal_timeout:                    '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4414,6 +4435,14 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_padding_line_between_statements { spls_messages }
 		stylistic_wrap_iife { swif_messages }
 		stylistic_wrap_regex { swrx_messages }
+		unicorn_prefer_add_event_listener { unevael_messages }
+		unicorn_prefer_add_event_listener_options { unevaelo_messages }
+		unicorn_no_invalid_remove_event_listener { unevirel_messages }
+		unicorn_no_late_current_target_access { unevlcta_messages }
+		unicorn_no_late_event_control { unevlec_messages }
+		unicorn_no_prevent_default_in_passive_listener { unevpdpl_messages }
+		unicorn_require_passive_events { unevrpe_messages }
+		unicorn_prefer_abort_signal_timeout { unevast_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8255,6 +8284,30 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		stylistic_wrap_regex {
 			return c.lint_stylistic_wrap_regex(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_add_event_listener {
+			return c.lint_unicorn_prefer_add_event_listener(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_add_event_listener_options {
+			return c.lint_unicorn_prefer_add_event_listener_options(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_remove_event_listener {
+			return c.lint_unicorn_no_invalid_remove_event_listener(root, abs_path, mut stats)!
+		}
+		unicorn_no_late_current_target_access {
+			return c.lint_unicorn_no_late_current_target_access(root, abs_path, mut stats)!
+		}
+		unicorn_no_late_event_control {
+			return c.lint_unicorn_no_late_event_control(root, abs_path, mut stats)!
+		}
+		unicorn_no_prevent_default_in_passive_listener {
+			return c.lint_unicorn_no_prevent_default_in_passive_listener(root, abs_path, mut stats)!
+		}
+		unicorn_require_passive_events {
+			return c.lint_unicorn_require_passive_events(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_abort_signal_timeout {
+			return c.lint_unicorn_prefer_abort_signal_timeout(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
