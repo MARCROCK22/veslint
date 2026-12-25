@@ -13,6 +13,7 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8', newline='\n')
 veslint, work = os.path.abspath(sys.argv[1]), os.path.realpath(sys.argv[2])
+os.makedirs(work, exist_ok=True)
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(os.path.dirname(here))
 env = {**os.environ, 'VESLINT_CONFIG_CACHE': '0', 'VESLINT_ESLINT_DIR': os.path.join(root, 'build/upstream/css-deps')}

@@ -48,7 +48,7 @@ else
 fi
 
 while [[ $(gh api "repos/$repository/actions/runs/$run" -q .status 2> /dev/null || true) != completed ]]; do
-	sleep 15
+	sleep 30
 done
 conclusion=$(gh api "repos/$repository/actions/runs/$run" -q .conclusion)
 # The log and the patch of the last run of the branch stay there.
