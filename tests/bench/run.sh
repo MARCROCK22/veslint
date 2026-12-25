@@ -61,7 +61,7 @@ export OXLINT_TSGOLINT_PATH=$BENCH/node_modules/@oxlint-tsgolint/linux-x64/tsgol
 # resolved configuration, so the timed runs (after hyperfine's warmup) reuse it, as an editor or a
 # second run does.
 export VESLINT_ESLINT_DIR=$ROOT/build/eval/spider-byte
-mkdir -p "$OUT"
+mkdir -p "$OUT" "$BENCH/projects"
 
 # The configurations of each set of rules, one per tool.
 for set in syntactic floating typed; do
@@ -129,7 +129,7 @@ stylesheets() {
 	[[ -d $from ]] || { echo "build/upstream/css-corpus is missing: tests/oracles/setup.sh css-corpus" >&2; exit 2; }
 	DIR=$BENCH/projects/stylesheets
 	rm -rf "$DIR/src"
-	(cd "$from" && find . -name '*.css' -not -name '*.min.css' -not -path './postcss-parser-tests/*') | while read -r file; do
+	(cd "$from" && find . -type f -name '*.css' -not -name '*.min.css' -not -path './postcss-parser-tests/*') | while read -r file; do
 		mkdir -p "$DIR/src/$(dirname "$file")"
 		cp "$from/$file" "$DIR/src/$file"
 	done
@@ -175,7 +175,7 @@ sources() {
 	zod) find src -name '*.ts' -not -name '*.test.ts' -not -path '*/tests/*' -not -path '*/benchmarks/*' | LC_ALL=C sort ;;
 	recharts) find src \( -name '*.ts' -o -name '*.tsx' \) -not -name '*.d.ts' | LC_ALL=C sort ;;
 	typescript) find src -name '*.ts' -not -path 'src/lib/*' -not -name '*.d.ts' | LC_ALL=C sort ;;
-	stylesheets) find src -name '*.css' | LC_ALL=C sort ;;
+	stylesheets) find src -type f -name '*.css' | LC_ALL=C sort ;;
 	esac
 }
 
