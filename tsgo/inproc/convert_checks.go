@@ -30,17 +30,32 @@ type VeslintDiagnostic struct {
 // exportTypeEquals is `export type =`, which TypeScript 6 reads as an export without its names.
 var exportTypeEquals = regexp.MustCompile(`^export\s+type\s*=`)
 
+// What TypeScript 6 takes for a `reference` directive (tripleSlashXMLCommentStartRegEx), and the
+// arguments that make it a valid one (getNamedArgRegEx), with the white space of JavaScript's `\s`.
+const pragmaSpace = `[\s\v\x{a0}\x{feff}\x{2028}\x{2029}\p{Zs}]`
+
+var referenceDirective = regexp.MustCompile(`^///` + pragmaSpace + `*<(?i:reference)` + pragmaSpace + `.*?/>`)
+var referenceArgument = regexp.MustCompile(`(?i)` + pragmaSpace + `(?:(?:types|lib|path)` + pragmaSpace + `*=` + pragmaSpace +
+	`*(?:'[^']*'|"[^"]*")|no-default-lib` + pragmaSpace + `*=` + pragmaSpace + `*(?-i:'true'|"true"))`)
+
 // syntaxErrors are the errors of `file`, the first of which is ESLint's "Parsing error": the parse
 // diagnostics in the order the parser reported them (typescript-estree throws the first, which is
 // not always the first of the text), or else the first error of the conversion to ESTree. None for a
 // file ESLint's parser takes. 7.1's "Use 'with' instead of 'assert'" (2880) for `import … assert
-// {…}` is not one of TypeScript 6 (typescript-estree's), and the AST is the same.
+// {…}` is not one of TypeScript 6 (typescript-estree's), and the AST is the same. Neither is "Invalid
+// 'reference' directive syntax" (1084) for a comment TypeScript 6 does not take for a directive
+// (`/// <reference/>`), or takes for a valid one (`/// <reference a types="b" />`).
 func syntaxErrors(file *ast.SourceFile) []VeslintDiagnostic {
 	var out []VeslintDiagnostic
 	for _, d := range file.Diagnostics() {
 		if d.Code() == 1128 {
 			if at := exportTypeEquals.FindStringIndex(file.Text()[d.Pos():]); at != nil {
 				out = append(out, VeslintDiagnostic{Code: 1005, Pos: d.Pos() + at[1] - 1, Message: "'{' expected."})
+				continue
+			}
+		}
+		if d.Code() == 1084 {
+			if comment := file.Text()[d.Pos():d.End()]; !referenceDirective.MatchString(comment) || referenceArgument.MatchString(comment) {
 				continue
 			}
 		}

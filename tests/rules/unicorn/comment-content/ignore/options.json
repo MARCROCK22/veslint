@@ -1,0 +1,1 @@
+[{"ignore": ["\\bapi\\b", "prefix", "my-json", {"regexp": "keep this [a-z]+", "flags": "i"}, {"regexp": "the xml", "flags": "g"}, {"regexp": " css", "flags": "y"}, {"regexp": "", "flags": "u"}]}]

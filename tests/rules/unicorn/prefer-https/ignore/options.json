@@ -1,0 +1,1 @@
+[{"ignore": ["http://a.com", "http://b.com/path", {"regexp": "^http://c\\.com/x$", "flags": ""}, {"regexp": "D\\.COM$", "flags": "gi"}, {"regexp": "d$", "flags": "y"}]}]

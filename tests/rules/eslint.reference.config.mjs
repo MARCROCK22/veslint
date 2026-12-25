@@ -50,6 +50,15 @@ const ported = fs
 const withCss = ported
   .filter(rule => rule.startsWith('css/'))
   .map(rule => ({ files: [`**/rules/${rule}/**/cases.css`], plugins, language: 'css/css', rules: { [rule]: 'error' } }));
+// The rules of @eslint-community/eslint-plugin-eslint-comments and unicorn/no-abusive-eslint-disable report
+// the directive comments themselves (an unused `eslint-enable`, a duplicate `eslint-disable`…): ESLint's own
+// reports of unused directives are off on their fixtures, as in the RuleTester of the plugins' tests, and
+// tests/run.sh and tools/lab/run.sh run veslint on them the same way.
+const linterOptionsOf = rule =>
+  rule.startsWith('@eslint-community/eslint-comments/') || rule === 'unicorn/no-abusive-eslint-disable'
+    ? { linterOptions: { reportUnusedDisableDirectives: 'off' } }
+    : {};
+
 const withDefaults = ported.filter(rule => !rule.startsWith('css/')).flatMap(rule => [
   {
     files: [`**/rules/${rule}/**/cases.ts`, `**/rules/${rule}/**/cases.tsx`],
@@ -59,11 +68,7 @@ const withDefaults = ported.filter(rule => !rule.startsWith('css/')).flatMap(rul
     },
     plugins,
     rules: { [rule]: 'error' },
-    // The rules of @eslint-community/eslint-plugin-eslint-comments report the directive comments
-    // themselves (an unused `eslint-enable`, a duplicate `eslint-disable`…): ESLint's own reports of
-    // unused directives are off on their fixtures, as in the RuleTester of the plugin's tests, and
-    // tests/run.sh runs veslint on them the same way.
-    ...(rule.startsWith('@eslint-community/eslint-comments/') ? { linterOptions: { reportUnusedDisableDirectives: 'off' } } : {}),
+    ...linterOptionsOf(rule),
   },
   {
     files: [`**/rules/${rule}/**/cases.vue`],
@@ -72,6 +77,7 @@ const withDefaults = ported.filter(rule => !rule.startsWith('css/')).flatMap(rul
       parserOptions: { parser: tseslint.parser, projectService: true, tsconfigRootDir: import.meta.dirname, extraFileExtensions: ['.vue'] },
     },
     plugins,
+    ...linterOptionsOf(rule),
     processor: 'vue/vue',
     rules: { [rule]: 'error' },
   },
@@ -82,6 +88,7 @@ const withDefaults = ported.filter(rule => !rule.startsWith('css/')).flatMap(rul
       parserOptions: { parser: tseslint.parser, projectService: true, tsconfigRootDir: import.meta.dirname, extraFileExtensions: ['.svelte'] },
     },
     plugins,
+    ...linterOptionsOf(rule),
     processor: 'svelte/svelte',
     rules: { [rule]: 'error' },
   },

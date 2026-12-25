@@ -1,0 +1,42 @@
+{
+  "name": "expiring-todo-comments-fixture",
+  "version": "1.2.3",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "a-dep": "^1.2.3",
+    "b-dep": "~2.0",
+    "c-dep": ">=3",
+    "d-dep": "1.0.0 - 2.9999.9999",
+    "e-dep": "catalog:",
+    "f-dep": "workspace:*",
+    "g-dep": "latest",
+    "h-dep": "1.0.0-beta.1",
+    "@scope/i-dep": "v4.5.6",
+    "j-dep": "git+https://example.com/y.git#v1.2.3",
+    "k-dep": "npm:other@5.0.0",
+    "l-dep": "*",
+    "m-dep": "",
+    "both-dep": "1.0.0"
+  },
+  "devDependencies": {
+    "n-dep": "<=7.1.0",
+    "both-dep": "2.0.0",
+    "o-dep": "catalog:tests"
+  },
+  "peerDependencies": {
+    "p-dep": "^8 || ^9",
+    "q-dep": "catalog:x",
+    "r-dep": "workspace:*",
+    "s-dep": ">1",
+    "t-dep": "*",
+    "u-dep": "9.x || 7.x",
+    "v-dep": ">=2.0.0-beta.3",
+    "w-dep": "~1.2 <1.2.5",
+    "x-dep": "<3",
+    "z-dep": ">2 <1"
+  },
+  "engines": {
+    "node": ">=22.1"
+  }
+}
