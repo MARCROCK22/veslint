@@ -33,6 +33,14 @@ rules = [r for r in rules if re.search(os.environ.get('CROSS_RULES', ''), r)]
 required = json.load(open('tests/rules/required_options.json', encoding='utf-8'))
 print(json.dumps({'rules': {r: ['error', *required[r]] if r in required else 'error' for r in rules}}))
 PY
+# When none of the rules is for CSS (one with a fixture of it is), the stylesheets are not linted.
+if ! python3 - "$TMP/rules.json" <<'PY'; then
+import json, os, sys
+rules = json.load(open(sys.argv[1], encoding='utf-8'))['rules']
+sys.exit(not any('cases.css' in files for r in rules for _, _, files in os.walk(f'tests/rules/{r}')))
+PY
+	mapfile -t cases < <(printf '%s\n' "${cases[@]}" | grep -v '/cases\.css$')
+fi
 # ESLint's lines of a rule directory are kept in build/eslint-cache/cross under the key of its files,
 # the rules that run (rules.json), this configuration and the versions of ESLint and its plugins
 # (tests/rules/eslint_cache.mjs): ESLint lints only the cases of the directories without them.
