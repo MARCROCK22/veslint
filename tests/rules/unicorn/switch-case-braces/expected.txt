@@ -17,6 +17,9 @@ tests/rules/unicorn/switch-case-braces/cases.ts:53:3	unicorn/switch-case-braces	
 tests/rules/unicorn/switch-case-braces/cases.ts:56:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.
 tests/rules/unicorn/switch-case-braces/cases.ts:58:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.
 tests/rules/unicorn/switch-case-braces/cases.ts:61:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.
+tests/rules/unicorn/switch-case-braces/line-separators/cases.ts:4:5	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.
+tests/rules/unicorn/switch-case-braces/line-separators/cases.ts:6:2	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.
+tests/rules/unicorn/switch-case-braces/line-separators/cases.ts:8:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.
 tests/rules/unicorn/switch-case-braces/single-statement/cases.ts:9:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.
 tests/rules/unicorn/switch-case-braces/single-statement/cases.ts:12:11	unicorn/switch-case-braces	switch-case-braces/unnecessary	Unnecessary braces in case clause.
 tests/rules/unicorn/switch-case-braces/single-statement/cases.ts:19:3	unicorn/switch-case-braces	switch-case-braces/missing	Missing braces in case clause.
