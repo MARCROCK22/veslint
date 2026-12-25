@@ -1,5 +1,6 @@
 module collation
 
+import packed
 import sync
 
 // The order of strings of ICU's root collation, which Node's `a.localeCompare(b)` gives with its
@@ -22,7 +23,8 @@ import sync
 // (L·), the elements of each other code point from the table (Hangul syllables: those of their
 // jamo), or the implicit one (Han characters in radical-stroke order, then the unassigned code
 // points, lone surrogates included, by code point). table.v (tools/gen_collation_table.mjs) holds
-// the data, read from ICU's FractionalUCA.txt with the weights replaced by their ranks.
+// the data, read from ICU's FractionalUCA.txt, with the weights of ICU: locales.v puts between them
+// those of the tailoring of a locale.
 //
 // The strings are WTF-8, as veslint keeps JavaScript strings: a lone surrogate is a code point of
 // its own (3 bytes, ED A0..BF xx). Two ASCII strings take a faster way (ascii_primary), which
@@ -233,18 +235,18 @@ fn compare_ascii(a string, b string) int {
 	return 0
 }
 
-// A collation element is a u64: the primary weight (a rank, see table.v) above bit 14, the rank
-// of the secondary weight in bits 5..13 and the one of the tertiary weight in bits 0..4.
-const st_bits = 14
+// A collation element is a u64, as in ICU: 32 bits of the primary weight, 16 of the secondary one and
+// 16 of the tertiary one, whose two highest bits are those of the case.
+const primary_shift = 32
 
 @[inline]
 fn secondary(e u64) u64 {
-	return (e >> 5) & 0x1ff
+	return (e >> 16) & 0xffff
 }
 
 @[inline]
 fn tertiary(e u64) u64 {
-	return e & 0x1f
+	return e & 0x3f3f
 }
 
 // compare_elements compares the elements of two strings level by level (the end of a list is
@@ -253,10 +255,10 @@ fn compare_elements(a []u64, b []u64) int {
 	mut i := 0
 	mut j := 0
 	for {
-		for i < a.len && a[i] >> st_bits == 0 {
+		for i < a.len && a[i] >> primary_shift == 0 {
 			i++
 		}
-		for j < b.len && b[j] >> st_bits == 0 {
+		for j < b.len && b[j] >> primary_shift == 0 {
 			j++
 		}
 		if i >= a.len || j >= b.len {
@@ -265,8 +267,8 @@ fn compare_elements(a []u64, b []u64) int {
 			}
 			break
 		}
-		pa := a[i] >> st_bits
-		pb := b[j] >> st_bits
+		pa := a[i] >> primary_shift
+		pb := b[j] >> primary_shift
 		if pa != pb {
 			return if pa < pb { -1 } else { 1 }
 		}
@@ -370,7 +372,8 @@ fn code_points(s string) []u32 {
 // Tables is the data of table.v, decoded the first time a string that is not ASCII is compared.
 struct Tables {
 mut:
-	palette []u64
+	palette   []u64
+	primaries []u32
 	// Canonical combining classes (ranks of the classes), by runs of code points.
 	ccc_start []u32
 	ccc_end   []u32
@@ -379,12 +382,14 @@ mut:
 	nfd_keys  []u32
 	nfd_index []int
 	nfd_data  []u32
-	// Han characters: runs of code points of the same group of the radical-stroke order.
+	// Han characters: runs of code points that are one after the other in the radical-stroke order, and
+	// the place of the first one of each.
 	han_start []u32
 	han_end   []u32
-	han_group []u64
+	han_place []int
 	// Code points: runs; elements ces[run_ce[k]..run_ce[k] + run_count[k]] for each code point of
-	// a run of kind 0, ces[run_ce[k]] plus the offset of the code point in the primary for kind 1.
+	// a run of kind 0; for kind 1, ces[run_ce[k]] has the place in primaries of the primary of the first
+	// code point, and the others have those that follow.
 	run_start []u32
 	run_end   []u32
 	run_kind  []u8
@@ -431,53 +436,9 @@ fn load_tables() {
 	}
 }
 
-struct Reader {
-	s string
-mut:
-	i int
-}
-
-fn (mut r Reader) num() u64 {
-	mut n := u64(0)
-	mut shift := u64(0)
-	for {
-		v := digit(r.s[r.i])
-		r.i++
-		if v < 0 {
-			continue
-		}
-		n |= u64(v & 31) << shift
-		shift += 5
-		if v < 32 {
-			return n
-		}
-	}
-	return n
-}
-
-// digit is the value of a character of the alphabet of table.v (-1 for a line break).
-fn digit(c u8) int {
-	return match true {
-		c >= `A` && c <= `Z` { int(c - `A`) }
-		c >= `a` && c <= `z` { int(c - `a`) + 26 }
-		c >= `0` && c <= `9` { int(c - `0`) + 52 }
-		c == `+` { 62 }
-		c == `/` { 63 }
-		else { -1 }
-	}
-}
-
-fn (mut r Reader) int() int {
-	return int(r.num())
-}
-
-fn (mut r Reader) signed() i64 {
-	n := r.num()
-	return if n & 1 == 0 { i64(n >> 1) } else { -i64(n >> 1) - 1 }
-}
-
-// element reads a collation element (see writeElements of the generator); p is the last primary.
-fn (mut t Tables) element(mut r Reader, mut p &u64) u64 {
+// element reads a collation element (see writeElements of the generator), with the place of its primary
+// when `place`; p is the place of the last primary read.
+fn (mut t Tables) element(mut r packed.Reader, mut p &u64, place bool) u64 {
 	a := r.num()
 	mut primary := u64(0)
 	if a & 1 == 1 {
@@ -492,20 +453,29 @@ fn (mut t Tables) element(mut r Reader, mut p &u64) u64 {
 		unsafe {
 			*p = primary
 		}
+		if !place {
+			primary = t.primaries[int(primary)]
+		}
 	}
-	return (primary << st_bits) | t.palette[r.int()]
+	return (primary << primary_shift) | t.palette[r.int()]
 }
 
 fn (mut t Tables) load() {
-	mut r := Reader{
-		s: data_palette
-	}
+	mut r := packed.reader(data_palette)
 	for _ in 0 .. r.int() {
 		t.palette << r.num()
 	}
-	r = Reader{
-		s: data_ccc
+	r = packed.reader(data_primaries)
+	mut weight := u32(0)
+	t.primaries << weight
+	for _ in 0 .. r.int() {
+		difference := u32(r.num())
+		for _ in 0 .. r.int() {
+			weight += difference
+			t.primaries << weight
+		}
 	}
+	r = packed.reader(data_ccc)
 	mut end := i64(-1)
 	for _ in 0 .. r.int() {
 		start := u32(end + 1 + i64(r.num()))
@@ -515,9 +485,7 @@ fn (mut t Tables) load() {
 		t.ccc_rank << u8(r.num())
 		end = last
 	}
-	r = Reader{
-		s: data_nfd
-	}
+	r = packed.reader(data_nfd)
 	mut previous := i64(-1)
 	for _ in 0 .. r.int() {
 		cp := u32(previous + 1 + i64(r.num()))
@@ -529,27 +497,29 @@ fn (mut t Tables) load() {
 		previous = cp
 	}
 	t.nfd_index << t.nfd_data.len
-	r = Reader{
-		s: data_han
-	}
+	r = packed.reader(data_han)
 	end = -1
 	mut group := i64(0)
 	han_runs := r.int()
 	t.han_start = []u32{cap: han_runs}
 	t.han_end = []u32{cap: han_runs}
-	t.han_group = []u64{cap: han_runs}
+	mut groups := []int{cap: han_runs}
+	mut sizes := []int{}
 	for _ in 0 .. han_runs {
 		start := u32(end + 1 + i64(r.num()))
 		last := start + u32(r.num())
 		group += r.signed()
 		t.han_start << start
 		t.han_end << last
-		t.han_group << u64(group)
+		groups << int(group)
+		for sizes.len <= int(group) {
+			sizes << 0
+		}
+		sizes[int(group)] += int(last - start) + 1
 		end = last
 	}
-	r = Reader{
-		s: data_singles
-	}
+	t.place_han(groups, sizes)
+	r = packed.reader(data_singles)
 	end = -1
 	mut p := u64(0)
 	runs := r.int()
@@ -571,13 +541,11 @@ fn (mut t Tables) load() {
 		t.run_ce << t.ces.len
 		t.run_count << count
 		for _ in 0 .. count {
-			t.ces << t.element(mut r, mut &p)
+			t.ces << t.element(mut r, mut &p, kind == 1)
 		}
 		end = last
 	}
-	r = Reader{
-		s: data_contractions
-	}
+	r = packed.reader(data_contractions)
 	p = 0
 	for _ in 0 .. r.int() {
 		n := r.int()
@@ -598,14 +566,12 @@ fn (mut t Tables) load() {
 		t.con_ce << t.ces.len
 		t.con_count << count
 		for _ in 0 .. count {
-			t.ces << t.element(mut r, mut &p)
+			t.ces << t.element(mut r, mut &p, false)
 		}
 	}
 	t.con_begin << t.con_cp.len
 	t.con_cp << t.con_cps.len
-	r = Reader{
-		s: data_prefixes
-	}
+	r = packed.reader(data_prefixes)
 	p = 0
 	for _ in 0 .. r.int() {
 		n := r.int()
@@ -618,7 +584,7 @@ fn (mut t Tables) load() {
 		t.pre_ce << t.ces.len
 		t.pre_count << count
 		for _ in 0 .. count {
-			t.ces << t.element(mut r, mut &p)
+			t.ces << t.element(mut r, mut &p, false)
 		}
 	}
 	t.pre_at << t.pre_cps.len
@@ -627,7 +593,7 @@ fn (mut t Tables) load() {
 		if cp !in t.pre_cp && t.contraction_start(cp) < 0 {
 			k := find_run(t.run_start, t.run_end, cp)
 			if k >= 0 && t.run_kind[k] == 1 {
-				e = t.ces[t.run_ce[k]] + (u64(cp - t.run_start[k]) << st_bits)
+				e = t.run_element(k, cp)
 			} else if k >= 0 && t.run_count[k] == 1 {
 				e = t.ces[t.run_ce[k]]
 			} else if k >= 0 && t.run_count[k] == 0 {
@@ -664,13 +630,49 @@ fn (t &Tables) ccc(cp u32) u8 {
 	return if k >= 0 { t.ccc_rank[k] } else { 0 }
 }
 
-// han_primary is the primary of a Han character: its group of the radical-stroke order, then its
-// place in the UCA's implicit order (the core ideographs, then the others, by code point).
+// place_han sets the place of each run of Han characters: the groups of the radical-stroke order (of
+// the sizes given), and in each group the UCA's implicit order (the core ideographs, then the others, by
+// code point).
+fn (mut t Tables) place_han(groups []int, sizes []int) {
+	mut next := []int{len: sizes.len}
+	for i in 1 .. sizes.len {
+		next[i] = next[i - 1] + sizes[i - 1]
+	}
+	t.han_place = []int{len: groups.len}
+	for core in [true, false] {
+		for k, group in groups {
+			start := t.han_start[k]
+			if core == ((start >= 0x4e00 && start <= 0x9fff) || (start >= 0xf900 && start <= 0xfaff)) {
+				t.han_place[k] = next[group]
+				next[group] += int(t.han_end[k] - start) + 1
+			}
+		}
+	}
+}
+
+// han_primary is the primary of a Han character (Collation::incThreeBytePrimaryByOffset): every second
+// weight of three bytes, by its place.
 fn (t &Tables) han_primary(cp u32) u64 {
 	k := find_run(t.han_start, t.han_end, cp)
-	core := (cp >= 0x4e00 && cp <= 0x9fff) || (cp >= 0xf900 && cp <= 0xfaff)
-	return han_base + t.han_group[k] * han_group_shift + (if core { u64(0) } else { u64(0x200000) }) +
-		u64(cp)
+	offset := (u32(t.han_place[k]) + cp - t.han_start[k]) * 2
+	third := offset / 254
+	return u64(((han_lead_byte + third / 254) << 24) | ((third % 254 + 2) << 16) | ((offset % 254 + 2) << 8))
+}
+
+// unassigned_primary is Collation::unassignedPrimaryFromCodePoint, of the code points without a mapping
+// (lone surrogates too): by code point, after the first unassigned primary.
+fn unassigned_primary(cp u32) u64 {
+	c := cp + 1
+	third := c / 18
+	return u64((u32(0xfe) << 24) | ((third / 254 % 251 + 4) << 16) | ((third % 254 + 2) << 8) | (c % 18 * 14 +
+		2))
+}
+
+// run_element is the element of a code point of a run of kind 1.
+fn (t &Tables) run_element(k int, cp u32) u64 {
+	first := t.ces[t.run_ce[k]]
+	place := int(first >> primary_shift) + int(cp - t.run_start[k])
+	return (u64(t.primaries[place]) << primary_shift) | (first & 0xffffffff)
 }
 
 const hangul_s_base = u32(0xac00)
@@ -834,7 +836,7 @@ fn (t &Tables) append_single(cps []u32, i int, mut out []u64) {
 	k := find_run(t.run_start, t.run_end, cp)
 	if k >= 0 {
 		if t.run_kind[k] == 1 {
-			out << t.ces[t.run_ce[k]] + (u64(cp - t.run_start[k]) << st_bits)
+			out << t.run_element(k, cp)
 		} else {
 			out << t.ces[t.run_ce[k]..t.run_ce[k] + t.run_count[k]]
 		}
@@ -849,11 +851,10 @@ fn (t &Tables) append_single(cps []u32, i int, mut out []u64) {
 		return
 	}
 	if find_run(t.han_start, t.han_end, cp) >= 0 {
-		out << (t.han_primary(cp) << st_bits) | common_st
+		out << (t.han_primary(cp) << primary_shift) | common_st
 		return
 	}
-	// Unassigned (and lone surrogates): by code point, after the first unassigned primary.
-	out << ((unassigned_base + u64(cp) + 1) << st_bits) | common_st
+	out << (unassigned_primary(cp) << primary_shift) | common_st
 }
 
 // contraction finds the contraction of the code points after the first one (index k of
