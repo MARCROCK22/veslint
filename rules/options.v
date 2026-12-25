@@ -589,6 +589,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_no_top_level_side_effects { untse_options(options)! }
 		unicorn_dom_node_dataset { udnd_options(options)! }
 		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
+		unicorn_prefer_query_selector { updqs_options(options)! }
+		unicorn_require_css_escape { udce_options(options)! }
 		else { return false }
 	}
 	return true

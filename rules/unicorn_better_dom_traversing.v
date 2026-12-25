@@ -53,7 +53,7 @@ fn (mut c Checker) lint_unicorn_better_dom_traversing(root C.vt_node, abs_path s
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
-	return findings
+	return undom_outer_first(findings)
 }
 
 // ubdt_is_known_non_dom_receiver ports isKnownNonDomReceiver.

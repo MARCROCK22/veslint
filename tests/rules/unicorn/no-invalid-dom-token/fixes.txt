@@ -1,0 +1,59 @@
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:13:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	13	25
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:14:28	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	14	30
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:15:26	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	15	28
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:16:26	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	16	28
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:17:32	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	17	34
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:18:27	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	18	29
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:18:31	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	18	33
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:19:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	19	28
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:20:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	20	35
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:21:18	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	21	20
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:22:22	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	22	24
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:23:22	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	23	24
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:24:20	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	24	22
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:25:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	25	25
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:26:22	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	26	24
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:27:27	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	27	29
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:28:10	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	28	12
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:29:12	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	29	14
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:30:12	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	30	14
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:33:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	868	873	'a', 'b'	end	33	28
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:34:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	898	903	'a'	end	34	28
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:35:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	35	26
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:36:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	36	27
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:37:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	985	991	'a', 'b'	end	37	29
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:37:31	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	993	1000	'c\\'d', 'e'	end	37	38
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:38:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1025	1030	'a', 'b'	end	38	28
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:39:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	39	34
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:40:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	40	41
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:41:24	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1134	1141	'a', 'b'	end	41	29
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:42:31	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1174	1179	'a', 'b'	end	42	36
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:43:32	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	43	37
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:44:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1244	1259	'a', 'b'	end	44	38
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:45:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	45	46
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:46:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	46	29
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:47:23	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	47	33
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:48:39	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1414	1419	'a', 'b'	end	48	44
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:49:26	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	49	31
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:50:26	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	50	31
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:51:27	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	51	32
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:51:34	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	51	39
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:52:24	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1562	1567	'a', 'b'	end	52	29
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:53:24	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1593	1598	'a', 'b'	end	53	29
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:54:24	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1624	1629	'a', 'b'	end	54	29
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:55:29	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1660	1665	'a', 'b'	end	55	34
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:56:41	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1708	1713	'a', 'b'	end	56	46
+tests/rules/unicorn/no-invalid-dom-token/cases.ts:57:10	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	1725	1730	'a', 'b'	end	57	15
+tests/rules/unicorn/no-invalid-dom-token/svelte/cases.svelte:2:31	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	56	61	'a', 'b'	end	2	36
+tests/rules/unicorn/no-invalid-dom-token/svelte/cases.svelte:8:28	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	8	30
+tests/rules/unicorn/no-invalid-dom-token/svelte/cases.svelte:9:12	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	9	18
+tests/rules/unicorn/no-invalid-dom-token/svelte/cases.svelte:12:46	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	318	323	'a', 'b'	end	12	51
+tests/rules/unicorn/no-invalid-dom-token/svelte/cases.svelte:12:53	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	12	55
+tests/rules/unicorn/no-invalid-dom-token/svelte/cases.svelte:13:38	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	13	41
+tests/rules/unicorn/no-invalid-dom-token/svelte/cases.svelte:14:32	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	14	37
+tests/rules/unicorn/no-invalid-dom-token/svelte/cases.svelte:14:39	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	14	41
+tests/rules/unicorn/no-invalid-dom-token/svelte/cases.svelte:16:26	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	16	31
+tests/rules/unicorn/no-invalid-dom-token/svelte/cases.svelte:16:47	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	16	52
+tests/rules/unicorn/no-invalid-dom-token/vue/cases.vue:2:29	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	suggestion	no-invalid-dom-token/suggestion	Replace with separate tokens.	47	52	'a', 'b'	end	2	34
+tests/rules/unicorn/no-invalid-dom-token/vue/cases.vue:8:26	unicorn/no-invalid-dom-token	no-invalid-dom-token/empty	DOM tokens must not be empty.	end	8	28
+tests/rules/unicorn/no-invalid-dom-token/vue/cases.vue:9:10	unicorn/no-invalid-dom-token	no-invalid-dom-token/whitespace	DOM tokens must not contain ASCII whitespace.	end	9	16

@@ -278,11 +278,17 @@ fn unc_is_node_value_not_dom_node(t &estree.EsTree, node int) bool {
 		|| un_is_undefined(t, node)
 }
 
+// unc_is_expression_statement ports isExpressionStatement: a statement, or the chain that is one.
+fn unc_is_expression_statement(t &estree.EsTree, node int) bool {
+	return un_is_type(t, node, .expression_statement) || (un_is_type(t, node, .chain_expression)
+		&& un_is_type(t, t.nodes[node].parent, .expression_statement))
+}
+
 // unc_is_value_not_usable ports isValueNotUsable: the value is directly discarded, in a statement or a
 // sequence.
 fn unc_is_value_not_usable(t &estree.EsTree, node int) bool {
 	parent := t.nodes[node].parent
-	if un_is_type(t, parent, .expression_statement) {
+	if unc_is_expression_statement(t, parent) {
 		return true
 	}
 	if !un_is_type(t, parent, .sequence_expression) {

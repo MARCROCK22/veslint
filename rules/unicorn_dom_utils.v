@@ -255,3 +255,56 @@ fn (c &Checker) undom_parent_text(t &estree.EsTree, tokens &SourceTokens, parent
 		text
 	}
 }
+
+// undom_outer_first puts the problems that start at the same place in the order ESLint gives them,
+// the outer node first: the ESTree has the calls and members of a chain from the inside out. For
+// rules that report the nodes they visit.
+fn undom_outer_first(findings []Finding) []Finding {
+	mut order := []int{len: findings.len, init: index}
+	order.sort_with_compare(fn [findings] (a &int, b &int) int {
+		x := findings[*a].stmt
+		y := findings[*b].stmt
+		if x.start_byte != y.start_byte {
+			return if x.start_byte < y.start_byte { -1 } else { 1 }
+		}
+		if x.end_byte != y.end_byte {
+			return if x.end_byte > y.end_byte { -1 } else { 1 }
+		}
+		return *a - *b
+	})
+	return order.map(findings[it])
+}
+
+// undom_cooked is `quasi.value.cooked` of a template element, '' when it has none.
+fn undom_cooked(t &estree.EsTree, quasi int) string {
+	value := t.get(quasi, .value)
+	return if value is estree.TemplateValue && value.has_cooked { value.cooked } else { '' }
+}
+
+fn undom_template_raw(t &estree.EsTree, quasi int) string {
+	value := t.get(quasi, .value)
+	return if value is estree.TemplateValue { value.raw } else { '' }
+}
+
+// undom_is_word is `\w` of a regular expression.
+fn undom_is_word(ch rune) bool {
+	return (ch >= `a` && ch <= `z`) || (ch >= `A` && ch <= `Z`) || (ch >= `0` && ch <= `9`) || ch == `_`
+}
+
+// undom_is_simple_identifier is `/^-?[A-Z_a-z][\w-]*$/u`.
+fn undom_is_simple_identifier(value string) bool {
+	text := if value.starts_with('-') { value[1..] } else { value }
+	return text != '' && undom_is_word(rune(text[0])) && !(text[0] >= `0` && text[0] <= `9`)
+		&& text.bytes().all(it == `-` || undom_is_word(rune(it)))
+}
+
+// undom_force_text is the positive half of getConditionText of prefer-toggle-attribute.js and
+// prefer-classlist-toggle.js: a condition as an argument, a sequence in parentheses.
+fn (c &Checker) undom_force_text(t &estree.EsTree, tokens &SourceTokens, node int) string {
+	text := c.un_parenthesized_text(t, tokens, node)
+	return if t.typ(node) == .sequence_expression && !c.un_is_parenthesized(t, tokens, node) {
+		'(${text})'
+	} else {
+		text
+	}
+}

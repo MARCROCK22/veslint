@@ -1,0 +1,27 @@
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:6:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	101	112	append	end	6	26
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:7:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	135	146	append	end	7	33
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:8:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	162	173	append	end	8	34
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:9:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	210	221	append	end	9	45
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:10:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	261	272	append	end	10	44
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:11:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	289	300	append	end	11	27
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:12:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	317	328	append	end	12	28
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:14:2	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	361	372	append	end	14	27
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:18:14	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	end	18	39
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:19:21	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	end	19	46
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:20:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	end	20	26
+tests/rules/unicorn/prefer-dom-node-append/cases.ts:22:9	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	end	22	34
+tests/rules/unicorn/prefer-dom-node-append/svelte/cases.svelte:3:3	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	87	98	append	end	3	35
+tests/rules/unicorn/prefer-dom-node-append/svelte/cases.svelte:7:3	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	175	186	append	end	7	28
+tests/rules/unicorn/prefer-dom-node-append/svelte/cases.svelte:8:17	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	end	8	42
+tests/rules/unicorn/prefer-dom-node-append/svelte/cases.svelte:9:3	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	266	277	append	end	9	47
+tests/rules/unicorn/prefer-dom-node-append/svelte/cases.svelte:9:3	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	end	9	28
+tests/rules/unicorn/prefer-dom-node-append/svelte/cases.svelte:11:24	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	end	11	49
+tests/rules/unicorn/prefer-dom-node-append/svelte/cases.svelte:12:26	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	389	400	append	end	12	51
+tests/rules/unicorn/prefer-dom-node-append/svelte/cases.svelte:13:26	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	456	467	append	end	13	52
+tests/rules/unicorn/prefer-dom-node-append/svelte/cases.svelte:15:18	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	end	15	43
+tests/rules/unicorn/prefer-dom-node-append/svelte/cases.svelte:16:11	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	564	575	append	end	16	36
+tests/rules/unicorn/prefer-dom-node-append/vue/cases.vue:3:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	76	87	append	end	3	33
+tests/rules/unicorn/prefer-dom-node-append/vue/cases.vue:7:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	166	177	append	end	7	26
+tests/rules/unicorn/prefer-dom-node-append/vue/cases.vue:8:15	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	end	8	40
+tests/rules/unicorn/prefer-dom-node-append/vue/cases.vue:9:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	fix	253	264	append	end	9	45
+tests/rules/unicorn/prefer-dom-node-append/vue/cases.vue:9:1	unicorn/prefer-dom-node-append	prefer-dom-node-append	Prefer `Element#append()` over `Node#appendChild()`.	end	9	26

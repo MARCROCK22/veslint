@@ -1230,6 +1230,18 @@ pub const unicorn_prefer_dom_node_html_methods = 'unicorn/prefer-dom-node-html-m
 pub const unicorn_prefer_dom_node_remove = 'unicorn/prefer-dom-node-remove'
 pub const unicorn_prefer_dom_node_replace_children = 'unicorn/prefer-dom-node-replace-children'
 pub const unicorn_prefer_dom_node_text_content = 'unicorn/prefer-dom-node-text-content'
+pub const unicorn_prefer_modern_dom_apis = 'unicorn/prefer-modern-dom-apis'
+pub const unicorn_prefer_query_selector = 'unicorn/prefer-query-selector'
+pub const unicorn_prefer_scoped_selector = 'unicorn/prefer-scoped-selector'
+pub const unicorn_prefer_toggle_attribute = 'unicorn/prefer-toggle-attribute'
+pub const unicorn_prefer_classlist_toggle = 'unicorn/prefer-classlist-toggle'
+pub const unicorn_no_incorrect_query_selector = 'unicorn/no-incorrect-query-selector'
+pub const unicorn_no_selector_as_dom_name = 'unicorn/no-selector-as-dom-name'
+pub const unicorn_no_invalid_dom_token = 'unicorn/no-invalid-dom-token'
+pub const unicorn_require_css_escape = 'unicorn/require-css-escape'
+pub const unicorn_no_invalid_boolean_attribute_value = 'unicorn/no-invalid-boolean-attribute-value'
+pub const unicorn_no_unsafe_dom_html = 'unicorn/no-unsafe-dom-html'
+pub const unicorn_prefer_keyboard_event_key = 'unicorn/prefer-keyboard-event-key'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1618,7 +1630,15 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_object_define_properties, unicorn_no_error_property_assignment,
 	unicorn_no_caught_error_message_rewrite, unicorn_prefer_error_is_error,
 	unicorn_no_global_object_property_assignment, unicorn_no_top_level_assignment_in_function,
-	unicorn_prefer_aggregate_error, unicorn_prefer_smaller_scope, unicorn_no_top_level_side_effects, unicorn_better_dom_traversing, unicorn_dom_node_dataset, unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods, unicorn_prefer_dom_node_remove, unicorn_prefer_dom_node_replace_children, unicorn_prefer_dom_node_text_content]
+	unicorn_prefer_aggregate_error, unicorn_prefer_smaller_scope, unicorn_no_top_level_side_effects,
+	unicorn_better_dom_traversing, unicorn_dom_node_dataset, unicorn_prefer_dom_node_append,
+	unicorn_prefer_dom_node_html_methods, unicorn_prefer_dom_node_remove,
+	unicorn_prefer_dom_node_replace_children, unicorn_prefer_dom_node_text_content,
+	unicorn_prefer_modern_dom_apis, unicorn_prefer_query_selector, unicorn_prefer_scoped_selector,
+	unicorn_prefer_toggle_attribute, unicorn_prefer_classlist_toggle,
+	unicorn_no_incorrect_query_selector, unicorn_no_selector_as_dom_name, unicorn_no_invalid_dom_token,
+	unicorn_require_css_escape, unicorn_no_invalid_boolean_attribute_value, unicorn_no_unsafe_dom_html,
+	unicorn_prefer_keyboard_event_key]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1962,7 +1982,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_object_define_properties, unicorn_no_error_property_assignment,
 	unicorn_no_caught_error_message_rewrite, unicorn_prefer_error_is_error,
 	unicorn_no_global_object_property_assignment, unicorn_no_top_level_assignment_in_function,
-	unicorn_no_top_level_side_effects, unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods, unicorn_prefer_dom_node_remove]
+	unicorn_no_top_level_side_effects, unicorn_prefer_dom_node_append,
+	unicorn_prefer_dom_node_html_methods, unicorn_prefer_dom_node_remove,
+	unicorn_prefer_query_selector, unicorn_prefer_scoped_selector, unicorn_prefer_classlist_toggle,
+	unicorn_no_incorrect_query_selector, unicorn_no_selector_as_dom_name, unicorn_require_css_escape,
+	unicorn_no_unsafe_dom_html]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3193,13 +3217,25 @@ pub const default_options = {
 	unicorn_prefer_aggregate_error:                         '[]'
 	unicorn_prefer_smaller_scope:                           '[{"checkTypeAliases":true}]'
 	unicorn_no_top_level_side_effects:                      '[{"allow":{},"checkUnknownCalls":false}]'
-	unicorn_better_dom_traversing: '[]'
-	unicorn_dom_node_dataset: '[{"preferAttributes":false}]'
-	unicorn_prefer_dom_node_append: '[]'
-	unicorn_prefer_dom_node_html_methods: '[{"checkGetHTML":true,"checkSetHTML":false}]'
-	unicorn_prefer_dom_node_remove: '[]'
-	unicorn_prefer_dom_node_replace_children: '[]'
-	unicorn_prefer_dom_node_text_content: '[]'
+	unicorn_better_dom_traversing:                          '[]'
+	unicorn_dom_node_dataset:                               '[{"preferAttributes":false}]'
+	unicorn_prefer_dom_node_append:                         '[]'
+	unicorn_prefer_dom_node_html_methods:                   '[{"checkGetHTML":true,"checkSetHTML":false}]'
+	unicorn_prefer_dom_node_remove:                         '[]'
+	unicorn_prefer_dom_node_replace_children:               '[]'
+	unicorn_prefer_dom_node_text_content:                   '[]'
+	unicorn_prefer_modern_dom_apis:                         '[]'
+	unicorn_prefer_query_selector:                          '[{"allowWithVariables":false}]'
+	unicorn_prefer_scoped_selector:                         '[]'
+	unicorn_prefer_toggle_attribute:                        '[]'
+	unicorn_prefer_classlist_toggle:                        '[]'
+	unicorn_no_incorrect_query_selector:                    '[]'
+	unicorn_no_selector_as_dom_name:                        '[]'
+	unicorn_no_invalid_dom_token:                           '[]'
+	unicorn_require_css_escape:                             '[{"checkAllSelectors":false}]'
+	unicorn_no_invalid_boolean_attribute_value:             '[]'
+	unicorn_no_unsafe_dom_html:                             '[]'
+	unicorn_prefer_keyboard_event_key:                      '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4634,6 +4670,18 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_dom_node_remove { updnr_messages }
 		unicorn_prefer_dom_node_replace_children { updnc_messages }
 		unicorn_prefer_dom_node_text_content { updnt_messages }
+		unicorn_prefer_modern_dom_apis { updma_messages }
+		unicorn_prefer_query_selector { updqs_messages }
+		unicorn_prefer_scoped_selector { updss_messages }
+		unicorn_prefer_toggle_attribute { updta_messages }
+		unicorn_prefer_classlist_toggle { updct_messages }
+		unicorn_no_incorrect_query_selector { udiq_messages }
+		unicorn_no_selector_as_dom_name { udsn_messages }
+		unicorn_no_invalid_dom_token { udit_messages }
+		unicorn_require_css_escape { udce_messages }
+		unicorn_no_invalid_boolean_attribute_value { udba_messages }
+		unicorn_no_unsafe_dom_html { uduh_messages }
+		unicorn_prefer_keyboard_event_key { udke_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8655,6 +8703,42 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_prefer_dom_node_text_content {
 			return c.lint_unicorn_prefer_dom_node_text_content(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_modern_dom_apis {
+			return c.lint_unicorn_prefer_modern_dom_apis(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_query_selector {
+			return c.lint_unicorn_prefer_query_selector(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_scoped_selector {
+			return c.lint_unicorn_prefer_scoped_selector(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_toggle_attribute {
+			return c.lint_unicorn_prefer_toggle_attribute(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_classlist_toggle {
+			return c.lint_unicorn_prefer_classlist_toggle(root, abs_path, mut stats)!
+		}
+		unicorn_no_incorrect_query_selector {
+			return c.lint_unicorn_no_incorrect_query_selector(root, abs_path, mut stats)!
+		}
+		unicorn_no_selector_as_dom_name {
+			return c.lint_unicorn_no_selector_as_dom_name(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_dom_token {
+			return c.lint_unicorn_no_invalid_dom_token(root, abs_path, mut stats)!
+		}
+		unicorn_require_css_escape {
+			return c.lint_unicorn_require_css_escape(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_boolean_attribute_value {
+			return c.lint_unicorn_no_invalid_boolean_attribute_value(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_dom_html {
+			return c.lint_unicorn_no_unsafe_dom_html(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_keyboard_event_key {
+			return c.lint_unicorn_prefer_keyboard_event_key(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

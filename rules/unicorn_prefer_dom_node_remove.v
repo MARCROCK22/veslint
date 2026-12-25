@@ -28,7 +28,7 @@ fn (mut c Checker) lint_unicorn_prefer_dom_node_remove(root C.vt_node, abs_path 
 		findings << c.updnr_problem(t, tokens, node) or { continue }
 	}
 	stats.eval_ms += ms(sw.elapsed())
-	return findings
+	return undom_outer_first(findings)
 }
 
 fn (mut c Checker) updnr_problem(t &estree.EsTree, tokens &SourceTokens, node int) ?Finding {

@@ -405,6 +405,17 @@ const writtenRegexps = value =>
 const unicornParserNames = parser =>
   parser?.meta?.name ?? (isObject(parser) ? Object.fromEntries(Object.entries(parser).map(([lang, p]) => [lang, unicornParserNames(p)])) : parser);
 
+// The tests of unicorn with `allowDefaultProject` that read the types of the DOM: the default project
+// of the project service has them upstream, where no tsconfig.json sets `lib`, and that of the
+// fixtures does not: they have the one of lib-dom.
+const UNICORN_DOM_TESTS = new Set([
+  'better-dom-traversing',
+  'no-invalid-boolean-attribute-value',
+  'no-invalid-dom-token',
+  'prefer-dom-node-replace-children',
+  'prefer-modern-dom-apis',
+]);
+
 function normalize(run, raw, kind, index, prefix, source) {
   const fixtures = source.fixtures;
   const fixtureRelative = file => path.relative(fixtures, file).split(path.sep).join('/');
@@ -443,6 +454,9 @@ function normalize(run, raw, kind, index, prefix, source) {
   const unicornDefault = Boolean((source?.unicorn || source?.marcrock) && isObject(parserOptions.projectService)
     && parserOptions.projectService.allowDefaultProject && filename === 'file.ts');
   if (unicornDefault) filename = 'default-project.ts';
+  if (unicornDefault && UNICORN_DOM_TESTS.has(prefix.split('/')[0])) {
+    parserOptions.projectService = { defaultProject: 'lib-dom/tsconfig.json', ...parserOptions.projectService };
+  }
   if (unicornProject) filename = unicornFixture(test.filename) ?? filename;
   // eslint-plugin-regexp's cases with espree, or with typescript-eslint's parser and a `project`,
   // have the program of the fixtures; those with typescript-eslint's parser alone have none.

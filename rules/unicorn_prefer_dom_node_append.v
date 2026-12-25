@@ -37,5 +37,5 @@ fn (mut c Checker) lint_unicorn_prefer_dom_node_append(root C.vt_node, abs_path 
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
-	return findings
+	return undom_outer_first(findings)
 }

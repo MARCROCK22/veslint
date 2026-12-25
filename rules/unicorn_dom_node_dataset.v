@@ -69,7 +69,7 @@ fn (mut c Checker) lint_unicorn_dom_node_dataset(root C.vt_node, abs_path string
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
-	return findings
+	return undom_outer_first(findings)
 }
 
 // udnd_inheriting_children ports getInheritingChildren: the expression positions that inherit the
@@ -457,7 +457,7 @@ fn (mut c Checker) udnd_member(mut ctx UnCtx, node int) ?Finding {
 			return finding
 		}
 		preserved << unb_node_range(t, t.node(parent, .right)?)
-	} else if is_delete && !un_is_type(t, t.nodes[parent].parent, .expression_statement) {
+	} else if is_delete && !unc_is_expression_statement(t, t.nodes[parent].parent) {
 		return finding
 	}
 	if c.unb_would_remove_comments(ctx.tokens, unb_node_range(t, replaced), preserved, false) {
@@ -566,7 +566,7 @@ fn (mut c Checker) udnd_dataset_fix(mut ctx UnCtx, node int, method string, key 
 		&& (unb_has_optional_chain_element(t, callee) || !unc_is_value_not_usable(t, node)) {
 		return none
 	}
-	if method == 'removeAttribute' && !un_is_type(t, t.nodes[node].parent, .expression_statement) {
+	if method == 'removeAttribute' && !unc_is_expression_statement(t, t.nodes[node].parent) {
 		return none
 	}
 	mut preserved := [unb_node_range(t, object)]
