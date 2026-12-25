@@ -1,0 +1,29 @@
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:10:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `items` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:12:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `items` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:17:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `objects` directly to `new WeakSet()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:20:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `entries` directly to `new Map()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:22:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `objects!` directly to `new WeakMap()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:24:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `record` directly to `new URLSearchParams()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:26:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `record as any` directly to `new URLSearchParams()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:27:36	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `['é😀']` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:28:27	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `['é😀']` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:30:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `items` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:35:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `items` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:41:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `values()` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:45:2	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `items` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:50:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `items` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:54:3	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `items` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:64:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `[['a', 1], ['b', 2]]` directly to `new Map()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:82:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `items as any` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:102:21	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `record` directly to `new URLSearchParams()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:103:21	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `record as Record<string, string>` directly to `new URLSearchParams()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:104:22	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `record` directly to `new URLSearchParams()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:105:21	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `record` directly to `new URLSearchParams()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:106:21	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `{a: '1'}` directly to `new URLSearchParams()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/cases.ts:115:21	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `constantRecord` directly to `new URLSearchParams()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/svelte/cases.svelte:3:3	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `['é😀']` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/svelte/cases.svelte:9:3	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `entries` directly to `new Map()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/svelte/cases.svelte:16:31	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `{ a: '1' }` directly to `new URLSearchParams()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/vue/cases.vue:3:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `['é😀']` directly to `new Set()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/vue/cases.vue:9:1	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `props.entries` directly to `new Map()`.
+tests/rules/unicorn/prefer-iterable-in-constructor/vue/cases.vue:12:36	unicorn/prefer-iterable-in-constructor	prefer-iterable-in-constructor	Pass `{ ñ: '1' }` directly to `new URLSearchParams()`.

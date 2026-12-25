@@ -1327,6 +1327,10 @@ pub const unicorn_prefer_get_or_insert_computed = 'unicorn/prefer-get-or-insert-
 pub const unicorn_prefer_map_from_entries = 'unicorn/prefer-map-from-entries'
 pub const unicorn_no_useless_delete_check = 'unicorn/no-useless-delete-check'
 pub const unicorn_no_duplicate_set_values = 'unicorn/no-duplicate-set-values'
+pub const unicorn_prefer_iterable_in_constructor = 'unicorn/prefer-iterable-in-constructor'
+pub const unicorn_prefer_iterator_concat = 'unicorn/prefer-iterator-concat'
+pub const unicorn_prefer_iterator_helpers = 'unicorn/prefer-iterator-helpers'
+pub const unicorn_prefer_iterator_to_array = 'unicorn/prefer-iterator-to-array'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1756,7 +1760,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_mismatched_map_key, unicorn_no_object_methods_with_collections,
 	unicorn_no_useless_set_construction, unicorn_prefer_set_methods, unicorn_prefer_set_has,
 	unicorn_prefer_has_check, unicorn_prefer_map_get, unicorn_prefer_get_or_insert_computed,
-	unicorn_prefer_map_from_entries, unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values]
+	unicorn_prefer_map_from_entries, unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
+	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_concat,
+	unicorn_prefer_iterator_helpers, unicorn_prefer_iterator_to_array]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2118,7 +2124,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_explicit_timer_delay, unicorn_prefer_queue_microtask, unicorn_prefer_location_assign,
 	unicorn_no_document_cookie, unicorn_no_canvas_to_image, unicorn_no_blob_to_file,
 	unicorn_prefer_set_has, unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
-	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values]
+	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
+	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_to_array]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3453,6 +3460,10 @@ pub const default_options = {
 	unicorn_prefer_map_from_entries:                        '[]'
 	unicorn_no_useless_delete_check:                        '[]'
 	unicorn_no_duplicate_set_values:                        '[]'
+	unicorn_prefer_iterable_in_constructor:                 '[]'
+	unicorn_prefer_iterator_concat:                         '[]'
+	unicorn_prefer_iterator_helpers:                        '[]'
+	unicorn_prefer_iterator_to_array:                       '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4994,6 +5005,10 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_map_from_entries { upmapfe_messages }
 		unicorn_no_useless_delete_check { unudelchk_messages }
 		unicorn_no_duplicate_set_values { undupset_messages }
+		unicorn_prefer_iterable_in_constructor { upiterctor_messages }
+		unicorn_prefer_iterator_concat { upiterconcat_messages }
+		unicorn_prefer_iterator_helpers { upiterhelp_messages }
+		unicorn_prefer_iterator_to_array { upitertoarr_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9271,6 +9286,18 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_no_duplicate_set_values {
 			return c.lint_unicorn_no_duplicate_set_values(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterable_in_constructor {
+			return c.lint_unicorn_prefer_iterable_in_constructor(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_concat {
+			return c.lint_unicorn_prefer_iterator_concat(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_helpers {
+			return c.lint_unicorn_prefer_iterator_helpers(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_to_array {
+			return c.lint_unicorn_prefer_iterator_to_array(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
