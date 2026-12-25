@@ -33,8 +33,14 @@ fn main() {
 					continue
 				}
 				src := read_source(path)
-				mut doc := vue.parse_sfc_with(src, vue.Options{}, parsers) or {
+				mut doc := vue.parse_sfc_with(src, vue.Options{
+					pug_langs: ['pug']
+				}, parsers) or {
 					out.writeln('{"path":${vue.json_string(path)},"value":{"fatal":{"message":${vue.json_string(err.msg())},"index":null}}}') or {}
+					continue
+				}
+				if doc.crash != '' {
+					out.writeln('{"path":${vue.json_string(path)},"value":{"fatal":{"message":${vue.json_string(doc.crash)},"index":null}}}') or {}
 					continue
 				}
 				out.writeln('{"path":${vue.json_string(path)},"value":${doc.to_json()}}') or {}

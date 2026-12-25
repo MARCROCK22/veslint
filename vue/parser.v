@@ -56,6 +56,10 @@ mut:
 	element_stack []int
 	v_pre_element int = -1
 	post          []PostProcess
+	// The tokenizer of a pug template, while its tokens are read (pug.v).
+	parsers   &Parsers      = unsafe { nil }
+	pug       &PugTokenizer = unsafe { nil }
+	pug_depth int
 }
 
 // html_token converts a token of the tokenizer to a token of the document.
@@ -384,18 +388,22 @@ fn (p &SfcParser) current_node() int {
 	return if p.element_stack.len > 0 { p.element_stack.last() } else { 0 }
 }
 
-fn (mut p SfcParser) parse() {
+fn (mut p SfcParser) parse() ! {
 	for {
 		token := p.next_itoken() or { break }
-		match token.typ {
-			.start_tag { p.start_tag(token) }
-			.end_tag { p.end_tag(token) }
-			.text { p.text_token(token) }
-			.mustache { p.mustache_token(token) }
-		}
+		p.build(token)!
 	}
 	p.pop_element_stack_until(0)
 	p.doc.propagate_end_location(0)
+}
+
+fn (mut p SfcParser) build(token IToken) ! {
+	match token.typ {
+		.start_tag { p.start_tag(token) }
+		.end_tag { p.end_tag(token) }
+		.text { p.text_token(token)! }
+		.mustache { p.mustache_token(token) }
+	}
 }
 
 fn (mut p SfcParser) pop_element_stack() {
@@ -609,11 +617,11 @@ fn is_directive_name(name string) bool {
 		// `v-` alone: try the one-character prefix, which `v` is not.
 		return false
 	}
-	// `.` does not match line terminators.
+	// `.` does not match line terminators; the last character may be one.
 	mut i := rest
 	for i < name.len {
 		cp, n := decode_cp(name, i)
-		if cp == 0x0a || cp == 0x0d || cp == 0x2028 || cp == 0x2029 {
+		if i + n < name.len && cp in [0x0a, 0x0d, 0x2028, 0x2029] {
 			return false
 		}
 		i += n
@@ -761,8 +769,18 @@ fn (mut p SfcParser) end_tag(token IToken) {
 	p.pop_element_stack_until(i)
 }
 
-fn (mut p SfcParser) text_token(token IToken) {
+fn (mut p SfcParser) text_token(token IToken) ! {
 	parent := p.current_node()
+	if p.doc.options.pug_langs.len > 0 && token.value != '' && parent != 0
+		&& p.doc.nodes[parent].name == 'template' && p.doc.nodes[parent].parent == 0 {
+		attributes := p.doc.nodes[p.doc.nodes[parent].start_tag].attributes
+		if lang := p.doc.first_attr_value(attributes, 'lang') {
+			if lang != 'html' && lang in p.doc.options.pug_langs {
+				p.process_template_text(token)!
+				return
+			}
+		}
+	}
 	text := p.doc.add_node(VNode{
 		typ:    .v_text
 		start:  token.start
