@@ -190,7 +190,7 @@ fn (mut c Checker) lint_no_deprecated(root C.vt_node, abs_path string, mut stats
 	// checkObjectLiteralProperty: the keys of the Properties of an object literal.
 	mut literal_properties := []NdepLiteralProperty{}
 	for object in c.nodes_of_kind(root, c'object') {
-		if ndep_in_ranges(node_start(object), import_ranges) {
+		if ndep_in_ranges(node_start(object), import_ranges) || is_import_attributes(object) {
 			continue
 		}
 		for property in named_children(object) {
