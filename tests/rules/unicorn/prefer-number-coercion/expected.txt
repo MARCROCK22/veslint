@@ -35,6 +35,17 @@ tests/rules/unicorn/prefer-number-coercion/cases.ts:57:10	unicorn/prefer-number-
 tests/rules/unicorn/prefer-number-coercion/cases.ts:58:1	unicorn/prefer-number-coercion	parse-int	Prefer `Number()` with explicit integer conversion over `parseInt()` with radix `10`.
 tests/rules/unicorn/prefer-number-coercion/cases.ts:62:21	unicorn/prefer-number-coercion	parse-int	Prefer `Number()` with explicit integer conversion over `parseInt()` with radix `10`.
 tests/rules/unicorn/prefer-number-coercion/cases.ts:63:6	unicorn/prefer-number-coercion	parse-int	Prefer `Number()` with explicit integer conversion over `parseInt()` with radix `10`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:7:3	unicorn/prefer-number-coercion	parse-int	Prefer `Number()` with explicit integer conversion over `parseInt()` with radix `10`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:8:3	unicorn/prefer-number-coercion	parse-float	Prefer `Number()` over `parseFloat()`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:9:3	unicorn/prefer-number-coercion	parse-int	Prefer `Number()` with explicit integer conversion over `Number.parseInt()` with radix `10`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:10:3	unicorn/prefer-number-coercion	parse-float	Prefer `Number()` over `Number.parseFloat()`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:11:3	unicorn/prefer-number-coercion	parse-int	Prefer `Number()` with explicit integer conversion over `Number.parseInt()` with radix `10`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:12:3	unicorn/prefer-number-coercion	parse-float	Prefer `Number()` over `Number.parseFloat()`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:13:3	unicorn/prefer-number-coercion	parse-int	Prefer `Number()` with explicit integer conversion over `parseInt()` with radix `10`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:14:4	unicorn/prefer-number-coercion	parse-float	Prefer `Number()` over `Number.parseFloat()`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:15:4	unicorn/prefer-number-coercion	parse-float	Prefer `Number()` over `Number.parseFloat()`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:16:3	unicorn/prefer-number-coercion	parse-float	Prefer `Number()` over `Number.parseFloat()`.
+tests/rules/unicorn/prefer-number-coercion/optional/cases.ts:17:3	unicorn/prefer-number-coercion	parse-float	Prefer `Number()` over `Number.parseFloat()`.
 tests/rules/unicorn/prefer-number-coercion/svelte/cases.svelte:2:41	unicorn/prefer-number-coercion	parse-int	Prefer `Number()` with explicit integer conversion over `parseInt()` with radix `10`.
 tests/rules/unicorn/prefer-number-coercion/svelte/cases.svelte:6:36	unicorn/prefer-number-coercion	parse-float	Prefer `Number()` over `parseFloat()`.
 tests/rules/unicorn/prefer-number-coercion/svelte/cases.svelte:8:18	unicorn/prefer-number-coercion	parse-int	Prefer `Number()` with explicit integer conversion over `parseInt()` with radix `10`.
