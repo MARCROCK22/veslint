@@ -71,7 +71,10 @@ fn (mut c Checker) vcamel_id_of(t &estree.EsTree, n C.vt_node) ?int {
 fn (mut c Checker) lint_camelcase_base(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	o := ccase_options(vue_camelcase, c.rule_options(vue_wrap_camelcase))!
 	t := c.es_tree(root, abs_path) or { return []Finding{} }
-	mut x := c.ccase_ctx(t, o)!
+	mut x := c.ccase_ctx(t, o)
+	if x.bad != '' {
+		c.ccase_throw(x, t.nodes[t.root].ts)!
+	}
 	for step in t.steps() {
 		if step.leave {
 			continue
@@ -116,14 +119,20 @@ fn (mut c Checker) lint_camelcase_base(root C.vt_node, abs_path string, mut stat
 fn (mut c Checker) vcamel_program(root C.vt_node, abs_path string) ![]Finding {
 	o := ccase_options(vue_camelcase, c.rule_options(vue_camelcase))!
 	// Every name it reports has a `_`: a script without one needs no scope tree.
-	if !c.vue.doc.script.code.contains('_') {
+	if !c.vue.doc.script.code.contains('_') && c.ccase_bad(o) == '' {
 		return []Finding{}
 	}
 	t := c.es_tree(root, abs_path) or { return []Finding{} }
 	tree := c.scope_tree(root)
-	mut x := c.ccase_ctx(t, o)!
+	mut x := c.ccase_ctx(t, o)
 	if tree.scopes.len == 0 {
 		return []Finding{}
+	}
+	if x.throws_at_program(tree) {
+		c.visiting_program(root)
+		return IError(NodeThrow{
+			message: x.bad
+		})
 	}
 	if !o.ignore_globals {
 		for v in tree.scopes[tree.global_scope()].variables {

@@ -45,6 +45,7 @@ struct TypeSpecifier {
 // SpecifierPattern is a Pattern of type-utils: a text to be equal to, or a regular expression.
 struct SpecifierPattern {
 	text     string
+	invalid  bool // the text of a regular expression that is none
 	is_regex bool
 	sticky   bool
 	regex    jsregexp.JsRegex
@@ -64,7 +65,10 @@ fn specifier_pattern(text string) !SpecifierPattern {
 		}
 	}
 	jsregexp.regexp_new(utf16_units(source), flags) or {
-		return error('Invalid regular expression in a type or value specifier: ${text}')
+		return SpecifierPattern{
+			text:    text
+			invalid: true
+		}
 	}
 	// `value.search(regexp)` looks from the start, whatever `g` and `d` say.
 	mode := flags.replace_each(['g', '', 'y', '', 'd', '', 'v', 'u'])
@@ -79,6 +83,11 @@ fn specifier_pattern(text string) !SpecifierPattern {
 // matches ports patternMatches for one pattern: `value.search(regexp) !== -1`, which with the `y`
 // flag only looks at the start.
 fn (p &SpecifierPattern) matches(value string) !bool {
+	if p.invalid {
+		return IError(NodeThrow{
+			message: 'Invalid regular expression in a type or value specifier: ${p.text}'
+		})
+	}
 	if !p.is_regex {
 		return p.text == value
 	}

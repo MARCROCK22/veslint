@@ -208,9 +208,11 @@ pub fn regexp_parse(pattern []u16, mode RegexpMode) RegexpPattern {
 		mode:  mode
 	}
 	p.prescan()
-	alternatives := p.parse_pattern() or { return RegexpPattern{
-		reason: err.msg()
-	} }
+	alternatives := p.parse_pattern() or {
+		return RegexpPattern{
+			reason: err.msg()
+		}
+	}
 	return RegexpPattern{
 		valid:        true
 		alternatives: alternatives

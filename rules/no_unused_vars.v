@@ -103,9 +103,7 @@ fn nuv_pattern(o OptionObject, key string) !NuvPattern {
 	if pattern == '' {
 		return NuvPattern{}
 	}
-	program := jsregexp.regexp_compile(pattern) or {
-		return error('`${o.rule}`: veslint cannot use the regular expression `${pattern}`: ${err.msg()}')
-	}
+	program := jsregexp.regexp_compile(pattern)!
 	return NuvPattern{
 		has:     true
 		program: program

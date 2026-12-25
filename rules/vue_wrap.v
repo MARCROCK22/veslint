@@ -691,6 +691,7 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		c.options[w.base] = options
 		mut found := []Finding{}
 		mut failure := ''
+		mut threw := false
 		if w.per_root {
 			for r in ws.roots {
 				if r >= es.nodes.len || !es.nodes[r].has_ts {
@@ -700,12 +701,14 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 				c.file_scopes = unsafe { nil }
 				found << c.vue_wrap_base(w.base, es.nodes[r].ts, abs_path, mut stats) or {
 					failure = err.msg()
+					threw = err is NodeThrow
 					break
 				}
 			}
 		} else {
 			found = c.vue_wrap_base(w.base, top, abs_path, mut stats) or {
 				failure = err.msg()
+				threw = err is NodeThrow
 				[]Finding{}
 			}
 		}
@@ -729,6 +732,13 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 			moved << c.vue_wrap_move(c.trimmed_end(f.stmt), f, s)
 		}
 		c.vue_wrap_restore(w.base, saved)
+		if threw {
+			// The wrapper goes through the template at the end of the Program.
+			c.visiting_program(top)
+			return IError(NodeThrow{
+				message: failure
+			})
+		}
 		if failure != '' {
 			return error(failure)
 		}

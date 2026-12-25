@@ -45,7 +45,7 @@ fn sec_options(options []json2.Any) !SecOptions {
 			return error('option `defaultCaseCommentPattern` of `${switch_exhaustiveness_check}` must be a string')
 		}
 		comment_pattern = jsregexp.regexp_compile(pattern as string) or {
-			return error('option `defaultCaseCommentPattern` of `${switch_exhaustiveness_check}`: ${err.msg()}')
+			return err
 		}
 		has_comment_pattern = true
 	}
@@ -97,7 +97,7 @@ fn (mut c Checker) lint_switch_exhaustiveness_check(root C.vt_node, abs_path str
 				})
 				is_default := if options.has_comment_pattern {
 					jsregexp.regexp_test(options.comment_pattern, value) or {
-						return error('option `defaultCaseCommentPattern` of `${switch_exhaustiveness_check}`: ${err.msg()}')
+						return err
 					}
 				} else {
 					value.to_lower() == 'no default'

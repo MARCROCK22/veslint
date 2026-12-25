@@ -22,9 +22,7 @@ fn nri_options(options []json2.Any) !NriOptions {
 	o := option_object(no_require_imports, options, ['allow', 'allowAsImport'])!
 	mut allow := []jsregexp.RegexpProgram{}
 	for pattern in o.string_list('allow')! {
-		allow << jsregexp.regexp_compile(pattern) or {
-			return error('option `allow` of `${no_require_imports}`: ${err.msg()}')
-		}
+		allow << jsregexp.regexp_compile(pattern)!
 	}
 	return NriOptions{
 		allow:           allow

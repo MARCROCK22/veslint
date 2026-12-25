@@ -38,7 +38,7 @@ mut:
 // rejects, and for one too large for the matcher.
 pub fn regexp_compile_annex_b(pattern []u16) !RegexpProgram {
 	regexp_new(pattern, '') or {
-		return error('invalid regular expression /${stv_units_string(pattern)}/')
+		return error(regexp_error(stv_units_string(pattern), ''))
 	}
 	src := pattern.map(u32(it))
 	mut p := RxLegacyParser{

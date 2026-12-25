@@ -1,0 +1,2 @@
+Error while loading rule 'id-match': Invalid regular expression: /(/u: Unterminated group
+Occurred while linting <root>/code.ts

@@ -26,7 +26,11 @@ fn test_regexp_error_cases() {
 			}
 		}
 	}
-	assert wrong.len == 0, '${wrong.len} wrong:\n${wrong[..if wrong.len < 40 { wrong.len } else { 40 }].join('\n')}'
+	assert wrong.len == 0, '${wrong.len} wrong:\n${wrong[..if wrong.len < 40 {
+		wrong.len
+	} else {
+		40
+	}].join('\n')}'
 }
 
 fn test_regexp_error_flags() {

@@ -27,6 +27,7 @@ struct RscmGroup {
 	name   string
 	regex  &jsregexp.JsRegex = unsafe { nil }
 	sticky bool
+	bad    string // what the regular expression throws, if it is none
 }
 
 fn rscm_check_options(options []json2.Any) ! {
@@ -78,7 +79,12 @@ fn rscm_group(name string) !RscmGroup {
 		last++
 	}
 	flags := name[end + 1..last]
-	regex := jsregexp.js_regex_new(name[start + 1..end], flags)!
+	regex := jsregexp.js_regex_new(name[start + 1..end], flags) or {
+		return RscmGroup{
+			name: name
+			bad:  err.msg()
+		}
+	}
 	return RscmGroup{
 		name:   name
 		regex:  &regex
@@ -225,9 +231,17 @@ fn (mut c Checker) lint_react_sort_comp(root C.vt_node, abs_path string, mut sta
 	mut s := RscmState{
 		t: t
 	}
+	bad := order.filter(it.bad != '')
 	for component in components {
 		stats.checked++
-		s.check(rea_component_properties(t, component.node), order)
+		properties := rea_component_properties(t, component.node)
+		if bad.len > 0 && properties.len > 0 {
+			c.visiting_program(root)
+			return IError(NodeThrow{
+				message: bad[0].bad
+			})
+		}
+		s.check(properties, order)
 	}
 	// dedupeErrors: of two errors that point to each other, the one with the larger score stays.
 	mut keys := s.errors.keys()

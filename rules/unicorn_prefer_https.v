@@ -64,6 +64,9 @@ const unph_non_public_suffixes = ['example', 'internal', 'invalid', 'local', 'lo
 
 const unph_scheme = 'http://'
 
+// unph_scheme_error is what the rule throws with another text in its option.
+const unph_scheme_error = 'String values in the `ignore` option must start with `http://`.'
+
 // UnphUrl is a match of URL_PATTERN: the URL is text[start..end], and its authority ends at authority_end.
 struct UnphUrl {
 	start         int
@@ -77,7 +80,7 @@ fn unph_options(options []json2.Any) !OptionObject {
 	for item in (o.values['ignore'] or { return o }).as_array() {
 		if item is string {
 			if !item.starts_with(unph_scheme) {
-				return error('string values in the option `ignore` of `${unicorn_prefer_https}` must start with `${unph_scheme}`')
+				return error(unph_scheme_error)
 			}
 		}
 	}
