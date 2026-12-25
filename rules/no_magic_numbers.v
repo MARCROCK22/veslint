@@ -79,13 +79,19 @@ struct NmagOptions {
 }
 
 fn nmag_options(options []json2.Any) !NmagOptions {
-	o := option_object(no_magic_numbers, options, ['detectObjects', 'enforceConst', 'ignore',
-		'ignoreArrayIndexes', 'ignoreDefaultValues', 'ignoreClassFieldInitialValues', 'ignoreEnums',
+	return nmag_options_of(no_magic_numbers, options)
+}
+
+// nmag_options_of reads the options of this rule or of ESLint's (no_magic_numbers_core.v), which has the
+// same ones.
+fn nmag_options_of(rule string, options []json2.Any) !NmagOptions {
+	o := option_object(rule, options, ['detectObjects', 'enforceConst', 'ignore', 'ignoreArrayIndexes',
+		'ignoreDefaultValues', 'ignoreClassFieldInitialValues', 'ignoreEnums',
 		'ignoreNumericLiteralTypes', 'ignoreReadonlyClassProperties', 'ignoreTypeIndexes'])!
 	mut ignore := []NmagNumber{}
 	if raw := o.values['ignore'] {
 		if raw !is []json2.Any {
-			return error('option `ignore` of `${no_magic_numbers}` must be a list')
+			return error('option `ignore` of `${rule}` must be a list')
 		}
 		for item in raw.as_array() {
 			match item {
@@ -94,7 +100,7 @@ fn nmag_options(options []json2.Any) !NmagOptions {
 					body := item.trim_right('n')
 					if !item.ends_with('n') || body.trim_left('+-').len == 0
 						|| !body.trim_left('+-').bytes().all(it.is_digit()) {
-						return error('option `ignore` of `${no_magic_numbers}`: `${item}` is not a BigInt')
+						return error('option `ignore` of `${rule}`: `${item}` is not a BigInt')
 					}
 					ignore << nmag_bigint(item[..item.len - 1])
 				}
@@ -104,7 +110,7 @@ fn nmag_options(options []json2.Any) !NmagOptions {
 					}
 				}
 				else {
-					return error('option `ignore` of `${no_magic_numbers}` must list numbers and BigInts')
+					return error('option `ignore` of `${rule}` must list numbers and BigInts')
 				}
 			}
 		}

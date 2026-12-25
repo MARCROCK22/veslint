@@ -527,7 +527,8 @@ function normalize(run, raw, kind, index, prefix, source) {
   let filename = jsTests
     ? parserOptions.ecmaFeatures?.jsx || /\.[jt]sx$/.test(test.filename ?? '')
       ? 'react.tsx'
-      : 'file.ts'
+      // A declaration file is another kind of file for no-shadow, whose TypeScript tests name some.
+      : source.core && /\.d\.[cm]?ts$/.test(test.filename ?? '') ? test.filename : 'file.ts'
     : (test.filename ?? (parserOptions.ecmaFeatures?.jsx ? 'react.tsx' : 'file.ts'));
   // A case of unicorn's tests (or of @marcrock22/eslintcf's) with `allowDefaultProject` lints a file
   // of no tsconfig.json, linted by the default project of the project service: the fixtures'

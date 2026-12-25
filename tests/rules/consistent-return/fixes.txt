@@ -1,0 +1,67 @@
+tests/rules/consistent-return/cases.ts:4:47	consistent-return	missingReturnValue	Function 'a' expected a return value.	end	4	54
+tests/rules/consistent-return/cases.ts:5:34	consistent-return	unexpectedReturnValue	Function 'b' expected no return value.	end	5	43
+tests/rules/consistent-return/cases.ts:6:10	consistent-return	missingReturn	Expected to return a value at the end of function 'c'.	end	6	11
+tests/rules/consistent-return/cases.ts:7:10	consistent-return	missingReturn	Expected to return a value at the end of function 'd'.	end	7	11
+tests/rules/consistent-return/cases.ts:10:10	consistent-return	missingReturn	Expected to return a value at the end of function 'g'.	end	10	11
+tests/rules/consistent-return/cases.ts:14:10	consistent-return	missingReturn	Expected to return a value at the end of function 'k'.	end	14	11
+tests/rules/consistent-return/cases.ts:15:18	consistent-return	missingReturn	Expected to return a value at the end of arrow function.	end	15	20
+tests/rules/consistent-return/cases.ts:16:51	consistent-return	missingReturn	Expected to return a value at the end of arrow function.	end	16	53
+tests/rules/consistent-return/cases.ts:17:33	consistent-return	missingReturn	Expected to return a value at the end of arrow function.	end	17	35
+tests/rules/consistent-return/cases.ts:18:54	consistent-return	missingReturnValue	Async arrow function expected a return value.	end	18	61
+tests/rules/consistent-return/cases.ts:19:20	consistent-return	missingReturn	Expected to return a value at the end of function.	end	19	28
+tests/rules/consistent-return/cases.ts:20:34	consistent-return	missingReturn	Expected to return a value at the end of function 'named'.	end	20	39
+tests/rules/consistent-return/cases.ts:22:46	consistent-return	missingReturnValue	Function 'Constructor' expected a return value.	end	22	53
+tests/rules/consistent-return/cases.ts:25:10	consistent-return	missingReturn	Expected to return a value at the end of function '_under'.	end	25	16
+tests/rules/consistent-return/cases.ts:26:11	consistent-return	missingReturn	Expected to return a value at the end of generator function 'gen'.	end	26	14
+tests/rules/consistent-return/cases.ts:27:16	consistent-return	missingReturn	Expected to return a value at the end of async function 'asyncFunction'.	end	27	29
+tests/rules/consistent-return/cases.ts:28:50	consistent-return	missingReturnValue	Async generator function 'asyncGen' expected a return value.	end	28	57
+tests/rules/consistent-return/cases.ts:29:10	consistent-return	missingReturn	Expected to return a value at the end of function 'generic'.	end	29	17
+tests/rules/consistent-return/cases.ts:31:10	consistent-return	missingReturn	Expected to return a value at the end of function 'overload'.	end	31	18
+tests/rules/consistent-return/cases.ts:32:69	consistent-return	missingReturnValue	Function 'isString' expected a return value.	end	32	76
+tests/rules/consistent-return/cases.ts:35:3	consistent-return	missingReturn	Expected to return a value at the end of method 'method'.	end	35	9
+tests/rules/consistent-return/cases.ts:36:45	consistent-return	missingReturnValue	Async method 'asyncMethod' expected a return value.	end	36	52
+tests/rules/consistent-return/cases.ts:37:7	consistent-return	missingReturn	Expected to return a value at the end of getter 'getter'.	end	37	13
+tests/rules/consistent-return/cases.ts:38:50	consistent-return	unexpectedReturnValue	Setter 'setter' expected no return value.	end	38	67
+tests/rules/consistent-return/cases.ts:39:10	consistent-return	missingReturn	Expected to return a value at the end of static method 'staticMethod'.	end	39	22
+tests/rules/consistent-return/cases.ts:40:3	consistent-return	missingReturn	Expected to return a value at the end of private method #privateMethod.	end	40	17
+tests/rules/consistent-return/cases.ts:41:4	consistent-return	missingReturn	Expected to return a value at the end of method 'computed'.	end	41	14
+tests/rules/consistent-return/cases.ts:42:4	consistent-return	missingReturn	Expected to return a value at the end of method.	end	42	13
+tests/rules/consistent-return/cases.ts:43:3	consistent-return	missingReturn	Expected to return a value at the end of method 'quoted'.	end	43	11
+tests/rules/consistent-return/cases.ts:44:8	consistent-return	missingReturn	Expected to return a value at the end of method 'decorated'.	end	44	17
+tests/rules/consistent-return/cases.ts:45:14	consistent-return	missingReturn	Expected to return a value at the end of method 'field'.	end	45	16
+tests/rules/consistent-return/cases.ts:46:19	consistent-return	missingReturn	Expected to return a value at the end of method 'functionField'.	end	46	27
+tests/rules/consistent-return/cases.ts:47:52	consistent-return	missingReturnValue	Method 'acc' expected a return value.	end	47	59
+tests/rules/consistent-return/cases.ts:48:29	consistent-return	missingReturn	Expected to return a value at the end of arrow function.	end	48	31
+tests/rules/consistent-return/cases.ts:51:3	consistent-return	missingReturn	Expected to return a value at the end of method 'method'.	end	51	9
+tests/rules/consistent-return/cases.ts:52:9	consistent-return	missingReturn	Expected to return a value at the end of async method 'asyncMethod'.	end	52	20
+tests/rules/consistent-return/cases.ts:53:4	consistent-return	missingReturn	Expected to return a value at the end of generator method 'generatorMethod'.	end	53	19
+tests/rules/consistent-return/cases.ts:54:13	consistent-return	missingReturn	Expected to return a value at the end of getter 'getter'.	end	54	14
+tests/rules/consistent-return/cases.ts:55:13	consistent-return	missingReturn	Expected to return a value at the end of method 'property'.	end	55	21
+tests/rules/consistent-return/cases.ts:56:13	consistent-return	missingReturn	Expected to return a value at the end of method 'arrow'.	end	56	15
+tests/rules/consistent-return/cases.ts:57:56	consistent-return	missingReturnValue	Method 'quoted name' expected a return value.	end	57	63
+tests/rules/consistent-return/cases.ts:58:4	consistent-return	missingReturn	Expected to return a value at the end of method 't'.	end	58	7
+tests/rules/consistent-return/cases.ts:61:58	consistent-return	missingReturnValue	Function 'undefinedValue2' expected a return value.	end	61	65
+tests/rules/consistent-return/cases.ts:62:49	consistent-return	missingReturnValue	Function 'voidValue' expected a return value.	end	62	56
+tests/rules/consistent-return/cases.ts:64:64	consistent-return	missingReturnValue	Function 'casted' expected a return value.	end	64	71
+tests/rules/consistent-return/cases.ts:65:62	consistent-return	missingReturnValue	Function expected a return value.	end	65	69
+tests/rules/consistent-return/cases.ts:66:10	consistent-return	missingReturn	Expected to return a value at the end of function 'label'.	end	66	15
+tests/rules/consistent-return/cases.ts:68:36	consistent-return	missingReturnValue	Function 'afterReturn' expected a return value.	end	68	43
+tests/rules/consistent-return/cases.ts:69:47	consistent-return	missingReturnValue	Function 'emoji' expected a return value.	end	69	54
+tests/rules/consistent-return/cases.ts:70:16	consistent-return	missingReturn	Expected to return a value at the end of function.	end	70	24
+tests/rules/consistent-return/cases.ts:71:35	consistent-return	missingReturn	Expected to return a value at the end of function 'inner'.	end	71	40
+tests/rules/consistent-return/svelte/cases.svelte:2:19	consistent-return	missingReturn	Expected to return a value at the end of function 'outer'.	end	2	24
+tests/rules/consistent-return/svelte/cases.svelte:6:43	consistent-return	missingReturnValue	Function 'inner' expected a return value.	end	6	50
+tests/rules/consistent-return/svelte/cases.svelte:7:20	consistent-return	missingReturn	Expected to return a value at the end of arrow function.	end	7	22
+tests/rules/consistent-return/svelte/cases.svelte:9:21	consistent-return	missingReturn	Expected to return a value at the end of arrow function.	end	9	23
+tests/rules/consistent-return/svelte/cases.svelte:10:50	consistent-return	missingReturnValue	Arrow function expected a return value.	end	10	57
+tests/rules/consistent-return/svelte/cases.svelte:11:40	consistent-return	missingReturn	Expected to return a value at the end of arrow function.	end	11	42
+tests/rules/consistent-return/undefined/cases.ts:2:44	consistent-return	unexpectedReturnValue	Function 'a' expected no return value.	end	2	53
+tests/rules/consistent-return/undefined/cases.ts:5:41	consistent-return	unexpectedReturnValue	Function 'd' expected no return value.	end	5	50
+tests/rules/consistent-return/undefined/cases.ts:7:36	consistent-return	missingReturnValue	Function 'f' expected a return value.	end	7	53
+tests/rules/consistent-return/undefined/cases.ts:8:46	consistent-return	unexpectedReturnValue	Function 'g' expected no return value.	end	8	55
+tests/rules/consistent-return/undefined/cases.ts:9:57	consistent-return	missingReturnValue	Function 'h' expected a return value.	end	9	64
+tests/rules/consistent-return/undefined/cases.ts:10:45	consistent-return	missingReturnValue	Function 'i' expected a return value.	end	10	52
+tests/rules/consistent-return/undefined/cases.ts:11:37	consistent-return	missingReturnValue	Function 'j' expected a return value.	end	11	51
+tests/rules/consistent-return/undefined/cases.ts:12:10	consistent-return	missingReturn	Expected to return a value at the end of function 'k'.	end	12	11
+tests/rules/consistent-return/vue/cases.vue:2:17	consistent-return	missingReturn	Expected to return a value at the end of function 'outer'.	end	2	22
+tests/rules/consistent-return/vue/cases.vue:5:49	consistent-return	missingReturnValue	Arrow function expected a return value.	end	5	56

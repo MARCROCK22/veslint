@@ -8,7 +8,7 @@ import treesitter { named_children, node_field, node_kind, node_parent, position
 // ESLint 10.17.0 with the same name, with its options `allowShortCircuit`, `allowTaggedTemplates`,
 // `allowTernary`, `enforceForJSX` and `ignoreDirectives`. What the wrapper adds (optional calls
 // and `import()` are valid, a TypeScript expression is checked by its expression, directives are
-// skipped) the core rule of ESLint 10 already does.
+// skipped) the core rule of ESLint 10 already does: `no-unused-expressions` is here too.
 
 const nuex_messages = {
 	'unusedExpression': 'Expected an assignment or function call and instead saw an expression.'
@@ -23,8 +23,12 @@ struct NuexOptions {
 }
 
 fn nuex_options(options []json2.Any) !NuexOptions {
-	o := option_object(no_unused_expressions, options, ['allowShortCircuit', 'allowTaggedTemplates',
-		'allowTernary', 'enforceForJSX', 'ignoreDirectives'])!
+	return nuex_options_of(no_unused_expressions, options)
+}
+
+fn nuex_options_of(rule string, options []json2.Any) !NuexOptions {
+	o := option_object(rule, options, ['allowShortCircuit', 'allowTaggedTemplates', 'allowTernary',
+		'enforceForJSX', 'ignoreDirectives'])!
 	return NuexOptions{
 		allow_short_circuit:    o.bool_value('allowShortCircuit')!
 		allow_tagged_templates: o.bool_value('allowTaggedTemplates')!
@@ -35,8 +39,22 @@ fn nuex_options(options []json2.Any) !NuexOptions {
 }
 
 fn (mut c Checker) lint_no_unused_expressions(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
+	return c.nuex_lint(root, nuex_options(c.rule_options(no_unused_expressions))!, mut stats)
+}
+
+// cenuex_options are the options of ESLint's own rule, which has the same ones.
+fn cenuex_options(options []json2.Any) !NuexOptions {
+	return nuex_options_of(core_no_unused_expressions, options)
+}
+
+// lint_core_no_unused_expressions is the `no-unused-expressions` rule of ESLint 10.17.0.
+fn (mut c Checker) lint_core_no_unused_expressions(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
+	return c.nuex_lint(root, cenuex_options(c.rule_options(core_no_unused_expressions))!, mut stats)
+}
+
+// nuex_lint is what both rules do.
+fn (mut c Checker) nuex_lint(root C.vt_node, o NuexOptions, mut stats Stats) []Finding {
 	sw := time.new_stopwatch()
-	o := nuex_options(c.rule_options(no_unused_expressions))!
 	mut findings := []Finding{}
 	mut checked := 0
 	for statement in c.nodes_of_kind(root, c'expression_statement') {

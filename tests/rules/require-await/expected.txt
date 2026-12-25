@@ -1,0 +1,219 @@
+tests/rules/require-await/cases.ts:11:1	require-await	missingAwait	Async function 'withoutAwait' has no 'await' expression.
+tests/rules/require-await/cases.ts:15:1	require-await	missingAwait	Async function 'returnsPromise' has no 'await' expression.
+tests/rules/require-await/cases.ts:16:1	require-await	missingAwait	Async function 'returnsThenable' has no 'await' expression.
+tests/rules/require-await/cases.ts:17:1	require-await	missingAwait	Async function 'returnsAny' has no 'await' expression.
+tests/rules/require-await/cases.ts:19:1	require-await	missingAwait	Async function 'nested' has no 'await' expression.
+tests/rules/require-await/cases.ts:22:1	require-await	missingAwait	Async function 'withVoid' has no 'await' expression.
+tests/rules/require-await/cases.ts:23:1	require-await	missingAwait	Async function 'emptyReturn' has no 'await' expression.
+tests/rules/require-await/cases.ts:24:1	require-await	missingAwait	Async function 'mixedReturn' has no 'await' expression.
+tests/rules/require-await/cases.ts:26:1	require-await	missingAwait	Async function 'innerComputedKey' has no 'await' expression.
+tests/rules/require-await/cases.ts:29:36	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:30:31	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:32:30	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:34:29	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:35:30	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:36:46	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:37:56	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:38:46	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:39:27	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:40:43	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:41:40	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:42:51	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:43:60	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:44:36	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:46:32	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:61:3	require-await	missingAwait	Async method 'method' has no 'await' expression.
+tests/rules/require-await/cases.ts:62:3	require-await	missingAwait	Static async method 'staticOne' has no 'await' expression.
+tests/rules/require-await/cases.ts:63:3	require-await	missingAwait	Private async method #privateOne has no 'await' expression.
+tests/rules/require-await/cases.ts:64:3	require-await	missingAwait	Async method 'decorated' has no 'await' expression.
+tests/rules/require-await/cases.ts:65:3	require-await	missingAwait	Async method 'field' has no 'await' expression.
+tests/rules/require-await/cases.ts:66:3	require-await	missingAwait	Async method 'decoratedField' has no 'await' expression.
+tests/rules/require-await/cases.ts:67:3	require-await	missingAwait	Static async method 'staticField' has no 'await' expression.
+tests/rules/require-await/cases.ts:68:3	require-await	missingAwait	Async method 'with spaces' has no 'await' expression.
+tests/rules/require-await/cases.ts:70:3	require-await	missingAwait	Async method 'returns' has no 'await' expression.
+tests/rules/require-await/cases.ts:77:3	require-await	missingAwait	Async method 'method' has no 'await' expression.
+tests/rules/require-await/cases.ts:78:3	require-await	missingAwait	Async method 'property' has no 'await' expression.
+tests/rules/require-await/cases.ts:79:3	require-await	missingAwait	Async method 'func' has no 'await' expression.
+tests/rules/require-await/cases.ts:81:3	require-await	missingAwait	Async method 'with quotes' has no 'await' expression.
+tests/rules/require-await/cases.ts:82:3	require-await	missingAwait	Async method '1' has no 'await' expression.
+tests/rules/require-await/cases.ts:83:3	require-await	missingAwait	Async method 'template' has no 'await' expression.
+tests/rules/require-await/cases.ts:88:16	require-await	missingAwait	Async function has no 'await' expression.
+tests/rules/require-await/cases.ts:89:18	require-await	missingAwait	Async function has no 'await' expression.
+tests/rules/require-await/cases.ts:90:15	require-await	missingAwait	Async function 'ownOne' has no 'await' expression.
+tests/rules/require-await/cases.ts:92:23	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:93:37	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:94:25	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:95:19	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:109:24	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/cases.ts:115:10	require-await	missingAwait	Async function 'exported' has no 'await' expression.
+tests/rules/require-await/cases.ts:116:45	require-await	missingAwait	Async function 'overload' has no 'await' expression.
+tests/rules/require-await/cases.ts:117:3	require-await	missingAwait	Async function 'onlyEmptyStatement' has no 'await' expression.
+tests/rules/require-await/cases.ts:117:45	require-await	missingAwait	Async function 'onlyDirective' has no 'await' expression.
+tests/rules/require-await/cases.ts:118:3	require-await	missingAwait	Async function 'inTypes' has no 'await' expression.
+tests/rules/require-await/cases.ts:120:3	require-await	missingAwait	Async function 'forAwaitInNested' has no 'await' expression.
+tests/rules/require-await/cases.ts:121:3	require-await	missingAwait	Async function 'staticBlock' has no 'await' expression.
+tests/rules/require-await/cases.ts:122:3	require-await	missingAwait	Async function 'asserted' has no 'await' expression.
+tests/rules/require-await/cases.ts:124:30	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:124:64	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:124:86	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:124:109	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:125:48	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:125:81	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:125:104	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:126:47	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:126:83	require-await	missingAwait	Async function has no 'await' expression.
+tests/rules/require-await/cases.ts:126:136	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:126:170	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:127:21	require-await	missingAwait	Async method 'a' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:45	require-await	missingAwait	Private async method #b has no 'await' expression.
+tests/rules/require-await/cases.ts:127:70	require-await	missingAwait	Static async method 'c' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:107	require-await	missingAwait	Static async method 'd' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:131	require-await	missingAwait	Private async method #e has no 'await' expression.
+tests/rules/require-await/cases.ts:127:149	require-await	missingAwait	Async method 'f' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:182	require-await	missingAwait	Async method 'g' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:210	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/cases.ts:127:236	require-await	missingAwait	Async method 'h' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:256	require-await	missingAwait	Async method 'i' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:281	require-await	missingAwait	Async method 'j' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:325	require-await	missingAwait	Async method 'k' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:342	require-await	missingAwait	Async method 'l' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:380	require-await	missingAwait	Async method 'constructor2' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:408	require-await	missingAwait	Async method 'm n' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:429	require-await	missingAwait	Async method '1' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:446	require-await	missingAwait	Async method 'get' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:465	require-await	missingAwait	Async method 'async' has no 'await' expression.
+tests/rules/require-await/cases.ts:127:486	require-await	missingAwait	Async method 'static' has no 'await' expression.
+tests/rules/require-await/cases.ts:128:58	require-await	missingAwait	Async method 'b' has no 'await' expression.
+tests/rules/require-await/cases.ts:128:75	require-await	missingAwait	Static async method 'async' has no 'await' expression.
+tests/rules/require-await/cases.ts:129:20	require-await	missingAwait	Async method 'a' has no 'await' expression.
+tests/rules/require-await/cases.ts:129:43	require-await	missingAwait	Async method 'b' has no 'await' expression.
+tests/rules/require-await/cases.ts:129:61	require-await	missingAwait	Async method 'c d' has no 'await' expression.
+tests/rules/require-await/cases.ts:129:94	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/cases.ts:129:114	require-await	missingAwait	Async method 'e' has no 'await' expression.
+tests/rules/require-await/cases.ts:129:136	require-await	missingAwait	Async method 'async' has no 'await' expression.
+tests/rules/require-await/cases.ts:129:163	require-await	missingAwait	Async method 'async' has no 'await' expression.
+tests/rules/require-await/cases.ts:129:211	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:130:82	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:131:26	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/cases.ts:133:25	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:5:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:8:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:11:3	require-await	missingAwait	Async method 'a' has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:14:3	require-await	missingAwait	Async method 'b' has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:17:3	require-await	missingAwait	Async method '16' has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:20:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:23:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:26:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:29:3	require-await	missingAwait	Async method '1000' has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:32:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:35:3	require-await	missingAwait	Async method 'plain' has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:40:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:43:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:46:3	require-await	missingAwait	Async method '1.5' has no 'await' expression.
+tests/rules/require-await/key-names/cases.ts:49:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/no-semicolons/cases.ts:3:1	require-await	missingAwait	Async function 'withoutAwait' has no 'await' expression.
+tests/rules/require-await/no-semicolons/cases.ts:4:24	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/no-semicolons/cases.ts:6:3	require-await	missingAwait	Async method 'method' has no 'await' expression.
+tests/rules/require-await/no-semicolons/cases.ts:7:3	require-await	missingAwait	Async method 'field' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:7:1	require-await	missingAwait	Async function 'plain' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:10:1	require-await	missingAwait	Async function 'commented' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:13:1	require-await	missingAwait	Async function 'withPromise' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:16:1	require-await	missingAwait	Async function 'withNested' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:19:1	require-await	missingAwait	Async function 'qualified' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:22:1	require-await	missingAwait	Async function 'parenthesized' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:25:1	require-await	missingAwait	Async function 'unionReturn' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:28:1	require-await	missingAwait	Async function 'commentedType' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:31:1	require-await	missingAwait	Async function 'arrowInType' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:46:1	require-await	missingAwait	Async function 'notGen' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:52:24	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:55:46	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:56:38	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:57:27	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:58:51	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:59:16	require-await	missingAwait	Async function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:62:17	require-await	missingAwait	Async function 'named' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:69:3	require-await	missingAwait	Async method 'method' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:72:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:78:3	require-await	missingAwait	Async method 'prop' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:81:3	require-await	missingAwait	Async method 'fn' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:84:3	require-await	missingAwait	Async method 'quoted' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:87:3	require-await	missingAwait	Async method 'commented' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:92:3	require-await	missingAwait	Async method 'method' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:95:3	require-await	missingAwait	Static async method 'staticMethod' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:98:3	require-await	missingAwait	Static async method 'modifiers' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:101:3	require-await	missingAwait	Async method has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:105:3	require-await	missingAwait	Async method 'after-field' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:109:3	require-await	missingAwait	Async method 'after-semicolon' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:113:3	require-await	missingAwait	Async method 'after-arrow' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:117:3	require-await	missingAwait	Async method 'after-function' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:123:3	require-await	missingAwait	Async method 'decorated' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:126:3	require-await	missingAwait	Async method 'decoratedCall' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:129:3	require-await	missingAwait	Async method 'decoratedComment' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:135:3	require-await	missingAwait	Async method 'decorated-after-field' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:138:3	require-await	missingAwait	Async method 'field' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:141:3	require-await	missingAwait	Private async method #priv has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:149:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:153:36	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:154:20	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:156:12	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:158:17	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:159:17	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:161:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:163:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:165:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:167:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:169:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:171:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:173:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:175:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:177:9	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:178:62	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:184:1	require-await	missingAwait	Async function 'bare' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:187:8	require-await	missingAwait	Async function 'exported' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:188:43	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:191:16	require-await	missingAwait	Async function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:196:5	require-await	missingAwait	Async method 'deep' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:206:3	require-await	missingAwait	Async method '0' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:208:3	require-await	missingAwait	Async method '1' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:210:3	require-await	missingAwait	Static async method '2' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:212:3	require-await	missingAwait	Async method 'in' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:214:3	require-await	missingAwait	Async method 'instanceof' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:216:3	require-await	missingAwait	Async method 'g' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:220:3	require-await	missingAwait	Async method '3' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:222:3	require-await	missingAwait	Async method '4' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:223:10	require-await	missingAwait	Async method '5' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:223:28	require-await	missingAwait	Async method '6' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:224:11	require-await	missingAwait	Async method 'k' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:229:18	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:231:16	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:233:17	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:235:9	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:237:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:239:1	require-await	missingAwait	Async function 'statement' has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:241:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:243:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:245:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:247:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:249:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:251:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:253:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:255:10	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:256:20	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:257:19	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:258:11	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:259:6	require-await	missingAwait	Async function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:260:13	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/suggestions/cases.ts:261:16	require-await	missingAwait	Async function has no 'await' expression.
+tests/rules/require-await/svelte/cases.svelte:2:10	require-await	missingAwait	Async function 'outer' has no 'await' expression.
+tests/rules/require-await/svelte/cases.svelte:6:29	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/svelte/cases.svelte:9:5	require-await	missingAwait	Async method '0' has no 'await' expression.
+tests/rules/require-await/svelte/cases.svelte:13:29	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/svelte/cases.svelte:13:119	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/svelte/cases.svelte:15:19	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/svelte/cases.svelte:16:28	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/using/cases.ts:8:1	require-await	missingAwait	Async function 'withUsing' has no 'await' expression.
+tests/rules/require-await/using/cases.ts:16:1	require-await	missingAwait	Async function 'forUsing' has no 'await' expression.
+tests/rules/require-await/using/cases.ts:20:1	require-await	missingAwait	Async function 'inANestedFunction' has no 'await' expression.
+tests/rules/require-await/vue/cases.vue:2:29	require-await	missingAwait	Async method 'a' has no 'await' expression.
+tests/rules/require-await/vue/cases.vue:5:23	require-await	missingAwait	Async arrow function has no 'await' expression.
+tests/rules/require-await/vue/cases.vue:6:1	require-await	missingAwait	Async function 'save' has no 'await' expression.

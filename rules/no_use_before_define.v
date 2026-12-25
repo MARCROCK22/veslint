@@ -25,6 +25,12 @@ struct NubdOptions {
 // nubd_options ports parseOptions on the effective option: 'nofunc' turns `functions` off; of an
 // object, every key but a `false` leaves its check on.
 fn nubd_options(options []json2.Any) !NubdOptions {
+	return nubd_options_of(no_use_before_define, options)
+}
+
+// nubd_options_of reads the options of this rule or of ESLint's (no_use_before_define_core.v), which has
+// the same ones.
+fn nubd_options_of(rule string, options []json2.Any) !NubdOptions {
 	if options.len == 0 {
 		return NubdOptions{
 			classes:                true
@@ -38,7 +44,7 @@ fn nubd_options(options []json2.Any) !NubdOptions {
 	first := options[0]
 	if first is string {
 		if first != 'nofunc' {
-			return error("the option of `${no_use_before_define}` must be 'nofunc' or an object")
+			return error("the option of `${rule}` must be 'nofunc' or an object")
 		}
 		return NubdOptions{
 			classes:                true
@@ -48,8 +54,8 @@ fn nubd_options(options []json2.Any) !NubdOptions {
 			variables:              true
 		}
 	}
-	o := option_object(no_use_before_define, options, ['allowNamedExports', 'classes', 'enums',
-		'functions', 'ignoreTypeReferences', 'typedefs', 'variables'])!
+	o := option_object(rule, options, ['allowNamedExports', 'classes', 'enums', 'functions',
+		'ignoreTypeReferences', 'typedefs', 'variables'])!
 	return NubdOptions{
 		allow_named_exports:    nubd_flag(o, 'allowNamedExports')!
 		classes:                nubd_flag(o, 'classes')!
@@ -65,7 +71,7 @@ fn nubd_options(options []json2.Any) !NubdOptions {
 fn nubd_flag(o OptionObject, key string) !bool {
 	value := o.values[key] or { return true }
 	if value !is bool {
-		return error('option `${key}` of `${no_use_before_define}` must be true or false')
+		return error('option `${key}` of `${o.rule}` must be true or false')
 	}
 	return value as bool
 }

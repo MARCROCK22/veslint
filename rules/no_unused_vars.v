@@ -45,28 +45,35 @@ struct NuvOptions {
 }
 
 fn nuv_options(options []json2.Any) !NuvOptions {
+	return nuv_options_of(no_unused_vars, ['enableAutofixRemoval'], options)
+}
+
+// nuv_options_of reads the options of this rule or of ESLint's (no_unused_vars_core.v), which has the same
+// ones but those of `own`.
+fn nuv_options_of(rule string, own []string, options []json2.Any) !NuvOptions {
 	if options.len == 0 {
 		return NuvOptions{}
 	}
 	first := options[0]
 	if first is string {
 		if first !in ['all', 'local'] {
-			return error("the option of `${no_unused_vars}` must be 'all', 'local' or an object")
+			return error("the option of `${rule}` must be 'all', 'local' or an object")
 		}
 		return NuvOptions{
 			vars_local: first == 'local'
 		}
 	}
-	o := option_object(no_unused_vars, options, ['args', 'argsIgnorePattern', 'caughtErrors',
-		'caughtErrorsIgnorePattern', 'destructuredArrayIgnorePattern', 'enableAutofixRemoval',
-		'ignoreClassWithStaticInitBlock', 'ignoreRestSiblings', 'ignoreUsingDeclarations',
-		'reportUsedIgnorePattern', 'vars', 'varsIgnorePattern'])!
+	mut known := ['args', 'argsIgnorePattern', 'caughtErrors', 'caughtErrorsIgnorePattern',
+		'destructuredArrayIgnorePattern', 'ignoreClassWithStaticInitBlock', 'ignoreRestSiblings',
+		'ignoreUsingDeclarations', 'reportUsedIgnorePattern', 'vars', 'varsIgnorePattern']
+	known << own
+	o := option_object(rule, options, known)!
 	mut autofix_imports := false
 	if removal := o.values['enableAutofixRemoval'] {
 		if removal !is map[string]json2.Any {
-			return error('option `enableAutofixRemoval` of `${no_unused_vars}` must be an object')
+			return error('option `enableAutofixRemoval` of `${rule}` must be an object')
 		}
-		inner := option_object(no_unused_vars, [removal], ['imports'])!
+		inner := option_object(rule, [removal], ['imports'])!
 		autofix_imports = inner.bool_value('imports')!
 	}
 	args := o.string_value('args', ['all', 'after-used', 'none', ''])!
@@ -90,14 +97,14 @@ fn nuv_options(options []json2.Any) !NuvOptions {
 fn nuv_pattern(o OptionObject, key string) !NuvPattern {
 	value := o.values[key] or { return NuvPattern{} }
 	if value !is string {
-		return error('option `${key}` of `${no_unused_vars}` must be a text')
+		return error('option `${key}` of `${o.rule}` must be a text')
 	}
 	pattern := value as string
 	if pattern == '' {
 		return NuvPattern{}
 	}
 	program := jsregexp.regexp_compile(pattern) or {
-		return error('`${no_unused_vars}`: veslint cannot use the regular expression `${pattern}`: ${err.msg()}')
+		return error('`${o.rule}`: veslint cannot use the regular expression `${pattern}`: ${err.msg()}')
 	}
 	return NuvPattern{
 		has:     true

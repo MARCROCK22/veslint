@@ -1,0 +1,506 @@
+tests/rules/prefer-destructuring/array/cases.ts:26:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	26	25
+tests/rules/prefer-destructuring/array/cases.ts:27:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	27	26
+tests/rules/prefer-destructuring/array/cases.ts:28:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	28	30
+tests/rules/prefer-destructuring/array/cases.ts:29:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	29	28
+tests/rules/prefer-destructuring/array/cases.ts:30:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	30	25
+tests/rules/prefer-destructuring/array/cases.ts:31:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	31	31
+tests/rules/prefer-destructuring/array/cases.ts:32:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	32	29
+tests/rules/prefer-destructuring/array/cases.ts:33:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	33	39
+tests/rules/prefer-destructuring/array/cases.ts:39:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	39	30
+tests/rules/prefer-destructuring/array/cases.ts:40:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	40	33
+tests/rules/prefer-destructuring/array/cases.ts:51:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	51	33
+tests/rules/prefer-destructuring/array/cases.ts:52:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	52	33
+tests/rules/prefer-destructuring/array/cases.ts:83:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	83	19
+tests/rules/prefer-destructuring/array/cases.ts:85:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	85	19
+tests/rules/prefer-destructuring/array/cases.ts:91:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	91	22
+tests/rules/prefer-destructuring/array/cases.ts:119:10	prefer-destructuring	preferDestructuring	Use array destructuring.	end	119	26
+tests/rules/prefer-destructuring/array/cases.ts:134:163	prefer-destructuring	preferDestructuring	Use array destructuring.	end	134	189
+tests/rules/prefer-destructuring/array/cases.ts:137:59	prefer-destructuring	preferDestructuring	Use array destructuring.	end	137	79
+tests/rules/prefer-destructuring/array/cases.ts:137:170	prefer-destructuring	preferDestructuring	Use array destructuring.	end	137	192
+tests/rules/prefer-destructuring/array/cases.ts:139:33	prefer-destructuring	preferDestructuring	Use array destructuring.	end	139	55
+tests/rules/prefer-destructuring/array/cases.ts:140:28	prefer-destructuring	preferDestructuring	Use array destructuring.	end	140	53
+tests/rules/prefer-destructuring/array/cases.ts:140:55	prefer-destructuring	preferDestructuring	Use array destructuring.	end	140	79
+tests/rules/prefer-destructuring/array/cases.ts:142:57	prefer-destructuring	preferDestructuring	Use array destructuring.	end	142	77
+tests/rules/prefer-destructuring/array/cases.ts:144:153	prefer-destructuring	preferDestructuring	Use array destructuring.	end	144	168
+tests/rules/prefer-destructuring/assignment/cases.ts:81:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	81	19
+tests/rules/prefer-destructuring/assignment/cases.ts:82:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	82	22
+tests/rules/prefer-destructuring/assignment/cases.ts:83:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	83	19
+tests/rules/prefer-destructuring/assignment/cases.ts:85:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	85	19
+tests/rules/prefer-destructuring/assignment/cases.ts:89:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	89	21
+tests/rules/prefer-destructuring/assignment/cases.ts:91:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	91	22
+tests/rules/prefer-destructuring/assignment/cases.ts:92:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	92	24
+tests/rules/prefer-destructuring/assignment/cases.ts:139:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	139	31
+tests/rules/prefer-destructuring/assignment/cases.ts:139:33	prefer-destructuring	preferDestructuring	Use array destructuring.	end	139	55
+tests/rules/prefer-destructuring/assignment/cases.ts:140:28	prefer-destructuring	preferDestructuring	Use array destructuring.	end	140	53
+tests/rules/prefer-destructuring/assignment/cases.ts:140:55	prefer-destructuring	preferDestructuring	Use array destructuring.	end	140	79
+tests/rules/prefer-destructuring/assignment/cases.ts:140:127	prefer-destructuring	preferDestructuring	Use object destructuring.	end	140	155
+tests/rules/prefer-destructuring/by-type/cases.ts:21:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	617	633	{foo} = object	end	21	25
+tests/rules/prefer-destructuring/by-type/cases.ts:22:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	22	28
+tests/rules/prefer-destructuring/by-type/cases.ts:24:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	702	722	{qux} = object.baz	end	24	29
+tests/rules/prefer-destructuring/by-type/cases.ts:43:7	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1274	1296	{legacy} = object	end	43	29
+tests/rules/prefer-destructuring/by-type/cases.ts:50:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1588	1612	{foo} = object	end	50	33
+tests/rules/prefer-destructuring/by-type/cases.ts:59:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1851	1868	{bar} = (object!)	end	59	26
+tests/rules/prefer-destructuring/by-type/cases.ts:60:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1878	1905	{baz} = (object as Shape)	end	60	36
+tests/rules/prefer-destructuring/by-type/cases.ts:61:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1915	1949	{legacy} = (anyValue, object)	end	61	43
+tests/rules/prefer-destructuring/by-type/cases.ts:62:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1959	1984	{qux} = getObject().baz	end	62	34
+tests/rules/prefer-destructuring/by-type/cases.ts:66:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	66	38
+tests/rules/prefer-destructuring/by-type/cases.ts:67:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	67	39
+tests/rules/prefer-destructuring/by-type/cases.ts:68:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2136	2173	{baz} = getObject(/* inside */ 'x')	end	68	46
+tests/rules/prefer-destructuring/by-type/cases.ts:69:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2183	2207	{legacy} = object	end	69	33
+tests/rules/prefer-destructuring/by-type/cases.ts:83:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	83	19
+tests/rules/prefer-destructuring/by-type/cases.ts:85:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	85	19
+tests/rules/prefer-destructuring/by-type/cases.ts:91:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	91	22
+tests/rules/prefer-destructuring/by-type/cases.ts:106:11	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2953	2967	{bar} = this	end	106	25
+tests/rules/prefer-destructuring/by-type/cases.ts:119:28	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3339	3355	{foo} = object	end	119	44
+tests/rules/prefer-destructuring/by-type/cases.ts:127:24	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3593	3611	{foo} = anyValue	end	127	42
+tests/rules/prefer-destructuring/by-type/cases.ts:128:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3745	3776	{viaAs} = (anyValue as any)	end	128	40
+tests/rules/prefer-destructuring/by-type/cases.ts:128:42	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3778	3813	{viaAngle} = (<any>anyValue)	end	128	77
+tests/rules/prefer-destructuring/by-type/cases.ts:128:79	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3815	3848	{viaNonNull} = (anyValue!)	end	128	112
+tests/rules/prefer-destructuring/by-type/cases.ts:128:114	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3850	3902	{viaSatisfies} = (anyValue satisfies any)	end	128	166
+tests/rules/prefer-destructuring/by-type/cases.ts:129:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3912	3967	{viaInstantiation} = (getObject<string>)	end	129	64
+tests/rules/prefer-destructuring/by-type/cases.ts:129:66	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3969	4013	{viaSequence} = (anyValue, object)	end	129	110
+tests/rules/prefer-destructuring/by-type/cases.ts:129:112	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4015	4056	{viaAssign} = anyValue = object	end	129	153
+tests/rules/prefer-destructuring/by-type/cases.ts:130:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4066	4096	{viaArrow} = () => {}	end	130	39
+tests/rules/prefer-destructuring/by-type/cases.ts:130:41	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4098	4158	{viaConditional} = anyValue ? object : object	end	130	101
+tests/rules/prefer-destructuring/by-type/cases.ts:130:103	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4160	4204	{viaLogical} = anyValue || object	end	130	147
+tests/rules/prefer-destructuring/by-type/cases.ts:130:149	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4206	4252	{viaCoalesce} = anyValue ?? object	end	130	195
+tests/rules/prefer-destructuring/by-type/cases.ts:131:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4262	4302	{viaFunction} = function () {}	end	131	49
+tests/rules/prefer-destructuring/by-type/cases.ts:131:51	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4304	4332	{viaClass} = class {}	end	131	79
+tests/rules/prefer-destructuring/by-type/cases.ts:131:81	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4334	4358	{viaObject} = {}	end	131	105
+tests/rules/prefer-destructuring/by-type/cases.ts:131:107	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4360	4382	{viaArray} = []	end	131	129
+tests/rules/prefer-destructuring/by-type/cases.ts:131:131	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4384	4423	{viaTemplate} = `${anyValue}`	end	131	170
+tests/rules/prefer-destructuring/by-type/cases.ts:131:172	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4425	4450	{viaRegExp} = /a/	end	131	197
+tests/rules/prefer-destructuring/by-type/cases.ts:132:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4460	4486	{viaNew} = new Date()	end	132	35
+tests/rules/prefer-destructuring/by-type/cases.ts:132:71	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4522	4555	{viaImport} = import.meta	end	132	104
+tests/rules/prefer-destructuring/by-type/cases.ts:132:106	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4557	4579	{viaThis} = this	end	132	128
+tests/rules/prefer-destructuring/by-type/cases.ts:132:130	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4581	4612	{viaUnary} = -anyValue	end	132	161
+tests/rules/prefer-destructuring/by-type/cases.ts:132:163	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4614	4648	{viaUpdate} = anyValue++	end	132	197
+tests/rules/prefer-destructuring/by-type/cases.ts:133:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4658	4694	{viaBinary} = anyValue + 1	end	133	45
+tests/rules/prefer-destructuring/by-type/cases.ts:133:47	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4696	4731	{viaPower} = anyValue ** 2	end	133	82
+tests/rules/prefer-destructuring/by-type/cases.ts:133:84	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4733	4766	{viaTagged} = anyValue`a`	end	133	117
+tests/rules/prefer-destructuring/by-type/cases.ts:133:119	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4768	4807	{viaTypeof} = typeof anyValue	end	133	158
+tests/rules/prefer-destructuring/by-type/cases.ts:133:160	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4809	4844	{viaDynamic} = import('a')	end	133	195
+tests/rules/prefer-destructuring/by-type/cases.ts:134:42	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4887	4922	{viaChain2} = anyValue?.a	end	134	77
+tests/rules/prefer-destructuring/by-type/cases.ts:134:79	prefer-destructuring	preferDestructuring	Use object destructuring.	end	134	116
+tests/rules/prefer-destructuring/by-type/cases.ts:135:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5084	5114	{typed} = anyValue	end	135	39
+tests/rules/prefer-destructuring/by-type/cases.ts:135:41	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	80
+tests/rules/prefer-destructuring/by-type/cases.ts:135:82	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	123
+tests/rules/prefer-destructuring/by-type/cases.ts:135:125	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	165
+tests/rules/prefer-destructuring/by-type/cases.ts:135:167	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	207
+tests/rules/prefer-destructuring/by-type/cases.ts:136:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5292	5326	{inside} = getObject(/* a */)	end	136	43
+tests/rules/prefer-destructuring/by-type/cases.ts:136:45	prefer-destructuring	preferDestructuring	Use object destructuring.	end	136	90
+tests/rules/prefer-destructuring/by-type/cases.ts:136:92	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5375	5397	{after} = anyValue	end	136	114
+tests/rules/prefer-destructuring/by-type/cases.ts:137:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	36
+tests/rules/prefer-destructuring/by-type/cases.ts:138:40	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5692	5716	{viaVar} = anyValue	end	138	64
+tests/rules/prefer-destructuring/by-type/cases.ts:139:33	prefer-destructuring	preferDestructuring	Use array destructuring.	end	139	55
+tests/rules/prefer-destructuring/by-type/cases.ts:140:28	prefer-destructuring	preferDestructuring	Use array destructuring.	end	140	53
+tests/rules/prefer-destructuring/by-type/cases.ts:140:55	prefer-destructuring	preferDestructuring	Use array destructuring.	end	140	79
+tests/rules/prefer-destructuring/by-type/cases.ts:141:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6122	6153	{enumMember} = Members	end	141	40
+tests/rules/prefer-destructuring/by-type/cases.ts:142:16	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6198	6226	{exported} = anyValue	end	142	44
+tests/rules/prefer-destructuring/by-type/cases.ts:143:14	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6274	6298	{inLoop} = anyValue	end	143	38
+tests/rules/prefer-destructuring/by-type/cases.ts:143:82	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6342	6349	{y} = x	end	143	89
+tests/rules/prefer-destructuring/by-type/cases.ts:144:199	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6551	6561	{m} = this	end	144	209
+tests/rules/prefer-destructuring/by-type/cases.ts:144:211	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6563	6593	{constructor} = this	end	144	241
+tests/rules/prefer-destructuring/by-type/cases.ts:146:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6659	6673	{ñ} = anyValue	end	146	23
+tests/rules/prefer-destructuring/by-type/cases.ts:146:25	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6675	6698	{abc} = anyValue	end	146	48
+tests/rules/prefer-destructuring/by-type/cases.ts:146:50	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6700	6723	{abd} = anyValue	end	146	73
+tests/rules/prefer-destructuring/cases.ts:21:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	617	633	{foo} = object	end	21	25
+tests/rules/prefer-destructuring/cases.ts:22:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	22	28
+tests/rules/prefer-destructuring/cases.ts:24:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	702	722	{qux} = object.baz	end	24	29
+tests/rules/prefer-destructuring/cases.ts:26:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	26	25
+tests/rules/prefer-destructuring/cases.ts:27:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	27	26
+tests/rules/prefer-destructuring/cases.ts:28:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	28	30
+tests/rules/prefer-destructuring/cases.ts:29:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	29	28
+tests/rules/prefer-destructuring/cases.ts:30:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	30	25
+tests/rules/prefer-destructuring/cases.ts:31:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	31	31
+tests/rules/prefer-destructuring/cases.ts:32:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	32	29
+tests/rules/prefer-destructuring/cases.ts:33:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	33	39
+tests/rules/prefer-destructuring/cases.ts:39:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	39	30
+tests/rules/prefer-destructuring/cases.ts:40:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	40	33
+tests/rules/prefer-destructuring/cases.ts:43:7	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1274	1296	{legacy} = object	end	43	29
+tests/rules/prefer-destructuring/cases.ts:50:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1588	1612	{foo} = object	end	50	33
+tests/rules/prefer-destructuring/cases.ts:51:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	51	33
+tests/rules/prefer-destructuring/cases.ts:52:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	52	33
+tests/rules/prefer-destructuring/cases.ts:59:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1851	1868	{bar} = (object!)	end	59	26
+tests/rules/prefer-destructuring/cases.ts:60:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1878	1905	{baz} = (object as Shape)	end	60	36
+tests/rules/prefer-destructuring/cases.ts:61:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1915	1949	{legacy} = (anyValue, object)	end	61	43
+tests/rules/prefer-destructuring/cases.ts:62:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1959	1984	{qux} = getObject().baz	end	62	34
+tests/rules/prefer-destructuring/cases.ts:66:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	66	38
+tests/rules/prefer-destructuring/cases.ts:67:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	67	39
+tests/rules/prefer-destructuring/cases.ts:68:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2136	2173	{baz} = getObject(/* inside */ 'x')	end	68	46
+tests/rules/prefer-destructuring/cases.ts:69:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2183	2207	{legacy} = object	end	69	33
+tests/rules/prefer-destructuring/cases.ts:81:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	81	19
+tests/rules/prefer-destructuring/cases.ts:82:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	82	22
+tests/rules/prefer-destructuring/cases.ts:83:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	83	19
+tests/rules/prefer-destructuring/cases.ts:85:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	85	19
+tests/rules/prefer-destructuring/cases.ts:89:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	89	21
+tests/rules/prefer-destructuring/cases.ts:91:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	91	22
+tests/rules/prefer-destructuring/cases.ts:92:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	92	24
+tests/rules/prefer-destructuring/cases.ts:106:11	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2953	2967	{bar} = this	end	106	25
+tests/rules/prefer-destructuring/cases.ts:119:10	prefer-destructuring	preferDestructuring	Use array destructuring.	end	119	26
+tests/rules/prefer-destructuring/cases.ts:119:28	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3339	3355	{foo} = object	end	119	44
+tests/rules/prefer-destructuring/cases.ts:127:24	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3593	3611	{foo} = anyValue	end	127	42
+tests/rules/prefer-destructuring/cases.ts:128:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3745	3776	{viaAs} = (anyValue as any)	end	128	40
+tests/rules/prefer-destructuring/cases.ts:128:42	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3778	3813	{viaAngle} = (<any>anyValue)	end	128	77
+tests/rules/prefer-destructuring/cases.ts:128:79	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3815	3848	{viaNonNull} = (anyValue!)	end	128	112
+tests/rules/prefer-destructuring/cases.ts:128:114	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3850	3902	{viaSatisfies} = (anyValue satisfies any)	end	128	166
+tests/rules/prefer-destructuring/cases.ts:129:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3912	3967	{viaInstantiation} = (getObject<string>)	end	129	64
+tests/rules/prefer-destructuring/cases.ts:129:66	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3969	4013	{viaSequence} = (anyValue, object)	end	129	110
+tests/rules/prefer-destructuring/cases.ts:129:112	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4015	4056	{viaAssign} = anyValue = object	end	129	153
+tests/rules/prefer-destructuring/cases.ts:130:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4066	4096	{viaArrow} = () => {}	end	130	39
+tests/rules/prefer-destructuring/cases.ts:130:41	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4098	4158	{viaConditional} = anyValue ? object : object	end	130	101
+tests/rules/prefer-destructuring/cases.ts:130:103	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4160	4204	{viaLogical} = anyValue || object	end	130	147
+tests/rules/prefer-destructuring/cases.ts:130:149	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4206	4252	{viaCoalesce} = anyValue ?? object	end	130	195
+tests/rules/prefer-destructuring/cases.ts:131:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4262	4302	{viaFunction} = function () {}	end	131	49
+tests/rules/prefer-destructuring/cases.ts:131:51	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4304	4332	{viaClass} = class {}	end	131	79
+tests/rules/prefer-destructuring/cases.ts:131:81	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4334	4358	{viaObject} = {}	end	131	105
+tests/rules/prefer-destructuring/cases.ts:131:107	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4360	4382	{viaArray} = []	end	131	129
+tests/rules/prefer-destructuring/cases.ts:131:131	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4384	4423	{viaTemplate} = `${anyValue}`	end	131	170
+tests/rules/prefer-destructuring/cases.ts:131:172	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4425	4450	{viaRegExp} = /a/	end	131	197
+tests/rules/prefer-destructuring/cases.ts:132:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4460	4486	{viaNew} = new Date()	end	132	35
+tests/rules/prefer-destructuring/cases.ts:132:71	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4522	4555	{viaImport} = import.meta	end	132	104
+tests/rules/prefer-destructuring/cases.ts:132:106	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4557	4579	{viaThis} = this	end	132	128
+tests/rules/prefer-destructuring/cases.ts:132:130	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4581	4612	{viaUnary} = -anyValue	end	132	161
+tests/rules/prefer-destructuring/cases.ts:132:163	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4614	4648	{viaUpdate} = anyValue++	end	132	197
+tests/rules/prefer-destructuring/cases.ts:133:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4658	4694	{viaBinary} = anyValue + 1	end	133	45
+tests/rules/prefer-destructuring/cases.ts:133:47	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4696	4731	{viaPower} = anyValue ** 2	end	133	82
+tests/rules/prefer-destructuring/cases.ts:133:84	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4733	4766	{viaTagged} = anyValue`a`	end	133	117
+tests/rules/prefer-destructuring/cases.ts:133:119	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4768	4807	{viaTypeof} = typeof anyValue	end	133	158
+tests/rules/prefer-destructuring/cases.ts:133:160	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4809	4844	{viaDynamic} = import('a')	end	133	195
+tests/rules/prefer-destructuring/cases.ts:134:42	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4887	4922	{viaChain2} = anyValue?.a	end	134	77
+tests/rules/prefer-destructuring/cases.ts:134:79	prefer-destructuring	preferDestructuring	Use object destructuring.	end	134	116
+tests/rules/prefer-destructuring/cases.ts:134:163	prefer-destructuring	preferDestructuring	Use array destructuring.	end	134	189
+tests/rules/prefer-destructuring/cases.ts:135:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5084	5114	{typed} = anyValue	end	135	39
+tests/rules/prefer-destructuring/cases.ts:135:41	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	80
+tests/rules/prefer-destructuring/cases.ts:135:82	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	123
+tests/rules/prefer-destructuring/cases.ts:135:125	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	165
+tests/rules/prefer-destructuring/cases.ts:135:167	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	207
+tests/rules/prefer-destructuring/cases.ts:136:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5292	5326	{inside} = getObject(/* a */)	end	136	43
+tests/rules/prefer-destructuring/cases.ts:136:45	prefer-destructuring	preferDestructuring	Use object destructuring.	end	136	90
+tests/rules/prefer-destructuring/cases.ts:136:92	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5375	5397	{after} = anyValue	end	136	114
+tests/rules/prefer-destructuring/cases.ts:137:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	36
+tests/rules/prefer-destructuring/cases.ts:137:59	prefer-destructuring	preferDestructuring	Use array destructuring.	end	137	79
+tests/rules/prefer-destructuring/cases.ts:137:170	prefer-destructuring	preferDestructuring	Use array destructuring.	end	137	192
+tests/rules/prefer-destructuring/cases.ts:138:40	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5692	5716	{viaVar} = anyValue	end	138	64
+tests/rules/prefer-destructuring/cases.ts:139:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	139	31
+tests/rules/prefer-destructuring/cases.ts:139:33	prefer-destructuring	preferDestructuring	Use array destructuring.	end	139	55
+tests/rules/prefer-destructuring/cases.ts:140:28	prefer-destructuring	preferDestructuring	Use array destructuring.	end	140	53
+tests/rules/prefer-destructuring/cases.ts:140:55	prefer-destructuring	preferDestructuring	Use array destructuring.	end	140	79
+tests/rules/prefer-destructuring/cases.ts:140:127	prefer-destructuring	preferDestructuring	Use object destructuring.	end	140	155
+tests/rules/prefer-destructuring/cases.ts:141:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6122	6153	{enumMember} = Members	end	141	40
+tests/rules/prefer-destructuring/cases.ts:142:16	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6198	6226	{exported} = anyValue	end	142	44
+tests/rules/prefer-destructuring/cases.ts:142:57	prefer-destructuring	preferDestructuring	Use array destructuring.	end	142	77
+tests/rules/prefer-destructuring/cases.ts:143:14	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6274	6298	{inLoop} = anyValue	end	143	38
+tests/rules/prefer-destructuring/cases.ts:143:82	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6342	6349	{y} = x	end	143	89
+tests/rules/prefer-destructuring/cases.ts:144:153	prefer-destructuring	preferDestructuring	Use array destructuring.	end	144	168
+tests/rules/prefer-destructuring/cases.ts:144:199	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6551	6561	{m} = this	end	144	209
+tests/rules/prefer-destructuring/cases.ts:144:211	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6563	6593	{constructor} = this	end	144	241
+tests/rules/prefer-destructuring/cases.ts:146:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6659	6673	{ñ} = anyValue	end	146	23
+tests/rules/prefer-destructuring/cases.ts:146:25	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6675	6698	{abc} = anyValue	end	146	48
+tests/rules/prefer-destructuring/cases.ts:146:50	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6700	6723	{abd} = anyValue	end	146	73
+tests/rules/prefer-destructuring/declarator/cases.ts:21:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	617	633	{foo} = object	end	21	25
+tests/rules/prefer-destructuring/declarator/cases.ts:22:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	22	28
+tests/rules/prefer-destructuring/declarator/cases.ts:24:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	702	722	{qux} = object.baz	end	24	29
+tests/rules/prefer-destructuring/declarator/cases.ts:26:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	26	25
+tests/rules/prefer-destructuring/declarator/cases.ts:27:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	27	26
+tests/rules/prefer-destructuring/declarator/cases.ts:28:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	28	30
+tests/rules/prefer-destructuring/declarator/cases.ts:29:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	29	28
+tests/rules/prefer-destructuring/declarator/cases.ts:30:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	30	25
+tests/rules/prefer-destructuring/declarator/cases.ts:31:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	31	31
+tests/rules/prefer-destructuring/declarator/cases.ts:32:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	32	29
+tests/rules/prefer-destructuring/declarator/cases.ts:33:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	33	39
+tests/rules/prefer-destructuring/declarator/cases.ts:39:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	39	30
+tests/rules/prefer-destructuring/declarator/cases.ts:40:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	40	33
+tests/rules/prefer-destructuring/declarator/cases.ts:43:7	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1274	1296	{legacy} = object	end	43	29
+tests/rules/prefer-destructuring/declarator/cases.ts:50:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1588	1612	{foo} = object	end	50	33
+tests/rules/prefer-destructuring/declarator/cases.ts:51:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	51	33
+tests/rules/prefer-destructuring/declarator/cases.ts:52:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	52	33
+tests/rules/prefer-destructuring/declarator/cases.ts:59:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1851	1868	{bar} = (object!)	end	59	26
+tests/rules/prefer-destructuring/declarator/cases.ts:60:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1878	1905	{baz} = (object as Shape)	end	60	36
+tests/rules/prefer-destructuring/declarator/cases.ts:61:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1915	1949	{legacy} = (anyValue, object)	end	61	43
+tests/rules/prefer-destructuring/declarator/cases.ts:62:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1959	1984	{qux} = getObject().baz	end	62	34
+tests/rules/prefer-destructuring/declarator/cases.ts:66:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	66	38
+tests/rules/prefer-destructuring/declarator/cases.ts:67:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	67	39
+tests/rules/prefer-destructuring/declarator/cases.ts:68:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2136	2173	{baz} = getObject(/* inside */ 'x')	end	68	46
+tests/rules/prefer-destructuring/declarator/cases.ts:69:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2183	2207	{legacy} = object	end	69	33
+tests/rules/prefer-destructuring/declarator/cases.ts:106:11	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2953	2967	{bar} = this	end	106	25
+tests/rules/prefer-destructuring/declarator/cases.ts:119:10	prefer-destructuring	preferDestructuring	Use array destructuring.	end	119	26
+tests/rules/prefer-destructuring/declarator/cases.ts:119:28	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3339	3355	{foo} = object	end	119	44
+tests/rules/prefer-destructuring/declarator/cases.ts:127:24	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3593	3611	{foo} = anyValue	end	127	42
+tests/rules/prefer-destructuring/declarator/cases.ts:128:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3745	3776	{viaAs} = (anyValue as any)	end	128	40
+tests/rules/prefer-destructuring/declarator/cases.ts:128:42	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3778	3813	{viaAngle} = (<any>anyValue)	end	128	77
+tests/rules/prefer-destructuring/declarator/cases.ts:128:79	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3815	3848	{viaNonNull} = (anyValue!)	end	128	112
+tests/rules/prefer-destructuring/declarator/cases.ts:128:114	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3850	3902	{viaSatisfies} = (anyValue satisfies any)	end	128	166
+tests/rules/prefer-destructuring/declarator/cases.ts:129:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3912	3967	{viaInstantiation} = (getObject<string>)	end	129	64
+tests/rules/prefer-destructuring/declarator/cases.ts:129:66	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3969	4013	{viaSequence} = (anyValue, object)	end	129	110
+tests/rules/prefer-destructuring/declarator/cases.ts:129:112	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4015	4056	{viaAssign} = anyValue = object	end	129	153
+tests/rules/prefer-destructuring/declarator/cases.ts:130:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4066	4096	{viaArrow} = () => {}	end	130	39
+tests/rules/prefer-destructuring/declarator/cases.ts:130:41	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4098	4158	{viaConditional} = anyValue ? object : object	end	130	101
+tests/rules/prefer-destructuring/declarator/cases.ts:130:103	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4160	4204	{viaLogical} = anyValue || object	end	130	147
+tests/rules/prefer-destructuring/declarator/cases.ts:130:149	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4206	4252	{viaCoalesce} = anyValue ?? object	end	130	195
+tests/rules/prefer-destructuring/declarator/cases.ts:131:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4262	4302	{viaFunction} = function () {}	end	131	49
+tests/rules/prefer-destructuring/declarator/cases.ts:131:51	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4304	4332	{viaClass} = class {}	end	131	79
+tests/rules/prefer-destructuring/declarator/cases.ts:131:81	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4334	4358	{viaObject} = {}	end	131	105
+tests/rules/prefer-destructuring/declarator/cases.ts:131:107	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4360	4382	{viaArray} = []	end	131	129
+tests/rules/prefer-destructuring/declarator/cases.ts:131:131	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4384	4423	{viaTemplate} = `${anyValue}`	end	131	170
+tests/rules/prefer-destructuring/declarator/cases.ts:131:172	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4425	4450	{viaRegExp} = /a/	end	131	197
+tests/rules/prefer-destructuring/declarator/cases.ts:132:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4460	4486	{viaNew} = new Date()	end	132	35
+tests/rules/prefer-destructuring/declarator/cases.ts:132:71	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4522	4555	{viaImport} = import.meta	end	132	104
+tests/rules/prefer-destructuring/declarator/cases.ts:132:106	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4557	4579	{viaThis} = this	end	132	128
+tests/rules/prefer-destructuring/declarator/cases.ts:132:130	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4581	4612	{viaUnary} = -anyValue	end	132	161
+tests/rules/prefer-destructuring/declarator/cases.ts:132:163	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4614	4648	{viaUpdate} = anyValue++	end	132	197
+tests/rules/prefer-destructuring/declarator/cases.ts:133:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4658	4694	{viaBinary} = anyValue + 1	end	133	45
+tests/rules/prefer-destructuring/declarator/cases.ts:133:47	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4696	4731	{viaPower} = anyValue ** 2	end	133	82
+tests/rules/prefer-destructuring/declarator/cases.ts:133:84	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4733	4766	{viaTagged} = anyValue`a`	end	133	117
+tests/rules/prefer-destructuring/declarator/cases.ts:133:119	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4768	4807	{viaTypeof} = typeof anyValue	end	133	158
+tests/rules/prefer-destructuring/declarator/cases.ts:133:160	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4809	4844	{viaDynamic} = import('a')	end	133	195
+tests/rules/prefer-destructuring/declarator/cases.ts:134:42	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4887	4922	{viaChain2} = anyValue?.a	end	134	77
+tests/rules/prefer-destructuring/declarator/cases.ts:134:79	prefer-destructuring	preferDestructuring	Use object destructuring.	end	134	116
+tests/rules/prefer-destructuring/declarator/cases.ts:134:163	prefer-destructuring	preferDestructuring	Use array destructuring.	end	134	189
+tests/rules/prefer-destructuring/declarator/cases.ts:135:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5084	5114	{typed} = anyValue	end	135	39
+tests/rules/prefer-destructuring/declarator/cases.ts:135:41	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	80
+tests/rules/prefer-destructuring/declarator/cases.ts:135:82	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	123
+tests/rules/prefer-destructuring/declarator/cases.ts:135:125	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	165
+tests/rules/prefer-destructuring/declarator/cases.ts:135:167	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	207
+tests/rules/prefer-destructuring/declarator/cases.ts:136:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5292	5326	{inside} = getObject(/* a */)	end	136	43
+tests/rules/prefer-destructuring/declarator/cases.ts:136:45	prefer-destructuring	preferDestructuring	Use object destructuring.	end	136	90
+tests/rules/prefer-destructuring/declarator/cases.ts:136:92	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5375	5397	{after} = anyValue	end	136	114
+tests/rules/prefer-destructuring/declarator/cases.ts:137:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	36
+tests/rules/prefer-destructuring/declarator/cases.ts:137:59	prefer-destructuring	preferDestructuring	Use array destructuring.	end	137	79
+tests/rules/prefer-destructuring/declarator/cases.ts:137:170	prefer-destructuring	preferDestructuring	Use array destructuring.	end	137	192
+tests/rules/prefer-destructuring/declarator/cases.ts:138:40	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5692	5716	{viaVar} = anyValue	end	138	64
+tests/rules/prefer-destructuring/declarator/cases.ts:141:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6122	6153	{enumMember} = Members	end	141	40
+tests/rules/prefer-destructuring/declarator/cases.ts:142:16	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6198	6226	{exported} = anyValue	end	142	44
+tests/rules/prefer-destructuring/declarator/cases.ts:142:57	prefer-destructuring	preferDestructuring	Use array destructuring.	end	142	77
+tests/rules/prefer-destructuring/declarator/cases.ts:143:14	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6274	6298	{inLoop} = anyValue	end	143	38
+tests/rules/prefer-destructuring/declarator/cases.ts:143:82	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6342	6349	{y} = x	end	143	89
+tests/rules/prefer-destructuring/declarator/cases.ts:144:153	prefer-destructuring	preferDestructuring	Use array destructuring.	end	144	168
+tests/rules/prefer-destructuring/declarator/cases.ts:144:199	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6551	6561	{m} = this	end	144	209
+tests/rules/prefer-destructuring/declarator/cases.ts:144:211	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6563	6593	{constructor} = this	end	144	241
+tests/rules/prefer-destructuring/declarator/cases.ts:146:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6659	6673	{ñ} = anyValue	end	146	23
+tests/rules/prefer-destructuring/declarator/cases.ts:146:25	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6675	6698	{abc} = anyValue	end	146	48
+tests/rules/prefer-destructuring/declarator/cases.ts:146:50	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6700	6723	{abd} = anyValue	end	146	73
+tests/rules/prefer-destructuring/object/cases.ts:21:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	617	633	{foo} = object	end	21	25
+tests/rules/prefer-destructuring/object/cases.ts:22:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	22	28
+tests/rules/prefer-destructuring/object/cases.ts:24:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	702	722	{qux} = object.baz	end	24	29
+tests/rules/prefer-destructuring/object/cases.ts:43:7	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1274	1296	{legacy} = object	end	43	29
+tests/rules/prefer-destructuring/object/cases.ts:50:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1588	1612	{foo} = object	end	50	33
+tests/rules/prefer-destructuring/object/cases.ts:59:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1851	1868	{bar} = (object!)	end	59	26
+tests/rules/prefer-destructuring/object/cases.ts:60:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1878	1905	{baz} = (object as Shape)	end	60	36
+tests/rules/prefer-destructuring/object/cases.ts:61:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1915	1949	{legacy} = (anyValue, object)	end	61	43
+tests/rules/prefer-destructuring/object/cases.ts:62:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1959	1984	{qux} = getObject().baz	end	62	34
+tests/rules/prefer-destructuring/object/cases.ts:66:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	66	38
+tests/rules/prefer-destructuring/object/cases.ts:67:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	67	39
+tests/rules/prefer-destructuring/object/cases.ts:68:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2136	2173	{baz} = getObject(/* inside */ 'x')	end	68	46
+tests/rules/prefer-destructuring/object/cases.ts:69:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2183	2207	{legacy} = object	end	69	33
+tests/rules/prefer-destructuring/object/cases.ts:81:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	81	19
+tests/rules/prefer-destructuring/object/cases.ts:82:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	82	22
+tests/rules/prefer-destructuring/object/cases.ts:89:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	89	21
+tests/rules/prefer-destructuring/object/cases.ts:92:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	92	24
+tests/rules/prefer-destructuring/object/cases.ts:106:11	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2953	2967	{bar} = this	end	106	25
+tests/rules/prefer-destructuring/object/cases.ts:119:28	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3339	3355	{foo} = object	end	119	44
+tests/rules/prefer-destructuring/object/cases.ts:127:24	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3593	3611	{foo} = anyValue	end	127	42
+tests/rules/prefer-destructuring/object/cases.ts:128:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3745	3776	{viaAs} = (anyValue as any)	end	128	40
+tests/rules/prefer-destructuring/object/cases.ts:128:42	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3778	3813	{viaAngle} = (<any>anyValue)	end	128	77
+tests/rules/prefer-destructuring/object/cases.ts:128:79	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3815	3848	{viaNonNull} = (anyValue!)	end	128	112
+tests/rules/prefer-destructuring/object/cases.ts:128:114	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3850	3902	{viaSatisfies} = (anyValue satisfies any)	end	128	166
+tests/rules/prefer-destructuring/object/cases.ts:129:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3912	3967	{viaInstantiation} = (getObject<string>)	end	129	64
+tests/rules/prefer-destructuring/object/cases.ts:129:66	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3969	4013	{viaSequence} = (anyValue, object)	end	129	110
+tests/rules/prefer-destructuring/object/cases.ts:129:112	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4015	4056	{viaAssign} = anyValue = object	end	129	153
+tests/rules/prefer-destructuring/object/cases.ts:130:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4066	4096	{viaArrow} = () => {}	end	130	39
+tests/rules/prefer-destructuring/object/cases.ts:130:41	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4098	4158	{viaConditional} = anyValue ? object : object	end	130	101
+tests/rules/prefer-destructuring/object/cases.ts:130:103	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4160	4204	{viaLogical} = anyValue || object	end	130	147
+tests/rules/prefer-destructuring/object/cases.ts:130:149	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4206	4252	{viaCoalesce} = anyValue ?? object	end	130	195
+tests/rules/prefer-destructuring/object/cases.ts:131:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4262	4302	{viaFunction} = function () {}	end	131	49
+tests/rules/prefer-destructuring/object/cases.ts:131:51	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4304	4332	{viaClass} = class {}	end	131	79
+tests/rules/prefer-destructuring/object/cases.ts:131:81	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4334	4358	{viaObject} = {}	end	131	105
+tests/rules/prefer-destructuring/object/cases.ts:131:107	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4360	4382	{viaArray} = []	end	131	129
+tests/rules/prefer-destructuring/object/cases.ts:131:131	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4384	4423	{viaTemplate} = `${anyValue}`	end	131	170
+tests/rules/prefer-destructuring/object/cases.ts:131:172	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4425	4450	{viaRegExp} = /a/	end	131	197
+tests/rules/prefer-destructuring/object/cases.ts:132:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4460	4486	{viaNew} = new Date()	end	132	35
+tests/rules/prefer-destructuring/object/cases.ts:132:71	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4522	4555	{viaImport} = import.meta	end	132	104
+tests/rules/prefer-destructuring/object/cases.ts:132:106	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4557	4579	{viaThis} = this	end	132	128
+tests/rules/prefer-destructuring/object/cases.ts:132:130	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4581	4612	{viaUnary} = -anyValue	end	132	161
+tests/rules/prefer-destructuring/object/cases.ts:132:163	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4614	4648	{viaUpdate} = anyValue++	end	132	197
+tests/rules/prefer-destructuring/object/cases.ts:133:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4658	4694	{viaBinary} = anyValue + 1	end	133	45
+tests/rules/prefer-destructuring/object/cases.ts:133:47	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4696	4731	{viaPower} = anyValue ** 2	end	133	82
+tests/rules/prefer-destructuring/object/cases.ts:133:84	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4733	4766	{viaTagged} = anyValue`a`	end	133	117
+tests/rules/prefer-destructuring/object/cases.ts:133:119	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4768	4807	{viaTypeof} = typeof anyValue	end	133	158
+tests/rules/prefer-destructuring/object/cases.ts:133:160	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4809	4844	{viaDynamic} = import('a')	end	133	195
+tests/rules/prefer-destructuring/object/cases.ts:134:42	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4887	4922	{viaChain2} = anyValue?.a	end	134	77
+tests/rules/prefer-destructuring/object/cases.ts:134:79	prefer-destructuring	preferDestructuring	Use object destructuring.	end	134	116
+tests/rules/prefer-destructuring/object/cases.ts:135:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5084	5114	{typed} = anyValue	end	135	39
+tests/rules/prefer-destructuring/object/cases.ts:135:41	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	80
+tests/rules/prefer-destructuring/object/cases.ts:135:82	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	123
+tests/rules/prefer-destructuring/object/cases.ts:135:125	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	165
+tests/rules/prefer-destructuring/object/cases.ts:135:167	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	207
+tests/rules/prefer-destructuring/object/cases.ts:136:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5292	5326	{inside} = getObject(/* a */)	end	136	43
+tests/rules/prefer-destructuring/object/cases.ts:136:45	prefer-destructuring	preferDestructuring	Use object destructuring.	end	136	90
+tests/rules/prefer-destructuring/object/cases.ts:136:92	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5375	5397	{after} = anyValue	end	136	114
+tests/rules/prefer-destructuring/object/cases.ts:137:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	36
+tests/rules/prefer-destructuring/object/cases.ts:138:40	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5692	5716	{viaVar} = anyValue	end	138	64
+tests/rules/prefer-destructuring/object/cases.ts:139:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	139	31
+tests/rules/prefer-destructuring/object/cases.ts:140:127	prefer-destructuring	preferDestructuring	Use object destructuring.	end	140	155
+tests/rules/prefer-destructuring/object/cases.ts:141:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6122	6153	{enumMember} = Members	end	141	40
+tests/rules/prefer-destructuring/object/cases.ts:142:16	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6198	6226	{exported} = anyValue	end	142	44
+tests/rules/prefer-destructuring/object/cases.ts:143:14	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6274	6298	{inLoop} = anyValue	end	143	38
+tests/rules/prefer-destructuring/object/cases.ts:143:82	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6342	6349	{y} = x	end	143	89
+tests/rules/prefer-destructuring/object/cases.ts:144:199	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6551	6561	{m} = this	end	144	209
+tests/rules/prefer-destructuring/object/cases.ts:144:211	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6563	6593	{constructor} = this	end	144	241
+tests/rules/prefer-destructuring/object/cases.ts:146:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6659	6673	{ñ} = anyValue	end	146	23
+tests/rules/prefer-destructuring/object/cases.ts:146:25	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6675	6698	{abc} = anyValue	end	146	48
+tests/rules/prefer-destructuring/object/cases.ts:146:50	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6700	6723	{abd} = anyValue	end	146	73
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:81:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	81	19
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:82:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	82	22
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:84:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	84	21
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:89:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	89	21
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:90:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	90	30
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:92:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	92	24
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:109:5	prefer-destructuring	preferDestructuring	Use object destructuring.	end	109	21
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:139:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	139	31
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:139:171	prefer-destructuring	preferDestructuring	Use object destructuring.	end	139	208
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:139:210	prefer-destructuring	preferDestructuring	Use object destructuring.	end	139	239
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:140:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	140	26
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:140:82	prefer-destructuring	preferDestructuring	Use object destructuring.	end	140	114
+tests/rules/prefer-destructuring/renamed-by-type/cases.ts:140:127	prefer-destructuring	preferDestructuring	Use object destructuring.	end	140	155
+tests/rules/prefer-destructuring/renamed/cases.ts:21:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	617	633	{foo} = object	end	21	25
+tests/rules/prefer-destructuring/renamed/cases.ts:22:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	22	28
+tests/rules/prefer-destructuring/renamed/cases.ts:23:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	23	29
+tests/rules/prefer-destructuring/renamed/cases.ts:24:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	702	722	{qux} = object.baz	end	24	29
+tests/rules/prefer-destructuring/renamed/cases.ts:25:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	25	29
+tests/rules/prefer-destructuring/renamed/cases.ts:26:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	26	25
+tests/rules/prefer-destructuring/renamed/cases.ts:27:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	27	26
+tests/rules/prefer-destructuring/renamed/cases.ts:28:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	28	30
+tests/rules/prefer-destructuring/renamed/cases.ts:29:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	29	28
+tests/rules/prefer-destructuring/renamed/cases.ts:30:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	30	25
+tests/rules/prefer-destructuring/renamed/cases.ts:31:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	31	31
+tests/rules/prefer-destructuring/renamed/cases.ts:32:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	32	29
+tests/rules/prefer-destructuring/renamed/cases.ts:33:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	33	39
+tests/rules/prefer-destructuring/renamed/cases.ts:34:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	34	35
+tests/rules/prefer-destructuring/renamed/cases.ts:35:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	35	29
+tests/rules/prefer-destructuring/renamed/cases.ts:36:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	36	30
+tests/rules/prefer-destructuring/renamed/cases.ts:37:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	37	24
+tests/rules/prefer-destructuring/renamed/cases.ts:38:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	38	33
+tests/rules/prefer-destructuring/renamed/cases.ts:39:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	39	30
+tests/rules/prefer-destructuring/renamed/cases.ts:40:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	40	33
+tests/rules/prefer-destructuring/renamed/cases.ts:43:7	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1274	1296	{legacy} = object	end	43	29
+tests/rules/prefer-destructuring/renamed/cases.ts:50:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1588	1612	{foo} = object	end	50	33
+tests/rules/prefer-destructuring/renamed/cases.ts:51:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	51	33
+tests/rules/prefer-destructuring/renamed/cases.ts:52:9	prefer-destructuring	preferDestructuring	Use array destructuring.	end	52	33
+tests/rules/prefer-destructuring/renamed/cases.ts:59:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1851	1868	{bar} = (object!)	end	59	26
+tests/rules/prefer-destructuring/renamed/cases.ts:60:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1878	1905	{baz} = (object as Shape)	end	60	36
+tests/rules/prefer-destructuring/renamed/cases.ts:61:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1915	1949	{legacy} = (anyValue, object)	end	61	43
+tests/rules/prefer-destructuring/renamed/cases.ts:62:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	1959	1984	{qux} = getObject().baz	end	62	34
+tests/rules/prefer-destructuring/renamed/cases.ts:66:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	66	38
+tests/rules/prefer-destructuring/renamed/cases.ts:67:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	67	39
+tests/rules/prefer-destructuring/renamed/cases.ts:68:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2136	2173	{baz} = getObject(/* inside */ 'x')	end	68	46
+tests/rules/prefer-destructuring/renamed/cases.ts:69:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2183	2207	{legacy} = object	end	69	33
+tests/rules/prefer-destructuring/renamed/cases.ts:70:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	70	32
+tests/rules/prefer-destructuring/renamed/cases.ts:71:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	71	33
+tests/rules/prefer-destructuring/renamed/cases.ts:81:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	81	19
+tests/rules/prefer-destructuring/renamed/cases.ts:82:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	82	22
+tests/rules/prefer-destructuring/renamed/cases.ts:83:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	83	19
+tests/rules/prefer-destructuring/renamed/cases.ts:84:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	84	21
+tests/rules/prefer-destructuring/renamed/cases.ts:85:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	85	19
+tests/rules/prefer-destructuring/renamed/cases.ts:89:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	89	21
+tests/rules/prefer-destructuring/renamed/cases.ts:90:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	90	30
+tests/rules/prefer-destructuring/renamed/cases.ts:91:3	prefer-destructuring	preferDestructuring	Use array destructuring.	end	91	22
+tests/rules/prefer-destructuring/renamed/cases.ts:92:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	92	24
+tests/rules/prefer-destructuring/renamed/cases.ts:106:11	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	2953	2967	{bar} = this	end	106	25
+tests/rules/prefer-destructuring/renamed/cases.ts:109:5	prefer-destructuring	preferDestructuring	Use object destructuring.	end	109	21
+tests/rules/prefer-destructuring/renamed/cases.ts:119:10	prefer-destructuring	preferDestructuring	Use array destructuring.	end	119	26
+tests/rules/prefer-destructuring/renamed/cases.ts:119:28	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3339	3355	{foo} = object	end	119	44
+tests/rules/prefer-destructuring/renamed/cases.ts:127:24	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3593	3611	{foo} = anyValue	end	127	42
+tests/rules/prefer-destructuring/renamed/cases.ts:128:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3745	3776	{viaAs} = (anyValue as any)	end	128	40
+tests/rules/prefer-destructuring/renamed/cases.ts:128:42	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3778	3813	{viaAngle} = (<any>anyValue)	end	128	77
+tests/rules/prefer-destructuring/renamed/cases.ts:128:79	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3815	3848	{viaNonNull} = (anyValue!)	end	128	112
+tests/rules/prefer-destructuring/renamed/cases.ts:128:114	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3850	3902	{viaSatisfies} = (anyValue satisfies any)	end	128	166
+tests/rules/prefer-destructuring/renamed/cases.ts:129:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3912	3967	{viaInstantiation} = (getObject<string>)	end	129	64
+tests/rules/prefer-destructuring/renamed/cases.ts:129:66	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	3969	4013	{viaSequence} = (anyValue, object)	end	129	110
+tests/rules/prefer-destructuring/renamed/cases.ts:129:112	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4015	4056	{viaAssign} = anyValue = object	end	129	153
+tests/rules/prefer-destructuring/renamed/cases.ts:130:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4066	4096	{viaArrow} = () => {}	end	130	39
+tests/rules/prefer-destructuring/renamed/cases.ts:130:41	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4098	4158	{viaConditional} = anyValue ? object : object	end	130	101
+tests/rules/prefer-destructuring/renamed/cases.ts:130:103	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4160	4204	{viaLogical} = anyValue || object	end	130	147
+tests/rules/prefer-destructuring/renamed/cases.ts:130:149	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4206	4252	{viaCoalesce} = anyValue ?? object	end	130	195
+tests/rules/prefer-destructuring/renamed/cases.ts:131:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4262	4302	{viaFunction} = function () {}	end	131	49
+tests/rules/prefer-destructuring/renamed/cases.ts:131:51	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4304	4332	{viaClass} = class {}	end	131	79
+tests/rules/prefer-destructuring/renamed/cases.ts:131:81	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4334	4358	{viaObject} = {}	end	131	105
+tests/rules/prefer-destructuring/renamed/cases.ts:131:107	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4360	4382	{viaArray} = []	end	131	129
+tests/rules/prefer-destructuring/renamed/cases.ts:131:131	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4384	4423	{viaTemplate} = `${anyValue}`	end	131	170
+tests/rules/prefer-destructuring/renamed/cases.ts:131:172	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4425	4450	{viaRegExp} = /a/	end	131	197
+tests/rules/prefer-destructuring/renamed/cases.ts:132:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4460	4486	{viaNew} = new Date()	end	132	35
+tests/rules/prefer-destructuring/renamed/cases.ts:132:71	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4522	4555	{viaImport} = import.meta	end	132	104
+tests/rules/prefer-destructuring/renamed/cases.ts:132:106	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4557	4579	{viaThis} = this	end	132	128
+tests/rules/prefer-destructuring/renamed/cases.ts:132:130	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4581	4612	{viaUnary} = -anyValue	end	132	161
+tests/rules/prefer-destructuring/renamed/cases.ts:132:163	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4614	4648	{viaUpdate} = anyValue++	end	132	197
+tests/rules/prefer-destructuring/renamed/cases.ts:133:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4658	4694	{viaBinary} = anyValue + 1	end	133	45
+tests/rules/prefer-destructuring/renamed/cases.ts:133:47	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4696	4731	{viaPower} = anyValue ** 2	end	133	82
+tests/rules/prefer-destructuring/renamed/cases.ts:133:84	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4733	4766	{viaTagged} = anyValue`a`	end	133	117
+tests/rules/prefer-destructuring/renamed/cases.ts:133:119	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4768	4807	{viaTypeof} = typeof anyValue	end	133	158
+tests/rules/prefer-destructuring/renamed/cases.ts:133:160	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4809	4844	{viaDynamic} = import('a')	end	133	195
+tests/rules/prefer-destructuring/renamed/cases.ts:134:42	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	4887	4922	{viaChain2} = anyValue?.a	end	134	77
+tests/rules/prefer-destructuring/renamed/cases.ts:134:79	prefer-destructuring	preferDestructuring	Use object destructuring.	end	134	116
+tests/rules/prefer-destructuring/renamed/cases.ts:134:118	prefer-destructuring	preferDestructuring	Use object destructuring.	end	134	161
+tests/rules/prefer-destructuring/renamed/cases.ts:134:163	prefer-destructuring	preferDestructuring	Use array destructuring.	end	134	189
+tests/rules/prefer-destructuring/renamed/cases.ts:134:191	prefer-destructuring	preferDestructuring	Use object destructuring.	end	134	229
+tests/rules/prefer-destructuring/renamed/cases.ts:135:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5084	5114	{typed} = anyValue	end	135	39
+tests/rules/prefer-destructuring/renamed/cases.ts:135:41	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	80
+tests/rules/prefer-destructuring/renamed/cases.ts:135:82	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	123
+tests/rules/prefer-destructuring/renamed/cases.ts:135:125	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	165
+tests/rules/prefer-destructuring/renamed/cases.ts:135:167	prefer-destructuring	preferDestructuring	Use object destructuring.	end	135	207
+tests/rules/prefer-destructuring/renamed/cases.ts:136:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5292	5326	{inside} = getObject(/* a */)	end	136	43
+tests/rules/prefer-destructuring/renamed/cases.ts:136:45	prefer-destructuring	preferDestructuring	Use object destructuring.	end	136	90
+tests/rules/prefer-destructuring/renamed/cases.ts:136:92	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5375	5397	{after} = anyValue	end	136	114
+tests/rules/prefer-destructuring/renamed/cases.ts:137:9	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	36
+tests/rules/prefer-destructuring/renamed/cases.ts:137:38	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	57
+tests/rules/prefer-destructuring/renamed/cases.ts:137:59	prefer-destructuring	preferDestructuring	Use array destructuring.	end	137	79
+tests/rules/prefer-destructuring/renamed/cases.ts:137:81	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	101
+tests/rules/prefer-destructuring/renamed/cases.ts:137:103	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	122
+tests/rules/prefer-destructuring/renamed/cases.ts:137:124	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	142
+tests/rules/prefer-destructuring/renamed/cases.ts:137:144	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	168
+tests/rules/prefer-destructuring/renamed/cases.ts:137:170	prefer-destructuring	preferDestructuring	Use array destructuring.	end	137	192
+tests/rules/prefer-destructuring/renamed/cases.ts:137:194	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	213
+tests/rules/prefer-destructuring/renamed/cases.ts:137:215	prefer-destructuring	preferDestructuring	Use object destructuring.	end	137	245
+tests/rules/prefer-destructuring/renamed/cases.ts:138:40	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	5692	5716	{viaVar} = anyValue	end	138	64
+tests/rules/prefer-destructuring/renamed/cases.ts:139:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	139	31
+tests/rules/prefer-destructuring/renamed/cases.ts:139:33	prefer-destructuring	preferDestructuring	Use array destructuring.	end	139	55
+tests/rules/prefer-destructuring/renamed/cases.ts:139:171	prefer-destructuring	preferDestructuring	Use object destructuring.	end	139	208
+tests/rules/prefer-destructuring/renamed/cases.ts:139:210	prefer-destructuring	preferDestructuring	Use object destructuring.	end	139	239
+tests/rules/prefer-destructuring/renamed/cases.ts:140:3	prefer-destructuring	preferDestructuring	Use object destructuring.	end	140	26
+tests/rules/prefer-destructuring/renamed/cases.ts:140:28	prefer-destructuring	preferDestructuring	Use array destructuring.	end	140	53
+tests/rules/prefer-destructuring/renamed/cases.ts:140:55	prefer-destructuring	preferDestructuring	Use array destructuring.	end	140	79
+tests/rules/prefer-destructuring/renamed/cases.ts:140:82	prefer-destructuring	preferDestructuring	Use object destructuring.	end	140	114
+tests/rules/prefer-destructuring/renamed/cases.ts:140:127	prefer-destructuring	preferDestructuring	Use object destructuring.	end	140	155
+tests/rules/prefer-destructuring/renamed/cases.ts:141:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6122	6153	{enumMember} = Members	end	141	40
+tests/rules/prefer-destructuring/renamed/cases.ts:142:16	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6198	6226	{exported} = anyValue	end	142	44
+tests/rules/prefer-destructuring/renamed/cases.ts:142:57	prefer-destructuring	preferDestructuring	Use array destructuring.	end	142	77
+tests/rules/prefer-destructuring/renamed/cases.ts:143:14	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6274	6298	{inLoop} = anyValue	end	143	38
+tests/rules/prefer-destructuring/renamed/cases.ts:143:82	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6342	6349	{y} = x	end	143	89
+tests/rules/prefer-destructuring/renamed/cases.ts:144:153	prefer-destructuring	preferDestructuring	Use array destructuring.	end	144	168
+tests/rules/prefer-destructuring/renamed/cases.ts:144:199	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6551	6561	{m} = this	end	144	209
+tests/rules/prefer-destructuring/renamed/cases.ts:144:211	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6563	6593	{constructor} = this	end	144	241
+tests/rules/prefer-destructuring/renamed/cases.ts:146:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6659	6673	{ñ} = anyValue	end	146	23
+tests/rules/prefer-destructuring/renamed/cases.ts:146:25	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6675	6698	{abc} = anyValue	end	146	48
+tests/rules/prefer-destructuring/renamed/cases.ts:146:50	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	6700	6723	{abd} = anyValue	end	146	73
+tests/rules/prefer-destructuring/svelte-renamed/cases.svelte:2:39	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	64	79	{foo} = outer	end	2	54
+tests/rules/prefer-destructuring/svelte-renamed/cases.svelte:6:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	162	177	{bar} = value	end	6	24
+tests/rules/prefer-destructuring/svelte-renamed/cases.svelte:9:19	prefer-destructuring	preferDestructuring	Use array destructuring.	end	9	35
+tests/rules/prefer-destructuring/svelte-renamed/cases.svelte:9:43	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	286	297	{z} = value	end	9	54
+tests/rules/prefer-destructuring/svelte-renamed/cases.svelte:12:11	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	350	362	{id} = item	end	12	23
+tests/rules/prefer-destructuring/svelte-renamed/cases.svelte:13:11	prefer-destructuring	preferDestructuring	Use array destructuring.	end	13	25
+tests/rules/prefer-destructuring/svelte-renamed/cases.svelte:14:11	prefer-destructuring	preferDestructuring	Use object destructuring.	end	14	28
+tests/rules/prefer-destructuring/svelte-renamed/cases.svelte:15:34	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	452	472	{target} = item	end	15	54
+tests/rules/prefer-destructuring/svelte-renamed/cases.svelte:15:56	prefer-destructuring	preferDestructuring	Use array destructuring.	end	15	71
+tests/rules/prefer-destructuring/svelte-renamed/cases.svelte:17:39	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	582	589	{b} = a	end	17	46
+tests/rules/prefer-destructuring/svelte/cases.svelte:2:39	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	64	79	{foo} = outer	end	2	54
+tests/rules/prefer-destructuring/svelte/cases.svelte:6:9	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	162	177	{bar} = value	end	6	24
+tests/rules/prefer-destructuring/svelte/cases.svelte:9:19	prefer-destructuring	preferDestructuring	Use array destructuring.	end	9	35
+tests/rules/prefer-destructuring/svelte/cases.svelte:9:43	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	286	297	{z} = value	end	9	54
+tests/rules/prefer-destructuring/svelte/cases.svelte:12:11	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	350	362	{id} = item	end	12	23
+tests/rules/prefer-destructuring/svelte/cases.svelte:13:11	prefer-destructuring	preferDestructuring	Use array destructuring.	end	13	25
+tests/rules/prefer-destructuring/svelte/cases.svelte:15:34	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	452	472	{target} = item	end	15	54
+tests/rules/prefer-destructuring/svelte/cases.svelte:15:56	prefer-destructuring	preferDestructuring	Use array destructuring.	end	15	71
+tests/rules/prefer-destructuring/svelte/cases.svelte:17:39	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	582	589	{b} = a	end	17	46
+tests/rules/prefer-destructuring/vue/cases.vue:2:37	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	55	70	{foo} = outer	end	2	52
+tests/rules/prefer-destructuring/vue/cases.vue:6:7	prefer-destructuring	preferDestructuring	Use object destructuring.	fix	158	177	{value} = props	end	6	26
+tests/rules/prefer-destructuring/vue/cases.vue:7:7	prefer-destructuring	preferDestructuring	Use array destructuring.	end	7	23

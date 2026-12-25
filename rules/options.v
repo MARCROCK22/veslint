@@ -680,6 +680,19 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		sort_keys { skeys_options(options)! }
 		one_var { ovar_options(options)! }
 		no_duplicate_imports { ndimp_options(options)! }
+		core_class_methods_use_this { cecmut_options(options)! }
+		core_consistent_return { cecr_options(options)! }
+		core_init_declarations { ceid_options(options)! }
+		core_max_params { cemp_options(options)! }
+		core_no_empty_function { cenef_options(options)! }
+		core_no_magic_numbers { cenmag_options(options)! }
+		core_no_redeclare { cenr_options(options)! }
+		core_no_shadow { censh_options(options)! }
+		core_no_unused_expressions { cenuex_options(options)! }
+		core_no_use_before_define { cenubd_options(options)! }
+		core_prefer_destructuring { cepd_options(options)! }
+		core_prefer_promise_reject_errors { ceppre_options(options)! }
+		core_no_unused_vars { cenuv_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

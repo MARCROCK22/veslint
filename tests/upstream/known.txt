@@ -36,11 +36,34 @@ veslint	no-unused-vars/no-unused-vars-eslint/v73	turns on @rule-tester/use-every
 veslint	no-unused-vars/no-unused-vars-eslint/v74	turns on @rule-tester/use-every-a, a rule of the test file
 veslint	no-unused-vars/no-unused-vars-eslint/v75	turns on @rule-tester/use-every-a, a rule of the test file
 veslint	no-unused-vars/no-unused-vars-eslint/v137	turns on @rule-tester/use-every-a, a rule of the test file
+# The octal literals `0123`, `071` and `-012`, which typescript-eslint's parser rejects.
+eslint	no-magic-numbers/r0/v23	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-magic-numbers/r0/v23	typescript-eslint's parser: Octal literals are not allowed.
+eslint	no-magic-numbers/r0/i9	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-magic-numbers/r0/i9	typescript-eslint's parser: Octal literals are not allowed.
+eslint	no-magic-numbers/r0/i25	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-magic-numbers/r0/i25	typescript-eslint's parser: Octal literals are not allowed.
+# typescript-eslint's parser makes directives of the strings at the start of a static block, and of a
+# program or a function in ECMAScript 3 too.
+eslint	no-unused-expressions/r0/i33	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i33	typescript-eslint's parser makes a directive of the string, which the rule skips
+eslint	no-unused-expressions/r0/i34	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i34	typescript-eslint's parser makes a directive of the string, which the rule skips
+eslint	no-unused-expressions/r0/i36	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i36	typescript-eslint's parser makes a directive of the string, which the rule skips
+eslint	no-unused-expressions/r0/i37	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i37	typescript-eslint's parser makes a directive of the string, which the rule skips
+eslint	no-unused-expressions/r0/i38	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i38	typescript-eslint's parser makes a directive of the string, which the rule skips
+eslint	no-unused-expressions/r0/i39	typescript-eslint's parser makes a directive of the string, which the rule skips
+veslint	no-unused-expressions/r0/i39	typescript-eslint's parser makes a directive of the string, which the rule skips
 # ESLint's core tests are JavaScript linted as TypeScript with typescript-eslint's parser, whose
 # scope manager adds the variables of TypeScript's lib: `globals: {Boolean: "off"}` does not remove
 # the global `Boolean` it declares, so `Boolean()` still references a builtin.
 eslint	no-constant-condition/v153	typescript-eslint's lib declares `Boolean`, which `globals: {Boolean: "off"}` does not remove
 veslint	no-constant-condition/v153	typescript-eslint's lib declares `Boolean`, which `globals: {Boolean: "off"}` does not remove
+eslint	no-array-constructor/r0/v11	typescript-eslint's lib declares `Array`, which `globals: {Array: "off"}` does not remove
+veslint	no-array-constructor/r0/v11	typescript-eslint's lib declares `Array`, which `globals: {Array: "off"}` does not remove
 veslint	no-setter-return/v100	typescript-eslint's lib declares `Reflect`, which `globals: {Reflect: "off"}` does not remove
 eslint	no-setter-return/v100	typescript-eslint's lib declares `Reflect`, which `globals: {Reflect: "off"}` does not remove
 veslint	no-setter-return/v101	typescript-eslint's lib declares `Object`, which `/* globals Object:off */` does not remove
@@ -1449,6 +1472,27 @@ veslint	prefer-includes/r10/v5	the union of an array and an iterator has `includ
 veslint	prefer-await/r5/i4	TypeScript 7.1 rejects a parameter named `await`
 # unicorn/filename-case: a file whose name has a line break, which the list of the files of the harness cannot say.
 veslint	filename-case/r3/i64	the name of the file has a line break
+# ESLint core's no-unused-vars: `custom/use-every-a` is a rule of its test file, and the octal literal
+# `00` is one that typescript-eslint's parser rejects.
+eslint	no-unused-vars/v74	turns on custom/use-every-a, a rule of the test file
+veslint	no-unused-vars/v74	turns on custom/use-every-a, a rule of the test file
+eslint	no-unused-vars/v75	turns on custom/use-every-a, a rule of the test file
+veslint	no-unused-vars/v75	turns on custom/use-every-a, a rule of the test file
+eslint	no-unused-vars/v76	turns on custom/use-every-a, a rule of the test file
+veslint	no-unused-vars/v76	turns on custom/use-every-a, a rule of the test file
+eslint	no-unused-vars/v142	turns on custom/use-every-a, a rule of the test file
+veslint	no-unused-vars/v142	turns on custom/use-every-a, a rule of the test file
+eslint	no-unused-vars/i272	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-unused-vars/i272	typescript-eslint's parser: Octal literals are not allowed.
+eslint	no-unused-vars/i273	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-unused-vars/i273	typescript-eslint's parser: Octal literals are not allowed.
+eslint	no-unused-vars/i274	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-unused-vars/i274	typescript-eslint's parser: Octal literals are not allowed.
+eslint	no-unused-vars/i275	typescript-eslint's parser: Octal literals are not allowed.
+veslint	no-unused-vars/i275	typescript-eslint's parser: Octal literals are not allowed.
+# In ECMAScript 5 a block is no scope for eslint-scope, but it is one for typescript-eslint's.
+eslint	no-use-before-define/r0/i9	the function of a block is not the one called outside, in typescript-eslint's scopes
+veslint	no-use-before-define/r0/i9	the function of a block is not the one called outside, in typescript-eslint's scopes
 # unicorn/no-unsafe-buffer-conversion: the cases that declare their own `interface Buffer` in the default project, where the
 # fixtures have @types/node (unicorn's repository gives its tests none): the declaration adds to Node's Buffer, a Uint8Array.
 eslint	no-unsafe-buffer-conversion/v46	its interface Buffer merges with the one of @types/node, which the fixtures have
