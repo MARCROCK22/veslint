@@ -1,15 +1,16 @@
-// compare.mjs VESLINT TEXTS [SET]: what every rule of @eslint/css and the ones of other plugins that run on
+// compare.mjs VESLINT TEXTS [SET [K/N]]: what every rule of @eslint/css and the ones of other plugins that run on
 // .css files say of many stylesheets, with ESLint 10.17.0 and with veslint: the problems, their order,
 // positions, fixes and suggestions. TEXTS is a JSON list of stylesheets (`TEXTS=<file> node
 // tools/css_diff.mjs`: the published ones of build/upstream/css-corpus, css-tree's fixtures, the cases of
 // the rules, and pieces of them mixed). Each is linted with the default options and `tolerant`, and with
 // other options without it; and one of every four of them and the ones of tailwind.mjs with the two
-// customSyntax of tailwind-csstree, with and without `tolerant` (SET, the name of one of `sets`: only it).
+// customSyntax of tailwind-csstree, with and without `tolerant` (SET, the name of one of `sets`: only it;
+// K/N: only the K-th of every N stylesheets).
 // The ones some rule crashes on in ESLint are left out. It is not part of `make test`: it needs build/upstream/css-deps,
 // build/upstream/plugins-new, build/eval and bun.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
+import { createRequire, registerHooks } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -86,6 +87,20 @@ export default [{ files: ['**/*.css'], plugins: { css, '@stylistic': stylistic, 
 if (process.argv[2] === 'lint') {
   const [, , , dir, number, count] = process.argv;
   const require = createRequire(path.join(deps, 'x.js'));
+  // @eslint/css makes the css-tree of a customSyntax again for each file, which takes most of the time. It
+  // is made once here (FRESH=1: as there), and used for every file, as the one without a customSyntax is.
+  if (!process.env.FRESH) {
+    registerHooks({
+      load(url, context, nextLoad) {
+        const loaded = nextLoad(url, context);
+        if (!url.endsWith('/@eslint/css-tree/lib/index.js')) return loaded;
+        const source = Buffer.from(loaded.source).toString();
+        const kept = source.replace(/,\s*fork\s*\} = syntax;/, '} = syntax;\nconst forks = new WeakMap();\nexport const fork = given => forks.get(given) ?? forks.set(given, syntax.fork(given)).get(given);');
+        if (kept === source) throw new Error('css-tree does not export `fork` as it did');
+        return { ...loaded, source: kept };
+      },
+    });
+  }
   const { Linter } = require('eslint');
   const { FlatConfigArray } = require(path.join(deps, 'eslint/lib/config/flat-config-array.js'));
   const { default: config } = await import(pathToFileURL(path.join(dir, 'eslint.config.mjs')).href);
@@ -121,12 +136,13 @@ const byFile = lines => {
 
 const veslint = path.resolve(process.argv[2]);
 const allTexts = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+const [part, parts] = (process.argv[5] ?? '1/1').split('/').map(Number);
 const work = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'css-compare-'));
 let failed = false;
 for (const [set, given] of Object.entries(sets)) {
   if (process.argv[4] !== undefined && process.argv[4] !== set) continue;
   const dir = path.join(work, set);
-  const texts = given.syntax ? [...tailwindTexts(4000), ...allTexts.filter((_, i) => i % 4 === 0)] : allTexts;
+  const texts = (given.syntax ? [...tailwindTexts(4000), ...allTexts.filter((_, i) => i % 4 === 0)] : allTexts).filter((_, i) => i % parts === part - 1);
   texts.forEach((text, i) => {
     const folder = path.join(dir, String(Math.floor(i / 1000)).padStart(3, '0'));
     if (i % 1000 === 0) fs.mkdirSync(folder, { recursive: true });
