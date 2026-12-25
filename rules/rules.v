@@ -1205,6 +1205,24 @@ pub const no_unsafe_operand = '@typescript-eslint/no-unsafe-operand'
 pub const no_unused_destructure_type_properties = '@typescript-eslint/no-unused-destructure-type-properties'
 pub const vue_no_deprecated_html_elements = 'vue/no-deprecated-html-elements'
 pub const vue_no_dollar_el = 'vue/no-dollar-el'
+pub const unicorn_class_reference_in_static_methods = 'unicorn/class-reference-in-static-methods'
+pub const unicorn_consistent_class_member_order = 'unicorn/consistent-class-member-order'
+pub const unicorn_no_undeclared_class_members = 'unicorn/no-undeclared-class-members'
+pub const unicorn_prefer_private_class_fields = 'unicorn/prefer-private-class-fields'
+pub const unicorn_no_this_outside_of_class = 'unicorn/no-this-outside-of-class'
+pub const unicorn_no_incomplete_accessor_override = 'unicorn/no-incomplete-accessor-override'
+pub const unicorn_no_useless_override = 'unicorn/no-useless-override'
+pub const unicorn_no_invalid_well_known_symbol_methods = 'unicorn/no-invalid-well-known-symbol-methods'
+pub const unicorn_no_invalid_property_descriptor = 'unicorn/no-invalid-property-descriptor'
+pub const unicorn_prefer_object_define_properties = 'unicorn/prefer-object-define-properties'
+pub const unicorn_no_error_property_assignment = 'unicorn/no-error-property-assignment'
+pub const unicorn_no_caught_error_message_rewrite = 'unicorn/no-caught-error-message-rewrite'
+pub const unicorn_prefer_error_is_error = 'unicorn/prefer-error-is-error'
+pub const unicorn_no_global_object_property_assignment = 'unicorn/no-global-object-property-assignment'
+pub const unicorn_no_top_level_assignment_in_function = 'unicorn/no-top-level-assignment-in-function'
+pub const unicorn_prefer_aggregate_error = 'unicorn/prefer-aggregate-error'
+pub const unicorn_prefer_smaller_scope = 'unicorn/prefer-smaller-scope'
+pub const unicorn_no_top_level_side_effects = 'unicorn/no-top-level-side-effects'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1585,7 +1603,15 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
 	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
 	no_unsafe_class_instance_assignment, no_unsafe_operand, no_unused_destructure_type_properties,
-	vue_no_deprecated_html_elements, vue_no_dollar_el]
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods,
+	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
+	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
+	unicorn_no_incomplete_accessor_override, unicorn_no_useless_override,
+	unicorn_no_invalid_well_known_symbol_methods, unicorn_no_invalid_property_descriptor,
+	unicorn_prefer_object_define_properties, unicorn_no_error_property_assignment,
+	unicorn_no_caught_error_message_rewrite, unicorn_prefer_error_is_error,
+	unicorn_no_global_object_property_assignment, unicorn_no_top_level_assignment_in_function,
+	unicorn_prefer_aggregate_error, unicorn_prefer_smaller_scope, unicorn_no_top_level_side_effects]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1918,7 +1944,14 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
 	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
 	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
-	vue_no_deprecated_html_elements, vue_no_dollar_el]
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods,
+	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
+	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
+	unicorn_no_incomplete_accessor_override, unicorn_no_invalid_property_descriptor,
+	unicorn_prefer_object_define_properties, unicorn_no_error_property_assignment,
+	unicorn_no_caught_error_message_rewrite, unicorn_prefer_error_is_error,
+	unicorn_no_global_object_property_assignment, unicorn_no_top_level_assignment_in_function,
+	unicorn_no_top_level_side_effects]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3131,6 +3164,24 @@ pub const default_options = {
 	no_unused_destructure_type_properties:                  '[]'
 	vue_no_deprecated_html_elements:                        '[]'
 	vue_no_dollar_el:                                       '[]'
+	unicorn_class_reference_in_static_methods:              '[{"preferThis":true,"preferSuper":true}]'
+	unicorn_consistent_class_member_order:                  '[{"order":["static-field","static-block","static-method","private-field","public-field","constructor","private-method","public-method"]}]'
+	unicorn_no_undeclared_class_members:                    '[]'
+	unicorn_prefer_private_class_fields:                    '[]'
+	unicorn_no_this_outside_of_class:                       '[]'
+	unicorn_no_incomplete_accessor_override:                '[]'
+	unicorn_no_useless_override:                            '[]'
+	unicorn_no_invalid_well_known_symbol_methods:           '[]'
+	unicorn_no_invalid_property_descriptor:                 '[]'
+	unicorn_prefer_object_define_properties:                '[]'
+	unicorn_no_error_property_assignment:                   '[]'
+	unicorn_no_caught_error_message_rewrite:                '[]'
+	unicorn_prefer_error_is_error:                          '[]'
+	unicorn_no_global_object_property_assignment:           '[]'
+	unicorn_no_top_level_assignment_in_function:            '[]'
+	unicorn_prefer_aggregate_error:                         '[]'
+	unicorn_prefer_smaller_scope:                           '[{"checkTypeAliases":true}]'
+	unicorn_no_top_level_side_effects:                      '[{"allow":{},"checkUnknownCalls":false}]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3176,6 +3227,9 @@ pub:
 	// The report's `loc` is a line and a column without an end (`{ line: 0, column: 0 }`, a
 	// selector error of vue/block-order): the line has no end with --fixes.
 	no_end bool
+	// The fix of a .svelte file's report is already at offsets of the file and not of the lint code
+	// (svelte_merge_fixes: it goes from the script to the template).
+	fix_in_file bool
 }
 
 // problem_rule is the `rule` of the problems ESLint reports without a rule (`ruleId: null`).
@@ -4537,6 +4591,24 @@ pub fn message(rule string, finding Finding) string {
 		no_unused_destructure_type_properties { nudt_messages }
 		vue_no_deprecated_html_elements { vndhe_messages }
 		vue_no_dollar_el { vnde_messages }
+		unicorn_class_reference_in_static_methods { uncrs_messages }
+		unicorn_consistent_class_member_order { unccm_messages }
+		unicorn_no_undeclared_class_members { unucm_messages }
+		unicorn_prefer_private_class_fields { unppf_messages }
+		unicorn_no_this_outside_of_class { unthis_messages }
+		unicorn_no_incomplete_accessor_override { uniao_messages }
+		unicorn_no_useless_override { unuo_messages }
+		unicorn_no_invalid_well_known_symbol_methods { uniwk_messages }
+		unicorn_no_invalid_property_descriptor { unipd_messages }
+		unicorn_prefer_object_define_properties { unpodp_messages }
+		unicorn_no_error_property_assignment { unepa_messages }
+		unicorn_no_caught_error_message_rewrite { uncem_messages }
+		unicorn_prefer_error_is_error { unpeie_messages }
+		unicorn_no_global_object_property_assignment { ungop_messages }
+		unicorn_no_top_level_assignment_in_function { untla_messages }
+		unicorn_prefer_aggregate_error { unpae_messages }
+		unicorn_prefer_smaller_scope { unpss_messages }
+		unicorn_no_top_level_side_effects { untse_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8483,6 +8555,60 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		vue_no_dollar_el {
 			return c.lint_vue_no_dollar_el(root, abs_path, mut stats)!
+		}
+		unicorn_class_reference_in_static_methods {
+			return c.lint_unicorn_class_reference_in_static_methods(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_class_member_order {
+			return c.lint_unicorn_consistent_class_member_order(root, abs_path, mut stats)!
+		}
+		unicorn_no_undeclared_class_members {
+			return c.lint_unicorn_no_undeclared_class_members(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_private_class_fields {
+			return c.lint_unicorn_prefer_private_class_fields(root, abs_path, mut stats)!
+		}
+		unicorn_no_this_outside_of_class {
+			return c.lint_unicorn_no_this_outside_of_class(root, abs_path, mut stats)!
+		}
+		unicorn_no_incomplete_accessor_override {
+			return c.lint_unicorn_no_incomplete_accessor_override(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_override {
+			return c.lint_unicorn_no_useless_override(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_well_known_symbol_methods {
+			return c.lint_unicorn_no_invalid_well_known_symbol_methods(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_property_descriptor {
+			return c.lint_unicorn_no_invalid_property_descriptor(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_object_define_properties {
+			return c.lint_unicorn_prefer_object_define_properties(root, abs_path, mut stats)!
+		}
+		unicorn_no_error_property_assignment {
+			return c.lint_unicorn_no_error_property_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_caught_error_message_rewrite {
+			return c.lint_unicorn_no_caught_error_message_rewrite(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_error_is_error {
+			return c.lint_unicorn_prefer_error_is_error(root, abs_path, mut stats)!
+		}
+		unicorn_no_global_object_property_assignment {
+			return c.lint_unicorn_no_global_object_property_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_top_level_assignment_in_function {
+			return c.lint_unicorn_no_top_level_assignment_in_function(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_aggregate_error {
+			return c.lint_unicorn_prefer_aggregate_error(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_smaller_scope {
+			return c.lint_unicorn_prefer_smaller_scope(root, abs_path, mut stats)!
+		}
+		unicorn_no_top_level_side_effects {
+			return c.lint_unicorn_no_top_level_side_effects(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
