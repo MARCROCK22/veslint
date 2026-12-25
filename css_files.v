@@ -57,6 +57,12 @@ fn (mut u Unlinted) add_syntax(file string, abs_path string, problem string) {
 fn css_config_entry(config map[string]json2.Any, path string, plugin string, every_plugin bool) !ConfigEntry {
 	linter := (config['linterOptions'] or { json2.Any(map[string]json2.Any{}) }).as_map()
 	section := (config['rules'] or { json2.Any(map[string]json2.Any{}) }).as_map()
+	// The resolver gives the rules normalized; a JSON has them as they are written.
+	mut all_rules := map[string]json2.Any{}
+	for key, value in section {
+		_, normalized := rules.normalized_rule_config(rules.css_rule_name(key, plugin), value)
+		all_rules[key] = if every_plugin { value } else { normalized }
+	}
 	options, problem := rules.css_options(config['languageOptions'] or {
 		json2.Any(map[string]json2.Any{})
 	}, plugin) or { return error('${path}: ${err.msg()}') }
@@ -73,7 +79,7 @@ fn css_config_entry(config map[string]json2.Any, path string, plugin string, eve
 		report_unused_inline: linter_severity(linter['reportUnusedInlineConfigs'] or {
 			json2.Any(i64(0))
 		})
-		all_rules:            section
+		all_rules:            all_rules
 	}
 }
 
@@ -89,7 +95,7 @@ fn css_rule_setup(section map[string]json2.Any, path string, plugin string, ever
 			continue
 		}
 		severity, _ := rule_severity(key, value, path)!
-		if severity > 0 && (rules.is_css_rule(name) || (every_plugin && rules.reports_on_css(key))) {
+		if severity > 0 && (rules.is_css_rule(name) || (every_plugin && (name == '' || rules.reports_on_css(key)))) {
 			ignored << key
 		}
 	}

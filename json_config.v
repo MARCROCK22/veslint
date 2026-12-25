@@ -125,7 +125,11 @@ fn json_config_entry(config map[string]json2.Any, path string) !ConfigEntry {
 		}
 	}
 	linter := (config['linterOptions'] or { json2.Any(map[string]json2.Any{}) }).as_map()
-	section := (config['rules'] or { json2.Any(map[string]json2.Any{}) }).as_map()
+	// A copy: `config` keeps the rules css/*, which are for the .css files (css_config_entry).
+	mut section := (config['rules'] or { json2.Any(map[string]json2.Any{}) }).as_map().clone()
+	for key in section.keys().filter(rules.is_css_rule(it)) {
+		section.delete(key)
+	}
 	mut all_rules := map[string]json2.Any{}
 	for key, value in section {
 		id, normalized := rules.normalized_rule_config(key, value)

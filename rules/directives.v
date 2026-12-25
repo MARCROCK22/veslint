@@ -350,8 +350,10 @@ fn apply_inline_rules(mut result InlineConfig, config LintConfig) {
 							}
 						}
 					}
-					// validateRulesConfig skips a rule whose severity is the number 0 ("off" is not).
-					if reason != '' && !(json_kind(items[0]) == .number && json_number(items[0]) == 0) {
+					// validateRulesConfig skips a rule whose severity is the number 0; "off" is that number
+					// too since ESLint 10.17, the reference of the rules of @eslint/css.
+					skipped := severity == 0 && (is_css_rule(name) || json_kind(items[0]) == .number)
+					if reason != '' && !skipped {
 						result.problems << directive_problem(comment, 'error', id, 'Inline configuration for rule "${id}" is invalid:\n\t${reason}\n')
 						continue
 					}
