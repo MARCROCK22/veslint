@@ -18,11 +18,18 @@ const linterWithout = rules => {
   return linters.get(key);
 };
 const crash = (message, fatal) => ({ ruleId: 'crash', severity: 2, line: 0, column: 0, message, ...(fatal ? { fatal: true } : { messageId: 'crash' }) });
+// typescript-eslint's consistent-type-imports keeps the imports of a file in an object by their source: one
+// from '__proto__' leaves properties in Object.prototype, with which the options of the rules are not valid for
+// the files after it.
+const cleanPrototype = () => {
+  for (const key of Object.keys(Object.prototype)) delete Object.prototype[key];
+};
 const results = [];
 for (const file of files) {
   const without = [];
   const crashes = [];
   for (;;) {
+    cleanPrototype();
     try {
       const [result] = await linterWithout(without).lintFiles([file]);
       results.push(crashes.length ? { ...result, messages: [...crashes, ...result.messages] } : result);
