@@ -517,7 +517,7 @@ fn (mut c Checker) resolve_new(spans []Span, abs_path string, mut stats Stats) !
 	units := c.ts_spans(bytes)
 	mut ranges := []int{cap: 3 * variants.len}
 	for j, s in variants {
-		ranges << units[2 * j]
+		ranges << units[2 * j] + if units[2 * j] >= 0 { c.jsx_value_space(s.first) } else { 0 }
 		ranges << units[2 * j + 1]
 		ranges << int(s.kind)
 	}
@@ -572,6 +572,36 @@ fn (mut c Checker) resolve_new(spans []Span, abs_path string, mut stats Stats) !
 	unmatched, typed_nodes := c.request_key_types(keys, nodes)!
 	stats.unmatched += unmatched
 	stats.nodes += typed_nodes
+}
+
+// jsx_value_space is how much later than the token before it TypeScript has the start of a node that is
+// the first of the value of a JSX attribute, but for a string: its scanner skips the white space after
+// the `=` (since TypeScript 7.1.2), and then reads the first token of the value with what is before it
+// (a comment). In UTF-16 units; 0 for any other node.
+fn (c &Checker) jsx_value_space(first C.vt_node) int {
+	start := node_start(first)
+	if start == 0 || start >= c.src.len || c.src[start] !in [`{`, `<`]
+		|| c.src[start - 1] in [`=`, `(`, `,`, `{`] {
+		return 0
+	}
+	mut node := first
+	for node_kind(node) != 'jsx_attribute' {
+		node = node_parent(node) or { return 0 }
+		if node_kind(node) != 'jsx_attribute' && node_start(node) != start {
+			return 0
+		}
+	}
+	mut at := c.tokens.last_end(start)
+	mut units := 0
+	for at < start {
+		r, len := uncomments_char_at(c.src, at)
+		if len == 0 || !is_js_space(r) {
+			break
+		}
+		units++
+		at += len
+	}
+	return units
 }
 
 // request_late_types requests the types of keys whose node was found without its type.

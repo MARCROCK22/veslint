@@ -1432,3 +1432,5 @@ veslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc 
 # tsconfig.json leaves out: the type is an error there. tests/rules/unicorn/no-unsafe-string-replacement/cases.ts has it with the library.
 eslint	no-unsafe-string-replacement/v58	the fixtures have no DOM library: DOMTokenList has no type
 veslint	no-unsafe-string-replacement/v58	the fixtures have no DOM library: DOMTokenList has no type
+# unicorn/prefer-includes: TypeScript 7.1's lib.esnext.iterator.d.ts has `IteratorObject.includes`, TypeScript 6's does not.
+veslint	prefer-includes/r10/v5	the union of an array and an iterator has `includes` with TypeScript 7.1's lib, so the rule reports `some`

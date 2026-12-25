@@ -5,3 +5,9 @@ tests/rules/no-shadow-restricted-names/cases.ts:6:10	no-shadow-restricted-names	
 tests/rules/no-shadow-restricted-names/cases.ts:8:7	no-shadow-restricted-names	shadowingRestrictedName	Shadowing of global property 'globalThis'.
 tests/rules/no-shadow-restricted-names/cases.ts:9:20	no-shadow-restricted-names	shadowingRestrictedName	Shadowing of global property 'arguments'.
 tests/rules/no-shadow-restricted-names/cases.ts:10:12	no-shadow-restricted-names	shadowingRestrictedName	Shadowing of global property 'NaN'.
+tests/rules/no-shadow-restricted-names/cases.ts:13:5	no-shadow-restricted-names	shadowingRestrictedName	Shadowing of global property 'undefined'.
+tests/rules/no-shadow-restricted-names/cases.ts:17:12	no-shadow-restricted-names	shadowingRestrictedName	Shadowing of global property 'NaN'.
+tests/rules/no-shadow-restricted-names/cases.ts:18:10	no-shadow-restricted-names	shadowingRestrictedName	Shadowing of global property 'Infinity'.
+tests/rules/no-shadow-restricted-names/cases.ts:19:14	no-shadow-restricted-names	shadowingRestrictedName	Shadowing of global property 'eval'.
+tests/rules/no-shadow-restricted-names/cases.ts:19:24	no-shadow-restricted-names	shadowingRestrictedName	Shadowing of global property 'arguments'.
+tests/rules/no-shadow-restricted-names/cases.ts:20:10	no-shadow-restricted-names	shadowingRestrictedName	Shadowing of global property 'undefined'.

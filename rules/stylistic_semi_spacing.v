@@ -85,7 +85,8 @@ fn (c &Checker) ssmi_check_node(t &estree.EsTree, tokens &SourceTokens, node int
 
 // ssmi_check_semicolon_spacing ports checkSemicolonSpacing.
 fn (c &Checker) ssmi_check_semicolon_spacing(t &estree.EsTree, tokens &SourceTokens, token SourceToken, options SsmiOptions, mut findings []Finding) {
-	if !c.token_is(token, ';') {
+	if !c.token_is(token, ';')
+		|| (c.is_svelte() && c.svelte.doc.lint_to_file(token.start, false) < 0) {
 		return
 	}
 	token_before := tokens.before(token.start, false)

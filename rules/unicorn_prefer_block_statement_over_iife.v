@@ -16,7 +16,7 @@ fn (mut c Checker) lint_unicorn_prefer_block_statement_over_iife(root C.vt_node,
 	tokens := c.un_tokens(t)
 	is_script := c.ix_source_type() == 'script'
 	for node in 0 .. t.nodes.len {
-		if t.typ(node) != .expression_statement {
+		if t.typ(node) != .expression_statement || c.svelte_wrapper_es_statement(t, node) {
 			continue
 		}
 		stats.checked++

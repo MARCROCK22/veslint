@@ -12,8 +12,9 @@ const ncona_messages = {
 fn (mut c Checker) lint_no_const_assign(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
-	for node in c.nodes_of_kinds(root, ['lexical_declaration'], []) {
-		// const, `using` and `await using`: a constant binding.
+	for node in c.nodes_of_kinds(root, ['lexical_declaration', 'for_in_statement'], []) {
+		// const, `using` and `await using`: a constant binding. The declaration of a for-in or a for-of
+		// has no node of its own.
 		if kind := treesitter.node_field(node, 'kind') {
 			if node_kind(kind) !in ['const', 'using', 'await'] {
 				continue

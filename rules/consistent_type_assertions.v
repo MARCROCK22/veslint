@@ -198,6 +198,10 @@ fn cta_parent_precedence(n C.vt_node) int {
 			}
 			return precedence_primary
 		}
+		'array_pattern' {
+			// The ArrayLiteralExpression of a destructuring assignment.
+			return precedence_primary
+		}
 		'spread_element' {
 			holder := node_parent(parent) or { return precedence_spread }
 			if node_kind(holder) in ['object', 'jsx_expression'] {

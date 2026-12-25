@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 import tsgo { TypeResponse }
-import treesitter { Ident, children, has_child_kind, named_children, next_sibling, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds }
+import treesitter { Ident, children, has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds }
 
 // Port of the `prefer-readonly` rule of typescript-eslint 8.77.0, with its `onlyInlineLambdas`
 // option and its fixer.
@@ -593,12 +593,7 @@ fn (mut c Checker) prd_type_annotation(report PrdReport) !string {
 fn (c &Checker) prd_report_range(member PrdMember) Ident {
 	if !member.is_parameter && node_kind(member.node) == 'public_field_definition'
 		&& has_child_kind(member.node, 'abstract') {
-		mut end := node_end(member.node)
-		if next := next_sibling(member.node) {
-			if node_kind(next) == ';' {
-				end = node_end(next)
-			}
-		}
+		end := member_separator_end(member.node) or { node_end(member.node) }
 		return c.position_range(node_start(member.node), end)
 	}
 	return c.position_range(member_start(member.node).start_byte, c.prd_key_end(member))

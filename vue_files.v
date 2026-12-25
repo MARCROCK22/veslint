@@ -196,7 +196,7 @@ fn vue_report_positions(doc &vue.Document, findings []rules.Finding, ends bool) 
 			end := doc.loc(if f.stmt.end_byte >= 0 { f.stmt.end_byte } else { f.stmt.start_byte })
 			end_positions << offsets.DisplayPos{
 				line: end.line
-				col:  end.column + 1
+				col:  end.column + 1 + f.end_shift
 			}
 		}
 	}

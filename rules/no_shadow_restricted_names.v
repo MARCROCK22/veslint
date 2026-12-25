@@ -24,7 +24,8 @@ fn (mut c Checker) lint_no_shadow_restricted_names(root C.vt_node, abs_path stri
 	}
 	mut findings := []Finding{}
 	mut reported := map[u64]bool{}
-	kinds := ['lexical_declaration', 'variable_declaration', 'function_declaration',
+	// A for-in or for-of for its declaration, which has no node of its own.
+	kinds := ['lexical_declaration', 'variable_declaration', 'for_in_statement', 'function_declaration',
 		'function_expression', 'generator_function', 'generator_function_declaration', 'arrow_function',
 		'method_definition', 'catch_clause', 'import_statement', 'class_declaration',
 		'abstract_class_declaration', 'class']

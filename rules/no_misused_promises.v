@@ -914,17 +914,26 @@ fn member_span(member C.vt_node) Span {
 	}
 	mut end := node_end(member)
 	if node_kind(member) != 'method_definition' {
-		if next := next_sibling(member) {
-			if node_kind(next) in [';', ','] {
-				end = node_end(next)
-			}
-		}
+		end = member_separator_end(member) or { end }
 	}
 	return Span{
 		key:   node_key(member)
 		first: first
 		end:   end
 	}
+}
+
+// member_separator_end is the end of the `;` or `,` after a member, which may have comments before it;
+// none without one.
+fn member_separator_end(member C.vt_node) ?int {
+	mut node := member
+	for {
+		node = next_sibling(node)?
+		if node_kind(node) != 'comment' {
+			break
+		}
+	}
+	return if node_kind(node) in [';', ','] { node_end(node) } else { none }
 }
 
 // inherited_method_findings ports checkClassLikeOrInterfaceNode.

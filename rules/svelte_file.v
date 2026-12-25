@@ -145,13 +145,34 @@ fn (c &Checker) svelte_virtual_end(offset int) int {
 	return start + offsets.utf16_offsets(piece, [piece.len])[0]
 }
 
+// svelte_moved_paren: the `)` that ends at a byte offset of the lint code is one after the value of
+// `$: name = (value)`, which svelte-eslint-parser copies as `(tmp = (value))`, with a `)` of its own
+// right after the value: TypeScript has each `)` of the file one `)` before.
+fn (c &Checker) svelte_moved_paren(last int) bool {
+	doc := c.svelte.doc
+	if last <= 0 || last > doc.lint_start || c.src[last - 1] != `)` || doc.virtual_fragments.len == 0 {
+		return false
+	}
+	mut at := last
+	for at > 0 && c.src[at - 1] in [`)`, ` `, `\t`, `\n`, `\r`] {
+		at--
+	}
+	value_end := c.svelte_virtual_end(at)
+	return value_end >= 0
+		&& doc.virtual_fragments.any(it.start == value_end && it.end == value_end + 1)
+}
+
 // svelte_ts_spans is ts_spans for a .svelte file.
 fn (mut c Checker) svelte_ts_spans(pairs []int) []int {
 	ends := c.svelte_code_ends()
 	mut out := []int{cap: pairs.len}
 	for i := 0; i + 1 < pairs.len; i += 2 {
 		start := c.svelte_virtual_start(pairs[i])
-		end := c.svelte_virtual_end(c.tokens.last_end(pairs[i + 1]))
+		last := c.tokens.last_end(pairs[i + 1])
+		mut end := c.svelte_virtual_end(last)
+		if end >= 0 && c.svelte_moved_paren(last) {
+			end = last_end_in(ends, end - 1)
+		}
 		if start < 0 || end < 0 {
 			out << -1
 			out << -1
@@ -182,6 +203,27 @@ fn (mut c Checker) svelte_es_tree(top C.vt_node) {
 	if doc.before_script {
 		for st in tree.list(tree.root, .body) or { []int{} } {
 			tree.nodes[st].props = tree.nodes[st].props.filter(it.key != .directive)
+		}
+	}
+	// typescript-estree parses the body of a `$:` statement as the body of a function: a string alone is
+	// a directive.
+	for st in tree.list(tree.root, .body) or { []int{} } {
+		if tree.nodes[st].start >= doc.lint_start || tree.typ(st) != .labeled_statement {
+			continue
+		}
+		label := tree.node(st, .label) or { continue }
+		body := tree.node(st, .body) or { continue }
+		expression := tree.node(body, .expression) or { continue }
+		if tree.typ(body) == .expression_statement
+			&& (tree.string_of(label, .name) or { '' }) == '\$' && tree.typ(expression) == .literal
+			&& tree.nodes[expression].start == tree.nodes[body].start
+			&& tree.get(expression, .value) is string {
+			raw := c.src[tree.nodes[expression].start..tree.nodes[expression].end]
+			tree.nodes[body].props << estree.Prop{
+				key:  .directive
+				kind: .string
+				str:  raw[1..raw.len - 1]
+			}
 		}
 	}
 	if doc.lint_blocks.len > 0 {

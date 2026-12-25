@@ -25,4 +25,8 @@ const h = (
     <Button onClick={() => Promise.resolve()} />
   </button>
 );
-export { a, b, c, d, e, f, g, h };
+// White space before the value, which TypeScript 7.1 leaves out of its node.
+const i = <Button onClick= {async () => {}} onSave=
+  {asyncHandler} label= "x" />;
+const j = <button onClick = {/* a comment */ asyncHandler} title= {`x`} />;
+export { a, b, c, d, e, f, g, h, i, j };

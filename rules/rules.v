@@ -3815,6 +3815,9 @@ pub:
 	// The report's `loc` is a line and a column without an end (`{ line: 0, column: 0 }`, a
 	// selector error of vue/block-order): the line has no end with --fixes.
 	no_end bool
+	// ESLint's column of the end is that of the place plus this (func-call-spacing of ESLint core ends
+	// at `column - 1` of a token, which is column 0 when the token starts its line).
+	end_shift int
 	// The fix of a .svelte file's report is already at offsets of the file and not of the lint code
 	// (svelte_merge_fixes: it goes from the script to the template).
 	fix_in_file bool
@@ -10081,7 +10084,7 @@ mut:
 	no_property_access_from_index_signature bool   // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
 	exact_optional_property_types           bool   // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
 	check_js                                bool   // `checkJs` of the project
-	project_of_one_file                     bool   // the project has one root file (is_ts_script_kind)
+	project_of_one_file                     bool   // the project has one root file, but for .d.ts files (is_ts_script_kind)
 	decorator_metadata                      bool   // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
 	project                                 u64    // the project's handle, which the requests take
 	project_id                              string // its id: the path of its tsconfig
@@ -10320,7 +10323,7 @@ pub fn new_checker(client &Client, snapshot int, project tsgo.ProjectResponse) !
 		no_property_access_from_index_signature: options.no_property_access_from_index_signature_enabled()
 		exact_optional_property_types:           options.exact_optional_property_types_enabled()
 		check_js:                                options.check_js or { false }
-		project_of_one_file:                     project.parsed_command_line.file_names.len == 1
+		project_of_one_file:                     project.parsed_command_line.file_names.count(!it.ends_with('.d.ts')) == 1
 		decorator_metadata:                      (options.experimental_decorators or { false })
 			&& (options.emit_decorator_metadata or { false })
 		scope_project:                           new_scope_project(options)

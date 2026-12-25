@@ -99,6 +99,14 @@
       return new WeakSet(values);
 
   }
+  export function mapped (source: Record<string, number>, key: string) {
+
+      const entries = Object.fromEntries(Object.entries(source));
+      const kept = new Map([[1, /* kept */ "a"]]);
+      return [entries.a, entries[key], kept.get("a"), Object.keys(entries)];
+
+  }
+
   export function sized (this: {size: number}, count?: number) {
 
       return count ?? this.size;
