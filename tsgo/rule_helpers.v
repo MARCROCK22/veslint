@@ -16,8 +16,8 @@ pub fn (c &Client) in_process() bool {
 }
 
 // linked tells whether TypeScript runs in this process, whatever VESLINT_TSGO_HELPERS says: the
-// methods that give what TypeScript's API does not have (modifiers_type_of_mapped_type and
-// package_name_of_file) are answered.
+// methods that give what TypeScript's API does not have (modifiers_type_of_mapped_type,
+// package_name_of_file, symbol_in_scope and union_type) are answered.
 pub fn (c &Client) linked() bool {
 	return c.inproc != 0
 }
@@ -141,6 +141,19 @@ pub fn (mut c Client) builtin_symbol_leaf(snapshot int, project u64, type_id int
 pub fn (mut c Client) modifiers_type_of_mapped_type(snapshot int, project u64, type_id int) !TypeResponse {
 	return c.type_request(snapshot, 'veslint/modifiersTypeOfMappedType', type_params(snapshot,
 		project, type_id))!
+}
+
+// symbol_in_scope is `checker.getSymbolsInScope(location, meaning).find(symbol => symbol.name === name)`,
+// with the name as the API escapes it; the null symbol when none. Only with TypeScript in this process
+// (linked): the API sends the whole list, with every global.
+pub fn (mut c Client) symbol_in_scope(snapshot int, project u64, location string, meaning int, name string) !SymbolResponse {
+	return c.symbol_request(snapshot, 'veslint/symbolInScope', '{"snapshot":${snapshot},"project":${project},"location":${json_text(request_handle(location))},"meaning":${meaning},"name":${json_text(name)}}')!
+}
+
+// union_type is checker.getUnionType(types), which TypeScript's API does not have. Only with
+// TypeScript in this process (linked).
+pub fn (mut c Client) union_type(snapshot int, project u64, type_ids []int) !TypeResponse {
+	return c.type_request(snapshot, 'veslint/unionType', '{"snapshot":${snapshot},"project":${project},"types":[${type_ids.map(it.str()).join(',')}]}')!
 }
 
 // package_name_of_file is program.sourceFileToPackageName of TypeScript 6 for a file of the program:

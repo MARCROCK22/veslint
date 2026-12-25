@@ -115,30 +115,12 @@ fn (mut c Checker) upmapget_is_supported_map(typ TypeResponse, allow_null bool) 
 		return false
 	}
 	// `NonNullable<unknown>` is `{}`.
-	non_nullish := c.unc_non_nullable_type(c.intrinsic('getUnknownType')!)!
-	return c.upmapget_is_assignable(arguments[1], non_nullish, allow_null)
-}
-
-// upmapget_is_assignable is isTypeAssignableTo to `{}`, or to `{} | null`: tsgo's API has no
-// getUnionType, so each member of the type goes to one of the two.
-fn (mut c Checker) upmapget_is_assignable(typ TypeResponse, non_nullish TypeResponse, allow_null bool) !bool {
-	if !allow_null {
-		return c.assignable(typ.id, non_nullish.id)
+	supported := if allow_null {
+		c.non_nullish_or(type_flag_null)!
+	} else {
+		c.unc_non_nullable_type(c.intrinsic('getUnknownType')!)!
 	}
-	if typ.flags & type_flag_null != 0 || c.assignable(typ.id, non_nullish.id)! {
-		return true
-	}
-	if typ.flags & type_flag_union != 0 {
-		for member in c.members_of(typ)! {
-			if !c.upmapget_is_assignable(member, non_nullish, true)! {
-				return false
-			}
-		}
-		return true
-	}
-	constraint := c.base_constraint(typ)!
-	return !constraint.is_null() && constraint.id != typ.id
-		&& c.upmapget_is_assignable(constraint, non_nullish, true)!
+	return c.assignable(arguments[1].id, supported.id)
 }
 
 // upmapget_suggestion ports getSuggestion: the declaration goes before the condition, which checks its

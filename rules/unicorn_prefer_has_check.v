@@ -519,11 +519,14 @@ fn (mut c Checker) uphascheck_is_safe_reference(ctx &UnCtx, node int, safety Uph
 		|| (d.def.kind == .type_definition && un_is_type(t, d.node, .ts_interface_declaration)))
 }
 
-// uphascheck_are_safe_types: every member of the union of the types is safe. The checker has no
-// getUnionType in tsgo's API: the members it would leave out of the union are left out here.
+// uphascheck_are_safe_types: every member of the union of the types is safe. The API of a TypeScript in
+// a process of its own has no getUnionType: the members it would leave out of the union are left out
+// here.
 fn (mut c Checker) uphascheck_are_safe_types(types []TypeResponse, safety UphascheckSafety) !bool {
 	mut members := types.clone()
-	if types.len > 1 {
+	if types.len > 1 && c.client.linked() {
+		members = [c.client.union_type(c.snapshot, c.project, types.map(it.id))!]
+	} else if types.len > 1 {
 		members = types.filter(it.flags & type_flag_never == 0)
 		if !c.strict_null_checks && members.any(!unc_is_nullish_type(it)) {
 			members = members.filter(!unc_is_nullish_type(it))
