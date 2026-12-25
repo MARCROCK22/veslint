@@ -1821,7 +1821,16 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_combined_guards, unicorn_require_proxy_trap_boolean_return,
 	unicorn_no_declarations_before_early_exit, unicorn_no_loop_iterable_mutation,
 	unicorn_no_unsafe_promise_all_settled_values, unicorn_prefer_else_if,
-	unicorn_no_multiple_promise_resolver_calls, unicorn_no_collection_bracket_access, unicorn_no_computed_property_existence_check, unicorn_no_mismatched_map_key, unicorn_no_object_methods_with_collections, unicorn_no_useless_set_construction, unicorn_prefer_set_methods, unicorn_prefer_set_has, unicorn_prefer_has_check, unicorn_prefer_map_get, unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries, unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values, unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_concat, unicorn_prefer_iterator_helpers, unicorn_prefer_iterator_to_array, unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_iterator_zip, unicorn_no_unused_iterator_helper, unicorn_prefer_object_iterable_methods]
+	unicorn_no_multiple_promise_resolver_calls, unicorn_no_collection_bracket_access,
+	unicorn_no_computed_property_existence_check, unicorn_no_mismatched_map_key,
+	unicorn_no_object_methods_with_collections, unicorn_no_useless_set_construction,
+	unicorn_prefer_set_methods, unicorn_prefer_set_has, unicorn_prefer_has_check,
+	unicorn_prefer_map_get, unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
+	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
+	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_concat,
+	unicorn_prefer_iterator_helpers, unicorn_prefer_iterator_to_array,
+	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_iterator_zip,
+	unicorn_no_unused_iterator_helper, unicorn_prefer_object_iterable_methods]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2194,7 +2203,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_no_useless_else,
 	unicorn_no_useless_continue, unicorn_prefer_continue, unicorn_prefer_early_return,
 	unicorn_require_proxy_trap_boolean_return, unicorn_no_declarations_before_early_exit,
-	unicorn_no_multiple_promise_resolver_calls, unicorn_prefer_set_has, unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries, unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values, unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_to_array, unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_object_iterable_methods]
+	unicorn_no_multiple_promise_resolver_calls, unicorn_prefer_set_has,
+	unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
+	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
+	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_to_array,
+	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_object_iterable_methods]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3559,27 +3572,27 @@ pub const default_options = {
 	unicorn_no_unsafe_promise_all_settled_values:           '[]'
 	unicorn_prefer_else_if:                                 '[]'
 	unicorn_no_multiple_promise_resolver_calls:             '[]'
-	unicorn_no_collection_bracket_access: '[]'
-	unicorn_no_computed_property_existence_check: '[]'
-	unicorn_no_mismatched_map_key: '[]'
-	unicorn_no_object_methods_with_collections: '[]'
-	unicorn_no_useless_set_construction: '[]'
-	unicorn_prefer_set_methods: '[]'
-	unicorn_prefer_set_has: '[{"minimumItems":0}]'
-	unicorn_prefer_has_check: '[]'
-	unicorn_prefer_map_get: '[]'
-	unicorn_prefer_get_or_insert_computed: '[]'
-	unicorn_prefer_map_from_entries: '[]'
-	unicorn_no_useless_delete_check: '[]'
-	unicorn_no_duplicate_set_values: '[]'
-	unicorn_prefer_iterable_in_constructor: '[]'
-	unicorn_prefer_iterator_concat: '[]'
-	unicorn_prefer_iterator_helpers: '[]'
-	unicorn_prefer_iterator_to_array: '[]'
-	unicorn_prefer_iterator_to_array_at_end: '[]'
-	unicorn_prefer_iterator_zip: '[]'
-	unicorn_no_unused_iterator_helper: '[]'
-	unicorn_prefer_object_iterable_methods: '[]'
+	unicorn_no_collection_bracket_access:                   '[]'
+	unicorn_no_computed_property_existence_check:           '[]'
+	unicorn_no_mismatched_map_key:                          '[]'
+	unicorn_no_object_methods_with_collections:             '[]'
+	unicorn_no_useless_set_construction:                    '[]'
+	unicorn_prefer_set_methods:                             '[]'
+	unicorn_prefer_set_has:                                 '[{"minimumItems":0}]'
+	unicorn_prefer_has_check:                               '[]'
+	unicorn_prefer_map_get:                                 '[]'
+	unicorn_prefer_get_or_insert_computed:                  '[]'
+	unicorn_prefer_map_from_entries:                        '[]'
+	unicorn_no_useless_delete_check:                        '[]'
+	unicorn_no_duplicate_set_values:                        '[]'
+	unicorn_prefer_iterable_in_constructor:                 '[]'
+	unicorn_prefer_iterator_concat:                         '[]'
+	unicorn_prefer_iterator_helpers:                        '[]'
+	unicorn_prefer_iterator_to_array:                       '[]'
+	unicorn_prefer_iterator_to_array_at_end:                '[]'
+	unicorn_prefer_iterator_zip:                            '[]'
+	unicorn_no_unused_iterator_helper:                      '[]'
+	unicorn_prefer_object_iterable_methods:                 '[]'
 }
 
 // Finding is a problem a rule found at a node.
