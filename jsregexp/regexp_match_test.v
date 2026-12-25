@@ -30,15 +30,6 @@ fn test_regexp_test_matches_v8() {
 	}
 }
 
-fn test_regexp_test_gives_up_on_a_runaway_search() {
-	prog := regexp_compile('^(a+)+$') or { panic(err) }
-	if _ := regexp_test(prog, 'a'.repeat(40) + 'b') {
-		assert false, 'expected the step limit'
-	} else {
-		assert err.msg().contains('takes too long')
-	}
-}
-
 // The set of an ASCII unit that ignores case is that of the units with its canonical form.
 fn test_ascii_case_closure() {
 	mut canonical := []u16{len: 0x10000}

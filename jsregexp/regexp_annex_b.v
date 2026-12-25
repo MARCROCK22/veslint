@@ -5,8 +5,8 @@ module jsregexp
 // files of the packages (see specifiers.v).
 // regexp_new (regexp_syntax.v) tells whether V8 accepts a pattern. This reads a valid one as V8
 // reads it outside the `u` and `v` modes (the syntax of Annex B of the specification, and V8's
-// regexp-parser.cc where it says more) into the nodes regexp_match.v compiles and runs, over the
-// UTF-16 units of the text instead of its code points:
+// regexp-parser.cc where it says more) into the nodes regexp_match.v compiles, for
+// the UTF-16 units of the text instead of its code points:
 // - `{`, `}` and `]` are ordinary characters, unless a `{` starts a quantifier (`{2}`, `{2,}`,
 //   `{2,3}`);
 // - a lookahead can be repeated;
@@ -35,7 +35,7 @@ mut:
 }
 
 // regexp_compile_annex_b compiles `pattern` as `new RegExp(pattern)`. It fails for a pattern V8
-// rejects, and for one too large for the matcher.
+// rejects.
 pub fn regexp_compile_annex_b(pattern []u16) !RegexpProgram {
 	regexp_new(pattern, '') or {
 		return error('invalid regular expression /${stv_units_string(pattern)}/')
@@ -51,23 +51,14 @@ pub fn regexp_compile_annex_b(pattern []u16) !RegexpProgram {
 }
 
 // regexp_test_annex_b ports `regexp.test(text)` for a regular expression without flags: whether the
-// pattern matches somewhere in the UTF-16 units of the text. It fails if the search takes too
-// long (V8 would keep going).
+// pattern matches somewhere in the UTF-16 units of the text.
 pub fn regexp_test_annex_b(prog RegexpProgram, text []u16) !bool {
 	mut m := RxMatcher{
 		prog:  prog
 		input: text.map(u32(it))
 	}
-	for start in 0 .. m.input.len + 1 {
-		mut slots := []int{len: prog.slots, init: -1}
-		if m.run(0, start, mut slots) {
-			return true
-		}
-		if m.aborted {
-			return error('the regular expression takes too long on `${stv_units_string(text)}`')
-		}
-	}
-	return false
+	start := m.search(0, false) or { return error('${err.msg()} on `${stv_units_string(text)}`') }
+	return start >= 0
 }
 
 // rx_count_captures counts the capturing groups of a pattern (V8's ScanForCaptures): every `(`
@@ -425,12 +416,11 @@ fn (mut p RxLegacyParser) atom_escape() !RxNode {
 			start := p.pos
 			index := p.decimal()
 			if index <= p.captures {
-				if p.icase {
-					return error('veslint does not match a backreference that ignores case outside the `u` mode')
-				}
 				return RxNode{
 					kind:    .backref_
 					indexes: [index]
+					icase:   p.icase
+					units:   true
 				}
 			}
 			p.pos = start
@@ -450,14 +440,13 @@ fn (mut p RxLegacyParser) atom_escape() !RxNode {
 				for p.peek(0) != `>` {
 					p.pos++
 				}
-				name := rx_text(p.src[start..p.pos])
+				name := rx_group_name(p.src, start)
 				p.pos++
-				if p.icase {
-					return error('veslint does not match a backreference that ignores case outside the `u` mode')
-				}
 				return RxNode{
 					kind:    .backref_
 					indexes: p.names[name] or { []int{} }
+					icase:   p.icase
+					units:   true
 				}
 			}
 			p.pos++

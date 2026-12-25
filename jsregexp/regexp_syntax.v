@@ -178,6 +178,9 @@ mut:
 	depth       int
 }
 
+// V8's limit, half of RegExpMacroAssembler::kMaxRegisterCount: with more, "Too many captures".
+const regexp_max_captures = 32767
+
 // regexp_parse parses a pattern in a mode, like V8 (validity) and regexpp (structure).
 pub fn regexp_parse(pattern []u16, mode RegexpMode) RegexpPattern {
 	mut p := RegexpParser{
@@ -186,6 +189,9 @@ pub fn regexp_parse(pattern []u16, mode RegexpMode) RegexpPattern {
 	}
 	p.prescan()
 	alternatives := p.parse_pattern() or { return RegexpPattern{} }
+	if p.captures > regexp_max_captures {
+		return RegexpPattern{}
+	}
 	return RegexpPattern{
 		valid:        true
 		alternatives: alternatives
