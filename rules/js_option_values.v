@@ -132,81 +132,81 @@ fn has_js_marks(value json2.Any) bool {
 // spread: an option that is undefined hides the default one there. At each place of the options (`*` is
 // any property), the value that does the same as undefined.
 const js_hidden_defaults = {
-	'@stylistic/curly-newline': {
+	'@stylistic/curly-newline':            {
 		'*': json2.Any(json2.null)
 	}
-	'@stylistic/generator-star-spacing': {
-		'before': json2.Any(false)
-		'after': json2.Any(false)
+	'@stylistic/generator-star-spacing':   {
+		'before':   json2.Any(false)
+		'after':    json2.Any(false)
 		'*.before': json2.Any(false)
-		'*.after': json2.Any(false)
+		'*.after':  json2.Any(false)
 	}
-	'@stylistic/member-delimiter-style': {
+	'@stylistic/member-delimiter-style':   {
 		'overrides.*.*.*': json2.Any(json2.null)
 	}
-	'@stylistic/space-before-blocks': {
+	'@stylistic/space-before-blocks':      {
 		'*': json2.Any('')
 	}
-	'@stylistic/type-annotation-spacing': {
-		'before': json2.Any(false)
-		'after': json2.Any(false)
+	'@stylistic/type-annotation-spacing':  {
+		'before':             json2.Any(false)
+		'after':              json2.Any(false)
 		'overrides.*.before': json2.Any(false)
-		'overrides.*.after': json2.Any(false)
+		'overrides.*.after':  json2.Any(false)
 	}
-	'@typescript-eslint/max-params': {
-		'max': json2.Any(js_no_limit)
+	'@typescript-eslint/max-params':       {
+		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'complexity': {
-		'max': json2.Any(js_no_limit)
+	'complexity':                          {
+		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'max-depth': {
-		'max': json2.Any(js_no_limit)
+	'max-depth':                           {
+		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'max-nested-callbacks': {
-		'max': json2.Any(js_no_limit)
+	'max-nested-callbacks':                {
+		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'max-params': {
-		'max': json2.Any(js_no_limit)
+	'max-params':                          {
+		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'max-statements': {
-		'max': json2.Any(js_no_limit)
+	'max-statements':                      {
+		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'perfectionist/*': {
+	'perfectionist/*':                     {
 		'ignoreCase': json2.Any(false)
 	}
-	'react/jsx-closing-bracket-location': {
+	'react/jsx-closing-bracket-location':  {
 		'*': json2.Any(false)
 	}
-	'react/jsx-curly-brace-presence': {
+	'react/jsx-curly-brace-presence':      {
 		'*': json2.Any('ignore')
 	}
-	'react/jsx-curly-spacing': {
-		'attributes': json2.Any(false)
-		'allowMultiline': json2.Any(false)
+	'react/jsx-curly-spacing':             {
+		'attributes':       json2.Any(false)
+		'allowMultiline':   json2.Any(false)
 		'*.allowMultiline': json2.Any(false)
 	}
-	'react/jsx-tag-spacing': {
+	'react/jsx-tag-spacing':               {
 		'*': json2.Any('allow')
 	}
-	'react/jsx-wrap-multilines': {
+	'react/jsx-wrap-multilines':           {
 		'*': json2.Any(false)
 	}
-	'react/no-unused-prop-types': {
+	'react/no-unused-prop-types':          {
 		'skipShapeProps': json2.Any(false)
 	}
-	'svelte/button-has-type': {
+	'svelte/button-has-type':              {
 		'*': json2.Any(false)
 	}
 	'svelte/html-closing-bracket-spacing': {
 		'*': json2.Any('ignore')
 	}
-	'svelte/html-self-closing': {
+	'svelte/html-self-closing':            {
 		'*': json2.Any('never')
 	}
 }
