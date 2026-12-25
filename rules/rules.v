@@ -5318,7 +5318,8 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 	if c.is_vue() {
 		for setting in inline.rules {
 			if setting.name == vue_comment_directive {
-				findings = c.vue_comment_directive_postprocess(findings, setting)!
+				findings = c.vue_comment_directive_postprocess(findings, setting, config.places,
+					inline.added)!
 			}
 		}
 	}
