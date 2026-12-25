@@ -32,6 +32,10 @@ Each version is a release on GitHub with the veslint binaries (Linux arm64 and x
   - The comments that configure rules read `undefined`, dates between `#` and a quoted `"__proto__"` as ESLint does.
   - The cache of resolved configurations sees the new files of the directories a configuration lists, the modules it looked for and were not there, and the new `tsconfig.json` files of a glob. It does not keep a configuration that runs a command or asks for the date or a random number. `VESLINT_CONFIG_CACHE=0` is no longer needed for those.
   - The patterns of `allowDefaultProject` are the ones of the first configuration with the project service, and a `jsconfig.json` is a project.
+- **Constants and regular expressions:**
+  - The rules that evaluate constants (`prefer-find`, `only-throw-error`, `prefer-includes`…) evaluate also `Date`, `Date.parse` and `Date.UTC`, in the time zone of the machine; symbol keys, the prototype objects and the properties of builtin functions; and the builtin functions that others call (`[x].some(JSON.stringify)`).
+  - BigInts and strings can be as large as V8's, and expressions thousands of levels deep. Constants that use other constants many times no longer take minutes.
+  - A regular expression has no limit of two million steps, and backreferences work in groups with modifiers.
 - **`import-x`:** 16 more resolvers: alias, alias-array, custom-alias, jest, vite, meteor, reactnative, react-native, nuxt, jsconfig, module-alias, babel-plugin-root-import, exports, exports-imports, @tophat's require and oxc.
 - **Fixed:**
   - `no-useless-constructor`: the report of a constructor with type parameters ends after them.
