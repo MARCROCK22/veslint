@@ -21,6 +21,7 @@ tests/rules/unicorn/no-invalid-response-options/cases.ts:46:29	unicorn/no-invali
 tests/rules/unicorn/no-invalid-response-options/cases.ts:47:43	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
 tests/rules/unicorn/no-invalid-response-options/cases.ts:48:30	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
 tests/rules/unicorn/no-invalid-response-options/cases.ts:55:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
+tests/rules/unicorn/no-invalid-response-options/cases.ts:58:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
 tests/rules/unicorn/no-invalid-response-options/cases.ts:59:29	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
 tests/rules/unicorn/no-invalid-response-options/cases.ts:64:31	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.
 tests/rules/unicorn/no-invalid-response-options/cases.ts:65:33	unicorn/no-invalid-response-options	invalid-status	Response status must be in the range 200 to 599.

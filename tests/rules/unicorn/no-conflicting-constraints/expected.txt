@@ -17,4 +17,3 @@ tests/rules/unicorn/no-conflicting-constraints/cases.tsx:25:47	unicorn/no-confli
 tests/rules/unicorn/no-conflicting-constraints/cases.tsx:26:50	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.
 tests/rules/unicorn/no-conflicting-constraints/cases.tsx:27:37	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.
 tests/rules/unicorn/no-conflicting-constraints/cases.tsx:28:37	unicorn/no-conflicting-constraints	no-conflicting-constraints/html	`minLength` must not be greater than `maxLength`.
-tests/rules/unicorn/no-conflicting-constraints/vue/cases.vue:6:31	eslint	fatal	Parsing error: '>' expected.

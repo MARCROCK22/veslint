@@ -19,4 +19,3 @@ tests/rules/unicorn/no-shorthand-property-overrides/cases.tsx:40:50	unicorn/no-s
 tests/rules/unicorn/no-shorthand-property-overrides/cases.tsx:44:34	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `padding` overrides the previously declared `paddingLeft` property.	end	44	41
 tests/rules/unicorn/no-shorthand-property-overrides/cases.tsx:46:45	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `padding` overrides the previously declared `paddingLeft` property.	end	46	52
 tests/rules/unicorn/no-shorthand-property-overrides/cases.tsx:54:39	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `padding` overrides the previously declared `paddingLeft` property.	end	54	46
-tests/rules/unicorn/no-shorthand-property-overrides/vue/cases.vue:6:25	eslint	fatal	Parsing error: '>' expected.

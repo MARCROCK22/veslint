@@ -25,4 +25,3 @@ tests/rules/unicorn/no-invalid-integrity/cases.tsx:33:20	unicorn/no-invalid-inte
 tests/rules/unicorn/no-invalid-integrity/cases.tsx:34:20	unicorn/no-invalid-integrity	invalid	Invalid `integrity` metadata `sha256-abc`: The `sha256` value must contain 43 base64 characters, excluding padding.	end	34	39
 tests/rules/unicorn/no-invalid-integrity/cases.tsx:36:42	unicorn/no-invalid-integrity	invalid	Invalid `integrity` metadata `sha256-abc`: The `sha256` value must contain 43 base64 characters, excluding padding.	end	36	54
 tests/rules/unicorn/no-invalid-integrity/cases.tsx:37:36	unicorn/no-invalid-integrity	invalid	Invalid `integrity` metadata `sha256-abc`: The `sha256` value must contain 43 base64 characters, excluding padding.	end	37	48
-tests/rules/unicorn/no-invalid-integrity/vue/cases.vue:6:27	eslint	fatal	Parsing error: '>' expected.

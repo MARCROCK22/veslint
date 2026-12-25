@@ -59,4 +59,3 @@ tests/rules/unicorn/no-invalid-file-input-accept/cases.tsx:82:28	unicorn/no-inva
 tests/rules/unicorn/no-invalid-file-input-accept/cases.tsx:83:28	unicorn/no-invalid-file-input-accept	no-invalid-file-input-accept/static	The file input `accept` value must be static.
 tests/rules/unicorn/no-invalid-file-input-accept/cases.tsx:84:28	unicorn/no-invalid-file-input-accept	no-invalid-file-input-accept/static	The file input `accept` value must be static.
 tests/rules/unicorn/no-invalid-file-input-accept/cases.tsx:85:28	unicorn/no-invalid-file-input-accept	no-invalid-file-input-accept/static	The file input `accept` value must be static.
-tests/rules/unicorn/no-invalid-file-input-accept/vue/cases.vue:6:28	eslint	fatal	Parsing error: '>' expected.
