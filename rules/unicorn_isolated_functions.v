@@ -1,6 +1,5 @@
 module rules
 
-import esquery
 import estree
 import json2
 import jsregexp
@@ -103,7 +102,7 @@ fn (mut c Checker) lint_unicorn_isolated_functions(root C.vt_node, abs_path stri
 		}
 	}
 	mut checked := map[int]bool{}
-	for m in esquery.run(t, sources)! {
+	for m in c.selector_matches(t, sources)! {
 		node := m.node
 		for listener in listeners[m.selector] {
 			stats.checked++
