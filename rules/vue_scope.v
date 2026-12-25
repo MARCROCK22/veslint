@@ -261,13 +261,14 @@ fn (mut b ScopeBuilder) vue_mark_used(variables map[string]int, mut marked map[s
 	marked[name] = true
 	r := b.tree.references.len
 	b.tree.references << ScopeReference{
-		identifier: b.tree.variables[v].identifiers[0]
-		name:       name
-		from:       b.tree.variables[v].scope
-		read:       true
-		type_ref:   use.has_kind && use.is_type_reference
-		value_ref:  use.has_kind && use.is_value_reference
-		resolved:   v
+		identifier:   b.tree.variables[v].identifiers[0]
+		name:         name
+		from:         b.tree.variables[v].scope
+		read:         true
+		type_ref:     use.has_kind && use.is_type_reference
+		value_ref:    use.has_kind && use.is_value_reference
+		resolved:     v
+		vue_template: true
 	}
 	b.tree.variables[v].references << r
 	b.tree.variables[v].eslint_used = true

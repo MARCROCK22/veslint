@@ -1,0 +1,11 @@
+import err, { cb, plain as msg } from '../values';
+import * as utils from '../values';
+import pkg, { existsSync as btn } from 'node:fs';
+import * as src from 'node:fs';
+import { type Opts } from '../values';
+import dir = require('../values');
+const { errCb, num = 1, val: { str }, ...rest } = {} as any;
+const f = ({ el }: any) => ({ el });
+const { e, res } = {} as any;
+console.log(err, cb, msg, utils, pkg, btn, src, dir, errCb, num, str, rest, f, e, res);
+let p: Opts;

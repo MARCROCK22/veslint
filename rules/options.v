@@ -634,6 +634,14 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_operator_assignment { oa_never(options)! }
 		unicorn_no_break_in_nested_loop { unbinl_options(options)! }
 		unicorn_consistent_conditional_object_spread { unccos_options(options)! }
+		unicorn_catch_error_name { uncen_options(options)! }
+		unicorn_consistent_compound_words { unccw_options(options)! }
+		unicorn_name_replacements { unnr_options(options)! }
+		unicorn_id_match { unidm_options(options)! }
+		unicorn_filename_case { unfnc_options(options)! }
+		unicorn_no_non_function_verb_prefix { unnfv_options(options)! }
+		unicorn_max_nested_calls { unmnc_options(options)! }
+		unicorn_consistent_boolean_name { uncbn_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

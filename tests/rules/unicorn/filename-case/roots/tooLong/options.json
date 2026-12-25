@@ -1,0 +1,1 @@
+[{"case": "pascalCase", "directoryRoots": ["tests/rules", "tests/rules/unicorn/filename-case/roots/tooLong/deeper", {"regexp": "roots$", "flags": ""}]}]

@@ -1,0 +1,11 @@
+const lineBreak = 1, LineBreak = 2, myLineBreak = 3;
+const callBack = 1;
+const webSiteUrl = 1, webSite = 2, myWebSiteUrl = 3;
+const some$Name = 1, Some$Name = 2;
+const metaData = 1, MetaData = 2;
+const toolTip = 1;
+const userName = 1, UserName = 2, myPassWord = 3, passWord = 4;
+const ıtem = 1, Item = 2, myItem = 3;
+const éCole = 1, ÉCole = 2, monÉCole = 3;
+const upper = 1, Upper = 2, myUpper = 3;
+export { lineBreak, LineBreak };

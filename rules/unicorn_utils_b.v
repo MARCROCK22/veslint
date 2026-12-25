@@ -531,7 +531,15 @@ fn (mut c Checker) unb_definition_initializer_of(t &estree.EsTree, def ScopeDefi
 	if !unb_is_simple_declarator(def) || (kind != '' && def.parent_kind != kind) {
 		return none
 	}
-	return c.es_index_of(t, def.init?)
+	return c.unb_initializer(t, def)
+}
+
+// unb_initializer is `definition.node.init`: of an optional chain the ChainExpression, which has the
+// node of the source of the expression inside it.
+fn (mut c Checker) unb_initializer(t &estree.EsTree, def ScopeDefinition) ?int {
+	node := c.es_index_of(t, def.init?)?
+	parent := t.nodes[node].parent
+	return if parent >= 0 && t.typ(parent) == .chain_expression { parent } else { node }
 }
 
 // unb_has_write_after_initialization ports hasWriteAfterInitialization (utils/scope.js): the
@@ -2137,7 +2145,7 @@ fn (mut c Checker) unb_type_from_variable(t &estree.EsTree, node int, o UnbTypeO
 // default value of a simple parameter.
 fn (mut c Checker) unb_definition_initializer(t &estree.EsTree, def ScopeDefinition) int {
 	if def.kind == .variable {
-		return c.es_index_of(t, def.init or { return -1 }) or { -1 }
+		return c.unb_initializer(t, def) or { -1 }
 	}
 	if def.kind != .parameter {
 		return -1
@@ -6106,9 +6114,14 @@ fn (mut c Checker) unb_is_boolean_function(t &estree.EsTree, node int, depth int
 		visited)!
 }
 
-// unb_is_simple_const_variable_definition ports isSimpleConstVariableDefinition.
+// unb_is_simple_const_variable_definition ports isSimpleConstVariableDefinition, true for the
+// constant of a for-in or for-of loop too, which has no initializer.
 fn unb_is_simple_const_variable_definition(def ScopeDefinition) bool {
-	return def.kind == .variable && def.parent_kind == 'const' && unb_is_simple_declarator(def)
+	if def.kind != .variable || def.parent_kind != 'const' {
+		return false
+	}
+	id := def.decl_id or { return false }
+	return node_key(id) == node_key(def.name)
 }
 
 // unb_has_stable_function_name_definitions ports hasStableFunctionNameDefinitions: function
@@ -6221,7 +6234,7 @@ fn (mut c Checker) unb_is_boolean_identifier(t &estree.EsTree, node int, depth i
 			}
 			// An unchecked read can return `undefined` despite the inferred type of its alias.
 			visited[v] = true
-			init := if i := def.init { c.es_index_of(t, i) or { -1 } } else { -1 }
+			init := c.unb_initializer(t, def) or { -1 }
 			is_boolean := c.unb_isb_expression(t, init, depth, mut ctx, mut visited)!
 			visited.delete(v)
 			return is_boolean
@@ -6344,7 +6357,7 @@ fn (mut c Checker) unb_known_identifier_expression_kind(t &estree.EsTree, node i
 		return error('Maximum call stack size exceeded')
 	}
 	visited[v] = true
-	init := if i := def.init { c.es_index_of(t, i) or { -1 } } else { -1 }
+	init := c.unb_initializer(t, def) or { -1 }
 	result := c.unb_known_expression_kind(t, init, mut ctx, mut visited)!
 	visited.delete(v)
 	return result

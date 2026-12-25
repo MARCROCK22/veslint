@@ -399,16 +399,14 @@ const un_reserved_names = ['break', 'case', 'catch', 'continue', 'debugger', 'de
 
 // un_valid_identifier ports isValidIdentifier of get-available-variable-name.js.
 fn un_valid_identifier(name string) bool {
-	runes := name.runes()
-	return runes.len > 0 && name !in un_reserved_names && un_is_id_start_rune(runes[0])
-		&& runes.all(un_is_id_part_rune(it))
+	return name !in un_reserved_names && unb_is_identifier(name)
 }
 
-// un_scopes ports getScopes: the scope and all the scopes inside it, depth first.
+// un_scopes ports getScopes: the scope and all the scopes inside it, level by level.
 fn un_scopes(tree &ScopeTree, scope int) []int {
 	mut out := [scope]
-	for child in tree.scopes[scope].children {
-		out << un_scopes(tree, child)
+	for i := 0; i < out.len; i++ {
+		out << tree.scopes[out[i]].children
 	}
 	return out
 }
@@ -1100,12 +1098,24 @@ fn (mut c Checker) un_reference_node(t &estree.EsTree, ts C.vt_node) ?int {
 	parent := t.nodes[node].parent
 	if parent >= 0 && t.typ(parent) == .property && (t.flag(parent, .shorthand) or { false })
 		&& t.node(parent, .key) or { -1 } == node {
-		return t.node(parent, .value) or { node }
+		value := t.node(parent, .value) or { return node }
+		// `{ a = 1 }`: the name is the left side of the value.
+		return if t.typ(value) == .assignment_pattern {
+			t.node(value, .left) or { value }
+		} else {
+			value
+		}
 	}
 	// `export { a }`: `local` and `exported` have the same range; the reference is `local`.
 	if parent >= 0 && t.typ(parent) == .export_specifier
 		&& t.node(parent, .exported) or { -1 } == node {
 		return t.node(parent, .local) or { node }
+	}
+	// `import { a }`: so do `imported` and `local`.
+	if parent >= 0 && t.typ(parent) == .import_specifier
+		&& t.node(parent, .imported) or { -1 } == node {
+		local := t.node(parent, .local) or { return node }
+		return if t.nodes[local].start == t.nodes[node].start { local } else { node }
 	}
 	return node
 }
@@ -1168,12 +1178,30 @@ fn (c &Checker) un_replace_reference_identifier(t &estree.EsTree, node int, repl
 		&& un_same_range(t, node, t.node(parent, .exported) or { -1 }) {
 		return fix_replace_range(start, end, '${replacement} as ${name}')
 	}
-	if annotation := t.node(node, .type_annotation) {
-		optional := t.flag(node, .optional) or { false }
-		return fix_replace_range(start, t.nodes[annotation].start, replacement +
-			if optional { '?' } else { '' })
+	// The first token of an Identifier, which may have a `?` and a type annotation after it.
+	return fix_replace_range(start, if t.typ(node) == .identifier {
+		c.un_name_end(start, end)
+	} else {
+		end
+	}, replacement)
+}
+
+// un_name_end is the end of the name that starts at `start`, `end` at most.
+fn (c &Checker) un_name_end(start int, end int) int {
+	mut at := start
+	for at < end {
+		ch := c.src[at]
+		if ch == `\\` && at + 2 < end && c.src[at + 2] == `{` {
+			// `\u{61}`
+			for at < end && c.src[at] != `}` {
+				at++
+			}
+		} else if ch != `\\` && ch != `_` && ch != `$` && ch < 0x80 && !ch.is_alnum() {
+			break
+		}
+		at++
 	}
-	return fix_replace_range(start, end, replacement)
+	return if at > end { end } else { at }
 }
 
 // un_string_if_constant ports getStringIfConstant(node) of eslint-utils without a scope: the
