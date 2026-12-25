@@ -49,6 +49,11 @@ fn (mut c Checker) lint_unicorn_default_export_style(root C.vt_node, abs_path st
 	mut findings := []Finding{}
 	options := udes_options(c.rule_options(unicorn_default_export_style))!
 	t := c.es_tree(root, abs_path) or { return findings }
+	if t.statement_owners.len > 0 {
+		// The body of the program of a .svelte file has its <script> elements, not their statements, so
+		// the rule finds no export there.
+		return findings
+	}
 	tokens := c.un_tokens(t)
 	body := t.list(t.root, .body) or { []int{} }
 	for index, statement in body {

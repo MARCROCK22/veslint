@@ -34,3 +34,20 @@ tests/rules/unicorn/consistent-arrow-return-style/jsx/cases.tsx:21:31	unicorn/co
 tests/rules/unicorn/consistent-arrow-return-style/jsx/cases.tsx:23:27	unicorn/consistent-arrow-return-style	useExplicitReturn	Use an explicit return for a multiline arrow function body.
 tests/rules/unicorn/consistent-arrow-return-style/jsx/cases.tsx:27:22	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
 tests/rules/unicorn/consistent-arrow-return-style/jsx/cases.tsx:30:21	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:2:24	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:3:25	unicorn/consistent-arrow-return-style	useExplicitReturn	Use an explicit return for a multiline arrow function body.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:9:17	unicorn/consistent-arrow-return-style	useExplicitReturn	Use an explicit return for a multiline arrow function body.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:11:18	unicorn/consistent-arrow-return-style	useExplicitReturn	Use an explicit return for a multiline arrow function body.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:14:17	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:17:19	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:17:66	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:18:18	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:19:18	unicorn/consistent-arrow-return-style	useExplicitReturn	Use an explicit return for a multiline arrow function body.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:20:26	unicorn/consistent-arrow-return-style	useExplicitReturn	Use an explicit return for a multiline arrow function body.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:23:19	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
+tests/rules/unicorn/consistent-arrow-return-style/svelte/cases.svelte:24:31	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
+tests/rules/unicorn/consistent-arrow-return-style/vue/cases.vue:2:22	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
+tests/rules/unicorn/consistent-arrow-return-style/vue/cases.vue:3:23	unicorn/consistent-arrow-return-style	useExplicitReturn	Use an explicit return for a multiline arrow function body.
+tests/rules/unicorn/consistent-arrow-return-style/vue/cases.vue:8:15	unicorn/consistent-arrow-return-style	useExplicitReturn	Use an explicit return for a multiline arrow function body.
+tests/rules/unicorn/consistent-arrow-return-style/vue/cases.vue:10:16	unicorn/consistent-arrow-return-style	useExplicitReturn	Use an explicit return for a multiline arrow function body.
+tests/rules/unicorn/consistent-arrow-return-style/vue/cases.vue:13:15	unicorn/consistent-arrow-return-style	useImplicitReturn	Use an implicit return for a single-line return expression.
