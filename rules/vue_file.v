@@ -303,6 +303,7 @@ fn (mut c Checker) vue_es_tree(root C.vt_node) {
 // the masked script has between two scripts, and with the `<script>` and `</script>` punctuators
 // it puts among them, one for each tag of the scripts (their range is the tag's): ESLint's token
 // queries find them before the first token of the script and after its last one.
+// Its comments end where they do for vue-eslint-parser (ScriptInfo.comment_end).
 fn (c &Checker) vue_tag_tokens(tokens &SourceTokens, root C.vt_node) &SourceTokens {
 	script := &c.vue.doc.script
 	tags := script.tokens.filter(it.typ == 'Punctuator' && it.value in ['<script>', '</script>'])
@@ -311,6 +312,20 @@ fn (c &Checker) vue_tag_tokens(tokens &SourceTokens, root C.vt_node) &SourceToke
 	}
 	mut all := tokens.all.filter(it.start !in script.split_offsets)
 	mut only := tokens.tokens.filter(it.start !in script.split_offsets)
+	mut comments := tokens.comments.clone()
+	if script.combined {
+		for i, comment in comments {
+			end := script.comment_end(comment.start, comment.end)
+			if end < comment.end {
+				shorter := SourceToken{
+					...comment
+					end: end
+				}
+				all[source_tokens_index(all, comment.start)] = shorter
+				comments[i] = shorter
+			}
+		}
+	}
 	for tag in tags {
 		token := SourceToken{
 			start: tag.start
@@ -323,7 +338,7 @@ fn (c &Checker) vue_tag_tokens(tokens &SourceTokens, root C.vt_node) &SourceToke
 	}
 	return &SourceTokens{
 		tokens:   only
-		comments: tokens.comments
+		comments: comments
 		all:      all
 	}
 }

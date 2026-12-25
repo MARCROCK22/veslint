@@ -144,6 +144,9 @@ fn (x &CenuvCtx) remove_with_comma(node int) []Fix {
 fn (x &CenuvCtx) fix_declarator(declarator int) []Fix {
 	t := x.t
 	declaration := ceu_parent(t, declarator)
+	if tag := x.const_tags[t.nodes[declarator].start] {
+		return tag
+	}
 	if x.count(declaration, .declarations) == 1 {
 		if x.is_not_safe_to_remove(x.end(declaration), x.tokens.before(x.start(declaration), false)) {
 			return []Fix{}
@@ -455,6 +458,43 @@ fn (x &CenuvCtx) fix_import(id int, specifier int, declaration int) ?[]Fix {
 			return none
 		}
 	}
+}
+
+// cenuv_const_tag_fixes is what fixVariables does with the declarator of each `{@const}` tag of a .svelte
+// file, by its offset in the lint code: its parent is the tag, which goes whole when nothing comes after
+// it, or nothing before. Next to anything else it is not safe to remove. At the offsets of the file.
+fn (mut c Checker) cenuv_const_tag_fixes() map[int][]Fix {
+	mut fixes := map[int][]Fix{}
+	if !c.is_svelte() || c.svelte.doc.lint_const_tags.len == 0 {
+		return fixes
+	}
+	doc := c.svelte.doc
+	tags := c.sv_snodes_of(.const_tag)
+	for declarator in doc.lint_const_tags {
+		fixes[declarator] = []Fix{}
+		at := doc.lint_to_file(declarator, false)
+		for tag in tags {
+			start, end := doc.nodes[tag].start, doc.nodes[tag].end
+			if at < start || at >= end {
+				continue
+			}
+			safe := if next := c.sv_token_after(end, false) {
+				if next.typ == 'String' {
+					false
+				} else if before := c.sv_token_before(start, false) {
+					sv_is_punctuator(before, ';') || sv_is_punctuator(before, '{')
+				} else {
+					true
+				}
+			} else {
+				true
+			}
+			if safe {
+				fixes[declarator] = cenuv_remove(start, end)
+			}
+		}
+	}
+	return fixes
 }
 
 // cenuv_svelte_fixes is what handleFixes does with a name whose parent is a block or a directive of a

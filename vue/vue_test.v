@@ -513,6 +513,19 @@ fn test_line_comment_ends_with_the_content() {
 	assert d.script.masked.len == src.len
 }
 
+// With a <script setup> next to a <script>, vue-eslint-parser parses pieces without the whitespace
+// at their ends: a `//` comment that ends one ends without it, the others keep theirs.
+fn test_line_comment_that_ends_a_piece_of_two_scripts() {
+	src := '<script lang="ts">\nconst a = 1; // a  </script>\n<script setup lang="ts">\nfoo(); // b  \nimport c from "c"; // c  \nbar(); // d  \nbar(); // e \u00a0 \n\n</script>'
+	d := parse(src)
+	assert d.script.combined
+	assert d.script.comments.map(src[it.start..it.end]) == ['// a', '// b', '// c  ', '// d  ',
+		'// e']
+	assert d.script.comments.map(it.value) == [' a', ' b', ' c  ', ' d  ', ' e']
+	alone := parse('<script setup lang="ts">\nfoo(); // b  \nimport c from "c"; // c  </script>')
+	assert alone.script.comments.map(it.value) == [' b  ', ' c  ']
+}
+
 // What marks the variables of a <script setup> as used by the template, in vue-eslint-parser's
 // order: an element that is a component, a custom directive, a `ref`, and the references of the
 // expressions that nothing in the template resolves (not those of a v-for).

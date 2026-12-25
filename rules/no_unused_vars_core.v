@@ -22,6 +22,8 @@ struct CenuvCtx {
 	tokens &SourceTokens  = unsafe { nil }
 	o      NuvOptions
 	state  NuvState // for the messages
+	// const_tags: cenuv_const_tag_fixes.
+	const_tags map[int][]Fix
 }
 
 fn cenuv_options(options []json2.Any) !NuvOptions {
@@ -43,6 +45,7 @@ fn (mut c Checker) lint_core_no_unused_vars(root C.vt_node, abs_path string, mut
 			tree: tree
 			o:    o
 		}
+		const_tags: c.cenuv_const_tag_fixes()
 	}
 	// collectUnusedVariables: the variables of a scope, then those of its children.
 	mut unused := []int{}
@@ -139,6 +142,11 @@ fn (mut c Checker) cenuv_finding(x &CenuvCtx, v int) !Finding {
 				c.cenuv_svelte_fixes(x, id)
 			} else {
 				x.fixes(id)
+			}
+			declarator := cenuv_declarator(x.t, id)
+			if declarator >= 0 && fixes.len > 0 {
+				tag := x.const_tags[x.t.nodes[declarator].start] or { []Fix{} }
+				fix_in_file = fix_in_file || fixes == tag
 			}
 			if fixes.len > 0 {
 				ok, suggestion := c.suggestion('removeVar', {

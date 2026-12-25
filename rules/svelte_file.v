@@ -807,6 +807,9 @@ fn (mut c Checker) comment_places(root C.vt_node) []Ident {
 	if c.is_svelte() {
 		return c.svelte_source_tokens().comments.map(c.position_range(it.start, it.end))
 	}
+	if c.is_vue() && c.vue.doc.script.combined {
+		return c.source_tokens(root).comments.map(c.position_range(it.start, it.end))
+	}
 	return c.nodes_of_kind(root, c'comment').map(position_of(it))
 }
 
