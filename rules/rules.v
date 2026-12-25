@@ -1407,6 +1407,12 @@ pub const unicorn_prefer_unary_minus = 'unicorn/prefer-unary-minus'
 pub const unicorn_prefer_math_abs = 'unicorn/prefer-math-abs'
 pub const unicorn_prefer_math_constants = 'unicorn/prefer-math-constants'
 pub const unicorn_prefer_global_number_constants = 'unicorn/prefer-global-number-constants'
+pub const unicorn_prefer_number_coercion = 'unicorn/prefer-number-coercion'
+pub const unicorn_prefer_number_is_safe_integer = 'unicorn/prefer-number-is-safe-integer'
+pub const unicorn_no_nonstandard_builtin_properties = 'unicorn/no-nonstandard-builtin-properties'
+pub const unicorn_prefer_while_loop_condition = 'unicorn/prefer-while-loop-condition'
+pub const unicorn_no_break_in_nested_loop = 'unicorn/no-break-in-nested-loop'
+pub const unicorn_no_unused_builtin_method_return = 'unicorn/no-unused-builtin-method-return'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1866,7 +1872,16 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_concat,
 	unicorn_prefer_iterator_helpers, unicorn_prefer_iterator_to_array,
 	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_iterator_zip,
-	unicorn_no_unused_iterator_helper, unicorn_prefer_object_iterable_methods, unicorn_no_unnecessary_nested_ternary, unicorn_prefer_minimal_ternary, unicorn_logical_assignment_operators, unicorn_operator_assignment, unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment, unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator, unicorn_prefer_unary_minus, unicorn_prefer_math_abs, unicorn_prefer_math_constants, unicorn_prefer_global_number_constants]
+	unicorn_no_unused_iterator_helper, unicorn_prefer_object_iterable_methods,
+	unicorn_no_unnecessary_nested_ternary, unicorn_prefer_minimal_ternary,
+	unicorn_logical_assignment_operators, unicorn_operator_assignment,
+	unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment,
+	unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator,
+	unicorn_prefer_unary_minus, unicorn_prefer_math_abs, unicorn_prefer_math_constants,
+	unicorn_prefer_global_number_constants, unicorn_prefer_number_coercion,
+	unicorn_prefer_number_is_safe_integer, unicorn_no_nonstandard_builtin_properties,
+	unicorn_prefer_while_loop_condition, unicorn_no_break_in_nested_loop,
+	unicorn_no_unused_builtin_method_return]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2244,7 +2259,14 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
 	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
 	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_to_array,
-	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_object_iterable_methods, unicorn_logical_assignment_operators, unicorn_operator_assignment, unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment, unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator, unicorn_prefer_math_constants, unicorn_prefer_global_number_constants]
+	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_object_iterable_methods,
+	unicorn_logical_assignment_operators, unicorn_operator_assignment,
+	unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment,
+	unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator,
+	unicorn_prefer_math_constants, unicorn_prefer_global_number_constants,
+	unicorn_prefer_number_coercion, unicorn_prefer_number_is_safe_integer,
+	unicorn_no_nonstandard_builtin_properties, unicorn_prefer_while_loop_condition,
+	unicorn_no_break_in_nested_loop]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3647,18 +3669,24 @@ pub const default_options = {
 	unicorn_prefer_iterator_zip:                            '[]'
 	unicorn_no_unused_iterator_helper:                      '[]'
 	unicorn_prefer_object_iterable_methods:                 '[]'
-	unicorn_no_unnecessary_nested_ternary: '[]'
-	unicorn_prefer_minimal_ternary: '[{"checkVaryingBase":false,"checkComputedMemberAccess":false}]'
-	unicorn_logical_assignment_operators: '["always"]'
-	unicorn_operator_assignment: '["always"]'
-	unicorn_no_misrefactored_assignment: '[]'
-	unicorn_no_useless_compound_assignment: '[]'
-	unicorn_no_xor_as_exponentiation: '[]'
-	unicorn_no_accidental_bitwise_operator: '[]'
-	unicorn_prefer_unary_minus: '[]'
-	unicorn_prefer_math_abs: '[]'
-	unicorn_prefer_math_constants: '[]'
-	unicorn_prefer_global_number_constants: '[]'
+	unicorn_no_unnecessary_nested_ternary:                  '[]'
+	unicorn_prefer_minimal_ternary:                         '[{"checkVaryingBase":false,"checkComputedMemberAccess":false}]'
+	unicorn_logical_assignment_operators:                   '["always"]'
+	unicorn_operator_assignment:                            '["always"]'
+	unicorn_no_misrefactored_assignment:                    '[]'
+	unicorn_no_useless_compound_assignment:                 '[]'
+	unicorn_no_xor_as_exponentiation:                       '[]'
+	unicorn_no_accidental_bitwise_operator:                 '[]'
+	unicorn_prefer_unary_minus:                             '[]'
+	unicorn_prefer_math_abs:                                '[]'
+	unicorn_prefer_math_constants:                          '[]'
+	unicorn_prefer_global_number_constants:                 '[]'
+	unicorn_prefer_number_coercion:                         '[]'
+	unicorn_prefer_number_is_safe_integer:                  '[]'
+	unicorn_no_nonstandard_builtin_properties:              '[]'
+	unicorn_prefer_while_loop_condition:                    '[]'
+	unicorn_no_break_in_nested_loop:                        '[{"checkContinue":false}]'
+	unicorn_no_unused_builtin_method_return:                '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5280,6 +5308,12 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_math_abs { uprma_messages }
 		unicorn_prefer_math_constants { upmc_messages }
 		unicorn_prefer_global_number_constants { upgnc_messages }
+		unicorn_prefer_number_coercion { upnc_messages }
+		unicorn_prefer_number_is_safe_integer { upnsi_messages }
+		unicorn_no_nonstandard_builtin_properties { unnbp_messages }
+		unicorn_prefer_while_loop_condition { upwlc_messages }
+		unicorn_no_break_in_nested_loop { unbinl_messages }
+		unicorn_no_unused_builtin_method_return { unubmr_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9797,6 +9831,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_prefer_global_number_constants {
 			return c.lint_unicorn_prefer_global_number_constants(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_number_coercion {
+			return c.lint_unicorn_prefer_number_coercion(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_number_is_safe_integer {
+			return c.lint_unicorn_prefer_number_is_safe_integer(root, abs_path, mut stats)!
+		}
+		unicorn_no_nonstandard_builtin_properties {
+			return c.lint_unicorn_no_nonstandard_builtin_properties(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_while_loop_condition {
+			return c.lint_unicorn_prefer_while_loop_condition(root, abs_path, mut stats)!
+		}
+		unicorn_no_break_in_nested_loop {
+			return c.lint_unicorn_no_break_in_nested_loop(root, abs_path, mut stats)!
+		}
+		unicorn_no_unused_builtin_method_return {
+			return c.lint_unicorn_no_unused_builtin_method_return(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
