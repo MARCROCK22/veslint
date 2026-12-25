@@ -1,36 +1,15 @@
 # Differences of `VUE_LINT_PROJECT=1 tests/vue-lint/compare.sh` (parserOptions.project, on the
 # groups of the corpus): the same reasons as known.txt, which says more.
 #
-# The script has a TypeScript syntax error: vue-eslint-parser throws it, and ESLint lints nothing.
-not compared	g00/src/fixture_type-export.vue	eslint	Parsing error: ',' expected.
-not compared	g04/src/fixture_type-export-only.vue	eslint	Parsing error: ')' expected.
-not compared	g14/src/fixture_syntax-error-script.vue	eslint	Parsing error: Property destructuring pattern expected.
-not compared	g14/src/fixture_syntax-error-setup.vue	eslint	Parsing error: Variable declaration expected.
-#
-# Types the two compilers give differently, depending on the program and the order of the queries.
-only eslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:13	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	8	32
-only eslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:20	@typescript-eslint/no-unsafe-call	unsafeCall	Unsafe call of an `any` typed value.	end	8	25
-only eslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:22	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .foo on an `any` value.	end	8	25
-only eslint	g00/src/no-use-computed-property-like-method_i10.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	11	25
-only eslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:13	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	9	35
-only eslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:20	@typescript-eslint/no-unsafe-call	unsafeCall	Unsafe call of an `any` typed value.	end	9	28
-only eslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:25	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .foo on an `any` value.	end	9	28
+# Types the two compilers give differently, and that depend on the program and on the order of the
+# checker's queries: the `this` of a method of an object literal whose property does not exist is
+# `any` for TypeScript 6.0.3 and the error type for TypeScript 7.1 here (both agree in other
+# programs), and typeToString shortens an intersection to `& { ...; }` or to `& ...`.
 only eslint	g02/src/no-undef-components_i7.vue:4:21	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `(ComponentOptionsBase<{}, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions> & { ...; }) | undefined`.	end	4	28
 only eslint	g03/src/no-deprecated-dollar-listeners-api_i3.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	10	26
 only eslint	g03/src/valid-define-options_v4.vue:5:21	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `(ComponentOptionsBase<{}, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions> & { ...; }) | undefined`.	end	5	24
 only eslint	g04/src/require-slots-as-functions_i0.vue:8:28	@typescript-eslint/no-unsafe-assignment	unsafeArraySpread	Unsafe spread of an `any` value in an array.	end	8	39
-only eslint	g07/src/no-use-computed-property-like-method_v13.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	11	25
-only eslint	g15/src/no-use-computed-property-like-method_i9.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	10	25
-only veslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:13	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	8	32
-only veslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:20	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	8	25
-only veslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:22	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .foo on a type that cannot be resolved.	end	8	25
-only veslint	g00/src/no-use-computed-property-like-method_i10.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	11	25
-only veslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:13	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	9	35
-only veslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:20	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	9	28
-only veslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:25	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .foo on a type that cannot be resolved.	end	9	28
 only veslint	g02/src/no-undef-components_i7.vue:4:21	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `(ComponentOptionsBase<{}, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions> & ...) | undefined`.	end	4	28
 only veslint	g03/src/no-deprecated-dollar-listeners-api_i3.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	10	26
 only veslint	g03/src/valid-define-options_v4.vue:5:21	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `(ComponentOptionsBase<{}, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions> & ...) | undefined`.	end	5	24
 only veslint	g04/src/require-slots-as-functions_i0.vue:8:28	@typescript-eslint/no-unsafe-assignment	unsafeArraySpread	Unsafe spread of an error typed value in an array.	end	8	39
-only veslint	g07/src/no-use-computed-property-like-method_v13.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	11	25
-only veslint	g15/src/no-use-computed-property-like-method_i9.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	10	25

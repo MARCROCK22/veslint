@@ -55,7 +55,7 @@ mapfile -t groups < <(cd "$WORK" && ls -d g[0-9][0-9])
 alone=()
 [[ $mode == project ]] || mapfile -t alone < <(cd "$WORK" && ls -d s[0-9][0-9][0-9][0-9] 2> /dev/null)
 veslint_files=('g[0-9][0-9]/src/*.vue')
-[[ $mode == project ]] || veslint_files+=('s[0-9][0-9][0-9][0-9]/src/*.vue')
+[[ ${#alone[@]} -eq 0 ]] || veslint_files+=('s[0-9][0-9][0-9][0-9]/src/*.vue')
 jobs_files=()
 for g in "${groups[@]}"; do
 	jobs_files+=("$g/src/*.vue")
