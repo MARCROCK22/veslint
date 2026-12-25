@@ -43,8 +43,8 @@ fn (mut c Checker) lint_regexp_grapheme_string_literal(root C.vt_node, abs_path 
 				it)).map(rx_raw(ast, it))
 			findings << c.rx_report(t, &re, rx_node_range(ast, event.node), 'onlySingleCharacters',
 				{
-				'alternatives': '(?:${raws.join('|')}|[...])'
-			})
+					'alternatives': '(?:${raws.join('|')}|[...])'
+				})
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
