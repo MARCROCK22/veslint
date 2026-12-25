@@ -197,7 +197,12 @@ fn vnbs_target_attrs(tag string, opts &VnbsOptions, mut cache map[string][]strin
 		}
 	}
 	if vue_is_kebab_case(tag) {
-		out << vnbs_target_attrs(vue_pascal_case(tag), opts, mut cache)
+		// A name that starts with a digit (a tag of pug) is its own PascalCase: the rule of ESLint
+		// throws there ("Maximum call stack size exceeded").
+		pascal := vue_pascal_case(tag)
+		if pascal != tag {
+			out << vnbs_target_attrs(pascal, opts, mut cache)
+		}
 	}
 	cache[tag] = out
 	return out
