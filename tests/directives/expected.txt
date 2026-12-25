@@ -1,3 +1,12 @@
+tests/directives/absent-rules-end.ts:3:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-tabs').	fix	84	119	 	warning
+tests/directives/absent-rules.ts:7:18	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-tabs').	fix	328	358	 	warning
+tests/directives/absent-rules.ts:8:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-tabs').	fix	387	396		warning
+tests/directives/absent-rules.ts:12:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-tabs').	fix	604	639	 	warning
+tests/directives/absent-rules.ts:16:18	eslint	warning	Unused eslint-disable directive (no problems were reported).	fix	727	749	 	warning
+tests/directives/absent-rules.ts:17:17	eslint	warning	Unused eslint-disable directive (no problems were reported from 'max-len').	fix	766	796	 	warning
+tests/directives/absent-rules.ts:22:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-tabs').	fix	971	1006	 	warning
+tests/directives/absent-rules.ts:26:17	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-extra-semi').	fix	1112	1148	 	warning
+tests/directives/absent-rules.ts:27:19	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-tabs').	fix	1167	1200	 	warning
 tests/directives/blocks.ts:8:1	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	278	278	void 	suggestion	floatingFixAwait	Add await operator.	278	278	await 	end	8	3
 tests/directives/blocks.ts:11:1	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	362	362	void 	suggestion	floatingFixAwait	Add await operator.	362	362	await 	end	11	3
 tests/directives/blocks.ts:14:1	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/await-thenable').	fix	394	448	 	warning

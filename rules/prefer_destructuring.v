@@ -97,10 +97,9 @@ fn pd_options(options []json2.Any) !PdOptions {
 		if written.len > 0 {
 			enabled := pd_object(written[0], 'the first option')!
 			flat := 'object' in enabled || 'array' in enabled
-			// The schema of the first option is a `oneOf`: the two shapes cannot be mixed, and an
-			// empty object matches both.
-			if enabled.len == 0 || (flat && ('VariableDeclarator' in enabled
-				|| 'AssignmentExpression' in enabled)) {
+			// The schema of the first option is a `oneOf`: the two shapes cannot be mixed. It takes no
+			// empty object, which a comment may still leave the rule with (`{array: undefined}`).
+			if flat && ('VariableDeclarator' in enabled || 'AssignmentExpression' in enabled) {
 				return error('the first option of `${prefer_destructuring}` must have either `array` and `object`, or `VariableDeclarator` and `AssignmentExpression`')
 			}
 			for node_type in pd_node_types {

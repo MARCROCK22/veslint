@@ -16,10 +16,10 @@ import treesitter { Ident }
 // The problems ESLint reports about those comments are findings of `problem_rule` (or of the rule
 // that does not exist), with their message in `text`.
 // The options of a configuration comment are validated against the schema of the rule, with
-// ESLint's own words (json_schema.v); the ones of a rule veslint does not have are not, since only
-// that rule has its schema.
-// Deviation: whether a directive that names a rule veslint does not have is unused cannot be
-// known, so it is never reported (see LintConfig.other_active).
+// ESLint's own words (json_schema.v), also the ones of a rule veslint does not have (absent_rules.v).
+// Deviation: whether a rule veslint does not have (LintConfig.other_active) finds something where a
+// directive would suppress it cannot be known, so that directive is not reported; one that suppresses
+// nothing whatever the rule finds is (directive_use.v).
 
 const directive_labels = ['eslint-disable-next-line', 'eslint-disable-line', 'eslint-disable',
 	'eslint-enable', 'eslint-env', 'eslint', 'exported', 'globals', 'global']
@@ -323,7 +323,15 @@ fn apply_inline_rules(mut result InlineConfig, config LintConfig) {
 					}
 					name := config.rule_name(id)
 					if name !in names {
-						// A rule veslint does not have: only its state is known.
+						// A rule veslint does not have: its state is known, and what ESLint says of the
+						// options (absent_rules.v).
+						if severity > 0 {
+							reason := config.absent_rule_problem(id, items)
+							if reason != '' {
+								result.problems << directive_problem(comment, 'error', id, 'Inline configuration for rule "${id}" is invalid:\n\t${reason}\n')
+								continue
+							}
+						}
 						configured << id
 						if severity > 0 && id !in result.other_active {
 							result.other_active << id
@@ -345,13 +353,16 @@ fn apply_inline_rules(mut result InlineConfig, config LintConfig) {
 					} else if severity > 0 {
 						reason = js_trim(rule_options_problems(name, items[1..]))
 						if reason == '' {
-							// What veslint itself cannot take (a pattern that is not a regular
-							// expression, which makes the rule throw in ESLint).
-							options = effective_options(name, items[1..]) or {
+							options = effective_options(name, js_rule_options(name, items[1..])) or {
 								reason = err.msg()
 								[]json2.Any{}
 							}
 						}
+					}
+					// With a pattern that is no regular expression, the rule throws when ESLint creates it.
+					throws := option_throw(name, reason)
+					if throws != '' {
+						reason = ''
 					}
 					// validateRulesConfig skips a rule that is turned off.
 					if reason != '' && severity > 0 {
@@ -362,7 +373,7 @@ fn apply_inline_rules(mut result InlineConfig, config LintConfig) {
 					// and the comment only gives it a severity.
 					if severity > 0 && !(items.len == 1 && name in configured_rules) {
 						if language := config.unsupported_language(name) {
-							result.problems << directive_problem(comment, 'error', id, 'Inline configuration for rule "${id}" is invalid:\n\tRule does not support the language "${language}". Use a config block with "files" to apply the rule only to supported files, or disable it.\n')
+							result.problems << directive_problem(comment, 'error', id, 'Inline configuration for rule "${id}" is invalid:\n\t${unsupported_language_problem(language)}\n')
 							continue
 						}
 					}
@@ -375,6 +386,7 @@ fn apply_inline_rules(mut result InlineConfig, config LintConfig) {
 							name:     name
 							severity: severity
 							options:  options
+							throws:   throws
 						}
 					}
 				}
@@ -467,13 +479,18 @@ fn deep_merge_arrays(first []json2.Any, second []json2.Any) []json2.Any {
 	return out
 }
 
+// deep_merge_objects ports deepMergeObjects: undefined takes the default value, and the result has the
+// properties each of the two objects has itself, not those of a prototype.
 fn deep_merge_objects(first json2.Any, second json2.Any) json2.Any {
-	if first !is map[string]json2.Any || second !is map[string]json2.Any {
+	if js_is_undefined(second) {
+		return first
+	}
+	if !js_is_object(first) || !js_is_object(second) {
 		return second
 	}
-	base := first.as_map()
+	base := js_own_properties(first)
 	mut result := base.clone()
-	for key, value in second.as_map() {
+	for key, value in js_own_properties(second) {
 		result[key] = if key in base {
 			deep_merge_objects(base[key] or { value }, value)
 		} else {
@@ -502,12 +519,15 @@ fn contains_different_property(input json2.Any, original json2.Any) bool {
 		}
 		return false
 	}
+	if js_is_undefined(input) || js_is_undefined(original) {
+		return !(js_is_undefined(input) && js_is_undefined(original))
+	}
 	if input is map[string]json2.Any {
 		if original !is map[string]json2.Any {
 			return true
 		}
-		a := input.as_map()
-		b := original.as_map()
+		a := js_own_properties(input)
+		b := js_own_properties(original)
 		if a.len != b.len {
 			return true
 		}
@@ -890,9 +910,8 @@ fn apply_disable_directives(src string, findings []Finding, inline InlineConfig,
 	// no comment turns off, and the ones a comment turns on.
 	mut other_active := config.other_active.filter(it !in inline.other_off)
 	other_active << inline.other_active
-	other := other_active.len > 0
 	mut unused := []Finding{}
-	for entries in [block, line_entries] {
+	for pass, entries in [block, line_entries] {
 		used := directive_pass(entries, ids, sorted_lines, sorted_columns, mut suppressed)
 		if config.report_unused == 0 {
 			continue
@@ -902,15 +921,19 @@ fn apply_disable_directives(src string, findings []Finding, inline InlineConfig,
 		used_enable := used_enable_directives(entries)
 		for i, entry in entries {
 			if entry.disable {
-				// Whether a rule veslint does not run would have used it cannot be known.
+				if used[i] {
+					continue
+				}
+				// Whether a rule veslint does not run finds something there cannot be known.
 				unknown := if config.only_rule != '' {
 					!entry.has_rule || entry.rule != config.only_rule
-				} else if entry.has_rule {
-					entry.rule in other_active
+				} else if other_active.len == 0 {
+					false
 				} else {
-					other
+					suppressed_before := if pass == 0 { []DirectiveEntry{} } else { block }
+					may_be_used(src, inline.lines, entries, i, suppressed_before, other_active)
 				}
-				if !used[i] && !unknown {
+				if !unknown {
 					unused_disable << entry
 				}
 			} else if inline.directives[entry.source].kind == 'enable' && !used_enable[i] {

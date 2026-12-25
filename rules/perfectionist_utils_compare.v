@@ -405,39 +405,12 @@ fn pf_natural_numberify(value string) ?f64 {
 	return pf_natural_parse_date(value)
 }
 
-// pf_natural_parse_date ports parseDate: Date.parse of a text RE_DATE matches. Of Date.parse,
-// only the ISO dates `YYYY-MM-DD` (UTC, as V8 reads them) are ported; any other text is NaN here
-// (V8's legacy parser reads more of them).
+// pf_natural_parse_date ports parseDate: Date.parse of a text RE_DATE matches.
 fn pf_natural_parse_date(value string) ?f64 {
 	if !(pf_re_date.test(utf16_units(value)) or { false }) {
 		return none
 	}
-	if value.len == 10 && value[4] == `-` && value[7] == `-` {
-		digits := value[0..4] + value[5..7] + value[8..10]
-		if digits.bytes().all(it.is_digit()) {
-			year := value[0..4].int()
-			month := value[5..7].int()
-			day := value[8..10].int()
-			if month >= 1 && month <= 12 && day >= 1 && day <= pf_days_in_month(year, month) {
-				return f64(pf_days_from_civil(year, month, day)) * 86400000.0
-			}
-		}
-	}
-	return none
-}
-
-fn pf_days_in_month(year int, month int) int {
-	return match month {
-		2 {
-			if (year % 4 == 0 && year % 100 != 0) || year % 400 == 0 { 29 } else { 28 }
-		}
-		4, 6, 9, 11 {
-			30
-		}
-		else {
-			31
-		}
-	}
+	return js_date_parse(value)
 }
 
 // pf_days_from_civil: the days from 1970-01-01 to the date (proleptic Gregorian).
