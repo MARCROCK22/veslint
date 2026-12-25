@@ -2,3 +2,11 @@ tests/rules/vue/require-direct-export/cases.tsx:2:1	vue/require-direct-export	ex
 tests/rules/vue/require-direct-export/cases.vue:3:1	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	3	17
 tests/rules/vue/require-direct-export/functional-ok/disallow/cases.vue:2:1	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	2	49
 tests/rules/vue/require-direct-export/functional/cases.vue:2:1	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	7	2
+tests/rules/vue/require-direct-export/modules-functional/cases.vue:2:1	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	7	2
+tests/rules/vue/require-direct-export/modules-functional/cases.vue:11:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	11	20
+tests/rules/vue/require-direct-export/modules-functional/cases.vue:11:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	11	20
+tests/rules/vue/require-direct-export/modules-functional/cases.vue:14:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	14	41
+tests/rules/vue/require-direct-export/modules-functional/cases.vue:14:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	14	41
+tests/rules/vue/require-direct-export/modules/cases.vue:6:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	6	20
+tests/rules/vue/require-direct-export/modules/cases.vue:9:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	9	41
+tests/rules/vue/require-direct-export/modules/cases.vue:12:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.	end	12	32

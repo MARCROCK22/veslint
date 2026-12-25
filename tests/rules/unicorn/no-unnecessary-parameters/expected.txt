@@ -1,0 +1,194 @@
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:3:15	unicorn/no-unnecessary-parameters	same-value	Parameter `名前` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:9:31	unicorn/no-unnecessary-parameters	always-default	Parameter `b` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:11:27	unicorn/no-unnecessary-parameters	always-undefined	Parameter `b` is always `undefined`.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:13:28	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:15:39	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:17:32	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:19:16	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:20:31	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:22:18	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:23:19	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:24:19	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:25:19	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:26:27	unicorn/no-unnecessary-parameters	always-default	Parameter `b` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:27:28	unicorn/no-unnecessary-parameters	always-default	Parameter `b` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:32:28	unicorn/no-unnecessary-parameters	always-default	Parameter `b` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:33:28	unicorn/no-unnecessary-parameters	always-default	Parameter `b` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:34:20	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:34:23	unicorn/no-unnecessary-parameters	always-default	Parameter `b` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:35:21	unicorn/no-unnecessary-parameters	always-undefined	Parameter `a` is always `undefined`.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:35:29	unicorn/no-unnecessary-parameters	always-undefined	Parameter `c` is always `undefined`.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:37:31	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:38:17	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:41:18	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:42:19	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:43:17	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:43:28	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:44:20	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:45:16	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:46:20	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:47:31	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:49:34	unicorn/no-unnecessary-parameters	same-value	Parameter `extra` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:53:35	unicorn/no-unnecessary-parameters	same-value	Parameter `other` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:54:39	unicorn/no-unnecessary-parameters	same-value	Parameter `other` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:55:34	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:55:138	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:56:44	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:58:18	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:58:27	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:58:38	unicorn/no-unnecessary-parameters	same-value	Parameter `c` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:59:27	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:60:20	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:61:18	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:62:16	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:63:30	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:66:77	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/cases.ts:67:19	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/crlf/cases.ts:2:27	unicorn/no-unnecessary-parameters	always-default	Parameter `b` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/crlf/cases.ts:8:5	unicorn/no-unnecessary-parameters	always-default	Parameter `b` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/crlf/cases.ts:13:5	unicorn/no-unnecessary-parameters	same-value	Parameter `b` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/minimum/cases.ts:2:15	unicorn/no-unnecessary-parameters	same-value	Parameter `a` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/minimum/cases.ts:6:16	unicorn/no-unnecessary-parameters	always-undefined	Parameter `a` is always `undefined`.
+tests/rules/unicorn/no-unnecessary-parameters/names/cases.ts:5:61	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/names/cases.ts:6:57	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/names/cases.ts:7:60	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/names/cases.ts:14:45	unicorn/no-unnecessary-parameters	always-default	Parameter `let` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/names/cases.ts:15:45	unicorn/no-unnecessary-parameters	always-default	Parameter `let` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:34:36	unicorn/no-unnecessary-parameters	always-default	Parameter `extra` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:47:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:47:34	unicorn/no-unnecessary-parameters	same-value	Parameter `unit` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:50:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:51:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:52:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:53:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:54:19	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:55:37	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:58:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:59:48	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:60:64	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:61:59	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:64:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:68:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:70:60	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:71:70	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:75:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:80:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:82:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:83:91	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:84:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:85:94	unicorn/no-unnecessary-parameters	same-value	Parameter `name` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:86:75	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:87:57	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:88:58	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:91:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:93:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:96:29	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:97:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:98:43	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:99:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:130:19	unicorn/no-unnecessary-parameters	same-value	Parameter `first` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:130:26	unicorn/no-unnecessary-parameters	same-value	Parameter `second` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:130:34	unicorn/no-unnecessary-parameters	same-value	Parameter `third` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:132:25	unicorn/no-unnecessary-parameters	same-value	Parameter `unit` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:136:21	unicorn/no-unnecessary-parameters	same-value	Parameter `z` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:140:23	unicorn/no-unnecessary-parameters	same-value	Parameter `unit` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:152:20	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:153:26	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:154:19	unicorn/no-unnecessary-parameters	same-value	Parameter `callback` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:155:26	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:158:19	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:159:20	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:160:26	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:161:26	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:164:36	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:165:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:166:19	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:168:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:171:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:178:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:179:26	unicorn/no-unnecessary-parameters	same-value	Parameter `unit` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:183:41	unicorn/no-unnecessary-parameters	always-default	Parameter `state` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:184:23	unicorn/no-unnecessary-parameters	same-value	Parameter `saved` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:194:23	unicorn/no-unnecessary-parameters	always-default	Parameter `unit` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:195:23	unicorn/no-unnecessary-parameters	always-undefined	Parameter `unit` is always `undefined`.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:196:23	unicorn/no-unnecessary-parameters	always-default	Parameter `unit` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:199:36	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:200:37	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:201:32	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:202:28	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:209:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:214:26	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:217:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:230:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:240:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:251:18	unicorn/no-unnecessary-parameters	always-default	Parameter `first` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:251:34	unicorn/no-unnecessary-parameters	same-value	Parameter `second` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:259:34	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:260:35	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:261:34	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:264:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:283:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:296:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:309:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:315:85	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:319:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:329:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:337:26	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:345:22	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:353:25	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:357:25	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:360:26	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:361:49	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:362:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:365:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:366:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:367:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:368:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:369:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:370:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:371:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:372:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:373:19	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:374:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:375:20	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:377:29	unicorn/no-unnecessary-parameters	always-default	Parameter `second` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:385:19	unicorn/no-unnecessary-parameters	same-value	Parameter `__proto__` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:386:39	unicorn/no-unnecessary-parameters	same-value	Parameter `__proto__` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:387:27	unicorn/no-unnecessary-parameters	same-value	Parameter `__proto__` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:390:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:391:48	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:392:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:393:38	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:396:53	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:397:63	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:398:72	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:399:54	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:400:40	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:401:51	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:405:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:415:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:424:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:433:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:448:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:449:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:450:20	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:470:11	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:500:11	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:515:18	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:516:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:517:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:518:19	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:519:24	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:520:25	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/plugin-tests/cases.ts:521:25	unicorn/no-unnecessary-parameters	always-default	Parameter `value` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/svelte/cases.svelte:2:31	unicorn/no-unnecessary-parameters	same-value	Parameter `times` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/svelte/cases.svelte:7:32	unicorn/no-unnecessary-parameters	always-default	Parameter `mark` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/svelte/cases.svelte:9:18	unicorn/no-unnecessary-parameters	same-value	Parameter `text` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/svelte/cases.svelte:10:32	unicorn/no-unnecessary-parameters	always-default	Parameter `copy` always receives its default value.
+tests/rules/unicorn/no-unnecessary-parameters/svelte/cases.svelte:15:51	unicorn/no-unnecessary-parameters	same-value	Parameter `extra` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/tags/cases.tsx:5:19	unicorn/no-unnecessary-parameters	same-value	Parameter `Component` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/tags/cases.tsx:6:19	unicorn/no-unnecessary-parameters	same-value	Parameter `Component` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/tags/cases.tsx:7:49	unicorn/no-unnecessary-parameters	same-value	Parameter `Component` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/tags/cases.tsx:10:19	unicorn/no-unnecessary-parameters	same-value	Parameter `value` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/vue/cases.vue:2:29	unicorn/no-unnecessary-parameters	same-value	Parameter `times` receives the same value at every call.
+tests/rules/unicorn/no-unnecessary-parameters/vue/cases.vue:6:30	unicorn/no-unnecessary-parameters	always-default	Parameter `mark` always receives its default value.

@@ -81,3 +81,12 @@ unknown['style'].setProperty('backgroundColor', 'red');
 
 element.style.setProperty(...(['backgroundColor', 'red'] as const));
 element.style.setProperty('backgroundColor', 'red', ...rest);
+
+// An array is no style
+declare const texts: string[] & { setProperty(name: string, value: string): void };
+declare const list: string[];
+(unknown as string[]).setProperty('backgroundColor', 'red');
+(list as any as readonly string[]).setProperty('backgroundColor', 'red');
+list.setProperty('backgroundColor', 'red');
+texts.setProperty('backgroundColor', 'red');
+(unknown as CSSStyleDeclaration | string[]).setProperty('backgroundColor', 'red');

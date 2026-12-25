@@ -3,6 +3,7 @@ module rules
 import estree
 import time
 import tsgo { TypeResponse, handle_index, handle_path }
+import treesitter { node_end, node_kind, node_parent }
 
 // Port of the `@typescript-eslint/no-unsafe-enum-assignment` rule of typescript-eslint 8.77.0 (it
 // has no options), with its FunctionSignature (util/FunctionSignature.ts) and the getEnumTypes of
@@ -597,12 +598,23 @@ fn (mut c Checker) nuea_heritage_member_types(mut s NueaState, node int) ![]Type
 	// each `implements` (as tsgo 7.1 gives their types).
 	mut spans := []Span{}
 	if super_class := t.node(class, .super_class) {
-		end := if args := t.node(class, .super_type_arguments) {
-			t.nodes[args].end
-		} else {
-			t.nodes[super_class].end
-		}
-		if first := t.ts_node(super_class) {
+		if expression := t.ts_node(super_class) {
+			// With the parentheses around it, which ESTree does not have.
+			mut first := expression
+			for {
+				parent := node_parent(first) or { break }
+				if node_kind(parent) != 'parenthesized_expression' {
+					break
+				}
+				first = parent
+			}
+			end := if args := t.node(class, .super_type_arguments) {
+				t.nodes[args].end
+			} else if node_key(first) != node_key(expression) {
+				node_end(first)
+			} else {
+				t.nodes[super_class].end
+			}
 			spans << heritage_span(first, end, syntax_kind_expression_with_type_arguments)
 		}
 	}

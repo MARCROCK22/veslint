@@ -119,6 +119,9 @@ struct NcItem {
 	selector  string
 	node      C.vt_node
 	modifiers int
+	// unnamed: the computed key of an accessor property that is no identifier and no literal, whose name
+	// is `${node.value}` for the rule, 'undefined'.
+	unnamed bool
 }
 
 fn nc_strings(value json2.Any, what string) ![]string {
@@ -385,7 +388,7 @@ fn (c &Checker) nc_name(node C.vt_node) string {
 // nc_validate ports the validator: the first configuration that applies to the name decides.
 // It gives the finding, if there is one.
 fn (mut c Checker) nc_validate(item NcItem, configs []NcConfig) ![]Finding {
-	original := c.nc_name(item.node)
+	original := if item.unnamed { 'undefined' } else { c.nc_name(item.node) }
 	for config in configs {
 		if config.filter.has {
 			if jsregexp.regexp_test(config.filter.program, original)! != config.filter.is_match {
@@ -778,18 +781,26 @@ fn (c &Checker) nc_member_modifiers(member C.vt_node, key ?C.vt_node) int {
 	return modifiers
 }
 
+fn nc_item(selector string, node C.vt_node, modifiers int) NcItem {
+	return NcItem{
+		selector:  selector
+		node:      node
+		modifiers: modifiers
+	}
+}
+
 // nc_member ports handleMember: the key of a member, with `requiresQuotes` if it needs them.
 fn (c &Checker) nc_member(selector string, key C.vt_node, modifiers int) NcItem {
 	mut mask := modifiers
 	if requires_quoting(c.nc_name(key)) {
 		mask |= nc_modifiers['requiresQuotes']
 	}
-	return NcItem{
-		selector:  selector
-		node:      key
-		modifiers: mask
-	}
+	return nc_item(selector, key, mask)
 }
+
+// nc_named_keys are the expressions a computed key has a name of: an identifier and the literals.
+const nc_named_keys = ['identifier', 'undefined', 'string', 'number', 'true', 'false', 'null',
+	'regex']
 
 // nc_items collects the names every selector of the rule validates.
 fn (mut c Checker) nc_items(root C.vt_node) []NcItem {
@@ -863,11 +874,21 @@ fn (mut c Checker) nc_items(root C.vt_node) []NcItem {
 				modifiers := c.nc_member_modifiers(node, key)
 				if has_child_kind(node, 'accessor') {
 					// An AccessorProperty, also with a computed key.
-					mut name_node := key
-					if node_kind(key) == 'computed_property_name' {
-						name_node = unwrap_parens(first_named(key) or { continue })
+					if node_kind(key) != 'computed_property_name' {
+						items << c.nc_member('autoAccessor', key, modifiers)
+						continue
 					}
-					items << c.nc_member('autoAccessor', name_node, modifiers)
+					name_node := unwrap_parens(first_named(key) or { continue })
+					items << if node_kind(name_node) in nc_named_keys {
+						c.nc_member('autoAccessor', name_node, modifiers)
+					} else {
+						NcItem{
+							selector:  'autoAccessor'
+							node:      name_node
+							modifiers: modifiers
+							unnamed:   true
+						}
+					}
 					continue
 				}
 				if node_kind(key) == 'computed_property_name' {
@@ -966,7 +987,7 @@ fn (mut c Checker) nc_items(root C.vt_node) []NcItem {
 				if c.nc_is_unused(name, tree, upper) {
 					modifiers |= nc_modifiers['unused']
 				}
-				items << NcItem{'class', id, modifiers}
+				items << nc_item('class', id, modifiers)
 			}
 			'enum_declaration' {
 				id := node_field(node, 'name') or { continue }
@@ -979,7 +1000,7 @@ fn (mut c Checker) nc_items(root C.vt_node) []NcItem {
 				if c.nc_is_unused(name, tree, upper) {
 					modifiers |= nc_modifiers['unused']
 				}
-				items << NcItem{'enum', id, modifiers}
+				items << nc_item('enum', id, modifiers)
 				if body := node_field(node, 'body') {
 					for member in named_children(body) {
 						mut member_id := member
@@ -1007,11 +1028,8 @@ fn (mut c Checker) nc_items(root C.vt_node) []NcItem {
 				if c.nc_is_unused(name, tree, scope) {
 					modifiers |= nc_modifiers['unused']
 				}
-				items << NcItem{if kind == 'interface_declaration' {
-					'interface'
-				} else {
-					'typeAlias'
-				}, id, modifiers}
+				selector := if kind == 'interface_declaration' { 'interface' } else { 'typeAlias' }
+				items << nc_item(selector, id, modifiers)
 			}
 			'type_parameter' {
 				// 'TSTypeParameterDeclaration > TSTypeParameter': not the one of `infer`.
@@ -1023,7 +1041,7 @@ fn (mut c Checker) nc_items(root C.vt_node) []NcItem {
 				if c.nc_is_unused(c.identifier_name(id), tree, tree.get_scope(node)) {
 					modifiers |= nc_modifiers['unused']
 				}
-				items << NcItem{'typeParameter', id, modifiers}
+				items << nc_item('typeParameter', id, modifiers)
 			}
 			else {}
 		}
@@ -1050,7 +1068,7 @@ fn (mut c Checker) nc_function_name(node C.vt_node, tree &ScopeTree, mut items [
 	if has_child_kind(node, 'async') {
 		modifiers |= nc_modifiers['async']
 	}
-	items << NcItem{'function', id, modifiers}
+	items << nc_item('function', id, modifiers)
 }
 
 // nc_parameters is the selector of the parameters of a function, and of TSParameterProperty.
@@ -1070,7 +1088,7 @@ fn (mut c Checker) nc_parameters(node C.vt_node, tree &ScopeTree, mut items []Nc
 		if is_property {
 			modifiers := c.nc_member_modifiers(parameter, none)
 			for id in identifiers {
-				items << NcItem{'parameterProperty', id, modifiers}
+				items << nc_item('parameterProperty', id, modifiers)
 			}
 			continue
 		}
@@ -1082,7 +1100,7 @@ fn (mut c Checker) nc_parameters(node C.vt_node, tree &ScopeTree, mut items []Nc
 			if c.nc_is_unused(c.nc_name(id), tree, tree.get_scope(id)) {
 				modifiers |= nc_modifiers['unused']
 			}
-			items << NcItem{'parameter', id, modifiers}
+			items << nc_item('parameter', id, modifiers)
 		}
 	}
 }
@@ -1096,12 +1114,12 @@ fn (mut c Checker) nc_imports(node C.vt_node, mut items []NcItem) {
 		for child in named_children(clause) {
 			match node_kind(child) {
 				'identifier' {
-					items << NcItem{'import', child, nc_modifiers['default']}
+					items << nc_item('import', child, nc_modifiers['default'])
 				}
 				'namespace_import' {
 					for id in named_children(child) {
 						if node_kind(id) == 'identifier' {
-							items << NcItem{'import', id, nc_modifiers['namespace']}
+							items << nc_item('import', id, nc_modifiers['namespace'])
 						}
 					}
 				}
@@ -1115,7 +1133,7 @@ fn (mut c Checker) nc_imports(node C.vt_node, mut items []NcItem) {
 							continue
 						}
 						local := node_field(specifier, 'alias') or { imported }
-						items << NcItem{'import', local, nc_modifiers['default']}
+						items << nc_item('import', local, nc_modifiers['default'])
 					}
 				}
 				else {}
@@ -1152,7 +1170,7 @@ fn (mut c Checker) nc_variables(declarator C.vt_node, id C.vt_node, declaration 
 		if node_key(identifier) == node_key(id) && nc_is_async_value(init) && nc_is_function_value(init) {
 			modifiers |= nc_modifiers['async']
 		}
-		items << NcItem{'variable', identifier, modifiers}
+		items << nc_item('variable', identifier, modifiers)
 	}
 }
 

@@ -1,0 +1,26 @@
+tests/rules/unicorn/prefer-group-by/cases.ts:9:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:18:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:22:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:28:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:33:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:39:13	unicorn/prefer-group-by	prefer-group-by	Prefer `Map.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:47:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Map.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:54:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:66:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:71:32	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:76:14	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/cases.ts:84:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/cases.ts:89:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Map.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/cases.ts:98:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/cases.ts:103:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/cases.ts:107:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Map.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/cases.ts:113:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/cases.ts:120:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/cases.ts:130:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/cases.ts:137:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/cases.ts:145:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/svelte/cases.svelte:3:18	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/svelte/cases.svelte:13:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.
+tests/rules/unicorn/prefer-group-by/svelte/cases.svelte:18:24	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/vue/cases.vue:3:16	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.
+tests/rules/unicorn/prefer-group-by/vue/cases.vue:12:1	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.

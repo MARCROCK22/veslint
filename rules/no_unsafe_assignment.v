@@ -343,7 +343,7 @@ fn (mut c Checker) check_array_destructure(pattern C.vt_node, sender_type TypeRe
 	}
 	if c.is_any_array(sender_type)! {
 		findings << Finding{
-			stmt:       position_of(pattern)
+			stmt:       c.es_binding_position(pattern)
 			message_id: 'unsafeArrayPattern'
 			data:       {
 				'sender': any_text(sender_type)

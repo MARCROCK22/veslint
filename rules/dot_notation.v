@@ -316,6 +316,8 @@ fn (mut c Checker) dotn_use_dot_fixes(access DotnComputed) []Fix {
 		if next.start == right_bracket.end && !c.dotn_can_follow_name(next) {
 			fixes << fix_insert_at(right_bracket.end, ' ')
 		}
+	} else if c.vue_wrap_html_token_at(right_bracket.end) {
+		fixes << fix_insert_at(right_bracket.end, ' ')
 	}
 	return fixes
 }

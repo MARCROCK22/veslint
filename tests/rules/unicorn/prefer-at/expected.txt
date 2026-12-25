@@ -1,0 +1,102 @@
+tests/rules/unicorn/prefer-at/cases.ts:15:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:16:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:17:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:18:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:19:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:20:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:21:12	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:22:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:23:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:29:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:30:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:31:12	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:32:13	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:33:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:34:19	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:35:22	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:36:13	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:37:12	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:38:10	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:54:18	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:55:18	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:56:19	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/cases.ts:63:17	unicorn/prefer-at	string-char-at-negative	Prefer `String#at(…)` over `String#charAt(….length - index)`.
+tests/rules/unicorn/prefer-at/cases.ts:64:17	unicorn/prefer-at	string-char-at-negative	Prefer `String#at(…)` over `String#charAt(….length - index)`.
+tests/rules/unicorn/prefer-at/cases.ts:65:18	unicorn/prefer-at	string-char-at-negative	Prefer `String#at(…)` over `String#charAt(….length - index)`.
+tests/rules/unicorn/prefer-at/cases.ts:66:17	unicorn/prefer-at	string-char-at-negative	Prefer `String#at(…)` over `String#charAt(….length - index)`.
+tests/rules/unicorn/prefer-at/cases.ts:73:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:74:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:75:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:76:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:77:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:78:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:79:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:81:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:82:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:86:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:87:5	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/cases.ts:90:11	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:91:11	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:92:11	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:95:11	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:96:11	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:97:11	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:98:11	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:102:11	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:106:12	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:107:12	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:108:11	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:109:11	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:110:21	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/cases.ts:118:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/cases.ts:119:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `lodash.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/cases.ts:120:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `underscore.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/cases.ts:121:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/cases.ts:122:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/cases.ts:129:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/cases.ts:130:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/cases.ts:131:12	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/cases.ts:133:1	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/cases.ts:134:30	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/node-tests/cases.ts:5:26	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `_.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/node-tests/cases.ts:8:51	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/node-tests/cases.ts:11:66	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/node-tests/cases.ts:14:86	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/options/cases.ts:14:11	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:15:11	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:16:12	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:17:11	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:18:11	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:21:11	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:24:22	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:25:13	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:29:11	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:31:10	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:35:11	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/options/cases.ts:37:20	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:38:21	unicorn/prefer-at	index	Prefer `.at(…)` over index access.
+tests/rules/unicorn/prefer-at/options/cases.ts:41:17	unicorn/prefer-at	string-char-at	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/unicorn/prefer-at/options/cases.ts:43:17	unicorn/prefer-at	string-char-at	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/unicorn/prefer-at/options/cases.ts:45:17	unicorn/prefer-at	string-char-at	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/unicorn/prefer-at/options/cases.ts:46:17	unicorn/prefer-at	string-char-at	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/unicorn/prefer-at/options/cases.ts:48:17	unicorn/prefer-at	string-char-at	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/unicorn/prefer-at/options/cases.ts:49:17	unicorn/prefer-at	string-char-at	Prefer `String#at(…)` over `String#charAt(…)`.
+tests/rules/unicorn/prefer-at/options/cases.ts:51:17	unicorn/prefer-at	string-char-at-negative	Prefer `String#at(…)` over `String#charAt(….length - index)`.
+tests/rules/unicorn/prefer-at/options/cases.ts:53:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `utils.getLast(…)` to get the last element.
+tests/rules/unicorn/prefer-at/options/cases.ts:54:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/options/cases.ts:55:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/options/cases.ts:56:5	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/options/cases.ts:59:20	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `this.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/options/cases.ts:59:38	unicorn/prefer-at	get-last-function	Prefer `.at(-1)` over `super.last(…)` to get the last element.
+tests/rules/unicorn/prefer-at/svelte/cases.svelte:3:34	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/svelte/cases.svelte:8:22	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/svelte/cases.svelte:9:30	unicorn/prefer-at	string-char-at-negative	Prefer `String#at(…)` over `String#charAt(….length - index)`.
+tests/rules/unicorn/prefer-at/svelte/cases.svelte:12:25	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/svelte/cases.svelte:12:72	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/svelte/cases.svelte:12:91	unicorn/prefer-at	string-substring	Prefer `String#at(…)` over `String#substring(…)` when getting one character.
+tests/rules/unicorn/prefer-at/svelte/cases.svelte:13:12	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/svelte/cases.svelte:13:55	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/svelte/cases.svelte:14:30	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/vue/cases.vue:3:32	unicorn/prefer-at	negative-index	Prefer `.at(…)` over `[….length - index]`.
+tests/rules/unicorn/prefer-at/vue/cases.vue:7:20	unicorn/prefer-at	slice	Prefer `.at(…)` over the first element from `.slice(…)`.
+tests/rules/unicorn/prefer-at/vue/cases.vue:8:28	unicorn/prefer-at	string-char-at-negative	Prefer `String#at(…)` over `String#charAt(….length - index)`.

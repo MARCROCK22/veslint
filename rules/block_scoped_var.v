@@ -2,7 +2,7 @@ module rules
 
 import time
 import offsets
-import treesitter { node_kind, node_parent, node_start, position_of }
+import treesitter { node_kind, node_parent, node_start }
 
 // Port of the `block-scoped-var` rule of ESLint 10.17.0 (it has no options).
 
@@ -71,7 +71,7 @@ fn (mut c Checker) lint_block_scoped_var(root C.vt_node, abs_path string, mut st
 					continue
 				}
 				findings << Finding{
-					stmt:       position_of(id)
+					stmt:       c.es_binding_position(id)
 					message_id: 'outOfScope'
 					data:       {
 						'name':             c.text(id)

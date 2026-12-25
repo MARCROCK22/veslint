@@ -576,17 +576,24 @@ fn (mut c Checker) nutp_fixes(check NutpCheck, parameter NutpParameter, tree &Sc
 		if !reference.type_ref {
 			continue
 		}
+		// The TSTypeReference of the name, with its type arguments.
+		mut usage := reference.identifier
+		if parent := node_parent(usage) {
+			if node_kind(parent) == 'generic_type' {
+				usage = parent
+			}
+		}
 		mut in_matching_type := false
-		if parent := type_parent(reference.identifier) {
+		if parent := type_parent(usage) {
 			// isWeakPrecedenceTypeParent
 			in_matching_type = node_kind(parent) in ['array_type', 'lookup_type', 'intersection_type',
 				'union_type', 'conditional_type', 'index_type_query', 'readonly_type', 'optional_type']
 		}
 		// A union, an intersection or a conditional type needs parentheses there.
 		fixes << if is_complex && in_matching_type {
-			fix_replace(reference.identifier, '(${constraint_text})')
+			fix_replace(usage, '(${constraint_text})')
 		} else {
-			fix_replace(reference.identifier, constraint_text)
+			fix_replace(usage, constraint_text)
 		}
 	}
 	// The type parameter itself: the whole `<T>` if it is the only one, or with its comma.

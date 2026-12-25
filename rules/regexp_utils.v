@@ -142,6 +142,8 @@ mut:
 	regexps []RxRegExp
 	// The analysis of the patterns that a rule asked for, by index (rx_analysis).
 	analyses map[int]&regexp_ast.Analysis
+	// The identifiers rx_static_value is following, each in the value of the one before.
+	evaluating []int
 }
 
 // rx_regexps are the regular expressions of the file, in the order the shared visitor of

@@ -1,6 +1,5 @@
 module rules
 
-import esquery
 import estree
 import time
 import x.json2
@@ -114,7 +113,7 @@ fn (mut c Checker) lint_stylistic_padding_line_between_statements(root C.vt_node
 	}
 	mut matched := map[string]bool{}
 	if selectors.len > 0 {
-		for m in esquery.run(t, selectors)! {
+		for m in c.selector_matches(t, selectors)! {
 			matched[spls_match_key(m.node, selectors[m.selector])] = true
 		}
 	}

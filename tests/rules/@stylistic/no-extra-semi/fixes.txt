@@ -24,3 +24,6 @@ tests/rules/@stylistic/no-extra-semi/cases.ts:38:25	@stylistic/no-extra-semi	une
 tests/rules/@stylistic/no-extra-semi/cases.ts:39:19	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.	end	39	20
 tests/rules/@stylistic/no-extra-semi/cases.ts:40:9	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.	fix	640	661	;\n/* a */  /* b */\nx	end	40	10
 tests/rules/@stylistic/no-extra-semi/cases.ts:41:6	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.	fix	663	673	; \nexport	end	41	7
+tests/rules/@stylistic/no-extra-semi/svelte/cases.svelte:3:5	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.	end	3	6
+tests/rules/@stylistic/no-extra-semi/svelte/cases.svelte:5:4	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.	fix	76	105	}\n  'not a directive either'	end	5	5
+tests/rules/@stylistic/no-extra-semi/svelte/cases.svelte:9:4	@stylistic/no-extra-semi	unexpected	Unnecessary semicolon.	fix	130	164	}\n  'the string of an expression'	end	9	5

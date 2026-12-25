@@ -62,7 +62,8 @@ fn (mut c Checker) nul_is_fixable(root C.vt_node, node C.vt_node, label C.vt_nod
 	for node_kind(ancestor) == 'labeled_statement' {
 		ancestor = node_parent(ancestor) or { return true }
 	}
-	mut directive_place := node_kind(ancestor) == 'program'
+	// The statements of a .svelte file are in a SvelteScriptElement, not in the Program.
+	mut directive_place := node_kind(ancestor) == 'program' && !c.is_svelte()
 	if node_kind(ancestor) == 'statement_block' {
 		if parent := node_parent(ancestor) {
 			directive_place = node_kind(parent) in nul_function_kinds

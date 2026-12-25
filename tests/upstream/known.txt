@@ -611,10 +611,12 @@ eslint	prefer-default-parameters/r30/i1	a JavaScript file with the types in JSDo
 veslint	prefer-default-parameters/r30/i1	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
 eslint	prefer-default-parameters/r30/i2	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
 veslint	prefer-default-parameters/r30/i2	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
-# prefer-default-parameters: the generator recorded this JSX case without types (a suggestion); in the fixtures the file has
-# its program, and both tools give the fix the test of the plugin has.
-eslint	prefer-default-parameters/r8/i52	recorded without types; the fixtures have them, and the problem has the fix of the plugin's test
-veslint	prefer-default-parameters/r8/i52	recorded without types; the fixtures have them, and the problem has the fix of the plugin's test
+# prefer-options-parameter: the default project the generator records with resolves neither RequestInit nor the package
+# typescript, so it records no problem; in the fixtures both resolve, and both tools give the problem of the plugin's snapshot.
+eslint	prefer-options-parameter/r1/i7	the default project of the generator does not resolve the type; the fixtures do, and the problem is the one of the plugin's snapshot
+veslint	prefer-options-parameter/r1/i7	the default project of the generator does not resolve the type; the fixtures do, and the problem is the one of the plugin's snapshot
+eslint	prefer-options-parameter/r1/i9	the default project of the generator does not resolve the type; the fixtures do, and the problem is the one of the plugin's snapshot
+veslint	prefer-options-parameter/r1/i9	the default project of the generator does not resolve the type; the fixtures do, and the problem is the one of the plugin's snapshot
 # no-useless-spread: the disable comment of this case names `rule-to-test/no-useless-spread`, the name RuleTester gives the
 # rule. ESLint also reports that it has no definition; veslint without a list of plugins takes the rules of a plugin it
 # does not know as defined. The problem of the rule is the same in both.
@@ -1421,5 +1423,10 @@ eslint	no-empty-file/r0/i60	the snapshot has ESLint's message for a .gitignore w
 veslint	no-empty-file/r0/i60	the snapshot has ESLint's message for a .gitignore without a configuration
 eslint	no-empty-file/r0/i61	the snapshot has ESLint's message for a .gitignore without a configuration
 veslint	no-empty-file/r0/i61	the snapshot has ESLint's message for a .gitignore without a configuration
+# unicorn/prefer-includes-over-repeated-comparisons: the `file.js` cases whose parameter has its type only in a JSDoc comment.
+eslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+eslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+veslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+veslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 # unicorn/filename-case: a file whose name has a line break, which the list of the files of the harness cannot say.
 veslint	filename-case/r3/i64	the name of the file has a line break

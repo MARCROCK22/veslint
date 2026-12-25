@@ -84,15 +84,22 @@ pub mut:
 	// <script>, and -1 for the ones that wrap the template's code, which are in no list. So are the
 	// ones of a block that is a wrapper too (rules/svelte_statements.v). Empty in any other tree.
 	statement_owners map[int]int
+	// wrapper_functions are the functions of the tree of a .svelte file that ESLint does not have, by
+	// index: the ones that give the parameters of a block ({#each}, {#snippet}…) their scope. The code
+	// in them is in the code path around the block.
+	wrapper_functions map[int]bool
 }
 
 const no_foreign_props = []ForeignProp{}
 
 // ForeignProp is a property of a node that is not ESTree's (its `prop.key` says nothing).
+// A property that is a list of strings, which no ESTree node has, is `strings` when `is_strings`.
 pub struct ForeignProp {
 pub:
-	name string
-	prop Prop
+	name       string
+	prop       Prop
+	strings    []string
+	is_strings bool
 }
 
 // foreign_props_of are the properties of a node that is not ESTree's (EsTree.foreign_props).

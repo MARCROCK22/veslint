@@ -55,6 +55,10 @@ fn (mut c Checker) lint_adjacent_overload_signatures(root C.vt_node, abs_path st
 	// of a static block is no BlockStatement in ESTree.
 	for node in c.nodes_of_kinds(root, ['program', 'statement_block', 'class_body', 'interface_body',
 		'object_type'], []) {
+		// The Program of a .svelte file has its elements: the statements are in a SvelteScriptElement.
+		if node_kind(node) == 'program' && c.is_svelte() {
+			continue
+		}
 		members := match node_kind(node) {
 			'class_body' {
 				cm_members(node)
