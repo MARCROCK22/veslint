@@ -1,0 +1,26 @@
+tests/rules/unicorn/prefer-group-by/cases.ts:9:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	end	9	17
+tests/rules/unicorn/prefer-group-by/cases.ts:18:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	fix	578	675	Object.groupBy(items, item => item.type)	end	18	17
+tests/rules/unicorn/prefer-group-by/cases.ts:22:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	end	22	17
+tests/rules/unicorn/prefer-group-by/cases.ts:28:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	fix	851	980	Object.groupBy(items, item => item.type)	end	28	17
+tests/rules/unicorn/prefer-group-by/cases.ts:33:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	fix	987	1148	Object.groupBy(items, item => 'ñ 😀' + item.type)	end	33	17
+tests/rules/unicorn/prefer-group-by/cases.ts:39:13	unicorn/prefer-group-by	prefer-group-by	Prefer `Map.groupBy()` over `Array#reduce()`.	fix	1155	1345	Map.groupBy((items), (item: Item) => item.type)	end	39	19
+tests/rules/unicorn/prefer-group-by/cases.ts:47:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Map.groupBy()` over `Array#reduce()`.	fix	1352	1540	Map.groupBy(items, item => ({ type: item.type }.type))	end	47	17
+tests/rules/unicorn/prefer-group-by/cases.ts:54:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	end	54	17
+tests/rules/unicorn/prefer-group-by/cases.ts:66:11	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	end	66	17
+tests/rules/unicorn/prefer-group-by/cases.ts:71:32	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	end	71	38
+tests/rules/unicorn/prefer-group-by/cases.ts:76:14	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	end	76	20
+tests/rules/unicorn/prefer-group-by/cases.ts:84:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.	fix	2337	2416	Object.groupBy(items, item => item.type);	end	86	4
+tests/rules/unicorn/prefer-group-by/cases.ts:89:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Map.groupBy()` over a `for-of` loop.	fix	2435	2620	Map.groupBy(items, item => getKey(item));	end	96	4
+tests/rules/unicorn/prefer-group-by/cases.ts:98:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.	fix	2635	2772	Object.groupBy([...items], item => item.type);	end	101	4
+tests/rules/unicorn/prefer-group-by/cases.ts:103:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.	end	105	4
+tests/rules/unicorn/prefer-group-by/cases.ts:107:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Map.groupBy()` over a `for-of` loop.	end	111	4
+tests/rules/unicorn/prefer-group-by/cases.ts:113:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.	end	116	4
+tests/rules/unicorn/prefer-group-by/cases.ts:120:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.	fix	3250	3330	Object.groupBy(items, item => item.type);	end	122	4
+tests/rules/unicorn/prefer-group-by/cases.ts:130:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.	fix	3505	3584	Object.groupBy(items, item => item.type);	end	132	4
+tests/rules/unicorn/prefer-group-by/cases.ts:137:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.	suggestion	replace-loop-with-group-by	Replace the loop with `Object.groupBy()`.	3647	3727	Object.groupBy(items, item => item.type);	end	139	4
+tests/rules/unicorn/prefer-group-by/cases.ts:145:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.	end	148	4
+tests/rules/unicorn/prefer-group-by/svelte/cases.svelte:3:18	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	fix	91	200	Object.groupBy(items, item => item.type)	end	3	24
+tests/rules/unicorn/prefer-group-by/svelte/cases.svelte:13:3	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.	fix	314	394	Object.groupBy(items, item => item.type);	end	15	4
+tests/rules/unicorn/prefer-group-by/svelte/cases.svelte:18:24	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	fix	423	507	Object.groupBy(items, item => item.type)	end	18	30
+tests/rules/unicorn/prefer-group-by/vue/cases.vue:3:16	unicorn/prefer-group-by	prefer-group-by	Prefer `Object.groupBy()` over `Array#reduce()`.	fix	80	183	Object.groupBy(items, item => item.type)	end	3	22
+tests/rules/unicorn/prefer-group-by/vue/cases.vue:12:1	unicorn/prefer-group-by	prefer-group-by-loop	Prefer `Object.groupBy()` over a `for-of` loop.	fix	301	375	Object.groupBy(items, item => item.type);	end	14	2
