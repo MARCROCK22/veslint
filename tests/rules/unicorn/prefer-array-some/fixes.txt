@@ -35,3 +35,72 @@ tests/rules/unicorn/prefer-array-some/cases.ts:99:20	unicorn/prefer-array-some	s
 tests/rules/unicorn/prefer-array-some/cases.ts:102:6	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	4010	4040	;(!list.some(x => x > 1))	end	102	15
 tests/rules/unicorn/prefer-array-some/cases.ts:103:7	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	4055	4085	(!list.some(x => x > 1))	end	103	16
 tests/rules/unicorn/prefer-array-some/cases.ts:104:6	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	fix	4100	4147	(!list.some(x => x === /* keep */ 1))	end	104	19
+tests/rules/unicorn/prefer-array-some/cases.ts:110:28	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	fix	4534	4606	some((value): value is string => typeof value === 'string')	end	110	34
+tests/rules/unicorn/prefer-array-some/vue-between/cases.vue:6:8	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	118	157	!array.some(value => value > 0)	end	6	17
+tests/rules/unicorn/prefer-array-some/vue-between/cases.vue:8:8	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	208	247	!array.some(value => value > 0)	end	8	17
+tests/rules/unicorn/prefer-array-some/vue-between/cases.vue:9:7	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	269	308	!array.some(value => value > 0)	end	9	16
+tests/rules/unicorn/prefer-array-some/vue-between/cases.vue:10:28	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	341	380	!array.some(value => value > 0)	end	10	37
+tests/rules/unicorn/prefer-array-some/vue-between/cases.vue:15:22	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	529	565	some((value) => value > 0)	end	15	31
+tests/rules/unicorn/prefer-array-some/vue-crlf/cases.vue:3:21	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	end	3	34
+tests/rules/unicorn/prefer-array-some/vue-crlf/cases.vue:7:18	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	end	7	31
+tests/rules/unicorn/prefer-array-some/vue-crlf/cases.vue:9:18	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	fix	245	292	!array.some(value => value > 0)	end	9	31
+tests/rules/unicorn/prefer-array-some/vue-crlf/cases.vue:10:27	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	fix	312	351	some(value => value)	end	10	33
+tests/rules/unicorn/prefer-array-some/vue-template/cases.vue:3:8	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	36	75	!array.some(value => value > 0)	end	3	17
+tests/rules/unicorn/prefer-array-some/vue-template/cases.vue:5:8	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	126	165	!array.some(value => value > 0)	end	5	17
+tests/rules/unicorn/prefer-array-some/vue-template/cases.vue:6:7	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	187	226	!array.some(value => value > 0)	end	6	16
+tests/rules/unicorn/prefer-array-some/vue-template/cases.vue:7:28	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	259	298	!array.some(value => value > 0)	end	7	37
+tests/rules/unicorn/prefer-array-some/vue-template/cases.vue:12:22	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	447	483	some((value) => value > 0)	end	12	31
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:5:26	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLast(…)`.	suggestion	some-suggestion	Replace `.findLast(…)` with `.some(…)`.	238	246	some	end	5	34
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:6:56	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	325	345	some(fn)	end	6	65
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:10:24	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	475	479	some	end	10	28
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:11:27	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	suggestion	some-suggestion	Replace `.filter(…)` with `.some(…)`.	529	550	some(fn)	end	11	33
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:20:20	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	941	945	some	end	20	24
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:20:44	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLast(…)`.	suggestion	some-suggestion	Replace `.findLast(…)` with `.some(…)`.	965	973	some	end	20	52
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:21:34	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	1019	1023	some	end	21	38
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:21:73	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	1058	1062	some	end	21	77
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:21:102	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	1087	1091	some	end	21	106
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:22:20	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	suggestion	some-suggestion	Replace `.filter(…)` with `.some(…)`.	1124	1145	some(fn)	end	22	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:23:20	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	suggestion	some-suggestion	Replace `.filter(…)` with `.some(…)`.	1173	1196	some(fn)	end	23	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:24:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	1221	1257	some(value => value > 0)	end	24	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:25:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	1283	1318	some(value => value > 0)	end	25	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:26:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	1344	1378	some(value => value > 0)	end	26	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:27:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	1404	1438	some(value => value > 0)	end	27	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:28:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	1458	1500	!array.some(value => value > 0)	end	28	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:29:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	1520	1561	!array.some(value => value > 0)	end	29	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:30:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	1581	1620	!array.some(value => value > 0)	end	30	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:31:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	fix	1646	1686	some(value => value > 0)	end	31	30
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:32:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	fix	1712	1751	some(value => value > 0)	end	32	30
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:33:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	fix	1777	1815	some(value => value > 0)	end	33	30
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:34:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	fix	1841	1879	some(value => value > 0)	end	34	30
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:35:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	fix	1899	1945	!array.some(value => value > 0)	end	35	30
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:36:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	fix	1965	2010	!array.some(value => value > 0)	end	36	30
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:37:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	fix	2030	2073	!array.some(value => value > 0)	end	37	30
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:38:20	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	2096	2138	!array.some(value => value > 0)	end	38	29
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:39:18	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	2157	2196	!(array.some(fn)) /* keep */	end	39	27
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:40:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	end	40	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:41:17	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	suggestion	some-suggestion	Replace `.findLastIndex(…)` with `.some(…)`.	2273	2303	!array.some(fn)	end	41	30
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:42:20	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	end	42	24
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:43:20	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	end	43	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:44:20	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	end	44	26
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:45:18	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	end	45	27
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:47:20	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findLastIndex(…)`.	end	47	33
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:49:18	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	2684	2706	some(fn)	end	49	22
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:49:52	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	2712	2734	!array.some(fn)	end	49	56
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:49:81	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	2740	2770	!(array.some(fn))	end	49	85
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:50:18	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	suggestion	some-suggestion	Replace `.filter(…)` with `.some(…)`.	2796	2817	some(fn)	end	50	24
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:50:53	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	fix	2831	2868	some(value => value)))	end	50	59
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:52:7	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	2930	2972	!array.some(value => value > 0)	end	52	16
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:55:8	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	3075	3114	!array.some(value => value > 0)	end	55	17
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:55:72	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	3145	3149	some	end	55	76
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:57:7	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	3204	3246	!array.some(value => value > 0)	end	57	16
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:58:27	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	3335	3377	!array.some(value => value > 0)	end	58	36
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:59:27	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	3445	3449	some	end	59	31
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:59:72	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	fix	3490	3532	some(value => value === item)	end	59	78
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:60:36	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	3574	3578	some	end	60	40
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:60:77	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	3615	3619	some	end	60	81
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:62:16	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	3747	3789	some(value =&gt; value &gt; 0)	end	62	25
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:62:70	unicorn/prefer-array-some	filter	Prefer `.some(…)` over non-zero length check from `.filter(…)`.	fix	3801	3855	some(value =&gt; value === '&lt;')	end	62	76
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:62:135	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	3860	3908	!array.some(value =&gt; value &gt; 0)	end	62	144
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:63:38	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	3953	3957	some	end	63	42
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:63:67	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.find(…)`.	suggestion	some-suggestion	Replace `.find(…)` with `.some(…)`.	3976	3996	!array.some(fn)	end	63	71
+tests/rules/unicorn/prefer-array-some/vue/cases.vue:64:29	unicorn/prefer-array-some	some	Prefer `.some(…)` over `.findIndex(…)`.	fix	4030	4048	some(fn)	end	64	38

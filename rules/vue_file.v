@@ -47,6 +47,9 @@ mut:
 	wrap_cache map[int]VueWrapCached
 	// The snippets each set of flags of the wrapper rules visits (vue_wrap_snippets).
 	wrap_snippets map[int][]VueWrapSnippet
+	// The VExpressionContainer of each snippet (vue_wrap_containers), built on first use.
+	wrap_containers     map[int]int
+	has_wrap_containers bool
 }
 
 // file_token_ends_of are the token ends of the file from those of its tree (TokenEnds): for a

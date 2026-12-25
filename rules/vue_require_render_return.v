@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/require-render-return` rule of eslint-plugin-vue 10.12.1 (no options): the
+// Port of the `vue/require-render-return` rule of eslint-plugin-vue 10.14.0 (no options): the
 // `render` function of a Vue object that does not always return a value
 // (executeOnFunctionsWithoutReturn, which reads the types for an exhaustive switch), reported
 // at its key.

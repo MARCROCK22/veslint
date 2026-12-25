@@ -1,6 +1,6 @@
 // The ESLint side of tests/svelte-lint/runes (pin.sh): the `rules` and the parserOptions of the
 // JSON configuration RUNES_CONFIG names, on .svelte files as a Svelte project lints them
-// (svelte-eslint-parser 1.10.1 with typescript-eslint's parser and the project service).
+// (svelte-eslint-parser 1.13.0 with typescript-eslint's parser and the project service).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import tseslint from '../../../build/eval/spider-byte/node_modules/typescript-eslint/dist/index.js';

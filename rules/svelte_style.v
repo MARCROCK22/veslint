@@ -7,7 +7,7 @@ import svelte
 // The CSS of a .svelte file for the svelte/* rules (prefix `svst_`): eslint-plugin-svelte 3.24.1's
 // utils/css-utils (the `style` attributes, parsed by its TemplateSafeParser: postcss-safe-parser
 // with a tokenizer that keeps a `{…}` of the template as one word) and svelte-eslint-parser
-// 1.10.1's style context (the first <style> element, parsed by postcss or postcss-scss, and the
+// 1.13.0's style context (the first <style> element, parsed by postcss or postcss-scss, and the
 // selectors of its rules by postcss-selector-parser), on the port of those packages in postcss/.
 // Offsets are bytes of the file; postcss counts UTF-16 units, which go through the document's
 // tables.
@@ -414,22 +414,15 @@ fn (c &Checker) svst_style_context(abs_path string) SvstContext {
 			lang = doc.nodes[n.values[0]].value
 		}
 	}
-	syntax := match lang {
-		'css', 'postcss' {
-			postcss.Syntax.css
-		}
-		'scss' {
-			postcss.Syntax.scss
-		}
-		else {
-			return SvstContext{
-				status: .unknown_lang
-				lang:   lang
-				style:  style
-			}
+	syntax := svst_syntax(lang) or {
+		return SvstContext{
+			status: .unknown_lang
+			lang:   lang
+			style:  style
 		}
 	}
-	css := postcss.units(c.sv_text(doc.nodes[start_tag].end, doc.nodes[doc.nodes[style].end_tag].start))
+	mut css := postcss.units(c.sv_text(doc.nodes[start_tag].end, doc.nodes[doc.nodes[style].end_tag].start))
+	svst_blank_cdo_and_cdc(mut css, syntax == .scss)
 	root := postcss.parse(css, postcss.ParseOptions{
 		syntax: syntax
 		from:   c.sv_file_path(abs_path)
@@ -455,37 +448,114 @@ fn svst_parse_error_message(message string) string {
 	return message.replace_once(os.getwd() + os.path_separator, '')
 }
 
-// svst_selector_report is a report at a node of the selector of a rule of the style context:
-// styleSelectorNodeLoc after svelte-eslint-parser's fixPostCSSNodeLocation of the rule and
-// fixSelectorNodeLocation of the node (lines and columns, not offsets).
+// svst_selector_report is a report at a node of the selector of a rule of the style context
+// (styleSelectorNodeLoc).
 fn (c &Checker) svst_selector_report(ctx &SvstContext, rule int, sel &postcss.SelNode, message_id string) Finding {
 	doc := c.svelte.doc
-	style := doc.nodes[ctx.style]
-	style_line := doc.loc(style.start).line
-	tag_end_column := doc.loc(doc.nodes[style.start_tag].end).column
-	rs := ctx.root.nodes[rule].start
-	rule_line := rs.line + style_line - 1
-	rule_column := rs.column + (if rule_line == style_line { tag_end_column } else { 0 }) - 1
-	mut line := sel.start_line
-	mut column := sel.start_column
-	if line == 1 {
-		column += rule_column
+	base := doc.utf16(doc.nodes[doc.nodes[ctx.style].start_tag].end)
+	start, end := ctx.root.source_range(rule, sel, svst_syntax(ctx.lang) or { postcss.Syntax.css })
+	return c.sv_report(c.svst_byte(base, start), c.svst_byte(base, end), message_id, {})
+}
+
+// svst_syntax is the parser of a `lang` of a <style> element.
+fn svst_syntax(lang string) ?postcss.Syntax {
+	return match lang {
+		'css', 'postcss' { postcss.Syntax.css }
+		'scss' { postcss.Syntax.scss }
+		else { none }
 	}
-	line += rule_line - 1
-	mut end_line := sel.end_line
-	mut end_column := sel.end_column
-	if end_line == 1 {
-		end_column += rule_column
+}
+
+// svst_blank_cdo_and_cdc is blankTopLevelCDOAndCDC: `<!--` and `-->` between the top-level rules, which
+// CSS ignores, are made white space for postcss.
+fn svst_blank_cdo_and_cdc(mut code []u16, scss bool) {
+	mut ranges := [][2]int{}
+	mut depth := 0
+	mut at_rule_start := true
+	mut i := 0
+	for i < code.len {
+		ch := code[i]
+		if postcss.is_js_space(ch) {
+			i++
+		} else if svst_has_at(code, i, '/*') {
+			i += 2
+			for i < code.len && !svst_has_at(code, i, '*/') {
+				i++
+			}
+			i += 2
+		} else if scss && svst_has_at(code, i, '//') {
+			for i < code.len && code[i] !in [`\n`, `\f`, `\r`] {
+				i++
+			}
+		} else if depth == 0 && at_rule_start && (svst_has_at(code, i, '<!--') || svst_has_at(code, i, '-->')) {
+			end := i + if ch == `<` { 4 } else { 3 }
+			ranges << [i, end]!
+			i = end
+		} else {
+			at_rule_start = false
+			if ch == `"` || ch == `'` {
+				i++
+				for i < code.len && code[i] != ch {
+					i += if code[i] == `\\` { 2 } else { 1 }
+				}
+				i++
+			} else if ch == `\\` {
+				i += 2
+			} else if svst_is_unquoted_url(code, i) {
+				// `url(http://example.com)`: `//` is not a comment here.
+				for i < code.len && code[i] != `)` {
+					i++
+				}
+				i++
+			} else {
+				if ch == `{` {
+					depth++
+				} else if ch == `}` || ch == `;` {
+					if ch == `}` && depth > 0 {
+						depth--
+					}
+					at_rule_start = depth == 0
+				}
+				i++
+			}
+		}
 	}
-	end_line += rule_line - 1
-	return Finding{
-		stmt:             c.position_range(doc.offset_of_loc(line, column - 1), doc.offset_of_loc(end_line,
-			end_column))
-		message_id:       message_id
-		line_loc:         true
-		fixed_line:       line
-		fixed_column:     column
-		fixed_end_line:   end_line
-		fixed_end_column: end_column + 1
+	for r in ranges {
+		for k in r[0] .. r[1] {
+			code[k] = ` `
+		}
 	}
+}
+
+// svst_has_at is startsWithAt: the code has the ASCII text at the index.
+fn svst_has_at(code []u16, i int, text string) bool {
+	if i + text.len > code.len {
+		return false
+	}
+	for k in 0 .. text.len {
+		if code[i + k] != u16(text[k]) {
+			return false
+		}
+	}
+	return true
+}
+
+// svst_is_unquoted_url is isUnquotedURLStart.
+fn svst_is_unquoted_url(code []u16, i int) bool {
+	if i > 0 && code[i - 1] < 0x80 {
+		before := u8(code[i - 1])
+		if before.is_letter() || before.is_digit() || before == `_` || before == `-` {
+			return false
+		}
+	}
+	for k, ch in 'url(' {
+		if i + k >= code.len || code[i + k] > 0x7f || u8(code[i + k]).ascii_str().to_lower() != ch.ascii_str() {
+			return false
+		}
+	}
+	mut k := i + 4
+	for k < code.len && postcss.is_js_space(code[k]) {
+		k++
+	}
+	return k >= code.len || (code[k] != `"` && code[k] != `'`)
 }

@@ -1,4 +1,4 @@
-{"rule": "vue/valid-define-emits", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-define-emits.test.ts"],
+{"rule": "vue/valid-define-emits", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-define-emits.test.ts"],
 "messages": {"hasTypeAndArg":"`defineEmits` has both a type-only emit and an argument.","referencingLocally":"`defineEmits` is referencing locally declared variables.","multiple":"`defineEmits` has been called multiple times.","notDefined":"Custom events are not defined.","definedInBoth":"Custom events are defined in both `defineEmits` and `export default {}`."},
 "cases": [
 {"id":"valid-define-emits/v0","kind":"valid","code":"\n      <script setup>\n        /* ✓ GOOD */\n        defineEmits({ notify: null })\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015,"sourceType":"module"},"sfc":true,"script":"js"},

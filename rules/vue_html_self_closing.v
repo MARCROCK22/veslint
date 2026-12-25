@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/html-self-closing` rule of eslint-plugin-vue 10.12.1 (options `html.normal`,
+// Port of the `vue/html-self-closing` rule of eslint-plugin-vue 10.14.0 (options `html.normal`,
 // `html.void`, `html.component`, `svg`, `math`: "always", "never" or "any"): an empty element of a
 // kind whose mode is "always" that is not self-closing (fixed to `/>`), or a self-closing one of
 // a kind whose mode is "never" (fixed to `>` for a void element, to an end tag otherwise). Not the
@@ -106,7 +106,8 @@ fn (mut c Checker) lint_vue_html_self_closing(root C.vt_node, abs_path string, m
 			} else {
 				c.vue.doc.nodes[node.end_tag].start
 			}
-			if js_trim(c.vue_text(start_tag.end, content_end)) == '' {
+			if c.vue_text(start_tag.end, content_end).bytes().all(it in [`\t`, `\n`, `\f`, `\r`,
+				` `]) {
 				finding := if node.end_tag >= 0 {
 					c.vue_report_vnode(node.end_tag, 'requireSelfClosing', data)
 				} else {

@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 export function portedRules(root) {
   const source = fs.readFileSync(path.join(root, 'rules/rules.v'), 'utf8');
   // A rule id with a plugin, or without one (ESLint core).
-  const byConst = new Map([...source.matchAll(/^pub const (\w+) = '((?:(?:@typescript-eslint|@stylistic|@eslint-community\/eslint-comments|perfectionist|marcrock|promise|regexp|import-x|react|react-hooks|jsx-a11y|seyfert|unicorn|vue|svelte)\/)?(?:@typescript-eslint\/)?[a-z0-9-]+)'$/gm)].map(m => [m[1], m[2]]));
+  const byConst = new Map([...source.matchAll(/^pub const (\w+) = '((?:(?:@typescript-eslint|@stylistic|@eslint-community\/eslint-comments|perfectionist|marcrock|promise|regexp|import-x|react|react-hooks|jsx-a11y|seyfert|unicorn|vue|svelte|css)\/)?(?:@typescript-eslint\/)?[a-z0-9-]+)'$/gm)].map(m => [m[1], m[2]]));
   const list = /^pub const names = \[([^\]]+)\]/m.exec(source);
   if (!list) {
     throw new Error('rules/rules.v: `names` not found');
@@ -157,7 +157,7 @@ export function seyfertPlugin(root) {
   return require('@slipher/eslint-plugin').plugin;
 }
 
-// unicornPlugin is eslint-plugin-unicorn 79.0.0, the plugin of the `unicorn/*` rules, from
+// unicornPlugin is eslint-plugin-unicorn 81.0.2, the plugin of the `unicorn/*` rules, from
 // build/eval.
 export function unicornPlugin(root) {
   const require = createRequire(path.join(root, 'build/eval/spider-byte/package.json'));
@@ -173,7 +173,7 @@ export function stylisticPlugin(root) {
   return module.default ?? module;
 }
 
-// perfectionistPlugin is eslint-plugin-perfectionist 5.13.0, the plugin of the `perfectionist/*`
+// perfectionistPlugin is eslint-plugin-perfectionist 5.14.0, the plugin of the `perfectionist/*`
 // rules, from build/upstream/perfectionist-deps (an ES module: imported).
 export async function perfectionistPlugin(root) {
   return (await import(path.join(root, 'build/upstream/perfectionist-deps/node_modules/eslint-plugin-perfectionist/dist/index.js'))).default;
@@ -199,7 +199,7 @@ export function regexpPlugin(root) {
   return require('eslint-plugin-regexp');
 }
 
-// vuePlugin is eslint-plugin-vue 10.12.1, the plugin of the `vue/*` rules, from
+// vuePlugin is eslint-plugin-vue 10.14.0, the plugin of the `vue/*` rules, from
 // build/upstream/vue-deps (tests/upstream/README.md).
 export function vuePlugin(root) {
   const require = createRequire(path.join(root, 'build/upstream/vue-deps/package.json'));
@@ -219,6 +219,12 @@ export function sveltePlugin(root) {
 export function eslintCommentsPlugin(root) {
   const require = createRequire(path.join(root, 'build/upstream/plugins-new/package.json'));
   return require('@eslint-community/eslint-plugin-eslint-comments');
+}
+
+// cssPlugin is @eslint/css 2.0.1, the plugin of the `css/*` rules, from build/upstream/css-deps (an ES
+// module: imported).
+export async function cssPlugin(root) {
+  return (await import(path.join(root, 'build/upstream/css-deps/node_modules/@eslint/css/dist/index.js'))).default;
 }
 
 // pluginOf is the namespace, the plugin and the name in it of a ported rule.
@@ -243,6 +249,8 @@ export function pluginOf(id, plugins) {
               ? 'import-x'
             : /^(?:react|react-hooks|jsx-a11y)\//.test(id)
               ? id.slice(0, id.indexOf('/'))
+            : id.startsWith('css/')
+              ? 'css'
             : id.startsWith('vue/')
               ? 'vue'
               : id.startsWith('svelte/')

@@ -3,10 +3,10 @@ module rules
 import json2
 import time
 
-// Port of the `vue/prefer-true-attribute-shorthand` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/prefer-true-attribute-shorthand` rule of eslint-plugin-vue 10.14.0 (option
 // "always", the default, or "never", and `except`: names or regular expressions as strings that
-// take the other one): on a custom component, a `:prop="true"` (or `v-model:prop="true"`) that
-// should be the shorthand `prop`, or a valueless `prop` that should be written in long form, with
+// take the other one): on a custom component, a `:prop="true"` (or `v-model:prop="true"`), without
+// modifiers, that should be the shorthand `prop`, or a valueless `prop` that should be written in long form, with
 // suggestions.
 
 const vptas_messages = {
@@ -83,7 +83,7 @@ fn (mut c Checker) lint_vue_prefer_true_attribute_shorthand(root C.vt_node, abs_
 			}
 			continue
 		}
-		if !node.directive {
+		if !node.directive || c.vue.doc.nodes[node.key].modifiers.len > 0 {
 			continue
 		}
 		e := c.vue_container_expression(node.value)

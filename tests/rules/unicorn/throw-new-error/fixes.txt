@@ -8,3 +8,4 @@ tests/rules/unicorn/throw-new-error/cases.ts:24:12	unicorn/throw-new-error	throw
 tests/rules/unicorn/throw-new-error/cases.ts:44:12	unicorn/throw-new-error	throw-new-error	Use `new` when creating an error.	fix	1299	1317	new (getErrors()!.Error)	end	44	41
 tests/rules/unicorn/throw-new-error/cases.ts:45:12	unicorn/throw-new-error	throw-new-error	Use `new` when creating an error.	fix	1341	1366	new (getErrors()!.nested.Error)	end	45	48
 tests/rules/unicorn/throw-new-error/cases.ts:46:12	unicorn/throw-new-error	throw-new-error	Use `new` when creating an error.	fix	1390	1390	new 	end	46	53
+tests/rules/unicorn/throw-new-error/cases.ts:55:45	unicorn/throw-new-error	throw-new-error	Use `new` when creating an error.	fix	1939	1939	new 	end	55	52

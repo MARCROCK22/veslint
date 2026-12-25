@@ -79,7 +79,7 @@ fn child_keys(typ string) []Key {
 		'Atrule' { [Key.block] }
 		'Block', 'SelectorList', 'ComplexSelector' { [Key.children] }
 		'RelativeSelector' { [Key.combinator, .selectors] }
-		'PseudoClassSelector' { [Key.args] }
+		'PseudoClassSelector', 'PseudoElementSelector' { [Key.args] }
 		else { []Key{} }
 	}
 }
@@ -107,14 +107,13 @@ pub fn (t &Tree) children(i int) []int {
 // its leadingComments; one after it, on its line up to `,` or `)`, its trailingComments.
 
 fn (mut b Builder) attach_comments(root int, start int, end int, is_program bool) {
-	// The comments acorn has collected when the code is parsed: for a <script>, every comment
-	// of the file before its end (the template expressions before it included: they share
-	// root.comments); for a template expression, its own and those up to the next token.
+	// The comments acorn has collected when the code is parsed: for a <script>, its own; for a
+	// template expression, also those up to the next token.
 	src := b.c.src
 	mut comments := []int{}
 	if is_program {
 		for k, cm in b.c.t.comments {
-			if cm.start < end {
+			if cm.start >= start && cm.start < end {
 				comments << k
 			}
 		}

@@ -55,7 +55,7 @@ fn (c &Checker) smsp_verify(open svelte.Token, close ?svelte.Token, opening stri
 		if opening == 'always' {
 			if open.end == first.start {
 				findings << Finding{
-					...c.sv_report(sv_token_loc_start(open), sv_token_loc_end(open), 'expectedOpening',
+					...c.sv_report(open.start, open.end, 'expectedOpening',
 						{})
 					has_fix: true
 					fix:     Fix{
@@ -67,7 +67,7 @@ fn (c &Checker) smsp_verify(open svelte.Token, close ?svelte.Token, opening stri
 			}
 		} else if open.end != first.start {
 			findings << Finding{
-				...c.sv_report(sv_token_loc_start(open), sv_token_loc_start(first), 'unexpectedOpening',
+				...c.sv_report(open.start, first.start, 'unexpectedOpening',
 					{})
 				has_fix: true
 				fix:     Fix{
@@ -82,7 +82,7 @@ fn (c &Checker) smsp_verify(open svelte.Token, close ?svelte.Token, opening stri
 	if closing == 'always' || (closing == 'always-after-expression' && has_expression) {
 		if close_token.start == last.end {
 			findings << Finding{
-				...c.sv_report(sv_token_loc_start(close_token), sv_token_loc_end(close_token),
+				...c.sv_report(close_token.start, close_token.end,
 					'expectedClosing', {})
 				has_fix: true
 				fix:     Fix{
@@ -94,7 +94,7 @@ fn (c &Checker) smsp_verify(open svelte.Token, close ?svelte.Token, opening stri
 		}
 	} else if close_token.start != last.end {
 		findings << Finding{
-			...c.sv_report(sv_token_loc_end(last), sv_token_loc_end(close_token), 'unexpectedClosing',
+			...c.sv_report(last.end, close_token.end, 'unexpectedClosing',
 				{})
 			has_fix: true
 			fix:     Fix{

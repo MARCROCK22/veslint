@@ -1,4 +1,4 @@
-{"rule": "import-x/no-default-export", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-default-export.spec.ts"],
+{"rule": "import-x/no-default-export", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-default-export.spec.ts"],
 "messages": {"preferNamed":"Prefer named exports.","noAliasDefault":"Do not alias `{{local}}` as `default`. Just export `{{local}}` itself instead."},
 "cases": [
 {"id":"import-x/no-default-export/v0","kind":"valid","code":"module.exports = function foo() {}","file":"repo/test/fixtures/foo.ts","tsconfig":null,"parserOptions":{"sourceType":"script"},"filename":"repo/test/fixtures/foo.js"},

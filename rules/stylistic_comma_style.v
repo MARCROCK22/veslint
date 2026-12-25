@@ -60,7 +60,8 @@ fn (mut c Checker) lint_stylistic_comma_style(root C.vt_node, abs_path string, m
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	for step in t.steps() {
-		if step.leave {
+		if step.leave || c.svelte_wrapper_function(t, step.node)
+			|| c.svelte_function_bindings(t, step.node) {
 			continue
 		}
 		node := step.node

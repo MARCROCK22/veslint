@@ -1,0 +1,1 @@
+{#if a}{let b: string = a}{b}{/if}

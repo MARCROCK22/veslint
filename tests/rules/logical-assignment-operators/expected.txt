@@ -9,6 +9,11 @@ tests/rules/logical-assignment-operators/cases.ts:13:1	logical-assignment-operat
 tests/rules/logical-assignment-operators/cases.ts:14:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (??=).
 tests/rules/logical-assignment-operators/cases.ts:15:11	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).
 tests/rules/logical-assignment-operators/cases.ts:16:1	logical-assignment-operators	assignment	Assignment (=) can be replaced with operator assignment (||=).
+tests/rules/logical-assignment-operators/cases.ts:27:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).
+tests/rules/logical-assignment-operators/cases.ts:29:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).
+tests/rules/logical-assignment-operators/cases.ts:31:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).
+tests/rules/logical-assignment-operators/cases.ts:33:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (&&=).
+tests/rules/logical-assignment-operators/cases.ts:35:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (??=).
 tests/rules/logical-assignment-operators/if/cases.ts:6:1	logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator &&=.
 tests/rules/logical-assignment-operators/if/cases.ts:7:1	logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator ||=.
 tests/rules/logical-assignment-operators/if/cases.ts:8:1	logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator ??=.

@@ -2,7 +2,7 @@ module rules
 
 import jsregexp
 
-// A port of eslint-plugin-vue 10.12.1's lib/utils/regexp.ts: the options of several vue/* rules
+// A port of eslint-plugin-vue 10.14.0's lib/utils/regexp.ts: the options of several vue/* rules
 // are names or regular expressions written as strings (`"foo"` is /^foo$/, `"/^foo/i"` is /^foo/i).
 
 // vue_regexp_str is RE_REGEXP_STR (/^\/(.+)\/(.*)$/u) on a string: the source and the flags when

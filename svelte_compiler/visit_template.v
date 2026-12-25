@@ -20,12 +20,48 @@ fn (mut z Analyzer) v_expression_holder(node int, st State) ! {
 }
 
 fn (mut z Analyzer) v_directive(node int, st State) ! {
+	match z.t.typ(node) {
+		'UseDirective' {
+			z.warn(node, w_action_deprecated())
+		}
+		'TransitionDirective' {
+			for modifier in z.t.strs(node, .modifiers) {
+				if modifier !in ['local', 'global'] {
+					return z.error_at(node, e_transition_invalid_modifier(modifier))
+				}
+			}
+		}
+		else {}
+	}
+
 	z.next(node, z.with_expression(st))!
+	if z.t.has_await_expression(z.t.get(node, .expression)) {
+		return z.error_at(node, e_illegal_await_expression())
+	}
+}
+
+// visit_block_pattern (shared/utils.js): a binding pattern is evaluated synchronously.
+fn (mut z Analyzer) visit_block_pattern(node int, pattern int, st State) ! {
+	z.child(node, pattern, if z.t.typ(pattern) == 'Identifier' || !z.runes {
+		st
+	} else {
+		z.with_expression(st)
+	})!
+}
+
+// check_global_event_reference: `{onclick}` with no `onclick` declared is the global handler.
+fn (mut z Analyzer) check_global_event_reference(attr int, scope int) {
+	name := z.t.name(attr)
+	value := z.t.get_attribute_expression(attr)
+	if z.t.typ(value) == 'Identifier' && z.t.name(value) == name && z.s.get(scope, name) < 0 {
+		z.warn(attr, w_attribute_global_event_reference(name))
+	}
 }
 
 fn (mut z Analyzer) v_expression_tag(node int, st State) ! {
 	in_template := z.t.typ(z.path_at(-1)) == 'Fragment'
-	if in_template && st.has_parent_element {
+	is_inspect := z.get_rune(z.t.get(node, .expression), st.scope) in ['\$inspect', '\$inspect().with']
+	if in_template && !is_inspect && st.has_parent_element {
 		message := is_tag_valid_with_parent('#text', st.parent_element)
 		if message != '' {
 			return z.error_at(node, e_node_invalid_placement(message))
@@ -117,6 +153,7 @@ fn (mut z Analyzer) v_debug_tag(node int, st State) ! {
 	if z.runes {
 		z.validate_opening_tag(node, '@')!
 	}
+	z.warn(node, w_debug_tag_deprecated())
 	z.next(node, st)!
 }
 
@@ -124,6 +161,7 @@ fn (mut z Analyzer) v_const_tag(node int, st State) ! {
 	t := z.t
 	if z.runes {
 		z.validate_opening_tag(node, '@')!
+		z.warn(node, w_const_tag_deprecated())
 	}
 	parent := z.path_at(-1)
 	gp := z.path_at(-2)
@@ -145,19 +183,34 @@ fn (mut z Analyzer) v_const_tag(node int, st State) ! {
 	z.child(node, t.get(decl, .id), st)!
 	mut s := z.with_expression(st)
 	s.function_depth = st.function_depth + 1
-	s.derived_function_depth = st.function_depth + 1
 	z.child(node, t.get(decl, .init), s)!
 }
 
 fn (mut z Analyzer) v_declaration_tag(node int, st State) ! {
 	decl := z.t.get(node, .declaration)
-	z.validate_opening_tag(node, z.t.text(decl, .kind)[..1])!
 	if !z.runes && !z.maybe_runes {
 		return z.error_at(node, e_declaration_tag_no_legacy_mode())
 	}
+	if z.is_top_level() {
+		for declarator in z.t.list(decl, .declarations) {
+			for id in z.t.extract_identifiers(z.t.get(declarator, .id)) {
+				if z.t.name(id) in z.s.scopes[z.instance_scope].declarations {
+					return z.error_at(id, e_declaration_duplicate(z.t.name(id)))
+				}
+			}
+		}
+	}
 	mut s := z.with_expression(st)
 	s.in_declaration_tag = true
+	// The declaration lives in the fragment's scope, one level deeper than the state's depth.
+	s.function_depth = z.s.scopes[st.scope].function_depth
+	s.declaration_tag_function_depth = s.function_depth
 	z.child(node, decl, s)!
+}
+
+// is_top_level: the node is in the component's root fragment.
+fn (z &Analyzer) is_top_level() bool {
+	return z.path.len == 1 && z.t.typ(z.path[0]) == 'Fragment'
 }
 
 fn (mut z Analyzer) v_if(node int, st State) ! {
@@ -177,6 +230,9 @@ fn (mut z Analyzer) v_each(node int, st State) ! {
 	z.validate_block_not_empty(t.get(node, .body))
 	z.validate_block_not_empty(t.get(node, .fallback))
 	id := t.get(node, .context)
+	if id >= 0 && t.typ(id) != 'Identifier' && t.has_await_expression(id) {
+		return z.error_at(id, e_block_invalid_await())
+	}
 	if t.typ(id) == 'Identifier' && t.name(id) in ['\$state', '\$derived'] {
 		return z.error_at(node, e_state_invalid_placement(t.name(id)))
 	}
@@ -193,6 +249,7 @@ fn (mut z Analyzer) v_each(node int, st State) ! {
 	mut s := z.with_expression(st)
 	s.scope = z.s.scopes[st.scope].parent
 	z.child(node, t.get(node, .expression), s)!
+	z.visit_block_pattern(node, id, st)!
 	z.child(node, t.get(node, .body), st)!
 	if key >= 0 {
 		z.child(node, key, st)!
@@ -272,13 +329,23 @@ fn (z &Analyzer) collect_transitive(binding int, mut out []int) {
 
 fn (mut z Analyzer) v_await_block(node int, st State) ! {
 	t := z.t
+	value := t.get(node, .value)
+	error := t.get(node, .error)
+	for pattern in [value, error] {
+		if pattern >= 0 && t.typ(pattern) != 'Identifier' && t.has_await_expression(pattern) {
+			return z.error_at(pattern, e_block_invalid_await())
+		}
+	}
+	if z.opts.async {
+		z.warn(node, w_await_block_deprecated())
+	}
 	z.validate_block_not_empty(t.get(node, .pending))
 	z.validate_block_not_empty(t.get(node, .then))
 	z.validate_block_not_empty(t.get(node, .catch_))
 	if z.runes {
 		z.validate_opening_tag(node, '#')!
 		for k, kw in ['then', 'catch'] {
-			v := t.get(node, if k == 0 { Key.value } else { Key.error })
+			v := if k == 0 { value } else { error }
 			if v < 0 {
 				continue
 			}
@@ -295,7 +362,9 @@ fn (mut z Analyzer) v_await_block(node int, st State) ! {
 	}
 	z.child(node, t.get(node, .expression), z.with_expression(st))!
 	z.child(node, t.get(node, .pending), st)!
+	z.visit_block_pattern(node, value, st)!
 	z.child(node, t.get(node, .then), st)!
+	z.visit_block_pattern(node, error, st)!
 	z.child(node, t.get(node, .catch_), st)!
 }
 
@@ -341,21 +410,25 @@ fn (mut z Analyzer) v_snippet(node int, st State) ! {
 	if z.runes {
 		z.validate_opening_tag(node, '#')!
 	}
+	z.child(node, t.get(node, .expression), st)!
 	for arg in t.list(node, .parameters) {
 		if t.typ(arg) == 'RestElement' {
 			return z.error_at(arg, e_snippet_invalid_rest_parameter())
 		}
+		z.visit_block_pattern(node, arg, st)!
 	}
 	mut s := z.copy_state(st)
 	s.has_parent_element = false
 	s.parent_element = ''
-	z.next(node, s)!
-	can_hoist := z.path.len == 1 && t.typ(z.path[0]) == 'Fragment'
-		&& z.can_hoist_snippet(st.scope, mut []int{})
+	z.child(node, t.get(node, .body), s)!
 	name := t.name(t.get(node, .expression))
-	if can_hoist {
-		binding := z.s.get(st.scope, name)
-		z.s.scopes[z.module_scope].declarations[name] = binding
+	if z.is_top_level() {
+		if name in z.s.scopes[z.instance_scope].declarations {
+			return z.error_at(t.get(node, .expression), e_declaration_duplicate(name))
+		}
+		if z.can_hoist_snippet(st.scope, mut []int{}) {
+			z.s.scopes[z.module_scope].declarations[name] = z.s.get(st.scope, name)
+		}
 	}
 	parent := z.path_at(-2)
 	if parent < 0 {
@@ -428,10 +501,6 @@ fn (mut z Analyzer) v_render(node int, st State) ! {
 			return z.error_at(arg, e_render_tag_invalid_spread_argument())
 		}
 	}
-	if t.typ(callee) == 'MemberExpression' && t.typ(t.get(callee, .property)) == 'Identifier'
-		&& t.name(t.get(callee, .property)) in ['bind', 'apply', 'call'] {
-		return z.error_at(node, e_render_tag_invalid_call_expression())
-	}
 	z.child(node, callee, z.with_expression(st))!
 	for arg in t.list(expression, .arguments) {
 		z.child(node, arg, z.with_expression(st))!
@@ -456,20 +525,68 @@ fn (z &Analyzer) is_resolved_snippet(binding int) bool {
 }
 
 fn (mut z Analyzer) v_let(node int) ! {
+	t := z.t
 	parent := z.path_at(-1)
-	if parent < 0 || z.t.typ(parent) !in ['Component', 'RegularElement', 'SlotElement', 'SvelteElement',
+	if parent < 0 || t.typ(parent) !in ['Component', 'RegularElement', 'SlotElement', 'SvelteElement',
 		'SvelteComponent', 'SvelteSelf', 'SvelteFragment'] {
 		return z.error_at(node, e_let_directive_invalid_placement())
+	}
+	// A `children` snippet replaces the default slot's content: nothing would use the directive.
+	if t.is_component_node(parent) && (t.determine_slot(parent) or { '' }) == ''
+		&& t.list(t.get(parent, .fragment), .nodes).any(t.typ(it) == 'SnippetBlock'
+			&& t.name(t.get(it, .expression)) == 'children') {
+		name := t.name(node)
+		expression := t.get(node, .expression)
+		pattern := if expression < 0
+			|| (t.typ(expression) == 'Identifier' && t.name(expression) == name) {
+			name
+		} else {
+			'${name}: ${z.c.src[t.nodes[expression].start..t.nodes[expression].end]}'
+		}
+		return z.error_at(node, e_let_directive_snippet_conflict(pattern))
+	}
+	// Once per slot; a <svelte:fragment> has its own warning.
+	if t.typ(parent) != 'SvelteFragment' {
+		for a in t.list(parent, .attributes) {
+			if t.typ(a) == 'LetDirective' {
+				if a == node {
+					z.warn(node, w_let_directive_deprecated())
+				}
+				break
+			}
+		}
 	}
 }
 
 fn (mut z Analyzer) v_on(node int, st State) ! {
+	t := z.t
 	parent := z.path_at(-1)
-	pt := z.t.typ(parent)
-	if z.runes && pt in ['RegularElement', 'SvelteElement'] {
-		z.warn(node, w_event_directive_deprecated(z.t.name(node)))
+	name := t.name(node)
+	modifiers := t.strs(node, .modifiers)
+	has_expression := t.get(node, .expression) >= 0
+	capture := 'capture' in modifiers
+	passive := 'passive' in modifiers
+	nonpassive := 'nonpassive' in modifiers || (name in passive_events
+		&& 'preventDefault' in modifiers)
+	if passive || nonpassive {
+		options := '{ passive: ' + (if passive { 'true' } else { 'false' }) +
+			(if capture { ', capture: true' } else { '' }) + ' }'
+		z.warn(node, if has_expression {
+			w_event_directive_deprecated(name, '', options, '', '')
+		} else {
+			w_event_directive_deprecated(name, '', '', '', options)
+		})
+	} else if has_expression && t.is_component_node(parent) {
+		z.warn(node, w_event_directive_deprecated(name, '', '', '', ''))
+	} else {
+		attribute := 'on' + name + if capture { 'capture' } else { '' }
+		z.warn(node, if has_expression {
+			w_event_directive_deprecated(name, attribute, '', '', '')
+		} else {
+			w_event_directive_deprecated(name, '', '', attribute, '')
+		})
 	}
-	if pt in ['SvelteElement', 'RegularElement'] && z.event_directive_node < 0 {
+	if t.typ(parent) in ['SvelteElement', 'RegularElement'] && z.event_directive_node < 0 {
 		z.event_directive_node = node
 	}
 	z.next(node, z.with_expression(st))!
@@ -601,15 +718,15 @@ fn (mut z Analyzer) v_bind(node int, st State) ! {
 		}
 		mut i := t.nodes[expr].start
 		leading := t.nodes[expr].leading
-		lc_start := if leading.len > 0 { t.comments[leading[0]].start } else { -1 }
-		lc_end := if leading.len > 0 { t.comments[leading.last()].end } else { -1 }
 		src := z.c.src
 		for {
 			i--
 			if i < 0 || src[i] == `{` {
 				break
 			}
-			if src[i] == `(` && !(lc_start > 0 && lc_end > 0 && i <= lc_end && i >= lc_start) {
+			// (not in a leading comment)
+			if src[i] == `(`
+				&& !leading.any(t.comments[it].start <= i && i < t.comments[it].end) {
 				return z.error_at(node, e_bind_invalid_parens(name))
 			}
 		}
@@ -667,7 +784,7 @@ fn (mut z Analyzer) v_bind(node int, st State) ! {
 fn (mut z Analyzer) v_regular_element(node int, st State) ! {
 	t := z.t
 	z.validate_element(node, st)!
-	z.check_element(node)
+	z.check_element(node, st.scope)
 	z.meta_path[node] = z.path.clone()
 	z.elements << node
 	name := t.name(node)
@@ -680,6 +797,17 @@ fn (mut z Analyzer) v_regular_element(node int, st State) ! {
 			}
 		}
 		if nodes.len > 1 || t.typ(nodes[0]) != 'Text' {
+			if t.typ(nodes[0]) == 'Text' {
+				// The browser would skip the newline a <textarea> starts with.
+				data := t.text(nodes[0], .data)
+				z.t.set_str(nodes[0], .data, if data.starts_with('\r\n') {
+					data[2..]
+				} else if data.starts_with('\n') {
+					data[1..]
+				} else {
+					data
+				})
+			}
 			// The children become a `value` attribute.
 			attr := z.t.new_node('Attribute', -1, -1)
 			z.t.set_str(attr, .name, 'value')
@@ -769,7 +897,7 @@ fn strip_namespaces(name string) string {
 fn (mut z Analyzer) v_svelte_element(node int, st State) ! {
 	t := z.t
 	z.validate_element(node, st)!
-	z.check_element(node)
+	z.check_element(node, st.scope)
 	z.meta_path[node] = z.path.clone()
 	z.elements << node
 	z.child(node, t.get(node, .tag), z.with_expression(st))!
@@ -784,7 +912,7 @@ fn (mut z Analyzer) v_svelte_element(node int, st State) ! {
 
 fn (mut z Analyzer) v_slot(node int, st State) ! {
 	t := z.t
-	if z.runes && !z.custom_element {
+	if !z.custom_element {
 		z.warn(node, w_slot_element_deprecated())
 	}
 	mut name := 'default'
@@ -799,6 +927,10 @@ fn (mut z Analyzer) v_slot(node int, st State) ! {
 				if name == 'default' {
 					return z.error_at(a, e_slot_element_invalid_name_default())
 				}
+			} else if t.name(a) == 'slot' && z.custom_element && t.is_component_node(z.path_at(-2))
+				&& t.is_text_attribute(a) {
+				// The slot is native, but its content goes to a Svelte component.
+				z.warn_slot_attribute(node, a)
 			}
 		} else if at != 'SpreadAttribute' && at != 'LetDirective' {
 			return z.error_at(a, e_slot_element_invalid_attribute())
@@ -817,12 +949,13 @@ fn (mut z Analyzer) v_svelte_fragment(node int, st State) ! {
 	for a in t.list(node, .attributes) {
 		if t.typ(a) == 'Attribute' {
 			if t.name(a) == 'slot' {
-				z.validate_slot_attribute(a, st, false)!
+				z.validate_slot_attribute(a, st, node)!
 			}
 		} else if t.typ(a) != 'LetDirective' {
 			return z.error_at(a, e_svelte_fragment_invalid_attribute())
 		}
 	}
+	z.warn(node, w_svelte_fragment_deprecated())
 	mut s := z.copy_state(st)
 	s.parent_element = ''
 	s.has_parent_element = false
@@ -847,7 +980,9 @@ fn (mut z Analyzer) disallow_children(node int) ! {
 fn (mut z Analyzer) v_svelte_meta(node int, st State, tag string) ! {
 	z.disallow_children(node)!
 	for a in z.t.list(node, .attributes) {
-		if z.t.typ(a) == 'SpreadAttribute' || (z.t.typ(a) == 'Attribute' && !z.t.is_event_attribute(a)) {
+		if z.t.typ(a) == 'Attribute' && z.t.is_event_attribute(a) {
+			z.check_global_event_reference(a, st.scope)
+		} else if z.t.typ(a) in ['SpreadAttribute', 'Attribute'] {
 			if tag == 'svelte:body' {
 				return z.error_at(a, e_svelte_body_illegal_attribute())
 			}
@@ -892,9 +1027,7 @@ fn (mut z Analyzer) v_component(node int, st State) ! {
 }
 
 fn (mut z Analyzer) v_svelte_component(node int, st State) ! {
-	if z.runes {
-		z.warn(node, w_svelte_component_deprecated())
-	}
+	z.warn(node, w_svelte_component_deprecated())
 	z.child(node, z.t.get(node, .expression), z.with_expression(st))!
 	z.visit_component(node, st)!
 }
@@ -910,9 +1043,7 @@ fn (mut z Analyzer) v_svelte_self(node int, st State) ! {
 	if !valid {
 		return z.error_at(node, e_svelte_self_invalid_placement())
 	}
-	if z.runes {
-		z.warn(node, w_svelte_self_deprecated('Self', 'Self.svelte'))
-	}
+	z.warn(node, w_svelte_self_deprecated('Self', 'Self.svelte'))
 	z.visit_component(node, st)!
 }
 
@@ -971,7 +1102,7 @@ fn (mut z Analyzer) visit_component(node int, st State) ! {
 			}
 			z.validate_attribute_name(a)
 			if t.name(a) == 'slot' {
-				z.validate_slot_attribute(a, st, true)!
+				z.validate_slot_attribute(a, st, node)!
 			}
 		}
 		if at == 'AttachTag' {
@@ -997,6 +1128,11 @@ fn (mut z Analyzer) visit_component(node int, st State) ! {
 			comments << ch
 			continue
 		}
+		// White space goes to the default slot, comments follow the next child.
+		if t.typ(ch) == 'Text' && is_only_whitespace(t.text(ch, .data)) {
+			groups['default'] << ch
+			continue
+		}
 		slot_name := t.determine_slot(ch) or { 'default' }
 		if slot_name !in groups {
 			groups[slot_name] = []int{}
@@ -1004,9 +1140,7 @@ fn (mut z Analyzer) visit_component(node int, st State) ! {
 		}
 		groups[slot_name] << comments
 		groups[slot_name] << ch
-		if slot_name != 'default' {
-			comments = []
-		}
+		comments = []
 	}
 	z.slot_sets << map[string]bool{}
 	slots := z.slot_sets.len - 1
@@ -1078,8 +1212,9 @@ fn (mut z Analyzer) validate_attribute(attr int, parent int) ! {
 	}
 }
 
-fn (mut z Analyzer) validate_slot_attribute(attr int, st State, is_component bool) ! {
+fn (mut z Analyzer) validate_slot_attribute(attr int, st State, node int) ! {
 	t := z.t
+	is_component := t.is_component_node(node)
 	parent := z.path_at(-2)
 	if t.typ(parent) == 'SnippetBlock' {
 		if !t.is_text_attribute(attr) {
@@ -1109,10 +1244,12 @@ fn (mut z Analyzer) validate_slot_attribute(attr int, st State, is_component boo
 				if name in z.slot_sets[st.component_slots] {
 					return z.error_at(attr, e_slot_attribute_duplicate(name, t.name(owner)))
 				}
+				z.warn_slot_attribute(node, attr)
 				z.slot_sets[st.component_slots][name] = true
 				if name == 'default' {
 					for n in t.list(t.get(owner, .fragment), .nodes) {
-						if t.typ(n) == 'Text' && is_only_whitespace(t.text(n, .data)) {
+						if t.typ(n) == 'Comment'
+							|| (t.typ(n) == 'Text' && is_only_whitespace(t.text(n, .data))) {
 							continue
 						}
 						if t.typ(n) in ['RegularElement', 'SvelteFragment'] {
@@ -1133,6 +1270,14 @@ fn (mut z Analyzer) validate_slot_attribute(attr int, st State, is_component boo
 		}
 	} else if !is_component {
 		return z.error_at(attr, e_slot_attribute_invalid_placement())
+	}
+}
+
+// warn_slot_attribute: one warning per slot (<svelte:fragment> and `let:` have their own).
+fn (mut z Analyzer) warn_slot_attribute(node int, attr int) {
+	if z.t.typ(node) != 'SvelteFragment'
+		&& !z.t.list(node, .attributes).any(z.t.typ(it) == 'LetDirective') {
+		z.warn(attr, w_slot_attribute_deprecated())
 	}
 }
 
@@ -1172,6 +1317,7 @@ fn has_illegal_attribute_character(name string) bool {
 fn (mut z Analyzer) validate_element(node int, st State) ! {
 	t := z.t
 	mut has_animate := false
+	mut has_class_directive := false
 	mut in_transition := -1
 	mut out_transition := -1
 	for a in t.list(node, .attributes) {
@@ -1208,14 +1354,10 @@ fn (mut z Analyzer) validate_element(node int, st State) ! {
 				if !is_expression {
 					return z.error_at(a, e_attribute_invalid_event_handler())
 				}
-				value := t.get_attribute_expression(a)
-				if t.typ(value) == 'Identifier' && t.name(value) == name
-					&& z.s.get(st.scope, t.name(value)) < 0 {
-					z.warn(a, w_attribute_global_event_reference(name))
-				}
+				z.check_global_event_reference(a, st.scope)
 			}
 			if name == 'slot' {
-				z.validate_slot_attribute(a, st, false)!
+				z.validate_slot_attribute(a, st, node)!
 			}
 			if name == 'is' {
 				z.warn(a, w_attribute_avoid_is())
@@ -1239,7 +1381,7 @@ fn (mut z Analyzer) validate_element(node int, st State) ! {
 				mut count := 0
 				for n in t.list(t.get(parent, .body), .nodes) {
 					nt := t.typ(n)
-					if nt != 'Comment' && nt != 'ConstTag'
+					if nt !in ['Comment', 'ConstTag', 'DeclarationTag']
 						&& (nt != 'Text' || t.text(n, .data).trim_space() != '') {
 						count++
 					}
@@ -1284,6 +1426,10 @@ fn (mut z Analyzer) validate_element(node int, st State) ! {
 			if outro {
 				out_transition = a
 			}
+		} else if at == 'ClassDirective' && !has_class_directive {
+			// One `class` attribute replaces them all.
+			z.warn(a, w_class_directive_deprecated())
+			has_class_directive = true
 		} else if at == 'OnDirective' {
 			mut has_passive := false
 			mut conflicting := ''

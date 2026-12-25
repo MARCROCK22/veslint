@@ -1,4 +1,4 @@
-{"rule": "vue/no-constant-condition", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-constant-condition.test.ts"],
+{"rule": "vue/no-constant-condition", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-constant-condition.test.ts"],
 "messages": {"unexpected":"Unexpected constant condition."},
 "cases": [
 {"id":"no-constant-condition/v0","kind":"valid","code":"<template><CustomButton v-if=\"a\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":6},"sfc":true,"script":"none"},

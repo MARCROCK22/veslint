@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { Ident, node_end, node_field, node_kind, node_start, nodes_of_kinds, position_of }
 
-// Port of the `no-unnecessary-type-conversion` rule of typescript-eslint 8.72.2 (it has no
+// Port of the `no-unnecessary-type-conversion` rule of typescript-eslint 8.77.0 (it has no
 // options), with its `suggestRemove` and `suggestSatisfies` suggestions.
 
 const nutc_messages = {
@@ -14,7 +14,7 @@ const nutc_messages = {
 	'unnecessaryTypeConversion': '{{violation}} does not change the type or value of the {{type}}.'
 }
 
-// TypeFlags.EnumLike (Enum | EnumLiteral) and SymbolFlags.EnumMember of TypeScript 7.1.0-beta.
+// TypeFlags.EnumLike (Enum | EnumLiteral) and SymbolFlags.EnumMember of TypeScript 7.1.2.
 const nutc_enum_like = u32(98304)
 const nutc_symbol_flag_enum_member = u32(8)
 

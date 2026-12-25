@@ -1,0 +1,5 @@
+a.css:2:5	css/no-invalid-properties	unknownProperty	Unknown property 'widht' found.	end	2	10
+a.css:3:14	css/no-invalid-properties	invalidPropertyValue	Invalid value 'flexx' for property 'display'. Expected [ <display-outside> || <display-inside> ] | <display-listitem> | <display-internal> | <display-box> | <display-legacy> | <-non-standard-display>.	end	3	19
+a.css:6:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@medai' found.	end	6	7
+a.css:16:5	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'from' found within keyframe block.	end	16	9
+a.ts:1:1	no-debugger	unexpected	Unexpected 'debugger' statement.	end	1	10

@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-v-is", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-v-is.test.ts"],
+{"rule": "vue/no-deprecated-v-is", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-v-is.test.ts"],
 "messages": {"forbiddenVIs":"`v-is` directive is deprecated."},
 "cases": [
 {"id":"no-deprecated-v-is/v0","kind":"valid","code":"<template>\n      <div is=\"vue:MyComponent\" />\n    </template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

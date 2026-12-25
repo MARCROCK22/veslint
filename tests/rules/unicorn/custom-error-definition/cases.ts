@@ -143,3 +143,27 @@ export class AggregatedError extends AggregateError {
     this.name = 'AggregatedError';
   }
 }
+
+// 81.0.2: the `name` of the class may come from a getter or from a property descriptor.
+declare function getName81(): string;
+export class GetterError extends Error { get name() { return 'GetterError'; } }
+export class OtherGetterError extends Error { get name() { return 'GetterError'; } }
+export class CalledGetterError extends Error { get name() { return getName81(); } }
+export class ComputedGetterError extends Error { get ['name']() { return 'ComputedGetterError'; } }
+export class SetterError extends Error { get name() { return 'SetterError'; } set name(_value) {} }
+export class OnlySetterError extends Error { set name(_value: string) {} }
+export class StaticGetterError extends Error { static get name() { return 'StaticGetterError'; } }
+export class DescriptorError extends Error {
+	static { Object.defineProperty(this.prototype, 'name', { get() { return 'DescriptorError'; } }); }
+}
+export class ArrowDescriptorError extends Error {
+	static { Object.defineProperty(this.prototype, 'name', { get: () => 'ArrowDescriptorError' }); }
+}
+export class ReplacedGetterError extends Error {
+	get name() { return 'ReplacedGetterError'; }
+	static { Object.defineProperty(this.prototype, 'name', { get: () => 'OtherError' }); }
+}
+export class DeletedGetterError extends Error {
+	get name() { return 'DeletedGetterError'; }
+	static { delete (this.prototype as { name?: string }).name; }
+}

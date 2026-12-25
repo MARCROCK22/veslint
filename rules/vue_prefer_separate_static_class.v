@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/prefer-separate-static-class` rule of eslint-plugin-vue 10.12.1 (no options):
+// Port of the `vue/prefer-separate-static-class` rule of eslint-plugin-vue 10.14.0 (no options):
 // the static class names of a `:class` (a string, the static parts of a template literal, the
 // strings of an array, the `true` keys of an object), fixed by moving them to the static `class`
 // attribute (not those of a template literal).

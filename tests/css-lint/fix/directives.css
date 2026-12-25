@@ -1,0 +1,6 @@
+/* eslint-disable css/no-important, css/no-empty-blocks */
+a { }
+/* eslint-enable */
+b { color: red } /* eslint-disable-line */
+/* eslint-disable-next-line css/no-empty-blocks -- why */
+b { color: red }

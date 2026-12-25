@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-this-in-before-route-enter` rule of eslint-plugin-vue 10.12.1 (no options):
+// Port of the `vue/no-this-in-before-route-enter` rule of eslint-plugin-vue 10.14.0 (no options):
 // `this` in the `beforeRouteEnter` function of a Vue object (not in a nested function, an arrow
 // function being part of it).
 

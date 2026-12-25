@@ -1,4 +1,4 @@
-{"rule": "vue/no-bare-strings-in-template", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-bare-strings-in-template.test.ts"],
+{"rule": "vue/no-bare-strings-in-template", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-bare-strings-in-template.test.ts"],
 "messages": {"unexpected":"Unexpected non-translated string used.","unexpectedInAttr":"Unexpected non-translated string used in `{{attr}}`."},
 "cases": [
 {"id":"no-bare-strings-in-template/v0","kind":"valid","code":"\n    <template>\n      <h1>{{ $t('foo.bar') }}</h1>\n      <h1>{{ foo }}</h1>\n      <h1 v-t=\"'foo.bar'\"></h1>\n    </template>\n    ","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

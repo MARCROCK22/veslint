@@ -3,8 +3,8 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-typed-object-prop` rule of eslint-plugin-vue 10.12.1 (no options): in
-// a TypeScript file or a .vue with a `lang="ts"` script, a prop whose type is `Object` or `Array`
+// Port of the `vue/require-typed-object-prop` rule of eslint-plugin-vue 10.14.0 (no options): in
+// a TypeScript file or a .vue with a `lang="ts"` or `lang="tsx"` script, a prop whose type is `Object` or `Array`
 // without a `PropType` annotation, with suggestions to add `as PropType<any>` or
 // `as PropType<unknown>`.
 
@@ -18,17 +18,8 @@ fn (mut c Checker) lint_vue_require_typed_object_prop(root C.vt_node, abs_path s
 	mut findings := []Finding{}
 	s := c.vue_script(root, abs_path) or { return findings }
 	filename := s.filename
-	if s.is_vue_file {
-		// A .jsx or .tsx file has no document fragment: nothing to check.
-		if !c.is_vue() {
-			return findings
-		}
-		scripts := c.vue.doc.top_elements('script')
-		if scripts.all(!c.vue_has_attribute(it, 'lang', 'ts')) {
-			return findings
-		}
-	} else if !(filename.ends_with('.ts') || filename.ends_with('.tsx')
-		|| filename.ends_with('.mts')) {
+	if !(filename.ends_with('.ts') || filename.ends_with('.tsx') || filename.ends_with('.mts'))
+		&& (!c.is_vue() || !c.vue.doc.top_elements('script').any(c.vue_is_ts_script(it))) {
 		return findings
 	}
 	t := c.es_tree(root, abs_path) or { return findings }

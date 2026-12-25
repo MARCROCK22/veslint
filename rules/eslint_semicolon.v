@@ -2,7 +2,7 @@ module rules
 
 import treesitter { children, node_end, node_field, node_kind, node_parent, node_start }
 
-// needsPrecedingSemicolon and canContinueExpressionInClassBody of ESLint 10.15.0's ast-utils
+// needsPrecedingSemicolon and canContinueExpressionInClassBody of ESLint 10.17.0's ast-utils
 // (lib/rules/utils/ast-utils.js), which no-useless-constructor uses. They differ from
 // typescript-eslint's older needsPrecedingSemicolon (needs_preceding_semicolon in fix_tokens.v):
 // no semicolon is needed after the key or the computed key of an uninitialized class field, after
@@ -27,7 +27,7 @@ fn (c &Checker) can_continue_expression_in_class_body(token SourceToken) bool {
 		|| (token.kind in [.identifier, .keyword] && text in ['in', 'instanceof'])
 }
 
-// eslint_needs_preceding_semicolon ports needsPrecedingSemicolon(sourceCode, node) of ESLint 10.15.0
+// eslint_needs_preceding_semicolon ports needsPrecedingSemicolon(sourceCode, node) of ESLint 10.17.0
 // for the ESTree node that starts at `start` (`n` is a node of the file): whether code that starts
 // with `(`, `[`, `*` or a template and takes the place of the node would continue the token before
 // it. prevNode, the innermost ESTree node that contains that token (getNodeByRangeIndex), is the
@@ -44,7 +44,7 @@ fn (mut c Checker) eslint_needs_preceding_semicolon(n C.vt_node, start int) bool
 	is_punctuator := previous.kind == .punctuator
 	// An uninitialized class field: the token is its key, or the `]` of its computed key.
 	if !is_punctuator && node_kind(owner) == 'public_field_definition'
-		&& cm_type(owner) == 'PropertyDefinition' {
+		&& cm_type(owner) in ['PropertyDefinition', 'AccessorProperty'] {
 		if key := node_field(owner, 'name') {
 			if node_key(key) == node_key(leaf) {
 				return false
@@ -54,7 +54,7 @@ fn (mut c Checker) eslint_needs_preceding_semicolon(n C.vt_node, start int) bool
 	if is_punctuator && text == ']' && node_kind(owner) == 'computed_property_name' {
 		if field := node_parent(owner) {
 			if node_kind(field) == 'public_field_definition'
-				&& cm_type(field) == 'PropertyDefinition' {
+				&& cm_type(field) in ['PropertyDefinition', 'AccessorProperty'] {
 				return false
 			}
 		}

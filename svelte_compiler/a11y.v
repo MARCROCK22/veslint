@@ -37,7 +37,7 @@ fn (t &Tree) static_text_value(attr int) ?string {
 	return v.s
 }
 
-fn (mut z Analyzer) check_element(node int) {
+fn (mut z Analyzer) check_element(node int, scope int) {
 	t := z.t
 	mut attribute_map := map[string]int{}
 	mut handlers := []string{}
@@ -120,7 +120,7 @@ fn (mut z Analyzer) check_element(node int) {
 				if value.null_ || value.true_ {
 					// typeof value !== 'string'
 				} else {
-					for current_role in split_js_whitespace(value.s) {
+					for current_role in get_role_tokens(value.s) {
 						if current_role != '' && current_role in abstract_roles {
 							z.warn(a, w_a11y_no_abstract_role(current_role))
 						} else if current_role != '' && current_role !in aria_roles {
@@ -129,7 +129,7 @@ fn (mut z Analyzer) check_element(node int) {
 						}
 						implicit := z.get_implicit_role(name, attribute_map) or { '\x00' }
 						if current_role == implicit && name !in ['ul', 'ol', 'li', 'menu']
-							&& !(name == 'a' && 'href' !in attribute_map) {
+							&& !(name in ['a', 'area'] && 'href' !in attribute_map) {
 							z.warn(a, w_a11y_no_redundant_roles(current_role))
 						}
 						if !z.is_parent(['section', 'article']) {
@@ -221,7 +221,7 @@ fn (mut z Analyzer) check_element(node int) {
 		}
 	}
 	role := attribute_map['role'] or { -1 }
-	role_static := t.static_text_value(role)
+	role_static := z.effective_role(role)
 	role_static_value := role_static or { '\x00' }
 	if 'click' in handlers {
 		is_non_presentation_role := role_static != none && role_static_value !in presentation_roles
@@ -288,10 +288,11 @@ fn (mut z Analyzer) check_element(node int) {
 			z.warn(node, w_a11y_no_static_element_interactions(name, js_list(interactive, 'or')))
 		}
 	}
-	if !has_spread && 'mouseover' in handlers && 'focus' !in handlers {
+	// `focus` and `blur` do not bubble: focusin and focusout count too.
+	if !has_spread && 'mouseover' in handlers && 'focus' !in handlers && 'focusin' !in handlers {
 		z.warn(node, w_a11y_mouse_events_have_key_events('mouseover', 'focus'))
 	}
-	if !has_spread && 'mouseout' in handlers && 'blur' !in handlers {
+	if !has_spread && 'mouseout' in handlers && 'blur' !in handlers && 'focusout' !in handlers {
 		z.warn(node, w_a11y_mouse_events_have_key_events('mouseout', 'blur'))
 	}
 	is_labelled := 'aria-label' in attribute_map || 'aria-labelledby' in attribute_map
@@ -350,11 +351,12 @@ fn (mut z Analyzer) check_element(node int) {
 			}
 		}
 		'img' {
-			alt := t.static_text_value(attribute_map['alt'] or { -1 }) or { '' }
+			alt_attribute := attribute_map['alt'] or { -1 }
+			alt := t.static_text_value(alt_attribute) or { '' }
 			aria_hidden := t.static_value(attribute_map['aria-hidden'] or { -1 })
-			if alt != '' && !static_truthy(aria_hidden) && !has_spread {
+			if alt != '' && !aria_hidden.true_ && aria_hidden.s != 'true' && !has_spread {
 				if is_redundant_img_alt(alt) {
-					z.warn(node, w_a11y_img_redundant_alt())
+					z.warn(alt_attribute, w_a11y_img_redundant_alt())
 				}
 			}
 		}
@@ -363,7 +365,15 @@ fn (mut z Analyzer) check_element(node int) {
 				z.warn(node, w_a11y_label_has_associated_control())
 			}
 		}
+		'audio' {
+			if !has_spread {
+				z.check_autoplay(node, name, scope)
+			}
+		}
 		'video' {
+			if !has_spread {
+				z.check_autoplay(node, name, scope)
+			}
 			ah := attribute_map['aria-hidden'] or { -1 }
 			ahv := t.static_value(ah)
 			if 'muted' in attribute_map || (ah >= 0 && !ahv.null_ && !ahv.true_ && ahv.s == 'true')
@@ -373,18 +383,8 @@ fn (mut z Analyzer) check_element(node int) {
 			if 'src' !in attribute_map {
 				return
 			}
-			mut has_caption := false
-			for ch in t.list(t.get(node, .fragment), .nodes) {
-				if t.typ(ch) == 'RegularElement' && t.name(ch) == 'track' {
-					for x in t.list(ch, .attributes) {
-						if t.typ(x) == 'SpreadAttribute' || (t.typ(x) == 'Attribute'
-							&& t.name(x) == 'kind' && (t.static_text_value(x) or { '' }) == 'captions') {
-							has_caption = true
-						}
-					}
-					break
-				}
-			}
+			has_caption := t.list(t.get(node, .fragment), .nodes).any(t.typ(it) == 'RegularElement'
+				&& t.name(it) == 'track' && t.is_caption_track(it))
 			if !has_caption {
 				z.warn(node, w_a11y_media_has_caption())
 			}
@@ -418,6 +418,7 @@ fn (mut z Analyzer) check_element(node int) {
 		}
 		else {}
 	}
+
 	if !has_spread && name != 'a' {
 		if required := a11y_required_attributes[name] {
 			if !required.any(it in attribute_map) {
@@ -432,6 +433,89 @@ fn (mut z Analyzer) check_element(node int) {
 		&& !z.has_content(node) {
 		z.warn(node, w_a11y_missing_content(name))
 	}
+}
+
+fn (mut z Analyzer) check_autoplay(node int, name string, scope int) {
+	if z.has_media_attribute(node, 'autoplay', scope)
+		&& !z.has_media_attribute(node, 'muted', scope) {
+		z.warn(node, w_a11y_autoplay(name))
+	}
+}
+
+// is_caption_track: a <track> with `kind="captions"` or a spread.
+fn (t &Tree) is_caption_track(track int) bool {
+	for a in t.list(track, .attributes) {
+		if t.typ(a) == 'SpreadAttribute' || (t.typ(a) == 'Attribute' && t.name(a) == 'kind'
+			&& (t.static_text_value(a) or { '' }).to_lower() == 'captions') {
+			return true
+		}
+	}
+	return false
+}
+
+// has_media_attribute: a dynamic value counts, unless its evaluation tells it is off.
+fn (mut z Analyzer) has_media_attribute(node int, name string, scope int) bool {
+	t := z.t
+	for a in t.list(node, .attributes) {
+		if t.typ(a) == 'BindDirective' {
+			if t.name(a) == name {
+				return true
+			}
+			continue
+		}
+		if t.typ(a) != 'Attribute' || t.name(a).to_lower() != name {
+			continue
+		}
+		if t.is_expression_attribute(a) {
+			evaluation := z.evaluate(scope, t.get_attribute_expression(a))
+			if !evaluation.is_known || evaluation.value.truthy() {
+				return true
+			}
+			continue
+		}
+		// `muted=""` is set as a property.
+		if t.name(a) in non_static_properties {
+			if (t.static_text_value(a) or { ' ' }) != '' {
+				return true
+			}
+			continue
+		}
+		return true
+	}
+	return false
+}
+
+// get_role_tokens: role tokens are matched in lower case, between ASCII white space.
+fn get_role_tokens(value string) []string {
+	mut out := []string{}
+	mut cur := []u8{}
+	mut in_ws := false
+	for c in value.to_lower_ascii() {
+		if c in [` `, `\t`, `\n`, `\r`, `\f`] {
+			if !in_ws {
+				out << cur.bytestr()
+				cur = []
+				in_ws = true
+			}
+			continue
+		}
+		in_ws = false
+		cur << c
+	}
+	out << cur.bytestr()
+	return out
+}
+
+// effective_role: the first known, non-abstract role of the attribute (the others are fallback
+// roles), else its value.
+fn (z &Analyzer) effective_role(attr int) ?string {
+	value := z.t.static_text_value(attr)?
+	for role in get_role_tokens(value) {
+		if role in aria_roles && role !in abstract_roles {
+			return role
+		}
+	}
+	return value
 }
 
 fn static_truthy(v StaticValue) bool {

@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-undef-directives` rule of eslint-plugin-vue 10.12.1 (option ignore:
+// Port of the `vue/no-undef-directives` rule of eslint-plugin-vue 10.14.0 (option ignore:
 // names or /regexps/ of directives): a custom directive of the template that the `directives` of
 // the Vue objects do not register (by its raw name, or case-insensitively when a registered name
 // has capitals) and, with `<script setup>`, that no variable `v<Name>` of the global or module

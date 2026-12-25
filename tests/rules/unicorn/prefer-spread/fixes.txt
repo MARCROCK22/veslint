@@ -47,11 +47,9 @@ tests/rules/unicorn/prefer-spread/cases.ts:120:29	unicorn/prefer-spread	array-sl
 tests/rules/unicorn/prefer-spread/cases.ts:121:25	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.	fix	3770	3786	[...(values)]	end	121	30
 tests/rules/unicorn/prefer-spread/cases.ts:122:23	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.	end	122	28
 tests/rules/unicorn/prefer-spread/cases.ts:124:22	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.	fix	3876	3889	[...tuple]	end	124	27
-tests/rules/unicorn/prefer-spread/cases.ts:129:6	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.	suggestion	spread	Use the spread operator.	3970	3982	[...text]	end	129	11
 tests/rules/unicorn/prefer-spread/cases.ts:138:25	unicorn/prefer-spread	array-to-spliced	Prefer the spread operator over `Array#toSpliced()`.	fix	4145	4163	[...values]	end	138	34
 tests/rules/unicorn/prefer-spread/cases.ts:139:13	unicorn/prefer-spread	array-to-spliced	Prefer the spread operator over `Array#toSpliced()`.	suggestion	spread	Use the spread operator.	4170	4188	[...values]	end	139	22
 tests/rules/unicorn/prefer-spread/cases.ts:140:33	unicorn/prefer-spread	array-to-spliced	Prefer the spread operator over `Array#toSpliced()`.	fix	4208	4234	[...readonlyValues]	end	140	42
-tests/rules/unicorn/prefer-spread/cases.ts:144:6	unicorn/prefer-spread	array-to-spliced	Prefer the spread operator over `Array#toSpliced()`.	suggestion	spread	Use the spread operator.	4303	4319	[...text]	end	144	15
 tests/rules/unicorn/prefer-spread/cases.ts:150:1	unicorn/prefer-spread	array-from	Prefer the spread operator over `Array.from(…)`.	suggestion	spread	Use the spread operator.	4405	4420	;[...set]	end	150	16
 tests/rules/unicorn/prefer-spread/cases.ts:152:8	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.	suggestion	spread	Use the spread operator.	4456	4470	;[...values]	end	152	13
 tests/rules/unicorn/prefer-spread/cases.ts:157:2	unicorn/prefer-spread	for-of	Prefer the spread operator over this `for…of` loop.	fix	4551	4625	const result = [...source];	end	159	3
@@ -60,3 +58,7 @@ tests/rules/unicorn/prefer-spread/cases.ts:169:2	unicorn/prefer-spread	for-of	Pr
 tests/rules/unicorn/prefer-spread/cases.ts:184:2	unicorn/prefer-spread	for-of	Prefer the spread operator over this `for…of` loop.	end	187	3
 tests/rules/unicorn/prefer-spread/cases.ts:192:2	unicorn/prefer-spread	for-of	Prefer the spread operator over this `for…of` loop.	fix	5284	5371	const result = [...(/* keep */ source)];	end	194	3
 tests/rules/unicorn/prefer-spread/cases.ts:240:1	unicorn/prefer-spread	array-from	Prefer the spread operator over `Array.from(…)`.	suggestion	spread	Use the spread operator.	6243	6282	;[...new Set([semicolonCounter])]	end	240	40
+tests/rules/unicorn/prefer-spread/cases.ts:248:3	unicorn/prefer-spread	array-from	Prefer the spread operator over `Array.from(…)`.	suggestion	spread	Use the spread operator.	6646	6662	[...list]	end	248	19
+tests/rules/unicorn/prefer-spread/cases.ts:250:3	unicorn/prefer-spread	array-from	Prefer the spread operator over `Array.from(…)`.	suggestion	spread	Use the spread operator.	6710	6725	[...set]	end	250	18
+tests/rules/unicorn/prefer-spread/svelte/cases.svelte:4:3	unicorn/prefer-spread	for-of	Prefer the spread operator over this `for…of` loop.	fix	62	144	const copy: number[] = [...source];	end	6	4
+tests/rules/unicorn/prefer-spread/svelte/cases.svelte:14:3	unicorn/prefer-spread	for-of	Prefer the spread operator over this `for…of` loop.	fix	261	341	const own: number[] = [...source];	end	16	4

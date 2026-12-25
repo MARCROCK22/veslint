@@ -7,3 +7,8 @@ tests/rules/vue/require-typed-object-prop/cases.vue:8:16	vue/require-typed-objec
 tests/rules/vue/require-typed-object-prop/cases.vue:9:17	vue/require-typed-object-prop	expectedTypeAnnotation	Expected type annotation on object prop.
 tests/rules/vue/require-typed-object-prop/setup/cases.vue:2:18	vue/require-typed-object-prop	expectedTypeAnnotation	Expected type annotation on object prop.
 tests/rules/vue/require-typed-object-prop/setup/cases.vue:2:37	vue/require-typed-object-prop	expectedTypeAnnotation	Expected type annotation on object prop.
+tests/rules/vue/require-typed-object-prop/v10-14-file/cases.tsx:3:15	vue/require-typed-object-prop	expectedTypeAnnotation	Expected type annotation on object prop.
+tests/rules/vue/require-typed-object-prop/v10-14-file/cases.tsx:3:34	vue/require-typed-object-prop	expectedTypeAnnotation	Expected type annotation on object prop.
+tests/rules/vue/require-typed-object-prop/v10-14-tsx/cases.vue:3:15	vue/require-typed-object-prop	expectedTypeAnnotation	Expected type annotation on object prop.
+tests/rules/vue/require-typed-object-prop/v10-14-tsx/cases.vue:3:34	vue/require-typed-object-prop	expectedTypeAnnotation	Expected type annotation on object prop.
+tests/rules/vue/require-typed-object-prop/v10-14-tsx/cases.vue:3:47	vue/require-typed-object-prop	expectedTypeAnnotation	Expected type annotation on object prop.

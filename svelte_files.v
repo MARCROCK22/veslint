@@ -126,7 +126,7 @@ fn (mut p SvelteParsers) twin_code(src string, options svelte.ParseOptions) !(st
 fn svelte_report_positions(doc &svelte.Document, findings []rules.Finding, ends bool) ([]offsets.DisplayPos, []offsets.DisplayPos) {
 	mut starts := []offsets.DisplayPos{cap: findings.len}
 	mut end_positions := []offsets.DisplayPos{}
-	text_located := findings.filter(it.text_loc)
+	text_located := findings.filter(it.text_loc && !it.line_loc)
 	mut text_starts := []offsets.DisplayPos{}
 	mut text_ends := []offsets.DisplayPos{}
 	if text_located.len > 0 {
@@ -175,7 +175,7 @@ fn svelte_report_positions(doc &svelte.Document, findings []rules.Finding, ends 
 			next_half++
 			continue
 		}
-		if f.text_loc {
+		if f.text_loc && !f.line_loc {
 			starts << text_starts[next]
 			if ends {
 				end_positions << text_ends[next]

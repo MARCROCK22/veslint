@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { node_field, node_kind, node_parent, position_of }
 
-// Port of the `no-inner-declarations` rule of ESLint 10.15.0.
+// Port of the `no-inner-declarations` rule of ESLint 10.17.0.
 
 const nid_messages = {
 	'moveDeclToRoot': 'Move {{type}} declaration to {{body}} root.'
@@ -13,6 +13,9 @@ const nid_messages = {
 struct NidOptions {
 	both     bool
 	disallow bool // blockScopedFunctions: "disallow"
+	// script_in_program: the statements of a .svelte file's script are the Program's for the rule
+	// (svelte/no-inner-declarations); for ESLint's own their parent is the SvelteScriptElement.
+	script_in_program bool
 }
 
 fn nid_options(options []json2.Any) !NidOptions {
@@ -80,7 +83,8 @@ fn (mut c Checker) nid_lint(root C.vt_node, o NidOptions, mut stats Stats) ![]Fi
 				}
 			}
 		}
-		if nid_valid_parent(parent) {
+		if nid_valid_parent(parent)
+			&& (o.script_in_program || !c.is_svelte() || node_kind(parent) != 'program') {
 			continue
 		}
 		findings << Finding{

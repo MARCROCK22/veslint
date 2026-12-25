@@ -17,3 +17,6 @@ tests/rules/unicorn/no-array-method-this-argument/cases.ts:33:31	unicorn/no-arra
 tests/rules/unicorn/no-array-method-this-argument/cases.ts:34:31	unicorn/no-array-method-this-argument	error-prototype-method	Do not use the `this` argument in `Array#map()`.
 tests/rules/unicorn/no-array-method-this-argument/cases.ts:36:37	unicorn/no-array-method-this-argument	error-static-method	Do not use the `this` argument in `Array.from()`.
 tests/rules/unicorn/no-array-method-this-argument/cases.ts:37:40	unicorn/no-array-method-this-argument	error-static-method	Do not use the `this` argument in `Array.from()`.
+tests/rules/unicorn/no-array-method-this-argument/cases.ts:41:73	unicorn/no-array-method-this-argument	error-prototype-method	Do not use the `this` argument in `Array#map()`.
+tests/rules/unicorn/no-array-method-this-argument/cases.ts:42:74	unicorn/no-array-method-this-argument	error-static-method	Do not use the `this` argument in `Array.from()`.
+tests/rules/unicorn/no-array-method-this-argument/cases.ts:43:51	unicorn/no-array-method-this-argument	error-static-method	Do not use the `this` argument in `Array.fromAsync()`.

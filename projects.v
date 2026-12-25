@@ -15,7 +15,7 @@ import tsgo
 // instead of linting it.
 
 // TypeSource is where typescript-eslint gets the types of the files of a configuration
-// (createParseSettings of typescript-estree 8.72.2).
+// (createParseSettings of typescript-estree 8.77.0).
 enum TypeSource {
 	// veslint's own JSON configurations (with neither `projectService` nor `project`) and --rule:
 	// veslint gets the types as the project service does, so a file in no project is the project
@@ -149,14 +149,14 @@ fn (mut s ProjectSearch) program_has(tsconfig string, path string) !bool {
 				s.client.release_snapshot(previous)!
 			}
 		}
-		mut project := ''
+		mut project := u64(0)
 		for p in s.probe.projects {
 			if is_project_of(p, tsconfig) {
-				project = p.id
+				project = p.handle
 				break
 			}
 		}
-		if project == '' {
+		if project == 0 {
 			return error('tsconfig ${tsconfig} is not in the tsgo snapshot (projects: ${s.probe.projects.map(it.id)})')
 		}
 		mut keys := map[string]string{}
@@ -179,7 +179,7 @@ fn (mut s ProjectSearch) close() {
 
 // service_project ports how the project service finds the project of a file it opens
 // (tryFindDefaultConfiguredProjectForOpenScriptInfo of TypeScript 6.0.3's server, which
-// typescript-eslint 8.72.2 uses): the tsconfig veslint picked (the closest one) when its program
+// typescript-eslint 8.77.0 uses): the tsconfig veslint picked (the closest one) when its program
 // has the file; else one of the projects it references (recursively) whose root files have it;
 // else the same search from the next tsconfig.json up (forEachConfigFileLocation, which stops at
 // `root`, the tsconfigRootDir, when the file is under it, and at a node_modules directory). ''

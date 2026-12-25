@@ -13,10 +13,12 @@ import marcrock from '../../build/eval/spider-byte/node_modules/@marcrock22/esli
 import vueParser from '../../build/upstream/vue-deps/node_modules/vue-eslint-parser/dist/index.cjs';
 // eslint-plugin-svelte's rules that read types load TypeScript 6.0.3 (see the module).
 import './svelte/typescript6.mjs';
-// eslint-plugin-import-x 4.20.1 (build/upstream/import-x).
+// eslint-plugin-import-x 4.20.4 (build/upstream/import-x).
 import { importX } from './import_x_plugin.mjs';
 // eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y (build/upstream/react-plugins).
 import { reactPlugins } from './react_plugins.mjs';
+// @eslint/css 2.0.1 (build/upstream/css-deps).
+import css from '../../build/upstream/css-deps/node_modules/@eslint/css/dist/index.js';
 
 const { plugin: seyfert } = createRequire(import.meta.url)(
   '../../build/upstream/seyfert/node_modules/@slipher/eslint-plugin',
@@ -37,12 +39,16 @@ const root = import.meta.dirname;
 // of the packages in a node_modules do not count.
 // The options of the rules whose schema needs some (tests/rules/required_options.json).
 const required = JSON.parse(fs.readFileSync(path.join(root, 'required_options.json'), 'utf8'));
-const ported = fs
+const isCss = rule => rule.startsWith('css/');
+const all = fs
   .readdirSync(root, { recursive: true })
   .filter(file => path.basename(file) === 'expected.txt' && !file.split(path.sep).includes('node_modules'))
   .map(file => path.dirname(file))
   .sort();
+// The rules of @eslint/css are for the language css/css alone, and the others for JavaScript's.
+const ported = all.filter(rule => !isCss(rule));
 export default [
+  { files: ['**/cases.css'], plugins: { css }, language: 'css/css', rules: Object.fromEntries(all.filter(isCss).map(rule => [rule, 'error'])) },
   {
     files: ['**/cases.ts', '**/cases.tsx'],
     languageOptions: {
@@ -52,8 +58,8 @@ export default [
     plugins,
     rules: Object.fromEntries(ported.map(rule => [rule, required[rule] ? ['error', ...required[rule]] : 'error'])),
   },
-  // The .vue fixtures (of the vue/* rules), as a Vue project reads them: vue-eslint-parser 10.4.2 with
-  // typescript-eslint's parser and eslint-plugin-vue 10.12.1's processor.
+  // The .vue fixtures (of the vue/* rules), as a Vue project reads them: vue-eslint-parser 10.5.1 with
+  // typescript-eslint's parser and eslint-plugin-vue 10.14.0's processor.
   {
     files: ['**/cases.vue'],
     languageOptions: {
@@ -65,7 +71,7 @@ export default [
     rules: Object.fromEntries(ported.map(rule => [rule, required[rule] ? ['error', ...required[rule]] : 'error'])),
   },
   // The .svelte fixtures (of the svelte/* rules), as a Svelte project reads them: svelte-eslint-parser
-  // 1.10.1 with typescript-eslint's parser and eslint-plugin-svelte 3.24.1's processor.
+  // 1.13.0 with typescript-eslint's parser and eslint-plugin-svelte 3.24.1's processor.
   {
     files: ['**/cases.svelte'],
     languageOptions: {

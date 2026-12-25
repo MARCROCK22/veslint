@@ -238,3 +238,18 @@ async function forOfNot(source: number[], other: number[][]) {
 let semicolonCounter = 0
 semicolonCounter++
 Array.from(new Set([semicolonCounter])).forEach(item => item)
+
+// 81.0.2: an array-like that is not iterable cannot be spread.
+function copies81(like: ArrayLike<string>, either: Iterable<number> | ArrayLike<number>, list: NodeListOf<Element>, unknown: unknown, set: Set<number>) {
+	const object = { 0: 'a', length: 1 }, buffer = new ArrayBuffer(8);
+	return [
+		Array.from(like),
+		Array.from(either),
+		Array.from(list),
+		Array.from(unknown as ArrayLike<string>),
+		Array.from(set),
+		Array.from(object),
+		Array.from({ 0: 'a', length: 1 }),
+		Array.from(buffer as any),
+	];
+}

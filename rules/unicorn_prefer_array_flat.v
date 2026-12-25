@@ -5,7 +5,7 @@ import jsregexp
 import json2
 import time
 
-// Port of the `unicorn/prefer-array-flat` rule of eslint-plugin-unicorn 79.0.0, with its option
+// Port of the `unicorn/prefer-array-flat` rule of eslint-plugin-unicorn 81.0.2, with its option
 // and fix.
 
 const upaf_messages = {
@@ -134,6 +134,20 @@ fn (mut c Checker) upaf_cases(root C.vt_node, t &estree.EsTree, node int, functi
 	return cases
 }
 
+// upaf_has_explicit_callback_types ports hasExplicitCallbackTypes.
+fn upaf_has_explicit_callback_types(t &estree.EsTree, call int) bool {
+	arguments := t.list(call, .arguments) or { return false }
+	if arguments.len == 0 || t.typ(arguments[0]) != .arrow_function_expression {
+		return false
+	}
+	callback := arguments[0]
+	if t.node(callback, .type_parameters) != none || t.node(callback, .return_type) != none {
+		return true
+	}
+	return (t.list(callback, .params) or { []int{} }).any(t.node(it, .type_annotation) != none
+		|| (t.flag(it, .optional) or { false }))
+}
+
 fn (mut c Checker) lint_unicorn_prefer_array_flat(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut functions := upaf_options(c.rule_options(unicorn_prefer_array_flat))!
@@ -163,9 +177,11 @@ fn (mut c Checker) lint_unicorn_prefer_array_flat(root C.vt_node, abs_path strin
 					'description': found.description
 				}
 			}
-			// Don't fix if it has comments.
-			if tokens.comments_inside(t.nodes[node].start, t.nodes[node].end).len == tokens.comments_inside(t.nodes[array].start,
-				t.nodes[array].end).len {
+			// Don't fix if it has comments, or if explicit types of the call or the callback can make
+			// the original result wider than `.flat()` infers.
+			if !unb_has_type_arguments(t, node) && !upaf_has_explicit_callback_types(t, node)
+				&& tokens.comments_inside(t.nodes[node].start, t.nodes[node].end).len == tokens.comments_inside(t.nodes[array].start,
+					t.nodes[array].end).len {
 				mut fixed := '${c.un_member_object_text(t, tokens, array, node)}${if found.optional {
 					'?'
 				} else {

@@ -4,7 +4,7 @@ import json2
 import vue
 import time
 
-// Port of the `vue/v-for-delimiter-style` rule of eslint-plugin-vue 10.12.1 (option "in", the
+// Port of the `vue/v-for-delimiter-style` rule of eslint-plugin-vue 10.14.0 (option "in", the
 // default, or "of"): a VForExpression whose delimiter (the first token after its last alias that is
 // not a punctuator) is the other one, fixed by replacing it.
 

@@ -3,7 +3,7 @@ module rules
 import jsregexp
 import time
 
-// Port of the `ban-tslint-comment` rule of typescript-eslint 8.72.2, with its fix. The regular
+// Port of the `ban-tslint-comment` rule of typescript-eslint 8.77.0, with its fix. The regular
 // expression runs on the UTF-16 units of the comments, as in JavaScript.
 
 const btslc_messages = {
@@ -20,9 +20,8 @@ fn (mut c Checker) lint_ban_tslint_comment(root C.vt_node, abs_path string, mut 
 	}
 	enable_disable := jsregexp.js_regex_new(r'^\s*tslint:(enable|disable)(?:-(line|next-line))?(:|\s|$)',
 		'')!
-	tokens := c.source_tokens(root)
 	mut checked := 0
-	for comment in tokens.comments {
+	for comment in c.file_comments(root) {
 		checked++
 		value := if comment.kind == .block_comment {
 			c.src[comment.start + 2..comment.end - 2]

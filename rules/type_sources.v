@@ -70,28 +70,28 @@ mut:
 	sources  []TypeSource
 }
 
-const source_kind_constructor = u32(178)
-const source_kind_property_signature = u32(173)
-const source_kind_index_signature = u32(183)
-const source_kind_type_literal = u32(189)
-const source_kind_array_type = u32(190)
-const source_kind_tuple_type = u32(191)
-const source_kind_optional_type = u32(192)
-const source_kind_rest_type = u32(193)
-const source_kind_union_type = u32(194)
-const source_kind_intersection_type = u32(195)
-const source_kind_infer_type = u32(197)
-const source_kind_type_operator = u32(200)
-const source_kind_mapped_type = u32(202)
-const source_kind_named_tuple_member = u32(204)
-const source_kind_intrinsic_keyword = u32(141)
+const source_kind_constructor = u32(177)
+const source_kind_property_signature = u32(172)
+const source_kind_index_signature = u32(182)
+const source_kind_type_literal = u32(188)
+const source_kind_array_type = u32(189)
+const source_kind_tuple_type = u32(190)
+const source_kind_optional_type = u32(191)
+const source_kind_rest_type = u32(192)
+const source_kind_union_type = u32(193)
+const source_kind_intersection_type = u32(194)
+const source_kind_infer_type = u32(196)
+const source_kind_type_operator = u32(199)
+const source_kind_mapped_type = u32(201)
+const source_kind_named_tuple_member = u32(203)
+const source_kind_intrinsic_keyword = u32(140)
 
 // Type nodes whose type is never a conditional type, an array, a tuple or an object type literal,
 // whatever the type arguments: the keywords (any, unknown, string, number, bigint, boolean, symbol,
 // void, undefined, never, object), a literal type, a template literal type, a function type and a
 // constructor type.
-const source_kinds_without_parts = [u32(132), 159, 154, 150, 163, 135, 155, 115, 157, 146, 151,
-	203, 205, 186, 187]
+const source_kinds_without_parts = [u32(132), 158, 153, 149, 162, 135, 154, 115, 156, 145, 150,
+	202, 204, 185, 186]
 
 const source_symbol_flag_type_parameter = u32(262144)
 const source_symbol_flag_type_alias = u32(524288)
@@ -636,7 +636,7 @@ fn branch_names(tree tsgo.AstTree, start int, mut name_handles []string, depth i
 	}
 }
 
-const source_kind_indexed_access_type = u32(201)
+const source_kind_indexed_access_type = u32(200)
 const source_type_flag_index = u32(2097152)
 
 // alias_container_env is the environment the type literal or mapped type node `container` is

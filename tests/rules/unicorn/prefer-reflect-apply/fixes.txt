@@ -14,3 +14,4 @@ tests/rules/unicorn/prefer-reflect-apply/cases.ts:17:1	unicorn/prefer-reflect-ap
 tests/rules/unicorn/prefer-reflect-apply/cases.ts:19:1	unicorn/prefer-reflect-apply	prefer-reflect-apply	Prefer `Reflect.apply()` over `Function#apply()`.	fix	633	666	Reflect.apply((maybe?.method)!, null, [1])	end	19	34
 tests/rules/unicorn/prefer-reflect-apply/cases.ts:21:9	unicorn/prefer-reflect-apply	prefer-reflect-apply	Prefer `Reflect.apply()` over `Function#apply()`.	fix	708	734	Reflect.apply(foo, null, arguments)	end	21	35
 tests/rules/unicorn/prefer-reflect-apply/cases.ts:23:27	unicorn/prefer-reflect-apply	prefer-reflect-apply	Prefer `Reflect.apply()` over `Function#apply()`.	fix	764	784	Reflect.apply(foo, null, [1])	end	23	47
+tests/rules/unicorn/prefer-reflect-apply/cases.ts:47:2	unicorn/prefer-reflect-apply	prefer-reflect-apply	Prefer `Reflect.apply()` over `Function#apply()`.	fix	1508	1537	Reflect.apply((maybe81?.f)!, null, [])	end	47	31

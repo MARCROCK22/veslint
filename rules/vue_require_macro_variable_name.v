@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/require-macro-variable-name` rule of eslint-plugin-vue 10.12.1 (options: the
+// Port of the `vue/require-macro-variable-name` rule of eslint-plugin-vue 10.14.0 (options: the
 // name for `defineProps` (`props`), `defineEmits` (`emit`), `defineSlots` and `useSlots`
 // (`slots`), `useAttrs` (`attrs`)): a variable of `<script setup>` initialized with one of those
 // calls (or `withDefaults`, as `defineProps`) under another name, with the suggestion that

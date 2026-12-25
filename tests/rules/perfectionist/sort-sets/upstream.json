@@ -1,4 +1,4 @@
-{"rule": "perfectionist/sort-sets", "upstream": "eslint-plugin-perfectionist v5.13.0", "files": ["test/rules/sort-sets.test.ts"],
+{"rule": "perfectionist/sort-sets", "upstream": "eslint-plugin-perfectionist v5.14.0", "files": ["test/rules/sort-sets.test.ts"],
 "messages": {"missedSpacingBetweenSetsMembers":"Missed spacing between \"{{left}}\" and \"{{right}}\".","extraSpacingBetweenSetsMembers":"Extra spacing between \"{{left}}\" and \"{{right}}\".","unexpectedSetsGroupOrder":"Expected \"{{right}}\" ({{rightGroup}}) to come before \"{{left}}\" ({{leftGroup}}).","unexpectedSetsOrder":"Expected \"{{right}}\" to come before \"{{left}}\"."},
 "cases": [
 {"id":"sort-sets/v0","kind":"valid","code":"new Set[0]([\n  b,\n  a,\n])","options":[{"type":"alphabetical","order":"asc"}],"file":"file.ts","tsconfig":null},

@@ -5,7 +5,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `vue/no-restricted-props` rule of eslint-plugin-vue 10.12.1 (options: prop names
+// Port of the `vue/no-restricted-props` rule of eslint-plugin-vue 10.14.0 (options: prop names
 // or `{name, message, suggest}`; a `/…/` name is a regular expression): a restricted prop of the
 // options or of defineProps, with a suggestion to rename it (and its withDefaults and destructure
 // keys) when `suggest` is given.

@@ -8,3 +8,4 @@ tests/rules/unicorn/prefer-node-protocol/cases.ts:8:23	unicorn/prefer-node-proto
 tests/rules/unicorn/prefer-node-protocol/cases.ts:11:39	unicorn/prefer-node-protocol	prefer-node-protocol	Prefer `node:util` over `util`.	fix	363	363	node:	end	11	45
 tests/rules/unicorn/prefer-node-protocol/cases.ts:12:24	unicorn/prefer-node-protocol	prefer-node-protocol	Prefer `node:crypto` over `crypto`.	fix	395	395	node:	end	12	32
 tests/rules/unicorn/prefer-node-protocol/cases.ts:13:20	unicorn/prefer-node-protocol	prefer-node-protocol	Prefer `node:zlib` over `zlib`.	fix	425	425	node:	end	13	26
+tests/rules/unicorn/prefer-node-protocol/cases.ts:19:25	unicorn/prefer-node-protocol	prefer-node-protocol	Prefer `node:zlib` over `zlib`.	fix	615	615	node:	end	19	31

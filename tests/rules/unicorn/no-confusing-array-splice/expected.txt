@@ -1,0 +1,58 @@
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:10:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:11:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:12:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:13:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:14:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:15:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:16:9	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:17:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:18:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:19:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:20:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:21:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:22:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:23:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:24:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:25:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:26:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:27:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:28:11	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:29:21	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:30:23	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:31:20	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:32:24	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:33:22	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:34:24	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:35:24	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:36:27	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:36:50	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:37:43	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:40:16	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:44:11	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:51:14	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:52:14	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:53:21	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `toSpliced()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:58:7	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:59:7	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:60:7	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:61:7	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:62:7	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:63:7	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:64:11	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:65:14	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/cases.ts:66:11	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `toSpliced()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:3:10	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:4:10	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:9:9	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:10:22	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:13:17	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:13:48	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:14:32	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:14:57	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:15:12	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:15:43	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.
+tests/rules/unicorn/no-confusing-array-splice/svelte/cases.svelte:16:8	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/vue/cases.vue:3:8	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/vue/cases.vue:4:8	unicorn/no-confusing-array-splice	insert-at-negative-one	Avoid using `splice()` to insert at `-1`.
+tests/rules/unicorn/no-confusing-array-splice/vue/cases.vue:8:7	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `splice()`.
+tests/rules/unicorn/no-confusing-array-splice/vue/cases.vue:9:20	unicorn/no-confusing-array-splice	replace-one-element	Prefer a direct element replacement instead of `toSpliced()`.

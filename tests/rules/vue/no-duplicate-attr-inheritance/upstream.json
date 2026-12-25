@@ -1,4 +1,4 @@
-{"rule": "vue/no-duplicate-attr-inheritance", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-duplicate-attr-inheritance.test.ts"],
+{"rule": "vue/no-duplicate-attr-inheritance", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-duplicate-attr-inheritance.test.ts"],
 "messages": {"noDuplicateAttrInheritance":"Set \"inheritAttrs\" to false."},
 "cases": [
 {"id":"no-duplicate-attr-inheritance/v0","kind":"valid","code":"<template><div><div></div></div></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":true,"script":"none"},

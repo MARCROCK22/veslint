@@ -1,0 +1,1 @@
+<button onclick={function (e?: Event) { return e }}></button>

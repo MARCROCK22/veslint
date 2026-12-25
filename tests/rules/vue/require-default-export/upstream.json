@@ -1,4 +1,4 @@
-{"rule": "vue/require-default-export", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-default-export.test.ts"],
+{"rule": "vue/require-default-export", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-default-export.test.ts"],
 "messages": {"missing":"Missing default export.","mustBeDefaultExport":"Component must be the default export."},
 "cases": [
 {"id":"require-default-export/v0","kind":"valid","code":"\n      <template>Without script</template>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

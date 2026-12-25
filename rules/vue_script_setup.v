@@ -4,7 +4,7 @@ import estree
 import treesitter { node_end }
 import tsgo { TypeResponse }
 
-// defineScriptSetupVisitor of eslint-plugin-vue 10.12.1's lib/utils/index.ts: the compiler
+// defineScriptSetupVisitor of eslint-plugin-vue 10.14.0's lib/utils/index.ts: the compiler
 // macros of `<script setup>` and what they define (getComponentPropsFromDefineProps,
 // getComponentEmitsFromDefineEmits, getComponentModelFromDefineModel, and the type-based
 // declarations of lib/utils/ts-utils: flattenTypeNodes, extractRuntimeProps, extractRuntimeEmits,

@@ -1,4 +1,4 @@
-{"rule": "vue/no-restricted-block", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-restricted-block.test.ts"],
+{"rule": "vue/no-restricted-block", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-restricted-block.test.ts"],
 "messages": {"restrictedBlock":"{{message}}"},
 "cases": [
 {"id":"no-restricted-block/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020},"sfc":true,"script":"none"},

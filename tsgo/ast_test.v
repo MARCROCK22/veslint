@@ -14,7 +14,7 @@ fn test_source_file_ast_names_nodes_that_tsgo_accepts() {
 	}
 	_ = client.initialize() or { panic(err) }
 	snap := client.create_snapshot([os.join_path(dir, 'tsconfig.json')]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	ast := client.source_file_ast(snap.snapshot, project, file) or { panic(err) }
 	assert path_key(ast.path) == path_key(file)
 	assert ast.nodes > 10
@@ -99,9 +99,9 @@ fn assert_protocol_error(data string) {
 // AstTree follows TypeScript's forEachChild (modifiers and tokens included, NodeList elements
 // inlined, JSDoc apart), with parents, identifier texts, children by property, NodeFlags,
 // getText() and handles tsgo accepts, also in a lib file. ast_walk_expected is the output of
-// forEachChild over the same file with typescript/sync (7.1.0-beta): `index kind parent=… text
+// forEachChild over the same file with typescript/sync (7.1.2): `index kind parent=… text
 // jsdoc=…`. Since 7.1 the types of `implements` and of an interface's `extends` are TypeReferences
-// (185), and only a class's `extends` has an ExpressionWithTypeArguments (235).
+// (184), and only a class's `extends` has an ExpressionWithTypeArguments (234).
 fn test_ast_tree_navigation_matches_for_each_child() {
 	dir := os.join_path(os.temp_dir(), 'veslint-ast-${os.getpid()}')
 	os.mkdir_all(dir) or { panic(err) }
@@ -119,7 +119,7 @@ fn test_ast_tree_navigation_matches_for_each_child() {
 	}
 	_ = client.initialize() or { panic(err) }
 	snap := client.create_snapshot([os.join_path(dir, 'tsconfig.json')]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	ast := client.source_file_ast(snap.snapshot, project, file) or { panic(err) }
 	tree := ast.tree
 	mut lines := []string{}
@@ -165,10 +165,10 @@ fn test_ast_tree_navigation_matches_for_each_child() {
 	// JSDoc: the tags of a comment, their name and the texts and links of their comment.
 	assert tree.node_jsdocs(108) == [114]
 	tags := tree.node_children(tree.node_child(114, 'tags'))
-	assert tags == [117] && tree.node_kind(117) == 326 // JSDocDeprecatedTag
+	assert tags == [117] && tree.node_kind(117) == 325 // JSDocDeprecatedTag
 	assert tree.node_text(tree.node_child(117, 'tagName')) == 'deprecated'
 	parts := tree.node_children(tree.node_child(117, 'comment'))
-	assert parts.map(tree.node_kind(it)) == [u32(317), 320, 317, 321, 317]
+	assert parts.map(tree.node_kind(it)) == [u32(316), 319, 316, 320, 316]
 	assert parts.map(tree.node_text(it)) == ['Use ', '', ' or ', '| the items', '.']
 	assert tree.node_text(tree.node_child(124, 'name')) == 'items'
 	assert tree.node_children(tree.node_child(114, 'comment')).len == 0
@@ -183,8 +183,8 @@ fn test_ast_tree_navigation_matches_for_each_child() {
 	assert tree.node_token(137) == 0
 	// Handles: tsgo accepts them and they name the same node.
 	handle := tree.node_handle(24)
-	assert handle == '24.265.${tree.path}'
-	assert handle_index(handle) == 24 && handle_kind(handle) == 265 && handle_path(handle) == tree.path
+	assert handle == '24.264.#${tree.source_id}.${tree.path}'
+	assert handle_index(handle) == 24 && handle_kind(handle) == 264 && handle_path(handle) == tree.path
 	// The symbol of `Array` is declared in lib.es5.d.ts, which can be navigated too.
 	symbols := client.symbols_at_locations(snap.snapshot, project, [tree.node_handle(83)]) or {
 		panic(err)
@@ -196,7 +196,7 @@ fn test_ast_tree_navigation_matches_for_each_child() {
 		panic(err)
 	}
 	index := handle_index(declaration)
-	assert lib.node_kind(index) == 266 // InterfaceDeclaration
+	assert lib.node_kind(index) == 265 // InterfaceDeclaration
 	assert lib.node_parent(index) == 1
 	assert lib.node_text(lib.node_child(index, 'name')) == 'Array'
 	assert lib.node_source_text(index).starts_with('interface Array<T> {\n    /**')
@@ -207,7 +207,7 @@ fn test_ast_tree_navigation_matches_for_each_child() {
 	// A method signature of that interface: tsgo types it and gives its signature.
 	mut push := 0
 	for member in lib.node_children(index) {
-		if lib.node_kind(member) == 175 && lib.node_text(lib.node_child(member, 'name')) == 'push' {
+		if lib.node_kind(member) == 174 && lib.node_text(lib.node_child(member, 'name')) == 'push' {
 			push = member
 			break
 		}
@@ -264,121 +264,121 @@ import {} from './walk' with { type: 'json' };
 import {} from './walk' assert { type: 'json' };
 "
 
-const ast_walk_expected = '1 308 parent=0
-  3 268 parent=1 jsdoc=21
+const ast_walk_expected = '1 307 parent=0
+  3 267 parent=1 jsdoc=21
     5 94 parent=3
     6 79 parent=3 Color
-    8 307 parent=3 jsdoc=11
+    8 306 parent=3 jsdoc=11
       9 79 parent=8 Red
       10 10 parent=8
-    18 307 parent=3
+    18 306 parent=3
       19 79 parent=18 Blue
       20 10 parent=18
-  24 265 parent=1
+  24 264 parent=1
     25 79 parent=24 Box
-    27 176 parent=24
-      29 172 parent=27
+    27 175 parent=24
+      29 171 parent=27
         30 79 parent=29 logged
       31 125 parent=27
       32 79 parent=27 make
-      34 171 parent=27
+      34 170 parent=27
         35 79 parent=34 this
         36 115 parent=34
-      37 171 parent=27
+      37 170 parent=27
         38 25 parent=37
         39 79 parent=37 sizes
-        40 190 parent=37
-          41 150 parent=40
-      42 185 parent=27
+        40 189 parent=37
+          41 149 parent=40
+      42 184 parent=27
         43 79 parent=42 Box
-      44 243 parent=27
-        46 255 parent=44
-          47 216 parent=46
+      44 242 parent=27
+        46 254 parent=44
+          47 215 parent=46
             48 79 parent=47 Box
-    50 174 parent=24
+    50 173 parent=24
       51 80 parent=50 #secret
-      52 220 parent=50
-        54 243 parent=52
-    56 174 parent=24
+      52 219 parent=50
+        54 242 parent=52
+    56 173 parent=24
       58 137 parent=56
       59 79 parent=56 tag
       60 57 parent=56
-      61 154 parent=56
-  62 267 parent=1
+      61 153 parent=56
+  62 266 parent=1
     63 79 parent=62 Pair
-    65 170 parent=62
+    65 169 parent=62
       66 79 parent=65 A
-      67 154 parent=65
-    68 170 parent=62
+      67 153 parent=65
+    68 169 parent=62
       69 79 parent=68 B
-      70 150 parent=68
-    71 191 parent=62
-      73 185 parent=71
+      70 149 parent=68
+    71 190 parent=62
+      73 184 parent=71
         74 79 parent=73 A
-      75 185 parent=71
+      75 184 parent=71
         76 79 parent=75 B
-  77 245 parent=1
-    78 263 parent=77
-      80 262 parent=78
+  77 244 parent=1
+    78 262 parent=77
+      80 261 parent=78
         81 79 parent=80 items
-        82 185 parent=80
+        82 184 parent=80
           83 79 parent=82 Array
-          85 154 parent=82
-        86 211 parent=80
-  88 245 parent=1
-    89 263 parent=88
-      91 262 parent=89
+          85 153 parent=82
+        86 210 parent=80
+  88 244 parent=1
+    89 262 parent=88
+      91 261 parent=89
         92 79 parent=91 definite
         93 53 parent=91
-        94 150 parent=91
-  95 264 parent=1
+        94 149 parent=91
+  95 263 parent=1
     97 137 parent=95
     98 79 parent=95 logged
-    100 171 parent=95
+    100 170 parent=95
       101 79 parent=100 value
-      102 159 parent=100
-    103 171 parent=95
+      102 158 parent=100
+    103 170 parent=95
       104 79 parent=103 context
       105 57 parent=103
-      106 159 parent=103
+      106 158 parent=103
     107 115 parent=95
-  108 264 parent=1 jsdoc=114
+  108 263 parent=1 jsdoc=114
     110 137 parent=108
     111 79 parent=108 legacy
     113 115 parent=108
-  127 266 parent=1
+  127 265 parent=1
     128 79 parent=127 Named
-    130 300 parent=127
-      132 185 parent=130
+    130 299 parent=127
+      132 184 parent=130
         133 79 parent=132 Iterable
-        135 154 parent=132
-  137 265 parent=1
+        135 153 parent=132
+  137 264 parent=1
     139 137 parent=137
     140 79 parent=137 Derived
-    142 300 parent=137
-      144 235 parent=142
+    142 299 parent=137
+      144 234 parent=142
         145 79 parent=144 Array
-        147 154 parent=144
-    148 300 parent=137
-      150 185 parent=148
+        147 153 parent=144
+    148 299 parent=137
+      150 184 parent=148
         151 79 parent=150 Named
-      152 185 parent=148
+      152 184 parent=148
         153 79 parent=152 ArrayLike
-        155 154 parent=152
-  157 274 parent=1
-    158 275 parent=157
-      159 277 parent=158
+        155 153 parent=152
+  157 273 parent=1
+    158 274 parent=157
+      159 276 parent=158
     161 10 parent=157
-    162 302 parent=157
-      164 303 parent=162
+    162 301 parent=157
+      164 302 parent=162
         165 79 parent=164 type
         166 10 parent=164
-  167 274 parent=1
-    168 275 parent=167
-      169 277 parent=168
+  167 273 parent=1
+    168 274 parent=167
+      169 276 parent=168
     171 10 parent=167
-    172 302 parent=167
-      174 303 parent=172
+    172 301 parent=167
+      174 302 parent=172
         175 79 parent=174 type
         176 10 parent=174
   177 1 parent=1'
@@ -413,7 +413,7 @@ fn test_nodes_at_ranges_finds_what_the_source_file_ast_finds() {
 	}
 	_ = client.initialize() or { panic(err) }
 	snap := client.create_snapshot([os.join_path(dir, 'tsconfig.json')]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	mut unordered := 0
 	for name, _ in files {
 		file := os.join_path(dir, name)
@@ -436,10 +436,10 @@ fn test_nodes_at_ranges_finds_what_the_source_file_ast_finds() {
 		}
 		// Past the end of the file.
 		ranges << [1_000_000, 1_000_001, 0]
-		path, nodes := client.nodes_at_ranges(snap.snapshot, project, file, ranges) or {
+		path, source_id, nodes := client.nodes_at_ranges(snap.snapshot, project, file, ranges) or {
 			panic(err)
 		}
-		assert path == ast.path
+		assert path == ast.path && source_id == ast.source_id
 		assert nodes.len == ranges.len / 3
 		mut found := 0
 		for i, node in nodes {
@@ -454,7 +454,7 @@ fn test_nodes_at_ranges_finds_what_the_source_file_ast_finds() {
 		assert found > 10
 	}
 	assert unordered > 0
-	if _, _ := client.nodes_at_ranges(snap.snapshot, project, os.join_path(dir, 'none.ts'),
+	if _, _, _ := client.nodes_at_ranges(snap.snapshot, project, os.join_path(dir, 'none.ts'),
 		[0, 1, 0])
 	{
 		assert false, 'a file the program does not have'

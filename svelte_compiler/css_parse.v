@@ -91,7 +91,7 @@ fn js_trim_end_len(s string) int {
 fn (mut p CssParser) read_body(finished fn (p &CssParser) bool) ![]int {
 	mut children := []int{}
 	for {
-		p.allow_comment_or_whitespace()!
+		p.allow_comment_or_whitespace_at_top()!
 		if finished(p) {
 			break
 		}
@@ -182,7 +182,8 @@ fn (mut p CssParser) read_selector(inside_pseudo_class bool) !int {
 		} else if p.eat('*', false)! {
 			mut name := '*'
 			if p.eat('|', false)! {
-				name = p.read_identifier()!
+				// * is the namespace (no visitor looks at it).
+				name = if p.eat('*', false)! { '*' } else { p.read_identifier()! }
 			}
 			p.push_selector(rel, p.simple('TypeSelector', name, start))
 		} else if p.eat('#', false)! {
@@ -193,13 +194,14 @@ fn (mut p CssParser) read_selector(inside_pseudo_class bool) !int {
 			p.push_selector(rel, p.simple('ClassSelector', name, start))
 		} else if p.eat('::', false)! {
 			name := p.read_identifier()!
-			sel := p.simple('PseudoElementSelector', name, start)
-			p.push_selector(rel, sel)
+			mut args := -1
 			if p.eat('(', false)! {
-				p.read_selector_list(true)!
+				args = p.read_selector_list(true)!
 				p.eat(')', true)!
-				p.t.nodes[sel].end = p.index
 			}
+			sel := p.simple('PseudoElementSelector', name, start)
+			p.t.set_node(sel, .args, args)
+			p.push_selector(rel, sel)
 		} else if p.eat(':', false)! {
 			name := p.read_identifier()!
 			mut args := -1
@@ -254,7 +256,7 @@ fn (mut p CssParser) read_selector(inside_pseudo_class bool) !int {
 		} else if p.combinator_len(p.index) == 0 {
 			mut name := p.read_identifier()!
 			if p.eat('|', false)! {
-				name = p.read_identifier()!
+				name = if p.eat('*', false)! { '*' } else { p.read_identifier()! }
 			}
 			p.push_selector(rel, p.simple('TypeSelector', name, start))
 		}
@@ -349,7 +351,7 @@ fn (p &CssParser) percentage_len() int {
 }
 
 // nth_of_len is
-// /(even|odd|\+?(\d+|\d*n(\s*[+-]\s*\d+)?)|-\d*n(\s*\+\s*\d+))((?=\s*[,)])|\s+of\s+)/y.
+// /(even|odd|[+-]?(\d+|\d*[nN](\s*[+-]\s*\d+)?))((?=\s*[,)])|\s+of(\s+|(?=[.#[*:&])))/y.
 fn (p &CssParser) nth_of_len() int {
 	s := p.src
 	start := p.index
@@ -359,39 +361,25 @@ fn (p &CssParser) nth_of_len() int {
 			heads << start + kw.len
 		}
 	}
-	// \+?(\d+|\d*n(\s*[+-]\s*\d+)?)
+	// [+-]?(\d+|\d*[nN](\s*[+-]\s*\d+)?)
 	mut i := start
-	if i < s.len && s[i] == `+` {
+	if i < s.len && (s[i] == `+` || s[i] == `-`) {
 		i++
 	}
 	mut j := i
 	for j < s.len && s[j] >= `0` && s[j] <= `9` {
 		j++
 	}
-	// The alternatives in order: \d+ first (backtracking may then try \d*n…).
+	// The alternatives in order: \d+ first (backtracking may then try \d*[nN]…).
 	if j > i {
 		heads << j
 	}
-	if j < s.len && s[j] == `n` {
-		mut k := j + 1
-		heads << nth_offset(s, k, `+`, `-`) or { k }
+	if j < s.len && (s[j] == `n` || s[j] == `N`) {
 		// (…)? is greedy: with the offset first, then without.
-		if off := nth_offset(s, k, `+`, `-`) {
-			_ = off
-			heads << k
+		if off := nth_offset(s, j + 1) {
+			heads << off
 		}
-	}
-	// -\d*n(\s*\+\s*\d+)
-	if start < s.len && s[start] == `-` {
-		mut k := start + 1
-		for k < s.len && s[k] >= `0` && s[k] <= `9` {
-			k++
-		}
-		if k < s.len && s[k] == `n` {
-			if off := nth_offset(s, k + 1, `+`, `+`) {
-				heads << off
-			}
-		}
+		heads << j + 1
 	}
 	for h in heads {
 		if t := nth_tail(s, h) {
@@ -401,13 +389,13 @@ fn (p &CssParser) nth_of_len() int {
 	return 0
 }
 
-// nth_offset matches \s*[ab]\s*\d+ at i.
-fn nth_offset(s string, i int, a u8, b u8) ?int {
+// nth_offset matches \s*[+-]\s*\d+ at i.
+fn nth_offset(s string, i int) ?int {
 	mut k := i
 	for k < s.len && is_js_space(s, k) {
 		k += js_space_len(s, k)
 	}
-	if k >= s.len || (s[k] != a && s[k] != b) {
+	if k >= s.len || (s[k] != `+` && s[k] != `-`) {
 		return none
 	}
 	k++
@@ -424,7 +412,7 @@ fn nth_offset(s string, i int, a u8, b u8) ?int {
 	return k
 }
 
-// nth_tail matches ((?=\s*[,)])|\s+of\s+) at i: the end of the match.
+// nth_tail matches ((?=\s*[,)])|\s+of(\s+|(?=[.#[*:&]))) at i: the end of the match.
 fn nth_tail(s string, i int) ?int {
 	mut k := i
 	for k < s.len && is_js_space(s, k) {
@@ -439,7 +427,7 @@ fn nth_tail(s string, i int) ?int {
 		for m < s.len && is_js_space(s, m) {
 			m += js_space_len(s, m)
 		}
-		if m > w {
+		if m > w || (m < s.len && s[m] in [`.`, `#`, `[`, `*`, `:`, `&`]) {
 			return m
 		}
 	}
@@ -552,19 +540,12 @@ fn (mut p CssParser) read_value() !string {
 			in_url = false
 		} else if quote == 0 && (c == `"` || c == `'`) {
 			quote = c
-		} else if c == `(` && value.len >= 3 && value[value.len - 3..].bytestr() == 'url' {
+		} else if c == `(` && value.len >= 3 && value[value.len - 3..].bytestr().to_lower() == 'url' {
 			in_url = true
 		} else if (c == `;` || c == `{` || c == `}`) && !in_url && quote == 0 {
 			return value.bytestr().trim_space()
 		} else if c == `/` && !in_url && quote == 0 && p.index + 1 < s.len && s[p.index + 1] == `*` {
-			p.index += 2
-			for p.index < s.len {
-				if s[p.index] == `*` && p.index + 1 < s.len && s[p.index + 1] == `/` {
-					p.index += 2
-					break
-				}
-				p.index++
-			}
+			p.read_comment()!
 			continue
 		}
 		value << c
@@ -628,7 +609,16 @@ fn (mut p CssParser) read_identifier() !string {
 				} else if k < s.len && is_js_space(s, k) {
 					k += js_space_len(s, k)
 				}
-				identifier << utf8_encode(cp).bytes()
+				if cp > 0x10ffff {
+					// String.fromCodePoint throws: an error without code nor position.
+					return css_error(Diag{ message: 'Invalid code point ${cp}' }, no_pos)
+				}
+				// An escaped backslash stays escaped.
+				character := rune(cp).str()
+				if character == '\\' {
+					identifier << `\\`
+				}
+				identifier << character.bytes()
 				p.index = k
 			} else {
 				identifier << `\\`
@@ -667,25 +657,30 @@ fn is_hex_digit(c u8) bool {
 	return (c >= `0` && c <= `9`) || (c >= `a` && c <= `f`) || (c >= `A` && c <= `F`)
 }
 
-fn utf8_encode(cp u32) string {
-	if cp == 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff) {
-		// String.fromCodePoint throws for > 0x10ffff; a lone surrogate stays as is.
-		return rune(cp).str()
-	}
-	return rune(cp).str()
-}
-
 fn (mut p CssParser) allow_comment_or_whitespace() ! {
 	p.allow_whitespace()
-	for p.match_('/*') || p.match_('<!--') {
-		if p.eat('/*', false)! {
-			p.read_until('*/')!
-			p.eat('*/', true)!
-		}
-		if p.eat('<!--', false)! {
-			p.read_until('-->')!
-			p.eat('-->', true)!
+	for p.match_('/*') {
+		p.read_comment()!
+		p.allow_whitespace()
+	}
+}
+
+// allow_comment_or_whitespace_at_top also skips `<!--` and `-->`: they are not comments in CSS
+// but single tokens, ignored at the top level of a style sheet and only there.
+fn (mut p CssParser) allow_comment_or_whitespace_at_top() ! {
+	p.allow_whitespace()
+	for {
+		if p.match_('/*') {
+			p.read_comment()!
+		} else if !p.eat('<!--', false)! && !p.eat('-->', false)! {
+			break
 		}
 		p.allow_whitespace()
 	}
+}
+
+fn (mut p CssParser) read_comment() ! {
+	p.eat('/*', true)!
+	p.read_until('*/')!
+	p.eat('*/', true)!
 }

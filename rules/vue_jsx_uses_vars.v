@@ -2,7 +2,7 @@ module rules
 
 import treesitter { named_children, node_end, node_field, node_kind, node_start }
 
-// Port of the `vue/jsx-uses-vars` rule of eslint-plugin-vue 10.12.1 (no options): it reports
+// Port of the `vue/jsx-uses-vars` rule of eslint-plugin-vue 10.14.0 (no options): it reports
 // nothing; its JSXOpeningElement listener marks the variable named by the element (the
 // leftmost object of a member name) as used (sourceCode.markVariableAsUsed), which other rules
 // read (no-unused-vars). veslint marks it when it builds the scopes of a file this rule runs on

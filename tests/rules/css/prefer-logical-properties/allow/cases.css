@@ -1,0 +1,14 @@
+a { margin-left: 1px; margin-inline-start: 1px; }
+a { left: 0; right: 0; top: 0; bottom: 0; }
+a { width: 10px; height: 10vh; min-width: 1vw; max-height: 1VW; }
+a { padding-left: 1px; PADDING-RIGHT: 1px; border-left: 1px solid; border-top-left-radius: 1px; }
+a { text-align: left; text-align: right; text-align: center; float: left; clear: right; resize: vertical; }
+a { caption-side: bottom; text-align: LEFT; overflow-x: auto; overscroll-behavior-y: none; }
+a { transition: margin-left 1s; contain-intrinsic-width: 1px; scroll-margin-left: 1px; }
+a { width: calc(10vw + 10vh); font-size: 1vi; margin: 1svh 1dvw 1lvh 1vmin; }
+@media (min-width: 10vw) { a { margin-top: 1px !important; } }
+@page { margin-left: 1cm; }
+@font-face { width: 1px }
+a { & b { margin-bottom: 1px; } }
+:root { --left: 1vw; }
+/* 😀 */ a { content: "😀"; left: 1vh; } b { right: 2px; }

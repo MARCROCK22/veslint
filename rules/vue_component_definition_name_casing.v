@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/component-definition-name-casing` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/component-definition-name-casing` rule of eslint-plugin-vue 10.14.0 (option
 // "PascalCase", the default, or "kebab-case"): the name of `x.component('name', {…})`, of the
 // `name` option of a Vue object and of the `name` of `defineOptions`, when it is a string not in
 // that case, with the fix that converts it.

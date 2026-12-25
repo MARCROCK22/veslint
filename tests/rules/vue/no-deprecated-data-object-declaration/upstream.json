@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-data-object-declaration", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-data-object-declaration.test.ts"],
+{"rule": "vue/no-deprecated-data-object-declaration", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-data-object-declaration.test.ts"],
 "messages": {"objectDeclarationIsDeprecated":"Object declaration on 'data' property is deprecated. Use a function declaration instead."},
 "cases": [
 {"id":"no-deprecated-data-object-declaration/v0","kind":"valid","code":"\n        createApp({\n          data: function () {\n            return {\n              foo: 'bar'\n            }\n          }\n        }).mount('#app')\n      ","filename":"test.js","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

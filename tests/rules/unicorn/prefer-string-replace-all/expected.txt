@@ -12,6 +12,8 @@ tests/rules/unicorn/prefer-string-replace-all/cases.ts:17:18	unicorn/prefer-stri
 tests/rules/unicorn/prefer-string-replace-all/cases.ts:18:19	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/cases.ts:19:18	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/cases.ts:23:17	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
+tests/rules/unicorn/prefer-string-replace-all/cases.ts:35:30	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.
+tests/rules/unicorn/prefer-string-replace-all/cases.ts:36:26	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:8:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:9:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:10:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.
@@ -168,7 +170,6 @@ tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:217:16	unicorn/p
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:218:17	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:219:21	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:222:21	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.
-tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:223:22	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:224:17	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:225:17	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:226:19	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.

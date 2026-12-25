@@ -44,7 +44,7 @@ fn (mut c Checker) lint_stylistic_no_multi_spaces(root C.vt_node, abs_path strin
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	// A .svelte file: every token of svelte-eslint-parser, the template's markup included.
-	all := if c.is_svelte() { c.svelte_file_tokens() } else { tokens.all }
+	all := if c.is_svelte() { c.svelte_source_tokens().all } else { tokens.all }
 	stats.checked++
 	for left_index in 0 .. all.len - 1 {
 		left := all[left_index]

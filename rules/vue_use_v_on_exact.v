@@ -2,13 +2,13 @@ module rules
 
 import time
 
-// Port of the `vue/use-v-on-exact` rule of eslint-plugin-vue 10.12.1: among the `v-on` of a
+// Port of the `vue/use-v-on-exact` rule of eslint-plugin-vue 10.14.0: among the `v-on` of a
 // start tag for the same event (only `.native` ones on a custom component), when one has a system
 // modifier (ctrl, shift, alt, meta), each one whose system modifiers are a part of another's (and
 // not the same) without `.exact`, reported at its directive key.
 
 const vuvoe_messages = {
-	'considerExact': "Consider to use '.exact' modifier."
+	'considerExact': "Consider using the '.exact' modifier."
 }
 
 const vuvoe_system_modifiers = ['ctrl', 'shift', 'alt', 'meta']

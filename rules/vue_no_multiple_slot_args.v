@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-multiple-slot-args` rule of eslint-plugin-vue 10.12.1 (no options): a call
+// Port of the `vue/no-multiple-slot-args` rule of eslint-plugin-vue 10.14.0 (no options): a call
 // of a slot of `this.$slots` or `this.$scopedSlots` (directly, or through the variable it is
 // assigned to) in a Vue object with a second argument, or with a spread first argument.
 

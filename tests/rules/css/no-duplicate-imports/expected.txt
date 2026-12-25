@@ -1,0 +1,11 @@
+tests/rules/css/no-duplicate-imports/cases.css:2:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'a.css'.
+tests/rules/css/no-duplicate-imports/cases.css:3:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'a.css'.
+tests/rules/css/no-duplicate-imports/cases.css:4:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'a.css'.
+tests/rules/css/no-duplicate-imports/cases.css:5:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'a.css'.
+tests/rules/css/no-duplicate-imports/cases.css:6:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'a.css'.
+tests/rules/css/no-duplicate-imports/cases.css:8:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'b.css'.
+tests/rules/css/no-duplicate-imports/cases.css:11:23	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'c.css'.
+tests/rules/css/no-duplicate-imports/cases.css:11:45	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'c.css'.
+tests/rules/css/no-duplicate-imports/cases.css:14:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'd.css'.
+tests/rules/css/no-duplicate-imports/cases.css:15:1	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'a.css'.
+tests/rules/css/no-duplicate-imports/cases.css:16:28	css/no-duplicate-imports	duplicateImport	Unexpected duplicate @import rule for 'é.css'.

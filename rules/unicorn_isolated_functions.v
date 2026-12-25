@@ -6,7 +6,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `unicorn/isolated-functions` rule of eslint-plugin-unicorn 79.0.0, with its options
+// Port of the `unicorn/isolated-functions` rule of eslint-plugin-unicorn 81.0.2, with its options
 // (`functions`, `selectors`, `comments` and `overrideGlobals`). The selectors run on the ESTree
 // with the esquery module, as ESLint's traverser runs listeners.
 
@@ -138,7 +138,8 @@ fn (mut c Checker) uisf_problems(tree &ScopeTree, t &estree.EsTree, node int, re
 		reference := tree.references[r]
 		identifier := c.un_reference_node(t, reference.identifier) or { continue }
 		parent := t.nodes[identifier].parent
-		if parent >= 0 && t.typ(parent) in [.ts_type_reference, .ts_type_query] {
+		if !reference.value_ref || (parent >= 0 && t.typ(parent) == .ts_type_reference)
+			|| unc_is_in_type_query(t, identifier) {
 			continue
 		}
 		name := t.string_of(identifier, .name) or { reference.name }

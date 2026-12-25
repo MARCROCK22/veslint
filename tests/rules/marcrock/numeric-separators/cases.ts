@@ -45,10 +45,8 @@ const br = 0;
 const bs = 1.123;
 const bt = 0b1111_0000;
 
-// Not reported on purpose: a literal with a prefix, in either case and as a BigInt too, or with an
-// exponent written `E`. @marcrock22/eslintcf 0.0.2 reports these and fixes them into code that
-// does not parse (`0o_755`, `0X_123_456`, `1E_123`); ESLint's findings are in limitations.txt and
-// fixes.known.txt (MARCROCK22/veslint#38).
+// Not reported: a literal with a prefix, in either case and as a BigInt too, or with an exponent
+// written `E`, whose fix would not parse (`0o_755`, `0X_123_456`, `1E_123`).
 const ca = 0o755;
 const cb = 0o755n;
 const cc = 0O777777;

@@ -1,12 +1,12 @@
 // Every rule veslint has, with its default options, on .svelte files as a Svelte project lints
-// them: svelte-eslint-parser 1.10.1 with typescript-eslint's parser (an object: every file is
+// them: svelte-eslint-parser 1.13.0 with typescript-eslint's parser (an object: every file is
 // TypeScript) and the types of the project service (extraFileExtensions ['.svelte']), or of
 // `parserOptions.project` with SVELTE_LINT_PROJECT=1. For tests/svelte-lint/compare.sh and pin.sh,
 // which run ESLint in the directory of the files (the tsconfigRootDir). The rules are the
 // directories of tests/rules with an expected.txt, as in tests/rules/eslint.cross.config.mjs, or
 // those of the JSON file SVELTE_LINT_RULES names (a `rules` section); the `seyfert/*` rules are
 // those of @slipher/eslint-plugin 1.1.0 (build/upstream/seyfert), the `vue/*` rules those of
-// eslint-plugin-vue 10.12.1 (build/upstream/vue-deps).
+// eslint-plugin-vue 10.14.0 (build/upstream/vue-deps).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
