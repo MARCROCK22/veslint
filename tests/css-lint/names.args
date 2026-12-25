@@ -7,7 +7,7 @@ languages theme a.css
 languages . theme
 languages theme/b.css theme
 options more plain.css
-extensions B.PostCSS a.css a.min.pcss a.pcss b.postcss c.scss d.wxss e.sss
+extensions U.PostCSS a.css a.min.pcss a.pcss b.postcss c.scss d.wxss e.sss
 extensions g.sass own/m.styl plain/other plain/styles.txt sheet.ts skip/k.pcss sub/i.sss sub/j.txt
 extensions c.scss script.ts
 extensions plain sub
