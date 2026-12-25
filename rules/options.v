@@ -652,6 +652,11 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		core_consistent_return { cecr_options(options)! }
 		core_init_declarations { ceid_options(options)! }
 		core_max_params { cemp_options(options)! }
+		core_no_empty_function { cenef_options(options)! }
+		core_no_magic_numbers { cenmag_options(options)! }
+		core_no_redeclare { cenr_options(options)! }
+		core_no_shadow { censh_options(options)! }
+		core_no_unused_expressions { cenuex_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)
