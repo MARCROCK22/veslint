@@ -22,3 +22,8 @@ tests/rules/unicorn/prefer-single-call/ignore/cases.ts:13:6	unicorn/prefer-singl
 tests/rules/unicorn/prefer-single-call/ignore/cases.ts:17:19	unicorn/prefer-single-call	error/array-push	Do not call `Element#classList.remove()` multiple times.	fix	396	429	, 'b');	end	17	25
 tests/rules/unicorn/prefer-single-call/ignore/cases.ts:19:1	unicorn/prefer-single-call	error/array-push	Do not call `importScripts()` multiple times.	fix	450	475	, 'b.js');	end	19	14
 tests/rules/unicorn/prefer-single-call/ignore/cases.ts:45:7	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.	fix	839	856	, 2);	end	45	11
+tests/rules/unicorn/prefer-single-call/svelte/cases.svelte:4:8	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.	fix	68	86	, 2);	end	4	12
+tests/rules/unicorn/prefer-single-call/svelte/cases.svelte:8:8	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.	fix	129	147	, 4);	end	8	12
+tests/rules/unicorn/prefer-single-call/svelte/cases.svelte:10:45	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.	fix	194	210	, 6);	end	10	49
+tests/rules/unicorn/prefer-single-call/vue/cases.vue:6:6	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.	fix	57	108	, 2);	end	6	10
+tests/rules/unicorn/prefer-single-call/vue/cases.vue:7:6	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.	fix	106	122	, 3);	end	7	10

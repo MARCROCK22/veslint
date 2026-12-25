@@ -105,7 +105,8 @@ fn unua_is_last_evaluated(t &estree.EsTree, node int) bool {
 		.program {
 			// Disposal runs when leaving this statement list, after its final statement.
 			body := t.list(parent, .body) or { return false }
-			body.len > 0 && body.last() == node && !body.any(unc_is_using_declaration(t, it))
+			unb_is_in_program(t, node) && body.len > 0 && body.last() == node
+				&& !body.any(unc_is_using_declaration(t, it))
 		}
 		.block_statement {
 			body := t.list(parent, .body) or { return false }

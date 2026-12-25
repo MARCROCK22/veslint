@@ -1375,7 +1375,7 @@ fn (mut c Checker) updp_can_autofix_binding(mut ctx UnCtx, definition ScopeDefin
 	}
 	// Other files can read a script's global binding without applying the fallback.
 	if definition.kind == .variable
-		&& un_is_type(t, t.nodes[t.nodes[node].parent].parent, .program)
+		&& unb_is_in_program(t, t.nodes[node].parent)
 		&& c.updp_is_global_script(ctx) {
 		return false
 	}

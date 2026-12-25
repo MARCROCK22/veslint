@@ -75,6 +75,21 @@ pub mut:
 	// .svelte file's template expressions are under (`SvelteIfBlock`…), whose `typ` is a
 	// placeholder no rule handles (rules/svelte_file.v).
 	foreign map[int]string
+	// statement_owners say, in the tree of a .svelte file, what ESLint has the statements of the
+	// Program in, by index: a number for each SvelteScriptElement, which has the statements of its
+	// <script>, and -1 for the ones that wrap the template's code, which are in no list. So are the
+	// ones of a block that is a wrapper too (rules/svelte_statements.v). Empty in any other tree.
+	statement_owners map[int]int
+}
+
+// in_one_list: the statements `a` and `b` of a list of the tree are in one list for ESLint too (see
+// EsTree.statement_owners).
+pub fn (t &EsTree) in_one_list(a int, b int) bool {
+	if t.statement_owners.len == 0 {
+		return true
+	}
+	owner := t.statement_owners[a] or { return b !in t.statement_owners }
+	return owner >= 0 && (t.statement_owners[b] or { -1 }) == owner
 }
 
 // visits: a rule's listeners get the node (see EsTree.visit).

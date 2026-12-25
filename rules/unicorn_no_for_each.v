@@ -326,8 +326,8 @@ fn (mut c Checker) unafe_fix(root C.vt_node, t &estree.EsTree, tokens &SourceTok
 	fixes << c.un_fix_space_around_keyword(t, tokens, t.nodes[call].parent)
 	if is_optional_object {
 		wrap := t.typ(ancestor) == .expression_statement
-			&& t.typ(t.nodes[ancestor].parent) !in [.program, .block_statement, .static_block,
-				.switch_case]
+			&& t.typ(t.nodes[ancestor].parent) !in [.block_statement, .static_block, .switch_case]
+			&& !unb_is_in_program(t, ancestor)
 		fixes << fix_insert_at(t.nodes[call].start, '${if wrap { '{ ' } else { '' }}if (${object_text}) ')
 		if wrap {
 			fixes << fix_insert_at(t.nodes[ancestor].end, ' }')

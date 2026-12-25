@@ -105,3 +105,7 @@ tests/rules/unicorn/prefer-ternary/only-single-line/cases.ts:68:1	unicorn/prefer
 tests/rules/unicorn/prefer-ternary/only-single-line/cases.ts:82:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
 tests/rules/unicorn/prefer-ternary/only-single-line/cases.ts:89:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
 tests/rules/unicorn/prefer-ternary/single-line-checks/cases.ts:9:1	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
+tests/rules/unicorn/prefer-ternary/svelte/cases.svelte:4:5	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
+tests/rules/unicorn/prefer-ternary/svelte/cases.svelte:16:3	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
+tests/rules/unicorn/prefer-ternary/svelte/cases.svelte:20:3	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.
+tests/rules/unicorn/prefer-ternary/svelte/cases.svelte:28:3	unicorn/prefer-ternary	prefer-ternary	This `if` statement can be replaced by a ternary expression.

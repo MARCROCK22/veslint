@@ -58,9 +58,9 @@ fn (c &Checker) urms_remove_declaration(t &estree.EsTree, tokens &SourceTokens, 
 	needs_module_marker := (is_type_export
 		&& urms_can_have_implicit_exports(t, node, is_declaration_file))
 		|| ((is_type_export || urms_kind(t, node, .import_kind) == 'type')
-			&& un_is_type(t, parent, .program) && !urms_has_conflicting_marker(t, node))
+			&& unb_is_in_program(t, node) && !urms_has_conflicting_marker(t, node))
 	// Adding or removing a module marker can change whether a later bare string is a directive.
-	if un_is_type(t, parent, .program)
+	if unb_is_in_program(t, node)
 		&& (needs_module_marker || urms_is_bare_module_marker(t, node)) {
 		body := t.list(parent, .body) or { []int{} }
 		if body[body.index(node) + 1..].any(c.unc_can_be_directive(t, tokens, it)) {

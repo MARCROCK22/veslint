@@ -6,3 +6,5 @@ tests/rules/unicorn/no-named-default/cases.ts:9:10	unicorn/no-named-default	no-n
 tests/rules/unicorn/no-named-default/export-let/cases.ts:6:2	unicorn/no-named-default	no-named-default	Prefer using the default export over named export.	end	6	18
 tests/rules/unicorn/no-named-default/export/cases.ts:3:10	unicorn/no-named-default	no-named-default	Prefer using the default export over named export.	end	3	24
 tests/rules/unicorn/no-named-default/single/cases.ts:3:10	unicorn/no-named-default	no-named-default	Prefer using the default export over named export.	end	3	26
+tests/rules/unicorn/no-named-default/svelte/cases.svelte:2:11	unicorn/no-named-default	no-named-default	Prefer using the default import over named import.	fix	34	54	 first 	end	2	27
+tests/rules/unicorn/no-named-default/svelte/cases.svelte:6:11	unicorn/no-named-default	no-named-default	Prefer using the default export over named export.	end	6	28

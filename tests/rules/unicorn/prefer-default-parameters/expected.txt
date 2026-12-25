@@ -41,3 +41,6 @@ tests/rules/unicorn/prefer-default-parameters/cases.ts:179:16	unicorn/prefer-def
 tests/rules/unicorn/prefer-default-parameters/cases.ts:185:45	unicorn/prefer-default-parameters	preferDefaultParameters	Prefer default parameters over reassignment.
 tests/rules/unicorn/prefer-default-parameters/cases.ts:187:24	unicorn/prefer-default-parameters	preferDefaultParameterOverFallback	Prefer a default parameter over fallback expressions.
 tests/rules/unicorn/prefer-default-parameters/cases.ts:188:23	unicorn/prefer-default-parameters	preferDefaultParameterOverFallback	Prefer a default parameter over fallback expressions.
+tests/rules/unicorn/prefer-default-parameters/svelte/cases.svelte:3:10	unicorn/prefer-default-parameters	preferDestructuringDefaultOverFallback	Prefer a destructuring default over fallback expressions.
+tests/rules/unicorn/prefer-default-parameters/svelte/cases.svelte:7:10	unicorn/prefer-default-parameters	preferDestructuringDefaultOverFallback	Prefer a destructuring default over fallback expressions.
+tests/rules/unicorn/prefer-default-parameters/svelte/cases.svelte:9:18	unicorn/prefer-default-parameters	preferDefaultParameterOverFallback	Prefer a default parameter over fallback expressions.

@@ -216,7 +216,7 @@ fn unc_is_in_directive_statement_list(t &estree.EsTree, node int) bool {
 		return false
 	}
 	body := t.nodes[parent].parent
-	return un_is_type(t, body, .program) || (un_is_type(t, body, .block_statement)
+	return unb_is_in_program(t, parent) || (un_is_type(t, body, .block_statement)
 		&& unb_is_function(t, t.nodes[body].parent))
 }
 
@@ -1512,7 +1512,7 @@ fn (c &Checker) unc_statement_separator(t &estree.EsTree, tokens &SourceTokens, 
 // unc_could_expose_directive ports couldExposeDirective.
 fn (c &Checker) unc_could_expose_directive(t &estree.EsTree, tokens &SourceTokens, first int, last int) bool {
 	parent := t.nodes[last].parent
-	if !un_is_type(t, parent, .program) && !(un_is_type(t, parent, .block_statement)
+	if !unb_is_in_program(t, last) && !(un_is_type(t, parent, .block_statement)
 		&& unb_is_function(t, t.nodes[parent].parent)) {
 		return false
 	}
@@ -1525,7 +1525,7 @@ fn (c &Checker) unc_could_expose_directive(t &estree.EsTree, tokens &SourceToken
 	if last_index < 0 || first_index < 0 {
 		return false
 	}
-	if t.typ(parent) == .program && body[first_index..last_index + 1].all(unc_is_erased_statement(t, it)) {
+	if unb_is_in_program(t, last) && body[first_index..last_index + 1].all(unc_is_erased_statement(t, it)) {
 		return false
 	}
 	for statement in body[last_index + 1..] {

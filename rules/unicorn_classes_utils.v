@@ -128,34 +128,3 @@ fn unclasses_is_in_element_definition(t &estree.EsTree, node int) bool {
 	return (key >= 0 && unclasses_is_inside(t, node, key))
 		|| unclasses_list(t, element, .decorators).any(unclasses_is_inside(t, node, it))
 }
-
-// unclasses_static_property_name ports getStaticPropertyName(node, context) of
-// utils/member-expression.js: the name of a member expression, a property or a member of a class,
-// resolved without a scope; none for an unknown or private name, or a computed key with side effects.
-fn (mut c Checker) unclasses_static_property_name(t &estree.EsTree, node int) ?string {
-	is_member := t.typ(node) == .member_expression
-	key := t.node(node, if is_member { estree.Key.property } else { estree.Key.key })?
-	computed := t.flag(node, .computed) or { false }
-	if computed && unb_has_possible_side_effect(t, key) {
-		return none
-	}
-	if !is_member {
-		return c.un_property_name(t, node)
-	}
-	if computed {
-		return c.un_string_if_constant(t, key)
-	}
-	return if t.typ(key) == .private_identifier { none } else { t.string_of(key, .name) }
-}
-
-// unclasses_sibling is unb_sibling in any file: the statements of a <script> of a .svelte file are next
-// to those of the same <script> only, where the tree of the lint code has the ones of both together.
-fn (c &Checker) unclasses_sibling(t &estree.EsTree, node int, offset int) int {
-	if t.nodes[node].parent != t.root || !c.is_svelte() {
-		return unb_sibling(t, node, offset)
-	}
-	siblings := c.ix_siblings(t, node)
-	index := siblings.index(node)
-	next := index + offset
-	return if index >= 0 && next >= 0 && next < siblings.len { siblings[next] } else { -1 }
-}

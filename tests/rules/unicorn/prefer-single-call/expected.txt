@@ -22,3 +22,8 @@ tests/rules/unicorn/prefer-single-call/ignore/cases.ts:13:6	unicorn/prefer-singl
 tests/rules/unicorn/prefer-single-call/ignore/cases.ts:17:19	unicorn/prefer-single-call	error/array-push	Do not call `Element#classList.remove()` multiple times.
 tests/rules/unicorn/prefer-single-call/ignore/cases.ts:19:1	unicorn/prefer-single-call	error/array-push	Do not call `importScripts()` multiple times.
 tests/rules/unicorn/prefer-single-call/ignore/cases.ts:45:7	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.
+tests/rules/unicorn/prefer-single-call/svelte/cases.svelte:4:8	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.
+tests/rules/unicorn/prefer-single-call/svelte/cases.svelte:8:8	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.
+tests/rules/unicorn/prefer-single-call/svelte/cases.svelte:10:45	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.
+tests/rules/unicorn/prefer-single-call/vue/cases.vue:6:6	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.
+tests/rules/unicorn/prefer-single-call/vue/cases.vue:7:6	unicorn/prefer-single-call	error/array-push	Do not call `Array#push()` multiple times.

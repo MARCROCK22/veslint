@@ -244,7 +244,7 @@ fn (c &Checker) upm_fix_require_call(t &estree.EsTree, tokens &SourceTokens, nod
 		import_attributes)
 	// `require("foo")`
 	if parent >= 0 && t.typ(parent) == .expression_statement
-		&& t.typ(t.nodes[parent].parent) == .program {
+		&& unb_is_in_program(t, parent) {
 		fixes << fix_replace_range(t.nodes[source].start, t.nodes[source].end, source_text)
 		fixes << fix_replace_range(t.nodes[callee].start, t.nodes[callee].end, 'import')
 		fixes << fix_replace_range(call_tokens.opening.start, call_tokens.opening.end, ' ')
@@ -273,7 +273,7 @@ fn (c &Checker) upm_fix_require_call(t &estree.EsTree, tokens &SourceTokens, nod
 	declarations := t.list(declaration, .declarations) or { return none }
 	if t.typ(declaration) != .variable_declaration
 		|| (t.string_of(declaration, .kind) or { '' }) != 'const' || declarations.len != 1
-		|| declarations[0] != parent || t.typ(t.nodes[declaration].parent) != .program {
+		|| declarations[0] != parent || !unb_is_in_program(t, declaration) {
 		return none
 	}
 	fixes << fix_replace_range(t.nodes[source].start, t.nodes[source].end, source_text)
@@ -335,7 +335,7 @@ fn upm_is_top_level_assignment(t &estree.EsTree, node int) bool {
 	}
 	statement := t.nodes[parent].parent
 	return statement >= 0 && t.typ(statement) == .expression_statement
-		&& t.typ(t.nodes[statement].parent) == .program
+		&& unb_is_in_program(t, statement)
 }
 
 // upm_is_plain_member: `node.<identifier>`, not optional nor computed.

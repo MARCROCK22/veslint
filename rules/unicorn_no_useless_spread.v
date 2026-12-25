@@ -130,8 +130,9 @@ fn (mut c Checker) unus_conditional_push_spread(mut ctx UnCtx, conditional int) 
 	}
 	statement := t.nodes[expression].parent
 	if t.typ(statement) != .expression_statement
-		|| t.typ(t.nodes[statement].parent) !in [.program, .block_statement, .static_block,
-			.switch_case, .ts_module_block] {
+		|| (t.typ(t.nodes[statement].parent) !in [.block_statement, .static_block, .switch_case,
+			.ts_module_block]
+			&& !unb_is_in_program(t, statement)) {
 		return none
 	}
 	test := t.node(conditional, .test)?

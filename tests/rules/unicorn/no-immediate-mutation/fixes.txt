@@ -38,3 +38,8 @@ tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:9:60	unicorn/no-
 tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:10:48	unicorn/no-immediate-mutation	error	Immediate mutation on `Set` is not allowed.	end	10	76
 tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:11:56	unicorn/no-immediate-mutation	error	Immediate mutation on `Map` is not allowed.	end	11	89
 tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:13:37	unicorn/no-immediate-mutation	error	Immediate mutation on object is not allowed.	end	13	82
+tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:3:3	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.	fix	53	71	, 2];	end	3	12
+tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:9:3	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.	fix	177	194	, 2];	end	9	11
+tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:11:3	unicorn/no-immediate-mutation	initialization	Combine this initialization with the preceding declaration.	fix	194	232	\n  let later: number[] = [3];	end	11	14
+tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:12:3	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.	fix	230	249	, 4];	end	12	13
+tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:15:45	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.	fix	317	334	, 2]; 	end	15	55

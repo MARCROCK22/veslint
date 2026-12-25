@@ -38,3 +38,8 @@ tests/rules/unicorn/no-for-each/cases.ts:80:9	unicorn/no-for-each	no-for-each/er
 tests/rules/unicorn/no-for-each/cases.ts:81:9	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.
 tests/rules/unicorn/no-for-each/cases.ts:86:23	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.
 tests/rules/unicorn/no-for-each/cases.ts:87:50	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:4:10	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:9:10	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:13:12	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:18:33	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:21:10	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.

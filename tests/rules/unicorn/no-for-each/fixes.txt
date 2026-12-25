@@ -38,3 +38,8 @@ tests/rules/unicorn/no-for-each/cases.ts:80:9	unicorn/no-for-each	no-for-each/er
 tests/rules/unicorn/no-for-each/cases.ts:81:9	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	2812	2857	for (const value of values) { consume(value); }	end	81	16
 tests/rules/unicorn/no-for-each/cases.ts:86:23	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	86	30
 tests/rules/unicorn/no-for-each/cases.ts:87:50	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	3035	3080	for (const value of this.items) { use(value); }	end	87	57
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:4:10	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	106	151	{ if (known) for (const item of known) {\n    use(item);\n  } }	end	4	17
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:9:10	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	183	228	{ if (known) for (const item of known) {\n    use(item);\n  } }	end	9	17
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:13:12	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	252	301	if (known) for (const item of known) {\n      use(item);\n    }	end	13	19
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:18:33	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	341	380	if (known) for (const item of known) { use(item); }	end	18	40
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:21:10	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	21	17

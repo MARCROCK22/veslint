@@ -17,3 +17,12 @@ tests/rules/unicorn/no-unnecessary-await/cases.ts:34:60	unicorn/no-unnecessary-a
 tests/rules/unicorn/no-unnecessary-await/cases.ts:35:45	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
 tests/rules/unicorn/no-unnecessary-await/cases.ts:36:60	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
 tests/rules/unicorn/no-unnecessary-await/cases.ts:39:2	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/svelte-script/cases.svelte:2:17	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/svelte-script/cases.svelte:4:5	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/svelte-script/cases.svelte:7:3	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:2:28	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:3:3	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:6:17	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:8:5	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:10:3	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:12:72	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.

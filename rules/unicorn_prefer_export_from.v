@@ -287,6 +287,11 @@ fn (c &Checker) upef_imported(t &estree.EsTree, tree &ScopeTree, v int, specifie
 fn (mut c Checker) upef_exports(t &estree.EsTree, tree &ScopeTree, tokens &SourceTokens, imported UpefImported) []UpefExported {
 	mut exports := []UpefExported{}
 	for r in tree.variables[imported.variable].references {
+		// The reference svelte-eslint-parser adds to an exported variable has a copy of its
+		// identifier, which is in no export.
+		if tree.references[r].virtual {
+			continue
+		}
 		identifier := c.es_index_of(t, tree.references[r].identifier) or { continue }
 		exported := c.upef_exported(t, tree, tokens, identifier) or { continue }
 		// There is no substitution for `import * as foo from 'foo'; export default foo;`.

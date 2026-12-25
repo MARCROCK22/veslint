@@ -38,3 +38,8 @@ tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:9:60	unicorn/no-
 tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:10:48	unicorn/no-immediate-mutation	error	Immediate mutation on `Set` is not allowed.
 tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:11:56	unicorn/no-immediate-mutation	error	Immediate mutation on `Map` is not allowed.
 tests/rules/unicorn/no-immediate-mutation/conditionals/cases.ts:13:37	unicorn/no-immediate-mutation	error	Immediate mutation on object is not allowed.
+tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:3:3	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
+tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:9:3	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
+tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:11:3	unicorn/no-immediate-mutation	initialization	Combine this initialization with the preceding declaration.
+tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:12:3	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
+tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:15:45	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
