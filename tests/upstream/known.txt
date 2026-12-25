@@ -611,10 +611,6 @@ eslint	prefer-default-parameters/r30/i1	a JavaScript file with the types in JSDo
 veslint	prefer-default-parameters/r30/i1	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
 eslint	prefer-default-parameters/r30/i2	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
 veslint	prefer-default-parameters/r30/i2	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
-# prefer-default-parameters: the generator recorded this JSX case without types (a suggestion); in the fixtures the file has
-# its program, and both tools give the fix the test of the plugin has.
-eslint	prefer-default-parameters/r8/i52	recorded without types; the fixtures have them, and the problem has the fix of the plugin's test
-veslint	prefer-default-parameters/r8/i52	recorded without types; the fixtures have them, and the problem has the fix of the plugin's test
 # no-useless-spread: the disable comment of this case names `rule-to-test/no-useless-spread`, the name RuleTester gives the
 # rule. ESLint also reports that it has no definition; veslint without a list of plugins takes the rules of a plugin it
 # does not know as defined. The problem of the rule is the same in both.
