@@ -100,3 +100,8 @@ tests/directives/line-breaks.ts:54:3	@typescript-eslint/no-floating-promises	flo
 tests/directives/line-breaks.ts:56:3	eslint	warning	Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-floating-promises').	fix	1852	1919	 	warning
 tests/directives/line-breaks.ts:58:11	eslint	warning	Unused eslint-disable directive (no problems were reported).	fix	1940	1962	 	warning
 tests/directives/line-breaks.ts:59:12	eslint	warning	Unused eslint-disable directive (no problems were reported).	fix	1974	2004	 	warning
+tests/directives/order.ts:1:1	no-such-rule	error	Definition for rule 'no-such-rule' was not found.	end	1	108
+tests/directives/order.ts:1:1	no-warning-comments	unexpectedComment	Unexpected 'reported too' comment: 'eslint no-such-rule: 2 -- reported too:...'.	end	1	108
+tests/directives/order.ts:2:1	no-such-rule	error	Definition for rule 'no-such-rule' was not found.	end	2	90
+tests/directives/order.ts:2:1	@typescript-eslint/no-such-rule	error	Definition for rule '@typescript-eslint/no-such-rule' was not found.	end	2	90
+tests/directives/order.ts:2:1	no-warning-comments	unexpectedComment	Unexpected 'reported too' comment: 'eslint-disable-next-line no-such-rule,...'.	end	2	90

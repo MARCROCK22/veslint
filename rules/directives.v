@@ -818,8 +818,9 @@ struct UnusedDirective {
 // problems of the comments, without the ones a directive suppresses, plus the directives that
 // suppress nothing, in order.
 fn apply_disable_directives(src string, findings []Finding, inline InlineConfig, config LintConfig) []Finding {
-	mut all := findings.clone()
-	all << inline.problems
+	// ESLint has the problems of the comments before it runs the rules.
+	mut all := inline.problems.clone()
+	all << findings
 	if all.len == 0 && inline.directives.len == 0 {
 		return all
 	}
