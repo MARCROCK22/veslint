@@ -33,10 +33,10 @@ div
       b();
     }
   a(b=c d=`t` e="") #[em inner {{ y }}] after
-  a(v-bind:foo.sync="{
+  a(v-bind:foo.sync=`{
     a: 1,
     b: [2, 3],
-  }") z
+  }`) z
 </template>
 
 <script lang="ts">
