@@ -106,3 +106,8 @@ export const parametersOnTwoLines = (
 export function declaration() {
 	return 1;
 }
+export const nested = () => call(
+	() => {
+		return nothing;
+	},
+);

@@ -54,7 +54,11 @@ fn (mut c Checker) lint_unicorn_no_repeated_call_wrappers(root C.vt_node, abs_pa
 			stmt:       c.es_tree_position(t, reported)
 			message_id: 'no-repeated-call-wrappers'
 			data:       {
-				'wrapper': if t.typ(first) == .new_expression { 'new ${name}()' } else { '${name}()' }
+				'wrapper': if t.typ(first) == .new_expression {
+					'new ${name}()'
+				} else {
+					'${name}()'
+				}
 			}
 		}
 	}

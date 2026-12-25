@@ -120,3 +120,5 @@ export const quotedPrototype = {
 		return 1;
 	},
 };
+// The evaluation order of a computed key.
+{ const events: string[] = []; const object = {[(events.push("first"), events.push("second"), "foo")]() {return 1;}}; JSON.stringify([object.foo(), events]); }

@@ -37,9 +37,9 @@ fn (mut c Checker) lint_unicorn_prefer_block_statement_over_iife(root C.vt_node,
 			|| (t.list(body, .body) or { []int{} }).any(unc_is_directive(t, it))
 			|| unc_contains_node_outside(t, body, upbsi_is_function_only, unb_is_function)
 			|| (is_script
-			&& unc_contains_node_outside(t, body, upbsi_is_function_declaration, unb_is_function))
+				&& unc_contains_node_outside(t, body, upbsi_is_function_declaration, unb_is_function))
 			|| (t.typ(callee) == .function_expression
-			&& unc_contains_node_outside(t, body, upbsi_is_context_reference, unc_is_non_arrow_function)) {
+				&& unc_contains_node_outside(t, body, upbsi_is_context_reference, unc_is_non_arrow_function)) {
 			continue
 		}
 		commented := c.unb_would_remove_comments(tokens, unb_node_range(t, node),

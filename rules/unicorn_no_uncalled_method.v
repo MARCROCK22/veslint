@@ -9,19 +9,19 @@ const unucalled_messages = {
 	'no-uncalled-method': 'Call `{{method}}()` instead of referencing the method.'
 }
 
-const unucalled_array_methods = ['at', 'concat', 'copyWithin', 'entries', 'every', 'fill', 'filter', 'find',
-	'findIndex', 'findLast', 'findLastIndex', 'flat', 'flatMap', 'forEach', 'includes', 'indexOf', 'join',
-	'keys', 'lastIndexOf', 'map', 'pop', 'push', 'reduce', 'reduceRight', 'reverse', 'shift', 'slice',
-	'some', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted', 'toSpliced', 'toString',
-	'unshift', 'values', 'with']
+const unucalled_array_methods = ['at', 'concat', 'copyWithin', 'entries', 'every', 'fill', 'filter',
+	'find', 'findIndex', 'findLast', 'findLastIndex', 'flat', 'flatMap', 'forEach', 'includes',
+	'indexOf', 'join', 'keys', 'lastIndexOf', 'map', 'pop', 'push', 'reduce', 'reduceRight', 'reverse',
+	'shift', 'slice', 'some', 'sort', 'splice', 'toLocaleString', 'toReversed', 'toSorted', 'toSpliced',
+	'toString', 'unshift', 'values', 'with']
 
 const unucalled_string_methods = ['at', 'anchor', 'big', 'blink', 'charAt', 'charCodeAt', 'codePointAt',
 	'concat', 'endsWith', 'fixed', 'fontcolor', 'fontsize', 'includes', 'indexOf', 'isWellFormed',
 	'italics', 'lastIndexOf', 'link', 'localeCompare', 'match', 'matchAll', 'normalize', 'padEnd',
 	'padStart', 'repeat', 'replace', 'replaceAll', 'search', 'slice', 'small', 'split', 'startsWith',
 	'strike', 'sub', 'substr', 'substring', 'sup', 'toLocaleLowerCase', 'toLocaleUpperCase',
-	'toLowerCase', 'toString', 'toUpperCase', 'toWellFormed', 'trim', 'trimEnd', 'trimLeft',
-	'trimRight', 'trimStart', 'valueOf']
+	'toLowerCase', 'toString', 'toUpperCase', 'toWellFormed', 'trim', 'trimEnd', 'trimLeft', 'trimRight',
+	'trimStart', 'valueOf']
 
 fn (mut c Checker) lint_unicorn_no_uncalled_method(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
@@ -44,7 +44,7 @@ fn (mut c Checker) lint_unicorn_no_uncalled_method(root C.vt_node, abs_path stri
 		if !(method in unucalled_array_methods && (c.unucalled_is_alias(root, t, object, 'array')
 			|| c.un_is_array(mut ctx, object)))
 			&& !(method in unucalled_string_methods && (c.unucalled_is_alias(root, t, object, 'string')
-			|| c.un_is_string(mut ctx, object))) {
+				|| c.un_is_string(mut ctx, object))) {
 			continue
 		}
 		findings << Finding{
@@ -87,7 +87,7 @@ fn unucalled_is_callee(t &estree.EsTree, from int) bool {
 	parent := t.nodes[node].parent
 	return (unfunctions_is_call_or_new(t, parent) && unfunctions_is_child(t, parent, .callee, node))
 		|| (un_is_type(t, parent, .tagged_template_expression)
-		&& unfunctions_is_child(t, parent, .tag, node))
+			&& unfunctions_is_child(t, parent, .tag, node))
 }
 
 // unucalled_is_callable_reference ports isCallableReference: `array.map.call(…)`.

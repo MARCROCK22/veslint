@@ -607,6 +607,9 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_default_export_style { udes_options(options)! }
 		unicorn_prefer_short_arrow_method { upsam_options(options)! }
 		unicorn_try_complexity { utryc_options(options)! }
+		unicorn_no_invalid_argument_count { uniac_options(options)! }
+		unicorn_prefer_options_parameter { upopp_options(options)! }
+		unicorn_no_unnecessary_parameters { unparams_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)
