@@ -44,3 +44,4 @@ tests/rules/vue/no-useless-v-bind/extra/cases.vue:4:73	vue/no-useless-v-bind	une
 tests/rules/vue/no-useless-v-bind/extra/cases.vue:6:13	vue/no-useless-v-bind	unexpected	Unexpected `v-bind` with a string literal value.
 tests/rules/vue/no-useless-v-bind/extra/cases.vue:6:38	vue/no-useless-v-bind	unexpected	Unexpected `v-bind` with a string literal value.
 tests/rules/vue/no-useless-v-bind/extra/cases.vue:6:59	vue/no-useless-v-bind	unexpected	Unexpected `v-bind` with a string literal value.
+tests/rules/vue/no-useless-v-bind/v10-14/cases.vue:5:8	vue/no-useless-v-bind	unexpected	Unexpected `v-bind` with a string literal value.

@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-ref-object-reactivity-loss` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-ref-object-reactivity-loss` rule of eslint-plugin-vue 10.14.0 (no
 // options): the `.value` of a ref object (or a destructuring of `value`) read in the same
 // function scope (immediately invoked functions do not count) as the call that defines the ref.
 

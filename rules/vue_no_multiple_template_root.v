@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-multiple-template-root` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-multiple-template-root` rule of eslint-plugin-vue 10.14.0 (option
 // `disallowComments`): the root of the template must be one element (a v-if/v-else-if/v-else
 // chain counts as one), not text, a `<template>` or `<slot>`, nor an element with `v-for`.
 

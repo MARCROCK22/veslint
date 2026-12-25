@@ -4,7 +4,7 @@ import time
 import tsgo { SignatureResponse, TypeResponse }
 import treesitter { named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 
-// Port of the `no-unnecessary-type-parameters` rule of typescript-eslint 8.72.2 (it has no
+// Port of the `no-unnecessary-type-parameters` rule of typescript-eslint 8.77.0 (it has no
 // options), with its suggestion.
 //
 // The original walks the types with TypeScript's own objects. veslint takes some of their parts
@@ -41,7 +41,7 @@ const nutp_type_flag_indexed_access = u32(33554432)
 const nutp_object_flag_tuple = u32(8)
 const nutp_object_flag_mapped = u32(32)
 const nutp_object_flag_instantiated = u32(64)
-const nutp_kind_mapped_type = u32(202)
+const nutp_kind_mapped_type = u32(201)
 
 // NutpParameter is a type parameter that is not repeated in the signature as written.
 struct NutpParameter {
@@ -324,11 +324,14 @@ fn (mut c Checker) nutp_visit_signature(signature SignatureResponse, mut walk Nu
 			c.nutp_visit_type(type_parameter, false, false, mut walk, mut counts)!
 		}
 	}
+	// The return type is asked first: a type predicate inferred from the body before it turns the
+	// return type of a recursive function into `any`.
+	return_type := c.return_type(signature.id)!
 	predicate := c.type_predicate(signature.id)!
 	returned := if predicate.found && !predicate.typ.is_null() {
 		predicate.typ
 	} else {
-		c.return_type(signature.id)!
+		return_type
 	}
 	c.nutp_visit_type(returned, false, true, mut walk, mut counts)!
 }
@@ -563,9 +566,8 @@ fn (mut c Checker) nutp_fixes(check NutpCheck, parameter NutpParameter, tree &Sc
 				constraint_text = c.text(constraint)
 			}
 			// isWeakPrecedenceConstraint (TSTypeOperator: `keyof`, `readonly`, `unique symbol`).
-			is_complex = node_kind(constraint) in ['union_type', 'intersection_type',
-				'conditional_type', 'index_type_query', 'readonly_type', 'function_type',
-				'constructor_type'] || (node_kind(constraint) == 'predefined_type'
+			is_complex = node_kind(constraint) in ['union_type', 'intersection_type', 'conditional_type',
+				'index_type_query', 'readonly_type', 'function_type', 'constructor_type'] || (node_kind(constraint) == 'predefined_type'
 				&& c.text(constraint).starts_with('unique'))
 		}
 	}

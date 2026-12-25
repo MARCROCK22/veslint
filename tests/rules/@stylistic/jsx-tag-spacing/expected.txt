@@ -1,0 +1,151 @@
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:2:18	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:2:22	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:3:18	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:3:27	@stylistic/jsx-tag-spacing	beforeSelfCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:4:23	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:4:24	@stylistic/jsx-tag-spacing	closeSlashNeedSpace	Whitespace is required between `<` and `/`; write `< /`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:4:30	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:5:18	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:5:22	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:5:23	@stylistic/jsx-tag-spacing	closeSlashNeedSpace	Whitespace is required between `<` and `/`; write `< /`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:5:24	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:5:28	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:6:18	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:7:1	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:9:20	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:9:23	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:10:20	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:10:26	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:10:26	@stylistic/jsx-tag-spacing	beforeSelfCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:11:20	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:11:24	@stylistic/jsx-tag-spacing	beforeSelfCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:12:24	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:12:25	@stylistic/jsx-tag-spacing	closeSlashNeedSpace	Whitespace is required between `<` and `/`; write `< /`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:12:30	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:13:20	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:13:25	@stylistic/jsx-tag-spacing	closeSlashNeedSpace	Whitespace is required between `<` and `/`; write `< /`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:13:26	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:16:1	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:17:20	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:18:4	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:19:20	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:20:8	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:21:1	@stylistic/jsx-tag-spacing	closeSlashNeedSpace	Whitespace is required between `<` and `/`; write `< /`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:21:2	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:23:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:23:35	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:23:35	@stylistic/jsx-tag-spacing	beforeSelfCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:24:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:24:33	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:25:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:26:1	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:27:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:27:32	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:28:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:28:34	@stylistic/jsx-tag-spacing	closeSlashNeedSpace	Whitespace is required between `<` and `/`; write `< /`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:28:35	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:28:38	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:29:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:29:41	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:30:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:30:40	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:31:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:31:37	@stylistic/jsx-tag-spacing	closeSlashNeedSpace	Whitespace is required between `<` and `/`; write `< /`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:31:38	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:31:44	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:32:34	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:32:34	@stylistic/jsx-tag-spacing	beforeSelfCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:35:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:39:5	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:39:5	@stylistic/jsx-tag-spacing	beforeSelfCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:40:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:42:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:44:6	@stylistic/jsx-tag-spacing	closeSlashNeedSpace	Whitespace is required between `<` and `/`; write `< /`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:44:7	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:44:10	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:45:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:45:32	@stylistic/jsx-tag-spacing	selfCloseSlashNeedSpace	Whitespace is required between `/` and `>`; write `/ >`
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:45:32	@stylistic/jsx-tag-spacing	beforeSelfCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:46:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:46:27	@stylistic/jsx-tag-spacing	beforeSelfCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx:47:21	@stylistic/jsx-tag-spacing	afterOpenNeedSpace	A space is required after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:2:22	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:3:27	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:4:18	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:4:25	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:9:23	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:11:24	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:12:20	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:12:26	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:14:20	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:18:4	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:24:33	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:27:24	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:29:41	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:30:40	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:32:21	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:41:3	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:46:27	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:47:26	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx:47:26	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:2:22	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:3:27	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:4:18	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:4:23	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:4:25	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:4:30	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:5:22	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:5:28	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:9:23	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:11:24	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:12:20	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:12:24	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:12:26	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:12:30	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:14:20	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:18:4	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:20:8	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:24:33	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:27:24	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:28:38	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:29:41	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:30:40	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:31:44	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:32:21	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:41:3	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:44:10	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:46:27	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:47:26	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx:47:26	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx:4:18	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx:4:25	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx:12:20	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx:12:26	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx:13:23	@stylistic/jsx-tag-spacing	beforeCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx:13:29	@stylistic/jsx-tag-spacing	beforeCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx:14:20	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx:28:32	@stylistic/jsx-tag-spacing	beforeCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx:31:35	@stylistic/jsx-tag-spacing	beforeCloseNoSpace	A space is forbidden before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx:32:21	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:2:22	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:3:27	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:4:18	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:4:25	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:9:23	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:11:24	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:12:20	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:12:26	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:13:23	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:18:4	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedNewline	A newline is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:20:8	@stylistic/jsx-tag-spacing	beforeCloseNeedNewline	A newline is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:24:33	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:27:24	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:29:41	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:30:40	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedSpace	A space is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:31:35	@stylistic/jsx-tag-spacing	beforeCloseNeedSpace	Whitespace is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:32:21	@stylistic/jsx-tag-spacing	afterOpenNoSpace	A space is forbidden after opening bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:39:4	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedNewline	A newline is required before closing bracket
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:41:3	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:46:27	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:47:26	@stylistic/jsx-tag-spacing	selfCloseSlashNoSpace	Whitespace is forbidden between `/` and `>`; write `/>`
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx:47:26	@stylistic/jsx-tag-spacing	beforeSelfCloseNeedNewline	A newline is required before closing bracket

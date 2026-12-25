@@ -73,3 +73,53 @@ class Mixin extends (Math.random() ? Base : class {}) {
 }
 class NoConstructor extends Base {}
 export { MissingAll, MissingSome, Duplicate, InLoop, NotConstructor, BadSuper, Plain, Fine, Branches, Returns, Overloaded, Mixin, NoConstructor };
+
+// A return with a value is no call of super() (10.17.0).
+class ReturnsInTry extends Base {
+  constructor() {
+    try {
+      return Object.create(null);
+    } finally {
+      super();
+    }
+  }
+}
+class ReturnsInTryTwice extends Base {
+  constructor() {
+    try {
+      return Object.create(null);
+    } finally {
+      super();
+      super();
+    }
+  }
+}
+class ReturnsSuper extends Base {
+  constructor() {
+    super();
+    return super() as any;
+  }
+}
+class ReturnsInLoop extends Base {
+  constructor(flag: boolean) {
+    while (flag) {
+      try {
+        return Object.create(null);
+      } finally {
+        if (Math.random()) {
+          super();
+          break;
+        }
+      }
+    }
+    super();
+  }
+}
+class ReturnsOrNothing extends Base {
+  constructor(flag: boolean) {
+    if (flag) {
+      return Object.create(null);
+    }
+  }
+}
+export { ReturnsInTry, ReturnsInTryTwice, ReturnsSuper, ReturnsInLoop, ReturnsOrNothing };

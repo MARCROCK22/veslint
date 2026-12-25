@@ -1,4 +1,4 @@
-{"rule": "vue/first-attribute-linebreak", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/first-attribute-linebreak.test.ts"],
+{"rule": "vue/first-attribute-linebreak", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/first-attribute-linebreak.test.ts"],
 "messages": {"expected":"Expected a linebreak before this attribute.","unexpected":"Expected no linebreak before this attribute."},
 "cases": [
 {"id":"first-attribute-linebreak/v0","kind":"valid","code":"\n      <template>\n        <component></component>\n      </template>\n    ","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

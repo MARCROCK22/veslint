@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/component-name-in-template-casing` rule of eslint-plugin-vue 10.12.1 (options:
+// Port of the `vue/component-name-in-template-casing` rule of eslint-plugin-vue 10.14.0 (options:
 // "PascalCase", the default, or "kebab-case"; globals, ignores, registeredComponentsOnly, default
 // true): an element of the template that is a component (not a well-known HTML, SVG or MathML
 // element, nor template/slot/component) whose name (the part before a `.`) is not in the case,

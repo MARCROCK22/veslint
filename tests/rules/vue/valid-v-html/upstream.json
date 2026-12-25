@@ -1,4 +1,4 @@
-{"rule": "vue/valid-v-html", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-v-html.test.ts"],
+{"rule": "vue/valid-v-html", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-v-html.test.ts"],
 "messages": {"unexpectedArgument":"'v-html' directives require no argument.","unexpectedModifier":"'v-html' directives require no modifier.","expectedValue":"'v-html' directives require an attribute value."},
 "cases": [
 {"id":"valid-v-html/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

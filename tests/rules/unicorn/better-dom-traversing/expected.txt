@@ -1,0 +1,42 @@
+tests/rules/unicorn/better-dom-traversing/cases.ts:9:1	unicorn/better-dom-traversing	first-child	Prefer `.firstChild` over `.childNodes[0]`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:10:1	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:11:1	unicorn/better-dom-traversing	first-child	Prefer `.firstChild` over `.childNodes[0]`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:12:1	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:13:1	unicorn/better-dom-traversing	query-selector	Consider `.querySelector()` over positional child traversal.
+tests/rules/unicorn/better-dom-traversing/cases.ts:14:1	unicorn/better-dom-traversing	query-selector	Consider `.querySelector()` over positional child traversal.
+tests/rules/unicorn/better-dom-traversing/cases.ts:15:1	unicorn/better-dom-traversing	query-selector	Consider `.querySelector()` over positional child traversal.
+tests/rules/unicorn/better-dom-traversing/cases.ts:16:1	unicorn/better-dom-traversing	first-child	Prefer `.firstChild` over `.childNodes[0]`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:17:1	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:18:1	unicorn/better-dom-traversing	first-child	Prefer `.firstChild` over `.childNodes[0]`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:19:1	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:20:1	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:22:1	unicorn/better-dom-traversing	closest	Consider `.closest()` over chaining `.parentElement`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:23:1	unicorn/better-dom-traversing	closest	Consider `.closest()` over chaining `.parentElement`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:24:1	unicorn/better-dom-traversing	closest	Consider `.closest()` over chaining `.parentElement`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:25:1	unicorn/better-dom-traversing	closest	Consider `.closest()` over chaining `.parentElement`.
+tests/rules/unicorn/better-dom-traversing/cases.ts:27:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:28:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:29:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:30:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:31:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:32:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:33:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:34:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:35:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:36:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:37:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:38:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:39:1	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:40:6	unicorn/better-dom-traversing	merge-query-selector	Consider merging chained `.querySelector()` calls.
+tests/rules/unicorn/better-dom-traversing/cases.ts:41:5	unicorn/better-dom-traversing	first-child	Prefer `.firstChild` over `.childNodes[0]`.
+tests/rules/unicorn/better-dom-traversing/svelte/cases.svelte:2:17	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/svelte/cases.svelte:8:3	unicorn/better-dom-traversing	first-child	Prefer `.firstChild` over `.childNodes[0]`.
+tests/rules/unicorn/better-dom-traversing/svelte/cases.svelte:14:24	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/svelte/cases.svelte:16:24	unicorn/better-dom-traversing	query-selector	Consider `.querySelector()` over positional child traversal.
+tests/rules/unicorn/better-dom-traversing/svelte/cases.svelte:17:6	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/svelte/cases.svelte:18:19	unicorn/better-dom-traversing	first-child	Prefer `.firstChild` over `.childNodes[0]`.
+tests/rules/unicorn/better-dom-traversing/svelte/cases.svelte:19:24	unicorn/better-dom-traversing	query-selector	Consider `.querySelector()` over positional child traversal.
+tests/rules/unicorn/better-dom-traversing/svelte/cases.svelte:21:8	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/svelte/cases.svelte:21:46	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/vue/cases.vue:2:15	unicorn/better-dom-traversing	first-element-child	Prefer `.firstElementChild` over `.children[0]`.
+tests/rules/unicorn/better-dom-traversing/vue/cases.vue:8:1	unicorn/better-dom-traversing	first-child	Prefer `.firstChild` over `.childNodes[0]`.

@@ -2,7 +2,7 @@ module rules
 
 import jsregexp
 
-// node-semver 7.8.6 (the semver eslint-plugin-vue 10.12.1 resolves), the part
+// node-semver 7.8.6 (the semver eslint-plugin-vue 10.14.0 resolves), the part
 // vue/no-unsupported-features uses: `new Range(text)` without options (classes/range.js,
 // classes/comparator.js, classes/semver.js, internal/re.js with its "safe" regular expressions,
 // internal/trim-comparator-whitespace.js), `subset(sub, dom)` (ranges/subset.js) and, for the

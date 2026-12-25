@@ -3,7 +3,7 @@ module rules
 import estree
 import treesitter { named_children, node_field, node_kind, node_parent }
 
-// The component detection of eslint-plugin-vue 10.12.1's lib/utils/index.ts, for the script
+// The component detection of eslint-plugin-vue 10.14.0's lib/utils/index.ts, for the script
 // rules (executeOnVue, executeOnVueComponent, executeOnVueInstance, executeOnCallVueComponent,
 // defineVueVisitor, getVueObjectType, getVueComponentDefinitionType, isSFCObject…) and the AST
 // helpers they use (findProperty, getStaticPropertyName, getStringLiteralValue,

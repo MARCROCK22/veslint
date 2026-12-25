@@ -1,13 +1,15 @@
 module rules
 
 import json2
+import jsregexp
 import os
 import tsgo { TypeResponse, handle_index, handle_path }
 
 // Type specifiers of the options (`allow`, `ignoredTypeNames`…): ports of
 // typeMatchesSomeSpecifier, valueMatchesSomeSpecifier, specifierSourceMatches and
-// matchesTypeOrBaseType from @typescript-eslint/type-utils 8.72.2, with the three kinds of
-// TypeOrValueSpecifier. Two of them read ESLint's program:
+// matchesTypeOrBaseType from @typescript-eslint/type-utils 8.77.0, with the three kinds of
+// TypeOrValueSpecifier. The names and the package may be regular expressions (`"/^Foo/u"`,
+// SpecifierPattern). Two of the kinds read ESLint's program:
 // - `from: "file"` compares with program.getCurrentDirectory(). With typescript-eslint's project
 //   service (`parserOptions.projectService`) that is the directory of the tsconfig, the
 //   Checker's project_directory. With `parserOptions.project`, typescript-estree makes the
@@ -22,28 +24,86 @@ import tsgo { TypeResponse, handle_index, handle_path }
 //   the package.json of the package, and resolve_package_id_name is typescript-eslint's own
 //   fallback without one. The name is compared with the `package` by whole path components.
 
-// TypeScript 7.1.0-beta SyntaxKind values (dist/enums/syntaxKind.enum.js).
+// TypeScript 7.1.2 SyntaxKind values (enums/syntaxKind.js).
 const specifier_kind_string_literal = u32(10)
-const specifier_kind_module_declaration = u32(269)
-const specifier_kind_source_file = u32(308)
-// TypeScript 7.1.0-beta SymbolFlags values (dist/enums/symbolFlags.enum.js).
+const specifier_kind_module_declaration = u32(268)
+const specifier_kind_source_file = u32(307)
+// TypeScript 7.1.2 SymbolFlags values (enums/symbolFlags.js).
 const specifier_symbol_flag_value_module = 512
 const specifier_symbol_flag_alias = u32(2097152)
 
 // TypeSpecifier ports TypeOrValueSpecifier: a bare name (from == '') or names from a file (in
 // `path` if has_path), from the standard library or from a package (`pkg`).
 struct TypeSpecifier {
-	names    []string
+	names    []SpecifierPattern
 	from     string
 	path     string
 	has_path bool
-	pkg      string
+	pkg      SpecifierPattern
+}
+
+// SpecifierPattern is a Pattern of type-utils: a text to be equal to, or a regular expression.
+struct SpecifierPattern {
+	text     string
+	is_regex bool
+	sticky   bool
+	regex    jsregexp.JsRegex
+}
+
+// specifier_pattern ports parsePattern: a regex literal (`"/^Foo/u"`) is a regular expression, and
+// any other text itself. ESLint gives the error when a rule first compares with the pattern.
+fn specifier_pattern(text string) !SpecifierPattern {
+	source, flags := svrx_parts(text) or {
+		return SpecifierPattern{
+			text: text
+		}
+	}
+	if flags.trim('dgimsuvy') != '' {
+		return SpecifierPattern{
+			text: text
+		}
+	}
+	jsregexp.regexp_new(utf16_units(source), flags) or {
+		return error('Invalid regular expression in a type or value specifier: ${text}')
+	}
+	// `value.search(regexp)` looks from the start, whatever `g` and `d` say.
+	mode := flags.replace_each(['g', '', 'y', '', 'd', '', 'v', 'u'])
+	return SpecifierPattern{
+		text:     text
+		is_regex: true
+		sticky:   flags.contains('y')
+		regex:    jsregexp.js_regex_new(source, mode)!
+	}
+}
+
+// matches ports patternMatches for one pattern: `value.search(regexp) !== -1`, which with the `y`
+// flag only looks at the start.
+fn (p &SpecifierPattern) matches(value string) !bool {
+	if !p.is_regex {
+		return p.text == value
+	}
+	units := utf16_units(value)
+	if p.sticky {
+		found, start, _, _ := p.regex.exec(units, 0)!
+		return found && start == 0
+	}
+	return p.regex.test(units)!
+}
+
+// specifier_pattern_matches ports patternMatches.
+fn specifier_pattern_matches(patterns []SpecifierPattern, value string) !bool {
+	for p in patterns {
+		if p.matches(value)! {
+			return true
+		}
+	}
+	return false
 }
 
 fn type_specifier(item json2.Any) !TypeSpecifier {
 	if item is string {
 		return TypeSpecifier{
-			names: [item]
+			names: [specifier_pattern(item)!]
 		}
 	}
 	if item !is map[string]json2.Any {
@@ -76,7 +136,7 @@ fn type_specifier(item json2.Any) !TypeSpecifier {
 			has_path = true
 		}
 	}
-	mut pkg := ''
+	mut pkg := SpecifierPattern{}
 	if from == 'package' {
 		value := values['package'] or {
 			return error('missing `package` in a `from: "package"` specifier')
@@ -84,19 +144,19 @@ fn type_specifier(item json2.Any) !TypeSpecifier {
 		if value !is string {
 			return error('`package` must be a package name')
 		}
-		pkg = value as string
+		pkg = specifier_pattern(value as string)!
 	}
 	name := values['name'] or { return error('missing `name` in a specifier') }
-	mut listed := []string{}
+	mut listed := []SpecifierPattern{}
 	if name is string {
-		listed << name
+		listed << specifier_pattern(name)!
 	} else if name is []json2.Any && name.len > 0 {
 		// The schema asks for distinct names, as far as ajv tells them apart.
 		for n in name {
 			if n !is string {
 				return error('`name` must be a name or a list of names')
 			}
-			listed << n as string
+			listed << specifier_pattern(n as string)!
 		}
 	} else {
 		return error('`name` must be a name or a list of names')
@@ -203,7 +263,7 @@ fn (mut c Checker) value_matches_some_specifier(static_name string, specifiers [
 		return false
 	}
 	for s in specifiers {
-		if static_name !in s.names {
+		if !specifier_pattern_matches(s.names, static_name)! {
 			continue
 		}
 		if s.from != 'package' {
@@ -219,8 +279,8 @@ fn (mut c Checker) value_matches_some_specifier(static_name string, specifiers [
 
 // declared_in_file ports typeDeclaredInFile: with a path, some declaration is in that file of the
 // project directory; without one, in a file whose path starts with that directory (compared as
-// text, like the original, so the node_modules under it count too).
-fn (c &Checker) declared_in_file(s TypeSpecifier, declarations []string) !bool {
+// text, like the original) that is not of a package nor of the standard library.
+fn (mut c Checker) declared_in_file(s TypeSpecifier, declarations []string) !bool {
 	directory := if c.program_directory != '' { c.program_directory } else { c.project_directory }
 	if directory == '' {
 		return error('internal: the Checker has no project directory for `from: "file"` specifiers')
@@ -232,9 +292,17 @@ fn (c &Checker) declared_in_file(s TypeSpecifier, declarations []string) !bool {
 		os.norm_path(directory)
 	})
 	for declaration in declarations {
-		file := tsgo.path_key(os.norm_path(handle_path(declaration)))
-		if (s.has_path && file == wanted) || (!s.has_path && file.starts_with(wanted)) {
-			return true
+		path := handle_path(declaration)
+		file := tsgo.path_key(os.norm_path(path))
+		if s.has_path {
+			if file == wanted {
+				return true
+			}
+		} else if file.starts_with(wanted) {
+			metadata := c.file_metadata(path)!
+			if !metadata.is_from_external_library && !metadata.is_default_library {
+				return true
+			}
 		}
 	}
 	return false
@@ -244,7 +312,7 @@ fn (c &Checker) declared_in_file(s TypeSpecifier, declarations []string) !bool {
 // `declare module "<package>"`, or in a file of that package that TypeScript resolved in
 // node_modules, or the symbol (`type.getSymbol() ?? type.aliasSymbol`, 0 without one) is an
 // export of the ambient module of the package (typeExportedFromDeclareModule).
-fn (mut c Checker) declared_in_package(pkg string, symbol tsgo.SymbolResponse, declarations []string) !bool {
+fn (mut c Checker) declared_in_package(pkg SpecifierPattern, symbol tsgo.SymbolResponse, declarations []string) !bool {
 	for declaration in declarations {
 		if c.declared_in_declare_module(pkg, declaration)! {
 			return true
@@ -252,8 +320,9 @@ fn (mut c Checker) declared_in_package(pkg string, symbol tsgo.SymbolResponse, d
 	}
 	// typeDeclaredInDeclarationFile: the package id name of the file (a path inside its package,
 	// `typescript/lib/typescript.d.ts` or `@types/semver/classes/semver.d.ts`) is in the package,
-	// or in its @types package, by whole path components.
-	types_name := types_package_name(pkg)
+	// or in its @types package, by whole path components; a regular expression looks at the name of
+	// the package (getPackageNamesFromPath).
+	types_name := types_package_name(pkg.text)
 	for declaration in declarations {
 		file := handle_path(declaration)
 		if !c.file_metadata(file)!.is_from_external_library {
@@ -266,12 +335,44 @@ fn (mut c Checker) declared_in_package(pkg string, symbol tsgo.SymbolResponse, d
 		if name == '' {
 			continue
 		}
+		if pkg.is_regex {
+			for package_name in package_names_from_path(name) {
+				if pkg.matches(package_name)! {
+					return true
+				}
+			}
+			continue
+		}
 		without_types := if name.starts_with('@types/') { name['@types/'.len..] } else { name }
-		if path_is_in_package(name, pkg) || path_is_in_package(without_types, types_name) {
+		if path_is_in_package(name, pkg.text) || path_is_in_package(without_types, types_name) {
 			return true
 		}
 	}
-	return c.exported_from_declare_module(pkg, symbol)!
+	// The original does not look for the modules a regular expression matches either.
+	return !pkg.is_regex && c.exported_from_declare_module(pkg.text, symbol)!
+}
+
+// package_names_from_path ports getPackageNamesFromPath: the name of the package of a package id
+// name, and for one of @types also the package it has the types of (`@types/babel__code-frame/…`
+// gives `@types/babel__code-frame` and `@babel/code-frame`).
+fn package_names_from_path(package_id_name string) []string {
+	parts := package_id_name.split('/')
+	name := if parts[0].starts_with('@') {
+		// `undefined` is what the template literal gives without a second part.
+		parts[0] + '/' + (parts[1] or { 'undefined' })
+	} else {
+		parts[0]
+	}
+	if !name.starts_with('@types/') {
+		return [name]
+	}
+	// /^([^/]+)__/ takes the last `__` with something before it.
+	typed := name['@types/'.len..]
+	last := typed.last_index('__') or { return [name, typed] }
+	if last == 0 {
+		return [name, typed]
+	}
+	return [name, '@' + typed[..last] + '/' + typed[last + 2..]]
 }
 
 // path_is_in_package ports pathIsInPackage: the path is the package itself or something inside it,
@@ -341,7 +442,7 @@ fn package_json_name_only(directory string) string {
 
 // declared_in_declare_module ports findParentModuleDeclaration: the closest ModuleDeclaration
 // around the declaration that is not a `namespace` or `global {}` is `declare module "<package>"`.
-fn (mut c Checker) declared_in_declare_module(pkg string, declaration string) !bool {
+fn (mut c Checker) declared_in_declare_module(pkg SpecifierPattern, declaration string) !bool {
 	tree := c.declaration_ast(handle_path(declaration))!
 	mut node := handle_index(declaration)
 	for _ in 0 .. max_type_depth * 100 {
@@ -353,7 +454,7 @@ fn (mut c Checker) declared_in_declare_module(pkg string, declaration string) !b
 			name := tree.node_child(node, 'name')
 			if tree.node_kind(name) == specifier_kind_string_literal {
 				text := tree.node_source_text(name)
-				return text.len >= 2 && text[1..text.len - 1] == pkg
+				return text.len >= 2 && pkg.matches(text[1..text.len - 1])!
 			}
 			// TypeScript 7 has no NodeFlags.Namespace: a `namespace` is told by its keyword, and the
 			// inner declarations of `namespace A.B {}` have none. `global {}` (NodeFlags.
@@ -442,7 +543,7 @@ fn package_json_name(directory string) string {
 
 // specifier_name_matches ports specifierNameMatches: the name of the alias symbol (or, without an
 // alias, of the type) or the intrinsic name.
-fn (mut c Checker) specifier_name_matches(t TypeResponse, wanted []string) !bool {
+fn (mut c Checker) specifier_name_matches(t TypeResponse, wanted []SpecifierPattern) !bool {
 	symbol := if t.alias_symbol != 0 {
 		c.alias_symbol_of(t)!
 	} else if t.symbol != 0 {
@@ -450,13 +551,8 @@ fn (mut c Checker) specifier_name_matches(t TypeResponse, wanted []string) !bool
 	} else {
 		tsgo.SymbolResponse{}
 	}
-	for name in wanted {
-		if (!symbol.is_null() && symbol.name == name)
-			|| (t.intrinsic_name != '' && t.intrinsic_name == name) {
-			return true
-		}
-	}
-	return false
+	return (!symbol.is_null() && specifier_pattern_matches(wanted, symbol.name)!)
+		|| (t.intrinsic_name != '' && specifier_pattern_matches(wanted, t.intrinsic_name)!)
 }
 
 fn (mut c Checker) alias_symbol_of(t TypeResponse) !tsgo.SymbolResponse {

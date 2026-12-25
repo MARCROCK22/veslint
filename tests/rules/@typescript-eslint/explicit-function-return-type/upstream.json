@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/explicit-function-return-type", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/explicit-function-return-type.test.ts"],
+{"rule": "@typescript-eslint/explicit-function-return-type", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/explicit-function-return-type.test.ts"],
 "messages": {"missingReturnType":"Missing return type on function."},
 "cases": [
 {"id":"explicit-function-return-type/v0","kind":"valid","code":"return;","file":"file.ts","tsconfig":null},

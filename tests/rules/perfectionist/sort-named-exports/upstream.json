@@ -1,4 +1,4 @@
-{"rule": "perfectionist/sort-named-exports", "upstream": "eslint-plugin-perfectionist v5.13.0", "files": ["test/rules/sort-named-exports.test.ts"],
+{"rule": "perfectionist/sort-named-exports", "upstream": "eslint-plugin-perfectionist v5.14.0", "files": ["test/rules/sort-named-exports.test.ts"],
 "messages": {"missedSpacingBetweenNamedExports":"Missed spacing between \"{{left}}\" and \"{{right}}\".","extraSpacingBetweenNamedExports":"Extra spacing between \"{{left}}\" and \"{{right}}\".","unexpectedNamedExportsGroupOrder":"Expected \"{{right}}\" ({{rightGroup}}) to come before \"{{left}}\" ({{leftGroup}}).","unexpectedNamedExportsOrder":"Expected \"{{right}}\" to come before \"{{left}}\"."},
 "cases": [
 {"id":"sort-named-exports/r0/v0","kind":"valid","code":"export { a }","options":[{"type":"alphabetical","order":"asc"}],"file":"file.ts","tsconfig":null},

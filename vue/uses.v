@@ -6,7 +6,8 @@ module vue
 
 // UseKind is how a TemplateUse names a variable: `exact` is markVariableAsUsed (the name as it
 // is), `component` markSetupReferenceVariableAsUsed (the name, its camelCase or its PascalCase,
-// and for an element, the part before a `.` when none of those is a variable).
+// and for an element, the part before a `.` when none of those is a variable; a default import of a
+// `.vue` file goes before the others).
 pub enum UseKind {
 	exact
 	component
@@ -129,11 +130,11 @@ fn (d &Document) collect_uses(n int, mut uses []TemplateUse) {
 	node := d.nodes[n]
 	match node.typ {
 		.v_element {
-			if !((node.raw_name == node.name && node.raw_name in native_tags)
-				|| node.raw_name in builtin_components) {
+			name := d.element_component_name(n)
+			if name != '' && name !in builtin_components {
 				uses << TemplateUse{
 					kind: .element
-					name: node.raw_name
+					name: name
 				}
 			}
 			d.collect_uses(node.start_tag, mut uses)
@@ -171,6 +172,29 @@ fn (d &Document) collect_uses(n int, mut uses []TemplateUse) {
 			d.container_uses(n, mut uses)
 		}
 		else {}
+	}
+}
+
+// element_component_name is the name of the component processVElement looks up for an element: that
+// of its `is="vue:name"`, else its own; '' for a native tag.
+fn (d &Document) element_component_name(element int) string {
+	node := d.nodes[element]
+	if node.raw_name !in ['component', 'Component'] {
+		for a in d.nodes[node.start_tag].attributes {
+			attr := d.nodes[a]
+			if attr.directive || d.nodes[attr.key].name != 'is' {
+				continue
+			}
+			if attr.value >= 0 && d.nodes[attr.value].text.starts_with('vue:') {
+				return d.nodes[attr.value].text[4..]
+			}
+			break
+		}
+	}
+	return if node.raw_name == node.name && node.raw_name in native_tags {
+		''
+	} else {
+		node.raw_name
 	}
 }
 

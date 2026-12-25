@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-textarea-mustache` rule of eslint-plugin-vue 10.12.1 (no options): a mustache
+// Port of the `vue/no-textarea-mustache` rule of eslint-plugin-vue 10.14.0 (no options): a mustache
 // (a VExpressionContainer child of an element) inside a <textarea> (by its rawName).
 
 const vntm_messages = {

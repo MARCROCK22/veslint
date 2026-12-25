@@ -132,7 +132,8 @@ async function generate(jobs) {
         const files = group.flatMap(item => item.cases);
         const out = await new Promise(resolve =>
           execFile(process.execPath, [self, '--lint', ...files], { maxBuffer: 1 << 28 }, (error, stdout, stderr) => {
-            if (error) console.error(stderr.slice(-2000));
+            // A file ESLint fails on, or the end of the process.
+            if (error || stderr !== '') console.error(stderr.slice(-2000));
             resolve(stdout);
           }),
         );
@@ -186,6 +187,13 @@ ${order.filter(type => used.has(type)).map(type => `\t'${type}',`).join('\n')}
 ]
 `,
   );
+  // A rule with findings on its fixtures reports in some event: without one, its fixtures miss a
+  // package (tests/rules/seyfert/setup.sh) or ESLint failed on them.
+  const lost = rules.filter(rule => !(rule in events) && fs.readFileSync(`tests/rules/${rule}/expected.txt`, 'utf8').trim() !== '');
+  if (lost.length > 0) {
+    console.error(`no event for ${lost.join(', ')}, which have findings on their fixtures`);
+    process.exitCode = 1;
+  }
   const several = Object.values(results).filter(({ count }) => Object.keys(count).length > 1);
   console.log(`${lines.length} rules, ${several.length} that report in several events`);
 }

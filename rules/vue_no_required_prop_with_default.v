@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-required-prop-with-default` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-required-prop-with-default` rule of eslint-plugin-vue 10.14.0 (option
 // `autofix`): a required prop with a default (its `default`, the `withDefaults` one or the props
 // destructure's), with a suggestion (with `autofix`, a fix) to make it optional.
 

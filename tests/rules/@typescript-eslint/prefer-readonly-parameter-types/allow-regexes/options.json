@@ -1,0 +1,1 @@
+[{"allow": ["/^Loose/", {"from": "file", "name": ["/Alias$/", "Named"]}, {"from": "lib", "name": "/^(Map|Set)$/"}, {"from": "package", "name": "/./", "package": "/./"}]}]

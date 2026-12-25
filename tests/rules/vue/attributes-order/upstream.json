@@ -1,4 +1,4 @@
-{"rule": "vue/attributes-order", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/attributes-order.test.ts"],
+{"rule": "vue/attributes-order", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/attributes-order.test.ts"],
 "messages": {"expectedOrder":"Attribute \"{{currentNode}}\" should go before \"{{prevNode}}\".","moveAttribute":"Move \"{{currentNode}}\" before \"{{prevNode}}\", which changes what `v-bind=\"...\"` overrides."},
 "cases": [
 {"id":"attributes-order/v0","kind":"valid","code":"\n      <template>\n        <div\n          ref=\"ref\"\n          v-model=\"model\"\n          v-bind=\"object\"\n          @click=\"handleClick\"/>\n      </template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

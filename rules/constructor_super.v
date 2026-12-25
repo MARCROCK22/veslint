@@ -4,7 +4,7 @@ import codepath
 import estree
 import time
 
-// Port of the `constructor-super` rule of ESLint 10.15.0 (it has no options), on the code path
+// Port of the `constructor-super` rule of ESLint 10.17.0 (it has no options), on the code path
 // events of the codepath module.
 
 const csup_messages = {
@@ -16,9 +16,12 @@ const csup_messages = {
 
 struct CsupSegmentInfo {
 mut:
-	called_in_every_paths bool
-	called_in_some_paths  bool
-	valid_nodes           []int
+	// Whether super() is called in some paths; and whether it is called or a value is returned in
+	// some or in all of them.
+	called_in_some_paths     bool
+	satisfied_in_some_paths  bool
+	satisfied_in_every_paths bool
+	valid_nodes              []int
 }
 
 struct CsupFuncInfo {
@@ -63,14 +66,18 @@ fn (mut c Checker) lint_constructor_super(root C.vt_node, abs_path string, mut s
 				}
 				stats.checked++
 				returned := an.code_paths[ev.code_path].returned_segments
-				called_in_every_paths := returned.all(csup_is_called_in_every_path(an, infos,
+				satisfied_in_every_paths := returned.all(csup_is_satisfied_in_every_path(an, infos,
 					it))
-				called_in_some_paths := returned.any(csup_is_called_in_some_path(an, infos,
+				satisfied_in_some_paths := returned.any(csup_is_satisfied_in_some_path(an, infos,
 					it))
-				if !called_in_every_paths {
+				if !satisfied_in_every_paths {
 					findings << Finding{
 						stmt:       c.es_tree_position(t, t.nodes[ev.node].parent)
-						message_id: if called_in_some_paths { 'missingSome' } else { 'missingAll' }
+						message_id: if satisfied_in_some_paths {
+							'missingSome'
+						} else {
+							'missingAll'
+						}
 					}
 				}
 			}
@@ -87,7 +94,9 @@ fn (mut c Checker) lint_constructor_super(root C.vt_node, abs_path string, mut s
 				if seen.len > 0 {
 					seg_info.called_in_some_paths = seen.any(csup_is_called_in_some_path(an,
 						infos, it))
-					seg_info.called_in_every_paths = seen.all(csup_is_called_in_every_path(an,
+					seg_info.satisfied_in_some_paths = seen.any(csup_is_satisfied_in_some_path(an,
+						infos, it))
+					seg_info.satisfied_in_every_paths = seen.all(csup_is_satisfied_in_every_path(an,
 						infos, it))
 				}
 				// When the segment is the update of a for loop, it is reached only after the
@@ -95,7 +104,7 @@ fn (mut c Checker) lint_constructor_super(root C.vt_node, abs_path string, mut s
 				parent := t.nodes[ev.node].parent
 				if parent >= 0 && t.typ(parent) == .for_statement
 					&& (t.node(parent, .update) or { -1 }) == ev.node {
-					seg_info.called_in_every_paths = true
+					seg_info.satisfied_in_every_paths = true
 				}
 				infos[ev.segment] = seg_info
 			}
@@ -129,11 +138,14 @@ fn (mut c Checker) lint_constructor_super(root C.vt_node, abs_path string, mut s
 					}
 					seen := an.segments[segment].prev_segments.filter(it in infos)
 					called_in_some := seen.any(csup_is_called_in_some_path(an, infos, it))
-					called_in_every := seen.all(csup_is_called_in_every_path(an, infos, it))
+					satisfied_in_some := seen.any(csup_is_satisfied_in_some_path(an, infos, it))
+					satisfied_in_every := seen.all(csup_is_satisfied_in_every_path(an, infos, it))
 					infos[segment].called_in_some_paths = infos[segment].called_in_some_paths
 						|| called_in_some
-					infos[segment].called_in_every_paths = infos[segment].called_in_every_paths
-						|| called_in_every
+					infos[segment].satisfied_in_some_paths = infos[segment].satisfied_in_some_paths
+						|| satisfied_in_some
+					infos[segment].satisfied_in_every_paths = infos[segment].satisfied_in_every_paths
+						|| satisfied_in_every
 					if called_in_some {
 						nodes := infos[segment].valid_nodes
 						infos[segment].valid_nodes = []int{}
@@ -167,7 +179,8 @@ fn (mut c Checker) lint_constructor_super(root C.vt_node, abs_path string, mut s
 						last = segment
 						duplicate = duplicate || infos[segment].called_in_some_paths
 						infos[segment].called_in_some_paths = true
-						infos[segment].called_in_every_paths = true
+						infos[segment].satisfied_in_some_paths = true
+						infos[segment].satisfied_in_every_paths = true
 					}
 				}
 				if last >= 0 {
@@ -200,8 +213,8 @@ fn (mut c Checker) lint_constructor_super(root C.vt_node, abs_path string, mut s
 				}
 				for segment in info.current_segments {
 					if an.segments[segment].reachable {
-						infos[segment].called_in_some_paths = true
-						infos[segment].called_in_every_paths = true
+						infos[segment].satisfied_in_some_paths = true
+						infos[segment].satisfied_in_every_paths = true
 					}
 				}
 			}
@@ -215,8 +228,14 @@ fn csup_is_called_in_some_path(an &codepath.Analysis, infos map[int]CsupSegmentI
 	return an.segments[segment].reachable && (infos[segment] or { return false }).called_in_some_paths
 }
 
-fn csup_is_called_in_every_path(an &codepath.Analysis, infos map[int]CsupSegmentInfo, segment int) bool {
-	return an.segments[segment].reachable && (infos[segment] or { return false }).called_in_every_paths
+fn csup_is_satisfied_in_some_path(an &codepath.Analysis, infos map[int]CsupSegmentInfo, segment int) bool {
+	return an.segments[segment].reachable
+		&& (infos[segment] or { return false }).satisfied_in_some_paths
+}
+
+fn csup_is_satisfied_in_every_path(an &codepath.Analysis, infos map[int]CsupSegmentInfo, segment int) bool {
+	return an.segments[segment].reachable
+		&& (infos[segment] or { return false }).satisfied_in_every_paths
 }
 
 // csup_is_constructor_function ports isConstructorFunction: the FunctionExpression of a

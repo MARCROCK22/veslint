@@ -1,0 +1,32 @@
+tests/rules/@stylistic/jsx-newline/cases.tsx:4:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	36	41	\n\n    	end	4	10
+tests/rules/@stylistic/jsx-newline/cases.tsx:8:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	57	71	\n    text\n\n    	end	8	8
+tests/rules/@stylistic/jsx-newline/cases.tsx:9:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	74	79	\n\n    	end	9	16
+tests/rules/@stylistic/jsx-newline/cases.tsx:17:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	174	179	\n\n    	end	17	20
+tests/rules/@stylistic/jsx-newline/cases.tsx:25:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	250	255	\n\n    	end	25	8
+tests/rules/@stylistic/jsx-newline/cases.tsx:30:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	268	282	\n    text\n\n    	end	30	11
+tests/rules/@stylistic/jsx-newline/cases.tsx:36:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	330	335	\n\n    	end	36	16
+tests/rules/@stylistic/jsx-newline/cases.tsx:38:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	353	358	\n\n    	end	38	10
+tests/rules/@stylistic/jsx-newline/cases.tsx:43:29	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	417	418	 	end	43	35
+tests/rules/@stylistic/jsx-newline/cases.tsx:44:1	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	424	425	\n\n	end	44	7
+tests/rules/@stylistic/jsx-newline/cases.tsx:45:1	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	431	438	&nbsp;\n\n	end	45	7
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:4:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	38	44	\r\n\n    	end	4	10
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:8:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	62	78	\r\n\n    text\r\n\n    	end	8	8
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:9:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	81	87	\r\n\n    	end	9	16
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:17:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	189	195	\r\n\n    	end	17	20
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:25:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	273	279	\r\n\n    	end	25	8
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:30:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	295	311	\r\n\n    text\r\n\n    	end	30	11
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:36:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	364	370	\r\n\n    	end	36	16
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:38:5	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	389	395	\r\n\n    	end	38	10
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:43:29	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	459	460	 	end	43	35
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:44:1	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	466	468	\r\n\n	end	44	7
+tests/rules/@stylistic/jsx-newline/crlf/cases.tsx:45:1	@stylistic/jsx-newline	require	JSX element should start in a new line	fix	474	482	&nbsp;\r\n\n	end	45	7
+tests/rules/@stylistic/jsx-newline/multilines/cases.tsx:6:5	@stylistic/jsx-newline	prevent	JSX element should not start in a new line	fix	46	52	\n    	end	6	10
+tests/rules/@stylistic/jsx-newline/multilines/cases.tsx:25:5	@stylistic/jsx-newline	allowMultilines	Multiline JSX elements should start in a new line	fix	250	255	\n\n    	end	25	8
+tests/rules/@stylistic/jsx-newline/multilines/cases.tsx:28:5	@stylistic/jsx-newline	prevent	JSX element should not start in a new line	fix	258	265	\n\n    	end	28	8
+tests/rules/@stylistic/jsx-newline/multilines/cases.tsx:33:5	@stylistic/jsx-newline	prevent	JSX element should not start in a new line	fix	288	306	\n    text 𝒜\n    	end	33	12
+tests/rules/@stylistic/jsx-newline/multilines/cases.tsx:35:5	@stylistic/jsx-newline	prevent	JSX element should not start in a new line	fix	313	323	  \n\t\t\n    	end	35	12
+tests/rules/@stylistic/jsx-newline/prevent/cases.tsx:6:5	@stylistic/jsx-newline	prevent	JSX element should not start in a new line	fix	46	52	\n    	end	6	10
+tests/rules/@stylistic/jsx-newline/prevent/cases.tsx:20:5	@stylistic/jsx-newline	prevent	JSX element should not start in a new line	fix	205	211	\n    	end	20	20
+tests/rules/@stylistic/jsx-newline/prevent/cases.tsx:28:5	@stylistic/jsx-newline	prevent	JSX element should not start in a new line	fix	258	265	\n\n    	end	28	8
+tests/rules/@stylistic/jsx-newline/prevent/cases.tsx:33:5	@stylistic/jsx-newline	prevent	JSX element should not start in a new line	fix	288	306	\n    text 𝒜\n    	end	33	12
+tests/rules/@stylistic/jsx-newline/prevent/cases.tsx:35:5	@stylistic/jsx-newline	prevent	JSX element should not start in a new line	fix	313	323	  \n\t\t\n    	end	35	12

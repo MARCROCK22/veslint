@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/require-prop-comment` rule of eslint-plugin-vue 10.12.1 (option `type`:
+// Port of the `vue/require-prop-comment` rule of eslint-plugin-vue 10.14.0 (option `type`:
 // "JSDoc", the default, "line", "block" or "any"): a prop (of a Vue object or of defineProps)
 // whose last comment before it is not of that type.
 

@@ -1,4 +1,4 @@
-{"rule": "vue/require-prop-types", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-prop-types.test.ts"],
+{"rule": "vue/require-prop-types", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-prop-types.test.ts"],
 "messages": {"requireType":"Prop \"{{name}}\" should define at least its type."},
 "cases": [
 {"id":"require-prop-types/v0","kind":"valid","code":"\n        export default {\n          ...foo,\n          props: {\n            ...test(),\n            foo: String\n          }\n        }\n      ","filename":"test.vue","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

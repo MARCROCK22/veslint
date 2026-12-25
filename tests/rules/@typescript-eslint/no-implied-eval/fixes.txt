@@ -25,5 +25,7 @@ tests/rules/@typescript-eslint/no-implied-eval/globals/cases.ts:6:13	@typescript
 tests/rules/@typescript-eslint/no-implied-eval/globals/cases.ts:7:19	@typescript-eslint/no-implied-eval	noImpliedEvalError	Implied eval. Consider passing a function.	end	7	29
 tests/rules/@typescript-eslint/no-implied-eval/globals/cases.ts:8:24	@typescript-eslint/no-implied-eval	noImpliedEvalError	Implied eval. Consider passing a function.	end	8	34
 tests/rules/@typescript-eslint/no-implied-eval/globals/cases.ts:12:12	@typescript-eslint/no-implied-eval	noFunctionConstructor	Implied eval. Do not use the Function constructor to create functions.	end	12	41
+tests/rules/@typescript-eslint/no-implied-eval/shadowed/cases.ts:8:21	@typescript-eslint/no-implied-eval	noImpliedEvalError	Implied eval. Consider passing a function.	end	8	25
+tests/rules/@typescript-eslint/no-implied-eval/shadowed/cases.ts:11:21	@typescript-eslint/no-implied-eval	noImpliedEvalError	Implied eval. Consider passing a function.	end	11	25
 tests/rules/@typescript-eslint/no-implied-eval/shadowed/cases.ts:23:21	@typescript-eslint/no-implied-eval	noImpliedEvalError	Implied eval. Consider passing a function.	end	23	25
 tests/rules/@typescript-eslint/no-implied-eval/shadowed/cases.ts:29:12	@typescript-eslint/no-implied-eval	noImpliedEvalError	Implied eval. Consider passing a function.	end	29	16

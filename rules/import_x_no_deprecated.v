@@ -4,7 +4,7 @@ import estree
 import importx
 import time
 
-// Port of the `import-x/no-deprecated` rule of eslint-plugin-import-x 4.20.1.
+// Port of the `import-x/no-deprecated` rule of eslint-plugin-import-x 4.20.4.
 
 const ix_no_deprecated_messages = {
 	'deprecatedDesc': 'Deprecated: {{description}}'

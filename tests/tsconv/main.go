@@ -100,7 +100,6 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/microsoft/TypeScript/tsc/internal/ast"
 	"github.com/microsoft/TypeScript/tsc/internal/parser"
 )
 

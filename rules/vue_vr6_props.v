@@ -5,7 +5,7 @@ import treesitter { node_field, node_kind }
 import tsgo { SymbolResponse, TypeResponse }
 
 // What the props rules of the VR6 batch read of `defineProps` that vue_script_setup.v does not
-// compute (eslint-plugin-vue 10.12.1): the `types` and `required` of a type prop
+// compute (eslint-plugin-vue 10.14.0): the `types` and `required` of a type prop
 // (extractRuntimeProps and inferRuntimeType of lib/utils/ts-utils/ts-ast.ts, with
 // inferRuntimeTypeFromTypeNode through the checker), the defaults of `withDefaults`
 // (getWithDefaultsProps, getWithDefaultsPropExpressions) and of a props destructure

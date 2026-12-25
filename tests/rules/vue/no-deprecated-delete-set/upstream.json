@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-delete-set", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-delete-set.test.ts"],
+{"rule": "vue/no-deprecated-delete-set", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-delete-set.test.ts"],
 "messages": {"deprecated":"The `$delete` and `$set` methods are deprecated."},
 "cases": [
 {"id":"no-deprecated-delete-set/v0","kind":"valid","code":"\n        const another = function () {\n          this.$set(obj, key, value)\n          this.$delete(obj, key)\n        }\n\n        createApp({\n          mounted () {\n            this.$emit('start')\n          },\n          methods: {\n            click () {\n              this.$emit('click')\n            }\n          }\n        })\n      ","filename":"test.js","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module","globals":{"require":"readonly"}},"sfc":false,"script":"js"},

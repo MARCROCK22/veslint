@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `@typescript-eslint/parameter-properties` rule of typescript-eslint 8.72.2, with its
+// Port of the `@typescript-eslint/parameter-properties` rule of typescript-eslint 8.77.0, with its
 // options `allow` and `prefer`.
 
 const ppr_messages = {

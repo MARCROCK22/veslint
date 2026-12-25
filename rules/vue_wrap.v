@@ -10,7 +10,7 @@ import json2
 import time
 import tsgo
 
-// The wrapper rules of eslint-plugin-vue 10.12.1 (`vue/<rule>`: lib/utils/index.ts's wrapCoreRule
+// The wrapper rules of eslint-plugin-vue 10.14.0 (`vue/<rule>`: lib/utils/index.ts's wrapCoreRule
 // and wrapStylisticOrCoreRule): a rule of ESLint core or of ESLint Stylistic run on the
 // expressions of the template. veslint runs its own port of that rule (the `base`) on each
 // template expression, its snippet (vue.Snippet: the code vue-eslint-parser parses, with the
@@ -64,6 +64,25 @@ struct VueWrapSnippet {
 mut:
 	visited []int // in the order the traversal enters them
 	roots   []int // the visited nodes whose parent in the traversal is not one of the snippet
+}
+
+// VueWrapText is the text of the file and the snippet of it a rule runs on (nil: it runs on the file).
+struct VueWrapText {
+	file    string
+	snippet &vue.Snippet = unsafe { nil }
+}
+
+// vue_wrap_source is `sourceCode.text.slice(start, end)` for a rule that also runs on the snippets of
+// the template: the file's text, where the character references of an attribute value or of a
+// `{{ }}` are not decoded, as they are in the code (c.src) the nodes come from.
+fn (c &Checker) vue_wrap_source(start int, end int) string {
+	s := c.vue_wrap_text.snippet
+	if s == unsafe { nil } {
+		return c.src[start..end]
+	}
+	from := s.file_offset(start)
+	to := s.file_offset(end)
+	return if to > from { c.vue_wrap_text.file[from..to] } else { '' }
 }
 
 // VueWrapSaved is the Checker's file state while a base rule runs on a snippet.
@@ -289,6 +308,7 @@ fn (mut c Checker) vue_wrap_restore(base string, saved VueWrapSaved) {
 	c.vue = saved.vue
 	c.vue_wrap_core = false
 	c.vue_wrap_roots = map[u64]bool{}
+	c.vue_wrap_text = VueWrapText{}
 	if saved.has_options {
 		c.options[base] = saved.options
 	} else {
@@ -516,6 +536,10 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		c.vue = VueView{}
 		c.vue_wrap_core = core
 		c.vue_wrap_roots = roots
+		c.vue_wrap_text = VueWrapText{
+			file:    doc.src
+			snippet: s
+		}
 		c.options[w.base] = options
 		mut found := []Finding{}
 		mut failure := ''
@@ -583,6 +607,16 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		}
 	}
 	return out
+}
+
+// vue_wrap_template ports the template side of eslint-plugin-unicorn's checkVueTemplate(create)
+// (rules/utils/rule.js): the listeners of the rule on the expressions of the template too
+// (defineTemplateBodyVisitor(listeners, listeners)). The rule calls it when it runs on the file and
+// takes only the nodes the traversal visits (EsTree.visits); on a snippet it gives nothing.
+fn (mut c Checker) vue_wrap_template(rule string, abs_path string, mut stats Stats) ![]Finding {
+	return c.vue_wrap_lint(rule, VueWrap{
+		base: rule
+	}, abs_path, mut stats)!
 }
 
 // vue_wrap_move moves a finding of a snippet (its place already trimmed) to the file.

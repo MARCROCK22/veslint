@@ -1,4 +1,4 @@
-{"rule": "vue/no-custom-modifiers-on-v-model", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-custom-modifiers-on-v-model.test.ts"],
+{"rule": "vue/no-custom-modifiers-on-v-model", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-custom-modifiers-on-v-model.test.ts"],
 "messages": {"notSupportedModifier":"'v-model' directives don't support the modifier '{{name}}'."},
 "cases": [
 {"id":"no-custom-modifiers-on-v-model/v0","kind":"valid","code":"<template><MyComponent v-model:propName=\"foo\"></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

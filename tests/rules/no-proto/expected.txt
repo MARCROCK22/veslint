@@ -1,4 +1,17 @@
 tests/rules/no-proto/cases.ts:4:11	no-proto	unexpectedProto	The '__proto__' property is deprecated.
 tests/rules/no-proto/cases.ts:5:1	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:12:9	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:13:9	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:13:23	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:13:40	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:13:58	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:14:9	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:14:32	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:16:4	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:17:4	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:18:4	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:19:14	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:20:22	no-proto	unexpectedProto	The '__proto__' property is deprecated.
+tests/rules/no-proto/cases.ts:20:45	no-proto	unexpectedProto	The '__proto__' property is deprecated.
 tests/rules/no-proto/import-type/cases.ts:9:18	no-proto	unexpectedProto	The '__proto__' property is deprecated.
 tests/rules/no-proto/import-type/cases.ts:15:18	no-proto	unexpectedProto	The '__proto__' property is deprecated.

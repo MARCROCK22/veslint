@@ -4,7 +4,7 @@ import time
 import tsgo { TypeResponse, handle_index, handle_kind, handle_path }
 import treesitter { has_child_kind, named_children, node_field, node_kind, node_parent, node_start, nodes_of_kind, position_of }
 
-// Port of the `no-mixed-enums` rule of typescript-eslint 8.72.2 (it has no options).
+// Port of the `no-mixed-enums` rule of typescript-eslint 8.77.0 (it has no options).
 
 const nme_messages = {
 	'mixed': 'Mixing number and string enums can be confusing.'

@@ -95,3 +95,12 @@ function nested() {
     constructor() {}
   };
 }
+// Decorators after `export`, and before its other modifiers.
+export @dec class AfterExport {}
+export @dec default class BeforeDefault {}
+export @dec default class {}
+export @dec declare class BeforeDeclare {}
+@dec
+declare class DecoratedDeclare {}
+@dec
+export @dec class BothSides {}

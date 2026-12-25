@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Differential test of estree/ (the ESTree of typescript-estree 8.72.2, built from tree-sitter's
+# Differential test of estree/ (the ESTree of typescript-estree 8.77.0, built from tree-sitter's
 # tree) against typescript-estree itself: for every file of the corpus (the fixtures of
 # tests/rules and tests/scope, the code of every case of the upstream.json files and the sources
 # of the projects of build/eval), the canonical serialization of the tree and the order of its
@@ -8,7 +8,8 @@
 # tests. The trees are built from tree-sitter's rows and from TypeScript's (the converter of
 # tsgo/inproc/convert.go, VESLINT_PARSER=typescript): with tree-sitter's, the files
 # tests/estree/known.txt lists are expected to differ (the reason is there, all where tree-sitter
-# reads the code differently from TypeScript); with TypeScript's, none.
+# reads the code differently from TypeScript); with TypeScript's, those of
+# tests/estree/known-typescript.txt (where TypeScript 7 reads the code differently from TypeScript 6).
 # Dev-time only: it needs the node_modules of tests/eval_spider_byte.sh.
 #
 # Usage: tests/estree/run.sh   (V: the v binary, default `v`; JOBS: processes, default nproc)
@@ -34,7 +35,7 @@ done
 wait
 cat "$OUT"/oracle.*.tsv | LC_ALL=C sort > "$OUT/oracle.tsv"
 { grep -v '^#' tests/estree/known.txt || true; } | cut -f1 | LC_ALL=C sort > "$OUT/known.tree-sitter.rel"
-: > "$OUT/known.typescript.rel"
+{ grep -v '^#' tests/estree/known-typescript.txt || true; } | cut -f1 | LC_ALL=C sort > "$OUT/known.typescript.rel"
 status=0
 for parser in tree-sitter typescript; do
 	for ((i = 0; i < JOBS; i++)); do

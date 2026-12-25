@@ -6,7 +6,7 @@ import treesitter
 import tsparse
 
 // Document is a parsed .svelte file: svelte-eslint-parser 1.10.1's result for it, as ESLint 10
-// gets it with `parserOptions.parser` set to typescript-eslint's parser 8.72.2 (an object, so
+// gets it with `parserOptions.parser` set to typescript-eslint's parser 8.77.0 (an object, so
 // every file is TypeScript: the script, its template expressions and the virtual code). Call
 // free() when done (it holds tree-sitter trees).
 //
@@ -92,6 +92,8 @@ pub mut:
 	// lint_parents: the Svelte node (index of nodes) of the template expression that starts at
 	// that offset of the lint code.
 	lint_parents map[int]int
+	// lint_const_tags: where the declarators of the `{@const}` tags are in the lint code.
+	lint_const_tags []int
 }
 
 // Parsers are the tree-sitter parsers parse_svelte_with reuses from file to file.

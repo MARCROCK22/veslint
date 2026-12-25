@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/attributes-order` rule of eslint-plugin-vue 10.12.1 (options `order`,
+// Port of the `vue/attributes-order` rule of eslint-plugin-vue 10.14.0 (options `order`,
 // `alphabetical`, `sortLineLength`, `ignoreVBindObject`): an attribute of a start tag whose kind
 // goes before the kind of an attribute before it (or, of the same kind, a shorter one or one
 // first in alphabetical order), fixed by moving it before that one; a suggestion instead when the

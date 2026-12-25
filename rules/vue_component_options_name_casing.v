@@ -1,9 +1,10 @@
 module rules
 
+import estree
 import json2
 import time
 
-// Port of the `vue/component-options-name-casing` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/component-options-name-casing` rule of eslint-plugin-vue 10.14.0 (option
 // "PascalCase", the default, "kebab-case" or "camelCase"): a name of the `components` option of
 // a Vue object not in that case, with the fix that converts it (PascalCase) or a suggestion (the
 // other cases).
@@ -36,21 +37,18 @@ fn (mut c Checker) lint_vue_component_options_name_casing(root C.vt_node, abs_pa
 			}
 			key := t.node(property, .key) or { continue }
 			// getOptionsComponentName
-			name := match t.typ(key) {
-				.identifier { t.string_of(key, .name) or { '' } }
-				.literal {
-					if v := t.string_of(key, .value) { v } else { '' }
-				}
-				else { '' }
+			name := if t.typ(key) == .identifier {
+				t.string_of(key, .name) or { '' }
+			} else if vue_is_string_literal(t, key) {
+				vue_string_literal_value(t, key, false) or { '' }
+			} else {
+				''
 			}
 			stats.checked++
 			if name == '' || vue_case_check(case_type, name) {
 				continue
 			}
 			converted := vue_case_convert(case_type, name)
-			shorthand := t.flag(property, .shorthand) or { false }
-			key_start, key_end := t.nodes[key].start, t.nodes[key].end
-			prop_start, prop_end := t.nodes[property].start, t.nodes[property].end
 			finding := Finding{
 				stmt:       c.es_tree_position(t, key)
 				message_id: 'caseNotMatched'
@@ -60,28 +58,14 @@ fn (mut c Checker) lint_vue_component_options_name_casing(root C.vt_node, abs_pa
 				}
 			}
 			if can_auto_fix {
-				fix := if shorthand {
-					fix_replace_range(prop_start, prop_end, '${converted}: ${name}')
-				} else {
-					fix_replace_range(key_start, key_end, converted)
-				}
-				findings << c.with_fixes(finding, [fix])!
+				findings << c.with_fixes(finding, c.vconc_replace_property(t, property, converted,
+					name))!
 				continue
 			}
-			fix := if case_type == 'kebab-case' {
-				if shorthand {
-					fix_replace_range(prop_start, prop_end, "'${converted}': ${name}")
-				} else {
-					fix_replace_range(key_start, key_end, "'${converted}'")
-				}
-			} else if shorthand {
-				fix_replace_range(prop_start, prop_end, '${converted}: ${name}')
-			} else {
-				fix_replace_range(key_start, key_end, converted)
-			}
+			text := if case_type == 'kebab-case' { "'${converted}'" } else { converted }
 			_, suggestion := c.suggestion('possibleRenaming', {
 				'caseType': case_type
-			}, [fix])!
+			}, c.vconc_replace_property(t, property, text, name))!
 			findings << Finding{
 				...finding
 				suggestions: [suggestion]
@@ -90,4 +74,26 @@ fn (mut c Checker) lint_vue_component_options_name_casing(root C.vt_node, abs_pa
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// vconc_replace_property is replaceProperty: `text` in the place of the key, without the brackets
+// (the tokens around it) of a computed key that is a string literal.
+fn (mut c Checker) vconc_replace_property(t &estree.EsTree, property int, text string, name string) []Fix {
+	if t.flag(property, .shorthand) or { false } {
+		return [
+			fix_replace_range(t.nodes[property].start, t.nodes[property].end, '${text}: ${name}'),
+		]
+	}
+	key := t.node(property, .key) or { return [] }
+	mut fixes := [fix_replace_range(t.nodes[key].start, t.nodes[key].end, text)]
+	if (t.flag(property, .computed) or { false }) && vue_is_string_literal(t, key) {
+		tokens := c.un_tokens(t)
+		if before := tokens.before(t.nodes[key].start, false) {
+			fixes << fix_remove_range(before.start, before.end)
+		}
+		if after := tokens.after(t.nodes[key].end, false) {
+			fixes << fix_remove_range(after.start, after.end)
+		}
+	}
+	return fixes
 }

@@ -1,4 +1,4 @@
-{"rule": "vue/no-v-model-argument", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-v-model-argument.test.ts"],
+{"rule": "vue/no-v-model-argument", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-v-model-argument.test.ts"],
 "messages": {"vModelRequireNoArgument":"'v-model' directives require no argument."},
 "cases": [
 {"id":"no-v-model-argument/v0","kind":"valid","code":"<template><MyComponent v-model=\"bar\"></MyComponent></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

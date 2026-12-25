@@ -3,12 +3,11 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-unused-components` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-unused-components` rule of eslint-plugin-vue 10.14.0 (option
 // ignoreWhenBindingPresent, default true): the components the last Vue object of the script
-// registers that no element, `is` attribute or `:is`/`v-is` literal of the template uses (a
-// PascalCase or camelCase name is used by any name without `_` that converts to it); nothing when
-// the root <template> has a `src`, or, with ignoreWhenBindingPresent, when an `:is` or `v-is` is
-// not a literal.
+// registers that no element, `is` attribute or `:is`/`v-is` string of the template uses (by its
+// name, camelized or with a capital, as Vue looks it up); nothing when the root <template> has a
+// `src`, or, with ignoreWhenBindingPresent, when an `:is` or `v-is` is not a literal.
 
 const vue_no_unused_components_messages = {
 	'unused': 'The "{{name}}" component has been registered but not used.'
@@ -80,28 +79,36 @@ fn (mut c Checker) lint_vue_no_unused_components(root C.vt_node, abs_path string
 		if expression.is_null() {
 			continue
 		}
-		if expression.kind == .estree && c.vue_expr_type(expression) == 'Literal' {
+		if expression.kind == .estree {
 			es := &doc.snippets[expression.snippet].es
-			value := es.get(expression.node, .value)
-			if value is string && value !in used {
-				used << value
+			if vue_is_string_literal(es, expression.node) {
+				if value := vue_string_literal_value(es, expression.node, false) {
+					used << value
+					continue
+				}
 			}
-		} else if ignore_when_binding_present {
+			// Another literal (`:is="null"`) names no component.
+			if es.typ(expression.node) == .literal {
+				continue
+			}
+		}
+		if ignore_when_binding_present {
 			return findings
 		}
 	}
 	if c.vue_has_attribute(doc.template_body, 'src', none) {
 		return findings
 	}
+	mut resolvable := map[string]bool{}
+	for name in used {
+		for candidate in vue_component_name_candidates(name) {
+			resolvable[candidate] = true
+		}
+	}
 	for component in registered {
 		stats.checked++
 		name := component.name
-		if vue_is_pascal_case(name) || vue_is_camel_case(name) {
-			if used.any(!it.contains('_')
-				&& (name == vue_pascal_case(it) || name == vue_camel_case(it))) {
-				continue
-			}
-		} else if name in used {
+		if name in resolvable {
 			continue
 		}
 		findings << Finding{

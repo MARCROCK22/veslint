@@ -4,11 +4,12 @@ import json2
 import time
 import treesitter { named_children, node_field, node_kind }
 
-// Port of the `eqeqeq` rule of ESLint 10.15.0, with its options, its fix and its suggestion.
+// Port of the `eqeqeq` rule of ESLint 10.17.0, with its options, its fix and its suggestions.
 
 const eqe_messages = {
-	'unexpected':      "Expected '{{expectedOperator}}' and instead saw '{{actualOperator}}'."
-	'replaceOperator': "Use '{{expectedOperator}}' instead of '{{actualOperator}}'."
+	'unexpected':             "Expected '{{expectedOperator}}' and instead saw '{{actualOperator}}'."
+	'replaceOperator':        "Use '{{expectedOperator}}' instead of '{{actualOperator}}'."
+	'addUndefinedComparison': esfx_add_undefined_comparison
 }
 
 struct EqeOptions {
@@ -61,9 +62,17 @@ fn (mut c Checker) lint_eqeqeq(root C.vt_node, abs_path string, mut stats Stats)
 	return findings
 }
 
+fn eqe_is_typeof(n C.vt_node) bool {
+	return node_kind(n) == 'unary_expression' && operator_of(n) == 'typeof'
+}
+
 fn (c &Checker) eqe_typeof_binary(left C.vt_node, right C.vt_node) bool {
-	return (node_kind(left) == 'unary_expression' && operator_of(left) == 'typeof')
-		|| (node_kind(right) == 'unary_expression' && operator_of(right) == 'typeof')
+	return eqe_is_typeof(left) || eqe_is_typeof(right)
+}
+
+// eqe_is_string_type ports isStringType: a typeof expression or a string literal.
+fn (c &Checker) eqe_is_string_type(n C.vt_node) bool {
+	return eqe_is_typeof(n) || c.eqe_literal_type(n) == 'string'
 }
 
 // eqe_literal_type ports getLiteralType: `typeof value` of a Literal, 'string' for a template
@@ -71,7 +80,11 @@ fn (c &Checker) eqe_typeof_binary(left C.vt_node, right C.vt_node) bool {
 fn (c &Checker) eqe_literal_type(n C.vt_node) string {
 	return match node_kind(n) {
 		'template_string' {
-			if named_children(n).any(node_kind(it) == 'template_substitution') { '' } else { 'string' }
+			if named_children(n).any(node_kind(it) == 'template_substitution') {
+				''
+			} else {
+				'string'
+			}
 		}
 		'string' { 'string' }
 		'number' {
@@ -88,20 +101,17 @@ fn (c &Checker) eqe_same_type_literals(left C.vt_node, right C.vt_node) bool {
 	return a != '' && a == c.eqe_literal_type(right)
 }
 
-// eqe_report reports at the operator, with a fix when both sides have the same type and a
-// suggestion otherwise.
+// eqe_report reports at the operator, with a fix when both sides have the same type and
+// suggestions otherwise: the strict operator, and for `== null` the comparison with undefined too.
 fn (mut c Checker) eqe_report(root C.vt_node, node C.vt_node, left C.vt_node, right C.vt_node, operator string, expected string, mut findings []Finding) ! {
-	tokens := c.source_tokens(root)
-	mut token := tokens.after(c.es_end(left), false) or { return }
-	for c.src[token.start..token.end] != operator {
-		token = tokens.after(token.end, false) or { return }
-	}
+	token := c.esfx_operator_token(root, node) or { return }
 	data := {
 		'expectedOperator': expected
 		'actualOperator':   operator
 	}
 	fix := fix_replace_range(token.start, token.end, expected)
-	if c.eqe_typeof_binary(left, right) || c.eqe_same_type_literals(left, right) {
+	if (c.eqe_is_string_type(left) && c.eqe_is_string_type(right))
+		|| c.eqe_same_type_literals(left, right) {
 		findings << Finding{
 			stmt:       c.position_range(token.start, token.end)
 			message_id: 'unexpected'
@@ -112,10 +122,17 @@ fn (mut c Checker) eqe_report(root C.vt_node, node C.vt_node, left C.vt_node, ri
 		return
 	}
 	_, suggestion := c.suggestion('replaceOperator', data, [fix])!
+	mut suggestions := [suggestion]
+	added, with_undefined := c.suggestion('addUndefinedComparison', {
+		'expectedOperator': expected
+	}, c.esfx_add_undefined_comparison_fixes(root, node, token))!
+	if added {
+		suggestions << with_undefined
+	}
 	findings << Finding{
 		stmt:        c.position_range(token.start, token.end)
 		message_id:  'unexpected'
 		data:        data
-		suggestions: [suggestion]
+		suggestions: suggestions
 	}
 }

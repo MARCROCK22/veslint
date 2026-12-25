@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { named_children, node_field, node_kind, node_parent, position_of }
 
-// Port of the `no-unnecessary-parameter-property-assignment` rule of typescript-eslint 8.72.2 (it
+// Port of the `no-unnecessary-parameter-property-assignment` rule of typescript-eslint 8.77.0 (it
 // has no options).
 
 const nuppa_messages = {

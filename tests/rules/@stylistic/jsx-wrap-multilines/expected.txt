@@ -1,0 +1,116 @@
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:3:18	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:11:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:15:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:19:24	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:22:25	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:25:24	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:31:6	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:39:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:46:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:50:17	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:54:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:58:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:62:2	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:65:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:68:25	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:77:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:80:20	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:80:27	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:83:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:92:11	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:95:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:110:15	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/all/cases.tsx:121:48	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:3:18	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:15:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:25:24	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:46:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:50:17	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:65:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:68:25	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:77:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:80:20	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:80:27	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:83:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:110:15	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/booleans/cases.tsx:121:48	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:3:18	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:11:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:15:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:19:24	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:25:24	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:46:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:50:17	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:54:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:58:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:62:2	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:65:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:68:25	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:77:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:80:20	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/cases.tsx:110:15	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:3:18	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:6:19	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:11:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:15:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:19:24	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:22:25	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:25:24	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:31:6	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:33:7	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:39:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:46:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:50:17	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:54:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:58:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:62:2	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:65:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:68:25	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:77:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:80:20	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:80:27	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:83:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:88:8	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:92:11	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:95:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:97:14	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:104:23	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:110:15	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:116:11	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/crlf/cases.tsx:121:48	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:3:18	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:6:19	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:11:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:15:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:19:24	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:22:25	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:25:24	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:31:6	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:33:7	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:39:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:46:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:50:17	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:54:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:58:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:62:2	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:65:10	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:68:25	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:77:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:80:20	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:80:27	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:83:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:88:8	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:92:11	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:95:3	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:97:14	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:104:23	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:110:15	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:116:11	@stylistic/jsx-wrap-multilines	parensOnNewLines	Parentheses around JSX should be on separate lines
+tests/rules/@stylistic/jsx-wrap-multilines/lines/cases.tsx:121:48	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/off/cases.tsx:25:24	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/off/cases.tsx:31:6	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/off/cases.tsx:39:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/off/cases.tsx:68:25	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/off/cases.tsx:77:5	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/off/cases.tsx:110:15	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX
+tests/rules/@stylistic/jsx-wrap-multilines/off/cases.tsx:121:48	@stylistic/jsx-wrap-multilines	missingParens	Missing parentheses around multilines JSX

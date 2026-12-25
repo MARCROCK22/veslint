@@ -2,7 +2,7 @@ module rules
 
 import json2
 
-// Port of the `vue/no-console` rule of eslint-plugin-vue 10.12.1: ESLint core's no-console
+// Port of the `vue/no-console` rule of eslint-plugin-vue 10.14.0: ESLint core's no-console
 // wrapped with skipBaseHandlers, so only the wrapper's own listener runs on the template (option
 // `allow`, the methods allowed; no suggestion). It goes through vue_wrap.v like the other
 // wrappers: vue_wrap_no_console_base runs on a snippet.
