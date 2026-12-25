@@ -67,7 +67,7 @@ echo "ESLint lints ${#cases[@]} of the $(wc -l < "$TMP/part.txt") fixtures of pa
 # veslint goes first: it takes a fraction of ESLint's time.
 ./veslint --config "$TMP/rules.json" "${all_cases[@]}" 2> "$TMP/veslint.err" > "$TMP/veslint.out"
 code=$?
-if [[ $code -gt 1 ]] || grep -q '^V panic' "$TMP/veslint.err"; then
+if [[ $code -gt 1 ]] || grep -q '^V panic\|^veslint: ' "$TMP/veslint.err"; then
 	echo "FAIL   veslint ends with the code $code on all the fixtures, after $(tail -n 1 "$TMP/veslint.out" | cut -f1,2)"
 	tail -n 40 "$TMP/veslint.err"
 	exit 1
