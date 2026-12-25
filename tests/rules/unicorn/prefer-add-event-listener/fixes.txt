@@ -67,7 +67,8 @@ tests/rules/unicorn/prefer-add-event-listener/svelte/cases.svelte:10:28	unicorn/
 tests/rules/unicorn/prefer-add-event-listener/svelte/cases.svelte:12:33	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onclick`.	end	12	40
 tests/rules/unicorn/prefer-add-event-listener/svelte/cases.svelte:13:32	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onclick`.	end	13	39
 tests/rules/unicorn/prefer-add-event-listener/svelte/cases.svelte:15:26	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onkeyup`.	end	15	33
-tests/rules/unicorn/prefer-add-event-listener/svelte/cases.svelte:16:18	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onfocus`.	end	16	25
+tests/rules/unicorn/prefer-add-event-listener/svelte/cases.svelte:16:35	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onkeypress`.	end	16	45
+tests/rules/unicorn/prefer-add-event-listener/svelte/cases.svelte:17:34	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onfocus`.	end	17	41
 tests/rules/unicorn/prefer-add-event-listener/vue/cases.vue:2:8	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onresize`.	fix	19	45	window.addEventListener('resize', () => {})	end	2	16
 tests/rules/unicorn/prefer-add-event-listener/vue/cases.vue:3:15	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `removeEventListener` over `onclick`.	end	3	22
 tests/rules/unicorn/prefer-add-event-listener/vue/cases.vue:7:8	unicorn/prefer-add-event-listener	prefer-add-event-listener	Prefer `addEventListener` over `onclick`.	end	7	15

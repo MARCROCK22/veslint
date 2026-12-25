@@ -18,6 +18,7 @@ tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:7:3	unicorn/no-docume
 tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:8:3	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.	end	8	14
 tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:10:25	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.	end	10	40
 tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:12:19	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.	end	12	34
+tests/rules/unicorn/no-document-cookie/svelte/cases.svelte:13:28	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.	end	13	43
 tests/rules/unicorn/no-document-cookie/vue/cases.vue:3:26	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.	end	3	41
 tests/rules/unicorn/no-document-cookie/vue/cases.vue:6:1	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.	end	6	16
 tests/rules/unicorn/no-document-cookie/vue/cases.vue:8:1	unicorn/no-document-cookie	no-document-cookie	Do not use `document.cookie` directly.	end	8	12
