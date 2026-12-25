@@ -118,7 +118,7 @@ fn (mut c Checker) upas_find_index_fix(t &estree.EsTree, tokens &SourceTokens, n
 
 fn (mut c Checker) lint_unicorn_prefer_array_some(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
-	mut findings := []Finding{}
+	mut findings := c.vue_wrap_template(unicorn_prefer_array_some, abs_path, mut stats)!
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	mut ctx := &UnbTypeContext{
@@ -127,6 +127,9 @@ fn (mut c Checker) lint_unicorn_prefer_array_some(root C.vt_node, abs_path strin
 		stats:    unsafe { &stats }
 	}
 	for node in 0 .. t.nodes.len {
+		if !t.visits(node) {
+			continue
+		}
 		typ := t.typ(node)
 		if typ == .call_expression {
 			stats.checked++

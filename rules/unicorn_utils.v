@@ -327,7 +327,7 @@ fn (mut c Checker) un_is_same_reference(t &estree.EsTree, left_node int, right_n
 
 // un_text is sourceCode.getText(node).
 fn (c &Checker) un_text(t &estree.EsTree, node int) string {
-	return c.src[t.nodes[node].start..t.nodes[node].end]
+	return c.vue_wrap_source(t.nodes[node].start, t.nodes[node].end)
 }
 
 // un_logical_child_needs_parens ports shouldAddParenthesesToLogicalExpressionChild.
@@ -517,7 +517,14 @@ fn (c &Checker) un_replace_node_and_spaces_before(t &estree.EsTree, tokens &Sour
 fn (c &Checker) un_replace_range_and_spaces_before(start int, end int, replacement string) Fix {
 	before := c.src[..start].runes()
 	mut i := before.len
+	mut at := start
 	for i > 0 && is_js_space(before[i - 1]) {
+		// The white space a character reference of a Vue template stands for is none in the file.
+		width := before[i - 1].length_in_bytes()
+		if c.vue_wrap_source(at - width, at).starts_with('&') {
+			break
+		}
+		at -= width
 		i--
 	}
 	spaces := before[i..]
@@ -1371,8 +1378,8 @@ fn un_is_control_flow_test(t &estree.EsTree, node int) bool {
 		.do_while_statement, .for_statement] && t.node(parent, .test) or { -1 } == node {
 		return true
 	}
-	// `{#if test}` (the test of a SvelteIfBlock is its `expression`).
-	if t.foreign[parent] or { '' } == 'SvelteIfBlock' {
+	// `{#if test}` (the test of a SvelteIfBlock is its `expression`), `v-if="test"`.
+	if t.foreign[parent] or { '' } in ['SvelteIfBlock', vue_wrap_boolean_value] {
 		return true
 	}
 	if un_is_logical(t, parent) {

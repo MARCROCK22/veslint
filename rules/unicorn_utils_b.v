@@ -6,6 +6,7 @@ import jsregexp
 import regexpp
 import treesitter
 import tsgo { SignatureResponse, SymbolResponse, TypeResponse, handle_index, handle_path }
+import vue
 
 // Helpers of eslint-plugin-unicorn 81.0.2 (rules/utils, rules/fix, rules/ast and rules/shared), with
 // those of unicorn_utils.v, unicorn_utils_types.v and unicorn_utils_c.v. Offsets are bytes of the
@@ -108,6 +109,34 @@ fn (c &Checker) unb_linebreak() string {
 	return '\n'
 }
 
+// unb_template_snippet is the piece of a Vue template the rule runs on (checkVueTemplate), none when it
+// runs on the file. There getTokenStore(context, node) is not the sourceCode.
+fn (c &Checker) unb_template_snippet() ?&vue.Snippet {
+	if c.vue_wrap_text.snippet == unsafe { nil } {
+		return none
+	}
+	return c.vue_wrap_text.snippet
+}
+
+// unb_is_in_vue_template_statement ports isInVueTemplateStatement: the node is in a statement of the
+// template (of an `@event`, or of the body of a function), where the fixers do not go.
+fn (c &Checker) unb_is_in_vue_template_statement(t &estree.EsTree, node int) bool {
+	if c.vue_wrap_text.snippet == unsafe { nil } {
+		return false
+	}
+	mut current := node
+	for current >= 0 {
+		if t.typ(current) == .block_statement {
+			return true
+		}
+		current = t.nodes[current].parent
+		if name := t.foreign[current] {
+			return name == 'VOnExpression'
+		}
+	}
+	return false
+}
+
 // unb_needs_semicolon ports needsSemicolon (utils/needs-semicolon.js): whether code that
 // starts with `code` and goes right after the token `before` needs a `;` first. An empty `code`
 // never does; none is any code.
@@ -121,6 +150,16 @@ fn (c &Checker) unb_needs_semicolon(t &estree.EsTree, tokens &SourceTokens, befo
 	value := c.token_text(token)
 	if token.kind == .punctuator && value == ';' {
 		return false
+	}
+	if s := c.unb_template_snippet() {
+		// The nodes of a Vue template are not in the Program: the node at a token of it is the Program
+		// itself, if its range has the token (a template between two scripts), or none.
+		at := s.file_offset(token.start)
+		return c.vue_wrap_text.program_start <= at && at < c.vue_wrap_text.program_end
+			&& ((token.kind == .punctuator && value in [']', ')'])
+				|| token.kind in [.string_, .null_, .boolean, .numeric, .regular_expression,
+					.identifier]
+				|| (token.kind == .template && value.ends_with('`')))
 	}
 	// Parser wrapper tokens have no node.
 	last_block := un_node_by_range_index(t, token.start) or { return false }
@@ -442,7 +481,8 @@ fn (c &Checker) unb_switch_call_to_new(t &estree.EsTree, tokens &SourceTokens, n
 // when the parser has no program (LanguageOptions.type_information) or tsgo has no type for it.
 // The rule must not be in untyped_rules.
 fn (mut c Checker) unb_type_of(t &estree.EsTree, node int, abs_path string, mut stats Stats) ?TypeResponse {
-	if !c.scope_setup.type_information {
+	// TypeScript has no type for the expressions of a Vue template.
+	if !c.scope_setup.type_information || c.vue_wrap_text.snippet != unsafe { nil } {
 		return none
 	}
 	ts := t.ts_node(node) or { return none }
@@ -5494,6 +5534,9 @@ fn (mut c Checker) unb_is_boolean_ts_type(t TypeResponse) !bool {
 
 // unb_symbol_at ports checker.getSymbolAtLocation for a node of the file.
 fn (mut c Checker) unb_symbol_at(t &estree.EsTree, node int, mut ctx UnbTypeContext) ?SymbolResponse {
+	if c.vue_wrap_text.snippet != unsafe { nil } {
+		return none
+	}
 	ts := t.ts_node(node)?
 	c.resolve_node_types([ts], ctx.abs_path, mut ctx.stats) or { return none }
 	symbols := c.name_symbols([c.nodes.handle(node_key(ts))?]) or { return none }
@@ -6614,7 +6657,7 @@ fn (c &Checker) unb_last_trailing_comment_on_same_line(t &estree.EsTree, tokens 
 // unb_is_const_enum_reference ports isConstEnumReference (utils/is-const-enum-reference.js): with
 // type information, the node references a `const enum` (through an alias).
 fn (mut c Checker) unb_is_const_enum_reference(t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
-	if !c.scope_setup.type_information {
+	if !c.scope_setup.type_information || c.vue_wrap_text.snippet != unsafe { nil } {
 		return false
 	}
 	ts := t.ts_node(node) or { return false }

@@ -73,7 +73,8 @@ pub mut:
 	visit []bool
 	// foreign are the types of the nodes that are not ESTree's, by index: the Svelte nodes a
 	// .svelte file's template expressions are under (`SvelteIfBlock`…), whose `typ` is a
-	// placeholder no rule handles (rules/svelte_file.v).
+	// placeholder no rule handles (rules/svelte_file.v), and the parent of the expressions of a
+	// snippet of a Vue template (`VExpressionContainer`, `VOnExpression`…; rules/vue_wrap.v).
 	foreign map[int]string
 	// statement_owners say, in the tree of a .svelte file, what ESLint has the statements of the
 	// Program in, by index: a number for each SvelteScriptElement, which has the statements of its
