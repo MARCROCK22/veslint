@@ -70,7 +70,7 @@ fn (mut c Checker) unused_marked(root C.vt_node, tree &ScopeTree) map[int]bool {
 				// The `this` parameter, and a parameter property.
 				is_property := has_child_kind(node, 'accessibility_modifier')
 					|| has_child_kind(node, 'readonly') || has_child_kind(node, 'override_modifier')
-				if node_kind(pattern) == 'this' || (is_property && node_kind(pattern) == 'identifier') {
+				if node_kind(pattern) == 'this' || (is_property && node_kind(pattern) in ['identifier', 'undefined']) {
 					unused_mark(c.nc_name(pattern), pattern, tree, mut marked)
 				}
 			}
@@ -165,6 +165,18 @@ fn (mut c Checker) unused_marked(root C.vt_node, tree &ScopeTree) map[int]bool {
 		}
 	}
 	return marked
+}
+
+// unused_marked_before are the variables that typescript-eslint's no-unused-vars has marked as used, with
+// collectVariables, when the `Program:exit` of another rule runs: none when the configuration has it
+// after that rule, or not at all.
+fn (mut c Checker) unused_marked_before(rule string, root C.vt_node, tree &ScopeTree) map[int]bool {
+	first := c.file_rules.index(no_unused_vars)
+	return if first >= 0 && first < c.file_rules.index(rule) {
+		c.unused_marked(root, tree)
+	} else {
+		map[int]bool{}
+	}
 }
 
 // unused_parameter_identifiers are the nodes of a parameter that are ESTree Identifiers: what the
@@ -359,7 +371,8 @@ fn unused_self_reference(tree &ScopeTree, from int, nodes []C.vt_node) bool {
 }
 
 // unused_is_type_import ports isTypeImport: the definition is an import of `import type`, or an
-// import specifier with `type`.
+// import specifier with `type`. The definition of an `import type x = require()` has the
+// import_statement itself as its node.
 fn unused_is_type_import(definition ScopeDefinition) bool {
 	if definition.kind != .import_binding {
 		return false
@@ -373,13 +386,10 @@ fn unused_is_type_import(definition ScopeDefinition) bool {
 		}
 	}
 	mut current := node
-	for {
+	for node_kind(current) != 'import_statement' {
 		current = node_parent(current) or { return false }
-		if node_kind(current) == 'import_statement' {
-			return has_child_kind(current, 'type')
-		}
 	}
-	return false
+	return has_child_kind(current, 'type')
 }
 
 // unused_in_type_predicate ports referenceContainsTypePredicate: the identifier is the parameter

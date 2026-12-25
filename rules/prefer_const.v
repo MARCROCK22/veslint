@@ -57,13 +57,13 @@ mut:
 
 fn (mut c Checker) lint_prefer_const(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	o := pconst_options(c.rule_options(prefer_const))!
-	return c.pconst_lint(root, o, []string{}, mut stats)
+	return c.pconst_lint(prefer_const, root, o, []string{}, mut stats)
 }
 
 // pconst_lint is the rule with its options; the `let` declarations with a declarator whose
 // initializer calls one of `excluded_runes` (or a member of one) are not checked
 // (svelte/prefer-const's excludedRunes).
-fn (mut c Checker) pconst_lint(root C.vt_node, o PconstOptions, excluded_runes []string, mut stats Stats) ![]Finding {
+fn (mut c Checker) pconst_lint(rule string, root C.vt_node, o PconstOptions, excluded_runes []string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	tree := c.scope_tree(root)
 	// The variables of the `let` declarations (not in the init of a `for`), in the order of the
@@ -112,11 +112,16 @@ fn (mut c Checker) pconst_lint(root C.vt_node, o PconstOptions, excluded_runes [
 		}
 	})
 	variables := entries.map(it.variable)
+	// A variable of the global scope that some rule marks as used is not reported.
+	mut used := map[int]bool{}
+	if variables.any(tree.scopes[tree.variables[it].scope].kind == .global) {
+		used = c.unused_marked_before(rule, root, tree)
+	}
 	// groupByDestructuring
 	mut groups := map[string][]?C.vt_node{}
 	mut group_order := []string{}
 	for v in variables {
-		identifier := c.pconst_identifier(tree, v, o.ignore_read_before_assign)
+		identifier := c.pconst_identifier(tree, v, used[v], o.ignore_read_before_assign)
 		mut previous := u64(0xffffffffffffffff)
 		for r in tree.variables[v].references {
 			id := tree.references[r].identifier
@@ -306,9 +311,9 @@ fn (c &Checker) pconst_is_outer_variable(tree &ScopeTree, name ?string, scope in
 }
 
 // pconst_identifier ports getIdentifierIfShouldBeConst.
-fn (c &Checker) pconst_identifier(tree &ScopeTree, v int, ignore_read_before_assign bool) ?C.vt_node {
+fn (c &Checker) pconst_identifier(tree &ScopeTree, v int, used bool, ignore_read_before_assign bool) ?C.vt_node {
 	variable := tree.variables[v]
-	if variable.eslint_used && tree.scopes[variable.scope].kind == .global {
+	if (used || variable.eslint_used) && tree.scopes[variable.scope].kind == .global {
 		return none
 	}
 	mut writer := -1

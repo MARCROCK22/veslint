@@ -363,7 +363,8 @@ fn is_value_of(member C.vt_node, f C.vt_node) bool {
 
 // function_head ports typescript-eslint's getFunctionHeadLoc, which is where the rules report:
 // from the class member (without its decorators) or the property whose value the function is,
-// or from the function, to the opening paren of its parameters; or the `=>` of other arrows.
+// or from the function, to the opening paren of its parameters; or the `=>` of other arrows. An
+// `accessor` field is no PropertyDefinition: its function is one of the others.
 fn (mut c Checker) function_head(f C.vt_node) Ident {
 	kind := node_kind(f)
 	if kind == 'method_definition' {
@@ -371,7 +372,8 @@ fn (mut c Checker) function_head(f C.vt_node) Ident {
 	}
 	if parent := estree_parent(f) {
 		parent_kind := node_kind(parent)
-		if parent_kind == 'public_field_definition' && is_value_of(parent, f) {
+		if parent_kind == 'public_field_definition' && !es_is_accessor_field(parent)
+			&& is_value_of(parent, f) {
 			return c.position_range(member_start(parent).start_byte, c.es_params_paren(f))
 		}
 		if parent_kind == 'pair' && is_value_of(parent, f) {
@@ -421,7 +423,8 @@ fn (mut c Checker) function_name(f C.vt_node) string {
 		}
 	}
 	in_pair := !is_method && parent_kind == 'pair' && is_value_of(member, f)
-	in_field := !is_method && parent_kind == 'public_field_definition' && is_value_of(member, f)
+	in_field := !is_method && parent_kind == 'public_field_definition' && !es_is_accessor_field(member)
+		&& is_value_of(member, f)
 	method_like := is_method || in_pair || in_field
 	mut words := []string{}
 	mut key := ?C.vt_node(none)

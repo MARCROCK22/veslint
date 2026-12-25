@@ -3,6 +3,7 @@ module rules
 import estree
 import json2
 import time
+import treesitter { node_kind, node_parent }
 
 // Port of the `no-unused-vars` rule of ESLint 10.17.0, with its options; its suggestions are in
 // no_unused_vars_core_fixes.v. typescript-eslint's rule of the same name, whose patterns and messages of
@@ -22,8 +23,16 @@ struct CenuvCtx {
 	tokens &SourceTokens  = unsafe { nil }
 	o      NuvOptions
 	state  NuvState // for the messages
+	// marked are the variables typescript-eslint's rule marks as used, beyond ScopeVariable.eslint_used:
+	// in its traversal, and in its `Program:exit` when that comes before this rule's.
+	marked map[int]bool
 	// const_tags: cenuv_const_tag_fixes.
 	const_tags map[int][]Fix
+}
+
+// is_marked is `variable.eslintUsed`.
+fn (x &CenuvCtx) is_marked(v int) bool {
+	return x.marked[v] || x.tree.variables[v].eslint_used
 }
 
 fn cenuv_options(options []json2.Any) !NuvOptions {
@@ -36,6 +45,12 @@ fn (mut c Checker) lint_core_no_unused_vars(root C.vt_node, abs_path string, mut
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	tree := c.scope_tree(root)
+	mut marked := c.unused_marked_before(core_no_unused_vars, root, tree)
+	if no_unused_vars in c.file_rules {
+		for v, _ in c.nuv_ambient_marks(root, tree, abs_path) {
+			marked[v] = true
+		}
+	}
 	x := &CenuvCtx{
 		t:          t
 		tree:       tree
@@ -45,6 +60,7 @@ fn (mut c Checker) lint_core_no_unused_vars(root C.vt_node, abs_path string, mut
 			tree: tree
 			o:    o
 		}
+		marked:     marked
 		const_tags: c.cenuv_const_tag_fixes()
 	}
 	// collectUnusedVariables: the variables of a scope, then those of its children.
@@ -126,7 +142,12 @@ fn (mut c Checker) cenuv_finding(x &CenuvCtx, v int) !Finding {
 	mut fix_in_file := false
 	if variable.identifiers.len > 0 {
 		if id := c.cenuv_node(x.t, variable.identifiers[0]) {
-			fix_in_file = c.is_svelte() && ceu_parent(x.t, id) in x.t.wrapper_functions
+			if parent := node_parent(variable.identifiers[0]) {
+				// So is a type parameter of the `generics` attribute, a type alias in the lint code.
+				fix_in_file = c.is_svelte() && (ceu_parent(x.t, id) in x.t.wrapper_functions
+					|| (node_kind(parent) == 'type_alias_declaration'
+					&& c.svelte_wrapper_statement(parent)))
+			}
 			// A variable written elsewhere would leave those writes behind.
 			mut declared_once := true
 			for r in writes {
@@ -202,7 +223,7 @@ fn (mut c Checker) cenuv_ignored(root C.vt_node, x &CenuvCtx, v int) !CenuvIgnor
 			return .skipped
 		}
 	}
-	if variable.eslint_used && !x.o.report_used_ignore_pattern {
+	if x.is_marked(v) && !x.o.report_used_ignore_pattern {
 		return .skipped
 	}
 	if variable.defs.len == 0 {
@@ -299,7 +320,7 @@ fn cenuv_parameter_function(t &estree.EsTree, id int) int {
 fn (mut c Checker) cenuv_is_after_last_used(root C.vt_node, x &CenuvCtx, v int) bool {
 	params := c.es_declared_variables(root, x.tree.variables[v].defs[0].node)
 	for param in params[params.index(v) + 1..] {
-		if x.tree.variables[param].references.len > 0 || x.tree.variables[param].eslint_used {
+		if x.tree.variables[param].references.len > 0 || x.is_marked(param) {
 			return false
 		}
 	}
@@ -364,7 +385,7 @@ fn (mut c Checker) cenuv_has_rest_sibling(x &CenuvCtx, v int) bool {
 // a function that calls itself.
 fn (mut c Checker) cenuv_is_used(x &CenuvCtx, v int) bool {
 	variable := x.tree.variables[v]
-	if variable.eslint_used {
+	if x.is_marked(v) {
 		return true
 	}
 	t := x.t

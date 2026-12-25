@@ -111,7 +111,7 @@ fn (mut x SmslCtx) report() {
 		if (x.c.token_is(previous, ';') || x.c.token_is(previous, '}'))
 			&& ((in_program && !x.c.is_svelte()) || slay_line(t, parent_start) < slay_line(t, start)) {
 			if next := x.tokens.after(previous.end, true) {
-				line := x.c.src[t.line_starts[t.line_of(start)]..]
+				line := x.c.parser_line_text(start)
 				fix = fix_replace_range(previous.end, next.start, '\n' +
 					line[..slay_space_prefix(line)])
 			}

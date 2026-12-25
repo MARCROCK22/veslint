@@ -26,3 +26,7 @@ new Promise((resolve) => {
 });
 class Promise2 {}
 export { Promise2 };
+new (Promise)((resolve, reject) => reject(1));
+new ((Promise))<void>(function (resolve) { return resolve(); });
+new Promis\u{65}<void>(resolve => resolve());
+new (Promise as any)((resolve: any) => resolve(1));

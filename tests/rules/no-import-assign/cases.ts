@@ -20,3 +20,5 @@ for (path.sep in {}) {}
 // Not reported.
 fs.readFileSync = null as any;
 const p = path.join('a', 'b');
+f\u{73} = null as any;
+p\u0061th.join = null as any;

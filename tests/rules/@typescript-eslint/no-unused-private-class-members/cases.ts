@@ -328,3 +328,6 @@ class TypeQuery {
 
 export { Unused, Reads, Writes, WritesThatRead, Accessors, ParameterProperties, Statics, Aliases };
 export { Typed, Destructuring, Scopes, FieldFunction, Outer, Overloads, Expression, NamedExpression, TypeQuery };
+class NamedUndefined { constructor(private undefined: any) {} }
+class ReadUndefined { constructor(private undefined: any) {} read() { return this.undefined; } }
+export { NamedUndefined, ReadUndefined };

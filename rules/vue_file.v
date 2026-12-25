@@ -127,6 +127,17 @@ fn (c &Checker) parser_line_start(offset int) int {
 	return if start < 0 { c.src.len } else { start }
 }
 
+// parser_line_text is `sourceCode.lines[loc.start.line - 1]`, the text of the line parser_line_start
+// gives without its line break.
+fn (c &Checker) parser_line_text(offset int) string {
+	start := c.parser_line_start(offset)
+	mut end := start
+	for end < c.src.len && offsets.line_break_len(c.src, end) == 0 {
+		end++
+	}
+	return c.src[start..end]
+}
+
 // parse_text is the text tree-sitter parsed: the masked script of a .vue file (same length as the
 // file), the lint code of a .svelte file (svelte_file.v), the source of any other.
 fn (c &Checker) parse_text() string {

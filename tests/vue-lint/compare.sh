@@ -66,9 +66,12 @@ import json, os
 rules = sorted(os.path.relpath(d, 'tests/rules') for d, _, files in os.walk('tests/rules') if 'expected.txt' in files and 'node_modules' not in d
          # The svelte/* and css/* rules belong to other plugins, which the Vue configuration of ESLint does not load.
          and not os.path.relpath(d, 'tests/rules').startswith(('svelte/', 'css/')))
+# The rules of unicorn that are only for CSS, which ESLint refuses for a .vue file.
+rules = [r for r in rules if r not in ('unicorn/indent', 'unicorn/no-loss-of-precision')]
 required = json.load(open('tests/rules/required_options.json', encoding='utf-8'))
 print(json.dumps({'rules': {r: ['error', *required[r]] if r in required else 'error' for r in rules}}))
 PY
+export VUE_LINT_RULES=$WORK/rules.json
 key=$( (cd "$WORK" && find g[0-9][0-9] "${alone[@]}" -name '*.vue' -o -name '*.json' -o -name '*.d.ts' | LC_ALL=C sort | xargs cat; cat "$ROOT/tests/vue-lint/eslint.vue.config.mjs" "$ROOT/tests/vue-lint/eslint_each.mjs" "$ROOT/tests/eslint_lines.py" "$WORK/rules.json" "$ESLINT_PACKAGE" "$ROOT/build/upstream/vue-deps/node_modules/vue-eslint-parser/package.json"; echo "$mode") | sha1sum | cut -c1-16)
 ESLINT_LINES=$WORK/eslint.$mode.$key.txt
 if [[ ! -f $ESLINT_LINES ]]; then

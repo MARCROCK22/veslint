@@ -49,3 +49,9 @@ namespace M {
   export var second = 2;
 }
 export { f, g, C, N, M, notOnTop, afterLexical, declared };
+function bodies(value: any) {
+  for (;;) var a = 1;
+  for (var b = 1; ; ) var c = 1
+  for (;;) var d
+  while (value) var g;
+}

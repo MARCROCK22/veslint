@@ -12,7 +12,10 @@ Each version is a release on GitHub with the veslint binaries (Linux arm64 and x
   - A problem of a comment that configures ESLint (`Definition for rule … was not found`) comes before the reports of the rules at the same place, as ESLint prints them.
   - In a module, `await` as the name of a type, of a type parameter or of the parameter of an arrow function (`type await = 1`, `await => 1`) was a parsing error, and ESLint takes it.
   - `.vue` files with two scripts: a `//` comment that ends one of them ends without the spaces after it, as for ESLint; and `vue/script-indent` and `vue/html-indent` see a line that starts with a U+2028 or a U+2029.
-  - `.svelte` files: `@typescript-eslint/no-shadow` no longer reports a name because of a `{#snippet}` declared after it.
+  - `.vue` files with two scripts: `vars-on-top` no longer reports a `var` that is on top of the second one.
+  - `.svelte` files: `@typescript-eslint/no-shadow` no longer reports a name because of a `{#snippet}` declared after it; the parameters of a `{#snippet}` are not those of a function for `default-param-last`, `max-params`, `no-inferrable-types`, `no-explicit-any`, `no-duplicate-type-constituents` and `no-unused-destructure-type-properties` of typescript-eslint; `@typescript-eslint/naming-convention` takes the names of the `generics` attribute for type parameters only; `no-sequences` reports `{a, b}`; and `svelte/no-inner-declarations` reports a function after a label.
+  - `prefer-const`, `no-useless-assignment` and `no-unused-vars` skip the variables another rule of the configuration marks as used, as in ESLint.
+  - `@typescript-eslint/no-shadow` and `no-unused-vars` read `import type A = require('a')` as an import of a type, `no-promise-executor-return` sees `new (Promise)(…)`, `@typescript-eslint/require-await` and the other rules that report the head of a function take the one of an `accessor` field as ESLint does, and `prefer-readonly`, `no-unused-private-class-members` and `no-unused-vars` see `constructor(private undefined: any)`.
 
 ## 0.53.0
 

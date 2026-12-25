@@ -14,7 +14,8 @@ struct NidOptions {
 	both     bool
 	disallow bool // blockScopedFunctions: "disallow"
 	// script_in_program: the statements of a .svelte file's script are the Program's for the rule
-	// (svelte/no-inner-declarations); for ESLint's own their parent is the SvelteScriptElement.
+	// (svelte/no-inner-declarations, which reads them through a proxy); for ESLint's own their parent
+	// is the SvelteScriptElement.
 	script_in_program bool
 }
 
@@ -68,7 +69,10 @@ fn (mut c Checker) nid_lint(root C.vt_node, o NidOptions, mut stats Stats) ![]Fi
 			}
 			'function_declaration', 'generator_function_declaration' {
 				tree := c.scope_tree(root)
-				scope := tree.get_scope(node)
+				// svelte/no-inner-declarations gives the rule a proxy of the node, which is no block of
+				// the scope manager: its getScope() is the scope the function is declared in, whose
+				// upper one is not the function's.
+				scope := tree.get_scope(if o.script_in_program { parent } else { node })
 				if !o.disallow && c.ecma_version >= 2015
 					&& tree.is_strict(tree.scopes[scope].upper) {
 					continue

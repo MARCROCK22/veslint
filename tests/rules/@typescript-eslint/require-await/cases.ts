@@ -108,3 +108,11 @@ void [SomeClass, objectValue, assigned, named, reassigned, withCallback, paren];
 const dynamicKey = 'k';
 class WithDynamicKey { async [dynamicKey]() { return 1; } }
 void WithDynamicKey;
+// An `accessor` field is no PropertyDefinition for the name of its function nor for its place.
+class WithAccessorFields {
+  accessor arrow = async () => { syncFn(); };
+  static accessor #expression = async function () { syncFn(); };
+  static accessor ['named'] = async function named() { syncFn(); };
+  static read() { return WithAccessorFields.#expression; }
+}
+void WithAccessorFields;

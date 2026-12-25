@@ -37,6 +37,17 @@ struct SvcWarning {
 	end     int = svelte_compiler.no_pos
 }
 
+// svc_remapped is what remapLocs leaves of the positions of a warning when a script went through a
+// transformation: it takes the offset 0 of the file, for the start or for the last character, as no
+// position, so a warning of the element a file starts with has only its end.
+fn svc_remapped(w SvcWarning) SvcWarning {
+	return SvcWarning{
+		...w
+		start: if w.start == 0 { svelte_compiler.no_pos } else { w.start }
+		end:   if w.end == 1 { svelte_compiler.no_pos } else { w.end }
+	}
+}
+
 // SvcResult is SvelteCompileWarnings.
 struct SvcResult {
 	warnings       []SvcWarning
@@ -291,9 +302,14 @@ fn (mut c Checker) svc_compute() SvcResult {
 		runes:          config.runes
 		async:          config.async
 	}, c.script_target <= 1)
+	found := if has_script {
+		compiled.warnings.map(svc_remapped(it))
+	} else {
+		compiled.warnings
+	}
 	if compiled.is_error {
 		return SvcResult{
-			warnings:       compiled.warnings
+			warnings:       found
 			unused_ignores: ignore_items
 			is_error:       true
 			transformed:    has_script
@@ -301,7 +317,7 @@ fn (mut c Checker) svc_compute() SvcResult {
 	}
 	mut warnings := []SvcWarning{}
 	mut unused := ignore_items.clone()
-	for w in compiled.warnings {
+	for w in found {
 		// Without svelte-ignore comments nothing is ignored.
 		if ignore_items.len == 0 || !c.svc_ignored(w, ignore_items, mut unused) {
 			warnings << w

@@ -356,3 +356,10 @@ const asyncMethods: { m: () => void; n: () => void } = {
 };
 void asyncMethods;
 run(async () => (sideEffect() /* in the parentheses */));
+class VoidMembers { callback: () => void = () => {}; accessor other: () => void = () => {}; }
+class WithAccessorFields extends VoidMembers {
+  override callback = async () => { sideEffect(); };
+  override accessor other = async () => { sideEffect(); };
+  accessor typed: () => void = async () => { sideEffect(); };
+}
+void WithAccessorFields;

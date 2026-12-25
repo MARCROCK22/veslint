@@ -231,3 +231,5 @@ class LocalWrite {
   }
 }
 export { WrittenParameter, ComputedName, LocalWrite };
+class NamedUndefined { constructor(public undefined: any) { this.undefined = undefined; } }
+export { NamedUndefined };

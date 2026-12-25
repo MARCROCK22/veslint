@@ -244,3 +244,6 @@ export default class DefaultClass {}
 label: function labelled() {}
 using resource = value; await using resource2 = value;
 var \u{61}scaped = 1; var ñandú = 1, 日本 = 2;
+// A parameter property is used, whatever its name.
+export class NamedUndefined { constructor(private undefined: any, readonly other: any) {} }
+export class PlainUndefined { constructor(undefined: any) {} }

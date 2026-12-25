@@ -72,7 +72,7 @@ fn (mut c Checker) lint_no_duplicate_type_constituents(root C.vt_node, abs_path 
 		checks << NdtcCheck{
 			node:               node
 			kind:               kind
-			optional_parameter: kind == 'union_type' && ndtc_annotates_optional_parameter(estree_parent_type)
+			optional_parameter: kind == 'union_type' && c.ndtc_annotates_optional_parameter(estree_parent_type)
 		}
 		c.ndtc_spans(node, kind, mut spans)
 	}
@@ -103,8 +103,9 @@ fn (c &Checker) ndtc_spans(node C.vt_node, kind string, mut spans []Span) {
 
 // ndtc_annotates_optional_parameter: the ESTree parent of the union is the TSTypeAnnotation of an
 // optional Identifier parameter of a function (isFunctionOrFunctionType). A parameter with
-// modifiers is a TSParameterProperty, and one with a default value an AssignmentPattern.
-fn ndtc_annotates_optional_parameter(type_parent C.vt_node) bool {
+// modifiers is a TSParameterProperty, and one with a default value an AssignmentPattern; one of a
+// `{#snippet}` of a .svelte file is of no function.
+fn (c &Checker) ndtc_annotates_optional_parameter(type_parent C.vt_node) bool {
 	if node_kind(type_parent) != 'type_annotation' {
 		return false
 	}
@@ -121,6 +122,7 @@ fn ndtc_annotates_optional_parameter(type_parent C.vt_node) bool {
 	}
 	return !has_child_kind(parameter, 'accessibility_modifier')
 		&& !has_child_kind(parameter, 'override_modifier') && !has_child_kind(parameter, 'readonly')
+		&& !c.svelte_wrapper_parameter(pattern)
 }
 
 // ndtc_check_recursively ports checkDuplicateRecursively.

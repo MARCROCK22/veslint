@@ -265,3 +265,9 @@ function returnsAnyOrPromise() {
 function returnsUnknownOrPromise(): unknown | Promise<string> {
   return promise;
 }
+class WithAccessorFields {
+  accessor arrow = () => promise;
+  static accessor expression = function () { return promise; };
+  field = () => promise;
+}
+void WithAccessorFields;

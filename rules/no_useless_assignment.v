@@ -55,14 +55,6 @@ fn (mut c Checker) lint_no_useless_assignment(root C.vt_node, abs_path string, m
 	// The places compared are those of the file: a component's template may come before its script.
 	f := if c.is_svelte() { c.svelte_file_tree(t) } else { t }
 	scopes := c.scope_tree(root)
-	// typescript-eslint's naming-convention runs collectUnusedVariables when it is created, before
-	// the traversal, and that marks variables of the shared scope manager as used (eslintUsed):
-	// with it on the file, this rule sees them so.
-	marked := if '@typescript-eslint/naming-convention' in c.file_rules {
-		c.unused_marked(root, scopes)
-	} else {
-		map[int]bool{}
-	}
 	mut code_path_start_scopes := map[int]bool{}
 	mut stack := []NuasScopeInfo{}
 	for ev in an.events {
@@ -153,7 +145,7 @@ fn (mut c Checker) lint_no_useless_assignment(root C.vt_node, abs_path string, m
 						v.scope) {
 						continue
 					}
-					if v.eslint_used || variable in marked {
+					if v.eslint_used {
 						continue
 					}
 					if scopes.scopes[v.scope].kind == .esmodule && nuas_is_exported(scopes, v) {

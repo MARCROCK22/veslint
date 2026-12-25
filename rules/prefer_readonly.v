@@ -328,7 +328,7 @@ fn (c &Checker) prd_declared(node C.vt_node, is_parameter bool, options PrdOptio
 // a number; for a computed name, that of a number or the source of `Symbol.something`.
 fn (c &Checker) prd_member_name(name C.vt_node) ?string {
 	match node_kind(name) {
-		'property_identifier', 'identifier' {
+		'property_identifier', 'identifier', 'undefined' {
 			return c.identifier_name(name)
 		}
 		'private_property_identifier' {

@@ -76,7 +76,7 @@ fn (c &Checker) nvar_declaration_range(node C.vt_node, estree C.vt_node, var_tok
 		return node_start(var_token), c.es_end(node_field(node, 'left') or { var_token })
 	}
 	if parent := node_parent(node) {
-		if node_kind(parent) == 'for_statement' {
+		if es_is_in_for_head(parent, node) {
 			declarators := named_children(node).filter(node_kind(it) == 'variable_declarator')
 			if declarators.len > 0 {
 				return node_start(node), c.es_end(declarators.last())
@@ -181,9 +181,7 @@ fn (mut c Checker) nvar_can_fix(root C.vt_node, node C.vt_node, estree C.vt_node
 		return true
 	}
 	if node_kind(parent) == 'for_statement' {
-		// The initializer, not the body.
-		body := node_field(parent, 'body') or { return true }
-		return node_key(body) != node_key(node)
+		return es_is_in_for_head(parent, node)
 	}
 	// A statement of a .svelte file's script is in a SvelteScriptElement, which is not a list of
 	// statements for ESLint (STATEMENT_LIST_PARENTS).

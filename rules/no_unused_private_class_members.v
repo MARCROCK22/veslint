@@ -261,7 +261,7 @@ fn (mut c Checker) nupcm_add_parameter_property(mut a NupcmAnalyzer, class int, 
 		return
 	}
 	pattern := node_field(parameter, 'pattern') or { return }
-	if node_kind(pattern) != 'identifier' {
+	if node_kind(pattern) !in ['identifier', 'undefined'] {
 		return
 	}
 	name := c.identifier_name(pattern)

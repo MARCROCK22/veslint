@@ -119,7 +119,7 @@ pub struct LineStarts {
 }
 
 // line_break_len is the length in bytes of the line break that starts at `pos`, or 0.
-fn line_break_len(src string, pos int) int {
+pub fn line_break_len(src string, pos int) int {
 	b := src[pos]
 	if b == `\n` {
 		return 1

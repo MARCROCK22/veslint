@@ -68,7 +68,8 @@ fn (c &Checker) cmi_parenthesised_range(t &estree.EsTree, tokens &SourceTokens, 
 	for {
 		before := tokens.before(start, false) or { break }
 		after := tokens.after(end, false) or { break }
-		if !c.token_is(before, '(') || !c.token_is(after, ')') {
+		if !c.token_is(before, '(') || !c.token_is(after, ')')
+			|| c.un_is_svelte_wrapper_paren(before.start, start, end) {
 			break
 		}
 		start = before.start

@@ -606,10 +606,19 @@ fn (c &Checker) svelte_wrapper_parameter(name C.vt_node) bool {
 	}
 	mut node := node_parent(name) or { return false }
 	for node_kind(node) !in ['arrow_function', 'function_declaration'] {
+		if node_kind(node) in svelte_other_functions {
+			return false
+		}
 		node = node_parent(node) or { return false }
 	}
 	return c.svelte.doc.lint_to_file(node_start(node), false) < 0
 }
+
+// svelte_other_functions are the functions and signatures that are never a wrapper.
+const svelte_other_functions = ['function_expression', 'generator_function',
+	'generator_function_declaration', 'method_definition', 'method_signature',
+	'abstract_method_signature', 'function_signature', 'function_type', 'constructor_type',
+	'call_signature', 'construct_signature']
 
 // svelte_source_tokens are the tokens and comments svelte-eslint-parser gives ESLint for the file
 // (the script's, the markup's and the template expressions'), at their offsets of the file, which

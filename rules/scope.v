@@ -100,8 +100,9 @@ pub mut:
 
 // ScopeVariable is an ESLint variable. `lib` marks an implicit variable of a lib
 // (typescript-eslint's ImplicitLibVariable), which is a type, a value or both by its lib and not
-// by its definitions, as it has none. The last four fields are what ESLint sets on the globals it
-// declares (addDeclaredGlobals) and on the names of `/* exported */` comments.
+// by its definitions, as it has none. The last five fields are what ESLint sets on the globals it
+// declares (addDeclaredGlobals) and on the names of `/* exported */` comments, and what the rules that
+// mark variables as used set for the others.
 pub struct ScopeVariable {
 pub:
 	name      string
@@ -119,7 +120,8 @@ pub mut:
 	writeable                      bool
 	eslint_explicit_global         bool // a `/* global */` comment names it
 	eslint_implicit_global_setting string
-	eslint_used                    bool // a `/* exported */` comment names it
+	eslint_exported                bool // a `/* exported */` comment names it
+	eslint_used                    bool // it does, or a rule marks it as used
 }
 
 // is_type_variable ports Variable.isTypeVariable and ImplicitLibVariable.isTypeVariable.
@@ -263,6 +265,13 @@ fn (mut c Checker) scope_tree(root C.vt_node) &ScopeTree {
 		}
 		if react_jsx_uses_react in c.file_rules || react_jsx_uses_vars in c.file_rules {
 			c.rea_mark_uses(root)
+		}
+		// typescript-eslint's naming-convention runs collectVariables when ESLint creates it, before the
+		// traversal: every rule sees the variables that marks as used.
+		if naming_convention in c.file_rules {
+			for v, _ in c.unused_marked(root, c.file_scopes) {
+				c.file_scopes.variables[v].eslint_used = true
+			}
 		}
 	}
 	return c.file_scopes
@@ -1384,6 +1393,7 @@ fn build_scope_tree_with(root C.vt_node, src string, tokens TokenEnds, setup Sco
 	// markExportedVariables: only the variables of the global scope.
 	for name in setup.exported {
 		if v := b.tree.set_get(0, name) {
+			b.tree.variables[v].eslint_exported = true
 			b.tree.variables[v].eslint_used = true
 		}
 	}

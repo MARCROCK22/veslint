@@ -1,6 +1,7 @@
 module rules
 
 import json2
+import math
 
 // Port of the `unicorn/indent` rule of eslint-plugin-unicorn 81.0.2, with its fix and its options
 // (`indent` and `tabWidth`), for CSS: each line keeps its width, written with the unit. The listener for
@@ -30,12 +31,15 @@ fn uncss_indent_options(options []json2.Any) !UncssIndentOptions {
 	}
 }
 
-// uncss_positive is an option that is an integer from 1 on.
+// uncss_positive is an option that is an integer from 1 on. The schema takes any, and ESLint fails to
+// write an indentation of the longest strings: here it is of 10,000 characters at most.
 fn uncss_positive(o OptionObject, name string, default int) !int {
 	value := o.values[name] or { return default }
-	if (value is i64 || value is int || value is f64) && value.f64() == f64(value.int())
-		&& value.int() >= 1 {
-		return value.int()
+	if json_kind(value) == .number {
+		number := json_number(value)
+		if number >= 1 && number == math.floor(number) {
+			return int(math.min(number, 10_000.0))
+		}
 	}
 	return error('option `${name}` of `${o.rule}` must be an integer from 1 on')
 }

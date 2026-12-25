@@ -146,3 +146,9 @@ function badlyNested() {
   if (condition ?? perhapsPromise as Promise<number>) {}
 }
 void [withAccessor, badlyNested];
+class VoidMembers { callback: () => void = () => {}; accessor other: () => void = () => {}; }
+class WithAccessorFields extends VoidMembers {
+  override callback = async () => {};
+  override accessor other = async () => {};
+}
+void WithAccessorFields;
