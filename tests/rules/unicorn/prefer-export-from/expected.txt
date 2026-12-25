@@ -43,7 +43,7 @@ tests/rules/unicorn/prefer-export-from/semicolon/cases.ts:8:1	unicorn/prefer-exp
 tests/rules/unicorn/prefer-export-from/semicolon/cases.ts:11:9	unicorn/prefer-export-from	error	Use `export…from` to re-export `single`.
 tests/rules/unicorn/prefer-export-from/semicolon/cases.ts:14:9	unicorn/prefer-export-from	error	Use `export…from` to re-export `ns`.
 tests/rules/unicorn/prefer-export-from/svelte/cases.svelte:3:11	unicorn/prefer-export-from	error	Use `export…from` to re-export `a`.
-tests/rules/unicorn/prefer-export-from/svelte/cases.svelte:7:11	unicorn/prefer-export-from	error	Use `export…from` to re-export `b`.
+tests/rules/unicorn/prefer-export-from/svelte/cases.svelte:8:11	unicorn/prefer-export-from	error	Use `export…from` to re-export `b`.
 tests/rules/unicorn/prefer-export-from/types/cases.ts:4:15	unicorn/prefer-export-from	error	Use `export…from` to re-export `Thing`.
 tests/rules/unicorn/prefer-export-from/types/cases.ts:5:15	unicorn/prefer-export-from	error	Use `export…from` to re-export `Value`.
 tests/rules/unicorn/prefer-export-from/types/cases.ts:6:15	unicorn/prefer-export-from	error	Use `export…from` to re-export `Only`.
