@@ -32,14 +32,24 @@ fn query_kinds() []QueryKind {
 		]},
 		QueryKind{'last_electron_versions', r'^last\s+(\d+)\s+electron\s+versions?$', ['versions']},
 		QueryKind{'last_node_versions', r'^last\s+(\d+)\s+node\s+versions?$', ['versions']},
-		QueryKind{'last_browser_versions', r'^last\s+(\d+)\s+(\w+)\s+versions?$', ['versions', 'browser']},
+		QueryKind{'last_browser_versions', r'^last\s+(\d+)\s+(\w+)\s+versions?$', [
+			'versions',
+			'browser',
+		]},
 		QueryKind{'unreleased_versions', r'^unreleased\s+versions$', []},
 		QueryKind{'unreleased_electron_versions', r'^unreleased\s+electron\s+versions?$', []},
 		QueryKind{'unreleased_browser_versions', r'^unreleased\s+(\w+)\s+versions?$', ['browser']},
 		QueryKind{'last_years', r'^last\s+((\d+\.)?\d+)\s+years?$', ['years']},
 		QueryKind{'since', r'^since\s+(\d+)$', ['year']},
-		QueryKind{'since', r'^since\s+(\d+)-(\d+)$', ['year', 'month']},
-		QueryKind{'since', r'^since\s+(\d+)-(\d+)-(\d+)$', ['year', 'month', 'day']},
+		QueryKind{'since', r'^since\s+(\d+)-(\d+)$', [
+			'year',
+			'month',
+		]},
+		QueryKind{'since', r'^since\s+(\d+)-(\d+)-(\d+)$', [
+			'year',
+			'month',
+			'day',
+		]},
 		QueryKind{'baseline', r'^baseline\s+(?!\s)(?:(\d+)|(newly|widely)\s+(?!\s)available(?:\s+(?!\s)on\s+(?!\s)(\d{4}-\d{2}-\d{2}))?)?(\s+(?!\s)with\s+(?!\s)downstream)?(\s+(?!\s)including\s+(?!\s)kaios)?$', [
 			'year',
 			'availability',
@@ -47,28 +57,63 @@ fn query_kinds() []QueryKind {
 			'downstream',
 			'kaios',
 		]},
-		QueryKind{'popularity', '^' + sign + r'$', ['sign', 'popularity']},
-		QueryKind{'popularity_in_my_stats', '^' + sign + r'\s+in\s+my\s+stats$', ['sign', 'popularity']},
+		QueryKind{'popularity', '^' + sign + r'$', [
+			'sign',
+			'popularity',
+		]},
+		QueryKind{'popularity_in_my_stats', '^' + sign + r'\s+in\s+my\s+stats$', [
+			'sign',
+			'popularity',
+		]},
 		QueryKind{'popularity_in_config_stats', '^' + sign + r'\s+in\s+(\S+)\s+stats$', [
 			'sign',
 			'popularity',
 			'config',
 		]},
-		QueryKind{'popularity_in_place', '^' + sign + r'\s+in\s+((alt-)?\w\w)$', ['sign', 'popularity',
-			'place']},
+		QueryKind{'popularity_in_place', '^' + sign + r'\s+in\s+((alt-)?\w\w)$', [
+			'sign',
+			'popularity',
+			'place',
+		]},
 		QueryKind{'cover', r'^cover\s+(\d+|\d+\.\d+|\.\d+)%$', ['coverage']},
 		QueryKind{'cover', r'^cover\s+(\d+|\d+\.\d+|\.\d+)%\s+in\s+(my\s+stats|(alt-)?\w\w)$', [
 			'coverage',
 			'place',
 		]},
-		QueryKind{'cover', r'^cover\s+(\d+|\d+\.\d+|\.\d+)%\s+in\s+(\S+)\s+stats$', ['coverage', 'config']},
-		QueryKind{'supports', r'^(?:(fully|partially)\s+)?supports\s+([\w-]+)$', ['type', 'feature']},
-		QueryKind{'electron_range', r'^electron\s+([\d.]+)\s*-\s*([\d.]+)$', ['from', 'to']},
-		QueryKind{'node_range', r'^node\s+([\d.]+)\s*-\s*([\d.]+)$', ['from', 'to']},
-		QueryKind{'browser_range', r'^(\w+)\s+([\d.]+)\s*-\s*([\d.]+)$', ['browser', 'from', 'to']},
-		QueryKind{'electron_ray', r'^electron\s*(>=?|<=?)\s*([\d.]+)$', ['sign', 'version']},
-		QueryKind{'node_ray', r'^node\s*(>=?|<=?)\s*([\d.]+)$', ['sign', 'version']},
-		QueryKind{'browser_ray', r'^(\w+)\s*(>=?|<=?)\s*([\d.]+|esr)$', ['browser', 'sign', 'version']},
+		QueryKind{'cover', r'^cover\s+(\d+|\d+\.\d+|\.\d+)%\s+in\s+(\S+)\s+stats$', [
+			'coverage',
+			'config',
+		]},
+		QueryKind{'supports', r'^(?:(fully|partially)\s+)?supports\s+([\w-]+)$', [
+			'type',
+			'feature',
+		]},
+		QueryKind{'electron_range', r'^electron\s+([\d.]+)\s*-\s*([\d.]+)$', [
+			'from',
+			'to',
+		]},
+		QueryKind{'node_range', r'^node\s+([\d.]+)\s*-\s*([\d.]+)$', [
+			'from',
+			'to',
+		]},
+		QueryKind{'browser_range', r'^(\w+)\s+([\d.]+)\s*-\s*([\d.]+)$', [
+			'browser',
+			'from',
+			'to',
+		]},
+		QueryKind{'electron_ray', r'^electron\s*(>=?|<=?)\s*([\d.]+)$', [
+			'sign',
+			'version',
+		]},
+		QueryKind{'node_ray', r'^node\s*(>=?|<=?)\s*([\d.]+)$', [
+			'sign',
+			'version',
+		]},
+		QueryKind{'browser_ray', r'^(\w+)\s*(>=?|<=?)\s*([\d.]+|esr)$', [
+			'browser',
+			'sign',
+			'version',
+		]},
 		QueryKind{'firefox_esr', r'^(firefox|ff|fx)\s+esr$', []},
 		QueryKind{'opera_mini_all', r'^(operamini|op_mini)\s+all$', []},
 		QueryKind{'electron_version', r'^electron\s+([\d.]+)$', ['version']},
@@ -79,7 +124,10 @@ fn query_kinds() []QueryKind {
 		QueryKind{'maintained_node', r'^maintained\s+node\s+versions$', []},
 		QueryKind{'phantomjs_1_9', r'^phantomjs\s+1\.9$', []},
 		QueryKind{'phantomjs_2_1', r'^phantomjs\s+2\.1$', []},
-		QueryKind{'browser_version', r'^(\w+)\s+(tp|[\d.]+)$', ['browser', 'version']},
+		QueryKind{'browser_version', r'^(\w+)\s+(tp|[\d.]+)$', [
+			'browser',
+			'version',
+		]},
 		QueryKind{'browserslist_config', r'^browserslist\s+config$', []},
 		QueryKind{'extends', r'^extends\s+(?!\s)(.+)$', ['config']},
 		QueryKind{'defaults', r'^defaults$', []},
@@ -259,8 +307,7 @@ fn (db &Database) is_electron_version(version string) bool {
 }
 
 fn (db &Database) electron_range(from string, to string) []string {
-	return db.electron.filter(compare_loose(it.version, from) >= 0 && compare_loose(it.version, to) <= 0).map(
-		'chrome ' + it.chrome)
+	return db.electron.filter(compare_loose(it.version, from) >= 0 && compare_loose(it.version, to) <= 0).map('chrome ' + it.chrome)
 }
 
 // is_versions_match ports isVersionsMatch.
