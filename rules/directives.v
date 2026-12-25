@@ -4,6 +4,7 @@ import json2
 import jsregexp
 import offsets
 import treesitter { Ident }
+import vue
 
 // The comments that configure ESLint, like ESLint 10.17.0 applies them (its JS language's
 // getInlineConfigNodes, applyInlineConfig and getDisableDirectives, @eslint/plugin-kit's
@@ -83,6 +84,10 @@ mut:
 	// lines are the lines of the file as ESLint counts them (the `loc` of its comments and
 	// problems), which is where a directive of one line or of the next one applies.
 	lines offsets.LineStarts
+	// shifted is the document of a .vue file whose text has other lines (text_lines) than the ones the
+	// parser counts (VueView.shifted): a problem is in one or in the other (Finding.text_loc).
+	shifted    &vue.Document = unsafe { nil }
+	text_lines offsets.LineStarts
 }
 
 // line_column is ESLint's position of a node, a token or a comment at a byte offset in a message:
@@ -104,16 +109,28 @@ fn (c &Checker) line_column(lines offsets.LineStarts, offset int) (int, int) {
 
 // finding_line is ESLint's line of a problem: 1-based, and 0 for a report without a place in the
 // file (a negative row, see offsets.utf16_positions).
-fn finding_line(lines offsets.LineStarts, f Finding) int {
+fn finding_line(inline InlineConfig, f Finding) int {
 	if f.line_loc {
 		return f.fixed_line
 	}
-	return if f.stmt.row < 0 { 0 } else { lines.line_index(f.stmt.start_byte) + 1 }
+	if f.stmt.row < 0 {
+		return 0
+	}
+	if inline.shifted != unsafe { nil } && (f.text_loc || f.text_loc_start) {
+		return inline.text_lines.line_index(f.stmt.start_byte) + 1
+	}
+	return inline.lines.line_index(f.stmt.start_byte) + 1
 }
 
 // finding_column is the column (from 1) ESLint sorts a problem by.
-fn finding_column(src string, f Finding) int {
-	return if f.line_loc { f.fixed_column } else { utf16_column(src, f.stmt.start_byte) + 1 }
+fn finding_column(src string, inline InlineConfig, f Finding) int {
+	if f.line_loc {
+		return f.fixed_column
+	}
+	if inline.shifted != unsafe { nil } && !f.text_loc && !f.text_loc_start {
+		return inline.shifted.loc(f.stmt.start_byte).column + 1
+	}
+	return utf16_column(src, f.stmt.start_byte) + 1
 }
 
 // directive_problem is a problem about a comment: `level` is fatal, error or warning, and `rule`
@@ -200,6 +217,10 @@ fn (mut c Checker) inline_config(root C.vt_node, config LintConfig) InlineConfig
 	mut result := InlineConfig{
 		rules: config.rules.clone()
 		lines: c.parser_line_starts(c.src)
+	}
+	if c.vue.shifted {
+		result.shifted = c.vue.doc
+		result.text_lines = c.vue.text_lines
 	}
 	for place in c.comment_places(root) {
 		text := c.src[place.start_byte..place.end_byte]
@@ -850,8 +871,8 @@ fn apply_disable_directives(src string, findings []Finding, inline InlineConfig,
 	mut lines := []int{cap: all.len}
 	mut columns := []int{cap: all.len}
 	for f in all {
-		lines << finding_line(inline.lines, f)
-		columns << finding_column(src, f)
+		lines << finding_line(inline, f)
+		columns << finding_column(src, inline, f)
 	}
 	mut order := []int{len: all.len, init: index}
 	order.sort_with_compare(fn [lines, columns] (a &int, b &int) int {
@@ -957,10 +978,10 @@ fn apply_disable_directives(src string, findings []Finding, inline InlineConfig,
 	}
 	// Problems first, then the unused directives; sorted by location, stable.
 	out << unused
-	mut out_lines := out.map(finding_line(inline.lines, it))
+	mut out_lines := out.map(finding_line(inline, it))
 	mut out_columns := []int{cap: out.len}
 	for f in out {
-		out_columns << finding_column(src, f)
+		out_columns << finding_column(src, inline, f)
 	}
 	mut out_order := []int{len: out.len, init: index}
 	out_order.sort_with_compare(fn [out_lines, out_columns] (a &int, b &int) int {

@@ -154,6 +154,9 @@ fn (c &Checker) unpaw_can_suggest_for_callback(ctx &UnCtx, callback int, call in
 }
 
 fn (c &Checker) unpaw_indent_string(offset int) string {
+	if c.vue.shifted {
+		return c.un_indent_string_at(offset)
+	}
 	return unpromises_trailing_space(c.unpromises_line_prefix(offset))
 }
 
@@ -191,7 +194,10 @@ fn (c &Checker) unpaw_child_indent(ctx &UnCtx, call int, callback int) ?string {
 	}
 	for ancestor in c.unpromises_ancestor_starts(t, t.nodes[call].parent) {
 		// At the start of its line, so all that is before it is its indentation.
-		ancestor_indent := c.unpromises_line_indent_at(ancestor) or { continue }
+		mut ancestor_indent := c.unpromises_line_indent_at(ancestor) or { continue }
+		if c.vue.shifted {
+			ancestor_indent = c.un_indent_string_at(ancestor)
+		}
 		if ancestor_indent.len < indent.len && indent.starts_with(ancestor_indent) {
 			return indent + indent[ancestor_indent.len..]
 		}

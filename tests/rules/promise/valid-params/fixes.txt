@@ -9,6 +9,6 @@ tests/rules/promise/valid-params/cases.ts:17:1	promise/valid-params	requireTwoOp
 tests/rules/promise/valid-params/cases.ts:18:1	promise/valid-params	requireOneArgument	Promise.catch() requires 1 argument, but received 0	end	18	16
 tests/rules/promise/valid-params/cases.ts:19:1	promise/valid-params	requireOneArgument	Promise.catch() requires 1 argument, but received 2	end	19	32
 tests/rules/promise/valid-params/cases.ts:20:1	promise/valid-params	requireOneArgument	Promise.finally() requires 1 argument, but received 0	end	20	18
-tests/rules/promise/valid-params/cases.ts:22:1	promise/valid-params	requireOneArgument	Promise.catch() requires 1 argument, but received 0	end	22	30
 tests/rules/promise/valid-params/cases.ts:22:1	promise/valid-params	requireOneArgument	Promise.finally() requires 1 argument, but received 2	end	22	50
+tests/rules/promise/valid-params/cases.ts:22:1	promise/valid-params	requireOneArgument	Promise.catch() requires 1 argument, but received 0	end	22	30
 tests/rules/promise/valid-params/exclude/cases.ts:6:1	promise/valid-params	requireOneOptionalArgument	Promise.reject() requires 0 or 1 arguments, but received 2	end	6	21

@@ -715,6 +715,14 @@ tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:46:22	@types
 tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:49:16	@typescript-eslint/no-unused-vars	unusedVar	'InCase' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "InCase".	1264	1280		end	49	22
 tests/rules/@typescript-eslint/no-unused-vars/unused-types/cases.ts:58:6	@typescript-eslint/no-unused-vars	unusedVar	'Last' is defined but never used. Allowed unused vars must match /^_/u.	suggestion	removeUnusedVar	Remove unused variable "Last".	1406	1420		end	58	10
 tests/rules/@typescript-eslint/no-unused-vars/vue-both-scripts/cases.vue:15:7	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	15	13
+tests/rules/@typescript-eslint/no-unused-vars/vue-lines/cases.vue:3:10	@typescript-eslint/no-unused-vars	unusedVar	'some' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	35	64		end	3	14
+tests/rules/@typescript-eslint/no-unused-vars/vue-lines/cases.vue:6:7	@typescript-eslint/no-unused-vars	unusedVar	'a' is assigned a value but never used.	end	6	8
+tests/rules/@typescript-eslint/no-unused-vars/vue-lines/cases.vue:6:11	@typescript-eslint/no-unused-vars	unusedVar	'used' is defined but never used.	end	6	15
+tests/rules/@typescript-eslint/no-unused-vars/vue-lines/cases.vue:6:20	@typescript-eslint/no-unused-vars	unusedVar	'b' is assigned a value but never used.	end	6	21
+tests/rules/@typescript-eslint/no-unused-vars/vue-lines/cases.vue:7:4	@typescript-eslint/no-unused-vars	unusedVar	'notUsed' is defined but never used.	end	7	11
+tests/rules/@typescript-eslint/no-unused-vars/vue-lines/cases.vue:8:1	@typescript-eslint/no-unused-vars	unusedVar	'c' is assigned a value but never used.	end	8	2
+tests/rules/@typescript-eslint/no-unused-vars/vue-lines/cases.vue:8:17	@typescript-eslint/no-unused-vars	unusedVar	'f' is defined but never used.	end	8	18
+tests/rules/@typescript-eslint/no-unused-vars/vue-lines/cases.vue:8:30	@typescript-eslint/no-unused-vars	unusedVar	'e' is defined but never used.	end	8	31
 tests/rules/@typescript-eslint/no-unused-vars/vue-setup-only/cases.vue:3:14	@typescript-eslint/no-unused-vars	unusedVar	'e' is defined but never used.	end	3	15
 tests/rules/@typescript-eslint/no-unused-vars/vue-setup-only/cases.vue:4:17	@typescript-eslint/no-unused-vars	unusedVar	'a' is defined but never used.	end	4	18
 tests/rules/@typescript-eslint/no-unused-vars/vue-setup-only/cases.vue:6:9	@typescript-eslint/no-unused-vars	unusedVar	'inner' is assigned a value but never used.	end	6	14

@@ -50,3 +50,8 @@ tests/rules/import-x/order/unassigned/cases.ts:2:1	import-x/order	order	`./a` im
 tests/rules/import-x/order/unassigned/cases.ts:3:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups	end	3	14
 tests/rules/import-x/order/unassigned/cases.ts:5:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups	end	5	21
 tests/rules/import-x/order/unassigned/cases.ts:5:1	import-x/order	order	`fs` import should occur after import of `./c`	fix	41	127	import './b';\nconst code = a;\nimport './c';\nimport fs from 'fs';\nimport a from './a';\n	end	5	21
+tests/rules/import-x/order/vue-lines/cases.vue:3:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups	fix	55	55	\n	end	3	21
+tests/rules/import-x/order/vue-lines/cases.vue:3:1	import-x/order	order	`./b` import should occur after import of `../c`	fix	35	124	 import fs from 'node:fs';\nimport a from 'a';\n\nimport c from '../c';\nimport b from './b';\n	end	3	21
+tests/rules/import-x/order/vue-lines/cases.vue:4:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups	fix	74	74	\n	end	4	19
+tests/rules/import-x/order/vue-lines/cases.vue:4:1	import-x/order	order	`a` import should occur after import of `node:fs`	fix	35	124	 import fs from 'node:fs';\nimport a from 'a';\n\nimport c from '../c';\nimport b from './b';\n	end	4	19
+tests/rules/import-x/order/vue-lines/cases.vue:4:20	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups	fix	100	100	\n	end	4	45

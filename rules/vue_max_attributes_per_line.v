@@ -107,18 +107,10 @@ fn (c &Checker) vmapl_report(attributes []int, mut findings []Finding) ! {
 			findings << finding
 			continue
 		}
-		mut prev_end := -1
-		for t := vue_lower_bound(c.vue.doc.tokens, a.start) - 1; t >= 0; t-- {
-			token := c.vue.doc.tokens[t]
-			if token.end <= a.start && token.typ != 'HTMLWhitespace' {
-				prev_end = token.end
-				break
-			}
-		}
-		if prev_end < 0 {
+		previous := c.vue_token_before(a.start, false, true) or {
 			findings << finding
 			continue
 		}
-		findings << c.with_fixes(finding, [fix_replace_range(prev_end, a.start, '\n')])!
+		findings << c.with_fixes(finding, [fix_replace_range(previous.end, a.start, '\n')])!
 	}
 }

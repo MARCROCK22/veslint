@@ -31,3 +31,7 @@ tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:16:14	unicor
 tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:19:3	unicorn/custom-error-definition	preferPrototypeName	Prefer a non-enumerable `name` property on the error prototype.	end	19	32
 tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:25:15	unicorn/custom-error-definition	error	The `name` property should be set to `WrongError`.	end	25	27
 tests/rules/unicorn/custom-error-definition/name-placement/cases.ts:30:2	unicorn/custom-error-definition	invalidOptionsParameter	Error constructors should use a non-rest parameter named `options`.	end	30	13
+tests/rules/unicorn/custom-error-definition/vue-lines/cases.vue:6:5	unicorn/custom-error-definition	error	Pass the error message to `super()` instead of setting `this.message`.	fix	222	273	, options?: ErrorOptions) {\n    super(message, options);	end	6	20
+tests/rules/unicorn/custom-error-definition/vue-lines/cases.vue:7:17	unicorn/custom-error-definition	error	The `name` property should be set to `SomeError`.	end	7	23
+tests/rules/unicorn/custom-error-definition/vue-lines/cases.vue:10:14	unicorn/custom-error-definition	error	Invalid class name, use `FooError`.	end	10	17
+tests/rules/unicorn/custom-error-definition/vue-lines/cases.vue:11:17	unicorn/custom-error-definition	error	The `name` property should be set to `Foo`.	end	13	4

@@ -75,6 +75,7 @@ tests/rules/unicorn/template-indent/svelte/cases.svelte:25:22	unicorn/template-i
 tests/rules/unicorn/template-indent/svelte/cases.svelte:28:20	unicorn/template-indent	template-indent	Templates should be properly indented.
 tests/rules/unicorn/template-indent/svelte/cases.svelte:30:25	unicorn/template-indent	template-indent	Templates should be properly indented.
 tests/rules/unicorn/template-indent/svelte/cases.svelte:38:24	unicorn/template-indent	template-indent	Templates should be properly indented.
+tests/rules/unicorn/template-indent/vue-lines/cases.vue:5:19	unicorn/template-indent	template-indent	Templates should be properly indented.
 tests/rules/unicorn/template-indent/vue-selectors/cases.vue:3:30	unicorn/template-indent	template-indent	Templates should be properly indented.
 tests/rules/unicorn/template-indent/vue-selectors/cases.vue:10:22	unicorn/template-indent	template-indent	Templates should be properly indented.
 tests/rules/unicorn/template-indent/vue/cases.vue:3:30	unicorn/template-indent	template-indent	Templates should be properly indented.

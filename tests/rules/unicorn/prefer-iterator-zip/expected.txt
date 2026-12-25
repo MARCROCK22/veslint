@@ -15,5 +15,6 @@ tests/rules/unicorn/prefer-iterator-zip/cases.ts:40:2	unicorn/prefer-iterator-zi
 tests/rules/unicorn/prefer-iterator-zip/svelte/cases.svelte:4:3	unicorn/prefer-iterator-zip	prefer-iterator-zip	Use `Iterator.zip(…)` to iterate over these arrays together.
 tests/rules/unicorn/prefer-iterator-zip/svelte/cases.svelte:11:5	unicorn/prefer-iterator-zip	prefer-iterator-zip	Use `Iterator.zip(…)` to iterate over these arrays together.
 tests/rules/unicorn/prefer-iterator-zip/svelte/cases.svelte:17:26	unicorn/prefer-iterator-zip	prefer-iterator-zip	Use `Iterator.zip(…)` to iterate over these arrays together.
+tests/rules/unicorn/prefer-iterator-zip/vue-lines/cases.vue:8:1	unicorn/prefer-iterator-zip	prefer-iterator-zip	Use `Iterator.zip(…)` to iterate over these arrays together.
 tests/rules/unicorn/prefer-iterator-zip/vue/cases.vue:4:1	unicorn/prefer-iterator-zip	prefer-iterator-zip	Use `Iterator.zip(…)` to iterate over these arrays together.
 tests/rules/unicorn/prefer-iterator-zip/vue/cases.vue:12:3	unicorn/prefer-iterator-zip	prefer-iterator-zip	Use `Iterator.zip(…)` to iterate over these arrays together.

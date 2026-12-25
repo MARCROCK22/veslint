@@ -826,14 +826,25 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		}
 		vue_options := if is_vue { opts.loaded.vue_parse_options(abs_path) } else { vue.Options{} }
 		if is_vue {
-			code, linted := vue_parsers.twin_code(src, vue_options) or {
+			twin := vue_parsers.twin(path, src, vue_options) or {
 				return error('${path}: ${err.msg()}')
 			}
-			if !linted {
+			if !twin.linted {
 				eprintln(vue_javascript_warning(path))
 				continue
 			}
-			twin_code = code
+			if twin.warning != '' {
+				eprintln(twin.warning)
+			}
+			if twin.crash != '' {
+				files << RuleFile{
+					path:     path
+					abs_path: abs_path
+					fatal:    twin.crash
+				}
+				continue
+			}
+			twin_code = twin.code
 		} else if is_svelte {
 			code, linted := svelte_parsers.twin_code(src, svelte_options) or {
 				return error('${path}: ${err.msg()}')
@@ -948,16 +959,18 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		}
 	}
 	plan := &LintPlan{
-		loaded:         unsafe { &opts.loaded }
-		lint_configs:   lint_configs
-		fix:            opts.fix
-		fixes:          opts.fixes
-		timeout:        timeout
-		tsconfigs:      tsconfigs
-		forced_project: project_override != ''
-		served:         served
-		virtual:        virtual
-		lazy:           !opts.fix && !configs_need_types(lint_configs)
+		loaded:               unsafe { &opts.loaded }
+		lint_configs:         lint_configs
+		fix:                  opts.fix
+		fixes:                opts.fixes
+		timeout:              timeout
+		tsconfigs:            tsconfigs
+		forced_project:       project_override != ''
+		served:               served
+		virtual:              virtual
+		lazy:                 !opts.fix && !configs_need_types(lint_configs)
+		component_extensions: component_extensions(linted, opts.loaded)
+		virtual_fs:           opts.fix && component_extensions(linted, opts.loaded).len > 0
 	}
 	rules.set_linted_files(plan.module_facts, linted.map(it.abs_path), linted.map(lint_configs[opts.loaded.file_config[it.abs_path] or {
 		0

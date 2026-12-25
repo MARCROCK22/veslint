@@ -48,6 +48,23 @@ fn line_index(src string) ([]int, []int) {
 	return starts, units
 }
 
+// line_feed_index is line_index for the lines vue-eslint-parser counts, which only end at a line feed.
+pub fn line_feed_index(src string) ([]int, []int) {
+	mut starts := [0]
+	mut units := [0]
+	mut u := 0
+	for i, c in src {
+		if (c & 0xc0) != 0x80 {
+			u += if c >= 0xf0 { 2 } else { 1 }
+		}
+		if c == `\n` {
+			starts << i + 1
+			units << u
+		}
+	}
+	return starts, units
+}
+
 // line_of is the index of the line that holds the byte offset.
 pub fn (t &EsTree) line_of(offset int) int {
 	mut lo := 0

@@ -90,6 +90,27 @@ fn test_forget_drops_what_a_released_snapshot_saw_last() {
 	assert t.files.len == 0
 }
 
+// A snapshot made and released while an older one is in use leaves the symbols of that one.
+fn test_forget_keeps_the_symbols_of_an_older_snapshot_in_use() {
+	mut t := SymbolTable{}
+	first := t.intern_reference(SymbolReference{ kind: 0, file: symbols_test_file, id: 1 }, 1)
+	both := t.intern_reference(SymbolReference{ kind: 0, file: symbols_test_file, id: 2 }, 1)
+	assert t.intern_compact(CompactSymbolReference{ id: 2, file: '77' }, 2) == both
+	t.forget(2)
+	assert t.reference(first) or { panic(err) }.ends_with('"id":1}')
+	assert t.reference(both) or { panic(err) }.ends_with('"id":2}')
+	// The next snapshot of the older one, and that one released.
+	last := t.intern_reference(SymbolReference{ kind: 0, file: symbols_test_file, id: 3 }, 3)
+	t.forget(1)
+	if _ := t.reference(first) {
+		assert false
+	}
+	assert t.reference(last) or { panic(err) }.ends_with('"id":3}')
+	t.forget(3)
+	assert t.ids.len == 0 && t.keys.len == 0 && t.wholes.len == 0 && t.last_use.len == 0
+	assert t.files.len == 0 && t.in_use.len == 0
+}
+
 const symbols_test_source = 'interface Box<T> { value: T }
 declare const box: Box<number>;
 type U = { a: 1 } | { a: 2 };
@@ -143,6 +164,13 @@ fn test_symbol_references_with_tsgo() {
 	assert a_type.flags & 134217728 != 0 // TypeFlags.Union (1 << 27 in tsgo)
 	assert c.type_to_string(s, project, a_type.id) or { panic(err) } == '1 | 2'
 	assert c.symbols_seen() > 0
+	// Another snapshot, made and released meanwhile.
+	other := c.create_snapshot([tsconfig]) or { panic(err) }
+	if other.snapshot != s {
+		c.types_at(other.snapshot, other.projects[0].handle, file, [box_at]) or { panic(err) }
+		c.release_snapshot(other.snapshot) or { panic(err) }
+		assert c.type_of_symbol(s, project, properties[0].id) or { panic(err) }.id == a_type.id
+	}
 	c.release_snapshot(s) or { panic(err) }
 	assert c.symbols_seen() == 0
 	if _ := c.type_of_symbol(s, project, properties[0].id) {

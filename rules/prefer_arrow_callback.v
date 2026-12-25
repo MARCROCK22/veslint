@@ -210,7 +210,7 @@ fn (mut c Checker) pac_fixes(root C.vt_node, f C.vt_node, info PacCallback, uses
 			left_paren = tokens.after(left_paren.end, false)?
 		}
 	}
-	if is_async && es_has_line_break(c.src[function_token.end..left_paren.start]) {
+	if is_async && c.parser_breaks_line(c.src[function_token.end..left_paren.start]) {
 		return none
 	}
 	mut fixes := []Fix{}

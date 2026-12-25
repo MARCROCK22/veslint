@@ -631,6 +631,7 @@ fn (mut c Checker) unfl_problem(mut ctx UnCtx, node int) ?Finding {
 	finding := Finding{
 		stmt:       c.position_range(t.nodes[node].start, closing.end)
 		message_id: 'no-for-loop'
+		text_loc:   true
 	}
 
 	// The declaration of the element (`const element = array[index]`).

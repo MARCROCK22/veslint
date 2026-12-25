@@ -53,6 +53,7 @@ pub:
 	jsx_fragment_factory                    ?string @[json: 'jsxFragmentFactory']
 	emit_decorator_metadata                 ?bool   @[json: 'emitDecoratorMetadata']
 	experimental_decorators                 ?bool   @[json: 'experimentalDecorators']
+	module_detection                        ?int    @[json: 'moduleDetection']
 }
 
 // Values of TypeScript's ScriptTarget.

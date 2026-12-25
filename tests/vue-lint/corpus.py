@@ -7,8 +7,11 @@ linted once), to WORK/gNN/src/<case id>.vue, NN from a hash of the id: a group i
 own (tsconfig.json, a `*.vue` shim, node_modules with vue's types) so that typescript-eslint's
 programs stay small. A script that is not a module (no import or export) declares globals, which
 the other files of its program see: ESLint's program has the other .vue files as the text of the
-file (or as the code of the ones it linted before), veslint's has the code of all of them. Such an
-SFC is a project alone, WORK/sNNNN/src/<case id>.vue. Prints the number of files.
+file (or as the code of the ones it linted before). Such an SFC is a project alone,
+WORK/sNNNN/src/<case id>.vue, where the two compilers do not have the names of many files declared
+several times. Prints the number of files.
+
+With VUE_LINT_CORPUS=globals the corpus is those SFCs, in groups as the others.
 
 With VUE_LINT_CORPUS=rules the corpus is instead the TypeScript cases of every rule
 (tests/rules/*/*/cases.ts, but for vue's), each as the <script lang="ts"> of an SFC."""
@@ -101,6 +104,7 @@ def main():
     files = {}  # name -> code
     seen = set()
     rules = os.environ.get("VUE_LINT_CORPUS") == "rules"
+    global_scripts = os.environ.get("VUE_LINT_CORPUS") == "globals"
     cases = list(rule_cases()) if rules else []
     for path in [] if rules else sorted(glob.glob(os.path.join(ROOT, "tests/rules/vue/*/upstream.json"))):
         for case in json.load(open(path, encoding="utf-8"))["cases"]:
@@ -132,8 +136,10 @@ def main():
     for g in range(GROUPS):
         write_project(os.path.join(work, f"g{g:02d}"), vue_types)
     alone = 0
+    if global_scripts:
+        files = {name: code for name, code in files.items() if is_global_script(code)}
     for name, code in sorted(files.items()):
-        if is_global_script(code):
+        if is_global_script(code) and not global_scripts:
             d = os.path.join(work, f"s{alone:04d}")
             write_project(d, vue_types)
             alone += 1

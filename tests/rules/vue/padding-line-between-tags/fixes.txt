@@ -81,3 +81,8 @@ tests/rules/vue/padding-line-between-tags/v10-14-off/cases.vue:17:5	vue/padding-
 tests/rules/vue/padding-line-between-tags/v10-14-off/cases.vue:21:5	vue/padding-line-between-tags	never	Unexpected blank line before this tag.	fix	291	297	\n    	end	21	10
 tests/rules/vue/padding-line-between-tags/v10-14-only/cases.vue:4:5	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	44	44	\n	end	4	31
 tests/rules/vue/padding-line-between-tags/v10-14-only/cases.vue:13:5	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	188	188	\n	end	13	24
+tests/rules/vue/padding-line-between-tags/vue-lines/cases.vue:4:15	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	49	49	\n\n	end	4	23
+tests/rules/vue/padding-line-between-tags/vue-lines/cases.vue:4:28	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	57	57	\n\n	end	4	36
+tests/rules/vue/padding-line-between-tags/vue-lines/cases.vue:5:5	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	70	70	\n	end	5	13
+tests/rules/vue/padding-line-between-tags/vue-lines/cases.vue:6:5	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	83	83	\n	end	7	23
+tests/rules/vue/padding-line-between-tags/vue-lines/cases.vue:7:23	vue/padding-line-between-tags	always	Expected blank line before this tag.	fix	113	113	\n\n    	end	7	31

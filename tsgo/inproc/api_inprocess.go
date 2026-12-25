@@ -275,8 +275,8 @@ func (f *InProcessFiles) Call(_ context.Context, method string, params any) (jso
 }
 
 // inProcessDirectoryEntries is directory_entries of tsgo/client.v: the files and directories on
-// disk in their directory order (V's os.ls is readdir; a symbolic link counts as what it points
-// to, a broken one is left out), and the virtual files.
+// disk (a symbolic link counts as what it points to, a broken one is left out) and the virtual files,
+// sorted as TypeScript sorts them.
 func inProcessDirectoryEntries(dir string, virtualNames []string) (json.Value, error) {
 	files := []string{}
 	directories := []string{}
@@ -307,6 +307,8 @@ func inProcessDirectoryEntries(dir string, virtualNames []string) (json.Value, e
 			files = append(files, name)
 		}
 	}
+	sort.Strings(files)
+	sort.Strings(directories)
 	entries := struct {
 		Files       []string `json:"files"`
 		Directories []string `json:"directories"`

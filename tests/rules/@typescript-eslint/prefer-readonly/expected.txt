@@ -76,3 +76,8 @@ tests/rules/@typescript-eslint/prefer-readonly/inline-lambdas/cases.ts:146:5	@ty
 tests/rules/@typescript-eslint/prefer-readonly/inline-lambdas/cases.ts:147:15	@typescript-eslint/prefer-readonly	preferReadonly	Member 'decorated?: number' is never reassigned; mark it as `readonly`.
 tests/rules/@typescript-eslint/prefer-readonly/inline-lambdas/cases.ts:158:15	@typescript-eslint/prefer-readonly	preferReadonly	Member 'value: number' is never reassigned; mark it as `readonly`.
 tests/rules/@typescript-eslint/prefer-readonly/inline-lambdas/cases.ts:245:15	@typescript-eslint/prefer-readonly	preferReadonly	Member 'a: unknown' is never reassigned; mark it as `readonly`.
+tests/rules/@typescript-eslint/prefer-readonly/vue-lines/cases.vue:4:3	@typescript-eslint/prefer-readonly	preferReadonly	Member 'a' is never reassigned; mark it as `readonly`.
+tests/rules/@typescript-eslint/prefer-readonly/vue-lines/cases.vue:4:20	@typescript-eslint/prefer-readonly	preferReadonly	Member 'b' is never reassigned; mark it as `readonly`.
+tests/rules/@typescript-eslint/prefer-readonly/vue-lines/cases.vue:4:43	@typescript-eslint/prefer-readonly	preferReadonly	Member 'c' is never reassigned; mark it as `readonly`.
+tests/rules/@typescript-eslint/prefer-readonly/vue-lines/cases.vue:5:15	@typescript-eslint/prefer-readonly	preferReadonly	Member 'd: string' is never reassigned; mark it as `readonly`.
+tests/rules/@typescript-eslint/prefer-readonly/vue-lines/cases.vue:5:38	@typescript-eslint/prefer-readonly	preferReadonly	Member 'e' is never reassigned; mark it as `readonly`.

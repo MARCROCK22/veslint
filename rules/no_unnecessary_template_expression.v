@@ -70,6 +70,7 @@ fn (mut c Checker) lint_no_unnecessary_template_expression(root C.vt_node, abs_p
 			findings << Finding{
 				stmt:       c.nute_position_before(template.interpolations[0], 2)
 				message_id: 'noUnnecessaryTemplateExpression'
+				text_loc:   true
 				has_fix:    true
 				fix:        fix_replace(template.node, code)
 			}
@@ -87,6 +88,7 @@ fn (mut c Checker) lint_no_unnecessary_template_expression(root C.vt_node, abs_p
 			findings << Finding{
 				stmt:       position_of(template.substitutions[i])
 				message_id: 'noUnnecessaryTemplateExpression'
+				text_loc:   true
 				has_fix:    true
 				fix:        fixes[k]
 			}

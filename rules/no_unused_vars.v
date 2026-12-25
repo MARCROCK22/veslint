@@ -270,6 +270,7 @@ fn (mut c Checker) lint_no_unused_vars(root C.vt_node, abs_path string, mut stat
 			offset := c.nuv_global_comment_location(root, variable.name) or { continue }
 			state.findings << Finding{
 				stmt:       c.position_range(offset, offset + variable.name.len)
+				text_loc:   true
 				message_id: 'unusedVar'
 				data:       {
 					'action':     'defined'

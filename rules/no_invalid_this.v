@@ -2,7 +2,6 @@ module rules
 
 import json2
 import jsregexp
-import offsets
 import time
 import treesitter { children, named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
@@ -490,7 +489,7 @@ fn (mut c Checker) nith_find_jsdoc(root C.vt_node, node C.vt_node) ?SourceToken 
 		|| c.src[before.start + 2] != `*` {
 		return none
 	}
-	lines := offsets.line_starts(c.src)
+	lines := c.parser_line_starts(c.src)
 	if lines.line_index(node_start(node)) - lines.line_index(before.end) <= 1 {
 		return before
 	}

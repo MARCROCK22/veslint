@@ -476,3 +476,6 @@ tests/rules/@stylistic/list-style/spacing-always/cases.ts:100:32	@stylistic/list
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:103:37	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	2398	2401		end	104	3
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:105:5	@stylistic/list-style	shouldSpacing	Should have space between '(' and '('	fix	2452	2452	 	end	105	5
 tests/rules/@stylistic/list-style/spacing-always/cases.ts:105:13	@stylistic/list-style	shouldSpacing	Should have space between ')' and ')'	fix	2460	2460	 	end	105	13
+tests/rules/@stylistic/list-style/vue-lines/cases.vue:3:17	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '2'	fix	51	56		end	4	5
+tests/rules/@stylistic/list-style/vue-lines/cases.vue:6:24	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'b'	fix	126	131		end	7	5
+tests/rules/@stylistic/list-style/vue-lines/cases.vue:7:45	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and ']'	fix	171	174		end	8	3

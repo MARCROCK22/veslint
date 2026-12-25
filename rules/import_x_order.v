@@ -1123,7 +1123,7 @@ fn (l &IxOrderLint) is_unassigned(entry &IxEntry) bool {
 
 // blank_lines_between counts the empty lines between two imports.
 fn (l &IxOrderLint) blank_lines_between(previous int, current int) int {
-	starts := l.t.line_starts
+	starts := if l.t.text_lines.len > 0 { l.t.text_lines } else { l.t.line_starts }
 	mut count := 0
 	for line in l.line(l.end(previous)) .. l.line(l.start(current)) - 1 {
 		end := if line + 1 < starts.len { starts[line + 1] } else { l.src.len }

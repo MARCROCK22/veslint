@@ -153,7 +153,7 @@ fn (c &Checker) uifs_can_fix_fallback(t &estree.EsTree, tokens &SourceTokens, no
 		&& !un_has_multiline_token(t, tokens, node) && unarrays2_is_reference(t, info.source)
 		&& info.source == info.source_node && !un_has_side_effect(t, info.source)
 		&& !(t.flag(info.loop, .await_) or { false })
-		&& uifs_parent_type(t, node) != .labeled_statement && c.un_starts_at_line_indent(t, node)
+		&& uifs_parent_type(t, node) != .labeled_statement && c.un_starts_at_line_indent(t.nodes[node].start)
 }
 
 fn (c &Checker) uifs_for_of_fix(t &estree.EsTree, tokens &SourceTokens, node int, info UifsFallback) ?Fix {

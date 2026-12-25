@@ -3103,6 +3103,14 @@ tests/rules/no-unused-vars/using-declarations/cases.ts:244:17	no-unused-vars	unu
 tests/rules/no-unused-vars/using-declarations/cases.ts:246:5	no-unused-vars	unusedVar	'ascaped' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'ascaped'.	12502	12523		end	246	17
 tests/rules/no-unused-vars/using-declarations/cases.ts:246:27	no-unused-vars	unusedVar	'ñandú' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'ñandú'.	12528	12538		end	246	32
 tests/rules/no-unused-vars/using-declarations/cases.ts:246:38	no-unused-vars	unusedVar	'日本' is assigned a value but never used.	suggestion	removeVar	Remove unused variable '日本'.	12537	12545		end	246	40
+tests/rules/no-unused-vars/vue-lines/cases.vue:3:10	no-unused-vars	unusedVar	'some' is defined but never used.	suggestion	removeVar	Remove unused variable 'some'.	35	63		end	3	14
+tests/rules/no-unused-vars/vue-lines/cases.vue:6:7	no-unused-vars	unusedVar	'a' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'a'.	94	106		end	6	8
+tests/rules/no-unused-vars/vue-lines/cases.vue:6:11	no-unused-vars	unusedVar	'used' is defined but never used.	end	6	15
+tests/rules/no-unused-vars/vue-lines/cases.vue:6:20	no-unused-vars	unusedVar	'b' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'b'.	107	119		end	6	21
+tests/rules/no-unused-vars/vue-lines/cases.vue:7:4	no-unused-vars	unusedVar	'notUsed' is defined but never used.	end	7	11
+tests/rules/no-unused-vars/vue-lines/cases.vue:8:1	no-unused-vars	unusedVar	'c' is assigned a value but never used.	end	8	2
+tests/rules/no-unused-vars/vue-lines/cases.vue:8:17	no-unused-vars	unusedVar	'f' is defined but never used.	suggestion	removeVar	Remove unused variable 'f'.	138	184		end	8	18
+tests/rules/no-unused-vars/vue-lines/cases.vue:8:30	no-unused-vars	unusedVar	'e' is defined but never used.	suggestion	removeVar	Remove unused variable 'e'.	158	169		end	8	39
 tests/rules/no-unused-vars/vue/cases.vue:2:10	no-unused-vars	unusedVar	'plainUnused' is defined but never used.	suggestion	removeVar	Remove unused variable 'plainUnused'.	28	40		end	2	21
 tests/rules/no-unused-vars/vue/cases.vue:3:7	no-unused-vars	unusedVar	'inPlain' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'inPlain'.	65	83		end	3	14
 tests/rules/no-unused-vars/vue/cases.vue:8:8	no-unused-vars	unusedVar	'Component' is defined but never used.	suggestion	removeVar	Remove unused variable 'Component'.	183	198		end	8	17

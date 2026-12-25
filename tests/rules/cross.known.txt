@@ -87,12 +87,6 @@ only veslint	tests/rules/seyfert/no-deep-imports/cases.ts:9:10	seyfert/no-deep-i
 # TypeScript 7.1's lib has `Iterator.concat`, TypeScript 6's does not.
 only eslint	tests/rules/unicorn/prefer-iterator-to-array/cases.ts:9:33	@typescript-eslint/no-unsafe-assignment	unsafeArraySpread	Unsafe spread of an error typed value in an array.	end	9	65
 only eslint	tests/rules/unicorn/prefer-iterator-to-array/cases.ts:9:36	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	9	51
-# Scripts of several .vue files that are no modules: the order of the declarations of a global in the program is another.
-only eslint	tests/rules/vue/max-len/i23/cases.vue:9:9	@typescript-eslint/prefer-includes	preferStringIncludes	Use `String#includes()` method with a string instead.	fix	170	243	b.includes('regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong')	end	9	82
-only eslint	tests/rules/vue/max-len/i24/cases.vue:3:9	@typescript-eslint/prefer-includes	preferStringIncludes	Use `String#includes()` method with a string instead.	fix	28	101	b.includes('regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong')	end	3	82
-only eslint	tests/rules/vue/max-len/v17/cases.vue:9:9	@typescript-eslint/prefer-includes	preferStringIncludes	Use `String#includes()` method with a string instead.	fix	170	243	b.includes('regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong')	end	9	82
-only eslint	tests/rules/vue/max-len/v18/cases.vue:3:9	@typescript-eslint/prefer-includes	preferStringIncludes	Use `String#includes()` method with a string instead.	fix	28	101	b.includes('regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong')	end	3	82
-only veslint	tests/rules/vue/script-indent/edge/cases.vue:3:8	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	24
 # `this` in a method of an options object: which name has the error type and which one `any` depends on the expression whose type is asked first, and veslint asks in another order.
 only eslint	tests/rules/vue/no-computed-properties-in-data/cases.vue:7:14	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	7	15
 only veslint	tests/rules/vue/no-computed-properties-in-data/cases.vue:7:14	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.	end	7	15

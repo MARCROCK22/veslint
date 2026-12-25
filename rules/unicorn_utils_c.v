@@ -1608,11 +1608,10 @@ fn (c &Checker) unc_remove_statement(t &estree.EsTree, tokens &SourceTokens, fir
 			end = inside[inside.len - 2].end
 		}
 	}
-	line_start := c.unim_line_start(start)
-	line_end := c.unim_line_end(end)
-	if js_trim(c.src[line_start..start]) == '' && js_trim(c.src[end..line_end]) == '' {
-		end = line_end
-		start = line_start
+	after := c.parser_line_after(end)
+	if js_trim(c.parser_line_before(start)) == '' && js_trim(after) == '' {
+		end = tsid_advance_units(c.src, end, utf16_length_of(after))
+		start = c.parser_line_start(start)
 		if start == 0 {
 			// No line terminator before: the one after, unless it is the end of the file.
 			end += c.unim_terminator_length(end)

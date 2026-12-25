@@ -317,12 +317,12 @@ fn (mut c Checker) lint_unicorn_template_indent(root C.vt_node, abs_path string,
 		}
 		eol := joined[first..first + unti_line_ending_len(joined, first)]
 		start := c.file_offset(t.nodes[node].start, false)
-		line_start := if c.is_vue() {
-			c.parser_line_start(start)
+		parent_margin := if c.vue.shifted {
+			rea_leading_space(c.parser_line_text(start))
 		} else {
-			un_line_start(text, start)
+			line_start := un_line_start(text, start)
+			text[line_start..uncomments_skip_space(text, line_start)]
 		}
-		parent_margin := text[line_start..uncomments_skip_space(text, line_start)]
 		mut indent := opts.indent
 		if indent == '' {
 			if !has_file_indent {

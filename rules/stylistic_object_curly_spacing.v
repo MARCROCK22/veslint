@@ -77,10 +77,11 @@ fn (mut c Checker) lint_stylistic_object_curly_spacing(root C.vt_node, abs_path 
 		tokens:  c.un_tokens(t)
 		options: options
 	}
-	for node in 0 .. t.nodes.len {
-		if !t.visits(node) {
+	for step in t.steps() {
+		if step.leave {
 			continue
 		}
+		node := step.node
 		typ := t.typ(node)
 		match typ {
 			.object_pattern, .object_expression {

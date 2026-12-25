@@ -88,6 +88,7 @@ fn (c &Checker) uncs_problem(index int, method string, position string) Finding 
 	return Finding{
 		stmt:       c.position_range(index, index + 1)
 		message_id: 'no-console-spaces'
+		text_loc:   true
 		data:       {
 			'method':   method
 			'position': position
