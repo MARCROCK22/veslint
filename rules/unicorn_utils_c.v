@@ -595,6 +595,28 @@ fn unc_class_or_explicit_this_binding(t &estree.EsTree, node int) int {
 	return -1
 }
 
+// unc_has_javascript_type_checking ports hasJavaScriptTypeChecking
+// (utils/has-javascript-type-annotations.js): the project checks JavaScript, or a comment of the file
+// has a type for it. The rules only ask it of what is no TypeScript source for them.
+fn (c &Checker) unc_has_javascript_type_checking(tokens &SourceTokens) !bool {
+	if c.check_js && c.scope_setup.type_information {
+		return true
+	}
+	if tokens.comments.len == 0 {
+		return false
+	}
+	pragma := jsregexp.js_regex_new(r'^\s*(?:[*/]\s*)?@ts-check\b', 'iu')!
+	jsdoc := jsregexp.js_regex_new(r'^\s*\*[^]*@(?:param|arg|argument|type|returns?|template|this|overload|satisfies|constructor|class|implements|extends|augments)\b',
+		'u')!
+	for comment in tokens.comments {
+		value := utf16_units(c.unb_comment_value(comment))
+		if pragma.test(value)! || (comment.kind == .block_comment && jsdoc.test(value)!) {
+			return true
+		}
+	}
+	return false
+}
+
 // unc_module_relative_url_argument ports getModuleRelativeUrlArgument: the first argument of
 // `new URL(path, import.meta.url)`, -1 for another node.
 fn unc_module_relative_url_argument(t &estree.EsTree, node int) int {

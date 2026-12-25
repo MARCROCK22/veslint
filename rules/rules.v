@@ -9857,6 +9857,8 @@ mut:
 	no_unchecked_indexed_access             bool   // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
 	no_property_access_from_index_signature bool   // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
 	exact_optional_property_types           bool   // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
+	check_js                                bool   // `checkJs` of the project
+	project_of_one_file                     bool   // the project has one root file (is_ts_script_kind)
 	decorator_metadata                      bool   // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
 	project                                 u64    // the project's handle, which the requests take
 	project_id                              string // its id: the path of its tsconfig
@@ -10094,6 +10096,8 @@ pub fn new_checker(client &Client, snapshot int, project tsgo.ProjectResponse) !
 		no_unchecked_indexed_access:             options.no_unchecked_indexed_access_enabled()
 		no_property_access_from_index_signature: options.no_property_access_from_index_signature_enabled()
 		exact_optional_property_types:           options.exact_optional_property_types_enabled()
+		check_js:                                options.check_js or { false }
+		project_of_one_file:                     project.parsed_command_line.file_names.len == 1
 		decorator_metadata:                      (options.experimental_decorators or { false })
 			&& (options.emit_decorator_metadata or { false })
 		scope_project:                           new_scope_project(options)

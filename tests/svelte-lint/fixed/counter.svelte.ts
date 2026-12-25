@@ -1,7 +1,5 @@
-
 /*
- * A Svelte module: runes are globals, and typescript-eslint type-checks them through the
- * declarations svelte-eslint-parser adds.
+ * A Svelte module: runes are globals, and typescript-eslint type-checks them through the declarations svelte-eslint-parser adds.
  */
 export function createCounter (initial: number) {
 

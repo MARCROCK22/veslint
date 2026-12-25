@@ -72,13 +72,3 @@ only veslint	g12/src/indent_i4.svelte:5:1	@typescript-eslint/no-unsafe-operand	e
 only veslint	g12/src/indent_i4.svelte:7:1	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	7	11
 only veslint	s0397/src/no-unused-svelte-ignore_v8.svelte:5:33	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `URL | RequestInfo`.	end	5	36
 only veslint	s0397/src/no-unused-svelte-ignore_v8.svelte:9:22	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `URL | RequestInfo`.	end	9	25
-#
-# A project of one file: the project service opens the linted file first, as ScriptKind TS (the other
-# .svelte files of a project come from its `include` as ScriptKind Deferred, which veslint gives every
-# .svelte file in the project service): unicorn/prefer-spread suggests instead of fixing.
-only eslint	s0248/src/no-reactive-reassign_v0.svelte:16:10	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.	suggestion	spread	Use the spread operator.	339	353	[...array2]	end	16	15
-only eslint	s0248/src/no-reactive-reassign_v0.svelte:17:10	unicorn/prefer-spread	array-concat	Prefer the spread operator over `Array#concat(…)`.	suggestion	spread	Use the spread operator.	363	378	[...array3]	end	17	16
-only eslint	s0636/src/parser_parser_ast_tutorial_each-block-bindings-input.svelte:9:17	unicorn/prefer-spread	array-concat	Prefer the spread operator over `Array#concat(…)`.	suggestion	spread	Use the spread operator.	203	242	[...todos, { done: false, text: '' }]	end	9	23
-only veslint	s0248/src/no-reactive-reassign_v0.svelte:16:10	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.	fix	339	353	[...array2]	end	16	15
-only veslint	s0248/src/no-reactive-reassign_v0.svelte:17:10	unicorn/prefer-spread	array-concat	Prefer the spread operator over `Array#concat(…)`.	fix	363	378	[...array3]	end	17	16
-only veslint	s0636/src/parser_parser_ast_tutorial_each-block-bindings-input.svelte:9:17	unicorn/prefer-spread	array-concat	Prefer the spread operator over `Array#concat(…)`.	fix	203	242	[...todos, { done: false, text: '' }]	end	9	23

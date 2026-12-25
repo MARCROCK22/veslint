@@ -58,6 +58,7 @@ comments.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	
 comments.svelte:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	2
 comments.svelte:15:2	@stylistic/lines-around-comment	before	Expected line before comment.	fix	374	374	\n	end	16	12
 comments.svelte:15:2	@stylistic/multiline-comment-style	startNewline	Expected a linebreak after '/*'.	fix	377	377	\n\t *	end	15	4
+comments.svelte:15:5	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.	fix	378	394	a block comment	end	16	9
 comments.svelte:16:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.	fix	386	387	\t * 	end	16	12
 comments.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
 comments.svelte:16:10	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.	fix	394	397	\n\t */	end	16	12
@@ -67,6 +68,7 @@ comments.svelte:17:18	@stylistic/padded-blocks	missingPadBlock	Block must be pad
 comments.svelte:18:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	417	419	\t    	end	18	3
 comments.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	3
 comments.svelte:18:3	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.	fix	419	462	/*\n\t\t * e.detail is a number\n\t\t * and so is this\n\t\t */	end	19	20
+comments.svelte:18:3	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.	suggestion	join-comment-lines	Join the comment lines.	419	462	// e.detail is a number and so is this	end	18	26
 comments.svelte:19:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 2 tabs.	fix	443	445	\t    	end	19	3
 comments.svelte:19:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	19	3
 comments.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	31	1
@@ -86,6 +88,7 @@ comments.svelte:21:5	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpr
 comments.svelte:22:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	22	2
 comments.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	25	2
 comments.svelte:25:2	@stylistic/lines-around-comment	before	Expected line before comment.	fix	540	540	\n	end	25	12
+comments.svelte:25:2	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	541	551	/**\n\tget\n\t*/	end	25	12
 comments.svelte:26:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	26	2
 comments.svelte:26:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	26	7
 comments.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
@@ -166,8 +169,10 @@ counter.svelte.ts:15:3	@typescript-eslint/explicit-function-return-type	missingR
 counter.svelte.ts:16:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 1 tab.	fix	412	413	    	end	16	2
 counter.svelte.ts:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
 counter.svelte.ts:16:4	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	416	416	\n	end	17	1
+counter.svelte.ts:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.	fix	0	1		end	2	1
 counter.svelte.ts:2:1	@stylistic/max-len	max	This line has a length of 89. Maximum allowed is 80.	end	2	90
 counter.svelte.ts:2:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.	fix	1	133	/*\n * A Svelte module: runes are globals, and typescript-eslint type-checks them through the\n * declarations svelte-eslint-parser adds.\n */	end	3	43
+counter.svelte.ts:2:1	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.	suggestion	join-comment-lines	Join the comment lines.	1	133	// A Svelte module: runes are globals, and typescript-eslint type-checks them through the declarations svelte-eslint-parser adds.	end	2	90
 counter.svelte.ts:2:81	vue/max-len	max	This line has a length of 89. Maximum allowed is 80.	end	2	90
 counter.svelte.ts:4:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	17	2
 counter.svelte.ts:4:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	17	2
@@ -230,6 +235,7 @@ directives.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.
 directives.svelte:7:0	@eslint-community/eslint-comments/no-unlimited-disable	unexpected	Unexpected unlimited 'eslint-disable-line' comment. Specify some rule names to disable.	end	7	50
 directives.svelte:7:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	7	50
 directives.svelte:7:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	7	50
+directives.svelte:7:0	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.	end	7	50
 directives.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 directives.svelte:8:6	prefer-const	useConst	'third' is never reassigned. Use 'const' instead.	fix	205	219	const third = 3;	end	8	11
 each.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
@@ -306,6 +312,7 @@ generics.svelte:7:26	@stylistic/no-extra-parens	unexpected	Unnecessary parenthes
 generics.svelte:7:27	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `selected` from inside a function.	end	7	35
 lang-mixed.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	8	1
 lang-mixed.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+lang-mixed.svelte:2:48	unicorn/comment-content	comment-content	Prefer `TypeScript` over `typescript`.	fix	74	84	TypeScript	end	2	58
 lang-mixed.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 lang-mixed.svelte:3:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	3	26
 lang-mixed.svelte:3:2	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	3	26
@@ -515,6 +522,7 @@ same-line.svelte:4:42	@stylistic/semi	missingSemi	Missing semicolon.	fix	229	229
 same-line.svelte:4:43	@stylistic/brace-style	singleLineClose	Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.	fix	230	230	\n	end	4	44
 tag-comments.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
 tag-comments.svelte:10:2	@stylistic/spaced-comment	expectedSpaceAfter	Expected space or tab after '/*' in comment.	fix	231	231	 	end	10	11
+tag-comments.svelte:10:2	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	229	238	/*\n\ttight\n\t*/	end	10	11
 tag-comments.svelte:11:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	11	21
 tag-comments.svelte:11:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	11	21
 tag-comments.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
@@ -523,6 +531,7 @@ tag-comments.svelte:12:2	@typescript-eslint/ban-ts-comment	tsIgnoreInsteadOfExpe
 tag-comments.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
 tag-comments.svelte:13:2	@typescript-eslint/ban-tslint-comment	commentDetected	tslint comment detected: "// tslint:disable"	fix	275	294		end	13	19
 tag-comments.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
+tag-comments.svelte:14:2	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	295	314	/*\n\ta  : comment's\n\t*/	end	14	21
 tag-comments.svelte:14:7	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	14	8
 tag-comments.svelte:14:7	vue/no-irregular-whitespace	disallow	Irregular whitespace not allowed.	end	14	8
 tag-comments.svelte:15:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	15	61
@@ -614,3 +623,237 @@ unicode.svelte:3:22	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	
 unicode.svelte:3:6	prefer-const	useConst	'emoji' is never reassigned. Use 'const' instead.	fix	44	69	const emoji = café == '😀';	end	3	11
 unicode.svelte:6:25	@typescript-eslint/no-unnecessary-boolean-literal-compare	direct	This expression unnecessarily compares a boolean value to a boolean instead of using it directly.	fix	105	118	emoji	end	6	38
 unicode.svelte:6:31	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	111	113	===	end	6	33
+unicorn-jsdoc-types.svelte:10:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	271	275	      	end	10	5
+unicorn-jsdoc-types.svelte:10:5	@stylistic/lines-around-comment	before	Expected line before comment.	fix	271	271	\n	end	10	31
+unicorn-jsdoc-types.svelte:10:5	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	275	301	/**\n    @type {typeof size}\n    */	end	10	31
+unicorn-jsdoc-types.svelte:11:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	302	306	      	end	11	5
+unicorn-jsdoc-types.svelte:12:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	334	338	      	end	12	5
+unicorn-jsdoc-types.svelte:12:31	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	12	32
+unicorn-jsdoc-types.svelte:12:34	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	370	370	\n	end	13	3
+unicorn-jsdoc-types.svelte:14:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	14	24
+unicorn-jsdoc-types.svelte:14:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	14	24
+unicorn-jsdoc-types.svelte:14:24	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	395	395	 	end	14	25
+unicorn-jsdoc-types.svelte:14:25	unicorn/prefer-default-parameters	preferDefaultParameterOverFallback	Prefer a default parameter over fallback expressions.	fix	400	508	: number = 0) {\n    /** @type {typeof sizes} */\n    const previous = undefined;\n    return [previous, size	end	14	38
+unicorn-jsdoc-types.svelte:14:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	18	4
+unicorn-jsdoc-types.svelte:14:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	18	4
+unicorn-jsdoc-types.svelte:14:40	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	412	412	\n	end	15	5
+unicorn-jsdoc-types.svelte:15:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	413	417	      	end	15	5
+unicorn-jsdoc-types.svelte:15:5	@stylistic/lines-around-comment	before	Expected line before comment.	fix	413	413	\n	end	15	32
+unicorn-jsdoc-types.svelte:15:5	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	417	444	/**\n    @type {typeof sizes}\n    */	end	15	32
+unicorn-jsdoc-types.svelte:16:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	445	449	      	end	16	5
+unicorn-jsdoc-types.svelte:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	477	481	      	end	17	5
+unicorn-jsdoc-types.svelte:17:31	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	17	32
+unicorn-jsdoc-types.svelte:17:34	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	513	513	\n	end	18	3
+unicorn-jsdoc-types.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	22	1
+unicorn-jsdoc-types.svelte:21:5	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	530	536	"    "	end	21	11
+unicorn-jsdoc-types.svelte:21:5	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	530	536	' '.repeat(4)	end	21	11
+unicorn-jsdoc-types.svelte:2:3	@stylistic/lines-around-comment	before	Expected line before comment.	fix	26	26	\n	end	2	24
+unicorn-jsdoc-types.svelte:2:3	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	28	49	/**\n  @type {number}\n  */	end	2	24
+unicorn-jsdoc-types.svelte:3:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	3	26
+unicorn-jsdoc-types.svelte:3:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	3	26
+unicorn-jsdoc-types.svelte:5:26	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	102	108	"    "	end	5	32
+unicorn-jsdoc-types.svelte:5:26	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	102	108	' '.repeat(4)	end	5	32
+unicorn-jsdoc-types.svelte:5:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	5	44
+unicorn-jsdoc-types.svelte:5:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	5	44
+unicorn-jsdoc-types.svelte:5:34	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	110	118	"\\t\\t\\t"	end	5	42
+unicorn-jsdoc-types.svelte:5:34	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	110	118	'\\t'.repeat(3)	end	5	42
+unicorn-jsdoc-types.svelte:7:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	7	51
+unicorn-jsdoc-types.svelte:7:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	7	51
+unicorn-jsdoc-types.svelte:9:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	9	25
+unicorn-jsdoc-types.svelte:9:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	9	25
+unicorn-jsdoc-types.svelte:9:25	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	253	253	 	end	9	26
+unicorn-jsdoc-types.svelte:9:26	unicorn/prefer-default-parameters	preferDefaultParameterOverFallback	Prefer a default parameter over fallback expressions.	suggestion	moveDefaultToDeclaration	Move the default value to the declaration. This changes fallback behavior to apply only to undefined.	258	365	: number = 0) {\n    /** @type {typeof size} */\n    const previous = undefined;\n    return [previous, size	end	9	39
+unicorn-jsdoc-types.svelte:9:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	13	4
+unicorn-jsdoc-types.svelte:9:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	13	4
+unicorn-jsdoc-types.svelte:9:41	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	270	270	\n	end	10	5
+unicorn-script-kind.svelte:10:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	327	331	      	end	10	5
+unicorn-script-kind.svelte:10:25	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	352	352	\n	end	11	7
+unicorn-script-kind.svelte:10:5	@stylistic/lines-between-class-members	always	Expected blank line between class members.	fix	326	326	\n	end	12	6
+unicorn-script-kind.svelte:10:5	@typescript-eslint/class-methods-use-this	missingThis	Expected 'this' to be used by class method 'same'.	end	10	9
+unicorn-script-kind.svelte:10:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	10	9
+unicorn-script-kind.svelte:10:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition same.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	331	331	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	331	331	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	331	331	protected 	end	10	9
+unicorn-script-kind.svelte:10:5	@typescript-eslint/member-ordering	incorrectGroupOrder	Member same should be declared before all protected instance method definitions.	end	12	6
+unicorn-script-kind.svelte:10:5	perfectionist/sort-classes	unexpectedClassesGroupOrder	Expected "same" (method) to come before "hidden" (protected-method).	fix	267	378	same(value: number) {\n      return value;\n    }\n    protected hidden(value: number) {\n      return value;\n    }	end	12	6
+unicorn-script-kind.svelte:10:9	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	335	335	 	end	10	10
+unicorn-script-kind.svelte:11:1	@stylistic/indent	wrongIndentation	Expected indentation of 10 spaces but found 6.	fix	353	359	          	end	11	7
+unicorn-script-kind.svelte:11:20	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	377	377	\n	end	12	5
+unicorn-script-kind.svelte:12:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	373	377	      	end	12	5
+unicorn-script-kind.svelte:12:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	381	381	\n	end	13	3
+unicorn-script-kind.svelte:15:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	22	4
+unicorn-script-kind.svelte:15:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	22	4
+unicorn-script-kind.svelte:15:35	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	419	419	\n	end	16	5
+unicorn-script-kind.svelte:16:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	420	424	      	end	16	5
+unicorn-script-kind.svelte:16:11	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	430	430	 	end	16	12
+unicorn-script-kind.svelte:16:27	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	447	447	\n	end	17	7
+unicorn-script-kind.svelte:16:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	11
+unicorn-script-kind.svelte:16:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition hidden.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	424	424	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	424	424	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	424	424	protected 	end	16	11
+unicorn-script-kind.svelte:16:5	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	16	11
+unicorn-script-kind.svelte:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 10 spaces but found 6.	fix	448	454	          	end	17	7
+unicorn-script-kind.svelte:17:34	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	486	486	\n	end	18	5
+unicorn-script-kind.svelte:18:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	482	486	      	end	18	5
+unicorn-script-kind.svelte:19:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	488	492	      	end	19	5
+unicorn-script-kind.svelte:19:25	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	513	513	\n	end	20	7
+unicorn-script-kind.svelte:19:5	@stylistic/lines-between-class-members	always	Expected blank line between class members.	fix	487	487	\n	end	21	6
+unicorn-script-kind.svelte:19:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	19	9
+unicorn-script-kind.svelte:19:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition same.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	492	492	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	492	492	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	492	492	protected 	end	19	9
+unicorn-script-kind.svelte:19:5	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	19	9
+unicorn-script-kind.svelte:19:9	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	496	496	 	end	19	10
+unicorn-script-kind.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	66	1
+unicorn-script-kind.svelte:20:1	@stylistic/indent	wrongIndentation	Expected indentation of 10 spaces but found 6.	fix	514	520	          	end	20	7
+unicorn-script-kind.svelte:20:32	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	550	550	\n	end	21	5
+unicorn-script-kind.svelte:21:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	546	550	      	end	21	5
+unicorn-script-kind.svelte:21:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	554	554	\n	end	22	3
+unicorn-script-kind.svelte:26:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	26	78
+unicorn-script-kind.svelte:26:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	26	78
+unicorn-script-kind.svelte:26:48	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.	fix	700	706		end	26	50
+unicorn-script-kind.svelte:26:73	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.	fix	725	731		end	26	75
+unicorn-script-kind.svelte:28:23	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	758	759		end	28	24
+unicorn-script-kind.svelte:28:24	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'value' found.	fix	759	764	"value"	end	28	35
+unicorn-script-kind.svelte:28:31	@typescript-eslint/no-explicit-any	unexpectedAny	Unexpected any. Specify a different type.	suggestion	suggestUnknown	Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct.	766	769	unknown	suggestion	suggestNever	Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of.	766	769	never	end	28	34
+unicorn-script-kind.svelte:28:36	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	770	771	\n	end	28	40
+unicorn-script-kind.svelte:28:36	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'text' found.	fix	771	775	"text"	end	28	49
+unicorn-script-kind.svelte:28:36	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "text" to come before "value".	fix	759	797	size: number; text: string; value: any;	end	28	49
+unicorn-script-kind.svelte:28:50	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	784	785	\n	end	28	54
+unicorn-script-kind.svelte:28:50	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	785	789	"size"	end	28	62
+unicorn-script-kind.svelte:28:50	perfectionist/sort-object-types	unexpectedObjectTypesOrder	Expected "size" to come before "text".	fix	759	797	size: number; text: string; value: any;	end	28	62
+unicorn-script-kind.svelte:28:62	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	797	798		end	28	63
+unicorn-script-kind.svelte:29:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	33	5
+unicorn-script-kind.svelte:29:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	33	5
+unicorn-script-kind.svelte:2:1	@stylistic/max-len	max	This line has a length of 106. Maximum allowed is 80.	end	2	107
+unicorn-script-kind.svelte:2:3	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.	fix	28	202	/*\n   * What eslint-plugin-unicorn does otherwise in a file it does not take for TypeScript source: not a .ts\n   * by its name, and of ScriptKind Deferred for the project service.\n   */	end	3	70
+unicorn-script-kind.svelte:2:3	unicorn/no-manually-wrapped-comments	no-manually-wrapped-comments	Avoid manually wrapping comments.	fix	28	202	// What eslint-plugin-unicorn does otherwise in a file it does not take for TypeScript source: not a .ts by its name, and of ScriptKind Deferred for the project service.	end	2	107
+unicorn-script-kind.svelte:2:81	vue/max-len	max	This line has a length of 106. Maximum allowed is 80.	end	2	107
+unicorn-script-kind.svelte:30:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	826	830	      	end	30	5
+unicorn-script-kind.svelte:30:17	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	30	19
+unicorn-script-kind.svelte:30:22	@stylistic/multiline-ternary	expectedConsAlt	Expected newline between consequent and alternate of ternary expression.	fix	849	850	\n	end	30	24
+unicorn-script-kind.svelte:30:22	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	30	24
+unicorn-script-kind.svelte:30:5	@stylistic/multiline-ternary	expectedTestCons	Expected newline between test and consequent of ternary expression.	fix	844	845	\n	end	30	19
+unicorn-script-kind.svelte:30:5	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `>` operator.	end	30	14
+unicorn-script-kind.svelte:30:5	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.	suggestion	replace-with-math-min-max	Replace with `Math.min()`.	830	861	Math.min(box.value, 50)	end	30	36
+unicorn-script-kind.svelte:31:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	863	867	      	end	31	5
+unicorn-script-kind.svelte:31:16	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	878	881	"a"	end	31	19
+unicorn-script-kind.svelte:31:22	@stylistic/multiline-ternary	expectedConsAlt	Expected newline between consequent and alternate of ternary expression.	fix	887	888	\n	end	31	25
+unicorn-script-kind.svelte:31:22	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	884	887	"a"	end	31	25
+unicorn-script-kind.svelte:31:5	@stylistic/multiline-ternary	expectedTestCons	Expected newline between test and consequent of ternary expression.	fix	881	882	\n	end	31	19
+unicorn-script-kind.svelte:31:5	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "box.text > 'a' ? 'a' : box.text" to come before "box.value > 50 ? 50 : box.value".	fix	830	933	box.size > 50 ? 50 : box.size,\n    box.text > 'a' ? 'a' : box.text,\n    box.value > 50 ? 50 : box.value	end	31	36
+unicorn-script-kind.svelte:32:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	900	904	      	end	32	5
+unicorn-script-kind.svelte:32:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	32	18
+unicorn-script-kind.svelte:32:21	@stylistic/multiline-ternary	expectedConsAlt	Expected newline between consequent and alternate of ternary expression.	fix	922	923	\n	end	32	23
+unicorn-script-kind.svelte:32:21	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	32	23
+unicorn-script-kind.svelte:32:34	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.	fix	929	938	size\n  ]	end	32	35
+unicorn-script-kind.svelte:32:5	@stylistic/multiline-ternary	expectedTestCons	Expected newline between test and consequent of ternary expression.	fix	917	918	\n	end	32	18
+unicorn-script-kind.svelte:32:5	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "box.size > 50 ? 50 : box.size" to come before "box.text > 'a' ? 'a' : box.text".	fix	830	933	box.size > 50 ? 50 : box.size,\n    box.text > 'a' ? 'a' : box.text,\n    box.value > 50 ? 50 : box.value	end	32	34
+unicorn-script-kind.svelte:32:5	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.	suggestion	replace-with-math-min-max	Replace with `Math.min()`.	904	933	Math.min(box.size, 50)	end	32	34
+unicorn-script-kind.svelte:35:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	40	4
+unicorn-script-kind.svelte:35:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	40	4
+unicorn-script-kind.svelte:35:41	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	982	982	\n	end	36	5
+unicorn-script-kind.svelte:36:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	983	987	      	end	36	5
+unicorn-script-kind.svelte:36:12	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	994	1006	"PlainError"	end	36	24
+unicorn-script-kind.svelte:36:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property name.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	987	987	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	987	987	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	987	987	protected 	end	36	9
+unicorn-script-kind.svelte:37:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1008	1012	      	end	37	5
+unicorn-script-kind.svelte:37:16	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	1023	1023	 	end	37	17
+unicorn-script-kind.svelte:37:17	@typescript-eslint/explicit-module-boundary-types	missingArgType	Argument 'message' should be typed.	end	37	24
+unicorn-script-kind.svelte:37:17	unicorn/custom-error-definition	missingOptionsParameter	Error constructors should accept an `options` parameter.	fix	1031	1054	, options) {\n      super(message, options	end	37	24
+unicorn-script-kind.svelte:37:26	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1034	1034	\n	end	38	7
+unicorn-script-kind.svelte:37:5	@stylistic/lines-between-class-members	always	Expected blank line between class members.	fix	1007	1007	\n	end	39	6
+unicorn-script-kind.svelte:37:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition constructor.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1012	1012	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1012	1012	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1012	1012	protected 	end	37	16
+unicorn-script-kind.svelte:37:5	@typescript-eslint/no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1012	1062		end	37	16
+unicorn-script-kind.svelte:38:1	@stylistic/indent	wrongIndentation	Expected indentation of 10 spaces but found 6.	fix	1035	1041	          	end	38	7
+unicorn-script-kind.svelte:38:13	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `string | undefined`.	end	38	20
+unicorn-script-kind.svelte:38:22	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1061	1061	\n	end	39	5
+unicorn-script-kind.svelte:39:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1057	1061	      	end	39	5
+unicorn-script-kind.svelte:39:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1065	1065	\n	end	40	3
+unicorn-script-kind.svelte:41:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	46	4
+unicorn-script-kind.svelte:41:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	46	4
+unicorn-script-kind.svelte:41:41	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1108	1108	\n	end	42	5
+unicorn-script-kind.svelte:42:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1109	1113	      	end	42	5
+unicorn-script-kind.svelte:42:12	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	1120	1132	"TypedError"	end	42	24
+unicorn-script-kind.svelte:42:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property name.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1113	1113	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1113	1113	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1113	1113	protected 	end	42	9
+unicorn-script-kind.svelte:43:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1134	1138	      	end	43	5
+unicorn-script-kind.svelte:43:16	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	1149	1149	 	end	43	17
+unicorn-script-kind.svelte:43:17	unicorn/custom-error-definition	missingOptionsParameter	Error constructors should accept an `options` parameter.	fix	1165	1188	, options?: ErrorOptions) {\n      super(message, options	end	43	32
+unicorn-script-kind.svelte:43:34	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1168	1168	\n	end	44	7
+unicorn-script-kind.svelte:43:5	@stylistic/lines-between-class-members	always	Expected blank line between class members.	fix	1133	1133	\n	end	45	6
+unicorn-script-kind.svelte:43:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition constructor.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1138	1138	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1138	1138	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1138	1138	protected 	end	43	16
+unicorn-script-kind.svelte:43:5	@typescript-eslint/no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1138	1196		end	43	16
+unicorn-script-kind.svelte:44:1	@stylistic/indent	wrongIndentation	Expected indentation of 10 spaces but found 6.	fix	1169	1175	          	end	44	7
+unicorn-script-kind.svelte:44:22	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1195	1195	\n	end	45	5
+unicorn-script-kind.svelte:45:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1191	1195	      	end	45	5
+unicorn-script-kind.svelte:45:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1199	1199	\n	end	46	3
+unicorn-script-kind.svelte:48:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	48	27
+unicorn-script-kind.svelte:48:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	48	27
+unicorn-script-kind.svelte:48:27	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	1228	1228	 	end	48	28
+unicorn-script-kind.svelte:48:28	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	48	53
+unicorn-script-kind.svelte:48:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	50	4
+unicorn-script-kind.svelte:48:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	50	4
+unicorn-script-kind.svelte:48:55	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1257	1257	\n	end	49	5
+unicorn-script-kind.svelte:49:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1258	1262	      	end	49	5
+unicorn-script-kind.svelte:49:34	unicorn/no-useless-collection-argument	no-useless-collection-argument/error	The empty array is useless.	fix	1287	1293		end	49	36
+unicorn-script-kind.svelte:49:38	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1298	1298	\n	end	50	3
+unicorn-script-kind.svelte:4:26	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	228	234	"    "	end	4	32
+unicorn-script-kind.svelte:4:26	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	fix	228	234	' '.repeat(4)	end	4	32
+unicorn-script-kind.svelte:4:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	4	44
+unicorn-script-kind.svelte:4:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	4	44
+unicorn-script-kind.svelte:4:34	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	236	244	"\\t\\t\\t"	end	4	42
+unicorn-script-kind.svelte:4:34	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	fix	236	244	'\\t'.repeat(3)	end	4	42
+unicorn-script-kind.svelte:51:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	51	24
+unicorn-script-kind.svelte:51:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	51	24
+unicorn-script-kind.svelte:51:24	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	1323	1323	 	end	51	25
+unicorn-script-kind.svelte:51:25	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	51	47
+unicorn-script-kind.svelte:51:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	53	4
+unicorn-script-kind.svelte:51:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	53	4
+unicorn-script-kind.svelte:51:32	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	1331	1332		end	51	33
+unicorn-script-kind.svelte:51:33	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	1332	1336	"size"	end	51	45
+unicorn-script-kind.svelte:51:45	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	1344	1345		end	51	46
+unicorn-script-kind.svelte:51:65	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1365	1365	\n	end	52	5
+unicorn-script-kind.svelte:52:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1366	1370	      	end	52	5
+unicorn-script-kind.svelte:52:31	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1399	1399	\n	end	53	3
+unicorn-script-kind.svelte:54:21	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1422	1422	\n	end	55	5
+unicorn-script-kind.svelte:54:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	62	4
+unicorn-script-kind.svelte:54:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	62	4
+unicorn-script-kind.svelte:54:3	perfectionist/sort-modules	unexpectedModulesGroupOrder	Expected "View" (export-class) to come before "sized" (export-function).	fix	1204	1585	export class View {\n    size = 1;\n    read(this: View, count?: number) {\n      return count ?? this.size;\n    }\n    plain(count?: number) {\n      return count ?? this.size;\n    }\n  }\n  export function gathered(values?: Iterable<object>) {\n    return new WeakSet(values ?? []);\n  }\n  export function sized(this: { size: number }, count?: number) {\n    return count ?? this.size;\n  }	end	62	4
+unicorn-script-kind.svelte:55:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1423	1427	      	end	55	5
+unicorn-script-kind.svelte:55:12	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	55	13
+unicorn-script-kind.svelte:55:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property size.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1427	1427	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1427	1427	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1427	1427	protected 	end	55	9
+unicorn-script-kind.svelte:56:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1437	1441	      	end	56	5
+unicorn-script-kind.svelte:56:10	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	56	20
+unicorn-script-kind.svelte:56:38	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1475	1475	\n	end	57	7
+unicorn-script-kind.svelte:56:5	@stylistic/lines-between-class-members	always	Expected blank line between class members.	fix	1436	1436	\n	end	58	6
+unicorn-script-kind.svelte:56:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	56	9
+unicorn-script-kind.svelte:56:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition read.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1441	1441	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1441	1441	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1441	1441	protected 	end	56	9
+unicorn-script-kind.svelte:56:5	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	56	9
+unicorn-script-kind.svelte:56:9	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	1445	1445	 	end	56	10
+unicorn-script-kind.svelte:57:1	@stylistic/indent	wrongIndentation	Expected indentation of 10 spaces but found 6.	fix	1476	1482	          	end	57	7
+unicorn-script-kind.svelte:57:33	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1513	1513	\n	end	58	5
+unicorn-script-kind.svelte:58:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1509	1513	      	end	58	5
+unicorn-script-kind.svelte:59:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1515	1519	      	end	59	5
+unicorn-script-kind.svelte:59:10	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	1524	1524	 	end	59	11
+unicorn-script-kind.svelte:59:11	unicorn/prefer-default-parameters	preferDefaultParameterOverFallback	Prefer a default parameter over fallback expressions.	fix	1530	1574	: number = this.size) {\n      return count	end	59	25
+unicorn-script-kind.svelte:59:27	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1542	1542	\n	end	60	7
+unicorn-script-kind.svelte:59:5	@stylistic/lines-between-class-members	always	Expected blank line between class members.	fix	1514	1514	\n	end	61	6
+unicorn-script-kind.svelte:59:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	59	10
+unicorn-script-kind.svelte:59:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition plain.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1519	1519	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1519	1519	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1519	1519	protected 	end	59	10
+unicorn-script-kind.svelte:59:5	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	59	10
+unicorn-script-kind.svelte:59:5	perfectionist/sort-classes	unexpectedClassesOrder	Expected "plain" to come before "read".	fix	1441	1581	plain(count?: number) {\n      return count ?? this.size;\n    }\n    read(this: View, count?: number) {\n      return count ?? this.size;\n    }	end	61	6
+unicorn-script-kind.svelte:60:1	@stylistic/indent	wrongIndentation	Expected indentation of 10 spaces but found 6.	fix	1543	1549	          	end	60	7
+unicorn-script-kind.svelte:60:33	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1580	1580	\n	end	61	5
+unicorn-script-kind.svelte:61:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	1576	1580	      	end	61	5
+unicorn-script-kind.svelte:61:6	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1584	1584	\n	end	62	3
+unicorn-script-kind.svelte:65:5	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	1601	1607	"    "	end	65	11
+unicorn-script-kind.svelte:65:5	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	fix	1601	1607	' '.repeat(4)	end	65	11
+unicorn-script-kind.svelte:6:14	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	262	262	\n	end	7	5
+unicorn-script-kind.svelte:7:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	263	267	      	end	7	5
+unicorn-script-kind.svelte:7:21	@stylistic/space-before-function-paren	missingSpace	Missing space before function parentheses.	fix	283	283	 	end	7	22
+unicorn-script-kind.svelte:7:37	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	300	300	\n	end	8	7
+unicorn-script-kind.svelte:7:5	@typescript-eslint/class-methods-use-this	missingThis	Expected 'this' to be used by class method 'hidden'.	end	7	21
+unicorn-script-kind.svelte:7:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	7	21
+unicorn-script-kind.svelte:8:1	@stylistic/indent	wrongIndentation	Expected indentation of 10 spaces but found 6.	fix	301	307	          	end	8	7
+unicorn-script-kind.svelte:8:20	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	325	325	\n	end	9	5
+unicorn-script-kind.svelte:9:1	@stylistic/indent	wrongIndentation	Expected indentation of 6 spaces but found 4.	fix	321	325	      	end	9	5
+unicorn-ts-check.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
+unicorn-ts-check.svelte:3:25	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	65	71	"    "	end	3	31
+unicorn-ts-check.svelte:3:25	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	65	71	' '.repeat(4)	end	3	31
+unicorn-ts-check.svelte:3:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	3	32
+unicorn-ts-check.svelte:3:3	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	3	32
+unicorn-ts-check.svelte:6:5	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	88	94	"    "	end	6	11
+unicorn-ts-check.svelte:6:5	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	88	94	' '.repeat(4)	end	6	11

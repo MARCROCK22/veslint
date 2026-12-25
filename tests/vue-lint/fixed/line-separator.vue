@@ -7,6 +7,6 @@
 
 <script lang="ts">
 export const x = 1;
-const y = "a\x41";
+const y = "aA";
 export default {y};
 </script>
