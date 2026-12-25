@@ -1,0 +1,89 @@
+tests/rules/unicorn/no-missing-local-resource/cases.ts:3:10	unicorn/no-missing-local-resource	missing	Resource `./assets/missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:4:10	unicorn/no-missing-local-resource	missing	Resource `assets/missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:5:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:6:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:7:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:8:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/logo.svg?raw=1#Icon`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:10:10	unicorn/no-missing-local-resource	missing	Resource `./assets/missing.svg#a` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:11:12	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:12:10	unicorn/no-missing-local-resource	missing	Resource ` ./assets/logo.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:23:10	unicorn/no-missing-local-resource	missing	Resource `1a:b` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:24:10	unicorn/no-missing-local-resource	missing	Resource `ſ:b` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:26:10	unicorn/no-missing-local-resource	missing	Resource `./a:b` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:32:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./directory/`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:33:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./directory/`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:34:10	unicorn/no-missing-local-resource	missing	Resource `./guide.md/` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:35:10	unicorn/no-missing-local-resource	missing	Resource `./guide.md/.` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:36:10	unicorn/no-missing-local-resource	missing	Resource `./guide.md/child` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:37:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./guide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:39:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./guide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:41:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./guide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:49:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../no-missing-local-resource/guide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:52:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./guide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:55:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./encoded%20name.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:57:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./encoded%20name.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:59:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./encoded%23name.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:60:10	unicorn/no-missing-local-resource	missing	Resource `./encoded#name.md` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:63:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./percent%.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:64:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./percent%25.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:66:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./%67uide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:67:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./%67%75ide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:68:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./%67%75ide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:73:10	unicorn/no-missing-local-resource	missing	Resource `./assets/%` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:74:10	unicorn/no-missing-local-resource	missing	Resource `./%FF%67uide.md` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:75:10	unicorn/no-missing-local-resource	missing	Resource `./%E0%A4%A` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:78:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./guide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:80:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/%C3%89%20%C3%A9.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:81:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/É é.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:82:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/É%20é.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:83:10	unicorn/no-missing-local-resource	missing	Resource `./assets/e%20e.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:84:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/i%CC%87file.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:85:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/i%CC%87file.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:86:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/i̇file.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:87:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/i̇file.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:88:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/~file.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:89:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/𐐨.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:90:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/%F0%90%90%A8.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:91:10	unicorn/no-missing-local-resource	missing	Resource `./assets&#47;logo.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:92:10	unicorn/no-missing-local-resource	missing	Resource `.../a` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:93:10	unicorn/no-missing-local-resource	missing	Resource `./...` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:97:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./cases.ts`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:98:10	unicorn/no-missing-local-resource	missing	Resource `./node_modules` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:100:9	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:103:9	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `guide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:104:9	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:105:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:106:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:108:9	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:110:9	unicorn/no-missing-local-resource	missing	Resource `./missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:114:9	unicorn/no-missing-local-resource	missing	Resource `./miss ing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:115:10	unicorn/no-missing-local-resource	missing	Resource `./missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:116:18	unicorn/no-missing-local-resource	missing	Resource `./missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:117:11	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./guide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:118:10	unicorn/no-missing-local-resource	missing	Resource `./missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:119:10	unicorn/no-missing-local-resource	missing	Resource `./missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:120:11	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./guide.md`.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:128:12	unicorn/no-missing-local-resource	missing	Resource `./missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:134:11	unicorn/no-missing-local-resource	missing	Resource `./missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/cases.ts:136:27	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `./guide.md`.
+tests/rules/unicorn/no-missing-local-resource/crlf/cases.ts:2:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../guide.md`.
+tests/rules/unicorn/no-missing-local-resource/crlf/cases.ts:4:3	unicorn/no-missing-local-resource	missing	Resource `../missing.md` does not exist.
+tests/rules/unicorn/no-missing-local-resource/crlf/cases.ts:7:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../guide.md`.
+tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:3:10	unicorn/no-missing-local-resource	missing	Resource `./missing-b.png` does not exist.
+tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:5:10	unicorn/no-missing-local-resource	missing	Resource `./generated` does not exist.
+tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:6:10	unicorn/no-missing-local-resource	missing	Resource `./generated/` does not exist.
+tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:8:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../guide.md`.
+tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:9:10	unicorn/no-missing-local-resource	missing	Resource `../missing.md` does not exist.
+tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:13:10	unicorn/no-missing-local-resource	missing	Resource `./missing.gen` does not exist.
+tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:14:10	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/ignore/cases.ts:16:10	unicorn/no-missing-local-resource	missing	Resource `./braces-c.x` does not exist.
+tests/rules/unicorn/no-missing-local-resource/svelte/cases.svelte:3:33	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/svelte/cases.svelte:7:25	unicorn/no-missing-local-resource	missing	Resource `./missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/svelte/cases.svelte:8:26	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../guide.md?a`.
+tests/rules/unicorn/no-missing-local-resource/svelte/cases.svelte:11:40	unicorn/no-missing-local-resource	missing	Resource `./missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/svelte/cases.svelte:12:19	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../guide.md?a`.
+tests/rules/unicorn/no-missing-local-resource/svelte/cases.svelte:13:15	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/svelte/cases.svelte:13:62	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/vue/cases.vue:3:32	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../assets/logo.svg`.
+tests/rules/unicorn/no-missing-local-resource/vue/cases.vue:6:24	unicorn/no-missing-local-resource	missing	Resource `./missing.svg` does not exist.
+tests/rules/unicorn/no-missing-local-resource/vue/cases.vue:7:25	unicorn/no-missing-local-resource	incorrect-case	Resource path has incorrect casing. Use `../guide.md?a`.

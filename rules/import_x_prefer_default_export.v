@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `import-x/prefer-default-export` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/prefer-default-export` rule of eslint-plugin-import-x 4.20.4, with its options.
 
 const ix_prefer_default_export_messages = {
 	'single': 'Prefer default export on a file with single export.'
@@ -80,6 +80,16 @@ fn (mut c Checker) lint_import_x_prefer_default_export(root C.vt_node, abs_path 
 			}
 			.export_specifier {
 				if ix_value(t, prm_child(t, node, .exported)) == 'default' {
+					return findings
+				}
+				count++
+				last = node
+			}
+			.export_all_declaration {
+				// `export * as ns from` exports one name, and `export * from` the ones nobody counts.
+				exported := prm_child(t, node, .exported)
+				if exported < 0 || ix_value(t, exported) == 'default'
+					|| t.string_of(node, .export_kind) or { '' } == 'type' {
 					return findings
 				}
 				count++

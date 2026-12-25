@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `unicorn/require-array-join-separator` rule of eslint-plugin-unicorn 79.0.0 (it has
+// Port of the `unicorn/require-array-join-separator` rule of eslint-plugin-unicorn 81.0.2 (it has
 // no options), with its fix.
 
 const urajs_messages = {
@@ -25,23 +25,27 @@ fn (mut c Checker) lint_unicorn_require_array_join_separator(root C.vt_node, abs
 		}
 		stats.checked++
 		// `foo.join()`, or `[].join.call(foo)` and `Array.prototype.join.call(foo)`
-		if !(un_is_method_call(t, node, methods: ['join'], arguments_length: 0, optional_call: false)
-			|| (un_is_method_call(t, node,
-			methods:         ['call']
-			arguments_length: 1
-			optional_call:   false
-			optional_member: false
+		if !(un_is_method_call(t, node,
+			methods:          ['join']
+			arguments_length: 0
+			optional_call:    false
 		)
-			&& un_is_prototype_property(t, t.node(t.node(node, .callee) or { continue }, .object) or {
-			continue
-		}, 'Array', ['join']))) {
+			|| (un_is_method_call(t, node,
+				methods:          ['call']
+				arguments_length: 1
+				optional_call:    false
+				optional_member:  false
+			)
+				&& un_is_prototype_property(t, t.node(t.node(node, .callee) or { continue }, .object) or {
+					continue
+				}, 'Array', ['join']))) {
 			continue
 		}
 		// `foo.join()` of a receiver known not to be an array; not `[].join.call(foo)`.
 		if (t.list(node, .arguments) or { []int{} }).len == 0
 			&& c.unb_should_skip_known_non_array_receiver(t, t.node(t.node(node, .callee) or { continue }, .object) or {
-			continue
-		}, mut ctx) {
+				continue
+			}, mut ctx) {
 			continue
 		}
 		inside := tokens.inside(t.nodes[node].start, t.nodes[node].end, false)

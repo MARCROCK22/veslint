@@ -1,0 +1,9 @@
+tests/rules/css/no-invalid-at-rule-placement/cases.css:3:1	css/no-invalid-at-rule-placement	invalidCharsetPlacement	@charset must be placed at the very beginning of the stylesheet, before any rules, comments, or whitespace.
+tests/rules/css/no-invalid-at-rule-placement/cases.css:7:1	css/no-invalid-at-rule-placement	invalidImportPlacement	@import must be placed before all other rules, except @charset and @layer statements.
+tests/rules/css/no-invalid-at-rule-placement/cases.css:8:1	css/no-invalid-at-rule-placement	invalidNamespacePlacement	@namespace must be placed before all other rules, except @charset and @import.
+tests/rules/css/no-invalid-at-rule-placement/cases.css:9:1	css/no-invalid-at-rule-placement	invalidImportPlacement	@import must be placed before all other rules, except @charset and @layer statements.
+tests/rules/css/no-invalid-at-rule-placement/cases.css:10:1	css/no-invalid-at-rule-placement	invalidNamespacePlacement	@namespace must be placed before all other rules, except @charset and @import.
+tests/rules/css/no-invalid-at-rule-placement/cases.css:12:1	css/no-invalid-at-rule-placement	invalidImportPlacement	@import must be placed before all other rules, except @charset and @layer statements.
+tests/rules/css/no-invalid-at-rule-placement/cases.css:13:1	css/no-invalid-at-rule-placement	invalidNamespacePlacement	@namespace must be placed before all other rules, except @charset and @import.
+tests/rules/css/no-invalid-at-rule-placement/cases.css:14:1	css/no-invalid-at-rule-placement	invalidImportPlacement	@import must be placed before all other rules, except @charset and @layer statements.
+tests/rules/css/no-invalid-at-rule-placement/cases.css:15:16	css/no-invalid-at-rule-placement	invalidImportPlacement	@import must be placed before all other rules, except @charset and @layer statements.

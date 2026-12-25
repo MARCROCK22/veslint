@@ -6,3 +6,11 @@ tests/rules/unicorn/no-invalid-fetch-options/cases.ts:10:36	unicorn/no-invalid-f
 tests/rules/unicorn/no-invalid-fetch-options/cases.ts:11:14	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "GET".	end	11	20
 tests/rules/unicorn/no-invalid-fetch-options/cases.ts:12:41	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "GET".	end	12	45
 tests/rules/unicorn/no-invalid-fetch-options/cases.ts:14:22	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "HEAD".	end	14	26
+tests/rules/unicorn/no-invalid-fetch-options/cases.ts:33:15	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "GET".	end	33	19
+tests/rules/unicorn/no-invalid-fetch-options/cases.ts:34:22	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "GET".	end	34	28
+tests/rules/unicorn/no-invalid-fetch-options/cases.ts:35:32	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "GET".	end	35	36
+tests/rules/unicorn/no-invalid-fetch-options/cases.ts:39:27	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "GET".	end	39	31
+tests/rules/unicorn/no-invalid-fetch-options/cases.ts:41:63	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "GET".	end	41	67
+tests/rules/unicorn/no-invalid-fetch-options/cases.ts:43:30	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "GET".	end	43	34
+tests/rules/unicorn/no-invalid-fetch-options/cases.ts:44:30	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "GET".	end	44	34
+tests/rules/unicorn/no-invalid-fetch-options/cases.ts:46:16	unicorn/no-invalid-fetch-options	no-invalid-fetch-options	"body" is not allowed when method is "GET".	end	46	22

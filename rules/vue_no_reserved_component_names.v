@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-reserved-component-names` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-reserved-component-names` rule of eslint-plugin-vue 10.14.0 (options
 // `disallowVueBuiltInComponents`, `disallowVue3BuiltInComponents` and
 // `htmlElementCaseSensitive`): a component name (`x.component('name', …)`, the `name` of a Vue
 // object or of defineOptions, a key of `components`) that is an HTML or SVG element's (or, with

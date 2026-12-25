@@ -3,7 +3,7 @@ module rules
 import estree
 import treesitter { Ident }
 
-// Ports of typescript-eslint 8.72.2's getNameFromMember (util/misc.ts) and getMemberHeadLoc and
+// Ports of typescript-eslint 8.77.0's getNameFromMember (util/misc.ts) and getMemberHeadLoc and
 // getParameterPropertyHeadLoc (util/getMemberHeadLoc.ts), on the ESTree of the estree module.
 
 // TsmNameType is MemberNameType.

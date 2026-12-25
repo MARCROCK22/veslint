@@ -134,3 +134,55 @@ export class T {
 	}
 	x = 1 }
 export const U = class { constructor() { this.u = 2; } };
+
+// 81.0.2: literals of arrays and objects, static names of any kind, `#private` and quoted fields.
+declare const defaults81: object;
+declare function getKey81(): string;
+export class Literals81 {
+	['items']: number[];
+	[-1]: string;
+	options: object;
+	copy: object;
+	'': number[];
+	constructor(items: number[]) {
+		this.items = [];
+		this[-1] = 'negative';
+		this.options = { nested: [-1, { pattern: /item/u }], ['__proto__']: null };
+		this.copy = { ...defaults81 };
+		this[``] = [];
+		use81(items);
+	}
+}
+declare function use81(value: unknown): void;
+export class Private81 {
+	#items: number[];
+	constructor() {
+		this.#items = [];
+		(this as any)['#items'] = [];
+	}
+	read() { return this.#items; }
+}
+export class Kept81 {
+	items: number[] | string[];
+	computed: object;
+	getter: object;
+	constructor() {
+		this.items = [1];
+		this.items.push(2);
+		this.computed = { [getKey81()]: true };
+		this.getter = { get enabled() { return true; } };
+	}
+}
+export class Snapshot81 {
+	items: number[] = [/* keep */ 1];
+	snapshot = this.items;
+	constructor() {
+		this.items = [];
+	}
+}
+export class Asserted81 {
+	items;
+	constructor() {
+		this.items = [1, 2] as const;
+	}
+}

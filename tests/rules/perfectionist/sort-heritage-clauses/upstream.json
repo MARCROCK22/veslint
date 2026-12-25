@@ -1,4 +1,4 @@
-{"rule": "perfectionist/sort-heritage-clauses", "upstream": "eslint-plugin-perfectionist v5.13.0", "files": ["test/rules/sort-heritage-clauses.test.ts"],
+{"rule": "perfectionist/sort-heritage-clauses", "upstream": "eslint-plugin-perfectionist v5.14.0", "files": ["test/rules/sort-heritage-clauses.test.ts"],
 "messages": {"missedSpacingBetweenHeritageClauses":"Missed spacing between \"{{left}}\" and \"{{right}}\".","extraSpacingBetweenHeritageClauses":"Extra spacing between \"{{left}}\" and \"{{right}}\".","unexpectedHeritageClausesGroupOrder":"Expected \"{{right}}\" ({{rightGroup}}) to come before \"{{left}}\" ({{leftGroup}}).","unexpectedHeritageClausesOrder":"Expected \"{{right}}\" to come before \"{{left}}\"."},
 "cases": [
 {"id":"sort-heritage-clauses/v0","kind":"valid","code":"interface Interface extends\n  a,\n  b,\n  c {\n}","options":[{"type":"alphabetical","order":"asc"}],"file":"file.ts","tsconfig":null},

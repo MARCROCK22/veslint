@@ -1,4 +1,4 @@
-{"rule": "import-x/no-dynamic-require", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-dynamic-require.spec.ts"],
+{"rule": "import-x/no-dynamic-require", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-dynamic-require.spec.ts"],
 "messages": {"import":"Calls to import() should use string literals","require":"Calls to require() should use string literals"},
 "cases": [
 {"id":"import-x/no-dynamic-require/v0","kind":"valid","code":"import _ from \"lodash\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},

@@ -162,7 +162,8 @@ fn (x &SplsCtx) pairs(selectors []string) ![]SplsPair {
 		is_scope := typ in spls_scopes && name !in selectors
 		if is_statement || (is_scope && typ in spls_verified_scopes) {
 			parent := t.nodes[node].parent
-			if parent >= 0 && t.typ(parent) in spls_parents {
+			if parent >= 0 && t.typ(parent) in spls_parents
+				&& !x.c.svelte_outer_statements(t, parent) {
 				if scopes.len == 0 {
 					return error("Cannot read properties of null (reading 'prevNode')")
 				}

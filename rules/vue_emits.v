@@ -3,7 +3,7 @@ module rules
 import estree
 import tsgo
 
-// The helpers of eslint-plugin-vue 10.12.1's emit rules (custom-event-name-casing,
+// The helpers of eslint-plugin-vue 10.14.0's emit rules (custom-event-name-casing,
 // no-restricted-custom-event, no-unused-emit-declarations, prefer-single-event-payload,
 // require-explicit-emits, no-shadow-native-events): the calls that emit an event (`this.$emit`,
 // `$emit` of the template, the `emit` of a setup context or of `defineEmits`) and the name they

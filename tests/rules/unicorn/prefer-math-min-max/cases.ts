@@ -54,3 +54,13 @@ export function outer(limit: number) {
     return limit > 5 ? 5 : limit;
   };
 }
+
+// 81.0.2: values that may not be numbers by their types, and operands with effects.
+export function maximum81(first: any, second: any) { return first > second ? first : second; }
+export function unknown81(first: number, second: any) { return first > second ? first : second; }
+export function numbers81(first: number, second: number) { return first > second ? first : second; }
+export function strings81(first: string, second: string) { return first > second ? first : second; }
+export function calls81(values: number[], index: () => number, object: { read(): number }) {
+	return [values[index()]! > 0 ? values[index()] : 0, object.read() > 0 ? object.read() : 0, values[0]! > 0 ? values[0] : 0];
+}
+export const bigInts81 = (...args: bigint[]) => args.reduce((previous, current) => current > previous ? current : previous, 0n);

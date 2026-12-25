@@ -190,6 +190,10 @@ class Runner:
         elif rule.startswith('import-x/'):
             # As directoryOf of tests/rules/import_x_plugin.mjs.
             cwd = '/' if os.path.isabs(case['file']) else os.path.join(self.fixtures, 'repo') if case['file'].startswith('repo/') else self.fixtures
+        elif rule == 'unicorn/no-missing-local-resource':
+            # The fixtures are in no Git repository: the rule takes the current directory for the
+            # project's, the `cwd` of the Linter in tests/rules/upstream_eslint.mjs.
+            cwd = self.fixtures
         else:
             cwd = ROOT
         if cwd not in self.servers:
@@ -227,8 +231,8 @@ class Runner:
         # verifies with a config array of its own, without the default `linterOptions`: a case's
         # `// eslint-disable-next-line prefer-template` is not reported as unused), nor do
         # @eslint-community/eslint-plugin-eslint-comments' (ESLint 10's RuleTester), nor do those of
-        # the React plugins.
-        report = 0 if rule.startswith(('unicorn/', 'svelte/', '@eslint-community/eslint-comments/', 'react/', 'react-hooks/', 'jsx-a11y/')) else 1
+        # the React plugins and of @eslint/css.
+        report = 0 if rule.startswith(('unicorn/', 'css/', 'svelte/', '@eslint-community/eslint-comments/', 'react/', 'react-hooks/', 'jsx-a11y/')) else 1
         # A case of eslint-plugin-vue's and eslint-plugin-react's tests may test another rule
         # (jsx-uses-vars' run no-unused-vars).
         tested = case.get('rule', rule) if rule.startswith(('vue/', 'react/')) else rule
@@ -243,7 +247,9 @@ class Runner:
         # The shared settings of the case (eslint-plugin-perfectionist's tests set `settings`).
         if case.get('settings'):
             config['settings'] = case['settings']
-        text = json.dumps(config, sort_keys=True)
+        # The keys as the case has them: the order of an option's is that of unicorn/string-content's
+        # patterns.
+        text = json.dumps(config)
         path = os.path.join(self.configs, hashlib.sha1(text.encode()).hexdigest()[:16] + '.json')
         if not os.path.exists(path):
             with open(path, 'w', encoding='utf-8') as f:

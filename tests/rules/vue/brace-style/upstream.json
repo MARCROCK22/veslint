@@ -1,4 +1,4 @@
-{"rule": "vue/brace-style", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/brace-style.test.ts"],
+{"rule": "vue/brace-style", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/brace-style.test.ts"],
 "messages": {"nextLineOpen":"Opening curly brace does not appear on the same line as controlling statement.","sameLineOpen":"Opening curly brace appears on the same line as controlling statement.","blockSameLine":"Statement inside of curly braces should be on next line.","nextLineClose":"Closing curly brace does not appear on the same line as the subsequent block.","singleLineClose":"Closing curly brace should be on the same line as opening curly brace or on the line after the previous block.","sameLineClose":"Closing curly brace appears on the same line as the subsequent block."},
 "cases": [
 {"id":"brace-style/v0","kind":"valid","code":"<template><div :attr=\"function foo() {\n      return true;\n    }\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

@@ -201,12 +201,15 @@ lint_cases() { # rule files...
 	run_group() {
 		[[ ${#group[@]} -eq 0 ]] && return
 		local args=(--rule "$rule")
-		# The fixtures of the rules of @eslint-community/eslint-plugin-eslint-comments are linted
-		# without the reports of unused directives, as tests/rules/eslint.reference.config.mjs lints them.
-		if [[ -n $group_key || $rule == @eslint-community/eslint-comments/* ]]; then
-			local options=']' linter=''
+		# The fixtures of the rules of @eslint-community/eslint-plugin-eslint-comments and of
+		# unicorn/no-abusive-eslint-disable are linted without the reports of unused directives, as
+		# tests/rules/eslint.reference.config.mjs lints them.
+		local linter=''
+		[[ $rule == @eslint-community/eslint-comments/* || $rule == unicorn/no-abusive-eslint-disable ]] \
+			&& linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
+		if [[ -n $group_key || -n $linter ]]; then
+			local options=']'
 			[[ -n $group_key ]] && options=", $(< "$group_key")" && options=", ${options#, \[}"
-			[[ $rule == @eslint-community/eslint-comments/* ]] && linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
 			printf '{%s"rules": {"%s": ["error"%s}}' "$linter" "$rule" "$options" > "$TMP/$out.config.json"
 			args=(--config "$TMP/$out.config.json")
 		fi
@@ -263,7 +266,7 @@ check_rule() { # directory of the rule
 	local dir=$1 rule out code cases
 	rule=${dir#tests/rules/}
 	out=${rule//\//__}
-	mapfile -t cases < <(find "$dir" -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte | sorted)
+	mapfile -t cases < <(find "$dir" -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css | sorted)
 	code=0
 	lint_cases "$rule" "${cases[@]}" || code=$?
 	message_paths "$rule" "$TMP/$out.out"
@@ -749,7 +752,7 @@ else
 	ko "--rule warns about unanalyzed nodes"
 	cat "$TMP/deep.err"
 fi
-# tsgo 7.0.2 panicked on the empty array literals whose type is the empty tuple; 7.1.0-beta answers
+# tsgo 7.0.2 panicked on the empty array literals whose type is the empty tuple; 7.1.2 answers
 # them, so their fixtures are analyzed whole.
 : > "$TMP/empty-tuple.err"
 ./veslint --rule @typescript-eslint/no-unsafe-assignment \
@@ -1335,6 +1338,18 @@ else
 	cat "$TMP/import-x.err"
 fi
 
+# CSS files (css_files.v, rules/css_file.v): the projects of tests/css-lint give what ESLint gives with
+# @eslint/css, as pinned by tests/css-lint/pin.sh; their configurations need its packages.
+if command -v bun > /dev/null && [[ -d build/upstream/css-deps/node_modules && -d build/eval/spider-byte/node_modules ]]; then
+	mkdir -p "$TMP/css-lint"
+	code=0
+	python3 tests/css-lint/check.py ./veslint "$TMP/css-lint" > "$TMP/css-lint.log" 2>&1 || code=$?
+	report "$TMP/css-lint.log"
+	[[ $code -eq 0 ]] || ko "CSS files: tests/css-lint/check.py (code $code)"
+else
+	echo "skip   CSS files with their configurations: they need bun and build/upstream/css-deps (tests/oracles/setup.sh)"
+fi
+
 # The React Compiler's own test cases, with every rule of the compiler (tests/react-compiler-lint): what
 # ESLint gives (pinned by its pin.mjs).
 mkdir -p "$TMP/react-compiler"
@@ -1348,7 +1363,7 @@ fi
 phase "directives, --fix, configurations and the command line"
 # `eslint --print-config`: numeric severities, the core require-await rule turned off and rules of
 # other plugins), with every rule of tests/rules and its default options.
-mapfile -t all_cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte | sorted)
+mapfile -t all_cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css | sorted)
 [[ $seyfert_skipped -eq 0 ]] || mapfile -t all_cases < <(printf '%s\n' "${all_cases[@]}" | grep -v '^tests/rules/seyfert/')
 cat > "$TMP/all.json" << 'JSON'
 {"rules": {
@@ -1389,6 +1404,14 @@ alone_args() {
 		echo --rule "$1" --no-config-lookup
 	fi
 }
+# alone_cases rule: the fixtures one rule alone is run on: --rule takes the .css files for a rule of
+# @eslint/css and the others for the rest.
+alone_cases() {
+	case $1 in
+		css/*) printf '%s\n' "${all_cases[@]}" | grep '\.css$' ;;
+		*) printf '%s\n' "${all_cases[@]}" | grep -v '\.css$' ;;
+	esac
+}
 jobs_started=0
 for dir in "${matrix_dirs[@]}"; do
 	throttle
@@ -1396,7 +1419,8 @@ for dir in "${matrix_dirs[@]}"; do
 	: > "$TMP/per-rule.$jobs_started.err"
 	(
 		code=0
-		veslint_batched "$TMP/per-rule.$jobs_started.out" "$TMP/per-rule.$jobs_started.err" $(alone_args "${dir#tests/rules/}" $jobs_started) -- "${all_cases[@]}" || code=$?
+		mapfile -t cases < <(alone_cases "${dir#tests/rules/}")
+		veslint_batched "$TMP/per-rule.$jobs_started.out" "$TMP/per-rule.$jobs_started.err" $(alone_args "${dir#tests/rules/}" $jobs_started) -- "${cases[@]}" || code=$?
 		echo "$code" > "$TMP/per-rule.$jobs_started.code"
 	) &
 	jobs_started=$((jobs_started + 1))
@@ -1427,7 +1451,8 @@ for ((n = 0; n < jobs_started; n++)); do
 	: > "$TMP/per-rule.$n.out"
 	: > "$TMP/per-rule.$n.err"
 	c=0
-	veslint_batched "$TMP/per-rule.$n.out" "$TMP/per-rule.$n.err" $(alone_args "${dir#tests/rules/}" $n) -- "${all_cases[@]}" || c=$?
+	mapfile -t cases < <(alone_cases "${dir#tests/rules/}")
+	veslint_batched "$TMP/per-rule.$n.out" "$TMP/per-rule.$n.err" $(alone_args "${dir#tests/rules/}" $n) -- "${cases[@]}" || c=$?
 	if run_failed "$c" "$TMP/per-rule.$n.err"; then
 		rerun_failed=1
 		echo "--rule ${dir#tests/rules/} failed twice (code $c):"
@@ -1631,7 +1656,7 @@ sandbox() {
 }
 
 expect_error "missing binary" "make deps" "$(sandbox missing)" app.ts
-expect_error "different version" "\`Version 7.1.0-beta\` was expected" "$(sandbox version-mismatch)" app.ts
+expect_error "different version" "\`Version 7.1.2\` was expected" "$(sandbox version-mismatch)" app.ts
 # The version check has the timeout of a request: a binary that never answers `--version`, or that
 # answers and does not exit, is killed (the check for fake tsgo processes below finds it otherwise).
 expect_error "timeout of a --version that never answers" "--version\` did not finish within" \
@@ -2022,19 +2047,19 @@ upstream_rules_of() { # plugin directory of tests/rules
 mapfile -t typescript_eslint_upstream < <(upstream_rules_of @typescript-eslint)
 mapfile -t seyfert_upstream < <(upstream_rules_of seyfert)
 # The rules of ESLint core (tests/rules/<rule>/upstream.json, from tests/lib/rules/<rule>.js of
-# ESLint 10.15.0): their JavaScript cases are linted as TypeScript in typescript-eslint's fixtures.
+# ESLint 10.17.0): their JavaScript cases are linted as TypeScript in typescript-eslint's fixtures.
 mapfile -t core_upstream < <(find tests/rules -mindepth 2 -maxdepth 2 -name upstream.json | sed -E 's|^tests/rules/(.*)/upstream\.json$|\1|' | sorted)
 # The rules of eslint-plugin-unicorn (tests/rules/unicorn/<rule>/upstream.json, from test/<rule>.js
-# of v79.0.0), the same way.
+# of v81.0.2), the same way.
 mapfile -t unicorn_upstream < <(upstream_rules_of unicorn)
 # The rules of @stylistic/eslint-plugin (tests/rules/@stylistic/<rule>/upstream.json, from
 # rules/<rule>/*.test.ts of eslint-stylistic v6.1.1), the same way.
 mapfile -t stylistic_upstream < <([[ -d tests/rules/@stylistic ]] && upstream_rules_of @stylistic)
 # The rules of eslint-plugin-perfectionist (tests/rules/perfectionist/<rule>/upstream.json, from
-# test/rules/<rule>.test.ts of v5.13.0), the same way.
+# test/rules/<rule>.test.ts of v5.14.0), the same way.
 mapfile -t perfectionist_upstream < <([[ -d tests/rules/perfectionist ]] && upstream_rules_of perfectionist)
 # The rules of @marcrock22/eslintcf (tests/rules/marcrock/<rule>/upstream.json, from
-# src/rules/__test__/<rule>.test.ts of MARCROCK22/eslintcf at 0c25278), the same way.
+# src/rules/__test__/<rule>.test.ts of MARCROCK22/eslintcf at v0.0.3), the same way.
 mapfile -t marcrock_upstream < <([[ -d tests/rules/marcrock ]] && upstream_rules_of marcrock)
 # The rules of @eslint-community/eslint-plugin-eslint-comments
 # (tests/rules/@eslint-community/eslint-comments/<rule>/upstream.json, from tests/lib/rules/<rule>.js of
@@ -2047,7 +2072,7 @@ mapfile -t promise_upstream < <([[ -d tests/rules/promise ]] && upstream_rules_o
 # tests/lib/rules/<rule>.ts of v3.3.3 and its snapshots), the same way.
 mapfile -t regexp_upstream < <([[ -d tests/rules/regexp ]] && upstream_rules_of regexp)
 # The rules of eslint-plugin-import-x (tests/rules/import-x/<rule>/upstream.json, from
-# test/rules/<rule>.spec.ts of v4.20.1), in the fixtures of tests/upstream/import-x/setup.sh.
+# test/rules/<rule>.spec.ts of v4.20.4), in the fixtures of tests/upstream/import-x/setup.sh.
 mapfile -t import_x_upstream < <([[ -d tests/rules/import-x ]] && upstream_rules_of import-x)
 # The rules of the React plugins (tests/rules/{react,react-hooks,jsx-a11y}/<rule>/upstream.json, from
 # eslint-plugin-react v7.37.5, eslint-plugin-react-hooks 7.1.1 and eslint-plugin-jsx-a11y v6.10.2),
@@ -2086,6 +2111,12 @@ if tests/upstream/seyfert/setup.sh "$TMP/upstream-seyfert" 2> "$TMP/upstream-sey
 	upstream_check "@slipher/eslint-plugin's own tests" "$TMP/upstream-seyfert" "$TMP/upstream-seyfert-configs" "${seyfert_upstream[@]}"
 else
 	echo "skip   @slipher/eslint-plugin's own tests: $(cat "$TMP/upstream-seyfert-setup.err")"
+fi
+# @eslint/css's own tests: each case is a file.css of an empty directory.
+mapfile -t css_upstream < <([[ -d tests/rules/css ]] && upstream_rules_of css)
+if [[ ${#css_upstream[@]} -gt 0 ]]; then
+	mkdir "$TMP/upstream-css"
+	upstream_check "@eslint/css's own tests" "$TMP/upstream-css" "$TMP/upstream-css-configs" "${css_upstream[@]}"
 fi
 if [[ ${#import_x_upstream[@]} -gt 0 ]]; then
 	if tests/upstream/import-x/setup.sh "$TMP/upstream-import-x" 2> "$TMP/upstream-import-x-setup.err"; then

@@ -1,6 +1,6 @@
 module rules
 
-// lib/utils/html-comments.ts of eslint-plugin-vue 10.12.1 (prefix `vhc_`): the HTML comments of
+// lib/utils/html-comments.ts of eslint-plugin-vue 10.14.0 (prefix `vhc_`): the HTML comments of
 // the template split into their parts (`<!--`, the decoration of the `exceptions`, the value, the
 // closing decoration and `-->`), for the html-comment-* rules. Offsets are bytes of the file.
 

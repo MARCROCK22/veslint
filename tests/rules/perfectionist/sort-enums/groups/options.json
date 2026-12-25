@@ -1,0 +1,1 @@
+[{"groups":["low",{"newlinesBetween":1},"unknown","docs"],"customGroups":[{"groupName":"low","elementValuePattern":"^[0-4]$"},{"groupName":"docs","elementNamePattern":"Doc$","type":"unsorted"}],"newlinesBetween":0,"sortByValue":"never"}]

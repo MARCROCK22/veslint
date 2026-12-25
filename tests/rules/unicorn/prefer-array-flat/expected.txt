@@ -7,5 +7,10 @@ tests/rules/unicorn/prefer-array-flat/cases.ts:15:12	unicorn/prefer-array-flat	p
 tests/rules/unicorn/prefer-array-flat/cases.ts:16:13	unicorn/prefer-array-flat	prefer-array-flat	Prefer `Array#flat()` over `_.flatten()` to flatten an array.
 tests/rules/unicorn/prefer-array-flat/cases.ts:48:12	unicorn/prefer-array-flat	prefer-array-flat	Prefer `Array#flat()` over `Array.prototype.concat()` to flatten an array.
 tests/rules/unicorn/prefer-array-flat/cases.ts:49:12	unicorn/prefer-array-flat	prefer-array-flat	Prefer `Array#flat()` over `Array#flatMap()` to flatten an array.
+tests/rules/unicorn/prefer-array-flat/cases.ts:53:23	unicorn/prefer-array-flat	prefer-array-flat	Prefer `Array#flat()` over `Array#flatMap()` to flatten an array.
+tests/rules/unicorn/prefer-array-flat/cases.ts:54:26	unicorn/prefer-array-flat	prefer-array-flat	Prefer `Array#flat()` over `Array#reduce()` to flatten an array.
+tests/rules/unicorn/prefer-array-flat/cases.ts:55:28	unicorn/prefer-array-flat	prefer-array-flat	Prefer `Array#flat()` over `Array#flatMap()` to flatten an array.
+tests/rules/unicorn/prefer-array-flat/cases.ts:56:30	unicorn/prefer-array-flat	prefer-array-flat	Prefer `Array#flat()` over `Array#reduce()` to flatten an array.
+tests/rules/unicorn/prefer-array-flat/cases.ts:57:23	unicorn/prefer-array-flat	prefer-array-flat	Prefer `Array#flat()` over `Array#flatMap()` to flatten an array.
 tests/rules/unicorn/prefer-array-flat/functions/cases.ts:6:12	unicorn/prefer-array-flat	prefer-array-flat	Prefer `Array#flat()` over `flattenDeep()` to flatten an array.
 tests/rules/unicorn/prefer-array-flat/functions/cases.ts:7:12	unicorn/prefer-array-flat	prefer-array-flat	Prefer `Array#flat()` over `utils.flat()` to flatten an array.

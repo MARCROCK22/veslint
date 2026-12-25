@@ -2,7 +2,7 @@ module main
 
 // The V side of tools/svelte_compile_diff.mjs: prints, for each .svelte file of a list, one JSON
 // line `{"path": …, "warnings": […], "error": …|null}` with what svelte_compiler gives for the
-// file as Svelte 5.56.0's compile(code, {generate: false}) would (positions as
+// file as Svelte 5.63.0's compile(code, {generate: false}) would (positions as
 // {line, column}: 1-based lines, 0-based UTF-16 columns).
 //
 //   svelte_compile_dump json <list>          the files named one per line in <list>

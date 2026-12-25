@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-duplicate-attr-inheritance` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-duplicate-attr-inheritance` rule of eslint-plugin-vue 10.14.0 (option
 // checkMultiRootNodes, default false): `v-bind="$attrs"` (a reference to `$attrs` no element
 // defines, in a v-bind without argument) while `inheritAttrs` is not set to a falsy literal by the
 // last Vue object or defineOptions of the script; unless checkMultiRootNodes, not when the

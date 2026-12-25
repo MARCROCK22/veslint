@@ -1,4 +1,4 @@
-{"rule": "vue/no-negated-condition", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-negated-condition.test.ts"],
+{"rule": "vue/no-negated-condition", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-negated-condition.test.ts"],
 "messages": {"unexpectedNegated":"Unexpected negated condition."},
 "cases": [
 {"id":"no-negated-condition/v0","kind":"valid","code":"\n      <template>\n        <div :class=\"foo ? 'baz' : 'bar'\" />\n      </template>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

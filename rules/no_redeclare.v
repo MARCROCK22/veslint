@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_kind, node_start }
 
-// Port of the `no-redeclare` rule of typescript-eslint 8.72.2 (its own version of ESLint's rule),
+// Port of the `no-redeclare` rule of typescript-eslint 8.77.0 (its own version of ESLint's rule),
 // with its options `builtinGlobals` and `ignoreDeclarationMerge`: the variables of the scopes of the
 // Program (global and module), of functions, blocks, loops and switches, with their definitions
 // from the scope tree and the ESTree types of their parents.
@@ -209,7 +209,7 @@ fn (mut c Checker) tsnr_declarations(root C.vt_node, t &estree.EsTree, tree &Sco
 // a colon (as many UTF-16 units as the name); without it, the first unit of the comment's value.
 fn (mut c Checker) tsnr_global_comment_locations(root C.vt_node, name string) map[int]int {
 	mut out := map[int]int{}
-	for comment in c.source_tokens(root).comments {
+	for comment in c.file_comments(root) {
 		if comment.kind != .block_comment {
 			continue
 		}

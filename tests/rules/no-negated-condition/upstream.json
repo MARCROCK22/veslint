@@ -1,4 +1,4 @@
-{"rule": "no-negated-condition", "upstream": "eslint v10.15.0", "files": ["tests/lib/rules/no-negated-condition.js"],
+{"rule": "no-negated-condition", "upstream": "eslint v10.17.0", "files": ["tests/lib/rules/no-negated-condition.js"],
 "messages": {"unexpectedNegated":"Unexpected negated condition."},
 "cases": [
 {"id":"no-negated-condition/v0","kind":"valid","code":"if (a) {}","file":"file.ts","tsconfig":null},

@@ -1,0 +1,45 @@
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:7:34	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	173	181		end	7	40
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:8:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	213	222		end	8	38
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:9:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	254	271		end	9	46
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:10:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	303	311		end	10	37
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:11:32	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	344	354		end	11	38
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:12:39	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	386	402	 /* a */	end	12	45
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:13:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	434	442		end	13	37
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:15:3	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	482	497	 // c\n	end	15	9
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:16:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	529	544		end	16	44
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:17:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	576	598		end	17	51
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:18:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	630	655		end	18	54
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:19:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	687	713		end	19	55
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:20:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	745	774		end	20	58
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:22:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	871	886		end	22	44
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:23:31	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	918	926		end	23	37
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:32:33	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	1267	1286		end	32	50
+tests/rules/unicorn/consistent-json-file-read/buffer/cases.ts:33:35	unicorn/consistent-json-file-read	consistent-json-file-read/buffer	Prefer reading the JSON file as a buffer.	fix	1322	1330		end	33	41
+tests/rules/unicorn/consistent-json-file-read/cases.ts:13:12	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	410	410	, 'utf8'	end	13	33
+tests/rules/unicorn/consistent-json-file-read/cases.ts:14:12	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	447	447	, 'utf8'	end	14	35
+tests/rules/unicorn/consistent-json-file-read/cases.ts:15:12	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	483	483	 'utf8'	end	15	34
+tests/rules/unicorn/consistent-json-file-read/cases.ts:16:12	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	529	529	 'utf8'	end	16	44
+tests/rules/unicorn/consistent-json-file-read/cases.ts:17:12	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	567	567	, 'utf8'	end	17	36
+tests/rules/unicorn/consistent-json-file-read/cases.ts:18:12	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	599	599	, 'utf8'	end	18	30
+tests/rules/unicorn/consistent-json-file-read/cases.ts:20:18	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	668	668	, 'utf8'	end	20	41
+tests/rules/unicorn/consistent-json-file-read/cases.ts:21:18	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	698	698	, 'utf8'	end	21	28
+tests/rules/unicorn/consistent-json-file-read/cases.ts:23:24	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	784	784	, 'utf8'	end	23	50
+tests/rules/unicorn/consistent-json-file-read/cases.ts:24:12	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	816	816	, 'utf8'	end	24	30
+tests/rules/unicorn/consistent-json-file-read/cases.ts:27:34	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	897	901	'utf8'	end	27	38
+tests/rules/unicorn/consistent-json-file-read/cases.ts:28:34	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	938	947	'utf8'	end	28	43
+tests/rules/unicorn/consistent-json-file-read/cases.ts:29:34	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	984	991	'utf8'	end	29	41
+tests/rules/unicorn/consistent-json-file-read/cases.ts:30:34	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	1028	1046	'utf8'	end	30	52
+tests/rules/unicorn/consistent-json-file-read/cases.ts:31:34	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	1083	1106	'utf8'	end	31	57
+tests/rules/unicorn/consistent-json-file-read/cases.ts:32:34	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	end	32	60
+tests/rules/unicorn/consistent-json-file-read/cases.ts:33:34	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	1206	1213	'utf8'	end	33	41
+tests/rules/unicorn/consistent-json-file-read/cases.ts:53:16	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	1947	1947	, 'utf8'	end	53	37
+tests/rules/unicorn/consistent-json-file-read/cases.ts:60:15	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	2088	2088	, 'utf8'	end	60	36
+tests/rules/unicorn/consistent-json-file-read/cases.ts:64:19	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	2178	2178	, 'utf8'	end	64	42
+tests/rules/unicorn/consistent-json-file-read/cases.ts:82:36	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	2679	2684	'utf8'	end	82	41
+tests/rules/unicorn/consistent-json-file-read/svelte/cases.svelte:3:52	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	136	136	, 'utf8'	end	3	70
+tests/rules/unicorn/consistent-json-file-read/svelte/cases.svelte:8:18	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	249	249	, 'utf8'	end	8	36
+tests/rules/unicorn/consistent-json-file-read/svelte/cases.svelte:10:26	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	329	329	, 'utf8'	end	10	44
+tests/rules/unicorn/consistent-json-file-read/svelte/cases.svelte:13:43	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	385	389	'utf8'	end	13	47
+tests/rules/unicorn/consistent-json-file-read/svelte/cases.svelte:13:70	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	429	429	, 'utf8'	end	13	88
+tests/rules/unicorn/consistent-json-file-read/vue/cases.vue:3:93	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	168	168	, 'utf8'	end	3	111
+tests/rules/unicorn/consistent-json-file-read/vue/cases.vue:8:16	unicorn/consistent-json-file-read	consistent-json-file-read/string	Prefer reading the JSON file as a string.	fix	263	263	, 'utf8'	end	8	34

@@ -5,7 +5,7 @@ import json2
 import math
 import time
 
-// Port of the `import-x/no-cycle` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/no-cycle` rule of eslint-plugin-import-x 4.20.4, with its options.
 
 const ix_no_cycle_messages = {
 	'cycle':       'Dependency cycle detected'

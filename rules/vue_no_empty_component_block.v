@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-empty-component-block` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/no-empty-component-block` rule of eslint-plugin-vue 10.14.0 (no options): a
 // top-level `<template>`, `<script>` or `<style>` without content (or only white space) and
 // without a non-empty `src`, with the fix that removes it.
 

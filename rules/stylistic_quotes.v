@@ -134,7 +134,7 @@ fn (c &Checker) squo_check_template(t &estree.EsTree, tokens &SourceTokens, node
 	}
 	// A template literal is not a directive, but the fix could make it one.
 	parent := t.nodes[node].parent
-	has_fix := !(squo_is_top_level_expression_statement(t, parent)
+	has_fix := !(c.squo_is_top_level_expression_statement(t, parent)
 		&& !c.squo_is_parenthesised(t, tokens, node))
 	findings << Finding{
 		stmt:       c.position_range(t.nodes[node].start, t.nodes[node].end)
@@ -168,8 +168,9 @@ fn (c &Checker) squo_is_parenthesised(t &estree.EsTree, tokens &SourceTokens, no
 		&& c.token_is(next, ')') && next.start >= t.nodes[node].end
 }
 
-// squo_is_top_level_expression_statement ports isTopLevelExpressionStatement.
-fn squo_is_top_level_expression_statement(t &estree.EsTree, node int) bool {
+// squo_is_top_level_expression_statement ports isTopLevelExpressionStatement: a statement of the
+// script of a .svelte file is in a SvelteScriptElement, not in the Program.
+fn (c &Checker) squo_is_top_level_expression_statement(t &estree.EsTree, node int) bool {
 	if node < 0 || t.typ(node) != .expression_statement {
 		return false
 	}
@@ -178,7 +179,7 @@ fn squo_is_top_level_expression_statement(t &estree.EsTree, node int) bool {
 		return false
 	}
 	if t.typ(parent) == .program {
-		return true
+		return !c.is_svelte()
 	}
 	if t.typ(parent) != .block_statement {
 		return false
@@ -201,7 +202,7 @@ fn (c &Checker) squo_is_directive(t &estree.EsTree, tokens &SourceTokens, node i
 // squo_is_in_or_just_after_directive_prologue ports isExpressionInOrJustAfterDirectivePrologue.
 fn (c &Checker) squo_is_in_or_just_after_directive_prologue(t &estree.EsTree, tokens &SourceTokens, node int) bool {
 	parent := t.nodes[node].parent
-	if parent < 0 || !squo_is_top_level_expression_statement(t, parent) {
+	if parent < 0 || !c.squo_is_top_level_expression_statement(t, parent) {
 		return false
 	}
 	block := t.nodes[parent].parent

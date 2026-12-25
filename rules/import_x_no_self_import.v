@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `import-x/no-self-import` rule of eslint-plugin-import-x 4.20.1.
+// Port of the `import-x/no-self-import` rule of eslint-plugin-import-x 4.20.4.
 
 const ix_no_self_import_messages = {
 	'self':  'Module imports itself.'

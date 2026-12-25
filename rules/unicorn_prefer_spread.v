@@ -7,7 +7,7 @@ import treesitter
 import time
 import tsgo { TypeResponse }
 
-// Port of the `unicorn/prefer-spread` rule of eslint-plugin-unicorn 79.0.0 (it has no options),
+// Port of the `unicorn/prefer-spread` rule of eslint-plugin-unicorn 81.0.2 (it has no options),
 // with its fixes and suggestions, and of the helpers it imports from rules/shared/
 // (array-concat-in-loop.js, array-range.js, buffer-reference.js, for-of-collection-loop.js and
 // typed-array.js). Like unicorn, it reads TypeScript's types (here tsgo's) only when the parser
@@ -34,7 +34,10 @@ const upsp_unknown = -1
 
 const upsp_ignored_slice_callee = ['arrayBuffer', 'blob', 'buffer', 'file', 'this']
 const upsp_array_type_names = ['Array', 'ReadonlyArray']
-const upsp_known_non_array_type_names = ['ApolloLink', 'Buffer']
+const upsp_known_non_array_type_names = ['ApolloLink', 'Buffer', 'Int8Array', 'Uint8Array',
+	'Uint8ClampedArray', 'Int16Array', 'Uint16Array', 'Int32Array', 'Uint32Array', 'Float16Array',
+	'Float32Array', 'Float64Array', 'BigInt64Array', 'BigUint64Array', 'ArrayBuffer',
+	'SharedArrayBuffer']
 const upsp_non_array_factory_names = ['String', 'Number', 'Boolean', 'BigInt', 'RegExp']
 const upsp_unknown_type_names = ['any', 'error', 'unknown']
 const upsp_type_annotation_expression_types = [estree.NodeType.ts_as_expression, .ts_type_assertion,
@@ -88,9 +91,6 @@ fn (mut c Checker) lint_unicorn_prefer_spread(root C.vt_node, abs_path string, m
 			findings << f
 		}
 		if f := c.upsp_slice(mut ctx, node) {
-			findings << f
-		}
-		if f := c.upsp_to_spliced(mut ctx, node) {
 			findings << f
 		}
 	}
@@ -555,6 +555,108 @@ fn upsp_is_non_iterable_construction(t &estree.EsTree, node int) bool {
 	return upsp_name(t, callee) in upsp_non_iterable_constructors
 }
 
+// upsp_has_non_iterable_member ports hasNonIterableMember: a member of the type has indexes and a
+// `length` but no iterator. `iterator` is the name of the property of the iterator symbol.
+fn (mut c Checker) upsp_has_non_iterable_member(typ TypeResponse, iterator string) !bool {
+	if typ.flags & type_flag_union != 0 {
+		for member in c.members_of(typ)! {
+			if c.upsp_has_non_iterable_member(member, iterator)! {
+				return true
+			}
+		}
+		return false
+	}
+	if unc_is_type_parameter_type(typ) {
+		constraint := c.base_constraint(typ)!
+		return !constraint.is_null() && constraint.id != typ.id
+			&& c.upsp_has_non_iterable_member(constraint, iterator)!
+	}
+	if c.number_index_type(typ)!.is_null() || c.property(typ, 'length')!.is_null() {
+		return false
+	}
+	property := c.property_in_list(typ, iterator)!
+	return property.is_null() || unc_is_optional_symbol(property)
+		|| c.signatures_of(c.symbol_type(property.id)!, signature_kind_call)!.len == 0
+}
+
+// upsp_is_non_iterable_by_type is the part of isNonIterableArrayLike that reads the types, none
+// without them or without the iterator symbol of the standard library.
+fn (mut c Checker) upsp_is_non_iterable_by_type(ctx &UnCtx, node int) ?bool {
+	typ := c.un_ts_type(ctx, node)?
+	iterator := c.well_known_property_name('iterator') or { return none }
+	string_type := c.intrinsic('getStringType') or { return none }
+	in_string := c.property_in_list(string_type, iterator) or { return none }
+	if in_string.is_null() {
+		return none
+	}
+	return c.upsp_has_non_iterable_member(typ, iterator) or { return none }
+}
+
+// upsp_is_non_iterable_array_like ports isNonIterableArrayLike: an `ArrayLike`, which
+// `Array.from()` accepts and a spread does not.
+fn (mut c Checker) upsp_is_non_iterable_array_like(mut ctx UnCtx, node int) bool {
+	if by_type := c.upsp_is_non_iterable_by_type(ctx, node) {
+		return by_type
+	}
+	t := ctx.t
+	mut annotation := -1
+	assertion := unb_type_assertion(t, node, false)
+	if assertion >= 0 {
+		annotation = t.node(assertion, .type_annotation) or { -1 }
+	}
+	if annotation < 0 {
+		annotation = c.upsp_declared_annotation(ctx, un_unwrap_chain_and_ts_expression(t, node))
+	}
+	if annotation < 0 {
+		return false
+	}
+	members := if t.typ(annotation) == .ts_union_type {
+		t.list(annotation, .types) or { []int{} }
+	} else {
+		[annotation]
+	}
+	return members.any(t.typ(it) == .ts_type_reference
+		&& upsp_is_identifier_named(t, t.node(it, .type_name) or { -1 }, 'ArrayLike'))
+}
+
+// upsp_declared_annotation is the type written at the first definition of the variable an
+// identifier refers to, -1 for none.
+fn (mut c Checker) upsp_declared_annotation(ctx &UnCtx, node int) int {
+	t := ctx.t
+	if t.typ(node) != .identifier {
+		return -1
+	}
+	tree := c.scope_tree(ctx.root)
+	reference := unc_identifier_reference(tree, t.ts_node(node) or { return -1 }, c.un_scope_of(ctx,
+		node))
+	if reference < 0 || tree.references[reference].resolved < 0 {
+		return -1
+	}
+	defs := tree.variables[tree.references[reference].resolved].defs
+	if defs.len == 0 {
+		return -1
+	}
+	name := c.es_index_of(t, defs[0].name) or { return -1 }
+	annotation := t.node(name, .type_annotation) or { return -1 }
+	return t.node(annotation, .type_annotation) or { -1 }
+}
+
+// upsp_should_skip_array_from_source ports shouldSkipArrayFromSource: what `Array.from()` accepts
+// and a spread does not.
+fn (mut c Checker) upsp_should_skip_array_from_source(mut ctx UnCtx, node int) bool {
+	t := ctx.t
+	expression := un_unwrap_chain_and_ts_expression(t, node)
+	source := un_unwrap_chain_and_ts_expression(t, c.un_const_initializer(ctx.root, t, expression) or {
+		expression
+	})
+	// `Array.from({length})`; `Array.from(5)` is `[]` but `[...5]` throws, only a string is a known
+	// iterable; `Array.from(new ArrayBuffer(8))` is `[]` but `[...new ArrayBuffer(8)]` throws.
+	return t.typ(source) == .object_expression
+		|| (t.typ(source) == .literal && t.get(source, .value) !is string)
+		|| upsp_is_non_iterable_construction(t, source)
+		|| c.upsp_is_non_iterable_array_like(mut ctx, node)
+}
+
 // upsp_is_method_named ports isMethodNamed: `foo.name(…)`.
 fn upsp_is_method_named(t &estree.EsTree, node int, name string) bool {
 	if t.typ(node) != .call_expression {
@@ -568,9 +670,7 @@ fn upsp_is_method_named(t &estree.EsTree, node int, name string) bool {
 // upsp_is_not_array ports isNotArray.
 fn (mut c Checker) upsp_is_not_array(mut ctx UnCtx, node int) bool {
 	t := ctx.t
-	// `super` is not a value, `[...super]` does not parse.
-	if t.typ(node) in [.template_literal, .literal, .binary_expression, .super]
-		|| upsp_is_class_name(t, node) || upsp_is_method_named(t, node, 'join') {
+	if t.typ(node) in [.template_literal, .literal, .binary_expression] || upsp_is_class_name(t, node) || upsp_is_method_named(t, node, 'join') {
 		return true
 	}
 	value := c.un_static_value_if_no_side_effects(mut ctx, node) or { return false }
@@ -650,10 +750,9 @@ fn (mut c Checker) upsp_is_known_non_array_call(mut ctx UnCtx, node int) bool {
 }
 
 // upsp_is_known_non_array_construction ports isKnownNonArrayConstruction: `new Foo()` other than
-// `new Array()`, written or bound to a `const` (one level).
-fn (mut c Checker) upsp_is_known_non_array_construction(mut ctx UnCtx, from int) bool {
+// `new Array()`.
+fn (mut c Checker) upsp_is_known_non_array_construction(mut ctx UnCtx, node int) bool {
 	t := ctx.t
-	node := c.un_const_initializer(ctx.root, t, from) or { from }
 	if node < 0 || t.typ(node) != .new_expression {
 		return false
 	}
@@ -813,11 +912,17 @@ fn (mut c Checker) upsp_syntactic_receiver_array_state(mut ctx UnCtx, node int) 
 	if upsp_is_array_literal(t, node) || c.upsp_is_array_constructor_call(mut ctx, node) {
 		return upsp_yes
 	}
+	// A receiver written as a variable is as non-array as the expression it was bound to. Only one
+	// level is resolved, as `const a = a` would otherwise never end.
+	value := un_unwrap_chain_and_ts_expression(t, c.un_const_initializer(ctx.root, t, node) or {
+		node
+	})
 	if c.upsp_is_not_array(mut ctx, node)
 		|| t.typ(node) in [.object_expression, .function_expression, .arrow_function_expression,
 			.class_expression]
-		|| c.upsp_is_known_non_array_call(mut ctx, node)
-		|| c.upsp_is_known_non_array_construction(mut ctx, node)
+		|| c.upsp_is_known_non_array_call(mut ctx, value)
+		|| c.upsp_is_known_non_array_construction(mut ctx, value)
+		|| upsp_is_typed_array_construction(t, value)
 		|| c.upsp_is_not_array_by_array_is_array_test(mut ctx, node) {
 		return upsp_no
 	}
@@ -1144,9 +1249,13 @@ fn (mut c Checker) upsp_type_array_state(typ TypeResponse, depth int) int {
 	}
 }
 
-// upsp_concat_receiver_array_state ports getConcatReceiverArrayState: the types, then the type
+// upsp_receiver_array_state ports getReceiverArrayState: the types, then the type
 // annotations, then the syntax.
-fn (mut c Checker) upsp_concat_receiver_array_state(mut ctx UnCtx, node int) int {
+fn (mut c Checker) upsp_receiver_array_state(mut ctx UnCtx, node int) int {
+	// `super` cannot be used as a spread operand, even when its type is an array.
+	if ctx.t.typ(node) == .super {
+		return upsp_no
+	}
 	if typ := c.un_ts_type(ctx, node) {
 		state := c.upsp_type_array_state(typ, 0)
 		if state != upsp_unknown {
@@ -1391,7 +1500,7 @@ fn (mut c Checker) upsp_for_of_iterable_node(mut ctx UnCtx, node int, array_name
 		return -1
 	}
 	object := t.node(t.node(right, .callee) or { return -1 }, .object) or { return -1 }
-	if c.upsp_concat_receiver_array_state(mut ctx, object) != upsp_yes
+	if c.upsp_receiver_array_state(mut ctx, object) != upsp_yes
 		|| t.typ(expression) != .assignment_expression
 		|| (t.string_of(expression, .operator) or { '' }) != '=' {
 		return -1
@@ -1514,16 +1623,8 @@ fn (mut c Checker) upsp_array_from(mut ctx UnCtx, node int) ?Finding {
 		return none
 	}
 	first := upsp_arguments(t, node)[0]
-	// `Array.from({length})`
-	if t.typ(first) == .object_expression || c.upsp_has_array_range_length(mut ctx, first) {
-		return none
-	}
-	// `Array.from(5)` is `[]` but `[...5]` throws: only a string is a known iterable.
-	if t.typ(first) == .literal && t.get(first, .value) !is string {
-		return none
-	}
-	// `Array.from(new ArrayBuffer(8))` is `[]` but `[...new ArrayBuffer(8)]` throws.
-	if upsp_is_non_iterable_construction(t, first)
+	if c.upsp_should_skip_array_from_source(mut ctx, first)
+		|| c.upsp_has_array_range_length(mut ctx, first)
 		|| upsp_is_prefer_iterator_concat_array_literal(t, first) {
 		return none
 	}
@@ -1612,7 +1713,7 @@ fn (mut c Checker) upsp_concat(mut ctx UnCtx, node int) ?Finding {
 	callee := t.node(node, .callee)?
 	object := t.node(callee, .object)?
 	arguments := upsp_arguments(t, node)
-	receiver_state := c.upsp_concat_receiver_array_state(mut ctx, object)
+	receiver_state := c.upsp_receiver_array_state(mut ctx, object)
 	if receiver_state == upsp_no {
 		return none
 	}
@@ -1715,13 +1816,11 @@ fn (mut c Checker) upsp_concat(mut ctx UnCtx, node int) ?Finding {
 	return finding
 }
 
-// upsp_slice is the listener of `array.slice()`.
+// upsp_slice is the listener of `array.slice()`, `array.slice(0)` and `array.toSpliced()`.
 fn (mut c Checker) upsp_slice(mut ctx UnCtx, node int) ?Finding {
 	t := ctx.t
-	tokens := ctx.tokens
 	if !un_is_method_call(t, node,
-		methods:           ['slice']
-		minimum_arguments: 0
+		methods:           ['slice', 'toSpliced']
 		maximum_arguments: 1
 		optional_call:     false
 		optional_member:   false
@@ -1730,24 +1829,23 @@ fn (mut c Checker) upsp_slice(mut ctx UnCtx, node int) ?Finding {
 	}
 	callee := t.node(node, .callee)?
 	object := t.node(callee, .object)?
-	if upsp_is_array_literal(t, object)
-		|| c.un_has_unparenthesized_optional_chain_element(t, tokens, object) {
-		return none
-	}
-	// `.slice()` only exists on an array: a receiver known not to be one cannot be sliced.
-	if un_is_node_matches(t, object, upsp_ignored_slice_callee) || c.upsp_is_not_array(mut ctx, object)
-		|| c.upsp_is_known_non_array_construction(mut ctx, object) {
-		return none
-	}
-	// Spreading a TypedArray or ArrayBuffer construction fails or changes the type.
-	if upsp_is_typed_array_construction(t, object) {
-		return none
-	}
+	is_slice := upsp_name(t, t.node(callee, .property)?) == 'slice'
 	arguments := upsp_arguments(t, node)
-	if arguments.len > 0 && !unb_is_number_literal_of(t, arguments[0], 0) {
+	if (arguments.len > 0 && (!is_slice || !unb_is_number_literal_of(t, arguments[0], 0)))
+		|| upsp_is_array_literal(t, object)
+		|| c.un_has_unparenthesized_optional_chain_element(t, ctx.tokens, object)
+		|| un_is_node_matches(t, object, upsp_ignored_slice_callee) {
 		return none
 	}
-	return c.upsp_method_problem(mut ctx, node, callee, object, 'array-slice')
+	// Other methods with the same name, such as `String#slice()`, do not return arrays.
+	if c.upsp_receiver_array_state(mut ctx, object) == upsp_no {
+		return none
+	}
+	return c.upsp_method_problem(mut ctx, node, callee, object, if is_slice {
+		'array-slice'
+	} else {
+		'array-to-spliced'
+	})
 }
 
 // upsp_method_problem is the problem of `.slice()` and `.toSpliced()`, with the fix or
@@ -1767,29 +1865,4 @@ fn (mut c Checker) upsp_method_problem(mut ctx UnCtx, node int, callee int, obje
 	}
 	return c.upsp_spread_fix(mut ctx, finding, node, c.upsp_method_call_to_spread(mut ctx, node),
 		object)
-}
-
-// upsp_to_spliced is the listener of `array.toSpliced()`.
-fn (mut c Checker) upsp_to_spliced(mut ctx UnCtx, node int) ?Finding {
-	t := ctx.t
-	tokens := ctx.tokens
-	if !un_is_method_call(t, node,
-		methods:          ['toSpliced']
-		arguments_length: 0
-		optional_call:    false
-		optional_member:  false
-	) {
-		return none
-	}
-	callee := t.node(node, .callee)?
-	object := t.node(callee, .object)?
-	// The same hazard as `Array#slice()`.
-	if t.typ(object) == .array_expression || upsp_is_typed_array_construction(t, object)
-		|| un_is_node_matches(t, object, upsp_ignored_slice_callee)
-		|| c.upsp_is_not_array(mut ctx, object)
-		|| c.upsp_is_known_non_array_construction(mut ctx, object)
-		|| c.un_has_unparenthesized_optional_chain_element(t, tokens, object) {
-		return none
-	}
-	return c.upsp_method_problem(mut ctx, node, callee, object, 'array-to-spliced')
 }

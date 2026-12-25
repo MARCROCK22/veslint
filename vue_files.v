@@ -114,7 +114,8 @@ fn include_twins(mut client tsgo.Client, twins map[string][]string) ![]string {
 fn vue_report_positions(doc &vue.Document, findings []rules.Finding, ends bool) ([]offsets.DisplayPos, []offsets.DisplayPos) {
 	mut starts := []offsets.DisplayPos{cap: findings.len}
 	mut end_positions := []offsets.DisplayPos{}
-	text_located := findings.filter(it.text_loc || it.text_loc_start || it.text_loc_end)
+	text_located := findings.filter(!it.line_loc
+		&& (it.text_loc || it.text_loc_start || it.text_loc_end))
 	mut text_starts := []offsets.DisplayPos{}
 	mut text_ends := []offsets.DisplayPos{}
 	if text_located.len > 0 {

@@ -30,3 +30,5 @@ tests/rules/unicorn/prefer-object-from-entries/functions/cases.ts:7:1	unicorn/pr
 tests/rules/unicorn/prefer-object-from-entries/functions/cases.ts:10:1	unicorn/prefer-object-from-entries	function	Prefer `Object.fromEntries()` over `_.fromPairs()`.
 tests/rules/unicorn/prefer-object-from-entries/functions/cases.ts:10:1	unicorn/prefer-object-from-entries	function	Prefer `Object.fromEntries()` over `_.fromPairs()`.
 tests/rules/unicorn/prefer-object-from-entries/functions/cases.ts:18:10	unicorn/prefer-object-from-entries	function	Prefer `Object.fromEntries()` over `this.toObject()`.
+tests/rules/unicorn/prefer-object-from-entries/svelte/cases.svelte:4:3	unicorn/prefer-object-from-entries	loop	Prefer `Object.fromEntries()` over a `for-of` loop.
+tests/rules/unicorn/prefer-object-from-entries/svelte/cases.svelte:14:3	unicorn/prefer-object-from-entries	loop	Prefer `Object.fromEntries()` over a `for-of` loop.

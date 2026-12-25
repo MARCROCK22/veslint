@@ -1,8 +1,8 @@
-// Stands in for tests/eslint-compat.ts of eslint-plugin-vue v10.12.1 while
+// Stands in for tests/eslint-compat.ts of eslint-plugin-vue v10.14.0 while
 // tools/gen_upstream_cases.mjs loads its test files. Upstream that module hands out
 // eslint-compat-utils' RuleTester, ESLint and Linter, which with ESLint 10 are ESLint's own classes:
 // here RuleTester.run records the cases instead of running them, and ESLint and Linter are the real
-// classes of build/upstream/vue-deps (ESLint 10.15.0), which also record what they lint while
+// classes of build/upstream/vue-deps (ESLint 10.17.0), which also record what they lint while
 // `globalThis.__veslintLints` is an array (the `it` blocks of comment-directive, block-order and
 // no-unused-properties lint with them, and the generator runs those blocks for real).
 import path from 'node:path';

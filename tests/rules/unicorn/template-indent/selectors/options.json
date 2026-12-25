@@ -1,0 +1,1 @@
+[{"selectors": ["CallExpression > TemplateLiteral", "VariableDeclarator > ArrayExpression > *", "Property[key.name=\"a\"] > .value", "CallExpression > TemplateLiteral.arguments"], "tags": [], "functions": [], "comments": []}]

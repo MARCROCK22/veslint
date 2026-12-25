@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/mustache-interpolation-spacing` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/mustache-interpolation-spacing` rule of eslint-plugin-vue 10.14.0 (option
 // "always", the default, or "never"): the space after `{{` and before `}}` of a mustache with an
 // expression (the next and previous tokens, comments included), fixed.
 

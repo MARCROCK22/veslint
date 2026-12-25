@@ -1,4 +1,4 @@
-{"rule": "import-x/no-restricted-paths", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-restricted-paths.spec.ts"],
+{"rule": "import-x/no-restricted-paths", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-restricted-paths.spec.ts"],
 "messages": {"path":"Restricted path exceptions must be descendants of the configured `from` path for that zone.","mixedGlob":"Restricted path `from` must contain either only glob patterns or none","glob":"Restricted path exceptions must be glob patterns when `from` contains glob patterns","zone":"Unexpected path \"{{importPath}}\" imported in restricted zone.{{extra}}"},
 "cases": [
 {"id":"import-x/no-restricted-paths/r1/v0","kind":"valid","code":"import a from \"../client/a.js\"","options":[{"zones":[{"target":"./test/fixtures/restricted-paths/server","from":"./test/fixtures/restricted-paths/other"}]}],"file":"repo/test/fixtures/restricted-paths/server/b.ts","tsconfig":null,"filename":"repo/test/fixtures/restricted-paths/server/b.js"},

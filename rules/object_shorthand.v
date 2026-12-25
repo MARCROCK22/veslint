@@ -5,7 +5,7 @@ import jsregexp
 import time
 import treesitter { named_children, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `object-shorthand` rule of ESLint 10.15.0, with its options and its fixes.
+// Port of the `object-shorthand` rule of ESLint 10.17.0, with its options and its fixes.
 
 const os_messages = {
 	'expectedAllPropertiesShorthanded': 'Expected shorthand for all properties.'
@@ -65,7 +65,7 @@ fn (mut c Checker) lint_object_shorthand(root C.vt_node, abs_path string, mut st
 			methods_with_super[node_key(method)] = true
 		}
 	}
-	for object in c.nodes_of_kinds(root, ['object'], []) {
+	for object in c.nodes_of_kinds(root, ['object'], []).filter(!is_import_attributes(it)) {
 		stats.checked++
 		properties := named_children(object).filter(node_kind(it) in ['pair', 'method_definition',
 			'shorthand_property_identifier', 'spread_element'])

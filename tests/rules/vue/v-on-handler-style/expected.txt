@@ -16,7 +16,7 @@ tests/rules/vue/v-on-handler-style/inline-function/cases.vue:4:21	vue/v-on-handl
 tests/rules/vue/v-on-handler-style/inline-function/cases.vue:5:21	vue/v-on-handler-style	preferInlineFunctionOverInline	Prefer inline function over inline handler in v-on.
 tests/rules/vue/v-on-handler-style/inline-function/cases.vue:6:21	vue/v-on-handler-style	preferInlineFunctionOverInline	Prefer inline function over inline handler in v-on.
 tests/rules/vue/v-on-handler-style/inline-function/cases.vue:7:21	vue/v-on-handler-style	preferInlineFunctionOverMethod	Prefer inline function over method handler in v-on.
-tests/rules/vue/v-on-handler-style/inline-function/cases.vue:11:21	vue/v-on-handler-style	preferInlineFunctionOverInline	Prefer inline function over inline handler in v-on.
+tests/rules/vue/v-on-handler-style/inline-function/cases.vue:11:21	vue/v-on-handler-style	preferInlineFunctionOverInlineWithEvent	Prefer inline function over inline handler in v-on. Note that `$event` must be replaced with a parameter of the inline function.
 tests/rules/vue/v-on-handler-style/inline-function/cases.vue:12:21	vue/v-on-handler-style	preferInlineFunctionOverInline	Prefer inline function over inline handler in v-on.
 tests/rules/vue/v-on-handler-style/inline-function/cases.vue:13:49	vue/v-on-handler-style	preferInlineFunctionOverInline	Prefer inline function over inline handler in v-on.
 tests/rules/vue/v-on-handler-style/inline-function/cases.vue:14:21	vue/v-on-handler-style	preferInlineFunctionOverInline	Prefer inline function over inline handler in v-on.
@@ -38,3 +38,51 @@ tests/rules/vue/v-on-handler-style/method-inline/cases.vue:12:21	vue/v-on-handle
 tests/rules/vue/v-on-handler-style/method-inline/cases.vue:13:75	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
 tests/rules/vue/v-on-handler-style/method-inline/cases.vue:14:21	vue/v-on-handler-style	preferMethodOverInline	Prefer method handler over inline handler in v-on.
 tests/rules/vue/v-on-handler-style/method-inline/cases.vue:15:21	vue/v-on-handler-style	preferMethodOverInlineWithoutIdCall	Prefer method handler over inline handler in v-on. Note that you may need to create a new method.
+tests/rules/vue/v-on-handler-style/v10-14-comment/cases.vue:3:16	vue/v-on-handler-style	preferInlineOverMethod	Prefer inline handler over method handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-comment/cases.vue:5:16	vue/v-on-handler-style	preferInlineFunctionOverInlineWithEvent	Prefer inline function over inline handler in v-on. Note that `$event` must be replaced with a parameter of the inline function.
+tests/rules/vue/v-on-handler-style/v10-14-comment/cases.vue:6:16	vue/v-on-handler-style	preferInlineFunctionOverInlineWithEvent	Prefer inline function over inline handler in v-on. Note that `$event` must be replaced with a parameter of the inline function.
+tests/rules/vue/v-on-handler-style/v10-14-comment/cases.vue:7:16	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-comment/cases.vue:13:16	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-comment/cases.vue:14:16	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-function/cases.vue:3:16	vue/v-on-handler-style	preferInlineFunctionOverMethod	Prefer inline function over method handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-function/cases.vue:4:16	vue/v-on-handler-style	preferInlineFunctionOverInline	Prefer inline function over inline handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-function/cases.vue:5:16	vue/v-on-handler-style	preferInlineFunctionOverInlineWithEvent	Prefer inline function over inline handler in v-on. Note that `$event` must be replaced with a parameter of the inline function.
+tests/rules/vue/v-on-handler-style/v10-14-function/cases.vue:6:16	vue/v-on-handler-style	preferInlineFunctionOverInlineWithEvent	Prefer inline function over inline handler in v-on. Note that `$event` must be replaced with a parameter of the inline function.
+tests/rules/vue/v-on-handler-style/v10-14-function/cases.vue:11:16	vue/v-on-handler-style	preferInlineFunctionOverInline	Prefer inline function over inline handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-function/cases.vue:15:16	vue/v-on-handler-style	preferInlineFunctionOverInline	Prefer inline function over inline handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-inline-function/cases.vue:3:16	vue/v-on-handler-style	preferInlineOverMethod	Prefer inline handler over method handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-inline-function/cases.vue:5:16	vue/v-on-handler-style	preferInlineFunctionOverInlineWithEvent	Prefer inline function over inline handler in v-on. Note that `$event` must be replaced with a parameter of the inline function.
+tests/rules/vue/v-on-handler-style/v10-14-inline-function/cases.vue:6:16	vue/v-on-handler-style	preferInlineFunctionOverInlineWithEvent	Prefer inline function over inline handler in v-on. Note that `$event` must be replaced with a parameter of the inline function.
+tests/rules/vue/v-on-handler-style/v10-14-inline-function/cases.vue:7:16	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-inline-function/cases.vue:13:16	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-inline-function/cases.vue:14:16	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-inline/cases.vue:3:16	vue/v-on-handler-style	preferInlineOverMethod	Prefer inline handler over method handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-inline/cases.vue:7:16	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-inline/cases.vue:8:16	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-inline/cases.vue:9:16	vue/v-on-handler-style	preferInlineOverInlineFunctionWithMultipleParams	Prefer inline handler over inline function in v-on. Note that the custom event must be changed to a single payload.
+tests/rules/vue/v-on-handler-style/v10-14-inline/cases.vue:13:16	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-inline/cases.vue:14:16	vue/v-on-handler-style	preferInlineOverInlineFunction	Prefer inline handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:4:16	vue/v-on-handler-style	preferMethodOverInline	Prefer method handler over inline handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:5:16	vue/v-on-handler-style	preferMethodOverInline	Prefer method handler over inline handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:6:16	vue/v-on-handler-style	preferMethodOverInlineWithoutIdCall	Prefer method handler over inline handler in v-on. Note that you may need to create a new method.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:7:16	vue/v-on-handler-style	preferMethodOverInlineFunction	Prefer method handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:8:16	vue/v-on-handler-style	preferMethodOverInlineFunction	Prefer method handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:9:16	vue/v-on-handler-style	preferMethodOverInlineFunction	Prefer method handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:10:16	vue/v-on-handler-style	preferMethodOverInlineFunctionWithoutIdCall	Prefer method handler over inline function in v-on. Note that you may need to create a new method.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:11:16	vue/v-on-handler-style	preferMethodOverInlineWithoutIdCall	Prefer method handler over inline handler in v-on. Note that you may need to create a new method.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:12:16	vue/v-on-handler-style	preferMethodOverInlineFunction	Prefer method handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:13:16	vue/v-on-handler-style	preferMethodOverInlineFunction	Prefer method handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:14:16	vue/v-on-handler-style	preferMethodOverInlineFunctionWithoutIdCall	Prefer method handler over inline function in v-on. Note that you may need to create a new method.
+tests/rules/vue/v-on-handler-style/v10-14-method-inline/cases.vue:15:16	vue/v-on-handler-style	preferMethodOverInlineWithoutIdCall	Prefer method handler over inline handler in v-on. Note that you may need to create a new method.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:4:16	vue/v-on-handler-style	preferMethodOverInline	Prefer method handler over inline handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:5:16	vue/v-on-handler-style	preferMethodOverInline	Prefer method handler over inline handler in v-on.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:6:16	vue/v-on-handler-style	preferMethodOverInlineWithoutIdCall	Prefer method handler over inline handler in v-on. Note that you may need to create a new method.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:7:16	vue/v-on-handler-style	preferMethodOverInlineFunction	Prefer method handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:8:16	vue/v-on-handler-style	preferMethodOverInlineFunction	Prefer method handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:9:16	vue/v-on-handler-style	preferMethodOverInlineFunction	Prefer method handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:10:16	vue/v-on-handler-style	preferMethodOverInlineFunctionWithoutIdCall	Prefer method handler over inline function in v-on. Note that you may need to create a new method.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:11:16	vue/v-on-handler-style	preferMethodOverInlineWithoutIdCall	Prefer method handler over inline handler in v-on. Note that you may need to create a new method.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:12:16	vue/v-on-handler-style	preferMethodOverInlineFunction	Prefer method handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:13:16	vue/v-on-handler-style	preferMethodOverInlineFunction	Prefer method handler over inline function in v-on.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:14:16	vue/v-on-handler-style	preferMethodOverInlineFunctionWithoutIdCall	Prefer method handler over inline function in v-on. Note that you may need to create a new method.
+tests/rules/vue/v-on-handler-style/v10-14/cases.vue:15:16	vue/v-on-handler-style	preferMethodOverInlineWithoutIdCall	Prefer method handler over inline handler in v-on. Note that you may need to create a new method.

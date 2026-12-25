@@ -1,4 +1,4 @@
-{"rule": "perfectionist/sort-array-includes", "upstream": "eslint-plugin-perfectionist v5.13.0", "files": ["test/rules/sort-array-includes.test.ts"],
+{"rule": "perfectionist/sort-array-includes", "upstream": "eslint-plugin-perfectionist v5.14.0", "files": ["test/rules/sort-array-includes.test.ts"],
 "messages": {"missedSpacingBetweenArrayIncludesMembers":"Missed spacing between \"{{left}}\" and \"{{right}}\".","extraSpacingBetweenArrayIncludesMembers":"Extra spacing between \"{{left}}\" and \"{{right}}\".","unexpectedArrayIncludesGroupOrder":"Expected \"{{right}}\" ({{rightGroup}}) to come before \"{{left}}\" ({{leftGroup}}).","unexpectedArrayIncludesOrder":"Expected \"{{right}}\" to come before \"{{left}}\"."},
 "cases": [
 {"id":"sort-array-includes/v0","kind":"valid","code":"new Array[0]([\n  b,\n  a,\n]).includes(value)","options":[{"type":"alphabetical","order":"asc"}],"file":"file.ts","tsconfig":null,"parser":"espree"},

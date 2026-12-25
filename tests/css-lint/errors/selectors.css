@@ -1,0 +1,4 @@
+a >> b { }
+a[ { }
+.1a { }
+@container x scroll-state(stuck: top) { a { color: red } }

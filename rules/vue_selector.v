@@ -2,7 +2,7 @@ module rules
 
 import jsregexp
 
-// lib/utils/selector.ts of eslint-plugin-vue 10.12.1 (prefix `vsel_`): parseSelector, CSS
+// lib/utils/selector.ts of eslint-plugin-vue 10.14.0 (prefix `vsel_`): parseSelector, CSS
 // selectors (as postcss-selector-parser reads them, and nth-check's An+B) that test V elements:
 // type, universal, class, id and attribute selectors, the combinators ` `, `>`, `+` and `~`, and
 // the pseudo-classes :not, :is, :where, :has, :empty, :nth-child, :nth-last-child, :first-child,
@@ -246,9 +246,13 @@ fn (mut p VselParser) selector_matcher(nodes []VselNode) !int {
 			if node.comb !in [' ', '>', '+', '~'] {
 				return error('!Unknown combinator: ${node.comb}.')
 			}
-			left := if result >= 0 { result } else { p.add(VselMatcher{
+			left := if result >= 0 {
+				result
+			} else {
+				p.add(VselMatcher{
 					kind: .subject
-				}) }
+				})
+			}
 			result = p.add(VselMatcher{
 				kind: .combination
 				a:    left
@@ -440,7 +444,11 @@ fn (mut p VselParser) pseudo() !int {
 				return error("!Cannot parse An+B micro syntax (:nth-xxx() argument): '${argument}'.")
 			}
 			return p.add(VselMatcher{
-				kind:  if name.ends_with('of-type') { VselKind.position_of_type } else { VselKind.position }
+				kind:  if name.ends_with('of-type') {
+					VselKind.position_of_type
+				} else {
+					VselKind.position
+				}
 				nth_a: a
 				nth_b: b
 				last:  name.contains('-last-')
@@ -450,7 +458,11 @@ fn (mut p VselParser) pseudo() !int {
 		':only-of-type' {
 			p.skip_args(args_start)!
 			return p.add(VselMatcher{
-				kind:  if name.ends_with('of-type') { VselKind.position_of_type } else { VselKind.position }
+				kind:  if name.ends_with('of-type') {
+					VselKind.position_of_type
+				} else {
+					VselKind.position
+				}
 				nth_a: 0
 				nth_b: 1
 				last:  name.starts_with(':last')
@@ -651,7 +663,11 @@ fn (c &Checker) vsel_match(s &VselSelector, m int, element int, subject int) boo
 			if matcher.operator == '' {
 				return true
 			}
-			val := if matcher.insensitive { vsel_lower(matcher.attr_value) } else { matcher.attr_value }
+			val := if matcher.insensitive {
+				vsel_lower(matcher.attr_value)
+			} else {
+				matcher.attr_value
+			}
 			attr := if matcher.insensitive { vsel_lower(attr_value) } else { attr_value }
 			return match matcher.operator {
 				'=' { attr == val }

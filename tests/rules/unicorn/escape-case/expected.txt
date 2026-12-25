@@ -6,6 +6,11 @@ tests/rules/unicorn/escape-case/cases.ts:13:12	unicorn/escape-case	escape-upperc
 tests/rules/unicorn/escape-case/cases.ts:15:12	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.
 tests/rules/unicorn/escape-case/cases.ts:26:12	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.
 tests/rules/unicorn/escape-case/cases.ts:27:9	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.
+tests/rules/unicorn/escape-case/cases.ts:30:20	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.
+tests/rules/unicorn/escape-case/cases.ts:30:48	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.
+tests/rules/unicorn/escape-case/cases.ts:30:73	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.
+tests/rules/unicorn/escape-case/jsx/cases.tsx:4:36	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.
+tests/rules/unicorn/escape-case/jsx/cases.tsx:5:40	unicorn/escape-case	escape-uppercase	Use uppercase characters for the value of the escape sequence.
 tests/rules/unicorn/escape-case/lowercase/cases.ts:7:12	unicorn/escape-case	escape-lowercase	Use lowercase characters for the value of the escape sequence.
 tests/rules/unicorn/escape-case/lowercase/cases.ts:9:12	unicorn/escape-case	escape-lowercase	Use lowercase characters for the value of the escape sequence.
 tests/rules/unicorn/escape-case/lowercase/cases.ts:11:12	unicorn/escape-case	escape-lowercase	Use lowercase characters for the value of the escape sequence.

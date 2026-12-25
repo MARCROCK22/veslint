@@ -1,5 +1,6 @@
 tests/rules/import-x/namespace/allow-computed/cases.ts:5:59	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'ns'.	end	5	66
 tests/rules/import-x/namespace/allow-computed/cases.ts:5:76	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'ns'.	end	5	83
+tests/rules/import-x/namespace/allow-computed/cases.ts:6:43	import-x/namespace	notFoundInNamespaceDeep	'missing' not found in deeply imported namespace 'ns.deep'.	end	6	50
 tests/rules/import-x/namespace/cases.ts:3:8	import-x/namespace	noNamesFound	No exported names found in module './lib/empty.mjs'.	end	3	18
 tests/rules/import-x/namespace/cases.ts:4:8	import-x/namespace	noNamesFound	No exported names found in module './lib/side.mjs'.	end	4	17
 tests/rules/import-x/namespace/cases.ts:13:26	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'ns'.	end	13	33
@@ -11,8 +12,8 @@ tests/rules/import-x/namespace/cases.ts:15:60	import-x/namespace	notFoundInNames
 tests/rules/import-x/namespace/cases.ts:16:16	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns'.	end	16	23
 tests/rules/import-x/namespace/cases.ts:16:29	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns'.	end	16	38
 tests/rules/import-x/namespace/cases.ts:16:44	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns'.	end	16	49
-tests/rules/import-x/namespace/cases.ts:16:60	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'false'.	end	16	67
-tests/rules/import-x/namespace/cases.ts:16:78	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'false'.	end	16	83
+tests/rules/import-x/namespace/cases.ts:16:60	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns.deep'.	end	16	67
+tests/rules/import-x/namespace/cases.ts:16:78	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns.deep'.	end	16	83
 tests/rules/import-x/namespace/cases.ts:17:30	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'deep'.	end	17	37
 tests/rules/import-x/namespace/cases.ts:17:47	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'renamed'.	end	17	54
 tests/rules/import-x/namespace/cases.ts:17:68	import-x/namespace	notFoundInNamespaceDeep	'missing' not found in deeply imported namespace 'deep.deeper'.	end	17	75
@@ -27,7 +28,7 @@ tests/rules/import-x/namespace/cases.ts:22:1	import-x/namespace	namespaceMember	
 tests/rules/import-x/namespace/cases.ts:28:20	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'ns'.	end	28	31
 tests/rules/import-x/namespace/cases.ts:28:48	import-x/namespace	notFoundInNamespaceDeep	'missing' not found in deeply imported namespace 'ns.deep'.	end	28	59
 tests/rules/import-x/namespace/cases.ts:28:77	import-x/namespace	notFoundInNamespaceDeep	'missing' not found in deeply imported namespace 'ns.deep.deeper'.	end	28	88
-tests/rules/import-x/namespace/cases.ts:29:9	import-x/namespace	topLevelNames	Only destructure top-level names.	end	29	28
+tests/rules/import-x/namespace/cases.ts:29:10	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns'.	end	29	17
 tests/rules/import-x/namespace/cases.ts:29:30	import-x/namespace	topLevelNames	Only destructure top-level names.	end	29	43
 tests/rules/import-x/namespace/cases.ts:33:7	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'deep'.	end	33	24
 tests/rules/import-x/namespace/cases.ts:41:12	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'ns'.	end	41	19
@@ -37,6 +38,13 @@ tests/rules/import-x/namespace/cases.ts:45:6	import-x/namespace	notFoundInNamesp
 tests/rules/import-x/namespace/cases.ts:47:42	import-x/namespace	notFoundInNamespace	'NotDoc' not found in imported namespace 'types'.	end	47	48
 tests/rules/import-x/namespace/cases.ts:47:58	import-x/namespace	notFoundInNamespaceDeep	'Missing' not found in deeply imported namespace 'ns.deep'.	end	47	65
 tests/rules/import-x/namespace/cases.ts:49:20	import-x/namespace	notFoundInNamespace	'Missing' not found in imported namespace 'ns'.	end	49	27
+tests/rules/import-x/namespace/cases.ts:55:32	import-x/namespace	notFoundInNamespaceDeep	'missing' not found in deeply imported namespace 'ns.deep'.	end	55	43
+tests/rules/import-x/namespace/cases.ts:55:77	import-x/namespace	notFoundInNamespaceDeep	'missing' not found in deeply imported namespace 'ns.deep.deeper'.	end	55	88
+tests/rules/import-x/namespace/cases.ts:56:10	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns'.	end	56	15
+tests/rules/import-x/namespace/cases.ts:56:36	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns.deep'.	end	56	43
+tests/rules/import-x/namespace/cases.ts:56:55	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns.deep'.	end	56	62
+tests/rules/import-x/namespace/cases.ts:57:73	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns.deep.deeper'.	end	57	78
+tests/rules/import-x/namespace/cases.ts:57:89	import-x/namespace	computedReference	Unable to validate computed reference to imported namespace 'ns.deep'.	end	57	97
 tests/rules/import-x/namespace/jsx/cases.tsx:6:13	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'ns'.	end	6	20
 tests/rules/import-x/namespace/jsx/cases.tsx:9:22	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'ns'.	end	9	29
 tests/rules/import-x/namespace/jsx/cases.tsx:9:39	import-x/namespace	notFoundInNamespace	'missing' not found in imported namespace 'ns'.	end	9	46

@@ -18,7 +18,7 @@ const sy_dd_max_description = 100
 fn (mut c Checker) lint_seyfert_declare_description(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	mut sw := time.new_stopwatch()
 	// The decorators of classes that are calls with a first argument (Decorator), and every call
-	// that is not a tagged template (CallExpression).
+	// that is not a tagged template nor an `import(…)` (CallExpression).
 	mut decorators := []C.vt_node{}
 	mut callees := []C.vt_node{}
 	mut arguments := []C.vt_node{}
@@ -45,6 +45,9 @@ fn (mut c Checker) lint_seyfert_declare_description(root C.vt_node, abs_path str
 	mut calls := []C.vt_node{}
 	for call in c.nodes_of_kind(root, c'call_expression') {
 		call_arguments(call) or { continue }
+		if precedence_is_import_call(call) {
+			continue
+		}
 		calls << call
 	}
 	asked << calls

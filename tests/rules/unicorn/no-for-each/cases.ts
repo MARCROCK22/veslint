@@ -65,3 +65,24 @@ if (maybeKnown) maybeKnown?.forEach(x => bar(x));
 maybeKnown?.forEach(x => bar(x));
 const knownSet = new Set([1]);
 knownSet.forEach(x => bar(x));
+
+// 81.0.2: what the loop would change: `arguments`, `this`, `new.target`, names, an array that grows.
+function outer81(consume: (...values: unknown[]) => void, update: (values: number[], value: number) => void) {
+	[1].forEach(function (value) { if (value) { consume(arguments[0]); } });
+	[1].forEach(function (this: unknown, value: number) { consume(this, value); });
+	[1].forEach(function (value) { consume(new.target, value); });
+	const result = 1;
+	[1].forEach(value => { var result = value; consume(result); });
+	const values = [42];
+	values.forEach(value => { eval('value = 1'); consume(value); });
+	values.forEach(value => { if (value === 1) { values.push(2); } });
+	values.forEach(value => { values.length = value + 1; });
+	values.forEach(value => update(values, value));
+	values.forEach(value => { consume(value); });
+	return result;
+}
+class Queue81 {
+	items = [1];
+	drain() { this.items.forEach(value => { if (value === 1) { this['items'].push(2); } }); }
+	read(use: (value: number) => void) { this.items.forEach(value => { use(value); }); }
+}

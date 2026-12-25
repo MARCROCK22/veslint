@@ -10,3 +10,19 @@ tests/rules/unicorn/no-unnecessary-await/cases.ts:18:23	unicorn/no-unnecessary-a
 tests/rules/unicorn/no-unnecessary-await/cases.ts:19:23	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	19	28
 tests/rules/unicorn/no-unnecessary-await/cases.ts:20:34	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	20	39
 tests/rules/unicorn/no-unnecessary-await/cases.ts:21:23	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	21	28
+tests/rules/unicorn/no-unnecessary-await/cases.ts:31:39	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	fix	1044	1062	('use strict')	end	31	44
+tests/rules/unicorn/no-unnecessary-await/cases.ts:32:49	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	32	54
+tests/rules/unicorn/no-unnecessary-await/cases.ts:33:39	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	fix	1190	1219	/* keep */ ('use strict')	end	33	44
+tests/rules/unicorn/no-unnecessary-await/cases.ts:34:60	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	fix	1282	1288		end	34	65
+tests/rules/unicorn/no-unnecessary-await/cases.ts:35:45	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	fix	1348	1366	('use strict')	end	35	50
+tests/rules/unicorn/no-unnecessary-await/cases.ts:36:60	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	36	65
+tests/rules/unicorn/no-unnecessary-await/cases.ts:39:2	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	fix	1503	1516	;('value')	end	39	7
+tests/rules/unicorn/no-unnecessary-await/svelte-script/cases.svelte:2:17	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	2	22
+tests/rules/unicorn/no-unnecessary-await/svelte-script/cases.svelte:4:5	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	4	10
+tests/rules/unicorn/no-unnecessary-await/svelte-script/cases.svelte:7:3	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	7	8
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:2:28	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	fix	53	59		end	2	33
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:3:3	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	3	8
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:6:17	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	6	22
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:8:5	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	fix	156	174	('use strict')	end	8	10
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:10:3	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	end	10	8
+tests/rules/unicorn/no-unnecessary-await/svelte/cases.svelte:12:72	unicorn/no-unnecessary-await	no-unnecessary-await	Do not `await` non-promise value.	fix	283	289		end	12	77

@@ -1,0 +1,1 @@
+[{"groups": ["type-import", "external", "sibling", "unknown"], "customGroups": [{"groupName": "external", "elementNamePattern": "^react"}, {"groupName": "sibling", "selector": "parent"}]}]

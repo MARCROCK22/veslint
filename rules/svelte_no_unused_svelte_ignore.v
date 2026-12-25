@@ -78,7 +78,7 @@ fn (mut c Checker) lint_svelte_no_unused_svelte_ignore(root C.vt_node, abs_path 
 	}
 	mut findings := []Finding{}
 	for t in items {
-		findings << c.sv_report(sv_token_loc_start(t), sv_token_loc_end(t), 'missingCode', {})
+		findings << c.sv_report(t.start, t.end, 'missingCode', {})
 	}
 	// The items with a code (getSvelteIgnoreItems) decide whether the compiler runs.
 	if !c.svc_ignore_items().any(!it.missing) {

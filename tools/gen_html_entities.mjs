@@ -1,7 +1,8 @@
 // Generates rules/html_entities.v, the named character references of HTML as the installed
 // `entities` package (what eslint-plugin-unicorn imports) decodes them, and
-// tests/html_attribute_cases.json, inputs with what its decodeHTMLAttribute gives for them
-// (the html_attribute_test.v part of rules/rules_test.v checks html_decode_attribute against it). The names are those of the
+// tests/html_attribute_cases.json, inputs with what its decodeHTMLAttribute gives for them and, when it
+// gives something else, its decodeHTML (the html_attribute_test.v part of rules/rules_test.v checks
+// html_decode_attribute and html_decode_text against it). The names are those of the
 // installed `character-entities` (the 2125 of the HTML standard, as in `entities`). Dev-time only:
 // run `node tools/gen_html_entities.mjs && v fmt -w rules/html_entities.v` when the pinned packages
 // change.
@@ -11,7 +12,7 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const require = createRequire(path.join(root, 'build/eval/spider-byte/package.json'));
-const {decodeHTMLAttribute} = require('entities');
+const {decodeHTML, decodeHTMLAttribute} = require('entities');
 const {version} = JSON.parse(fs.readFileSync(path.join(root, 'build/eval/spider-byte/node_modules/entities/package.json'), 'utf8'));
 const {characterEntities} = require('character-entities');
 
@@ -86,6 +87,10 @@ for (let n = 0; n < 4000; n++) {
   }
   inputs.add(text);
 }
-const cases = [...inputs].map(input => [input, decodeHTMLAttribute(input)]);
+const cases = [...inputs].map(input => {
+  const attribute = decodeHTMLAttribute(input);
+  const text = decodeHTML(input);
+  return text === attribute ? [input, attribute] : [input, attribute, text];
+});
 fs.writeFileSync(path.join(root, 'tests/html_attribute_cases.json'), JSON.stringify({entities: version, cases}) + '\n');
 console.log(`${values.length} names (${legacy.length} without a semicolon), ${cases.length} cases`);

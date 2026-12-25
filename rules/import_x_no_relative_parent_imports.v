@@ -5,7 +5,7 @@ import json2
 import os
 import time
 
-// Port of the `import-x/no-relative-parent-imports` rule of eslint-plugin-import-x 4.20.1, with its
+// Port of the `import-x/no-relative-parent-imports` rule of eslint-plugin-import-x 4.20.4, with its
 // options.
 
 const ix_no_relative_parent_imports_messages = {

@@ -5,7 +5,7 @@ import time
 import tsgo { SignatureResponse, TypeResponse }
 import treesitter { children, first_named_child, named_children, node_end, node_field, node_kind, node_start, nodes_of_kind, position_of }
 
-// Port of the `await-thenable` rule of typescript-eslint 8.72.2, with its option
+// Port of the `await-thenable` rule of typescript-eslint 8.77.0, with its option
 // (allowMixedPromiseArrays) and its suggestions. It uses the exact type of each expression (getTypeAtLocations). Limits of the port:
 // internals.md, "Rules" section.
 

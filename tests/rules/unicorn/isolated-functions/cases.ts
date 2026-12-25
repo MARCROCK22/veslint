@@ -73,3 +73,10 @@ function notIsolated(): number {
 declare function somethingElse(fn: () => unknown): void;
 
 export { isolated, arrow, object, Child, notIsolated };
+
+// 81.0.2: names of types are not read at run time.
+declare namespace External81 { export type Count = number; }
+const source81 = { count: 1 };
+makeSynchronous(() => { const count: External81.Count = 1; return count; });
+makeSynchronous(() => { const count: typeof source81.count = 1; return count; });
+makeSynchronous(() => { const { count } = source81; return count; });

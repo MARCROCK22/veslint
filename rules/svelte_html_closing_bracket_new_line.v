@@ -80,7 +80,7 @@ fn (mut c Checker) lint_svelte_html_closing_bracket_new_line(root C.vt_node, abs
 			last
 		}
 		prev := c.sv_token_before(closing.start, false) or { continue }
-		multiline := c.sv_line(n.start) != c.sv_line(sv_token_loc_end(prev))
+		multiline := c.sv_line(n.start) != c.sv_line(prev.end)
 		self_option := if multiline { options.self_multiline } else { options.self_singleline }
 		option := if self_closing && self_option != '' {
 			self_option
@@ -90,12 +90,12 @@ fn (mut c Checker) lint_svelte_html_closing_bracket_new_line(root C.vt_node, abs
 			options.singleline
 		}
 		expected := if option == 'always' { 1 } else { 0 }
-		actual := c.sv_line(sv_token_loc_start(closing)) - c.sv_line(sv_token_loc_end(prev))
+		actual := c.sv_line(closing.start) - c.sv_line(prev.end)
 		if actual == expected || (n.typ == .end_tag && expected != 0) {
 			continue
 		}
 		findings << Finding{
-			...c.sv_report(sv_token_loc_end(prev), sv_token_loc_start(closing), 'expectedBeforeClosingBracket',
+			...c.sv_report(prev.end, closing.start, 'expectedBeforeClosingBracket',
 				{
 					'expected': shcbnl_phrase(expected)
 					'actual':   shcbnl_phrase(actual)

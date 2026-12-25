@@ -9,7 +9,7 @@ import tsgo { CompilerOptions }
 import vue
 import treesitter { TokenEnds, children, has_child_kind, named_children, next_sibling, node_end, node_field, node_kind, node_parent, node_start }
 
-// Lexical scopes of a file, like the scope manager of typescript-eslint 8.72.2 (scope-manager:
+// Lexical scopes of a file, like the scope manager of typescript-eslint 8.77.0 (scope-manager:
 // Referencer, ClassVisitor, TypeVisitor, PatternVisitor, ExportVisitor and ImportVisitor) as ESLint
 // 10 leaves it for a rule (SourceCode#finalize), built on the tree-sitter tree: scopes, the
 // variables each one declares with their definitions, and the identifier references with the
@@ -138,6 +138,13 @@ pub fn (v &ScopeVariable) is_value_variable() bool {
 	return v.defs.len == 0 || v.defs.any(it.kind.is_variable_definition())
 }
 
+// is_type_qualified_name_variable ports isTypeQualifiedNameVariable (ScopeBase): what the left of
+// a qualified name of a type may name.
+fn (v &ScopeVariable) is_type_qualified_name_variable() bool {
+	return v.defs.len == 0
+		|| v.defs.any(it.kind in [.import_binding, .ts_enum_name, .ts_module_name])
+}
+
 // ScopeDefinition is an ESLint definition: `name` is def.name (the identifier, or the string of a
 // quoted enum member) and `node` is def.node (the declarator, the function of a parameter, the
 // class, the catch clause, the import specifier, the enum, the enum member, the module, the type
@@ -167,6 +174,9 @@ pub:
 	init       bool
 	type_ref   bool
 	value_ref  bool
+	// type_qualified_name: a type reference that is the left of a qualified name (`A` in `A.B`),
+	// which only names a namespace: an import, an enum or a module.
+	type_qualified_name bool
 	// virtual: a reference svelte-eslint-parser adds (svelte_scope.v); a prop's has a copy of the
 	// identifier, another node for the rules that compare them.
 	virtual bool
@@ -235,6 +245,16 @@ fn (mut c Checker) scope_tree(root C.vt_node) &ScopeTree {
 	if c.file_scopes == unsafe { nil } {
 		if c.scope_setup.libs == unsafe { nil } {
 			c.scope_setup = default_scope_setup()
+		}
+		if c.vue_wrap_text.global_scope {
+			c.file_scopes = build_scope_tree_with(root, c.src, c.tokens, ScopeSetup{
+				...c.scope_setup
+				outside:       true
+				global_return: false
+				vue:           VueScopeSetup{}
+				svelte:        SvelteScopeSetup{}
+			})
+			return c.file_scopes
 		}
 		c.file_scopes = build_scope_tree_with(root, c.src, c.tokens, c.scope_setup)
 		// vue/jsx-uses-vars marks the variables of JSX element names as used for the other rules.
@@ -661,6 +681,7 @@ fn scope_name_option(parser map[string]json2.Any, key string) (OptionState, stri
 pub struct ScopeProject {
 pub:
 	libs                 []string
+	jsx_automatic        bool // `jsx: react-jsx` or `react-jsxdev`
 	jsx_factory          ?string
 	jsx_fragment_factory ?string
 }
@@ -668,6 +689,7 @@ pub:
 pub fn new_scope_project(options CompilerOptions) ScopeProject {
 	return ScopeProject{
 		libs:                 options.lib_names()
+		jsx_automatic:        options.jsx_automatic()
 		jsx_factory:          options.jsx_factory
 		jsx_fragment_factory: options.jsx_fragment_factory
 	}
@@ -708,6 +730,9 @@ pub:
 	svelte SvelteScopeSetup
 	// The rows are TypeScript's parse (parser_source.v): an await expression is one.
 	typescript_rows bool
+	// outside: the code is none of the program (an expression of a Vue template, vue_wrap.v): the
+	// scope manager has no scope for it, and sourceCode.getScope gives the global one.
+	outside bool
 }
 
 // ScopeLibs are the implicit variables a list of libs gives the global scope
@@ -837,13 +862,16 @@ pub fn scope_libs_of(project ScopeProject, language LanguageOptions) []string {
 // scope_jsx_names ports how typescript-eslint's parser and analyze() choose the names a JSX
 // element references: the parser options `jsxPragma` and `jsxFragmentName`; when one is not set,
 // the first name of the compiler option `jsxFactory` or `jsxFragmentFactory` ("preact.h" gives
-// `preact`); otherwise `React` for the pragma and nothing for the fragment. '' is no name.
+// `preact`); otherwise `React` for the pragma (nothing with the automatic runtime, which imports
+// its own factory) and nothing for the fragment. '' is no name.
 pub fn scope_jsx_names(project ScopeProject, language LanguageOptions) (string, string) {
 	mut pragma := 'React'
 	if language.jsx_pragma_state != .unset {
 		pragma = language.jsx_pragma
 	} else if factory := project.jsx_factory {
 		pragma = js_trim(factory.all_before('.'))
+	} else if project.jsx_automatic {
+		pragma = ''
 	}
 	mut fragment := ''
 	if language.jsx_fragment_name_state != .unset {
@@ -852,6 +880,100 @@ pub fn scope_jsx_names(project ScopeProject, language LanguageOptions) (string, 
 		fragment = js_trim(factory.all_before('.'))
 	}
 	return pragma, fragment
+}
+
+// scope_file_jsx_names ports applyFileJsxPragmas of typescript-eslint's parser: the names of
+// scope_jsx_names with what the JSX pragmas of the file say, which TypeScript reads in the block
+// comments before the first token: the first `@jsx` and `@jsxFrag`, and the last
+// `@jsxImportSource` and `@jsxRuntime`.
+fn scope_file_jsx_names(root C.vt_node, src string, pragma string, fragment string) (string, string) {
+	mut pragmas := map[string]string{}
+	mut node := C.vt_node_first_child(root)
+	for !C.vt_node_is_null(node) {
+		kind := node_kind(node)
+		if kind == 'comment' {
+			text := src[node_start(node)..node_end(node)]
+			if text.starts_with('/*') && text.to_lower_ascii().contains('@jsx') {
+				scope_read_jsx_pragmas(text, mut pragmas)
+			}
+		} else if kind != 'hash_bang_line' {
+			break
+		}
+		node = C.vt_node_next_sibling(node)
+	}
+	if pragmas.len == 0 {
+		return pragma, fragment
+	}
+	runtime := pragmas['jsxruntime'] or { '' }
+	classic := runtime == 'classic'
+	if !classic && (runtime == 'automatic' || 'jsximportsource' in pragmas) {
+		return '', ''
+	}
+	if pragma == '' && !classic {
+		// The automatic runtime ignores `@jsx` and `@jsxFrag`.
+		return pragma, fragment
+	}
+	mut own_pragma := if pragma == '' { 'React' } else { pragma }
+	mut own_fragment := fragment
+	if factory := scope_entity_name_root(pragmas['jsx'] or { '' }) {
+		own_pragma = factory
+	}
+	if factory := scope_entity_name_root(pragmas['jsxfrag'] or { '' }) {
+		own_fragment = factory
+	}
+	return own_pragma, own_fragment
+}
+
+// scope_read_jsx_pragmas ports the loop of readFileJsxPragmas over a comment: by the pragma in
+// lower case, its value.
+fn scope_read_jsx_pragmas(comment string, mut pragmas map[string]string) {
+	regex := jsregexp.js_regex_new(r'@(\S+)(\s+(?:\S.*)?)?$', 'm') or { return }
+	units := utf16_units(comment)
+	mut from := 0
+	for from < units.len {
+		found, _, end, groups := regex.exec(units, from) or { return }
+		if !found {
+			return
+		}
+		from = end
+		name := utf16_to_string(jsregexp.js_to_lower(units[groups[2]..groups[3]]))
+		if name !in ['jsx', 'jsxfrag', 'jsximportsource', 'jsxruntime'] || groups[4] < 0 {
+			// Without a value it is `undefined`, which also takes back the ones that count last.
+			if name in ['jsximportsource', 'jsxruntime'] {
+				pragmas.delete(name)
+			}
+			continue
+		}
+		if name in ['jsx', 'jsxfrag'] && name in pragmas {
+			continue
+		}
+		pragmas[name] = js_first_word(js_trim(utf16_to_string(units[groups[4]..groups[5]])))
+	}
+}
+
+// js_first_word is `text.split(/\s+/)[0]`.
+fn js_first_word(text string) string {
+	mut end := 0
+	for r in text.runes() {
+		if is_js_space(r) {
+			break
+		}
+		end += r.length_in_bytes()
+	}
+	return text[..end]
+}
+
+// scope_entity_name_root ports getEntityNameRoot: the first name of `h` or `preact.h`.
+fn scope_entity_name_root(name string) ?string {
+	if name == '' {
+		return none
+	}
+	regex := jsregexp.js_regex_new(r'^[$_\p{ID_Start}][$\p{ID_Continue}]*(?:\.[$_\p{ID_Start}][$\p{ID_Continue}]*)*$',
+		'u') or { return none }
+	if regex.test(utf16_units(name)) or { false } {
+		return name.all_before('.')
+	}
+	return none
 }
 
 // declared_globals ports SourceCode#applyLanguageOptions and addDeclaredGlobals: the globals of
@@ -946,15 +1068,22 @@ fn ecma_version_has_global(version int, name string) bool {
 }
 
 // is_reference_to_global_function ports isReferenceToGlobalFunction (util/scopeUtils): the first
-// reference named `name` created in the scope of `node` (not necessarily the one of `node`) does
-// not resolve to a variable with a definition, a declared one.
+// reference named `name` inside `node`, looked for in its scope and in the ones around it (the
+// discriminant of a `switch` is in the scope of the switch, and referenced from the one outside),
+// does not resolve to a variable with a definition, a declared one.
 fn is_reference_to_global_function(t &ScopeTree, node C.vt_node, name string) bool {
-	scope := t.get_scope(node)
-	for r in t.scopes[scope].references {
-		ref := t.references[r]
-		if ref.name == name {
-			return ref.resolved < 0 || t.variables[ref.resolved].defs.len == 0
+	start := node_start(node)
+	end := node_end(node)
+	mut scope := t.get_scope(node)
+	for scope >= 0 {
+		for r in t.scopes[scope].references {
+			ref := t.references[r]
+			if ref.name == name && node_start(ref.identifier) >= start
+				&& node_end(ref.identifier) <= end {
+				return ref.resolved < 0 || t.variables[ref.resolved].defs.len == 0
+			}
 		}
+		scope = t.scopes[scope].upper
 	}
 	return true
 }
@@ -1181,6 +1310,9 @@ mut:
 	// Referencer's #hasReferencedJsxFactory and #hasReferencedJsxFragmentFactory.
 	referenced_jsx_pragma   bool
 	referenced_jsx_fragment bool
+	// TypeVisitor's #inferScope: the scope of the closest conditional type whose `extends` clause
+	// is being visited (-1 for none), where the `infer` types are declared.
+	infer_scope int = -1
 }
 
 // build_scope_tree analyzes a file (its tree and source) with default_scope_setup.
@@ -1191,11 +1323,13 @@ fn build_scope_tree(root C.vt_node, src string, tokens TokenEnds) &ScopeTree {
 // build_scope_tree_with ports Referencer.Program and what ESLint does with the scope manager the
 // parser returns (SourceCode#finalize: addDeclaredGlobals and markExportedVariables).
 fn build_scope_tree_with(root C.vt_node, src string, tokens TokenEnds, setup ScopeSetup) &ScopeTree {
+	jsx_pragma, jsx_fragment_name := scope_file_jsx_names(root, src, setup.jsx_pragma,
+		setup.jsx_fragment_name)
 	mut b := &ScopeBuilder{
 		src:               src
 		tokens:            tokens
-		jsx_pragma:        setup.jsx_pragma
-		jsx_fragment_name: setup.jsx_fragment_name
+		jsx_pragma:        jsx_pragma
+		jsx_fragment_name: jsx_fragment_name
 		typescript_rows:   setup.typescript_rows
 	}
 	// Program: its range starts at 0 (typescript-estree 8.72), whatever comes before its first token.
@@ -1226,10 +1360,12 @@ fn build_scope_tree_with(root C.vt_node, src string, tokens TokenEnds, setup Sco
 		b.nest_function(.function, root, start, src.len, -1)
 		b.define_variable(b.current, 'arguments')
 	}
-	if !setup.script {
+	if !setup.script && !setup.outside {
 		b.nest(.esmodule, root, start, src.len)
 	}
-	b.visit_children(root)
+	if !setup.outside {
+		b.visit_children(root)
+	}
 	for b.current >= 0 {
 		b.close()
 	}
@@ -1460,6 +1596,9 @@ fn (b &ScopeBuilder) valid_resolution(scope Scope, ref ScopeReference, v int) bo
 		&& variable.defs.all(node_start(it.name) >= scope.body_start) {
 		return false
 	}
+	if ref.type_qualified_name && !variable.is_type_qualified_name_variable() {
+		return false
+	}
 	return (ref.type_ref && variable.is_type_variable())
 		|| (ref.value_ref && variable.is_value_variable())
 }
@@ -1545,6 +1684,18 @@ fn (mut b ScopeBuilder) write_implicit(ident C.vt_node, node C.vt_node) {
 
 fn (mut b ScopeBuilder) read_type(ident C.vt_node) {
 	b.reference(ident, b.name_of(ident), true, false, false, true, false)
+}
+
+// read_type_qualified_name ports referenceTypeQualifiedName.
+fn (mut b ScopeBuilder) read_type_qualified_name(ident C.vt_node) {
+	before := b.tree.references.len
+	b.read_type(ident)
+	if b.tree.references.len > before {
+		b.tree.references[before] = ScopeReference{
+			...b.tree.references[before]
+			type_qualified_name: true
+		}
+	}
 }
 
 fn (mut b ScopeBuilder) read_dual(ident C.vt_node) {
@@ -2508,7 +2659,11 @@ fn (mut b ScopeBuilder) visit_class_body(body C.vt_node) {
 fn (mut b ScopeBuilder) visit_computed_key(member C.vt_node) {
 	key := node_field(member, 'name') or { return }
 	if node_kind(key) == 'computed_property_name' {
+		// An expression: the types in it have a TypeVisitor of their own.
+		infer_scope := b.infer_scope
+		b.infer_scope = -1
 		b.visit_children(key)
+		b.infer_scope = infer_scope
 	}
 }
 
@@ -2950,13 +3105,14 @@ fn (mut b ScopeBuilder) visit_type(n C.vt_node) {
 			b.read_type(n)
 		}
 		'nested_type_identifier', 'nested_identifier', 'member_expression' {
-			// TSQualifiedName (and an ESTree MemberExpression in heritage clauses): the leftmost name.
+			// TSQualifiedName (and an ESTree MemberExpression in heritage clauses): the leftmost name,
+			// which only names a namespace.
 			mut left := n
 			for node_kind(left) in ['nested_type_identifier', 'nested_identifier', 'member_expression'] {
 				left = node_field(left, 'module') or { node_field(left, 'object') or { return } }
 			}
 			if node_kind(left) == 'identifier' {
-				b.read_type(left)
+				b.read_type_qualified_name(left)
 			}
 		}
 		'type_query' {
@@ -3005,8 +3161,12 @@ fn (mut b ScopeBuilder) visit_type(n C.vt_node) {
 		}
 		'conditional_type' {
 			b.nest(.conditional_type, n, b.block_start(n), b.block_end(n))
+			scope := b.current
 			b.visit_type_opt(node_field(n, 'left'))
+			outer_infer_scope := b.infer_scope
+			b.infer_scope = scope
 			b.visit_type_opt(node_field(n, 'right'))
+			b.infer_scope = outer_infer_scope
 			b.visit_type_opt(node_field(n, 'consequence'))
 			b.close()
 			b.visit_type_opt(node_field(n, 'alternative'))
@@ -3148,28 +3308,14 @@ fn (mut b ScopeBuilder) visit_mapped_type(n C.vt_node, clause C.vt_node) {
 	b.close()
 }
 
-// visit_infer ports TypeVisitor.TSInferType: the inferred name belongs to the conditional type
-// that contains it (through function type and mapped type scopes).
+// visit_infer ports TypeVisitor.TSInferType: the inferred name belongs to the closest conditional
+// type whose `extends` clause contains it; elsewhere, which is not valid, to the current scope.
 fn (mut b ScopeBuilder) visit_infer(n C.vt_node) {
 	parts := named_children(n)
 	if parts.len == 0 {
 		return
 	}
-	mut scope := b.current
-	if b.tree.scopes[scope].kind in [.function_type, .mapped_type] {
-		mut upper := b.tree.scopes[scope].upper
-		for upper >= 0 {
-			kind := b.tree.scopes[upper].kind
-			if kind in [.function_type, .mapped_type] {
-				upper = b.tree.scopes[upper].upper
-				continue
-			}
-			if kind == .conditional_type {
-				scope = upper
-			}
-			break
-		}
-	}
+	scope := if b.infer_scope >= 0 { b.infer_scope } else { b.current }
 	b.define(scope, parts[0], ScopeDefinition{
 		kind: .type_definition
 		name: parts[0]

@@ -101,7 +101,7 @@ fn (c &Checker) un_parentheses(t &estree.EsTree, tokens &SourceTokens, node int)
 	mut syntax := ?SourceToken(none)
 	for {
 		before := tokens.before(head, false) or { break }
-		if !c.token_is(before, '(') {
+		if !c.token_is(before, '(') || c.un_is_svelte_wrapper_paren(before.start, head, tail) {
 			break
 		}
 		after := tokens.after(tail, false) or { break }
@@ -125,6 +125,17 @@ fn (c &Checker) un_parentheses(t &estree.EsTree, tokens &SourceTokens, node int)
 	mut out := opening.reverse()
 	out << closing
 	return out
+}
+
+// un_is_svelte_wrapper_paren is whether the `(` is only of the lint code, which writes an expression
+// of a Svelte template as `(expression);`: the file has no parentheses around what [head, tail) is.
+fn (c &Checker) un_is_svelte_wrapper_paren(paren int, head int, tail int) bool {
+	if !c.is_svelte() || c.svelte.doc.lint_to_file(paren, false) >= 0 {
+		return false
+	}
+	before := c.sv_token_before(c.svelte.doc.lint_to_file(head, false), false) or { return true }
+	after := c.sv_token_after(c.svelte.doc.lint_to_file(tail, true), false) or { return true }
+	return !sv_is_punctuator(before, '(') || !sv_is_punctuator(after, ')')
 }
 
 // un_is_parenthesized ports isParenthesized of unicorn's utils/parentheses.
@@ -198,14 +209,15 @@ fn (c &Checker) un_remove_parentheses(t &estree.EsTree, tokens &SourceTokens, no
 	return c.un_parentheses(t, tokens, node).map(fix_remove_range(it.start, it.end))
 }
 
-// un_problematic_token: a keyword in lower case, `of` or `await`, which code right next to it
-// would join (isProblematicToken of fix-space-around-keywords.js).
+// un_problematic_token: a keyword in lower case, `of`, `await`, `as` or `satisfies`, which code
+// right next to it would join (isProblematicToken of fix-space-around-keywords.js of
+// eslint-plugin-unicorn 81.0.2).
 fn (c &Checker) un_problematic_token(token SourceToken) bool {
 	text := c.token_text(token)
 	if token.kind == .keyword {
 		return text.bytes().all(it >= `a` && it <= `z`)
 	}
-	return token.kind == .identifier && text in ['of', 'await']
+	return token.kind == .identifier && text in ['of', 'await', 'as', 'satisfies']
 }
 
 // un_fix_space_around_keyword ports fixSpaceAroundKeyword: a space between the node (with its
@@ -326,7 +338,7 @@ fn (mut c Checker) un_is_same_reference(t &estree.EsTree, left_node int, right_n
 
 // un_text is sourceCode.getText(node).
 fn (c &Checker) un_text(t &estree.EsTree, node int) string {
-	return c.src[t.nodes[node].start..t.nodes[node].end]
+	return c.vue_wrap_source(t.nodes[node].start, t.nodes[node].end)
 }
 
 // un_logical_child_needs_parens ports shouldAddParenthesesToLogicalExpressionChild.
@@ -359,25 +371,21 @@ fn (c &Checker) un_indent_string(t &estree.EsTree, node int) string {
 	return before[i..].string()
 }
 
-// Words getAvailableVariableName never gives: Babel's keywords, its reserved words in strict code
-// and in a module (`await`, `enum`, `eval`, `arguments`), and TypeScript's reserved words.
+// Words getAvailableVariableName never gives: those of identifier-regex (the keywords, the reserved
+// words of strict code and of a module, and the global properties), and TypeScript's reserved words.
 const un_reserved_names = ['break', 'case', 'catch', 'continue', 'debugger', 'default', 'do', 'else',
 	'finally', 'for', 'function', 'if', 'return', 'switch', 'throw', 'try', 'var', 'const', 'while',
 	'with', 'new', 'this', 'super', 'class', 'extends', 'export', 'import', 'null', 'true', 'false',
 	'in', 'instanceof', 'typeof', 'void', 'delete', 'implements', 'interface', 'let', 'package',
 	'private', 'protected', 'public', 'static', 'yield', 'await', 'enum', 'eval', 'arguments',
 	'as', 'any', 'boolean', 'constructor', 'declare', 'get', 'module', 'require', 'number', 'set',
-	'string', 'symbol', 'type', 'from', 'of']
+	'string', 'symbol', 'type', 'from', 'of', 'globalThis', 'Infinity', 'NaN', 'undefined']
 
 // un_valid_identifier ports isValidIdentifier of get-available-variable-name.js.
 fn un_valid_identifier(name string) bool {
-	if name == '' || name in un_reserved_names || name[0].is_digit() {
-		return false
-	}
-	if name.bytes().any(it >= 0x80) {
-		return un_is_identifier_name(name)
-	}
-	return name.bytes().all(it.is_letter() || it.is_digit() || it in [`_`, `$`])
+	runes := name.runes()
+	return runes.len > 0 && name !in un_reserved_names && un_is_id_start_rune(runes[0])
+		&& runes.all(un_is_id_part_rune(it))
 }
 
 // un_scopes ports getScopes: the scope and all the scopes inside it, level by level.
@@ -518,7 +526,14 @@ fn (c &Checker) un_replace_node_and_spaces_before(t &estree.EsTree, tokens &Sour
 fn (c &Checker) un_replace_range_and_spaces_before(start int, end int, replacement string) Fix {
 	before := c.src[..start].runes()
 	mut i := before.len
+	mut at := start
 	for i > 0 && is_js_space(before[i - 1]) {
+		// The white space a character reference of a Vue template stands for is none in the file.
+		width := before[i - 1].length_in_bytes()
+		if c.vue_wrap_source(at - width, at).starts_with('&') {
+			break
+		}
+		at -= width
 		i--
 	}
 	spaces := before[i..]
@@ -1157,7 +1172,7 @@ fn (c &Checker) un_name_end(start int, end int) int {
 	for at < end {
 		ch := c.src[at]
 		if ch == `\\` && at + 2 < end && c.src[at + 2] == `{` {
-			// `\\u{61}`
+			// `\u{61}`
 			for at < end && c.src[at] != `}` {
 				at++
 			}
@@ -1396,8 +1411,8 @@ fn un_is_control_flow_test(t &estree.EsTree, node int) bool {
 		.do_while_statement, .for_statement] && t.node(parent, .test) or { -1 } == node {
 		return true
 	}
-	// `{#if test}` (the test of a SvelteIfBlock is its `expression`).
-	if t.foreign[parent] or { '' } == 'SvelteIfBlock' {
+	// `{#if test}` (the test of a SvelteIfBlock is its `expression`), `v-if="test"`.
+	if t.foreign[parent] or { '' } in ['SvelteIfBlock', vue_wrap_boolean_value] {
 		return true
 	}
 	if un_is_logical(t, parent) {
@@ -1907,14 +1922,24 @@ fn un_line_start(src string, offset int) int {
 	return start
 }
 
-// un_line_indent ports getLineIndent: the leading tabs and spaces of the line where `offset` is.
+// un_line_indent ports getLineIndent: the leading tabs and spaces of the line where `offset` is. The
+// lint code of a .svelte file has the expressions of the template in other lines than the file.
 fn (c &Checker) un_line_indent(offset int) string {
-	start := un_line_start(c.src, offset)
+	mut src := c.src
+	mut at := offset
+	if c.is_svelte() {
+		in_file := c.svelte.doc.lint_to_file(offset, false)
+		if in_file >= 0 {
+			src = c.svelte.doc.src
+			at = in_file
+		}
+	}
+	start := un_line_start(src, at)
 	mut end := start
-	for end < c.src.len && c.src[end] in [` `, `\t`] {
+	for end < src.len && src[end] in [` `, `\t`] {
 		end++
 	}
-	return c.src[start..end]
+	return src[start..end]
 }
 
 // un_source_lines are sourceCode.lines: the lines of the source, split at every line break.
@@ -2024,6 +2049,22 @@ fn un_detect_indent_key(lines []string, ignore_single_spaces bool) (string, int)
 // lines, with the continuation lines of multi-line tokens and comments blanked), a tab when it is
 // not made of spaces.
 fn (c &Checker) un_indent_unit(t &estree.EsTree, tokens &SourceTokens) string {
+	if c.is_svelte() {
+		// The lines and the tokens of the markup count too.
+		doc := c.svelte.doc
+		mut lines := un_source_lines(doc.src)
+		starts := svnts_line_starts(doc.src)
+		mut all := doc.tokens.clone()
+		all << doc.comments
+		for token in all {
+			for line in svnts_line(starts, token.start) .. svnts_line(starts, token.end) {
+				if line < lines.len {
+					lines[line] = ''
+				}
+			}
+		}
+		return un_indent_unit_of(lines)
+	}
 	mut lines := un_source_lines(c.src)
 	for token in tokens.all {
 		start_line, _ := t.line_column(token.start)
@@ -2034,6 +2075,11 @@ fn (c &Checker) un_indent_unit(t &estree.EsTree, tokens &SourceTokens) string {
 			}
 		}
 	}
+	return un_indent_unit_of(lines)
+}
+
+// un_indent_unit_of is the indentation detect-indent finds in the lines.
+fn un_indent_unit_of(lines []string) string {
 	mut key, count := un_detect_indent_key(lines, true)
 	if count == 0 {
 		key, _ = un_detect_indent_key(lines, false)
@@ -2188,16 +2234,17 @@ fn (mut c Checker) un_is_length_minus_one_of(t &estree.EsTree, from int, object 
 fn (mut c Checker) un_function_head_location(t &estree.EsTree, node int) Ident {
 	if t.typ(node) == .arrow_function_expression {
 		if body := t.node(node, .body) {
-			tokens := c.source_tokens(t.nodes[t.root].ts)
-			mut at := t.nodes[body].start
-			for {
-				token := tokens.before(at, false) or { break }
-				if c.src[token.start..token.end] == '=>' {
-					return c.position_range(token.start, token.end)
-				}
-				at = token.start
+			if arrow := c.es_tree_arrow_before(t, body) {
+				return arrow
 			}
 		}
 	}
-	return c.es_tree_function_head(t, node)
+	parent := t.nodes[node].parent
+	start := if parent >= 0
+		&& t.typ(parent) in [.property, .method_definition, .property_definition] {
+		t.nodes[parent].start
+	} else {
+		t.nodes[node].start
+	}
+	return c.position_range(start, c.es_tree_params_paren(t, node))
 }

@@ -7,7 +7,7 @@
 /* eslint @typescript-eslint/no-misused-promises: [1, {checksVoidReturn: {arguments: 1}}], @typescript-eslint/unbound-method: [2, null] */
 // The options go over the default ones of the rule's meta before they are validated.
 /* eslint @typescript-eslint/dot-notation: [2, {allowPattern: "^x", allowKeyword: false}] */
-// Turned off with "off", the options are validated all the same; with 0 they are not.
+// Turned off, with "off" or 0, the options are not validated.
 /* eslint @typescript-eslint/no-array-delete: ["off", 1] */
 /* eslint @typescript-eslint/no-for-in-array: [0, 1] */
 // With only a severity the options are those of the configuration, which ESLint had not validated

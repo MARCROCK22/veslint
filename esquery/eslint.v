@@ -2,7 +2,7 @@ module esquery
 
 import estree
 
-// ESLint 10.15.0's handling of selectors (lib/linter/esquery.js and source-code-traverser.js): a
+// ESLint 10.17.0's handling of selectors (lib/linter/esquery.js and source-code-traverser.js): a
 // listener name may end with `:exit`, `*` and plain names skip esquery's parser, every selector
 // has a specificity, and on each node the selectors that may match its type are tried in order of
 // specificity.
@@ -13,7 +13,7 @@ pub:
 	source  string // the listener name, `:exit` included
 	is_exit bool
 	root    Selector
-	// node_types are the types a matched node may have; none: any type.
+	// node_types are the types a matched node may have, in lower case; none: any type.
 	node_types       ?[]string
 	attribute_count  int
 	identifier_count int
@@ -79,7 +79,7 @@ fn (mut a Analysis) analyze(sel &Selector) ?[]string {
 	match sel.kind {
 		.identifier {
 			a.identifiers++
-			return [sel.value]
+			return [js_lower(sel.value)]
 		}
 		.not {
 			for s in sel.selectors {
@@ -142,7 +142,7 @@ fn (mut a Analysis) analyze(sel &Selector) ?[]string {
 		}
 		.class {
 			if sel.name == 'function' {
-				return ['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression']
+				return ['functiondeclaration', 'functionexpression', 'arrowfunctionexpression']
 			}
 			return none
 		}
@@ -152,7 +152,7 @@ fn (mut a Analysis) analyze(sel &Selector) ?[]string {
 	}
 }
 
-// may_match: ESLint tries the selector on a node of that type.
+// may_match: ESLint tries the selector on a node of that type (in lower case).
 fn (s &EslintSelector) may_match(typ string) bool {
 	if types := s.node_types {
 		return typ in types
@@ -175,6 +175,11 @@ pub:
 // listener, the last one. It fails like ESLint: for a selector it cannot parse, or when matching
 // throws.
 pub fn run(t &estree.EsTree, sources []string) ![]Match {
+	return run_steps(t, t.steps(), sources)
+}
+
+// parse_listeners are the selectors of the listeners, and the index in `sources` each is reported as.
+fn parse_listeners(sources []string) !([]EslintSelector, []int) {
 	mut parsed := []EslintSelector{}
 	mut indexes := []int{}
 	for i, source in sources {
@@ -186,23 +191,34 @@ pub fn run(t &estree.EsTree, sources []string) ![]Match {
 		parsed << parse_eslint(source)!
 		indexes << i
 	}
-	return run_parsed(t, parsed, indexes)
+	return parsed, indexes
+}
+
+// run_steps is run with a traversal of the caller's: the nodes of a file whose AST has more than ESTree
+// nodes (EsTree.foreign).
+pub fn run_steps(t &estree.EsTree, steps []estree.Step, sources []string) ![]Match {
+	parsed, indexes := parse_listeners(sources)!
+	return run_listeners(t, steps, parsed, indexes)
 }
 
 // run_parsed is run with parsed selectors; `indexes` are what each one is reported as.
 pub fn run_parsed(t &estree.EsTree, selectors []EslintSelector, indexes []int) ![]Match {
+	return run_listeners(t, t.steps(), selectors, indexes)
+}
+
+fn run_listeners(t &estree.EsTree, steps []estree.Step, selectors []EslintSelector, indexes []int) ![]Match {
 	mut order := []int{len: selectors.len, init: index}
 	order.sort_with_compare(fn [selectors] (a &int, b &int) int {
 		return selectors[*a].compare(selectors[*b])
 	})
 	mut out := []Match{}
 	mut ancestry := []int{}
-	for step in t.steps() {
+	for step in steps {
 		node := step.node
 		if step.leave {
 			ancestry.delete(0)
 		}
-		typ := t.typ(node).type_name()
+		typ := js_lower(t.type_name(node))
 		for k in order {
 			s := &selectors[k]
 			if s.is_exit != step.leave || !s.may_match(typ) {

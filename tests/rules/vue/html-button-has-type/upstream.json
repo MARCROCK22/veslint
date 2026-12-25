@@ -1,4 +1,4 @@
-{"rule": "vue/html-button-has-type", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/html-button-has-type.test.ts"],
+{"rule": "vue/html-button-has-type", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/html-button-has-type.test.ts"],
 "messages": {"missingTypeAttribute":"Missing an explicit type attribute for button.","invalidTypeAttribute":"{{value}} is an invalid value for button type attribute.","forbiddenTypeAttribute":"{{value}} is a forbidden value for button type attribute.","emptyTypeAttribute":"A value must be set for button type attribute."},
 "cases": [
 {"id":"html-button-has-type/v0","kind":"valid","code":"<template><button type=\"button\">Hello World</button></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

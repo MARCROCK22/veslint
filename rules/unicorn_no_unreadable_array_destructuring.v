@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `unicorn/no-unreadable-array-destructuring` rule of eslint-plugin-unicorn 79.0.0,
+// Port of the `unicorn/no-unreadable-array-destructuring` rule of eslint-plugin-unicorn 81.0.2,
 // with its fix.
 
 const unuad_messages = {
@@ -82,8 +82,8 @@ fn (mut c Checker) lint_unicorn_no_unreadable_array_destructuring(root C.vt_node
 				|| c.unb_is_known_non_target(t, init, unb_indexed_collection_options(), mut ctx)
 				|| (is_slice && c.unb_is_known_non_target(t, init, unb_array_options(), mut ctx))
 				|| c.unb_would_remove_comments(tokens, unb_node_range(t, node), [
-				unb_node_range(t, variable),
-			], false) {
+					unb_node_range(t, variable),
+				], false) {
 				findings << finding
 				continue
 			}

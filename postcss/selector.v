@@ -981,3 +981,96 @@ fn sel_gobble_hex(s []u16) ?(string, int) {
 	}
 	return rune(cp).str(), consumed
 }
+
+// selector_source_offsets is svelte-eslint-parser's getSelectorSourceOffsets: the offset from the start of
+// a rule of each character of its selector and of the end, as postcss removes some comments from it.
+pub fn (r &Root) selector_source_offsets(rule int, syntax Syntax) []int {
+	n := r.nodes[rule]
+	selector := units(n.selector)
+	source := if n.has_raw { units(n.raw) } else { selector }
+	start := n.start.offset
+	if source == selector || start + source.len > r.input.css.len
+		|| r.input.css[start..start + source.len] != source {
+		return []int{len: selector.len + 1, init: index}
+	}
+	return offsets_without_removed_comments(source, selector, syntax) or {
+		offsets_from_line_starts(source, selector)
+	}
+}
+
+// offsets_from_line_starts is getOffsetsFromLineStarts: each line start from the source text.
+fn offsets_from_line_starts(source []u16, selector []u16) []int {
+	starts := line_starts(source)
+	mut offsets := []int{cap: selector.len + 1}
+	mut line := 0
+	mut line_start := 0
+	for i in 0 .. selector.len + 1 {
+		if i > 0 && selector[i - 1] == `\n` {
+			line++
+			line_start = i
+		}
+		offsets << if line < starts.len { starts[line] } else { line_start } + i - line_start
+	}
+	return offsets
+}
+
+// offsets_without_removed_comments is getOffsetsWithoutRemovedComments: the comments go as in Parser.raw;
+// none when that does not give the selector.
+fn offsets_without_removed_comments(source []u16, selector []u16, syntax Syntax) ?[]int {
+	input := new_input(source, '')
+	mut tokenizer := new_tokenizer(&input, syntax, true, false)
+	mut tokens := []Token{}
+	for !tokenizer.end_of_file() {
+		tokens << tokenizer.next_token(false) or { return none }
+	}
+	mut offsets := []int{cap: selector.len + 1}
+	mut value := []u16{cap: selector.len}
+	mut offset := 0
+	for i, token in tokens {
+		token_text := units(token.text)
+		kept := if token.typ == 'comment' {
+			i > 0 && tokens[i - 1].typ != 'space' && i + 1 < tokens.len
+				&& tokens[i + 1].typ != 'space' && (value.len == 0 || value.last() != `,`)
+		} else {
+			token.typ != 'space' || i != tokens.len - 1
+		}
+		if kept {
+			for k in 0 .. token_text.len {
+				offsets << offset + k
+			}
+			value << token_text
+		}
+		offset += token_text.len
+	}
+	if value != selector {
+		return none
+	}
+	offsets << offset
+	return offsets
+}
+
+// line_starts are the starts of the lines as postcss and postcss-selector-parser split them (only
+// at `\n`).
+fn line_starts(code []u16) []int {
+	mut starts := [0]
+	for i, c in code {
+		if c == `\n` {
+			starts << i + 1
+		}
+	}
+	return starts
+}
+
+// source_range is where a node of a rule's selector is in the CSS (fixSelectorNodeLocation).
+pub fn (r &Root) source_range(rule int, node &SelNode, syntax Syntax) (int, int) {
+	starts := line_starts(units(r.nodes[rule].selector))
+	offsets := r.selector_source_offsets(rule, syntax)
+	last := offsets.len - 1
+	// postcss-selector-parser can give a position after the end.
+	source := fn [offsets, last] (i int) int {
+		return if i <= last { offsets[i] } else { offsets[last] + i - last }
+	}
+	start := r.nodes[rule].start.offset
+	return start + source(starts[node.start_line - 1] + node.start_column - 1), start +
+		source(starts[node.end_line - 1] + node.end_column - 1) + 1
+}

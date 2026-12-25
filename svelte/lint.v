@@ -3,7 +3,7 @@ module svelte
 // The code veslint's rules parse for a .svelte file (the lint code). ESLint's rules see the
 // script and the template expressions in one Program, each template expression under a Svelte
 // node of no type they know. The pre-virtual code has them all, but wrapped in statements whose
-// shapes some rules check (`if(test){`, `Array.from(list).forEach((item)=>{`, `(expr)as (T);`):
+// shapes some rules check (`if(test){`, `Array.from((list))&&((item)=>{`, `(expr)as (T);`):
 // the lint code is the pre-virtual code with those wrappers made as neutral as JavaScript allows
 // while keeping the scopes the template gives (svelte-eslint-parser's scopes come from them):
 //
@@ -12,7 +12,7 @@ module svelte
 //   {#each}        `(list);((item,i)=>{` … `});` (no context: `()`, `(i)`)
 //   let: / then    `(a,b)=>{` … `};`             (the typings dropped)
 //   {#snippet}     `function name(a){` … `}`     (the typings and the `return` dropped)
-//   then's preparation scripts are dropped.
+//   the statements that only feed types are dropped.
 //
 //   bind:x={name} `[(name)+=0];`                 (svelte-eslint-parser makes its reference read-write)
 //   {name}         `(name);`                     (an attribute's shorthand: no object)
@@ -21,9 +21,10 @@ module svelte
 // wrapper is where the file has nothing (lint_to_file gives -1). The script part is the
 // pre-virtual code's: at the file's offsets, markup blank, but without the separator `;` of the
 // pre-virtual code (which svelte-eslint-parser drops: a last statement without `;` has none for
-// the rules either). The template part follows it, with its own segments (lint_segments) back to
-// the file, after an empty block `{}`, which no expression can continue (so the last statement of
-// the script ends there, by automatic semicolon insertion, without a token of its own).
+// the rules either) nor the `;` between two scripts (an empty block when the second would continue the
+// first). The template part follows it, with its own segments (lint_segments) back to the file, after
+// an empty block `{}`, which no expression can continue (so the last statement of the script ends
+// there, by automatic semicolon insertion, without a token of its own).
 
 // LintEdit replaces [start, end) of the pre-virtual code with `text`.
 struct LintEdit {
@@ -37,7 +38,9 @@ fn (mut c Conv) build_lint_code() {
 	mut doc := c.doc
 	pre := doc.pre
 	if !c.started || c.lets.len == 0 {
-		doc.lint_code = pre
+		mut code := pre.bytes()
+		c.replace_inserted_semicolons(mut code)
+		doc.lint_code = code.bytestr()
 		// Every offset up to the end of the file is the file's.
 		doc.lint_start = pre.len + 1
 		return
@@ -78,16 +81,18 @@ fn (mut c Conv) build_lint_code() {
 				}
 			}
 			.each_block {
-				// `Array.from(list).forEach((item,i)=>{` -> `(list);((item,i)=>{`
+				// `Array.from((list))&&((item,i)=>{` -> `(list);((item,i)=>{`, and the arguments
+				// that type the parameters go: `})((…)(Array.from((list))),0);` -> `});`
 				if segs.len > 0 {
-					edits << LintEdit{l.start, l.start + 10, ''}
+					edits << LintEdit{l.start, l.start + 11, ''}
 					e := segs[0].pre_start + segs[0].len
-					edits << LintEdit{e + 1, e + 9, ';'}
+					edits << LintEdit{e + 1, e + 4, ';'}
 					if !l.has_context {
 						// `__$ctx__` (and its comma before an index) goes.
-						at := e + 11
+						at := e + 6
 						edits << LintEdit{at, at + if l.has_index { 9 } else { 8 }, ''}
 					}
+					edits << LintEdit{l.end - l.close_len + 2, l.end - 1, ''}
 				}
 			}
 			.block_params {
@@ -111,6 +116,12 @@ fn (mut c Conv) build_lint_code() {
 			}
 			.prep {
 				edits << LintEdit{l.start, l.head_end, ''}
+			}
+			.variable_declarator {
+				// The white space before the `}` of `{@const a = b }` goes: ESLint has no `;` there.
+				if segs.len > 1 {
+					edits << LintEdit{segs[1].pre_start, segs[1].pre_start + segs[1].len, ''}
+				}
 			}
 			.declaration {
 				// `{let p}` is the VariableDeclaration `let p` without `;` (svelte-eslint-parser
@@ -142,6 +153,7 @@ fn (mut c Conv) build_lint_code() {
 	if sep < out.len && out[sep] == `;` {
 		out[sep] = ` `
 	}
+	c.replace_inserted_semicolons(mut out)
 	// After a space: the end of the file is not where the template part starts.
 	out << ` `
 	out << `{`
@@ -164,10 +176,60 @@ fn (mut c Conv) build_lint_code() {
 				doc.lint_parents[at] = l.target
 			}
 		}
+		if l.kind == .variable_declarator && l.segments.len > 0 {
+			if at := pre_to_lint[l.segments[0].pre_start] {
+				doc.lint_const_tags << at
+			}
+		}
 	}
 	doc.lint_code = out.bytestr()
 	doc.lint_start = first + 1
 	doc.lint_segments = lint_segments
+}
+
+// replace_inserted_semicolons takes the `;` between two scripts away from the lint code (it is no token
+// for ESLint). Where the second script would continue the last statement of the first, an empty block
+// in place of the last two characters of the start tag ends it, on another line (split_document puts a
+// line break between the scripts when they have none).
+fn (mut c Conv) replace_inserted_semicolons(mut out []u8) {
+	mut doc := c.doc
+	for at in c.sc.inserted_semicolons {
+		out[at] = ` `
+		next := skip_trivia(doc.pre, at + 1)
+		if next >= doc.pre.len
+			|| doc.pre[next] !in [`(`, `[`, `\``, `/`, `+`, `-`, `*`, `<`] {
+			continue
+		}
+		mut last := at
+		if out[at - 1] != ` ` {
+			// `<script`, a line break and `>`: the block goes before it, with a line break of its own.
+			last--
+			for out[last] != ` ` {
+				last--
+			}
+			out[last - 2] = `\n`
+		}
+		out[last - 1] = `{`
+		out[last] = `}`
+		doc.lint_blocks << last - 1
+	}
+}
+
+// skip_trivia is the first character of the code from `i` on that is no white space nor comment.
+fn skip_trivia(code string, from int) int {
+	mut i := from
+	for i < code.len {
+		if is_space_at(code, i) {
+			i += utf8_len(code[i])
+		} else if at_(code, i, '/*') {
+			i = (code.index_after('*/', i + 2) or { return code.len }) + 2
+		} else if at_(code, i, '//') {
+			i = (code.index_after('\n', i) or { return code.len }) + 1
+		} else {
+			break
+		}
+	}
+	return i
 }
 
 // lint_pieces are the ranges of the pre-virtual code's template part in the order of the lint
@@ -269,6 +331,10 @@ fn emit_lint_piece(pre string, from int, to int, edits []LintEdit, segments []Se
 		out << pre[cursor..e.start].bytes()
 		out << e.text.bytes()
 		cursor = e.end
+		// A segment that an edit takes away.
+		for si < segments.len && segments[si].pre_start < cursor {
+			si++
+		}
 	}
 	for si < segments.len && segments[si].pre_start < to {
 		s := segments[si]
@@ -294,6 +360,13 @@ pub fn (d &Document) lint_text() string {
 // segments; -1 for a wrapper's character.
 pub fn (d &Document) lint_to_file(offset int, end bool) int {
 	if offset < d.lint_start {
+		if !end {
+			for block in d.lint_blocks {
+				if offset == block || offset == block + 1 {
+					return -1
+				}
+			}
+		}
 		return if offset <= d.src.len { offset } else { -1 }
 	}
 	segs := d.lint_segments
@@ -337,12 +410,12 @@ pub fn (d &Document) lint_end_to_file(offset int) int {
 }
 
 // ScriptRange is a <script> element of the document: its range in the file and whether it is
-// the module script (`context="module"`, which svelte-eslint-parser's props analysis skips).
+// the instance script (whose exports are the props).
 pub struct ScriptRange {
 pub:
-	start          int
-	end            int
-	context_module bool
+	start    int
+	end      int
+	instance bool
 }
 
 // script_ranges are the <script> elements of the document.
@@ -351,27 +424,28 @@ pub fn (d &Document) script_ranges() []ScriptRange {
 	if d.nodes.len == 0 {
 		return out
 	}
+	instance := if d.cast.instance >= 0 { d.cast.nodes[d.cast.instance].start } else { -1 }
 	for child in d.nodes[0].children {
 		n := d.nodes[child]
 		if n.typ != .script_element {
 			continue
 		}
-		mut module := false
-		if n.start_tag >= 0 {
-			for a in d.nodes[n.start_tag].attributes {
-				an := d.nodes[a]
-				if an.typ == .attribute && !an.key.es && an.key.idx >= 0
-					&& d.nodes[an.key.idx].name == 'context' && an.values.len == 1
-					&& d.nodes[an.values[0]].typ == .literal
-					&& d.nodes[an.values[0]].value == 'module' {
-					module = true
-				}
-			}
-		}
 		out << ScriptRange{
-			start:          n.start
-			end:            n.end
-			context_module: module
+			start:    n.start
+			end:      n.end
+			instance: n.start == instance
+		}
+	}
+	return out
+}
+
+// each_key_ranges are the file ranges of the keys of the {#each} blocks.
+pub fn (d &Document) each_key_ranges() [][2]int {
+	mut out := [][2]int{}
+	for n in d.cast.nodes {
+		if n.typ == .each_block && n.key >= 0 {
+			key := d.cast.exprs[n.key]
+			out << [key.start, key.end]!
 		}
 	}
 	return out

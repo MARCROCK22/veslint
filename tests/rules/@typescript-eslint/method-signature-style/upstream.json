@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/method-signature-style", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/method-signature-style.test.ts"],
+{"rule": "@typescript-eslint/method-signature-style", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/method-signature-style.test.ts"],
 "messages": {"convertToMethodSignature":"Convert to a method signature. This removes the `readonly` modifier, allowing the member to be reassigned.","errorMethod":"Shorthand method signature is forbidden. Use a function property instead.","errorProperty":"Function property signature is forbidden. Use a method shorthand instead."},
 "cases": [
 {"id":"method-signature-style/v0","kind":"valid","code":"\ninterface Test {\n  f: (a: string) => number;\n}\n    ","file":"file.ts","tsconfig":null},

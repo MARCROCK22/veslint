@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/max-template-depth` rule of eslint-plugin-vue 10.12.1 (option `maxDepth`):
+// Port of the `vue/max-template-depth` rule of eslint-plugin-vue 10.14.0 (option `maxDepth`):
 // every element of the `<template>` deeper than the maximum (the template's root elements are at
 // depth 1).
 

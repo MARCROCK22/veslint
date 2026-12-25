@@ -4,7 +4,7 @@ import estree
 import math
 import time
 
-// Port of the `unicorn/prefer-string-slice` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-string-slice` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fix.
 
 const upssl_messages = {

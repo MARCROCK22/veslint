@@ -1,4 +1,4 @@
-// unicorn/prefer-ternary of 79.0.0: branches with one varying part become a minimal ternary
+// unicorn/prefer-ternary of 81.0.2: branches with one varying part become a minimal ternary
 // (`call(test ? a : b)`), with type information deciding whether factoring them is safe; an
 // initialized `let` followed by an `if` that reassigns it gets a suggestion; early returns and
 // readability checks.

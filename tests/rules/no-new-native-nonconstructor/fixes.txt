@@ -1,2 +1,12 @@
-tests/rules/no-new-native-nonconstructor/cases.ts:14:15	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.	end	14	21
-tests/rules/no-new-native-nonconstructor/cases.ts:16:15	no-new-native-nonconstructor	noNewNonconstructor	`BigInt` cannot be called as a constructor.	end	16	21
+tests/rules/no-new-native-nonconstructor/cases.ts:14:15	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	275	279		end	14	21
+tests/rules/no-new-native-nonconstructor/cases.ts:16:15	no-new-native-nonconstructor	noNewNonconstructor	`BigInt` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	322	326		end	16	21
+tests/rules/no-new-native-nonconstructor/cases.ts:20:15	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	413	423	Symbol()	end	20	21
+tests/rules/no-new-native-nonconstructor/cases.ts:22:16	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	455	467	(Symbol)()	end	22	22
+tests/rules/no-new-native-nonconstructor/cases.ts:24:23	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	499	503		end	24	29
+tests/rules/no-new-native-nonconstructor/cases.ts:27:3	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.	end	27	9
+tests/rules/no-new-native-nonconstructor/cases.ts:30:3	no-new-native-nonconstructor	noNewNonconstructor	`BigInt` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	605	611		end	30	9
+tests/rules/no-new-native-nonconstructor/cases.ts:32:15	no-new-native-nonconstructor	noNewNonconstructor	`BigInt` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	652	656		end	32	21
+tests/rules/no-new-native-nonconstructor/cases.ts:36:6	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	721	725	;	end	36	12
+tests/rules/no-new-native-nonconstructor/cases.ts:39:6	no-new-native-nonconstructor	noNewNonconstructor	`BigInt` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	766	778	(BigInt)()	end	39	12
+tests/rules/no-new-native-nonconstructor/cases.ts:41:16	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	810	820	Symbol()	end	41	22
+tests/rules/no-new-native-nonconstructor/cases.ts:43:15	no-new-native-nonconstructor	noNewNonconstructor	`Symbol` cannot be called as a constructor.	suggestion	removeNew	Remove `new`.	865	883	Symbol<string>()	end	43	21

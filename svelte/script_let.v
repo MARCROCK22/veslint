@@ -1,7 +1,9 @@
 module svelte
 
 import estree
+import offsets
 import treesitter
+import tsparse
 
 // The script side of a Svelte document: the pre-virtual code parsed by tree-sitter, its ESTree
 // and tokens, and ScriptLetContext.restore — the template expressions taken out of it and put
@@ -77,12 +79,26 @@ fn (mut c Conv) restore() ! {
 		doc.lets_index = new_text_index(pre[prefix..])
 	}
 	jsx := doc.options.jsx
+	for l in c.lets {
+		for seg in l.segments {
+			doc.segments << seg
+		}
+	}
 	parsed := parse_ts(if jsx { c.parsers.tsx } else { c.parsers.ts }, pre)!
 	tree := parsed.rows
 	doc.tree = tree
 	root := treesitter.root_node(tree)
 	if parsed.rejected {
-		c.syntax_error(parsed.error_offset(pre))
+		if e := c.ca.snippet_error {
+			c.compiler_error(e)
+			return
+		}
+		ts_at := if parsed.diagnostics.len > 0 {
+			offsets.byte_offset(pre, parsed.diagnostics[0].pos)
+		} else {
+			-1
+		}
+		c.syntax_error(parsed.error_offset(pre), acorn_offset(pre, &parsed), ts_at)
 		return
 	}
 	// The compiler parses the template's expressions without JSX (acorn), which the parse with
@@ -119,8 +135,25 @@ fn (mut c Conv) restore() ! {
 		return
 	}
 	doc.es = es
+	if e := c.ca.snippet_error {
+		_, typescript := c.typescript_syntax()
+		c.compiler_error(if typescript { typescript_hint('Unexpected token', e.pos) } else { e })
+		return
+	}
+	if !c.ca.ts {
+		at, typescript := c.typescript_syntax()
+		if at >= 0 {
+			c.compiler_error(if typescript {
+				typescript_hint('Unexpected token', at)
+			} else {
+				unexpected_token(at)
+			})
+			return
+		}
+	}
+	all_toks, comms := snippet_tokens(root, pre, jsx)
+	toks := c.remove_inserted_semicolons(all_toks)
 	pre_starts := doc.es.nodes.map(it.start)
-	toks, comms := snippet_tokens(root, pre, jsx)
 	c.build_virtual(toks, comms)
 	first_let := if c.lets.len > 0 { c.lets[0].start } else { pre.len + 1 }
 	sep := c.trimmed_len
@@ -138,12 +171,13 @@ fn (mut c Conv) restore() ! {
 			end:   t.end
 			value: token_value(pre, t)
 		}
+		doc.script_token_end = t.end
 	}
 	for t in comms {
 		if t.start >= first_let {
 			break
 		}
-		doc.comments << comment_token(pre, t, t.start, t.end)
+		doc.comments << c.cut_at_script_end(comment_token(pre, t, t.start, t.end))
 	}
 	// Match each let to its statement, in order of a pre-order walk.
 	mut matched := []int{len: c.lets.len, init: -1}
@@ -183,11 +217,6 @@ fn (mut c Conv) restore() ! {
 	if e := c.err {
 		doc.error = e
 		return
-	}
-	for l in c.lets {
-		for s in l.segments {
-			doc.segments << s
-		}
 	}
 	// The statements of the script.
 	mut statements := []int{}
@@ -241,13 +270,12 @@ fn (mut c Conv) restore() ! {
 			continue
 		}
 		c.lets[i].scope_node = match l.kind {
-			.block_params, .each_block {
-				mut call := c.es_node(m, .expression)
-				if l.kind == .each_block {
-					args := c.es_list(call, .arguments)
-					call = if args.len > 0 { args[0] } else { -1 }
-				}
-				call
+			.block_params {
+				c.es_node(m, .expression)
+			}
+			.each_block {
+				_, arrow := c.each_nodes(m)
+				arrow
 			}
 			.if_block {
 				c.es_node(m, .consequent)
@@ -257,28 +285,241 @@ fn (mut c Conv) restore() ! {
 			}
 		}
 	}
-	typed := c.lets.filter(it.typed)
-	an := c.an
-	c.build_scope(&an, pre_starts, typed)
+	mut an := c.an
+	c.removed_declarations_scope(mut an, pre_starts)
+	c.each_keys_scope(mut an, pre_starts)
+	c.build_scope(&an, pre_starts)
 	for script in scripts {
-		if !c.is_context_module(script) {
+		if c.ca.instance >= 0 && doc.nodes[script].start == c.ca.nodes[c.ca.instance].start {
 			c.props_scope(script)
 		}
 	}
 }
 
-// is_context_module: the script element has `context="module"`.
-fn (c &Conv) is_context_module(script int) bool {
-	st := c.doc.nodes[c.doc.nodes[script].start_tag]
-	for a in st.attributes {
-		an := c.doc.nodes[a]
-		if an.typ == .attribute && !an.key.es && an.key.idx >= 0
-			&& c.doc.nodes[an.key.idx].name == 'context' && an.values.len == 1
-			&& c.doc.nodes[an.values[0]].typ == .literal && c.doc.nodes[an.values[0]].value == 'module' {
-			return true
+// each_nodes are the nodes of the statement of an {#each}: the `Array.from((list))` call and the
+// arrow function that has the body.
+fn (c &Conv) each_nodes(statement int) (int, int) {
+	logical := c.es_node(statement, .expression)
+	return c.es_node(logical, .left), c.es_node(c.es_node(logical, .right), .callee)
+}
+
+// remove_inserted_semicolons is removeInsertedSemicolons: the `;` split_document puts between two
+// scripts goes, with the empty statement it makes; a node that it ended is ended at the token
+// before it. The `;` that is the body of a statement (a script that ends with `$:` or `if (a)`)
+// is kept: the statement runs into the next script, and is reported as unterminated.
+fn (mut c Conv) remove_inserted_semicolons(toks []SnipToken) []SnipToken {
+	indexes := c.sc.inserted_semicolons
+	if indexes.len == 0 {
+		return toks
+	}
+	mut doc := c.doc
+	pre := doc.pre
+	is_inserted := fn [indexes, pre] (t SnipToken) bool {
+		return t.start in indexes && t.end == t.start + 1 && pre[t.start] == `;`
+	}
+	// The end of the token before each of them, by where it ends.
+	mut previous_ends := map[int]int{}
+	mut previous := -1
+	for t in toks {
+		if !is_inserted(t) {
+			previous = t.end
+		} else if previous >= 0 {
+			previous_ends[t.end] = previous
 		}
 	}
+	mut order := []int{cap: doc.es.nodes.len}
+	mut stack := [doc.es.root]
+	for stack.len > 0 {
+		n := stack.pop()
+		order << n
+		stack << doc.es.children(n)
+	}
+	mut kept_ends := map[int]bool{}
+	mut removed := map[int]bool{}
+	// A node comes after its children.
+	for k := order.len - 1; k >= 0; k-- {
+		n := order[k]
+		en := doc.es.nodes[n]
+		if en.typ == .empty_statement && en.start in indexes {
+			if en.parent != doc.es.root {
+				kept_ends[en.end] = true
+			} else {
+				removed[n] = true
+			}
+			continue
+		}
+		if en.end in kept_ends {
+			continue
+		}
+		if end := previous_ends[en.end] {
+			doc.es.nodes[n].end = end
+		}
+	}
+	if removed.len > 0 {
+		for p in doc.es.nodes[doc.es.root].props {
+			if p.key == .body && p.kind == .list {
+				doc.es.lists[p.idx] = doc.es.lists[p.idx].filter(it !in removed)
+			}
+		}
+	}
+	return toks.filter(!is_inserted(it) || it.end in kept_ends)
+}
+
+// cut_at_script_end is fixLineCommentsAtScriptEnd: markup is white space in the script code, so a
+// line comment at the end of a script runs over it. In the lint code a line break ends it there.
+fn (mut c Conv) cut_at_script_end(comment Token) Token {
+	if comment.typ != 'Line' {
+		return comment
+	}
+	for b in c.sc.blocks {
+		if b.tag == 'script' && !b.self_closing && b.content_s <= comment.start
+			&& comment.start < b.content_e {
+			if comment.end <= b.content_e {
+				return comment
+			}
+			if c.doc.lint_code[b.content_e] == ` ` {
+				mut code := c.doc.lint_code.bytes()
+				code[b.content_e] = `\n`
+				c.doc.lint_code = code.bytestr()
+			}
+			return Token{
+				...comment
+				end:   b.content_e
+				value: c.code[comment.start + 2..b.content_e]
+			}
+		}
+	}
+	return comment
+}
+
+// compiler_error is the error of the document.
+fn (mut c Conv) compiler_error(e CompileError) {
+	c.doc.error = ParseError{
+		message: e.msg()
+		index:   e.pos
+		code:    e.code
+	}
+}
+
+fn unexpected_token(pos int) CompileError {
+	return new_compile_error('js_parse_error', 'Unexpected token', pos)
+}
+
+// typescript_syntax is where acorn stops in the template of a component without `lang="ts"` that has
+// TypeScript syntax, which svelte-eslint-parser's script parser takes: the first in the file, -1 when
+// there is none (type arguments of a call with arguments are comparisons for JavaScript: no error),
+// and whether the template has TypeScript nodes (an optional parameter is none, nor are the type
+// parameters of a snippet, which the compiler keeps as text).
+fn (c &Conv) typescript_syntax() (int, bool) {
+	es := &c.doc.es
+	pre := c.doc.pre
+	mut first := -1
+	mut typescript := false
+	for k, n in es.nodes {
+		if n.start < c.trimmed_len || !c.in_user_text(n.start) {
+			continue
+		}
+		mut at := -1
+		if n.typ.type_name().starts_with('TS') {
+			if c.in_snippet_type_parameters(k) {
+				continue
+			}
+			typescript = true
+			at = c.typescript_node_position(k)
+		} else if (es.flag(k, .optional) or { false }) && c.is_parameter(k)
+			&& (es.node(k, .type_annotation) or { -1 }) < 0 {
+			// `(e?) =>` starts a conditional expression for JavaScript.
+			at = if c.is_arrow_parameter(k) { skip_trivia(pre, n.end) } else { n.end - 1 }
+		}
+		if at >= 0 {
+			file := map_pos(at, c.doc.segments, false)
+			if first < 0 || file < first {
+				first = file
+			}
+		}
+	}
+	return first, typescript
+}
+
+// typescript_node_position is where acorn stops at a TypeScript node, -1 when it does not or another
+// node tells.
+fn (c &Conv) typescript_node_position(k int) int {
+	es := &c.doc.es
+	pre := c.doc.pre
+	n := es.nodes[k]
+	parent := if n.parent >= 0 { es.nodes[n.parent] } else { n }
+	match n.typ {
+		.ts_type_annotation {
+			before := js_trim_end_len(pre[..n.start]) - 1
+			if parent.typ == .arrow_function_expression && !(es.flag(n.parent, .async) or { false })
+				&& (es.list(n.parent, .params) or { []int{} }).len == 0 {
+				// `(): T =>`: the `)` of the empty parentheses.
+				return before
+			}
+			// `e?: T`, but `(e?: T) =>` starts a conditional expression for JavaScript.
+			return if before >= 0 && pre[before] in [`?`, `!`] && !c.is_arrow_parameter(n.parent) {
+				before
+			} else {
+				n.start
+			}
+		}
+		.ts_as_expression, .ts_satisfies_expression {
+			return skip_closing(pre, es.nodes[es.node(k, .expression) or { return -1 }].end)
+		}
+		.ts_non_null_expression {
+			return n.end - 1
+		}
+		.ts_type_assertion, .ts_type_parameter_declaration {
+			return n.start
+		}
+		.ts_type_parameter_instantiation {
+			if parent.typ in [.call_expression, .new_expression] {
+				return if (es.list(n.parent, .arguments) or { []int{} }).len > 0 {
+					-1
+				} else {
+					parent.end - 1
+				}
+			}
+			return skip_closing(pre, n.end)
+		}
+		else {
+			return -1
+		}
+	}
+}
+
+// in_snippet_type_parameters: the node is in the type parameters of a {#snippet} (of a function the
+// converter made).
+fn (c &Conv) in_snippet_type_parameters(node int) bool {
+	es := &c.doc.es
+	mut n := node
+	for n >= 0 {
+		if es.nodes[n].typ == .ts_type_parameter_declaration {
+			function := es.nodes[n].parent
+			return function >= 0 && !c.in_user_text(es.nodes[function].start)
+		}
+		n = es.nodes[n].parent
+	}
 	return false
+}
+
+fn (c &Conv) is_parameter(node int) bool {
+	parent := c.doc.es.nodes[node].parent
+	return parent >= 0 && node in (c.doc.es.list(parent, .params) or { []int{} })
+}
+
+fn (c &Conv) is_arrow_parameter(node int) bool {
+	return node >= 0 && c.is_parameter(node)
+		&& c.doc.es.nodes[c.doc.es.nodes[node].parent].typ == .arrow_function_expression
+}
+
+// skip_closing is the first character of the code after `i` that is no white space, comment nor `)`.
+fn skip_closing(code string, from int) int {
+	mut i := skip_trivia(code, from)
+	for i < code.len && code[i] == `)` {
+		i = skip_trivia(code, i + 1)
+	}
+	return i
 }
 
 fn comment_token(src string, t SnipToken, start int, end int) Token {
@@ -310,33 +551,41 @@ fn sort_tokens(mut list []Token) {
 }
 
 // syntax_error records the error of a pre-virtual code its parser rejects (`at`: where,
-// tsparse.Parse.error_offset): a compiler error (acorn rejected a template expression) when an
-// expression alone does not parse either, the first in the file (the compiler parses the template
-// before svelte-eslint-parser parses the script), else typescript-eslint's error at the position
-// in the pre-virtual code.
-fn (mut c Conv) syntax_error(at int) {
+// tsparse.Parse.error_offset; `acorn_at`: acorn_offset; `ts_at`: where TypeScript's first diagnostic
+// is, or -1): a compiler error (acorn rejected a template expression) when an expression alone does
+// not parse either, the first in the file (the compiler parses the template before
+// svelte-eslint-parser parses the script), else typescript-eslint's error at the position in the
+// pre-virtual code.
+fn (mut c Conv) syntax_error(at int, acorn_at int, ts_at int) {
 	if c.compile_expression_error() {
 		return
 	}
 	for l in c.lets {
+		if l.core_start >= 0 {
+			// Checked above.
+			continue
+		}
 		for s in l.segments {
 			if s.pre_start <= at && at <= s.pre_start + s.len {
-				// What the compiler read (acorn): the expression without the comments around.
-				part := if l.core_start >= 0 {
-					c.code[l.core_start..l.core_end]
-				} else {
-					c.code[s.file_start..s.file_start + s.len]
-				}
-				if !c.expression_parses(part) {
-					c.doc.error = ParseError{
-						message: 'Unexpected token\nhttps://svelte.dev/e/js_parse_error'
-						index:   map_pos(at, l.segments, false)
-						code:    'js_parse_error'
-					}
+				part := c.code[s.file_start..s.file_start + s.len]
+				if e := c.expression_error(part) {
+					c.compiler_error(if e.complete && !c.in_parentheses(s.file_start, false) {
+						expected_token('}', s.file_start + e.at)
+					} else {
+						unexpected_token(map_pos(acorn_at, l.segments, false))
+					})
 					return
 				}
 			}
 		}
+	}
+	if ts_at in c.sc.inserted_semicolons {
+		// fixInsertedSemicolonError: the script before it ends in the middle of a statement.
+		c.doc.error = ParseError{
+			message: 'The script is unterminated'
+			index:   ts_at
+		}
+		return
 	}
 	c.doc.error = ParseError{
 		message:    'Parsing error.'
@@ -346,32 +595,61 @@ fn (mut c Conv) syntax_error(at int) {
 	}
 }
 
+fn expected_token(token string, pos int) CompileError {
+	return new_compile_error('expected_token', 'Expected token ${token}', pos)
+}
+
 // compile_expression_error records the compiler's error for the first template expression (in
-// the file) acorn rejects, which tree-sitter tells by parsing it alone; false when none.
+// the file) acorn rejects, which TypeScript's parser tells by parsing it alone; false when none.
 fn (mut c Conv) compile_expression_error() bool {
-	mut first_bad := -1
+	mut first := ?CompileError(none)
 	for l in c.lets {
-		if l.core_start >= 0 && (first_bad < 0 || l.core_start < first_bad) {
-			if bad := c.expression_error(c.code[l.core_start..l.core_end]) {
-				first_bad = l.core_start + bad
+		if l.core_start < 0 {
+			continue
+		}
+		if e := first {
+			if l.core_start >= e.pos {
+				continue
+			}
+		}
+		if e := c.expression_error(c.code[l.core_start..l.core_end]) {
+			first = if e.complete && !c.in_parentheses(l.core_start, l.setter == .each_key) {
+				expected_token(if l.setter == .each_key { ')' } else { '}' }, l.core_start + e.at)
+			} else if l.core_start + e.at >= l.core_end {
+				unexpected_token(skip_trivia(c.code, l.core_end))
+			} else {
+				unexpected_token(l.core_start + e.at)
 			}
 		}
 	}
-	if first_bad < 0 {
-		return false
+	if e := first {
+		c.compiler_error(e)
+		return true
 	}
-	c.doc.error = ParseError{
-		message: 'Unexpected token\nhttps://svelte.dev/e/js_parse_error'
-		index:   first_bad
-		code:    'js_parse_error'
-	}
-	return true
+	return false
 }
 
-// expression_error is where the first error of an expression alone is (an offset of `part`), none
-// when it parses: where acorn stops, as tree-sitter's error tells (expression_error_offset), or
-// TypeScript's first diagnostic when only TypeScript's parser rejects it.
-fn (c &Conv) expression_error(part string) ?int {
+// in_parentheses: the expression at `start` is inside parentheses (`key`: not those of an {#each} key).
+fn (c &Conv) in_parentheses(start int, key bool) bool {
+	mut before := js_trim_end_len(c.code[..start])
+	if key && before > 0 && c.code[before - 1] == `(` {
+		before = js_trim_end_len(c.code[..before - 1])
+	}
+	return before > 0 && c.code[before - 1] == `(`
+}
+
+// ExpressionError is the first error of an expression alone (`at`: an offset of its text).
+struct ExpressionError {
+	at int
+	// complete: acorn reads an expression up to there, and what follows it is not the token the
+	// compiler expects.
+	complete bool
+}
+
+// expression_error is the first error of an expression alone, none when it parses: where TypeScript's
+// first diagnostic is, which is where acorn stops, or where tree-sitter's error tells
+// (expression_error_offset) when there is no diagnostic.
+fn (c &Conv) expression_error(part string) ?ExpressionError {
 	code := '(${part});'
 	parsed := parse_ts(c.parsers.ts, code) or { return none }
 	tree := parsed.rows
@@ -381,6 +659,23 @@ fn (c &Conv) expression_error(part string) ?int {
 	if !parsed.rejected {
 		return none
 	}
+	if !c.ca.ts {
+		at := type_assertion_start(part)
+		if at >= 0 {
+			return ExpressionError{
+				at: at
+			}
+		}
+	}
+	if parsed.diagnostics.len > 0 {
+		at := acorn_offset(code, &parsed) - 1
+		if at >= 0 {
+			return ExpressionError{
+				at:       if at < part.len { at } else { part.len }
+				complete: at < part.len && skip_trivia(part, 0) < at && c.expression_parses(part[..at])
+			}
+		}
+	}
 	root := treesitter.root_node(tree)
 	offset := if C.vt_node_has_error(root) {
 		expression_error_offset(root, code)
@@ -388,13 +683,52 @@ fn (c &Conv) expression_error(part string) ?int {
 		parsed.error_offset(code)
 	}
 	at := offset - 1
-	return if at < 0 {
-		0
-	} else if at > part.len {
-		part.len
-	} else {
-		at
+	return ExpressionError{
+		at: if at < 0 {
+			0
+		} else if at > part.len {
+			part.len
+		} else {
+			at
+		}
 	}
+}
+
+// type_assertion_start is the first `<` where an operand goes (a type assertion, JSX, the type parameters
+// of an arrow function), which acorn rejects in a component without `lang="ts"`; -1 when there is none.
+fn type_assertion_start(part string) int {
+	mut scanner := JsScanner{
+		src: part
+	}
+	tokens := scanner.scan_expression(0, [], []).tokens
+	for k, t in tokens {
+		if tok_is(part, t, '<') && (k == 0 || needs_operand(part, tokens[k - 1])
+			|| (tokens[k - 1].kind == .ident
+				&& part[tokens[k - 1].start..tokens[k - 1].end] in js_operator_words)) {
+			return t.start
+		}
+	}
+	return -1
+}
+
+// missing_semicolon_codes are the diagnostics of a missing `;` that TypeScript puts at the identifier
+// before it (`Unexpected keyword or identifier.`, `Unknown keyword or identifier. Did you mean …?`).
+const missing_semicolon_codes = [1434, 1435]
+
+// acorn_offset is where acorn stops in a code TypeScript's parser rejects: where its first diagnostic
+// is, or the token after the identifier when a `;` is missing.
+fn acorn_offset(code string, parsed &tsparse.Parse) int {
+	if parsed.diagnostics.len == 0 {
+		return parsed.error_offset(code)
+	}
+	mut at := offsets.byte_offset(code, parsed.diagnostics[0].pos)
+	if parsed.diagnostics[0].code !in missing_semicolon_codes {
+		return at
+	}
+	for at < code.len && (is_word_char(code[at]) || code[at] == `$` || code[at] >= 0x80) {
+		at++
+	}
+	return skip_trivia(code, at)
 }
 
 // expression_error_offset approximates where acorn stops in an expression tree-sitter rejects: a
@@ -508,8 +842,6 @@ fn (mut c Conv) restore_let(l ScriptLet, m int, toks []SnipToken, comms []SnipTo
 		.expression {
 			mut node := c.es_node(m, .expression)
 			if l.typed {
-				// The typing moves with the expression (its references stay, shifted).
-				c.remap(c.es_node(node, .type_annotation), l.segments)
 				node = c.es_node(node, .expression)
 			}
 			c.remap(node, l.segments)
@@ -553,13 +885,9 @@ fn (mut c Conv) restore_let(l ScriptLet, m int, toks []SnipToken, comms []SnipTo
 			c.set_parent(test, l.target)
 		}
 		.each_block {
-			call := c.es_node(m, .expression)
-			callee := c.es_node(call, .callee)
-			from_call := c.es_node(callee, .object)
+			from_call, arrow := c.each_nodes(m)
 			args := c.es_list(from_call, .arguments)
 			expr := if args.len > 0 { args[0] } else { -1 }
-			fn_args := c.es_list(call, .arguments)
-			arrow := if fn_args.len > 0 { fn_args[0] } else { -1 }
 			params := c.es_list(arrow, .params)
 			c.remap(expr, [l.segments[0]])
 			c.doc.nodes[l.target].expression = eref(expr)
@@ -607,14 +935,12 @@ fn (mut c Conv) restore_let(l ScriptLet, m int, toks []SnipToken, comms []SnipTo
 				if l.has_constraint {
 					c.remap(ta, [l.segments[1]])
 					c.set_prop_node(param, .constraint, ta)
-					// The `=` of `type T =     C;` is the `extends` keyword, with a stale loc.
+					// The `=` of `type T =     C;` is the `extends` keyword.
 					c.doc.tokens << Token{
-						typ:       'Keyword'
-						start:     l.part_start
-						end:       l.part_start + 7
-						value:     'extends'
-						loc_start: l.part_start + 1
-						loc_end:   l.part_start + 2
+						typ:   'Keyword'
+						start: l.part_start
+						end:   l.part_start + 7
+						value: 'extends'
 					}
 				}
 			} else {
@@ -656,10 +982,12 @@ fn (mut c Conv) set_expression(l ScriptLet, node int) {
 	}
 	typ := c.doc.es.nodes[node].typ
 	match l.check {
-		'Identifier', 'Identifier, or MemberExpression' {
-			ok := typ == .identifier || (l.check != 'Identifier' && typ == .member_expression)
-			if !ok {
-				c.fail('Expected JS ${l.check}, but ${typ.type_name()} found.', c.doc.es.nodes[node].start)
+		'Identifier, or MemberExpression' {
+			// The name in a chain (`t?.fade`).
+			name := if typ == .chain_expression { c.es_node(node, .expression) } else { node }
+			nn := c.doc.es.nodes[name]
+			if nn.typ !in [.identifier, .member_expression] {
+				c.fail('Expected JS ${l.check}, but ${nn.typ.type_name()} found.', nn.start)
 				return
 			}
 		}

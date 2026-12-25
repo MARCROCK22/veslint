@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-ref-as-operand` rule of eslint-plugin-vue 10.12.1 (no options): a variable
+// Port of the `vue/no-ref-as-operand` rule of eslint-plugin-vue 10.14.0 (no options): a variable
 // initialized with a ref of the composition API (or whose type is a ref) used as an operand
 // without `.value`, with the fix that adds it; also the refs passed to `emit(…)`.
 
@@ -48,7 +48,8 @@ fn (mut c Checker) lint_vue_no_ref_as_operand(root C.vt_node, abs_path string, m
 				}
 			}
 			.logical_expression {
-				if (t.node(parent, .left) or { -1 }) != node {
+				if (t.node(parent, .left) or { -1 }) != node
+					&& !vnrao_logical_is_operand(t, parent) {
 					continue
 				}
 				data := refs.get(node) or { continue }
@@ -113,6 +114,35 @@ fn (mut c Checker) lint_vue_no_ref_as_operand(root C.vt_node, abs_path string, m
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// vnrao_logical_is_operand is isLogicalExpressionUsedAsOperand: the result of the logical expression
+// (with those around it) is an operand, as in `if (a && b)` or `!(a || b)`.
+fn vnrao_logical_is_operand(t &estree.EsTree, node int) bool {
+	mut target := node
+	mut parent := t.nodes[target].parent
+	for parent >= 0 && t.typ(parent) == .logical_expression {
+		target = parent
+		parent = t.nodes[target].parent
+	}
+	if parent < 0 {
+		return false
+	}
+	return match t.typ(parent) {
+		.if_statement, .switch_statement, .unary_expression, .binary_expression {
+			true
+		}
+		.conditional_expression {
+			(t.node(parent, .test) or { -1 }) == target
+		}
+		.template_literal {
+			grand := t.nodes[parent].parent
+			grand < 0 || t.typ(grand) != .tagged_template_expression
+		}
+		else {
+			false
+		}
+	}
 }
 
 // vnrao_is_ref_init is isRefInit: an identifier reference whose declarator's initializer is in

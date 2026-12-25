@@ -1,8 +1,8 @@
 tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:5:23	unicorn/no-useless-iterator-to-array	iterable-accepting	`new Set(…)` accepts an iterable, `.toArray()` is unnecessary.	fix	129	139		end	5	30
-tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:6:26	unicorn/no-useless-iterator-to-array	iterable-accepting	`new Map(…)` accepts an iterable, `.toArray()` is unnecessary.	fix	166	176		end	6	33
+tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:6:26	unicorn/no-useless-iterator-to-array	iterable-accepting	`new Map(…)` accepts an iterable, `.toArray()` is unnecessary.	suggestion	iterable-accepting/suggestion	Remove `.toArray()`.	166	176		end	6	33
 tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:7:30	unicorn/no-useless-iterator-to-array	iterable-accepting	`new Uint8Array(…)` accepts an iterable, `.toArray()` is unnecessary.	fix	207	217		end	7	37
 tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:8:26	unicorn/no-useless-iterator-to-array	iterable-accepting	`Array.from(…)` accepts an iterable, `.toArray()` is unnecessary.	fix	244	254		end	8	33
-tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:9:37	unicorn/no-useless-iterator-to-array	iterable-accepting	`Object.fromEntries(…)` accepts an iterable, `.toArray()` is unnecessary.	fix	292	302		end	9	44
+tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:9:37	unicorn/no-useless-iterator-to-array	iterable-accepting	`Object.fromEntries(…)` accepts an iterable, `.toArray()` is unnecessary.	suggestion	iterable-accepting/suggestion	Remove `.toArray()`.	292	302		end	9	44
 tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:10:19	unicorn/no-useless-iterator-to-array	spread	Spread works on iterables, `.toArray()` is unnecessary.	fix	322	332		end	10	26
 tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:11:27	unicorn/no-useless-iterator-to-array	spread	Spread works on iterables, `.toArray()` is unnecessary.	fix	360	370		end	11	34
 tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:12:25	unicorn/no-useless-iterator-to-array	iterable-accepting	`new Set(…)` accepts an iterable, `.toArray()` is unnecessary.	fix	396	406		end	12	32
@@ -18,3 +18,4 @@ tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:23:15	unicorn/no-usele
 tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:24:30	unicorn/no-useless-iterator-to-array	iterable-accepting	`new Uint8Array(…)` accepts an iterable, `.toArray()` is unnecessary.	suggestion	iterable-accepting/suggestion	Remove `.toArray()`.	853	863		end	24	37
 tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:27:30	unicorn/no-useless-iterator-to-array	iterable-accepting	`new Set(…)` accepts an iterable, `.toArray()` is unnecessary.	end	27	37
 tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:42:25	unicorn/no-useless-iterator-to-array	spread	Spread works on iterables, `.toArray()` is unnecessary.	fix	1506	1516		end	42	32
+tests/rules/unicorn/no-useless-iterator-to-array/cases.ts:50:41	unicorn/no-useless-iterator-to-array	iterable-accepting	`new Set(…)` accepts an iterable, `.toArray()` is unnecessary.	fix	2098	2108		end	50	48
