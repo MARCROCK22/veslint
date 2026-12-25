@@ -152,7 +152,7 @@ fn test_ascii_fast_path_agrees_with_elements() {
 		for b in strings {
 			mut ca := t.fcd(code_points(a))
 			mut cb := t.fcd(code_points(b))
-			slow := compare_elements(t.elements(mut ca), t.elements(mut cb))
+			slow := t.root.compare_elements(t.root.elements(mut ca, 0), t.root.elements(mut cb, 0))
 			assert compare_ascii(a, b) == slow, '${a.bytes()} vs ${b.bytes()}'
 		}
 	}
@@ -263,13 +263,13 @@ fn chosen_locale(locales []string) string {
 	}
 	resolved := resolve(tags)
 	collator := new_collator(locales) or { return 'RangeError' }
-	collation := if resolved.collation == 'standard' { 'default' } else { resolved.collation }
+	kind := if resolved.collation == 'standard' { 'default' } else { resolved.collation }
 	case_first := match collator.case_first {
 		.off { 'false' }
 		.lower { 'lower' }
 		.upper { 'upper' }
 	}
-	return '${resolved.locale} ${collation} ${collator.numeric} ${case_first}'
+	return '${resolved.locale} ${kind} ${collator.numeric} ${case_first}'
 }
 
 fn test_the_default_locale() {

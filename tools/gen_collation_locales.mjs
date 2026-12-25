@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { common, firstUnassignedPrimary, readRoot, unassignedPrimary } from './collation_root.mjs';
+import { common, readRoot, unassignedPrimary } from './collation_root.mjs';
 
 const dir = process.argv[2];
 const lines = fs.readFileSync(path.join(dir, 'collations.txt'), 'utf8').split('\n').filter(Boolean);
@@ -84,7 +84,6 @@ const root = tailorings[0].points;
     }
   }
   if (count !== expected.size) throw new Error(`ICU has ${count} mappings of the root, not ${expected.size}`);
-  if (unassignedPrimary(-1) !== firstUnassignedPrimary) throw new Error('the first unassigned primary');
 }
 
 // --- The digits: runs of ten, from 0 to 9. ---

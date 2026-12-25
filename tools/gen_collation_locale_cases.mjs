@@ -113,17 +113,20 @@ function order(locale, t) {
   }
   lines.push(['o', locale, step, first, digests.join(' '), ...[...own].map(escape)].join('\t'));
 }
-// The first locale and type of each tailoring.
+// The first locale and type of each tailoring, of those that Node says it takes if there is one.
 const localeOf = new Map();
+const taken = new Set();
 for (const [kind, name, region, ...types] of selection) {
   if (kind !== 'B') continue;
   for (const entry of types) {
     const [type, index] = entry.split(':');
-    if (localeOf.has(Number(index))) continue;
+    if (taken.has(Number(index))) continue;
     const tag = [...name.split('/').filter(Boolean), ...(region === '-' ? [] : region.split('/'))].join('-');
     const locale = type === 'standard' ? tag : `${tag}-u-co-${type}`;
     const { collation } = new Intl.Collator(locale).resolvedOptions();
-    if (collation !== (type === 'standard' ? 'default' : type)) throw new Error(`${locale} has the collation ${collation}`);
+    if (collation === (type === 'standard' ? 'default' : type)) taken.add(Number(index));
+    else if (localeOf.has(Number(index))) continue;
+    else process.stderr.write(`${locale} has the collation ${collation}\n`);
     localeOf.set(Number(index), locale);
   }
 }

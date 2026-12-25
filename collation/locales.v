@@ -789,7 +789,14 @@ fn resolve(tags []LocaleTag) ResolvedLocale {
 	} else {
 		'${base} ${region}'
 	}
-	types := d.types[key] or { d.types['${base} ${region}'] or { d.types[base].clone() } }
+	// The types of the first one of these that has its own.
+	mut place := base
+	if key in d.types {
+		place = key
+	} else if '${base} ${region}' in d.types {
+		place = '${base} ${region}'
+	}
+	types := d.types[place].clone()
 	mut name := chosen.keywords['co'] or { 'standard' }
 	if name !in types || name == 'search' {
 		name = 'standard'
