@@ -491,7 +491,7 @@ fn (mut c Checker) unweb_url_reference_kind(ctx &UnCtx, type_name int, scope int
 	visited[key] = true
 	mut kind := UnwebUrl.unknown
 	node := c.es_index_of(t, def.node) or { -1 }
-	if def.kind == .type_definition && un_is_type(t, node, .ts_type_alias_declaration) {
+	if def.kind == .type_definition && c.un_is_type_alias(t, node) {
 		kind = c.unweb_url_annotation_kind(ctx, t.node(node, .type_annotation) or { -1 },
 			c.unweb_definition_scope(ctx, def), mut visited)
 	} else if def.kind == .class_name {

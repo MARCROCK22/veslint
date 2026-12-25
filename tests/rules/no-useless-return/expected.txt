@@ -5,3 +5,9 @@ tests/rules/no-useless-return/cases.ts:17:3	no-useless-return	unnecessaryReturn	
 tests/rules/no-useless-return/cases.ts:24:7	no-useless-return	unnecessaryReturn	Unnecessary return statement.
 tests/rules/no-useless-return/cases.ts:32:7	no-useless-return	unnecessaryReturn	Unnecessary return statement.
 tests/rules/no-useless-return/cases.ts:37:3	no-useless-return	unnecessaryReturn	Unnecessary return statement.
+tests/rules/no-useless-return/svelte-handler/cases.svelte:6:31	no-useless-return	unnecessaryReturn	Unnecessary return statement.
+tests/rules/no-useless-return/svelte-handler/cases.svelte:7:41	no-useless-return	unnecessaryReturn	Unnecessary return statement.
+tests/rules/no-useless-return/svelte-handler/cases.svelte:9:38	no-useless-return	unnecessaryReturn	Unnecessary return statement.
+tests/rules/no-useless-return/svelte-second-script/cases.svelte:13:5	no-useless-return	unnecessaryReturn	Unnecessary return statement.
+tests/rules/no-useless-return/svelte/cases.svelte:4:5	no-useless-return	unnecessaryReturn	Unnecessary return statement.
+tests/rules/no-useless-return/svelte/cases.svelte:6:3	no-useless-return	unnecessaryReturn	Unnecessary return statement.

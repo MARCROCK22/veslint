@@ -144,6 +144,8 @@ fn test_template_only_file_is_typescript() {
 	}
 	assert doc.lang == ''
 	assert doc.virtual_code.contains('export function \$_render')
+	// Without `lang`, JavaScript for TypeScript's program.
+	assert doc.program_code() == doc.virtual_code + '\n//# veslint: javascript'
 	// No lang: the JavaScript blank line before the user's code.
 	assert doc.parser_codes().len == 2
 }

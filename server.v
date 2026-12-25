@@ -53,6 +53,15 @@ struct ServerAnswer {
 	cancelled bool @[omitempty] // given up for a later request with the same files
 }
 
+// thrown_answer is the answer when a rule throws: ESLint stops there, without the problems of any file.
+fn thrown_answer(id i64, text string) ServerAnswer {
+	return ServerAnswer{
+		id:     id
+		code:   2
+		stderr: 'veslint: ${text}\n'
+	}
+}
+
 // ServerRequest is a line of stdin as the reader thread parsed it.
 struct ServerRequest {
 	request   map[string]json2.Any
@@ -659,7 +668,7 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 				errors.writeln(svelte_javascript_warning(path))
 				continue
 			}
-			s.set_twin(rules.svelte_twin_path(abs_path), sdoc.virtual_code)
+			s.set_twin(rules.svelte_twin_path(abs_path), sdoc.program_code())
 			sdocs[path] = sdoc
 		}
 		named := if project_override == '' {
@@ -673,14 +682,12 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 		} else if project_override != '' {
 			project_override
 		} else {
-			find_tsconfig(abs_path) or {
+			file_tsconfig(abs_path, loaded.config_entry(abs_path)) or {
 				// Not in any project (run_rules).
 				found, message := if is_vue || is_svelte {
-					'', ''
+					find_tsconfig(abs_path) or { '' }, ''
 				} else {
-					without_tsconfig(abs_path, loaded, lint_configs, files.map(os.abs_path(it))) or {
-						'', ''
-					}
+					without_tsconfig(abs_path, loaded, lint_configs) or { '', '' }
 				}
 				if found == '' && message == '' {
 					errors.writeln('veslint: ${err.msg()}')
@@ -743,7 +750,7 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 	key := if loaded.resolved == '' || !s.trees.enabled() || modules_read {
 		''
 	} else {
-		answer_key(config, loaded.resolved, project, fixes, entries)
+		answer_key(config, loaded.resolved + loaded.absent_rules.text(), project, fixes, entries)
 	}
 	if key != '' && key == s.last_key && s.changes.is_empty() && s.client != unsafe { nil }
 		&& s.generation == s.last_generation && s.snap.snapshot == s.last_snapshot
@@ -851,6 +858,9 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 			mut writer := FixWriter{}
 			outcome, _ := lint_css_file(mut s.css_linter, mut writer, lint_config, f, false, fixes, mut
 				stats) or {
+				if err is rules.LintThrow {
+					return thrown_answer(id, err.msg())
+				}
 				errors.writeln('veslint: ${f.path}: ${err.msg()}')
 				return ServerAnswer{
 					id:     id
@@ -935,6 +945,9 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 					id:        id
 					cancelled: true
 				}
+			}
+			if err is rules.LintThrow {
+				return thrown_answer(id, err.msg())
 			}
 			// The checkers of this snapshot may hold what that run left half done.
 			s.stop()
@@ -1166,7 +1179,7 @@ fn (mut s Server) update_twins(request map[string]json2.Any) {
 				mut sdoc := s.svelte_parsers.parse(src, s.svelte_options[os.abs_path(path)] or {
 					svelte.ParseOptions{}
 				}) or { continue }
-				code := sdoc.virtual_code
+				code := sdoc.program_code()
 				sdoc.free()
 				s.set_twin(twin, code)
 				continue

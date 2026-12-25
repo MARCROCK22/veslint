@@ -378,8 +378,11 @@ fn (mut c Checker) uncoco_rule(o OptionObject) !UncocoRule {
 	if value := o.values['ignore'] {
 		for item in value.as_array() {
 			ignore << if item is string {
-				c.unc_regexp(item, 'v')!
+				c.unc_regexp(item, 'gv')!
 			} else {
+				if !unc_is_pattern(item) {
+					return error(unc_pattern_error('ignore'))
+				}
 				c.unc_option_regexp(item)!
 			}
 		}

@@ -1,28 +1,48 @@
+blocks.svelte:10:9	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	106	123		end	10	20
+blocks.svelte:10:9	no-undef	undef	'console' is not defined.	end	10	16
 blocks.svelte:15:1	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	15	13
 blocks.svelte:15:1	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	15	13
+blocks.svelte:16:1	func-style	expression	Expected a function expression.	end	20	2
 blocks.svelte:16:10	@typescript-eslint/naming-convention	doesNotMatchFormat	Function name `Not_camel` must match one of the following formats: camelCase	end	16	19
+blocks.svelte:16:10	camelcase	notCamelCase	Identifier 'Not_camel' is not in camel case.	end	16	19
 blocks.svelte:16:21	@typescript-eslint/naming-convention	doesNotMatchFormat	Parameter name `Some_argument` must match one of the following formats: camelCase	end	16	42
+blocks.svelte:16:21	camelcase	notCamelCase	Identifier 'Some_argument' is not in camel case.	end	16	42
+blocks.svelte:18:12	camelcase	notCamelCase	Identifier 'Some_argument' is not in camel case.	end	18	25
 blocks.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	35	1
 blocks.svelte:24:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	24	2
 blocks.svelte:26:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	26	20
+blocks.svelte:26:19	no-magic-numbers	noMagic	No magic number: 2.	end	26	20
+blocks.svelte:26:9	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	26	18
 blocks.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
 blocks.svelte:28:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	28	2
 blocks.svelte:28:38	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	28	40
 blocks.svelte:28:47	@typescript-eslint/naming-convention	doesNotMatchFormat	Parameter name `New_value` must match one of the following formats: camelCase	end	28	56
+blocks.svelte:28:47	camelcase	notCamelCase	Identifier 'New_value' is not in camel case.	end	28	56
 blocks.svelte:28:58	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	28	60
 blocks.svelte:30:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	30	3
 blocks.svelte:30:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	30	2
+blocks.svelte:30:12	camelcase	notCamelCase	Identifier 'New_value' is not in camel case.	end	30	21
 blocks.svelte:30:6	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `old` from inside a function.	end	30	9
 blocks.svelte:32:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	32	2
+blocks.svelte:34:10	new-cap	upper	A function with a name starting with an uppercase letter should only be used as a constructor.	end	34	18
+blocks.svelte:4:5	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	47	66		end	4	16
+blocks.svelte:4:5	no-undef	undef	'console' is not defined.	end	4	12
 blocks.svelte:8:23	no-lone-blocks	redundantNestedBlock	Nested block is redundant.	end	12	6
+blocks.svelte:8:5	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	77	94		end	8	16
+blocks.svelte:8:5	no-undef	undef	'console' is not defined.	end	8	12
 bom.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	6	1
 bom.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 bom.svelte:5:12	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	5	13
+bom.svelte:5:12	no-magic-numbers	noMagic	No magic number: 1.	end	5	13
 bom.svelte:5:5	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always true, since `1 == 1` is true.	end	5	13
 bom.svelte:5:9	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	54	56	===	end	5	11
+comments.svelte:10:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	10	3
 comments.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
+comments.svelte:11:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	11	3
 comments.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
-comments.svelte:11:18	@stylistic/line-comment-position	above	Expected comment to be above code.	end	11	29
+comments.svelte:11:16	@stylistic/line-comment-position	above	Expected comment to be above code.	end	11	27
+comments.svelte:11:16	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	11	27
+comments.svelte:11:6	prefer-const	useConst	'last' is never reassigned. Use 'const' instead.	end	11	10
 comments.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
 comments.svelte:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	2
 comments.svelte:17:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	17	2
@@ -32,8 +52,10 @@ comments.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a
 comments.svelte:1:27	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	1	51
 comments.svelte:1:27	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	51
 comments.svelte:1:52	@stylistic/line-comment-position	above	Expected comment to be above code.	end	1	67
+comments.svelte:1:52	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	1	67
 comments.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	2
-comments.svelte:20:12	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.	suggestion	rename	Rename to `error`.	420	511	error) => {\n\n\t    /*\n\t     * e.detail is a number and so is this\n\t     */\n\t    clicks++;\n\t    error	suggestion	rename	Rename to `event`.	420	511	event) => {\n\n\t    /*\n\t     * e.detail is a number and so is this\n\t     */\n\t    clicks++;\n\t    event	end	20	13
+comments.svelte:20:12	id-length	tooShort	Identifier name 'e' is too short (< 2).	end	20	13
+comments.svelte:20:12	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.	suggestion	rename	Rename to `error`.	418	509	error) => {\n\n\t    /*\n\t     * E.detail is a number And so is this\n\t     */\n\t    clicks++;\n\t    error	suggestion	rename	Rename to `event`.	418	509	event) => {\n\n\t    /*\n\t     * E.detail is a number And so is this\n\t     */\n\t    clicks++;\n\t    event	end	20	13
 comments.svelte:20:15	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	20	17
 comments.svelte:22:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	22	3
 comments.svelte:22:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	22	2
@@ -41,6 +63,7 @@ comments.svelte:23:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	
 comments.svelte:24:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	24	2
 comments.svelte:25:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	25	3
 comments.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	25	2
+comments.svelte:25:6	no-plusplus	unexpectedUnaryOp	Unary operator '++' used.	end	25	14
 comments.svelte:25:6	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `clicks` from inside a function.	end	25	12
 comments.svelte:26:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	26	3
 comments.svelte:26:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	26	2
@@ -48,7 +71,8 @@ comments.svelte:26:6	@typescript-eslint/no-unsafe-call	unsafeCall	Unsafe call of
 comments.svelte:26:8	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .preventDefault on an `any` value.	end	26	22
 comments.svelte:28:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	28	2
 comments.svelte:32:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	32	2
-comments.svelte:32:2	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	576	592	/**\n\tget\n\t*/	end	34	5
+comments.svelte:32:2	capitalized-comments	unexpectedLowercaseComment	Comments should not begin with a lowercase character.	fix	582	583	G	end	34	5
+comments.svelte:32:2	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	574	590	/**\n\tget\n\t*/	end	34	5
 comments.svelte:33:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	33	2
 comments.svelte:34:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	34	2
 comments.svelte:35:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	35	2
@@ -56,16 +80,19 @@ comments.svelte:35:5	@typescript-eslint/explicit-function-return-type	missingRet
 comments.svelte:36:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	36	2
 comments.svelte:37:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	37	2
 comments.svelte:37:2	no-return-assign	arrowAssignment	Arrow function should not return assignment.	end	37	18
+comments.svelte:37:3	id-length	tooShort	Identifier name 'v' is too short (< 2).	end	37	4
 comments.svelte:37:6	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	37	8
 comments.svelte:37:9	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `value` from inside a function.	end	37	14
 comments.svelte:3:5	@stylistic/line-comment-position	above	Expected comment to be above code.	end	3	15
+comments.svelte:3:5	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	3	15
+comments.svelte:4:11	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	4	20
 comments.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
 comments.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 comments.svelte:8:36	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	220	221		end	8	37
 comments.svelte:8:54	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'value'	fix	238	239		end	9	1
 comments.svelte:8:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	191	192		end	8	8
 comments.svelte:8:8	prefer-const	useConst	'items' is never reassigned. Use 'const' instead.	end	8	13
-comments.svelte:9:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 0.	fix	239	239	\t    	end	9	1
+comments.svelte:9:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 0.	fix	239	239	\t        	end	9	1
 comments.svelte:9:1	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'value' found.	fix	239	244	"value"	end	9	15
 comments.svelte:9:15	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	253	253	;	end	9	15
 comments.svelte:9:15	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	253	254		end	9	16
@@ -83,17 +110,24 @@ continued.svelte:2:2	import-x/no-named-export	noAllowed	Named exports are not al
 continued.svelte:2:2	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	2	25
 continued.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
 continued.svelte:6:2	@typescript-eslint/no-unused-expressions	unusedExpression	Expected an assignment or function call and instead saw an expression.	end	10	13
+continued.svelte:6:2	no-unused-expressions	unusedExpression	Expected an assignment or function call and instead saw an expression.	end	10	13
 continued.svelte:6:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	6	16
 continued.svelte:6:3	@typescript-eslint/no-confusing-void-expression	invalidVoidExpr	Placing a void expression inside another expression is forbidden. Move it to its own statement instead.	end	10	5
 continued.svelte:8:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	8	3
 continued.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
-counter.svelte.ts:11:20	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	335	335	\n	end	11	21
-counter.svelte.ts:11:27	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	341	343	===	end	11	29
+continued.svelte:8:6	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	107	126		end	8	17
+continued.svelte:8:6	no-undef	undef	'console' is not defined.	end	8	13
+counter.svelte.ts:11:20	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	333	333	\n	end	11	21
+counter.svelte.ts:11:27	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	339	341	===	end	11	29
 counter.svelte.ts:11:30	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	11	31
-counter.svelte.ts:11:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'doubled'	fix	346	347		end	12	1
-counter.svelte.ts:12:1	@stylistic/indent	wrongIndentation	Expected indentation of 12 spaces but found 0.	fix	347	347	            	end	12	1
-counter.svelte.ts:12:8	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	354	354	\n	end	12	9
+counter.svelte.ts:11:30	no-magic-numbers	noMagic	No magic number: 0.	end	11	31
+counter.svelte.ts:11:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'doubled'	fix	344	345		end	12	1
+counter.svelte.ts:11:9	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	321	354		end	11	20
+counter.svelte.ts:11:9	no-undef	undef	'console' is not defined.	end	11	16
+counter.svelte.ts:12:1	@stylistic/indent	wrongIndentation	Expected indentation of 12 spaces but found 0.	fix	345	345	            	end	12	1
+counter.svelte.ts:12:8	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	352	352	\n	end	12	9
 counter.svelte.ts:16:9	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	21
+counter.svelte.ts:21:28	no-plusplus	unexpectedUnaryOp	Unary operator '++' used.	end	21	35
 counter.svelte.ts:21:9	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	21	22
 counter.svelte.ts:2:1	@stylistic/max-len	max	This line has a length of 129. Maximum allowed is 80.	end	2	130
 counter.svelte.ts:2:81	vue/max-len	max	This line has a length of 129. Maximum allowed is 80.	end	2	130
@@ -101,17 +135,23 @@ counter.svelte.ts:4:1	import-x/no-named-export	noAllowed	Named exports are not a
 counter.svelte.ts:4:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	24	2
 counter.svelte.ts:4:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	4	31
 counter.svelte.ts:4:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	4	31
+counter.svelte.ts:4:8	func-style	expression	Expected a function expression.	end	24	2
 counter.svelte.ts:7:38	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	7	39
-counter.svelte.ts:8:11	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	8	17
+counter.svelte.ts:7:38	no-magic-numbers	noMagic	No magic number: 2.	end	7	39
+counter.svelte.ts:8:9	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	8	15
+counter.svelte.ts:8:9	no-unused-vars	unusedVar	'unused' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'unused'.	260	290		end	8	15
 crlf.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
 crlf.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+crlf.svelte:3:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	3	3
 crlf.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
-crlf.svelte:3:18	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always true, since `1 == 1` is true.	end	3	27
-crlf.svelte:3:23	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	58	60	===	end	3	25
-crlf.svelte:3:26	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	3	27
+crlf.svelte:3:16	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always true, since `1 == 1` is true.	end	3	25
+crlf.svelte:3:21	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	56	58	===	end	3	23
+crlf.svelte:3:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	3	25
+crlf.svelte:3:24	no-magic-numbers	noMagic	No magic number: 1.	end	3	25
 directives.svelte:12:22	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always true, since `3 == 3` is true.	end	12	32
-directives.svelte:12:28	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	296	298	===	end	12	30
+directives.svelte:12:28	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	294	296	===	end	12	30
 directives.svelte:12:31	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	12	32
+directives.svelte:12:31	no-magic-numbers	noMagic	No magic number: 3.	end	12	32
 directives.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	13	1
 directives.svelte:2:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	2	36
 directives.svelte:2:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	2	36
@@ -123,6 +163,7 @@ directives.svelte:4:0	@eslint-community/eslint-comments/require-description	miss
 directives.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
 directives.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
 directives.svelte:5:26	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	5	27
+directives.svelte:5:26	no-magic-numbers	noMagic	No magic number: 1.	end	5	27
 directives.svelte:6:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	6	28
 directives.svelte:6:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	6	28
 directives.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
@@ -130,6 +171,7 @@ directives.svelte:7:0	@eslint-community/eslint-comments/no-unlimited-disable	une
 directives.svelte:7:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	7	50
 directives.svelte:7:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	7	50
 directives.svelte:7:0	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.	end	7	50
+directives.svelte:8:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	8	3
 directives.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 each.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
 each.svelte:13:1	@stylistic/max-len	max	This line has a length of 97. Maximum allowed is 80.	end	13	95
@@ -141,27 +183,383 @@ each.svelte:13:81	vue/max-len	max	This line has a length of 95. Maximum allowed 
 each.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
 each.svelte:19:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	19	2
 each.svelte:19:27	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	19	28
+each.svelte:19:27	no-magic-numbers	noMagic	No magic number: 2.	end	19	28
 each.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	23	1
 each.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	2
-each.svelte:22:22	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	617	618	\n	end	22	23
+each.svelte:22:22	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	615	616	\n	end	22	23
 each.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 each.svelte:2:22	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	40	41		end	2	23
 each.svelte:2:50	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'name'	fix	68	69		end	3	1
 each.svelte:2:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	27	28		end	2	10
-each.svelte:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 0.	fix	69	69	\t    	end	3	1
+each.svelte:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 0.	fix	69	69	\t        	end	3	1
 each.svelte:3:1	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	69	73	"name"	end	3	13
 each.svelte:3:13	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	81	81	;	end	3	13
 each.svelte:3:13	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	81	82		end	3	14
 each.svelte:3:18	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'pairs'	fix	86	87		end	4	1
-each.svelte:4:1	@stylistic/indent	wrongIndentation	Expected indentation of 1 space but found 0.	fix	87	87	\t	end	4	1
+each.svelte:4:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 0.	fix	87	87	\t    	end	4	1
 each.svelte:4:1	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'pairs' found.	fix	87	92	"pairs"	end	4	26
 each.svelte:4:26	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	112	112	;	end	4	26
 each.svelte:4:26	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	112	113		end	4	27
+each.svelte:5:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	5	3
 each.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
 each.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
+each.svelte:7:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	7	3
 each.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
 each.svelte:7:20	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	7	21
+each.svelte:7:20	no-magic-numbers	noMagic	No magic number: 0.	end	7	21
 each.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
+each.svelte:8:2	one-var	combine	Combine this with the previous 'const' statement.	end	8	20
+fatal-definite.svelte:5:13	eslint	fatal	Parsing error: Declarations with definite assignment assertions must also have type annotations.
+fatal-import-options.svelte:5:18	eslint	fatal	Parsing error: Dynamic import requires exactly one or two arguments.
+fatal-no-place.svelte:0:0	eslint	fatal	Parsing error: Unexpected token\nhttps://svelte.dev/e/js_parse_error
+generics-types.svelte:100:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	100	3
+generics-types.svelte:100:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	100	2
+generics-types.svelte:100:17	unicorn/prefer-path2d	prefer-path2d	Prefer reusing a `Path2D` object instead of rebuilding the canvas path in repeated draws.	end	100	23
+generics-types.svelte:100:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	100	25
+generics-types.svelte:100:24	no-magic-numbers	noMagic	No magic number: 0.	end	100	25
+generics-types.svelte:100:26	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	2508	2509	\n	end	100	27
+generics-types.svelte:101:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	101	3
+generics-types.svelte:101:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	101	2
+generics-types.svelte:101:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	101	25
+generics-types.svelte:101:24	no-magic-numbers	noMagic	No magic number: 1.	end	101	25
+generics-types.svelte:101:26	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	2538	2539	\n	end	101	27
+generics-types.svelte:102:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	102	3
+generics-types.svelte:102:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	102	2
+generics-types.svelte:104:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	104	3
+generics-types.svelte:104:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	104	2
+generics-types.svelte:105:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	105	3
+generics-types.svelte:105:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	105	2
+generics-types.svelte:105:6	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	2582	2601		end	105	17
+generics-types.svelte:105:6	no-undef	undef	'console' is not defined.	end	105	13
+generics-types.svelte:107:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	107	2
+generics-types.svelte:108:1	@stylistic/max-len	max	This line has a length of 97. Maximum allowed is 80.	end	108	95
+generics-types.svelte:108:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	108	2
+generics-types.svelte:108:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	134	3
+generics-types.svelte:108:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	134	3
+generics-types.svelte:108:27	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	108	35
+generics-types.svelte:108:37	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	108	46
+generics-types.svelte:108:48	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	108	61
+generics-types.svelte:108:63	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	108	77
+generics-types.svelte:108:81	vue/max-len	max	This line has a length of 95. Maximum allowed is 80.	end	108	96
+generics-types.svelte:108:9	@typescript-eslint/max-params	exceed	Function 'signals' has too many parameters (4). Maximum allowed is 3.	end	108	26
+generics-types.svelte:108:9	func-style	expression	Expected a function expression.	end	134	3
+generics-types.svelte:108:9	max-params	exceed	Function 'signals' has too many parameters (4). Maximum allowed is 3.	end	108	26
+generics-types.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
+generics-types.svelte:110:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	110	3
+generics-types.svelte:110:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	110	2
+generics-types.svelte:110:12	unicorn/prefer-abort-signal-any	prefer-abort-signal-any	Prefer `AbortSignal.any()` over manually forwarding abort events between signals.	suggestion	prefer-abort-signal-any/suggestion	Replace with `AbortSignal.any()`.	2719	3151	AbortSignal.any([first, second]);\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one	end	110	15
+generics-types.svelte:111:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	111	3
+generics-types.svelte:111:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	111	2
+generics-types.svelte:111:37	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	2778	2779	\n	end	111	38
+generics-types.svelte:113:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 12.	fix	2788	2801	\t        	end	113	14
+generics-types.svelte:113:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	113	3
+generics-types.svelte:113:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	113	2
+generics-types.svelte:115:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 8.	fix	2815	2824	\t    	end	115	10
+generics-types.svelte:115:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	115	3
+generics-types.svelte:115:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	115	2
+generics-types.svelte:116:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	116	3
+generics-types.svelte:116:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	116	2
+generics-types.svelte:116:38	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	2865	2866	\n	end	116	39
+generics-types.svelte:118:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 12.	fix	2875	2888	\t        	end	118	14
+generics-types.svelte:118:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	118	3
+generics-types.svelte:118:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	118	2
+generics-types.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
+generics-types.svelte:120:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 8.	fix	2902	2911	\t    	end	120	10
+generics-types.svelte:120:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	120	3
+generics-types.svelte:120:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	120	2
+generics-types.svelte:121:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	121	3
+generics-types.svelte:121:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	121	2
+generics-types.svelte:121:12	unicorn/prefer-abort-signal-any	prefer-abort-signal-any	Prefer `AbortSignal.any()` over manually forwarding abort events between signals.	suggestion	prefer-abort-signal-any/suggestion	Replace with `AbortSignal.any()`.	2932	3163	AbortSignal.any([third, fourth]);\n\t    return [one.signal, two	end	121	15
+generics-types.svelte:121:6	one-var	combine	Combine this with the previous 'const' statement.	end	121	40
+generics-types.svelte:122:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	122	3
+generics-types.svelte:122:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	122	2
+generics-types.svelte:122:37	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	2991	2992	\n	end	122	38
+generics-types.svelte:124:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 12.	fix	3001	3014	\t        	end	124	14
+generics-types.svelte:124:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	124	3
+generics-types.svelte:124:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	124	2
+generics-types.svelte:126:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 8.	fix	3028	3037	\t    	end	126	10
+generics-types.svelte:126:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	126	3
+generics-types.svelte:126:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	126	2
+generics-types.svelte:127:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	127	3
+generics-types.svelte:127:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	127	2
+generics-types.svelte:127:38	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	3078	3079	\n	end	127	39
+generics-types.svelte:129:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 12.	fix	3088	3101	\t        	end	129	14
+generics-types.svelte:129:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	129	3
+generics-types.svelte:129:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	129	2
+generics-types.svelte:131:1	@stylistic/indent	wrongIndentation	Expected indentation of 5 spaces but found 8.	fix	3115	3124	\t    	end	131	10
+generics-types.svelte:131:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	131	3
+generics-types.svelte:131:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	131	2
+generics-types.svelte:132:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	132	3
+generics-types.svelte:132:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	132	2
+generics-types.svelte:134:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	134	2
+generics-types.svelte:137:22	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	137	24
+generics-types.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
+generics-types.svelte:13:13	init-declarations	initialized	Variable 'item' should be initialized on declaration.	end	13	20
+generics-types.svelte:13:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	13	21
+generics-types.svelte:13:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	13	21
+generics-types.svelte:13:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	13	21
+generics-types.svelte:140:26	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	3261	3261	\n	end	140	27
+generics-types.svelte:140:33	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'flag'	fix	3267	3268		end	141	1
+generics-types.svelte:141:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 0.	fix	3268	3268	        	end	141	1
+generics-types.svelte:141:6	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'nothing'	fix	3273	3274		end	142	1
+generics-types.svelte:142:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 0.	fix	3274	3274	        	end	142	1
+generics-types.svelte:142:9	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	3282	3283		end	143	1
+generics-types.svelte:143:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 0.	fix	3283	3283	        	end	143	1
+generics-types.svelte:143:12	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '('	fix	3294	3295		end	144	1
+generics-types.svelte:144:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 0.	fix	3295	3295	        	end	144	1
+generics-types.svelte:144:12	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	3306	3306	\n	end	144	13
+generics-types.svelte:147:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	147	2
+generics-types.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
+generics-types.svelte:14:13	init-declarations	initialized	Variable 'flag' should be initialized on declaration.	end	14	23
+generics-types.svelte:14:13	unicorn/consistent-boolean-name	consistent-boolean-name	Boolean name `flag` should start with `is`, `are`, `has`, `have`, `can`, `should`, `was`, `were`, `does`, `did`, `will`, `requires`.	end	14	23
+generics-types.svelte:14:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	14	24
+generics-types.svelte:14:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	14	24
+generics-types.svelte:14:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	14	24
+generics-types.svelte:14:9	one-var	combine	Combine this with the previous 'let' statement.	end	14	24
+generics-types.svelte:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	2
+generics-types.svelte:15:13	init-declarations	initialized	Variable 'nothing' should be initialized on declaration.	end	15	23
+generics-types.svelte:15:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	15	24
+generics-types.svelte:15:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	15	24
+generics-types.svelte:15:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	15	24
+generics-types.svelte:15:9	one-var	combine	Combine this with the previous 'let' statement.	end	15	24
+generics-types.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
+generics-types.svelte:16:8	unicorn/consistent-boolean-name	consistent-boolean-name	Boolean name `check` should start with `is`, `are`, `has`, `have`, `can`, `should`, `was`, `were`, `does`, `did`, `will`, `requires`.	suggestion	rename	Rename to `isCheck`.	633	3339	isCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{isCheck	suggestion	rename	Rename to `areCheck`.	633	3339	areCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{areCheck	suggestion	rename	Rename to `hasCheck`.	633	3339	hasCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{hasCheck	suggestion	rename	Rename to `haveCheck`.	633	3339	haveCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{haveCheck	suggestion	rename	Rename to `canCheck`.	633	3339	canCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{canCheck	suggestion	rename	Rename to `shouldCheck`.	633	3339	shouldCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{shouldCheck	suggestion	rename	Rename to `wasCheck`.	633	3339	wasCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{wasCheck	suggestion	rename	Rename to `wereCheck`.	633	3339	wereCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{wereCheck	suggestion	rename	Rename to `doesCheck`.	633	3339	doesCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{doesCheck	suggestion	rename	Rename to `didCheck`.	633	3339	didCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{didCheck	suggestion	rename	Rename to `willCheck`.	633	3339	willCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{willCheck	suggestion	rename	Rename to `requiresCheck`.	633	3339	requiresCheck = (): T => item,\n\t    direct: T = item,\n\t    isObject: K | undefined = undefined;\n\n\texport function addresses (first: H, second: Address): string[] {\n\n\t    return [first.toString(), new URL(first).pathname, new URL(second).pathname, second.toString()];\n\n\t}\n\texport function errors (firstErrors: E, secondErrors: Errors): void {\n\n\t    if (firstErrors.length > 0) {\n\n\t        throw new AggregateError(\nfirstErrors,'a'\n);\n\n\t    }\n\t    if (secondErrors.length > 0) {\n\n\t        throw new AggregateError(\nsecondErrors,'b'\n);\n\n\t    }\n\n\t}\n\texport function given (value: T, other: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && other\n\t        ? value\n\t        : item;\n\n\t}\n\texport function inputs (first: I, second: Input): void {\n\n\t    first.setAttribute("disabled", 'false');\n\t    second.setAttribute("disabled", 'false');\n\n\t}\n\texport function keys (object: Record<string, number>, first: K, second: Key): unknown[] {\n\n\t    return [{ [first]: 1 }, { [second]: 1 }, object[first], object[second]];\n\n\t}\n\texport function lists (first: L, second: List, third: N & unknown[]): void {\n\n\t    for (const [index, element] of first.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of second.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    for (const [index, element] of third.entries()) {\n\n\t        console.log(element, index);\n\n\t    }\n\t    console.log([...first, 1], second.concat(1), third.concat(1));\n\n\t}\n\texport function maps (first: M, second: Dates): number {\n\n\t    if (first.get("a")) {\n\n\t        return 1;\n\n\t    }\n\t    return second.get("a")\n\t        ? 2\n\t        : 3;\n\n\t}\n\texport function paths (first: C, second: Context, third: N): void {\n\n\t    for (const y of [1, 2]) {\n\n\t        first.moveTo(0, y);\n\t        first.lineTo(1, y);\n\t        first.stroke();\n\t        second.moveTo(0, y);\n\t        second.lineTo(1, y);\n\t        second.stroke();\n\n\t    }\n\t    console.log(third);\n\n\t}\n\texport function signals (first: S, second: S, third: Signal, fourth: Signal): AbortSignal[] {\n\n\t    const one = new AbortController();\n\t    first.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    second.addEventListener("abort", () => {\n\n\t            one.abort();\n\n\t        });\n\t    const two = new AbortController();\n\t    third.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    fourth.addEventListener("abort", () => {\n\n\t            two.abort();\n\n\t        });\n\t    return [one.signal, two.signal];\n\n\t}\n</script>\n\n<button on:click={() => {\n\n    const local: T = item;\n    return local && given(local,\nflag,\nnothing,\n() => true,\n() => false);\n\n}}>\n\t{direct}{isObject}{requiresCheck	end	16	13
+generics-types.svelte:17:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	17	3
+generics-types.svelte:17:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	17	2
+generics-types.svelte:18:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	18	3
+generics-types.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	2
+generics-types.svelte:18:32	no-undefined	unexpectedUndefined	Unexpected use of undefined.	end	18	41
+generics-types.svelte:1:1	@stylistic/max-len	max	This line has a length of 271. Maximum allowed is 80.	end	1	272
+generics-types.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	149	1
+generics-types.svelte:1:230	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	229	230		end	1	231
+generics-types.svelte:1:231	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'a' found.	fix	230	231	"a"	end	1	240
+generics-types.svelte:1:240	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	239	240		end	1	241
+generics-types.svelte:1:81	vue/max-len	max	This line has a length of 271. Maximum allowed is 80.	end	1	272
+generics-types.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	2
+generics-types.svelte:20:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	24	3
+generics-types.svelte:20:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	24	3
+generics-types.svelte:20:29	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	20	37
+generics-types.svelte:20:39	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	20	54
+generics-types.svelte:20:9	func-style	expression	Expected a function expression.	end	24	3
+generics-types.svelte:22:1	@stylistic/max-len	max	This line has a length of 104. Maximum allowed is 80.	end	22	102
+generics-types.svelte:22:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	22	3
+generics-types.svelte:22:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	22	2
+generics-types.svelte:22:20	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	22	28
+generics-types.svelte:22:47	unicorn/no-unreadable-new-expression	member-access	Do not access members directly from a `new` expression.	end	22	55
+generics-types.svelte:22:73	unicorn/no-unreadable-new-expression	member-access	Do not access members directly from a `new` expression.	end	22	81
+generics-types.svelte:22:81	vue/max-len	max	This line has a length of 102. Maximum allowed is 80.	end	22	103
+generics-types.svelte:22:90	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	22	98
+generics-types.svelte:24:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	24	2
+generics-types.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	25	2
+generics-types.svelte:25:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	42	3
+generics-types.svelte:25:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	42	3
+generics-types.svelte:25:26	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	25	40
+generics-types.svelte:25:42	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	25	62
+generics-types.svelte:25:9	func-style	expression	Expected a function expression.	end	42	3
+generics-types.svelte:27:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	27	3
+generics-types.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
+generics-types.svelte:27:31	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	27	32
+generics-types.svelte:27:31	no-magic-numbers	noMagic	No magic number: 0.	end	27	32
+generics-types.svelte:29:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	29	3
+generics-types.svelte:29:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	29	2
+generics-types.svelte:29:34	@stylistic/function-paren-newline	unexpectedAfter	Unexpected newline after '('.	fix	1038	1039		end	29	35
+generics-types.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+generics-types.svelte:30:1	@stylistic/indent	wrongIndentation	Expected indentation of 13 spaces but found 0.	fix	1039	1039	\t            	end	30	1
+generics-types.svelte:30:12	@stylistic/comma-spacing	missing	A space is required after ','.	fix	1051	1051	 	end	30	13
+generics-types.svelte:30:13	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1051	1051	\n	end	30	13
+generics-types.svelte:30:13	@stylistic/list-style	shouldWrap	Should have line break between ',' and ''a''	fix	1051	1051	\n	end	30	13
+generics-types.svelte:30:13	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	1051	1054	"a"	end	30	16
+generics-types.svelte:31:1	@stylistic/function-paren-newline	unexpectedBefore	Unexpected newline before ')'.	fix	1054	1055		end	31	2
+generics-types.svelte:31:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 0.	fix	1055	1055	\t        	end	31	1
+generics-types.svelte:33:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	33	3
+generics-types.svelte:33:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	33	2
+generics-types.svelte:34:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	34	3
+generics-types.svelte:34:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	34	2
+generics-types.svelte:34:32	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	34	33
+generics-types.svelte:34:32	no-magic-numbers	noMagic	No magic number: 0.	end	34	33
+generics-types.svelte:36:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	36	3
+generics-types.svelte:36:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	36	2
+generics-types.svelte:36:34	@stylistic/function-paren-newline	unexpectedAfter	Unexpected newline after '('.	fix	1137	1138		end	36	35
+generics-types.svelte:37:1	@stylistic/indent	wrongIndentation	Expected indentation of 13 spaces but found 0.	fix	1138	1138	\t            	end	37	1
+generics-types.svelte:37:13	@stylistic/comma-spacing	missing	A space is required after ','.	fix	1151	1151	 	end	37	14
+generics-types.svelte:37:14	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1151	1151	\n	end	37	14
+generics-types.svelte:37:14	@stylistic/list-style	shouldWrap	Should have line break between ',' and ''b''	fix	1151	1151	\n	end	37	14
+generics-types.svelte:37:14	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	1151	1154	"b"	end	37	17
+generics-types.svelte:38:1	@stylistic/function-paren-newline	unexpectedBefore	Unexpected newline before ')'.	fix	1154	1155		end	38	2
+generics-types.svelte:38:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 0.	fix	1155	1155	\t        	end	38	1
+generics-types.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
+generics-types.svelte:40:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	40	3
+generics-types.svelte:40:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	40	2
+generics-types.svelte:42:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	42	2
+generics-types.svelte:43:1	@stylistic/max-len	max	This line has a length of 90. Maximum allowed is 80.	end	43	88
+generics-types.svelte:43:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	43	2
+generics-types.svelte:43:18	unicorn/consistent-boolean-name	consistent-boolean-name	Boolean name `given` should start with `is`, `are`, `has`, `have`, `can`, `should`, `was`, `were`, `does`, `did`, `will`, `requires`.	end	43	23
+generics-types.svelte:43:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	49	3
+generics-types.svelte:43:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	49	3
+generics-types.svelte:43:35	unicorn/consistent-boolean-name	consistent-boolean-name	Boolean name `other` should start with `is`, `are`, `has`, `have`, `can`, `should`, `was`, `were`, `does`, `did`, `will`, `requires`.	suggestion	rename	Rename to `isOther_`.	1204	1298	isOther_: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && isOther_	suggestion	rename	Rename to `areOther`.	1204	1298	areOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && areOther	suggestion	rename	Rename to `hasOther`.	1204	1298	hasOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && hasOther	suggestion	rename	Rename to `haveOther`.	1204	1298	haveOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && haveOther	suggestion	rename	Rename to `canOther`.	1204	1298	canOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && canOther	suggestion	rename	Rename to `shouldOther`.	1204	1298	shouldOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && shouldOther	suggestion	rename	Rename to `wasOther`.	1204	1298	wasOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && wasOther	suggestion	rename	Rename to `wereOther`.	1204	1298	wereOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && wereOther	suggestion	rename	Rename to `doesOther`.	1204	1298	doesOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && doesOther	suggestion	rename	Rename to `didOther`.	1204	1298	didOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && didOther	suggestion	rename	Rename to `willOther`.	1204	1298	willOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && willOther	suggestion	rename	Rename to `requiresOther`.	1204	1298	requiresOther: Flag, isOther: N, call: F, called: Check): T {\n\n\t    return call() && called() && requiresOther	end	43	46
+generics-types.svelte:43:69	unicorn/consistent-boolean-name	consistent-boolean-name	Boolean name `called` should start with `is`, `are`, `has`, `have`, `can`, `should`, `was`, `were`, `does`, `did`, `will`, `requires`.	suggestion	rename	Rename to `isCalled`.	1238	1287	isCalled: Check): T {\n\n\t    return call() && isCalled	suggestion	rename	Rename to `areCalled`.	1238	1287	areCalled: Check): T {\n\n\t    return call() && areCalled	suggestion	rename	Rename to `hasCalled`.	1238	1287	hasCalled: Check): T {\n\n\t    return call() && hasCalled	suggestion	rename	Rename to `haveCalled`.	1238	1287	haveCalled: Check): T {\n\n\t    return call() && haveCalled	suggestion	rename	Rename to `canCalled`.	1238	1287	canCalled: Check): T {\n\n\t    return call() && canCalled	suggestion	rename	Rename to `shouldCalled`.	1238	1287	shouldCalled: Check): T {\n\n\t    return call() && shouldCalled	suggestion	rename	Rename to `wasCalled`.	1238	1287	wasCalled: Check): T {\n\n\t    return call() && wasCalled	suggestion	rename	Rename to `wereCalled`.	1238	1287	wereCalled: Check): T {\n\n\t    return call() && wereCalled	suggestion	rename	Rename to `doesCalled`.	1238	1287	doesCalled: Check): T {\n\n\t    return call() && doesCalled	suggestion	rename	Rename to `didCalled`.	1238	1287	didCalled: Check): T {\n\n\t    return call() && didCalled	suggestion	rename	Rename to `willCalled`.	1238	1287	willCalled: Check): T {\n\n\t    return call() && willCalled	suggestion	rename	Rename to `requiresCalled`.	1238	1287	requiresCalled: Check): T {\n\n\t    return call() && requiresCalled	end	43	82
+generics-types.svelte:43:81	vue/max-len	max	This line has a length of 88. Maximum allowed is 80.	end	43	89
+generics-types.svelte:43:9	@typescript-eslint/max-params	exceed	Function 'given' has too many parameters (5). Maximum allowed is 3.	end	43	24
+generics-types.svelte:43:9	func-style	expression	Expected a function expression.	end	49	3
+generics-types.svelte:43:9	max-params	exceed	Function 'given' has too many parameters (5). Maximum allowed is 3.	end	43	24
+generics-types.svelte:45:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	45	3
+generics-types.svelte:45:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	45	2
+generics-types.svelte:45:13	no-ternary	noTernaryOperator	Ternary operator used.	end	47	16
+generics-types.svelte:45:35	unicorn/prefer-simple-condition-first	prefer-simple-condition-first/unsafe	Consider moving this simple condition first after verifying short-circuit behavior.	end	45	40
+generics-types.svelte:46:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	46	3
+generics-types.svelte:46:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	46	2
+generics-types.svelte:47:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	47	3
+generics-types.svelte:47:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	47	2
+generics-types.svelte:49:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	49	2
+generics-types.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
+generics-types.svelte:50:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	50	2
+generics-types.svelte:50:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	55	3
+generics-types.svelte:50:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	55	3
+generics-types.svelte:50:26	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	50	34
+generics-types.svelte:50:36	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	50	49
+generics-types.svelte:50:9	func-style	expression	Expected a function expression.	end	55	3
+generics-types.svelte:52:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	52	3
+generics-types.svelte:52:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	52	2
+generics-types.svelte:52:36	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1431	1432	\n	end	52	37
+generics-types.svelte:52:37	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	1432	1439	"false"	end	52	44
+generics-types.svelte:52:37	unicorn/no-invalid-boolean-attribute-value	no-invalid-boolean-attribute-value	Invalid value for boolean attribute `disabled`. Use an empty string or the attribute name; remove the attribute to represent false.	suggestion	no-invalid-boolean-attribute-value/remove	Remove the `disabled` attribute.	1407	1439	removeAttribute("disabled"	end	52	44
+generics-types.svelte:53:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	53	3
+generics-types.svelte:53:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	53	2
+generics-types.svelte:53:37	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1478	1479	\n	end	53	38
+generics-types.svelte:53:38	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	1479	1486	"false"	end	53	45
+generics-types.svelte:53:38	unicorn/no-invalid-boolean-attribute-value	no-invalid-boolean-attribute-value	Invalid value for boolean attribute `disabled`. Use an empty string or the attribute name; remove the attribute to represent false.	suggestion	no-invalid-boolean-attribute-value/remove	Remove the `disabled` attribute.	1454	1486	removeAttribute("disabled"	end	53	45
+generics-types.svelte:55:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	55	2
+generics-types.svelte:56:1	@stylistic/max-len	max	This line has a length of 93. Maximum allowed is 80.	end	56	91
+generics-types.svelte:56:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	56	2
+generics-types.svelte:56:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	60	3
+generics-types.svelte:56:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	60	3
+generics-types.svelte:56:24	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	56	54
+generics-types.svelte:56:56	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	56	64
+generics-types.svelte:56:66	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	56	77
+generics-types.svelte:56:81	vue/max-len	max	This line has a length of 91. Maximum allowed is 80.	end	56	92
+generics-types.svelte:56:9	func-style	expression	Expected a function expression.	end	60	3
+generics-types.svelte:58:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	58	3
+generics-types.svelte:58:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	58	2
+generics-types.svelte:58:15	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	1599	1600		end	58	16
+generics-types.svelte:58:17	unicorn/no-unsafe-property-key	no-unsafe-property-key	Do not use an unsafe value as a property key. Use an explicit string or symbol key instead.	end	58	22
+generics-types.svelte:58:26	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	1610	1611		end	58	27
+generics-types.svelte:58:31	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	1615	1616		end	58	32
+generics-types.svelte:58:33	unicorn/no-unsafe-property-key	no-unsafe-property-key	Do not use an unsafe value as a property key. Use an explicit string or symbol key instead.	end	58	39
+generics-types.svelte:58:43	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	1627	1628		end	58	44
+generics-types.svelte:58:54	unicorn/no-unsafe-property-key	no-unsafe-property-key	Do not use an unsafe value as a property key. Use an explicit string or symbol key instead.	end	58	59
+generics-types.svelte:58:69	unicorn/no-unsafe-property-key	no-unsafe-property-key	Do not use an unsafe value as a property key. Use an explicit string or symbol key instead.	end	58	75
+generics-types.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
+generics-types.svelte:60:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	60	2
+generics-types.svelte:61:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	61	2
+generics-types.svelte:61:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	80	3
+generics-types.svelte:61:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	80	3
+generics-types.svelte:61:25	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	61	33
+generics-types.svelte:61:35	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	61	47
+generics-types.svelte:61:49	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	61	69
+generics-types.svelte:61:56	@typescript-eslint/no-redundant-type-constituents	overridden	'unknown' is overridden by other types in this intersection type.	end	61	57
+generics-types.svelte:61:9	func-style	expression	Expected a function expression.	end	80	3
+generics-types.svelte:63:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	63	3
+generics-types.svelte:63:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	63	2
+generics-types.svelte:65:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	65	3
+generics-types.svelte:65:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	65	2
+generics-types.svelte:65:10	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	1811	1839		end	65	21
+generics-types.svelte:65:10	no-undef	undef	'console' is not defined.	end	65	17
+generics-types.svelte:65:30	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1831	1832	\n	end	65	31
+generics-types.svelte:67:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	67	3
+generics-types.svelte:67:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	67	2
+generics-types.svelte:68:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	68	3
+generics-types.svelte:68:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	68	2
+generics-types.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
+generics-types.svelte:70:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	70	3
+generics-types.svelte:70:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	70	2
+generics-types.svelte:70:10	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	1914	1942		end	70	21
+generics-types.svelte:70:10	no-undef	undef	'console' is not defined.	end	70	17
+generics-types.svelte:70:30	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1934	1935	\n	end	70	31
+generics-types.svelte:72:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	72	3
+generics-types.svelte:72:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	72	2
+generics-types.svelte:73:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	73	3
+generics-types.svelte:73:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	73	2
+generics-types.svelte:75:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	75	3
+generics-types.svelte:75:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	75	2
+generics-types.svelte:75:10	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	2016	2044		end	75	21
+generics-types.svelte:75:10	no-undef	undef	'console' is not defined.	end	75	17
+generics-types.svelte:75:30	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	2036	2037	\n	end	75	31
+generics-types.svelte:77:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	77	3
+generics-types.svelte:77:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	77	2
+generics-types.svelte:78:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	78	3
+generics-types.svelte:78:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	78	2
+generics-types.svelte:78:29	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	78	30
+generics-types.svelte:78:29	no-magic-numbers	noMagic	No magic number: 1.	end	78	30
+generics-types.svelte:78:32	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	2084	2085	\n	end	78	33
+generics-types.svelte:78:40	unicorn/prefer-spread	array-concat	Prefer the spread operator over `Array#concat(…)`.	fix	2085	2101	[...second, 1]	end	78	46
+generics-types.svelte:78:47	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	78	48
+generics-types.svelte:78:47	no-magic-numbers	noMagic	No magic number: 1.	end	78	48
+generics-types.svelte:78:50	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	2102	2103	\n	end	78	51
+generics-types.svelte:78:57	unicorn/prefer-spread	array-concat	Prefer the spread operator over `Array#concat(…)`.	fix	2103	2118	[...third, 1]	end	78	63
+generics-types.svelte:78:6	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	2058	2120		end	78	17
+generics-types.svelte:78:6	no-undef	undef	'console' is not defined.	end	78	13
+generics-types.svelte:78:64	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	78	65
+generics-types.svelte:78:64	no-magic-numbers	noMagic	No magic number: 1.	end	78	65
+generics-types.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
+generics-types.svelte:80:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	80	2
+generics-types.svelte:81:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	81	2
+generics-types.svelte:81:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	92	3
+generics-types.svelte:81:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	92	3
+generics-types.svelte:81:24	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	81	32
+generics-types.svelte:81:34	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	81	47
+generics-types.svelte:81:9	func-style	expression	Expected a function expression.	end	92	3
+generics-types.svelte:83:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	83	3
+generics-types.svelte:83:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	83	2
+generics-types.svelte:85:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	85	3
+generics-types.svelte:85:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	85	2
+generics-types.svelte:85:17	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	85	18
+generics-types.svelte:85:17	no-magic-numbers	noMagic	No magic number: 1.	end	85	18
+generics-types.svelte:87:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	87	3
+generics-types.svelte:87:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	87	2
+generics-types.svelte:88:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	88	3
+generics-types.svelte:88:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	88	2
+generics-types.svelte:88:13	no-ternary	noTernaryOperator	Ternary operator used.	end	90	13
+generics-types.svelte:89:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	89	3
+generics-types.svelte:89:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	89	2
+generics-types.svelte:89:12	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	89	13
+generics-types.svelte:89:12	no-magic-numbers	noMagic	No magic number: 2.	end	89	13
+generics-types.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
+generics-types.svelte:90:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	90	3
+generics-types.svelte:90:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	90	2
+generics-types.svelte:90:12	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	90	13
+generics-types.svelte:90:12	no-magic-numbers	noMagic	No magic number: 3.	end	90	13
+generics-types.svelte:92:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	92	2
+generics-types.svelte:93:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	93	2
+generics-types.svelte:93:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	107	3
+generics-types.svelte:93:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	107	3
+generics-types.svelte:93:25	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	93	33
+generics-types.svelte:93:35	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	93	50
+generics-types.svelte:93:9	func-style	expression	Expected a function expression.	end	107	3
+generics-types.svelte:95:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	95	3
+generics-types.svelte:95:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	95	2
+generics-types.svelte:95:17	id-length	tooShort	Identifier name 'y' is too short (< 2).	end	95	18
+generics-types.svelte:95:23	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	95	24
+generics-types.svelte:95:23	no-magic-numbers	noMagic	No magic number: 1.	end	95	24
+generics-types.svelte:95:26	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	95	27
+generics-types.svelte:95:26	no-magic-numbers	noMagic	No magic number: 2.	end	95	27
+generics-types.svelte:97:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	97	3
+generics-types.svelte:97:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	97	2
+generics-types.svelte:97:16	unicorn/prefer-path2d	prefer-path2d	Prefer reusing a `Path2D` object instead of rebuilding the canvas path in repeated draws.	end	97	22
+generics-types.svelte:97:23	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	97	24
+generics-types.svelte:97:23	no-magic-numbers	noMagic	No magic number: 0.	end	97	24
+generics-types.svelte:97:25	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	2424	2425	\n	end	97	26
+generics-types.svelte:98:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	98	3
+generics-types.svelte:98:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	98	2
+generics-types.svelte:98:23	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	98	24
+generics-types.svelte:98:23	no-magic-numbers	noMagic	No magic number: 1.	end	98	24
+generics-types.svelte:98:25	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	2453	2454	\n	end	98	26
+generics-types.svelte:99:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	99	3
+generics-types.svelte:99:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	99	2
+generics-types.svelte:9:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	9	2
+generics-types.svelte:9:17	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	491	492		end	9	18
+generics-types.svelte:9:18	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'a' found.	fix	492	493	"a"	end	9	27
+generics-types.svelte:9:27	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	501	502		end	9	28
+generics.svelte:10:19	no-undefined	unexpectedUndefined	Unexpected use of undefined.	end	10	28
 generics.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	11	1
 generics.svelte:1:40	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	39	40		end	1	41
 generics.svelte:1:41	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'id' found.	fix	40	42	"id"	end	1	51
@@ -183,6 +581,7 @@ generics.svelte:8:26	unicorn/no-top-level-assignment-in-function	no-top-level-as
 lang-mixed.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	8	1
 lang-mixed.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 lang-mixed.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
+lang-mixed.svelte:3:13	init-declarations	initialized	Variable 'name' should be initialized on declaration.	end	3	25
 lang-mixed.svelte:3:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	3	26
 lang-mixed.svelte:3:2	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	3	26
 lang-mixed.svelte:3:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	3	26
@@ -196,23 +595,30 @@ lang-upper.svelte:2:81	vue/max-len	max	This line has a length of 95. Maximum all
 lang-upper.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 lang-upper.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
 lang-upper.svelte:7:22	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	7	24
+lang-upper.svelte:7:25	no-plusplus	unexpectedUnaryOp	Unary operator '++' used.	end	7	32
 lang-upper.svelte:7:25	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	7	30
 legacy.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
 legacy.svelte:10:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	10	25
+legacy.svelte:10:24	no-magic-numbers	noMagic	No magic number: 2.	end	10	25
 legacy.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
 legacy.svelte:11:18	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	11	19
+legacy.svelte:11:18	no-magic-numbers	noMagic	No magic number: 3.	end	11	19
 legacy.svelte:13:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	13	3
 legacy.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
+legacy.svelte:13:6	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	255	275		end	13	17
+legacy.svelte:13:6	no-undef	undef	'console' is not defined.	end	13	13
 legacy.svelte:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	2
 legacy.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
-legacy.svelte:16:14	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	295	296		end	16	15
-legacy.svelte:16:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	288	289		end	16	8
+legacy.svelte:16:14	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	293	294		end	16	15
+legacy.svelte:16:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	286	287		end	16	8
 legacy.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	2
 legacy.svelte:18:2	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	18	18
+legacy.svelte:18:2	func-style	expression	Expected a function expression.	end	23	3
 legacy.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	28	1
 legacy.svelte:20:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	20	3
 legacy.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	2
 legacy.svelte:20:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	20	17
+legacy.svelte:20:16	no-magic-numbers	noMagic	No magic number: 1.	end	20	17
 legacy.svelte:20:6	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `clicks` from inside a function.	end	20	12
 legacy.svelte:21:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	21	3
 legacy.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	21	2
@@ -224,6 +630,7 @@ legacy.svelte:2:10	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There sh
 legacy.svelte:2:19	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	37	38		end	2	20
 legacy.svelte:2:27	import-x/no-unresolved	unresolved	Unable to resolve path to module 'svelte/store'.	end	2	41
 legacy.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
+legacy.svelte:4:13	init-declarations	initialized	Variable 'size' should be initialized on declaration.	end	4	25
 legacy.svelte:4:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	4	26
 legacy.svelte:4:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	4	26
 legacy.svelte:4:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	4	26
@@ -231,50 +638,73 @@ legacy.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end
 legacy.svelte:5:2	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	5	28
 legacy.svelte:5:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	5	28
 legacy.svelte:5:9	import-x/no-mutable-exports	noMutable	Exporting mutable 'let' binding, use 'const' instead.	end	5	28
+legacy.svelte:5:9	one-var	combine	Combine this with the previous 'let' statement.	end	5	28
 legacy.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
+legacy.svelte:6:2	one-var	combine	Combine this with the previous 'let' statement.	end	7	28
+legacy.svelte:7:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	7	3
 legacy.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
-legacy.svelte:7:27	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	7	28
+legacy.svelte:7:25	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	7	26
+legacy.svelte:7:25	no-magic-numbers	noMagic	No magic number: 0.	end	7	26
+legacy.svelte:7:6	prefer-const	useConst	'written' is never reassigned. Use 'const' instead.	end	7	13
 legacy.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 module.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	12	1
 module.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
-module.svelte:2:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	2	39
-module.svelte:2:2	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	2	39
-module.svelte:2:25	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	60	61		end	2	26
-module.svelte:2:26	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'counter' found.	fix	61	68	"counter"	end	2	36
-module.svelte:2:36	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	71	72		end	2	37
+module.svelte:2:2	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	2	37
+module.svelte:2:2	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	2	37
+module.svelte:2:25	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'counter'	fix	60	60	 	end	2	25
+module.svelte:2:25	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'counter' found.	fix	60	67	"counter"	end	2	35
+module.svelte:2:35	@stylistic/list-style	shouldSpacing	Should have space between '0' and '}'	fix	70	70	 	end	2	35
 module.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 module.svelte:3:2	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	3	14
 module.svelte:3:2	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	3	14
 module.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
+module.svelte:7:2	one-var	combine	Combine this with the previous 'const' statement.	end	8	20
+module.svelte:8:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	8	3
 module.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
+runes.svelte:10:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	10	3
 runes.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
-runes.svelte:10:35	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	10	36
+runes.svelte:10:33	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	10	34
+runes.svelte:10:33	no-magic-numbers	noMagic	No magic number: 2.	end	10	34
+runes.svelte:10:6	prefer-const	useConst	'doubled' is never reassigned. Use 'const' instead.	end	10	13
+runes.svelte:11:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	11	3
 runes.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
+runes.svelte:12:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	12	3
 runes.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
+runes.svelte:12:6	prefer-const	useConst	'total' is never reassigned. Use 'const' instead.	end	12	11
+runes.svelte:13:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	13	3
 runes.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
-runes.svelte:13:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	13	25
-runes.svelte:13:8	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	13	14
+runes.svelte:13:22	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	13	23
+runes.svelte:13:22	no-magic-numbers	noMagic	No magic number: 1.	end	13	23
+runes.svelte:13:6	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	13	12
+runes.svelte:13:6	no-unused-vars	unusedVar	'unused' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'unused'.	351	376		end	13	12
+runes.svelte:13:6	prefer-const	useConst	'unused' is never reassigned. Use 'const' instead.	end	13	12
 runes.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
 runes.svelte:14:25	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	14	26
+runes.svelte:14:25	no-magic-numbers	noMagic	No magic number: 0.	end	14	26
 runes.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
 runes.svelte:18:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	18	3
 runes.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	2
-runes.svelte:18:17	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	448	448	\n	end	18	18
-runes.svelte:18:24	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'total'	fix	454	455		end	19	1
-runes.svelte:19:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 0.	fix	455	455	\t        	end	19	1
-runes.svelte:19:6	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	460	460	\n	end	19	7
+runes.svelte:18:17	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	442	442	\n	end	18	18
+runes.svelte:18:24	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'total'	fix	448	449		end	19	1
+runes.svelte:18:6	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	430	456		end	18	17
+runes.svelte:18:6	no-undef	undef	'console' is not defined.	end	18	13
+runes.svelte:19:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 0.	fix	449	449	\t        	end	19	1
+runes.svelte:19:6	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	454	454	\n	end	19	7
 runes.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	64	1
 runes.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	21	2
 runes.svelte:23:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	23	2
 runes.svelte:23:2	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	23	22
-runes.svelte:23:2	@typescript-eslint/require-await	missingAwait	Async function 'load' has no 'await' expression.	suggestion	removeAsync	Remove 'async'.	471	477		end	23	22
+runes.svelte:23:2	@typescript-eslint/require-await	missingAwait	Async function 'load' has no 'await' expression.	suggestion	removeAsync	Remove 'async'.	465	471		end	23	22
+runes.svelte:23:2	func-style	expression	Expected a function expression.	end	27	3
+runes.svelte:23:2	require-await	missingAwait	Async function 'load' has no 'await' expression.	suggestion	removeAsync	Remove 'async'.	465	471		end	23	22
 runes.svelte:25:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	25	3
 runes.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	25	2
-runes.svelte:25:14	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'status'	fix	510	510	 	end	25	14
-runes.svelte:25:14	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'status' found.	fix	510	516	"status"	end	25	25
-runes.svelte:25:25	@stylistic/list-style	shouldSpacing	Should have space between '200' and '}'	fix	521	521	 	end	25	25
+runes.svelte:25:14	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'status'	fix	504	504	 	end	25	14
+runes.svelte:25:14	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'status' found.	fix	504	510	"status"	end	25	25
+runes.svelte:25:25	@stylistic/list-style	shouldSpacing	Should have space between '200' and '}'	fix	515	515	 	end	25	25
 runes.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
 runes.svelte:29:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	29	2
+runes.svelte:29:2	func-style	expression	Expected a function expression.	end	35	3
 runes.svelte:29:20	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	29	37
 runes.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 runes.svelte:2:10	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	28	29		end	2	11
@@ -283,25 +713,35 @@ runes.svelte:2:27	import-x/no-unresolved	unresolved	Unable to resolve path to mo
 runes.svelte:31:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	31	3
 runes.svelte:31:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	31	2
 runes.svelte:31:15	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	31	16
+runes.svelte:31:15	no-magic-numbers	noMagic	No magic number: 1.	end	31	16
 runes.svelte:31:6	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	31	11
 runes.svelte:32:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	32	3
 runes.svelte:32:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	32	2
 runes.svelte:32:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	32	17
+runes.svelte:32:16	no-magic-numbers	noMagic	No magic number: 1.	end	32	17
 runes.svelte:33:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	33	3
 runes.svelte:33:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	33	2
-runes.svelte:33:31	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	641	643	===	end	33	33
+runes.svelte:33:31	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	635	637	===	end	33	33
 runes.svelte:33:34	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	33	35
+runes.svelte:33:34	no-magic-numbers	noMagic	No magic number: 0.	end	33	35
+runes.svelte:33:6	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	610	641		end	33	17
+runes.svelte:33:6	no-undef	undef	'console' is not defined.	end	33	13
 runes.svelte:35:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	35	2
 runes.svelte:38:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 10.	end	38	26
+runes.svelte:38:24	no-magic-numbers	noMagic	No magic number: 10.	end	38	26
 runes.svelte:40:55	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	40	56
+runes.svelte:40:55	no-magic-numbers	noMagic	No magic number: 0.	end	40	56
 runes.svelte:42:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	42	2
 runes.svelte:43:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	43	2
 runes.svelte:45:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	45	2
 runes.svelte:47:14	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	47	15
+runes.svelte:47:14	no-magic-numbers	noMagic	No magic number: 1.	end	47	15
 runes.svelte:47:27	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 5.	end	47	28
+runes.svelte:47:27	no-magic-numbers	noMagic	No magic number: 5.	end	47	28
 runes.svelte:48:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	48	2
-runes.svelte:49:17	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	1019	1021	===	end	49	19
+runes.svelte:49:17	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	1013	1015	===	end	49	19
 runes.svelte:49:20	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 5.	end	49	21
+runes.svelte:49:20	no-magic-numbers	noMagic	No magic number: 5.	end	49	21
 runes.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
 runes.svelte:50:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	50	2
 runes.svelte:53:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	53	2
@@ -310,11 +750,12 @@ runes.svelte:57:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end
 runes.svelte:5:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	5	3
 runes.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
 runes.svelte:60:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	60	2
-runes.svelte:62:13	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	1268	1268	\n	end	62	14
-runes.svelte:62:18	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '1'	fix	1272	1273		end	63	1
-runes.svelte:63:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	1273	1273	    	end	63	1
+runes.svelte:62:13	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	1262	1262	\n	end	62	14
+runes.svelte:62:18	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '1'	fix	1266	1267		end	63	1
+runes.svelte:63:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	1267	1267	    	end	63	1
 runes.svelte:63:1	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	63	2
-runes.svelte:63:2	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	1274	1274	\n	end	63	3
+runes.svelte:63:1	no-magic-numbers	noMagic	No magic number: 1.	end	63	2
+runes.svelte:63:2	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	1268	1268	\n	end	63	3
 runes.svelte:6:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	6	3
 runes.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
 runes.svelte:7:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	7	3
@@ -323,17 +764,21 @@ runes.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	
 runes.svelte:9:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	9	2
 runes.svelte:9:14	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "count" to come before "title".	fix	164	198	count = $bindable(0), items, title	end	9	34
 runes.svelte:9:32	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	9	33
+runes.svelte:9:32	no-magic-numbers	noMagic	No magic number: 0.	end	9	33
 runes.svelte:9:36	prefer-const	useConst	'items' is never reassigned. Use 'const' instead.	end	9	41
 runes.svelte:9:41	@stylistic/list-style	shouldSpacing	Should have space between 'items' and '}'	fix	198	198	 	end	9	41
 runes.svelte:9:7	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'title'	fix	164	164	 	end	9	7
 runes.svelte:9:7	prefer-const	useConst	'title' is never reassigned. Use 'const' instead.	end	9	12
 same-line.svelte:11:13	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	11	14
+same-line.svelte:11:13	no-magic-numbers	noMagic	No magic number: 0.	end	11	14
 same-line.svelte:11:5	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	11	10
 same-line.svelte:1:1	@stylistic/max-len	max	This line has a length of 113. Maximum allowed is 80.	end	1	114
 same-line.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	14	1
 same-line.svelte:1:39	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	1	40
+same-line.svelte:1:39	no-magic-numbers	noMagic	No magic number: 0.	end	1	40
 same-line.svelte:1:77	@stylistic/max-statements-per-line	exceed	This line has 3 statements. Maximum allowed is 1.	end	1	81
 same-line.svelte:1:77	@typescript-eslint/no-unused-expressions	unusedExpression	Expected an assignment or function call and instead saw an expression.	end	1	81
+same-line.svelte:1:77	no-unused-expressions	unusedExpression	Expected an assignment or function call and instead saw an expression.	end	1	81
 same-line.svelte:1:81	vue/max-len	max	This line has a length of 113. Maximum allowed is 80.	end	1	114
 same-line.svelte:1:82	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	1	104
 same-line.svelte:1:82	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	104
@@ -359,18 +804,29 @@ tag-comments.svelte:19:14	@typescript-eslint/explicit-function-return-type	missi
 tag-comments.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	46	1
 tag-comments.svelte:21:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	21	3
 tag-comments.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	21	2
+tag-comments.svelte:21:6	no-alert	unexpected	Unexpected alert.	end	21	17
+tag-comments.svelte:21:6	no-undef	undef	'alert' is not defined.	end	21	11
 tag-comments.svelte:23:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	23	2
+tag-comments.svelte:24:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	24	33
+tag-comments.svelte:24:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	24	33
+tag-comments.svelte:24:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	24	2
 tag-comments.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	25	2
 tag-comments.svelte:25:14	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	25	16
 tag-comments.svelte:27:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	27	3
 tag-comments.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
 tag-comments.svelte:27:20	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{A0}` into a named constant.	end	27	26
+tag-comments.svelte:27:6	no-undef	undef	'console' is not defined.	end	27	13
 tag-comments.svelte:29:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	29	2
 tag-comments.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+tag-comments.svelte:30:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	30	32
+tag-comments.svelte:30:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	30	32
+tag-comments.svelte:30:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	30	2
 tag-comments.svelte:31:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	31	2
 tag-comments.svelte:31:13	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	31	15
 tag-comments.svelte:33:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	33	3
 tag-comments.svelte:33:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	33	2
+tag-comments.svelte:33:6	no-console	unexpected	Unexpected console statement.	suggestion	removeConsole	Remove the console.log().	501	521		end	33	17
+tag-comments.svelte:33:6	no-undef	undef	'console' is not defined.	end	33	13
 tag-comments.svelte:35:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	35	2
 tag-comments.svelte:36:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	36	2
 tag-comments.svelte:39:2	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	39	3
@@ -381,7 +837,10 @@ tag-comments.svelte:3:19	@stylistic/object-curly-spacing	unexpectedSpaceAfter	Th
 tag-comments.svelte:3:20	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	94	98	"name"	end	3	32
 tag-comments.svelte:3:32	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	106	107		end	3	33
 tag-comments.svelte:3:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	83	84		end	3	10
+tag-comments.svelte:42:3	no-ternary	noTernaryOperator	Ternary operator used.	end	44	15
+tag-comments.svelte:45:31	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	45	42
 tag-comments.svelte:45:31	no-warning-comments	unexpectedComment	Unexpected 'fixme' comment: 'FIXME'.	end	45	42
+tag-comments.svelte:45:5	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	45	19
 tag-comments.svelte:4:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	4	65
 tag-comments.svelte:4:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	4	65
 tag-comments.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
@@ -394,7 +853,9 @@ template-first.svelte:10:9	import-x/avoid-namespace-import	avoidNamespace	Avoid 
 template-first.svelte:10:9	import-x/no-namespace	noNamespace	Unexpected namespace import.	end	10	21
 template-first.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
 template-first.svelte:12:6	no-useless-assignment	unnecessaryAssignment	The value assigned to 'first' is not used in subsequent statements.	end	12	11
+template-first.svelte:13:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	13	3
 template-first.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
+template-first.svelte:13:6	prefer-const	useConst	'second' is never reassigned. Use 'const' instead.	end	13	12
 template-first.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
 template-first.svelte:16:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	16	3
 template-first.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
@@ -402,65 +863,113 @@ template-first.svelte:16:6	no-useless-assignment	unnecessaryAssignment	The value
 template-first.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	2
 template-first.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	20	1
 template-first.svelte:1:5	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'first' was used before it was defined.	end	1	10
+template-first.svelte:1:5	no-use-before-define	usedBeforeDefined	'first' was used before it was defined.	end	1	10
 template-first.svelte:2:20	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'utility' was used before it was defined.	end	2	27
+template-first.svelte:2:20	no-use-before-define	usedBeforeDefined	'utility' was used before it was defined.	end	2	27
 template-first.svelte:4:2	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'first' was used before it was defined.	end	4	7
+template-first.svelte:4:2	no-use-before-define	usedBeforeDefined	'first' was used before it was defined.	end	4	7
 template-first.svelte:5:3	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'second' was used before it was defined.	end	5	9
+template-first.svelte:5:3	no-use-before-define	usedBeforeDefined	'second' was used before it was defined.	end	5	9
 template-first.svelte:6:3	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'second' was used before it was defined.	end	6	9
+template-first.svelte:6:3	no-use-before-define	usedBeforeDefined	'second' was used before it was defined.	end	6	9
 template-first.svelte:8:2	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'utility' was used before it was defined.	end	8	9
-template-only.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	5	1
+template-first.svelte:8:2	no-use-before-define	usedBeforeDefined	'utility' was used before it was defined.	end	8	9
+template-only.svelte:10:10	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	231	232		end	10	11
+template-only.svelte:10:11	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'a' found.	fix	232	233	"a"	end	10	15
+template-only.svelte:10:11	id-length	tooShort	Identifier name 'a' is too short (< 2).	end	10	12
+template-only.svelte:10:15	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	236	237		end	10	16
+template-only.svelte:10:35	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .c on a type that cannot be resolved.	end	10	36
+template-only.svelte:11:38	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .a on an `any` value.	end	11	39
+template-only.svelte:12:15	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	12	16
+template-only.svelte:12:15	no-magic-numbers	noMagic	No magic number: 1.	end	12	16
+template-only.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	13	1
+template-only.svelte:1:14	no-undef	undef	'visible' is not defined.	end	1	21
 template-only.svelte:1:22	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	21	23	===	end	1	24
+template-only.svelte:1:32	no-undef	undef	'greeting' is not defined.	end	1	40
+template-only.svelte:2:8	no-undef	undef	'list' is not defined.	end	2	12
 template-only.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
+template-only.svelte:5:26	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .id on an `any` value.	end	5	28
+template-only.svelte:5:8	no-undef	undef	'boxes' is not defined.	end	5	13
+template-only.svelte:6:16	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	6	26
+template-only.svelte:6:20	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .height on an `any` value.	end	6	26
+template-only.svelte:6:4	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	6	13
+template-only.svelte:6:8	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	6	13
+template-only.svelte:7:19	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	172	173		end	7	20
+template-only.svelte:7:20	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'width' found.	fix	173	178	"width"	end	7	36
+template-only.svelte:7:20	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.	end	7	36
+template-only.svelte:7:20	unicorn/no-unused-properties	no-unused-properties	Property `width` is defined but never used.	end	7	36
+template-only.svelte:7:31	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	7	36
+template-only.svelte:7:36	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	189	190		end	7	37
+template-only.svelte:8:16	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .unit on a type that cannot be resolved.	end	8	20
 unicode.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
 unicode.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
+unicode.svelte:3:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	3	3
 unicode.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
-unicode.svelte:3:18	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always false, since `"naïve 😀" == "😀"` is false.	end	3	30
-unicode.svelte:3:23	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	67	69	===	end	3	25
+unicode.svelte:3:16	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always false, since `"naïve 😀" == "😀"` is false.	end	3	28
+unicode.svelte:3:21	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	65	67	===	end	3	23
+unicorn-jsdoc-types.svelte:10:10	one-var	combine	Combine this with the previous 'const' statement.	end	10	51
 unicorn-jsdoc-types.svelte:10:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	10	51
 unicorn-jsdoc-types.svelte:10:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	10	51
 unicorn-jsdoc-types.svelte:12:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	12	26
 unicorn-jsdoc-types.svelte:12:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	12	26
+unicorn-jsdoc-types.svelte:12:10	func-style	expression	Expected a function expression.	end	21	4
 unicorn-jsdoc-types.svelte:12:27	unicorn/prefer-default-parameters	preferDefaultParameterOverFallback	Prefer a default parameter over fallback expressions.	suggestion	moveDefaultToDeclaration	Move the default value to the declaration. This changes fallback behavior to apply only to undefined.	268	395	: number = 0) {\n\n\n      /**\n      @type {typeof size}\n      */\n      const previous = undefined;\n      return [previous, size	end	12	40
 unicorn-jsdoc-types.svelte:12:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	21	4
 unicorn-jsdoc-types.svelte:12:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	21	4
 unicorn-jsdoc-types.svelte:16:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.	fix	293	299	       * 	end	16	26
 unicorn-jsdoc-types.svelte:17:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.	fix	319	326	       *	end	17	9
+unicorn-jsdoc-types.svelte:18:24	no-undefined	unexpectedUndefined	Unexpected use of undefined.	end	18	33
 unicorn-jsdoc-types.svelte:19:33	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	19	34
+unicorn-jsdoc-types.svelte:19:33	no-magic-numbers	noMagic	No magic number: 0.	end	19	34
 unicorn-jsdoc-types.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	35	1
 unicorn-jsdoc-types.svelte:22:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	22	25
 unicorn-jsdoc-types.svelte:22:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	22	25
+unicorn-jsdoc-types.svelte:22:10	func-style	expression	Expected a function expression.	end	31	4
 unicorn-jsdoc-types.svelte:22:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	31	4
 unicorn-jsdoc-types.svelte:22:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	31	4
 unicorn-jsdoc-types.svelte:22:33	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	22	34
+unicorn-jsdoc-types.svelte:22:33	no-magic-numbers	noMagic	No magic number: 0.	end	22	34
 unicorn-jsdoc-types.svelte:25:7	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	448	491	/**\n      @type {typeof sizes}\n      */	end	27	10
+unicorn-jsdoc-types.svelte:28:24	no-undefined	unexpectedUndefined	Unexpected use of undefined.	end	28	33
 unicorn-jsdoc-types.svelte:34:5	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	577	583	' '.repeat(4)	end	34	11
 unicorn-jsdoc-types.svelte:3:3	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	29	58	/**\n  @type {number}\n  */	end	5	6
 unicorn-jsdoc-types.svelte:6:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	6	26
 unicorn-jsdoc-types.svelte:6:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	6	26
+unicorn-jsdoc-types.svelte:8:10	one-var	combine	Combine this with the previous 'const' statement.	end	8	44
 unicorn-jsdoc-types.svelte:8:26	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	111	117	' '.repeat(4)	end	8	32
 unicorn-jsdoc-types.svelte:8:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	8	44
 unicorn-jsdoc-types.svelte:8:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	8	44
 unicorn-jsdoc-types.svelte:8:34	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	119	127	'\\t'.repeat(3)	end	8	42
+unicorn-jsdoc-types.svelte:9:3	one-var	combine	Combine this with the previous 'const' statement.	end	9	56
 unicorn-script-kind.svelte:102:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	102	26
 unicorn-script-kind.svelte:102:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	102	26
+unicorn-script-kind.svelte:102:10	func-style	expression	Expected a function expression.	end	108	4
 unicorn-script-kind.svelte:102:27	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	102	57
 unicorn-script-kind.svelte:102:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	108	4
 unicorn-script-kind.svelte:102:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	108	4
-unicorn-script-kind.svelte:105:30	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	105	31
+unicorn-script-kind.svelte:105:28	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	105	29
+unicorn-script-kind.svelte:105:28	no-magic-numbers	noMagic	No magic number: 1.	end	105	29
+unicorn-script-kind.svelte:105:31	no-inline-comments	unexpectedInlineComment	Unexpected comment inline with code.	end	105	41
 unicorn-script-kind.svelte:10:7	@typescript-eslint/class-methods-use-this	missingThis	Expected 'this' to be used by class method 'same'.	end	10	12
 unicorn-script-kind.svelte:10:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	10	12
 unicorn-script-kind.svelte:10:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition same.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	290	290	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	290	290	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	290	290	protected 	end	10	11
+unicorn-script-kind.svelte:10:7	class-methods-use-this	missingThis	Expected 'this' to be used by class method 'same'.	end	10	12
 unicorn-script-kind.svelte:110:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	110	25
 unicorn-script-kind.svelte:110:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	110	25
+unicorn-script-kind.svelte:110:10	func-style	expression	Expected a function expression.	end	114	4
 unicorn-script-kind.svelte:110:26	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	110	46
 unicorn-script-kind.svelte:110:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	114	4
 unicorn-script-kind.svelte:110:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	114	4
-unicorn-script-kind.svelte:110:33	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'size'	fix	2024	2024	 	end	110	33
-unicorn-script-kind.svelte:110:33	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	2024	2028	"size"	end	110	45
-unicorn-script-kind.svelte:110:45	@stylistic/list-style	shouldSpacing	Should have space between 'number' and '}'	fix	2036	2036	 	end	110	45
+unicorn-script-kind.svelte:110:33	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'size'	fix	2012	2012	 	end	110	33
+unicorn-script-kind.svelte:110:33	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	2012	2016	"size"	end	110	45
+unicorn-script-kind.svelte:110:45	@stylistic/list-style	shouldSpacing	Should have space between 'number' and '}'	fix	2024	2024	 	end	110	45
 unicorn-script-kind.svelte:117:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 4.	end	117	17
+unicorn-script-kind.svelte:117:16	no-magic-numbers	noMagic	No magic number: 4.	end	117	17
 unicorn-script-kind.svelte:16:7	@typescript-eslint/class-methods-use-this	missingThis	Expected 'this' to be used by class method 'hidden'.	end	16	24
 unicorn-script-kind.svelte:16:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	24
+unicorn-script-kind.svelte:16:7	class-methods-use-this	missingThis	Expected 'this' to be used by class method 'hidden'.	end	16	24
 unicorn-script-kind.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	118	1
+unicorn-script-kind.svelte:1:1	max-classes-per-file	maximumExceeded	File has too many classes (5). Maximum allowed is 1.	end	117	23
 unicorn-script-kind.svelte:24:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	38	4
 unicorn-script-kind.svelte:24:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	38	4
 unicorn-script-kind.svelte:26:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	26	14
@@ -469,61 +978,78 @@ unicorn-script-kind.svelte:26:7	@typescript-eslint/explicit-module-boundary-type
 unicorn-script-kind.svelte:32:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	32	12
 unicorn-script-kind.svelte:32:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition same.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	552	552	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	552	552	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	552	552	protected 	end	32	11
 unicorn-script-kind.svelte:32:7	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	32	12
+unicorn-script-kind.svelte:40:3	one-var	combine	Combine this with the previous 'const' statement.	end	41	34
+unicorn-script-kind.svelte:42:10	one-var	combine	Combine this with the previous 'const' statement.	end	42	66
 unicorn-script-kind.svelte:42:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	42	66
 unicorn-script-kind.svelte:42:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	42	66
-unicorn-script-kind.svelte:44:23	@stylistic/list-style	shouldSpacing	Should have space between '{' and '"size"'	fix	816	816	 	end	44	23
-unicorn-script-kind.svelte:44:37	@stylistic/semi-spacing	missingWhitespaceAfter	Missing whitespace after semicolon.	fix	831	831	 	end	44	38
-unicorn-script-kind.svelte:44:38	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	831	831	\n	end	44	42
-unicorn-script-kind.svelte:44:38	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'text' found.	fix	831	835	"text"	end	44	51
-unicorn-script-kind.svelte:44:52	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	844	845	\n	end	44	59
-unicorn-script-kind.svelte:44:61	@typescript-eslint/no-explicit-any	unexpectedAny	Unexpected any. Specify a different type.	suggestion	suggestUnknown	Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct.	854	857	unknown	suggestion	suggestNever	Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of.	854	857	never	end	44	64
-unicorn-script-kind.svelte:44:65	@stylistic/list-style	shouldSpacing	Should have space between ';' and '}'	fix	858	858	 	end	44	65
-unicorn-script-kind.svelte:44:65	@stylistic/member-delimiter-style	unexpectedSemi	Unexpected separator (;).	fix	857	858		end	44	65
+unicorn-script-kind.svelte:44:23	@stylistic/list-style	shouldSpacing	Should have space between '{' and '"size"'	fix	806	806	 	end	44	23
+unicorn-script-kind.svelte:44:3	one-var	combine	Combine this with the previous 'const' statement.	end	44	67
+unicorn-script-kind.svelte:44:37	@stylistic/semi-spacing	missingWhitespaceAfter	Missing whitespace after semicolon.	fix	821	821	 	end	44	38
+unicorn-script-kind.svelte:44:38	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	821	821	\n	end	44	42
+unicorn-script-kind.svelte:44:38	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'text' found.	fix	821	825	"text"	end	44	51
+unicorn-script-kind.svelte:44:52	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	834	835	\n	end	44	59
+unicorn-script-kind.svelte:44:61	@typescript-eslint/no-explicit-any	unexpectedAny	Unexpected any. Specify a different type.	suggestion	suggestUnknown	Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct.	844	847	unknown	suggestion	suggestNever	Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of.	844	847	never	end	44	64
+unicorn-script-kind.svelte:44:65	@stylistic/list-style	shouldSpacing	Should have space between ';' and '}'	fix	848	848	 	end	44	65
+unicorn-script-kind.svelte:44:65	@stylistic/member-delimiter-style	unexpectedSemi	Unexpected separator (;).	fix	847	848		end	44	65
+unicorn-script-kind.svelte:45:10	one-var	combine	Combine this with the previous 'const' statement.	end	55	5
 unicorn-script-kind.svelte:45:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	55	5
 unicorn-script-kind.svelte:45:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	55	5
 unicorn-script-kind.svelte:46:18	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	46	20
-unicorn-script-kind.svelte:46:7	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.	suggestion	replace-with-math-min-max	Replace with `Math.min()`.	892	941	Math.min(box.size, 50)	end	48	21
+unicorn-script-kind.svelte:46:18	no-magic-numbers	noMagic	No magic number: 50.	end	46	20
+unicorn-script-kind.svelte:46:7	no-ternary	noTernaryOperator	Ternary operator used.	end	48	21
+unicorn-script-kind.svelte:46:7	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.	suggestion	replace-with-math-min-max	Replace with `Math.min()`.	882	931	Math.min(box.size, 50)	end	48	21
 unicorn-script-kind.svelte:47:13	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	47	15
+unicorn-script-kind.svelte:47:13	no-magic-numbers	noMagic	No magic number: 50.	end	47	15
+unicorn-script-kind.svelte:49:7	no-ternary	noTernaryOperator	Ternary operator used.	end	51	21
 unicorn-script-kind.svelte:4:1	@stylistic/max-len	max	This line has a length of 171. Maximum allowed is 80.	end	4	172
 unicorn-script-kind.svelte:4:81	vue/max-len	max	This line has a length of 171. Maximum allowed is 80.	end	4	172
 unicorn-script-kind.svelte:52:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	52	21
+unicorn-script-kind.svelte:52:19	no-magic-numbers	noMagic	No magic number: 50.	end	52	21
 unicorn-script-kind.svelte:52:7	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `>` operator.	end	52	16
-unicorn-script-kind.svelte:52:7	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.	suggestion	replace-with-math-min-max	Replace with `Math.min()`.	1008	1059	Math.min(box.value, 50)	end	54	22
+unicorn-script-kind.svelte:52:7	no-ternary	noTernaryOperator	Ternary operator used.	end	54	22
+unicorn-script-kind.svelte:52:7	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.	suggestion	replace-with-math-min-max	Replace with `Math.min()`.	998	1049	Math.min(box.value, 50)	end	54	22
 unicorn-script-kind.svelte:53:13	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	53	15
+unicorn-script-kind.svelte:53:13	no-magic-numbers	noMagic	No magic number: 50.	end	53	15
 unicorn-script-kind.svelte:57:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	67	4
 unicorn-script-kind.svelte:57:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	67	4
-unicorn-script-kind.svelte:59:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property name.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1115	1115	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1115	1115	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1115	1115	protected 	end	59	11
+unicorn-script-kind.svelte:59:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property name.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1105	1105	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1105	1105	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1105	1105	protected 	end	59	11
 unicorn-script-kind.svelte:61:20	@typescript-eslint/explicit-module-boundary-types	missingArgType	Argument 'message' should be typed.	end	61	27
 unicorn-script-kind.svelte:61:29	@typescript-eslint/explicit-module-boundary-types	missingArgType	Argument 'options' should be typed.	end	61	36
-unicorn-script-kind.svelte:61:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition constructor.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1143	1143	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1143	1143	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1143	1143	protected 	end	61	18
-unicorn-script-kind.svelte:61:7	@typescript-eslint/no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1143	1220		end	61	18
+unicorn-script-kind.svelte:61:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition constructor.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1133	1133	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1133	1133	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1133	1133	protected 	end	61	18
+unicorn-script-kind.svelte:61:7	@typescript-eslint/no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1133	1210		end	61	18
+unicorn-script-kind.svelte:61:7	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1133	1210		end	61	18
 unicorn-script-kind.svelte:63:17	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `string | undefined`.	end	63	24
-unicorn-script-kind.svelte:63:25	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1201	1202	\n	end	63	26
+unicorn-script-kind.svelte:63:25	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1191	1192	\n	end	63	26
 unicorn-script-kind.svelte:63:26	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ErrorOptions | undefined`.	end	63	33
 unicorn-script-kind.svelte:68:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	78	4
 unicorn-script-kind.svelte:68:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	78	4
 unicorn-script-kind.svelte:6:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	6	57
 unicorn-script-kind.svelte:6:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	6	57
 unicorn-script-kind.svelte:6:37	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 4.	end	6	38
+unicorn-script-kind.svelte:6:37	no-magic-numbers	noMagic	No magic number: 4.	end	6	38
 unicorn-script-kind.svelte:6:53	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	6	54
-unicorn-script-kind.svelte:70:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property name.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1275	1275	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1275	1275	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1275	1275	protected 	end	70	11
+unicorn-script-kind.svelte:6:53	no-magic-numbers	noMagic	No magic number: 3.	end	6	54
+unicorn-script-kind.svelte:70:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property name.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1265	1265	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1265	1265	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1265	1265	protected 	end	70	11
 unicorn-script-kind.svelte:72:37	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	72	59
-unicorn-script-kind.svelte:72:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition constructor.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1303	1303	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1303	1303	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1303	1303	protected 	end	72	18
-unicorn-script-kind.svelte:72:7	@typescript-eslint/no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1303	1403		end	72	18
-unicorn-script-kind.svelte:74:25	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1384	1385	\n	end	74	26
+unicorn-script-kind.svelte:72:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition constructor.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1293	1293	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1293	1293	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1293	1293	protected 	end	72	18
+unicorn-script-kind.svelte:72:7	@typescript-eslint/no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1293	1393		end	72	18
+unicorn-script-kind.svelte:72:7	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1293	1393		end	72	18
+unicorn-script-kind.svelte:74:25	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1374	1375	\n	end	74	26
 unicorn-script-kind.svelte:80:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	96	4
 unicorn-script-kind.svelte:80:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	96	4
 unicorn-script-kind.svelte:82:14	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	82	15
-unicorn-script-kind.svelte:82:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property size.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1439	1439	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1439	1439	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1439	1439	protected 	end	82	11
+unicorn-script-kind.svelte:82:14	no-magic-numbers	noMagic	No magic number: 1.	end	82	15
+unicorn-script-kind.svelte:82:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property size.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1429	1429	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1429	1429	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1429	1429	protected 	end	82	11
 unicorn-script-kind.svelte:84:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	84	13
-unicorn-script-kind.svelte:84:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition plain.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1456	1456	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1456	1456	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1456	1456	protected 	end	84	12
+unicorn-script-kind.svelte:84:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition plain.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1446	1446	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1446	1446	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1446	1446	protected 	end	84	12
 unicorn-script-kind.svelte:84:7	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	84	13
 unicorn-script-kind.svelte:90:13	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	90	23
 unicorn-script-kind.svelte:90:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	90	12
-unicorn-script-kind.svelte:90:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition read.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1533	1533	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1533	1533	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1533	1533	protected 	end	90	11
+unicorn-script-kind.svelte:90:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition read.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1523	1523	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1523	1523	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1523	1523	protected 	end	90	11
 unicorn-script-kind.svelte:90:7	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	90	12
 unicorn-script-kind.svelte:97:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	97	28
 unicorn-script-kind.svelte:97:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	97	28
+unicorn-script-kind.svelte:97:10	func-style	expression	Expected a function expression.	end	101	4
 unicorn-script-kind.svelte:97:29	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	97	54
 unicorn-script-kind.svelte:97:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	101	4
 unicorn-script-kind.svelte:97:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	101	4

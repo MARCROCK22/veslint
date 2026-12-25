@@ -25,7 +25,7 @@ function walk(dir, pred, out) {
 
 const isTs = p => /\.(ts|tsx|mts|cts)$/.test(p);
 const seen = new Set();
-const groups = { rules: [], upstream: [], scope: [], eval: [] };
+const groups = { rules: [], upstream: [], scope: [], cases: [], eval: [] };
 function add(group, file) {
 	const text = fs.readFileSync(file);
 	const key = crypto.createHash('sha1').update(text).update(path.extname(file) === '.tsx' ? 'x' : 't').digest('hex');
@@ -56,6 +56,11 @@ const scopeFiles = [];
 walk(path.join(root, 'tests/scope'), isTs, scopeFiles);
 scopeFiles.sort().forEach(f => add('scope', f));
 
+// What TypeScript 7's parser and TypeScript 6's read otherwise (tsgo/inproc/parser.patch).
+const caseFiles = [];
+walk(path.join(root, 'tests/estree/cases'), isTs, caseFiles);
+caseFiles.sort().forEach(f => add('cases', f));
+
 const evalDir = path.join(root, 'build/eval');
 if (fs.existsSync(evalDir)) {
 	for (const project of fs.readdirSync(evalDir).sort()) {
@@ -68,7 +73,7 @@ if (fs.existsSync(evalDir)) {
 const all = [];
 for (const [group, files] of Object.entries(groups)) {
 	fs.writeFileSync(path.join(outDir, `${group}.txt`), files.join('\n') + '\n');
-	all.push(...files);
+	for (const file of files) all.push(file);
 	console.log(`${group}: ${files.length}`);
 }
 fs.writeFileSync(path.join(outDir, 'list.txt'), all.join('\n') + '\n');

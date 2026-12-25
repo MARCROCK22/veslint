@@ -8,12 +8,8 @@ import math
 // (`levn.parse("Object", text)` in ConfigCommentParser.parseJSONLikeConfig): a notation looser than
 // JSON, where names and texts need no quotes. This ports its three steps (lib/parse-string.js and
 // lib/cast.js): the tokens, the lists and objects they make, and the value of each text.
-// Three things levn does are not here, each in a text no configuration has:
-// - `undefined` is JavaScript's undefined for levn: here an item of a list with it is null, and a
-//   property with it is left out;
-// - a `#…#` that V8 can read as a date is a Date for levn: here it is that text;
-// - a property `"__proto__"` (in quotes) with a list or an object for its value becomes the
-//   prototype of the object: here it is left out.
+// The values JSON does not have (undefined, a `#…#` that V8 reads as a date, a regular expression, and an
+// object with a prototype of its own) have the marks of js_option_values.v.
 
 enum LevnKind {
 	text
@@ -51,8 +47,8 @@ fn levn_parse_object(text string) !([]string, []json2.Any) {
 	if p.pos < p.tokens.len {
 		return error('levn: the text is not an object')
 	}
-	// A rule whose value is undefined stays, with a value that is no severity either.
-	object := levn_cast_fields(node, true)!
+	// ESLint goes through the names the object itself has: a prototype adds none.
+	object, _ := levn_cast_fields(node)!
 	mut ids := []string{}
 	mut values := []json2.Any{}
 	for key in js_object_keys(object) {
@@ -229,8 +225,9 @@ fn (mut p LevnParser) fields(braces bool) !LevnNode {
 // levn_cast_fields ports castFields of cast.js: every property the parser's object has, with its
 // name as a String and its value as it comes. That object is made by assignment, so a `__proto__`
 // without quotes is not a property: a list or the fields of an object in it are its prototype,
-// whose properties are then seen as the object's own.
-fn levn_cast_fields(node LevnNode, keep_undefined bool) !map[string]json2.Any {
+// whose properties are then seen as the object's own. Neither is one in quotes in the object that
+// castFields makes, by assignment too: the second result is the prototype it gives it, or null.
+fn levn_cast_fields(node LevnNode) !(map[string]json2.Any, json2.Any) {
 	mut raw := map[string]json2.Any{}
 	mut inherited := LevnNode{}
 	mut nodes := map[string]LevnNode{}
@@ -264,32 +261,39 @@ fn levn_cast_fields(node LevnNode, keep_undefined bool) !map[string]json2.Any {
 	}
 	order << js_object_keys(from_prototype)
 	mut out := map[string]json2.Any{}
+	mut prototype := json2.Any(json2.null)
 	for key in order {
-		value, is_undefined := levn_cast(nodes[key])!
+		value := levn_cast(nodes[key])!
 		name := levn_string(key)
-		// Assigning to `__proto__` adds no property; and JSON has no undefined.
-		if name == '__proto__' || (is_undefined && !keep_undefined) {
+		if name == '__proto__' {
+			// Only an object changes the prototype.
+			if js_is_object(value) || value is []json2.Any {
+				prototype = value
+			}
 			continue
 		}
 		out[name] = value
 	}
-	return out
+	return out, prototype
 }
 
-// levn_cast ports the cast of a value to the type `*`; the second result tells JavaScript's
-// undefined.
-fn levn_cast(node LevnNode) !(json2.Any, bool) {
+// levn_cast ports the cast of a value to the type `*`.
+fn levn_cast(node LevnNode) !json2.Any {
 	match node.kind {
 		.list {
 			mut items := []json2.Any{}
 			for item in node.items {
-				value, _ := levn_cast(item)!
-				items << value
+				items << levn_cast(item)!
 			}
-			return json2.Any(items), false
+			return json2.Any(items)
 		}
 		.fields {
-			return json2.Any(levn_cast_fields(node, false)!), false
+			mut object, prototype := levn_cast_fields(node)!
+			if prototype !is json2.Null {
+				object[js_class] = json2.Any('Object')
+				object[js_data] = prototype
+			}
+			return json2.Any(object)
 		}
 		.text {
 			return levn_cast_text(node.text)
@@ -298,20 +302,34 @@ fn levn_cast(node LevnNode) !(json2.Any, bool) {
 }
 
 // levn_cast_text ports the cast of a text to the first of these it is: undefined, null, NaN, a
-// boolean, a number (whatever JavaScript converts to one: the empty text is 0), a regular
-// expression literal with flags of `gimy` (levn throws when V8 does not take it), or a String.
-fn levn_cast_text(text string) !(json2.Any, bool) {
+// boolean, a number (whatever JavaScript converts to one: the empty text is 0), a `#…#` with a date
+// that V8 reads, a regular expression literal with flags of `gimy` (levn throws when V8 does not take
+// it), or a String.
+fn levn_cast_text(text string) !json2.Any {
 	match text {
-		'undefined' { return json2.Any(json2.null), true }
-		'null' { return json2.Any(json2.null), false }
-		'NaN' { return json2.Any(math.nan()), false }
-		'true' { return json2.Any(true), false }
-		'false' { return json2.Any(false), false }
+		'undefined' { return js_undefined() }
+		'null' { return json2.Any(json2.null) }
+		'NaN' { return json2.Any(math.nan()) }
+		'true' { return json2.Any(true) }
+		'false' { return json2.Any(false) }
 		else {}
 	}
 	number := js_string_to_number(text)
 	if !math.is_nan(number) {
-		return json2.Any(number), false
+		return json2.Any(number)
+	}
+	if text.len >= 2 && text[0] == `#` && text[text.len - 1] == `#` {
+		// new Date(+date || date)
+		date := text[1..text.len - 1]
+		milliseconds := js_string_to_number(date)
+		read := if math.is_nan(milliseconds) || milliseconds == 0 {
+			js_date_parse(date)
+		} else {
+			js_time_clip(milliseconds)
+		}
+		if ms := read {
+			return js_marked('Date', json2.Any(js_date_iso_text(ms)))
+		}
 	}
 	if text.len >= 2 && text[0] == `/` {
 		slash := text.last_index('/') or { 0 }
@@ -320,12 +338,10 @@ fn levn_cast_text(text string) !(json2.Any, bool) {
 			jsregexp.regexp_new(utf16_units(text[1..slash]), flags) or {
 				return error('levn: invalid regular expression')
 			}
-			// A RegExp has no properties of its own: for the options of a rule it is an object
-			// without any.
-			return json2.Any(map[string]json2.Any{}), false
+			return js_marked('RegExp', json2.Any(text))
 		}
 	}
-	return json2.Any(levn_string(text)), false
+	return json2.Any(levn_string(text))
 }
 
 // levn_string ports the cast to String: a text in single or double quotes loses them and its

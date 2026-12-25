@@ -20,8 +20,7 @@ fn (mut c Converter) class(s C.vt_node, declaration bool, ctx Ctx) int {
 		c.plist(body, .body, c.class_members(b.n))
 		c.pnode(i, .body, body)
 	}
-	// `@a declare class {}` (TypeScript's rows only): the `declare` is a token of the class.
-	c.pbool(i, .declare_, ctx.declare || has_tok(kids, 'declare'))
+	c.pbool(i, .declare_, ctx.declared(kids))
 	c.plist(i, .decorators, fields_of(kids, 'decorator').map(c.decorator(it.n)))
 	if name := field_of(kids, 'name') {
 		c.pnode(i, .id, c.ident(name.n))
@@ -65,6 +64,39 @@ fn (mut c Converter) class(s C.vt_node, declaration bool, ctx Ctx) int {
 	if tp := field_of(kids, 'type_parameters') {
 		c.pnode(i, .type_parameters, c.type_parameters(tp.n))
 	}
+	return i
+}
+
+// exported_class ports fixExports for a class expression with the modifier `export`, which only a
+// decorator lets the parser read (`new @a export default class {}`): the export around the class, that
+// starts after its modifiers.
+fn (mut c Converter) exported_class(n C.vt_node, class int) int {
+	all := c.kids(n)
+	kids := all.filter(it.field != 'decorator')
+	if kids.len < 2 || !kids[0].is_tok('export') {
+		return class
+	}
+	is_default := kids[1].is_tok('default')
+	last := if is_default { kids[1] } else { kids[0] }
+	for k in all {
+		if c.start(k.n) >= c.end(last.n) {
+			c.t.nodes[class].start = c.start(k.n)
+			break
+		}
+	}
+	start, end := c.start(kids[0].n), c.t.nodes[class].end
+	if is_default {
+		i := c.mk(.export_default_declaration, n, start, end)
+		c.pnode(i, .declaration, class)
+		c.pstr(i, .export_kind, 'value')
+		return i
+	}
+	i := c.mk(.export_named_declaration, n, start, end)
+	c.plist(i, .attributes, [])
+	c.pnode(i, .declaration, class)
+	c.pstr(i, .export_kind, 'value')
+	c.pnull(i, .source)
+	c.plist(i, .specifiers, [])
 	return i
 }
 
@@ -454,6 +486,14 @@ fn (mut c Converter) params(n C.vt_node, decorators bool) []int {
 	return out
 }
 
+// param_pattern converts the name of a parameter: its `this` is an Identifier.
+fn (mut c Converter) param_pattern(k Kid) int {
+	if k.kind == 'this' {
+		return c.ident_at(k.n, c.start(k.n), c.end(k.n), 'this')
+	}
+	return c.pattern(k.n)
+}
+
 fn (mut c Converter) param(p C.vt_node, optional bool, with_decorators bool) int {
 	kids := c.kids(p)
 	m := c.modifiers(kids)
@@ -465,19 +505,19 @@ fn (mut c Converter) param(p C.vt_node, optional bool, with_decorators bool) int
 		parameter = c.mk(.rest_element, p, c.start(p), c.end(p))
 		result = parameter
 		if arg := c.first_named_kid(pat.n) {
-			c.pnode(parameter, .argument, c.pattern(arg.n))
+			c.pnode(parameter, .argument, c.param_pattern(arg))
 		}
 		c.plist(parameter, .decorators, [])
 		c.pbool(parameter, .optional, false)
 	} else if v := value {
-		parameter = c.pattern(pat.n)
+		parameter = c.param_pattern(pat)
 		result = c.mk(.assignment_pattern, p, c.start(pat.n), c.end(v.n))
 		c.plist(result, .decorators, [])
 		c.pnode(result, .left, parameter)
 		c.pbool(result, .optional, false)
 		c.pnode(result, .right, c.expr(v.n))
 	} else {
-		parameter = c.pattern(pat.n)
+		parameter = c.param_pattern(pat)
 		result = parameter
 	}
 	if t := field_of(kids, 'type') {

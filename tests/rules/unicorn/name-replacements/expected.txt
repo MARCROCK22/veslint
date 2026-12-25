@@ -243,6 +243,7 @@ tests/rules/unicorn/name-replacements/css/replacements/cases.css:17:55	unicorn/n
 tests/rules/unicorn/name-replacements/css/replacements/cases.css:17:62	unicorn/name-replacements	replace	The identifier `opts` should be named `options`. A more descriptive name will do too.
 tests/rules/unicorn/name-replacements/filename-off/cases.ts:1:14	unicorn/name-replacements	replace	The variable `cases` should be named `events`. A more descriptive name will do too.
 tests/rules/unicorn/name-replacements/filename-off/cases.ts:1:25	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/filename-svelte-markup/cases.svelte:1:1	unicorn/name-replacements	suggestion	Please rename the filename `cases.svelte`. Suggested names are: `events.svelte`, `situations.svelte`. A more descriptive name will do too.
 tests/rules/unicorn/name-replacements/filename-svelte/cases.svelte:1:1	unicorn/name-replacements	suggestion	Please rename the filename `cases.svelte`. Suggested names are: `events.svelte`, `situations.svelte`. A more descriptive name will do too.
 tests/rules/unicorn/name-replacements/filename-two/cases.ts:1:1	unicorn/name-replacements	suggestion	Please rename the filename `cases.ts`. Suggested names are: `events.ts`, `situations.ts`. A more descriptive name will do too.
 tests/rules/unicorn/name-replacements/filename-vue/cases.vue:1:1	unicorn/name-replacements	replace	The filename `cases.vue` should be named `events.vue`. A more descriptive name will do too.

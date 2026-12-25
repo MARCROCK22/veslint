@@ -7,7 +7,8 @@ module jsregexp
 // need to know whether `new RegExp(pattern, flags)` throws, the `source` and `flags` of the
 // RegExp, and the top-level structure @eslint-community/regexpp 4.12.2 gives a valid pattern
 // (alternatives, and per alternative whether each element is a Character and its value).
-// Patterns are UTF-16 units, like JavaScript strings.
+// Patterns are UTF-16 units, like JavaScript strings. The errors have V8's own texts, and are the
+// one V8 finds first (regexp-parser.cc): a rule that makes a RegExp of an option throws them.
 
 // RegexpMode is how a pattern is parsed: Annex B (no `u` nor `v` flag), `u` or `v`.
 pub enum RegexpMode {
@@ -32,11 +33,12 @@ pub:
 }
 
 // RegexpPattern is a parsed pattern: whether V8 accepts it and, if so, its top-level
-// alternatives.
+// alternatives; if not, V8's reason (`Unterminated group`).
 pub struct RegexpPattern {
 pub:
 	valid        bool
 	alternatives [][]RegexpElement
+	reason       string
 }
 
 // RegexpValue is a RegExp object: its `source` (escaped like V8's EscapeRegExpSource) and its
@@ -71,6 +73,25 @@ pub fn regexp_new(pattern []u16, flags string) ?RegexpValue {
 		source:  regexp_escape_source(pattern)
 		flags:   canonical.bytestr()
 	}
+}
+
+// regexp_error is the message of the SyntaxError V8 throws for `new RegExp(pattern, flags)`, '' when
+// it takes them.
+pub fn regexp_error(pattern string, flags string) string {
+	if !regexp_flags_valid(flags) {
+		return "Invalid flags supplied to RegExp constructor '${flags}'"
+	}
+	parsed := regexp_parse(utf16_units(pattern), regexp_mode(flags))
+	if parsed.valid {
+		return ''
+	}
+	mut canonical := []u8{}
+	for f in regexp_flag_order {
+		if flags.contains_u8(f) {
+			canonical << f
+		}
+	}
+	return 'Invalid regular expression: /${pattern}/${canonical.bytestr()}: ${parsed.reason}'
 }
 
 // regexp_flags_valid: only `dgimsuvy`, without repeats, and not both `u` and `v`.
@@ -172,6 +193,8 @@ mut:
 	pos         int
 	captures    int      // capturing groups of the whole pattern (V8 counts them first)
 	names       []string // group names of the whole pattern
+	named       bool     // it has a `(?<`, whose name may not be one
+	referenced  []string // the names of its `\k<…>`
 	groups      []RegexpGroup
 	path        []u64 // current disjunction/alternative path
 	disjunction int   // ids of the disjunctions
@@ -185,7 +208,11 @@ pub fn regexp_parse(pattern []u16, mode RegexpMode) RegexpPattern {
 		mode:  mode
 	}
 	p.prescan()
-	alternatives := p.parse_pattern() or { return RegexpPattern{} }
+	alternatives := p.parse_pattern() or {
+		return RegexpPattern{
+			reason: err.msg()
+		}
+	}
 	return RegexpPattern{
 		valid:        true
 		alternatives: alternatives
@@ -230,12 +257,6 @@ fn (mut p RegexpParser) eat(c u32) bool {
 	return false
 }
 
-fn (mut p RegexpParser) expect(c u32) ! {
-	if !p.eat(c) {
-		return error('expected ${c}')
-	}
-}
-
 // prescan counts the capturing groups and collects the group names of the whole pattern, as V8
 // does before parsing: they decide what `\1` and `\k` mean.
 fn (mut p RegexpParser) prescan() {
@@ -263,6 +284,7 @@ fn (mut p RegexpParser) prescan() {
 				if i + 3 < p.chars.len && p.chars[i + 2] == `<` && p.chars[i + 3] != `=`
 					&& p.chars[i + 3] != `!` {
 					p.captures++
+					p.named = true
 					mut scanner := RegexpParser{
 						chars: p.chars
 						mode:  p.mode
@@ -283,7 +305,13 @@ fn (mut p RegexpParser) prescan() {
 fn (mut p RegexpParser) parse_pattern() ![][]RegexpElement {
 	alternatives := p.parse_disjunction(true)!
 	if !p.at_end() {
-		return error('unmatched )')
+		return error("Unmatched ')'")
+	}
+	// PatchNamedBackReferences: once the whole pattern is read.
+	for name in p.referenced {
+		if name !in p.names {
+			return error('Invalid named capture referenced')
+		}
 	}
 	return alternatives
 }
@@ -292,7 +320,7 @@ fn (mut p RegexpParser) parse_pattern() ![][]RegexpElement {
 fn (mut p RegexpParser) parse_disjunction(top bool) ![][]RegexpElement {
 	p.depth++
 	if p.depth > 1000 {
-		return error('too deep')
+		return error('Regular expression too large')
 	}
 	p.disjunction++
 	id := u64(p.disjunction)
@@ -322,18 +350,23 @@ fn (mut p RegexpParser) parse_alternative() ![]RegexpElement {
 	return elements
 }
 
+// close_group reads the `)` of a group.
+fn (mut p RegexpParser) close_group() ! {
+	if !p.eat(`)`) {
+		return error('Unterminated group')
+	}
+}
+
 fn (mut p RegexpParser) parse_term() !RegexpElement {
 	c := p.at(0)
 	if c == `^` || c == `$` {
 		p.pos++
-		p.no_quantifier()!
 		return RegexpElement{
 			kind: if c == `^` { .assertion_start } else { .assertion_end }
 		}
 	}
 	if c == `\\` && (p.at(1) == `b` || p.at(1) == `B`) {
 		p.pos += 2
-		p.no_quantifier()!
 		return RegexpElement{
 			kind: .other
 		}
@@ -344,11 +377,9 @@ fn (mut p RegexpParser) parse_term() !RegexpElement {
 		if k == `=` || k == `!` || lookbehind {
 			p.pos += if lookbehind { 4 } else { 3 }
 			p.parse_disjunction(false)!
-			p.expect(`)`)!
-			if lookbehind || p.unicode_mode() {
-				p.no_quantifier()!
-			} else {
-				p.parse_quantifier()!
+			p.close_group()!
+			if p.parse_quantifier()! && (lookbehind || p.unicode_mode()) {
+				return error('Invalid quantifier')
 			}
 			return RegexpElement{
 				kind: .other
@@ -362,17 +393,6 @@ fn (mut p RegexpParser) parse_term() !RegexpElement {
 		}
 	}
 	return element
-}
-
-// no_quantifier fails when a quantifier follows something that cannot have one.
-fn (mut p RegexpParser) no_quantifier() ! {
-	c := p.at(0)
-	if c == `*` || c == `+` || c == `?` {
-		return error('nothing to repeat')
-	}
-	if c == `{` && p.braced_quantifier_end(p.pos) > 0 {
-		return error('nothing to repeat')
-	}
 }
 
 // braced_quantifier_end gives the position after a `{n}`, `{n,}` or `{n,m}` starting at `start`,
@@ -398,6 +418,9 @@ fn (p &RegexpParser) braced_quantifier_end(start int) int {
 	return 0
 }
 
+// regexp_infinity is the number a longer one of a quantifier becomes.
+const regexp_infinity = u64(0x7fffffff)
+
 // parse_quantifier reads an optional quantifier (and its lazy `?`).
 fn (mut p RegexpParser) parse_quantifier() !bool {
 	c := p.at(0)
@@ -406,14 +429,16 @@ fn (mut p RegexpParser) parse_quantifier() !bool {
 	} else if c == `{` {
 		end := p.braced_quantifier_end(p.pos)
 		if end == 0 {
+			if p.unicode_mode() {
+				return error('Incomplete quantifier')
+			}
 			return false
 		}
 		body := p.chars[p.pos + 1..end - 1].clone()
 		comma := body.index(u32(`,`))
-		if comma >= 0 && comma + 1 < body.len {
-			if regexp_compare_digits(body[..comma], body[comma + 1..]) > 0 {
-				return error('numbers out of order')
-			}
+		if comma >= 0 && comma + 1 < body.len
+			&& regexp_quantifier_number(body[..comma]) > regexp_quantifier_number(body[comma + 1..]) {
+			return error('numbers out of order in {} quantifier')
 		}
 		p.pos = end
 	} else {
@@ -423,25 +448,16 @@ fn (mut p RegexpParser) parse_quantifier() !bool {
 	return true
 }
 
-// regexp_compare_digits compares two decimal numbers of any size: -1, 0 or 1.
-fn regexp_compare_digits(a []u32, b []u32) int {
-	mut x := a.clone()
-	mut y := b.clone()
-	for x.len > 1 && x[0] == `0` {
-		x.delete(0)
-	}
-	for y.len > 1 && y[0] == `0` {
-		y.delete(0)
-	}
-	if x.len != y.len {
-		return if x.len < y.len { -1 } else { 1 }
-	}
-	for i in 0 .. x.len {
-		if x[i] != y[i] {
-			return if x[i] < y[i] { -1 } else { 1 }
+// regexp_quantifier_number is a number of a quantifier, at most V8's infinity.
+fn regexp_quantifier_number(digits []u32) u64 {
+	mut value := u64(0)
+	for digit in digits {
+		value = value * 10 + u64(digit - `0`)
+		if value > regexp_infinity {
+			return regexp_infinity
 		}
 	}
-	return 0
+	return value
 }
 
 fn regexp_character(value u32) RegexpElement {
@@ -481,18 +497,21 @@ fn (mut p RegexpParser) parse_atom() !RegexpElement {
 			return p.parse_atom_escape()!
 		}
 		`*`, `+`, `?` {
-			return error('nothing to repeat')
+			return error('Nothing to repeat')
 		}
 		`{` {
-			if p.unicode_mode() || p.braced_quantifier_end(p.pos) > 0 {
-				return error('lone quantifier brackets')
+			if p.braced_quantifier_end(p.pos) > 0 {
+				return error('Nothing to repeat')
+			}
+			if p.unicode_mode() {
+				return error('Lone quantifier brackets')
 			}
 			p.pos++
 			return regexp_character(c)
 		}
 		`}`, `]` {
 			if p.unicode_mode() {
-				return error('lone quantifier brackets')
+				return error('Lone quantifier brackets')
 			}
 			p.pos++
 			return regexp_character(c)
@@ -508,32 +527,36 @@ fn (mut p RegexpParser) parse_group() ! {
 	p.pos++
 	if !p.eat(`?`) {
 		p.parse_disjunction(false)!
-		p.expect(`)`)!
+		p.close_group()!
 		return
 	}
+	mut name := ''
 	match p.at(0) {
 		`:` {
 			p.pos++
 		}
 		`<` {
 			p.pos++
-			name := p.group_name()!
-			for g in p.groups {
-				if g.name == name && !regexp_exclusive(g.path, p.path) {
-					return error('duplicate capture group name')
-				}
-			}
-			p.groups << RegexpGroup{
-				name: name
-				path: p.path.clone()
-			}
+			name = p.group_name()!
 		}
 		else {
 			p.parse_modifiers()!
 		}
 	}
 	p.parse_disjunction(false)!
-	p.expect(`)`)!
+	p.close_group()!
+	if name == '' {
+		return
+	}
+	for g in p.groups {
+		if g.name == name && !regexp_exclusive(g.path, p.path) {
+			return error('Duplicate capture group name')
+		}
+	}
+	p.groups << RegexpGroup{
+		name: name
+		path: p.path.clone()
+	}
 }
 
 // regexp_exclusive: two groups are in different alternatives of some disjunction that contains
@@ -553,33 +576,30 @@ fn regexp_exclusive(a []u64, b []u64) bool {
 // empty.
 fn (mut p RegexpParser) parse_modifiers() ! {
 	mut seen := []u32{}
-	mut count := 0
-	for p.at(0) in [u32(`i`), `m`, `s`] {
-		if p.at(0) in seen {
-			return error('repeated flag')
+	mut dashed := false
+	for {
+		c := p.at(0)
+		if c == `-` {
+			if dashed {
+				return error('Multiple dashes in flag group')
+			}
+			dashed = true
+		} else if c in [u32(`i`), `m`, `s`] {
+			if c in seen {
+				return error('Repeated flag in flag group')
+			}
+			seen << c
+		} else if c == `:` && (dashed || seen.len > 0) {
+			p.pos++
+			break
+		} else {
+			return error('Invalid group')
 		}
-		seen << p.at(0)
-		count++
 		p.pos++
 	}
-	if p.eat(`-`) {
-		mut removed := 0
-		for p.at(0) in [u32(`i`), `m`, `s`] {
-			if p.at(0) in seen {
-				return error('repeated flag')
-			}
-			seen << p.at(0)
-			removed++
-			p.pos++
-		}
-		if count == 0 && removed == 0 {
-			return error('invalid flag group')
-		}
-		count += removed
-	} else if count == 0 {
-		return error('invalid group')
+	if dashed && seen.len == 0 {
+		return error('Invalid flag group')
 	}
-	p.expect(`:`)!
 }
 
 // group_name reads `name>` after `<`: a RegExpIdentifierName, escapes and surrogate pairs
@@ -588,7 +608,7 @@ fn (mut p RegexpParser) group_name() !string {
 	mut runes := []rune{}
 	for {
 		if p.at_end() {
-			return error('invalid capture group name')
+			return error('Invalid capture group name')
 		}
 		if p.eat(`>`) {
 			break
@@ -597,9 +617,9 @@ fn (mut p RegexpParser) group_name() !string {
 		if c == `\\` {
 			p.pos++
 			if !p.eat(`u`) {
-				return error('invalid capture group name')
+				return error('Invalid capture group name')
 			}
-			c = p.unicode_escape_value(true) or { return error('invalid capture group name') }
+			c = p.unicode_escape_value(true) or { return error('Invalid Unicode escape') }
 		} else {
 			p.pos++
 			if c >= 0xd800 && c <= 0xdbff && p.at(0) >= 0xdc00 && p.at(0) <= 0xdfff {
@@ -609,12 +629,12 @@ fn (mut p RegexpParser) group_name() !string {
 		}
 		table := if runes.len == 0 { regexp_group_name_start } else { regexp_group_name_part }
 		if !regexp_in_ranges(table, c) {
-			return error('invalid capture group name')
+			return error('Invalid capture group name')
 		}
 		runes << rune(c)
 	}
 	if runes.len == 0 {
-		return error('invalid capture group name')
+		return error('Invalid capture group name')
 	}
 	return runes.string()
 }
@@ -719,7 +739,7 @@ fn (mut p RegexpParser) parse_atom_escape() !RegexpElement {
 	if c == `p` || c == `P` {
 		if p.unicode_mode() {
 			p.pos++
-			p.property_escape(c == `P`)!
+			p.property_escape(c == `P`, false)!
 			return RegexpElement{
 				kind: .other
 			}
@@ -728,15 +748,12 @@ fn (mut p RegexpParser) parse_atom_escape() !RegexpElement {
 		return regexp_character(c)
 	}
 	if c == `k` {
-		if p.unicode_mode() || p.names.len > 0 {
+		if p.unicode_mode() || p.named {
 			p.pos++
 			if !p.eat(`<`) {
-				return error('invalid named reference')
+				return error('Invalid named reference')
 			}
-			name := p.group_name()!
-			if name !in p.names {
-				return error('invalid named capture referenced')
-			}
+			p.referenced << p.group_name()!
 			return RegexpElement{
 				kind: .other
 			}
@@ -760,7 +777,7 @@ fn (mut p RegexpParser) parse_atom_escape() !RegexpElement {
 			}
 		}
 		if p.unicode_mode() {
-			return error('invalid escape')
+			return error('Invalid escape')
 		}
 		p.pos = start
 		if c >= `8` {
@@ -821,7 +838,7 @@ fn (mut p RegexpParser) character_escape(in_class bool) !u32 {
 				return next % 32
 			}
 			if p.unicode_mode() {
-				return error('invalid unicode escape')
+				return error('Invalid Unicode escape')
 			}
 			if in_class && ((next >= `0` && next <= `9`) || next == `_`) {
 				p.pos += 2
@@ -834,7 +851,7 @@ fn (mut p RegexpParser) character_escape(in_class bool) !u32 {
 			next := p.at(1)
 			if next >= `0` && next <= `9` {
 				if p.unicode_mode() {
-					return error('invalid decimal escape')
+					return error('Invalid decimal escape')
 				}
 				return p.legacy_octal()
 			}
@@ -847,7 +864,7 @@ fn (mut p RegexpParser) character_escape(in_class bool) !u32 {
 				return value
 			}
 			if p.unicode_mode() {
-				return error('invalid escape')
+				return error('Invalid escape')
 			}
 			p.pos++
 			return c
@@ -858,7 +875,7 @@ fn (mut p RegexpParser) character_escape(in_class bool) !u32 {
 				return value
 			}
 			if p.unicode_mode() {
-				return error('invalid unicode escape')
+				return error('Invalid Unicode escape')
 			}
 			return c
 		}
@@ -868,10 +885,10 @@ fn (mut p RegexpParser) character_escape(in_class bool) !u32 {
 					p.pos++
 					return c
 				}
-				return error('invalid escape')
+				return error('Invalid escape')
 			}
-			if c == `k` && p.names.len > 0 {
-				return error('invalid escape')
+			if c == `k` && p.named {
+				return error('Invalid escape')
 			}
 			if in_class && c >= `1` && c <= `7` {
 				return p.legacy_octal()
@@ -884,9 +901,20 @@ fn (mut p RegexpParser) character_escape(in_class bool) !u32 {
 
 // property_escape reads `{name}` or `{name=value}` after `\p`/`\P`; it tells whether the
 // property is one of strings (only with `v`, not negated).
-fn (mut p RegexpParser) property_escape(negated bool) !bool {
+fn (mut p RegexpParser) property_escape(negated bool, in_class bool) !bool {
+	return p.property_name(negated) or {
+		return error(if in_class {
+			'Invalid property name in character class'
+		} else {
+			'Invalid property name'
+		})
+	}
+}
+
+// property_name is property_escape, none for what is no property.
+fn (mut p RegexpParser) property_name(negated bool) ?bool {
 	if !p.eat(`{`) {
-		return error('invalid property name')
+		return none
 	}
 	mut name := []u8{}
 	mut value := []u8{}
@@ -902,11 +930,13 @@ fn (mut p RegexpParser) property_escape(negated bool) !bool {
 				name << u8(c)
 			}
 		} else {
-			return error('invalid property name')
+			return none
 		}
 		p.pos++
 	}
-	p.expect(`}`)!
+	if !p.eat(`}`) {
+		return none
+	}
 	n := name.bytestr()
 	if has_value {
 		v := value.bytestr()
@@ -917,7 +947,7 @@ fn (mut p RegexpParser) property_escape(negated bool) !bool {
 			else { false }
 		}
 		if !ok {
-			return error('invalid property name')
+			return none
 		}
 		return false
 	}
@@ -927,7 +957,7 @@ fn (mut p RegexpParser) property_escape(negated bool) !bool {
 	if p.mode == .unicode_sets && !negated && n in regexp_string_properties {
 		return true
 	}
-	return error('invalid property name')
+	return none
 }
 
 // RegexpClassAtom is an atom of a class without `v`: a character or a set (`\d`, `\p{…}`).
@@ -942,7 +972,7 @@ fn (mut p RegexpParser) parse_class() ! {
 	p.eat(`^`)
 	for {
 		if p.at_end() {
-			return error('unterminated character class')
+			return error('Unterminated character class')
 		}
 		if p.eat(`]`) {
 			return
@@ -953,12 +983,12 @@ fn (mut p RegexpParser) parse_class() ! {
 			to := p.class_atom()!
 			if from.set || to.set {
 				if p.unicode_mode() {
-					return error('invalid character class')
+					return error('Invalid character class')
 				}
 				continue
 			}
 			if from.value > to.value {
-				return error('range out of order in character class')
+				return error('Range out of order in character class')
 			}
 		}
 	}
@@ -986,7 +1016,7 @@ fn (mut p RegexpParser) class_atom() !RegexpClassAtom {
 	if e == `p` || e == `P` {
 		p.pos++
 		if p.unicode_mode() {
-			p.property_escape(e == `P`)!
+			p.property_escape(e == `P`, true)!
 			return RegexpClassAtom{
 				set: true
 			}
@@ -1007,8 +1037,8 @@ fn (mut p RegexpParser) class_atom() !RegexpClassAtom {
 			value: e
 		}
 	}
-	if p.unicode_mode() && e >= `1` && e <= `9` {
-		return error('invalid class escape')
+	if p.unicode_mode() && e >= `1` && e <= `7` {
+		return error('Invalid decimal escape')
 	}
 	return RegexpClassAtom{
 		value: p.character_escape(true)!
@@ -1039,16 +1069,19 @@ const regexp_set_reserved = [u32(`&`), `-`, `!`, `#`, `%`, `,`, `:`, `;`, `<`, `
 fn (mut p RegexpParser) parse_class_v() !bool {
 	p.depth++
 	if p.depth > 1000 {
-		return error('too deep')
+		return error('Regular expression too large')
 	}
 	p.pos++
 	negated := p.eat(`^`)
 	strings := p.class_set_expression()!
-	p.expect(`]`)!
-	p.depth--
-	if negated && strings {
-		return error('negated character class may contain strings')
+	if p.at_end() {
+		return error('Unterminated character class')
 	}
+	if negated && strings {
+		return error('Negated character class may contain strings')
+	}
+	p.pos++
+	p.depth--
 	return !negated && strings
 }
 
@@ -1056,52 +1089,49 @@ fn (mut p RegexpParser) is_operator(op u32) bool {
 	return p.at(0) == op && p.at(1) == op
 }
 
+// class_set_expression reads up to the `]` of the class, or up to the end without one.
 fn (mut p RegexpParser) class_set_expression() !bool {
-	if p.at(0) == `]` {
+	if p.at(0) == `]` || p.at_end() {
 		return false
 	}
 	first := p.class_set_operand()!
+	mut strings := first.strings
 	if p.is_operator(`&`) || p.is_operator(`-`) {
 		op := p.at(0)
-		mut strings := first.strings
-		for p.is_operator(op) {
+		for !p.at_end() && p.at(0) != `]` {
+			if !p.is_operator(op) {
+				return error('Invalid set operation in character class')
+			}
 			p.pos += 2
 			if op == `&` && p.at(0) == `&` {
-				return error('invalid character in character class')
+				return error('Invalid character in character class')
 			}
 			operand := p.class_set_operand()!
 			if op == `&` {
 				strings = strings && operand.strings
 			}
 		}
-		if p.at(0) != `]` {
-			return error('invalid set operation in character class')
-		}
 		return strings
 	}
-	mut strings := first.strings
 	mut previous := first
-	for {
-		if p.at(0) == `]` || p.at_end() {
-			return strings
-		}
-		if p.at(0) == `-` && p.at(1) != `-` {
+	for !p.at_end() && p.at(0) != `]` {
+		if p.at(0) == `-` {
+			if p.at(1) == `-` {
+				return error('Invalid set operation in character class')
+			}
 			if !previous.character {
-				return error('invalid set operation in character class')
+				return error('Invalid character class')
 			}
 			p.pos++
 			to := p.class_set_operand()!
 			if !to.character {
-				return error('invalid character class')
+				return error('Invalid character class')
 			}
 			if previous.value > to.value {
-				return error('range out of order in character class')
+				return error('Range out of order in character class')
 			}
 			previous = RegexpSetOperand{}
 			continue
-		}
-		if p.is_operator(`&`) || p.is_operator(`-`) {
-			return error('invalid set operation in character class')
 		}
 		operand := p.class_set_operand()!
 		strings = strings || operand.strings
@@ -1112,7 +1142,7 @@ fn (mut p RegexpParser) class_set_expression() !bool {
 
 fn (mut p RegexpParser) class_set_operand() !RegexpSetOperand {
 	if p.at_end() {
-		return error('unterminated character class')
+		return error('Unterminated character class')
 	}
 	c := p.at(0)
 	if c == `[` {
@@ -1133,7 +1163,7 @@ fn (mut p RegexpParser) class_set_operand() !RegexpSetOperand {
 		if e == `p` || e == `P` {
 			p.pos++
 			return RegexpSetOperand{
-				strings: p.property_escape(e == `P`)!
+				strings: p.property_escape(e == `P`, true)!
 			}
 		}
 		if e == `q` {
@@ -1149,10 +1179,10 @@ fn (mut p RegexpParser) class_set_operand() !RegexpSetOperand {
 		}
 	}
 	if c in regexp_set_syntax {
-		return error('invalid character in character class')
+		return error('Invalid character in character class')
 	}
 	if c in regexp_double_punctuators && p.at(1) == c {
-		return error('invalid set operation in character class')
+		return error('Invalid set operation in character class')
 	}
 	p.pos++
 	return RegexpSetOperand{
@@ -1173,8 +1203,8 @@ fn (mut p RegexpParser) class_set_escape() !u32 {
 		p.pos++
 		return e
 	}
-	if e >= `1` && e <= `9` {
-		return error('invalid class escape')
+	if e >= `1` && e <= `7` {
+		return error('Invalid decimal escape')
 	}
 	return p.character_escape(false)!
 }
@@ -1182,12 +1212,14 @@ fn (mut p RegexpParser) class_set_escape() !u32 {
 // class_string_disjunction reads `{a|bc|}` after `\q`; it tells whether some string does not
 // have exactly one character.
 fn (mut p RegexpParser) class_string_disjunction() !bool {
-	p.expect(`{`)!
+	if !p.eat(`{`) {
+		return error('Invalid escape')
+	}
 	mut strings := false
 	mut length := 0
 	for {
 		if p.at_end() {
-			return error('unterminated class string disjunction')
+			return error('Unterminated character class')
 		}
 		c := p.at(0)
 		if c == `}` {
@@ -1202,13 +1234,16 @@ fn (mut p RegexpParser) class_string_disjunction() !bool {
 		}
 		if c == `\\` {
 			p.pos++
+			if p.at_end() {
+				return error('\\ at end of pattern')
+			}
 			p.class_set_escape()!
 		} else {
 			if c in regexp_set_syntax {
-				return error('invalid character in class string disjunction')
+				return error('Invalid character in character class')
 			}
 			if c in regexp_double_punctuators && p.at(1) == c {
-				return error('invalid set operation in class string disjunction')
+				return error('Invalid set operation in character class')
 			}
 			p.pos++
 		}

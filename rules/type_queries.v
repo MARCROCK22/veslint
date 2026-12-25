@@ -287,7 +287,7 @@ const apparent_asked = -1
 const apparent_itself = -2
 
 // apparent_kind tells from the flags of a type what getApparentType (checker.go of TypeScript
-// 7.0.2) gives for it: the type itself (apparent_itself), the global interface of a primitive
+// 7.1.2) gives for it: the type itself (apparent_itself), the global interface of a primitive
 // (the index of its kind in apparent_primitive_kinds), or what only tsgo knows (apparent_asked).
 fn apparent_kind(t TypeResponse) int {
 	if t.flags & type_flag_instantiable != 0 {

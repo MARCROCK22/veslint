@@ -21,7 +21,10 @@ import (
 // work it asks for. The methods `veslint/…` run such a walk here, on the checker of the worker,
 // with the same calls of the checker in the same order as the rule's code in V, which stays the
 // reference (and what veslint runs with `tsc --api` in a process of its own). They are not part
-// of TypeScript's API.
+// of TypeScript's API. The last ones, from modifiersTypeOfMappedType on, are not walks: they give
+// what TypeScript 6 has and the API does not (or only with all the symbols of the program,
+// symbolInScope), exactly (checker_types.go and program_packages.go); with a process of its own the
+// rules work it out as far as they can.
 
 const veslintMethodPrefix = "veslint/"
 
@@ -46,6 +49,14 @@ func (p *InProcess) veslintRequest(ctx context.Context, worker int, method strin
 		return p.nodesAtRanges(worker, params)
 	case "typesOfType", "typesOfTypeChecked":
 		return p.typesOfType(ctx, worker, params, strings.HasSuffix(method, "Checked"))
+	case "modifiersTypeOfMappedType":
+		return p.modifiersTypeOfMappedType(ctx, worker, params)
+	case "packageName":
+		return p.packageName(params)
+	case "symbolInScope":
+		return p.symbolInScope(ctx, worker, params)
+	case "unionType":
+		return p.unionType(ctx, worker, params)
 	}
 	return nil, fmt.Errorf("%w: unknown method %s", ErrInvalidRequest, method)
 }
@@ -483,4 +494,119 @@ func (p *InProcess) builtinSymbolLeaf(ctx context.Context, worker int, params []
 		}
 	}
 	return RawBinary(append(out, ']')), nil
+}
+
+// modifiersTypeOfMappedType answers the modifiersType of a mapped type as a TypeResponse, null for
+// a type that is not one.
+func (p *InProcess) modifiersTypeOfMappedType(ctx context.Context, worker int, params []byte) (any, error) {
+	var in veslintTypeParams
+	if err := json.Unmarshal(params, &in); err != nil {
+		return nil, fmt.Errorf("%w: %w", ErrInvalidRequest, err)
+	}
+	setup, err := p.veslintSetup(ctx, worker, in.Snapshot, in.Project)
+	if err != nil {
+		return nil, err
+	}
+	defer setup.done()
+	t, err := setup.resolveTypeHandle(in.Type)
+	if err != nil {
+		return nil, err
+	}
+	modifiers := setup.checker.VeslintModifiersTypeOfMappedType(t)
+	if modifiers == nil {
+		return RawBinary("null"), nil
+	}
+	return setup.sd.newTypeResponse(setup.projectID, modifiers, setup.checker), nil
+}
+
+// symbolInScopeParams: a node, SymbolFlags and the name of a symbol as the API escapes it.
+type symbolInScopeParams struct {
+	Snapshot SnapshotID     `json:"snapshot"`
+	Project  project.Handle `json:"project"`
+	Location NodeHandle     `json:"location"`
+	Meaning  uint32         `json:"meaning"`
+	Name     string         `json:"name"`
+}
+
+// symbolInScope answers `getSymbolsInScope(location, meaning).find(name)` as a SymbolResponse (null
+// when none). The API's getSymbolsInScope sends every symbol of the list, the globals included.
+func (p *InProcess) symbolInScope(ctx context.Context, worker int, params []byte) (any, error) {
+	var in symbolInScopeParams
+	if err := json.Unmarshal(params, &in); err != nil {
+		return nil, fmt.Errorf("%w: %w", ErrInvalidRequest, err)
+	}
+	setup, err := p.veslintSetup(ctx, worker, in.Snapshot, in.Project)
+	if err != nil {
+		return nil, err
+	}
+	defer setup.done()
+	location, err := setup.resolveLocation(in.Location, nil, nil)
+	if err != nil {
+		return nil, err
+	}
+	if location == nil {
+		return nil, fmt.Errorf("%w: symbolInScope requires a location", ErrInvalidRequest)
+	}
+	for _, symbol := range setup.checker.GetSymbolsInScope(location, ast.SymbolFlags(in.Meaning)) {
+		if ast.EscapeSymbolName(symbol.Name()) == in.Name {
+			return setup.newSymbolResponse(symbol), nil
+		}
+	}
+	return (*SymbolResponse)(nil), nil
+}
+
+// unionTypeParams: the types of a union.
+type unionTypeParams struct {
+	Snapshot SnapshotID     `json:"snapshot"`
+	Project  project.Handle `json:"project"`
+	Types    []TypeID       `json:"types"`
+}
+
+// unionType answers checker.getUnionType(types) as a TypeResponse.
+func (p *InProcess) unionType(ctx context.Context, worker int, params []byte) (any, error) {
+	var in unionTypeParams
+	if err := json.Unmarshal(params, &in); err != nil {
+		return nil, fmt.Errorf("%w: %w", ErrInvalidRequest, err)
+	}
+	setup, err := p.veslintSetup(ctx, worker, in.Snapshot, in.Project)
+	if err != nil {
+		return nil, err
+	}
+	defer setup.done()
+	types := make([]*checker.Type, len(in.Types))
+	for i, id := range in.Types {
+		if types[i], err = setup.resolveTypeHandle(id); err != nil {
+			return nil, err
+		}
+	}
+	return setup.sd.newTypeResponse(setup.projectID, setup.checker.GetUnionType(types), setup.checker), nil
+}
+
+// packageNameParams: a file of the program.
+type packageNameParams struct {
+	Snapshot SnapshotID         `json:"snapshot"`
+	Project  project.Handle     `json:"project"`
+	File     DocumentIdentifier `json:"file"`
+}
+
+// packageName answers the name TypeScript 6 has for a file of a package
+// (program.sourceFileToPackageName), "" without one.
+func (p *InProcess) packageName(params []byte) (any, error) {
+	var in packageNameParams
+	if err := json.Unmarshal(params, &in); err != nil {
+		return nil, fmt.Errorf("%w: %w", ErrInvalidRequest, err)
+	}
+	sd, err := p.session.getSnapshotData(in.Snapshot)
+	if err != nil {
+		return nil, err
+	}
+	program, err := sd.getProgram(in.Project)
+	if err != nil {
+		return nil, err
+	}
+	name := ""
+	if sourceFile := program.GetSourceFile(in.File.ToFileName(program.BaseDirectory())); sourceFile != nil {
+		name = program.VeslintPackageName(sourceFile.PathKey())
+	}
+	return RawBinary(appendJSONString(nil, name)), nil
 }

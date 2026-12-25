@@ -8,11 +8,6 @@ import treesitter { children, has_child_kind, named_children, node_end, node_fie
 // Port of the `no-unnecessary-type-assertion` rule of typescript-eslint 8.77.0, with its options
 // and its fixes.
 //
-// In ts-api-utils' isPropertyReadonlyInType (hasSameProperties), isReadonlyPropertyFromMappedType
-// reads the modifiersType of a mapped type without a readonly token, which the tsgo API does not
-// expose: see nuta_readonly_from_mapped_type for what veslint does instead, and the one case
-// where it can still differ.
-//
 // The CallExpression branch of isInConstContext reads the internal `links` of transient symbols:
 // a symbol has them when the checker created it (SymbolFlags.Transient), and their checkFlags and
 // type are the symbol's checkFlags and getTypeOfSymbol.
@@ -1154,16 +1149,12 @@ fn nuta_is_index_name(name string) bool {
 
 // nuta_readonly_from_mapped_type ports isReadonlyPropertyFromMappedType for `prop`, the property
 // `name` of `t`: 1 true, 0 false, -1 undefined. Without a readonly token the original asks whether
-// the property is readonly in the modifiersType of the mapped type (the `T` of `keyof T`), which
-// the tsgo API does not expose:
-// - veslint reads it from the declaration of the mapped type and the type arguments of the type
-//   (mapped_parts), and asks the same: for the type its declaration declares and for a type with
-//   an alias (`Partial<T>`, `Pick<T, K>`, `Omit<T, K>`…);
-// - for an instance without an alias (what a generic function returns, a member of a generic
-//   class) the type arguments are not known: it reads the CheckFlags.Readonly of the property,
-//   which TypeScript sets from the same modifiersType. The flag is unset where the original still
-//   answers true (a property that is readonly in only some parts of an intersection, or one that
-//   is a namespace).
+// the property is readonly in the modifiersType of the mapped type (the `T` of `keyof T`):
+// mapped_parts. With TypeScript in a process of its own, whose API does not have it, that is not
+// known for some instances without an alias (what a generic function returns, a member of a generic
+// class): the answer is then the CheckFlags.Readonly of the property, which TypeScript sets from
+// the same modifiersType. The flag is unset where the original still answers true (a property that
+// is readonly in only some parts of an intersection, or one that is a namespace).
 fn (mut c Checker) nuta_readonly_from_mapped_type(t TypeResponse, name string, prop SymbolResponse, mut cache NutaCache, depth int) !int {
 	if t.flags & type_flag_object == 0 || t.object_flags & nuta_object_flag_mapped == 0 {
 		return -1

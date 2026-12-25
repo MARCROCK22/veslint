@@ -3202,6 +3202,8 @@ pub:
 	name     string      // without the prefix
 	severity int         // 1 = warn, 2 = error
 	options  []json2.Any // effective: the configured ones merged with the defaults
+	// throws is what the rule throws with its options when ESLint creates it (option_throw).
+	throws string
 }
 
 // LintConfig is the configuration a file is linted with.
@@ -3244,6 +3246,8 @@ pub:
 	all_rules            map[string]json2.Any
 	rule_defaults        map[string]json2.Any
 	no_inline_config     bool
+	// absent_rules are the rules of the plugins of the configuration that veslint does not have.
+	absent_rules &AbsentRules = unsafe { nil }
 	// languageOptions: what decides the globals and the scopes of a file (see LanguageOptions).
 	language LanguageOptions
 	// settings are the shared settings of the configuration (ESLint's `settings`, which rules read
@@ -5021,6 +5025,7 @@ mut:
 	result   FileLint
 	failure  string
 	failed   bool
+	thrown   bool // the failure is a LintThrow
 }
 
 // lint_file lints a file inside a closure lifetime and releases, when it returns, the closures the
@@ -5043,13 +5048,14 @@ pub fn (mut c Checker) lint_file(parser Parser, config LintConfig, src string, a
 			scoped.abs_path, mut scoped.stats) or {
 			scoped.failure = err.msg()
 			scoped.failed = true
+			scoped.thrown = err is LintThrow
 			FileLint{}
 		}
 	})!
 	lifetime.dispose()!
 	stats = scoped.stats
 	result := scoped.result
-	failed, failure := scoped.failed, scoped.failure
+	failed, failure, thrown := scoped.failed, scoped.failure, scoped.thrown
 	// The closure of the frame is not released with the lifetime: it keeps `scoped`, which keeps
 	// nothing large from here on.
 	unsafe {
@@ -5059,6 +5065,11 @@ pub fn (mut c Checker) lint_file(parser Parser, config LintConfig, src string, a
 	scoped.config = LintConfig{}
 	scoped.src = ''
 	scoped.stats = Stats{}
+	if thrown {
+		return IError(LintThrow{
+			text: failure
+		})
+	}
 	if failed {
 		return error(failure)
 	}
@@ -5268,6 +5279,11 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 	// The comments that configure ESLint: they may change the rules of this file and they
 	// suppress findings.
 	inline := c.inline_config(root, config)
+	if thrown := loading_throw(inline.rules, config, inline.added, abs_path) {
+		return IError(thrown)
+	}
+	c.thrown = none
+	mut throwing := []RuleSetting{} // rules that could not read their options
 	c.scope_setup = ScopeSetup{
 		...c.file_scope_setup(config, inline)
 		typescript_rows: from_typescript
@@ -5279,6 +5295,14 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		if c.lint_stop.stop() {
 			return error(lint_stopped)
 		}
+		if setting.throws != '' {
+			// A rule of document_selector_rules: in another file it does nothing.
+			if c.is_vue() {
+				c.visiting_program(root)
+				c.throw_first(setting.name, setting.throws)
+			}
+			continue
+		}
 		if needs_types(setting.name) {
 			c.make_snapshot()!
 		}
@@ -5289,7 +5313,21 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		// The rules of eslint-plugin-import-x ask nothing of tsgo, and need the name the other modules
 		// know the file by.
 		rule_path := if setting.name.starts_with('import-x/') { abs_path } else { ts_path }
-		rule_findings := c.lint_rule(setting.name, root, rule_path, mut stats)!
+		rule_findings := c.lint_rule(setting.name, root, rule_path, mut stats) or {
+			if err is NodeThrow {
+				c.throw_first(setting.name, err.message)
+				continue
+			}
+			throws := option_throw(setting.name, err.msg())
+			if throws != '' {
+				throwing << RuleSetting{
+					...setting
+					throws: throws
+				}
+				continue
+			}
+			return err
+		}
 		stats.rule_ms[setting.name] += ms(rule_sw.elapsed())
 		for f in rule_findings {
 			findings << Finding{
@@ -5307,6 +5345,12 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 			}
 		}
 		stats.unmatched += c.too_deep + c.late_unmatched
+	}
+	if thrown := loading_throw(throwing, config, inline.added, abs_path) {
+		return IError(thrown)
+	}
+	if thrown := c.node_throw(config, inline.lines, abs_path) {
+		return IError(thrown)
 	}
 	if svelte_file {
 		findings = c.svelte_move_findings(findings)
@@ -9920,6 +9964,8 @@ mut:
 	check_ast_path                          string                             // with VESLINT_CHECK_DECODE, the file whose whole AST check_ast is
 	check_ast                               SourceFileAst                      // whole AST of check_ast_path
 	nodes                                   NodeTable                          // what was asked of tsgo about each node key (per file)
+	visited                                 int                                // the byte the node a rule that may throw is at starts at (visiting)
+	thrown                                  ?NodeThrow                         // the first thing a rule threw at a node of the file
 	late_unmatched                          int                                // nodes late_type could not analyze (per rule)
 	too_deep                                int                                // expressions not analyzed because they are nested too deeply, or because TypeScript reads another kind of node there (per rule)
 	contextual_cache                        map[u64]TypeResponse               // contextual type of each queried node (per file)

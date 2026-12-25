@@ -406,3 +406,9 @@ pub fn js_number_string(x f64) string {
 	}
 	return '${digits[..1]}.${digits[1..]}e${sign}${e}'
 }
+
+// is_line_sep: U+2028 or U+2029 at i (line terminators that end a `//` comment).
+fn is_line_sep(src string, i int) bool {
+	return i + 2 < src.len && src[i] == 0xe2 && src[i + 1] == 0x80
+		&& (src[i + 2] == 0xa8 || src[i + 2] == 0xa9)
+}

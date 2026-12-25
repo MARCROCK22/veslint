@@ -44,6 +44,7 @@ fn (mut c Checker) lint_prefer_promise_reject_errors(root C.vt_node, abs_path st
 	mut calls := []PpreCall{}
 	// NewExpression of a Promise constructor: its callee, with the calls of its reject parameter.
 	mut constructions := []C.vt_node{}
+	mut constructed := []C.vt_node{} // the NewExpression of each one
 	mut reject_calls := [][]PpreCall{}
 	for node in c.nodes_of_kinds(root, ['call_expression', 'new_expression'], []string{}) {
 		if node_kind(node) == 'call_expression' {
@@ -56,6 +57,7 @@ fn (mut c Checker) lint_prefer_promise_reject_errors(root C.vt_node, abs_path st
 		}
 		callee := node_field(node, 'constructor') or { continue }
 		constructions << unwrap_parens(callee)
+		constructed << node
 		reject_calls << c.ppre_executor_reject_calls(root, node)
 	}
 	mut spans := []Span{}
@@ -92,6 +94,7 @@ fn (mut c Checker) lint_prefer_promise_reject_errors(root C.vt_node, abs_path st
 				&& !c.builtin_promise(t, 0)! {
 				continue
 			}
+			c.visiting(call.node)
 			if c.ppre_rejects_non_error(call, o, error_symbols)! {
 				findings << Finding{
 					stmt:       position_of(call.node)
@@ -107,6 +110,7 @@ fn (mut c Checker) lint_prefer_promise_reject_errors(root C.vt_node, abs_path st
 			if !c.builtin_symbol_like(t, 'PromiseConstructor', 0)! {
 				continue
 			}
+			c.visiting(constructed[i])
 			for call in reject_calls[i] {
 				if c.ppre_rejects_non_error(call, o, error_symbols)! {
 					findings << Finding{

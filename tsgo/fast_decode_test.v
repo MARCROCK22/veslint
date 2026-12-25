@@ -20,7 +20,7 @@ fn test_types_as_json2() {
 		same_as_json2[TypeResponse]('{"id":3,"flags":256,"value":${value}}', fast_type)
 	}
 	// What the client does not keep is skipped, whatever it holds; spaces anywhere.
-	same_as_json2[TypeResponse](' { "id" : 9 , "texts" : [ "a]\\"}" , "" ] , "typeParameters":[1,2],"x":{"a":[{"b":null}],"c":-1.5e3},"elementFlags":[1,8],"fixedLength":0,"readonly":true,"target":4,"aliasTypeArguments":[5],"symbol":{"id":12345678901234,"file":"n1"},"aliasSymbol":{"id":7},"checkType":2,"extendsType":3,"isTupleType":true,"objectFlags":4294967295 } ',
+	same_as_json2[TypeResponse](' { "id" : 9 , "texts" : [ "a]\\"}" , "" ] , "typeParameters":[1,2],"x":{"a":[{"b":null}],"c":-1.5e3},"elementFlags":[1,8],"fixedLength":0,"readonly":true,"target":4,"aliasTypeArguments":[5],"symbol":{"id":12345678901234,"file":"n1"},"aliasSymbol":{"id":7},"checkType":2,"extendsType":3,"conditionalRootNode":"12.195.#3./a.ts","isTupleType":true,"objectFlags":4294967295 } ',
 		fast_type)
 	same_as_json2[[]TypeResponse]('[]', fast_types)
 	same_as_json2[TypeResponse]('{}', fast_type)

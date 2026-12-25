@@ -19,13 +19,15 @@ const vue_no_undef_components_messages = {
 	'typeOnly': "The '<{{name}}>' component has been used, but '{{name}}' only refers to a type."
 }
 
-fn vnuco_options(options []json2.Any) ![]jsregexp.JsRegex {
+// vnuco_options are the ignorePatterns up to the first that is none, with what it throws when a name gets
+// to it.
+fn vnuco_options(options []json2.Any) !([]jsregexp.JsRegex, string) {
 	o := option_object(vue_no_undef_components, options, ['ignorePatterns'])!
 	mut out := []jsregexp.JsRegex{}
 	for pattern in o.string_list('ignorePatterns')! {
-		out << jsregexp.js_regex_new(pattern, '')!
+		out << jsregexp.js_regex_new(pattern, '') or { return out, err.msg() }
 	}
-	return out
+	return out, ''
 }
 
 // VnucoNames are DefinedInSetupComponents (`kebab` empty) or DefinedInOptionComponents.
@@ -60,7 +62,7 @@ fn (mut c Checker) lint_vue_no_undef_components(root C.vt_node, abs_path string,
 		return []
 	}
 	sw := time.new_stopwatch()
-	ignore_patterns := vnuco_options(c.rule_options(vue_no_undef_components))!
+	ignore_patterns, bad := vnuco_options(c.rule_options(vue_no_undef_components))!
 	mut findings := []Finding{}
 	mut in_setup := VnucoNames{}
 	mut in_options := VnucoNames{}
@@ -148,6 +150,12 @@ fn (mut c Checker) lint_vue_no_undef_components(root C.vt_node, abs_path string,
 		stats.checked++
 		if !vnuco_is_verify_target(name, ignore_patterns) {
 			continue
+		}
+		if bad != '' {
+			c.visiting_program(root)
+			return IError(NodeThrow{
+				message: bad
+			})
 		}
 		if setup {
 			if in_setup.is_defined_in_setup(name) || in_options.is_defined_in_options(name) {

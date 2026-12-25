@@ -42,6 +42,7 @@ fn (mut c Checker) lint_restrict_template_expressions(root C.vt_node, abs_path s
 	mut sw := time.new_stopwatch()
 	options := rte_options(c.rule_options(restrict_template_expressions))!
 	mut expressions := []C.vt_node{}
+	mut templates := []C.vt_node{} // of each expression
 	mut awaited := []C.vt_node{} // templates after an `await`, which TypeScript may read as tagged
 	mut spans := []Span{}
 	for template in c.nodes_of_kind(root, c'template_string') {
@@ -65,6 +66,7 @@ fn (mut c Checker) lint_restrict_template_expressions(root C.vt_node, abs_path s
 			}
 			expression := unwrap_parens(first_named_child(sub) or { continue })
 			expressions << expression
+			templates << template
 			spans << node_span(expression)
 		}
 	}
@@ -78,7 +80,7 @@ fn (mut c Checker) lint_restrict_template_expressions(root C.vt_node, abs_path s
 		}
 	}
 	mut findings := []Finding{}
-	for expression in expressions {
+	for i, expression in expressions {
 		if tagged.len > 0 {
 			template := node_parent(node_parent(expression) or { continue }) or { continue }
 			await := node_parent(template) or { template }
@@ -88,6 +90,7 @@ fn (mut c Checker) lint_restrict_template_expressions(root C.vt_node, abs_path s
 		}
 		t := c.node_type(expression) or { continue }
 		constrained := c.constrained(t)!
+		c.visiting(templates[i])
 		if !c.rte_valid(constrained, options, 0)! {
 			findings << Finding{
 				stmt:       position_of(expression)

@@ -1050,7 +1050,8 @@ fn (mut c Checker) updp_typed_action(mut ctx UnCtx, v int, binding int, default_
 	if !updp_can_autofix_binding_type(is_parameter, binding_types, expression_types)
 		|| !c.updp_can_autofix_binding(mut ctx, v, binding, expression, declared_type)!
 		|| !c.unc_has_strict_null_checks()
-		|| !(preserves_null || c.updp_is_never_null(binding_type)!) {
+		|| !(preserves_null
+			|| c.assignable(binding_type.id, c.non_nullish_or(type_flag_undefined)!.id)!) {
 		return .suggest
 	}
 	if is_logical_or {
@@ -1071,16 +1072,18 @@ fn updp_has_type(types []TypeResponse, typ TypeResponse) bool {
 // updp_can_change_falsy_value ports canChangeFalsyValue: a default keeps the falsy values that a
 // logical OR can replace.
 fn (mut c Checker) updp_can_change_falsy_value(types []TypeResponse, can_fallback_be_missing bool, default_type TypeResponse) !bool {
+	falsy_types := [c.intrinsic('getFalseType')!, c.literal_type('getNumberLiteralType', '0')!,
+		c.literal_type('getStringLiteralType', '""')!, c.literal_type('getBigIntLiteralType', '""')!]
 	number_type := c.intrinsic('getNumberType')!
 	for member in types {
 		// NaN has no literal type, so check any type that admits arbitrary numbers.
 		if c.assignable(number_type.id, member.id)! {
 			return true
 		}
-		for falsy in [UpdpFalsy.false_, .zero, .empty_string, .zero_bigint] {
+		for falsy in falsy_types {
 			// A string enum member can be assignable to '' even when '' is not assignable to the enum.
-			if (c.updp_falsy_assignable_to(falsy, member)! || c.updp_assignable_to_falsy(member, falsy)!)
-				&& (can_fallback_be_missing || !c.updp_assignable_to_falsy(default_type, falsy)!) {
+			if (c.assignable(falsy.id, member.id)! || c.assignable(member.id, falsy.id)!)
+				&& (can_fallback_be_missing || !c.assignable(default_type.id, falsy.id)!) {
 				return true
 			}
 		}
@@ -1129,28 +1132,6 @@ fn updp_can_autofix_binding_type(is_parameter bool, binding_types []TypeResponse
 		|| binding_types.all(updp_is_plain_value_type(it))
 }
 
-// updp_is_never_null ports checker.isTypeAssignableTo(type, `{} | undefined`) of
-// canAutofixNullishValues, for strictNullChecks: an unconstrained type parameter can still include null.
-fn (mut c Checker) updp_is_never_null(typ TypeResponse) !bool {
-	if typ.flags & type_flag_undefined != 0 {
-		return true
-	}
-	if typ.flags & type_flag_union != 0 {
-		for member in c.members_of(typ)! {
-			if !c.updp_is_never_null(member)! {
-				return false
-			}
-		}
-		return true
-	}
-	non_null_type := c.unc_non_nullable_type(c.intrinsic('getUnknownType')!)!
-	if c.assignable(typ.id, non_null_type.id)! {
-		return true
-	}
-	constraint := c.base_constraint(typ)!
-	return !constraint.is_null() && constraint.id != typ.id && c.updp_is_never_null(constraint)!
-}
-
 // updp_can_autofix_logical_or ports canAutofixLogicalOr: even after the falsy checks, a branded
 // primitive can look like an object, and 0 includes -0.
 fn (mut c Checker) updp_can_autofix_logical_or(member TypeResponse) !bool {
@@ -1159,56 +1140,15 @@ fn (mut c Checker) updp_can_autofix_logical_or(member TypeResponse) !bool {
 			|| updp_number_value(member) or { 1 } != 0
 	}
 	// Fixed text rules out the empty string without having to interpret the placeholders.
-	if unc_is_template_literal_type(member) && c.updp_has_template_text(member)! {
+	if unc_is_template_literal_type(member) && member.texts.any(it != '') {
 		return true
 	}
 	if member.intrinsic_name in ['undefined', 'string', 'bigint', 'symbol']
 		|| member.flags & type_flag_boolean_literal != 0 || unc_is_unique_symbol_type(member) {
 		return true
 	}
-	return member.flags & type_flag_intersection == 0 && c.updp_is_object_type(member)!
-}
-
-// updp_is_object_type ports checker.isTypeAssignableTo(type, checker.getNonPrimitiveType()) (tsgo's API
-// does not give that type) for a type that is not a union nor an intersection.
-fn (mut c Checker) updp_is_object_type(typ TypeResponse) !bool {
-	if typ.flags & (type_flag_object | type_flag_non_primitive | type_flag_never) != 0 {
-		return true
-	}
-	if typ.flags & type_flag_instantiable == 0 {
-		return false
-	}
-	constraint := c.base_constraint(typ)!
-	return !constraint.is_null() && constraint.id != typ.id && c.updp_is_object_type(constraint)!
-}
-
-// updp_type_format_in_type_alias are TypeFormatFlags.NoTruncation and InTypeAlias: a type is written
-// whole and without its alias.
-const updp_type_format_in_type_alias = 1 | 8388608
-
-// updp_has_template_text tells whether a template literal type has text out of its placeholders
-// (`type.texts.some(Boolean)`), from the way TypeScript writes it: the client does not keep the texts.
-fn (mut c Checker) updp_has_template_text(typ TypeResponse) !bool {
-	written := c.client.type_to_string_flags(c.snapshot, c.project, typ.id, updp_type_format_in_type_alias)!
-	if written.len < 2 || written[0] != 96 || written[written.len - 1] != 96 {
-		return false
-	}
-	text := written[1..written.len - 1]
-	mut depth := 0
-	for i := 0; i < text.len; i++ {
-		if depth == 0 {
-			if text[i] != `$` || i + 1 >= text.len || text[i + 1] != `{` {
-				return true
-			}
-			i++
-			depth = 1
-		} else if text[i] == `{` {
-			depth++
-		} else if text[i] == `}` {
-			depth--
-		}
-	}
-	return false
+	return member.flags & type_flag_intersection == 0
+		&& c.assignable(member.id, c.intrinsic('getNonPrimitiveType')!.id)!
 }
 
 // updp_has_independent_initializer_type ports hasIndependentInitializerType: a default can narrow the
@@ -1662,16 +1602,6 @@ fn (mut c Checker) updp_default_parameter_problem(mut ctx UnCtx, node int, refer
 	return c.updp_with_edit(finding, can_autofix, suggestion, fixes)
 }
 
-// UpdpFalsy is one of the falsy literal types of canChangeFalsyValue: `false`, `0`, `''` and
-// `0n` (checker.getFalseType(), getNumberLiteralType(0), getStringLiteralType('') and
-// getBigIntLiteralType(0n), which tsgo's API does not give).
-enum UpdpFalsy {
-	false_
-	zero
-	empty_string
-	zero_bigint
-}
-
 // updp_number_value is the value of a number literal type.
 fn updp_number_value(typ TypeResponse) ?f64 {
 	value := typ.value
@@ -1681,137 +1611,6 @@ fn updp_number_value(typ TypeResponse) ?f64 {
 		int { f64(value) }
 		else { none }
 	}
-}
-
-// updp_is_falsy_literal: the type is the literal type of the falsy value (or an enum literal with
-// its value).
-fn updp_is_falsy_literal(typ TypeResponse, falsy UpdpFalsy) bool {
-	return match falsy {
-		.false_ {
-			is_false_literal(typ)
-		}
-		.zero {
-			typ.flags & type_flag_number_literal != 0 && (updp_number_value(typ) or { 1 }) == 0
-		}
-		.empty_string {
-			value := typ.value
-			typ.flags & type_flag_string_literal != 0 && value is string && value == ''
-		}
-		.zero_bigint {
-			value := typ.value
-			typ.flags & type_flag_bigint_literal != 0 && value is string
-				&& value.trim_right('n') in ['0', '-0']
-		}
-	}
-}
-
-const updp_type_flag_string = u32(32)
-const updp_type_flag_bigint = u32(128)
-const updp_type_flag_boolean = u32(256)
-const updp_type_flag_enum_literal = u32(32768)
-const updp_type_flag_template_literal = u32(4194304)
-const updp_type_flag_string_mapping = u32(8388608)
-
-// updp_falsy_assignable_to ports checker.isTypeAssignableTo(falsyType, target) for a target that
-// is not a union, without the falsy type: a literal target takes it if it is that literal, a
-// primitive one if it is of its kind, an object type if the primitive type of the value is
-// assignable to it (both go through the same apparent type); type variables take no literal.
-fn (mut c Checker) updp_falsy_assignable_to(falsy UpdpFalsy, target TypeResponse) !bool {
-	flags := target.flags
-	if flags & (type_flag_any | type_flag_unknown) != 0 {
-		return true
-	}
-	if flags & type_flag_union != 0 {
-		for member in c.members_of(target)! {
-			if c.updp_falsy_assignable_to(falsy, member)! {
-				return true
-			}
-		}
-		return false
-	}
-	if flags & type_flag_intersection != 0 {
-		for member in c.members_of(target)! {
-			if !c.updp_falsy_assignable_to(falsy, member)! {
-				return false
-			}
-		}
-		return true
-	}
-	if flags & (type_flag_boolean_literal | type_flag_number_literal | type_flag_bigint_literal) != 0 {
-		return updp_is_falsy_literal(target, falsy)
-	}
-	if flags & type_flag_string_literal != 0 {
-		return flags & updp_type_flag_enum_literal == 0 && updp_is_falsy_literal(target, falsy)
-	}
-	match falsy {
-		.false_ {
-			if flags & updp_type_flag_boolean != 0 {
-				return true
-			}
-		}
-		.zero {
-			if flags & type_flag_number != 0 {
-				return true
-			}
-		}
-		.empty_string {
-			if flags & updp_type_flag_string != 0 {
-				return true
-			}
-			if flags & (updp_type_flag_template_literal | updp_type_flag_string_mapping) != 0 {
-				return c.assignable(c.intrinsic('getStringType')!.id, target.id)!
-			}
-		}
-		.zero_bigint {
-			if flags & updp_type_flag_bigint != 0 {
-				return true
-			}
-		}
-	}
-	if flags & (type_flag_object | type_flag_intersection) == 0 {
-		return false
-	}
-	primitive := match falsy {
-		.false_ { 'getBooleanType' }
-		.zero { 'getNumberType' }
-		.empty_string { 'getStringType' }
-		.zero_bigint { 'getBigIntType' }
-	}
-	return c.assignable(c.intrinsic(primitive)!.id, target.id)!
-}
-
-// updp_assignable_to_falsy ports checker.isTypeAssignableTo(source, falsyType): only that literal
-// (or an enum literal with its value) and never are, through unions and constraints; without
-// strictNullChecks, also undefined and null.
-fn (mut c Checker) updp_assignable_to_falsy(source TypeResponse, falsy UpdpFalsy) !bool {
-	if source.flags & (type_flag_never | type_flag_any) != 0 {
-		return true
-	}
-	if source.flags & (type_flag_undefined | type_flag_null) != 0 {
-		return !c.unc_has_strict_null_checks()
-	}
-	if source.flags & type_flag_union != 0 {
-		for member in c.members_of(source)! {
-			if !c.updp_assignable_to_falsy(member, falsy)! {
-				return false
-			}
-		}
-		return true
-	}
-	if source.flags & type_flag_intersection != 0 {
-		for member in c.members_of(source)! {
-			if c.updp_assignable_to_falsy(member, falsy)! {
-				return true
-			}
-		}
-		return false
-	}
-	if source.flags & type_flag_instantiable != 0 {
-		constraint := c.base_constraint(source)!
-		return !constraint.is_null() && constraint.id != source.id
-			&& c.updp_assignable_to_falsy(constraint, falsy)!
-	}
-	return updp_is_falsy_literal(source, falsy)
 }
 
 // updp_types resolves the types of the nodes and gives them, none if tsgo has no type for one.

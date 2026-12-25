@@ -29,7 +29,7 @@ struct SvnupPattern {
 	regex ?jsregexp.JsRegex
 }
 
-fn svnup_pattern(s string) SvnupPattern {
+fn svnup_pattern(s string) !SvnupPattern {
 	// /^\/(.+)\/([A-Za-z]*)$/u: `.` does not match line terminators.
 	if s.len >= 3 && s[0] == `/` {
 		end := s.last_index('/') or { 0 }
@@ -39,11 +39,7 @@ fn svnup_pattern(s string) SvnupPattern {
 			&& !body.contains_any('\n\r') && !body.contains(' ') && !body.contains(' ') {
 			return SvnupPattern{
 				text:  s
-				regex: jsregexp.js_regex_new(body, flags) or {
-					return SvnupPattern{
-						text: '\x00'
-					}
-				}
+				regex: jsregexp.js_regex_new(body, flags)!
 			}
 		}
 	}
@@ -69,10 +65,18 @@ struct SvnupOptions {
 fn svnup_options(options []json2.Any) !SvnupOptions {
 	o := option_object(svelte_no_unused_props, options, ['checkImportedTypes', 'ignoreTypePatterns',
 		'ignorePropertyPatterns', 'allowUnusedNestedProperties'])!
+	mut types := []SvnupPattern{}
+	for text in o.string_list('ignoreTypePatterns')! {
+		types << svnup_pattern(text)!
+	}
+	mut properties := []SvnupPattern{}
+	for text in o.string_list('ignorePropertyPatterns')! {
+		properties << svnup_pattern(text)!
+	}
 	return SvnupOptions{
 		check_imported_types: o.bool_value('checkImportedTypes')!
-		ignore_types:         (o.string_list('ignoreTypePatterns')!).map(svnup_pattern(it))
-		ignore_properties:    (o.string_list('ignorePropertyPatterns')!).map(svnup_pattern(it))
+		ignore_types:         types
+		ignore_properties:    properties
 		allow_unused_nested:  o.bool_value('allowUnusedNestedProperties')!
 	}
 }

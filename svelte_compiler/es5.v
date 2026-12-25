@@ -1,11 +1,23 @@
 module svelte_compiler
 
-// What TypeScript's transpileModule does to a script for an ES5 target that changes what the
-// compiler says of it: `let` and `const` become `var`, and a destructuring declaration becomes
-// plain declarators (flattenDestructuringBinding, FlattenLevel.All): `let { a } = f()` is
-// `var a = f().a`, `let { a, b } = f()` is `var _a = f(), a = _a.a, b = _a.b`, a default value
-// `let { a = 1 } = f()` is `var _a = f().a, a = _a === void 0 ? 1 : _a`. The nodes TypeScript
-// makes have no position. Template expressions are not transpiled.
+import acorn { P }
+
+// What TypeScript's transpileModule does to a script for an ES5 target, which TypeScript 7 no longer
+// has (the script is what it gives for ES2015), that changes what the compiler says of it: `let` and
+// `const` become `var`, and a destructuring declaration becomes plain declarators
+// (flattenDestructuringBinding, FlattenLevel.All): `let { a } = f()` is `var a = f().a`,
+// `let { a, b } = f()` is `var _a = f(), a = _a.a, b = _a.b`, a default value `let { a = 1 } = f()` is
+// `var _a = f().a, a = _a === void 0 ? 1 : _a`. The nodes TypeScript makes have no position. Template
+// expressions are not transpiled.
+
+fn (mut b Builder) es5_script(node int) {
+	for child in b.c.t.children(node) {
+		b.es5_script(child)
+	}
+	if b.c.t.typ(node) == 'VariableDeclaration' {
+		b.es5_declaration(node)
+	}
+}
 
 fn (mut b Builder) es5_declaration(decl int) {
 	b.c.t.set_str(decl, .kind, 'var')

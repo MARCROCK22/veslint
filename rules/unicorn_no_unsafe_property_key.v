@@ -204,7 +204,7 @@ fn (mut c Checker) ununspk_is_unsafe_reference(ctx &UnCtx, type_name int, scope 
 	node := definition.node
 	is_unsafe := match t.typ(node) {
 		.ts_type_alias_declaration {
-			c.ununspk_is_unsafe_annotation_in(ctx, t.node(node, .type_annotation) or { -1 },
+			c.un_is_type_alias(t, node) && c.ununspk_is_unsafe_annotation_in(ctx, t.node(node, .type_annotation) or { -1 },
 				definition_scope, mut visited)
 		}
 		.ts_interface_declaration {

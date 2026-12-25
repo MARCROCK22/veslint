@@ -194,7 +194,7 @@ fn (mut c Checker) unpae_alias(root C.vt_node, t &estree.EsTree, v int) (int, in
 	}
 	name := c.es_index_of(t, tree.variables[v].defs[0].name) or { return -1, 0 }
 	declaration := t.nodes[name].parent
-	if !un_is_type(t, declaration, .ts_type_alias_declaration) {
+	if !c.un_is_type_alias(t, declaration) {
 		return -1, 0
 	}
 	return unclasses_child(t, declaration, .type_annotation), tree.get_scope(tree.variables[v].defs[0].name)

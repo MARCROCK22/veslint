@@ -214,8 +214,8 @@ fn (mut c Checker) uphascheck_builtin_name(typ TypeResponse) !string {
 
 // uphascheck_alias_annotation ports getNonGenericTypeAliasAnnotation: the type of an alias without type
 // parameters, -1 for another definition.
-fn uphascheck_alias_annotation(t &estree.EsTree, d UnbDefinition) int {
-	if d.def.kind != .type_definition || !un_is_type(t, d.node, .ts_type_alias_declaration) {
+fn (c &Checker) uphascheck_alias_annotation(t &estree.EsTree, d UnbDefinition) int {
+	if d.def.kind != .type_definition || !c.un_is_type_alias(t, d.node) {
 		return -1
 	}
 	if parameters := t.node(d.node, .type_parameters) {
@@ -276,7 +276,7 @@ fn (mut c Checker) uphascheck_collection_from_annotation(ctx &UnCtx, node int, m
 				return none
 			}
 			visited[d.name] = true
-			return c.uphascheck_collection_from_annotation(ctx, uphascheck_alias_annotation(t, d), mut
+			return c.uphascheck_collection_from_annotation(ctx, c.uphascheck_alias_annotation(t, d), mut
 				visited)
 		}
 		else {
@@ -508,7 +508,7 @@ fn (mut c Checker) uphascheck_is_safe_reference(ctx &UnCtx, node int, safety Uph
 	if visited[d.name] {
 		return false
 	}
-	alias := uphascheck_alias_annotation(t, d)
+	alias := c.uphascheck_alias_annotation(t, d)
 	if alias >= 0 {
 		visited[d.name] = true
 		is_safe := c.uphascheck_is_safe_annotation(ctx, alias, safety, mut visited)
@@ -519,11 +519,14 @@ fn (mut c Checker) uphascheck_is_safe_reference(ctx &UnCtx, node int, safety Uph
 		|| (d.def.kind == .type_definition && un_is_type(t, d.node, .ts_interface_declaration)))
 }
 
-// uphascheck_are_safe_types: every member of the union of the types is safe. The checker has no
-// getUnionType in tsgo's API: the members it would leave out of the union are left out here.
+// uphascheck_are_safe_types: every member of the union of the types is safe. The API of a TypeScript in
+// a process of its own has no getUnionType: the members it would leave out of the union are left out
+// here.
 fn (mut c Checker) uphascheck_are_safe_types(types []TypeResponse, safety UphascheckSafety) !bool {
 	mut members := types.clone()
-	if types.len > 1 {
+	if types.len > 1 && c.client.linked() {
+		members = [c.client.union_type(c.snapshot, c.project, types.map(it.id))!]
+	} else if types.len > 1 {
 		members = types.filter(it.flags & type_flag_never == 0)
 		if !c.strict_null_checks && members.any(!unc_is_nullish_type(it)) {
 			members = members.filter(!unc_is_nullish_type(it))

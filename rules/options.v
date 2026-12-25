@@ -317,7 +317,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		vue_custom_event_name_casing { vcenc_options(options)! }
 		vue_no_restricted_custom_event { vnrce_options(options)! }
 		vue_require_explicit_emits { vree_options(options)! }
-		vue_no_undef_components { vnuco_options(options)! }
+		vue_no_undef_components { _, _ := vnuco_options(options)! }
 		vue_v_on_handler_style { vohs_options(options)! }
 		vue_no_mutating_props { vnmp_options(options)! }
 		vue_no_unused_properties { vnup_options(options)! }
@@ -383,7 +383,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		svelte_no_restricted_html_elements { snrhe_options(options)! }
 		svelte_no_unknown_style_directive_property { snusdp_options(options)! }
 		svelte_consistent_selector_style { sccs_options(options)! }
-		svelte_no_unused_class_name { snucn_options(options)! }
+		svelte_no_unused_class_name { _, _ := snucn_options(options)! }
 		svelte_sort_attributes { ssat_options(options)! }
 		svelte_max_lines_per_block { smlpb_options(options)! }
 		svelte_require_event_prefix { srep_options(options)! }
@@ -797,7 +797,7 @@ pub fn effective_options(name string, options []json2.Any) ![]json2.Any {
 		// The core rule that prefer-destructuring extends reads the options as written.
 		if name == prefer_destructuring {
 			mut with_written := merged.clone()
-			with_written << json2.Any(options.clone())
+			with_written << js_plain(json2.Any(options.clone()))
 			pd_options(with_written) or { return error('`${name}`: ${err.msg()}') }
 			return with_written
 		}
@@ -805,7 +805,7 @@ pub fn effective_options(name string, options []json2.Any) ![]json2.Any {
 		// meta.defaultOptions): the written options follow the merged ones, as a list.
 		if name in [init_declarations, max_params] {
 			mut with_written := merged.clone()
-			with_written << json2.Any(options.clone())
+			with_written << js_plain(json2.Any(options.clone()))
 			check_options(name, with_written) or { return error('`${name}`: ${err.msg()}') }
 			return with_written
 		}
@@ -835,10 +835,21 @@ fn apply_default(defaults []json2.Any, user []json2.Any) []json2.Any {
 	return out
 }
 
-// deep_merge ports deepMerge from typescript-eslint.
+// deep_merge ports deepMerge from typescript-eslint. An option that is undefined hides the default one.
 fn deep_merge(first map[string]json2.Any, second map[string]json2.Any) map[string]json2.Any {
-	mut out := first.clone()
+	mut out := map[string]json2.Any{}
+	for key, value in first {
+		if hidden := second[key] {
+			if js_is_undefined(hidden) {
+				continue
+			}
+		}
+		out[key] = value
+	}
 	for key, value in second {
+		if js_is_undefined(value) {
+			continue
+		}
 		previous := first[key] or {
 			out[key] = value
 			continue

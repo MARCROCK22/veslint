@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "svelte": {
+      "compileOptions": {
+        "postcss": false
+      }
+    }
+  },
+  "rules": {
+    "svelte/valid-compile": "error",
+    "svelte/no-unused-svelte-ignore": "error"
+  }
+}

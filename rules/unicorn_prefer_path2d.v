@@ -341,8 +341,10 @@ fn (mut c Checker) unevp2d_reference_kind(t &estree.EsTree, type_name int, scope
 	mut kind := UnbKind.non_target
 	match t.typ(definition) {
 		.ts_type_alias_declaration {
-			kind = c.unevp2d_annotation_kind(t, t.node(definition, .type_annotation) or { -1 },
-				definition_scope, ctx, mut visited)
+			annotation := c.un_alias_annotation(t, definition)
+			if annotation >= 0 {
+				kind = c.unevp2d_annotation_kind(t, annotation, definition_scope, ctx, mut visited)
+			}
 		}
 		.ts_interface_declaration {
 			for heritage in t.list(definition, .extends_) or { []int{} } {

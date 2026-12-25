@@ -311,7 +311,7 @@ fn (mut c Checker) udba_annotation_types(ctx &UnCtx, node int, mut visited map[i
 			}
 			def := c.unb_single_definition(ctx.root, v)?
 			alias := c.es_index_of(t, def.node)?
-			if t.typ(alias) != .ts_type_alias_declaration || visited[v] {
+			if !c.un_is_type_alias(t, alias) || visited[v] {
 				return none
 			}
 			visited[v] = true

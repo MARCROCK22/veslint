@@ -1,0 +1,1 @@
+{"rules": {"no-restricted-syntax": ["error", "Identifier["], "@typescript-eslint/switch-exhaustiveness-check": ["error", {"defaultCaseCommentPattern": "a{2,1}"}], "id-match": ["error", "("]}}

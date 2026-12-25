@@ -25,38 +25,7 @@ not compared	g13/src/require-store-reactive-access_v3.svelte	crash	@typescript-e
 not compared	g15/src/parser_integrations_type-info-tests_no-unnecessary-condition01-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 not compared	g15/src/parser_integrations_type-info-tests_no-unnecessary-condition03-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 #
-# TypeScript 7.1 (tsgo) and 6.0.3 (typescript-eslint) give different types, as on a .ts file:
-# `Array.from(x)` of an undeclared `x` (the {#each} of the virtual code) is `unknown[]` for tsgo and
-# `any[]` for TypeScript 6; a union's members in another order; a store of an unresolved name.
-only eslint	g00/src/indent_v0.svelte:5:11	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	5	16
-only eslint	g00/src/indent_v0.svelte:5:7	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	5	16
-only eslint	g00/src/indent_v0.svelte:7:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .height on an `any` value.	end	7	19
-only eslint	g00/src/indent_v0.svelte:7:9	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	7	19
-only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:1:28	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .id on an `any` value.	end	1	30
-only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:2:12	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .name on an `any` value.	end	2	16
-only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:2:26	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .qty on an `any` value.	end	2	29
-only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:6:31	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .id on an `any` value.	end	6	33
-only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:7:21	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .name on an `any` value.	end	7	25
-only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:7:35	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .qty on an `any` value.	end	7	38
-only eslint	g07/src/mustache-spacing_i4.svelte:2:15	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	2	24
-only eslint	g07/src/mustache-spacing_i4.svelte:2:19	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	2	24
-only eslint	g07/src/mustache-spacing_i4.svelte:2:27	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	2	37
-only eslint	g07/src/mustache-spacing_i4.svelte:2:31	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .height on an `any` value.	end	2	37
-only eslint	g07/src/parser_parser_ast_docs_template-syntax_06-hash-each_02-input.svelte:4:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .name on an `any` value.	end	4	17
-only eslint	g07/src/parser_parser_ast_docs_template-syntax_06-hash-each_02-input.svelte:4:27	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .qty on an `any` value.	end	4	30
-only eslint	g09/src/parser_parser_ast_svelte5_docs_snippets_01-input.svelte:14:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .href on an `any` value.	end	14	17
-only eslint	g09/src/parser_parser_ast_svelte5_docs_snippets_01-input.svelte:15:18	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .href on an `any` value.	end	15	22
-only eslint	g11/src/parser_parser_ast_docs_template-syntax_06-hash-each_06-input.svelte:2:11	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .text on an `any` value.	end	2	15
-only eslint	g12/src/indent_i4.svelte:5:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	5	10
-only eslint	g12/src/indent_i4.svelte:5:5	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	5	10
-only eslint	g12/src/indent_i4.svelte:7:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	7	11
-only eslint	g12/src/indent_i4.svelte:7:5	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .height on an `any` value.	end	7	11
-only eslint	g12/src/parser_parser_ast_docs_template-syntax_06-hash-each_03-input.svelte:2:21	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .name on an `any` value.	end	2	25
-only eslint	g12/src/parser_parser_ast_docs_template-syntax_06-hash-each_03-input.svelte:2:35	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .qty on an `any` value.	end	2	38
-only veslint	g00/src/indent_v0.svelte:5:7	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	5	16
-only veslint	g00/src/indent_v0.svelte:7:9	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	7	19
-only veslint	g00/src/prefer-destructured-store-props_v4.svelte:5:14	@typescript-eslint/restrict-template-expressions	invalidType	Invalid type "unknown" of template literal expression.	end	5	17
-only veslint	g07/src/mustache-spacing_i4.svelte:2:15	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	2	24
-only veslint	g07/src/mustache-spacing_i4.svelte:2:27	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	2	37
-only veslint	g12/src/indent_i4.svelte:5:1	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	5	10
-only veslint	g12/src/indent_i4.svelte:7:1	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	7	11
+# unicorn/name-replacements' rename of a `$props()` or `export let` name, whose fix has two ranges that overlap.
+not compared	g07/src/parser_parser_ast_ts-export-let-input.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g10/src/parser_parser_ast_props03-input.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g13/src/parser_parser_ast_props04-input.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.

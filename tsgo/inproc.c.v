@@ -43,6 +43,7 @@ const op_serve = 2
 const op_stop_serving = 3
 const op_set_virtual = 4
 const op_close = 5
+const op_transpile = 9
 
 // Transport is how veslint talks to TypeScript.
 pub enum Transport {
@@ -240,4 +241,35 @@ fn (c &Client) inproc_close() {
 		handle: c.inproc
 	}
 	C.veslint_tsgo_invoke(&call)
+}
+
+// Transpiled is what ts.transpileModule gives: the JavaScript, and the `mappings` of its source map.
+pub struct Transpiled {
+pub:
+	output   string
+	mappings string
+}
+
+// transpile_module is ts.transpileModule of a module's text for an ES module that keeps its imports
+// (verbatimModuleSyntax), as eslint-plugin-svelte transpiles a <script>. `target` is TypeScript's
+// ScriptTarget (ES2015 or later: TypeScript 7 has no ES5).
+pub fn transpile_module(text string, target int) !Transpiled {
+	mut call := C.veslint_tsgo_call{
+		op:    op_transpile
+		flag:  target
+		a:     &char(text.str)
+		a_len: uint(text.len)
+	}
+	C.veslint_tsgo_invoke(&call)
+	answer := inproc_out(&call)
+	if call.result != 1 {
+		return error('TypeScript could not transpile: ${answer}')
+	}
+	line := answer.index_u8(`\n`)
+	start := line + 1
+	end := start + answer[..line].int()
+	return Transpiled{
+		output:   answer[start..end]
+		mappings: answer[end..].all_after('"mappings":"').all_before('"')
+	}
 }

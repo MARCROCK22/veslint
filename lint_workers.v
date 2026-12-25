@@ -332,6 +332,9 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 			w.parser
 		},
 			lint_config, src, if f.vue || f.svelte { f.abs_path } else { f.ts_path }, mut w.stats) or {
+			if err is rules.LintThrow {
+				return err
+			}
 			return error('${f.path}: ${err.msg()}')
 		}
 		if !plan.fix || pass > max_fix_passes {
@@ -355,6 +358,9 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 		bom := has_bom && !result.findings.any(it.has_fix && it.fix.start < 0)
 		mut facts := plan.module_facts
 		facts.keep(f.abs_path, src)
+		if pass == 1 {
+			w.writer.keep(f.path, f.src, f.has_bom)
+		}
 		w.writer.write(f.path, if bom { offsets.utf8_bom + output } else { output }) or {
 			// The file keeps the text of the last pass written, `src`, whose problems `result`
 			// has: they are reported, and the other files are still linted and fixed.
@@ -378,7 +384,7 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 			sdoc = w.svelte_parsers.parse(src, f.svelte_options) or {
 				return error('${f.path}: ${err.msg()}')
 			}
-			w.client.serve(f.ts_path, sdoc.virtual_code)
+			w.client.serve(f.ts_path, sdoc.program_code())
 		} else if f.module.inserted > 0 || module.inserted > 0 {
 			// The module's virtual code is made again from the fixed text.
 			module = w.svelte_parsers.module_virtual(src) or {
@@ -512,6 +518,15 @@ fn (mut q FileQueue) take(worker int) int {
 	return -1
 }
 
+// end_at leaves only the files before one where a rule throws: ESLint stops at the first of them.
+fn (mut q FileQueue) end_at(index int) {
+	q.mutex.lock()
+	for w in 0 .. q.ends.len {
+		q.ends[w] = int_max(q.starts[w], int_min(q.ends[w], index))
+	}
+	q.mutex.unlock()
+}
+
 fn (mut q FileQueue) halt() {
 	q.mutex.lock()
 	q.stop = true
@@ -526,11 +541,13 @@ mut:
 	failed      bool
 	failed_at   int
 	error       string
+	thrown      bool // by a rule: ESLint stops there (rules.LintThrow)
 	stats       rules.Stats
 	requests    int
 	methods     map[string]tsgo.MethodStat
 	tsgo_ms     f64
 	fixed_files int
+	originals   []OriginalFile // the files it fixed, as they were
 	start_ms    f64
 	snapshot_ms f64
 	// VESLINT_TIMELINE: when each file was linted and the time of TypeScript in it.
@@ -580,10 +597,18 @@ fn run_worker(plan &LintPlan, queue &FileQueue, shared &SharedSession, number in
 		t0 := time.sys_mono_now()
 		g0 := w.client.inproc_ms()
 		outcome := w.lint(plan, index) or {
+			thrown := err is rules.LintThrow
+			if !out.failed || index < out.failed_at {
+				out.failed = true
+				out.failed_at = index
+				out.error = err.msg()
+				out.thrown = thrown
+			}
+			if thrown {
+				q.end_at(index)
+				continue
+			}
 			q.halt()
-			out.failed = true
-			out.failed_at = index
-			out.error = err.msg()
 			break
 		}
 		out.outcomes[index] = outcome
@@ -596,6 +621,7 @@ fn run_worker(plan &LintPlan, queue &FileQueue, shared &SharedSession, number in
 	out.methods = w.client.method_stats().clone()
 	out.tsgo_ms = w.client.inproc_ms()
 	out.fixed_files = w.fixed_files
+	out.originals = w.writer.originals
 	out.start_ms = w.start_ms
 	out.snapshot_ms = w.snapshot_ms
 	return out

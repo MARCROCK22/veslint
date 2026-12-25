@@ -1,6 +1,3 @@
 # Files of the corpus of tests/estree/run.sh whose ESTree built from TypeScript's rows (TypeScript 7's parser) differs from
 # typescript-estree's (TypeScript 6's), with the reason (paths relative to the corpus directory; up/ holds the code of the upstream
 # cases).
-up/813abae8521a49cf.tsx	TypeScript 7 reads Flow's `?string | boolean` as `(?string) | boolean`, TypeScript 6 as `?(string | boolean)`: a type error in both (a test case of react/prop-types)
-up/b22d06fbc7125360.tsx	TypeScript 7 reads Flow's `?string | boolean` as `(?string) | boolean`, TypeScript 6 as `?(string | boolean)`: a type error in both (a test case of react/no-unused-prop-types)
-up/d71024323834ff1e.tsx	TypeScript 7 reads Flow's `?string | boolean` as `(?string) | boolean`, TypeScript 6 as `?(string | boolean)`: a type error in both (a test case of react/prop-types)

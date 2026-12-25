@@ -1,0 +1,4 @@
+<script>
+	let a = 1;
+</script>
+<p>{'\u{110000}'}</p>

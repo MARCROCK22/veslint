@@ -16,7 +16,8 @@ const arty_messages = {
 	'errorStringGenericSimple':       "Array type using '{{readonlyPrefix}}{{type}}[]' is forbidden for non-simple types. Use '{{className}}<{{type}}>' instead."
 }
 
-const arty_option_values = ['array', 'generic', 'array-simple']
+// The last one is none of them: `default: undefined` in a comment (js_hidden_defaults).
+const arty_option_values = ['array', 'generic', 'array-simple', 'undefined']
 
 struct ArtyOptions {
 	default_option  string

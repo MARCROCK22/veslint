@@ -172,7 +172,8 @@ pub mut:
 // Document.script_code): `message` is then a guess and the real one is the first
 // of tsgo.syntax_errors of that code (map its position with Document.virtual_to_file). `index`
 // is a byte offset of the file, or, past its end, of the code handed to the script parser
-// beyond it (svelte-eslint-parser reports those positions as they are).
+// beyond it (svelte-eslint-parser reports those positions as they are); -1 for an error of the
+// compiler without a place.
 pub struct ParseError {
 pub mut:
 	message    string

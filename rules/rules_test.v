@@ -22,11 +22,23 @@ fn inline_value_form(value json2.Any) json2.Any {
 		return json2.Any(value.map(inline_value_form(it)))
 	}
 	if value is map[string]json2.Any {
+		class := js_class_of(value)
+		if class in ['undefined', 'Date', 'RegExp'] {
+			data := (value[js_data] or { json2.Any('') }).str()
+			return json2.Any({
+				'\$js': json2.Any(match class {
+					'undefined' { 'undefined' }
+					'Date' { 'date ${data}' }
+					else { data }
+				})
+			})
+		}
+		own := js_own_properties(value)
 		mut keys := []json2.Any{}
-		for key in js_object_keys(value) {
-			keys << json2.Any([json2.Any(key), inline_value_form(value[key] or {
-				json2.Any(json2.null)
-			}), json2.Any(true)])
+		for key in js_for_in(value) {
+			keys << json2.Any([json2.Any(key), inline_value_form(js_property(value, key) or {
+				js_undefined()
+			}), json2.Any(key in own)])
 		}
 		return json2.Any({
 			'\$keys': json2.Any(keys)
@@ -49,48 +61,12 @@ fn inline_value_form(value json2.Any) json2.Any {
 	return value
 }
 
-// levn_stand_in turns the values of a case that JSON does not have into what veslint has in their
-// place (see levn.v): a regular expression is an object without properties, and undefined is null
-// in a list and no property in an object.
-fn levn_stand_in(value json2.Any) json2.Any {
-	if value is []json2.Any {
-		return json2.Any(value.map(levn_stand_in(it)))
-	}
-	if value is map[string]json2.Any {
-		if special := value['\$js'] {
-			text := special.str()
-			if text == 'undefined' {
-				return json2.Any(json2.null)
-			}
-			if text.starts_with('/') {
-				return json2.Any({
-					'\$keys': json2.Any([]json2.Any{})
-				})
-			}
-			return value
-		}
-		mut keys := []json2.Any{}
-		for item in value['\$keys'] or { json2.Any([]json2.Any{}) }.as_array() {
-			entry := item.as_array()
-			if js_json_stringify(entry[1]) == '{"\$js":"undefined"}' {
-				continue
-			}
-			keys << json2.Any([entry[0], levn_stand_in(entry[1]), entry[2]])
-		}
-		return json2.Any({
-			'\$keys': json2.Any(keys)
-		})
-	}
-	return value
-}
-
 fn test_inline_rules_are_read_like_eslint() {
 	raw := os.read_file(os.join_path(@VMODROOT, 'tests', 'inline_config_cases.json')) or {
 		panic(err)
 	}
 	data := (json2.decode[json2.Any](raw) or { panic(err) }).as_map()
 	mut checked := 0
-	mut dates := 0
 	mut wrong := []string{}
 	for item in data['cases'] or { panic('no cases') }.as_array() {
 		entry := item.as_map()
@@ -98,13 +74,8 @@ fn test_inline_rules_are_read_like_eslint() {
 		expected := if message := entry['error'] {
 			'error: ${message.str()}'
 		} else {
-			// The rules are a list of [id, value, own]: a list for levn_stand_in too.
-			js_json_stringify(levn_stand_in(entry['rules'] or { panic('no rules') }))
-		}
-		// A `#…#` that V8 reads as a date: veslint does not read dates.
-		if expected.contains('"date ') {
-			dates++
-			continue
+			// The rules are a list of [id, value, own].
+			js_json_stringify(entry['rules'] or { panic('no rules') })
 		}
 		mut got := ''
 		if ids, values := parse_inline_rules(text) {
@@ -124,8 +95,39 @@ fn test_inline_rules_are_read_like_eslint() {
 	if wrong.len > 0 {
 		assert false, '${wrong.len} differences:\n' + wrong.join('\n')
 	}
-	assert checked >= 100
-	assert dates == 1
+	assert checked >= 130
+}
+
+// tests/date_cases.json has what Date.parse of V8 gives in the time zone UTC (tools/gen_date_cases.mjs).
+fn test_dates_are_read_like_v8() {
+	raw := os.read_file(os.join_path(@VMODROOT, 'tests', 'date_cases.json')) or { panic(err) }
+	mut wrong := []string{}
+	cases := (json2.decode[json2.Any](raw) or { panic(err) }).as_array()
+	for item in cases {
+		entry := item.as_array()
+		text := entry[0].str()
+		mut got := 'NaN'
+		if local, offset := js_date_scan(text) {
+			// A local time is one of UTC there.
+			ms := if offset == js_date_none { local } else { local - f64(offset) * 1000 }
+			if clipped := js_time_clip(ms) {
+				got = '${i64(clipped)} ${js_date_iso_text(clipped)}'
+			}
+		}
+		expected := if entry.len > 2 {
+			'${i64(json_number(entry[1]))} ${entry[2].str()}'
+		} else {
+			'NaN'
+		}
+		if got != expected {
+			wrong << '${json2.encode(text)}: got ${got}, V8 ${expected}'
+		}
+	}
+	assert wrong == []
+	assert cases.len >= 3000
+	// The offset of the local time is the one of that instant.
+	at := js_date_parse('2020-07-01T12:00:00') or { panic('NaN') }
+	assert at == f64(1593604800000) - f64(js_local_offset(1593604800)) * 1000
 }
 
 // ---- fix_precedence_test.v ----
@@ -970,9 +972,8 @@ fn test_schemas_are_validated_like_ajv() {
 	assert rejected >= 1000
 }
 
-// A pattern that is not a regular expression fits the schema (a string): in ESLint the rule
-// throws when it starts; veslint says so in the place of the comment.
-fn test_inline_options_veslint_cannot_take() {
+// A pattern that is not a regular expression fits the schema (a string): the rule throws when it starts.
+fn test_inline_options_that_make_a_rule_throw() {
 	mut result := InlineConfig{
 		comments: [
 			DirectiveComment{
@@ -982,8 +983,8 @@ fn test_inline_options_veslint_cannot_take() {
 		]
 	}
 	apply_inline_rules(mut result, LintConfig{})
-	assert result.problems.len == 1
-	assert result.problems[0].text.starts_with('Inline configuration for rule "@typescript-eslint/dot-notation" is invalid:\n\t`@typescript-eslint/dot-notation`: option `allowPattern`')
+	assert result.problems.len == 0
+	assert result.rules.map(it.throws) == ['Invalid regular expression: /(/u: Unterminated group']
 	// Turned off, the rule never starts.
 	mut off := InlineConfig{
 		comments: [
@@ -995,6 +996,7 @@ fn test_inline_options_veslint_cannot_take() {
 	}
 	apply_inline_rules(mut off, LintConfig{})
 	assert off.problems.len == 0
+	assert off.rules.all(it.throws == '')
 }
 
 fn test_json_for_error() {

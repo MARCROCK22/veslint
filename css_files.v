@@ -146,10 +146,12 @@ mut:
 	outcomes    map[int]FileOutcome
 	stats       rules.Stats
 	fixed_files int
+	originals   []OriginalFile // the files it fixed, as they were
 	// failed: the file `failed_at` failed with `error`.
 	failed    bool
 	failed_at int
 	error     string
+	thrown    bool // by a rule: ESLint stops there (rules.LintThrow)
 }
 
 // lint_css_files lints the .css files of the run, whose indexes in `files` are `indexes`, on as many
@@ -186,7 +188,8 @@ fn run_css_worker(plan &LintPlan, files []RuleFile, indexes []int, number int, c
 			result.stats) or {
 			result.failed = true
 			result.failed_at = index
-			result.error = '${file.path}: ${err.msg()}'
+			result.thrown = err is rules.LintThrow
+			result.error = if result.thrown { err.msg() } else { '${file.path}: ${err.msg()}' }
 			break
 		}
 		result.outcomes[index] = outcome
@@ -194,6 +197,7 @@ fn run_css_worker(plan &LintPlan, files []RuleFile, indexes []int, number int, c
 			result.fixed_files++
 		}
 	}
+	result.originals = writer.originals
 	return result
 }
 
@@ -217,6 +221,9 @@ fn lint_css_file(mut linter rules.CssLinter, mut writer FixWriter, config rules.
 		fixed, output := rules.apply_fixes(src, result.findings)
 		if !fixed {
 			break
+		}
+		if pass == 1 {
+			writer.keep(file.path, file.src, file.has_bom)
 		}
 		writer.write(file.path, if file.has_bom { offsets.utf8_bom + output } else { output }) or {
 			warnings += 'error: ${file.path}: not fixed: ${err.msg()}; its problems are those of the text it has\n'

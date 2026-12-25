@@ -1,0 +1,2 @@
+Syntax error in selector "Identifier[" at position 11: Expected " " or [^ [\],():#!=><~+.] but end of input found.
+Occurred while linting <root>/code.ts

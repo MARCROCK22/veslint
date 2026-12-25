@@ -106,6 +106,23 @@ enum ResolverKind as u8 {
 	typescript // eslint-import-resolver-typescript
 	custom     // JavaScript veslint does not run
 	invalid
+	// The ones of other_resolvers.v.
+	alias
+	alias_array
+	custom_alias
+	jest
+	vite
+	meteor
+	reactnative
+	react_native
+	nuxt
+	jsconfig
+	module_alias
+	root_import
+	exports
+	exports_imports
+	require
+	oxc
 }
 
 // Step is a resolver of the settings.
@@ -113,11 +130,14 @@ struct Step {
 	name    string
 	kind    ResolverKind
 	options map[string]json2.Any
+	entry   LegacyEntry // the options as they are written
+	compat  bool        // importXResolverCompat made it, of a resolver of the old setting
 	// The resolvers of the options, made when they are first needed.
 mut:
 	node       []&Enhanced // the ones tried in order: the options, then their `paths`
 	typescript &TypeScriptResolver = unsafe { nil }
 	legacy     &LegacyNode         = unsafe { nil }
+	other      &OtherResolver      = unsafe { nil }
 }
 
 // Resolver finds the modules the files name, with some settings.
@@ -139,6 +159,7 @@ mut:
 	steps         []&Step
 	steps_of      map[string]&Step        // the steps of the old setting, by the name and what implements it
 	loaded        map[string]ResolverKind // what each name is for the files of a directory
+	homes         map[int]string          // the directory of the package of each resolver of other_resolvers.v
 	plugin        ?string                 // the directory of the plugin, '' when it is not installed
 	require       &Enhanced = unsafe { nil }
 	found         map[string]string
@@ -150,8 +171,11 @@ struct LegacyEntry {
 	name    string
 	enabled bool
 	options map[string]json2.Any
-	kind    ResolverKind // missing: to be loaded by its name
-	given   bool         // the resolver itself is in the setting
+	// The options as they are written, and whether there are any.
+	value     json2.Any = json2.Any(json2.null)
+	has_value bool
+	kind      ResolverKind // missing: to be loaded by its name
+	given     bool         // the resolver itself is in the setting
 }
 
 fn new_resolver(settings map[string]json2.Any, cwd string, category_for ExportsCategory, mut files Files) &Resolver {
@@ -210,7 +234,7 @@ fn new_resolver(settings map[string]json2.Any, cwd string, category_for ExportsC
 
 // regexp_of is `new RegExp(value)` of a text, or of a RegExp of an eslint.config, which crosses as
 // {"regexp", "flags"}; any other object is the text JavaScript makes of it.
-pub fn regexp_of(value json2.Any) ?jsregexp.JsRegex {
+pub fn regexp_of(value json2.Any) !jsregexp.JsRegex {
 	mut pattern := text_of(value)
 	mut flags := ''
 	if value is map[string]json2.Any {
@@ -219,7 +243,7 @@ pub fn regexp_of(value json2.Any) ?jsregexp.JsRegex {
 		flags = text_of(value['flags'] or { json2.Any('') }).replace_each(['g', '', 'd', '', 'v',
 			'u'])
 	}
-	return jsregexp.js_regex_new(pattern, flags) or { return none }
+	return jsregexp.js_regex_new(pattern, flags)
 }
 
 // next_step is an entry of import-x/resolver-next: the object createNodeResolver or
@@ -236,12 +260,39 @@ fn next_step(item json2.Any, index int) &Step {
 		if (item['interfaceVersion'] or { json2.Any(0) }).int() == 3 {
 			kind = .custom
 			if given := item['options'] {
+				options = object_of(given)
+				entry := LegacyEntry{
+					name:      name
+					value:     given
+					has_value: true
+					options:   options
+				}
+				if of := item['package'] {
+					return &Step{
+						name:    name
+						kind:    if entry.has_functions() {
+							ResolverKind.custom
+						} else {
+							package_kind(text_of(of))
+						}
+						options: options
+						entry:   entry
+						compat:  true
+					}
+				}
 				kind = match own {
 					'eslint-plugin-import-x:node' { ResolverKind.node }
 					'eslint-import-resolver-typescript' { ResolverKind.typescript }
+					'eslint-import-resolver-oxc' { ResolverKind.oxc }
+					'eslint-import-resolver-vite' { ResolverKind.vite }
 					else { ResolverKind.custom }
 				}
-				options = object_of(given)
+				return &Step{
+					name:    name
+					kind:    kind
+					options: options
+					entry:   entry
+				}
 			}
 		}
 	}
@@ -249,6 +300,15 @@ fn next_step(item json2.Any, index int) &Step {
 		name:    name
 		kind:    kind
 		options: options
+	}
+}
+
+// package_kind is the resolver a package has.
+fn package_kind(name string) ResolverKind {
+	return match name {
+		'eslint-import-resolver-node' { ResolverKind.node }
+		'eslint-import-resolver-typescript' { ResolverKind.typescript }
+		else { other_resolvers[name] or { ResolverKind.custom } }
 	}
 }
 
@@ -275,25 +335,25 @@ fn legacy_entries(setting json2.Any) []LegacyEntry {
 				if name != '' && is_truthy(resolver) {
 					mut kind := ResolverKind.custom
 					if resolver is map[string]json2.Any {
-						kind = match text_of(resolver['package'] or { json2.Any('') }) {
-							'eslint-import-resolver-node' { ResolverKind.node }
-							'eslint-import-resolver-typescript' { ResolverKind.typescript }
-							else { ResolverKind.custom }
-						}
+						kind = package_kind(text_of(resolver['package'] or { json2.Any('') }))
 					}
 					found << LegacyEntry{
-						name:    name
-						enabled: is_truthy(item['enable'] or { json2.Any(true) })
-						options: object_of(item['options'] or { json2.Any('') })
-						kind:    kind
-						given:   true
+						name:      name
+						enabled:   is_truthy(item['enable'] or { json2.Any(true) })
+						options:   object_of(item['options'] or { json2.Any('') })
+						value:     item['options'] or { json2.Any(json2.null) }
+						has_value: 'options' in item
+						kind:      kind
+						given:     true
 					}
 				} else {
 					for key, value in item {
 						found << LegacyEntry{
-							name:    key
-							enabled: value !is bool || value as bool
-							options: object_of(value)
+							name:      key
+							enabled:   value !is bool || value as bool
+							options:   object_of(value)
+							value:     value
+							has_value: value !is bool
 						}
 					}
 				}
@@ -327,7 +387,7 @@ fn legacy_entries(setting json2.Any) []LegacyEntry {
 pub fn (mut r Resolver) unsupported(file string) string {
 	if r.next {
 		for step in r.steps {
-			if step.kind == .custom {
+			if step.kind == .custom || r.is_program(step.kind, step.entry) {
 				return step.name
 			}
 		}
@@ -360,7 +420,11 @@ fn (mut r Resolver) kind_of(entry LegacyEntry, file string) !ResolverKind {
 		if entry.kind == .invalid {
 			return error('invalid resolver config')
 		}
-		return if entry.has_functions() { ResolverKind.custom } else { entry.kind }
+		return if entry.has_functions() || r.is_program(entry.kind, entry) {
+			ResolverKind.custom
+		} else {
+			entry.kind
+		}
 	}
 	if entry.has_functions() {
 		return .custom
@@ -375,7 +439,7 @@ fn (mut r Resolver) kind_of(entry LegacyEntry, file string) !ResolverKind {
 	if kind == .invalid {
 		return error('unable to load resolver "${entry.name}".')
 	}
-	return kind
+	return if r.is_program(kind, entry) { ResolverKind.custom } else { kind }
 }
 
 // load ports loadResolver: which module has the name for a file.
@@ -407,17 +471,12 @@ fn (mut r Resolver) load(name string, file string) ResolverKind {
 		return .invalid
 	}
 	found := r.files.closest_package(dirname(path)) or { return .custom }
-	return match found.name() {
-		'eslint-import-resolver-typescript' {
-			ResolverKind.typescript
-		}
-		'eslint-import-resolver-node' {
-			ResolverKind.node
-		}
-		else {
-			if name == 'node' { ResolverKind.missing } else { ResolverKind.custom }
-		}
+	kind := package_kind(found.name())
+	if kind == .custom && name == 'node' {
+		return .missing
 	}
+	r.homes[int(kind)] = found.dir
+	return kind
 }
 
 // required is the file `require(target)` loads from a directory, '' when there is none.
@@ -490,8 +549,8 @@ pub fn (mut r Resolver) resolve(request string, file string, context_file string
 			if step.kind == .invalid {
 				return error('${step.name} is not a valid import resolver for eslint-plugin-import-x!')
 			}
-			found = r.ask(mut step, step.kind == .node, request, file)!
-			if found.found {
+			found = r.ask(mut step, step.kind == .node && !step.compat, request, file)!
+			if found.found || found.undefined {
 				break
 			}
 		}
@@ -502,7 +561,7 @@ pub fn (mut r Resolver) resolve(request string, file string, context_file string
 		}
 		for source_file in files {
 			found = r.resolve_legacy(request, source_file)!
-			if found.found {
+			if found.found || found.undefined {
 				break
 			}
 		}
@@ -528,6 +587,7 @@ fn (mut r Resolver) resolve_legacy(request string, file string) !Resolved {
 				name:    entry.name
 				kind:    kinds[i]
 				options: entry.options
+				entry:   entry
 			}
 			r.steps_of[key] = made
 			made
@@ -542,7 +602,7 @@ fn (mut r Resolver) resolve_legacy(request string, file string) !Resolved {
 			}
 		}
 		found := r.ask(mut step, false, request, file)!
-		if found.found {
+		if found.found || found.undefined {
 			return found
 		}
 	}
@@ -576,8 +636,14 @@ fn (mut r Resolver) ask(mut step Step, next bool, request string, file string) !
 			}
 			return step.typescript.resolve(request, file)!
 		}
-		else {
+		.missing, .custom, .invalid {
 			return Resolved{}
+		}
+		else {
+			if step.other == unsafe { nil } {
+				step.other = r.new_other(step.kind, step.entry, r.homes[int(step.kind)])
+			}
+			return step.other.resolve(request, file)!
 		}
 	}
 }
