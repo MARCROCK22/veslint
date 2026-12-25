@@ -1,0 +1,228 @@
+# Differences of `VUE_LINT_CORPUS=globals tests/vue-lint/compare.sh` (the SFCs whose scripts are not
+# modules, many in each project).
+#
+# eslint-plugin-vue's no-restricted-component-names throws: it reads the `type` of the first argument
+# of a `defineOptions()` without one (an upstream bug).
+not compared	g07/src/no-undef-components_i6.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
+not compared	g13/src/valid-define-options_i2.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
+not compared	g14/src/valid-define-options_i3.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
+#
+# An `import { defineProps } from 'vue'` outside every block of a component (tests of
+# vue/padding-lines-in-component-definition). typescript-eslint gives TypeScript the text of the
+# components it has not linted yet, where it is an import, and the types of Vue it loads declare
+# `defineProps` and the other macros for every file of the project; veslint gives it their scripts.
+only eslint	g03/src/no-required-prop-with-default_i19.vue:6:23	@typescript-eslint/no-useless-default-assignment	uselessDefaultAssignment	Default value is useless because the property is not optional.	suggestion	removeDefaultAssignment	Remove the default value.	127	135		end	6	30
+only eslint	g13/src/no-dupe-keys_i26.vue:4:15	@typescript-eslint/no-unsafe-assignment	unsafeObjectPattern	Unsafe object destructuring of a property with an `any` value.	end	4	18
+only eslint	g13/src/no-dupe-keys_v25.vue:3:14	@typescript-eslint/no-unsafe-assignment	unsafeObjectPattern	Unsafe object destructuring of a property with an `any` value.	end	3	17
+only eslint	g13/src/no-dupe-keys_v25.vue:3:18	@typescript-eslint/no-unsafe-assignment	unsafeObjectPattern	Unsafe object destructuring of a property with an `any` value.	end	3	21
+only eslint	g13/src/no-dupe-keys_v26.vue:3:14	@typescript-eslint/no-unsafe-assignment	unsafeObjectPattern	Unsafe object destructuring of a property with an `any` value.	end	3	20
+only eslint	g13/src/no-dupe-keys_v26.vue:3:21	@typescript-eslint/no-unsafe-assignment	unsafeObjectPattern	Unsafe object destructuring of a property with an `any` value.	end	3	30
+only eslint	g13/src/no-mutating-props_i19.vue:6:9	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `++` operator.	end	6	20
+only eslint	g13/src/no-restricted-props_i15.vue:3:22	@typescript-eslint/no-useless-default-assignment	uselessDefaultAssignment	Default value is useless because the property is not optional.	suggestion	removeDefaultAssignment	Remove the default value.	52	58		end	3	27
+only veslint	g03/src/define-macros-order_v7.vue:4:11	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	4	22
+only veslint	g03/src/define-macros-order_v7.vue:7:11	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	7	22
+only veslint	g03/src/no-props-shadow_v2.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	71
+only veslint	g03/src/no-props-shadow_v2.vue:3:28	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	39
+only veslint	g03/src/no-required-prop-with-default_i19.vue:6:17	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	6	61
+only veslint	g03/src/no-required-prop-with-default_i19.vue:6:34	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	6	45
+only veslint	g03/src/no-reserved-component-names_i2313.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2336.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2349.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2375.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2404.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2407.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2445.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2469.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2479.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2488.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2502.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2505.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2506.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2514.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2555.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2586.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2597.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2610.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-reserved-component-names_i2620.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g03/src/no-restricted-component-names_i9.vue:3:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	20
+only veslint	g03/src/no-setup-props-reactivity-loss_i13.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	48
+only veslint	g03/src/no-setup-props-reactivity-loss_i13.vue:3:21	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	32
+only veslint	g03/src/no-setup-props-reactivity-loss_i13.vue:4:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	4	28
+only veslint	g03/src/no-setup-props-reactivity-loss_i13.vue:5:9	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	5	24
+only veslint	g03/src/no-setup-props-reactivity-loss_i17.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	51
+only veslint	g03/src/no-setup-props-reactivity-loss_i17.vue:3:21	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	32
+only veslint	g03/src/no-setup-props-reactivity-loss_i17.vue:4:43	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .count on a type that cannot be resolved.	end	4	48
+only veslint	g03/src/no-setup-props-reactivity-loss_v13.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	48
+only veslint	g03/src/no-setup-props-reactivity-loss_v13.vue:3:21	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	32
+only veslint	g03/src/no-setup-props-reactivity-loss_v13.vue:5:15	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	5	30
+only veslint	g03/src/no-setup-props-reactivity-loss_v13.vue:8:29	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .count on a type that cannot be resolved.	end	8	34
+only veslint	g03/src/no-shadow-native-events_i15.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	42
+only veslint	g03/src/no-shadow-native-events_i15.vue:3:20	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	31
+only veslint	g03/src/no-shadow-native-events_i15.vue:4:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	4	11
+only veslint	g03/src/no-shadow-native-events_i15.vue:5:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	5	11
+only veslint	g03/src/no-shadow-native-events_i19.vue:6:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	6	55
+only veslint	g03/src/no-shadow-native-events_i19.vue:6:20	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	6	31
+only veslint	g03/src/no-shadow-native-events_v38.vue:6:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	6	18
+only veslint	g03/src/no-unsupported-features_define-options_v0.vue:3:9	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	22
+only veslint	g03/src/no-unused-properties_v131.vue:3:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	18
+only veslint	g03/src/no-unused-properties_v131.vue:4:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	4	35
+only veslint	g03/src/no-unused-properties_v131.vue:4:19	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	4	30
+only veslint	g08/src/match-component-file-name_i19.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/max-props_i0.vue:3:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	18
+only veslint	g08/src/no-reserved-component-names_i2289.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2333.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2347.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2381.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2390.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2413.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2421.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2460.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2466.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2490.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2491.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2542.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2552.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2589.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2614.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2617.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-component-names_i2629.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g08/src/no-reserved-props_v6.vue:8:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	8	18
+only veslint	g08/src/no-setup-props-reactivity-loss_i21.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	51
+only veslint	g08/src/no-setup-props-reactivity-loss_i21.vue:3:21	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	32
+only veslint	g08/src/no-setup-props-reactivity-loss_i21.vue:6:26	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .count on a type that cannot be resolved.	end	6	31
+only veslint	g08/src/no-setup-props-reactivity-loss_i22.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	51
+only veslint	g08/src/no-setup-props-reactivity-loss_i22.vue:3:21	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	32
+only veslint	g08/src/no-setup-props-reactivity-loss_i22.vue:4:34	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .count on a type that cannot be resolved.	end	4	39
+only veslint	g08/src/no-unused-emit-declarations_v23.vue:4:9	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	4	20
+only veslint	g08/src/no-unused-properties_v135.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	64
+only veslint	g08/src/no-unused-properties_v135.vue:3:21	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	32
+only veslint	g09/src/no-boolean-default_v16.vue:3:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	18
+only veslint	g09/src/no-reserved-component-names_i2283.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2306.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2335.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2367.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2406.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2424.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2431.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2450.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2467.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2483.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2524.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2545.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2546.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2578.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2590.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2591.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2607.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-component-names_i2628.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g09/src/no-reserved-keys_i8.vue:3:9	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	20
+only veslint	g09/src/no-restricted-component-names_i10.vue:3:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	20
+only veslint	g09/src/no-restricted-component-names_i3.vue:3:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	20
+only veslint	g09/src/no-shadow-native-events_i17.vue:4:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	4	40
+only veslint	g09/src/no-shadow-native-events_i17.vue:4:20	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	4	31
+only veslint	g09/src/no-shadow-native-events_i17.vue:5:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	5	11
+only veslint	g09/src/no-shadow-native-events_i17.vue:6:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	6	11
+only veslint	g09/src/no-shadow-native-events_v33.vue:6:20	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	6	31
+only veslint	g09/src/no-shadow-native-events_v33.vue:7:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	7	11
+only veslint	g09/src/no-unused-emit-declarations_i15.vue:3:9	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	20
+only veslint	g09/src/no-unused-properties_v136.vue:9:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	9	18
+only veslint	g13/src/match-component-file-name_v47.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-dupe-keys_i26.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	48
+only veslint	g13/src/no-dupe-keys_i26.vue:3:21	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	32
+only veslint	g13/src/no-dupe-keys_i26.vue:4:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	4	28
+only veslint	g13/src/no-dupe-keys_v25.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	52
+only veslint	g13/src/no-dupe-keys_v25.vue:3:25	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	36
+only veslint	g13/src/no-dupe-keys_v26.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	61
+only veslint	g13/src/no-dupe-keys_v26.vue:3:34	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	45
+only veslint	g13/src/no-dupe-keys_v32.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	49
+only veslint	g13/src/no-dupe-keys_v32.vue:3:21	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	32
+only veslint	g13/src/no-dupe-keys_v32.vue:4:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	4	34
+only veslint	g13/src/no-dupe-keys_v32.vue:4:21	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	4	32
+only veslint	g13/src/no-dupe-keys_v32.vue:5:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	5	44
+only veslint	g13/src/no-mutating-props_i19.vue:3:15	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	5	11
+only veslint	g13/src/no-mutating-props_i19.vue:3:25	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	36
+only veslint	g13/src/no-mutating-props_i19.vue:6:15	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .value on a type that cannot be resolved.	end	6	20
+only veslint	g13/src/no-mutating-props_i19.vue:6:9	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `++` operator. Its type could not be resolved.	end	6	20
+only veslint	g13/src/no-props-shadow_v1.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	51
+only veslint	g13/src/no-props-shadow_v1.vue:3:23	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	34
+only veslint	g13/src/no-required-prop-with-default_v11.vue:3:17	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	7	13
+only veslint	g13/src/no-required-prop-with-default_v11.vue:3:34	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	45
+only veslint	g13/src/no-reserved-component-names_i2282.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2290.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2292.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2295.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2311.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2324.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2332.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2334.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2337.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2352.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2360.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2365.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2388.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2392.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2395.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2411.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2440.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2464.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2494.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2498.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2501.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2541.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2544.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2571.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2581.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2585.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2598.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2613.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2622.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2623.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2632.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2636.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-reserved-component-names_i2640.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-restricted-component-names_i8.vue:3:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	20
+only veslint	g13/src/no-restricted-component-names_v2.vue:3:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	20
+only veslint	g13/src/no-restricted-component-options_i5.vue:1:26	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	1	39
+only veslint	g13/src/no-restricted-props_i15.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	57
+only veslint	g13/src/no-restricted-props_i15.vue:3:31	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	42
+only veslint	g13/src/no-setup-props-reactivity-loss_v17.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	50
+only veslint	g13/src/no-setup-props-reactivity-loss_v17.vue:3:23	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	34
+only veslint	g13/src/no-shadow-native-events_v41.vue:3:13	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	3	58
+only veslint	g13/src/no-shadow-native-events_v41.vue:3:20	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	31
+only veslint	g13/src/no-shadow-native-events_v41.vue:4:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	4	11
+only veslint	g13/src/no-shadow-native-events_v41.vue:5:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	5	11
+only veslint	g13/src/no-undef-components_i5.vue:3:7	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	3	20
+#
+# `type a = a.b` in one component, and `a` in others: TypeScript 7 takes it as circular and gives `any`,
+# as both compilers do with `type a = a`; for TypeScript 6 it is the error type of `b`. The same in .ts
+# files.
+only eslint	g08/src/script-indent_i207.vue:13:13	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	13	14
+only eslint	g08/src/script-indent_i207.vue:16:1	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	16	2
+only eslint	g08/src/script-indent_i207.vue:20:15	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	20	16
+only eslint	g08/src/script-indent_i207.vue:23:3	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	23	4
+only eslint	g08/src/script-indent_i207.vue:4:1	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	4	2
+only eslint	g08/src/script-indent_i207.vue:9:3	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	9	4
+only eslint	g08/src/script-indent_v174.vue:3:10	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	3	11
+only eslint	g08/src/script-indent_v174.vue:6:12	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	6	13
+only eslint	g08/src/script-indent_v174.vue:9:10	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	9	11
+only eslint	g08/src/script-indent_v248.vue:13:3	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this intersection type.	end	13	4
+only eslint	g08/src/script-indent_v248.vue:18:3	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this intersection type.	end	18	4
+only eslint	g08/src/script-indent_v248.vue:24:5	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this intersection type.	end	26	6
+only eslint	g08/src/script-indent_v248.vue:24:5	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	24	6
+only eslint	g08/src/script-indent_v248.vue:4:3	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	4	4
+only eslint	g08/src/script-indent_v248.vue:9:3	@typescript-eslint/no-redundant-type-constituents	errorTypeOverrides	'b' is an 'error' type that acts as 'any' and overrides all other types in this union type.	end	9	4
+only veslint	g08/src/script-indent_i207.vue:13:13	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	13	14
+only veslint	g08/src/script-indent_i207.vue:16:1	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	16	2
+only veslint	g08/src/script-indent_i207.vue:20:15	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	20	16
+only veslint	g08/src/script-indent_i207.vue:23:3	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	23	4
+only veslint	g08/src/script-indent_i207.vue:4:1	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	4	2
+only veslint	g08/src/script-indent_i207.vue:9:3	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	9	4
+only veslint	g08/src/script-indent_v174.vue:3:10	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	3	11
+only veslint	g08/src/script-indent_v174.vue:6:12	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	6	13
+only veslint	g08/src/script-indent_v174.vue:9:10	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	9	11
+only veslint	g08/src/script-indent_v248.vue:13:3	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this intersection type.	end	13	4
+only veslint	g08/src/script-indent_v248.vue:18:3	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this intersection type.	end	18	4
+only veslint	g08/src/script-indent_v248.vue:24:5	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this intersection type.	end	26	6
+only veslint	g08/src/script-indent_v248.vue:24:5	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	24	6
+only veslint	g08/src/script-indent_v248.vue:4:3	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	4	4
+only veslint	g08/src/script-indent_v248.vue:9:3	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	9	4
