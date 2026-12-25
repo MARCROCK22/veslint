@@ -1497,6 +1497,12 @@ pub const unicorn_prefer_uint8array_base64 = 'unicorn/prefer-uint8array-base64'
 pub const unicorn_prefer_uint8array_hex = 'unicorn/prefer-uint8array-hex'
 pub const unicorn_no_unsafe_buffer_conversion = 'unicorn/no-unsafe-buffer-conversion'
 pub const unicorn_require_text_decoder_streaming = 'unicorn/require-text-decoder-streaming'
+pub const no_multi_assign = 'no-multi-assign'
+pub const no_nested_ternary = 'no-nested-ternary'
+pub const no_plusplus = 'no-plusplus'
+pub const no_ternary = 'no-ternary'
+pub const no_unneeded_ternary = 'no-unneeded-ternary'
+pub const no_void = 'no-void'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2000,7 +2006,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_invalid_intl_options, unicorn_no_invalid_temporal_arithmetic, unicorn_prefer_temporal,
 	unicorn_prefer_temporal_conversion, unicorn_prefer_uint8array_base64,
 	unicorn_prefer_uint8array_hex, unicorn_no_unsafe_buffer_conversion,
-	unicorn_require_text_decoder_streaming]
+	unicorn_require_text_decoder_streaming, no_multi_assign, no_nested_ternary, no_plusplus, no_ternary,
+	no_unneeded_ternary, no_void]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2404,7 +2411,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_filename_case, unicorn_max_nested_calls, unicorn_no_negated_comparison,
 	unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches,
 	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
-	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming]
+	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming,
+	no_multi_assign, no_nested_ternary, no_plusplus, no_ternary, no_unneeded_ternary, no_void]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3909,6 +3917,12 @@ pub const default_options = {
 	unicorn_prefer_uint8array_hex:                          '[{"checkBufferDecoding":true}]'
 	unicorn_no_unsafe_buffer_conversion:                    '[]'
 	unicorn_require_text_decoder_streaming:                 '[]'
+	no_multi_assign:                                        '[{"ignoreNonDeclaration": false}]'
+	no_nested_ternary:                                      '[]'
+	no_plusplus:                                            '[{"allowForLoopAfterthoughts": false}]'
+	no_ternary:                                             '[]'
+	no_unneeded_ternary:                                    '[{"defaultAssignment": true}]'
+	no_void:                                                '[{"allowAsStatement": false}]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5623,6 +5637,12 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_uint8array_hex { uu8h_messages }
 		unicorn_no_unsafe_buffer_conversion { unubuf_messages }
 		unicorn_require_text_decoder_streaming { urtds_messages }
+		no_multi_assign { nmas_messages }
+		no_nested_ternary { nntr_messages }
+		no_plusplus { npp_messages }
+		no_ternary { ntrn_messages }
+		no_unneeded_ternary { nunt_messages }
+		no_void { nvoid_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -10410,6 +10430,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_require_text_decoder_streaming {
 			return c.lint_unicorn_require_text_decoder_streaming(root, abs_path, mut stats)!
+		}
+		no_multi_assign {
+			return c.lint_no_multi_assign(root, abs_path, mut stats)!
+		}
+		no_nested_ternary {
+			return c.lint_no_nested_ternary(root, abs_path, mut stats)!
+		}
+		no_plusplus {
+			return c.lint_no_plusplus(root, abs_path, mut stats)!
+		}
+		no_ternary {
+			return c.lint_no_ternary(root, abs_path, mut stats)!
+		}
+		no_unneeded_ternary {
+			return c.lint_no_unneeded_ternary(root, abs_path, mut stats)!
+		}
+		no_void {
+			return c.lint_no_void(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

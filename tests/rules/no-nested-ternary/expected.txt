@@ -1,0 +1,11 @@
+tests/rules/no-nested-ternary/cases.ts:3:13	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.
+tests/rules/no-nested-ternary/cases.ts:4:13	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.
+tests/rules/no-nested-ternary/cases.ts:5:15	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.
+tests/rules/no-nested-ternary/cases.ts:6:14	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.
+tests/rules/no-nested-ternary/cases.ts:6:22	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.
+tests/rules/no-nested-ternary/svelte/cases.svelte:3:16	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.
+tests/rules/no-nested-ternary/svelte/cases.svelte:5:11	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.
+tests/rules/no-nested-ternary/svelte/cases.svelte:5:46	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.
+tests/rules/no-nested-ternary/svelte/cases.svelte:5:81	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.
+tests/rules/no-nested-ternary/svelte/cases.svelte:6:6	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.
+tests/rules/no-nested-ternary/vue/cases.vue:3:14	no-nested-ternary	noNestedTernary	Do not nest ternary expressions.

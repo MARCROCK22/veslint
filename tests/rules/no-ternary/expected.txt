@@ -1,0 +1,16 @@
+tests/rules/no-ternary/cases.ts:2:13	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/cases.ts:3:13	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/cases.ts:3:21	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/cases.ts:4:16	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/cases.ts:5:17	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/cases.ts:7:7	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/cases.ts:10:5	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/cases.ts:10:24	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/cases.ts:11:27	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/svelte/cases.svelte:3:16	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/svelte/cases.svelte:5:11	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/svelte/cases.svelte:5:33	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/svelte/cases.svelte:6:8	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/svelte/cases.svelte:6:31	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/svelte/cases.svelte:7:9	no-ternary	noTernaryOperator	Ternary operator used.
+tests/rules/no-ternary/vue/cases.vue:3:14	no-ternary	noTernaryOperator	Ternary operator used.
