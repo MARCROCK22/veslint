@@ -23,6 +23,8 @@ fn (mut c Checker) lint_unicorn_no_useless_override(root C.vt_node, abs_path str
 		abs_path: abs_path
 		stats:    unsafe { &stats }
 	}
+	// isTypeScriptFile, a SourceFile of ScriptKind TS or TSX, or hasTypeScriptSvelteScript.
+	is_typescript := c.is_typescript_source() || c.is_svelte()
 	for method in 0 .. t.nodes.len {
 		if t.typ(method) != .method_definition || unclasses_text(t, method, .kind) != 'method' {
 			continue
@@ -50,7 +52,7 @@ fn (mut c Checker) lint_unicorn_no_useless_override(root C.vt_node, abs_path str
 		if (name == undesc_string_key('constructor') && !is_static)
 			|| (is_static && name in [undesc_string_key('name'), undesc_string_key('length')])
 			|| c.unuo_has_other_definition(root, t, method, name)
-			|| !c.unuo_has_equivalent_signature(t, method, callee, mut types)! {
+			|| (is_typescript && !c.unuo_has_equivalent_signature(t, method, callee, mut types)!) {
 			continue
 		}
 		mut fixes := []Fix{}

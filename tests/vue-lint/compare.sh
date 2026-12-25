@@ -13,6 +13,8 @@
 #   VUE_LINT_PROJECT=1 tests/vue-lint/compare.sh # parserOptions.project, on the groups only (a
 #                                                # program per project of one SFC is too much
 #                                                # memory for typescript-eslint): known-project.txt
+#   VUE_LINT_CORPUS=rules tests/vue-lint/compare.sh # the TypeScript cases of every rule, each as
+#                                                # the script of an SFC: known-rules.txt
 #   JOBS=2 tests/vue-lint/compare.sh /some/dir   # ESLint in 2 processes, the corpus in /some/dir
 #
 # ESLint's lines are kept in WORK under a key of the corpus, the configuration, the versions and
@@ -35,6 +37,8 @@ mode=service
 if [[ ${VUE_LINT_PROJECT:-} == 1 ]]; then
 	mode=project
 	KNOWN=$ROOT/tests/vue-lint/known-project.txt
+elif [[ ${VUE_LINT_CORPUS:-} == rules ]]; then
+	KNOWN=$ROOT/tests/vue-lint/known-rules.txt
 fi
 for needed in "$ESLINT_PACKAGE" build/upstream/vue-deps/node_modules/vue-eslint-parser build/upstream/seyfert/node_modules; do
 	[[ -e $needed ]] || { echo "missing $needed (see the header of $0)" >&2; exit 2; }

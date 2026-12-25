@@ -1,0 +1,1 @@
+[{"foo":1,"foo.bar":{"min":1,"max":2},"new Foo":[1,3],"*.baz":{"min":2},"this.qux":0,"parseInt":1,"new *.Deep":{"max":1},"a.*.c":2,"two":[1,2],"any":{"max":2},"anything":{"min":0}}]

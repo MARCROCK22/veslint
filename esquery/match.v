@@ -163,8 +163,8 @@ fn in_path(t &estree.EsTree, node int, current JVal, path []string, from int) bo
 			}
 			return false
 		}
-		if field.kind == .range {
-			// An array of two numbers, none of which leads to a node.
+		if field.kind in [.range, .strings] {
+			// An array of two numbers, or of strings, none of which leads to a node.
 			return false
 		}
 		cur = field

@@ -1,6 +1,5 @@
 module rules
 
-import esquery
 import estree
 import json2
 import jsregexp
@@ -51,7 +50,6 @@ struct PfMessageIds {
 // (context.settings); the reports go to `findings`.
 @[heap]
 struct PfContext {
-	checker  &Checker
 	t        &estree.EsTree
 	tokens   &SourceTokens
 	src      string
@@ -59,6 +57,7 @@ struct PfContext {
 	options  []json2.Any
 	settings map[string]json2.Any
 mut:
+	checker             &Checker
 	disabled_lines_done bool
 	disabled_lines      map[int]bool
 	findings            []Finding
@@ -1857,7 +1856,7 @@ fn pf_without_invalid_newlines(value string) string {
 
 // pf_matched_ast_selectors ports what buildAstListeners collects: for each node of those types,
 // the `useConfigurationIf.matchesAstSelector` of the options that match it.
-fn (ctx &PfContext) pf_matched_ast_selectors(node_types []estree.NodeType) !map[int][]string {
+fn (mut ctx PfContext) pf_matched_ast_selectors(node_types []estree.NodeType) !map[int][]string {
 	mut selectors := []string{}
 	for option in ctx.options {
 		if option is map[string]json2.Any {
@@ -1873,7 +1872,7 @@ fn (ctx &PfContext) pf_matched_ast_selectors(node_types []estree.NodeType) !map[
 	if selectors.len == 0 {
 		return out
 	}
-	for m in esquery.run(ctx.t, selectors)! {
+	for m in ctx.checker.selector_matches(ctx.t, selectors)! {
 		if ctx.t.typ(m.node) !in node_types {
 			continue
 		}

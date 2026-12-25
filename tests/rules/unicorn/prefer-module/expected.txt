@@ -35,3 +35,4 @@ tests/rules/unicorn/prefer-module/cases.ts:44:18	unicorn/prefer-module	error/ide
 tests/rules/unicorn/prefer-module/commas/cases.ts:3:14	unicorn/prefer-module	error/identifier	Do not use "require".
 tests/rules/unicorn/prefer-module/commas/cases.ts:4:18	unicorn/prefer-module	error/identifier	Do not use "require".
 tests/rules/unicorn/prefer-module/commas/cases.ts:5:1	unicorn/prefer-module	error/identifier	Do not use "require".
+tests/rules/unicorn/prefer-module/svelte-directive/cases.svelte:2:3	unicorn/prefer-module	error/use-strict-directive	Do not use "use strict" directive.

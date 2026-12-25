@@ -1395,6 +1395,22 @@ pub const unicorn_prefer_iterator_to_array_at_end = 'unicorn/prefer-iterator-to-
 pub const unicorn_prefer_iterator_zip = 'unicorn/prefer-iterator-zip'
 pub const unicorn_no_unused_iterator_helper = 'unicorn/no-unused-iterator-helper'
 pub const unicorn_prefer_object_iterable_methods = 'unicorn/prefer-object-iterable-methods'
+pub const unicorn_consistent_function_style = 'unicorn/consistent-function-style'
+pub const unicorn_default_export_style = 'unicorn/default-export-style'
+pub const unicorn_prefer_short_arrow_method = 'unicorn/prefer-short-arrow-method'
+pub const unicorn_consistent_arrow_return_style = 'unicorn/consistent-arrow-return-style'
+pub const unicorn_no_repeated_call_wrappers = 'unicorn/no-repeated-call-wrappers'
+pub const unicorn_no_uncalled_method = 'unicorn/no-uncalled-method'
+pub const unicorn_no_useless_recursion = 'unicorn/no-useless-recursion'
+pub const unicorn_prefer_block_statement_over_iife = 'unicorn/prefer-block-statement-over-iife'
+pub const unicorn_try_complexity = 'unicorn/try-complexity'
+pub const unicorn_prefer_optional_catch_binding = 'unicorn/prefer-optional-catch-binding'
+pub const unicorn_consistent_tuple_labels = 'unicorn/consistent-tuple-labels'
+pub const unicorn_no_invalid_argument_count = 'unicorn/no-invalid-argument-count'
+pub const unicorn_prefer_options_parameter = 'unicorn/prefer-options-parameter'
+pub const unicorn_no_object_as_default_parameter = 'unicorn/no-object-as-default-parameter'
+pub const unicorn_no_unnecessary_parameters = 'unicorn/no-unnecessary-parameters'
+pub const unicorn_no_unnecessary_default_arguments = 'unicorn/no-unnecessary-default-arguments'
 pub const unicorn_no_unnecessary_boolean_comparison = 'unicorn/no-unnecessary-boolean-comparison'
 pub const unicorn_no_useless_coercion = 'unicorn/no-useless-coercion'
 pub const unicorn_no_useless_logical_operand = 'unicorn/no-useless-logical-operand'
@@ -1411,6 +1427,8 @@ pub const unicorn_prefer_boolean_return = 'unicorn/prefer-boolean-return'
 pub const unicorn_no_impossible_length_comparison = 'unicorn/no-impossible-length-comparison'
 pub const unicorn_no_constant_zero_expression = 'unicorn/no-constant-zero-expression'
 pub const unicorn_consistent_optional_chaining = 'unicorn/consistent-optional-chaining'
+pub const unicorn_no_null = 'unicorn/no-null'
+pub const unicorn_no_useless_boolean_cast = 'unicorn/no-useless-boolean-cast'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1871,14 +1889,13 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_iterator_helpers, unicorn_prefer_iterator_to_array,
 	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_iterator_zip,
 	unicorn_no_unused_iterator_helper, unicorn_prefer_object_iterable_methods,
-	unicorn_no_unnecessary_boolean_comparison, unicorn_no_useless_coercion,
-	unicorn_no_useless_logical_operand, unicorn_prefer_simplified_conditions,
-	unicorn_no_negated_comparison, unicorn_no_double_comparison, unicorn_no_chained_comparison,
-	unicorn_no_subtraction_comparison, unicorn_no_redundant_comparison,
-	unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches,
-	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
-	unicorn_no_impossible_length_comparison, unicorn_no_constant_zero_expression,
-	unicorn_consistent_optional_chaining]
+	unicorn_consistent_function_style, unicorn_default_export_style, unicorn_prefer_short_arrow_method,
+	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
+	unicorn_no_uncalled_method, unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife,
+	unicorn_try_complexity, unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
+	unicorn_no_invalid_argument_count, unicorn_prefer_options_parameter,
+	unicorn_no_object_as_default_parameter, unicorn_no_unnecessary_parameters,
+	unicorn_no_unnecessary_default_arguments, unicorn_no_unnecessary_boolean_comparison, unicorn_no_useless_coercion, unicorn_no_useless_logical_operand, unicorn_prefer_simplified_conditions, unicorn_no_negated_comparison, unicorn_no_double_comparison, unicorn_no_chained_comparison, unicorn_no_subtraction_comparison, unicorn_no_redundant_comparison, unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches, unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return, unicorn_no_impossible_length_comparison, unicorn_no_constant_zero_expression, unicorn_consistent_optional_chaining, unicorn_no_null, unicorn_no_useless_boolean_cast]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2257,9 +2274,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
 	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_to_array,
 	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_object_iterable_methods,
-	unicorn_no_negated_comparison, unicorn_no_duplicate_logical_operands,
-	unicorn_no_duplicate_if_branches, unicorn_prefer_hoisting_branch_code,
-	unicorn_prefer_boolean_return, unicorn_consistent_optional_chaining]
+	unicorn_consistent_function_style, unicorn_default_export_style, unicorn_prefer_short_arrow_method,
+	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
+	unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
+	unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
+	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter, unicorn_no_negated_comparison, unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches, unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return, unicorn_consistent_optional_chaining]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3662,22 +3681,40 @@ pub const default_options = {
 	unicorn_prefer_iterator_zip:                            '[]'
 	unicorn_no_unused_iterator_helper:                      '[]'
 	unicorn_prefer_object_iterable_methods:                 '[]'
-	unicorn_no_unnecessary_boolean_comparison:              '[]'
-	unicorn_no_useless_coercion:                            '[]'
-	unicorn_no_useless_logical_operand:                     '[]'
-	unicorn_prefer_simplified_conditions:                   '[{"negatedConditions":"simplify"}]'
-	unicorn_no_negated_comparison:                          '[{"checkLogicalExpressions":false}]'
-	unicorn_no_double_comparison:                           '[]'
-	unicorn_no_chained_comparison:                          '[]'
-	unicorn_no_subtraction_comparison:                      '[]'
-	unicorn_no_redundant_comparison:                        '[]'
-	unicorn_no_duplicate_logical_operands:                  '[]'
-	unicorn_no_duplicate_if_branches:                       '[]'
-	unicorn_prefer_hoisting_branch_code:                    '[]'
-	unicorn_prefer_boolean_return:                          '[]'
-	unicorn_no_impossible_length_comparison:                '[]'
-	unicorn_no_constant_zero_expression:                    '[]'
-	unicorn_consistent_optional_chaining:                   '[]'
+	unicorn_consistent_function_style:                      '[{"default":"ignore","namedFunctions":"ignore","namedExports":"ignore","callbacks":"ignore","objectProperties":"ignore","reassignedVariables":"ignore","typedVariables":"ignore"}]'
+	unicorn_default_export_style:                           '[{"functions":"inline","classes":"inline"}]'
+	unicorn_prefer_short_arrow_method:                      '["always"]'
+	unicorn_consistent_arrow_return_style:                  '[]'
+	unicorn_no_repeated_call_wrappers:                      '[]'
+	unicorn_no_uncalled_method:                             '[]'
+	unicorn_no_useless_recursion:                           '[]'
+	unicorn_prefer_block_statement_over_iife:               '[]'
+	unicorn_try_complexity:                                 '[{"max":1}]'
+	unicorn_prefer_optional_catch_binding:                  '[]'
+	unicorn_consistent_tuple_labels:                        '[]'
+	unicorn_no_invalid_argument_count:                      '[{}]'
+	unicorn_prefer_options_parameter:                       '[{"checkWithoutOptionsObject":false}]'
+	unicorn_no_object_as_default_parameter:                 '[]'
+	unicorn_no_unnecessary_parameters:                      '[{"minimumCallCount":2}]'
+	unicorn_no_unnecessary_default_arguments:               '[]'
+	unicorn_no_unnecessary_boolean_comparison: '[]'
+	unicorn_no_useless_coercion: '[]'
+	unicorn_no_useless_logical_operand: '[]'
+	unicorn_prefer_simplified_conditions: '[{"negatedConditions":"simplify"}]'
+	unicorn_no_negated_comparison: '[{"checkLogicalExpressions":false}]'
+	unicorn_no_double_comparison: '[]'
+	unicorn_no_chained_comparison: '[]'
+	unicorn_no_subtraction_comparison: '[]'
+	unicorn_no_redundant_comparison: '[]'
+	unicorn_no_duplicate_logical_operands: '[]'
+	unicorn_no_duplicate_if_branches: '[]'
+	unicorn_prefer_hoisting_branch_code: '[]'
+	unicorn_prefer_boolean_return: '[]'
+	unicorn_no_impossible_length_comparison: '[]'
+	unicorn_no_constant_zero_expression: '[]'
+	unicorn_consistent_optional_chaining: '[]'
+	unicorn_no_null: '[{"checkArguments":true,"checkStrictEquality":false}]'
+	unicorn_no_useless_boolean_cast: '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5287,6 +5324,22 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_iterator_zip { upiterzip_messages }
 		unicorn_no_unused_iterator_helper { ununusediter_messages }
 		unicorn_prefer_object_iterable_methods { upobjiter_messages }
+		unicorn_consistent_function_style { ucfst_messages }
+		unicorn_default_export_style { udes_messages }
+		unicorn_prefer_short_arrow_method { upsam_messages }
+		unicorn_consistent_arrow_return_style { ucars_messages }
+		unicorn_no_repeated_call_wrappers { unrcw_messages }
+		unicorn_no_uncalled_method { unucalled_messages }
+		unicorn_no_useless_recursion { unurec_messages }
+		unicorn_prefer_block_statement_over_iife { upbsi_messages }
+		unicorn_try_complexity { utryc_messages }
+		unicorn_prefer_optional_catch_binding { upocb_messages }
+		unicorn_consistent_tuple_labels { uctl_messages }
+		unicorn_no_invalid_argument_count { uniac_messages }
+		unicorn_prefer_options_parameter { upopp_messages }
+		unicorn_no_object_as_default_parameter { unoadp_messages }
+		unicorn_no_unnecessary_parameters { unparams_messages }
+		unicorn_no_unnecessary_default_arguments { unuda_messages }
 		unicorn_no_unnecessary_boolean_comparison { unnubc_messages }
 		unicorn_no_useless_coercion { unnuco_messages }
 		unicorn_no_useless_logical_operand { unnulo_messages }
@@ -5303,6 +5356,8 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_impossible_length_comparison { unnilc_messages }
 		unicorn_no_constant_zero_expression { unncze_messages }
 		unicorn_consistent_optional_chaining { uncoc_messages }
+		unicorn_no_null { unnull_messages }
+		unicorn_no_useless_boolean_cast { unnubca_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9785,6 +9840,54 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		unicorn_prefer_object_iterable_methods {
 			return c.lint_unicorn_prefer_object_iterable_methods(root, abs_path, mut stats)!
 		}
+		unicorn_consistent_function_style {
+			return c.lint_unicorn_consistent_function_style(root, abs_path, mut stats)!
+		}
+		unicorn_default_export_style {
+			return c.lint_unicorn_default_export_style(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_short_arrow_method {
+			return c.lint_unicorn_prefer_short_arrow_method(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_arrow_return_style {
+			return c.lint_unicorn_consistent_arrow_return_style(root, abs_path, mut stats)!
+		}
+		unicorn_no_repeated_call_wrappers {
+			return c.lint_unicorn_no_repeated_call_wrappers(root, abs_path, mut stats)!
+		}
+		unicorn_no_uncalled_method {
+			return c.lint_unicorn_no_uncalled_method(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_recursion {
+			return c.lint_unicorn_no_useless_recursion(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_block_statement_over_iife {
+			return c.lint_unicorn_prefer_block_statement_over_iife(root, abs_path, mut stats)!
+		}
+		unicorn_try_complexity {
+			return c.lint_unicorn_try_complexity(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_optional_catch_binding {
+			return c.lint_unicorn_prefer_optional_catch_binding(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_tuple_labels {
+			return c.lint_unicorn_consistent_tuple_labels(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_argument_count {
+			return c.lint_unicorn_no_invalid_argument_count(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_options_parameter {
+			return c.lint_unicorn_prefer_options_parameter(root, abs_path, mut stats)!
+		}
+		unicorn_no_object_as_default_parameter {
+			return c.lint_unicorn_no_object_as_default_parameter(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_parameters {
+			return c.lint_unicorn_no_unnecessary_parameters(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_default_arguments {
+			return c.lint_unicorn_no_unnecessary_default_arguments(root, abs_path, mut stats)!
+		}
 		unicorn_no_unnecessary_boolean_comparison {
 			return c.lint_unicorn_no_unnecessary_boolean_comparison(root, abs_path, mut stats)!
 		}
@@ -9833,6 +9936,12 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		unicorn_consistent_optional_chaining {
 			return c.lint_unicorn_consistent_optional_chaining(root, abs_path, mut stats)!
 		}
+		unicorn_no_null {
+			return c.lint_unicorn_no_null(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_boolean_cast {
+			return c.lint_unicorn_no_useless_boolean_cast(root, abs_path, mut stats)!
+		}
 		else { return error('unknown rule: ${rule}') }
 	}
 }
@@ -9856,6 +9965,8 @@ mut:
 	no_unchecked_indexed_access             bool   // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
 	no_property_access_from_index_signature bool   // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
 	exact_optional_property_types           bool   // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
+	check_js                                bool   // `checkJs` of the project
+	project_of_one_file                     bool   // the project has one root file (is_ts_script_kind)
 	decorator_metadata                      bool   // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
 	project                                 u64    // the project's handle, which the requests take
 	project_id                              string // its id: the path of its tsconfig
@@ -10093,6 +10204,8 @@ pub fn new_checker(client &Client, snapshot int, project tsgo.ProjectResponse) !
 		no_unchecked_indexed_access:             options.no_unchecked_indexed_access_enabled()
 		no_property_access_from_index_signature: options.no_property_access_from_index_signature_enabled()
 		exact_optional_property_types:           options.exact_optional_property_types_enabled()
+		check_js:                                options.check_js or { false }
+		project_of_one_file:                     project.parsed_command_line.file_names.len == 1
 		decorator_metadata:                      (options.experimental_decorators or { false })
 			&& (options.emit_decorator_metadata or { false })
 		scope_project:                           new_scope_project(options)

@@ -302,6 +302,14 @@ fn (c &Checker) es_binding_end(n C.vt_node) int {
 	if typ := node_field(parent, 'type') {
 		return c.es_end(typ)
 	}
+	if node_kind(parent) == 'optional_parameter' {
+		// `x?`: the token after the name.
+		for child in children(parent) {
+			if node_kind(child) == '?' {
+				return node_end(child)
+			}
+		}
+	}
 	return c.es_end(n)
 }
 
@@ -1215,13 +1223,14 @@ fn (mut c Checker) es_declared_variables(root C.vt_node, n C.vt_node) []int {
 
 // es_modifying_references ports getModifyingReferences: the writes that are not the initializer,
 // one per identifier (a destructuring default writes it twice). It asks `init === false`: the
-// reference of a .svelte's bind: directive, whose `init` is undefined, is not one.
+// reference of a .svelte's bind: directive, whose `init` is undefined, is not one, nor is that of a
+// prop, whose `init` is null.
 fn es_modifying_references(tree &ScopeTree, v int) []int {
 	mut out := []int{}
 	references := tree.variables[v].references
 	for i, r in references {
 		reference := tree.references[r]
-		if reference.init || !reference.write || reference.svelte_bind {
+		if reference.init || !reference.write || reference.svelte_bind || reference.virtual {
 			continue
 		}
 		if i > 0 && node_key(tree.references[references[i - 1]].identifier) == node_key(reference.identifier) {

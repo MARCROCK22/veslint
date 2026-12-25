@@ -4,3 +4,16 @@ tests/rules/no-restricted-syntax/selectors/cases.ts:7:10	no-restricted-syntax	re
 tests/rules/no-restricted-syntax/selectors/cases.ts:8:3	no-restricted-syntax	restrictedSyntax	Do not use eval.
 tests/rules/no-restricted-syntax/selectors/cases.ts:10:31	no-restricted-syntax	restrictedSyntax	Using 'ConditionalExpression > Literal.consequent' is not allowed.
 tests/rules/no-restricted-syntax/selectors/cases.ts:13:10	no-restricted-syntax	restrictedSyntax	Using 'FunctionDeclaration:has(CallExpression) > Identifier.id' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:5:2	no-restricted-syntax	restrictedSyntax	Using 'SvelteScriptElement > ExpressionStatement' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:8:9	no-restricted-syntax	restrictedSyntax	Using 'SvelteDirectiveKey[modifiers.length=1]' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:9:9	no-restricted-syntax	restrictedSyntax	Using 'SvelteDirectiveKey[modifiers.1="preventDefault"]' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:10:9	no-restricted-syntax	restrictedSyntax	Do not capture once.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:12:8	no-restricted-syntax	restrictedSyntax	Using 'SvelteDirectiveKey[modifiers.length=0][name.name="value"]' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:12:26	no-restricted-syntax	restrictedSyntax	Using 'SvelteElement[startTag.selfClosing=true] > SvelteStartTag > SvelteAttribute' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:13:8	no-restricted-syntax	restrictedSyntax	Using 'SvelteElement[startTag.selfClosing=true] > SvelteStartTag > SvelteAttribute' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:13:20	no-restricted-syntax	restrictedSyntax	Using 'SvelteElement[startTag.selfClosing=true] > SvelteStartTag > SvelteAttribute' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:14:4	no-restricted-syntax	restrictedSyntax	Using 'SvelteMustacheTag[kind="raw"]' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:15:8	no-restricted-syntax	restrictedSyntax	Using 'SvelteEachBlock[else!=null] Identifier' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:15:17	no-restricted-syntax	restrictedSyntax	Using 'SvelteEachBlock[else!=null] Identifier' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:15:26	no-restricted-syntax	restrictedSyntax	Using 'SvelteEachBlock[else!=null] Identifier' is not allowed.
+tests/rules/no-restricted-syntax/svelte/cases.svelte:15:43	no-restricted-syntax	restrictedSyntax	Using 'SvelteEachBlock[else!=null] Identifier' is not allowed.
