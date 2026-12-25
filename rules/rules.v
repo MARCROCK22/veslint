@@ -1416,6 +1416,11 @@ pub const unicorn_prefer_single_object_destructuring = 'unicorn/prefer-single-ob
 pub const unicorn_prefer_object_destructuring_defaults = 'unicorn/prefer-object-destructuring-defaults'
 pub const unicorn_no_unreadable_object_destructuring = 'unicorn/no-unreadable-object-destructuring'
 pub const unicorn_consistent_conditional_object_spread = 'unicorn/consistent-conditional-object-spread'
+pub const unicorn_require_spread_parentheses = 'unicorn/require-spread-parentheses'
+pub const unicorn_no_unreadable_new_expression = 'unicorn/no-unreadable-new-expression'
+pub const unicorn_no_unsafe_property_key = 'unicorn/no-unsafe-property-key'
+pub const unicorn_prefer_type_literal_last = 'unicorn/prefer-type-literal-last'
+pub const unicorn_prefer_regexp_exec = 'unicorn/prefer-regexp-exec'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1884,7 +1889,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_object_as_default_parameter, unicorn_no_unnecessary_parameters,
 	unicorn_no_unnecessary_default_arguments, unicorn_consistent_destructuring,
 	unicorn_prefer_single_object_destructuring, unicorn_prefer_object_destructuring_defaults,
-	unicorn_no_unreadable_object_destructuring, unicorn_consistent_conditional_object_spread]
+	unicorn_no_unreadable_object_destructuring, unicorn_consistent_conditional_object_spread,
+	unicorn_require_spread_parentheses, unicorn_no_unreadable_new_expression,
+	unicorn_no_unsafe_property_key, unicorn_prefer_type_literal_last, unicorn_prefer_regexp_exec]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2270,7 +2277,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter,
 	unicorn_consistent_destructuring, unicorn_prefer_single_object_destructuring,
 	unicorn_prefer_object_destructuring_defaults, unicorn_no_unreadable_object_destructuring,
-	unicorn_consistent_conditional_object_spread]
+	unicorn_consistent_conditional_object_spread, unicorn_require_spread_parentheses,
+	unicorn_no_unreadable_new_expression, unicorn_prefer_type_literal_last]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3694,6 +3702,11 @@ pub const default_options = {
 	unicorn_prefer_object_destructuring_defaults:           '[]'
 	unicorn_no_unreadable_object_destructuring:             '[]'
 	unicorn_consistent_conditional_object_spread:           '["logical"]'
+	unicorn_require_spread_parentheses:                     '[]'
+	unicorn_no_unreadable_new_expression:                   '[]'
+	unicorn_no_unsafe_property_key:                         '[]'
+	unicorn_prefer_type_literal_last:                       '[]'
+	unicorn_prefer_regexp_exec:                             '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5324,6 +5337,11 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_object_destructuring_defaults { upodd_messages }
 		unicorn_no_unreadable_object_destructuring { unuod_messages }
 		unicorn_consistent_conditional_object_spread { unccos_messages }
+		unicorn_require_spread_parentheses { unrsp_messages }
+		unicorn_no_unreadable_new_expression { ununew_messages }
+		unicorn_no_unsafe_property_key { ununspk_messages }
+		unicorn_prefer_type_literal_last { uptll_messages }
+		unicorn_prefer_regexp_exec { uprexec_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9868,6 +9886,21 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_consistent_conditional_object_spread {
 			return c.lint_unicorn_consistent_conditional_object_spread(root, abs_path, mut stats)!
+		}
+		unicorn_require_spread_parentheses {
+			return c.lint_unicorn_require_spread_parentheses(root, abs_path, mut stats)!
+		}
+		unicorn_no_unreadable_new_expression {
+			return c.lint_unicorn_no_unreadable_new_expression(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_property_key {
+			return c.lint_unicorn_no_unsafe_property_key(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_type_literal_last {
+			return c.lint_unicorn_prefer_type_literal_last(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_regexp_exec {
+			return c.lint_unicorn_prefer_regexp_exec(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
