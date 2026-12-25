@@ -1401,6 +1401,12 @@ pub const unicorn_logical_assignment_operators = 'unicorn/logical-assignment-ope
 pub const unicorn_operator_assignment = 'unicorn/operator-assignment'
 pub const unicorn_no_misrefactored_assignment = 'unicorn/no-misrefactored-assignment'
 pub const unicorn_no_useless_compound_assignment = 'unicorn/no-useless-compound-assignment'
+pub const unicorn_no_xor_as_exponentiation = 'unicorn/no-xor-as-exponentiation'
+pub const unicorn_no_accidental_bitwise_operator = 'unicorn/no-accidental-bitwise-operator'
+pub const unicorn_prefer_unary_minus = 'unicorn/prefer-unary-minus'
+pub const unicorn_prefer_math_abs = 'unicorn/prefer-math-abs'
+pub const unicorn_prefer_math_constants = 'unicorn/prefer-math-constants'
+pub const unicorn_prefer_global_number_constants = 'unicorn/prefer-global-number-constants'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1860,7 +1866,7 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_concat,
 	unicorn_prefer_iterator_helpers, unicorn_prefer_iterator_to_array,
 	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_iterator_zip,
-	unicorn_no_unused_iterator_helper, unicorn_prefer_object_iterable_methods, unicorn_no_unnecessary_nested_ternary, unicorn_prefer_minimal_ternary, unicorn_logical_assignment_operators, unicorn_operator_assignment, unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment]
+	unicorn_no_unused_iterator_helper, unicorn_prefer_object_iterable_methods, unicorn_no_unnecessary_nested_ternary, unicorn_prefer_minimal_ternary, unicorn_logical_assignment_operators, unicorn_operator_assignment, unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment, unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator, unicorn_prefer_unary_minus, unicorn_prefer_math_abs, unicorn_prefer_math_constants, unicorn_prefer_global_number_constants]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2238,7 +2244,7 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
 	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
 	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_to_array,
-	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_object_iterable_methods, unicorn_logical_assignment_operators, unicorn_operator_assignment, unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment]
+	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_object_iterable_methods, unicorn_logical_assignment_operators, unicorn_operator_assignment, unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment, unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator, unicorn_prefer_math_constants, unicorn_prefer_global_number_constants]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3647,6 +3653,12 @@ pub const default_options = {
 	unicorn_operator_assignment: '["always"]'
 	unicorn_no_misrefactored_assignment: '[]'
 	unicorn_no_useless_compound_assignment: '[]'
+	unicorn_no_xor_as_exponentiation: '[]'
+	unicorn_no_accidental_bitwise_operator: '[]'
+	unicorn_prefer_unary_minus: '[]'
+	unicorn_prefer_math_abs: '[]'
+	unicorn_prefer_math_constants: '[]'
+	unicorn_prefer_global_number_constants: '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5262,6 +5274,12 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_operator_assignment { unoa_messages }
 		unicorn_no_misrefactored_assignment { unmra_messages }
 		unicorn_no_useless_compound_assignment { unucoa_messages }
+		unicorn_no_xor_as_exponentiation { unxae_messages }
+		unicorn_no_accidental_bitwise_operator { unabo_messages }
+		unicorn_prefer_unary_minus { uprum_messages }
+		unicorn_prefer_math_abs { uprma_messages }
+		unicorn_prefer_math_constants { upmc_messages }
+		unicorn_prefer_global_number_constants { upgnc_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9761,6 +9779,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_no_useless_compound_assignment {
 			return c.lint_unicorn_no_useless_compound_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_xor_as_exponentiation {
+			return c.lint_unicorn_no_xor_as_exponentiation(root, abs_path, mut stats)!
+		}
+		unicorn_no_accidental_bitwise_operator {
+			return c.lint_unicorn_no_accidental_bitwise_operator(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_unary_minus {
+			return c.lint_unicorn_prefer_unary_minus(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_math_abs {
+			return c.lint_unicorn_prefer_math_abs(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_math_constants {
+			return c.lint_unicorn_prefer_math_constants(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_global_number_constants {
+			return c.lint_unicorn_prefer_global_number_constants(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

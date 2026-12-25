@@ -1,0 +1,37 @@
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:1:11	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	10	20	NaN	end	1	21
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:2:11	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `Infinity` over `Number.POSITIVE_INFINITY`.	fix	32	56	Infinity	end	2	35
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:3:11	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `-Infinity` over `Number.NEGATIVE_INFINITY`.	end	3	35
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:4:12	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `Infinity` over `Number.POSITIVE_INFINITY`.	fix	105	129	Infinity	end	4	36
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:5:11	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	141	162	NaN	end	5	32
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:7:11	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	217	230	NaN	end	7	24
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:8:11	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	242	253	NaN	end	8	22
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:10:11	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	end	10	32
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:11:9	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	324	330	NaN	end	11	15
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:11:36	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `-Infinity` over `Number.NEGATIVE_INFINITY`.	end	11	56
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:12:9	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	392	403	NaN	end	12	20
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:13:20	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	435	445	NaN	end	13	30
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:15:11	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	475	480	NaN	end	15	16
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:16:14	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	495	505	NaN	end	16	24
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:17:8	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	515	525	NaN	end	17	18
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:18:2	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	528	538	NaN	end	18	12
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:19:1	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `Infinity` over `Number.POSITIVE_INFINITY`.	fix	551	575	Infinity	end	19	25
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:21:1	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	612	631	NaN	end	21	20
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:22:1	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	633	643	NaN	end	22	11
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:26:16	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	739	751	 NaN	end	26	28
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:27:10	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	762	772	NaN	end	27	20
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:30:23	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `Infinity` over `Number.POSITIVE_INFINITY`.	fix	831	855	Infinity	end	30	47
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:38:11	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	990	1000	NaN	end	38	21
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:38:23	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `Infinity` over `Number.POSITIVE_INFINITY`.	fix	1002	1026	Infinity	end	38	47
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:44:3	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	1113	1123	NaN	end	44	13
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:46:17	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	1143	1153	NaN	end	46	27
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:47:18	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	1182	1192	NaN	end	47	28
+tests/rules/unicorn/prefer-global-number-constants/cases.ts:48:7	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	1209	1219	NaN	end	48	17
+tests/rules/unicorn/prefer-global-number-constants/svelte/cases.svelte:2:24	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `Infinity` over `Number.POSITIVE_INFINITY`.	fix	49	73	Infinity	end	2	48
+tests/rules/unicorn/prefer-global-number-constants/svelte/cases.svelte:5:32	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	135	145	NaN	end	5	42
+tests/rules/unicorn/prefer-global-number-constants/svelte/cases.svelte:7:11	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	168	178	NaN	end	7	21
+tests/rules/unicorn/prefer-global-number-constants/svelte/cases.svelte:7:24	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `Infinity` over `Number.POSITIVE_INFINITY`.	fix	181	205	Infinity	end	7	48
+tests/rules/unicorn/prefer-global-number-constants/svelte/cases.svelte:8:15	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `-Infinity` over `Number.NEGATIVE_INFINITY`.	end	8	39
+tests/rules/unicorn/prefer-global-number-constants/svelte/cases.svelte:8:52	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	269	279	NaN	end	8	62
+tests/rules/unicorn/prefer-global-number-constants/vue/cases.vue:2:22	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `Infinity` over `Number.POSITIVE_INFINITY`.	fix	40	64	Infinity	end	2	46
+tests/rules/unicorn/prefer-global-number-constants/vue/cases.vue:5:25	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `NaN` over `Number.NaN`.	fix	125	135	NaN	end	5	35
+tests/rules/unicorn/prefer-global-number-constants/vue/cases.vue:6:14	unicorn/prefer-global-number-constants	prefer-global-number-constants	Prefer `-Infinity` over `Number.NEGATIVE_INFINITY`.	end	6	38
