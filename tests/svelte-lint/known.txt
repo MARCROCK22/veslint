@@ -1,5 +1,5 @@
 # Differences of tests/svelte-lint/compare.sh (the project service): ESLint 10.15.0 + svelte-eslint-parser
-# 1.10.1 + typescript-eslint 8.72.2 against veslint, with every rule, on the .svelte files of the tests of
+# 1.10.1 + typescript-eslint 8.77.0 against veslint, with every rule, on the .svelte files of the tests of
 # eslint-plugin-svelte and svelte-eslint-parser and tests/svelte-lint/fixtures. Each group says why.
 #
 # A rule of ESLint throws on the file: typescript-eslint's no-unused-vars reads the `type` of the node

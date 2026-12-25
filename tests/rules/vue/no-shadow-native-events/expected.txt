@@ -1,5 +1,4 @@
 tests/rules/vue/no-shadow-native-events/cases.vue:2:25	vue/no-shadow-native-events	violation	Avoid shadowing the native event "click".
-tests/rules/vue/no-shadow-native-events/cases.vue:3:25	vue/no-shadow-native-events	violation	Avoid shadowing the native event "CLICK".
 tests/rules/vue/no-shadow-native-events/cases.vue:4:24	vue/no-shadow-native-events	violation	Avoid shadowing the native event "focus".
 tests/rules/vue/no-shadow-native-events/cases.vue:8:27	vue/no-shadow-native-events	violation	Avoid shadowing the native event "click".
 tests/rules/vue/no-shadow-native-events/cases.vue:8:36	vue/no-shadow-native-events	violation	Avoid shadowing the native event "Input".
@@ -12,3 +11,11 @@ tests/rules/vue/no-shadow-native-events/cases.vue:16:33	vue/no-shadow-native-eve
 tests/rules/vue/no-shadow-native-events/typed/cases.vue:3:13	vue/no-shadow-native-events	violation	Avoid shadowing the native event "click".
 tests/rules/vue/no-shadow-native-events/typed/cases.vue:3:13	vue/no-shadow-native-events	violation	Avoid shadowing the native event "focus".
 tests/rules/vue/no-shadow-native-events/typed/cases.vue:4:13	vue/no-shadow-native-events	violation	Avoid shadowing the native event "submit".
+tests/rules/vue/no-shadow-native-events/v10-14/cases.vue:4:22	vue/no-shadow-native-events	violation	Avoid shadowing the native event "Click".
+tests/rules/vue/no-shadow-native-events/v10-14/cases.vue:6:22	vue/no-shadow-native-events	violation	Avoid shadowing the native event "keydown".
+tests/rules/vue/no-shadow-native-events/v10-14/cases.vue:9:22	vue/no-shadow-native-events	violation	Avoid shadowing the native event "dblclick".
+tests/rules/vue/no-shadow-native-events/v10-14/cases.vue:14:27	vue/no-shadow-native-events	violation	Avoid shadowing the native event "Click".
+tests/rules/vue/no-shadow-native-events/v10-14/cases.vue:14:36	vue/no-shadow-native-events	violation	Avoid shadowing the native event "click".
+tests/rules/vue/no-shadow-native-events/v10-14/cases.vue:14:66	vue/no-shadow-native-events	violation	Avoid shadowing the native event "keyup".
+tests/rules/vue/no-shadow-native-events/v10-14/cases.vue:15:6	vue/no-shadow-native-events	violation	Avoid shadowing the native event "Submit".
+tests/rules/vue/no-shadow-native-events/v10-14/cases.vue:16:6	vue/no-shadow-native-events	violation	Avoid shadowing the native event "submit".

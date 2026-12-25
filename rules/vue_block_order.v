@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { Ident }
 
-// Port of the `vue/block-order` rule of eslint-plugin-vue 10.12.1 (option `order`: selectors of
+// Port of the `vue/block-order` rule of eslint-plugin-vue 10.14.0 (option `order`: selectors of
 // top-level elements, by default [["script", "template"], "style"]): a top-level element that
 // comes after one the order puts later, with the fix that moves it above that one.
 

@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { node_field, node_kind, node_start, position_of }
 
-// Port of the `no-compare-neg-zero` rule of ESLint 10.15.0, with its suggestions (it has no
+// Port of the `no-compare-neg-zero` rule of ESLint 10.17.0, with its suggestions (it has no
 // options).
 
 const ncnz_messages = {

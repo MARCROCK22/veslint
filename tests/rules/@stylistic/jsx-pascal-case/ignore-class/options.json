@@ -1,0 +1,1 @@
+[{"ignore": ["[!A-Z]*", "A{1..3}", "FOO_[^b]*", "(TEST|AB)", "?(ui|BAD_x)", "BAD\\_x"]}]

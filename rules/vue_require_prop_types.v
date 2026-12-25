@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-prop-types` rule of eslint-plugin-vue 10.12.1 (no options): a prop of
+// Port of the `vue/require-prop-types` rule of eslint-plugin-vue 10.14.0 (no options): a prop of
 // the options or of `defineProps` without a type (an array item, or an object prop whose value
 // has no `type` (non-empty) nor `validator`, an empty array, or a function), and a `defineModel`
 // without a type argument nor typed options.

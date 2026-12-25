@@ -1,0 +1,1 @@
+[{"groups": ["required-multiline-property", "member", "method", "optional-member", "index-signature"], "newlinesBetween": 1, "newlinesInside": "ignore"}]

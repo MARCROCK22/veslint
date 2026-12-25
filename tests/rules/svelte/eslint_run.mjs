@@ -146,7 +146,7 @@ export async function lintMessages(lint) {
     config.plugins = Object.fromEntries(
       Object.entries(plugins).map(([prefix, plugin]) => {
         // typescript-eslint's plugin: the lints converted to TypeScript (upstream_ts.mjs) run its
-        // no-unused-vars, from build/eval (8.72.2, as the parser).
+        // no-unused-vars, from build/eval (8.77.0, as the parser).
         if (plugin === '@typescript-eslint/eslint-plugin') return [prefix, tsPlugin()];
         if (plugin !== 'eslint-plugin-svelte') throw new Error(`${lint.id}: unknown plugin ${plugin}`);
         return [prefix, pluginSvelte];

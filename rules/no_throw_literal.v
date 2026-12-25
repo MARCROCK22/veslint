@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `no-throw-literal` rule of ESLint 10.15.0 (it has no options).
+// Port of the `no-throw-literal` rule of ESLint 10.17.0 (it has no options).
 
 const ntl_messages = {
 	'object': 'Expected an error object to be thrown.'

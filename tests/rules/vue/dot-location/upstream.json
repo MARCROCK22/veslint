@@ -1,4 +1,4 @@
-{"rule": "vue/dot-location", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/dot-location.test.ts"],
+{"rule": "vue/dot-location", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/dot-location.test.ts"],
 "messages": {"expectedDotAfterObject":"Expected dot to be on same line as object.","expectedDotBeforeProperty":"Expected dot to be on same line as property."},
 "cases": [
 {"id":"dot-location/v0","kind":"valid","code":"\n      <template>\n        <div\n          :attr=\"foo.\n            bar\"\n        />\n      </template>","options":["object"],"parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

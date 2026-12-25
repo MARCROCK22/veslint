@@ -1,4 +1,4 @@
-{"rule": "vue/no-undef-components", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-undef-components.test.ts"],
+{"rule": "vue/no-undef-components", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-undef-components.test.ts"],
 "messages": {"undef":"The '<{{name}}>' component has been used, but not defined.","typeOnly":"The '<{{name}}>' component has been used, but '{{name}}' only refers to a type."},
 "cases": [
 {"id":"no-undef-components/v0","kind":"valid","code":"\n      <script setup>\n        import Foo from './Foo.vue'\n      </script>\n\n      <template>\n        <Foo />\n        <Teleport />\n        <template v-if=\"foo\"></template>\n      </template>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

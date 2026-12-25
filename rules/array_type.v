@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `array-type` rule of typescript-eslint 8.72.2, with its options `default` and
+// Port of the `array-type` rule of typescript-eslint 8.77.0, with its options `default` and
 // `readonly` ('array', 'generic' or 'array-simple'), and its fix.
 
 const arty_messages = {
@@ -135,13 +135,15 @@ fn (mut c Checker) arty_reference(o ArtyOptions, root C.vt_node, node C.vt_node,
 	type_node := params[0]
 	type_parens := arty_needs_parentheses(c, type_node)
 	readonly_prefix := if is_readonly_array { 'readonly ' } else { '' }
-	// The new `readonly T[]` inside an array type needs parentheses, unless it has them.
+	// The new `readonly T[]` inside an array type, or as the object of an indexed access type,
+	// needs parentheses, unless it has them.
 	mut parent_parens := false
 	if is_readonly_array {
-		if parent := type_parent(node) {
-			if node_kind(parent) == 'array_type' {
-				direct := node_parent(node) or { parent }
-				parent_parens = node_kind(direct) != 'parenthesized_type'
+		if parent := node_parent(node) {
+			parent_parens = match node_kind(parent) {
+				'array_type' { true }
+				'lookup_type' { node_key(first_named(parent) or { parent }) == node_key(node) }
+				else { false }
 			}
 		}
 	}

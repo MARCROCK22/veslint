@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `import-x/no-empty-named-blocks` rule of eslint-plugin-import-x 4.20.1, which has no
+// Port of the `import-x/no-empty-named-blocks` rule of eslint-plugin-import-x 4.20.4, which has no
 // options.
 
 const ix_no_empty_named_blocks_messages = {

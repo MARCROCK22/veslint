@@ -4,7 +4,7 @@ import estree
 import json2
 import jsregexp
 
-// What sort-union-types and sort-intersection-types of eslint-plugin-perfectionist 5.13.0 share
+// What sort-union-types and sort-intersection-types of eslint-plugin-perfectionist 5.14.0 share
 // (rules/sort-union-or-intersection-types/: sortUnionOrIntersectionTypes, computeNodeName,
 // computeMatchedContextOptions, typeContainsCallableType).
 
@@ -117,23 +117,23 @@ fn (mut ctx PfContext) pfuo_sort(node int, matched_ast_selectors []string, defau
 	pf_validate_custom_sort_config(options)!
 	pf_validate_groups_config(options, pfuo_all_selectors, [])!
 	pf_validate_newlines_and_partition_config(options)!
-	if !pf_can_report_errors(options, pf_default_comparator_computer, ids) {
+	if !pf_can_report_errors(options, pf_default_comparator_computer, ids, false) {
 		return
 	}
 	if pf_opt_truthy(options, 'ignoreCallableTypes')
 		&& types.any(pfuo_type_contains_callable_type(t, it)) {
 		return
 	}
+	group_matcher := pf_group_matcher(options, pfuo_all_selectors, [])
 	mut formatted_members := [][]PfSortingNode{len: 1}
 	for typ in types {
 		selector := pfuo_selector(t.typ(typ))
 		selectors := if selector == '' { []string{} } else { [selector] }
 		name := ctx.pfuo_node_name(typ)
-		group := pf_compute_group(options, pf_generate_predefined_groups(selectors, []),
-			PfElement{
-				name:      name
-				selectors: selectors
-			})!
+		group := group_matcher.compute_group(PfElement{
+			name:      name
+			selectors: selectors
+		})!
 		mut last_node := ?int(none)
 		last_group := formatted_members.last()
 		if last_group.len > 0 {

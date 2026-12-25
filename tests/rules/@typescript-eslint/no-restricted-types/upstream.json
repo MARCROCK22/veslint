@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/no-restricted-types", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/no-restricted-types.test.ts"],
+{"rule": "@typescript-eslint/no-restricted-types", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/no-restricted-types.test.ts"],
 "messages": {"bannedTypeMessage":"Don't use `{{name}}` as a type.{{customMessage}}","bannedTypeReplacement":"Replace `{{name}}` with `{{replacement}}`."},
 "cases": [
 {"id":"no-restricted-types/v0","kind":"valid","code":"let f = Object();","file":"file.ts","tsconfig":null},

@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `@typescript-eslint/explicit-function-return-type` rule of typescript-eslint 8.72.2,
+// Port of the `@typescript-eslint/explicit-function-return-type` rule of typescript-eslint 8.77.0,
 // with all its options (util/explicitReturnTypeUtils.ts in rules/ts_explicit_return_type_utils.v).
 
 const efrt_messages = {
@@ -22,9 +22,14 @@ struct EfrtOptions {
 fn efrt_options(options []json2.Any) !EfrtOptions {
 	o := option_object(explicit_function_return_type, options, [
 		'allowConciseArrowFunctionExpressionsStartingWithVoid',
-		'allowDirectConstAssertionInArrowFunctions', 'allowedNames', 'allowExpressions',
-		'allowFunctionsWithoutTypeParameters', 'allowHigherOrderFunctions', 'allowIIFEs',
-		'allowTypedFunctionExpressions'])!
+		'allowDirectConstAssertionInArrowFunctions',
+		'allowedNames',
+		'allowExpressions',
+		'allowFunctionsWithoutTypeParameters',
+		'allowHigherOrderFunctions',
+		'allowIIFEs',
+		'allowTypedFunctionExpressions',
+	])!
 	return EfrtOptions{
 		allow_concise_arrow_function_expressions_starting_with_void: o.bool_value('allowConciseArrowFunctionExpressionsStartingWithVoid') or {
 			false
@@ -90,7 +95,7 @@ fn (mut c Checker) lint_explicit_function_return_type(root C.vt_node, abs_path s
 			}
 			if o.ert.allow_typed_function_expressions
 				&& (ert_is_valid_function_expression_return_type(t, node, o.ert)
-				|| ert_ancestor_has_return_type(t, node)) {
+					|| ert_ancestor_has_return_type(t, node)) {
 				continue
 			}
 		}

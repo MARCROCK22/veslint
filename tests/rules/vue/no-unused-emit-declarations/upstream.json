@@ -1,4 +1,4 @@
-{"rule": "vue/no-unused-emit-declarations", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-unused-emit-declarations.test.ts"],
+{"rule": "vue/no-unused-emit-declarations", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-unused-emit-declarations.test.ts"],
 "messages": {"unused":"`{{name}}` is defined as emit but never used."},
 "cases": [
 {"id":"no-unused-emit-declarations/v0","kind":"valid","code":"\n      <script>\n        export default {\n          emits: ['count', 'foo'],\n          methods: {\n              setCount () {\n                  this.$emit('count', newCount)\n              },\n              setFoo () {\n                  this.$emit('foo', newFoo)\n              }\n          }\n        }\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

@@ -1,4 +1,4 @@
-{"rule": "vue/no-template-shadow", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-template-shadow.test.ts"],
+{"rule": "vue/no-template-shadow", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-template-shadow.test.ts"],
 "messages": {"alreadyDeclaredInUpperScope":"Variable '{{name}}' is already declared in the upper scope."},
 "cases": [
 {"id":"no-template-shadow/v0","kind":"valid","code":"","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

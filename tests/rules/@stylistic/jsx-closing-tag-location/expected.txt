@@ -1,0 +1,33 @@
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:4:9	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:9:5	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:13:1	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:16:5	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:20:7	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:25:5	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:28:2	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:31:2	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:35:19	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:38:1	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:40:7	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/cases.tsx:43:14	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:4:9	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:9:5	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:13:1	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:16:5	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:20:7	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:25:5	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:28:2	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:31:2	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:35:19	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:38:1	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:40:7	@stylistic/jsx-closing-tag-location	matchIndent	Expected closing tag to match indentation of opening.
+tests/rules/@stylistic/jsx-closing-tag-location/crlf/cases.tsx:43:14	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/line/cases.tsx:4:9	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/line/cases.tsx:9:5	@stylistic/jsx-closing-tag-location	alignWithOpening	Expected closing tag to be aligned with the line containing the opening tag
+tests/rules/@stylistic/jsx-closing-tag-location/line/cases.tsx:16:5	@stylistic/jsx-closing-tag-location	alignWithOpening	Expected closing tag to be aligned with the line containing the opening tag
+tests/rules/@stylistic/jsx-closing-tag-location/line/cases.tsx:20:7	@stylistic/jsx-closing-tag-location	alignWithOpening	Expected closing tag to be aligned with the line containing the opening tag
+tests/rules/@stylistic/jsx-closing-tag-location/line/cases.tsx:25:5	@stylistic/jsx-closing-tag-location	alignWithOpening	Expected closing tag to be aligned with the line containing the opening tag
+tests/rules/@stylistic/jsx-closing-tag-location/line/cases.tsx:31:2	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/line/cases.tsx:35:19	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.
+tests/rules/@stylistic/jsx-closing-tag-location/line/cases.tsx:40:7	@stylistic/jsx-closing-tag-location	alignWithOpening	Expected closing tag to be aligned with the line containing the opening tag
+tests/rules/@stylistic/jsx-closing-tag-location/line/cases.tsx:43:14	@stylistic/jsx-closing-tag-location	onOwnLine	Closing tag of a multiline JSX expression must be on its own line.

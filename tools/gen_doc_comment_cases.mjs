@@ -1,5 +1,5 @@
 // tools/gen_doc_comment_cases.mjs [SEED [COUNT]] > tests/doc_comment_cases.json: random block comments
-// and the tags eslint-plugin-import-x 4.20.1 (of build/upstream/import-x) reads in them (parseComment,
+// and the tags eslint-plugin-import-x 4.20.4 (of build/upstream/import-x) reads in them (parseComment,
 // over comment-parser), for importx/doc_comment_test.v. The committed file is the one of no arguments.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

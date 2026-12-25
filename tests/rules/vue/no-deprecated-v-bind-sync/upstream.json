@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-v-bind-sync", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-v-bind-sync.test.ts"],
+{"rule": "vue/no-deprecated-v-bind-sync", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-v-bind-sync.test.ts"],
 "messages": {"syncModifierIsDeprecated":"'.sync' modifier on 'v-bind' directive is deprecated. Use 'v-model:propName' instead."},
 "cases": [
 {"id":"no-deprecated-v-bind-sync/v0","kind":"valid","code":"<template><MyComponent v-bind:foo='bar'/></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

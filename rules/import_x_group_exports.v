@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `import-x/group-exports` rule of eslint-plugin-import-x 4.20.1, which has no options.
+// Port of the `import-x/group-exports` rule of eslint-plugin-import-x 4.20.4, which has no options.
 
 const ix_group_exports_messages = {
 	'ExportNamedDeclaration': 'Multiple named export declarations; consolidate all named exports into a single export declaration'

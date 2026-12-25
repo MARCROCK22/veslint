@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-deprecated-router-link-tag-prop` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-deprecated-router-link-tag-prop` rule of eslint-plugin-vue 10.14.0 (option
 // `components`, ["RouterLink"] by default, each matched in kebab-case and in PascalCase): the
 // `tag` attribute (its key) or the argument of a `:tag` of such a component.
 

@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/prefer-single-event-payload` rule of eslint-plugin-vue 10.12.1 (no options), in
+// Port of the `vue/prefer-single-event-payload` rule of eslint-plugin-vue 10.14.0 (no options), in
 // a .vue file: an emit call with more than one payload argument (reported from the second payload
 // to the last argument), and an emit declared with more than one payload (the parameters of an
 // `emits` validator, of a call signature or function type after the event, of a method signature,

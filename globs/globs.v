@@ -1,8 +1,8 @@
 // The patterns of the `files` and the `ignores` of a configuration, as ESLint matches them: @eslint/config-array
-// 0.23.6 with minimatch 11.0.8 and its option `dot` (a name that starts with `.` is as any other).
+// 0.23.7 with minimatch 11.0.22 and its option `dot` (a name that starts with `.` is as any other).
 // The paths are relative and have no `.` nor `..`, so what minimatch does with those, and with Windows
 // drives (`c:/a`), is not here. Nor is what it gets wrong where it matches the members of a set as one
-// group: a class that is not closed or has no characters (`{a,b[}`, `{a,[b-a]}`) spoils the others.
+// group: a class that has no characters (`{a*,[b-a]}`) spoils the others.
 module globs
 
 // The most `**` with something after them that a match goes through (maxGlobstarRecursion).
@@ -31,11 +31,11 @@ pub fn new_glob(pattern string) !Glob {
 	mut rows := []Row{}
 	for expanded in brace_expand(pattern.trim_left('!')) {
 		mut row := Row([]?Segment{})
-		for part in joined_parts(split_path(expanded)) {
+		for part in joined_parts(split_path(expanded), 0) {
 			if part == '**' {
 				row << ?Segment(none)
 			} else {
-				row << new_segment(part) or {
+				row << new_segment(part, false, false) or {
 					return error('the pattern "${pattern}" cannot be read: ${err.msg()}')
 				}
 			}
@@ -66,15 +66,16 @@ fn split_path(path string) []string {
 	return out
 }
 
-// joined_parts ports levelOneOptimize: `**/**` is `**`, and a name and the `..` after it are nothing.
-fn joined_parts(parts []string) []string {
+// joined_parts ports levelOneOptimize: `**/**` is `**`, and a name and the `..` after it are nothing. The
+// first `root` parts stay.
+fn joined_parts(parts []string, root int) []string {
 	mut out := []string{}
 	for part in parts {
 		previous := if out.len > 0 { out[out.len - 1] } else { '' }
 		if part == '**' && previous == '**' {
 			continue
 		}
-		if part == '..' && previous !in ['', '..', '.', '**'] {
+		if part == '..' && out.len > root && previous !in ['', '..', '.', '**'] {
 			out.pop()
 			continue
 		}
@@ -96,7 +97,7 @@ fn part_matches(part ?Segment, name string) bool {
 	if name == '' {
 		return segment.items.len == 0
 	}
-	return segment.matches(name)
+	return segment.matches(name, true)
 }
 
 // run_matches ports #matchOne: the parts match the names from `from` up to `end`, or up to one before

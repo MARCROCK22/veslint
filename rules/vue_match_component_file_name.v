@@ -5,7 +5,7 @@ import json2
 import os
 import time
 
-// Port of the `vue/match-component-file-name` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/match-component-file-name` rule of eslint-plugin-vue 10.14.0 (options
 // `extensions`, by default ['jsx'], and `shouldMatchCase`): in a file with one of those
 // extensions, a component name (`x.component('name', …)`, the `name` of a Vue object or of
 // defineOptions) that is not the file's name, with a suggestion to rename it. A file with more

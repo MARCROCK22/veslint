@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tests/upstream/import-x/setup.sh DIR: makes DIR, a directory that must not exist yet, what the
-# tests of eslint-plugin-import-x 4.20.1 lint in. DIR/repo stands for the root of its repository, the
+# tests of eslint-plugin-import-x 4.20.4 lint in. DIR/repo stands for the root of its repository, the
 # directory the tests run in: its package.json, test/fixtures (tests/upstream/import-x/fixtures) and
 # the packages of its node_modules the cases resolve (the links package.json declares, the plugin and
 # its resolvers from build/upstream/import-x, typescript-eslint's parser, and an empty package for the

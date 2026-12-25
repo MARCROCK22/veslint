@@ -205,7 +205,7 @@ fn is_blank(s string) bool {
 }
 
 // LinesAndColumns is svelte-eslint-parser's line index: a line starts after `\n`, after a `\r`
-// not followed by `\n` and after `\r\n`. Offsets are UTF-16.
+// not followed by `\n`, after `\r\n` and after U+2028 and U+2029. Offsets are UTF-16.
 struct LinesAndColumns {
 	line_starts []int
 }
@@ -222,6 +222,9 @@ fn new_lines_and_columns(src string, index &TextIndex) LinesAndColumns {
 			starts << index.to_u16(i + 1)
 		} else if c == `\n` {
 			starts << index.to_u16(i + 1)
+		} else if is_line_sep(src, i) {
+			starts << index.to_u16(i + 3)
+			i += 2
 		}
 		i++
 	}

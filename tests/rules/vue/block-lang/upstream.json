@@ -1,4 +1,4 @@
-{"rule": "vue/block-lang", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/block-lang.test.ts"],
+{"rule": "vue/block-lang", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/block-lang.test.ts"],
 "messages": {"expected":"Only {{allows}} can be used for the 'lang' attribute of '<{{tag}}>'.","missing":"The 'lang' attribute of '<{{tag}}>' is missing.","missingBlock":"The '<{{tag}}>' block is missing.","unexpected":"Do not specify the 'lang' attribute of '<{{tag}}>'.","useOrNot":"Only {{allows}} can be used for the 'lang' attribute of '<{{tag}}>'. Or, not specifying the 'lang' attribute is allowed.","unexpectedDefault":"Do not explicitly specify the default language for the 'lang' attribute of '<{{tag}}>'."},
 "cases": [
 {"id":"block-lang/v0","kind":"valid","code":"<template></template>\n      <script lang=\"ts\"></script>","options":[{"script":{"lang":"ts"}}],"parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"ts"},

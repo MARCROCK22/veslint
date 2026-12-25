@@ -4,7 +4,7 @@ import json2
 import time
 import vue
 
-// Port of the `vue/no-multi-spaces` rule of eslint-plugin-vue 10.12.1 (options `ignoreProperties`
+// Port of the `vue/no-multi-spaces` rule of eslint-plugin-vue 10.14.0 (options `ignoreProperties`
 // and `ignoreEOLComments`): more than one space between two tokens on a line of the template, or
 // of the start and end tags of the other top-level elements, with the fix that leaves one.
 

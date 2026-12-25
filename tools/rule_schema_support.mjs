@@ -173,7 +173,7 @@ export function stylisticPlugin(root) {
   return module.default ?? module;
 }
 
-// perfectionistPlugin is eslint-plugin-perfectionist 5.13.0, the plugin of the `perfectionist/*`
+// perfectionistPlugin is eslint-plugin-perfectionist 5.14.0, the plugin of the `perfectionist/*`
 // rules, from build/upstream/perfectionist-deps (an ES module: imported).
 export async function perfectionistPlugin(root) {
   return (await import(path.join(root, 'build/upstream/perfectionist-deps/node_modules/eslint-plugin-perfectionist/dist/index.js'))).default;
@@ -199,7 +199,7 @@ export function regexpPlugin(root) {
   return require('eslint-plugin-regexp');
 }
 
-// vuePlugin is eslint-plugin-vue 10.12.1, the plugin of the `vue/*` rules, from
+// vuePlugin is eslint-plugin-vue 10.14.0, the plugin of the `vue/*` rules, from
 // build/upstream/vue-deps (tests/upstream/README.md).
 export function vuePlugin(root) {
   const require = createRequire(path.join(root, 'build/upstream/vue-deps/package.json'));

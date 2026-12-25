@@ -448,6 +448,7 @@ fn (mut r FastReader) type_response() !TypeResponse {
 	mut readonly := false
 	mut check_type := 0
 	mut extends_type := 0
+	mut texts := []string{}
 	mut value := json2.Any([]json2.Any{})
 	mut symbol := CompactSymbolReference{}
 	mut alias_symbol := CompactSymbolReference{}
@@ -466,6 +467,7 @@ fn (mut r FastReader) type_response() !TypeResponse {
 				'readonly' { readonly = r.bool_value()! }
 				'checkType' { check_type = r.int_value()! }
 				'extendsType' { extends_type = r.int_value()! }
+				'texts' { texts = r.strings()! }
 				'value' { value = r.any_value()! }
 				'symbol' { symbol = r.compact_reference()! }
 				'aliasSymbol' { alias_symbol = r.compact_reference()! }
@@ -489,6 +491,7 @@ fn (mut r FastReader) type_response() !TypeResponse {
 		readonly:               readonly
 		check_type:             check_type
 		extends_type:           extends_type
+		texts:                  texts
 		value:                  value
 		symbol_reference:       symbol
 		alias_symbol_reference: alias_symbol
@@ -532,7 +535,7 @@ fn (mut r FastReader) symbol_reference() !SymbolReference {
 	mut kind := 0
 	mut file := SourceFileDescriptor{}
 	mut snapshot := 0
-	mut project := ''
+	mut project := u64(0)
 	mut id := i64(0)
 	if r.open_object()! {
 		for {
@@ -540,7 +543,7 @@ fn (mut r FastReader) symbol_reference() !SymbolReference {
 				'kind' { kind = r.int_value()! }
 				'file' { file = r.file_descriptor()! }
 				'snapshot' { snapshot = r.int_value()! }
-				'project' { project = r.string()! }
+				'project' { project = u64(r.integer()!) }
 				'id' { id = r.integer()! }
 				else { r.skip()! }
 			}

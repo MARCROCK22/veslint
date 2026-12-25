@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/component-api-style` rule of eslint-plugin-vue 10.12.1 (option: the allowed
+// Port of the `vue/component-api-style` rule of eslint-plugin-vue 10.14.0 (option: the allowed
 // styles among "script-setup", "composition", "composition-vue2" and "options", by default
 // ["script-setup", "composition"]): `<script setup>` when it is not allowed, and the options of a
 // Vue object that belong to an API that is not allowed.

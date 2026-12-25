@@ -4,8 +4,8 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-useless-v-bind` rule of eslint-plugin-vue 10.12.1 (options
-// `ignoreIncludesComment` and `ignoreStringEscape`): a `v-bind` with an argument, no modifiers and
+// Port of the `vue/no-useless-v-bind` rule of eslint-plugin-vue 10.14.0 (options
+// `ignoreIncludesComment` and `ignoreStringEscape`): a `v-bind` with a static argument, no modifiers and
 // a string literal (or a template literal without expressions) as its value, fixed into a plain
 // attribute unless the value has a comment or a useful escape.
 
@@ -51,7 +51,11 @@ fn (mut c Checker) lint_vue_no_useless_v_bind(root C.vt_node, abs_path string, m
 	opts := vnuvb_options(c.rule_options(vue_no_useless_v_bind))!
 	mut findings := []Finding{}
 	for i in c.vue_template_vnodes() {
-		if !c.vue_is_directive(i, 'bind') || c.vue_directive_argument(i) < 0 {
+		if !c.vue_is_directive(i, 'bind') {
+			continue
+		}
+		argument := c.vue_directive_argument(i)
+		if argument < 0 || c.vue.doc.nodes[argument].typ != .v_identifier {
 			continue
 		}
 		stats.checked++

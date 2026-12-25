@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { node_field, node_kind, position_of }
 
-// Port of the `no-obj-calls` rule of ESLint 10.15.0 (it has no options).
+// Port of the `no-obj-calls` rule of ESLint 10.17.0 (it has no options).
 
 const noc2_messages = {
 	'unexpectedCall':    "'{{name}}' is not a function."

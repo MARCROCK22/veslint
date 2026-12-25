@@ -1,5 +1,5 @@
 // Differential test of the svelte/ module (veslint's parser of .svelte files) against
-// svelte-eslint-parser 1.10.1 (svelte 5.56.0) driven by typescript-eslint's parser 8.72.2 given as
+// svelte-eslint-parser 1.10.1 (svelte 5.56.0) driven by typescript-eslint's parser 8.77.0 given as
 // an object (so every file is TypeScript), without types, as ESLint 10 calls it:
 //
 //   node tools/svelte_parse_diff.mjs --out DIR [--v BIN] [--jobs N] [--keep]

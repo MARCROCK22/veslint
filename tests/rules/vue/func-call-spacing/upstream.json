@@ -1,4 +1,4 @@
-{"rule": "vue/func-call-spacing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/func-call-spacing.test.ts"],
+{"rule": "vue/func-call-spacing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/func-call-spacing.test.ts"],
 "messages": {"unexpectedWhitespace":"Unexpected whitespace between function name and paren.","unexpectedNewline":"Unexpected newline between function name and paren.","missing":"Missing space between function name and paren."},
 "cases": [
 {"id":"func-call-spacing/v0","kind":"valid","code":"\n    <template>\n      <div :foo=\"foo()\" />\n    </template>\n    ","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020},"sfc":true,"script":"none"},

@@ -4,7 +4,7 @@ import json2
 import os
 import time
 
-// Port of the `vue/multi-word-component-names` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/multi-word-component-names` rule of eslint-plugin-vue 10.14.0 (option
 // `ignores`): a component name of one word (`x.component('name', …)`, the `name` of a Vue object
 // or of defineOptions), or, for a component without a name, the file's name.
 
@@ -75,10 +75,10 @@ fn (mut c Checker) lint_vue_multi_word_component_names(root C.vt_node, abs_path 
 	}
 	for node in name_nodes {
 		stats.checked++
-		if node < 0 || t.typ(node) != .literal {
+		if !vue_is_string_literal(t, node) {
 			continue
 		}
-		value := vue_literal_string(t, node)
+		value := vue_string_literal_value(t, node, false) or { continue }
 		if !vmwc_is_valid_name(ignores, value) {
 			findings << Finding{
 				stmt:       c.es_tree_position(t, node)

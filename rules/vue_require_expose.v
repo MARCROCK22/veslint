@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/require-expose` rule of eslint-plugin-vue 10.12.1 (no options): a Vue object
+// Port of the `vue/require-expose` rule of eslint-plugin-vue 10.14.0 (no options): a Vue object
 // (not a mixin) of a file without `<script setup>` that has no `expose` option, does not call
 // `expose` in its setup function and whose setup does not return a render function, with
 // suggestions to add `expose: []` or `expose` with every property.

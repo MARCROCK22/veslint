@@ -1,4 +1,4 @@
-{"rule": "vue/comma-style", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/comma-style.test.ts"],
+{"rule": "vue/comma-style", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/comma-style.test.ts"],
 "messages": {"unexpectedLineBeforeAndAfterComma":"Bad line breaking before and after ','.","expectedCommaFirst":"',' should be placed first.","expectedCommaLast":"',' should be placed last."},
 "cases": [
 {"id":"comma-style/r0/v0","kind":"valid","code":"<template>\n      <CustomButton @click=\"() => fn({\n        a,\n        b\n      })\" />\n    </template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2018},"sfc":true,"script":"none"},
