@@ -1,0 +1,168 @@
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:12:37	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:12:49	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:12:62	unicorn/prefer-simplified-conditions	de-morgan	Change `||` to `&&` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:12:74	unicorn/prefer-simplified-conditions	de-morgan	Change `||` to `&&` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:12:87	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:12:119	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:12:142	unicorn/prefer-simplified-conditions	de-morgan	Change `||` to `&&` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:13:5	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:14:5	unicorn/prefer-simplified-conditions	de-morgan	Change `||` to `&&` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:15:8	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:16:30	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:17:47	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:17:68	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:17:91	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:17:109	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:17:122	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:17:141	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:17:161	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:17:175	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:18:30	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:18:47	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:18:64	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:18:84	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:18:101	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:18:117	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:18:144	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:18:164	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:19:34	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:19:58	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:19:81	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:21:8	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:24:9	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:28:10	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:32:8	unicorn/prefer-simplified-conditions	de-morgan	Change `||` to `&&` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:35:28	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:35:55	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:36:14	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:39:18	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:39:33	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:39:48	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:39:63	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:39:78	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:39:93	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:39:108	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:39:123	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:40:19	unicorn/prefer-simplified-conditions	absorption	Only `s` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:40:64	unicorn/prefer-simplified-conditions	absorption	Only `'x'` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:41:62	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:42:19	unicorn/prefer-simplified-conditions	absorption	Only `p as boolean` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:42:47	unicorn/prefer-simplified-conditions	absorption	Only `p!` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:43:47	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:44:6	unicorn/prefer-simplified-conditions	absorption	Only `s` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:45:6	unicorn/prefer-simplified-conditions	absorption	Only `s` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:47:21	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:47:47	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:48:3	unicorn/prefer-simplified-conditions	absorption	Only `f` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:49:9	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:52:8	unicorn/prefer-simplified-conditions	absorption	Only `p` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:54:26	unicorn/prefer-simplified-conditions	absorption	Only ``a\\u{a}b`` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:56:11	unicorn/prefer-simplified-conditions	absorption	Only `'\\u200f'` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:56:40	unicorn/prefer-simplified-conditions	absorption	Only `'\\u{200f}'` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:56:59	unicorn/prefer-simplified-conditions	absorption	Only `'é'` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:58:27	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:58:49	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:58:71	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:58:98	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:58:125	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:59:38	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:59:60	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:59:92	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:59:127	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:59:162	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:59:190	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:60:119	unicorn/prefer-simplified-conditions	absorption	Only `a` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:60:124	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:62:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `text`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:63:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `text === 'x'`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:64:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `isFoo(text)`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:65:10	unicorn/prefer-simplified-conditions	factoring	Both groups start with `isFoo(text)`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:66:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `Array.isArray(text)`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:67:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `Number.isInteger(count)`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:68:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `Array.isArray(f(1))`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:71:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `object.a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:72:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `object['a']`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:73:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `object.list[index]`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:74:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `'a' in object`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:75:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `object instanceof Object`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:76:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `!a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:77:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `-count`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:78:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `typeof text === 'x'`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:79:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with ``x``. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:82:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:83:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a as boolean`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:84:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:86:5	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:87:37	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:87:70	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:87:105	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:87:139	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:87:167	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:87:197	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:89:8	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/cases.ts:93:2	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:8:24	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:8:35	unicorn/prefer-simplified-conditions	de-morgan	Change `||` to `&&` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:8:46	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:8:79	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:8:91	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:8:105	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:8:131	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:8:151	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:8:170	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:8:191	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:9:30	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:9:75	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:10:27	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:10:43	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:10:59	unicorn/prefer-simplified-conditions	de-morgan	Change `||` to `&&` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:10:80	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:10:91	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:10:108	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:10:133	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:10:147	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:11:5	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:12:5	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:13:5	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:14:5	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:16:16	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:19:8	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:22:9	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:26:1	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:28:1	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:30:1	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/expand/cases.ts:32:1	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/svelte/cases.svelte:3:16	unicorn/prefer-simplified-conditions	factoring	Both groups start with `shared`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/svelte/cases.svelte:8:15	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/svelte/cases.svelte:9:15	unicorn/prefer-simplified-conditions	absorption	Only `a` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/svelte/cases.svelte:12:6	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/svelte/cases.svelte:12:32	unicorn/prefer-simplified-conditions	factoring	Both groups start with `text`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/svelte/cases.svelte:13:11	unicorn/prefer-simplified-conditions	factoring	Both groups start with `text`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/svelte/cases.svelte:14:14	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/svelte/cases.svelte:14:43	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/svelte/cases.svelte:14:68	unicorn/prefer-simplified-conditions	absorption	Only `a` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/svelte/cases.svelte:16:2	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/vue-expand/cases.vue:6:13	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/vue-expand/cases.vue:7:13	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/vue-expand/cases.vue:8:15	unicorn/prefer-simplified-conditions	de-morgan	Change `||` to `&&` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:5:5	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:19:18	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:20:13	unicorn/prefer-simplified-conditions	factoring	Both groups start with `'x' in object`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:21:34	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:22:20	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:23:19	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:24:13	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:25:13	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:26:13	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:27:13	unicorn/prefer-simplified-conditions	factoring	Both groups start with `value === &quot;x&quot;`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:28:15	unicorn/prefer-simplified-conditions	absorption	Only `a` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:29:26	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:30:13	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:31:13	unicorn/prefer-simplified-conditions	factoring	Both groups start with `isFoo(value)`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:32:13	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:33:18	unicorn/prefer-simplified-conditions	factoring	Both groups start with `isFoo(value)`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:34:13	unicorn/prefer-simplified-conditions	factoring	Both groups start with `Array.isArray(value)`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:35:13	unicorn/prefer-simplified-conditions	factoring	Both groups start with `a as boolean`. Consider checking it once.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:36:41	unicorn/prefer-simplified-conditions	absorption	Only `a` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:36:71	unicorn/prefer-simplified-conditions	absorption	Only `'é'` matters here.
+tests/rules/unicorn/prefer-simplified-conditions/vue/cases.vue:39:13	unicorn/prefer-simplified-conditions	de-morgan	Change `&&` to `||` and put `!` on each side instead of around the whole group.

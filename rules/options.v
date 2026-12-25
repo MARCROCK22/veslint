@@ -620,6 +620,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_early_return { upear_options(options)! }
 		unicorn_prefer_combined_guards { upcog_options(options)! }
 		unicorn_prefer_set_has { upsethas_options(options)! }
+		unicorn_prefer_simplified_conditions { unpsc_options(options)! }
+		unicorn_no_negated_comparison { unnnc_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

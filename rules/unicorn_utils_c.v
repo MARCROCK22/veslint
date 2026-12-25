@@ -992,10 +992,11 @@ fn unc_identifier_reference(tree &ScopeTree, identifier C.vt_node, scope int) in
 	return -1
 }
 
-// unc_is_unassigned_parameter ports isUnassignedParameter: a simple parameter never written.
+// unc_is_unassigned_parameter ports isUnassignedParameter: a simple parameter never written. The
+// parameters of a Svelte block (`{#each}`, `{#snippet}`…) are in no function's list for ESLint.
 fn (mut c Checker) unc_is_unassigned_parameter(root C.vt_node, t &estree.EsTree, v int) bool {
 	def := c.unb_single_definition(root, v) or { return false }
-	if def.kind != .parameter {
+	if def.kind != .parameter || c.svelte_wrapper_parameter(def.name) {
 		return false
 	}
 	name := c.es_index_of(t, def.name) or { return false }
