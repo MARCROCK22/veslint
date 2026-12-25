@@ -114,3 +114,21 @@ tests/directives/order.ts:1:1	no-warning-comments	unexpectedComment	Unexpected '
 tests/directives/order.ts:2:1	no-such-rule	error	Definition for rule 'no-such-rule' was not found.	end	2	90
 tests/directives/order.ts:2:1	@typescript-eslint/no-such-rule	error	Definition for rule '@typescript-eslint/no-such-rule' was not found.	end	2	90
 tests/directives/order.ts:2:1	no-warning-comments	unexpectedComment	Unexpected 'reported too' comment: 'eslint-disable-next-line no-such-rule,...'.	end	2	90
+tests/directives/undefined-options.ts:6:17	@stylistic/generator-star-spacing	unexpectedBefore	Unexpected space before *.	fix	781	782		end	6	18
+tests/directives/undefined-options.ts:6:27	@typescript-eslint/no-inferrable-types	noInferrableType	Type number trivially inferred from a number literal, remove type annotation.	fix	797	805		end	6	44
+tests/directives/undefined-options.ts:6:65	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	831	834		end	6	66
+tests/directives/undefined-options.ts:8:14	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.	fix	870	871		end	8	15
+tests/directives/undefined-options.ts:10:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	903	904		end	10	2
+tests/directives/undefined-options.ts:12:23	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	930	933		end	12	24
+tests/directives/undefined-options.ts:13:16	@typescript-eslint/no-inferrable-types	noInferrableType	Type number trivially inferred from a number literal, remove type annotation.	fix	951	958		end	13	32
+tests/directives/undefined-options.ts:14:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	963	964		end	14	2
+tests/directives/undefined-options.ts:16:19	@stylistic/space-before-blocks	missingSpace	Missing space before opening brace.	fix	985	985	 	end	18	2
+tests/directives/undefined-options.ts:16:19	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	986	989		end	16	20
+tests/directives/undefined-options.ts:17:3	@typescript-eslint/no-inferrable-types	noInferrableType	Type number trivially inferred from a number literal, remove type annotation.	fix	993	1001		end	17	20
+tests/directives/undefined-options.ts:17:7	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.	fix	992	993		end	17	8
+tests/directives/undefined-options.ts:18:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1006	1007		end	18	2
+tests/directives/undefined-options.ts:25:60	@stylistic/curly-newline	unexpectedLinebreakAfterOpeningBrace	Unexpected line break after this opening brace.	fix	1130	1133		end	25	61
+tests/directives/undefined-options.ts:26:9	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	1139	1141	===	suggestion	addUndefinedComparison	Use '===' to compare with both null and undefined.	1139	1146	=== null || a === undefined	end	26	11
+tests/directives/undefined-options.ts:27:3	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1163	1166		end	27	4
+tests/directives/undefined-options.ts:28:12	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	1179	1181	===	end	28	14
+tests/directives/undefined-options.ts:29:1	@stylistic/curly-newline	unexpectedLinebreakBeforeClosingBrace	Unexpected line break before this closing brace.	fix	1184	1185		end	29	2
