@@ -89,7 +89,7 @@ if (-not (Test-Path build/libtree-sitter-typescript.a) -or -not (Test-Path $buil
 # TypeScript's API session, linked into veslint.exe (tsgo/inproc.c.v), as tsgo/inproc/build.sh builds
 # it on Linux: the Go module `tsc` of the commit of the npm package veslint uses (fetched without
 # its tests when there is no checkout), compiled with Go 1.27 and this gcc as a C archive, with
-# tsgo/inproc/main.go as a module of its own, api_*.go added to internal/api and convert*.go to internal/parser by an overlay (with parser.go, the printer and four transformers patched)
+# tsgo/inproc/main.go as a module of its own, api_*.go added to internal/api and convert*.go to internal/parser by an overlay (with parser.go, the printer and five transformers patched)
 # and internal/api/session.go replaced by a copy with session.patch applied. Rebuilt when one of
 # tsgo/inproc's sources is newer than the archive.
 $tsCommit = '715a8bf8d11b6ffac48be74167ea8caefa09e7a7'
@@ -124,7 +124,7 @@ if (-not (Test-Path $archive) -or
 	Copy-Item -Force "$module/internal/parser/parser.go" "$out/parser.go"
 	Set-ItemProperty "$out/parser.go" -Name IsReadOnly -Value $false
 	# emit.patch: the JavaScript and the source map TypeScript 6 writes (build.sh says where).
-	foreach ($file in 'printer/printer.go', 'transformers/tstransforms/typeeraser.go', 'transformers/tstransforms/runtimesyntax.go', 'transformers/estransforms/using.go', 'transformers/estransforms/classfields.go') {
+	foreach ($file in 'printer/printer.go', 'transformers/tstransforms/typeeraser.go', 'transformers/tstransforms/runtimesyntax.go', 'transformers/estransforms/using.go', 'transformers/estransforms/classfields.go', 'transformers/moduletransforms/esmodule.go') {
 		$copy = "$out/$(Split-Path -Leaf $file)"
 		Copy-Item -Force "$module/internal/$file" $copy
 		Set-ItemProperty $copy -Name IsReadOnly -Value $false
@@ -154,6 +154,7 @@ if (-not (Test-Path $archive) -or
 		"`"$module/internal/printer/printer.go`": `"$out/printer.go`", " +
 		"`"$module/internal/transformers/estransforms/using.go`": `"$out/using.go`", " +
 		"`"$module/internal/transformers/estransforms/classfields.go`": `"$out/classfields.go`", " +
+		"`"$module/internal/transformers/moduletransforms/esmodule.go`": `"$out/esmodule.go`", " +
 		"`"$module/internal/transformers/tstransforms/typeeraser.go`": `"$out/typeeraser.go`", " +
 		"`"$module/internal/transformers/tstransforms/runtimesyntax.go`": `"$out/runtimesyntax.go`"}}")
 	# The requirements of the checkout's go.mod, as `go mod tidy` would list them.

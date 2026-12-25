@@ -948,7 +948,7 @@ fn (mut c Checker) uncbn_has_unresolved(mut x UncbnContext, node int, state Uncb
 		name := x.name(node)
 		if name != '' && x.resolution(node, state) == none
 			&& c.uncbn_type_definitions(x, name, scope).any(it == uncbn_generics_parameter
-			|| un_is_type(x.t, it, .ts_type_parameter)) {
+				|| un_is_type(x.t, it, .ts_type_parameter)) {
 			return true
 		}
 	}

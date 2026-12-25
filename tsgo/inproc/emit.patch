@@ -163,3 +163,16 @@
  		statements = append(statements, exportAssignment)
  	}
  
+--- a/esmodule.go
++++ b/esmodule.go
+@@ -179,6 +179,10 @@
+ 	if !node.IsExportEquals {
+ 		return tx.Visitor().VisitEachChild(node.AsNode())
+ 	}
++	// veslint: TypeScript 6 looks at the statements of the file only, and leaves the one of a namespace.
++	if parent := tx.EmitContext().MostOriginal(node.AsNode()).Parent; parent != nil && !ast.IsSourceFile(parent) {
++		return tx.Visitor().VisitEachChild(node.AsNode())
++	}
+ 	if tx.compilerOptions.GetEmitModuleKind() != core.ModuleKindPreserve {
+ 		// Elide `export=` as it is not legal with --module ES6
+ 		return nil
