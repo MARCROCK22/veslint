@@ -15,6 +15,11 @@ mut:
 	paths      ?map[string][]string
 	paths_base string
 	references []&Tsconfig
+	// What only a `newer` resolver reads.
+	reference_paths []string
+	root_dirs       []string
+	conditions      []string
+	suffixes        []string
 }
 
 // TsconfigLoad is a tsconfig that was read, or why it was not.
@@ -24,13 +29,19 @@ struct TsconfigLoad {
 }
 
 const config_dir = '\${configDir}'
+const no_list = json2.Any([]json2.Any{})
 
 // tsconfig_paths is the file the tsconfig's `paths` and `baseUrl` give a request.
 fn (mut r Enhanced) tsconfig_paths(dir string, request string, mut ctx EnhancedContext) !string {
 	options := r.options.tsconfig or { return '' }
-	tsconfig := r.load_tsconfig(options.config_file, options.references, '')!
+	tsconfig := r.load_tsconfig(options.config_file, options.references && !r.options.newer, '')!
+	r.conditions = tsconfig.conditions
+	r.suffixes = tsconfig.suffixes
 	if 'node_modules' in split_names(dir) {
 		return ''
+	}
+	if r.options.newer {
+		return r.newer_paths(tsconfig, options.references, dir, request, mut ctx)!
 	}
 	for path in tsconfig.candidates(dir, request) {
 		if found := given(r.load_path(path, '.', mut ctx)!) {
@@ -49,6 +60,10 @@ fn (mut r Enhanced) load_tsconfig(path string, references bool, root string) !&T
 			return err
 		}
 		return known.tsconfig
+	}
+	// The one that extends or references itself.
+	r.tsconfigs[key] = TsconfigLoad{
+		failed: fail(.invalid, path)
 	}
 	found := r.read_tsconfig(path, references, root) or {
 		r.tsconfigs[key] = TsconfigLoad{
@@ -103,16 +118,27 @@ fn (mut r Enhanced) read_tsconfig(path string, references bool, root string) !&T
 					out.paths_base = out.base_url or { dir }
 				}
 			}
+			if r.options.newer {
+				out.root_dirs = texts_of(options['rootDirs'] or { no_list }).map(if it.starts_with(config_dir) {
+					resolve(base, '.' + it[config_dir.len..])
+				} else {
+					resolve(dir, it)
+				})
+				out.conditions = texts_of(options['customConditions'] or { no_list })
+				out.suffixes = texts_of(options['moduleSuffixes'] or { no_list })
+			}
 		}
 	}
 	if extends := data['extends'] {
 		// The last one wins.
 		for name in texts_of(extends).reverse() {
-			parent_path := r.extended_tsconfig(dir, name)!
-			if parent_path == file {
-				return fail(.invalid, file)
+			extended := r.extended(dir, name, file, base) or {
+				if r.options.newer {
+					// It goes on without one it cannot read.
+					continue
+				}
+				return err
 			}
-			extended := r.load_tsconfig(parent_path, false, base)!
 			if out.base_url == none && extended.base_url != none {
 				out.base_url = extended.base_url
 				if out.paths != none {
@@ -124,6 +150,25 @@ fn (mut r Enhanced) read_tsconfig(path string, references bool, root string) !&T
 					out.paths = paths.clone()
 					out.paths_base = extended.paths_base
 				}
+			}
+			if out.root_dirs.len == 0 {
+				out.root_dirs = extended.root_dirs
+			}
+			if out.conditions.len == 0 {
+				out.conditions = extended.conditions
+			}
+			if out.suffixes.len == 0 {
+				out.suffixes = extended.suffixes
+			}
+		}
+	}
+	if r.options.newer {
+		if base_url := out.base_url {
+			out.paths_base = base_url
+		}
+		for reference in (data['references'] or { no_list }).as_array() {
+			if reference is map[string]json2.Any {
+				out.reference_paths << resolve(dir, text_of(reference['path'] or { continue }))
 			}
 		}
 	}
@@ -142,6 +187,15 @@ fn (mut r Enhanced) read_tsconfig(path string, references bool, root string) !&T
 		}
 	}
 	return out
+}
+
+// extended is the tsconfig `name` that the one of `file`, in `dir`, extends.
+fn (mut r Enhanced) extended(dir string, name string, file string, root string) !&Tsconfig {
+	path := r.extended_tsconfig(dir, name)!
+	if path == file {
+		return fail(.invalid, file)
+	}
+	return r.load_tsconfig(path, false, root)!
 }
 
 // extended_tsconfig is the path of a tsconfig another one extends.
@@ -191,6 +245,17 @@ fn (t &Tsconfig) paths_of(request string, referenced bool) []string {
 	if request.starts_with('.') {
 		return []
 	}
+	mut out := t.mapped(request)
+	if base := t.base_url {
+		if out.len == 0 || !referenced {
+			out << resolve(base, request)
+		}
+	}
+	return out
+}
+
+// mapped are the paths `paths` gives a request.
+fn (t &Tsconfig) mapped(request string) []string {
 	mut out := []string{}
 	if paths := t.paths {
 		if targets := paths[request] {
@@ -214,12 +279,81 @@ fn (t &Tsconfig) paths_of(request string, referenced bool) []string {
 			}
 		}
 	}
-	if base := t.base_url {
-		if out.len == 0 || !referenced {
-			out << resolve(base, request)
+	return out
+}
+
+// newer_paths ports resolve_tsconfig_compiler_options of oxc-resolver 11.25.1: the `paths` of the
+// projects a tsconfig references, however deep, come before its own, only for the files each one has them
+// for; then its `baseUrl`; and `rootDirs` for a relative request.
+fn (mut r Enhanced) newer_paths(tsconfig &Tsconfig, references bool, dir string, request string, mut ctx EnhancedContext) !string {
+	if first_name(request) in ['.', '..'] {
+		return r.in_root_dirs(tsconfig.root_dirs, dir, request, mut ctx)!
+	}
+	mut paths := []string{}
+	mut seen := [tsconfig.path]
+	mut waiting := if references { tsconfig.reference_paths.clone() } else { []string{} }
+	for i := 0; i < waiting.len && paths.len == 0; i++ {
+		referenced := r.load_tsconfig(waiting[i], false, '') or { continue }
+		if referenced.path in seen {
+			continue
+		}
+		seen << referenced.path
+		waiting << referenced.reference_paths
+		if is_inside(dir, referenced.paths_base) {
+			paths = referenced.mapped(request)
 		}
 	}
-	return out
+	if paths.len == 0 {
+		paths = tsconfig.mapped(request)
+	}
+	if base := tsconfig.base_url {
+		paths << resolve(base, request)
+	}
+	for path in paths {
+		if found := given(r.load_path(path, '.', mut ctx)!) {
+			return found
+		}
+	}
+	return ''
+}
+
+// in_root_dirs ports load_tsconfig_root_dirs: a relative request in each of the `rootDirs`.
+fn (mut r Enhanced) in_root_dirs(roots []string, dir string, request string, mut ctx EnhancedContext) !string {
+	if roots.len == 0 {
+		return ''
+	}
+	mut path := resolve(dir, request)
+	mut own := longest_root(roots, path)
+	if own == '' {
+		path = resolve(r.files.real_path(dir), request)
+		own = longest_root(roots, path)
+		if own == '' {
+			return ''
+		}
+	}
+	if found := given(r.load_path(path, '.', mut ctx)!) {
+		return found
+	}
+	rest := relative(own, path)
+	for root in roots {
+		if root != own {
+			if found := given(r.load_path(resolve(root, rest), '.', mut ctx)!) {
+				return found
+			}
+		}
+	}
+	return ''
+}
+
+// longest_root is the longest of some directories a path is in, '' for none.
+fn longest_root(roots []string, path string) string {
+	mut longest := ''
+	for root in roots {
+		if root.len >= longest.len && is_inside(path, root) {
+			longest = root
+		}
+	}
+	return longest
 }
 
 // target_path is the path of a target of `paths`, with the `/` it ends with.

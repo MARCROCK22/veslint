@@ -29,6 +29,9 @@ mut:
 	files &Files
 	// The category of each range the packages have; one that is not a range has none.
 	categories map[string]string
+	// old: it is `resolve` 1.x, for the resolvers of other_resolvers.v; jsnext is its packageFilter.
+	old    bool
+	jsnext bool
 }
 
 // LegacyPackage is a package.json as packageFilter of eslint-import-resolver-node leaves it.
@@ -140,7 +143,7 @@ fn (mut r LegacyNode) find(x string, dir string, filter bool) !string {
 		category = r.consumer_category(dir)!
 	}
 	start := r.real(dir)
-	if !r.files.is_dir(start) {
+	if !r.old && !r.files.is_dir(start) {
 		return error('not a directory')
 	}
 	mut found := ''
@@ -248,7 +251,12 @@ fn (mut r LegacyNode) load_file(path string) string {
 // filtered ports the packageFilter: `module` or `jsnext:main` in the place of `main`, if they exist.
 fn (mut r LegacyNode) filtered(found &Package, filter bool) !LegacyPackage {
 	mut main := found.data['main'] or { json2.Any(json2.null) }
-	if filter {
+	if r.old {
+		next := found.data['jsnext:main'] or { json2.Any(json2.null) }
+		if r.jsnext && is_truthy(next) {
+			main = next
+		}
+	} else if filter {
 		for name in ['module', 'jsnext:main'] {
 			value := found.data[name] or { continue }
 			if !is_truthy(value) {
@@ -295,6 +303,9 @@ fn (mut r LegacyNode) load_directory(path string, filter bool) !string {
 				index := r.load_file(resolve(dir, 'index'))
 				if index != '' {
 					return index
+				}
+				if r.old {
+					return ''
 				}
 				return error('no main')
 			}
