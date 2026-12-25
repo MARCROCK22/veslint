@@ -3,8 +3,8 @@
 
 	export let size: number;
 	export let label = "none";
-	let clicks = 0;
-	const written = writable(0);
+	let clicks = 0,
+	    written = writable(0);
 	const items = writable<string[]>([]);
 
 	$: doubled = clicks * 2;

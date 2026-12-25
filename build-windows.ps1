@@ -89,7 +89,7 @@ if (-not (Test-Path build/libtree-sitter-typescript.a) -or -not (Test-Path $buil
 # TypeScript's API session, linked into veslint.exe (tsgo/inproc.c.v), as tsgo/inproc/build.sh builds
 # it on Linux: the Go module `tsc` of the commit of the npm package veslint uses (fetched without
 # its tests when there is no checkout), compiled with Go 1.27 and this gcc as a C archive, with
-# tsgo/inproc/main.go as a module of its own, api_*.go added to internal/api and convert*.go to internal/parser by an overlay (with parser.go patched)
+# tsgo/inproc/main.go as a module of its own, api_*.go added to internal/api and convert*.go to internal/parser by an overlay (with parser.go, the printer and five transformers patched)
 # and internal/api/session.go replaced by a copy with session.patch applied. Rebuilt when one of
 # tsgo/inproc's sources is newer than the archive.
 $tsCommit = '715a8bf8d11b6ffac48be74167ea8caefa09e7a7'
@@ -108,7 +108,7 @@ if ((git -C $module rev-parse HEAD) -ne $tsCommit) {
 }
 $inproc = (Resolve-Path tsgo/inproc).Path.Replace('\', '/')
 $archive = 'tsgo/inproc/out/libveslint_tsgo.a'
-$sources = 'main.go', 'api_inprocess.go', 'api_fastjson.go', 'api_rules.go', 'convert.go', 'convert_kinds.go', 'convert_checks.go', 'session.patch', 'parser.patch', 'build.sh' | ForEach-Object { Get-Item "tsgo/inproc/$_" }
+$sources = 'main.go', 'api_inprocess.go', 'api_fastjson.go', 'api_rules.go', 'convert.go', 'convert_kinds.go', 'convert_checks.go', 'session.patch', 'parser.patch', 'emit.patch', 'build.sh' | ForEach-Object { Get-Item "tsgo/inproc/$_" }
 if (-not (Test-Path $archive) -or
 	($sources | Where-Object { $_.LastWriteTime -gt (Get-Item $archive).LastWriteTime })) {
 	$mod = 'tsgo/inproc/out/mod'
@@ -123,6 +123,12 @@ if (-not (Test-Path $archive) -or
 	# parser.patch: TypeScript 6's reading of `as` before an operator (build.sh says why).
 	Copy-Item -Force "$module/internal/parser/parser.go" "$out/parser.go"
 	Set-ItemProperty "$out/parser.go" -Name IsReadOnly -Value $false
+	# emit.patch: the JavaScript and the source map TypeScript 6 writes (build.sh says where).
+	foreach ($file in 'printer/printer.go', 'transformers/tstransforms/typeeraser.go', 'transformers/tstransforms/runtimesyntax.go', 'transformers/estransforms/using.go', 'transformers/estransforms/classfields.go', 'transformers/moduletransforms/esmodule.go') {
+		$copy = "$out/$(Split-Path -Leaf $file)"
+		Copy-Item -Force "$module/internal/$file" $copy
+		Set-ItemProperty $copy -Name IsReadOnly -Value $false
+	}
 	Push-Location $out
 	try {
 		$env:GIT_CEILING_DIRECTORIES = $out
@@ -130,6 +136,8 @@ if (-not (Test-Path $archive) -or
 		if ($LASTEXITCODE -ne 0) { throw 'tsgo/inproc/session.patch does not apply' }
 		git apply "$inproc/parser.patch"
 		if ($LASTEXITCODE -ne 0) { throw 'tsgo/inproc/parser.patch does not apply' }
+		git apply "$inproc/emit.patch"
+		if ($LASTEXITCODE -ne 0) { throw 'tsgo/inproc/emit.patch does not apply' }
 	} finally {
 		Remove-Item Env:GIT_CEILING_DIRECTORIES
 		Pop-Location
@@ -142,7 +150,13 @@ if (-not (Test-Path $archive) -or
 		"`"$module/internal/parser/veslint_convert_kinds.go`": `"$inproc/convert_kinds.go`", " +
 		"`"$module/internal/parser/veslint_convert_checks.go`": `"$inproc/convert_checks.go`", " +
 		"`"$module/internal/api/session.go`": `"$out/session.go`", " +
-		"`"$module/internal/parser/parser.go`": `"$out/parser.go`"}}")
+		"`"$module/internal/parser/parser.go`": `"$out/parser.go`", " +
+		"`"$module/internal/printer/printer.go`": `"$out/printer.go`", " +
+		"`"$module/internal/transformers/estransforms/using.go`": `"$out/using.go`", " +
+		"`"$module/internal/transformers/estransforms/classfields.go`": `"$out/classfields.go`", " +
+		"`"$module/internal/transformers/moduletransforms/esmodule.go`": `"$out/esmodule.go`", " +
+		"`"$module/internal/transformers/tstransforms/typeeraser.go`": `"$out/typeeraser.go`", " +
+		"`"$module/internal/transformers/tstransforms/runtimesyntax.go`": `"$out/runtimesyntax.go`"}}")
 	# The requirements of the checkout's go.mod, as `go mod tidy` would list them.
 	$requires = (Select-String -Path "$module/go.mod" -Pattern '^\t(\S+) (v\S+)').Matches |
 		ForEach-Object { "-require=$($_.Groups[1].Value)@$($_.Groups[2].Value)" }

@@ -459,6 +459,19 @@ fn un_is_type(t &estree.EsTree, node int, typ estree.NodeType) bool {
 	return node >= 0 && t.typ(node) == typ
 }
 
+// un_is_type_alias: the node is a type alias of the file. A type parameter of the `generics` attribute of
+// a .svelte file is one in the lint code only.
+fn (c &Checker) un_is_type_alias(t &estree.EsTree, node int) bool {
+	return un_is_type(t, node, .ts_type_alias_declaration) && !c.svelte_wrapper_es_statement(t, node)
+}
+
+// un_alias_annotation is the type of an alias, and the constraint of a type parameter of `generics`, -1
+// for one without it (an alias of `unknown` in the lint code).
+fn (c &Checker) un_alias_annotation(t &estree.EsTree, node int) int {
+	annotation := t.node(node, .type_annotation) or { return -1 }
+	return if c.svelte_wrapper_es_statement(t, annotation) { -1 } else { annotation }
+}
+
 // UnSideEffect are the options of hasSideEffect.
 @[params]
 struct UnSideEffect {

@@ -1,15 +1,9 @@
 module svelte_compiler
 
-import svelte
-
 // compile_codes compiles a component as eslint-plugin-svelte's compile() call would (raw source,
 // no transformation): its warning codes, or `error:<code>`.
 fn compile_codes(src string) []string {
-	doc := svelte.parse_svelte(src) or { return ['parse failed'] }
-	defer {
-		unsafe { doc.free() }
-	}
-	c := build_component(doc, false) or {
+	c := build_component(src, false) or {
 		if err is CompileError {
 			return ['error:${err.diag.code}']
 		}

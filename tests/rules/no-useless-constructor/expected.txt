@@ -68,6 +68,13 @@ tests/rules/no-useless-constructor/cases.ts:297:3	no-useless-constructor	noUsele
 tests/rules/no-useless-constructor/cases.ts:306:3	no-useless-constructor	noUselessConstructor	Useless constructor.
 tests/rules/no-useless-constructor/cases.ts:309:3	no-useless-constructor	noUselessConstructor	Useless constructor.
 tests/rules/no-useless-constructor/cases.ts:312:3	no-useless-constructor	noUselessConstructor	Useless constructor.
+tests/rules/no-useless-constructor/heads/cases.ts:2:22	no-useless-constructor	noUselessConstructor	Useless constructor.
+tests/rules/no-useless-constructor/heads/cases.ts:3:24	no-useless-constructor	noUselessConstructor	Useless constructor.
+tests/rules/no-useless-constructor/heads/cases.ts:5:3	no-useless-constructor	noUselessConstructor	Useless constructor.
+tests/rules/no-useless-constructor/heads/cases.ts:8:23	no-useless-constructor	noUselessConstructor	Useless constructor.
+tests/rules/no-useless-constructor/heads/cases.ts:9:27	no-useless-constructor	noUselessConstructor	Useless constructor.
+tests/rules/no-useless-constructor/heads/cases.ts:10:31	no-useless-constructor	noUselessConstructor	Useless constructor.
+tests/rules/no-useless-constructor/heads/cases.ts:11:25	no-useless-constructor	noUselessConstructor	Useless constructor.
 tests/rules/no-useless-constructor/svelte/cases.svelte:2:24	no-useless-constructor	noUselessConstructor	Useless constructor.
 tests/rules/no-useless-constructor/svelte/cases.svelte:5:31	no-useless-constructor	noUselessConstructor	Useless constructor.
 tests/rules/no-useless-constructor/svelte/cases.svelte:10:5	no-useless-constructor	noUselessConstructor	Useless constructor.

@@ -388,62 +388,13 @@ fn await_then_value_type(id string) string {
 // expr_is_literal: the compiler's expression is a Literal (a string, number, boolean, null or
 // regular expression literal).
 fn (c &Conv) expr_is_literal(e int) bool {
-	ex := c.ca.exprs[e]
-	text := c.code[ex.start..ex.end]
-	if text in ['true', 'false', 'null'] {
-		return true
-	}
-	if text.len == 0 {
-		return false
-	}
-	f := text[0]
-	if f == `"` || f == `'` {
-		return text.len >= 2 && text[text.len - 1] == f && !text[1..text.len - 1].contains(f.ascii_str())
-	}
-	if f.is_digit() || (f == `.` && text.len > 1 && text[1].is_digit()) {
-		for b in text {
-			if !(b.is_alnum() || b == `.` || b == `_`) {
-				return false
-			}
-		}
-		return true
-	}
-	return false
+	return c.ca.exprs[e].typ == 'Literal'
 }
 
 // pattern_has_identifier is hasIdentifierFor on the compiler's pattern: whether an identifier
 // of the pattern has that name.
 fn (c &Conv) pattern_has_identifier(p int, name string) bool {
-	ex := c.ca.exprs[p]
-	if ex.kind == .identifier {
-		return ex.name == name
-	}
-	// A destructuring pattern: its identifiers (property values, elements, rest arguments,
-	// defaults' left sides). Keys of `key: value` properties and default values are not.
-	text := c.code[ex.start..ex.end]
-	mut js := JsScanner{
-		src: text
-	}
-	sc := js.scan_expression(0, [], [])
-	for k, t in sc.tokens {
-		if t.kind != .ident || text[t.start..t.end] != name {
-			continue
-		}
-		next := if k + 1 < sc.tokens.len {
-			text[sc.tokens[k + 1].start..sc.tokens[k + 1].end]
-		} else {
-			''
-		}
-		prev := if k > 0 { text[sc.tokens[k - 1].start..sc.tokens[k - 1].end] } else { '' }
-		if next == ':' && prev in ['{', ','] {
-			continue // a key
-		}
-		if prev in ['=', '.'] {
-			continue // a default value or a member
-		}
-		return true
-	}
-	return false
+	return name in c.ca.exprs[p].names
 }
 
 fn (mut c Conv) convert_key(ch int, parent int) int {
@@ -501,7 +452,7 @@ fn (mut c Conv) nest_snippet_block(cn CNode, close_paren int, sb int, kind Area,
 		snippet_type := "(${c.component_props_type(parent)} extends infer MEMBER?(MEMBER extends unknown?'${id.name}' extends keyof MEMBER?NonNullable<MEMBER['${id.name}']>:never:never) extends infer SNIPPET?[SNIPPET] extends [never]?any:SNIPPET:never:never)"
 		for k, p in cn.parameters {
 			pe := c.ca.exprs[p]
-			if pe.ann_start >= 0 || pe.raw == 'AssignmentPattern' || pe.raw == 'RestElement' {
+			if pe.ann_start >= 0 || pe.typ in ['AssignmentPattern', 'RestElement'] {
 				continue
 			}
 			types << ParamType{

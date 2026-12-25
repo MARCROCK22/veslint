@@ -1634,8 +1634,8 @@ fn (mut c Checker) unb_type_reference_type(root C.vt_node, t &estree.EsTree, typ
 			.ts_type_alias_declaration {
 				// Generic aliases need the compiler to substitute their type arguments.
 				if !o.require_supported_type_annotations || t.node(d.node, .type_parameters) == none {
-					kind = c.unb_annotation_type(root, t, t.node(d.node, .type_annotation) or { -1 },
-						d.scope, o, mut visited)
+					kind = c.unb_annotation_type(root, t, c.un_alias_annotation(t, d.node), d.scope, o, mut
+						visited)
 				}
 			}
 			.ts_type_parameter {
@@ -5917,6 +5917,7 @@ fn (mut c Checker) unb_is_type_reference(t &estree.EsTree, node int, predicate U
 	if defs.len > 0 && defs[0].kind == .type_definition {
 		if definition := c.es_index_of(t, defs[0].node) {
 			typ := t.typ(definition)
+			is_alias := c.un_is_type_alias(t, definition)
 			members := if typ == .ts_interface_declaration {
 				t.list(t.node(definition, .body) or { -1 }, .body) or { []int{} }
 			} else {
@@ -5925,22 +5926,22 @@ fn (mut c Checker) unb_is_type_reference(t &estree.EsTree, node int, predicate U
 			annotation := t.node(definition, .type_annotation) or { -1 }
 			result = match predicate {
 				.boolean_ {
-					typ == .ts_type_alias_declaration
+					is_alias
 						&& c.unb_is_boolean_type_annotation(t, annotation, mut ctx, mut visited)
 				}
 				.boolean_function {
-					(typ == .ts_type_alias_declaration
+					(is_alias
 						&& c.unb_is_boolean_function_type_annotation(t, annotation, mut ctx, mut visited))
 						|| (typ == .ts_interface_declaration
 							&& c.unb_is_boolean_call_signature_members(t, members, mut ctx, mut visited))
 				}
 				.function {
-					(typ == .ts_type_alias_declaration
+					(is_alias
 						&& c.unb_is_function_type_annotation(t, annotation, mut ctx, mut visited))
 						|| (typ == .ts_interface_declaration && unb_call_signatures(t, members).len > 0)
 				}
 				.nullish {
-					typ == .ts_type_alias_declaration
+					is_alias
 						&& c.unb_has_nullish_type_annotation(t, annotation, mut ctx, mut visited)
 				}
 			}

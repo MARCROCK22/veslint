@@ -50,7 +50,7 @@ INPROC  := tsgo/inproc/out/libveslint_tsgo.a
 # which made a lint without types about a tenth faster. build-windows.ps1 builds its own.
 TS_LIB  := treesitter/out/libtree-sitter.a
 LIBS    := $(TS_LIB) build/libtree-sitter-typescript.a $(INPROC)
-SOURCES := $(filter-out %_test.v,$(wildcard *.v gcheap/*.v tsgo/*.v treesitter/*.v offsets/*.v rules/*.v jsregexp/*.v regexpp/*.v refa/*.v regexp_ast/*.v scslre/*.v estree/*.v esquery/*.v codepath/*.v collation/*.v browserslist/*.v vue/*.v svelte/*.v svelte_compiler/*.v react_compiler/*.v css/*.v postcss/*.v globs/*.v importx/*.v importx/lexer/*.h))
+SOURCES := $(filter-out %_test.v,$(wildcard *.v gcheap/*.v tsgo/*.v treesitter/*.v offsets/*.v rules/*.v jsregexp/*.v regexpp/*.v refa/*.v regexp_ast/*.v scslre/*.v estree/*.v esquery/*.v codepath/*.v collation/*.v browserslist/*.v vue/*.v svelte/*.v svelte_compiler/*.v acorn/*.v react_compiler/*.v css/*.v postcss/*.v globs/*.v importx/*.v importx/lexer/*.h))
 
 .PHONY: deps build run test bench clean
 
@@ -104,7 +104,7 @@ build/tsx-parser.o: $(TSX_SRC)/parser.c
 build/tsx-scanner.o: $(TSX_SRC)/parser.c
 	cc -O2 -std=c11 -fPIC -I$(TSX_SRC) -c $(TSX_SRC)/scanner.c -o $@
 
-$(INPROC): tsgo/inproc/build.sh tsgo/inproc/main.go tsgo/inproc/api_inprocess.go tsgo/inproc/api_fastjson.go tsgo/inproc/api_rules.go tsgo/inproc/session.patch tsgo/inproc/parser.patch tsgo/inproc/convert.go tsgo/inproc/convert_kinds.go tsgo/inproc/convert_checks.go
+$(INPROC): tsgo/inproc/build.sh tsgo/inproc/main.go tsgo/inproc/api_inprocess.go tsgo/inproc/api_fastjson.go tsgo/inproc/api_rules.go tsgo/inproc/session.patch tsgo/inproc/parser.patch tsgo/inproc/emit.patch tsgo/inproc/convert.go tsgo/inproc/convert_kinds.go tsgo/inproc/convert_checks.go
 	GO=$(GO) tsgo/inproc/build.sh
 
 build/libtree-sitter-typescript.a: build/ts-parser.o build/ts-scanner.o build/tsx-parser.o build/tsx-scanner.o

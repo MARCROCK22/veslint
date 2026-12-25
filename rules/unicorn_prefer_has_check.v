@@ -214,8 +214,8 @@ fn (mut c Checker) uphascheck_builtin_name(typ TypeResponse) !string {
 
 // uphascheck_alias_annotation ports getNonGenericTypeAliasAnnotation: the type of an alias without type
 // parameters, -1 for another definition.
-fn uphascheck_alias_annotation(t &estree.EsTree, d UnbDefinition) int {
-	if d.def.kind != .type_definition || !un_is_type(t, d.node, .ts_type_alias_declaration) {
+fn (c &Checker) uphascheck_alias_annotation(t &estree.EsTree, d UnbDefinition) int {
+	if d.def.kind != .type_definition || !c.un_is_type_alias(t, d.node) {
 		return -1
 	}
 	if parameters := t.node(d.node, .type_parameters) {
@@ -276,7 +276,7 @@ fn (mut c Checker) uphascheck_collection_from_annotation(ctx &UnCtx, node int, m
 				return none
 			}
 			visited[d.name] = true
-			return c.uphascheck_collection_from_annotation(ctx, uphascheck_alias_annotation(t, d), mut
+			return c.uphascheck_collection_from_annotation(ctx, c.uphascheck_alias_annotation(t, d), mut
 				visited)
 		}
 		else {
@@ -508,7 +508,7 @@ fn (mut c Checker) uphascheck_is_safe_reference(ctx &UnCtx, node int, safety Uph
 	if visited[d.name] {
 		return false
 	}
-	alias := uphascheck_alias_annotation(t, d)
+	alias := c.uphascheck_alias_annotation(t, d)
 	if alias >= 0 {
 		visited[d.name] = true
 		is_safe := c.uphascheck_is_safe_annotation(ctx, alias, safety, mut visited)

@@ -11,8 +11,6 @@ module svelte_compiler
 pub struct Options {
 pub:
 	custom_element bool
-	// transpiled: the scripts were transpiled by TypeScript first (see Builder).
-	transpiled bool
 	// runes: the `runes` compiler option (-1 not given, 0 false, 1 true); async:
 	// experimental.async.
 	runes int = -1

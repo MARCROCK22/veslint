@@ -59,7 +59,7 @@ fn (mut c Checker) lint_no_useless_constructor(root C.vt_node, abs_path string, 
 			fix_replace_range(start, end, if add_semicolon { ';' } else { '' }),
 		])!
 		findings << Finding{
-			stmt:        c.position_range(start, node_end(node_field(node, 'name') or { node }))
+			stmt:        c.position_range(start, c.nuctor_head_end(node, start))
 			message_id:  'noUselessConstructor'
 			suggestions: [suggestion]
 		}
@@ -67,6 +67,21 @@ fn (mut c Checker) lint_no_useless_constructor(root C.vt_node, abs_path string, 
 	stats.eval_ms += ms(sw.elapsed())
 	stats.checked += checked
 	return findings
+}
+
+// nuctor_head_end is where the report of a constructor ends: at the token before its first `(`, which
+// may be one of its type parameters.
+fn (mut c Checker) nuctor_head_end(constructor C.vt_node, start int) int {
+	tokens := c.source_tokens(constructor)
+	mut end := start
+	for {
+		token := tokens.after(end, false) or { break }
+		if src_view(c.src, token.start, token.end) == '(' {
+			break
+		}
+		end = token.end
+	}
+	return end
 }
 
 // nuctor_is_redundant_super_call ports isRedundantSuperCall: the body is a single `super(...)` call

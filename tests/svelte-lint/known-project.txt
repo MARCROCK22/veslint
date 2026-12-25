@@ -25,6 +25,11 @@ not compared	g13/src/require-store-reactive-access_v3.svelte	crash	@typescript-e
 not compared	g15/src/parser_integrations_type-info-tests_no-unnecessary-condition01-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 not compared	g15/src/parser_integrations_type-info-tests_no-unnecessary-condition03-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 #
+# unicorn/name-replacements' rename of a `$props()` or `export let` name, whose fix has two ranges that overlap.
+not compared	g07/src/parser_parser_ast_ts-export-let-input.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g10/src/parser_parser_ast_props03-input.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g13/src/parser_parser_ast_props04-input.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+#
 # TypeScript 7.1 (tsgo) and 6.0.3 (typescript-eslint) give different types, as on a .ts file:
 # `Array.from(x)` of an undeclared `x` (the {#each} of the virtual code) is `unknown[]` for tsgo and
 # `any[]` for TypeScript 6; a union's members in another order; a store of an unresolved name.

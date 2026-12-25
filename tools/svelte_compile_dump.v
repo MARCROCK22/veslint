@@ -81,7 +81,7 @@ fn main() {
 			for src in sources {
 				mut doc := svelte.parse_svelte_with(src, parsers) or { continue }
 				if doc.error == none {
-					c := svelte_compiler.build_component(doc, false) or {
+					c := svelte_compiler.build_component(src, false) or {
 						doc.free()
 						continue
 					}
@@ -111,9 +111,7 @@ fn main() {
 			continue
 		}
 		mut result := svelte_compiler.Result{}
-		mut misses := 0
-		if c := svelte_compiler.build_component(doc, false) {
-			misses = c.misses
+		if c := svelte_compiler.build_component(src, false) {
 			result = svelte_compiler.analyze(c, svelte_compiler.Options{
 				custom_element: custom_element(doc)
 			})
@@ -136,7 +134,7 @@ fn main() {
 		if e := result.error {
 			err_json = '{"code":${svelte.json_string(e.diag.code)},"message":${svelte.json_string(e.diag.message)},"start":${loc_json(src, e.start)},"end":${loc_json(src, e.end)}}'
 		}
-		out.writeln('{"path":${svelte.json_string(path)},"warnings":[${ws.join(',')}],"error":${err_json},"runes":${result.runes},"misses":${misses}}') or {}
+		out.writeln('{"path":${svelte.json_string(path)},"warnings":[${ws.join(',')}],"error":${err_json},"runes":${result.runes}}') or {}
 		doc.free()
 	}
 }
