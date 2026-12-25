@@ -24,6 +24,8 @@ import treesitter { children, named_children, node_end, node_field, node_kind, n
 // - the source of a function (`Function('return 1')`) is not compiled, and the text of a number or a
 //   date for the locale of the machine (`[1].join()` never asks for it, `({ toString:
 //   (1).toLocaleString }) + ''` does) is not written: not static;
+// - the name of the time zone in the text of a date (`String(new Date(0))`) is the English one, where
+//   Node writes it in the language of the machine;
 // - the depth where the stack overflows: stv_max_depth;
 // - an evaluation of more than js_max_work steps, an array of more than js_max_elements elements or
 //   a search of a regular expression that never ends (jsregexp) is not static, where ESLint takes

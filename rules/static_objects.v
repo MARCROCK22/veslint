@@ -689,7 +689,8 @@ fn js_same_ref(a JsRef, b JsRef) bool {
 	if x >= 0 || y >= 0 {
 		return x == y
 	}
-	return a.object == b.object
+	// Their addresses: `==` on references compares what is in the objects.
+	return voidptr(a.object) == voidptr(b.object)
 }
 
 // stv_same_object: two object values are the same object.

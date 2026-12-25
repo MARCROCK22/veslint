@@ -113,6 +113,9 @@ fn (mut r JsRealm) call_here(f JsAny, this JsAny, args []JsAny) ?JsAny {
 		all << args
 		return r.call(d.source, d.inner, all)
 	}
+	if name == 'Function.prototype' {
+		return JsAny{}
+	}
 	if name.starts_with('get ') || name.starts_with('set ') {
 		return r.accessor_function(name, this, js_arg(args, 0))
 	}
@@ -223,9 +226,6 @@ fn (mut r JsRealm) global_function(name string, this JsAny, args []JsAny) ?JsAny
 				}
 			}
 			return js_function_object('Function.prototype')
-		}
-		'Function.prototype' {
-			return JsAny{}
 		}
 		'parseInt' {
 			input := r.to_string(a)?
@@ -647,7 +647,7 @@ fn (mut r JsRealm) group_by(args []JsAny, is_map bool) ?JsAny {
 	if stv_is_nullish(items) || callback.kind != .function_ {
 		return none
 	}
-	mut names := []string{}
+	mut group_names := []string{}
 	mut keys := []JsAny{}
 	mut groups := [][]JsAny{}
 	for i, value in r.iterate(items)? {
@@ -665,9 +665,9 @@ fn (mut r JsRealm) group_by(args []JsAny, is_map bool) ?JsAny {
 			}
 		} else {
 			name := r.to_key(key)?
-			at = names.index(name)
+			at = group_names.index(name)
 			if at < 0 {
-				names << name
+				group_names << name
 			}
 		}
 		if at < 0 {
@@ -687,7 +687,7 @@ fn (mut r JsRealm) group_by(args []JsAny, is_map bool) ?JsAny {
 	mut to := js_new_object()
 	mut object := unsafe { to.object }
 	object.proto = JsRef{}
-	for i, name in names {
+	for i, name in group_names {
 		r.create(to, name, js_new_array(groups[i]))?
 	}
 	return to
@@ -1045,9 +1045,16 @@ fn (mut r JsRealm) accessor_function(name string, this JsAny, value JsAny) ?JsAn
 			return JsAny{}
 		}
 		else {
-			// The arguments and the caller of a function, which throw, the buffers and the typed arrays,
-			// which only take an object of theirs, and the results of the last search of the process,
-			// which RegExp keeps (`RegExp.$1`).
+			if name.starts_with('get RegExp.') {
+				// What RegExp keeps of the last search of the process (`RegExp.$1`): a text. No expression
+				// has it, since eslint-utils does not read the property of a getter.
+				return js_any_string([])
+			}
+			if name.starts_with('set RegExp.') {
+				return JsAny{}
+			}
+			// The arguments and the caller of a function, which throw, and the buffers and the typed
+			// arrays, which only take an object of theirs.
 			return none
 		}
 	}

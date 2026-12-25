@@ -2205,7 +2205,6 @@ fn test_package_patterns_match_like_v8() {
 	mut checked := 0
 	mut rejected := 0
 	mut wrong := []string{}
-	mut unsupported := []string{}
 	for item in data['cases'] or { panic('no cases') }.as_array() {
 		entry := item.as_map()
 		package_name := entry['package'] or { panic('no package') }.str()
@@ -2221,11 +2220,7 @@ fn test_package_patterns_match_like_v8() {
 		matches := entry['matches'] or { panic('no matches') }.str()
 		assert matches.len == texts.len
 		prog := jsregexp.regexp_compile_annex_b(utf16_units(pattern)) or {
-			if err.msg().contains('a backreference that ignores case') {
-				unsupported << pattern
-			} else {
-				wrong << '/${pattern}/ does not compile: ${err.msg()}'
-			}
+			wrong << '/${pattern}/ does not compile: ${err.msg()}'
 			continue
 		}
 		for i, text in texts {
@@ -2247,9 +2242,6 @@ fn test_package_patterns_match_like_v8() {
 	}
 	assert checked >= 40000
 	assert rejected >= 100
-	// The one thing of these patterns veslint does not match: a backreference inside a group with
-	// the `i` flag (the matcher compares it as the `u` mode does). It says so.
-	assert unsupported == ['(?i:(a)\\1)|(?i:(a)\\1)']
 }
 
 // v8_package_pattern is the pattern typescript-eslint 8.62.0 made of a package name: the name, or
@@ -3383,6 +3375,7 @@ fn test_get_static_value() {
 }
 
 // The dates of tests/static_date_cases.json, in every time zone: tools/gen_static_date_cases.mjs.
+// STV_REPORT=<file> writes what veslint gives in the zones that differ to that file with `.zones`.
 fn test_dates_of_every_time_zone() {
 	raw := os.read_file(os.join_path(@VMODROOT, 'tests', 'static_date_cases.json')) or { panic(err) }
 	data := (json2.decode[json2.Any](raw) or { panic(err) }).as_map()
@@ -3391,6 +3384,7 @@ fn test_dates_of_every_time_zone() {
 	zones := (data['zones'] or { panic('no zones') }).as_map()
 	before := os.getenv_opt('TZ')
 	mut wrong := []string{}
+	mut report := []string{}
 	for name, value in zones {
 		os.setenv('TZ', name, true)
 		js_load_zone()
@@ -3409,6 +3403,9 @@ fn test_dates_of_every_time_zone() {
 			stv_test_digest(utf16_units(times.join('\n')))]
 		if got != want {
 			wrong << name
+			report << name
+			report << texts
+			report << times
 		}
 	}
 	if tz := before {
@@ -3417,6 +3414,9 @@ fn test_dates_of_every_time_zone() {
 		os.unsetenv('TZ')
 	}
 	js_load_zone()
+	if file := os.getenv_opt('STV_REPORT') {
+		os.write_file(file + '.zones', report.join('\n') + '\n') or { panic(err) }
+	}
 	assert wrong == []string{}
 	assert zones.len > 500
 }

@@ -34,8 +34,7 @@ fn js_days_of_month(year i64, month int) i64 {
 	if month > 1 && year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) {
 		day++
 	}
-	// A leap year has counted its day already.
-	return if year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) { day - 1 } else { day }
+	return day
 }
 
 // js_make_day ports MakeDay.
@@ -766,8 +765,7 @@ fn js_parse_date(text []u16) f64 {
 	if !p.parse() || p.date.len == 0 {
 		return math.nan()
 	}
-	// DayComposer::Write.
-	given := p.date.len
+	// DayComposer::Write: the numbers there are not are 1, the year too (2001).
 	for p.date.len < 3 {
 		p.date << 1
 	}
@@ -778,16 +776,11 @@ fn js_parse_date(text []u16) f64 {
 	mut month := p.month
 	mut day := 0
 	if month == js_date_none {
-		if p.iso || (given == 3 && !is_day(p.date[0])) {
+		if p.iso || !is_day(p.date[0]) {
 			year, month, day = p.date[0], p.date[1], p.date[2]
 		} else {
-			month, day = p.date[0], p.date[1]
-			if given == 3 {
-				year = p.date[2]
-			}
+			month, day, year = p.date[0], p.date[1], p.date[2]
 		}
-	} else if given == 1 {
-		day = p.date[0]
 	} else if !is_day(p.date[0]) {
 		year, day = p.date[0], p.date[1]
 	} else {

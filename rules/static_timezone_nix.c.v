@@ -5,6 +5,8 @@ import os
 // The time zone of the machine on POSIX systems, as ICU detects it (uprv_tzname of putil.cpp and
 // TimeZone::detectHostTimeZone of timezone.cpp).
 
+#include <time.h>
+
 fn C.tzset()
 
 const C.timezone i64
@@ -118,9 +120,9 @@ fn js_host_zone_name() string {
 	mut standard := ''
 	mut daylight := ''
 	unsafe {
-		names := C.tzname
-		standard = cstring_to_vstring(names[0])
-		daylight = cstring_to_vstring(names[1])
+		abbreviations := C.tzname
+		standard = cstring_to_vstring(abbreviations[0])
+		daylight = cstring_to_vstring(abbreviations[1])
 	}
 	west := i64(C.timezone)
 	key := '${west} ${js_daylight_season()} ${standard} ${daylight} '

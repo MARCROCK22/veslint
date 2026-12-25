@@ -1,25 +1,28 @@
 module rules
 
+import dl
 import os
 
 // The time zone of the machine on Windows, as ICU detects it (uprv_detectWindowsTimeZone of
 // wintz.cpp). Node also takes the one of TZ there (ucal_setDefaultTimeZone).
+// The functions of Windows that V does not know are looked up when they are needed: a declaration
+// of them here would have other types than the one of the headers, which is an error in C.
 
 #flag -ladvapi32
 
 const js_windows_zone_key = 'SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones'
 
-@[typedef]
-struct C.SYSTEMTIME {}
-
-@[typedef]
-struct C.DYNAMIC_TIME_ZONE_INFORMATION {
-	Bias                        i32
-	StandardName                [32]u16
-	StandardDate                C.SYSTEMTIME
-	DaylightDate                C.SYSTEMTIME
-	TimeZoneKeyName             [128]u16
-	DynamicDaylightTimeDisabled u8
+// JsTimeZoneInformation is DYNAMIC_TIME_ZONE_INFORMATION; the dates are SYSTEMTIME.
+struct JsTimeZoneInformation {
+	bias              i32
+	standard_name     [32]u16
+	standard_date     [8]u16
+	standard_bias     i32
+	daylight_name     [32]u16
+	daylight_date     [8]u16
+	daylight_bias     i32
+	key_name          [128]u16
+	daylight_disabled u8
 }
 
 // JsRegistryZone is REG_TZI_FORMAT.
@@ -30,10 +33,20 @@ struct JsRegistryZone {
 	dates         [32]u8 // of the standard time and of the daylight saving time
 }
 
-fn C.GetDynamicTimeZoneInformation(&C.DYNAMIC_TIME_ZONE_INFORMATION) u32
-fn C.GetUserGeoID(class int) int
-fn C.GetGeoInfoW(location int, kind int, data &u16, count int, language u16) int
-fn C.RegEnumKeyExW(key voidptr, index u32, name &u16, size &u32, reserved voidptr, class voidptr, class_size voidptr, last voidptr) int
+type JsTimeZoneFunction = fn (information voidptr) u32
+
+type JsUserGeoFunction = fn (class u32) i32
+
+type JsGeoInfoFunction = fn (location i32, kind u32, data &u16, count int, language u16) int
+
+type JsEnumKeyFunction = fn (key voidptr, index u32, name &u16, size &u32, reserved voidptr, class voidptr, class_size voidptr, last voidptr) i32
+
+// js_windows_function is a function of a library of Windows, which the process has loaded; nil if
+// there is none.
+fn js_windows_function(library string, name string) voidptr {
+	handle := dl.open(library, 0)
+	return if handle == unsafe { nil } { handle } else { dl.sym(handle, name) }
+}
 
 fn js_detect_zone() JsZone {
 	if name := os.getenv_opt('TZ') {
@@ -78,20 +91,24 @@ fn js_custom_zone(name string) ?JsZone {
 
 // js_host_zone_name ports uprv_detectWindowsTimeZone.
 fn js_host_zone_name() string {
-	info := C.DYNAMIC_TIME_ZONE_INFORMATION{}
-	if C.GetDynamicTimeZoneInformation(&info) == u32(C.TIME_ZONE_ID_INVALID) {
+	info := JsTimeZoneInformation{}
+	address := js_windows_function('kernel32.dll', 'GetDynamicTimeZoneInformation')
+	if address == unsafe { nil } {
+		return ''
+	}
+	read_zone := unsafe { JsTimeZoneFunction(address) }
+	if read_zone(&info) == max_u32 {
 		return ''
 	}
 	dates := js_zone_dates(info)
-	mut key := unsafe { string_from_wide(&info.TimeZoneKeyName[0]) }
+	mut key := unsafe { string_from_wide(&info.key_name[0]) }
 	// The daylight saving time is off.
-	if info.DynamicDaylightTimeDisabled != 0 && dates[..16] == dates[16..]
-		&& (key != '') == dates.all(it == 0) {
-		if info.Bias == 0 {
+	if info.daylight_disabled != 0 && dates[..16] == dates[16..] && (key != '') == dates.all(it == 0) {
+		if info.bias == 0 {
 			return 'Etc/UTC'
 		}
-		if info.Bias % 60 == 0 {
-			hours := info.Bias / 60
+		if info.bias % 60 == 0 {
+			hours := info.bias / 60
 			return 'Etc/GMT${if hours > 0 { '+' } else { '' }}${hours}'
 		}
 	}
@@ -102,11 +119,10 @@ fn js_host_zone_name() string {
 	for line in js_windows_zones.split('\n') {
 		if line.starts_with(key + '|') {
 			zones := line.split('|')
-			mut region := [3]u16{}
-			if C.GetGeoInfoW(C.GetUserGeoID(C.GEOCLASS_NATION), C.GEO_ISO2, &region[0], 3, 0) != 0 {
-				territory := unsafe { string_from_wide(&region[0]) } + '='
+			territory := js_windows_territory()
+			if territory != '' {
 				for zone in zones[2..] {
-					if zone.starts_with(territory) {
+					if zone.starts_with(territory + '=') {
 						return zone[3..]
 					}
 				}
@@ -117,19 +133,41 @@ fn js_host_zone_name() string {
 	return ''
 }
 
-fn js_zone_dates(info C.DYNAMIC_TIME_ZONE_INFORMATION) []u8 {
+// js_windows_territory is the ISO 3166 code of the region of the user, '' without one.
+fn js_windows_territory() string {
+	location := js_windows_function('kernel32.dll', 'GetUserGeoID')
+	info := js_windows_function('kernel32.dll', 'GetGeoInfoW')
+	if location == unsafe { nil } || info == unsafe { nil } {
+		return ''
+	}
+	user_location := unsafe { JsUserGeoFunction(location) }
+	location_info := unsafe { JsGeoInfoFunction(info) }
+	mut region := [3]u16{}
+	// GEOCLASS_NATION and GEO_ISO2.
+	if location_info(user_location(16), 4, &region[0], 3, 0) == 0 {
+		return ''
+	}
+	return unsafe { string_from_wide(&region[0]) }
+}
+
+fn js_zone_dates(info JsTimeZoneInformation) []u8 {
 	mut dates := []u8{len: 32}
 	unsafe {
-		C.memcpy(&dates[0], &info.StandardDate, 16)
-		C.memcpy(&dates[16], &info.DaylightDate, 16)
+		C.memcpy(&dates[0], &info.standard_date[0], 16)
+		C.memcpy(&dates[16], &info.daylight_date[0], 16)
 	}
 	return dates
 }
 
 // js_registry_zone is the zone of the registry with the localized name and the rules of the one in
 // use.
-fn js_registry_zone(info C.DYNAMIC_TIME_ZONE_INFORMATION) string {
-	name := unsafe { string_from_wide(&info.StandardName[0]) }
+fn js_registry_zone(info JsTimeZoneInformation) string {
+	address := js_windows_function('advapi32.dll', 'RegEnumKeyExW')
+	if address == unsafe { nil } {
+		return ''
+	}
+	enum_key := unsafe { JsEnumKeyFunction(address) }
+	name := unsafe { string_from_wide(&info.standard_name[0]) }
 	dates := js_zone_dates(info)
 	zones := voidptr(unsafe { nil })
 	if C.RegOpenKeyExW(voidptr(C.HKEY_LOCAL_MACHINE), js_windows_zone_key.to_wide(), 0, C.KEY_READ,
@@ -142,8 +180,7 @@ fn js_registry_zone(info C.DYNAMIC_TIME_ZONE_INFORMATION) string {
 	for i := u32(0); true; i++ {
 		mut sub := [256]u16{}
 		mut size := u32(256)
-		if C.RegEnumKeyExW(zones, i, &sub[0], &size, unsafe { nil }, unsafe { nil }, unsafe { nil },
-			unsafe { nil }) != 0 {
+		if enum_key(zones, i, &sub[0], &size, unsafe { nil }, unsafe { nil }, unsafe { nil }, unsafe { nil }) != 0 {
 			break
 		}
 		zone := voidptr(unsafe { nil })
@@ -161,7 +198,7 @@ fn js_registry_zone(info C.DYNAMIC_TIME_ZONE_INFORMATION) string {
 		if !named {
 			break
 		}
-		if read && unsafe { string_from_wide(&standard[0]) } == name && data.bias == info.Bias
+		if read && unsafe { string_from_wide(&standard[0]) } == name && data.bias == info.bias
 			&& unsafe { C.memcmp(&data.dates[0], &dates[0], 32) } == 0 {
 			return unsafe { string_from_wide(&sub[0]) }
 		}
