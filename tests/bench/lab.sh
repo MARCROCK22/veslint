@@ -38,7 +38,9 @@ for project in "$@"; do
 	patch=${TMPDIR:-/tmp}/veslint-lab-bench-$project/changes.patch
 	git apply --include="docs/bench/$project.json" "$patch"
 	# Every machine makes the same list of rules.
-	[[ ${#parts[@]} -gt 0 ]] || git apply --allow-empty --include=tests/bench/syntactic-rules.json "$patch"
+	if [[ ${#parts[@]} -eq 0 ]] && grep -q '^+++ b/tests/bench/syntactic-rules.json' "$patch"; then
+		git apply --include=tests/bench/syntactic-rules.json "$patch"
+	fi
 	parts+=("docs/bench/$project.json")
 done
 [[ $code -eq 0 ]] || exit 1

@@ -44,7 +44,7 @@ const SETS = {
   typed: 'Type-aware linting: the 23 type-aware rules of recommendedTypeChecked',
   css: 'CSS: the recommended rules of @eslint/css',
 };
-const machineName = m => `${m.cpu.replace(/\s+@.*/, '').replace(/\(R\)|\(TM\)/g, '')}, ${m.cpus} CPUs, ${m.os.split(' ')[0]}`;
+const machineName = m => `${m.cpu.replace(/\s+@.*/, '').replace(/\(R\)|\(TM\)| \d+-Core Processor/g, '')}, ${m.cpus} CPUs, ${m.os.split(' ')[0]}`;
 // The charts: the command line on the whole project (one per set), and the editor case (a large
 // file re-linted after each edit by the long-lived process) for the sets it runs.
 const CHARTS = [
