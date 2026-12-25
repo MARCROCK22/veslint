@@ -57,6 +57,8 @@ mut:
 	// The end of the last statement of the script, and the one svelte-eslint-parser gives it when
 	// comments follow it (svelte_extend_last_statement); -1 without them.
 	last_end     int = -1
+	// The SvelteFunctionBindingsExpressions of the lint tree (svelte_function_bindings).
+	function_bindings []int
 	extended_end int = -1
 }
 
@@ -193,7 +195,8 @@ fn (mut c Checker) svelte_es_tree(top C.vt_node) {
 			continue
 		}
 		expression := tree.node(st, .expression) or { continue }
-		target := doc.lint_parents[tree.nodes[expression].start] or { continue }
+		// The expression, with its comments and parentheses, is after the `(` of the wrapper.
+		target := doc.lint_parents[tree.nodes[st].start + 1] or { continue }
 		parent := tree.nodes.len
 		tree.nodes << estree.EsNode{
 			typ:    .ts_abstract_keyword
@@ -202,6 +205,9 @@ fn (mut c Checker) svelte_es_tree(top C.vt_node) {
 			parent: -1
 		}
 		tree.nodes[expression].parent = parent
+		if doc.nodes[target].function_bindings {
+			c.svelte.function_bindings << expression
+		}
 		tree.foreign[parent] = doc.nodes[target].typ.type_name()
 	}
 	c.svelte_extend_last_statement(mut tree)
@@ -778,11 +784,7 @@ fn (c &Checker) svelte_wrapper_es_statement(t &estree.EsTree, node int) bool {
 // svelte_function_bindings: the SequenceExpression is the `() => a, (v) => b` of a `bind:` directive,
 // a SvelteFunctionBindingsExpression for ESLint.
 fn (c &Checker) svelte_function_bindings(t &estree.EsTree, node int) bool {
-	if !c.is_svelte() || t.typ(node) != .sequence_expression {
-		return false
-	}
-	target := c.svelte.doc.lint_parents[t.nodes[node].start] or { return false }
-	return c.svelte.doc.nodes[target].function_bindings
+	return node in c.svelte.function_bindings && t.typ(node) == .sequence_expression
 }
 
 // svelte_wrapper_function: the function is a wrapper of the lint code (of {#each}, let:, {:then},
