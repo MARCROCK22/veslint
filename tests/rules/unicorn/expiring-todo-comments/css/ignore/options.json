@@ -1,0 +1,1 @@
+[{"ignore": ["inside", {"regexp": "FIXME", "flags": "i"}], "allowWarningComments": false}]

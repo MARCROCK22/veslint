@@ -333,8 +333,13 @@ fn ec_parse_directive_text(value string, additional []string) ?EcDirective {
 // `eslint-disable-next-line` and the additional directives, and an `eslint-disable-line` only on
 // one line.
 fn (mut c Checker) ec_directive_comments(root C.vt_node, additional []string) []EcDirective {
+	return uncss_ec_directive_comments(c.ec_comments(root), additional)
+}
+
+// uncss_ec_directive_comments is ec_directive_comments for some comments.
+fn uncss_ec_directive_comments(comments []EcComment, additional []string) []EcDirective {
 	mut out := []EcDirective{}
-	for comment in c.ec_comments(root) {
+	for comment in comments {
 		parsed := ec_parse_directive_text(comment.value, additional) or { continue }
 		line_supported := parsed.kind in additional
 			|| parsed.kind in ['eslint-disable-line', 'eslint-disable-next-line']
@@ -519,8 +524,13 @@ fn ec_split_rule_ids(value string) []string {
 // `eslint-disable-next-line`; an `eslint-disable-line` on more than one line is not a directive),
 // whatever rules they name.
 fn (mut c Checker) ec_disabled_area(root C.vt_node) EcDisabledArea {
+	return uncss_ec_disabled_area(c.ec_comments(root))
+}
+
+// uncss_ec_disabled_area is ec_disabled_area for some comments.
+fn uncss_ec_disabled_area(comments []EcComment) EcDisabledArea {
 	mut d := EcDisabledArea{
-		comments: c.ec_comments(root)
+		comments: comments
 	}
 	for i, comment in d.comments {
 		label, value, _ := parse_directive(comment.value) or { continue }

@@ -38,12 +38,19 @@ fn unslbcs_check_options(options []json2.Any) !bool {
 
 fn (mut c Checker) lint_unicorn_single_line_block_comment_style(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
-	mut findings := []Finding{}
 	style, o := unslbcs_options(c.rule_options(unicorn_single_line_block_comment_style))!
 	ignore := c.unc_option_regexps(o, 'ignore')!
-	source := c.file_text()
-	for comment in c.file_comments(root) {
-		stats.checked++
+	comments := c.file_comments(root)
+	stats.checked += comments.len
+	findings := c.uncss_block_style_findings(c.file_text(), comments, style, ignore)!
+	stats.eval_ms += ms(sw.elapsed())
+	return findings
+}
+
+// uncss_block_style_findings are the reports on the comments of a text.
+fn (mut c Checker) uncss_block_style_findings(source string, comments []SourceToken, style string, ignore []UncRegexp) ![]Finding {
+	mut findings := []Finding{}
+	for comment in comments {
 		found, block := c.uncomments_single_content_line_block(source, comment)!
 		if !found || unc_matches_any_regexp(block.normalized, ignore) {
 			continue
@@ -70,6 +77,16 @@ fn (mut c Checker) lint_unicorn_single_line_block_comment_style(root C.vt_node, 
 			fix:     fix_replace_range(comment.start, comment.end, fixed)
 		}
 	}
-	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// uncss_single_line_block_comment_style is the rule on a .css file.
+fn (mut f CssFile) uncss_single_line_block_comment_style() ! {
+	style, o := unslbcs_options(f.options)!
+	mut c := f.checker
+	ignore := c.unc_option_regexps(o, 'ignore')!
+	f.uncss_on_root()
+	for finding in c.uncss_block_style_findings(f.src, f.uncss_comments(), style, ignore)! {
+		f.uncss_add(finding)
+	}
 }

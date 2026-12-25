@@ -292,16 +292,19 @@ fn unph_continues_userinfo(text string, from int) bool {
 	return false
 }
 
+// uncss_can_continue_port is what canContinuePort asks of the text alone.
+fn uncss_can_continue_port(text string, end int, closes_node bool) bool {
+	return (!closes_node && unph_continues_userinfo(text, end))
+		|| (end < text.len && text[end] in [`\t`, `\n`, `\r`, `\\`, `{`])
+}
+
 // unph_can_continue_port ports canContinuePort.
 fn unph_can_continue_port(t &estree.EsTree, text string, end int) bool {
 	next := if end < text.len { text[end] } else { u8(0) }
 	is_quote := next in [`"`, `'`, `\``]
 	node := if is_quote { sty_node_by_range_index(t, end - 1) } else { -1 }
 	closes_node := node >= 0 && t.nodes[node].end == end + 1
-	if !closes_node && unph_continues_userinfo(text, end) {
-		return true
-	}
-	if next in [`\t`, `\n`, `\r`, `\\`, `{`] {
+	if uncss_can_continue_port(text, end, closes_node) {
 		return true
 	}
 	if node < 0 {
@@ -324,10 +327,10 @@ fn unph_can_continue_port(t &estree.EsTree, text string, end int) bool {
 	return suffix == '' || suffix[0] !in [`/`, `?`, `#`]
 }
 
-fn (mut c Checker) lint_unicorn_prefer_https(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
-	sw := time.new_stopwatch()
-	mut findings := []Finding{}
-	o := unph_options(c.rule_options(unicorn_prefer_https))!
+// uncss_reported_urls are the URLs of a text that the rule reports.
+fn (mut c Checker) uncss_reported_urls(text string, options []json2.Any) ![]UnphUrl {
+	o := unph_options(options)!
+	mut urls := []UnphUrl{}
 	mut ignored_urls := []string{}
 	mut ignored_patterns := []UncRegexp{}
 	for item in (o.values['ignore'] or { json2.Any([]json2.Any{}) }).as_array() {
@@ -337,45 +340,81 @@ fn (mut c Checker) lint_unicorn_prefer_https(root C.vt_node, abs_path string, mu
 			ignored_patterns << c.unc_option_regexp(item)!
 		}
 	}
-	text := c.file_text()
 	for match_ in unph_urls(text) {
 		if !match_.http {
 			continue
 		}
-		stats.checked++
 		start := match_.start
-		end := match_.authority_end
 		url := text[start..match_.end]
-		authority := text[start + unph_scheme.len..end]
 		if url in unph_ignored_identifier_uris
 			|| c.uncomments_test_any(unph_ignored_uri_patterns, url)! || url in ignored_urls
 			|| unc_matches_any_regexp(url, ignored_patterns)
-			|| unph_is_xml_namespace_value(text, start) || !unph_should_report(authority) {
+			|| unph_is_xml_namespace_value(text, start)
+			|| !unph_should_report(text[start + unph_scheme.len..match_.authority_end]) {
 			continue
 		}
-		// An explicit HTTP default port is equivalent to an omitted port: `authority.replace(/:0*80$/u, '')`.
-		mut https_authority := authority
-		if authority.ends_with('80') {
-			without_port := authority[..authority.len - 2].trim_right('0')
-			if without_port.ends_with(':') {
-				https_authority = without_port[..without_port.len - 1]
-			}
+		urls << match_
+	}
+	return urls
+}
+
+// uncss_https_authority is the authority without an explicit HTTP default port, which is equivalent to an
+// omitted one: `authority.replace(/:0*80$/u, '')`.
+fn uncss_https_authority(authority string) string {
+	if authority.ends_with('80') {
+		without_port := authority[..authority.len - 2].trim_right('0')
+		if without_port.ends_with(':') {
+			return without_port[..without_port.len - 1]
 		}
+	}
+	return authority
+}
+
+// uncss_https_fix is the fix of a URL whose port is kept or not.
+fn uncss_https_fix(url UnphUrl, https_authority string, keeps_port bool) Fix {
+	return if keeps_port {
+		fix_replace_range(url.start, url.start + 4, 'https')
+	} else {
+		fix_replace_range(url.start, url.authority_end, 'https://' + https_authority)
+	}
+}
+
+// uncss_prefer_https is the rule on a .css file.
+fn (mut f CssFile) uncss_prefer_https() ! {
+	mut c := f.checker
+	f.uncss_on_root()
+	for url in c.uncss_reported_urls(f.src, f.options)! {
+		authority := f.src[url.start + unph_scheme.len..url.authority_end]
+		https_authority := uncss_https_authority(authority)
+		keeps_port := https_authority == authority
+			|| uncss_can_continue_port(f.src, url.authority_end, false)
+		f.report_range(url.start, url.authority_end, Finding{
+			message_id: 'prefer-https'
+			has_fix:    true
+			fix:        uncss_https_fix(url, https_authority, keeps_port)
+		})
+	}
+}
+
+fn (mut c Checker) lint_unicorn_prefer_https(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
+	sw := time.new_stopwatch()
+	mut findings := []Finding{}
+	text := c.file_text()
+	for url in c.uncss_reported_urls(text, c.rule_options(unicorn_prefer_https))! {
+		stats.checked++
+		authority := text[url.start + unph_scheme.len..url.authority_end]
+		https_authority := uncss_https_authority(authority)
 		mut keeps_port := https_authority == authority
 		if !keeps_port {
 			tree := c.es_tree(root, abs_path) or { return findings }
-			keeps_port = unph_can_continue_port(c.file_tree(tree), text, end)
+			keeps_port = unph_can_continue_port(c.file_tree(tree), text, url.authority_end)
 		}
 		findings << Finding{
-			stmt:       c.position_range(start, end)
+			stmt:       c.position_range(url.start, url.authority_end)
 			message_id: 'prefer-https'
 			text_loc:   true
 			has_fix:    true
-			fix:        if keeps_port {
-				fix_replace_range(start, start + 4, 'https')
-			} else {
-				fix_replace_range(start, end, 'https://' + https_authority)
-			}
+			fix:        uncss_https_fix(url, https_authority, keeps_port)
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())

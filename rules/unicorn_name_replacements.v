@@ -446,12 +446,10 @@ fn (mut c Checker) lint_unicorn_name_replacements(root C.vt_node, abs_path strin
 	t := c.es_tree(root, abs_path) or { return findings }
 	if o.check_filenames {
 		stats.checked++
-		filename := importx.basename(c.unnames_file_path(abs_path))
-		extension := importx.extname(filename)
-		mut replacements := c.unnr_name_replacements(filename[..filename.len - extension.len], &o, ignore)
-		if replacements.total > 0 {
-			replacements.samples = replacements.samples.map(it + extension)
-			findings << unnr_finding(c.es_tree_position(t, t.root), filename, replacements, 'filename')
+		if finding := c.uncss_filename_finding(c.unnames_file_path(abs_path), c.es_tree_position(t, t.root),
+			&o, ignore)
+		{
+			findings << finding
 		}
 	}
 	if o.check_properties {
@@ -569,5 +567,41 @@ fn (mut c Checker) unnr_variable_problem(t &estree.EsTree, tokens &SourceTokens,
 	return Finding{
 		...finding
 		suggestions: suggestions
+	}
+}
+
+// uncss_filename_finding is the report on the name of a file.
+fn (mut c Checker) uncss_filename_finding(path string, position Ident, o &UnnrOptions, ignore []UncRegexp) ?Finding {
+	filename := importx.basename(path)
+	extension := importx.extname(filename)
+	mut replacements := c.unnr_name_replacements(filename[..filename.len - extension.len], o, ignore)
+	if replacements.total == 0 {
+		return none
+	}
+	replacements.samples = replacements.samples.map(it + extension)
+	return unnr_finding(position, filename, replacements, 'filename')
+}
+
+// uncss_name_replacements is the rule on a .css file.
+fn (mut f CssFile) uncss_name_replacements() ! {
+	mut c := f.checker
+	o := unnr_options(f.options)!
+	ignore := c.unc_option_regexps(o.options, 'ignore')!
+	if o.check_filenames {
+		if finding := c.uncss_filename_finding(f.path, Ident{}, &o, ignore) {
+			f.uncss_on_root()
+			f.report_node(f.root, finding)
+		}
+	}
+	if !o.check_variables {
+		return
+	}
+	for name in f.uncss_names() {
+		replacements := c.unnr_name_replacements(name.name, &o, ignore)
+		if replacements.total > 0 {
+			f.at(name.step, name.selector)
+			f.report_range(name.start, name.end, unnr_finding(Ident{}, name.name, replacements,
+				'identifier'))
+		}
 	}
 }

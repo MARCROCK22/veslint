@@ -648,6 +648,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_temporal { uptemp_options(options)! }
 		unicorn_prefer_uint8array_base64 { uu8b_options(options)! }
 		unicorn_prefer_uint8array_hex { uu8h_options(options)! }
+		unicorn_indent { uncss_indent_check_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

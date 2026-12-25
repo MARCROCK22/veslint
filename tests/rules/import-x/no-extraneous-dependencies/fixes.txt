@@ -5,6 +5,7 @@ tests/rules/import-x/no-extraneous-dependencies/cases.ts:19:1	import-x/no-extran
 tests/rules/import-x/no-extraneous-dependencies/cases.ts:20:1	import-x/no-extraneous-dependencies	missing	'missing-all' should be listed in the project's dependencies. Run 'npm i missing-all' to add it	end	20	29
 tests/rules/import-x/no-extraneous-dependencies/cases.ts:22:11	import-x/no-extraneous-dependencies	missing	'missing' should be listed in the project's dependencies. Run 'npm i missing' to add it	end	22	29
 tests/rules/import-x/no-extraneous-dependencies/cases.ts:23:11	import-x/no-extraneous-dependencies	missing	'missing-dynamic' should be listed in the project's dependencies. Run 'npm i missing-dynamic' to add it	end	23	36
+tests/rules/import-x/no-extraneous-dependencies/css/cases.css:0:0	import-x/no-extraneous-dependencies	pkgNotFound	The package.json file could not be found.
 tests/rules/import-x/no-extraneous-dependencies/files/cases.ts:3:1	import-x/no-extraneous-dependencies	missing	'peer' should be listed in the project's dependencies. Run 'npm i peer' to add it	end	3	22
 tests/rules/import-x/no-extraneous-dependencies/files/cases.ts:5:1	import-x/no-extraneous-dependencies	missing	'not-allowed' should be listed in the project's dependencies. Run 'npm i not-allowed' to add it	end	5	29
 tests/rules/import-x/no-extraneous-dependencies/none/cases.ts:3:1	import-x/no-extraneous-dependencies	devDep	'dev' should be listed in the project's dependencies, not devDependencies.	end	3	21

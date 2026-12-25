@@ -38,9 +38,17 @@ fn ec_nu_options(options []json2.Any) !EcNuOptions {
 fn (mut c Checker) lint_eslint_comments_no_use(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	o := ec_nu_options(c.rule_options(eslint_comments_no_use))!
+	directives := c.ec_directive_comments(root, o.additional)
+	stats.checked += directives.len
+	findings := uncss_ec_use_findings(directives, o)
+	stats.eval_ms += ms(sw.elapsed())
+	return findings
+}
+
+// uncss_ec_use_findings are the reports on some directives.
+fn uncss_ec_use_findings(directives []EcDirective, o EcNuOptions) []Finding {
 	mut findings := []Finding{}
-	for directive in c.ec_directive_comments(root, o.additional) {
-		stats.checked++
+	for directive in directives {
 		if directive.kind in o.allow {
 			continue
 		}
@@ -50,6 +58,5 @@ fn (mut c Checker) lint_eslint_comments_no_use(root C.vt_node, abs_path string, 
 			'disallow'
 		}, {})
 	}
-	stats.eval_ms += ms(sw.elapsed())
 	return findings
 }

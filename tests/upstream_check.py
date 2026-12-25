@@ -202,7 +202,10 @@ class Runner:
         return self.servers[cwd]
 
     def config_path(self, rule, case, defaults=None):
-        defaults = defaults or {}
+        # A case of eslint-plugin-unicorn in the language of @eslint/css has none of the
+        # languageOptions of the others.
+        css = case.get('language') == 'css/css'
+        defaults = {} if css else defaults or {}
         language = {**defaults, **case.get('languageOptions', {})}
         if 'globals' in defaults or 'globals' in case.get('languageOptions', {}):
             language['globals'] = {**defaults.get('globals', {}), **case.get('languageOptions', {}).get('globals', {})}
@@ -225,7 +228,7 @@ class Runner:
         # (withTypeInformation), which a case has with `via` alone: the others say there is none;
         # so does @marcrock22/eslintcf's prefer-at (getParserServices(context, true)), and so does
         # eslint-plugin-regexp's type tracker (its checker only with a program).
-        if rule.startswith(('unicorn/', 'marcrock/', 'regexp/')) and not case.get('via'):
+        if rule.startswith(('unicorn/', 'marcrock/', 'regexp/')) and not case.get('via') and not css:
             language['parserOptions'] = {**language.get('parserOptions', {}), 'projectService': False}
         # eslint-plugin-unicorn's tests (ESLint's RuleTester through eslint-ava-rule-tester) do not
         # report unused disable directives, nor do eslint-plugin-svelte's (ESLint 10's RuleTester
@@ -245,6 +248,8 @@ class Runner:
         # The linterOptions of a case (`noInlineConfig`) under those.
         config = {'languageOptions': language, 'linterOptions': {'reportUnusedDisableDirectives': report, **case.get('linterOptions', {})},
                   'rules': {tested: [severity, *case.get('options', [])]}}
+        if css:
+            config['language'] = 'css/css'
         # The shared settings of the case (eslint-plugin-perfectionist's tests set `settings`).
         if case.get('settings'):
             config['settings'] = case['settings']

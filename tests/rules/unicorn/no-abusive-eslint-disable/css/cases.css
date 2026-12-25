@@ -1,0 +1,28 @@
+/* eslint-disable */
+a { color: red; }
+/* eslint-enable */
+/* eslint-disable css/no-important */
+/* eslint-enable css/no-important */
+b { color: red; } /* eslint-disable-line */
+c { color: red; } /* eslint-disable-line css/no-important */
+/* eslint-disable-next-line */
+d { color: red; }
+/* eslint-disable-next-line css/no-important, unicorn/no-empty-file */
+e { color: red; }
+/* eslint-disable -- with a reason */
+/* eslint-enable -- with a reason */
+	/* eslint-disable-next-line , , */
+f { color: red; }
+/* eslint-disable-next-line '', "" */
+g { color: red; }
+/* eslint-disable
+   -- a reason
+   over some lines */
+/* eslint-enable */
+i { color: red; /* eslint-disable-line */ }
+/*eslint-disable*/
+/*eslint-enable*/
+/* eslint-disabled */
+/* not eslint-disable */
+/* eslint css/no-important: "off" */
+/* é😀 */ j { color: red; } /* eslint-disable-line */

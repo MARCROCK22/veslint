@@ -89,13 +89,20 @@ fn (mut c Checker) unnabc_problem(group []UncommentsBlock, source string, ignore
 
 fn (mut c Checker) lint_unicorn_no_adjacent_block_comments(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
-	mut findings := []Finding{}
 	o := unnabc_options(c.rule_options(unicorn_no_adjacent_block_comments))!
 	ignore := c.unc_option_regexps(o, 'ignore')!
-	source := c.file_text()
+	comments := c.file_comments(root)
+	stats.checked += comments.len
+	findings := c.uncss_adjacent_findings(c.file_text(), comments, ignore)!
+	stats.eval_ms += ms(sw.elapsed())
+	return findings
+}
+
+// uncss_adjacent_findings are the reports on the comments of a text.
+fn (mut c Checker) uncss_adjacent_findings(source string, comments []SourceToken, ignore []UncRegexp) ![]Finding {
+	mut findings := []Finding{}
 	mut group := []UncommentsBlock{}
-	for comment in c.file_comments(root) {
-		stats.checked++
+	for comment in comments {
 		found, candidate := c.unnabc_candidate(source, comment, ignore)!
 		if group.len > 0 {
 			previous := group[group.len - 1]
@@ -110,6 +117,15 @@ fn (mut c Checker) lint_unicorn_no_adjacent_block_comments(root C.vt_node, abs_p
 		}
 	}
 	findings << c.unnabc_problem(group, source, ignore)!
-	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// uncss_no_adjacent_block_comments is the rule on a .css file.
+fn (mut f CssFile) uncss_no_adjacent_block_comments() ! {
+	mut c := f.checker
+	ignore := c.unc_option_regexps(unnabc_options(f.options)!, 'ignore')!
+	f.uncss_on_root()
+	for finding in c.uncss_adjacent_findings(f.src, f.uncss_comments(), ignore)! {
+		f.uncss_add(finding)
+	}
 }

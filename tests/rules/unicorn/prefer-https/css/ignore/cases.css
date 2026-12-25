@@ -1,0 +1,16 @@
+@import "http://example.com/a.css";
+@import url(http://example.com/b.css);
+@import url("http://example.com:80/c.css") print;
+@namespace svg "http://www.w3.org/2000/svg";
+@namespace url(http://www.w3.org/1999/xhtml);
+/* http://example.com/comment, see HTTP://example.com and http://localhost:3000 */
+a { background: url(http://example.com:80); background: url(http://example.com:080/x); }
+b { background: url("http://example.com:80"); background: url('http://example.com:80'), url("http://user:80@example.com/"); }
+c { content: "http://example.com:80\
+b"; content: "http://example.com:80\41"; content: "xhttp://example.com"; }
+d { --url: http://example.com/; --other: "http://sub.example.org:80{"; }
+e { background: url(http://1.2.3.4/x.png), url(http://intranet/x.png), url(http://a.test/), url(http://a.local/); }
+f { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' xmlns:x=\"http://example.com/x\">"); }
+/* é😀 http://exämple.com/ http://例え.jp:80/ */
+g { background: url(https://example.com), url(//example.com), url(http://ignored.com/x) }
+/* http://example.com:80'@evil.com http://ignored.com/ */

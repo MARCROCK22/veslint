@@ -27,14 +27,27 @@ fn (mut c Checker) lint_unicorn_no_leading_empty_lines(root C.vt_node, abs_path 
 	stats.checked++
 	end := unnlel_end(c.file_text())
 	if end > 0 {
-		findings << Finding{
-			stmt:       c.position_range(0, end)
-			message_id: 'no-leading-empty-lines'
-			text_loc:   true
-			has_fix:    true
-			fix:        fix_remove_range(0, end)
-		}
+		findings << c.uncss_leading_lines_finding(end)
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+fn (c &Checker) uncss_leading_lines_finding(end int) Finding {
+	return Finding{
+		stmt:       c.position_range(0, end)
+		message_id: 'no-leading-empty-lines'
+		text_loc:   true
+		has_fix:    true
+		fix:        fix_remove_range(0, end)
+	}
+}
+
+// uncss_no_leading_empty_lines is the rule on a .css file.
+fn (mut f CssFile) uncss_no_leading_empty_lines() {
+	end := unnlel_end(f.src)
+	if end > 0 {
+		f.uncss_on_root()
+		f.uncss_add(f.checker.uncss_leading_lines_finding(end))
+	}
 }

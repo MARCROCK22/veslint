@@ -4,6 +4,12 @@ tests/rules/unicorn/filename-case/_FOO-BAR/cases.ts:1:1	unicorn/filename-case	di
 tests/rules/unicorn/filename-case/__FooBar__/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `__FooBar__` is not in kebab case. Rename it to `__foo-bar__`.
 tests/rules/unicorn/filename-case/acronyms/HTMLParser/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `HTMLParser` is not in camel case with acronyms. Rename it to `htmlParser`.
 tests/rules/unicorn/filename-case/camel/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `filename-case` is not in camel case. Rename it to `filenameCase`.
+tests/rules/unicorn/filename-case/css/fooBar/cases.css:1:0	unicorn/filename-case	directory-case	Directory name `fooBar` is not in kebab case. Rename it to `foo-bar`.
+tests/rules/unicorn/filename-case/css/many/Foo_bar/cases.css:1:0	unicorn/filename-case	directory-case	Directory name `filename-case` is not in camel case or pascal case. Rename it to `filenameCase` or `FilenameCase`.
+tests/rules/unicorn/filename-case/css/many/cases.css:1:0	unicorn/filename-case	directory-case	Directory name `filename-case` is not in camel case or pascal case. Rename it to `filenameCase` or `FilenameCase`.
+tests/rules/unicorn/filename-case/css/pascal-file/cases.css:1:0	unicorn/filename-case	filename-case	Filename is not in pascal case. Rename it to `Cases.css`.
+tests/rules/unicorn/filename-case/css/pascal/cases.css:1:0	unicorn/filename-case	directory-case	Directory name `tests` is not in pascal case. Rename it to `Tests`.
+tests/rules/unicorn/filename-case/css/snake_name/cases.css:1:0	unicorn/filename-case	directory-case	Directory name `filename-case` is not in snake case. Rename it to `filename_case`.
 tests/rules/unicorn/filename-case/good-name/deepName/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `deepName` is not in kebab case. Rename it to `deep-name`.
 tests/rules/unicorn/filename-case/ignore/notIgnored/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `notIgnored` is not in kebab case. Rename it to `not-ignored`.
 tests/rules/unicorn/filename-case/jsx/BadName/cases.tsx:1:1	unicorn/filename-case	directory-case	Directory name `BadName` is not in kebab case. Rename it to `bad-name`.

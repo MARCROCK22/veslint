@@ -4,7 +4,8 @@ import json2
 import jsregexp
 import time
 
-// Port of the `unicorn/comment-content` rule of eslint-plugin-unicorn 81.0.2, with its fix. A comment is
+// Port of the `unicorn/comment-content` rule of eslint-plugin-unicorn 81.0.2, with its fix, for JavaScript
+// and for CSS. A comment is
 // an array of UTF-16 units here, as in the original, and what the rule does not look at is masked in a
 // copy of it, unit by unit.
 
@@ -1541,8 +1542,13 @@ fn (mut c Checker) uncoco_is_eslint_directive(comment SourceToken) !bool {
 		|| (label != '' && comment.kind == .block_comment) {
 		return true
 	}
-	return comment.kind == .block_comment
-		&& c.uncoco_starts_with_word(uncomments_trim_start(value), ['eslint', 'global', 'exported'])!
+	return comment.kind == .block_comment && c.uncss_is_configuration_comment(value)!
+}
+
+// uncss_is_configuration_comment is eslintDirectivePattern alone, which is all that tells them in a .css
+// file (the rule makes a new object of each comment there, and getInlineConfigNodes() has the others).
+fn (mut c Checker) uncss_is_configuration_comment(value string) !bool {
+	return c.uncoco_starts_with_word(uncomments_trim_start(value), ['eslint', 'global', 'exported'])!
 }
 
 fn (mut c Checker) lint_unicorn_comment_content(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
@@ -1585,4 +1591,19 @@ fn (mut c Checker) lint_unicorn_comment_content(root C.vt_node, abs_path string,
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// uncss_comment_content is the rule on a .css file.
+fn (mut f CssFile) uncss_comment_content() ! {
+	mut c := f.checker
+	rule := c.uncoco_rule(uncoco_options(f.options)!)!
+	f.uncss_on_root()
+	for comment in f.uncss_comments() {
+		if c.uncss_is_configuration_comment(c.unb_comment_value(comment))! {
+			continue
+		}
+		for finding in c.uncoco_problem(&rule, comment)! {
+			f.uncss_add(finding)
+		}
+	}
 }

@@ -32,6 +32,10 @@ pub:
 	// custom_syntax is the data of `customSyntax`, and syntax_key what tells it from any other.
 	custom_syntax ?css.CustomSyntax
 	syntax_key    string
+	// The opening delimiters of `templateEngineSyntax`, which some rules of unicorn read: what each item
+	// of a list says, or the keys of an object; and the keys of either of them.
+	template_openers []string
+	template_keys    []string
 }
 
 // rule_name is the name veslint has for a rule of the configuration: the plugin of @eslint/css may
@@ -44,7 +48,7 @@ fn (cfg &LintConfig) rule_name(id string) string {
 // has others): what ESLint says of it in a comment that turns the rule on.
 fn (cfg &LintConfig) unsupported_language(name string) ?string {
 	if cfg.css.plugin == '' {
-		if is_css_rule(name) {
+		if uncss_is_only_rule(name) {
 			return 'js/js'
 		}
 		return none
@@ -77,19 +81,36 @@ mut:
 	key   string
 	// What css/use-baseline knows, once a file needs it.
 	baseline &CssBaseline = unsafe { nil }
+	// What the rules that other languages have too take of the ones for TypeScript: no client and no
+	// tree, only the text, the options and the regular expressions (made with the first file).
+	checker &Checker = unsafe { nil }
 }
 
 // CssFile is the .css file being linted.
 struct CssFile {
 	src     string
+	path    string // absolute
 	root    &Node
 	locator &css.Locator
 	steps   []css.Step
+	// language is what the configuration says of the language.
+	language CssOptions
 mut:
 	comments []css.Comment
 	lexer    &css.Lexer
 	baseline &CssBaseline = unsafe { nil }
+	checker  &Checker
 	reports  []CssReport
+	// What the rules of css_shared.v share: the comments as the code for TypeScript takes them, the
+	// directives of sourceCode.getDisableDirectives(), and the tokens of the text once a rule needs
+	// them.
+	comment_tokens []SourceToken
+	directives     []DirectiveComment
+	tokens         []css.TextToken
+	has_tokens     bool
+	numbers        map[i64][]UncssNumber // of a node, by its place (uncss_numbers)
+	names          []UncssName
+	has_names      bool
 	// What the rule that runs is, and where in the traversal: the index of the step, and the selector
 	// of its visitor (at).
 	rule     string
@@ -107,8 +128,8 @@ struct CssReport {
 	place    int
 }
 
-// lint_file lints the text of a file (without its BOM).
-pub fn (mut l CssLinter) lint_file(config LintConfig, src string, mut stats Stats) !FileLint {
+// lint_file lints the text of a file (without its BOM); `path` is its absolute path.
+pub fn (mut l CssLinter) lint_file(config LintConfig, src string, path string, mut stats Stats) !FileLint {
 	sw := time.new_stopwatch()
 	parsed := css.parse_style_sheet(src, config.css.tolerant)
 	locator := &css.Locator{
@@ -127,19 +148,26 @@ pub fn (mut l CssLinter) lint_file(config LintConfig, src string, mut stats Stat
 		l.key = config.css.syntax_key
 	}
 	l.lexer.set_locator(locator)
+	if l.checker == unsafe { nil } {
+		l.checker = &Checker{}
+	}
+	l.checker.src = src
 	mut file := &CssFile{
 		src:      src
+		path:     path
 		root:     parsed.root
 		locator:  locator
 		steps:    css.steps(parsed.root)
 		comments: parsed.comments
+		language: config.css
 		lexer:    l.lexer
+		checker:  l.checker
 	}
 	stats.parse_ms += ms(sw.elapsed())
 	inline := file.inline_config(config)
 	mut severities := map[string]int{}
 	for setting in inline.rules {
-		if !is_css_rule(setting.name) {
+		if !uncss_is_rule(setting.name) {
 			continue
 		}
 		file.rule = setting.name
@@ -181,7 +209,7 @@ fn css_fatal(problem css.ParseError, locator &css.Locator) Finding {
 
 // inline_config reads the comments of the file, as CSSSourceCode.getInlineConfigNodes,
 // applyInlineConfig and getDisableDirectives.
-fn (f &CssFile) inline_config(config LintConfig) InlineConfig {
+fn (mut f CssFile) inline_config(config LintConfig) InlineConfig {
 	mut result := InlineConfig{
 		rules: config.rules.clone()
 	}
@@ -210,6 +238,8 @@ fn (f &CssFile) inline_config(config LintConfig) InlineConfig {
 			placed:        true
 		}
 	}
+	f.directives = result.comments.filter(it.label in uncss_directive_labels
+		&& (it.label != 'eslint-disable-line' || it.line == it.end_line))
 	apply_directive_comments(f.src, mut result, config)
 	return result
 }
@@ -240,7 +270,7 @@ fn (f &CssFile) sorted_findings(severities map[string]int, plugin string) []Find
 		out << Finding{
 			...finding
 			severity:  severities[finding.rule]
-			listed_id: if plugin == 'css' {
+			listed_id: if plugin == 'css' || !is_css_rule(finding.rule) {
 				''
 			} else {
 				'${plugin}/${finding.rule[css_prefix.len..]}'
@@ -323,7 +353,7 @@ fn (mut f CssFile) lint_rule() ! {
 		css_selector_complexity { f.selector_complexity() }
 		css_use_baseline { f.use_baseline() }
 		css_use_layers { f.use_layers()! }
-		else { return error('unknown rule: ${f.rule}') }
+		else { f.uncss_lint_rule()! }
 	}
 }
 

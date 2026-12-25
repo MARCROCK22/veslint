@@ -1,0 +1,94 @@
+/*
+A comment that is wrapped by hand at a column that nobody else has, so that its lines
+go on in the next one as this one does.
+*/
+/*
+Each sentence is on its line.
+So this one is fine.
+*/
+/* A comment that is wrapped
+in two lines. */
+a {
+	/*
+	 * A comment with asterisks that is wrapped
+	 * by hand too.
+	 */
+	color: red;
+}
+/*
+- a list
+- of things
+- that goes on
+  in the next line
+*/
+/*
+Something, with a comma,
+and what follows.
+*/
+/*
+Example:
+
+    a { color: red; }
+    b { color: red; }
+
+Text after the code that is
+wrapped.
+*/
+/*
+eslint css/no-important: "off",
+css/no-empty-blocks: "off"
+*/
+/*
+```
+code that goes on
+in the next line
+```
+*/
+/*
+| a | table |
+| - | ----- |
+| b | c     |
+*/
+/*
+https://example.com/a/very/long/address
+goes on
+*/
+/*! A license that is
+wrapped by hand. */
+/** A documentation comment that is
+wrapped by hand. */
+/* one */
+/* two that follow
+and wrap */
+/*
+@media print and
+(width > 1px)
+*/
+/*
+a { color: red }
+b { color: red }
+*/
+/*
+é😀 characters that
+wrap
+*/
+/*
+Line one\
+line two
+*/
+/*
+1. One that
+   wraps
+2. Two
+*/
+/*
+Title
+=====
+Text that
+wraps
+*/
+/* Copyright (c) 2020 Somebody
+All rights reserved */
+/*
+the last that
+wraps

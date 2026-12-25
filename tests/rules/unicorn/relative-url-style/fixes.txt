@@ -48,6 +48,29 @@ tests/rules/unicorn/relative-url-style/cases.ts:37:9	unicorn/relative-url-style	
 tests/rules/unicorn/relative-url-style/cases.ts:38:9	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	suggestion	remove	Remove leading `./`.	1274	1276		end	38	20
 tests/rules/unicorn/relative-url-style/cases.ts:39:14	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	suggestion	remove	Remove leading `./`.	1317	1319		end	39	26
 tests/rules/unicorn/relative-url-style/cases.ts:40:11	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	suggestion	remove	Remove leading `./`.	1348	1350		end	40	49
+tests/rules/unicorn/relative-url-style/css/always/cases.css:4:9	unicorn/relative-url-style	always	Add a `./` prefix to the relative URL.	fix	111	111	./	end	4	16
+tests/rules/unicorn/relative-url-style/css/always/cases.css:8:17	unicorn/relative-url-style	always	Add a `./` prefix to the relative URL.	fix	282	282	./	end	8	27
+tests/rules/unicorn/relative-url-style/css/always/cases.css:9:41	unicorn/relative-url-style	always	Add a `./` prefix to the relative URL.	fix	427	427	./	end	9	48
+tests/rules/unicorn/relative-url-style/css/always/cases.css:15:35	unicorn/relative-url-style	always	Add a `./` prefix to the relative URL.	fix	915	915	./	end	15	49
+tests/rules/unicorn/relative-url-style/css/always/cases.css:15:51	unicorn/relative-url-style	always	Add a `./` prefix to the relative URL.	fix	931	931	./	end	15	63
+tests/rules/unicorn/relative-url-style/css/cases.css:1:9	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	9	11		end	1	18
+tests/rules/unicorn/relative-url-style/css/cases.css:2:9	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	31	33		end	2	21
+tests/rules/unicorn/relative-url-style/css/cases.css:3:9	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	55	57		end	3	25
+tests/rules/unicorn/relative-url-style/css/cases.css:5:9	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	137	139		end	5	18
+tests/rules/unicorn/relative-url-style/css/cases.css:7:17	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	188	190		end	7	29
+tests/rules/unicorn/relative-url-style/css/cases.css:7:31	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	203	205		end	7	45
+tests/rules/unicorn/relative-url-style/css/cases.css:7:47	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	219	221		end	7	61
+tests/rules/unicorn/relative-url-style/css/cases.css:7:63	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	235	237		end	7	77
+tests/rules/unicorn/relative-url-style/css/cases.css:7:79	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	250	252		end	7	91
+tests/rules/unicorn/relative-url-style/css/cases.css:9:27	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	413	415		end	9	36
+tests/rules/unicorn/relative-url-style/css/cases.css:9:53	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	442	444		end	9	65
+tests/rules/unicorn/relative-url-style/css/cases.css:9:89	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	475	477		end	9	98
+tests/rules/unicorn/relative-url-style/css/cases.css:9:116	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	502	504		end	9	125
+tests/rules/unicorn/relative-url-style/css/cases.css:11:88	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	664	666		end	11	102
+tests/rules/unicorn/relative-url-style/css/cases.css:12:56	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	770	772		end	12	68
+tests/rules/unicorn/relative-url-style/css/cases.css:13:19	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	805	807		end	13	36
+tests/rules/unicorn/relative-url-style/css/cases.css:15:17	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	897	899		end	15	33
+tests/rules/unicorn/relative-url-style/css/cases.css:15:65	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.	fix	945	947		end	15	79
 tests/rules/unicorn/relative-url-style/jsx-always/cases.tsx:4:20	unicorn/relative-url-style	always	Add a `./` prefix to the relative URL.	fix	103	103	./	end	4	29
 tests/rules/unicorn/relative-url-style/jsx-always/cases.tsx:5:21	unicorn/relative-url-style	always	Add a `./` prefix to the relative URL.	fix	138	138	./	end	5	30
 tests/rules/unicorn/relative-url-style/jsx-always/cases.tsx:5:40	unicorn/relative-url-style	always	Add a `./` prefix to the relative URL.	fix	157	157	./	end	5	49

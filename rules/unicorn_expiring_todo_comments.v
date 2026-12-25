@@ -767,10 +767,9 @@ fn (mut c Checker) unetc_unexpected(terms []UnetcTerm, comment SourceToken, valu
 	return findings
 }
 
-fn (mut c Checker) lint_unicorn_expiring_todo_comments(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
-	sw := time.new_stopwatch()
-	options := unetc_options(c.rule_options(unicorn_expiring_todo_comments))!
-	mut run := UnetcRun{
+// uncss_todo_run is what the rule starts a file with.
+fn (mut c Checker) uncss_todo_run(options UnetcOptions, abs_path string) !UnetcRun {
+	return UnetcRun{
 		terms:      options.terms.map(unetc_term(it))
 		ignore:     c.unc_option_regexps(options.values, 'ignore')!
 		directory:  os.dir(abs_path)
@@ -778,6 +777,40 @@ fn (mut c Checker) lint_unicorn_expiring_todo_comments(root C.vt_node, abs_path 
 		check_date: options.check_dates && (options.check_dates_on_pull_requests
 			|| !unetc_is_pull_request())
 	}
+}
+
+// uncss_expiring_todo_comments is the rule on a .css file: it reports while it is created, and
+// no-warning-comments on the root.
+fn (mut f CssFile) uncss_expiring_todo_comments() ! {
+	mut c := f.checker
+	options := unetc_options(f.options)!
+	mut run := c.uncss_todo_run(options, f.path)!
+	mut unexpected := []Finding{}
+	for comment in f.uncss_comments() {
+		value := c.unb_comment_value(comment)
+		if c.unetc_matching_terms(run.terms, value)!.len == 0 || f.uncss_is_directive(comment) {
+			continue
+		}
+		for line in value.split('\n') {
+			if c.unetc_process(mut run, comment, line)! && !options.allow_warning_comments {
+				unexpected << c.unetc_unexpected(run.terms, comment, line)!
+			}
+		}
+	}
+	f.uncss_created()
+	for finding in run.findings {
+		f.uncss_add(finding)
+	}
+	f.uncss_on_root()
+	for finding in unexpected {
+		f.uncss_add(finding)
+	}
+}
+
+fn (mut c Checker) lint_unicorn_expiring_todo_comments(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
+	sw := time.new_stopwatch()
+	options := unetc_options(c.rule_options(unicorn_expiring_todo_comments))!
+	mut run := c.uncss_todo_run(options, abs_path)!
 	mut unexpected := []Finding{}
 	for comment in c.file_comments(root) {
 		stats.checked++

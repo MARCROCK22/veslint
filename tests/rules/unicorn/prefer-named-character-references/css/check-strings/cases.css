@@ -1,0 +1,7 @@
+a { content: "&#169; &#xA9; &#8212;&#8212; &#x1F600; &#65; &#38;"; }
+b { content: '&#169'; content: "&#169 x"; content: "&copy; &#x;"; }
+c { background: url("&#169;.png"), url(&#169;.png); --x: "&#169;"; }
+/* &#169; */
+d { content: "\&#169;"; content: "é😀 &#60;"; }
+@import "&#169;.css";
+[title="&#160;"] { color: red; }

@@ -141,15 +141,16 @@ function configOf(rule, c, root, defaults = {}) {
   if (c.via === 'project') parserOptions.project = path.join(FIXTURES, c.tsconfig);
   else if (c.via === 'service' || c.via === 'default') parserOptions.projectService = c.projectService ?? true;
   const [prefix, plugin] = pluginOf(rule);
-  if (isCss(rule)) {
+  // Some cases of eslint-plugin-unicorn are in that language too.
+  if (isCss(rule) || c.language === 'css/css') {
     return [
       {
         files: ['**/*.css'],
-        plugins: { css },
+        plugins: { css, [prefix]: plugin },
         language: 'css/css',
         languageOptions: c.languageOptions ?? {},
         linterOptions: { reportUnusedDisableDirectives: 0 },
-        rules: { [rule]: ['error', ...(c.options ?? [])] },
+        rules: { [rule]: ['error', ...reviveOptions(c.options ?? [])] },
       },
     ];
   }

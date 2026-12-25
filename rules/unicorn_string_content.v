@@ -1,5 +1,6 @@
 module rules
 
+import css
 import estree
 import json2
 import jsregexp
@@ -7,8 +8,8 @@ import regexpp
 import time
 
 // Port of the `unicorn/string-content` rule of eslint-plugin-unicorn 81.0.2, with its options, its fix
-// and its suggestion, for JavaScript strings and templates (its CSS, JSON, SOML, TOML and YAML handlers
-// are for other languages). The problem has no messageId, only a message: ESLint's `error`.
+// and its suggestion, for JavaScript strings and templates and for CSS (its JSON, SOML, TOML and YAML
+// handlers are for other languages). The problem has no messageId, only a message: ESLint's `error`.
 
 const untxsc_messages = {
 	'error':   '{{message}}'
@@ -214,6 +215,111 @@ fn untxsc_could_change_strict_mode(t &estree.EsTree, node int, value string) boo
 		&& unc_is_in_directive_statement_list(t, unb_outermost_ts(t, node))
 }
 
+// uncss_content_regexes are the regular expressions of the patterns.
+fn (mut c Checker) uncss_content_regexes(patterns []UntxscPattern) ![]jsregexp.JsRegex {
+	mut regexes := []jsregexp.JsRegex{}
+	for pattern in patterns {
+		regexes << c.cached_js_regex(pattern.match_, if pattern.case_sensitive { 'u' } else { 'iu' })!
+	}
+	return regexes
+}
+
+// uncss_data are what the messages of the pattern say.
+fn (p &UntxscPattern) uncss_data() map[string]string {
+	return {
+		'match':   p.match_
+		'suggest': p.suggest
+	}
+}
+
+// uncss_content_problem is the problem of a pattern, without its place.
+fn uncss_content_problem(pattern &UntxscPattern) !Finding {
+	message := pattern.message or { untxsc_default_message }
+	if message == '' {
+		return error('`${unicorn_string_content}`: missing `message` property in report() call')
+	}
+	return Finding{
+		message_id: 'error'
+		data:       {
+			'message': interpolate(message, pattern.uncss_data())
+		}
+	}
+}
+
+// uncss_fixed_problem is the problem with its fix, or with its suggestion when the pattern says so.
+fn uncss_fixed_problem(finding Finding, pattern &UntxscPattern, fix Fix) Finding {
+	if pattern.fix {
+		return Finding{
+			...finding
+			has_fix: true
+			fix:     fix
+		}
+	}
+	return Finding{
+		...finding
+		suggestions: [
+			Suggestion{
+				message_id: 'replace'
+				data:       pattern.uncss_data()
+				fix:        fix
+			},
+		]
+	}
+}
+
+// uncss_content_nodes are the strings and the URLs of the file the rule looks at.
+fn (mut f CssFile) uncss_content_nodes(selectors []string) ![]UncssMatch {
+	mut nodes := []UncssMatch{}
+	if selectors.len == 0 {
+		for i, step in f.steps {
+			if !step.leaves && step.node.kind in [.string_, .url] {
+				nodes << UncssMatch{
+					node: step.node
+					step: i
+					key:  '01' + step.node.kind.type_name()
+				}
+			}
+		}
+		return nodes
+	}
+	mut checked := map[int]bool{}
+	for m in f.uncss_selector_matches(selectors)! {
+		if m.node.kind in [.string_, .url] && !checked[m.node.start] {
+			checked[m.node.start] = true
+			nodes << m
+		}
+	}
+	return nodes
+}
+
+// uncss_string_content is the rule on a .css file.
+fn (mut f CssFile) uncss_string_content() ! {
+	opts := untxsc_options(f.options)!
+	if opts.patterns.len == 0 {
+		return
+	}
+	mut c := f.checker
+	regexes := c.uncss_content_regexes(opts.patterns)!
+	for m in f.uncss_content_nodes(opts.selectors)! {
+		node := m.node
+		result := untxsc_replacement(false, estree.utf16_units(node.value), opts.patterns, regexes) or {
+			continue
+		}
+		f.at(m.step, m.key)
+		finding := uncss_content_problem(&result.pattern)!
+		removes_comments := node.kind == .url
+			&& f.comments.any(it.start >= node.start && it.end <= node.end)
+		if !result.changed || removes_comments || !untext_is_well_formed(result.fixed)
+			|| u16(0) in result.fixed {
+			f.report_node(node, finding)
+			continue
+		}
+		text := css.encode_string(regexpp.utf16_to_wtf8(result.fixed))
+		f.report_node(node, uncss_fixed_problem(finding, &result.pattern, fix_replace_range(node.start,
+			node.end, if node.kind == .url { 'url(${text})' } else { text })))
+	}
+}
+
 fn (mut c Checker) lint_unicorn_string_content(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
@@ -221,10 +327,7 @@ fn (mut c Checker) lint_unicorn_string_content(root C.vt_node, abs_path string, 
 	if opts.patterns.len == 0 {
 		return findings
 	}
-	mut regexes := []jsregexp.JsRegex{}
-	for pattern in opts.patterns {
-		regexes << c.cached_js_regex(pattern.match_, if pattern.case_sensitive { 'u' } else { 'iu' })!
-	}
+	regexes := c.uncss_content_regexes(opts.patterns)!
 	t := c.es_tree(root, abs_path) or { return findings }
 	mut nodes := []int{}
 	if opts.selectors.len == 0 {
@@ -247,20 +350,9 @@ fn (mut c Checker) lint_unicorn_string_content(root C.vt_node, abs_path string, 
 		is_template := t.typ(node) == .template_element
 		result := untxsc_replacement(is_template, estree.utf16_units(text), opts.patterns,
 			regexes) or { continue }
-		data := {
-			'match':   result.pattern.match_
-			'suggest': result.pattern.suggest
-		}
-		message := result.pattern.message or { untxsc_default_message }
-		if message == '' {
-			return error('`${unicorn_string_content}`: missing `message` property in report() call')
-		}
 		finding := Finding{
-			stmt:       c.es_tree_position(t, node)
-			message_id: 'error'
-			data:       {
-				'message': interpolate(message, data)
-			}
+			...uncss_content_problem(&result.pattern)!
+			stmt: c.es_tree_position(t, node)
 		}
 		fixed := regexpp.utf16_to_wtf8(result.fixed)
 		// The raw text of a template cannot have a surrogate without its pair.
@@ -277,24 +369,7 @@ fn (mut c Checker) lint_unicorn_string_content(root C.vt_node, abs_path string, 
 			fix_replace_range(t.nodes[node].start, t.nodes[node].end, unb_escape_string(fixed,
 				un_raw(t, node)[..1]))
 		}
-		if result.pattern.fix {
-			findings << Finding{
-				...finding
-				has_fix: true
-				fix:     fix
-			}
-		} else {
-			findings << Finding{
-				...finding
-				suggestions: [
-					Suggestion{
-						message_id: 'replace'
-						data:       data
-						fix:        fix
-					},
-				]
-			}
-		}
+		findings << uncss_fixed_problem(finding, &result.pattern, fix)
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings

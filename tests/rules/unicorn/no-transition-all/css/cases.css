@@ -1,0 +1,13 @@
+a { transition: all 1s; }
+b { transition: 1s; transition: all; transition: none; transition: ALL 1s ease; }
+c { transition: color 1s, all 2s; transition-property: all; transition-property: color, all; }
+d { -webkit-transition: all 1s; -moz-transition: all 1s; -webkit-transition-property: ALL; }
+e { transition: var(--all) 1s; transition: \61ll 1s; --transition: all 1s; }
+f { transition: color 1s all; transition: opacity 1s ease-in, 2s; TRANSITION: all 1s; tr\61nsition: all; }
+g { transition: 1s cubic-bezier(0, 0, 1, 1); transition: inherit; transition-property: inherit; }
+@supports (transition: all 1s) { h { transition: all 1s !important; } }
+i { transition: var(--x); transition: all var(--x), color 1s; transition: "all"; }
+@keyframes j { to { transition: all 1s } }
+k { transition-property: none; transition-property: ; transition: all 0s; transition: all 0s 0s; transition-duration: all; }
+l { & m { transition: all .5s } }
+/* transition: all */

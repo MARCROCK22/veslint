@@ -336,8 +336,12 @@ fn parse_args(args []string) !Options {
 		}
 		found_dirs << FoundDirectory{target, start, opts.files.len, others}
 	}
+	// A rule for .css files and for the others is also for the .css files of a directory that ESLint's
+	// closest configuration lints as CSS: they are added once it is read.
+	css_too := rule != '' && !opts.no_config_lookup && rules.uncss_is_rule(rule)
+		&& !rules.uncss_is_only_rule(rule)
 	if rule != '' {
-		if rules.is_css_rule(rule) {
+		if rules.uncss_is_only_rule(rule) {
 			mut css := map[string]bool{}
 			for found in found_dirs {
 				for file in found.others {
@@ -347,13 +351,13 @@ fn parse_args(args []string) !Options {
 				}
 			}
 			opts.files = with_others(opts.files, found_dirs, css, mut from_dir)
-		} else {
+			css_dirs.clear()
+		} else if !css_too {
 			for dir, _ in css_dirs {
 				return error(no_files_message(dir))
 			}
 		}
 		opts.files = files_of_rule(rule, opts.files, from_dir, dirs)!
-		css_dirs.clear()
 	} else if config == '' && dirs.len == 0 {
 		// Type mode.
 		for file in opts.files {
@@ -396,10 +400,25 @@ fn parse_args(args []string) !Options {
 		''
 	}
 	if rule_config != '' {
-		loaded := load_config_with(rule_config, opts.files, []FilePath{}, true) or {
+		mut others := []FilePath{}
+		if css_too {
+			for found in found_dirs {
+				others << found.others.filter(rules.is_css_path(it.path))
+			}
+		}
+		loaded := load_config_with(rule_config, opts.files, others, true) or {
 			return error('${err.msg()}\n(--rule takes the options of the rule from ${rule_config}; --no-config-lookup runs it with its default options)')
 		}
 		opts.loaded = only_rule_config(loaded, rule)
+		if others.len > 0 {
+			opts.files = with_others(opts.files, found_dirs, loaded.linted_others(others), mut
+				from_dir)
+			for dir, files in css_dirs {
+				if !files.any(it in loaded.file_config || it in loaded.unlinted) {
+					return error(no_files_message(dir))
+				}
+			}
+		}
 		if from_dir.len > 0 {
 			drop_unlinted(mut opts, from_dir, dirs)!
 		}
@@ -410,28 +429,45 @@ fn parse_args(args []string) !Options {
 			}
 		}
 	} else if rule != '' {
+		for dir, _ in css_dirs {
+			return error(no_files_message(dir))
+		}
 		opts.rules = [RuleConfig{
 			name:    rule
 			error:   true
 			options: rules.decoded_default_options(rule)
 		}]
+		mut configs := [ConfigEntry{
+			setup:                RuleSetup{
+				rules:        opts.rules
+				base_options: {
+					rule: rules.decoded_default_options(rule)
+				}
+			}
+			service_program_root: single_run_program_root(map[string]json2.Any{}, '')
+			css:                  rules.CssOptions{
+				plugin: if rules.uncss_is_only_rule(rule) { 'css' } else { '' }
+			}
+		}]
 		mut file_config := map[string]int{}
 		for file in opts.files {
-			file_config[os.abs_path(file)] = 0
-		}
-		opts.loaded = LoadedConfig{
-			configs:     [ConfigEntry{
-				setup:                RuleSetup{
-					rules:        opts.rules
-					base_options: {
-						rule: rules.decoded_default_options(rule)
+			mut index := 0
+			if configs[0].css.plugin == '' && rules.is_css_path(file) {
+				// The language of the .css files.
+				if configs.len == 1 {
+					configs << ConfigEntry{
+						...configs[0]
+						css: rules.CssOptions{
+							plugin: 'css'
+						}
 					}
 				}
-				service_program_root: single_run_program_root(map[string]json2.Any{}, '')
-				css:                  rules.CssOptions{
-					plugin: if rules.is_css_rule(rule) { 'css' } else { '' }
-				}
-			}]
+				index = 1
+			}
+			file_config[os.abs_path(file)] = index
+		}
+		opts.loaded = LoadedConfig{
+			configs:     configs
 			file_config: file_config
 			only_rule:   rule
 		}
@@ -489,15 +525,16 @@ fn no_files_message(dir string) string {
 }
 
 // files_of_rule are the files of the run a rule of --rule is for: a rule of @eslint/css is for .css
-// files, and any other for the rest. The others of a directory are left out; one given by name is an
-// error.
+// files, some of other plugins are for every file (rules/css_shared.v), and any other is for the rest. The
+// others of a directory are left out; one given by name is an error.
 fn files_of_rule(rule string, files []string, from_dir map[string]string, dirs []string) ![]string {
-	css := rules.is_css_rule(rule)
+	css := rules.uncss_is_rule(rule)
+	other := !rules.uncss_is_only_rule(rule)
 	mut kept := []string{}
 	mut found := map[string]bool{}
 	for file in files {
 		dir := from_dir[os.abs_path(file)] or { '' }
-		wanted := if css { rules.is_css_path(file) } else { is_typescript_path(file) }
+		wanted := if rules.is_css_path(file) { css } else { other && is_typescript_path(file) }
 		if wanted {
 			kept << file
 			found[dir] = true

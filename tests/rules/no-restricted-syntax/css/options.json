@@ -1,0 +1,1 @@
+["Declaration[important=true]", "IdSelector", "Rule > Block > Declaration:first-child", {"selector": "Atrule[name=\"import\"]", "message": "No imports."}, "Declaration[property=/^--/] > Raw", "*[name=\"red\"]", "Url", "FeatureRange", "Comment"]

@@ -151,7 +151,7 @@ eslint() {
 # lint_fixtures RULE OUT [--fixes]: veslint on the fixtures of the rule, grouped by their options.json
 # as tests/run.sh does.
 lint_fixtures() {
-	local rule=$1 file=$2 mode=${3:-} key group_key='' group=() f o args options linter
+	local rule=$1 file=$2 mode=${3:-} key group_key='' group=() f o args options linter css group_css=''
 	o=$(mktemp -d -p "$tmp")
 	: > "$file"
 	run_group() {
@@ -164,6 +164,8 @@ lint_fixtures() {
 			[[ -z $group_key ]] || options=$(< "$group_key")
 			options=${options#\[}
 			[[ $options == ']' ]] || options=", $options"
+			# A rule that is not for CSS alone lints a .css file where the configuration has its language.
+			[[ -z $group_css ]] || linter+='"language": "css/css", '
 			printf '{%s"rules": {"%s": ["error"%s}}' "$linter" "$rule" "$options" > "$o/config.json"
 			args=(--config "$o/config.json")
 		fi
@@ -176,9 +178,12 @@ lint_fixtures() {
 	while read -r f; do
 		key=$(dirname "$f")/options.json
 		[[ -f $key ]] || key=''
-		if [[ $key != "$group_key" ]]; then
+		css=''
+		[[ $f != *.css ]] || css=1
+		if [[ $key != "$group_key" || $css != "$group_css" ]]; then
 			run_group
 			group_key=$key
+			group_css=$css
 		fi
 		group+=("$f")
 	done < <(fixtures_of "$rule")

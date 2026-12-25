@@ -1,0 +1,53 @@
+/**
+ * A comment.
+ * With an asterisk on each line.
+ */
+/**
+A comment.
+*/
+a {
+	/**
+	 * Inside.
+	 *
+	 * - a list
+	 * * another
+	 */
+	color: red;
+}
+/*
+ * Not a documentation comment.
+ */
+/** One line. */
+/** One line,
+ * and another. */
+/**
+ * @ts-ignore
+ */
+/**
+ *Without a space
+ *	with a tab
+ **with two
+ */
+/**
+ * One without
+   an asterisk.
+ */
+/***
+ * Three stars.
+ */
+/**
+ * é😀
+ *
+ */ b { color: red; }
+/**
+ *
+ */
+/**
+ * @media (width > 1px) { }
+ */
+/**
+	* tab
+    * spaces
+*/
+/**
+ * the last

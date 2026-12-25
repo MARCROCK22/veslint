@@ -1,3 +1,155 @@
+tests/rules/no-restricted-syntax/css/cases.css:1:5	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block > Declaration:first-child' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:1:12	no-restricted-syntax	restrictedSyntax	Using '*[name="red"]' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:1:17	no-restricted-syntax	restrictedSyntax	Using 'Declaration[important=true]' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:2:9	no-restricted-syntax	restrictedSyntax	Using 'IdSelector' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:2:44	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block > Declaration:first-child' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:2:56	no-restricted-syntax	restrictedSyntax	Using 'Url' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:2:94	no-restricted-syntax	restrictedSyntax	Using '*[name="red"]' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:3:53	no-restricted-syntax	restrictedSyntax	Using 'FeatureRange' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:3:74	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block > Declaration:first-child' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:4:1	no-restricted-syntax	restrictedSyntax	No imports.
+tests/rules/no-restricted-syntax/css/cases.css:5:87	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block > Declaration:first-child' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:7:29	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block > Declaration:first-child' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:7:33	no-restricted-syntax	restrictedSyntax	Using 'Declaration[property=/^--/] > Raw' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:7:48	no-restricted-syntax	restrictedSyntax	Using 'Declaration[property=/^--/] > Raw' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:8:1	no-restricted-syntax	restrictedSyntax	Using 'Comment' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:10:12	no-restricted-syntax	restrictedSyntax	Using 'FeatureRange' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:10:42	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block > Declaration:first-child' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:11:15	no-restricted-syntax	restrictedSyntax	Using 'Rule > Block > Declaration:first-child' is not allowed.
+tests/rules/no-restricted-syntax/css/cases.css:11:29	no-restricted-syntax	restrictedSyntax	Using 'Declaration[important=true]' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:1:1	no-restricted-syntax	restrictedSyntax	Using 'StyleSheet > :first-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:1:1	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:1:17	no-restricted-syntax	restrictedSyntax	Using 'Declaration ~ Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:2:1	no-restricted-syntax	restrictedSyntax	Using 'Rule:has(PseudoClassSelector)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:2:1	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:2:7	no-restricted-syntax	restrictedSyntax	Using 'Selector > :nth-child(2)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:2:16	no-restricted-syntax	restrictedSyntax	Using 'TypeSelector + Combinator' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:2:33	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:2:38	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:2:78	no-restricted-syntax	restrictedSyntax	Using 'Function[children.length>2]' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:2:104	no-restricted-syntax	restrictedSyntax	Using ':not(Number, Identifier, Operator, Raw):matches(Dimension, Percentage)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:3:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule:exit' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:3:31	no-restricted-syntax	restrictedSyntax	Using ':not(Number, Identifier, Operator, Raw):matches(Dimension, Percentage)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:3:63	no-restricted-syntax	restrictedSyntax	Using ':not(Number, Identifier, Operator, Raw):matches(Dimension, Percentage)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:3:68	no-restricted-syntax	restrictedSyntax	Using 'Atrule > *.block' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:3:70	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:3:81	no-restricted-syntax	restrictedSyntax	Using 'Function[children.length>2]' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:3:86	no-restricted-syntax	restrictedSyntax	Using ':not(Number, Identifier, Operator, Raw):matches(Dimension, Percentage)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:3:92	no-restricted-syntax	restrictedSyntax	Using ':not(Number, Identifier, Operator, Raw):matches(Dimension, Percentage)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:4:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule:exit' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:5:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule:exit' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:5:60	no-restricted-syntax	restrictedSyntax	Using 'Atrule > *.block' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:5:63	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:5:63	no-restricted-syntax	restrictedSyntax	Using 'Selector > :nth-child(2)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:5:78	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:6:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule:exit' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:6:12	no-restricted-syntax	restrictedSyntax	Using 'Atrule > *.block' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:6:32	no-restricted-syntax	restrictedSyntax	Using 'Declaration ~ Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:7:1	no-restricted-syntax	restrictedSyntax	Using 'Rule:has(PseudoClassSelector)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:7:2	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:7:2	no-restricted-syntax	restrictedSyntax	Using 'Selector > :nth-child(2)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:7:23	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:7:44	no-restricted-syntax	restrictedSyntax	Using 'Declaration ~ Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:7:52	no-restricted-syntax	restrictedSyntax	Using 'Declaration ~ Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:7:65	no-restricted-syntax	restrictedSyntax	Using 'Declaration ~ Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:9:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule:exit' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:10:1	no-restricted-syntax	restrictedSyntax	Using 'Atrule:exit' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:10:13	no-restricted-syntax	restrictedSyntax	Using ':not(Number, Identifier, Operator, Raw):matches(Dimension, Percentage)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:10:29	no-restricted-syntax	restrictedSyntax	Using ':not(Number, Identifier, Operator, Raw):matches(Dimension, Percentage)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:10:36	no-restricted-syntax	restrictedSyntax	Using 'Atrule > *.block' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:10:38	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:10:49	no-restricted-syntax	restrictedSyntax	Using 'Function[children.length>2]' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:10:61	no-restricted-syntax	restrictedSyntax	Using ':not(Number, Identifier, Operator, Raw):matches(Dimension, Percentage)' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:11:11	no-restricted-syntax	restrictedSyntax	Using 'Selector > :last-child' is not allowed.
+tests/rules/no-restricted-syntax/css/combinators/cases.css:11:29	no-restricted-syntax	restrictedSyntax	Using 'Declaration ~ Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:1:5	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:1:5	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:1:17	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:1:17	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:2:44	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:2:44	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:2:56	no-restricted-syntax	restrictedSyntax	Two.
+tests/rules/no-restricted-syntax/css/twice/cases.css:2:56	no-restricted-syntax	restrictedSyntax	Using 'url' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:3:70	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:3:74	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:3:74	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:4:9	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:4:9	no-restricted-syntax	restrictedSyntax	Using 'string' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:5:12	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:5:37	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:5:62	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:5:70	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:5:70	no-restricted-syntax	restrictedSyntax	Using 'string' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:5:87	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:5:87	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:6:14	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:6:14	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:6:27	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:6:27	no-restricted-syntax	restrictedSyntax	Using 'string' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:6:32	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:6:32	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:6:43	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:6:43	no-restricted-syntax	restrictedSyntax	Using 'string' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:7:29	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:7:29	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:7:44	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:7:44	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:7:52	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:7:52	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:7:65	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:7:65	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:10:38	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:10:42	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:10:42	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:11:15	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:11:15	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:11:24	no-restricted-syntax	restrictedSyntax	Using 'String' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:11:24	no-restricted-syntax	restrictedSyntax	Using 'string' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:11:29	no-restricted-syntax	restrictedSyntax	Using 'Block > *' is not allowed.
+tests/rules/no-restricted-syntax/css/twice/cases.css:11:29	no-restricted-syntax	restrictedSyntax	Using 'Declaration' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:1:1	no-restricted-syntax	restrictedSyntax	Using '[loc.end.offset<30]:not(StyleSheet)' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:1:1	no-restricted-syntax	restrictedSyntax	Using '[loc.end.offset<30]:not(StyleSheet)' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:1:1	no-restricted-syntax	restrictedSyntax	Using '[loc.end.offset<30]:not(StyleSheet)' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:1:5	no-restricted-syntax	restrictedSyntax	Using 'Declaration[property.length=5]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:1:5	no-restricted-syntax	restrictedSyntax	Using '[loc.end.offset<30]:not(StyleSheet)' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:1:12	no-restricted-syntax	restrictedSyntax	Using '[loc.end.offset<30]:not(StyleSheet)' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:1:12	no-restricted-syntax	restrictedSyntax	Using '[loc.end.offset<30]:not(StyleSheet)' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:1:25	no-restricted-syntax	restrictedSyntax	Using '[loc.end.offset<30]:not(StyleSheet)' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:1:25	no-restricted-syntax	restrictedSyntax	Using 'Number[value>=0]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:1:25	no-restricted-syntax	restrictedSyntax	Using '[loc.end.offset<30]:not(StyleSheet)' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:2:1	no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=2][loc.start.column<10]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:2:1	no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=2][loc.start.column<10]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:2:1	no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=2][loc.start.column<10]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:2:1	no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=2][loc.start.column<10]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:2:4	no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=2][loc.start.column<10]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:2:4	no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=2][loc.start.column<10]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:2:7	no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=2][loc.start.column<10]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:2:9	no-restricted-syntax	restrictedSyntax	Using '[loc.start.line=2][loc.start.column<10]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:2:27	no-restricted-syntax	restrictedSyntax	Using 'PseudoClassSelector[children=null]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:3:19	no-restricted-syntax	restrictedSyntax	Using 'Feature[kind="media"]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:3:38	no-restricted-syntax	restrictedSyntax	Using 'MediaQuery[modifier="not"]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:3:53	no-restricted-syntax	restrictedSyntax	Using 'FeatureRange[rightComparison=null]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:3:74	no-restricted-syntax	restrictedSyntax	Using 'Declaration[property.length=5]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:3:92	no-restricted-syntax	restrictedSyntax	Using 'Dimension[unit!="px"]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:5:32	no-restricted-syntax	restrictedSyntax	Using 'Condition[children.0.type="Identifier"]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:5:63	no-restricted-syntax	restrictedSyntax	Using 'AttributeSelector[flags]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:5:78	no-restricted-syntax	restrictedSyntax	Using 'AttributeSelector[matcher=null]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:5:87	no-restricted-syntax	restrictedSyntax	Using 'Declaration[property.length=5]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:7:13	no-restricted-syntax	restrictedSyntax	Using 'Nth[selector]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:7:13	no-restricted-syntax	restrictedSyntax	Using 'AnPlusB[a=2]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:7:29	no-restricted-syntax	restrictedSyntax	Using 'Declaration[value.type="Raw"]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:7:44	no-restricted-syntax	restrictedSyntax	Using 'Declaration[value.type="Raw"]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:7:52	no-restricted-syntax	restrictedSyntax	Using 'Declaration[property.length=5]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:7:59	no-restricted-syntax	restrictedSyntax	Using 'Hash' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:7:80	no-restricted-syntax	restrictedSyntax	Using 'UnicodeRange' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:9:8	no-restricted-syntax	restrictedSyntax	Using 'Layer' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:9:14	no-restricted-syntax	restrictedSyntax	Using 'Layer' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:10:12	no-restricted-syntax	restrictedSyntax	Using 'FeatureRange[left.type="Dimension"]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:10:42	no-restricted-syntax	restrictedSyntax	Using 'Declaration[property.length=5]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:10:53	no-restricted-syntax	restrictedSyntax	Using 'Number[value>=0]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:10:55	no-restricted-syntax	restrictedSyntax	Using 'Number[value>=0]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:10:57	no-restricted-syntax	restrictedSyntax	Using 'Number[value>=0]' is not allowed.
+tests/rules/no-restricted-syntax/css/values/cases.css:11:29	no-restricted-syntax	restrictedSyntax	Using 'Declaration[property.length=5]' is not allowed.
 tests/rules/no-restricted-syntax/selectors/cases.ts:2:1	no-restricted-syntax	restrictedSyntax	Using 'TSEnumDeclaration' is not allowed.
 tests/rules/no-restricted-syntax/selectors/cases.ts:6:25	no-restricted-syntax	restrictedSyntax	Using 'TSAsExpression:exit' is not allowed.
 tests/rules/no-restricted-syntax/selectors/cases.ts:7:10	no-restricted-syntax	restrictedSyntax	Using 'FunctionDeclaration:has(CallExpression) > Identifier.id' is not allowed.

@@ -1,4 +1,48 @@
 tests/rules/unicorn/string-content/crlf/cases.ts:2:19	unicorn/string-content	error	Prefer `yes\r\n` over `no\r\n`.	fix	78	89	yes\\r\nno\\\r\nno	end	4	4
+tests/rules/unicorn/string-content/css/cases.css:1:14	unicorn/string-content	error	Prefer `yes` over `no`.	fix	13	17	"yes"	end	1	18
+tests/rules/unicorn/string-content/css/cases.css:1:29	unicorn/string-content	error	Prefer `yes` over `no`.	fix	28	35	"yes yes"	end	1	36
+tests/rules/unicorn/string-content/css/cases.css:1:63	unicorn/string-content	error	Prefer `yes` over `no`.	fix	62	75	"it's \\"yes\\""	end	1	76
+tests/rules/unicorn/string-content/css/cases.css:2:17	unicorn/string-content	error	Prefer `yes` over `no`.	fix	95	106	url("yes.png")	end	2	28
+tests/rules/unicorn/string-content/css/cases.css:2:30	unicorn/string-content	error	Prefer `yes` over `no`.	fix	108	121	url("yes.png")	end	2	43
+tests/rules/unicorn/string-content/css/cases.css:2:45	unicorn/string-content	error	Prefer `yes` over `no`.	fix	123	138	url("yes.png")	end	2	60
+tests/rules/unicorn/string-content/css/cases.css:2:62	unicorn/string-content	error	Prefer `yes` over `no`.	end	2	91
+tests/rules/unicorn/string-content/css/cases.css:3:9	unicorn/string-content	error	Prefer `yes` over `no`.	fix	181	189	"yes.css"	end	3	17
+tests/rules/unicorn/string-content/css/cases.css:4:9	unicorn/string-content	error	Prefer `yes` over `no`.	fix	199	210	url("yes.css")	end	4	20
+tests/rules/unicorn/string-content/css/cases.css:5:10	unicorn/string-content	error	Prefer `yes` over `no`.	fix	221	225	"yes"	end	5	14
+tests/rules/unicorn/string-content/css/cases.css:5:31	unicorn/string-content	error	Prefer `yes` over `no`.	fix	242	246	"yes"	end	5	35
+tests/rules/unicorn/string-content/css/cases.css:7:14	unicorn/string-content	error	Prefer `lower` over `upper`.	fix	278	291	"lower lower"	end	7	27
+tests/rules/unicorn/string-content/css/cases.css:7:38	unicorn/string-content	error	Prefer `yes` over `no`.	fix	302	308	"yes"	end	7	44
+tests/rules/unicorn/string-content/css/cases.css:7:55	unicorn/string-content	error	Prefer `yes` over `no`.	fix	319	326	"ayes"	end	8	4
+tests/rules/unicorn/string-content/css/cases.css:9:10	unicorn/string-content	error	Prefer `yes` over `no`.	fix	374	378	"yes"	end	9	14
+tests/rules/unicorn/string-content/css/cases.css:10:14	unicorn/string-content	error	Prefer `replaced` over `suggested`.	suggestion	replace	Replace `suggested` with `replaced`.	393	404	"replaced"	end	10	25
+tests/rules/unicorn/string-content/css/cases.css:10:36	unicorn/string-content	error	Not `flagged`, `flagged`.	end	10	45
+tests/rules/unicorn/string-content/css/cases.css:10:56	unicorn/string-content	error	Prefer `yes` over `no`.	fix	435	443	"é😀 yes"	end	10	64
+tests/rules/unicorn/string-content/css/cases.css:10:75	unicorn/string-content	error	No `bad`.	end	10	80
+tests/rules/unicorn/string-content/css/cases.css:11:40	unicorn/string-content	error	Prefer `yes` over `no`.	fix	502	506	"yes"	end	11	44
+tests/rules/unicorn/string-content/css/cases.css:11:45	unicorn/string-content	error	Prefer `yes` over `no`.	fix	507	511	"yes"	end	11	49
+tests/rules/unicorn/string-content/css/cases.css:11:59	unicorn/string-content	error	Prefer `yes` over `no`.	fix	521	525	"yes"	end	11	63
+tests/rules/unicorn/string-content/css/cases.css:12:34	unicorn/string-content	error	Prefer `yes` over `no`.	fix	570	574	"yes"	end	12	38
+tests/rules/unicorn/string-content/css/selectors/cases.css:1:14	unicorn/string-content	error	Prefer `yes` over `no`.	fix	13	17	"yes"	end	1	18
+tests/rules/unicorn/string-content/css/selectors/cases.css:1:29	unicorn/string-content	error	Prefer `yes` over `no`.	fix	28	35	"yes yes"	end	1	36
+tests/rules/unicorn/string-content/css/selectors/cases.css:1:63	unicorn/string-content	error	Prefer `yes` over `no`.	fix	62	75	"it's \\"yes\\""	end	1	76
+tests/rules/unicorn/string-content/css/selectors/cases.css:2:17	unicorn/string-content	error	Prefer `yes` over `no`.	fix	95	106	url("yes.png")	end	2	28
+tests/rules/unicorn/string-content/css/selectors/cases.css:2:30	unicorn/string-content	error	Prefer `yes` over `no`.	fix	108	121	url("yes.png")	end	2	43
+tests/rules/unicorn/string-content/css/selectors/cases.css:2:45	unicorn/string-content	error	Prefer `yes` over `no`.	fix	123	138	url("yes.png")	end	2	60
+tests/rules/unicorn/string-content/css/selectors/cases.css:2:62	unicorn/string-content	error	Prefer `yes` over `no`.	end	2	91
+tests/rules/unicorn/string-content/css/selectors/cases.css:3:9	unicorn/string-content	error	Prefer `yes` over `no`.	fix	181	189	"yes.css"	end	3	17
+tests/rules/unicorn/string-content/css/selectors/cases.css:4:9	unicorn/string-content	error	Prefer `yes` over `no`.	fix	199	210	url("yes.css")	end	4	20
+tests/rules/unicorn/string-content/css/selectors/cases.css:5:10	unicorn/string-content	error	Prefer `yes` over `no`.	fix	221	225	"yes"	end	5	14
+tests/rules/unicorn/string-content/css/selectors/cases.css:5:31	unicorn/string-content	error	Prefer `yes` over `no`.	fix	242	246	"yes"	end	5	35
+tests/rules/unicorn/string-content/css/selectors/cases.css:7:14	unicorn/string-content	error	Prefer `lower` over `upper`.	fix	278	291	"lower lower"	end	7	27
+tests/rules/unicorn/string-content/css/selectors/cases.css:7:38	unicorn/string-content	error	Prefer `yes` over `no`.	fix	302	308	"yes"	end	7	44
+tests/rules/unicorn/string-content/css/selectors/cases.css:7:55	unicorn/string-content	error	Prefer `yes` over `no`.	fix	319	326	"ayes"	end	8	4
+tests/rules/unicorn/string-content/css/selectors/cases.css:9:10	unicorn/string-content	error	Prefer `yes` over `no`.	fix	374	378	"yes"	end	9	14
+tests/rules/unicorn/string-content/css/selectors/cases.css:10:14	unicorn/string-content	error	Prefer `replaced` over `suggested`.	suggestion	replace	Replace `suggested` with `replaced`.	393	404	"replaced"	end	10	25
+tests/rules/unicorn/string-content/css/selectors/cases.css:10:36	unicorn/string-content	error	Not `flagged`, `flagged`.	end	10	45
+tests/rules/unicorn/string-content/css/selectors/cases.css:10:56	unicorn/string-content	error	Prefer `yes` over `no`.	fix	435	443	"é😀 yes"	end	10	64
+tests/rules/unicorn/string-content/css/selectors/cases.css:10:75	unicorn/string-content	error	No `bad`.	end	10	80
+tests/rules/unicorn/string-content/css/selectors/cases.css:11:40	unicorn/string-content	error	Prefer `yes` over `no`.	fix	502	506	"yes"	end	11	44
+tests/rules/unicorn/string-content/css/selectors/cases.css:11:59	unicorn/string-content	error	Prefer `yes` over `no`.	fix	521	525	"yes"	end	11	63
 tests/rules/unicorn/string-content/jsx/cases.tsx:3:27	unicorn/string-content	error	Prefer `yes & 'no'` over `no`.	fix	162	173	yes &amp; 'no' &amp; yes &amp; 'no'	end	3	40
 tests/rules/unicorn/string-content/jsx/cases.tsx:3:46	unicorn/string-content	error	Prefer `yes & 'no'` over `no`.	fix	181	197	it&#39;s yes &amp; &#39;no&#39; "yes &amp; &#39;no&#39;"	end	3	64
 tests/rules/unicorn/string-content/jsx/cases.tsx:3:73	unicorn/string-content	error	Prefer `yes & 'no'` over `no`.	fix	207	211	'yes & \\'no\\''	end	3	77

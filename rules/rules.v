@@ -1497,6 +1497,8 @@ pub const unicorn_prefer_uint8array_base64 = 'unicorn/prefer-uint8array-base64'
 pub const unicorn_prefer_uint8array_hex = 'unicorn/prefer-uint8array-hex'
 pub const unicorn_no_unsafe_buffer_conversion = 'unicorn/no-unsafe-buffer-conversion'
 pub const unicorn_require_text_decoder_streaming = 'unicorn/require-text-decoder-streaming'
+pub const unicorn_indent = 'unicorn/indent'
+pub const unicorn_no_loss_of_precision = 'unicorn/no-loss-of-precision'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2000,7 +2002,7 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_invalid_intl_options, unicorn_no_invalid_temporal_arithmetic, unicorn_prefer_temporal,
 	unicorn_prefer_temporal_conversion, unicorn_prefer_uint8array_base64,
 	unicorn_prefer_uint8array_hex, unicorn_no_unsafe_buffer_conversion,
-	unicorn_require_text_decoder_streaming]
+	unicorn_require_text_decoder_streaming, unicorn_indent, unicorn_no_loss_of_precision]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2404,7 +2406,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_filename_case, unicorn_max_nested_calls, unicorn_no_negated_comparison,
 	unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches,
 	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
-	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming]
+	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming, unicorn_indent,
+	unicorn_no_loss_of_precision]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3909,6 +3912,8 @@ pub const default_options = {
 	unicorn_prefer_uint8array_hex:                          '[{"checkBufferDecoding":true}]'
 	unicorn_no_unsafe_buffer_conversion:                    '[]'
 	unicorn_require_text_decoder_streaming:                 '[]'
+	unicorn_indent:                                         '[{"indent":"tab","tabWidth":4}]'
+	unicorn_no_loss_of_precision:                           '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5623,6 +5628,8 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_uint8array_hex { uu8h_messages }
 		unicorn_no_unsafe_buffer_conversion { unubuf_messages }
 		unicorn_require_text_decoder_streaming { urtds_messages }
+		unicorn_indent { uncss_indent_messages }
+		unicorn_no_loss_of_precision { uncss_precision_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -6143,8 +6150,8 @@ const max_rule_rank = 100_000
 
 // lint_rule applies a rule to the tree of the file prepared by lint_file.
 fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
-	// The rules of @eslint/css run on the .css files (css_file.v).
-	if is_css_rule(rule) {
+	// The rules of @eslint/css and those for CSS alone run on the .css files (css_file.v).
+	if uncss_is_only_rule(rule) {
 		return []Finding{}
 	}
 	match rule {

@@ -298,3 +298,98 @@ fn (mut c Checker) unccw_variable_problem(t &estree.EsTree, tree &ScopeTree, var
 	}
 	return finding
 }
+
+// uncss_separated is a discouraged name with a separator between its words: `webSite`, `web-site`.
+fn uncss_separated(name string, separator u8) string {
+	mut out := []u8{cap: name.len + 4}
+	mut i := 0
+	for i < name.len {
+		out << name[i]
+		if name[i] >= `a` && name[i] <= `z` && i + 1 < name.len && name[i + 1] >= `A`
+			&& name[i + 1] <= `Z` {
+			out << separator
+			out << name[i + 1] + 32
+			i++
+		}
+		i++
+	}
+	return out.bytestr()
+}
+
+// uncss_consistent_compound_words is the rule on a .css file.
+fn (mut f CssFile) uncss_consistent_compound_words() ! {
+	mut c := f.checker
+	o := unccw_options(f.options)!
+	if !o.check_variables || o.discouraged.len == 0 {
+		return
+	}
+	// getNonJavaScriptNameReplacer: the names with their words apart, and then each part of the name.
+	mut separated := map[string]string{}
+	for separator in [u8(`-`), `_`] {
+		for discouraged in o.discouraged {
+			separated[uncss_separated(discouraged, separator)] = o.replacements[discouraged]
+		}
+	}
+	keys := separated.keys()
+	segment_options := UnccwOptions{
+		...o
+		allow_list: map[string]json2.Any{}
+	}
+	for name in f.uncss_names() {
+		if name.name in o.allow_list {
+			continue
+		}
+		mut whole := ''
+		mut at := 0
+		for at < name.name.len {
+			mut found := ''
+			if at == 0 || name.name[at - 1] in [`-`, `_`] {
+				rest := name.name[at..]
+				for key in keys {
+					if rest.starts_with(key) && (rest.len == key.len || rest[key.len] in [
+						`-`,
+						`_`,
+					]) {
+						found = key
+						break
+					}
+				}
+			}
+			if found != '' {
+				whole += separated[found]
+				at += found.len
+			} else {
+				whole += name.name[at..at + 1]
+				at++
+			}
+		}
+		mut replacement := ''
+		mut start := 0
+		for i in 0 .. whole.len + 1 {
+			if i < whole.len && whole[i] !in [`-`, `_`] {
+				continue
+			}
+			part := whole[start..i]
+			replacement += if part == '' {
+				''
+			} else {
+				c.unccw_replacement(part, segment_options) or { part }
+			}
+			if i < whole.len {
+				replacement += whole[i..i + 1]
+			}
+			start = i + 1
+		}
+		if replacement == name.name {
+			continue
+		}
+		f.at(name.step, name.selector)
+		f.report_range(name.start, name.end, Finding{
+			message_id: 'consistent-compound-words/error'
+			data:       {
+				'name':        name.name
+				'replacement': replacement
+			}
+		})
+	}
+}
