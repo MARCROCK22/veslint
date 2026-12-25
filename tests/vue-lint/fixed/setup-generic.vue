@@ -12,9 +12,9 @@ size?: number }>(),
 const emit = defineEmits<(e: "change", value: T) => void>();
 const model = defineModel<string>();
 const inputRef = ref<HTMLInputElement | null>(null);
-const vFocus = {"mounted": (el: HTMLElement) => {
+const vFocus = {"mounted": (element: HTMLElement) => {
 
-  el.focus();
+    element.focus();
 
 }};
 const label = ref("a");

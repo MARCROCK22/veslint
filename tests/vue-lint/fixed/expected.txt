@@ -17,6 +17,7 @@ both-scripts-scope.vue:18:1	@stylistic/indent	wrongIndentation	Expected indentat
 both-scripts-scope.vue:18:22	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	18	23
 both-scripts-scope.vue:19:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	19	30
 both-scripts-scope.vue:19:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	19	30
+both-scripts-scope.vue:19:14	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.	end	19	15
 both-scripts-scope.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
 both-scripts-scope.vue:22:14	vue/no-bare-strings-in-template	unexpected	Unexpected non-translated string used.	end	22	15
 both-scripts-scope.vue:2:12	@stylistic/list-style	shouldSpacing	Should have space between 'ref' and '}'	fix	36	36	 	end	2	12
@@ -46,6 +47,7 @@ both-scripts.vue:14:13	@typescript-eslint/restrict-plus-operands	invalid	Invalid
 both-scripts.vue:14:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	14	20
 both-scripts.vue:14:5	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.	end	14	20
 both-scripts.vue:15:1	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	237	237	void 	suggestion	floatingFixAwait	Add await operator.	237	237	await 	end	15	9
+both-scripts.vue:15:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `later` call.	suggestion	add-await	Insert `await`.	237	244	await later()	end	15	8
 both-scripts.vue:16:7	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	16	13
 both-scripts.vue:17:10	@typescript-eslint/no-explicit-any	unexpectedAny	Unexpected any. Specify a different type.	suggestion	suggestUnknown	Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct.	273	276	unknown	suggestion	suggestNever	Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of.	273	276	never	end	17	13
 both-scripts.vue:18:1	@typescript-eslint/no-unused-expressions	unusedExpression	Expected an assignment or function call and instead saw an expression.	end	18	7
@@ -158,37 +160,41 @@ setup-generic.vue:11:12	@stylistic/function-paren-newline	expectedBefore	Expecte
 setup-generic.vue:11:2	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	297	298		end	11	3
 setup-generic.vue:11:3	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	298	302	"size"	end	11	10
 setup-generic.vue:12:26	vue/no-shadow-native-events	violation	Avoid shadowing the native event "change".	end	12	57
+setup-generic.vue:12:27	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.	suggestion	rename	Rename to `error`.	336	337	error	suggestion	rename	Rename to `event`.	336	337	event	end	12	38
 setup-generic.vue:14:18	vue/prefer-use-template-ref	preferUseTemplateRef	Replace 'ref' with 'useTemplateRef'.	end	14	52
+setup-generic.vue:14:41	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	448	452	undefined	end	14	45
+setup-generic.vue:14:47	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	454	458	undefined	end	14	51
+setup-generic.vue:14:7	unicorn/name-replacements	replace	The variable `inputRef` should be named `inputReference`. A more descriptive name will do too.	end	14	15
 setup-generic.vue:15:17	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	15	28
-setup-generic.vue:15:29	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	15	44
-setup-generic.vue:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	512	514	    	end	17	3
+setup-generic.vue:15:29	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	15	49
+setup-generic.vue:17:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	517	521	  	end	17	5
 setup-generic.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
 setup-generic.vue:21:43	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	21	44
 setup-generic.vue:22:7	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	22	13
 setup-generic.vue:24:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	24	21
-setup-generic.vue:26:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	654	656	    	end	26	3
-setup-generic.vue:26:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	656	656	void 	suggestion	floatingFixAwait	Add await operator.	656	656	await 	end	26	11
+setup-generic.vue:26:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	666	668	    	end	26	3
+setup-generic.vue:26:3	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	668	668	void 	suggestion	floatingFixAwait	Add await operator.	668	668	await 	end	26	11
 setup-generic.vue:26:8	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	26	9
-setup-generic.vue:27:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	665	667	    	end	27	3
-setup-generic.vue:27:7	@typescript-eslint/strict-boolean-expressions	conditionErrorNullableString	Unexpected nullable string value in conditional. Please handle the nullish/empty cases explicitly.	suggestion	conditionFixCompareNullish	Change condition to check for null/undefined (`value != null`)	671	676	maybe != null	suggestion	conditionFixDefaultEmptyString	Explicitly treat nullish value the same as an empty string (`value ?? ""`)	671	676	maybe ?? ""	suggestion	conditionFixCastBoolean	Explicitly convert value to a boolean (`Boolean(value)`)	671	676	Boolean(maybe)	end	27	12
-setup-generic.vue:29:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	681	685	        	end	29	5
+setup-generic.vue:27:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	677	679	    	end	27	3
+setup-generic.vue:27:7	@typescript-eslint/strict-boolean-expressions	conditionErrorNullableString	Unexpected nullable string value in conditional. Please handle the nullish/empty cases explicitly.	suggestion	conditionFixCompareNullish	Change condition to check for null/undefined (`value != null`)	683	688	maybe != null	suggestion	conditionFixDefaultEmptyString	Explicitly treat nullish value the same as an empty string (`value ?? ""`)	683	688	maybe ?? ""	suggestion	conditionFixCastBoolean	Explicitly convert value to a boolean (`Boolean(value)`)	683	688	Boolean(maybe)	end	27	12
+setup-generic.vue:29:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	693	697	        	end	29	5
 setup-generic.vue:29:10	vue/no-shadow-native-events	violation	Avoid shadowing the native event "change".	end	29	18
-setup-generic.vue:29:19	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'value'	fix	699	700		end	30	1
-setup-generic.vue:29:9	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	690	690	\n	end	29	10
+setup-generic.vue:29:19	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'value'	fix	711	712		end	30	1
+setup-generic.vue:29:9	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	702	702	\n	end	29	10
 setup-generic.vue:2:15	perfectionist/sort-named-imports	unexpectedNamedImportsOrder	Expected "computed" to come before "ref".	fix	64	77	computed, ref	end	2	23
 setup-generic.vue:2:23	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	77	78		end	2	24
 setup-generic.vue:2:31	import-x/no-unresolved	unresolved	Unable to resolve path to module 'vue'.	end	2	36
 setup-generic.vue:2:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	63	64		end	2	10
-setup-generic.vue:30:1	@stylistic/indent	wrongIndentation	Expected indentation of 12 spaces but found 0.	fix	700	700	            	end	30	1
-setup-generic.vue:30:1	vue/script-indent	error	Expected indentation of 9 spaces but found 0 spaces.	fix	700	700	         	end	30	1
-setup-generic.vue:30:6	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	705	705	\n	end	30	7
-setup-generic.vue:30:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	710	710	\n	end	31	3
-setup-generic.vue:31:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	708	710	    	end	31	3
-setup-generic.vue:32:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	712	714	    	end	32	3
+setup-generic.vue:30:1	@stylistic/indent	wrongIndentation	Expected indentation of 12 spaces but found 0.	fix	712	712	            	end	30	1
+setup-generic.vue:30:1	vue/script-indent	error	Expected indentation of 9 spaces but found 0 spaces.	fix	712	712	         	end	30	1
+setup-generic.vue:30:6	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	717	717	\n	end	30	7
+setup-generic.vue:30:8	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	722	722	\n	end	31	3
+setup-generic.vue:31:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	720	722	    	end	31	3
+setup-generic.vue:32:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	724	726	    	end	32	3
 setup-generic.vue:32:14	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	32	15
-setup-generic.vue:33:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	729	731	    	end	33	3
-setup-generic.vue:37:15	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	763	764		end	37	16
-setup-generic.vue:37:20	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	768	769		end	37	21
+setup-generic.vue:33:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	741	743	    	end	33	3
+setup-generic.vue:37:15	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	775	776		end	37	16
+setup-generic.vue:37:20	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	780	781		end	37	21
 setup-generic.vue:41:3	vue/restricted-component-names	invalidName	Component name "MyThing" is not allowed.	end	48	13
 setup-generic.vue:45:13	vue/v-on-handler-style	preferMethodOverInline	Prefer method handler over inline handler in v-on.	end	45	29
 setup-generic.vue:4:8	@typescript-eslint/no-unused-vars	unusedVar	'Unused' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	93	134		end	4	14
@@ -199,6 +205,7 @@ setup-generic.vue:8:27	@stylistic/function-paren-newline	expectedAfter	Expected 
 setup-generic.vue:8:28	vue/define-props-destructuring	preferDestructuring	Prefer destructuring from `defineProps` directly.	end	10	19
 setup-generic.vue:8:41	vue/require-prop-comment	requireJSDocComment	The "item" property should have a JSDoc comment.	end	8	51
 setup-generic.vue:8:51	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'other'	fix	264	265		end	9	1
+setup-generic.vue:8:7	unicorn/name-replacements	replace	The variable `props` should be named `properties`. A more descriptive name will do too.	end	8	12
 setup-generic.vue:9:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	265	265	    	end	9	1
 setup-generic.vue:9:1	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'other' found.	fix	265	270	"other"	end	9	11
 setup-generic.vue:9:1	vue/no-unused-properties	unused	'other' of property found, but never used.	end	9	6
@@ -206,46 +213,53 @@ setup-generic.vue:9:1	vue/require-default-prop	missingDefault	Prop 'other' requi
 setup-generic.vue:9:1	vue/require-prop-comment	requireJSDocComment	The "other" property should have a JSDoc comment.	end	9	11
 setup-generic.vue:9:1	vue/script-indent	error	Expected indentation of 40 spaces but found 0 spaces.	fix	265	265	                                        	end	9	1
 setup-generic.vue:9:11	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'size'	fix	275	276		end	10	1
-setup-only-macros.vue:13:3	vue/html-button-has-type	missingTypeAttribute	Missing an explicit type attribute for button.	end	13	26
+setup-only-macros.vue:14:3	vue/html-button-has-type	missingTypeAttribute	Missing an explicit type attribute for button.	end	14	26
 setup-only-macros.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
-setup-only-macros.vue:1:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	10	1
-setup-only-macros.vue:2:15	vue/define-props-destructuring	preferDestructuring	Prefer destructuring from `defineProps` directly.	end	2	66
-setup-only-macros.vue:2:28	@stylistic/list-style	shouldSpacing	Should have space between '{' and '"count"'	fix	52	52	 	end	2	28
-setup-only-macros.vue:2:28	vue/no-unused-properties	unused	'count' of property found, but never used.	end	2	35
-setup-only-macros.vue:2:28	vue/require-prop-comment	requireJSDocComment	The "count" property should have a JSDoc comment.	end	2	45
-setup-only-macros.vue:2:44	@stylistic/semi-spacing	missingWhitespaceAfter	Missing whitespace after semicolon.	fix	69	69	 	end	2	45
-setup-only-macros.vue:2:45	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	69	69	\n	end	2	52
-setup-only-macros.vue:2:45	vue/require-prop-comment	requireJSDocComment	The "title" property should have a JSDoc comment.	end	2	61
-setup-only-macros.vue:2:61	@stylistic/member-delimiter-style	unexpectedSemi	Unexpected separator (;).	fix	84	85		end	2	61
-setup-only-macros.vue:2:61	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	85	86		end	2	62
-setup-only-macros.vue:3:14	vue/define-emits-declaration	hasArg	Use type based declaration instead of runtime declaration.	end	3	36
-setup-only-macros.vue:3:27	vue/require-emit-validator	missing	Emit "close" should define at least its validator function.	end	3	34
-setup-only-macros.vue:4:15	vue/no-setup-props-reactivity-loss	getProperty	Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.	end	4	20
-setup-only-macros.vue:5:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	5	16
-setup-only-macros.vue:7:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	177	179	    	end	7	3
-single-script.vue:12:1	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	161	161	void 	suggestion	floatingFixAwait	Add await operator.	161	161	await 	end	12	9
-single-script.vue:13:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	13	38
-single-script.vue:13:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	186	186	\nexpose: [],	suggestion	addExposeOptionForAll	Add the `expose` option to declare all properties.	186	186	\nexpose: ["msg"],	end	13	37
-single-script.vue:13:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	186	186	name: 'single-script',\n	end	13	37
-single-script.vue:13:17	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'data'	fix	186	186	 	end	13	17
-single-script.vue:13:17	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'data' found.	fix	186	190	"data"	end	13	36
+setup-only-macros.vue:1:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	11	1
+setup-only-macros.vue:2:20	vue/define-props-destructuring	preferDestructuring	Prefer destructuring from `defineProps` directly.	end	3	21
+setup-only-macros.vue:2:33	vue/no-unused-properties	unused	'count' of property found, but never used.	end	2	40
+setup-only-macros.vue:2:33	vue/require-prop-comment	requireJSDocComment	The "count" property should have a JSDoc comment.	end	2	50
+setup-only-macros.vue:2:50	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and '"title"'	fix	74	75		end	3	1
+setup-only-macros.vue:2:7	vue/require-macro-variable-name	requireName	The variable name of "defineProps" must be "props".	suggestion	changeName	Change the variable name to "props".	31	41	props	end	2	17
+setup-only-macros.vue:3:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	75	75	    	end	3	1
+setup-only-macros.vue:3:1	vue/require-prop-comment	requireJSDocComment	The "title" property should have a JSDoc comment.	end	3	16
+setup-only-macros.vue:3:1	vue/script-indent	error	Expected indentation of 32 spaces but found 0 spaces.	fix	75	75	                                	end	3	1
+setup-only-macros.vue:3:16	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	90	90	;	end	3	16
+setup-only-macros.vue:3:16	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	90	91		end	3	17
+setup-only-macros.vue:4:14	vue/define-emits-declaration	hasArg	Use type based declaration instead of runtime declaration.	end	4	36
+setup-only-macros.vue:4:27	vue/require-emit-validator	missing	Emit "close" should define at least its validator function.	end	4	34
+setup-only-macros.vue:5:15	vue/no-setup-props-reactivity-loss	getProperty	Getting a value from the `props` in root scope of `<script setup>` will cause the value to lose reactivity.	end	5	25
+setup-only-macros.vue:6:1	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	6	16
+setup-only-macros.vue:8:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	187	189	    	end	8	3
+single-script.vue:12:1	@typescript-eslint/no-floating-promises	floatingVoid	Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.	suggestion	floatingFixVoid	Add void operator to ignore.	163	163	void 	suggestion	floatingFixAwait	Add await operator.	163	163	await 	end	12	9
+single-script.vue:12:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `later` call.	suggestion	add-await	Insert `await`.	163	170	await later()	end	12	8
+single-script.vue:13:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	13	47
+single-script.vue:13:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	188	188	\nexpose: [],	suggestion	addExposeOptionForAll	Add the `expose` option to declare all properties.	188	188	\nexpose: ["msg"],	end	13	46
+single-script.vue:13:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	188	188	name: 'single-script',\n	end	13	46
+single-script.vue:13:17	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'data'	fix	188	188	 	end	13	17
+single-script.vue:13:17	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'data' found.	fix	188	192	"data"	end	13	45
 single-script.vue:13:17	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	13	23
 single-script.vue:13:17	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	13	23
 single-script.vue:13:17	vue/component-api-style	disallowComponentOption	Options API is not allowed in your project. `data` option is part of the Options API. Use `<script setup>` or Composition API instead.	end	13	21
-single-script.vue:13:31	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'msg'	fix	200	200	 	end	13	31
-single-script.vue:13:34	@stylistic/list-style	shouldSpacing	Should have space between 'msg' and '}'	fix	203	203	 	end	13	34
-single-script.vue:13:36	@stylistic/list-style	shouldSpacing	Should have space between ')' and '}'	fix	205	205	 	end	13	36
+single-script.vue:13:31	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'msg'	fix	202	202	 	end	13	31
+single-script.vue:13:31	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'msg' found.	fix	202	205	"msg"	end	13	43
+single-script.vue:13:43	@stylistic/list-style	shouldSpacing	Should have space between 'message' and '}'	fix	214	214	 	end	13	43
+single-script.vue:13:45	@stylistic/list-style	shouldSpacing	Should have space between ')' and '}'	fix	216	216	 	end	13	45
 single-script.vue:13:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	13	15
 single-script.vue:5:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	5	18
 single-script.vue:6:26	promise/no-native	name	"Promise" is not defined.	end	6	33
-single-script.vue:8:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	106	110	  	end	8	5
-single-script.vue:8:12	promise/no-native	name	"Promise" is not defined.	end	8	19
-single-script.vue:8:12	unicorn/no-useless-promise-resolve-reject	resolve	Prefer `return value` over `return Promise.resolve(value)`.	fix	110	136	return 1;	end	8	27
-single-script.vue:8:28	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	8	29
+single-script.vue:8:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	106	108	    	end	8	3
+single-script.vue:8:10	promise/no-native	name	"Promise" is not defined.	end	8	17
+single-script.vue:8:10	unicorn/no-useless-promise-resolve-reject	resolve	Prefer `return value` over `return Promise.resolve(value)`.	fix	108	134	return 1;	end	8	25
+single-script.vue:8:26	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	8	27
 syntax-error-script.vue:9:9	eslint	fatal	Parsing error: Property destructuring pattern expected.
 syntax-error-setup.vue:9:6	eslint	fatal	Parsing error: Variable declaration expected.
 syntax-error.vue:3:19	eslint	fatal	Parsing error: Variable declaration expected.
 template-only.vue:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	1	1
+template-types.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	24
+template-types.vue:1:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	3	1
+template-types.vue:39:13	vue/v-on-handler-style	preferMethodOverInlineFunctionWithoutIdCall	Prefer method handler over inline function in v-on. Note that you may need to create a new method.	end	41	6
+template-types.vue:46:3	vue/no-multiple-template-root	multipleRoot	The template root requires exactly one element.	end	51	7
 tsx-assertion.vue:1:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	25
 tsx-assertion.vue:1:26	import-x/unambiguous	module	This module could be parsed as a valid script.	end	3	1
 tsx-assertion.vue:2:11	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type 'string' is more narrow than the original type.	end	2	35
@@ -281,6 +295,7 @@ types.vue:26:22	promise/no-native	name	"Promise" is not defined.	end	26	29
 types.vue:26:38	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	26	39
 types.vue:27:14	vue/no-ref-object-reactivity-loss	getValueInSameScope	Getting a value from the ref object in the same scope will cause the value to lose reactivity.	end	27	19
 types.vue:27:35	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	27	36
+types.vue:27:7	unicorn/consistent-boolean-name	consistent-boolean-name	Boolean name `flag` should start with `is`, `are`, `has`, `have`, `can`, `should`, `was`, `were`, `does`, `did`, `will`, `requires`.	end	27	11
 types.vue:28:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	455	457	    	end	28	3
 types.vue:29:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	464	466	    	end	29	3
 types.vue:2:23	@stylistic/list-style	shouldSpacing	Should have space between 'ref' and '}'	fix	41	41	 	end	2	23
@@ -353,6 +368,7 @@ unicorn-not-typescript.vue:11:16	@typescript-eslint/no-magic-numbers	noMagic	No 
 unicorn-not-typescript.vue:11:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	11	20
 unicorn-not-typescript.vue:11:22	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	11	23
 unicorn-not-typescript.vue:13:23	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	213	213	\n	end	13	24
+unicorn-not-typescript.vue:13:24	unicorn/no-null	error	Use `undefined` instead of `null`.	suggestion	replace	Replace `null` with `undefined`.	213	217	undefined	end	13	28
 unicorn-not-typescript.vue:13:29	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'undefined'	fix	218	219		end	14	1
 unicorn-not-typescript.vue:14:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	219	219	    	end	14	1
 unicorn-not-typescript.vue:14:1	vue/script-indent	error	Expected indentation of 23 spaces but found 0 spaces.	fix	219	219	                       	end	14	1

@@ -12,6 +12,8 @@
 #
 # CROSS_PART=K/N compares only the K-th of N parts of the fixtures (whole rule directories), for
 # several machines at the same time; veslint lints them all in every part, as one program.
+# CROSS_ONLY=REGEX: only the fixtures whose path has it, for a few of them after a change.
+# CROSS_DIFF=FILE: the differences are written there too, the lines cross.known.txt is made of.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 if [[ ! -d build/eval/spider-byte/node_modules/typescript-eslint ]]; then
@@ -21,7 +23,7 @@ fi
 tests/rules/seyfert/setup.sh || exit 2
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
-mapfile -t cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css | sort)
+mapfile -t cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css | grep -E "${CROSS_ONLY:-.}" | sort)
 python3 - > "$TMP/rules.json" <<'PY'
 import json, os
 # The directory of a rule is the one with an expected.txt, and its path is the rule's id.
@@ -152,6 +154,7 @@ with open(f'{tmp}/diff.txt', 'w') as out:
         out.write('only veslint\t' + '\t'.join(f) + '\n')
 print(f'{len(eslint)} ESLint findings, {len(veslint)} of veslint, {sum((e & v).values())} identical, in {len({path_of(f) for f in eslint + veslint})} files')
 PY
+[[ -z ${CROSS_DIFF:-} ]] || cp "$TMP/diff.txt" "$CROSS_DIFF"
 if diff -u <(LC_ALL=C sort "$TMP/known.txt") <(LC_ALL=C sort "$TMP/diff.txt") > "$TMP/known.diff"; then
 	echo "ok     every rule on every fixture: $(wc -l < "$TMP/known.txt") known differences"
 else

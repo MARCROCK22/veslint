@@ -69,7 +69,7 @@ fn (mut c Checker) unaic_has_promise_return_type(mut ctx UnCtx, node int) !bool 
 	for signature in c.signatures_of(typ, signature_kind_call)! {
 		returned := c.constrained(c.return_type(signature.id)!)!
 		for part in c.constituents(returned)! {
-			if c.unc_promise_kind(ctx.t, node, part)! == .target {
+			if c.unc_promise_kind(part)! == .target {
 				return true
 			}
 		}

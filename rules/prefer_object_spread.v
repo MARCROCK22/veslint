@@ -74,6 +74,10 @@ fn pos_is_space(b u8) bool {
 // pos_needs_parens ports needsParens: an object literal in the place of the call would start a
 // statement or be read otherwise.
 fn (mut c Checker) pos_needs_parens(call C.vt_node) bool {
+	// The parent of `Object?.assign({}, a)` is its ChainExpression.
+	if is_estree_chain_root(call) {
+		return !c.es_is_parenthesised(call)
+	}
 	parent := cti_estree_parent(call) or { return false }
 	match node_kind(parent) {
 		'variable_declarator', 'array', 'return_statement', 'call_expression', 'pair' {

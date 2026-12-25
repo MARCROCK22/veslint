@@ -1,13 +1,13 @@
 <p>{first}</p>
-{#each Object.keys(util) as key}{key}{/each}
+{#each Object.keys(utility) as key}{key}{/each}
 <p>
 {first +
   second +
   second}
 </p>
-{util.component}
+{utility.component}
 <script lang="ts">
-	import * as util from "./util";
+	import * as utility from "./util";
 
 	let first = 1;
 	const second = 2;

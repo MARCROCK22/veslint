@@ -578,6 +578,8 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		[][2]int{}
 	}
 	core := !c.vue_wrap_stylistic()
+	untyped := core && (w.base.starts_with('@stylistic/')
+		|| w.base in [vue_wrap_array_bracket_newline, vue_wrap_array_element_newline])
 	extra_tests := if rule == vue_no_constant_condition {
 		c.vue_wrap_conditional_tests()
 	} else {
@@ -605,7 +607,8 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		}
 		mut visit := []bool{len: es.nodes.len}
 		for i in ws.visited {
-			if i < visit.len {
+			// ESLint core's rules of formatting have no listener of a TypeScript node.
+			if i < visit.len && !(untyped && es.nodes[i].typ.type_name().starts_with('TS')) {
 				visit[i] = true
 			}
 		}

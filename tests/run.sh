@@ -1066,8 +1066,12 @@ fi
 # tests/vue-lint/fixed (both pinned from ESLint by tests/vue-lint/pin.sh; tests/vue-lint/compare.sh
 # compares thousands of SFCs). The server answers what the command line prints for them, the
 # identifier mode reads their scripts, and a .vue file whose script is JavaScript is not linted.
+# The first run has an @stylistic/eslint-plugin, whose rules the wrappers of eslint-plugin-vue then
+# are, and the one with --fix none, so those of ESLint core, as when they were pinned.
 code=0
-(cd tests/vue-lint/fixtures && ../../../veslint --config ../rules.json --fixes ./*.vue) > "$TMP/vue.out" 2> "$TMP/vue.err" || code=$?
+mkdir -p "$TMP/vue-stylistic/node_modules/@stylistic/eslint-plugin"
+echo '{"version": "6.1.1"}' > "$TMP/vue-stylistic/node_modules/@stylistic/eslint-plugin/package.json"
+(cd tests/vue-lint/fixtures && VESLINT_ESLINT_DIR=$TMP/vue-stylistic ../../../veslint --config ../rules.json --fixes ./*.vue) > "$TMP/vue.out" 2> "$TMP/vue.err" || code=$?
 if [[ $code -eq 1 ]] && diff -u tests/vue-lint/expected.txt <(sed 's|^\./||' "$TMP/vue.out" | sorted); then
 	ok "Vue files: ESLint's problems, fixes and suggestions ($(wc -l < tests/vue-lint/expected.txt) lines)"
 else
