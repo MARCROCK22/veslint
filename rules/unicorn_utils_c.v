@@ -1755,7 +1755,7 @@ mut:
 }
 
 // unc_regexp ports `new RegExp(pattern, flags)`, compiled once per Checker: an error for what V8
-// rejects, and for what jsregexp does not know (the `\p{…}` of strings of the `v` flag).
+// rejects.
 fn (mut c Checker) unc_regexp(pattern string, flags string) !UncRegexp {
 	return UncRegexp{
 		regex:  c.cached_js_regex(pattern, flags)!

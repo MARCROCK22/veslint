@@ -5,8 +5,8 @@ module jsregexp
 // (dot-notation's allowPattern, switch-exhaustiveness-check's defaultCaseCommentPattern, and
 // naming-convention's custom and filter).
 // regexp_new (regexp_syntax.v) tells whether V8 accepts the pattern; regexp_compile turns a valid
-// one into a backtracking program, which regexp_test runs over the code points of the text with
-// the semantics of the specification: greedy and lazy quantifiers, an optional iteration that
+// one into a program, which regexp_run.v runs over the code points of the text with the semantics
+// of the specification: greedy and lazy quantifiers, an optional iteration that
 // matches nothing fails, the captures of a quantified atom are cleared on every iteration,
 // lookbehind matches backwards, and a lookaround is not backtracked into.
 // Unicode property escapes (`\p{…}`) and the `i` flag of a modifier (`(?i:…)`) use the data of
@@ -47,6 +47,7 @@ struct RxNode {
 	max       int // repeat_: -1 for no limit
 	lazy      bool
 	icase     bool     // backref_: compared ignoring case
+	units     bool     // backref_: the case is the one of the patterns without `u` and `v`
 	multiline bool     // start_ and end_: also at the line terminators
 	dot_all   bool     // any_: also the line terminators
 	children  []RxNode // seq_ and alt_: the items; group_, look_ and repeat_: the body
@@ -58,6 +59,7 @@ enum RxOp {
 	char_
 	any_
 	set_
+	run // the character `atom`, from `min` to `max` times
 	start_
 	end_
 	boundary
@@ -67,35 +69,56 @@ enum RxOp {
 	save
 	backref
 	look
-	mark  // remember the position in register x
-	check // fail if the position is the one of register x
+	look_end
+	mark  // remember the position in slot x
+	check // fail if the position is the one of slot x, when the counter `register` is `min` or more
 	clear // forget the captures x..y
+	zero  // start the counter `register`
+	loop  // an iteration (x) or the end (y), by the counter
+	count // one more iteration: go to x
 	match_
 }
 
 struct RxInst {
 	op        RxOp
+	atom      RxOp
 	value     u32
 	ranges    []u32 // set_: its code points; boundary and not_boundary: the word characters
+	low       u64   // the characters below 64 and below 128 that are in the set, as bits
+	high      u64
 	negated   bool
 	backward  bool
 	icase     bool
+	units     bool
 	multiline bool
 	dot_all   bool
+	lazy      bool
 	x         int
 	y         int
+	min       int
+	max       int
+	register  int = -1
 	indexes   []int
+	// Of an instruction with alternatives, what decides whether it matches from a position: the
+	// first of its numbers (one for each combination of its marks), or -1 when it also depends on
+	// counters or captures.
+	state     int = -1
+	marks     []int
+	registers []int
 }
 
 // RegexpProgram is a compiled pattern.
 pub struct RegexpProgram {
-	insts  []RxInst
-	groups int // capturing groups
-	slots  int // capture positions and loop registers
+	insts      []RxInst
+	groups     int   // capturing groups
+	slots      int   // capture positions and loop registers
+	states     int   // see RxInst.state
+	referenced []int // the groups of the backreferences
 }
 
-const rx_max_insts = 20000
-const rx_max_steps = 2000000
+const rx_max_insts = 1 << 20
+// rx_max_unrolled is the size of a repetition that is written as its iterations one after another.
+const rx_max_unrolled = 100
 const rx_last_code_point = u32(0x10ffff)
 const rx_digit = [u32(`0`), `9`]
 const rx_word = [u32(`0`), `9`, `A`, `Z`, `_`, `_`, `a`, `z`]
@@ -160,16 +183,21 @@ fn rx_group_names(src []u32) map[string][]int {
 				group++
 			} else if i + 3 < src.len && src[i + 2] == `<` && src[i + 3] != `=` && src[i + 3] != `!` {
 				group++
-				mut end := i + 3
-				for end < src.len && src[end] != `>` {
-					end++
-				}
-				by_name[rx_text(src[i + 3..end])] << group
+				by_name[rx_group_name(src, i + 3)] << group
 			}
 		}
 		i++
 	}
 	return by_name
+}
+
+// rx_group_name is the name of a group that starts at a position, without its escapes.
+fn rx_group_name(src []u32, at int) string {
+	mut p := RegexpParser{
+		chars: src
+		pos:   at
+	}
+	return p.group_name() or { '' }
 }
 
 fn rx_text(chars []u32) string {
@@ -595,6 +623,11 @@ fn rx_normalize(ranges []u32) []u32 {
 fn (mut p RxParser) atom_escape() !RxNode {
 	c := p.peek(0)
 	p.pos++
+	if c == `p` {
+		if set := p.string_property() {
+			return p.class_v_node(set)
+		}
+	}
 	is_set, ranges := p.class_escape(c)!
 	if is_set {
 		// In the `v` mode `class_escape` has already added the case classes.
@@ -627,7 +660,7 @@ fn (mut p RxParser) atom_escape() !RxNode {
 			for p.peek(0) != `>` {
 				p.pos++
 			}
-			name := rx_text(p.src[start..p.pos])
+			name := rx_group_name(p.src, start)
 			p.pos++
 			return RxNode{
 				kind:    .backref_
@@ -789,14 +822,37 @@ struct RxCompiler {
 mut:
 	insts []RxInst
 	slots int
+	// The states of the search (RxInst.state).
+	states     int
+	referenced []int
+	// The registers of the loops around the current node: where their iteration started, and their
+	// counters.
+	marks     []int
+	registers []int
 }
 
 fn (mut c RxCompiler) add(inst RxInst) !int {
 	if c.insts.len >= rx_max_insts {
-		return error('the regular expression is too large for veslint')
+		return error('the regular expression is too large')
 	}
 	c.insts << inst
 	return c.insts.len - 1
+}
+
+// add_choice appends an instruction with alternatives, with what its state depends on. The state is
+// a number when the marks are all it depends on.
+fn (mut c RxCompiler) add_choice(inst RxInst) !int {
+	numbered := c.registers.len == 0 && c.referenced.len == 0 && c.marks.len <= 6
+	at := c.add(RxInst{
+		...inst
+		state:     if numbered { c.states } else { -1 }
+		marks:     c.marks.clone()
+		registers: c.registers.clone()
+	})!
+	if numbered {
+		c.states += 1 << c.marks.len
+	}
+	return at
 }
 
 // patch sets the targets of a split or a jmp emitted before its destination was known.
@@ -808,24 +864,94 @@ fn (mut c RxCompiler) patch(at int, x int, y int) {
 	}
 }
 
+// rx_referenced adds the groups that the backreferences of a node may refer to.
+fn rx_referenced(node RxNode, mut groups []int) {
+	for group in node.indexes {
+		if group !in groups {
+			groups << group
+		}
+	}
+	for child in node.children {
+		rx_referenced(child, mut groups)
+	}
+}
+
+// can_be_empty: whether the node can match without taking a character.
+fn (n &RxNode) can_be_empty() bool {
+	return match n.kind {
+		.char_, .any_, .set_ { false }
+		.group_ { n.children[0].can_be_empty() }
+		.alt_ { n.children.any(it.can_be_empty()) }
+		.seq_ { n.children.all(it.can_be_empty()) }
+		.repeat_ { n.min == 0 || n.children[0].can_be_empty() }
+		else { true }
+	}
+}
+
+// size is about how many instructions the node has.
+fn (n &RxNode) size() i64 {
+	mut size := i64(1)
+	for child in n.children {
+		size += child.size()
+	}
+	if n.kind == .repeat_ {
+		copies := if n.max == -1 { i64(n.min) + 1 } else { i64(n.max) }
+		size = if size * copies > rx_max_unrolled { size + 6 } else { size * copies }
+	}
+	return size
+}
+
+// single is the character of a node that is only one, which has no captures.
+fn (n &RxNode) single() ?RxNode {
+	if n.kind in [.char_, .any_, .set_] {
+		return *n
+	}
+	if n.kind in [.group_, .seq_] && n.children.len == 1 && n.index == 0 {
+		return n.children[0].single()
+	}
+	return none
+}
+
+// char_inst is the instruction of a character.
+fn (n &RxNode) char_inst(backward bool) RxInst {
+	kind := match n.kind {
+		.char_ { RxOp.char_ }
+		.any_ { RxOp.any_ }
+		else { RxOp.set_ }
+	}
+	return RxInst{
+		op:       kind
+		atom:     kind
+		value:    n.value
+		ranges:   n.ranges
+		low:      rx_ascii_bits(n.ranges, 0, n.negated)
+		high:     rx_ascii_bits(n.ranges, 64, n.negated)
+		negated:  n.negated
+		dot_all:  n.dot_all
+		backward: backward
+	}
+}
+
+// rx_ascii_bits is a set for 64 characters from `first`, as a bit for each one.
+fn rx_ascii_bits(ranges []u32, first u32, negated bool) u64 {
+	mut bits := u64(0)
+	for i := 0; i < ranges.len && ranges[i] < first + 64; i += 2 {
+		mut c := if ranges[i] < first { first } else { ranges[i] }
+		for c <= ranges[i + 1] && c < first + 64 {
+			bits |= u64(1) << (c - first)
+			c++
+		}
+	}
+	return if negated { ~bits } else { bits }
+}
+
 // emit appends the program of `node`. `backward` is the direction of a lookbehind: the items of a
 // sequence go in reverse and each step reads the code point before the position.
 fn (mut c RxCompiler) emit(node RxNode, backward bool) ! {
 	match node.kind {
 		.empty {}
-		.char_ {
-			c.add(RxInst{ op: .char_, value: node.value, backward: backward })!
-		}
-		.any_ {
-			c.add(RxInst{ op: .any_, backward: backward, dot_all: node.dot_all })!
-		}
-		.set_ {
-			c.add(RxInst{
-				op:       .set_
-				ranges:   node.ranges
-				negated:  node.negated
-				backward: backward
-			})!
+		.char_, .any_, .set_ {
+			c.add(node.char_inst(backward))!
 		}
 		.start_ {
 			c.add(RxInst{ op: .start_, multiline: node.multiline })!
@@ -833,11 +959,11 @@ fn (mut c RxCompiler) emit(node RxNode, backward bool) ! {
 		.end_ {
 			c.add(RxInst{ op: .end_, multiline: node.multiline })!
 		}
-		.boundary {
-			c.add(RxInst{ op: .boundary, ranges: node.ranges })!
-		}
-		.not_boundary {
-			c.add(RxInst{ op: .not_boundary, ranges: node.ranges })!
+		.boundary, .not_boundary {
+			c.add(RxInst{
+				...node.char_inst(false)
+				op: if node.kind == .boundary { RxOp.boundary } else { RxOp.not_boundary }
+			})!
 		}
 		.seq_ {
 			if backward {
@@ -857,7 +983,7 @@ fn (mut c RxCompiler) emit(node RxNode, backward bool) ! {
 					c.emit(child, backward)!
 					break
 				}
-				split := c.add(RxInst{ op: .split })!
+				split := c.add_choice(RxInst{ op: .split })!
 				c.emit(child, backward)!
 				jumps << c.add(RxInst{ op: .jmp })!
 				c.patch(split, split + 1, c.insts.len)
@@ -883,15 +1009,20 @@ fn (mut c RxCompiler) emit(node RxNode, backward bool) ! {
 				indexes:  node.indexes
 				backward: backward
 				icase:    node.icase
+				units:    node.units
 			})!
 		}
 		.look_ {
-			// look x: the sub-program starts at the next instruction and ends in a match_; x is
-			// where the program continues.
+			// look x: the sub-program starts at the next instruction and ends in a look_end; x is
+			// where the program continues. Nothing of the loops around it matters inside.
+			marks, registers := c.marks.clone(), c.registers.clone()
+			c.marks.clear()
+			c.registers.clear()
 			look := c.add(RxInst{ op: .look, negated: node.negated })!
 			c.emit(node.children[0], node.behind)!
-			c.add(RxInst{ op: .match_ })!
+			c.add(RxInst{ op: .look_end })!
 			c.patch(look, c.insts.len, 0)
+			c.marks, c.registers = marks, registers
 		}
 		.repeat_ {
 			c.emit_repeat(node, backward)!
@@ -907,23 +1038,54 @@ fn (mut c RxCompiler) emit_iteration(node RxNode, backward bool) ! {
 	c.emit(node.children[0], backward)!
 }
 
-// emit_optional appends an iteration beyond the minimum: it fails if it matches nothing.
-fn (mut c RxCompiler) emit_optional(node RxNode, backward bool) ! {
-	register := c.slots
-	c.slots++
+// emit_optional appends an iteration beyond the minimum: it fails if it matches nothing. With a
+// `counter`, it is one that is beyond the minimum when the counter has got there.
+fn (mut c RxCompiler) emit_optional(node RxNode, backward bool, counter int) ! {
+	if !node.children[0].can_be_empty() {
+		c.emit_iteration(node, backward)!
+		return
+	}
+	register := c.new_register()
 	c.add(RxInst{ op: .mark, x: register })!
+	c.marks << register
 	c.emit_iteration(node, backward)!
-	c.add(RxInst{ op: .check, x: register })!
+	c.marks.pop()
+	c.add(RxInst{ op: .check, x: register, register: counter, min: node.min })!
+}
+
+fn (mut c RxCompiler) new_register() int {
+	c.slots++
+	return c.slots - 1
 }
 
 fn (mut c RxCompiler) emit_repeat(node RxNode, backward bool) ! {
+	if node.max == 0 {
+		return
+	}
+	if single := node.children[0].single() {
+		if node.min != 1 || node.max != 1 {
+			c.add_choice(RxInst{
+				...single.char_inst(backward)
+				op:   .run
+				min:  node.min
+				max:  node.max
+				lazy: node.lazy
+			})!
+			return
+		}
+	}
+	copies := if node.max == -1 { i64(node.min) + 1 } else { i64(node.max) }
+	if copies > 1 && node.children[0].size() * copies > rx_max_unrolled {
+		c.emit_counted(node, backward)!
+		return
+	}
 	for _ in 0 .. node.min {
 		c.emit_iteration(node, backward)!
 	}
 	if node.max == -1 {
 		// L: split body, end; body; jmp L
-		split := c.add(RxInst{ op: .split })!
-		c.emit_optional(node, backward)!
+		split := c.add_choice(RxInst{ op: .split })!
+		c.emit_optional(node, backward, -1)!
 		c.add(RxInst{ op: .jmp, x: split })!
 		c.patch_split(split, split + 1, c.insts.len, node.lazy)
 		return
@@ -931,12 +1093,31 @@ fn (mut c RxCompiler) emit_repeat(node RxNode, backward bool) ! {
 	// Each optional iteration can only follow the previous one.
 	mut splits := []int{}
 	for _ in node.min .. node.max {
-		splits << c.add(RxInst{ op: .split })!
-		c.emit_optional(node, backward)!
+		splits << c.add_choice(RxInst{ op: .split })!
+		c.emit_optional(node, backward, -1)!
 	}
 	for split in splits {
 		c.patch_split(split, split + 1, c.insts.len, node.lazy)
 	}
+}
+
+// emit_counted appends a loop that counts its iterations.
+fn (mut c RxCompiler) emit_counted(node RxNode, backward bool) ! {
+	// zero; L: loop body, end; body; count, jmp L
+	counter := c.new_register()
+	c.add(RxInst{ op: .zero, register: counter })!
+	c.registers << counter
+	loop := c.add_choice(RxInst{
+		op:       .loop
+		register: counter
+		min:      node.min
+		max:      node.max
+		lazy:     node.lazy
+	})!
+	c.emit_optional(node, backward, counter)!
+	c.add(RxInst{ op: .count, register: counter, x: loop })!
+	c.registers.pop()
+	c.patch(loop, loop + 1, c.insts.len)
 }
 
 // patch_split sets a split that prefers `body` (greedy) or `end` (lazy).
@@ -946,234 +1127,4 @@ fn (mut c RxCompiler) patch_split(at int, body int, end int, lazy bool) {
 	} else {
 		c.patch(at, body, end)
 	}
-}
-
-struct RxMatcher {
-	prog  RegexpProgram
-	input []u32
-mut:
-	steps   int
-	aborted bool
-	end     int // where the last match_ was reached
-}
-
-// regexp_test ports `regexp.test(text)` for a regular expression without the `g` and `y` flags:
-// whether the pattern matches somewhere in the text. It fails if the search takes too long (V8
-// would keep going).
-pub fn regexp_test(prog RegexpProgram, text string) !bool {
-	found, _, _ := regexp_search(prog, text)!
-	return found
-}
-
-// regexp_search ports `regexp.exec(text)` for the position of the match: whether there is one,
-// and its start and end as indexes of code points of the text.
-pub fn regexp_search(prog RegexpProgram, text string) !(bool, int, int) {
-	mut m := RxMatcher{
-		prog:  prog
-		input: text.runes().map(u32(it))
-	}
-	for start in 0 .. m.input.len + 1 {
-		mut slots := []int{len: prog.slots, init: -1}
-		if m.run(0, start, mut slots) {
-			return true, start, m.end
-		}
-		if m.aborted {
-			return error('the regular expression takes too long on `${text}`')
-		}
-	}
-	return false, 0, 0
-}
-
-// regexp_exec ports `regexp.exec(text)` from the code point `from` (a `lastIndex`): whether there
-// is a match, its start and end, and the capture slots (2 per group, group 0 unused, -1 when the
-// group did not take part), as indexes of code points.
-pub fn regexp_exec(prog RegexpProgram, input []rune, from int) !(bool, int, int, []int) {
-	mut m := RxMatcher{
-		prog:  prog
-		input: input.map(u32(it))
-	}
-	for start in from .. m.input.len + 1 {
-		mut slots := []int{len: prog.slots, init: -1}
-		if m.run(0, start, mut slots) {
-			return true, start, m.end, slots[..2 * (prog.groups + 1)]
-		}
-		if m.aborted {
-			return error('the regular expression takes too long')
-		}
-	}
-	return false, 0, 0, []int{}
-}
-
-// rx_in_ranges: whether a code point is in sorted, disjoint ranges.
-fn rx_in_ranges(ranges []u32, c u32) bool {
-	mut low := 0
-	mut high := ranges.len / 2 - 1
-	for low <= high {
-		mid := (low + high) / 2
-		if c < ranges[2 * mid] {
-			high = mid - 1
-		} else if c > ranges[2 * mid + 1] {
-			low = mid + 1
-		} else {
-			return true
-		}
-	}
-	return false
-}
-
-fn rx_is_line_terminator(c u32) bool {
-	return c in [u32(0x0a), 0x0d, 0x2028, 0x2029]
-}
-
-fn (m &RxMatcher) is_word_at(pos int, word []u32) bool {
-	return pos >= 0 && pos < m.input.len && rx_in_ranges(word, m.input[pos])
-}
-
-// is_line_start: whether a line terminator ends before `pos`; is_line_end, whether one starts at it.
-fn (m &RxMatcher) is_line_start(pos int) bool {
-	return pos > 0 && rx_is_line_terminator(m.input[pos - 1])
-}
-
-fn (m &RxMatcher) is_line_end(pos int) bool {
-	return pos < m.input.len && rx_is_line_terminator(m.input[pos])
-}
-
-// run executes the program from `pc` at `pos`; true when it reaches a match_. `slots` holds the
-// captures and the loop registers, and is restored when an alternative fails.
-fn (mut m RxMatcher) run(pc_start int, pos_start int, mut slots []int) bool {
-	mut pc := pc_start
-	mut pos := pos_start
-	for {
-		m.steps++
-		if m.steps > rx_max_steps {
-			m.aborted = true
-			return false
-		}
-		inst := m.prog.insts[pc]
-		match inst.op {
-			.char_, .any_, .set_ {
-				at := if inst.backward { pos - 1 } else { pos }
-				if at < 0 || at >= m.input.len {
-					return false
-				}
-				c := m.input[at]
-				ok := match inst.op {
-					.char_ { c == inst.value }
-					.any_ { inst.dot_all || !rx_is_line_terminator(c) }
-					else { rx_in_ranges(inst.ranges, c) != inst.negated }
-				}
-				if !ok {
-					return false
-				}
-				pos = if inst.backward { pos - 1 } else { pos + 1 }
-				pc++
-			}
-			.start_ {
-				if pos != 0 && !(inst.multiline && m.is_line_start(pos)) {
-					return false
-				}
-				pc++
-			}
-			.end_ {
-				if pos != m.input.len && !(inst.multiline && m.is_line_end(pos)) {
-					return false
-				}
-				pc++
-			}
-			.boundary, .not_boundary {
-				at_boundary := m.is_word_at(pos - 1, inst.ranges) != m.is_word_at(pos, inst.ranges)
-				if at_boundary != (inst.op == .boundary) {
-					return false
-				}
-				pc++
-			}
-			.split {
-				saved := slots.clone()
-				if m.run(inst.x, pos, mut slots) {
-					return true
-				}
-				if m.aborted {
-					return false
-				}
-				for i, value in saved {
-					slots[i] = value
-				}
-				pc = inst.y
-			}
-			.jmp {
-				pc = inst.x
-			}
-			.save {
-				slots[inst.x] = pos
-				pc++
-			}
-			.mark {
-				slots[inst.x] = pos
-				pc++
-			}
-			.check {
-				if slots[inst.x] == pos {
-					return false
-				}
-				pc++
-			}
-			.clear {
-				for group in inst.x .. inst.y + 1 {
-					slots[2 * group] = -1
-					slots[2 * group + 1] = -1
-				}
-				pc++
-			}
-			.backref {
-				// The group that took part in the match; one that did not matches the empty string.
-				mut from := -1
-				mut to := -1
-				for group in inst.indexes {
-					if slots[2 * group] >= 0 && slots[2 * group + 1] >= 0 {
-						from = slots[2 * group]
-						to = slots[2 * group + 1]
-						break
-					}
-				}
-				len := to - from
-				if from >= 0 {
-					start := if inst.backward { pos - len } else { pos }
-					if start < 0 || start + len > m.input.len {
-						return false
-					}
-					for i in 0 .. len {
-						a := m.input[start + i]
-						b := m.input[from + i]
-						if a != b && !(inst.icase && rx_fold(a) == rx_fold(b)) {
-							return false
-						}
-					}
-					pos = if inst.backward { pos - len } else { pos + len }
-				}
-				pc++
-			}
-			.look {
-				mut inner := slots.clone()
-				matched := m.run(pc + 1, pos, mut inner)
-				if m.aborted {
-					return false
-				}
-				if matched == inst.negated {
-					return false
-				}
-				if matched {
-					// The captures of a lookaround that matched stay.
-					for i, value in inner {
-						slots[i] = value
-					}
-				}
-				pc = inst.x
-			}
-			.match_ {
-				m.end = pos
-				return true
-			}
-		}
-	}
-	return false
 }

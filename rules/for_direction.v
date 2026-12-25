@@ -130,7 +130,7 @@ fn (mut c Checker) fd_direction(n C.vt_node, counter string) int {
 			if value.value.boolean { 1 } else { 0 }
 		}
 		.bigint_ {
-			digits := value.value.digits
+			digits := js_bigint_text(value.value)
 			if digits.starts_with('-') {
 				-1
 			} else if digits.trim_left('0') == '' {

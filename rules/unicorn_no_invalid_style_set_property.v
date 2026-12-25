@@ -114,7 +114,7 @@ fn (mut c Checker) lint_unicorn_no_invalid_style_set_property(root C.vt_node, ab
 			StaticValue{}
 		}
 		if property.found && property.value.kind == .string_ {
-			name := stv_units_string(property.value.units)
+			name := js_string_text(property.value)
 			if replacement := unissp_css_property_name(name) {
 				findings << Finding{
 					stmt:        c.es_tree_position(t, arguments[0])
@@ -128,7 +128,7 @@ fn (mut c Checker) lint_unicorn_no_invalid_style_set_property(root C.vt_node, ab
 			}
 		}
 		if value.found && value.value.kind == .string_ {
-			importance := unissp_importance(stv_units_string(value.value.units))
+			importance := unissp_importance(js_string_text(value.value))
 			if importance.markers.len > 0 {
 				findings << Finding{
 					stmt:        c.es_tree_position(t, arguments[1])
@@ -138,7 +138,7 @@ fn (mut c Checker) lint_unicorn_no_invalid_style_set_property(root C.vt_node, ab
 			}
 		}
 		if !value.found || !unissp_is_primitive(value.value) || value.value.kind == .null_
-			|| (value.value.kind == .string_ && value.value.units.len == 0) || !priority.found
+			|| (value.value.kind == .string_ && js_string_length(value.value) == 0) || !priority.found
 			|| !unissp_is_primitive(priority.value) || unissp_is_valid_priority(priority.value) {
 			continue
 		}
@@ -274,7 +274,7 @@ fn unissp_is_primitive(value JsAny) bool {
 
 fn unissp_is_valid_priority(value JsAny) bool {
 	return value.kind in [.null_, .undefined_, .hole_] || (value.kind == .string_
-		&& stv_units_string(value.units).to_lower_ascii() in ['', 'important'])
+		&& js_string_text(value).to_lower_ascii() in ['', 'important'])
 }
 
 // unissp_direct_string is the string written in the argument.

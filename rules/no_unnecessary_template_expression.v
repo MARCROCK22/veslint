@@ -354,7 +354,7 @@ fn (mut c Checker) nute_literal_text(literal C.vt_node) string {
 		'regex' {
 			value := c.get_static_value(literal)
 			if value.found && value.value.kind == .regexp_ {
-				'/${stv_units_string(value.value.regexp.source)}/${value.value.regexp.flags}'.replace('\\',
+				'/${stv_units_string(js_regexp(value.value).source)}/${js_regexp(value.value).flags}'.replace('\\',
 					'\\\\')
 			} else {
 				'null'

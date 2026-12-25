@@ -18,9 +18,10 @@ const linterWithout = rules => {
   return linters.get(key);
 };
 const crash = (message, fatal) => ({ ruleId: 'crash', severity: 2, line: 0, column: 0, message, ...(fatal ? { fatal: true } : { messageId: 'crash' }) });
-// A rule that keeps what it finds in an object, by name, writes in Object.prototype when the name is
-// `__proto__` (a module of the fixtures of no-duplicate-imports). ESLint would refuse the options of
-// every rule in the files after that one, or overflow its stack, as it does not with each on its own.
+// typescript-eslint's consistent-type-imports keeps the imports of a file in an object, by module: one
+// from '__proto__' (the fixtures of no-duplicate-imports) leaves properties in Object.prototype. ESLint
+// would refuse the options of every rule in the files after that one, or overflow its stack, as it does
+// not with each on its own.
 const clean = Object.getOwnPropertyDescriptors(Object.prototype);
 const restorePrototype = () => {
   for (const key of Reflect.ownKeys(Object.prototype)) {

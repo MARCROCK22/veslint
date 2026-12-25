@@ -192,7 +192,7 @@ fn (mut c Checker) unufo_is_default(ctx &UnCtx, name string, value int, result S
 	if result.value.kind != .string_ {
 		return false
 	}
-	text := stv_units_string(result.value.units)
+	text := js_string_text(result.value)
 	return if name == 'method' { text.to_upper() == default_value } else { text == default_value }
 }
 

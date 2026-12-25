@@ -2207,7 +2207,6 @@ fn test_package_patterns_match_like_v8() {
 	mut checked := 0
 	mut rejected := 0
 	mut wrong := []string{}
-	mut unsupported := []string{}
 	for item in data['cases'] or { panic('no cases') }.as_array() {
 		entry := item.as_map()
 		package_name := entry['package'] or { panic('no package') }.str()
@@ -2223,11 +2222,7 @@ fn test_package_patterns_match_like_v8() {
 		matches := entry['matches'] or { panic('no matches') }.str()
 		assert matches.len == texts.len
 		prog := jsregexp.regexp_compile_annex_b(utf16_units(pattern)) or {
-			if err.msg().contains('a backreference that ignores case') {
-				unsupported << pattern
-			} else {
-				wrong << '/${pattern}/ does not compile: ${err.msg()}'
-			}
+			wrong << '/${pattern}/ does not compile: ${err.msg()}'
 			continue
 		}
 		for i, text in texts {
@@ -2249,9 +2244,6 @@ fn test_package_patterns_match_like_v8() {
 	}
 	assert checked >= 40000
 	assert rejected >= 100
-	// The one thing of these patterns veslint does not match: a backreference inside a group with
-	// the `i` flag (the matcher compares it as the `u` mode does). It says so.
-	assert unsupported == ['(?i:(a)\\1)|(?i:(a)\\1)']
 }
 
 // v8_package_pattern is the pattern typescript-eslint 8.62.0 made of a package name: the name, or
@@ -2977,11 +2969,10 @@ fn test_global_entries() {
 // Values of Math that getStaticValue gives, as the bits of the doubles of Node 26.8.2 (V8 14.6).
 
 fn math_test_abs(x f64) u64 {
-	math_object := stv_builtin_global('Math') or { panic('no Math') }
-	mut ctx := StvContext{}
-	result := stv_call_function(js_any_function('Math.abs'), math_object, true, [
+	mut r := JsRealm{}
+	result := r.call(js_any_function('Math.abs'), js_any_undefined(), [
 		js_any_number(x),
-	], mut ctx) or { panic('Math.abs is not static') }
+	]) or { panic('Math.abs is not static') }
 	assert result.kind == .number_
 	return math.f64_bits(result.number)
 }
@@ -2999,6 +2990,7 @@ fn test_math_abs_of_negative_zero() {
 
 // The value properties of Math: V8 computes LOG10E as log10(E), which is not 1 / LN10.
 fn test_math_constants() {
+	mut r := JsRealm{}
 	math_object := stv_builtin_global('Math') or { panic('no Math') }
 	expected := {
 		'E':       u64(0x4005bf0a8b145769)
@@ -3011,19 +3003,18 @@ fn test_math_constants() {
 		'SQRT2':   0x3ff6a09e667f3bcd
 	}
 	for name, bits in expected {
-		value := stv_get(math_object, js_any_text(name)) or { panic('Math.${name} is not static') }
+		value := r.get(math_object, name) or { panic('Math.${name} is not static') }
 		assert value.kind == .number_
 		assert math.f64_bits(value.number) == bits, 'Math.${name}'
 	}
 }
 
 fn math_test_pow(x f64, y f64) u64 {
-	math_object := stv_builtin_global('Math') or { panic('no Math') }
-	mut ctx := StvContext{}
-	result := stv_call_function(js_any_function('Math.pow'), math_object, true, [
+	mut r := JsRealm{}
+	result := r.call(js_any_function('Math.pow'), js_any_undefined(), [
 		js_any_number(x),
 		js_any_number(y),
-	], mut ctx) or { panic('Math.pow is not static') }
+	]) or { panic('Math.pow is not static') }
 	assert result.kind == .number_
 	// `**` is the same function in V8.
 	assert math.f64_bits(stv_power(x, y)) == math.f64_bits(result.number)
@@ -3130,82 +3121,142 @@ fn stv_test_number(x f64) string {
 
 // stv_test_serialize writes a value like `serialize` of tools/gen_static_value_cases.mjs:
 // u(ndefined), null, b(oolean), n(umber), s(tring, as UTF-16 units), i (BigInt), y (a well-known
-// symbol), f (a builtin function) or ns (another builtin object) with its name, a[…] (array, h:
-// a hole), o{…} (object), r (RegExp), m{…} (Map), e[…] (Set) and t (an iterator, with what is
-// left of it).
+// symbol) or yr (a registered one), f (a builtin function) or ns (another builtin object) with its
+// name, a[…] (array, h: a hole), o{…} (object; o^prototype{…} when it is not Object.prototype),
+// r (RegExp), m{…} (Map), e[…] (Set), d (Date), w(…) (the object of a primitive) and t (an
+// iterator, with what is left of it). A long string is its length and a digest.
 fn stv_test_serialize(v JsAny, depth int) string {
 	if depth > 6 {
 		return '…'
 	}
-	return match v.kind {
+	match v.kind {
 		.undefined_ {
-			'u'
+			return 'u'
 		}
 		.hole_ {
-			'h'
+			return 'h'
 		}
 		.null_ {
-			'null'
+			return 'null'
 		}
 		.boolean_ {
-			'b:${v.boolean}'
+			return 'b:${v.boolean}'
 		}
 		.number_ {
-			'n:' + stv_test_number(v.number)
+			return 'n:' + stv_test_number(v.number)
 		}
 		.string_ {
-			's:' + stv_test_hex(v.units)
+			units := js_units(v)
+			return if units.len > stv_test_long {
+				's#${units.len}:${stv_test_digest(units)}'
+			} else {
+				's:' + stv_test_hex(units)
+			}
 		}
 		.bigint_ {
-			'i:' + v.digits
+			digits := js_bigint_text(v)
+			return if digits.len > stv_test_long {
+				'i#${digits.len}:${stv_test_digest(utf16_units(digits))}'
+			} else {
+				'i:' + digits
+			}
 		}
 		.symbol_ {
-			if v.registered { 'yr:' + stv_test_hex(v.units) } else { 'y:' + v.name }
-		}
-		.wrapper_ {
-			'w(' + stv_test_serialize(v.elements[0], depth + 1) + ')'
-		}
-		.function_ {
-			'f:' + v.name
-		}
-		.array_ {
-			'a[' + v.elements.map(stv_test_serialize(it, depth + 1)).join(';') + ']'
-		}
-		.regexp_ {
-			'r:' + stv_test_hex(v.regexp.source) + '/' + v.regexp.flags
-		}
-		.namespace_ {
-			'ns:' + v.name
-		}
-		.object_ {
-			mut parts := []string{}
-			for i, k in v.keys {
-				parts << stv_test_hex(stv_key_units(k)) + '=' + stv_test_serialize(v.values[i], depth + 1)
-			}
-			prototype := if v.elements.len == 0 {
-				''
-			} else if v.elements[0].kind == .null_ {
-				'^null'
+			return if js_symbol_is_registered(v) {
+				'yr:' + stv_test_hex(js_symbol_description(v) or { []u16{} })
 			} else {
-				'^' + stv_test_serialize(v.elements[0], depth + 1)
+				if js_symbol_name(v) != '' {
+					'y:' + js_symbol_name(v)
+				} else if description := js_symbol_description(v) {
+					'yu:' + stv_test_hex(description)
+				} else {
+					'yu:none'
+				}
 			}
-			'o' + prototype + '{' + parts.join(';') + '}'
 		}
-		.map_ {
-			mut parts := []string{}
-			for i, k in v.elements {
-				parts << stv_test_serialize(k, depth + 1) + '=>' +
-					stv_test_serialize(v.values[i], depth + 1)
-			}
-			'm{' + parts.join(';') + '}'
-		}
-		.set_ {
-			'e[' + v.elements.map(stv_test_serialize(it, depth + 1)).join(';') + ']'
-		}
-		.iterator_ {
-			't:${v.name}[' + v.elements.map(stv_test_serialize(it, depth + 1)).join(';') + ']'
-		}
+		else {}
 	}
+	line := js_ref(v).line()
+	if line >= 0 {
+		return if v.kind == .function_ { 'f:' } else { 'ns:' } + js_table().objects[line].name
+	}
+	if v.kind == .function_ {
+		return '?:function'
+	}
+	mut r := JsRealm{}
+	proto := r.proto(js_ref(v))
+	proto_name := if proto.line() < 0 { '' } else { js_table().objects[proto.line()].name }
+	keys := r.own_keys(v)
+	if v.kind == .array_ && proto_name == 'Array.prototype' {
+		length := js_loaded(v).length
+		if length > stv_test_long {
+			return 'a#${length}'
+		}
+		mut items := []string{}
+		for i in 0 .. length {
+			items << if slot := r.own(js_ref(v), i.str()) {
+				stv_test_serialize(slot.value, depth + 1)
+			} else {
+				'h'
+			}
+		}
+		return 'a[' + items.join(';') + ']'
+	}
+	if v.kind == .regexp_ && proto_name == 'RegExp.prototype' && keys.len == 1 {
+		return 'r:' + stv_test_hex(js_regexp(v).source) + '/' + js_regexp(v).flags
+	}
+	if v.kind == .map_ && proto_name == 'Map.prototype' && keys.len == 0 {
+		entries := r.iterate(v) or { panic('a Map that is not iterable') }
+		return 'm{' + entries.map(stv_test_serialize(js_elements(it)[0], depth + 1) + '=>' +
+			stv_test_serialize(js_elements(it)[1], depth + 1)).join(';') + '}'
+	}
+	if v.kind == .set_ && proto_name == 'Set.prototype' && keys.len == 0 {
+		values := r.iterate(v) or { panic('a Set that is not iterable') }
+		return 'e[' + values.map(stv_test_serialize(it, depth + 1)).join(';') + ']'
+	}
+	if v.kind == .date_ && proto_name == 'Date.prototype' && keys.len == 0 {
+		return 'd:' + stv_test_number(js_primitive(v).number)
+	}
+	if v.kind == .wrapper_ && proto_name in ['String.prototype', 'Number.prototype', 'Boolean.prototype',
+		'BigInt.prototype', 'Symbol.prototype'] {
+		return 'w(' + stv_test_serialize(js_primitive(v), depth + 1) + ')'
+	}
+	if v.kind == .iterator_ && proto_name in ['%ArrayIteratorPrototype%', '%MapIteratorPrototype%',
+		'%SetIteratorPrototype%'] && keys.len == 0 {
+		name := proto_name[1..proto_name.index('Iterator') or { 0 }] + ' Iterator'
+		values := r.iterate(v) or { return 't:${name}!' }
+		return 't:${name}[' + values.map(stv_test_serialize(it, depth + 1)).join(';') + ']'
+	}
+	mut parts := []string{}
+	for key in keys {
+		slot := r.own(js_ref(v), key) or { continue }
+		name := if js_key_is_symbol(key) {
+			stv_test_serialize(js_any_symbol(key), 0)
+		} else {
+			stv_test_hex(stv_key_units(key))
+		}
+		parts << name + '=' + stv_test_serialize(slot.value, depth + 1)
+	}
+	prototype := if proto.is_null() {
+		'^null'
+	} else if proto_name == 'Object.prototype' {
+		''
+	} else {
+		'^' + stv_test_serialize(proto.value(), depth + 1)
+	}
+	return 'o' + prototype + '{' + parts.join(';') + '}'
+}
+
+// stv_test_long: the strings and the BigInts with more units or digits are written as a digest.
+const stv_test_long = 2000
+
+// stv_test_digest is FNV-1a of 32 bits of the units.
+fn stv_test_digest(units []u16) string {
+	mut hash := u32(0x811c9dc5)
+	for unit in units {
+		hash = (hash ^ u32(unit)) * u32(0x01000193)
+	}
+	return hash.hex()
 }
 
 fn stv_test_checker(src string) (Checker, C.vt_node) {
@@ -3218,27 +3269,28 @@ fn stv_test_checker(src string) (Checker, C.vt_node) {
 	}, root
 }
 
-// stv_test_max_steps bounds the sub-expressions one evaluation may visit in these tests. The
-// longest one of tests/static_value_cases.json visits a few hundred; constants that refer to each
-// other would visit 2^100 if an evaluation went on after the depth limit.
-const stv_test_max_steps = 20000
+// stv_test_max_steps bounds the sub-expressions one evaluation may visit in these tests.
+const stv_test_max_steps = 200000
 
-// Every statement of tests/static_value_cases.json has eslint-utils' value, with two exceptions
-// that the test pins too: where the value depends on the environment (`ENV`: the time zone, the
-// locale or the clock) veslint answers "not static", and it may do so for a statement written
-// under one of the limits of static_value.v (the `tags`). A value that differs from eslint-utils',
-// or one where eslint-utils has none, is never accepted; a limit without a statement that veslint
-// does not evaluate is not one any more. No evaluation may reach stv_test_max_steps: an
-// evaluation that does not end fails here instead of hanging. STV_REPORT=<file> writes every
-// difference to that file.
+// Every statement of tests/static_value_cases.json has eslint-utils' value: `values` has the one of
+// each, or the number of a line of `environmentValues` when it depends on the time zone: the value
+// in each of `environments`. A statement written under one of the `limits` is the exception: what
+// eslint-utils evaluates and veslint does not (`locale`, `source`: not static), or what depends on
+// the clock (`clock`: a value of the same type). A limit without a statement that differs is not
+// one any more. No evaluation may reach stv_test_max_steps: an evaluation that does not end fails
+// here instead of hanging. STV_REPORT=<file> writes every difference to that file, and
+// STV_CASES=<file> reads other cases (the random ones of the generator).
 fn test_get_static_value() {
-	raw := os.read_file(os.join_path(@VMODROOT, 'tests', 'static_value_cases.json')) or { panic(err) }
+	file := os.getenv_opt('STV_CASES') or {
+		os.join_path(@VMODROOT, 'tests', 'static_value_cases.json')
+	}
+	raw := os.read_file(file) or { panic(err) }
 	data := (json2.decode[json2.Any](raw) or { panic(err) }).as_map()
 	source := (data['source'] or { panic('no source') }).str()
 	// The statements: the ones of the declarations, then one per line from `firstCase`.
 	mut lines := (data['declarationLines'] or { panic('no declarationLines') }).as_array().map(it.int())
 	first_case := (data['firstCase'] or { panic('no firstCase') }).int()
-	values := (data['values'] or { panic('no values') }).as_array().map(it.str())
+	values := (data['values'] or { panic('no values') }).as_array()
 	for i in 0 .. values.len - lines.len {
 		lines << first_case + i
 	}
@@ -3251,70 +3303,124 @@ fn test_get_static_value() {
 		}
 	}
 	limits := (data['limits'] or { panic('no limits') }).as_map()
+	environments := (data['environments'] or { panic('no environments') }).as_array()
+	environment_values := (data['environmentValues'] or { panic('no environmentValues') }).as_array()
 	source_lines := source.split('\n')
 	mut c, root := stv_test_checker(source)
 	statements := nodes_of_kind(root, c'expression_statement')
 	assert statements.len == lines.len
 	mut wrong := []string{}
-	mut not_evaluated := []string{}
-	mut limited := map[string][]string{}
-	mut evaluated := map[string]int{}
+	mut differ := map[string]int{}
 	mut endless := []string{}
 	mut most_steps := 0
-	for i, stmt in statements {
-		line := position_of(stmt).row + 1
-		assert line == lines[i]
-		expression := first_named_child(stmt) or { panic('no expression') }
-		r, exhausted, steps := c.get_static_value_bounded(expression, stv_test_max_steps)
-		got := if r.found { stv_test_serialize(r.value, 0) } else { 'NULL' }
-		want := values[i]
-		text := source_lines[line - 1]
-		if exhausted {
-			endless << text
-		}
-		if steps > most_steps {
-			most_steps = steps
-		}
-		if want == 'ENV' {
-			if got != 'NULL' {
-				wrong << '${text}\t${want}\t${got}'
+	zone := os.getenv_opt('TZ')
+	for number, environment in environments {
+		os.setenv('TZ', (environment.as_map()['TZ'] or { panic('no TZ') }).str(), true)
+		js_load_zone()
+		for i, stmt in statements {
+			line := position_of(stmt).row + 1
+			assert line == lines[i]
+			value := values[i]
+			if value is string && number > 0 {
+				continue
 			}
-		} else if got == want {
-			if want != 'NULL' {
-				evaluated[tags[i]]++
+			want := if value is string {
+				value
+			} else {
+				environment_values[value.int()].as_array()[number].str()
 			}
-		} else if got != 'NULL' {
+			expression := first_named_child(stmt) or { panic('no expression') }
+			r, exhausted, steps := c.get_static_value_bounded(expression, stv_test_max_steps)
+			got := if r.found { stv_test_serialize(r.value, 0) } else { 'NULL' }
+			text := source_lines[line - 1]
+			if exhausted {
+				endless << text
+			}
+			if steps > most_steps {
+				most_steps = steps
+			}
+			if got == want {
+				continue
+			}
+			tag := tags[i]
+			if tag != '' && (tag != 'clock' || got.all_before(':') == want.all_before(':'))
+				&& (tag == 'clock' || got == 'NULL') {
+				differ[tag]++
+				continue
+			}
 			wrong << '${text}\t${want}\t${got}'
-		} else if tags[i] == '' {
-			not_evaluated << '${text}\t${want}'
-		} else {
-			limited[tags[i]] << text
 		}
 	}
+	if tz := zone {
+		os.setenv('TZ', tz, true)
+	} else {
+		os.unsetenv('TZ')
+	}
+	js_load_zone()
 	if report := os.getenv_opt('STV_REPORT') {
 		mut out := ['ENDLESS ${endless.len} (most steps: ${most_steps})']
 		out << endless
-		out << 'WRONG ${wrong.len}'
+		out << 'WRONG ${wrong.len} of ${statements.len}'
 		out << wrong
-		out << 'NOT EVALUATED ${not_evaluated.len}'
-		out << not_evaluated
 		for name, _ in limits {
-			out << 'LIMIT ${name}: ${limited[name].len} not evaluated, ${evaluated[name]} evaluated'
-			out << limited[name]
+			out << 'LIMIT ${name}: ${differ[name]}'
 		}
 		os.write_file(report, out.join('\n') + '\n') or { panic(err) }
 		return
 	}
 	assert endless == []string{}
 	assert wrong == []string{}
-	assert not_evaluated == []string{}
 	for name, _ in limits {
-		assert limited[name].len > 0, 'the limit `${name}` has no statement that is not evaluated'
-	}
-	for name, _ in limited {
-		assert name in limits
+		assert differ[name] > 0, 'the limit `${name}` has no statement that differs'
 	}
 	assert statements.len >= 10000
+}
+
+// The dates of tests/static_date_cases.json, in every time zone: tools/gen_static_date_cases.mjs.
+// STV_REPORT=<file> writes what veslint gives in the zones that differ to that file with `.zones`.
+fn test_dates_of_every_time_zone() {
+	raw := os.read_file(os.join_path(@VMODROOT, 'tests', 'static_date_cases.json')) or { panic(err) }
+	data := (json2.decode[json2.Any](raw) or { panic(err) }).as_map()
+	instants := (data['instants'] or { panic('no instants') }).as_array().map(it.f64())
+	locals := (data['locals'] or { panic('no locals') }).as_array().map(it.as_array().map(it.f64()))
+	zones := (data['zones'] or { panic('no zones') }).as_map()
+	before := os.getenv_opt('TZ')
+	mut wrong := []string{}
+	mut report := []string{}
+	for name, value in zones {
+		os.setenv('TZ', name, true)
+		js_load_zone()
+		want := value.as_array().map(it.str())
+		mut texts := []string{cap: instants.len}
+		for t in instants {
+			texts << js_date_string(t)
+		}
+		mut times := []string{cap: locals.len}
+		for l in locals {
+			day := js_make_day(l[0], l[1], l[2])
+			times << js_number_to_string(js_local_to_utc(js_make_date(day, js_make_time(l[3],
+				l[4], 0, 0))))
+		}
+		got := [stv_test_digest(utf16_units(texts.join('\n'))),
+			stv_test_digest(utf16_units(times.join('\n')))]
+		if got != want {
+			wrong << name
+			report << name
+			report << texts
+			report << times
+		}
+	}
+	if tz := before {
+		os.setenv('TZ', tz, true)
+	} else {
+		os.unsetenv('TZ')
+	}
+	js_load_zone()
+	if file := os.getenv_opt('STV_REPORT') {
+		os.write_file(file + '.zones', report.join('\n') + '\n') or { panic(err) }
+	}
+	assert wrong == []string{}
+	assert zones.len > 500
 }
 
 // The functions veslint takes for callable are the ones of eslint-utils' callAllowed and
@@ -3334,9 +3440,8 @@ fn test_call_allowed_is_eslint_utils() {
 	assert ours_pass_through == pass_through
 }
 
-// Constants that refer to each other end the evaluation at the depth limit, like the stack
-// overflow that eslint-utils catches: before, veslint went on with the other operands, which
-// never ended for two constants that name each other twice.
+// Constants that refer to each other end the evaluation, like the stack overflow that eslint-utils
+// catches.
 fn test_cyclic_constants_end() {
 	source := 'const a = [b, b];\nconst b = a + a;\nconst k = [1];\nk[n]();\nconst n = m + m;\nconst m = n + n;\n(a);\n(b);\n([a, 1]);\n(a || 1);\n(1 || a);\n(k);\n'
 	mut c, root := stv_test_checker(source)
@@ -3345,7 +3450,7 @@ fn test_cyclic_constants_end() {
 		expression := first_named_child(stmt) or { panic('no expression') }
 		r, exhausted, steps := c.get_static_value_bounded(expression, stv_test_max_steps)
 		assert !exhausted, c.text(stmt)
-		assert steps < 1000, c.text(stmt)
+		assert steps < 20, c.text(stmt)
 		got << if r.found { stv_test_serialize(r.value, 0) } else { 'NULL' }
 	}
 	// k[n](), then the six statements in parentheses: only `1 || a` does not evaluate `a`.

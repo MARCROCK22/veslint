@@ -123,7 +123,7 @@ fn (mut c Checker) uniro_status_property(mut ctx UnCtx, from int) ?int {
 			if key.value.kind != .string_ {
 				return none
 			}
-			name = stv_units_string(key.value.units)
+			name = js_string_text(key.value)
 		} else {
 			name = c.un_property_name_in(t, property) or { continue }
 		}
