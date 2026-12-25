@@ -1795,7 +1795,12 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_single_line_block_comment_style, unicorn_no_asterisk_prefix_in_documentation_comments,
 	unicorn_no_abusive_eslint_disable, unicorn_no_empty_file, unicorn_no_leading_empty_lines,
 	unicorn_empty_brace_spaces, unicorn_prefer_https, unicorn_no_missing_local_resource,
-	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_no_useless_else, unicorn_no_useless_continue, unicorn_prefer_continue, unicorn_prefer_early_return, unicorn_prefer_combined_guards, unicorn_require_proxy_trap_boolean_return, unicorn_no_declarations_before_early_exit, unicorn_no_loop_iterable_mutation, unicorn_no_unsafe_promise_all_settled_values, unicorn_prefer_else_if, unicorn_no_multiple_promise_resolver_calls]
+	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_no_useless_else,
+	unicorn_no_useless_continue, unicorn_prefer_continue, unicorn_prefer_early_return,
+	unicorn_prefer_combined_guards, unicorn_require_proxy_trap_boolean_return,
+	unicorn_no_declarations_before_early_exit, unicorn_no_loop_iterable_mutation,
+	unicorn_no_unsafe_promise_all_settled_values, unicorn_prefer_else_if,
+	unicorn_no_multiple_promise_resolver_calls]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2165,7 +2170,10 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_single_line_block_comment_style, unicorn_no_asterisk_prefix_in_documentation_comments,
 	unicorn_no_abusive_eslint_disable, unicorn_no_empty_file, unicorn_no_leading_empty_lines,
 	unicorn_empty_brace_spaces, unicorn_prefer_https, unicorn_no_missing_local_resource,
-	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_no_useless_else, unicorn_no_useless_continue, unicorn_prefer_continue, unicorn_prefer_early_return, unicorn_require_proxy_trap_boolean_return, unicorn_no_declarations_before_early_exit, unicorn_no_multiple_promise_resolver_calls]
+	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_no_useless_else,
+	unicorn_no_useless_continue, unicorn_prefer_continue, unicorn_prefer_early_return,
+	unicorn_require_proxy_trap_boolean_return, unicorn_no_declarations_before_early_exit,
+	unicorn_no_multiple_promise_resolver_calls]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3519,17 +3527,17 @@ pub const default_options = {
 	unicorn_prefer_observer_apis:                           '[]'
 	unicorn_require_post_message_target_origin:             '[]'
 	unicorn_prefer_path2d:                                  '[]'
-	unicorn_no_useless_else: '[]'
-	unicorn_no_useless_continue: '[]'
-	unicorn_prefer_continue: '[{"maximumStatements":1,"checkShortBodies":false}]'
-	unicorn_prefer_early_return: '[{"maximumStatements":1,"checkShortBodies":false}]'
-	unicorn_prefer_combined_guards: '[{"checkCompoundConditions":false,"checkMultiStatementBodies":false}]'
-	unicorn_require_proxy_trap_boolean_return: '[]'
-	unicorn_no_declarations_before_early_exit: '[]'
-	unicorn_no_loop_iterable_mutation: '[]'
-	unicorn_no_unsafe_promise_all_settled_values: '[]'
-	unicorn_prefer_else_if: '[]'
-	unicorn_no_multiple_promise_resolver_calls: '[]'
+	unicorn_no_useless_else:                                '[]'
+	unicorn_no_useless_continue:                            '[]'
+	unicorn_prefer_continue:                                '[{"maximumStatements":1,"checkShortBodies":false}]'
+	unicorn_prefer_early_return:                            '[{"maximumStatements":1,"checkShortBodies":false}]'
+	unicorn_prefer_combined_guards:                         '[{"checkCompoundConditions":false,"checkMultiStatementBodies":false}]'
+	unicorn_require_proxy_trap_boolean_return:              '[]'
+	unicorn_no_declarations_before_early_exit:              '[]'
+	unicorn_no_loop_iterable_mutation:                      '[]'
+	unicorn_no_unsafe_promise_all_settled_values:           '[]'
+	unicorn_prefer_else_if:                                 '[]'
+	unicorn_no_multiple_promise_resolver_calls:             '[]'
 }
 
 // Finding is a problem a rule found at a node.
