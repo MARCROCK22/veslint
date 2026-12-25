@@ -217,7 +217,7 @@ fn (c &Checker) vplicd_insert_lines(ctx &VplicdCtx, current int, next_start int,
 	} else {
 		ctx.t.nodes[current].end
 	}
-	line_start := vx6_line_start_index(c.src, next_start)
+	line_start := c.parser_line_start(next_start)
 	mut spaces_end := line_start
 	for spaces_end < c.src.len {
 		r := c.src[spaces_end..].runes()

@@ -114,7 +114,7 @@ import collections, sys
 tmp = sys.argv[1]
 def read(name):
     out = []
-    for line in open(f'{tmp}/{name}', encoding='utf-8', errors='replace').read().splitlines():
+    for line in open(f'{tmp}/{name}', encoding='utf-8', errors='replace', newline='\n').read().split('\n'):
         parts = line.split('\t')
         if len(parts) >= 4:
             # Position, rule, messageId, message, then what `--fixes` adds, and `warning` for one of severity 1.

@@ -368,7 +368,7 @@ fn prm_report_resolved(c &Checker, t &estree.EsTree, mut findings []Finding, mut
 		return
 	}
 	reported[node] = true
-	line, _ := t.line_column(t.nodes[resolved].start)
+	line, _ := t.line_column(c.file_offset(t.nodes[resolved].start, false))
 	findings << Finding{
 		stmt:       c.es_tree_position(t, t.nodes[node].parent)
 		message_id: if certain { 'alreadyResolved' } else { 'potentiallyAlreadyResolved' }

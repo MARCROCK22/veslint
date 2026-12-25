@@ -68,7 +68,7 @@ const unnmwc_code_keywords = ['await', 'break', 'case', 'catch', 'class', 'const
 struct UnnmwcFile {
 	source                string
 	lines                 []string
-	starts                offsets.LineStarts
+	starts                offsets.LineStarts // the lines of the parser, not always `lines`
 	comments              []SourceToken
 	has_line_sensitive    bool // a directive that depends on the lines of the file
 	eslint_disabled_lines map[int]bool
@@ -77,6 +77,11 @@ struct UnnmwcFile {
 // line is the line (from 1) of a byte offset.
 fn (f &UnnmwcFile) line(offset int) int {
 	return f.starts.line_index(offset) + 1
+}
+
+// column is the column (from 0) of a byte offset in its line.
+fn (f &UnnmwcFile) column(offset int) int {
+	return utf16_length_of(f.source[f.starts.line_start(offset)..offset])
 }
 
 // text is a comment with its delimiters.
@@ -128,7 +133,7 @@ fn (f &UnnmwcFile) has_standalone_comment_on_line(last_index int, line int) bool
 // is_consecutive ports isConsecutiveComment.
 fn (f &UnnmwcFile) is_consecutive(first SourceToken, second SourceToken) bool {
 	return f.line(first.end) + 1 == f.line(second.start)
-		&& utf16_column(f.source, first.start) == utf16_column(f.source, second.start)
+		&& f.column(first.start) == f.column(second.start)
 		&& uncomments_trim(f.source[first.end..second.start]) == ''
 }
 
@@ -465,7 +470,7 @@ fn (mut c Checker) lint_unicorn_no_manually_wrapped_comments(root C.vt_node, abs
 	mut findings := []Finding{}
 	source := c.file_text()
 	comments := c.file_comments(root)
-	starts := offsets.line_starts(source)
+	starts := c.parser_line_starts(source)
 	mut disabled := map[int]bool{}
 	for directive in c.unc_disable_directives(&SourceTokens{ comments: comments }) {
 		if directive.kind == 'disable-line' {

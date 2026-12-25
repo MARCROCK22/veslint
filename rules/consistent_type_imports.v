@@ -99,7 +99,10 @@ fn (mut c Checker) lint_consistent_type_imports(root C.vt_node, abs_path string,
 			// the import_type for tree-sitter.
 			mut whole := node
 			if parent := node_parent(node) {
-				if node_kind(parent) == 'generic_type' {
+				if node_kind(parent) == 'instantiation_expression' {
+					// `typeof import('x').a<T>`: the arguments are of the TSImportType too.
+					whole = parent
+				} else if node_kind(parent) == 'generic_type' {
 					if name := node_field(parent, 'name') {
 						if node_key(name) == node_key(node) {
 							whole = parent

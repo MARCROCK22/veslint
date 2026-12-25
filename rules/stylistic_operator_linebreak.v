@@ -84,8 +84,8 @@ fn (c &Checker) solb_fix(x SolbCtx, operator SourceToken, desired string) ?Fix {
 			swap_after = after_any
 		}
 	}
-	text_before := c.src[swap_before.end..operator.start]
-	text_after := c.src[operator.end..swap_after.start]
+	text_before := c.vue_wrap_source(swap_before.end, operator.start)
+	text_after := c.vue_wrap_source(operator.end, swap_after.start)
 	break_before := !sty_same_line(x.t, before, operator)
 	break_after := !sty_same_line(x.t, operator, after)
 	mut new_before := ''

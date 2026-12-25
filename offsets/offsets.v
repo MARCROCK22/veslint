@@ -159,6 +159,25 @@ pub fn line_starts(src string) LineStarts {
 	}
 }
 
+// line_feed_starts are the lines of a text that only end at a line feed, as vue-eslint-parser counts
+// them.
+pub fn line_feed_starts(src string) LineStarts {
+	mut starts := [0]
+	for pos in 0 .. src.len {
+		if src[pos] == `\n` {
+			starts << pos + 1
+		}
+	}
+	return LineStarts{
+		starts: starts
+	}
+}
+
+// start_of is where a line (from 0) starts, -1 when the text has no such line.
+pub fn (l &LineStarts) start_of(line int) int {
+	return if line >= 0 && line < l.starts.len { l.starts[line] } else { -1 }
+}
+
 // line_index is the 0-based line a byte offset is in: the last one that starts at it or before.
 pub fn (l &LineStarts) line_index(offset int) int {
 	mut lo := 0

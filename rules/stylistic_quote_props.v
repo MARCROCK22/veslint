@@ -174,7 +174,7 @@ fn sqp_key_value(t &estree.EsTree, key int) string {
 // sqp_quoted_key ports getQuotedKey.
 fn (c &Checker) sqp_quoted_key(t &estree.EsTree, key int) string {
 	if sqp_is_string_key(t, key) || t.typ(key) == .template_literal {
-		return c.src[t.nodes[key].start..t.nodes[key].end]
+		return c.vue_wrap_source(t.nodes[key].start, t.nodes[key].end)
 	}
 	// `key.type === 'Identifier' ? key.name : key.value`: a PrivateIdentifier has no `value`.
 	if t.typ(key) == .private_identifier {

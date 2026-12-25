@@ -109,6 +109,24 @@ fn (c &Checker) is_typescript_source() bool {
 	return c.is_typescript_file() || c.is_ts_script_kind()
 }
 
+// parser_line_starts are the lines the parser of the file counts for the `loc` of its nodes, tokens
+// and comments: those of vue-eslint-parser only end at a line feed, where sourceCode.lines also end at
+// CR, U+2028 and U+2029.
+fn (c &Checker) parser_line_starts(source string) offsets.LineStarts {
+	return if c.is_vue() { offsets.line_feed_starts(source) } else { offsets.line_starts(source) }
+}
+
+// parser_line_start is where `sourceCode.lines[loc.start.line - 1]` starts in the file, for the node or
+// token at a byte offset: its own line, but in a .vue file with a line that does not end at a line feed
+// before it (parser_line_starts), where it is an earlier one.
+fn (c &Checker) parser_line_start(offset int) int {
+	if !c.is_vue() {
+		return offsets.line_start_before(c.src, offset)
+	}
+	start := offsets.line_starts(c.src).start_of(c.vue.doc.loc(offset).line - 1)
+	return if start < 0 { c.src.len } else { start }
+}
+
 // parse_text is the text tree-sitter parsed: the masked script of a .vue file (same length as the
 // file), the lint code of a .svelte file (svelte_file.v), the source of any other.
 fn (c &Checker) parse_text() string {

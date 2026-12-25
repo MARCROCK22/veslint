@@ -269,10 +269,10 @@ fn (c &Checker) rxpcc_union_report(t &estree.EsTree, re &RxRegExp, first RxRange
 	start, end := c.rx_ast_range(t, &re.source, first)
 	other_start, other_end := c.rx_ast_range(t, &re.source, last)
 	lines := offsets.line_starts(c.src)
-	line, column := c.line_column(lines, start)
-	end_line, end_column := c.line_column(lines, end)
-	other_line, other_column := c.line_column(lines, other_start)
-	other_end_line, other_end_column := c.line_column(lines, other_end)
+	line, column := c.rx_line_column(lines, start)
+	end_line, end_column := c.rx_line_column(lines, end)
+	other_line, other_column := c.rx_line_column(lines, other_start)
+	other_end_line, other_end_column := c.rx_line_column(lines, other_end)
 	finding := Finding{
 		stmt:       c.position_range(if other_start < start { other_start } else { start }, if other_end > end {
 			other_end

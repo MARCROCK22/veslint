@@ -4,7 +4,6 @@ import esquery
 import estree
 import json2
 import math
-import offsets
 import time
 
 // Port of the `unicorn/template-indent` rule of eslint-plugin-unicorn 81.0.2, with its fix and its
@@ -206,7 +205,7 @@ fn unti_without_blank_lines(lines []string) []string {
 // unti_file_indent ports getFileIndent. `t` is at the file's offsets.
 fn (c &Checker) unti_file_indent(t &estree.EsTree, text string) string {
 	mut lines := unti_without_blank_lines(un_source_lines(text))
-	starts := offsets.line_starts(text)
+	starts := c.parser_line_starts(text)
 	for node in 0 .. t.nodes.len {
 		if t.typ(node) != .template_literal || t.nodes[node].start < 0 {
 			continue
@@ -318,7 +317,11 @@ fn (mut c Checker) lint_unicorn_template_indent(root C.vt_node, abs_path string,
 		}
 		eol := joined[first..first + unti_line_ending_len(joined, first)]
 		start := c.file_offset(t.nodes[node].start, false)
-		line_start := un_line_start(text, start)
+		line_start := if c.is_vue() {
+			c.parser_line_start(start)
+		} else {
+			un_line_start(text, start)
+		}
 		parent_margin := text[line_start..uncomments_skip_space(text, line_start)]
 		mut indent := opts.indent
 		if indent == '' {

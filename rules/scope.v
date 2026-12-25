@@ -1310,6 +1310,8 @@ mut:
 	// TypeVisitor's #inferScope: the scope of the closest conditional type whose `extends` clause
 	// is being visited (-1 for none), where the `infer` types are declared.
 	infer_scope int = -1
+	// The ranges of the block a <script setup> is parsed as, beside another <script> (vue_setup_block).
+	vue_block []VueSetupSpan
 }
 
 // build_scope_tree analyzes a file (its tree and source) with default_scope_setup.
@@ -1328,6 +1330,7 @@ fn build_scope_tree_with(root C.vt_node, src string, tokens TokenEnds, setup Sco
 		jsx_pragma:        jsx_pragma
 		jsx_fragment_name: jsx_fragment_name
 		typescript_rows:   setup.typescript_rows
+		vue_block:         vue_setup_block(root, setup.vue)
 	}
 	// Program: its range starts at 0 (typescript-estree 8.72), whatever comes before its first token.
 	start := 0
@@ -1576,6 +1579,9 @@ fn (mut b ScopeBuilder) resolve_in(s int, r int) bool {
 	ref := b.tree.references[r]
 	v := b.tree.set_get(s, ref.name) or { return false }
 	if !b.valid_resolution(b.tree.scopes[s], ref, v) {
+		return false
+	}
+	if b.vue_block.len > 0 && b.vue_hidden_in_setup(s, ref, v) {
 		return false
 	}
 	b.tree.references[r].resolved = v
@@ -2473,11 +2479,7 @@ fn (mut b ScopeBuilder) nest_function_scope(n C.vt_node) {
 	mut end := b.block_end(n)
 	if body_start < 0 && scope_is_method(n) {
 		// A method without body ends with its `;`.
-		if next := next_sibling(n) {
-			if node_kind(next) == ';' {
-				end = node_end(next)
-			}
-		}
+		end = member_separator_end(n) or { end }
 	}
 	b.nest_function(.function, n, start, end, body_start)
 	if node_kind(n) != 'arrow_function' {
@@ -3237,11 +3239,7 @@ fn (mut b ScopeBuilder) visit_function_type(n C.vt_node) {
 	// The ESTree range of a member of an interface or a type literal includes its `;` or `,`.
 	mut end := b.block_end(n)
 	if node_kind(n) in ['call_signature', 'construct_signature', 'method_signature'] {
-		if next := next_sibling(n) {
-			if node_kind(next) in [';', ','] {
-				end = node_end(next)
-			}
-		}
+		end = member_separator_end(n) or { end }
 	}
 	b.nest(.function_type, n, node_start(n), end)
 	b.visit_type_opt(node_field(n, 'type_parameters'))

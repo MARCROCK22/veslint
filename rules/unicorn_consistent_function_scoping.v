@@ -333,10 +333,18 @@ fn (mut c Checker) ucfs_should_skip_function(tree &ScopeTree, t &estree.EsTree, 
 	// Skip over junk like the block statement inside of a function declaration or the pieces of
 	// an arrow function.
 	if parent_node >= 0 && t.typ(parent_node) == .variable_declarator {
+		if c.is_svelte() && t.nodes[parent_node].start in c.svelte.doc.lint_const_tags {
+			// In a SvelteConstTag, which has no scope.
+			return true
+		}
 		parent_node = t.nodes[parent_node].parent
 	}
 	if parent_node >= 0 && t.typ(parent_node) == .variable_declaration {
 		parent_node = t.nodes[parent_node].parent
+		if parent_node >= 0 && c.svelte_outer_statements(t, parent_node) {
+			// In a Svelte node.
+			return true
+		}
 	}
 	// Only skip a ReturnStatement for arrow functions.
 	if parent_node >= 0 && t.typ(parent_node) == .return_statement

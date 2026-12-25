@@ -3,6 +3,15 @@ tests/rules/no-const-assign/cases.ts:9:1	no-const-assign	const	'b' is constant.	
 tests/rules/no-const-assign/cases.ts:12:1	no-const-assign	const	'c' is constant.	end	12	2
 tests/rules/no-const-assign/cases.ts:15:1	no-const-assign	const	'd' is constant.	end	15	2
 tests/rules/no-const-assign/cases.ts:18:6	no-const-assign	const	'e' is constant.	end	18	7
+tests/rules/no-const-assign/cases.ts:30:3	no-const-assign	const	'k' is constant.	end	30	4
+tests/rules/no-const-assign/cases.ts:34:3	no-const-assign	const	'l' is constant.	end	34	4
+tests/rules/no-const-assign/cases.ts:38:4	no-const-assign	const	'm' is constant.	end	38	5
+tests/rules/no-const-assign/cases.ts:38:7	no-const-assign	const	'n' is constant.	end	38	8
+tests/rules/no-const-assign/cases.ts:40:30	no-const-assign	const	'o' is constant.	end	40	31
+tests/rules/no-const-assign/cases.ts:40:57	no-const-assign	const	'o' is constant.	end	40	58
+tests/rules/no-const-assign/cases.ts:40:63	no-const-assign	const	'o' is constant.	end	40	64
+tests/rules/no-const-assign/cases.ts:44:32	no-const-assign	const	'r' is constant.	end	44	33
+tests/rules/no-const-assign/cases.ts:46:38	no-const-assign	const	's' is constant.	end	46	39
 tests/rules/no-const-assign/svelte-bind/cases.svelte:14:43	no-const-assign	const	'name' is constant.	end	14	47
 tests/rules/no-const-assign/svelte-bind/cases.svelte:15:25	no-const-assign	const	'name' is constant.	end	15	29
 tests/rules/no-const-assign/svelte-props/cases.svelte:8:3	no-const-assign	const	'constant' is constant.	end	8	11

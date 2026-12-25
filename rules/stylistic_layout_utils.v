@@ -96,6 +96,7 @@ fn (c &Checker) slay_is_parenthesised(t &estree.EsTree, tokens &SourceTokens, no
 	before := tokens.before(t.nodes[node].start, false) or { return false }
 	after := tokens.after(t.nodes[node].end, false) or { return false }
 	return c.token_is(before, '(') && c.token_is(after, ')')
+		&& !c.un_is_svelte_wrapper_paren(before.start, t.nodes[node].start, t.nodes[node].end)
 }
 
 // slay_not_closing_paren_after ports getTokenAfter(node, isNotClosingParenToken) for the node that
