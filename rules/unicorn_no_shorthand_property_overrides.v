@@ -5,7 +5,7 @@ import math
 import time
 
 // Port of the `unicorn/no-shorthand-property-overrides` rule of eslint-plugin-unicorn 81.0.2 (it has no
-// options) for the `style` objects of JSX: its listener of CSS files has nothing to do in TypeScript.
+// options) for the `style` objects of JSX and for CSS.
 
 const unspo_messages = {
 	'no-shorthand-property-overrides': 'The shorthand property `{{shorthand}}` overrides the previously declared `{{longhand}}` property.'
@@ -106,4 +106,57 @@ fn (mut c Checker) unspo_is_static_value(t &estree.EsTree, from int) !bool {
 	value := un_static_string_value(t, node) or { return false }
 	mut important := c.unc_regexp('!\\s*important\\b', 'iu')!
 	return js_trim(value) != '' && !unc_regexp_test(mut important, value)
+}
+
+// UncssDeclared is a property a block declares; without a name, one that a shorthand has reset.
+struct UncssDeclared {
+	name      string
+	important bool
+}
+
+// uncss_no_shorthand_property_overrides is the rule on a .css file.
+fn (mut f CssFile) uncss_no_shorthand_property_overrides() {
+	for i, step in f.steps {
+		if step.leaves || step.node.kind != .block || step.node.children.len < 2 {
+			continue
+		}
+		f.at(i, '01Block')
+		mut declared := map[string]UncssDeclared{}
+		for declaration in step.node.children {
+			if declaration.kind != .declaration {
+				continue
+			}
+			property := unweb_js_lower(declaration.name)
+			prefix := unweb_vendor_prefix(property)
+			important := declaration.important
+			before := declared[property] or { UncssDeclared{} }
+			if important || !before.important {
+				declared[property] = UncssDeclared{declaration.name, important}
+			}
+			for longhand in unweb_affected_properties(property[prefix.len..]) {
+				name := prefix + longhand
+				previous := declared[name] or { UncssDeclared{} }
+				// An `!important` declaration beats any normal one, whatever the source order is.
+				if previous.important && !important {
+					continue
+				}
+				// A later shorthand can override a new explicit longhand, but cannot reset this one a
+				// second time.
+				if important {
+					declared[name] = UncssDeclared{'', true}
+				} else {
+					declared.delete(name)
+				}
+				if previous.name != '' {
+					f.report_node(declaration, Finding{
+						message_id: 'no-shorthand-property-overrides'
+						data:       {
+							'shorthand': declaration.name
+							'longhand':  previous.name
+						}
+					})
+				}
+			}
+		}
+	}
 }

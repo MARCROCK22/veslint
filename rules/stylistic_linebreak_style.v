@@ -33,16 +33,38 @@ fn (mut c Checker) lint_stylistic_linebreak_style(root C.vt_node, abs_path strin
 			break
 		}
 		if src[end..next] != expected {
-			findings << Finding{
-				stmt:       c.position_range(end, next)
-				message_id: if windows { 'expectedCRLF' } else { 'expectedLF' }
-				text_loc:   true
-				has_fix:    true
-				fix:        fix_replace_range(end, next, expected)
-			}
+			findings << c.uncss_linebreak_finding(end, next, windows)
 		}
 		start = next
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+fn (c &Checker) uncss_linebreak_finding(start int, end int, windows bool) Finding {
+	return Finding{
+		stmt:       c.position_range(start, end)
+		message_id: if windows { 'expectedCRLF' } else { 'expectedLF' }
+		text_loc:   true
+		has_fix:    true
+		fix:        fix_replace_range(start, end, if windows { '\r\n' } else { '\n' })
+	}
+}
+
+// uncss_linebreak_style is the rule on a .css file, whose lines end at \r\n, \n, \r or \f. With `unix`, the
+// rule looks at none in a text without \r, U+2028 or U+2029.
+fn (mut f CssFile) uncss_linebreak_style() ! {
+	windows := slbs_options(f.options)!
+	if !windows && !f.src.contains('\r') && !f.src.contains('\u2028') && !f.src.contains('\u2029') {
+		return
+	}
+	expected := if windows { '\r\n' } else { '\n' }
+	f.uncss_created()
+	for line in 1 .. f.locator.starts.len {
+		start := f.locator.line_end(line - 1)
+		end := f.locator.starts[line]
+		if f.src[start..end] != expected {
+			f.uncss_add(f.checker.uncss_linebreak_finding(start, end, windows))
+		}
+	}
 }

@@ -1,0 +1,16 @@
+@import "./a.css";
+@import url(./b.css);
+@import url( "./c.css" ) supports(background: url(./d.png));
+@import "e.css" layer(x);
+@IMPORT './f.css';
+@namespace url(./g);
+a { background: url(./h.png), url("./i.png"), url('./j.png'), url( ./k.png ), URL(./l.png); }
+b { background: url(m.png), url(../n.png), url(/o.png), url(https://example.com/p.png), url(#q), url(?r), url(), url(""); }
+c { background: image-set("./s.png" 1x, "t.png" 2x, url(./u.png) 3x), -webkit-image-set("./v.png" 1x), \69mage-set('./w.png' 1x); }
+d { content: "./x.png"; --y: url(./y.png) "./y.png"; }
+e { background: url(.//z.png), url(./a:b.png), url(a:b.png), url(./), url("./ x.png"), url(./\61.png), url(.\/x.png), url("\2e/x.png"); }
+@supports (background: url(./b.png)) { f { background: url(./c.png) } }
+@font-face { src: url(./font.woff2) format("woff2"), local("./x"); }
+/* url(./comment.png) */
+g { background: url(./{{x}}.png), url({{x}}.png), url(é😀.png), url(./é😀.png); }
+@document url(./x) { h { color: red } }

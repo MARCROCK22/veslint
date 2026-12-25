@@ -1,0 +1,12 @@
+a { opacity: 1E3; width: 1E3px; width: 1e3px; width: 1E+3PX; width: 10PX; width: 10Px; }
+b { color: #ABC; color: #abcdef; color: #AbCdEf; --x: 1E3; --y: #ABC; }
+@media (min-width: 1E3px) { c { width: 1E2% } }
+@media (1E1px < width) { c { width: 1E2% } }
+d:nth-child(2N + 1) { width: calc(1E1px + 2E2px * 3E1); }
+@keyframes e { 5E1% { width: 1px } }
+f { unicode-range: U+00FF; unicode-range: u+00ff; margin: -1E3px +1E-3Q; }
+/* 1E3 */
+g { content: "1E3"; background: url(1E3.png); width: 1Em; width: 1EM; width: 1E1EM; }
+@container (width > 1E3px) { h { width: 1E3px } }
+i { width: 1E3; width: var(--a, 1E3); }
+#ABC { color: red }

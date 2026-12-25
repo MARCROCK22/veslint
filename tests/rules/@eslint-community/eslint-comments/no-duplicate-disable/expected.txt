@@ -3,3 +3,13 @@ tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/cases.ts:3:37
 tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/cases.ts:5:29	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'no-var' rule has been disabled already.
 tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/cases.ts:7:75	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'no-undef' rule has been disabled already.
 tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/cases.ts:9:18	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'no-debugger' rule has been disabled already.
+tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/css/cases.css:6:19	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'css/no-important' rule has been disabled already.
+tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/css/cases.css:10:42	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'css/no-important' rule has been disabled already.
+tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/css/cases.css:17:30	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'css/no-empty-blocks' rule has been disabled already.
+tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/css/cases.css:30:42	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'css/no-empty-blocks' rule has been disabled already.
+tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/css/cases.css:33:40	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'css/no-important' rule has been disabled already.
+tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/css/crlf/cases.css:6:19	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'css/no-important' rule has been disabled already.
+tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/css/crlf/cases.css:10:42	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'css/no-important' rule has been disabled already.
+tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/css/crlf/cases.css:17:30	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'css/no-empty-blocks' rule has been disabled already.
+tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/css/crlf/cases.css:30:42	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'css/no-empty-blocks' rule has been disabled already.
+tests/rules/@eslint-community/eslint-comments/no-duplicate-disable/css/crlf/cases.css:33:40	@eslint-community/eslint-comments/no-duplicate-disable	duplicateRule	'css/no-important' rule has been disabled already.

@@ -1,0 +1,13 @@
+@import "./missing.css";
+@import url(./missing.css);
+@import "./cases.css";
+@import "./CASES.css";
+@import url("./Cases.css") print;
+@import "../css/cases.css" supports(background: url(./missing.png));
+@namespace url(./missing.css);
+a { background: url(./missing.png), url("missing.png?x#y"), url( ' missing.png ' ), url(#x), url(/x.png), url(data:x), url(https://example.com/x.png); }
+b { background: image-set("./missing.png" 1x, "cases.CSS" 2x, url(OPTIONS/cases.css) 3x); content: "./missing.png"; }
+c { background: url("./c\61ses.css"), url("./C\61ses.css"), url(%63ases.css), url(%43ases.css?x), url("./options/../Cases.css"), url(./options), url(./options/), url(./cases.css/), url(./options/.), url(..); }
+d { --x: url(./missing.png); background: url("é😀.png"), url(), url(""), url("./missing.png" /* x */); }
+@supports (background: url(./missing.png)) { e { background: url(./missing.png) } }
+f { background: url(options\\cases.css), url("options\\CASES.css"), url(%2e/cases.css), url(a%2Fb.css), url(../../../../../../../../../../../../x.png), url(ignored/x.png); }

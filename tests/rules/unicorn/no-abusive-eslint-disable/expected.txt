@@ -18,6 +18,13 @@ tests/rules/unicorn/no-abusive-eslint-disable/crlf/cases.ts:2:0	unicorn/no-abusi
 tests/rules/unicorn/no-abusive-eslint-disable/crlf/cases.ts:3:0	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
 tests/rules/unicorn/no-abusive-eslint-disable/crlf/cases.ts:7:0	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
 tests/rules/unicorn/no-abusive-eslint-disable/crlf/cases.ts:9:0	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
+tests/rules/unicorn/no-abusive-eslint-disable/css/cases.css:1:-1	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
+tests/rules/unicorn/no-abusive-eslint-disable/css/cases.css:6:-1	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
+tests/rules/unicorn/no-abusive-eslint-disable/css/cases.css:8:-1	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
+tests/rules/unicorn/no-abusive-eslint-disable/css/cases.css:12:-1	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
+tests/rules/unicorn/no-abusive-eslint-disable/css/cases.css:14:-1	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
+tests/rules/unicorn/no-abusive-eslint-disable/css/cases.css:22:-1	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
+tests/rules/unicorn/no-abusive-eslint-disable/css/cases.css:28:-1	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
 tests/rules/unicorn/no-abusive-eslint-disable/svelte/cases.svelte:3:0	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
 tests/rules/unicorn/no-abusive-eslint-disable/svelte/cases.svelte:7:0	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.
 tests/rules/unicorn/no-abusive-eslint-disable/svelte/cases.svelte:14:0	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.

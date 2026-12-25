@@ -1,0 +1,62 @@
+/*
+A comment.
+*/
+/**
+ * A comment.
+ */
+/* A comment. */
+/** A comment. */
+/*
+ * eslint-disable-next-line css/no-important
+ */
+/*!
+ * A license.
+ */
+/*
+ * Two
+ * lines.
+ */
+a {
+	/*
+	 * Inside.
+	 */
+	color: red; /*
+	after */
+	/**
+	 * Inside and documented.
+	 */
+	margin: 0;
+	/*
+
+
+	Blank lines.
+
+	*/
+}
+/***
+ * Three stars.
+ ***/
+/*
+*/
+/* */
+/**/
+/** */
+b { /* trailing
+	*/ color: red }
+/*
+ * é😀 characters
+ */ c { color: red }
+/* TODO */
+/*   Spaces   */
+/*
+	- a list
+*/
+/*
+@type {string}
+*/
+/**
+@media print
+*/
+/*
+A comment with a / at the end /
+*/

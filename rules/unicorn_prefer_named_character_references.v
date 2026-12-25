@@ -6,8 +6,8 @@ import time
 
 // Port of the `unicorn/prefer-named-character-references` rule of eslint-plugin-unicorn 81.0.2, with its
 // option, its fix and its suggestion, for JSX, the texts and static attributes of Vue templates and of
-// Svelte markup and, with `checkStrings`, JavaScript strings and templates (its CSS, HTML, JSON,
-// Markdown, SOML, TOML and YAML handlers are for other languages).
+// Svelte markup and, with `checkStrings`, JavaScript strings and templates and the strings of CSS (its
+// HTML, JSON, Markdown, SOML, TOML and YAML handlers are for other languages).
 
 const untxnc_messages = {
 	'prefer-named-character-references': 'Prefer `{{replacement}}` over `{{reference}}`.'
@@ -219,6 +219,24 @@ fn (mut c Checker) untxnc_svelte_findings(mut stats Stats) []Finding {
 		}
 	}
 	return out
+}
+
+// uncss_prefer_named_character_references is the rule on a .css file.
+fn (mut f CssFile) uncss_prefer_named_character_references() ! {
+	check_strings := untxnc_options(f.options)!
+	if !check_strings || !f.src.contains('&#') {
+		return
+	}
+	f.uncss_on_root()
+	for token in f.uncss_tokens() {
+		if token.typ == .string {
+			text := f.src[token.start..token.end]
+			for finding in f.checker.untxnc_findings(token.start, text, untxnc_html_references(text, true),
+				true) {
+				f.uncss_add(finding)
+			}
+		}
+	}
 }
 
 fn (mut c Checker) lint_unicorn_prefer_named_character_references(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

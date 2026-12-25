@@ -5,8 +5,8 @@ import json2
 import time
 
 // Port of the `unicorn/escape-case` rule of eslint-plugin-unicorn 81.0.2, with its fix, for
-// JavaScript strings, regular expressions and templates (its CSS, SOML, TOML and YAML handlers are
-// for other languages).
+// JavaScript strings, regular expressions and templates, and for CSS (its SOML, TOML and YAML handlers
+// are for other languages).
 
 const uec_messages = {
 	'escape-uppercase': 'Use uppercase characters for the value of the escape sequence.'
@@ -132,5 +132,65 @@ fn (c &Checker) uec_finding(t &estree.EsTree, node int, lowercase bool, fix Fix)
 		message_id: if lowercase { 'escape-lowercase' } else { 'escape-uppercase' }
 		has_fix:    true
 		fix:        fix
+	}
+}
+
+// uncss_escape_fixed is uec_fixed with cssEscapeCase, /(\\+)([\da-f]{1,6})?/gi: the escapes of a token of
+// CSS after an odd number of backslashes.
+fn uncss_escape_fixed(original string, lowercase bool) string {
+	mut out := []u8{cap: original.len}
+	mut i := 0
+	for i < original.len {
+		if original[i] != `\\` {
+			out << original[i]
+			i++
+			continue
+		}
+		start := i
+		for i < original.len && original[i] == `\\` {
+			out << original[i]
+			i++
+		}
+		odd := (i - start) % 2 == 1
+		mut end := i
+		for end < original.len && end - i < 6 && uec_is_hex(original[end]) {
+			end++
+		}
+		digits := original[i..end]
+		out << (if !odd {
+			digits
+		} else if lowercase {
+			digits.to_lower_ascii()
+		} else {
+			digits.to_upper_ascii()
+		}).bytes()
+		i = end
+	}
+	return out.bytestr()
+}
+
+// uncss_escape_case is the rule on a .css file: every token but the comments.
+fn (mut f CssFile) uncss_escape_case() ! {
+	lowercase := uec_options(f.options)!
+	f.uncss_on_root()
+	if !f.src.contains('\\') {
+		return
+	}
+	for token in f.uncss_tokens() {
+		if token.typ == .comment {
+			continue
+		}
+		original := f.src[token.start..token.end]
+		if !original.contains('\\') {
+			continue
+		}
+		fixed := uncss_escape_fixed(original, lowercase)
+		if fixed != original {
+			f.uncss_report_indexes(token.start, token.end, Finding{
+				message_id: if lowercase { 'escape-lowercase' } else { 'escape-uppercase' }
+				has_fix:    true
+				fix:        fix_replace_range(token.start, token.end, fixed)
+			})
+		}
 	}
 }

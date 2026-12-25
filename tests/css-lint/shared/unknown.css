@@ -1,0 +1,4 @@
+/* eslint-disable unicorn/nope, nope
+   the problems of a comment come
+   before the ones of the rules at its place */
+/* eslint css/nope: "error", unicorn/nope: "error" */

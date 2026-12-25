@@ -27,7 +27,14 @@ fn unb_node_range(t &estree.EsTree, node int) UnbRange {
 fn (c &Checker) unb_comment_value(comment SourceToken) string {
 	text := c.src[comment.start..comment.end]
 	return match comment.kind {
-		.block_comment { text[2..text.len - 2] }
+		.block_comment {
+			// Only a .css file can end inside a comment.
+			if text.len >= 4 && text.ends_with('*/') {
+				text[2..text.len - 2]
+			} else {
+				uncss_slice_units(text, 2, -2)
+			}
+		}
 		else { text[2..] }
 	}
 }

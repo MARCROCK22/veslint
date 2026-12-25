@@ -1,0 +1,10 @@
+/* eslint unicorn/number-literal-case: "error", unicorn/no-zero-fractions: "off" */
+/* eslint unicorn/relative-url-style: ["error", "always"] */
+/* eslint unicorn/no-transition-all: ["error", 1] */
+/* eslint unicorn/no-array-for-each: "error" */
+/* eslint unicorn/indent: ["warn", { indent: 2 }], no-debugger: "error", unicorn/unknown: "error" */
+/* eslint no-restricted-syntax: ["error", "Url"] */
+a { width: 1E3px; width: 1.0px; background: url(a.png); transition: all; }
+b {
+	width: 1px;
+}

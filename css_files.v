@@ -8,9 +8,10 @@ import vue
 
 // CSS files. ESLint lints a .css file with the language of @eslint/css, where its configuration gives
 // it that language (`language: "css/css"`); veslint lints it with the rules of that plugin (rules/
-// css_file.v) and without TypeScript. A .css file given by name is always looked at. The ones of a
-// directory are when an eslint.config.* lints them in that language or a JSON configuration turns on
-// rules of @eslint/css for them: a project without either is linted as if they were not there.
+// css_file.v) and the ones of other plugins that ESLint runs on it too (rules/css_shared.v), and without
+// TypeScript. A .css file given by name is always looked at. The ones of a directory are when an
+// eslint.config.* lints them in that language or a JSON configuration turns on rules that are for CSS
+// alone there: a project without either is linted as if they were not there.
 
 // other_language_extensions are those of the files that ESLint lints only in a language that is not
 // JavaScript's: veslint has the one of CSS, and tells of the others.
@@ -52,8 +53,8 @@ fn (mut u Unlinted) add_syntax(file string, abs_path string, problem string) {
 }
 
 // css_config_entry is the configuration of .css files, where the plugin of @eslint/css has the name
-// `plugin`. With `every_plugin`, the active rules of the other plugins that may report on a .css file
-// are rules veslint does not have.
+// `plugin`. With `every_plugin`, the active rules of the other plugins that veslint does not have are told
+// of too.
 fn css_config_entry(config map[string]json2.Any, path string, plugin string, every_plugin bool) !ConfigEntry {
 	linter := (config['linterOptions'] or { json2.Any(map[string]json2.Any{}) }).as_map()
 	section := (config['rules'] or { json2.Any(map[string]json2.Any{}) }).as_map()
@@ -83,19 +84,20 @@ fn css_config_entry(config map[string]json2.Any, path string, plugin string, eve
 	}
 }
 
-// css_rule_setup is rule_setup for .css files: the rules of @eslint/css, by the names veslint has for
-// them.
+// css_rule_setup is rule_setup for .css files: the rules that run on them (those of @eslint/css and the
+// ones of rules/css_shared.v), by the names veslint has for them.
 fn css_rule_setup(section map[string]json2.Any, path string, plugin string, every_plugin bool) !RuleSetup {
 	mut own := map[string]json2.Any{}
 	mut ignored := []string{}
 	for key, value in section {
 		name := rules.css_rule_name(key, plugin)
-		if rules.is_css_rule(name) && name in rules.names {
+		known := name in rules.names
+		if known && rules.uncss_is_rule(name) {
 			own[name] = value
 			continue
 		}
 		severity, _ := rule_severity(key, value, path)!
-		if severity > 0 && (rules.is_css_rule(name) || (every_plugin && (name == '' || rules.reports_on_css(key)))) {
+		if severity > 0 && !known && (every_plugin || rules.is_css_rule(name)) {
 			ignored << key
 		}
 	}
@@ -107,8 +109,8 @@ fn css_rule_setup(section map[string]json2.Any, path string, plugin string, ever
 }
 
 // json_css_plugin is the name the plugin of @eslint/css has in a configuration in JSON that is for
-// .css files too: the one of its `language`, or `css` when it turns on a rule of the plugin. Empty for
-// a configuration that is not for them.
+// .css files too: the one of its `language`, or `css` when it turns on a rule that is for them alone.
+// Empty for a configuration that is not for them.
 fn json_css_plugin(config map[string]json2.Any) string {
 	if language := config['language'] {
 		name := language.str()
@@ -119,7 +121,7 @@ fn json_css_plugin(config map[string]json2.Any) string {
 		return ''
 	}
 	for key, value in section.as_map() {
-		if !rules.is_css_rule(key) {
+		if !rules.uncss_is_only_rule(key) {
 			continue
 		}
 		level := if value is []json2.Any {
@@ -208,7 +210,7 @@ fn lint_css_file(mut linter rules.CssLinter, mut writer FixWriter, config rules.
 	mut write_failed := false
 	for {
 		pass++
-		result = linter.lint_file(config, src, mut stats)!
+		result = linter.lint_file(config, src, file.abs_path, mut stats)!
 		if !fix || pass > max_fix_passes || result.parsing_error {
 			break
 		}

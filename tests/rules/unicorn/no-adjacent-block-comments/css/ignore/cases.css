@@ -1,0 +1,43 @@
+/* One. */
+/* Two. */
+a { color: red; }
+/* Three. */ /* Four. */
+/* Five. */
+
+/* Six. */
+b { /* Seven. */
+	/* Eight. */
+	color: red; /* Nine. */
+	/* Ten. */
+	/* Eleven. */
+	margin: 0; }
+/* eslint css/no-empty-blocks: "off" */
+/* Twelve. */
+/* Thirteen. */
+/* eslint css/no-important: "off" */
+/** Fourteen. */
+/** Fifteen. */
+/*! Sixteen. */
+/*! Seventeen. */
+/*
+ * Eighteen
+ */
+/*
+ * and nineteen.
+ */
+/* TODO: twenty */
+/* TODO: twenty-one */
+/* stylelint-disable */
+/* stylelint-enable */
+/**/
+/**/
+c { color: red; /* a */ /* b */ margin: 0 /* c */
+	/* d */; }
+/* é😀 */
+/* é😀 */
+	/* indented */
+	/* and indented */
+  /* less */
+/* - a */
+/* - b */
+/* the last */

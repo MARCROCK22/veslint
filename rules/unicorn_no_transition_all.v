@@ -6,8 +6,8 @@ import time
 import tsgo { TypeResponse }
 
 // Port of the `unicorn/no-transition-all` rule of eslint-plugin-unicorn 81.0.2 (it has no options) for
-// the styles a script sets: its listener of CSS files has nothing to do in TypeScript. Like unicorn's,
-// it reads the type of the object whose style is set, and does nothing without a program.
+// the styles a script sets and for CSS. Like unicorn's, it reads the type of the object whose style is
+// set, and does nothing without a program.
 
 const untra_messages = {
 	'no-transition-all': 'Do not use `all` as a transition property.'
@@ -57,8 +57,7 @@ fn (mut c Checker) lint_unicorn_no_transition_all(root C.vt_node, abs_path strin
 		stats.checked++
 		text := untra_static_string(t, value) or { continue }
 		parsed := css.parse_value(text) or { continue }
-		if !parsed.children.any(it.kind == .identifier
-			&& unweb_js_lower(css.decode_ident(it.name)) == 'all') {
+		if !parsed.children.any(uncss_is_all(it)) {
 			continue
 		}
 		typ := c.unb_type_of(t, receiver, abs_path, mut stats) or { continue }
@@ -100,4 +99,28 @@ fn (mut c Checker) untra_is_style(typ TypeResponse) !bool {
 	symbol := c.unb_type_symbol(typ)!
 	return symbol.name in ['CSSStyleDeclaration', 'CSSStyleProperties']
 		&& c.unc_is_default_library_symbol(symbol)!
+}
+
+// uncss_is_all ports isAllIdentifier.
+fn uncss_is_all(node &css.Node) bool {
+	return node.kind == .identifier && uncss_normalized_ident(node.name) == 'all'
+}
+
+// uncss_no_transition_all is the rule on a .css file.
+fn (mut f CssFile) uncss_no_transition_all() {
+	for i, step in f.steps {
+		if step.leaves || step.node.kind != .declaration || !css_is(step.node.first, .value)
+			|| !css_is(step.node.parent, .block)
+			|| uncss_normalized_ident(step.node.name) !in ['transition', 'transition-property'] {
+			continue
+		}
+		f.at(i, '01Declaration')
+		for child in step.node.first.children {
+			if uncss_is_all(child) {
+				f.report_node(child, Finding{
+					message_id: 'no-transition-all'
+				})
+			}
+		}
+	}
 }

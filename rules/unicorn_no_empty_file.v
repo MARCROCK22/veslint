@@ -5,7 +5,8 @@ import json2
 import time
 
 // Port of the `unicorn/no-empty-file` rule of eslint-plugin-unicorn 81.0.2, with its option
-// (`allowComments`). The listeners for HTML, CSS, JSON, Markdown, YAML and TOML have no use here.
+// (`allowComments`), for JavaScript and for CSS. The listeners for HTML, JSON, Markdown, YAML and TOML have
+// no use here.
 
 const unnef_messages = {
 	'no-empty-file': 'Empty files are not allowed.'
@@ -109,4 +110,22 @@ fn (mut c Checker) lint_unicorn_no_empty_file(root C.vt_node, abs_path string, m
 	findings << c.unnef_problem(comments, t)
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// uncss_no_empty_file is the rule on a .css file.
+fn (mut f CssFile) uncss_no_empty_file() ! {
+	allow_comments := unnef_options(f.options)!
+	if f.root.children.len > 0
+		|| (allow_comments && f.uncss_comments().any(!f.uncss_is_directive(it))) {
+		return
+	}
+	finding := Finding{
+		message_id: 'no-empty-file'
+	}
+	f.uncss_on_root()
+	if f.directives.len > 0 {
+		f.report_range(f.directives[0].start, f.directives[0].end, finding)
+	} else {
+		f.report_node(f.root, finding)
+	}
 }

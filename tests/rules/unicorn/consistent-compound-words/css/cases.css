@@ -1,0 +1,19 @@
+.webSite.web-site.web_site.WebSite.website { color: red; }
+#fileName, #file-name, #data-set { --file-name: 1px; --fileName: 1px; color: var(--file-name, var(--data-Set)); }
+@keyframes white-space { to { color: red; } }
+@keyframes "whiteSpace" { to { color: red; } }
+@layer web-site, time-stamp.fileName;
+@layer passWord { a { animation-name: whiteSpace, none, "time-Stamp"; } }
+a { container-name: web-site; container: check-box webSite / inline-size; }
+@container web-site (width > 1px) { a { color: red; } }
+@property --file-name { syntax: "*"; inherits: false; }
+@custom-media --webSite (color);
+@media (--webSite) { a { width: 1px; } }
+.my-file-name-web-site { color: red; }
+.my-fileName { color: red; }
+.file--name.file-Name.FILE-NAME.FILE_NAME { color: red; }
+.fil\65 -name { --x: { --file-name: 1 }; --y: var(--file-name) webSite; }
+file-name { color: file-name; }
+.é-file-name😀 { color: red; }
+.a-white-list, .blackList, .black-list, .call-back, .callBack, .key-board, .lifeCycle { color: red; }
+[file-name="fileName"] { color: red; }

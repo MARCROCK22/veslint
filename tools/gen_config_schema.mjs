@@ -169,7 +169,7 @@ const rulesSection = {
 };
 // The sections that are for every file and for those of an element of `overrides`.
 const sections = {
-  language: { type: 'string', description: 'The language of the files, `css/css` for .css files. A configuration that turns on a rule of @eslint/css (`css/...`) needs none: those rules are for the .css files and the others for the rest.' },
+  language: { type: 'string', description: 'The language of the files, `css/css` for .css files. A configuration that turns on a rule that is for CSS alone (`css/...`, `unicorn/indent`, `unicorn/no-loss-of-precision`) needs none: the .css files have those rules and the ones of other plugins that ESLint runs on CSS, and the other files all but the ones for CSS alone.' },
   languageOptions: {
     type: 'object',
     properties: {

@@ -194,7 +194,7 @@ phase "exact outputs of the identifier modes"
 # fixes.txt: its exact output with --fixes (each line with the fix, the suggestions and the end).
 extra_args=()
 lint_cases() { # rule files...
-	local rule=$1 key group_key='' status=0 f
+	local rule=$1 key group_key='' status=0 f css group_css=''
 	local out=${rule//\//__} # a file name for the rule
 	shift
 	local group=()
@@ -211,6 +211,8 @@ lint_cases() { # rule files...
 			local options=']'
 			[[ -n $group_key ]] && options=", $(< "$group_key")" && options=", ${options#, \[}"
 			[[ $options != ', ]' ]] || options=']' # an options.json without any: []
+			# A rule that is not for CSS alone lints a .css file where the configuration has its language.
+			[[ -n $group_css ]] && linter+='"language": "css/css", '
 			printf '{%s"rules": {"%s": ["error"%s}}' "$linter" "$rule" "$options" > "$TMP/$out.config.json"
 			args=(--config "$TMP/$out.config.json")
 		fi
@@ -224,9 +226,12 @@ lint_cases() { # rule files...
 	for f in "$@"; do
 		key=$(dirname "$f")/options.json
 		[[ -f $key ]] || key=''
-		if [[ $key != "$group_key" ]]; then
+		css=''
+		[[ $f == *.css ]] && css=1
+		if [[ $key != "$group_key" || $css != "$group_css" ]]; then
 			run_group
 			group_key=$key
+			group_css=$css
 		fi
 		group+=("$f")
 	done
@@ -1409,11 +1414,14 @@ alone_args() {
 		echo --rule "$1" --no-config-lookup
 	fi
 }
-# alone_cases rule: the fixtures one rule alone is run on: --rule takes the .css files for a rule of
-# @eslint/css and the others for the rest.
+# alone_cases rule: the fixtures one rule alone is run on: --rule takes the .css files for a rule that
+# runs on them (its directory has fixtures of CSS), and only those for one that is for CSS alone.
 alone_cases() {
-	case $1 in
-		css/*) printf '%s\n' "${all_cases[@]}" | grep '\.css$' ;;
+	local kinds
+	kinds=$(find "tests/rules/$1" -name 'cases.*' | sed 's/.*\.//' | sort -u | tr '\n' ' ')
+	case $kinds in
+		'css ') printf '%s\n' "${all_cases[@]}" | grep '\.css$' ;;
+		*css*) printf '%s\n' "${all_cases[@]}" ;;
 		*) printf '%s\n' "${all_cases[@]}" | grep -v '\.css$' ;;
 	esac
 }

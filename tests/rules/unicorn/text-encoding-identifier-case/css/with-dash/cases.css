@@ -1,0 +1,14 @@
+@charset "utf-8";
+@charset "UTF-8";
+@charset "utf8";
+@charset "UTF8";
+@charset "ascii";
+@charset "ASCII";
+@charset "iso-8859-1";
+a { content: "UTF-8"; --x: "UTF8"; background: url("UTF8"); }
+/* UTF8 */
+@import "utf8";
+@CHARSET "UTF8";
+@charset utf8;
+@unknown "UTF8";
+[data-charset="UTF8"] { font-family: "utf8", UTF8; }

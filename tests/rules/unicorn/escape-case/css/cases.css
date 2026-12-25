@@ -1,0 +1,18 @@
+.\a9 { content: "\a9"; }
+.\A9 { content: "\A9"; }
+#\31 23 { color: red; }
+a::before { content: '\00a9 \f101\e9x'; }
+b::before { content: "\\a9 \\\a9 \\\\a9"; }
+c { background: url(\ab.png); }
+d { background: url("\ab.png") url( \cd e.png ); }
+e { width: 1\0a; --x: \fa; }
+@\6dedia print { f { color: \72 ed } }
+.\1f600 é\e9 { font-family: \66oo\62 ar; }
+/* \a9 */
+g { color: \0000ae1; content: "\0000ae1"; }
+h { \63olor: red; }
+[data-\fe="\fe"] { color: #abc; }
+i { content: "a\
+b\e9"; }
+j { --y: { \aa: "\bb" }; width: calc(1px + \ab); }
+k { content: "\g\ab"; }

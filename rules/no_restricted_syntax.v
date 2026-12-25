@@ -48,6 +48,27 @@ fn nrsx_options(options []json2.Any) !NrsxOptions {
 	}
 }
 
+// uncss_no_restricted_syntax is the rule on a .css file.
+fn (mut f CssFile) uncss_no_restricted_syntax() ! {
+	opts := nrsx_options(f.options)!
+	if opts.selectors.len == 0 {
+		return
+	}
+	for m in f.uncss_selector_matches(opts.selectors)! {
+		if m.node.start < 0 {
+			// The space between two compound selectors, where ESLint stops too.
+			return error("Cannot read properties of null (reading 'start')")
+		}
+		f.at(m.step, m.key)
+		f.report_node(m.node, Finding{
+			message_id: 'restrictedSyntax'
+			data:       {
+				'message': opts.messages[m.selector]
+			}
+		})
+	}
+}
+
 fn (mut c Checker) lint_no_restricted_syntax(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	opts := nrsx_options(c.rule_options(no_restricted_syntax))!

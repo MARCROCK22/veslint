@@ -18,15 +18,6 @@ pub fn css_rule_name(id string, plugin string) string {
 	return if is_css_rule(id) { '' } else { id }
 }
 
-// reports_on_css: a rule that is not of @eslint/css may report on a .css file. Of the ones veslint
-// has, for TypeScript, these are the ones that read only the text or the comments, or that are for CSS
-// too; it is not known of the others.
-pub fn reports_on_css(id string) bool {
-	return id !in names || id in ['@stylistic/eol-last', '@stylistic/linebreak-style',
-		'@stylistic/no-trailing-spaces']
-		|| id.starts_with('@eslint-community/eslint-comments/') || id in unicorn_css_rules
-}
-
 // css_rule_places is rule_places for a .css file, by the names veslint has for the rules.
 pub fn css_rule_places(section map[string]json2.Any, plugin string) map[string]int {
 	return first_indexes(section.keys().map(css_rule_name(it, plugin)))
@@ -47,10 +38,14 @@ pub fn css_options(given json2.Any, plugin string) !(CssOptions, string) {
 		}
 		tolerant = value.bool()
 	}
+	delimiters := options['templateEngineSyntax'] or { json2.Any(json2.null) }
+	openers, keys := uncss_template_delimiters(delimiters)
 	value := options['customSyntax'] or {
 		return CssOptions{
-			plugin:   plugin
-			tolerant: tolerant
+			plugin:           plugin
+			tolerant:         tolerant
+			template_openers: openers
+			template_keys:    keys
 		}, ''
 	}
 	if value !is map[string]json2.Any && value !is []json2.Any {
@@ -59,11 +54,26 @@ pub fn css_options(given json2.Any, plugin string) !(CssOptions, string) {
 	mut reader := CssSyntaxReader{}
 	syntax := reader.custom_syntax(css_object(value))
 	return CssOptions{
-		plugin:        plugin
-		tolerant:      tolerant
-		custom_syntax: syntax
-		syntax_key:    value.json_str()
+		plugin:           plugin
+		tolerant:         tolerant
+		custom_syntax:    syntax
+		syntax_key:       value.json_str()
+		template_openers: openers
+		template_keys:    keys
 	}, reader.problem
+}
+
+// uncss_template_delimiters are the opening delimiters of a `templateEngineSyntax`, as
+// getHtmlTemplateDelimiters of eslint-plugin-unicorn reads them, and the keys Object.keys gives for it.
+fn uncss_template_delimiters(value json2.Any) ([]string, []string) {
+	if value is []json2.Any {
+		return value.map((it.as_map()['open'] or { json2.Any('undefined') }).str()), []string{len: value.len, init: index.str()}
+	}
+	if value is map[string]json2.Any {
+		keys := js_object_keys(value)
+		return keys, keys
+	}
+	return []string{}, []string{}
 }
 
 // CssSyntaxReader reads a customSyntax; `problem` is the first part of it that is not data.

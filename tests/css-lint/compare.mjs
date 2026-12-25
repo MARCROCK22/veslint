@@ -1,9 +1,11 @@
-// compare.mjs VESLINT TEXTS: what every rule of @eslint/css says of many stylesheets, with ESLint 10.17.0
-// and with veslint: the problems, their order, positions, fixes and suggestions. TEXTS is a JSON list of
-// stylesheets (`TEXTS=<file> node tools/css_diff.mjs`: the published ones of build/upstream/css-corpus,
-// css-tree's fixtures, the cases of the rules, and pieces of them mixed). Each is linted with the default
-// options and `tolerant`, and with other options. The ones some rule crashes on in ESLint are left out.
-// It is not part of `make test`: it needs build/upstream/css-deps and bun.
+// compare.mjs VESLINT TEXTS [SET]: what every rule of @eslint/css and the ones of other plugins that run on
+// .css files say of many stylesheets, with ESLint 10.17.0 and with veslint: the problems, their order,
+// positions, fixes and suggestions. TEXTS is a JSON list of stylesheets (`TEXTS=<file> node
+// tools/css_diff.mjs`: the published ones of build/upstream/css-corpus, css-tree's fixtures, the cases of
+// the rules, and pieces of them mixed). Each is linted with the default options and `tolerant`, and with
+// other options without it (SET, `tolerant` or `strict`: only one of them). The ones some rule crashes on
+// in ESLint are left out. It is not part of `make test`: it needs build/upstream/css-deps,
+// build/upstream/plugins-new, build/eval and bun.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -14,6 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
 const deps = path.join(root, 'build/upstream/css-deps/node_modules');
+const evaluated = path.join(root, 'build/eval/spider-byte/node_modules');
 const sets = { tolerant: true, strict: false };
 
 function configuration(tolerant) {
@@ -28,8 +31,40 @@ function configuration(tolerant) {
   };
   const names = fs.readdirSync(path.join(root, 'tests/rules/css')).sort();
   const rules = Object.fromEntries(names.map(name => [`css/${name}`, ['error', ...(tolerant ? [] : others[name] ?? [])]]));
-  return `import css from ${JSON.stringify(pathToFileURL(path.join(deps, '@eslint/css/dist/index.js')).href)};
-export default [{ files: ['**/*.css'], plugins: { css }, language: 'css/css', languageOptions: { tolerant: ${tolerant} }, rules: ${JSON.stringify(rules)} }];
+  // The ones of other plugins, with other options than the default ones when the parser is strict.
+  const comments = '@eslint-community/eslint-comments';
+  Object.assign(rules, Object.fromEntries(['disable-enable-pair', 'no-aggregating-enable', 'no-duplicate-disable', 'no-restricted-disable', 'no-unlimited-disable', 'no-unused-enable', 'no-use', 'require-description'].map(name => [`${comments}/${name}`, 'error'])));
+  Object.assign(rules, {
+    '@stylistic/eol-last': 'error',
+    '@stylistic/linebreak-style': ['error', tolerant ? 'unix' : 'windows'],
+    '@stylistic/no-trailing-spaces': ['error', tolerant ? {} : { skipBlankLines: true, ignoreComments: true }],
+    'no-restricted-syntax': ['error', ...(tolerant ? ['Raw', 'Atrule > AtrulePrelude'] : ['Function[name="url"]', 'Declaration[important=true]:exit', 'Rule:has(NestingSelector)', 'Selector > :first-child'])],
+  });
+  const unicorn = {
+    'unicorn/indent': [{ indent: 2 }],
+    'unicorn/string-content': [{ patterns: { a: 'b', '\\s+': { suggest: ' ', fix: false } } }],
+    'unicorn/prefer-named-character-references': [{ checkStrings: true }],
+    'unicorn/relative-url-style': ['always'],
+    'unicorn/id-match': ['^[a-z]+(-[a-z]+)*$'],
+    'unicorn/filename-case': [{ case: 'camelCase' }],
+    'unicorn/escape-case': ['lowercase'],
+    'unicorn/single-line-block-comment-style': ['single-line'],
+    'unicorn/number-literal-case': [{ hexadecimalValue: 'lowercase' }],
+    'unicorn/name-replacements': [{ replacements: { a: { b: true } } }],
+    'unicorn/comment-content': [{ checkUniformCase: false }],
+  };
+  const plugin = file => JSON.stringify(pathToFileURL(file).href);
+  return `import { createRequire } from 'node:module';
+import css from ${plugin(path.join(deps, '@eslint/css/dist/index.js'))};
+import stylistic from ${plugin(path.join(evaluated, '@stylistic/eslint-plugin/dist/index.js'))};
+import unicorn from ${plugin(path.join(evaluated, 'eslint-plugin-unicorn/dist/index.js'))};
+const comments = createRequire(import.meta.url)(${JSON.stringify(path.join(root, 'build/upstream/plugins-new/node_modules/@eslint-community/eslint-plugin-eslint-comments'))});
+const options = ${JSON.stringify(tolerant ? {} : unicorn)};
+const rules = ${JSON.stringify(rules)};
+for (const [name, { meta }] of Object.entries(unicorn.rules)) {
+  if (['*', 'css/css'].some(language => meta.languages?.includes(language))) rules['unicorn/' + name] = ['error', ...(options['unicorn/' + name] ?? [])];
+}
+export default [{ files: ['**/*.css'], plugins: { css, '@stylistic': stylistic, ${JSON.stringify(comments)}: comments, unicorn }, language: 'css/css', languageOptions: { tolerant: ${tolerant} }, rules }];
 `;
 }
 
@@ -75,6 +110,7 @@ const texts = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 const work = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'css-compare-'));
 let failed = false;
 for (const [set, tolerant] of Object.entries(sets)) {
+  if (process.argv[4] !== undefined && process.argv[4] !== set) continue;
   const dir = path.join(work, set);
   texts.forEach((text, i) => {
     const folder = path.join(dir, String(Math.floor(i / 1000)).padStart(3, '0'));

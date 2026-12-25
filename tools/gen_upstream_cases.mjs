@@ -494,6 +494,7 @@ function unicornFilename(filename, jsx) {
 }
 
 function normalize(run, raw, kind, index, prefix, source) {
+  if (source.unicorn && languageOf(raw.language ?? run.config.language) === 'css/css') return normalizeUnicornCss(run, raw, kind, index, prefix);
   const fixtures = source.fixtures;
   const fixtureRelative = file => path.relative(fixtures, file).split(path.sep).join('/');
   const readsFilename = Boolean(source.unicorn && UNICORN_FILENAME_TESTS.has(prefix.split('/')[0]) && raw.filename);
@@ -719,6 +720,58 @@ function normalizeCss(run, raw, kind, index, prefix) {
     if ('output' in test && test.output !== undefined) out.output = test.output;
   }
   if (functions) out.skip = 'customSyntax with functions, the parsers of tailwind-csstree';
+  assertPlain(out, id);
+  return out;
+}
+
+// A case of eslint-plugin-unicorn's tests in the language of @eslint/css (`languages.css`, an object of
+// the test with its plugins, or the name of the language, of the case or of all the cases of the
+// tester): `language` says so, and it is linted in a .css file, whose name is the one the test gives. The
+// files of the directory of fixtures of a rule are in unicorn/<rule> of tests/upstream/fixtures.
+const languageOf = value => (typeof value === 'string' ? value : value?.language);
+const UNICORN_FIXTURES = path.join(ROOT, 'tests/upstream/fixtures');
+function normalizeUnicornCss(run, raw, kind, index, prefix) {
+  const { name } = run;
+  const test = typeof raw === 'string' ? { code: raw } : raw;
+  const id = `${prefix}/${kind[0]}${index}`;
+  const others = [
+    ...Object.keys(run.config).filter(key => !['name', 'plugins', 'language', 'languageOptions'].includes(key)),
+    ...Object.keys(run.config.languageOptions ?? {}),
+    ...Object.keys(test).filter(key => !['name', 'code', 'options', 'language', 'languageOptions', 'plugins', 'filename', 'errors', 'output'].includes(key)),
+  ];
+  if (others.length) throw new Error(`${id}: ${others.join(', ')} is not handled in a .css file`);
+  const out = { id, kind, language: 'css/css' };
+  if (test.name) out.name = test.name;
+  // A directive names the rule as here, not with the plugin of ESLint's RuleTester.
+  out.code = test.code.replaceAll(`rule-to-test/${name}`, `unicorn/${name}`);
+  if (test.options?.length) out.options = writtenRegexps(test.options);
+  const fixture = test.filename && path.relative(path.join(UNICORN, 'test/fixtures', name), test.filename);
+  out.file = !test.filename ? 'file.css' : !path.isAbsolute(test.filename) ? test.filename : fixture.startsWith('..') ? path.basename(test.filename) : `unicorn/${name}/${fixture}`;
+  out.tsconfig = null;
+  if (Object.keys(test.languageOptions ?? {}).length) out.languageOptions = test.languageOptions;
+  if (kind === 'invalid' && run.mode === 'snapshot') {
+    const config = [
+      {
+        files: ['**/*.css'],
+        plugins: { css: cssPluginCache, unicorn: unicornPluginCache },
+        language: 'css/css',
+        languageOptions: test.languageOptions ?? {},
+        linterOptions: { reportUnusedDisableDirectives: 'off' },
+        rules: { [`unicorn/${name}`]: ['error', ...(test.options ?? [])] },
+      },
+    ];
+    const linter = new Linter({ configType: 'flat', cwd: UNICORN_FIXTURES });
+    const messages = linter.verify(out.code, config, path.join(UNICORN_FIXTURES, out.file));
+    const fatal = messages.find(m => m.fatal);
+    if (fatal) throw new Error(`${id}: ${fatal.message}`);
+    expectEslint(out, messages, fixPasses(linter, out.code, config, path.join(UNICORN_FIXTURES, out.file), messages, 1));
+    if (out.kind !== kind) throw new Error(`${id}: ESLint reports nothing`);
+    delete out.expectation;
+    out.snapshot = true;
+  } else if (kind === 'invalid') {
+    out.errors = test.errors;
+    if ('output' in test && test.output !== undefined) out.output = test.output;
+  }
   assertPlain(out, id);
   return out;
 }
@@ -1549,9 +1602,12 @@ async function stylisticPlugin() {
 }
 
 // The plugin of build/eval (eslint-plugin-unicorn 81.0.2), the one Spider-Byte's configuration uses.
+// And @eslint/css 2.0.1, whose language some of its cases are in.
 let unicornPluginCache;
+let cssPluginCache;
 async function unicornPlugin() {
   unicornPluginCache ??= (await import(pathToFileURL(requireDependency.resolve('eslint-plugin-unicorn')).href)).default;
+  cssPluginCache ??= (await import(pathToFileURL(path.join(CSS_DEPS, '@eslint/css/dist/index.js')).href)).default;
   return unicornPluginCache;
 }
 

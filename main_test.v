@@ -440,9 +440,9 @@ fn test_css_config_entry() {
 	config := json_of('{"rules": {"styles/no-important": "warn", "styles/nope": 2, "styles/gone": 0, "css/use-layers": 2, "mine/x": 2, "no-debugger": 2, "@stylistic/eol-last": 2},
 		"linterOptions": {"noInlineConfig": true, "reportUnusedDisableDirectives": "error"}, "languageOptions": {"tolerant": true}}')
 	entry := css_config_entry(config, 'a.json', 'styles', true) or { panic(err) }
-	assert entry.setup.rules.map(it.name) == ['css/no-important']
-	// A rule of ESLint core is only for JavaScript; one of another plugin may be for CSS.
-	assert entry.setup.ignored == ['styles/nope', 'css/use-layers', 'mine/x', '@stylistic/eol-last']
+	// A rule of ESLint core that is only for JavaScript is not one of these files, nor one that is told of.
+	assert entry.setup.rules.map(it.name) == ['@stylistic/eol-last', 'css/no-important']
+	assert entry.setup.ignored == ['styles/nope', 'css/use-layers', 'mine/x']
 	assert entry.no_inline_config && entry.report_unused == 2 && entry.css.tolerant
 	assert css_config_entry(config, 'a.json', 'styles', false)!.setup.ignored == [
 		'styles/nope',

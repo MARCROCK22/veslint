@@ -193,6 +193,10 @@ fn get_prop(t &estree.EsTree, obj JVal, key string) JVal {
 						aux:  1
 					}
 				}
+				'source' {
+					// css-tree's, for a file it is not told the name of.
+					if t.css { str_value('<unknown>') } else { undefined_value }
+				}
 				else {
 					proto_member('object', key)
 				}
@@ -202,9 +206,22 @@ fn get_prop(t &estree.EsTree, obj JVal, key string) JVal {
 			n := t.nodes[obj.idx]
 			line, column := t.line_column(if obj.aux == 0 { n.start } else { n.end })
 			return match key {
-				'line' { num_value(line) }
-				'column' { num_value(column) }
-				else { proto_member('object', key) }
+				'line' {
+					num_value(line)
+				}
+				'column' {
+					num_value(if t.css { column + 1 } else { column })
+				}
+				'offset' {
+					if t.css {
+						num_value(t.utf16_offset(if obj.aux == 0 { n.start } else { n.end }))
+					} else {
+						undefined_value
+					}
+				}
+				else {
+					proto_member('object', key)
+				}
 			}
 		}
 		.mapped_param {
@@ -338,6 +355,9 @@ fn get_prop(t &estree.EsTree, obj JVal, key string) JVal {
 // node_prop ports `node[key]` for an ESTree node as ESLint's rules see it.
 fn node_prop(t &estree.EsTree, i int, key string) JVal {
 	n := t.nodes[i]
+	if t.css {
+		return uncss_node_prop(t, i, key)
+	}
 	match key {
 		'type' {
 			return str_value(t.type_name(i))
@@ -506,6 +526,26 @@ fn proto_member(proto string, key string) JVal {
 		}
 	}
 	return undefined_value
+}
+
+// uncss_node_prop ports `node[key]` for a node of css-tree, a plain object.
+fn uncss_node_prop(t &estree.EsTree, i int, key string) JVal {
+	if key == 'type' {
+		return str_value(t.type_name(i))
+	}
+	if key == 'loc' {
+		// The space between two compound selectors has none.
+		return JVal{
+			kind: if t.nodes[i].start < 0 { .null } else { .loc }
+			idx:  i
+		}
+	}
+	for p in t.foreign_props_of(i) {
+		if p.name == key {
+			return prop_value(i, p.prop)
+		}
+	}
+	return proto_member('object', key)
 }
 
 // foreign_strings are the items of a value of kind `strings`.

@@ -247,6 +247,10 @@ fn nth_child(t &estree.EsTree, node int, ancestry []int, nth f64) bool {
 
 // match_class ports matchesSelectorClass of ESLint's JavaScript language (lib/languages/js).
 fn match_class(t &estree.EsTree, node int, name string, ancestry []int) !bool {
+	if t.css {
+		// CSSLanguage has no matchesSelectorClass.
+		return false
+	}
 	typ := t.type_name(node)
 	lower := js_lower(name)
 	if lower in ['statement', 'declaration'] {

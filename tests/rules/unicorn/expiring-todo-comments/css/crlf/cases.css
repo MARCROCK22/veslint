@@ -1,0 +1,34 @@
+/* TODO: something */
+/* TODO [2000-01-01]: a date */
+/* TODO [2000-01-01, 2001-01-01]: two dates */
+/* TODO [2999-01-01]: a date to come */
+/* TODO [>=1]: a version */
+/* TODO [>=1, >2]: two versions */
+/* TODO [>1]: a version */
+/* TODO [engine:node@>=8]: an engine */
+/* TODO [+some-package]: a package to add */
+/* TODO [-some-package]: a package to remove */
+/* TODO [some-package@>=1]: a version of a package */
+/* TODO [2000-01-01, >=1, +a]: mixed */
+/* FIXME [2000-01-01] */
+/* XXX [2000-01-01] @someone */
+/* TODO (name) [2000-01-01] */
+/* todo [2000-01-01]: lower case */
+/*
+ * TODO [2000-01-01]: in a line
+ * FIXME: in another
+ * TODO [>=1]: and the last
+ */
+/** TODO [2000-01-01] */
+a { /* TODO [2000-01-01]: inside */ color: red; /* TODO */ }
+/* é😀 TODO [2000-01-01] */ b { color: red; }
+/* eslint css/no-empty-blocks: "off" -- TODO [2000-01-01] */
+/* eslint css/no-important: "off" -- TODO [2000-01-01] */
+/* NOTODO [2000-01-01] */
+/* TODO[2000-01-01] */
+/* TODO [bad argument] */
+/* TODO [2000-13-45] */
+/* TODO [] */
+/* TODO [2000-01-01]
+FIXME */
+/* TODO [2000-01-01]

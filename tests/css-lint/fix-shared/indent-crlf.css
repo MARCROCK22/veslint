@@ -1,0 +1,31 @@
+﻿a {
+     color: red;
+}
+a {
+ 	color: red;
+}
+a {
+  --value: "first\
+  second";
+}
+a {
+  --value: foo\31
+  bar;
+}
+a {
+  background: url(
+    image.png
+  );
+}
+a {
+  background: url(
+    "image.png"
+  );
+}
+  .foo\ bar {
+  color: red;
+}
+a {
+  /* eslint-disable-next-line unicorn/indent */
+  color: red;
+}

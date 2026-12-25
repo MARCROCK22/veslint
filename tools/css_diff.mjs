@@ -2,8 +2,9 @@
 // locations, the comments and the parsing errors, in order; and what the lexer says of every
 // declaration and at-rule, and of values given as texts to properties they are not of. The texts: the
 // stylesheets of build/upstream/css-corpus, css-tree's own fixtures (build/upstream/csstree, whose
-// declarations, values, selectors… are put in a stylesheet), the cases of the css/* rules, a list of
-// odd ones, and pieces of all of them cut and mixed with a fixed seed.
+// declarations, values, selectors… are put in a stylesheet), the cases of the css/* rules and the ones of
+// other rules on .css files, with their fixtures, a list of odd ones, and pieces of all of them cut and
+// mixed with a fixed seed.
 // `V=<path to v> node tools/css_diff.mjs [number of mixed texts]`; with TEXTS=<file> it only writes there
 // the stylesheets, for tests/css-lint/compare.mjs.
 import fs from 'node:fs';
@@ -64,6 +65,14 @@ walkFiles(path.join(upstream, 'csstree/fixtures/ast'), '.json', file => {
 });
 for (const rule of fs.readdirSync(path.join(root, 'tests/rules/css'))) {
   for (const c of JSON.parse(fs.readFileSync(path.join(root, 'tests/rules/css', rule, 'upstream.json'), 'utf8')).cases) sheets.push(c.code);
+}
+for (const rule of fs.readdirSync(path.join(root, 'tests/rules/unicorn')).sort()) {
+  const file = path.join(root, 'tests/rules/unicorn', rule, 'upstream.json');
+  if (!fs.existsSync(file)) continue;
+  for (const c of JSON.parse(fs.readFileSync(file, 'utf8')).cases) if (c.language === 'css/css') sheets.push(c.code);
+}
+for (const plugin of ['@eslint-community', '@stylistic', 'import-x', 'no-restricted-syntax', 'unicorn']) {
+  walkFiles(path.join(root, 'tests/rules', plugin), '.css', file => sheets.push(fs.readFileSync(file, 'utf8')));
 }
 sheets.push('', ' ', '\n', '/*', '/**/', '/*/', '/*!a*/', '<!-- a{} -->', '\u{feff}a{b:c}', '\u{feff}', '\u{fffe}a{}', 'a{b:c', 'a{b:"c', "a{b:'c\nd'}", 'a{b:url(c d)}', 'a{b:url(c', 'a{b:url( "c" )}',
   'a{b:url(\\', 'a{b:"\\', 'a{b:"\\"', 'a{b:"c\\\nd"}', 'a{b:"c\\\r\nd"}', 'a{b:"\\41 \\0 \\d800 \\110000 \\1f600 x"}', 'é{ü:ö}', '😀{b:"😀" c}', '.\\😀{b:c}', 'a\r\n{\rb:\fc\n}', '}', 'a{}}', 'a{)}', 'a{(}', 'a[b{}', '@', '@a',

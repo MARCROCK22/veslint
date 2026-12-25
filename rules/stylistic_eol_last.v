@@ -18,10 +18,16 @@ fn seol_options(given []json2.Any) !string {
 
 fn (mut c Checker) lint_stylistic_eol_last(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
-	mut findings := []Finding{}
 	mode := seol_options(c.rule_options(stylistic_eol_last))!
 	stats.checked++
-	src := c.file_text()
+	findings := c.uncss_last_line_findings(c.file_text(), mode)
+	stats.eval_ms += ms(sw.elapsed())
+	return findings
+}
+
+// uncss_last_line_findings is the report on the end of a text.
+fn (c &Checker) uncss_last_line_findings(src string, mode string) []Finding {
+	mut findings := []Finding{}
 	ends_with_newline := src.ends_with('\n')
 	// Empty source is always valid.
 	if src.len == 0 {
@@ -54,6 +60,18 @@ fn (mut c Checker) lint_stylistic_eol_last(root C.vt_node, abs_path string, mut 
 			fix:        fix_remove_range(start, src.len)
 		}
 	}
-	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// uncss_eol_last is the rule on a .css file.
+fn (mut f CssFile) uncss_eol_last() ! {
+	mode := seol_options(f.options)!
+	f.uncss_created()
+	for finding in f.checker.uncss_last_line_findings(f.src, mode) {
+		// `missing` has a place without an end.
+		f.uncss_report_indexes(finding.stmt.start_byte, f.src.len, Finding{
+			...finding
+			no_end: finding.stmt.end_byte < 0
+		})
+	}
 }

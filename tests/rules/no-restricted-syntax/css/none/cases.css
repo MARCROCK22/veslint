@@ -1,0 +1,11 @@
+a { color: red; margin: 0 !important; }
+b, .c > #d ~ e + f::before:hover:not(.g) { background: url(a.png) no-repeat, linear-gradient(red, blue 50%); }
+@media screen and (min-width: 100px), not print and (width >= 1px) { h { width: calc(1px + 2em) } }
+@import "a.css";
+@supports (display: grid) and (not (display: inline-grid)) { i[title="x" i], [lang] { float: left } }
+@font-face { font-family: "A"; src: local("A"); }
+j:nth-child(2n + 1 of .k) { --x: { a: b }; --y: 1; color: #fff; unicode-range: U+26; }
+/*! kept */
+@layer base, x;
+@container (100px < width < 200px) { l { color: rgb(0 0 0 / 50%) } }
+/* é😀 */ m { content: "x"; color: RED!IMPORTANT }

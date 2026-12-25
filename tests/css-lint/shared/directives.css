@@ -1,0 +1,15 @@
+/* eslint-disable css/no-important */
+a { width: 1.0px !important; } 
+/* eslint-enable css/no-important, unicorn/no-zero-fractions */
+b { width: 1.0px !important; } /* eslint-disable-line unicorn/no-zero-fractions -- a reason */
+/* eslint-disable-next-line unicorn/no-zero-fractions, css/no-important, @stylistic/no-trailing-spaces */
+c { width: 1.0px !important; transition: all } 
+/* eslint-disable-next-line */
+d { width: 1.0px !important; transition: all }
+/* eslint-disable-next-line unicorn/no-transition-all */
+e { width: 1.0px }
+/* eslint-disable unicorn/no-zero-fractions */
+/* eslint-disable unicorn/no-zero-fractions */
+f { width: 1.0px }
+/* eslint-enable */
+g { width: 1.0px } /* eslint-disable-line no-debugger, unicorn/unknown, unicorn/no-array-for-each */

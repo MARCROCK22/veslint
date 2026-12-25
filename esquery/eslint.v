@@ -167,6 +167,7 @@ pub:
 	node     int
 	selector int
 	exit     bool
+	step     int // of the traversal: its index
 }
 
 // run ports what ESLint's SourceCodeTraverser calls for listeners named by `sources` (as rules
@@ -213,7 +214,7 @@ fn run_listeners(t &estree.EsTree, steps []estree.Step, selectors []EslintSelect
 	})
 	mut out := []Match{}
 	mut ancestry := []int{}
-	for step in steps {
+	for at, step in steps {
 		node := step.node
 		if step.leave {
 			ancestry.delete(0)
@@ -229,6 +230,7 @@ fn run_listeners(t &estree.EsTree, steps []estree.Step, selectors []EslintSelect
 					node:     node
 					selector: indexes[k]
 					exit:     step.leave
+					step:     at
 				}
 			}
 		}

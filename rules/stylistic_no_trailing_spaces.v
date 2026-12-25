@@ -1,5 +1,6 @@
 module rules
 
+import css { Place }
 import time
 import x.json2
 
@@ -49,18 +50,7 @@ fn (mut c Checker) lint_stylistic_no_trailing_spaces(root C.vt_node, abs_path st
 	mut line_number := 1
 	for {
 		line_end, next_start := sntr_line_end(src, line_start)
-		// The trailing run of blanks (BLANK_CLASS: space, tab, U+00A0, U+2000 to U+200B, U+3000).
-		mut blank_start := line_end
-		for blank_start > line_start {
-			mut first := blank_start - 1
-			for first > line_start && src[first] & 0xc0 == 0x80 {
-				first--
-			}
-			if !sntr_is_blank(src[first..blank_start]) {
-				break
-			}
-			blank_start = first
-		}
+		blank_start := uncss_blank_start(src, line_start, line_end)
 		if blank_start < line_end {
 			mut skip := false
 			containing := sty_node_by_range_index(t, blank_start)
@@ -127,4 +117,68 @@ fn sntr_line_end(src string, start int) (int, int) {
 		i++
 	}
 	return src.len, -1
+}
+
+// uncss_blank_start is where the run of blanks at the end of a line starts (BLANK_CLASS: space, tab,
+// U+00A0, U+2000 to U+200B, U+3000).
+fn uncss_blank_start(src string, line_start int, line_end int) int {
+	mut blank_start := line_end
+	for blank_start > line_start {
+		mut first := blank_start - 1
+		for first > line_start && src[first] & 0xc0 == 0x80 {
+			first--
+		}
+		if !sntr_is_blank(src[first..blank_start]) {
+			break
+		}
+		blank_start = first
+	}
+	return blank_start
+}
+
+// uncss_no_trailing_spaces is the rule on a .css file, where `ignoreComments` does nothing
+// (CSSSourceCode has no getAllComments) and the columns of the reports count from 0. The rule adds up the
+// lengths of the lines, which end at \r\n, \n, \r or \f, and of the line breaks of JavaScript: with
+// a \f, U+2028 or U+2029 those are not the ones between the lines, and what the fix removes may be a unit
+// before or after the blanks.
+fn (mut f CssFile) uncss_no_trailing_spaces() ! {
+	options := sntr_options(f.options)!
+	apart := f.src.contains('\f') || f.src.contains('\u2028') || f.src.contains('\u2029')
+	mut breaks := []int{}
+	mut total := 0
+	if apart {
+		mut start := 0
+		for {
+			end, next := sntr_line_end(f.src, start)
+			if next < 0 {
+				break
+			}
+			breaks << if f.src[end] == `\r` { next - end } else { 1 }
+			start = next
+		}
+	}
+	f.uncss_on_root()
+	for index, start in f.locator.starts {
+		end := f.locator.line_end(index)
+		line := f.src[start..end]
+		blank_start := uncss_blank_start(f.src, start, end)
+		if blank_start < end && !(options.skip_blank_lines && blank_start == start) {
+			column := css_units(f.src[start..blank_start])
+			length := css_units(line)
+			mut from := blank_start
+			mut to := end
+			if apart {
+				from = uncss_byte_offset(f.src, total + column)
+				to = uncss_byte_offset(f.src, total + length)
+			}
+			f.report(Finding{
+				message_id: 'trailingSpace'
+				has_fix:    true
+				fix:        fix_remove_range(from, to)
+			}, blank_start, Place{index + 1, column}, Place{index + 1, length})
+		}
+		if apart {
+			total += css_units(line) + if index < breaks.len { breaks[index] } else { 1 }
+		}
+	}
 }
