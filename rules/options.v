@@ -599,6 +599,10 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
 		unicorn_prefer_query_selector { updqs_options(options)! }
 		unicorn_require_css_escape { udce_options(options)! }
+		unicorn_prefer_add_event_listener { unevael_options(options)! }
+		unicorn_explicit_timer_delay { unevetd_options(options)! }
+		unicorn_prefer_queue_microtask { unevpqm_options(options)! }
+		unicorn_consistent_json_file_read { ucjfr_options(options)! }
 		unicorn_consistent_function_style { ucfst_options(options)! }
 		unicorn_default_export_style { udes_options(options)! }
 		unicorn_prefer_short_arrow_method { upsam_options(options)! }
