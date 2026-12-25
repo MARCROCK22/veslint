@@ -1,0 +1,10 @@
+// http://a.com
+// http://a.com/
+// http://a.com/path
+// http://b.com/path
+// http://b.com/PATH
+// http://c.com/x
+// http://c.com/x?y
+// http://d.com
+// http://d.com/d
+// http://http://a.com

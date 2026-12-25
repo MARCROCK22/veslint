@@ -1,0 +1,1 @@
+[{"extendDefaultReplacements": false, "replacements": {".*api\\b": "API", "\\bxml\\b": "XML"}}]

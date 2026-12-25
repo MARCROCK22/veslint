@@ -201,12 +201,15 @@ lint_cases() { # rule files...
 	run_group() {
 		[[ ${#group[@]} -eq 0 ]] && return
 		local args=(--rule "$rule")
-		# The fixtures of the rules of @eslint-community/eslint-plugin-eslint-comments are linted
-		# without the reports of unused directives, as tests/rules/eslint.reference.config.mjs lints them.
-		if [[ -n $group_key || $rule == @eslint-community/eslint-comments/* ]]; then
-			local options=']' linter=''
+		# The fixtures of the rules of @eslint-community/eslint-plugin-eslint-comments and of
+		# unicorn/no-abusive-eslint-disable are linted without the reports of unused directives, as
+		# tests/rules/eslint.reference.config.mjs lints them.
+		local linter=''
+		[[ $rule == @eslint-community/eslint-comments/* || $rule == unicorn/no-abusive-eslint-disable ]] \
+			&& linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
+		if [[ -n $group_key || -n $linter ]]; then
+			local options=']'
 			[[ -n $group_key ]] && options=", $(< "$group_key")" && options=", ${options#, \[}"
-			[[ $rule == @eslint-community/eslint-comments/* ]] && linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
 			printf '{%s"rules": {"%s": ["error"%s}}' "$linter" "$rule" "$options" > "$TMP/$out.config.json"
 			args=(--config "$TMP/$out.config.json")
 		fi

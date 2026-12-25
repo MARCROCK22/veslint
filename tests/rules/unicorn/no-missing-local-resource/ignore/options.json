@@ -1,0 +1,1 @@
+[{"ignore": ["tests/rules/unicorn/no-missing-local-resource/ignore/missing-a.*", "**/*-b.svg", "**/generated/**", "**/.hidden/*", "#a", "!a", "**/!a", "**/#a", "*.gen", "**/*.GEN", "**/braces-{a,b}.x", "readme.md"]}]

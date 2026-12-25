@@ -18,6 +18,8 @@ const version = name => JSON.parse(fs.readFileSync(path.join(modules, name, 'pac
 const ts = [
   // TypeScript's parser: an error reported once what follows was read comes after the errors inside.
   'let a = ;', 'f("x', 'f(a "x', 'let = 1; const', 'class A { x: }', 'if (a { b }', 'a = `${b', 'function f( { }', '1_; 0x;', 'export type = { a: 1 }', 'let é = 1; let 😀 = 2;', '/* é😀 */ let a = ;',
+  // `reference` directives, which TypeScript 7.1 reads otherwise.
+  '/// <reference/>', '/// <reference />', '// a\n\n  /// <Reference a="b" />\n', '/* é */ /// <reference a="b"/> c', '/// <reference a="b">', '/// <reference a types="b" />', '/// <reference\u00a0types="b"/>', '/// <reference types />', "/// <reference PATH = 'b' />", '/// <reference types="b" /> /// <reference />', '/// <reference no-default-lib="true"/>', '/// <reference no-default-lib="false"/>', '/// <reference.a b />', '/// <references />', '// <reference />', '/// <reference/>\n/// <reference />', 'let a;\n/// <reference />', '/// <reference />\nlet a = ;',
   // check-syntax-errors.ts
   'switch (a) { default: b; case 1: break; default: }', 'switch (a) { default: b; }', 'function f() { throw\n a; }', 'try {} catch (e = 1) {}', 'try {} catch ({ a = 1 }) {}', 'try {} catch (e: unknown) {}',
   'declare function f() {}', 'declare async function f();', 'declare function* f();', 'function* f();', 'function f(); function f() {}', 'declare function f(): void;',
