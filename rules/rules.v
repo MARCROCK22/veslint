@@ -2098,7 +2098,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	css_no_invalid_at_rule_placement, css_no_invalid_at_rules, css_no_invalid_named_grid_areas,
 	css_no_invalid_properties, css_no_unmatchable_selectors, css_prefer_logical_properties,
 	css_relative_font_units, css_selector_complexity, css_use_baseline, css_use_layers,
-	unicorn_no_array_concat_in_loop, unicorn_no_array_from_fill, unicorn_prefer_flat_math_min_max, unicorn_no_two_element_array_literal_loop]
+	unicorn_no_array_concat_in_loop, unicorn_no_array_from_fill, unicorn_prefer_flat_math_min_max,
+	unicorn_no_two_element_array_literal_loop]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
