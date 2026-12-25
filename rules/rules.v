@@ -1509,6 +1509,11 @@ pub const core_no_magic_numbers = 'no-magic-numbers'
 pub const core_no_redeclare = 'no-redeclare'
 pub const core_no_shadow = 'no-shadow'
 pub const core_no_unused_expressions = 'no-unused-expressions'
+pub const core_no_use_before_define = 'no-use-before-define'
+pub const core_no_useless_constructor = 'no-useless-constructor'
+pub const core_prefer_destructuring = 'prefer-destructuring'
+pub const core_prefer_promise_reject_errors = 'prefer-promise-reject-errors'
+pub const core_require_await = 'require-await'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2015,7 +2020,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_require_text_decoder_streaming, core_class_methods_use_this, core_consistent_return,
 	core_default_param_last, core_init_declarations, core_max_params, core_no_array_constructor,
 	core_no_dupe_class_members, core_no_empty_function, core_no_magic_numbers, core_no_redeclare,
-	core_no_shadow, core_no_unused_expressions]
+	core_no_shadow, core_no_unused_expressions, core_no_use_before_define, core_no_useless_constructor,
+	core_prefer_destructuring, core_prefer_promise_reject_errors, core_require_await]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2423,7 +2429,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	core_class_methods_use_this, core_consistent_return, core_default_param_last,
 	core_init_declarations, core_max_params, core_no_array_constructor, core_no_dupe_class_members,
 	core_no_empty_function, core_no_magic_numbers, core_no_redeclare, core_no_shadow,
-	core_no_unused_expressions]
+	core_no_unused_expressions, core_no_use_before_define, core_no_useless_constructor,
+	core_prefer_destructuring, core_prefer_promise_reject_errors, core_require_await]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3940,6 +3947,11 @@ pub const default_options = {
 	core_no_redeclare:                                      '[{"builtinGlobals":true}]'
 	core_no_shadow:                                         '[{"allow":[],"builtinGlobals":false,"hoist":"functions","ignoreOnInitialization":false,"ignoreTypeValueShadow":true,"ignoreFunctionTypeParameterNameValueShadow":true}]'
 	core_no_unused_expressions:                             '[{"allowShortCircuit":false,"allowTernary":false,"allowTaggedTemplates":false,"enforceForJSX":false,"ignoreDirectives":false}]'
+	core_no_use_before_define:                              '[{"classes":true,"functions":true,"variables":true,"allowNamedExports":false,"enums":true,"typedefs":true,"ignoreTypeReferences":true}]'
+	core_no_useless_constructor:                            '[]'
+	core_prefer_destructuring:                              '[]'
+	core_prefer_promise_reject_errors:                      '[{"allowEmptyReject":false}]'
+	core_require_await:                                     '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5666,6 +5678,11 @@ pub fn message(rule string, finding Finding) string {
 		core_no_redeclare { cenr_messages }
 		core_no_shadow { censh_messages }
 		core_no_unused_expressions { nuex_messages }
+		core_no_use_before_define { cenubd_messages }
+		core_no_useless_constructor { nuctor_messages }
+		core_prefer_destructuring { pd_messages }
+		core_prefer_promise_reject_errors { ppre_messages }
+		core_require_await { ra_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -10489,6 +10506,21 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		core_no_unused_expressions {
 			return c.lint_core_no_unused_expressions(root, abs_path, mut stats)!
+		}
+		core_no_use_before_define {
+			return c.lint_core_no_use_before_define(root, abs_path, mut stats)!
+		}
+		core_no_useless_constructor {
+			return c.lint_core_no_useless_constructor(root, abs_path, mut stats)!
+		}
+		core_prefer_destructuring {
+			return c.lint_core_prefer_destructuring(root, abs_path, mut stats)!
+		}
+		core_prefer_promise_reject_errors {
+			return c.lint_core_prefer_promise_reject_errors(root, abs_path, mut stats)!
+		}
+		core_require_await {
+			return c.lint_core_require_await(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
