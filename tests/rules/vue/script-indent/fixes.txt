@@ -28,5 +28,14 @@ tests/rules/vue/script-indent/options/cases.vue:5:1	vue/script-indent	error	Expe
 tests/rules/vue/script-indent/options/cases.vue:6:1	vue/script-indent	error	Expected indentation of 12 spaces but found 8 spaces.	fix	82	90	            	end	6	9
 tests/rules/vue/script-indent/options/cases.vue:7:1	vue/script-indent	error	Expected indentation of 8 spaces but found 4 spaces.	fix	96	100	        	end	7	5
 tests/rules/vue/script-indent/options/cases.vue:8:1	vue/script-indent	error	Expected indentation of 12 spaces but found 8 spaces.	fix	109	117	            	end	8	9
+tests/rules/vue/script-indent/separators/cases.vue:16:1	vue/script-indent	error	Expected indentation of 0 spaces but found 1 space.	fix	189	190		end	16	2
+tests/rules/vue/script-indent/separators/cases.vue:17:1	vue/script-indent	error	Expected indentation of 0 spaces but found 1 space.	fix	223	224		end	17	2
+tests/rules/vue/script-indent/separators/cases.vue:18:1	vue/script-indent	error	Expected indentation of 0 spaces but found 1 space.	fix	245	246		end	18	2
+tests/rules/vue/script-indent/separators/cases.vue:19:1	vue/script-indent	error	Expected indentation of 0 spaces but found 3 spaces.	fix	257	260		end	19	4
+tests/rules/vue/script-indent/separators/cases.vue:20:1	vue/script-indent	error	Expected indentation of 2 spaces but found 3 spaces.	fix	270	273	  	end	20	4
+tests/rules/vue/script-indent/separators/cases.vue:21:1	vue/script-indent	error	Expected indentation of 2 spaces but found 3 spaces.	fix	279	282	  	end	21	4
+tests/rules/vue/script-indent/separators/cases.vue:22:1	vue/script-indent	error	Expected indentation of 0 spaces but found 1 space.	fix	288	289		end	22	2
+tests/rules/vue/script-indent/separators/cases.vue:23:1	vue/script-indent	error	Expected indentation of 0 spaces but found 2 spaces.	fix	292	294		end	23	3
+tests/rules/vue/script-indent/separators/cases.vue:24:1	vue/script-indent	error	Expected indentation of 4 spaces but found 2 spaces.	fix	301	303	    	end	24	3
 tests/rules/vue/script-indent/tab/cases.vue:4:1	vue/script-indent	error	Expected "\\t" character, but found " " character.	fix	44	46	\t	end	4	2
 tests/rules/vue/script-indent/tab/cases.vue:5:1	vue/script-indent	error	Expected indentation of 1 tab but found 2 tabs.	fix	52	54	\t	end	5	3
