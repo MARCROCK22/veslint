@@ -1,0 +1,46 @@
+tests/rules/max-statements/cases.ts:1:8	max-statements	exceed	Function 'many' has too many statements (11). Maximum allowed is 10.
+tests/rules/max-statements/maximum/cases.ts:7:8	max-statements	exceed	Function 'blocks' has too many statements (12). Maximum allowed is 3.
+tests/rules/max-statements/maximum/cases.ts:26:17	max-statements	exceed	Function has too many statements (4). Maximum allowed is 3.
+tests/rules/max-statements/maximum/cases.ts:50:3	max-statements	exceed	Method 'overload' has too many statements (5). Maximum allowed is 3.
+tests/rules/max-statements/svelte/cases.svelte:4:3	max-statements	exceed	Function 'run' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/svelte/cases.svelte:7:23	max-statements	exceed	Arrow function has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/top-level-one/cases.ts:5:3	max-statements	exceed	Function 'inner' has too many statements (2). Maximum allowed is 1.
+tests/rules/max-statements/top-level-one/cases.ts:6:8	max-statements	exceed	Function has too many statements (2). Maximum allowed is 1.
+tests/rules/max-statements/top-level-static/cases.ts:4:22	max-statements	exceed	Arrow function has too many statements (2). Maximum allowed is 1.
+tests/rules/max-statements/top-level/cases.ts:2:8	max-statements	exceed	Function 'flat' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/top-level/cases.ts:7:8	max-statements	exceed	Function 'blocks' has too many statements (12). Maximum allowed is 2.
+tests/rules/max-statements/top-level/cases.ts:26:17	max-statements	exceed	Function has too many statements (4). Maximum allowed is 2.
+tests/rules/max-statements/top-level/cases.ts:43:23	max-statements	exceed	Arrow function has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/top-level/cases.ts:45:3	max-statements	exceed	Method 'field' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/top-level/cases.ts:46:3	max-statements	exceed	Constructor has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/top-level/cases.ts:47:3	max-statements	exceed	Getter 'value' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/top-level/cases.ts:48:3	max-statements	exceed	Static async generator method 'all' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/top-level/cases.ts:50:3	max-statements	exceed	Method 'overload' has too many statements (5). Maximum allowed is 2.
+tests/rules/max-statements/top-level/cases.ts:63:10	max-statements	exceed	Function 'inside' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/top-level/cases.ts:66:16	max-statements	exceed	Function has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:2:8	max-statements	exceed	Function 'flat' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:7:8	max-statements	exceed	Function 'blocks' has too many statements (12). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:26:17	max-statements	exceed	Function has too many statements (4). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:43:23	max-statements	exceed	Arrow function has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:45:3	max-statements	exceed	Method 'field' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:46:3	max-statements	exceed	Constructor has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:47:3	max-statements	exceed	Getter 'value' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:48:3	max-statements	exceed	Static async generator method 'all' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:50:3	max-statements	exceed	Method 'overload' has too many statements (5). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:63:10	max-statements	exceed	Function 'inside' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/two/cases.ts:66:16	max-statements	exceed	Function has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/vue/cases.vue:2:29	max-statements	exceed	Method 'run' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/vue/cases.vue:5:1	max-statements	exceed	Function 'run' has too many statements (3). Maximum allowed is 2.
+tests/rules/max-statements/zero/cases.ts:7:8	max-statements	exceed	Function 'declared' has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:10:16	max-statements	exceed	Function has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:13:8	max-statements	exceed	Async generator function 'generated' has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:18:8	max-statements	exceed	Function 'overloaded' has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:22:45	max-statements	exceed	Async arrow function has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:27:22	max-statements	exceed	Function 'inner' has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:30:24	max-statements	exceed	Function has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:48:3	max-statements	exceed	Static private method #hidden has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:52:3	max-statements	exceed	Static method 'shared' has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:63:13	max-statements	exceed	Function has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:70:3	max-statements	exceed	Getter 'size' has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:79:3	max-statements	exceed	Private getter #x has too many statements (1). Maximum allowed is 0.
+tests/rules/max-statements/zero/cases.ts:106:3	max-statements	exceed	Getter 'g' has too many statements (1). Maximum allowed is 0.

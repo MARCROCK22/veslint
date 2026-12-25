@@ -1,0 +1,9 @@
+tests/rules/max-classes-per-file/cases.ts:2:1	max-classes-per-file	maximumExceeded	File has too many classes (7). Maximum allowed is 1.	end	16	22
+tests/rules/max-classes-per-file/empty/cases.ts:2:1	max-classes-per-file	maximumExceeded	File has too many classes (7). Maximum allowed is 1.	end	16	22
+tests/rules/max-classes-per-file/ignore/cases.ts:2:1	max-classes-per-file	maximumExceeded	File has too many classes (5). Maximum allowed is 1.	end	16	22
+tests/rules/max-classes-per-file/max/cases.ts:2:1	max-classes-per-file	maximumExceeded	File has too many classes (7). Maximum allowed is 6.	end	16	22
+tests/rules/max-classes-per-file/svelte-end/cases.svelte:1:1	max-classes-per-file	maximumExceeded	File has too many classes (2). Maximum allowed is 1.	end	5	9
+tests/rules/max-classes-per-file/svelte-text/cases.svelte:1:1	max-classes-per-file	maximumExceeded	File has too many classes (2). Maximum allowed is 1.	end	8	16
+tests/rules/max-classes-per-file/svelte/cases.svelte:1:1	max-classes-per-file	maximumExceeded	File has too many classes (3). Maximum allowed is 2.	end	10	32
+tests/rules/max-classes-per-file/tsx/cases.tsx:1:1	max-classes-per-file	maximumExceeded	File has too many classes (2). Maximum allowed is 1.	end	5	2
+tests/rules/max-classes-per-file/vue/cases.vue:5:1	max-classes-per-file	maximumExceeded	File has too many classes (2). Maximum allowed is 1.	end	10	28

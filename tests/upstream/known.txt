@@ -1457,3 +1457,7 @@ eslint	no-unsafe-buffer-conversion/i76	its interface Buffer merges with the one 
 veslint	no-unsafe-buffer-conversion/v46	its interface Buffer merges with the one of @types/node, which the fixtures have
 veslint	no-unsafe-buffer-conversion/v52	its interface Buffer merges with the one of @types/node, which the fixtures have
 veslint	no-unsafe-buffer-conversion/i76	its interface Buffer merges with the one of @types/node, which the fixtures have
+# ESLint's max-classes-per-file, accessor-pairs and no-await-in-loop: a disable comment with the name RuleTester gives the
+# rule, globals that typescript-eslint's lib declares again, and an initializer its parser rejects.
+eslint	max-classes-per-file/v3	disables rule-to-test/max-classes-per-file, the name RuleTester gives the rule
+veslint	max-classes-per-file/v3	disables rule-to-test/max-classes-per-file, the name RuleTester gives the rule
