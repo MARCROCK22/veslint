@@ -1,0 +1,7 @@
+a { color: red !important; }
+/* eslint-disable-next-line styles/no-empty-blocks */
+b { }
+c { }
+/* eslint styles/no-important: "error", css/no-empty-blocks: "off", styles/nope: "error" */
+/* eslint-disable-next-line css/no-empty-blocks */
+d { }

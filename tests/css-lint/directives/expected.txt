@@ -1,0 +1,68 @@
+blocks.css:1:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	0	5		end	1	6
+blocks.css:5:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	107	118		end	5	26	warning
+blocks.css:8:1	css/nope	error	Definition for rule 'css/nope' was not found.	end	8	103
+blocks.css:8:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-undef').	fix	251	261		warning
+blocks.css:10:1	css/nope	error	Definition for rule 'css/nope' was not found.	end	10	50
+blocks.css:11:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	374	379		end	11	6
+blocks.css:11:7	eslint	warning	Unused eslint-disable directive (no problems were reported from 'css/no-important').	fix	380	422	 	warning
+blocks.css:12:16	eslint	warning	Unused eslint-disable directive (no problems were reported from 'css/no-important').	fix	461	479		warning
+blocks.css:16:69	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	634	639		end	16	72
+blocks.css:18:12	eslint	warning	Unused eslint-disable directive (no problems were reported from 'css/no-important').	fix	659	701	 	warning
+blocks.css:21:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'css/no-empty-blocks').	fix	806	846	 	warning
+bom.css:2:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	58	63		end	2	6
+crlf.css:3:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	59	64		end	3	6
+crlf.css:4:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'css/no-important').	fix	66	103	 	warning
+enable.css:4:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	86	90		end	4	5
+no-inline.css:1:1	eslint	warning	'/* eslint css/no-important: "error" */' has no effect because you have 'noInlineConfig' setting in your config.	end	1	39	warning
+no-inline.css:2:1	eslint	warning	'/* eslint-disable */' has no effect because you have 'noInlineConfig' setting in your config.	end	2	21	warning
+no-inline.css:3:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	74	85		end	3	26	warning
+no-inline.css:4:1	eslint	warning	'/* eslint-enable */' has no effect because you have 'noInlineConfig' setting in your config.	end	4	20	warning
+no-inline.css:5:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	109	114		end	5	6
+no-inline.css:5:7	eslint	warning	'/* eslint-disable-line css/no-empty-blocks */' has no effect because you have 'noInlineConfig' setting in your config.	end	5	52	warning
+order.css:2:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	2	19
+order.css:2:1	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	2	15
+order.css:2:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(0)'.	end	2	15
+order.css:2:16	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	131	149		end	2	19
+order.css:4:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	4	50
+order.css:4:1	css/selector-complexity	maxSelectors	Exceeded maximum type selector. Only 0 allowed.	end	4	2
+order.css:4:11	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - em.	end	4	14
+order.css:4:11	css/font-family-fallbacks	useFallbackFonts	Use fallback fonts and a generic font last.	end	4	19
+order.css:4:19	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	285	296		end	4	29	warning
+order.css:4:44	css/font-family-fallbacks	useFallbackFonts	Use fallback fonts and a generic font last.	end	4	47
+order.css:4:44	css/no-invalid-properties	invalidPropertyValue	Invalid value '1px' for property 'font-family'. Expected [ <family-name> | <generic-family> ]#.	end	4	47
+order.css:5:1	css/use-layers	missingImportLayer	Expected import to be within a layer.	end	5	9
+rules.css:2:1	eslint	error	Rule "css/no-important" is already configured by another configuration comment in the preceding code. This configuration is ignored.	end	2	37
+rules.css:3:1	css/selector-complexity	error	Inline configuration for rule "css/selector-complexity" is invalid:\n\tValue "none" should be integer.\n	end	3	46
+rules.css:4:1	css/use-layers	error	Inline configuration for rule "css/use-layers" is invalid:\n\tValue {"allowUnnamedLayers":false,"requireImportLayers":true,"layerNamePattern":"","nope":true} should NOT have additional properties.\n\t\tUnexpected property "nope". Expected properties: "allowUnnamedLayers", "requireImportLayers", "layerNamePattern".\n	end	4	57
+rules.css:5:1	css/no-duplicate-imports	error	Inline configuration for rule "css/no-duplicate-imports" is invalid:\n\tValue [1] should NOT have more than 0 items.\n	end	5	52
+rules.css:6:1	css/no-invalid-properties	error	Inline configuration for rule "css/no-invalid-properties" is invalid:\n\tExpected severity of "off", 0, "warn", 1, "error", or 2. You passed "3".\n	end	6	42
+rules.css:7:1	css/unknown	error	Definition for rule 'css/unknown' was not found.	end	7	34
+rules.css:8:1	unknown/rule	error	Definition for rule 'unknown/rule' was not found.	end	8	63
+rules.css:8:1	nope	error	Definition for rule 'nope' was not found.	end	8	63
+rules.css:9:1	@typescript-eslint/no-explicit-any	error	Definition for rule '@typescript-eslint/no-explicit-any' was not found.	end	9	57
+rules.css:12:1	eslint	fatal	Failed to parse JSON from '"css/font-family-fallbacks": 2,,': Expected double-quoted property name in JSON at position 32 (line 1 column 33)	end	12	44
+rules.css:19:32	css/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - em.	end	19	35
+rules.css:19:48	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	854	865		end	19	58
+rules.css:20:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(0)'.	end	20	15
+rules.css:20:18	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'block-size' instead of 'height'.	suggestion	replaceWithLogicalProperty	Replace 'height' with logical property 'block-size'.	886	892	block-size	end	20	29	warning
+rules.css:20:31	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	899	904	inline-size	end	20	41	warning
+rules.css:20:38	css/prefer-logical-properties	notLogicalUnit	Expected logical unit 'vi' instead of 'vw'.	suggestion	replaceWithLogicalUnit	Replace 'vw' with logical unit 'vi'.	906	909	1vi	end	20	41	warning
+rules.css:20:43	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inset-inline-start' instead of 'left'.	suggestion	replaceWithLogicalProperty	Replace 'left' with logical property 'inset-inline-start'.	911	915	inset-inline-start	end	20	50	warning
+unused-error.css:1:1	eslint	error	Unused eslint-disable directive (no problems were reported from 'css/no-important').	fix	18	36	
+unused-error.css:4:18	eslint	error	Unused eslint-disable directive (no problems were reported).	fix	119	144	 
+unused-error.css:5:1	eslint	error	Unused eslint-disable directive (no problems were reported from 'css/no-empty-blocks').	fix	145	202	 
+unused-inline.css:1:1	eslint	error	Unused inline config ('css/no-empty-blocks' is already configured to 'error').	end	1	42
+unused-inline.css:3:1	eslint	error	Unused inline config ('css/relative-font-units' is already configured to 'off').	end	3	72
+unused-inline.css:4:1	eslint	error	Unused inline config ('css/use-layers' is not enabled so can't be turned off).	end	4	56
+unused-inline.css:4:1	eslint	error	Rule "css/no-important" is already configured by another configuration comment in the preceding code. This configuration is ignored.	end	4	56
+unused-off.css:2:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	38	43		end	2	6
+upstream.css:2:1	css/no-duplicate-selectors	error	Definition for rule 'css/no-duplicate-selectors' was not found.	end	2	47
+upstream.css:3:11	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	74	86		end	3	13
+upstream.css:5:1	css/no-duplicate-selectors	error	Definition for rule 'css/no-duplicate-selectors' was not found.	end	5	59
+upstream.css:6:1	eslint	warning	Unused eslint-enable directive (no matching eslint-disable directives were found).	fix	147	166	 	warning
+upstream.css:9:1	eslint	fatal	Failed to parse JSON from '"css/no-duplicate-selectors": [error': Unexpected token 'e', ..."ectors": [error}" is not valid JSON	end	9	48
+upstream.css:10:1	eslint	fatal	Failed to parse JSON from '"css/no-duplicate-selectors": [1, { "allow": ["foo"] ]': Expected ',' or '}' after property value in JSON at position 54 (line 1 column 55)	end	10	62
+upstream.css:12:1	css/no-duplicate-selectors	error	Definition for rule 'css/no-duplicate-selectors' was not found.	end	12	58
+upstream.css:14:1	css/no-duplicate-selectors	error	Definition for rule 'css/no-duplicate-selectors' was not found.	end	14	64
+upstream.css:17:1	eslint	error	eslint-disable-line comment should not span multiple lines.	end	18	3
+upstream.css:23:1	css/no-empty	error	Definition for rule 'css/no-empty' was not found.	end	23	31

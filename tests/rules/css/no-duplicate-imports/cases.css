@@ -1,0 +1,19 @@
+@import url("a.css");
+@import "a.css";
+@import url(a.css);
+@import 'a.css' layer(base);
+@import "a.css" screen;
+@IMPORT "a.css";
+@import "b.css" layer(x) supports(display: grid) print;
+@import "b.css" layer(y);
+@import "./a.css";
+@import "A.css";
+@import url("c.css"); @import url("c.css"); @import "c.css";
+@import "d.css"
+;
+@import   url(  "d.css"  )  ;
+@import "\61.css";
+/* é😀 */ @import "é.css"; @import "é.css";
+@import "e.css";
+/* @import "e.css"; */
+a { color: red; }

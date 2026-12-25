@@ -6,7 +6,8 @@
 // read as a Vue project reads it: vue-eslint-parser 10.5.1 with typescript-eslint's parser and
 // eslint-plugin-vue 10.14.0's processor (build/upstream/vue-deps); a .svelte file as a Svelte project
 // reads it: svelte-eslint-parser 1.13.0 with typescript-eslint's parser and eslint-plugin-svelte
-// 3.24.1's processor (build/upstream/svelte-deps).
+// 3.24.1's processor (build/upstream/svelte-deps). The rules of @eslint/css (`css/*`) have cases.css
+// files, in the language css/css (build/upstream/css-deps).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -22,6 +23,7 @@ import './svelte/typescript6.mjs';
 import { importX } from './import_x_plugin.mjs';
 // eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y (build/upstream/react-plugins).
 import { reactPlugins } from './react_plugins.mjs';
+import css from '../../build/upstream/css-deps/node_modules/@eslint/css/dist/index.js';
 
 const { plugin: seyfert } = createRequire(import.meta.url)(
   '../../build/upstream/seyfert/node_modules/@slipher/eslint-plugin',
@@ -35,7 +37,7 @@ const eslintComments = createRequire(import.meta.url)('../../build/upstream/plug
 const promise = createRequire(import.meta.url)('../../build/upstream/plugins-new/node_modules/eslint-plugin-promise');
 // eslint-plugin-regexp 3.3.3 (build/upstream/plugins-new, tests/upstream/README.md).
 const regexp = createRequire(import.meta.url)('../../build/upstream/plugins-new/node_modules/eslint-plugin-regexp');
-const plugins = { '@typescript-eslint': tseslint.plugin, '@stylistic': stylistic, perfectionist, marcrock, promise, regexp, seyfert, unicorn, vue, svelte, '@eslint-community/eslint-comments': eslintComments, 'import-x': importX, ...reactPlugins };
+const plugins = { css, '@typescript-eslint': tseslint.plugin, '@stylistic': stylistic, perfectionist, marcrock, promise, regexp, seyfert, unicorn, vue, svelte, '@eslint-community/eslint-comments': eslintComments, 'import-x': importX, ...reactPlugins };
 
 // The directory of a rule is the one with an expected.txt, and its path is the rule's id
 // (`@typescript-eslint/await-thenable`); the files of the packages in a node_modules do not count.
@@ -45,7 +47,10 @@ const ported = fs
   .map(file => path.dirname(file))
   .sort();
 
-const withDefaults = ported.flatMap(rule => [
+const withCss = ported
+  .filter(rule => rule.startsWith('css/'))
+  .map(rule => ({ files: [`**/rules/${rule}/**/cases.css`], plugins, language: 'css/css', rules: { [rule]: 'error' } }));
+const withDefaults = ported.filter(rule => !rule.startsWith('css/')).flatMap(rule => [
   {
     files: [`**/rules/${rule}/**/cases.ts`, `**/rules/${rule}/**/cases.tsx`],
     languageOptions: {
@@ -90,7 +95,7 @@ const withOptions = ported.flatMap(rule =>
     .readdirSync(path.join(import.meta.dirname, rule), { recursive: true })
     .filter(file => path.basename(file) === 'options.json')
     .map(file => ({
-      files: [`**/rules/${rule}/${path.dirname(file)}/cases.ts`, `**/rules/${rule}/${path.dirname(file)}/cases.tsx`, `**/rules/${rule}/${path.dirname(file)}/cases.vue`, `**/rules/${rule}/${path.dirname(file)}/cases.svelte`],
+      files: [`**/rules/${rule}/${path.dirname(file)}/cases.ts`, `**/rules/${rule}/${path.dirname(file)}/cases.tsx`, `**/rules/${rule}/${path.dirname(file)}/cases.vue`, `**/rules/${rule}/${path.dirname(file)}/cases.svelte`, `**/rules/${rule}/${path.dirname(file)}/cases.css`],
       rules: {
         [rule]: [
           'error',
@@ -100,4 +105,4 @@ const withOptions = ported.flatMap(rule =>
     })),
 );
 
-export default [...withDefaults, ...withOptions];
+export default [...withDefaults, ...withCss, ...withOptions];

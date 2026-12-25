@@ -1,0 +1,8 @@
+a { my-size: 1px; my-size: 1x; my-size: auto; my-size: 3x; color: brand; color: red; color: nope; gone: 1; }
+a { width: 1zz; width: 1em; width: mine; width: other; width: inherit; }
+@my-rule x { size: 1px; name: x; other: 1; size: red; }
+@my-rule { size: 1px; }
+@my-rule 1px { }
+@bare; @bare x; @bare { x: 1 }
+@media print { a { color: red } }
+@font-face { font-family: x; shade: light; shade: blue; }

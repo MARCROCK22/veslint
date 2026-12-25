@@ -1,0 +1,39 @@
+{
+  "rules": {
+    "no-debugger": "error",
+    "css/no-important": "error"
+  },
+  "ignores": [
+    "skipped/**"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "theme/*.css"
+      ],
+      "rules": {
+        "css/no-important": "off",
+        "css/use-layers": [
+          "warn",
+          {
+            "allowUnnamedLayers": true
+          }
+        ]
+      },
+      "languageOptions": {
+        "tolerant": true
+      },
+      "linterOptions": {
+        "reportUnusedInlineConfigs": "warn"
+      }
+    },
+    {
+      "files": [
+        "off/*.css"
+      ],
+      "rules": {
+        "css/no-important": "off"
+      }
+    }
+  ]
+}

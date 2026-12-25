@@ -1,0 +1,15 @@
+@charset "utf-8";
+@import "a.css";
+@charset "utf-8";
+@layer base, theme;
+@import "b.css";
+@layer other { a { color: red } }
+@import "c.css";
+@namespace svg url(http://www.w3.org/2000/svg);
+@import "d.css";
+@namespace url(http://www.w3.org/1999/xhtml);
+a { color: red }
+@import "e.css";
+@namespace x url(y);
+@IMPORT "f.css";
+@media print { @import "g.css"; }

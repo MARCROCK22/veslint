@@ -1260,6 +1260,21 @@ pub const unicorn_require_css_escape = 'unicorn/require-css-escape'
 pub const unicorn_no_invalid_boolean_attribute_value = 'unicorn/no-invalid-boolean-attribute-value'
 pub const unicorn_no_unsafe_dom_html = 'unicorn/no-unsafe-dom-html'
 pub const unicorn_prefer_keyboard_event_key = 'unicorn/prefer-keyboard-event-key'
+pub const css_font_family_fallbacks = 'css/font-family-fallbacks'
+pub const css_no_duplicate_imports = 'css/no-duplicate-imports'
+pub const css_no_duplicate_keyframe_selectors = 'css/no-duplicate-keyframe-selectors'
+pub const css_no_empty_blocks = 'css/no-empty-blocks'
+pub const css_no_important = 'css/no-important'
+pub const css_no_invalid_at_rule_placement = 'css/no-invalid-at-rule-placement'
+pub const css_no_invalid_at_rules = 'css/no-invalid-at-rules'
+pub const css_no_invalid_named_grid_areas = 'css/no-invalid-named-grid-areas'
+pub const css_no_invalid_properties = 'css/no-invalid-properties'
+pub const css_no_unmatchable_selectors = 'css/no-unmatchable-selectors'
+pub const css_prefer_logical_properties = 'css/prefer-logical-properties'
+pub const css_relative_font_units = 'css/relative-font-units'
+pub const css_selector_complexity = 'css/selector-complexity'
+pub const css_use_baseline = 'css/use-baseline'
+pub const css_use_layers = 'css/use-layers'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1664,7 +1679,12 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_classlist_toggle, unicorn_no_incorrect_query_selector,
 	unicorn_no_selector_as_dom_name, unicorn_no_invalid_dom_token, unicorn_require_css_escape,
 	unicorn_no_invalid_boolean_attribute_value, unicorn_no_unsafe_dom_html,
-	unicorn_prefer_keyboard_event_key]
+	unicorn_prefer_keyboard_event_key,
+	css_font_family_fallbacks, css_no_duplicate_imports, css_no_duplicate_keyframe_selectors,
+	css_no_empty_blocks, css_no_important, css_no_invalid_at_rule_placement, css_no_invalid_at_rules,
+	css_no_invalid_named_grid_areas, css_no_invalid_properties, css_no_unmatchable_selectors,
+	css_prefer_logical_properties, css_relative_font_units, css_selector_complexity, css_use_baseline,
+	css_use_layers]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2017,7 +2037,12 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods,
 	unicorn_prefer_dom_node_remove, unicorn_prefer_query_selector, unicorn_prefer_scoped_selector,
 	unicorn_prefer_classlist_toggle, unicorn_no_incorrect_query_selector,
-	unicorn_no_selector_as_dom_name, unicorn_require_css_escape, unicorn_no_unsafe_dom_html]
+	unicorn_no_selector_as_dom_name, unicorn_require_css_escape, unicorn_no_unsafe_dom_html,
+	css_font_family_fallbacks, css_no_duplicate_imports, css_no_duplicate_keyframe_selectors,
+	css_no_empty_blocks, css_no_important, css_no_invalid_at_rule_placement, css_no_invalid_at_rules,
+	css_no_invalid_named_grid_areas, css_no_invalid_properties, css_no_unmatchable_selectors,
+	css_prefer_logical_properties, css_relative_font_units, css_selector_complexity, css_use_baseline,
+	css_use_layers]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3285,6 +3310,21 @@ pub const default_options = {
 	unicorn_no_invalid_boolean_attribute_value:             '[]'
 	unicorn_no_unsafe_dom_html:                             '[]'
 	unicorn_prefer_keyboard_event_key:                      '[]'
+	css_font_family_fallbacks:                              '[]'
+	css_no_duplicate_imports:                               '[]'
+	css_no_duplicate_keyframe_selectors:                    '[]'
+	css_no_empty_blocks:                                    '[]'
+	css_no_important:                                       '[]'
+	css_no_invalid_at_rule_placement:                       '[]'
+	css_no_invalid_at_rules:                                '[]'
+	css_no_invalid_named_grid_areas:                        '[]'
+	css_no_invalid_properties:                              '[{"allowUnknownVariables":false}]'
+	css_no_unmatchable_selectors:                           '[]'
+	css_prefer_logical_properties:                          '[{"allowProperties":[],"allowUnits":[]}]'
+	css_relative_font_units:                                '[{"allowUnits":["rem"]}]'
+	css_selector_complexity:                                '[{"maxIds":1.7976931348623157e+308,"maxClasses":1.7976931348623157e+308,"maxTypes":1.7976931348623157e+308,"maxAttributes":1.7976931348623157e+308,"maxPseudoClasses":1.7976931348623157e+308,"maxUniversals":1.7976931348623157e+308,"maxCompounds":1.7976931348623157e+308,"maxCombinators":1.7976931348623157e+308,"disallowCombinators":[],"disallowPseudoClasses":[],"disallowPseudoElements":[],"disallowAttributes":[],"disallowAttributeMatchers":[]}]'
+	css_use_baseline:                                       '[{"available":"widely","allowAtRules":[],"allowFunctions":[],"allowMediaConditions":[],"allowProperties":[],"allowPropertyValues":{},"allowSelectors":[],"allowUnits":[]}]'
+	css_use_layers:                                         '[{"allowUnnamedLayers":false,"requireImportLayers":true,"layerNamePattern":""}]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3333,6 +3373,9 @@ pub:
 	// The fix of a .svelte file's report is already at offsets of the file and not of the lint code
 	// (svelte_merge_fixes: it goes from the script to the template).
 	fix_in_file bool
+	// The id of the rule in ESLint's lines, when the configuration has another name for its plugin
+	// (CssOptions.plugin).
+	listed_id string
 }
 
 // problem_rule is the `rule` of the problems ESLint reports without a rule (`ruleId: null`).
@@ -3404,6 +3447,8 @@ pub:
 	// configurations (TypeSource implicit) have a program when a rule needs types.
 	program_ast bool
 	no_program  bool
+	// css is what the configuration says of a .css file.
+	css CssOptions
 pub mut:
 	// program_directory is the current directory of ESLint's program, which `from: "file"` type
 	// specifiers are relative to, when it is not the directory of the tsconfig (see specifiers.v).
@@ -3438,7 +3483,12 @@ pub fn (f &Finding) eslint_id() string {
 	if f.text != '' {
 		return if f.rule == problem_rule { '' } else { f.rule }
 	}
-	return f.rule
+	return f.listed_rule()
+}
+
+// listed_rule is the name of the rule where a finding is printed.
+pub fn (f &Finding) listed_rule() string {
+	return if f.listed_id == '' { f.rule } else { f.listed_id }
 }
 
 // Fix is ESLint's fix of a report: the bytes [start, end) of the source become `text`. A rule that
@@ -4749,6 +4799,21 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_invalid_boolean_attribute_value { udba_messages }
 		unicorn_no_unsafe_dom_html { uduh_messages }
 		unicorn_prefer_keyboard_event_key { udke_messages }
+		css_font_family_fallbacks { css_fff_messages }
+		css_no_duplicate_imports { css_ndi_messages }
+		css_no_duplicate_keyframe_selectors { css_ndk_messages }
+		css_no_empty_blocks { css_neb_messages }
+		css_no_important { css_ni_messages }
+		css_no_invalid_at_rule_placement { css_narp_messages }
+		css_no_invalid_at_rules { css_nia_messages }
+		css_no_invalid_named_grid_areas { css_nga_messages }
+		css_no_invalid_properties { css_nip_messages }
+		css_no_unmatchable_selectors { css_nus_messages }
+		css_prefer_logical_properties { css_plp_messages }
+		css_relative_font_units { css_rfu_messages }
+		css_selector_complexity { css_sc_messages }
+		css_use_baseline { css_ub_messages }
+		css_use_layers { css_ul_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -5150,7 +5215,7 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		findings = c.svelte_move_findings(c.svelte_drop_wrapper_function_findings(root, findings))
 	}
 	findings = sort_rule_findings(findings, config.places, inline.added)
-	findings = c.apply_disable_directives(findings, inline, config)
+	findings = apply_disable_directives(c.src, findings, inline, config)
 	// The template's directive comments of a .vue file: the postprocess of eslint-plugin-vue's
 	// processor, with its rule on (vue_comment_directive.v).
 	if c.is_vue() {
@@ -5180,6 +5245,15 @@ pub fn rule_places(section map[string]json2.Any) map[string]int {
 	return first_indexes(section.keys())
 }
 
+// rule_place is the place of a rule in the order ESLint runs them: the one of the configuration, then
+// the one its comments add it in; without a configuration, the one of `names`.
+fn rule_place(rule string, places map[string]int, added []string) int {
+	return places[rule] or {
+		at := added.index(rule)
+		places.len + if at >= 0 { at } else { added.len + (rule_order[rule] or { -1 }) }
+	}
+}
+
 // sort_rule_findings orders the findings of several rules: by position, by the order in which the
 // rules report in ESLint and, within a rule, in the order the rule gave them, as ESLint keeps the
 // order of the reports at one position (switch-exhaustiveness-check reports a missing case before a
@@ -5190,10 +5264,7 @@ pub fn rule_places(section map[string]json2.Any) map[string]int {
 fn sort_rule_findings(findings []Finding, places map[string]int, added []string) []Finding {
 	mut ranks := []int{cap: findings.len}
 	for f in findings {
-		place := places[f.rule] or {
-			at := added.index(f.rule)
-			places.len + if at >= 0 { at } else { added.len + (rule_order[f.rule] or { -1 }) }
-		}
+		place := rule_place(f.rule, places, added)
 		phase := if f.rule == import_x_no_unused_modules && f.message_id == 'unused' {
 			unused_export_phase
 		} else {
@@ -8861,7 +8932,13 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		unicorn_prefer_keyboard_event_key {
 			return c.lint_unicorn_prefer_keyboard_event_key(root, abs_path, mut stats)!
 		}
-		else { return error('unknown rule: ${rule}') }
+		else {
+			// The rules of @eslint/css run on the .css files (css_file.v).
+			if is_css_rule(rule) {
+				return []Finding{}
+			}
+			return error('unknown rule: ${rule}')
+		}
 	}
 }
 
