@@ -432,6 +432,9 @@ const UNICORN_DOM_TESTS = new Set([
   'no-invalid-dom-token',
   'prefer-dom-node-replace-children',
   'prefer-modern-dom-apis',
+  'prefer-observer-apis',
+  'prefer-path2d',
+  'require-post-message-target-origin',
 ]);
 
 function normalize(run, raw, kind, index, prefix, source) {
