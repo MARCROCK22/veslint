@@ -3,7 +3,7 @@ module rules
 import codepath
 import estree
 import jsregexp
-import treesitter { node_kind, node_parent }
+import treesitter { node_parent }
 
 // The rules ported on ESLint's own structures read the file as typescript-estree gives it (the
 // estree module, checked against typescript-estree) and, for the ones that listen to code path
@@ -88,7 +88,8 @@ fn (mut c Checker) reset_es_file() {
 // es_index_of is the ESTree node a tree-sitter node of the file was converted to (the innermost
 // one when several share it, as a ChainExpression and its member expression), for the helpers
 // ported on tree-sitter's tree (the ReferenceTracker, the scope tree) that the rules on the ESTree
-// use; none if it has none.
+// use; none if it has none. Parentheses are not nodes in ESTree: theirs is that of the expression in
+// them (the initializer of `const a = (b)`).
 fn (mut c Checker) es_index_of(t &estree.EsTree, n C.vt_node) ?int {
 	if c.file_es_by_ts.len == 0 {
 		for i, node in t.nodes {
@@ -106,11 +107,8 @@ fn (mut c Checker) es_index_of(t &estree.EsTree, n C.vt_node) ?int {
 			c.file_es_by_ts[key] = i
 		}
 	}
-	return c.file_es_by_ts[node_key(n)] or {
-		// Parentheses are converted to what they contain.
-		if node_kind(n) != 'parenthesized_expression' {
-			return none
-		}
-		return c.file_es_by_ts[node_key(unwrap_parens(n))] or { return none }
+	if index := c.file_es_by_ts[node_key(n)] {
+		return index
 	}
+	return c.file_es_by_ts[node_key(unwrap_parens(n))] or { return none }
 }

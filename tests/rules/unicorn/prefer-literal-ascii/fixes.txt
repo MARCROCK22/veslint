@@ -1,0 +1,33 @@
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:4:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	203	233	'ABCD'	end	4	49
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:5:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	253	269	'it\\'s "'	end	5	35
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:6:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	289	305	"it's \\""	end	6	35
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:7:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	325	346	'\\\\ \\\\ \\\\n'	end	7	40
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:8:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	end	8	27
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:9:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	394	402	'\\0a'	end	9	27
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:10:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	422	430	'\\\\1'	end	10	27
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:12:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	479	510	' ~\\x7F\\x1f\\xA0\\u{1F984}'	end	12	50
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:13:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	531	536	A 	end	13	27
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:13:31	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	543	549	B	end	13	39
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:14:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	571	591	\\` \\${name} $	end	14	41
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:15:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	613	640	a\\x20\nb \\x20\t\\u0020\nc 	end	17	9
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:18:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	662	670	  end	end	18	29
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:19:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	692	700	\\\\\\`	end	19	29
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:20:30	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	732	738	'A'	end	20	36
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:21:18	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	759	765	'A'	end	21	24
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:21:27	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	769	773	B	end	21	33
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:21:36	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	end	21	42
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:21:45	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	787	791	C	end	21	52
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:21:58	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	800	804	\\\\	end	21	64
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:22:21	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	827	833	'A'	end	22	27
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:22:33	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	839	845	'B'	end	22	39
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:23:22	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	874	880	'A'	end	23	28
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:25:19	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	927	940	'éA🦄B'	end	25	32
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:27:3	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	end	27	9
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:28:3	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	976	982	'B'	end	28	9
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:29:10	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	1003	1009	'C'	end	29	16
+tests/rules/unicorn/prefer-literal-ascii/cases.ts:31:1	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	1013	1019	'D'	end	31	7
+tests/rules/unicorn/prefer-literal-ascii/directives/cases.ts:2:1	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	end	2	7
+tests/rules/unicorn/prefer-literal-ascii/directives/cases.ts:3:1	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	end	3	16
+tests/rules/unicorn/prefer-literal-ascii/jsx/cases.tsx:3:40	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	149	155	'A'	end	3	46
+tests/rules/unicorn/prefer-literal-ascii/jsx/cases.tsx:3:56	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	166	170	A	end	3	62
+tests/rules/unicorn/prefer-literal-ascii/jsx/cases.tsx:3:70	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	179	185	"A"	end	3	76
