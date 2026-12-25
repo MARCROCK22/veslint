@@ -101,7 +101,7 @@ fn (c &Checker) un_parentheses(t &estree.EsTree, tokens &SourceTokens, node int)
 	mut syntax := ?SourceToken(none)
 	for {
 		before := tokens.before(head, false) or { break }
-		if !c.token_is(before, '(') {
+		if !c.token_is(before, '(') || c.un_is_svelte_wrapper_paren(before.start, head, tail) {
 			break
 		}
 		after := tokens.after(tail, false) or { break }
@@ -125,6 +125,17 @@ fn (c &Checker) un_parentheses(t &estree.EsTree, tokens &SourceTokens, node int)
 	mut out := opening.reverse()
 	out << closing
 	return out
+}
+
+// un_is_svelte_wrapper_paren is whether the `(` is only of the lint code, which writes an expression
+// of a Svelte template as `(expression);`: the file has no parentheses around what [head, tail) is.
+fn (c &Checker) un_is_svelte_wrapper_paren(paren int, head int, tail int) bool {
+	if !c.is_svelte() || c.svelte.doc.lint_to_file(paren, false) >= 0 {
+		return false
+	}
+	before := c.sv_token_before(c.svelte.doc.lint_to_file(head, false), false) or { return true }
+	after := c.sv_token_after(c.svelte.doc.lint_to_file(tail, true), false) or { return true }
+	return !sv_is_punctuator(before, '(') || !sv_is_punctuator(after, ')')
 }
 
 // un_is_parenthesized ports isParenthesized of unicorn's utils/parentheses.
