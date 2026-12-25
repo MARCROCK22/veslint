@@ -1428,3 +1428,11 @@ eslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc c
 eslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+# unicorn/no-unsafe-buffer-conversion: the cases that declare their own `interface Buffer` in the default project, where the
+# fixtures have @types/node (unicorn's repository gives its tests none): the declaration adds to Node's Buffer, a Uint8Array.
+eslint	no-unsafe-buffer-conversion/v46	its interface Buffer merges with the one of @types/node, which the fixtures have
+eslint	no-unsafe-buffer-conversion/v52	its interface Buffer merges with the one of @types/node, which the fixtures have
+eslint	no-unsafe-buffer-conversion/i76	its interface Buffer merges with the one of @types/node, which the fixtures have
+veslint	no-unsafe-buffer-conversion/v46	its interface Buffer merges with the one of @types/node, which the fixtures have
+veslint	no-unsafe-buffer-conversion/v52	its interface Buffer merges with the one of @types/node, which the fixtures have
+veslint	no-unsafe-buffer-conversion/i76	its interface Buffer merges with the one of @types/node, which the fixtures have
