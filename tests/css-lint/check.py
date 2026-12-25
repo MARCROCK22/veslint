@@ -70,7 +70,7 @@ def ended(code, stderr):
 # Each project as `eslint .` and `veslint .` lint it: the problems, their order, positions, fixes and
 # suggestions.
 told = json.loads(read('notices.json'))
-for project in ['issue', 'languages', 'nested', 'directives', 'errors', 'options', 'json', 'shared', 'other']:
+for project in ['issue', 'languages', 'nested', 'directives', 'errors', 'options', 'json', 'shared', 'other', 'extensions']:
     expected = read(project, 'expected.txt').split('\n')[:-1]
     args = ['--config', 'rules.json'] if project == 'json' else []
     stdout, stderr, code = run([*args, '--fixes', '.'], os.path.join(here, project))

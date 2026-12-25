@@ -1,0 +1,12 @@
+/* eslint-disable */
+a { color: red; }
+/* eslint-enable */
+b { color: red; } /* eslint-disable-line */
+c { color: red; } /* eslint-disable-line css/no-important, css/no-important */
+/* eslint-disable-next-line css/no-important -- a reason */
+d { color: red; }
+/* eslint-disable css/no-empty-blocks,
+   @eslint-community/eslint-comments/no-unused-disable */
+e { color: red; }
+/* eslint-enable css/no-empty-blocks */
+/* eslint-disable */

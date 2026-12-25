@@ -27,7 +27,7 @@ eslint_lines() {
 	fi
 	python3 "$ROOT/tests/eslint_lines.py" fixes < "$TMP/eslint.json" | LC_ALL=C sort -s -t: -k1,1
 }
-for project in issue languages nested directives errors options json shared other; do
+for project in issue languages nested directives errors options json shared other extensions; do
 	(cd "$project" && eslint_lines .) > "$TMP/lines"
 	mv "$TMP/lines" "$project/expected.txt"
 	echo "$project: $(wc -l < "$project/expected.txt") lines"
