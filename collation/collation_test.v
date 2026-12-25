@@ -263,11 +263,11 @@ fn chosen_locale(locales []string) string {
 	}
 	mut tags := []LocaleTag{}
 	for locale in locales {
-		tags << locale_tag(locale) or { panic(err) }
+		tags << locale_tag(locale) or { panic(locale) }
 	}
 	resolved := resolve(tags)
 	// Node says `default` too of the type that is the one of the locale without it.
-	plain := resolve([locale_tag(resolved.locale) or { panic(err) }])
+	plain := resolve([locale_tag(resolved.locale) or { panic(resolved.locale) }])
 	kind := if resolved.tailoring == plain.tailoring { 'default' } else { resolved.collation }
 	case_first := match collator.case_first {
 		.off { 'false' }
@@ -285,18 +285,18 @@ fn test_the_default_locale() {
 
 fn test_the_error_of_a_locale() {
 	for locales, message in {
-		'':              'Incorrect locale information provided'
-		'e':             'Incorrect locale information provided'
-		'en_US':         'Incorrect locale information provided'
-		'en,not a one':  'Incorrect locale information provided'
-		'de--x':         'Incorrect locale information provided'
+		'':               'Incorrect locale information provided'
+		'e':              'Incorrect locale information provided'
+		'en_US':          'Incorrect locale information provided'
+		'en,not a one':   'Incorrect locale information provided'
+		'de--x':          'Incorrect locale information provided'
 		'de-latn-de-abc': 'Incorrect locale information provided'
-		'de-':           'Invalid language tag: de-'
-		'en-US-':        'Invalid language tag: en-us-'
-		'de-DE,DE-u':    'Invalid language tag: de-u'
-		'de-1996-1996':  'Invalid language tag: de-1996-1996'
-		'de-X-é':        'Invalid language tag: de-X-Ã©'
-		'de-x-a':        ''
+		'de-':            'Invalid language tag: de-'
+		'en-US-':         'Invalid language tag: en-us-'
+		'de-DE,DE-u':     'Invalid language tag: de-u'
+		'de-1996-1996':   'Invalid language tag: de-1996-1996'
+		'de-X-é':         'Invalid language tag: de-X-Ã©'
+		'de-x-a':         ''
 	} {
 		assert new_collator(locales.split(',')).range_error == message, locales
 	}

@@ -7,9 +7,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 dir=$(mkdir -p "$1" && cd "$1" && pwd)
 release=https://github.com/unicode-org/icu/releases/download/release-78.3
-curl -sfL "$release/icu4c-78.3-Ubuntu22.04-x64.tgz" | tar -xz -C "$dir"
-curl -sfL "$release/icu4c-78.3-sources.tgz" | tar -xz -C "$dir"
-curl -sfL -o "$dir/metadata.txt" https://raw.githubusercontent.com/unicode-org/icu/release-78.3/icu4c/source/data/misc/metadata.txt
+curl -sSfL --retry 5 --retry-all-errors "$release/icu4c-78.3-Ubuntu22.04-x64.tgz" | tar -xz -C "$dir"
+curl -sSfL --retry 5 --retry-all-errors "$release/icu4c-78.3-sources.tgz" | tar -xz -C "$dir"
+curl -sSfL --retry 5 --retry-all-errors -o "$dir/metadata.txt" https://raw.githubusercontent.com/unicode-org/icu/release-78.3/icu4c/source/data/misc/metadata.txt
 libraries=$(dirname "$(find "$dir" -name 'libicui18n.so.78' | head -1)")
 source=$dir/icu/source
 cp "$source/data/unidata/FractionalUCA.txt" "$dir"

@@ -541,7 +541,9 @@ fn make_collator(locales []string) &Collator {
 		'upper' { CaseFirst.upper }
 		'lower' { CaseFirst.lower }
 		'false' { CaseFirst.off }
-		else { if options & 0x300 == 0x300 { CaseFirst.upper } else { CaseFirst.off } }
+		else {
+			if options & 0x300 == 0x300 { CaseFirst.upper } else { CaseFirst.off }
+		}
 	}
 	if isnil(own) && !resolved.numeric && case_first == .off {
 		return root_collator
