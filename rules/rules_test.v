@@ -528,9 +528,10 @@ fn test_gitignore_matches_the_ignore_package() {
 // ---- html_attribute_test.v ----
 
 // The cases come from tools/gen_html_entities.mjs: inputs with what decodeHTMLAttribute of the
-// `entities` package gives for them (tests/html_attribute_cases.json).
+// `entities` package gives for them and, when it gives something else, decodeHTML
+// (tests/html_attribute_cases.json).
 
-fn test_html_decode_attribute_matches_entities() {
+fn test_html_decode_matches_entities() {
 	raw := os.read_file(os.join_path(@VMODROOT, 'tests', 'html_attribute_cases.json')) or {
 		panic(err)
 	}
@@ -543,9 +544,14 @@ fn test_html_decode_attribute_matches_entities() {
 		if got != values[1].str() {
 			failures << '${json2.encode(values[0].str())}: ${json2.encode(got)}, entities ${json2.encode(values[1].str())}'
 		}
+		text := html_decode_text(values[0].str())
+		if text != values.last().str() {
+			failures << 'text ${json2.encode(values[0].str())}: ${json2.encode(text)}, entities ${json2.encode(values.last().str())}'
+		}
 	}
 	assert failures == []
 	assert cases.len > 20000
+	assert cases.any(it.as_array().len == 3)
 }
 
 // ---- js_math_test.v ----
