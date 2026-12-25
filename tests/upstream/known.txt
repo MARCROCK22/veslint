@@ -615,6 +615,10 @@ veslint	prefer-default-parameters/r30/i2	a JavaScript file with the types in JSD
 # its program, and both tools give the fix the test of the plugin has.
 eslint	prefer-default-parameters/r8/i52	recorded without types; the fixtures have them, and the problem has the fix of the plugin's test
 veslint	prefer-default-parameters/r8/i52	recorded without types; the fixtures have them, and the problem has the fix of the plugin's test
+# no-useless-spread: the disable comment of this case names `rule-to-test/no-useless-spread`, the name RuleTester gives the
+# rule. ESLint also reports that it has no definition; veslint without a list of plugins takes the rules of a plugin it
+# does not know as defined. The problem of the rule is the same in both.
+veslint	no-useless-spread/r0/v24	disables rule-to-test/no-useless-spread, the name RuleTester gives the rule
 # no-whitespace-before-property: JavaScript cases with a decimal with leading zeros or a legacy octal literal, which
 # typescript-eslint's parser rejects, and TypeScript's parser in veslint too.
 eslint	no-whitespace-before-property._js_/i82	typescript-eslint's parser: Decimals with leading zeros are not allowed.
