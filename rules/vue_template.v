@@ -338,6 +338,23 @@ fn (c &Checker) vue_report(start int, end int, message_id string, data map[strin
 	}
 }
 
+// vue_report_locs is vue_report with `loc: { start, end }` from the ends of nodes and tokens, whose places
+// in a pug template may not be those of their offsets (vue.Document.end_loc).
+fn (c &Checker) vue_report_locs(start int, end int, start_loc vue.Loc, end_loc vue.Loc, message_id string, data map[string]string) Finding {
+	finding := c.vue_report(start, end, message_id, data)
+	if !c.vue.doc.pug {
+		return finding
+	}
+	return Finding{
+		...finding
+		line_loc:         true
+		fixed_line:       start_loc.line
+		fixed_column:     start_loc.column + 1
+		fixed_end_line:   end_loc.line
+		fixed_end_column: end_loc.column + 1
+	}
+}
+
 // vue_report_vnode is a report on a V* node (`node: n` or `loc: n.loc`).
 fn (c &Checker) vue_report_vnode(i int, message_id string, data map[string]string) Finding {
 	start, end := c.vue_vnode_range(i)

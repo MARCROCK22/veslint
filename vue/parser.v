@@ -436,7 +436,11 @@ fn (mut d Document) propagate_end_location(i int) {
 		-1
 	}
 	if last >= 0 {
-		d.nodes[i].end = d.nodes[last].end
+		end := d.nodes[last].end
+		if d.late_ends.len > 0 && place_key(d.nodes[last].start, end) in d.late_ends {
+			d.late_ends[place_key(n.start, end)] = true
+		}
+		d.nodes[i].end = end
 	}
 }
 

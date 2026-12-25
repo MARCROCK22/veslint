@@ -523,7 +523,9 @@ fn (mut t PugTokenizer) text() {
 			close_start: t.byte(inner_end)
 		}
 		if t.char_at(inner_end + 2) == `\n` {
-			t.doc.late_ends[t.byte(inner_end + 2)] = true
+			end := t.byte(inner_end + 2)
+			t.doc.late_ends[place_key(t.byte(inner_end), end)] = true
+			t.doc.late_ends[place_key(t.byte(before), end)] = true
 		}
 		last = close + 2
 		from = last

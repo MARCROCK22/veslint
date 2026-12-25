@@ -28,9 +28,9 @@ pub mut:
 	unread_template string
 	// pug: the tokenizer of pug read the template: its tokens may overlap.
 	pug bool
-	// late_ends are the byte offsets where a `{{ }}` of a pug template ends together with its line: the
-	// end of its `loc` is one column before the next line (end_loc).
-	late_ends map[int]bool
+	// late_ends are the nodes and the tokens of a pug template (place_key) that end with a `{{ }}` and its
+	// line: their `loc` ends one column before the line that follows (end_loc).
+	late_ends map[u64]bool
 	// line_terminators are the UTF-16 offsets right after each LF (vue-eslint-parser breaks
 	// lines at LF only); gaps the UTF-16 offsets of the source the decoded text skips.
 	line_terminators []int
@@ -57,11 +57,17 @@ pub fn (d &Document) loc(offset int) Loc {
 	return d.loc_u16(d.index.to_u16(offset))
 }
 
-// end_loc is the end of the `loc` of the node or the token that ends at a byte offset (and starts before
-// it): the location of the offset, but for the ones of late_ends.
-pub fn (d &Document) end_loc(offset int) Loc {
-	loc := d.loc(offset)
-	return if d.late_ends.len > 0 && offset in d.late_ends { Loc{loc.line + 1, -1} } else { loc }
+// place_key names the place of a node or a token: the byte offsets of its start and of its end.
+fn place_key(start int, end int) u64 {
+	return (u64(u32(start)) << 32) | u64(u32(end))
+}
+
+// end_loc is the end of the `loc` of the node or the token at a place: the location of its offset, but for
+// the ones of late_ends.
+pub fn (d &Document) end_loc(start int, end int) Loc {
+	loc := d.loc(end)
+	late := d.late_ends.len > 0 && place_key(start, end) in d.late_ends
+	return if late { Loc{loc.line + 1, -1} } else { loc }
 }
 
 // loc_u16 is getLocFromIndex of a UTF-16 offset.

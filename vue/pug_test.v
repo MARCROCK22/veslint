@@ -72,6 +72,17 @@ fn test_pug_interpolation_of_text() {
 		.v_text]
 }
 
+// The `loc` of a mustache that ends with its line ends one column before the next line; that of the element
+// around it, whose end tag is there too, does not.
+fn test_pug_end_of_a_mustache_at_the_end_of_a_line() {
+	d := parse_pug('p {{ a }}\nb {{ c }} d')
+	p, b := &d.nodes[pug_element(d, 'p')], &d.nodes[pug_element(d, 'b')]
+	late, inner := &d.nodes[p.children[0]], &d.nodes[b.children[0]]
+	assert d.end_loc(late.start, late.end) == Loc{d.loc(late.end).line + 1, -1}
+	assert d.end_loc(p.start, p.end) == d.loc(p.end)
+	assert d.end_loc(inner.start, inner.end) == d.loc(inner.end)
+}
+
 // The errors of pug-lexer are errors of the document; what it throws without a code is a crash of
 // ESLint, a parsing error of the file.
 fn test_pug_lexer_errors() {

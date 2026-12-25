@@ -393,11 +393,7 @@ fn (c &Checker) vue_finding_positions(findings []Finding) []offsets.DisplayPos {
 				col:  doc.loc(f.stmt.start_byte).column + 1
 			}
 		} else {
-			loc := if f.stmt.end_byte == f.stmt.start_byte {
-				doc.end_loc(f.stmt.start_byte)
-			} else {
-				doc.loc(f.stmt.start_byte)
-			}
+			loc := doc.loc(f.stmt.start_byte)
 			out << offsets.DisplayPos{
 				line: loc.line
 				col:  loc.column + 1

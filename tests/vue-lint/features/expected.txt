@@ -201,11 +201,15 @@ pug-text: pug-text.vue:10:5	vue/no-v-text	unexpected	Don't use 'v-text'.	end	10	
 pug-text: pug-text.vue:11:13	vue/multiline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</div>`), but no line breaks found.	fix	314	314	\n	end	11	13
 pug-text: pug-text.vue:11:13	vue/multiline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</p>`), but no line breaks found.	fix	314	313	\n	end	11	12
 pug-text: pug-text.vue:11:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	11	13
+pug-text: pug-text.vue:14:14	vue/mustache-interpolation-spacing	unexpectedSpaceAfter	Expected no space after '{{', but found.	fix	341	342		end	14	17
 pug-text: pug-text.vue:14:17	vue/no-deprecated-filter	noDeprecatedFilter	Filters are deprecated.	end	14	29
 pug-text: pug-text.vue:14:17	vue/no-undef-properties	undef	'more' is not defined.	end	14	21
+pug-text: pug-text.vue:14:29	vue/mustache-interpolation-spacing	unexpectedSpaceBefore	Expected no space before '}}', but found.	fix	354	355		end	15	0
 pug-text: pug-text.vue:14:6	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	14	13
 pug-text: pug-text.vue:15:7	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	15	17
+pug-text: pug-text.vue:18:17	vue/mustache-interpolation-spacing	unexpectedSpaceAfter	Expected no space after '{{', but found.	fix	406	407		end	18	20
 pug-text: pug-text.vue:18:17	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.	end	18	28
+pug-text: pug-text.vue:18:25	vue/mustache-interpolation-spacing	unexpectedSpaceBefore	Expected no space before '}}', but found.	fix	412	413		end	18	28
 pug-text: pug-text.vue:18:29	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	18	34
 pug-text: pug-text.vue:18:39	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.	end	18	53
 pug-text: pug-text.vue:18:46	vue/html-quotes	expected	Expected to be enclosed by double quotes.	fix	433	440	"title"	end	18	53
@@ -218,20 +222,29 @@ pug-text: pug-text.vue:20:27	vue/eqeqeq	unexpected	Expected '===' and instead sa
 pug-text: pug-text.vue:20:27	vue/space-infix-ops	missingSpace	Operator '==' must be spaced.	fix	478	480	 == 	end	20	29
 pug-text: pug-text.vue:20:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VAttribute[directive=true]' is not allowed.	end	20	33
 pug-text: pug-text.vue:21:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	21	21
-pug-text: pug-text.vue:24:20	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.	end	25	0
-pug-text: pug-text.vue:24:4	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	24	19
-pug-text: pug-text.vue:25:1	vue/multiline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</template>`), but no line breaks found.	fix	551	551	\n	end	25	1
-pug-text: pug-text.vue:25:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	27	1
-pug-text: pug-text.vue:27:25	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	30	1
-pug-text: pug-text.vue:29:5	prefer-const	useConst	'count' is never reassigned. Use 'const' instead.	fix	612	626	const count = 0;	end	29	10
-pug-text: pug-text.vue:30:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	31	1
+pug-text: pug-text.vue:25:31	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.	end	26	0
+pug-text: pug-text.vue:25:6	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	25	30
+pug-text: pug-text.vue:26:14	vue/mustache-interpolation-spacing	unexpectedSpaceBefore	Expected no space before '}}', but found.	fix	584	585		end	27	0
+pug-text: pug-text.vue:26:6	vue/mustache-interpolation-spacing	unexpectedSpaceAfter	Expected no space after '{{', but found.	fix	578	579		end	26	9
+pug-text: pug-text.vue:26:6	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.	end	27	0
+pug-text: pug-text.vue:29:20	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.	end	30	0
+pug-text: pug-text.vue:29:4	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	29	19
+pug-text: pug-text.vue:30:1	vue/multiline-html-element-content-newline	unexpectedBeforeOpeningBracket	Expected 1 line break before closing tag (`</template>`), but no line breaks found.	fix	631	631	\n	end	30	1
+pug-text: pug-text.vue:30:12	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	32	1
+pug-text: pug-text.vue:32:25	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	35	1
+pug-text: pug-text.vue:34:5	prefer-const	useConst	'count' is never reassigned. Use 'const' instead.	fix	692	706	const count = 0;	end	34	10
+pug-text: pug-text.vue:35:10	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	36	1
 pug-text: pug-text.vue:5:5	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	5	8
+pug-text: pug-text.vue:7:21	vue/mustache-interpolation-spacing	unexpectedSpaceAfter	Expected no space after '{{', but found.	fix	231	232		end	7	24
 pug-text: pug-text.vue:7:29	vue/space-infix-ops	missingSpace	Operator '+' must be spaced.	fix	237	238	 + 	end	7	30
+pug-text: pug-text.vue:7:31	vue/mustache-interpolation-spacing	unexpectedSpaceBefore	Expected no space before '}}', but found.	fix	239	240		end	8	0
 pug-text: pug-text.vue:7:4	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	7	20
 pug-text: pug-text.vue:8:12	vue/no-undef-properties	undef	'missing' is not defined.	end	8	19
+pug-text: pug-text.vue:8:19	vue/mustache-interpolation-spacing	unexpectedSpaceBefore	Expected no space before '}}', but found.	fix	261	262		end	8	22
 pug-text: pug-text.vue:8:21	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	8	23
 pug-text: pug-text.vue:8:24	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.	end	9	0
 pug-text: pug-text.vue:8:4	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	8	8
+pug-text: pug-text.vue:8:9	vue/mustache-interpolation-spacing	unexpectedSpaceAfter	Expected no space after '{{', but found.	fix	253	254		end	8	12
 pug-text: pug-text.vue:8:9	vue/no-restricted-syntax	restrictedSyntax	Using 'VExpressionContainer[expression.type="Identifier"]' is not allowed.	end	8	22
 pug-text: pug-text.vue:9:4	vue/multiline-html-element-content-newline	unexpectedAfterClosingBracket	Expected 1 line break after opening tag (`<div>`), but no line breaks found.	fix	280	280	\n	end	9	4
 pug: filters.vue:1:25	vue/no-restricted-syntax	restrictedSyntax	Using 'VText' is not allowed.	end	4	1

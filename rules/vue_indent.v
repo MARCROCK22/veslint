@@ -284,7 +284,7 @@ fn new_vind_store(doc &vue.Document, tokens []vue.Token, comments []vue.Token, e
 		take_token := j >= comments.len || (i < tokens.len && tokens[i].start < comments[j].start)
 		t := if take_token { tokens[i] } else { comments[j] }
 		start_loc := doc.loc(t.start)
-		end_loc := doc.end_loc(t.end)
+		end_loc := doc.end_loc(t.start, t.end)
 		if take_token {
 			s.code << s.all.len
 			i++
@@ -560,7 +560,7 @@ fn (x &VindCtx) item(n VindNode) VindItem {
 		s:     x.doc.utf16(start)
 		e:     x.doc.utf16(end)
 		sline: x.doc.loc(ls).line
-		eline: x.doc.end_loc(le).line
+		eline: x.doc.end_loc(ls, le).line
 		ok:    true
 	}
 }

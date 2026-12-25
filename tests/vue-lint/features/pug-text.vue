@@ -19,6 +19,11 @@ div
 div
   style(v-if="title && 'a'=='b'").
     a { color: red }
+div
+  section
+    p.
+      a block that ends three {{ title }}
+p: b {{ count }}
 footer
   p.
     the last block {{ title }}
