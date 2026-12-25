@@ -840,14 +840,14 @@ fn deep_merge(first map[string]json2.Any, second map[string]json2.Any) map[strin
 	mut out := map[string]json2.Any{}
 	for key, value in first {
 		if hidden := second[key] {
-			if js_is_undefined(hidden) {
+			if json_is_undefined(hidden) {
 				continue
 			}
 		}
 		out[key] = value
 	}
 	for key, value in second {
-		if js_is_undefined(value) {
+		if json_is_undefined(value) {
 			continue
 		}
 		previous := first[key] or {

@@ -503,7 +503,7 @@ fn deep_merge_arrays(first []json2.Any, second []json2.Any) []json2.Any {
 // deep_merge_objects ports deepMergeObjects: undefined takes the default value, and the result has the
 // properties each of the two objects has itself, not those of a prototype.
 fn deep_merge_objects(first json2.Any, second json2.Any) json2.Any {
-	if js_is_undefined(second) {
+	if json_is_undefined(second) {
 		return first
 	}
 	if !js_is_object(first) || !js_is_object(second) {
@@ -540,8 +540,8 @@ fn contains_different_property(input json2.Any, original json2.Any) bool {
 		}
 		return false
 	}
-	if js_is_undefined(input) || js_is_undefined(original) {
-		return !(js_is_undefined(input) && js_is_undefined(original))
+	if json_is_undefined(input) || json_is_undefined(original) {
+		return !(json_is_undefined(input) && json_is_undefined(original))
 	}
 	if input is map[string]json2.Any {
 		if original !is map[string]json2.Any {
