@@ -118,6 +118,23 @@ pub struct LineStarts {
 	starts []int // increasing; the first one is 0
 }
 
+// all are the byte offsets where the lines start.
+pub fn (l LineStarts) all() []int {
+	return l.starts
+}
+
+// ends_lines_otherwise tells whether some line of a text ends at a lone CR, a U+2028 or a U+2029, so that
+// its lines are not those that end at a line feed (line_feed_starts).
+pub fn ends_lines_otherwise(src string) bool {
+	for i, b in src {
+		if (b == `\r` && (i + 1 == src.len || src[i + 1] != `\n`))
+			|| ((b == 0xA8 || b == 0xA9) && i >= 2 && src[i - 1] == 0x80 && src[i - 2] == 0xE2) {
+			return true
+		}
+	}
+	return false
+}
+
 // line_break_len is the length in bytes of the line break that starts at `pos`, or 0.
 pub fn line_break_len(src string, pos int) int {
 	b := src[pos]

@@ -332,7 +332,7 @@ fn (mut c Checker) rxcg_for_string_replace(root C.vt_node, t &estree.EsTree, cal
 		}
 		// verifyForReplaceReplacement: the replacement string's characters (code points).
 		mut chars := []RxStrToken{}
-		for point in jsregexp.utf16_code_points(evaluated.value.units) {
+		for point in jsregexp.utf16_code_points(js_units(evaluated.value)) {
 			chars << RxStrToken{
 				value: rx_from_code_point(point)
 			}

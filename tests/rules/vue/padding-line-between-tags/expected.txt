@@ -81,3 +81,8 @@ tests/rules/vue/padding-line-between-tags/v10-14-off/cases.vue:17:5	vue/padding-
 tests/rules/vue/padding-line-between-tags/v10-14-off/cases.vue:21:5	vue/padding-line-between-tags	never	Unexpected blank line before this tag.
 tests/rules/vue/padding-line-between-tags/v10-14-only/cases.vue:4:5	vue/padding-line-between-tags	always	Expected blank line before this tag.
 tests/rules/vue/padding-line-between-tags/v10-14-only/cases.vue:13:5	vue/padding-line-between-tags	always	Expected blank line before this tag.
+tests/rules/vue/padding-line-between-tags/vue-lines/cases.vue:4:15	vue/padding-line-between-tags	always	Expected blank line before this tag.
+tests/rules/vue/padding-line-between-tags/vue-lines/cases.vue:4:28	vue/padding-line-between-tags	always	Expected blank line before this tag.
+tests/rules/vue/padding-line-between-tags/vue-lines/cases.vue:5:5	vue/padding-line-between-tags	always	Expected blank line before this tag.
+tests/rules/vue/padding-line-between-tags/vue-lines/cases.vue:6:5	vue/padding-line-between-tags	always	Expected blank line before this tag.
+tests/rules/vue/padding-line-between-tags/vue-lines/cases.vue:7:23	vue/padding-line-between-tags	always	Expected blank line before this tag.

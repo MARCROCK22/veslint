@@ -146,11 +146,13 @@ fn (mut c Checker) lint_no_floating_promises(root C.vt_node, abs_path string, mu
 	// ArrowFunctionExpression: the body of an arrow function that is a unary expression (`() =>
 	// void p`) is checked as the expression of a statement, without the ignoreIIFE exception.
 	mut bodies := []C.vt_node{}
+	mut arrows := []C.vt_node{} // of the bodies
 	for arrow in c.nodes_of_kind(root, c'arrow_function') {
 		body := node_field(arrow, 'body') or { continue }
 		inner := unwrap_parens(body)
 		if node_kind(inner) == 'unary_expression' {
 			bodies << inner
+			arrows << arrow
 		}
 	}
 	mut checked := bodies.clone()
@@ -177,9 +179,11 @@ fn (mut c Checker) lint_no_floating_promises(root C.vt_node, abs_path string, mu
 		if o.ignore_iife && nfp_is_async_iife(expr) {
 			continue
 		}
+		c.visiting(stmt)
 		c.nfp_check_node(stmt, expr, o, mut findings)!
 	}
-	for body in bodies {
+	for i, body in bodies {
+		c.visiting(arrows[i])
 		c.nfp_check_node(body, body, o, mut findings)!
 	}
 	stats.eval_ms += ms(sw.elapsed())

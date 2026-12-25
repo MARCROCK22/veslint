@@ -53,6 +53,15 @@ struct ServerAnswer {
 	cancelled bool @[omitempty] // given up for a later request with the same files
 }
 
+// thrown_answer is the answer when a rule throws: ESLint stops there, without the problems of any file.
+fn thrown_answer(id i64, text string) ServerAnswer {
+	return ServerAnswer{
+		id:     id
+		code:   2
+		stderr: 'veslint: ${text}\n'
+	}
+}
+
 // ServerRequest is a line of stdin as the reader thread parsed it.
 struct ServerRequest {
 	request   map[string]json2.Any
@@ -191,7 +200,11 @@ mut:
 	twin_configs   map[string]string
 	included       map[string]bool
 	served_configs []string // the tsconfig files include_twins gave tsgo with twins added
-	profile        bool     // VESLINT_SERVER_PROFILE=1
+	// virtual_fs: tsgo is started with virtual files though there is no twin (components.v), and
+	// raw_components the texts on disk of the components of the projects.
+	virtual_fs     bool
+	raw_components map[string]RawComponent
+	profile        bool // VESLINT_SERVER_PROFILE=1
 	// trees: the last tree of the files linted last, which their next text is parsed from (an
 	// edit re-parses what it changed)
 	trees &treesitter.TreeCache = unsafe { nil }
@@ -623,6 +636,7 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 			}
 		}
 		is_vue := rules.is_vue_path(path)
+		mut twin_code := ''
 		if is_vue {
 			vue_options := loaded.vue_parse_options(abs_path)
 			s.vue_options[abs_path] = vue_options
@@ -634,12 +648,26 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 					stderr: errors.str()
 				}
 			}
+			if doc.crash != '' {
+				entries << RuleFile{
+					path:     path
+					abs_path: abs_path
+					fatal:    doc.crash
+				}
+				doc.free()
+				continue
+			}
 			if doc.script.lang == .js {
 				doc.free()
 				errors.writeln(vue_javascript_warning(path))
 				continue
 			}
-			s.set_twin(rules.vue_twin_path(abs_path), doc.script.code)
+			warning := vue_template_warning(path, doc)
+			if warning != '' {
+				errors.writeln(warning)
+			}
+			twin_code = doc.script.code
+			s.set_twin(rules.vue_twin_path(abs_path), twin_code)
 			docs[path] = doc
 		}
 		is_svelte := rules.is_svelte_path(path)
@@ -659,7 +687,8 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 				errors.writeln(svelte_javascript_warning(path))
 				continue
 			}
-			s.set_twin(rules.svelte_twin_path(abs_path), sdoc.virtual_code)
+			twin_code = sdoc.program_code()
+			s.set_twin(rules.svelte_twin_path(abs_path), twin_code)
 			sdocs[path] = sdoc
 		}
 		named := if project_override == '' {
@@ -673,14 +702,12 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 		} else if project_override != '' {
 			project_override
 		} else {
-			find_tsconfig(abs_path) or {
+			file_tsconfig(abs_path, loaded.config_entry(abs_path)) or {
 				// Not in any project (run_rules).
 				found, message := if is_vue || is_svelte {
-					'', ''
+					find_tsconfig(abs_path) or { '' }, ''
 				} else {
-					without_tsconfig(abs_path, loaded, lint_configs, files.map(os.abs_path(it))) or {
-						'', ''
-					}
+					without_tsconfig(abs_path, loaded, lint_configs) or { '', '' }
 				}
 				if found == '' && message == '' {
 					errors.writeln('veslint: ${err.msg()}')
@@ -709,28 +736,37 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 			s.twin_configs[rules.svelte_twin_path(abs_path)] = tsconfig
 		}
 		entries << RuleFile{
-			path:     path
-			abs_path: abs_path
-			tsconfig: tsconfig
-			fatal:    fatal
-			named:    named
-			src:      src
-			has_bom:  has_bom
-			vue:      is_vue
-			svelte:   is_svelte
-			module:   module
-			ts_path:  if is_vue {
+			path:           path
+			abs_path:       abs_path
+			tsconfig:       tsconfig
+			fatal:          fatal
+			named:          named
+			src:            src
+			has_bom:        has_bom
+			vue:            is_vue
+			svelte:         is_svelte
+			module:         module
+			ts_path:        if is_vue {
 				rules.vue_twin_path(abs_path)
 			} else if is_svelte {
 				rules.svelte_twin_path(abs_path)
 			} else {
 				abs_path
 			}
+			twin_code:      twin_code
+			svelte_options: if is_svelte {
+				s.svelte_options[abs_path] or { svelte.ParseOptions{} }
+			} else {
+				svelte.ParseOptions{}
+			}
+			vue_options:    if is_vue {
+				s.vue_options[abs_path] or { vue.Options{} }
+			} else {
+				vue.Options{}
+			}
 		}
 	}
-	mut out := strings.new_builder(4096)
-	mut problems := 0
-	mut warnings := 0
+	mut reports := []FileReport{}
 	// No rule needs types: no program is built for them, as on the command line (Worker.open).
 	lazy := !configs_need_types(lint_configs)
 	// The same request as the last one, with the same texts (and the same files on disk) and the
@@ -743,7 +779,7 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 	key := if loaded.resolved == '' || !s.trees.enabled() || modules_read {
 		''
 	} else {
-		answer_key(config, loaded.resolved, project, fixes, entries)
+		answer_key(config, loaded.resolved + loaded.absent_rules.text(), project, fixes, entries)
 	}
 	if key != '' && key == s.last_key && s.changes.is_empty() && s.client != unsafe { nil }
 		&& s.generation == s.last_generation && s.snap.snapshot == s.last_snapshot
@@ -826,7 +862,18 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 	defer {
 		s.prof.stats = stats
 	}
-	for f in entries {
+	// The names each file shares with the components of its project (components.v).
+	mut globals := map[int][]string{}
+	plan := &LintPlan{
+		loaded:               &loaded
+		lint_configs:         lint_configs
+		fixes:                fixes
+		timeout:              s.timeout
+		module_facts:         rules.new_module_facts()
+		lazy:                 lazy
+		component_extensions: component_extensions(entries, &loaded)
+	}
+	for index, f in entries {
 		if s.queue.stop() {
 			return ServerAnswer{
 				id:        id
@@ -834,14 +881,18 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 			}
 		}
 		if f.note != '' {
-			out.writeln(note_line(f.path, f.note))
-			problems++
-			warnings++
+			reports << FileReport{
+				stdout:   note_line(f.path, f.note) + '\n'
+				problems: 1
+				warnings: 1
+			}
 			continue
 		}
 		if f.fatal != '' {
-			out.write_string(fatal_report(f.path, f.fatal).stdout)
-			problems++
+			reports << FileReport{
+				stdout:   fatal_report(f.path, f.fatal).stdout
+				problems: 1
+			}
 			continue
 		}
 		config_index := loaded.file_config[f.abs_path] or { 0 }
@@ -851,19 +902,19 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 			mut writer := FixWriter{}
 			outcome, _ := lint_css_file(mut s.css_linter, mut writer, lint_config, f, false, fixes, mut
 				stats) or {
+				if err is rules.LintThrow {
+					return thrown_answer(id, err.msg())
+				}
 				errors.writeln('veslint: ${f.path}: ${err.msg()}')
 				return ServerAnswer{
 					id:     id
 					code:   1
-					stdout: out.str()
+					stdout: reports.map(it.stdout).join('')
 					stderr: errors.str()
 				}
 			}
 			s.prof.lint_ms += since_ms(phase)
-			errors.write_string(outcome.report.stderr)
-			out.write_string(outcome.report.stdout)
-			problems += outcome.report.problems
-			warnings += outcome.report.warnings
+			reports << outcome.report
 			continue
 		}
 		if f.abs_path in loaded.file_runes {
@@ -899,6 +950,9 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 			if !s.typed {
 				checker.defer_snapshot(project_id)
 			}
+			if plan.watches_globals(project_of(s.snap, project_id)) {
+				checker.watch_globals()
+			}
 			mut asts := s.asts[f.tsconfig] or {
 				created := &rules.DeclarationAsts{}
 				s.asts[f.tsconfig] = created
@@ -909,7 +963,10 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 			s.checkers[project_id] = checker
 		}
 		s.prof.checker_ms += since_ms(phase)
-		mut checker := s.checkers[project_id] or { continue }
+		mut checker := s.checkers[project_id] or {
+			reports << FileReport{}
+			continue
+		}
 		checker.set_lint_stop(s.queue)
 		checker.set_has_bom(f.has_bom)
 		checker.set_tree_cache(s.trees, f.abs_path)
@@ -936,13 +993,16 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 					cancelled: true
 				}
 			}
+			if err is rules.LintThrow {
+				return thrown_answer(id, err.msg())
+			}
 			// The checkers of this snapshot may hold what that run left half done.
 			s.stop()
 			errors.writeln('veslint: ${f.path}: ${err.msg()}')
 			return ServerAnswer{
 				id:     id
 				code:   1
-				stdout: out.str()
+				stdout: reports.map(it.stdout).join('')
 				stderr: errors.str()
 			}
 		}
@@ -950,6 +1010,33 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 		phase.restart()
 		report := file_report(f.path, f.src, result, fixes, doc, sdoc)
 		s.prof.report_ms += since_ms(phase)
+		reports << report
+		if result.globals.len > 0 {
+			globals[index] = result.globals
+		}
+	}
+	if globals.len > 0 {
+		again := s.lint_turns(plan, entries, globals) or {
+			s.stop()
+			errors.writeln('veslint: ${err.msg()}')
+			return ServerAnswer{
+				id:     id
+				code:   1
+				stderr: errors.str()
+			}
+		}
+		if s.client == unsafe { nil } {
+			// TypeScript starts again with virtual files.
+			return s.lint_loaded(id, config, loaded, project, files, texts, fixes)
+		}
+		for index, outcome in again {
+			reports[index] = outcome.report
+		}
+	}
+	mut out := strings.new_builder(4096)
+	mut problems := 0
+	mut warnings := 0
+	for report in reports {
 		errors.write_string(report.stderr)
 		out.write_string(report.stdout)
 		problems += report.problems
@@ -970,6 +1057,50 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 		s.last_typed = s.typed
 	}
 	return answer
+}
+
+// lint_turns lints again the files that share `globals` with the components of their project
+// (components.v), and leaves the program to have its texts again with the next snapshot. Without a
+// client after it, TypeScript has to be started with virtual files and everything linted again.
+fn (mut s Server) lint_turns(plan &LintPlan, entries []RuleFile, globals map[int][]string) !map[int]FileOutcome {
+	mut w := &Worker{
+		client:         s.client
+		snap:           s.snap
+		files:          entries.clone()
+		tsconfigs:      s.open_projects.clone()
+		projects:       s.projects.clone()
+		checkers:       s.checkers.move()
+		parser:         s.parser
+		tsx_parser:     s.tsx_parser
+		modules:        s.modules
+		vue_parsers:    s.vue_parsers
+		svelte_parsers: s.svelte_parsers
+		raw_components: s.raw_components.move()
+	}
+	w.mark_last_files(plan)
+	defer {
+		s.snap = w.snap
+		s.projects = w.projects.clone()
+		s.checkers = w.checkers.move()
+		s.vue_parsers = w.vue_parsers
+		s.svelte_parsers = w.svelte_parsers
+		s.raw_components = w.raw_components.move()
+	}
+	if !w.client.has_virtual_fs() {
+		if w.shares_globals(plan, globals)! {
+			s.virtual_fs = true
+			w.drop_checkers()
+			s.stop()
+		}
+		return map[int]FileOutcome{}
+	}
+	outcomes, entered := w.lint_again(plan, globals, s.twins)!
+	for a in entered {
+		changes := w.leave(a)
+		s.changes.changed << changes.changed
+		s.changes.deleted << changes.deleted
+	}
+	return outcomes
 }
 
 // answer_key is what an answer of lint_loaded is made of: the request, the resolution of its
@@ -996,7 +1127,7 @@ fn answer_key(config string, resolved string, project string, fixes bool, entrie
 // With `lazy` (no rule of the request needs types) a snapshot without programs will do.
 fn (mut s Server) snapshot_for(tsconfigs []string, lazy bool) ! {
 	if s.client == unsafe { nil } {
-		mut client := if s.twins.len > 0 {
+		mut client := if s.twins.len > 0 || s.virtual_fs {
 			tsgo.start_virtual(tsgo.binary_path(), os.dir(tsconfigs[0]), s.timeout, map[string]string{},
 				s.twins)!
 		} else {
@@ -1166,7 +1297,7 @@ fn (mut s Server) update_twins(request map[string]json2.Any) {
 				mut sdoc := s.svelte_parsers.parse(src, s.svelte_options[os.abs_path(path)] or {
 					svelte.ParseOptions{}
 				}) or { continue }
-				code := sdoc.virtual_code
+				code := sdoc.program_code()
 				sdoc.free()
 				s.set_twin(twin, code)
 				continue

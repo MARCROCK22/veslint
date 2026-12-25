@@ -104,6 +104,7 @@ fn (mut c Checker) lint_unicorn_consistent_existence_index_check(root C.vt_node,
 			findings << Finding{
 				stmt:       c.position_range(operator_token.start, t.nodes[right].end)
 				message_id: 'consistent-existence-index-check'
+				text_loc:   true
 				data:       {
 					'replacementOperator':     replacement_operator
 					'replacementValue':        replacement_value

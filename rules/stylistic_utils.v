@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import offsets
 import x.json2
 
 // Helpers of @stylistic/eslint-plugin 6.1.1 (shared/utils of eslint-stylistic) and of ESLint's
@@ -140,29 +141,37 @@ fn (c &Checker) sty_token_value(token SourceToken) string {
 // line of the token up in sourceCode.lines, which in a .vue file with lines that do not end at a line
 // feed is another one (parser_line_starts).
 fn (c &Checker) sty_to_next_location(offset int) Finding {
-	if c.is_vue() {
-		lines := un_source_lines(c.src)
-		if lines.len != c.vue.doc.line_starts.len {
-			loc := c.vue.doc.loc(offset)
-			mut line := loc.line
-			mut column := loc.column + 1
-			if loc.column >= utf16_length_of(lines[line - 1]) {
-				if line >= lines.len {
-					return Finding{
-						stmt: c.position_range(offset, -1)
-					}
+	if c.vue.line_feeds {
+		// The lines are those of the file, also when a wrapper rule of eslint-plugin-vue lints a snippet
+		// of the template.
+		mut text := c.src
+		mut at := offset
+		if c.vue_wrap_text.snippet != unsafe { nil } {
+			text = c.vue_wrap_text.file
+			at = c.vue_wrap_text.snippet.file_offset(offset)
+		}
+		lines := un_source_lines(text)
+		counted := offsets.line_feed_starts(text)
+		row := counted.line_index(at)
+		column := utf16_length_of(text[counted.start_of(row)..at])
+		mut end_line := row + 1
+		mut end_column := column + 1
+		if column >= utf16_length_of(lines[row]) {
+			if end_line >= lines.len {
+				return Finding{
+					stmt: c.position_range(offset, -1)
 				}
-				line++
-				column = 0
 			}
-			return Finding{
-				stmt:             c.position_range(offset, offset)
-				line_loc:         true
-				fixed_line:       loc.line
-				fixed_column:     loc.column + 1
-				fixed_end_line:   line
-				fixed_end_column: column + 1
-			}
+			end_line++
+			end_column = 0
+		}
+		return Finding{
+			stmt:             c.position_range(offset, offset)
+			line_loc:         true
+			fixed_line:       row + 1
+			fixed_column:     column + 1
+			fixed_end_line:   end_line
+			fixed_end_column: end_column + 1
 		}
 	}
 	return Finding{

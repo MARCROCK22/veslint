@@ -358,33 +358,23 @@ fn un_enter_order(t &estree.EsTree) []int {
 
 // un_indent_string ports getIndentString: the white space right before the node on its line.
 fn (c &Checker) un_indent_string(t &estree.EsTree, node int) string {
-	src, start := c.un_place_in_file(t.nodes[node].start)
+	return c.un_indent_string_at(t.nodes[node].start)
+}
+
+// un_indent_string_at is un_indent_string for the node or token at a byte offset.
+fn (c &Checker) un_indent_string_at(offset int) string {
+	src, start := c.un_place_in_file(offset)
 	line_start := un_line_start(src, start)
 	mut before := src[line_start..start].runes()
-	if c.is_vue() && c.parser_line_start(start) != line_start {
+	if c.vue.shifted {
 		// `lines[line - 1].slice(0, column)` of another line.
-		before = c.un_parser_line_before(start)
+		before = c.parser_line_before(start).runes()
 	}
 	mut i := before.len
 	for i > 0 && is_js_space(before[i - 1]) {
 		i--
 	}
 	return before[i..].string()
-}
-
-// un_parser_line_before is `sourceCode.lines[line - 1].slice(0, column)` for the place of a node of a
-// .vue file (parser_line_start).
-fn (c &Checker) un_parser_line_before(offset int) []rune {
-	mut left := c.vue.doc.loc(offset).column
-	mut out := []rune{}
-	for r in c.src[c.parser_line_start(offset)..].runes() {
-		if left <= 0 || uncomments_is_line_ending(r) {
-			break
-		}
-		out << r
-		left -= if r > 0xffff { 2 } else { 1 }
-	}
-	return out
 }
 
 // Words getAvailableVariableName never gives: those of identifier-regex (the keywords, the reserved
@@ -457,6 +447,19 @@ fn un_available_variable_name(tree &ScopeTree, base string, scopes []int, is_saf
 // un_is_type: the node exists (>= 0) and has the type.
 fn un_is_type(t &estree.EsTree, node int, typ estree.NodeType) bool {
 	return node >= 0 && t.typ(node) == typ
+}
+
+// un_is_type_alias: the node is a type alias of the file. A type parameter of the `generics` attribute of
+// a .svelte file is one in the lint code only.
+fn (c &Checker) un_is_type_alias(t &estree.EsTree, node int) bool {
+	return un_is_type(t, node, .ts_type_alias_declaration) && !c.svelte_wrapper_es_statement(t, node)
+}
+
+// un_alias_annotation is the type of an alias, and the constraint of a type parameter of `generics`, -1
+// for one without it (an alias of `unknown` in the lint code).
+fn (c &Checker) un_alias_annotation(t &estree.EsTree, node int) int {
+	annotation := t.node(node, .type_annotation) or { return -1 }
+	return if c.svelte_wrapper_es_statement(t, annotation) { -1 } else { annotation }
 }
 
 // UnSideEffect are the options of hasSideEffect.
@@ -1954,14 +1957,14 @@ fn (c &Checker) un_place_in_file(offset int) (string, int) {
 	return c.src, offset
 }
 
-// un_starts_at_line_indent: only white space goes before the node on its line, which is
-// `getIndentString(node, context).length === sourceCode.getLoc(node).start.column`.
-fn (c &Checker) un_starts_at_line_indent(t &estree.EsTree, node int) bool {
-	indent := c.un_indent_string(t, node)
-	if c.is_vue() {
-		return utf16_length_of(indent) == c.vue.doc.loc(t.nodes[node].start).column
+// un_starts_at_line_indent: only white space goes before the node or token at a byte offset on its line,
+// which is `getIndentString(node, context).length === sourceCode.getLoc(node).start.column`.
+fn (c &Checker) un_starts_at_line_indent(offset int) bool {
+	indent := c.un_indent_string_at(offset)
+	if c.vue.shifted {
+		return utf16_length_of(indent) == c.vue.doc.loc(offset).column
 	}
-	src, at := c.un_place_in_file(t.nodes[node].start)
+	src, at := c.un_place_in_file(offset)
 	return un_line_start(src, at) + indent.len == at
 }
 

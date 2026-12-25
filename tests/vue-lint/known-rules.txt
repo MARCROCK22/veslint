@@ -1,17 +1,157 @@
-# ESLint throws in that rule there: the file is compared without it.
+# Differences of `VUE_LINT_CORPUS=rules tests/vue-lint/compare.sh` (the TypeScript cases of every rule,
+# each as the script of an SFC). None is of the Vue integration.
+#
+# A rule of ESLint throws: the file is compared without it.
 not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/confusing-quantifier: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/control-character-escape: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/grapheme-string-literal: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/hexadecimal-escape: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/letter-case: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/match-any: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/negation: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-contradiction-with-assertion: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-control-character: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-dupe-characters-character-class: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-dupe-disjunctions: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-empty-alternative: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-empty-capturing-group: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-empty-character-class: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-empty-group: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-empty-lookarounds-assertion: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-empty-string-literal: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-escape-backspace: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-extra-lookaround-assertions: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-invalid-regexp: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-invisible-character: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-lazy-ends: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-misleading-capturing-group: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-misleading-unicode-character: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-missing-g-flag: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-non-standard-flag: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-obscure-range: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-octal: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-optional-assertion: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-potentially-useless-backreference: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-standalone-backslash: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-super-linear-backtracking: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-super-linear-move: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-trivially-nested-assertion: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-trivially-nested-quantifier: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-unused-capturing-group: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-assertions: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-backreference: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-character-class: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-escape: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-flag: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-lazy: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-non-capturing-group: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-quantifier: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-range: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-set-operand: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-string-literal: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-useless-two-nums-quantifier: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/no-zero-quantifier: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/optimal-lookaround-quantifier: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/optimal-quantifier-concatenation: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-character-class: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-d: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-lookaround: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-named-backreference: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-named-capture-group: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-named-replacement: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-plus-quantifier: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-predefined-assertion: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-quantifier: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-question-quantifier: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-range: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-result-array-groups: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-set-operation: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-star-quantifier: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-unicode-codepoint-escapes: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/prefer-w: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/require-unicode-regexp: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/require-unicode-sets-regexp: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/simplify-set-operations: The two nodes are not part of the same tree.
+not compared	g01/src/regexp_no-useless-backreference.vue	crash	regexp/sort-alternatives: The two nodes are not part of the same tree.
 not compared	g02/src/unicorn_no-null.vue	crash	react-hooks/rules-of-hooks: Cannot read properties of undefined (reading 'reachable')
 not compared	g03/src/unicorn_no-useless-undefined.vue	crash	@typescript-eslint/no-deprecated: Cannot read properties of undefined (reading 'kind')
 not compared	g04/src/no-redeclare.vue	crash	import-x/no-namespace: Cannot read properties of undefined (reading 'references')
 not compared	g05/src/_typescript-eslint_no-extraneous-class.vue	crash	@stylistic/keyword-spacing: Cannot read properties of undefined (reading 'before')
+not compared	g05/src/no-undefined.vue	crash	@typescript-eslint/no-deprecated: Cannot read properties of undefined (reading 'kind')
 not compared	g05/src/no-undefined.vue	crash	@typescript-eslint/no-use-before-define: Cannot read properties of undefined (reading 'range')
-not compared	g05/src/unicorn_no-exports-in-scripts.vue	eslint	Parsing error: '#!' can only be used at the start of a file.
-not compared	g07/src/_typescript-eslint_triple-slash-reference.vue	eslint	Parsing error: '#!' can only be used at the start of a file.
 not compared	g07/src/no-eval.vue	crash	@typescript-eslint/no-use-before-define: Cannot read properties of undefined (reading 'range')
 not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/confusing-quantifier: The two nodes are not part of the same tree.
-not compared	g10/src/_stylistic_spaced-comment.vue	eslint	Parsing error: '#!' can only be used at the start of a file.
-not compared	s0023/src/_typescript-eslint_ban-ts-comment.vue	eslint	Parsing error: '#!' can only be used at the start of a file.
-not compared	s0060/src/capitalized-comments.vue	eslint	Parsing error: '#!' can only be used at the start of a file.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/control-character-escape: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/grapheme-string-literal: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/hexadecimal-escape: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/letter-case: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/match-any: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/negation: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-contradiction-with-assertion: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-control-character: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-dupe-characters-character-class: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-dupe-disjunctions: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-empty-alternative: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-empty-capturing-group: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-empty-character-class: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-empty-group: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-empty-lookarounds-assertion: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-empty-string-literal: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-escape-backspace: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-extra-lookaround-assertions: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-invalid-regexp: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-invisible-character: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-lazy-ends: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-misleading-capturing-group: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-misleading-unicode-character: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-missing-g-flag: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-non-standard-flag: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-obscure-range: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-octal: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-optional-assertion: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-potentially-useless-backreference: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-standalone-backslash: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-super-linear-backtracking: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-super-linear-move: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-trivially-nested-assertion: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-trivially-nested-quantifier: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-unused-capturing-group: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-assertions: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-backreference: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-character-class: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-escape: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-flag: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-lazy: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-non-capturing-group: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-quantifier: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-range: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-set-operand: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-string-literal: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-useless-two-nums-quantifier: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/no-zero-quantifier: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/optimal-lookaround-quantifier: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/optimal-quantifier-concatenation: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-character-class: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-d: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-lookaround: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-named-backreference: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-named-capture-group: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-named-replacement: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-plus-quantifier: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-predefined-assertion: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-quantifier: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-question-quantifier: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-range: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-result-array-groups: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-set-operation: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-star-quantifier: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-unicode-codepoint-escapes: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/prefer-w: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/require-unicode-regexp: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/require-unicode-sets-regexp: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/simplify-set-operations: The two nodes are not part of the same tree.
+not compared	g07/src/regexp_prefer-named-backreference.vue	crash	regexp/sort-alternatives: The two nodes are not part of the same tree.
+#
 # Where a type is a union, TypeScript 7 writes its members in another order than TypeScript 6.
 only eslint	g00/src/_typescript-eslint_non-nullable-type-assertion-style.vue:63:11	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type '"up" | "down"' is more narrow than the original type.	end	63	37
 only eslint	g01/src/unicorn_prefer-uint8array-hex.vue:34:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `Iterable<any> | ArrayLike<any>`.	end	34	33
@@ -23,8 +163,6 @@ only eslint	g07/src/unicorn_prefer-iterable-in-constructor.vue:110:36	@typescrip
 only eslint	g07/src/unicorn_prefer-iterable-in-constructor.vue:27:45	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `{ [s: string]: unknown; } | ArrayLike<unknown>`.	end	27	58
 only eslint	g08/src/unicorn_prefer-type-literal-last.vue:21:38	@typescript-eslint/no-redundant-type-constituents	literalOverridden	"length" | "toString" | "toLocaleString" | "pop" | "push" | "concat" | "join" | "reverse" | "shift" | "slice" | "sort" | "splice" | "unshift" | "indexOf" | "lastIndexOf" | "every" | "some" | "forEach" | "map" | "filter" | "reduce" | "reduceRight" | "find" | "findIndex" | "fill" | "copyWithin" | "entries" | "keys" | "values" | "includes" | "flatMap" | "flat" | "at" is overridden by string in this union type.	end	21	49
 only eslint	g14/src/unicorn_class-reference-in-static-methods.vue:56:10	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type 'typeof Foo | Foo | 1' is more narrow than the original type.	end	56	37
-only eslint	g14/src/unicorn_no-useless-boolean-cast.vue:36:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { ...; } | undefined; }[]) => unknown`.	end	36	19
-only eslint	g14/src/unicorn_no-useless-boolean-cast.vue:44:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { ...; } | undefined; }[]) => unknown`.	end	44	46
 only eslint	s0272/src/unicorn_prefer-spread.vue:254:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `Iterable<unknown> | ArrayLike<unknown>`.	end	254	27
 only veslint	g00/src/_typescript-eslint_non-nullable-type-assertion-style.vue:63:11	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type '"down" | "up"' is more narrow than the original type.	end	63	37
 only veslint	g01/src/unicorn_prefer-uint8array-hex.vue:34:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<any> | Iterable<any>`.	end	34	33
@@ -36,26 +174,23 @@ only veslint	g07/src/unicorn_prefer-iterable-in-constructor.vue:110:36	@typescri
 only veslint	g07/src/unicorn_prefer-iterable-in-constructor.vue:27:45	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<unknown> | { [s: string]: unknown; }`.	end	27	58
 only veslint	g08/src/unicorn_prefer-type-literal-last.vue:21:38	@typescript-eslint/no-redundant-type-constituents	literalOverridden	"at" | "concat" | "copyWithin" | "entries" | "every" | "fill" | "filter" | "find" | "findIndex" | "flat" | "flatMap" | "forEach" | "includes" | "indexOf" | "join" | "keys" | "lastIndexOf" | "length" | "map" | "pop" | "push" | "reduce" | "reduceRight" | "reverse" | "shift" | "slice" | "some" | "sort" | "splice" | "toLocaleString" | "toString" | "unshift" | "values" is overridden by string in this union type.	end	21	49
 only veslint	g14/src/unicorn_class-reference-in-static-methods.vue:56:10	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type '1 | Foo | typeof Foo' is more narrow than the original type.	end	56	37
-only veslint	g14/src/unicorn_no-useless-boolean-cast.vue:36:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: ... | undefined; }[]) => unknown`.	end	36	19
-only veslint	g14/src/unicorn_no-useless-boolean-cast.vue:44:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: ... | undefined; }[]) => unknown`.	end	44	46
 only veslint	s0272/src/unicorn_prefer-spread.vue:254:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<unknown> | Iterable<unknown>`.	end	254	27
-# On purpose: the parentheses of a statement that would start a declaration without them (fixes.known.txt of the rule).
-only eslint	g14/src/_stylistic_no-extra-parens.vue:183:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4134	4158	type satisfies unknown	end	183	2
-only eslint	g14/src/_stylistic_no-extra-parens.vue:185:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4179	4201	namespace as unknown	end	185	2
-only eslint	g14/src/_stylistic_no-extra-parens.vue:186:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4203	4229	module satisfies unknown	end	186	2
-only eslint	g14/src/_stylistic_no-extra-parens.vue:187:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4231	4250	global as unknown	end	187	2
-only eslint	g14/src/_stylistic_no-extra-parens.vue:188:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4252	4270	using as unknown	end	188	2
+#
 # On purpose: a case moves with the cases that fall through to it (fixes.known.txt of the rule).
 only eslint	g01/src/perfectionist_sort-switch-case.vue:163:3	perfectionist/sort-switch-case	unexpectedSwitchCaseOrder	Expected "b" to come before "z".	fix	2353	2450	case 'b': {\n    log('b');\n    break;\n  }\n  case 'y':\n\n  case 'z': {\n    log('yz');\n    break;\n  }	end	166	4
 only veslint	g01/src/perfectionist_sort-switch-case.vue:163:3	perfectionist/sort-switch-case	unexpectedSwitchCaseOrder	Expected "b" to come before "z".	fix	2353	2450	case 'b': {\n    log('b');\n    break;\n  }\n\n  case 'y':\n  case 'z': {\n    log('yz');\n    break;\n  }	end	166	4
-# A name with several declarations that are an error together: TypeScript 6 and 7 take the type of another one (and give other errors).
+#
+# A name with several declarations that are an error together: TypeScript 6 and 7 take the type of
+# another one (and give other errors).
 only eslint	g04/src/id-length.vue:15:43	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .x on a type that cannot be resolved.	end	15	44
 only eslint	g04/src/id-length.vue:29:30	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an error typed value.	end	29	43
 only eslint	g04/src/id-length.vue:31:96	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.	end	31	109
 only eslint	g04/src/id-length.vue:42:19	@typescript-eslint/strict-void-return	nonVoidReturn	Value returned in a context where a void return is expected.	end	42	25
 only veslint	g04/src/id-length.vue:31:104	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	31	105
 only veslint	g04/src/id-length.vue:41:72	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	41	77
-# A fix that leaves half of a surrogate pair, which UTF-8 cannot have: veslint takes the whole pair.
+#
+# On purpose: a fix that leaves half of a surrogate pair, which UTF-8 cannot have. The ranges of
+# `--fixes` are those an editor applies, so veslint takes the whole pair.
 only eslint	g06/src/no-useless-escape.vue:19:19	regexp/no-useless-escape	unnecessary	Unnecessary escape character: \\�.	fix	430	432	�	end	19	20
 only eslint	g06/src/no-useless-escape.vue:19:19	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	430	432	�	end	19	21
 only eslint	g06/src/no-useless-escape.vue:20:20	regexp/no-useless-escape	unnecessary	Unnecessary escape character: \\�.	fix	455	457	�	end	20	21
@@ -76,3 +211,11 @@ only veslint	g14/src/regexp_no-misleading-unicode-character.vue:18:22	regexp/no-
 only veslint	g14/src/regexp_no-misleading-unicode-character.vue:18:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	616	619	👍	end	18	24
 only veslint	g14/src/regexp_no-misleading-unicode-character.vue:9:28	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate '�' (U+d83c).	fix	336	338	�	end	9	29
 only veslint	g14/src/regexp_no-misleading-unicode-character.vue:9:28	regexp/sort-character-class-elements	sortElements	Expected character class elements to be in ascending order. '�' should be before '�'.	fix	334	338	�🇯�	end	9	29
+#
+# On purpose: the parentheses of a statement that would start a declaration without them
+# (fixes.known.txt of the rule).
+only eslint	g14/src/_stylistic_no-extra-parens.vue:183:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4134	4158	type satisfies unknown	end	183	2
+only eslint	g14/src/_stylistic_no-extra-parens.vue:185:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4179	4201	namespace as unknown	end	185	2
+only eslint	g14/src/_stylistic_no-extra-parens.vue:186:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4203	4229	module satisfies unknown	end	186	2
+only eslint	g14/src/_stylistic_no-extra-parens.vue:187:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4231	4250	global as unknown	end	187	2
+only eslint	g14/src/_stylistic_no-extra-parens.vue:188:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	4252	4270	using as unknown	end	188	2

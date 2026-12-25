@@ -45,7 +45,7 @@ fn sec_options(options []json2.Any) !SecOptions {
 			return error('option `defaultCaseCommentPattern` of `${switch_exhaustiveness_check}` must be a string')
 		}
 		comment_pattern = jsregexp.regexp_compile(pattern as string) or {
-			return error('option `defaultCaseCommentPattern` of `${switch_exhaustiveness_check}`: ${err.msg()}')
+			return err
 		}
 		has_comment_pattern = true
 	}
@@ -97,7 +97,7 @@ fn (mut c Checker) lint_switch_exhaustiveness_check(root C.vt_node, abs_path str
 				})
 				is_default := if options.has_comment_pattern {
 					jsregexp.regexp_test(options.comment_pattern, value) or {
-						return error('option `defaultCaseCommentPattern` of `${switch_exhaustiveness_check}`: ${err.msg()}')
+						return err
 					}
 				} else {
 					value.to_lower_ascii() == 'no default'
@@ -269,7 +269,7 @@ fn (mut c Checker) sec_add_missing_cases(s SwitchStatement, missing_cases []stri
 fn (mut c Checker) sec_fix_switch(s SwitchStatement, missing_cases []string) []Fix {
 	if s.cases.len > 0 {
 		last_case := s.cases.last()
-		case_indent := ' '.repeat(utf16_column(c.src, node_start(last_case)))
+		case_indent := ' '.repeat(c.parser_column(node_start(last_case)))
 		if default_case := s.default_case {
 			return [
 				fix_insert_at(default_case.start_byte, missing_cases.map('${it}\n${case_indent}').join('')),
@@ -282,7 +282,7 @@ fn (mut c Checker) sec_fix_switch(s SwitchStatement, missing_cases []string) []F
 		]
 	}
 	// There are no cases: a new body, from the first `{` to the first `}` after the discriminant.
-	case_indent := ' '.repeat(utf16_column(c.src, node_start(s.node)))
+	case_indent := ' '.repeat(c.parser_column(node_start(s.node)))
 	opening := c.source_token_after(s.discriminant, '{') or { return []Fix{} }
 	closing := c.source_token_after(s.discriminant, '}') or { return []Fix{} }
 	body := ['{', missing_cases.map('${case_indent}${it}').join('\n'), '${case_indent}}']

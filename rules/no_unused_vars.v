@@ -103,9 +103,7 @@ fn nuv_pattern(o OptionObject, key string) !NuvPattern {
 	if pattern == '' {
 		return NuvPattern{}
 	}
-	program := jsregexp.regexp_compile(pattern) or {
-		return error('`${o.rule}`: veslint cannot use the regular expression `${pattern}`: ${err.msg()}')
-	}
+	program := jsregexp.regexp_compile(pattern)!
 	return NuvPattern{
 		has:     true
 		program: program
@@ -272,6 +270,7 @@ fn (mut c Checker) lint_no_unused_vars(root C.vt_node, abs_path string, mut stat
 			offset := c.nuv_global_comment_location(root, variable.name) or { continue }
 			state.findings << Finding{
 				stmt:       c.position_range(offset, offset + variable.name.len)
+				text_loc:   true
 				message_id: 'unusedVar'
 				data:       {
 					'action':     'defined'

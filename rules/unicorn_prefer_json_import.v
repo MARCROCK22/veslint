@@ -240,7 +240,7 @@ fn (mut c Checker) upji_is_supported_encoding(mut ctx UnCtx, from int) bool {
 	}
 	result := c.un_static_value_for_control_flow(mut ctx, node) or { return false }
 	return result.value.kind in [.null_, .undefined_, .hole_] || (result.value.kind == .string_
-		&& stv_units_string(result.value.units).to_lower_ascii() in ['utf8', 'utf-8'])
+		&& js_string_text(result.value).to_lower_ascii() in ['utf8', 'utf-8'])
 }
 
 // upji_json_path ports getJsonPath: a path, or `new URL(path, import.meta.url)`.

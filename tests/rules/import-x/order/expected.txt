@@ -50,3 +50,8 @@ tests/rules/import-x/order/unassigned/cases.ts:2:1	import-x/order	order	`./a` im
 tests/rules/import-x/order/unassigned/cases.ts:3:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
 tests/rules/import-x/order/unassigned/cases.ts:5:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
 tests/rules/import-x/order/unassigned/cases.ts:5:1	import-x/order	order	`fs` import should occur after import of `./c`
+tests/rules/import-x/order/vue-lines/cases.vue:3:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/vue-lines/cases.vue:3:1	import-x/order	order	`./b` import should occur after import of `../c`
+tests/rules/import-x/order/vue-lines/cases.vue:4:1	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups
+tests/rules/import-x/order/vue-lines/cases.vue:4:1	import-x/order	order	`a` import should occur after import of `node:fs`
+tests/rules/import-x/order/vue-lines/cases.vue:4:20	import-x/order	oneLineBetweenGroups	There should be at least one empty line between import groups

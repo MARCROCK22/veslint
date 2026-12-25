@@ -18,7 +18,7 @@ import vue
 // SyntaxProblem is the error a parser gives for a text.
 struct SyntaxProblem {
 	message string
-	line    int // from 1
+	line    int // from 1; 0 without a place
 	column  int // from 0
 }
 
@@ -27,6 +27,7 @@ fn (p &SyntaxProblem) finding() Finding {
 	return Finding{
 		stmt:             treesitter.Ident{
 			start_byte: 0
+			row:        if p.line == 0 { -1 } else { 0 }
 		}
 		rule:             problem_rule
 		message_id:       'fatal'
@@ -34,6 +35,7 @@ fn (p &SyntaxProblem) finding() Finding {
 		column_from_zero: true
 		fixed_line:       p.line
 		fixed_column:     p.column + 1
+		no_end:           p.line == 0
 	}
 }
 
@@ -948,6 +950,13 @@ fn (w &IxModuleWalk) module_comment() ?importx.DocComment {
 // vue_syntax_problem is the error vue-eslint-parser gives for a .vue file whose script TypeScript's
 // parser or typescript-estree rejects: none when there is none in the code.
 fn vue_syntax_problem(doc &vue.Document) ?SyntaxProblem {
+	if doc.crash != '' {
+		// What a template tokenizer throws has no location.
+		return SyntaxProblem{
+			message: doc.crash
+			column:  -1
+		}
+	}
 	s := &doc.script
 	code := if s.setup_error { s.codes.last() } else { s.code }
 	// The pre-pass reads with the template's dialect, the script with its own (vue.Options).
@@ -971,6 +980,10 @@ fn vue_syntax_problem(doc &vue.Document) ?SyntaxProblem {
 fn svelte_syntax_problem(doc &svelte.Document) ?SyntaxProblem {
 	e := doc.error?
 	if !e.ts_message {
+		if e.index < 0 {
+			// An error of the compiler without a place: ESLint has no line for it.
+			return SyntaxProblem{e.message, 0, 0}
+		}
 		loc := doc.loc(e.index)
 		return SyntaxProblem{e.message, loc.line, loc.column}
 	}

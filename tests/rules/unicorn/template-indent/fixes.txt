@@ -75,6 +75,7 @@ tests/rules/unicorn/template-indent/svelte/cases.svelte:25:22	unicorn/template-i
 tests/rules/unicorn/template-indent/svelte/cases.svelte:28:20	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	413	416	\n\t\t\tb\n\t\t	end	30	2
 tests/rules/unicorn/template-indent/svelte/cases.svelte:30:25	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	441	459	\n\t<p>\n\t${value}</p>\n	end	33	2
 tests/rules/unicorn/template-indent/svelte/cases.svelte:38:24	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	527	530	\n\t\ta\n\t	end	40	2
+tests/rules/unicorn/template-indent/vue-lines/cases.vue:5:19	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	237	256	\n      text\n          more\n	end	8	2
 tests/rules/unicorn/template-indent/vue-selectors/cases.vue:3:30	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	122	129	\n      a\n        b\n  	end	6	2
 tests/rules/unicorn/template-indent/vue-selectors/cases.vue:10:22	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	218	227	\n    a\n	end	12	2
 tests/rules/unicorn/template-indent/vue/cases.vue:3:30	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	122	129	\n      a\n        b\n  	end	6	2

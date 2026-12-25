@@ -148,30 +148,5 @@ fn (c &Conv) push_props_entry(mut entries []string, prefix string, expression in
 
 // expr_is_function: the expression is an ArrowFunctionExpression or a FunctionExpression.
 fn (c &Conv) expr_is_function(e int) bool {
-	ex := c.ca.exprs[e]
-	if ex.kind == .arrow {
-		return true
-	}
-	if ex.kind != .other {
-		return false
-	}
-	text := c.code[ex.start..ex.end]
-	if !text.starts_with('function') && !text.starts_with('async') {
-		return false
-	}
-	code := '(${text});'
-	parsed := parse_ts(c.parsers.ts, code) or { return false }
-	defer {
-		treesitter.rows_free(parsed.rows)
-	}
-	if parsed.rejected {
-		return false
-	}
-	es := convert_es(parsed, code) or { return false }
-	body := es.list(es.root, .body) or { return false }
-	if body.len == 0 {
-		return false
-	}
-	expression := es.node(body[0], .expression) or { return false }
-	return es.nodes[expression].typ in [.arrow_function_expression, .function_expression]
+	return c.ca.exprs[e].typ in ['ArrowFunctionExpression', 'FunctionExpression']
 }

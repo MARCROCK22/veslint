@@ -11,3 +11,7 @@ tests/rules/@typescript-eslint/ban-tslint-comment/cases.ts:16:1	@typescript-esli
 tests/rules/@typescript-eslint/ban-tslint-comment/cases.ts:18:1	@typescript-eslint/ban-tslint-comment	commentDetected	tslint comment detected: "/* tslint:disable */"
 tests/rules/@typescript-eslint/ban-tslint-comment/crlf/cases.ts:1:14	@typescript-eslint/ban-tslint-comment	commentDetected	tslint comment detected: "// tslint:disable-line"
 tests/rules/@typescript-eslint/ban-tslint-comment/crlf/cases.ts:2:1	@typescript-eslint/ban-tslint-comment	commentDetected	tslint comment detected: "// tslint:enable"
+tests/rules/@typescript-eslint/ban-tslint-comment/vue-lines/cases.vue:4:14	@typescript-eslint/ban-tslint-comment	commentDetected	tslint comment detected: "// tslint:disable-line"
+tests/rules/@typescript-eslint/ban-tslint-comment/vue-lines/cases.vue:6:3	@typescript-eslint/ban-tslint-comment	commentDetected	tslint comment detected: "// tslint:disable-next-line"
+tests/rules/@typescript-eslint/ban-tslint-comment/vue-lines/cases.vue:8:27	@typescript-eslint/ban-tslint-comment	commentDetected	tslint comment detected: "/* tslint:enable */"
+tests/rules/@typescript-eslint/ban-tslint-comment/vue-lines/cases.vue:10:1	@typescript-eslint/ban-tslint-comment	commentDetected	tslint comment detected: "/* tslint:disable */"

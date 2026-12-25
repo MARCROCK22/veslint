@@ -99,6 +99,11 @@ tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:8:5	unicorn
 tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:13:35	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	326	330		end	13	37
 tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:14:37	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	380	395		end	14	43
 tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:15:24	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `body` fetch option.	fix	445	466		end	15	28
+tests/rules/unicorn/no-unnecessary-fetch-options/vue-lines/cases.vue:5:3	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	164	201		end	5	9
+tests/rules/unicorn/no-unnecessary-fetch-options/vue-lines/cases.vue:6:3	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `headers` fetch option.	fix	187	199	 	end	6	10
+tests/rules/unicorn/no-unnecessary-fetch-options/vue-lines/cases.vue:7:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	214	251		end	7	25
+tests/rules/unicorn/no-unnecessary-fetch-options/vue-lines/cases.vue:7:34	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `cache` fetch option.	fix	231	250		end	7	39
+tests/rules/unicorn/no-unnecessary-fetch-options/vue-lines/cases.vue:9:21	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `credentials` fetch option.	fix	285	315		end	9	32
 tests/rules/unicorn/no-unnecessary-fetch-options/vue/cases.vue:3:33	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	77	81		end	3	35
 tests/rules/unicorn/no-unnecessary-fetch-options/vue/cases.vue:8:3	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	175	192		end	8	9
 tests/rules/unicorn/no-unnecessary-fetch-options/vue/cases.vue:12:34	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	300	315		end	12	40

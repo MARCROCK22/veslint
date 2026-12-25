@@ -3,7 +3,7 @@ module rules
 import strings
 import time
 import tsgo { TypeResponse }
-import treesitter { node_field, node_kind, node_parent, nodes_of_kinds, position_of }
+import treesitter { node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 
 // Port of the `no-redundant-type-constituents` rule of typescript-eslint 8.77.0 (it has no
 // options).
@@ -72,6 +72,14 @@ fn (mut c Checker) lint_no_redundant_type_constituents(root C.vt_node, abs_path 
 	c.resolve_spans(spans, abs_path, mut stats)!
 	stats.types_ms += ms(sw.elapsed())
 	sw.restart()
+	// The rule reports when it leaves a type: the inner ones first.
+	containers.sort_with_compare(fn (a &C.vt_node, b &C.vt_node) int {
+		end_a, end_b := node_end(*a), node_end(*b)
+		if end_a != end_b {
+			return if end_a < end_b { -1 } else { 1 }
+		}
+		return node_start(*b) - node_start(*a)
+	})
 	mut findings := []Finding{}
 	mut cache := map[u64][]NrtcPart{}
 	for node in containers {

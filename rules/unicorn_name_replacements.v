@@ -473,7 +473,7 @@ fn (mut c Checker) lint_unicorn_name_replacements(root C.vt_node, abs_path strin
 	t := c.es_tree(root, abs_path) or { return findings }
 	if o.check_filenames {
 		stats.checked++
-		if finding := c.uncss_filename_finding(c.unnames_file_path(abs_path), c.es_tree_position(t, t.root),
+		if finding := c.uncss_filename_finding(c.unnames_file_path(abs_path), c.ix_program_position(t),
 			o, ignore)
 		{
 			findings << finding

@@ -1,0 +1,54 @@
+--- a/scanner.go
++++ b/scanner.go
+@@ -103,7 +103,8 @@
+ 	"return":      ast.KindReturnKeyword,
+ 	"satisfies":   ast.KindSatisfiesKeyword,
+ 	"set":         ast.KindSetKeyword,
+-	"source":      ast.KindSourceKeyword,
++	// veslint: without 7.1's "source", an identifier for TypeScript 6 in every other place: the parser
++	// finds the one of `import source name from …` by its text.
+ 	"static":      ast.KindStaticKeyword,
+ 	"string":      ast.KindStringKeyword,
+ 	"super":       ast.KindSuperKeyword,
+@@ -757,6 +758,11 @@
+ 				s.token = ast.KindSlashToken
+ 			}
+ 		case '0':
++			if s.charAt(2) < 0 {
++				// veslint: `0x`, `0b` or `0o` that ends the text is for TypeScript 6 a 0 and a name
++				s.token = s.scanNumber()
++				break
++			}
+ 			if s.charAt(1) == 'X' || s.charAt(1) == 'x' {
+ 				start := s.pos
+ 				s.pos += 2
+@@ -964,7 +970,7 @@
+ 					continue
+ 				}
+ 				s.errorAt(diagnostics.X_can_only_be_used_at_the_start_of_a_file, s.pos, 2)
+-				s.pos += 2
++				s.pos++ // veslint: the `!` is the next token, as TypeScript 6; 7 skips it
+ 				s.token = ast.KindUnknown
+ 				break
+ 			}
+@@ -1142,7 +1148,9 @@
+ 			}
+ 			ch := rune(s.text[p])
+ 			switch {
+-			case stringutil.IsLineBreak(ch):
++			// veslint: U+2028 and U+2029 (E2 80 A8 and E2 80 A9) are line breaks too, as in TypeScript 6:
++			// 7.1.2 looks at each byte alone.
++			case stringutil.IsLineBreak(ch) || ch == 0xE2 && p+2 < s.end && s.text[p+1] == 0x80 && s.text[p+2]&^1 == 0xA8:
+ 				s.tokenFlags |= ast.TokenFlagsUnterminated
+ 				break loop
+ 			case inEscape:
+@@ -2130,7 +2138,8 @@
+ 		}
+ 		break
+ 	}
+-	if isPreviousTokenSeparator {
++	// veslint: TypeScript 6 looks at the character before, also at the one before the number (`a_.5`).
++	if s.pos > 0 && s.text[s.pos-1] == '_' {
+ 		s.tokenFlags |= ast.TokenFlagsContainsInvalidSeparator
+ 		s.errorAt(diagnostics.Numeric_separators_are_not_allowed_here, s.pos-1, 1)
+ 	}

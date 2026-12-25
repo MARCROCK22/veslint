@@ -29,7 +29,9 @@ import tsgo
 // of any of the files (with `lookup`): only looking at them loads it. A configuration
 // ESLint does not take gives `error`: what the eslint command prints for it (getErrorMessage of
 // bin/eslint.js), which is the text of the message template of the error or, without one, its
-// message (the command prints the stack too).
+// message (the command prints the stack too). `rules` are the rules veslint has: of the others of the
+// plugins, a second line of the output has what ESLint validates the options of a comment with
+// (AbsentRules in rules/absent_rules.v).
 const eslint_resolver = "
 import { ESLint } from 'eslint';
 import { builtinRules } from 'eslint/use-at-your-own-risk';
@@ -44,33 +46,162 @@ const [, cwd, configPath, listPath, mode, inputsPath] = process.argv;
 const writeResult = process.stdout.write.bind(process.stdout);
 console.log = console.info = console.debug = console.error;
 process.stdout.write = process.stderr.write.bind(process.stderr);
-const { files, others: [list] = [], apart = [] } = JSON.parse(fs.readFileSync(listPath, 'utf8'));
+const { files, others: [list] = [], apart = [], rules: known = [] } = JSON.parse(fs.readFileSync(listPath, 'utf8'));
+// bun runs in the directory `eslint` is resolved from. The configuration is loaded in the one the eslint
+// command would run in, for its relative paths.
+const requireEslint = createRequire(path.join(process.cwd(), 'veslint.js'));
+process.chdir(cwd);
 // A project may have thousands of them and no language for them: the text is not even split then.
 const others = () => (list === undefined ? [] : list.split('\\0').sort());
-// With `inputsPath`, what the resolution read is written there for the cache of resolved
-// configurations (config_cache.v): the files read through fs, the modules loaded (in bun,
-// require.cache has the ES modules too) and the environment variables read, with their values.
+// With `inputsPath`, what the resolution depends on is written there for the cache of resolved
+// configurations (config_cache.v): the modules loaded (in bun, require.cache has the ES modules too),
+// the files read through fs or whose stat was taken (`reads`), the paths only asked whether they are
+// there (`looked`), the directories listed (`listed`, and `projectDirs` for the globs of
+// parserOptions.project, where only the directories and the .json files count), the environment
+// variables read, with their values, and whether it depends on what no file tells (`changing`).
 const reads = new Set();
+const looked = new Set();
+const listed = new Set();
+const projectDirs = new Set();
 const envRead = {};
+let changing = false;
+let findingProjects = false;
+const { existsSync, readdirSync, readFileSync } = fs;
 if (inputsPath) {
-  const track = file => {
+  // The file of the first function of the stack that is neither of this script nor of bun.
+  const caller = () => {
+    const { stackTraceLimit, prepareStackTrace } = Error;
+    Error.stackTraceLimit = 10;
+    Error.prepareStackTrace = undefined;
+    const at = {};
+    Error.captureStackTrace(at);
+    const stack = String(at.stack);
+    Error.stackTraceLimit = stackTraceLimit;
+    Error.prepareStackTrace = prepareStackTrace;
+    for (const line of stack.split('\\n')) {
+      const file = /(?:^|[ (@])((?:\\/|[A-Za-z]:[\\\\/]).*?):\\d+:\\d+\\)?$/.exec(line)?.[1];
+      if (file && !file.endsWith('[eval]')) return file;
+    }
+    return '';
+  };
+  // ESLint looks for the eslint.config.* of each directory: config_lookups tells those.
+  let eslintDir = '';
+  try {
+    eslintDir = path.dirname(requireEslint.resolve('eslint/package.json')) + path.sep;
+  } catch {}
+  const byEslint = () => eslintDir !== '' && caller().startsWith(eslintDir);
+  const hook = (target, names, note) => {
+    for (const name of names) {
+      const original = target?.[name];
+      if (typeof original !== 'function') continue;
+      const hooked = function (...given) {
+        note(given);
+        return original.apply(this, given);
+      };
+      try {
+        Object.defineProperties(hooked, Object.getOwnPropertyDescriptors(original));
+        target[name] = hooked;
+      } catch {}
+    }
+  };
+  const named = file => {
     try {
       const name = file instanceof URL ? fileURLToPath(file) : Buffer.isBuffer(file) ? file.toString() : file;
-      if (typeof name === 'string') reads.add(path.resolve(name));
+      return typeof name === 'string' ? path.resolve(name) : undefined;
     } catch {}
   };
-  for (const name of ['readFileSync', 'readFile']) {
-    const original = fs[name];
-    fs[name] = function (file, ...rest) {
-      track(file);
-      return original.call(this, file, ...rest);
-    };
-  }
-  const readPromise = fs.promises.readFile;
-  fs.promises.readFile = function (file, ...rest) {
-    track(file);
-    return readPromise.call(this, file, ...rest);
+  const read = ([file]) => {
+    const name = named(file);
+    if (name) reads.add(name);
   };
+  const stat = ([file]) => {
+    const name = findingProjects ? undefined : named(file);
+    if (name && !reads.has(name) && !byEslint()) reads.add(name);
+  };
+  const look = ([file]) => {
+    const name = findingProjects ? undefined : named(file);
+    if (name && !looked.has(name) && !reads.has(name) && !byEslint()) looked.add(name);
+  };
+  const list = ([file, options]) => {
+    const name = named(file);
+    if (!name) return;
+    const found = findingProjects ? projectDirs : listed;
+    found.add(name);
+    if (!options?.recursive) return;
+    try {
+      for (const entry of readdirSync(name, { recursive: true, withFileTypes: true })) {
+        if (entry.isDirectory()) found.add(path.join(entry.parentPath, entry.name));
+      }
+    } catch {}
+  };
+  hook(fs, ['readFileSync', 'readFile', 'createReadStream'], read);
+  hook(fs.promises, ['readFile'], read);
+  hook(fs, ['statSync', 'stat', 'lstatSync', 'lstat'], stat);
+  hook(fs.promises, ['stat', 'lstat'], stat);
+  hook(fs, ['existsSync', 'exists', 'accessSync', 'access'], look);
+  hook(fs.promises, ['access'], look);
+  hook(fs, ['readdirSync', 'readdir', 'opendirSync', 'opendir'], list);
+  hook(fs.promises, ['readdir', 'opendir'], list);
+  // The glob of bun lists the directories by itself: those its patterns can enter.
+  const enter = (dir, depth, pattern) => {
+    listed.add(dir);
+    if (depth === 0) return;
+    let entries = [];
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {}
+    for (const { name } of entries.filter(entry => entry.isDirectory())) {
+      if (!['node_modules', '.git'].includes(name) || pattern.includes(name)) enter(path.join(dir, name), depth - 1, pattern);
+    }
+  };
+  const glob = ([patterns, options]) => {
+    for (const pattern of [patterns].flat()) {
+      if (typeof pattern !== 'string') continue;
+      const parts = pattern.split(/[\\/]/);
+      const fixed = parts.findIndex(part => /[*?[{(!]/.test(part));
+      const dir = path.resolve(named(options?.cwd ?? '.') ?? '.', parts.slice(0, fixed < 0 ? -1 : fixed).join('/') || (pattern.startsWith('/') ? '/' : '.'));
+      const deep = pattern.includes('**') || /\\{[^}]*\\//.test(pattern);
+      enter(dir, fixed < 0 ? 0 : deep ? Infinity : parts.length - fixed - 1, pattern);
+    }
+  };
+  hook(fs, ['globSync', 'glob'], glob);
+  hook(fs.promises, ['glob'], glob);
+  // A command may answer anything the next time. The packages with binaries ask one which libc the
+  // system has.
+  const childProcess = require('node:child_process');
+  hook(childProcess, ['execSync', 'exec', 'execFileSync', 'execFile', 'spawnSync', 'spawn', 'fork'], ([command, args]) => {
+    if (!/\\b(?:ldd|getconf)\\b/.test([command, ...(Array.isArray(args) ? args : [])].join(' '))) changing = true;
+  });
+  // The date and random numbers count when a file of the project asks for them: a package that does it
+  // (for the name of a temporary file, for a key) does not change the configuration with them.
+  const changes = () => {
+    if (changing) return;
+    const file = caller();
+    changing = file !== '' && !/[\\\\/]node_modules[\\\\/]/.test(file);
+  };
+  hook(Math, ['random'], changes);
+  hook(globalThis.crypto, ['randomUUID', 'getRandomValues'], changes);
+  const SystemDate = Date;
+  hook(SystemDate, ['now'], changes);
+  globalThis.Date = new Proxy(SystemDate, {
+    construct(target, given, newTarget) {
+      if (given.length === 0) changes();
+      return Reflect.construct(target, given, newTarget);
+    },
+    apply(target, self, given) {
+      changes();
+      return Reflect.apply(target, self, given);
+    },
+  });
+  SystemDate.prototype.constructor = Date;
+  // The functions an ES module imports by their names are those of the module as bun has it, not those
+  // of the object changed above: a mock of it, which is that object, reaches them.
+  try {
+    const { mock } = await import('bun:test');
+    for (const [name, module] of Object.entries({ fs, 'fs/promises': fs.promises, child_process: childProcess })) {
+      for (const given of [name, 'node:' + name]) mock.module(given, () => ({ ...module, default: module }));
+    }
+  } catch {}
   const note = (target, key) => {
     if (typeof key === 'string' && !Object.hasOwn(envRead, key)) envRead[key] = target[key] ?? null;
   };
@@ -85,6 +216,34 @@ if (inputsPath) {
     },
   });
 }
+// The files a module of the project imports or requires, or whose place it asks for, that are not
+// there: with one of them, the configuration may be another.
+const lookForMissing = files => {
+  const loaded = new Set(files);
+  const extensions = ['', '.js', '.mjs', '.cjs', '.ts', '.mts', '.cts', '.tsx', '.jsx', '.json'];
+  for (const file of files) {
+    if (/[\\\\/]node_modules[\\\\/]/.test(file) || !/\\.[cm]?[jt]sx?$/.test(file)) continue;
+    let text = '';
+    try {
+      text = readFileSync(file, 'utf8');
+    } catch {}
+    for (const [, , specifier] of text.matchAll(/\\b(?:import|require|resolve|isPackageExists)\\s*\\(\\s*(['`\\x22])([^'`\\x22\\n]+)\\1/g)) {
+      if (/^(?:\\.\\.?(?:[\\\\/]|$)|[\\\\/])/.test(specifier)) {
+        const target = path.resolve(path.dirname(file), specifier);
+        const names = extensions.map(extension => target + extension);
+        if (!names.some(name => loaded.has(name))) names.forEach(name => looked.add(name));
+        continue;
+      }
+      const name = /^(?:@[\\w.~-]+\\/)?[\\w.~-]+(?=\\/|$)/.exec(specifier)?.[0];
+      if (!name) continue;
+      for (let dir = path.dirname(file); ; dir = path.dirname(dir)) {
+        const target = path.join(dir, 'node_modules', name);
+        looked.add(target);
+        if (existsSync(target) || dir === path.dirname(dir)) break;
+      }
+    }
+  }
+};
 // The typescript-estree that typescript-eslint uses in this project: its resolveProjectList and
 // the tsconfigRootDir it infers from where its configs were read.
 let estree;
@@ -99,31 +258,11 @@ const loadEstree = () => {
     } catch {}
     const dir = path.dirname(base.resolve('@typescript-eslint/typescript-estree/package.json'));
     estree = {
-      dir,
       resolveProjectList: base(path.join(dir, 'dist', 'parseSettings', 'resolveProjectList.js')).resolveProjectList,
       getInferredTSConfigRootDir: base(path.join(dir, 'dist', 'parseSettings', 'candidateTSConfigRootDirs.js')).getInferredTSConfigRootDir,
     };
   } catch {}
   return estree;
-};
-// The minimatch typescript-estree matches allowDefaultProject with: the one of the typescript-estree
-// of the configuration, or of the one next to ESLint (a configuration may import typescript-eslint
-// by a path).
-let minimatchOf;
-const loadMinimatch = () => {
-  if (minimatchOf !== undefined) return minimatchOf;
-  minimatchOf = null;
-  const fromEslint = createRequire(path.join(process.cwd(), 'veslint.js'));
-  for (const dir of [loadEstree()?.dir, () => path.dirname(fromEslint.resolve('@typescript-eslint/typescript-estree/package.json'))]) {
-    try {
-      const found = typeof dir === 'function' ? dir() : dir;
-      if (!found) continue;
-      minimatchOf = createRequire(path.join(found, 'package.json'))('minimatch').minimatch;
-      if (minimatchOf) break;
-    } catch {}
-  }
-  minimatchOf ??= null;
-  return minimatchOf;
 };
 // The tsconfigRootDir typescript-estree uses: the given one, the one it infers, or ESLint's cwd.
 const rootDir = given => {
@@ -145,49 +284,64 @@ const projectList = given => {
   const root = rootDir(given);
   let paths = [...new Set(list.map(p => path.resolve(root, p)))];
   if (resolver?.resolveProjectList) {
+    findingProjects = true;
     try {
       paths = [...resolver.resolveProjectList({ project: list, projectFolderIgnoreList: given.projectFolderIgnoreList, tsconfigRootDir: root, singleRun: true }).values()];
     } catch {}
+    findingProjects = false;
   }
   return paths.length > 0 ? paths : true;
 };
 // The settings of eslint-plugin-import-x can have resolvers, which are objects with functions: the
 // ones veslint has of its own (importx/) cross with what they were made with. The object that
-// createNodeResolver or createTypeScriptImportResolver makes keeps its options to itself, so the two
-// functions are changed as they are loaded to leave them in `options`.
+// createNodeResolver, createTypeScriptImportResolver, createOxcImportResolver or
+// createViteImportResolver makes keeps its options to itself, so those functions are changed as they
+// are loaded to leave them in `options`, and importXResolverCompat the resolver it was given in `legacy`.
 Bun.plugin({
   name: 'veslint: eslint-plugin-import-x',
   setup(build) {
-    build.onLoad({ filter: /[\\\\/](?:eslint-plugin-import-x[\\\\/]lib[\\\\/](?:index|node-resolver)|eslint-import-resolver-typescript[\\\\/]lib[\\\\/]index)\\.c?js$/ }, ({ path: file }) => {
+    build.onLoad({ filter: /[\\\\/](?:eslint-plugin-import-x[\\\\/]lib[\\\\/](?:index|node-resolver|utils[\\\\/]resolve)|eslint-import-resolver-typescript[\\\\/]lib[\\\\/]index|eslint-import-resolver-oxc[\\\\/]dist[\\\\/]index|eslint-import-resolver-vite[\\\\/]dist[\\\\/]index\\.cjs)\\.c?js$/ }, ({ path: file }) => {
       const contents = fs.readFileSync(file, 'utf8')
-        .replace(/(export )?function createNodeResolver\\(/, '$1function createNodeResolver(...given) {\\n  return Object.assign(createForVeslint(...given), { options: given[0] ?? null });\\n}\\nfunction createForVeslint(')
+        .replace(/(export )?function (createNodeResolver|createOxcImportResolver)\\(/, '$1function $2(...given) {\\n  return Object.assign(createForVeslint(...given), { options: given[0] ?? null });\\n}\\nfunction createForVeslint(')
+        .replace(/(export )?function importXResolverCompat\\(/, '$1function importXResolverCompat(...given) {\\n  const made = compatForVeslint(...given);\\n  return made === given[0] ? made : Object.assign(made, { legacy: given[0], options: given[1] ?? {} });\\n}\\nfunction compatForVeslint(')
         .replace(/(export )?const createTypeScriptImportResolver = /, '$1const createTypeScriptImportResolver = (...given) => Object.assign(createForVeslint(...given), { options: given[0] ?? null });\\nconst createForVeslint = ');
-      if (!file.endsWith('.cjs')) return { contents, loader: 'js' };
+      if (!/\\.cjs(?:\\.js)?$/.test(file)) return { contents, loader: 'js' };
       // bun takes the text a plugin gives as an ES module: a CommonJS one is run here.
       const module = { exports: {} };
       new Function('exports', 'require', 'module', '__filename', '__dirname', contents)(module.exports, createRequire(file), module, file, path.dirname(file));
+      const { createViteImportResolver } = module.exports;
+      if (createViteImportResolver) module.exports.createViteImportResolver = given => Object.assign(createViteImportResolver(given), { options: given ?? null });
       return { exports: module.exports, loader: 'object' };
     });
   },
 });
-// The package of each eslint-import-resolver-node and eslint-import-resolver-typescript the
-// configuration loaded, by its `resolve` function.
+// The package of each resolver the configuration loaded, by its `resolve` function.
 const resolverPackages = new Map();
 const findResolverPackages = async () => {
   for (const file of Object.keys(require.cache)) {
-    const name = /[\\\\/](eslint-import-resolver-(?:node(?=[\\\\/]index)|typescript(?=[\\\\/]lib[\\\\/]index)))[\\\\/].*\\.c?js$/.exec(file)?.[1];
+    const name = /\\/((?:@[^/]+\\/)?eslint-import-resolver-(?:node(?=\\/index)|typescript(?=\\/lib\\/index)|(?!(?:node|typescript)\\/)[^/]+)|eslint-plugin-import-exports-imports-resolver)\\/(?!.*\\/node_modules\\/).*\\.[cm]?js$/.exec(file.replaceAll('\\\\', '/'))?.[1];
     if (!name) continue;
     try {
       const loaded = await import(file);
       for (const module of [loaded, loaded.default, require.cache[file]?.exports]) {
-        if (typeof module?.resolve === 'function') resolverPackages.set(module.resolve, name);
+        if (typeof module?.resolve === 'function' && !resolverPackages.has(module.resolve)) resolverPackages.set(module.resolve, name);
       }
     } catch {}
   }
 };
 // A setting of eslint-plugin-import-x as JSON: a regular expression as its source and its flags, a
-// resolver as its package or its name and its options, and any other function as `javascript: true`.
+// resolver as its package or its name and its options, and any other function as `javascript: true`. Of
+// a `viteConfig`, only what eslint-import-resolver-vite reads.
 // `outer` are the objects it is in: one in itself throws, as JSON.stringify does.
+const packageOf = async resolver => {
+  if (!resolverPackages.has(resolver.resolve)) await findResolverPackages();
+  return resolverPackages.get(resolver.resolve);
+};
+const viteParts = config => {
+  if (!config || !['object', 'function'].includes(typeof config)) return config;
+  const { root, publicDir, resolve } = config;
+  return { root, publicDir, resolve: resolve && { alias: resolve.alias, extensions: resolve.extensions } };
+};
 const importSetting = async (value, outer = []) => {
   if (value instanceof RegExp) return { regexp: value.source, flags: value.flags };
   if (typeof value === 'function') return { javascript: true };
@@ -196,15 +350,19 @@ const importSetting = async (value, outer = []) => {
   const inner = [...outer, value];
   if (Array.isArray(value)) return Promise.all(value.map(item => importSetting(item, inner)));
   if (value.interfaceVersion === 3) {
-    return { interfaceVersion: 3, name: value.name, options: 'options' in value ? await importSetting(value.options, inner) : undefined };
+    return {
+      interfaceVersion: 3,
+      name: value.name,
+      package: value.legacy ? await packageOf(value.legacy) : undefined,
+      options: 'options' in value ? await importSetting(value.options, inner) : undefined,
+    };
   }
   const out = {};
   for (const [key, item] of Object.entries(value)) {
     if (key === 'resolver' && typeof value.name === 'string' && item) {
-      if (!resolverPackages.has(item.resolve)) await findResolverPackages();
-      out[key] = { package: resolverPackages.get(item.resolve) };
+      out[key] = { package: await packageOf(item) };
     } else {
-      out[key] = await importSetting(item, inner);
+      out[key] = await importSetting(key === 'viteConfig' ? viteParts(item) : item, inner);
     }
   }
   return out;
@@ -218,10 +376,17 @@ const readSettings = async given => {
   }
   return settings;
 };
+const templateTokenizerName = tokenizer => {
+  const pug = 'vue-eslint-parser-template-tokenizer-pug';
+  const file =
+    typeof tokenizer === 'function' ? Object.keys(require.cache).find(key => require.cache[key]?.exports === tokenizer) : String(tokenizer);
+  if (file?.split(/[\\\\/]/).includes(pug)) return pug;
+  return typeof tokenizer === 'function' ? tokenizer.name || 'a class' : file;
+};
 // The configurations ESLint loads, each a ConfigArray, to know the languages they have.
 const configArrays = [];
 try {
-  const fromEslint = createRequire(createRequire(path.join(process.cwd(), 'veslint.js')).resolve('eslint/package.json'));
+  const fromEslint = createRequire(requireEslint.resolve('eslint/package.json'));
   const { ConfigArray } = fromEslint('@eslint/config-array');
   const { normalize } = ConfigArray.prototype;
   ConfigArray.prototype.normalize = function (...given) {
@@ -252,7 +417,7 @@ const closestConfig = dir => {
   if (!closestConfigs.has(dir)) {
     const names = ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts'].map(extension => path.join(dir, 'eslint.config.' + extension));
     const parent = path.dirname(dir);
-    closestConfigs.set(dir, names.find(name => fs.existsSync(name)) ?? (parent === dir ? '' : closestConfig(parent)));
+    closestConfigs.set(dir, names.find(name => existsSync(name)) ?? (parent === dir ? '' : closestConfig(parent)));
   }
   return closestConfigs.get(dir);
 };
@@ -322,6 +487,25 @@ const addRuleDefaults = (config, part) => {
     for (const [name, rule] of Object.entries(plugin?.rules ?? {})) withDefaults(namespace + '/' + name, rule);
   }
 };
+// The rules of the plugins that veslint does not have, by id, each as its JSON: the schema of its
+// options, their default ones and its languages.
+const knownRules = new Set(known);
+const seenPlugins = new Map();
+const absentRules = new Map();
+const addAbsentRules = config => {
+  for (const [namespace, plugin] of Object.entries(config.plugins ?? {})) {
+    if (['@', '@typescript-eslint'].includes(namespace) || seenPlugins.get(namespace) === plugin) continue;
+    seenPlugins.set(namespace, plugin);
+    for (const name of Object.keys(plugin?.rules ?? {})) {
+      const id = namespace + '/' + name;
+      if (knownRules.has(id) || absentRules.has(id)) continue;
+      const { schema, defaultOptions, languages } = plugin.rules[name]?.meta ?? {};
+      try {
+        absentRules.set(id, JSON.stringify({ schema, defaultOptions, languages }, finite));
+      } catch {}
+    }
+  }
+};
 const configIndex = slim => {
   const key = JSON.stringify(slim, finite);
   if (!indexes.has(key)) {
@@ -350,6 +534,7 @@ const addOther = (file, config) => {
   }
   const part = { pluginRules: [], typescriptEslint: false, ruleDefaults: {} };
   addRuleDefaults(config, part);
+  addAbsentRules(config);
   out.push({ path: file, config: configIndex(cssConfig(config, language)) });
   addPart(part);
   return language.name;
@@ -377,6 +562,7 @@ for (const file of files) {
     }
   }
   addRuleDefaults(config, part);
+  addAbsentRules(config);
   // How typescript-eslint gets the types (createParseSettings of typescript-estree): the project
   // service, or the programs of `project` (or the ones given in `programs`); and, of the other
   // parser options, the ones typescript-eslint's parser gives its scope manager, and
@@ -387,14 +573,12 @@ for (const file of files) {
   // A file typescript-eslint finds in no project with these options: its parsing error says where
   // the file is from the tsconfigRootDir.
   if (!service && given.project) parserOptions.tsconfigRootDir = rootDir(given);
-  // A file allowDefaultProject matches (filePathMatchedBy of typescript-estree, on its path from
-  // the tsconfigRootDir), which the project service takes from its default project.
-  let defaultProject = false;
   if (service) {
+    // `project` too is an error of typescript-estree's.
+    if (given.project) parserOptions.project = true;
     // What decides whether a single run takes a file from a Program made for its tsconfig
     // instead of the project service (useSingleRunProgramForProjectService of typescript-estree).
-    const root = rootDir(given);
-    parserOptions.tsconfigRootDir = root;
+    parserOptions.tsconfigRootDir = rootDir(given);
     const allowDefaultProject = typeof given.projectService === 'object' ? given.projectService?.allowDefaultProject : undefined;
     if (allowDefaultProject?.length) {
       parserOptions.projectService = { allowDefaultProject };
@@ -402,14 +586,13 @@ for (const file of files) {
       for (const name of ['defaultProject', 'maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING']) {
         if (given.projectService[name] !== undefined) parserOptions.projectService[name] = given.projectService[name];
       }
-      const minimatch = loadMinimatch();
-      const relative = path.relative(root, path.resolve(file));
-      defaultProject = !!minimatch && allowDefaultProject.some(pattern => minimatch(relative, pattern, { dot: true }));
     }
-    if (given.extraFileExtensions?.length) parserOptions.extraFileExtensions = given.extraFileExtensions;
     if (given.programs != null) parserOptions.programs = true;
     if (given.disallowAutomaticSingleRunInference) parserOptions.disallowAutomaticSingleRunInference = true;
   }
+  // The program has the files with these extensions, and typescript-estree takes no program of a
+  // single run for a file of the project service then.
+  if ((service || given.project) && given.extraFileExtensions?.length) parserOptions.extraFileExtensions = given.extraFileExtensions;
   for (const name of ['sourceType', 'lib', 'jsxPragma', 'jsxFragmentName', 'isolatedDeclarations']) {
     if (given[name] !== undefined) parserOptions[name] = given[name];
   }
@@ -424,6 +607,14 @@ for (const file of files) {
     try {
       parserOptions[name] = JSON.parse(JSON.stringify(given[name]) ?? '{}');
     } catch {}
+  }
+  // The template tokenizers of vue-eslint-parser, one for each `lang`: the module of each one, by its
+  // package when it is the one veslint has (vue/pug.v), or the name of its class.
+  if (given.templateTokenizer && typeof given.templateTokenizer === 'object') {
+    parserOptions.templateTokenizer = {};
+    for (const [lang, tokenizer] of Object.entries(given.templateTokenizer)) {
+      if (tokenizer) parserOptions.templateTokenizer[lang] = templateTokenizerName(tokenizer);
+    }
   }
   // What eslint-plugin-import-x reads other modules with: the parser of the file, and the paths from
   // where it looks for the tsconfig.json of `esModuleInterop` (getTsconfigWithContext of
@@ -461,7 +652,6 @@ for (const file of files) {
     }
   }
   const entry = { path: file, config: configIndex(slim) };
-  if (defaultProject) entry.defaultProject = true;
   // A function as parserOptions.svelteConfig.compilerOptions.runes, which JSON leaves out of the
   // configuration: svelte-eslint-parser (isRunesAsParseContext, with parserOptions.filePath)
   // and eslint-plugin-svelte (getWarningsFromCode, with context.filename) call it with the path
@@ -514,10 +704,13 @@ const result = { eslint: ESLint.version, pluginRules: [...pluginRules].sort(), t
 if (Object.keys(ruleDefaults).length > 0) {
   result.ruleDefaults = Object.fromEntries(Object.entries(ruleDefaults).sort(([a], [b]) => (a < b ? -1 : 1)));
 }
-writeResult(JSON.stringify(result, finite));
+const absent = [...absentRules].map(([id, text]) => JSON.stringify(id) + ':' + text).join(',');
+writeResult(JSON.stringify(result, finite) + (absent ? '\\n{' + absent + '}' : ''));
 if (inputsPath) {
   const modules = Object.keys(require.cache).map(key => key.split('?')[0]).filter(key => path.isAbsolute(key));
-  const inputs = { files: [...new Set([...modules, ...reads])], env: envRead, parts, fileParts };
+  const loaded = [...new Set([...modules, ...reads])];
+  lookForMissing(modules);
+  const inputs = { files: loaded, looked: [...looked], listed: [...listed], projectDirs: [...projectDirs], changing, env: envRead, parts, fileParts };
   if (searched || found.length > 0 || otherLanguages().size > 0) inputs.others = found;
   fs.writeFileSync(inputsPath, JSON.stringify(inputs));
 }
@@ -527,9 +720,8 @@ if (inputsPath) {
   let message = error instanceof Error ? error.message : '';
   if (typeof error?.messageTemplate === 'string') {
     try {
-      const require = createRequire(path.join(process.cwd(), 'veslint.js'));
-      const messages = path.join(path.dirname(require.resolve('eslint/package.json')), 'messages');
-      message = require(path.join(messages, error.messageTemplate + '.js'))(error.messageData || {});
+      const messages = path.join(path.dirname(requireEslint.resolve('eslint/package.json')), 'messages');
+      message = requireEslint(path.join(messages, error.messageTemplate + '.js'))(error.messageData || {});
     } catch {}
   } else if (!message.startsWith('Key ')) {
     throw error;
@@ -562,6 +754,8 @@ struct ConfigEntry {
 	// The tsconfig files `parserOptions.project` names (absolute paths), of which a file takes the
 	// first one that has it; empty for the closest tsconfig of each file.
 	projects []string
+	// The extraFileExtensions of the parser: the program has the files with them.
+	extra_extensions []string
 	// The shared settings of the configuration (`settings`), which rules read.
 	settings map[string]json2.Any
 	// Where typescript-eslint gets the types (projects.v), its options of the project service and
@@ -571,6 +765,8 @@ struct ConfigEntry {
 	allow_default_project []string
 	default_project       string
 	default_project_limit int = default_project_file_limit
+	// Why typescript-eslint's parser stops its files ('' when it does not: service_options_problem).
+	service_problem string
 	// The configuration of .css files (css_config_entry): what it says of the language, why veslint
 	// cannot lint them with it ('' when it can), and the rules of the plugins it has, when ESLint
 	// resolved it.
@@ -599,6 +795,8 @@ struct TypeOptions {
 	allow_default_project []string
 	default_project       string = 'tsconfig.json'
 	default_project_limit int    = default_project_file_limit
+	// What is wrong with them (service_options_problem).
+	problem string
 }
 
 // type_options reads, from the `languageOptions.parserOptions` of a configuration, where
@@ -656,6 +854,9 @@ fn type_options(config map[string]json2.Any, base string, fallback TypeSource) T
 			allow_default_project: patterns
 			default_project:       default_project
 			default_project_limit: limit
+			problem:               service_options_problem(patterns, js_truthy(options['project'] or {
+				json2.Any(false)
+			}))
 		}
 	}
 	if js_truthy(options['project'] or { json2.Any(false) }) || 'programs' in options {
@@ -697,12 +898,27 @@ fn uses_project_programs(config map[string]json2.Any) bool {
 	return js_truthy(options['project'] or { json2.Any(false) }) || 'programs' in options
 }
 
+// extra_extensions_of are the extraFileExtensions of the parser options of a configuration.
+fn extra_extensions_of(config map[string]json2.Any) []string {
+	language := config['languageOptions'] or { return [] }
+	if language !is map[string]json2.Any {
+		return []
+	}
+	parser := language.as_map()['parserOptions'] or { return [] }
+	if parser !is map[string]json2.Any {
+		return []
+	}
+	extensions := parser.as_map()['extraFileExtensions'] or { return [] }
+	return if extensions is []json2.Any { extensions.map(it.str()) } else { [] }
+}
+
 // single_run_program_root ports the options part of when typescript-estree takes a file of the
 // project service from a Program made for its tsconfig in a single run
 // (useSingleRunProgramForProjectService and inferSingleRun of typescript-estree 8.77.0): with
-// the project service, no `allowDefaultProject`, no `extraFileExtensions` and no `programs`,
-// unless `TSESTREE_SINGLE_RUN` is "false", or `disallowAutomaticSingleRunInference`
-// without `TSESTREE_SINGLE_RUN` "true" (is_single_run decides the rest). It gives the
+// the project service, no `allowDefaultProject` (share_project_service, which has those of the one
+// the files share), no `extraFileExtensions` and no `programs`, unless `TSESTREE_SINGLE_RUN` is
+// "false", or `disallowAutomaticSingleRunInference` without `TSESTREE_SINGLE_RUN` "true"
+// (is_single_run decides the rest). It gives the
 // tsconfigRootDir (the resolver adds it to the parser options, and a saved resolved JSON has it
 // relative to `base`, its directory; the current directory without it), or '' when the project
 // service is used.
@@ -719,15 +935,6 @@ fn single_run_program_root(config map[string]json2.Any, base string) string {
 	}
 	// Without `projectService` veslint still gets the types as the project service does (only
 	// `project` makes it use the programs of the tsconfig files: project_programs).
-	if service := options['projectService'] {
-		if service is map[string]json2.Any {
-			if listed := service.as_map()['allowDefaultProject'] {
-				if listed is []json2.Any && listed.len > 0 {
-					return ''
-				}
-			}
-		}
-	}
 	if extensions := options['extraFileExtensions'] {
 		if extensions is []json2.Any && extensions.len > 0 {
 			return ''
@@ -872,10 +1079,11 @@ struct LoadedConfig {
 	// .svelte file (absolute path) the resolver called it for (svelteConfigRunes; see
 	// eslint_resolver and file_language).
 	file_runes map[string]json2.Any
-	resolved   string // the resolved JSON, for --print-config
-	only_rule  string // the rule of --rule, the only one that runs
-	// The files (absolute paths) allowDefaultProject matches (`defaultProject` in the resolved
-	// JSON).
+	resolved   string // the resolved JSON, for --print-config (printed_configuration)
+	// The rules of its plugins that veslint does not have.
+	absent_rules &rules.AbsentRules = unsafe { nil }
+	only_rule    string // the rule of --rule, the only one that runs
+	// The files (absolute paths) allowDefaultProject matches (share_project_service).
 	default_project map[string]bool
 	// What to say of a configuration that is taken with a part of it left out.
 	warning string
@@ -904,23 +1112,6 @@ fn (l &LoadedConfig) linted_others(others []FilePath) map[string]bool {
 fn (l &LoadedConfig) lints_none(files []string) bool {
 	return (files.len > 0 || l.unlinted.len > 0)
 		&& files.all(os.abs_path(it) in l.file_notes || os.abs_path(it) in l.unlinted)
-}
-
-// service_patterns are the allowDefaultProject patterns of the project service typescript-eslint
-// lints `files` (absolute paths, in the order they are linted) with: it makes one for the process,
-// with the options of the first file whose configuration has the project service
-// (populateProjectService of typescript-estree), and its errors name those patterns.
-fn (l &LoadedConfig) service_patterns(files []string) []string {
-	for file in files {
-		if file in l.file_notes {
-			continue
-		}
-		entry := l.config_entry(file)
-		if entry.types in [.service, .implicit] {
-			return entry.allow_default_project
-		}
-	}
-	return []string{}
 }
 
 // config_entry is the configuration of a file (absolute path).
@@ -962,6 +1153,7 @@ fn (l &LoadedConfig) lint_config(index int) rules.LintConfig {
 			name:     it.name
 			severity: if it.error { 2 } else { 1 }
 			options:  it.options
+			throws:   it.throws
 		})
 		places:               if css {
 			rules.css_rule_places(entry.all_rules, entry.css.plugin)
@@ -992,7 +1184,18 @@ fn (l &LoadedConfig) lint_config(index int) rules.LintConfig {
 		program_ast:          entry.types in [.service, .project]
 		no_program:           entry.types == .none
 		css:                  entry.css
+		absent_rules:         l.absent_rules
 	}
+}
+
+// printed_configuration is what --print-config prints: the resolved JSON, with what ESLint said of the
+// rules veslint does not have, so that a saved copy validates their options too.
+fn (l &LoadedConfig) printed_configuration() string {
+	text := l.absent_rules.text()
+	if text == '' || !l.resolved.ends_with('}') {
+		return l.resolved
+	}
+	return l.resolved[..l.resolved.len - 1] + ',"absentRules":' + text + '}'
 }
 
 // load_config_for loads `--config path` for the files of the run: an ESLint configuration file
@@ -1028,7 +1231,10 @@ fn load_config_resolving(path string, files []string, others []FilePath, lookup 
 		if kept := memo.loaded_config(resolved, path, files) {
 			return kept
 		}
-		loaded := loaded_from_resolved(resolved, path, os.dir(os.abs_path(path)), files, others)!
+		loaded := LoadedConfig{
+			...loaded_from_resolved(resolved.text, path, os.dir(os.abs_path(path)), files, others)!
+			absent_rules: rules.new_absent_rules(resolved.absent_rules)
+		}
 		memo.keep_loaded(resolved, path, files, loaded)
 		return loaded
 	}
@@ -1042,21 +1248,36 @@ fn load_config_resolving(path string, files []string, others []FilePath, lookup 
 	return json_configuration(root, path, files, others)!
 }
 
+// Resolution is what the resolver prints: the resolved JSON, and the JSON of the rules of the plugins
+// that veslint does not have ('' for none), which is read only when a comment gives options to one.
+struct Resolution {
+	text         string
+	absent_rules string
+}
+
+// split_resolution reads what the resolver prints: the resolved JSON in a line, and the other in the
+// next one.
+fn split_resolution(output string) Resolution {
+	text, absent_rules := output.split_once('\n') or { output, '' }
+	return Resolution{text, absent_rules}
+}
+
 // resolve_with_bun runs the resolver with bun. `eslint` is resolved from the directory of the
 // configuration (the project's own ESLint), or from VESLINT_ESLINT_DIR when it is set.
-fn resolve_with_bun(config_path string, files []string, others []string, lookup bool) !string {
+fn resolve_with_bun(config_path string, files []string, others []string, lookup bool) !Resolution {
 	return resolve_with_bun_inputs(config_path, files, others, lookup, '')
 }
 
 // resolve_with_bun_inputs is resolve_with_bun; with `inputs_path`, the resolver writes there what
 // the resolution read (see eslint_resolver).
-fn resolve_with_bun_inputs(config_path string, files []string, others []string, lookup bool, inputs_path string) !string {
+fn resolve_with_bun_inputs(config_path string, files []string, others []string, lookup bool, inputs_path string) !Resolution {
 	bun := os.find_abs_path_of_executable('bun') or {
 		return error('reading ${config_path} needs `bun` in PATH: an ESLint configuration is JavaScript, and ESLint itself resolves it. Without bun, pass a resolved JSON (see --print-config)')
 	}
 	list_path := os.join_path(os.temp_dir(), 'veslint-files-${os.getpid()}.json')
 	mut request := {
 		'files': files
+		'rules': rules.names
 	}
 	if others.len > 0 {
 		request['others'] = [others.join('\0')]
@@ -1085,7 +1306,7 @@ fn resolve_with_bun_inputs(config_path string, files []string, others []string, 
 	if code != 0 || output == '' {
 		return error('ESLint could not resolve ${config_path} (bun exited with code ${code}):\n${errors.trim_space()}')
 	}
-	return output
+	return split_resolution(output)
 }
 
 // loaded_from_resolved reads the resolved JSON: `configs` (each with `rules`, `linterOptions` and
@@ -1095,7 +1316,8 @@ fn resolve_with_bun_inputs(config_path string, files []string, others []string, 
 // a file it does not lint) and `pluginRules`. A relative `path` is relative to `base_dir`, the
 // directory of the configuration or of the saved JSON. The configuration of .css files has `css`, the
 // name of the plugin of @eslint/css in it, and a file in another language has the name of its
-// `language` and no configuration (css_files.v).
+// `language` and no configuration (css_files.v). A saved JSON has the rules of the plugins that veslint
+// does not have in `absentRules` (printed_configuration).
 fn loaded_from_resolved(text string, path string, base_dir string, files []string, others []FilePath) !LoadedConfig {
 	root := json2.decode[json2.Any](text) or {
 		return error('${path}: the resolved configuration is not valid JSON (${err.msg()})')
@@ -1127,7 +1349,9 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 			language:              language_options(config)
 			project_programs:      uses_project_programs(config)
 			service_program_root:  single_run_program_root(config, base_dir)
+			service_problem:       typing.problem
 			projects:              named_projects_of(config, base_dir)
+			extra_extensions:      extra_extensions_of(config)
 			setup:                 rule_setup(section, path)!
 			// ESLint's default for a flat configuration is "warn".
 			report_unused:         linter_severity(linter['reportUnusedDisableDirectives'] or {
@@ -1154,7 +1378,6 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 	mut file_config := map[string]int{}
 	mut file_notes := map[string]string{}
 	mut file_runes := map[string]json2.Any{}
-	mut default_project := map[string]bool{}
 	mut unlinted := Unlinted{}
 	mut all := files.map(FilePath{it, os.abs_path(it)})
 	if others.len > 0 && (configs.any(it.css.plugin != '')
@@ -1192,10 +1415,8 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 		if runes := entry['svelteConfigRunes'] {
 			file_runes[abs] = runes
 		}
-		if js_truthy(entry['defaultProject'] or { json2.Any(false) }) {
-			default_project[abs] = true
-		}
 	}
+	default_project := share_project_service(mut configs, all.map(it.abs), file_config)
 	return LoadedConfig{
 		configs:           configs
 		file_config:       file_config
@@ -1206,6 +1427,7 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 		strict_plugins:    'pluginRules' in object
 		typescript_eslint: (object['typescriptEslint'] or { json2.Any(true) }).bool()
 		rule_defaults:     (object['ruleDefaults'] or { json2.Any(map[string]json2.Any{}) }).as_map()
+		absent_rules:      rules.absent_rules_of(object['absentRules'] or { json2.Any(json2.null) })
 		resolved:          portable_resolved(object, base_dir)
 		unlinted:          unlinted.files
 		notices:           unlinted.notices
@@ -1215,7 +1437,12 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 // portable_resolved is the resolved JSON with the paths of the files relative to `base_dir`, so
 // a saved copy next to the configuration works wherever the project is.
 fn portable_resolved(object map[string]json2.Any, base_dir string) string {
-	mut out := object.clone()
+	mut out := map[string]json2.Any{}
+	for key, value in object {
+		if key != 'absentRules' {
+			out[key] = value
+		}
+	}
 	// The tsconfig files of `parserOptions.project`, relative to `base_dir` too.
 	mut configs := []json2.Any{}
 	for item in (object['configs'] or { json2.Any([]json2.Any{}) }).as_array() {
@@ -1395,7 +1622,7 @@ fn (c &LoadedConfig) resolver_warning(mut modules importx.Modules) string {
 		}
 		name := rules.unsupported_resolver(mut modules, entry.setup.rules.map(it.name), entry.settings, file)
 		if name != '' {
-			return 'warning: veslint does not run the resolver `${name}` of the `import-x/` settings (it has the ones of eslint-plugin-import-x, eslint-import-resolver-node and eslint-import-resolver-typescript): the rules of eslint-plugin-import-x that find modules tell nothing there'
+			return 'warning: veslint does not run the resolver `${name}` of the `import-x/` settings (it has the one of eslint-plugin-import-x and the published ones that run no other tool): the rules of eslint-plugin-import-x that find modules tell nothing there'
 		}
 	}
 	return ''

@@ -51,7 +51,7 @@ fn jalt_check_options(options []json2.Any) ! {
 // jalt_has_value is ariaLabelHasValue.
 fn (mut c Checker) jalt_has_value(t &estree.EsTree, attribute JauAttribute) !bool {
 	value := c.jau_prop_value(t, attribute)!
-	return value.kind != .undefined_ && !(value.kind == .string_ && value.units.len == 0)
+	return value.kind != .undefined_ && !(value.kind == .string_ && js_string_length(value) == 0)
 }
 
 // jalt_has_label: `aria-label` or `aria-labelledby` has a value.
@@ -64,7 +64,7 @@ fn (mut c Checker) jalt_has_label(t &estree.EsTree, attributes []int) !bool {
 fn (mut c Checker) jalt_alt_is_valid(t &estree.EsTree, alt JauAttribute) !bool {
 	value := c.jau_prop_value(t, alt)!
 	return (stv_to_boolean(value) && alt.value >= 0)
-		|| (value.kind == .string_ && value.units.len == 0)
+		|| (value.kind == .string_ && js_string_length(value) == 0)
 }
 
 // jalt_img is the message for an img, '' for none.

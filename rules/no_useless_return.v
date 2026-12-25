@@ -98,7 +98,10 @@ fn (mut c Checker) lint_no_useless_return(root C.vt_node, abs_path string, mut s
 						}
 					}
 					st.scope.useless_returns << ev.node
-				} else if typ in nuret_using_statements {
+				} else if typ in nuret_using_statements && !c.svelte_wrapper_es_statement(t, ev.node)
+					&& !c.svelte_reactive_es_statement(t, ev.node) {
+					// Not a template expression of a .svelte file, which is in no statement, nor a `$:`
+					// statement, a SvelteReactiveStatement.
 					st.mark_current_segments_as_used(an, t)
 				}
 			}
@@ -199,7 +202,9 @@ fn (mut c Checker) nuret_report(t &estree.EsTree, node int) Finding {
 		stmt:       c.position_range(start, end)
 		message_id: 'unnecessaryReturn'
 	}
-	if t.typ(parent) !in [.program, .block_statement, .static_block, .switch_case] {
+	// The statements of a <script> of a .svelte file are in a SvelteScriptElement.
+	if t.typ(parent) !in [.program, .block_statement, .static_block, .switch_case]
+		|| c.svelte_outer_statements(t, parent) {
 		return finding
 	}
 	tokens := c.source_tokens(t.nodes[t.root].ts)
@@ -211,6 +216,16 @@ fn (mut c Checker) nuret_report(t &estree.EsTree, node int) Finding {
 		if t.typ(n) in [.function_declaration, .function_expression, .arrow_function_expression] {
 			function = n
 			break
+		}
+	}
+	if function == t.root && c.is_svelte() {
+		// Its Program is the whole file.
+		text := c.svelte.doc.src
+		return Finding{
+			...finding
+			has_fix:     true
+			fix:         Fix{0, text.len, text[..start] + text[end..]}
+			fix_in_file: true
 		}
 	}
 	retain_start := t.nodes[function].start

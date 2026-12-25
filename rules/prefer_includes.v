@@ -288,7 +288,7 @@ fn (mut c Checker) pinc_regexp_text(n C.vt_node) ?string {
 	if !value.found || value.value.kind != .regexp_ {
 		return none
 	}
-	re := value.value.regexp
+	re := js_regexp(value.value)
 	if re.flags.contains('i') || re.flags.contains('g') {
 		return none
 	}

@@ -112,7 +112,7 @@ of ESLint at v10.17.0 in `build/upstream/eslint`:
 git clone --depth 1 --branch v10.17.0 --filter=blob:none --sparse \
   https://github.com/eslint/eslint build/upstream/eslint
 cd build/upstream/eslint
-git sparse-checkout set tests/lib/rules tests/_utils tests/fixtures lib conf /package.json /LICENSE
+git sparse-checkout set tests/lib/rules tests/lib/linter tests/_utils tests/fixtures lib conf /package.json /LICENSE
 cd ../../..
 bun tools/gen_upstream_cases.mjs no-cond-assign   # a name without a plugin is a rule of ESLint core
 ```

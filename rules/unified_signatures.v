@@ -142,7 +142,7 @@ fn (mut c Checker) lint_unified_signatures(root C.vt_node, abs_path string, mut 
 								stmt:       c.position_range(b.start, b.end)
 								message_id: 'allParametersAreSame'
 								data:       {
-									'failureStringStart': us_failure_start(only2, lines, a.start)
+									'failureStringStart': c.us_failure_start(only2, lines, a.start)
 								}
 							}
 							continue
@@ -153,7 +153,7 @@ fn (mut c Checker) lint_unified_signatures(root C.vt_node, abs_path string, mut 
 							stmt:       c.position_range(p1.start, p1.end)
 							message_id: 'singleParameterDifference'
 							data:       {
-								'failureStringStart': us_failure_start(only2, lines, p0.start)
+								'failureStringStart': c.us_failure_start(only2, lines, p0.start)
 								'types':              c.us_unified_type_text(p0, p1)
 							}
 						}
@@ -168,7 +168,7 @@ fn (mut c Checker) lint_unified_signatures(root C.vt_node, abs_path string, mut 
 							'omittingSingleParameter'
 						}
 						data:       {
-							'failureStringStart': us_failure_start(only2, lines, other.start)
+							'failureStringStart': c.us_failure_start(only2, lines, other.start)
 						}
 					}
 				}
@@ -182,13 +182,12 @@ fn (mut c Checker) lint_unified_signatures(root C.vt_node, abs_path string, mut 
 
 // us_failure_start ports failureStringStart: with more than two overloads it names the line of
 // the other one.
-fn us_failure_start(only2 bool, lines offsets.LineStarts, other int) string {
-	overloads := if only2 {
-		'These overloads'
-	} else {
-		'This overload and the one on line ${lines.line_index(other) + 1}'
+fn (c &Checker) us_failure_start(only2 bool, lines offsets.LineStarts, other int) string {
+	if only2 {
+		return 'These overloads can be combined into one signature'
 	}
-	return '${overloads} can be combined into one signature'
+	line, _ := c.line_column(lines, other)
+	return 'This overload and the one on line ${line} can be combined into one signature'
 }
 
 // us_unified_type_text ports getUnifiedTypeText: the members of the unions of the two types

@@ -3,7 +3,7 @@ module rules
 import json2
 import jsregexp
 import time
-import treesitter { children, named_children, node_field, node_kind, position_of }
+import treesitter { children, named_children, node_end, node_field, node_kind, node_start, position_of }
 
 // Port of the `no-restricted-exports` rule of ESLint 10.17.0.
 
@@ -15,6 +15,7 @@ const nre_messages = {
 struct NreOptions {
 	names          []string
 	pattern        ?jsregexp.RegexpProgram
+	bad            string // what the pattern throws when a name is compared with it, if it is none
 	direct         bool
 	named          bool
 	default_from   bool
@@ -27,9 +28,12 @@ fn nre_options(options []json2.Any) !NreOptions {
 	o := option_object(no_restricted_exports, options, ['restrictedNamedExports',
 		'restrictedNamedExportsPattern', 'restrictDefaultExports'])!
 	mut pattern := ?jsregexp.RegexpProgram(none)
+	mut bad := ''
 	if value := o.values['restrictedNamedExportsPattern'] {
 		pattern = jsregexp.regexp_compile(value.str()) or {
-			return error('restrictedNamedExportsPattern of `${no_restricted_exports}` is not a valid regular expression')
+			// Every name matches: the rule throws at the first one.
+			bad = err.msg()
+			jsregexp.regexp_compile('')!
 		}
 	}
 	mut defaults := map[string]json2.Any{}
@@ -47,6 +51,7 @@ fn nre_options(options []json2.Any) !NreOptions {
 	return NreOptions{
 		names:          o.string_list('restrictedNamedExports')!
 		pattern:        pattern
+		bad:            bad
 		direct:         flag('direct')
 		named:          flag('named')
 		default_from:   flag('defaultFrom')
@@ -120,6 +125,22 @@ fn (mut c Checker) lint_no_restricted_exports(root C.vt_node, abs_path string, m
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
+	if o.bad != '' {
+		// The first name but `default` got to the pattern, at its export.
+		for finding in findings {
+			if finding.message_id == 'restrictedNamed' && finding.data['name'] != 'default' {
+				for node in c.nodes_of_kinds(root, ['export_statement'], []) {
+					if node_start(node) <= finding.stmt.start_byte
+						&& finding.stmt.start_byte < node_end(node) {
+						c.visiting(node)
+					}
+				}
+				return IError(NodeThrow{
+					message: o.bad
+				})
+			}
+		}
+	}
 	return findings
 }
 

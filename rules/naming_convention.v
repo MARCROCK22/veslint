@@ -139,9 +139,7 @@ fn nc_strings(value json2.Any, what string) ![]string {
 }
 
 fn nc_regex(pattern string, is_match bool) !NcRegex {
-	program := jsregexp.regexp_compile(pattern) or {
-		return error('`${naming_convention}`: veslint cannot use the regular expression `${pattern}`: ${err.msg()}')
-	}
+	program := jsregexp.regexp_compile(pattern)!
 	return NcRegex{
 		has:      true
 		is_match: is_match

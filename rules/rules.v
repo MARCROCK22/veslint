@@ -3200,6 +3200,8 @@ pub:
 	name     string      // without the prefix
 	severity int         // 1 = warn, 2 = error
 	options  []json2.Any // effective: the configured ones merged with the defaults
+	// throws is what the rule throws with its options when ESLint creates it (option_throw).
+	throws string
 }
 
 // LintConfig is the configuration a file is linted with.
@@ -3242,6 +3244,8 @@ pub:
 	all_rules            map[string]json2.Any
 	rule_defaults        map[string]json2.Any
 	no_inline_config     bool
+	// absent_rules are the rules of the plugins of the configuration that veslint does not have.
+	absent_rules &AbsentRules = unsafe { nil }
 	// languageOptions: what decides the globals and the scopes of a file (see LanguageOptions).
 	language LanguageOptions
 	// settings are the shared settings of the configuration (ESLint's `settings`, which rules read
@@ -4965,6 +4969,9 @@ pub:
 	// parse (a fix may have given code tree-sitter reads and TypeScript does not).
 	parsing_error bool
 	unmatched     int // nodes the rules could not analyze (summed per rule): no tsgo counterpart, or nested too deeply
+	// globals are the names the file shares with the components of its project (outside_globals.v),
+	// when a rule needs types and watch_globals asked for them.
+	globals []string
 }
 
 // lint_file applies the `selected` rules to a file (BOM already stripped), with a single parse and
@@ -5018,6 +5025,7 @@ mut:
 	result   FileLint
 	failure  string
 	failed   bool
+	thrown   bool // the failure is a LintThrow
 }
 
 // lint_file lints a file inside a closure lifetime and releases, when it returns, the closures the
@@ -5040,13 +5048,14 @@ pub fn (mut c Checker) lint_file(parser Parser, config LintConfig, src string, a
 			scoped.abs_path, mut scoped.stats) or {
 			scoped.failure = err.msg()
 			scoped.failed = true
+			scoped.thrown = err is LintThrow
 			FileLint{}
 		}
 	})!
 	lifetime.dispose()!
 	stats = scoped.stats
 	result := scoped.result
-	failed, failure := scoped.failed, scoped.failure
+	failed, failure, thrown := scoped.failed, scoped.failure, scoped.thrown
 	// The closure of the frame is not released with the lifetime: it keeps `scoped`, which keeps
 	// nothing large from here on.
 	unsafe {
@@ -5056,6 +5065,11 @@ pub fn (mut c Checker) lint_file(parser Parser, config LintConfig, src string, a
 	scoped.config = LintConfig{}
 	scoped.src = ''
 	scoped.stats = Stats{}
+	if thrown {
+		return IError(LintThrow{
+			text: failure
+		})
+	}
 	if failed {
 		return error(failure)
 	}
@@ -5086,7 +5100,7 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		}
 	}
 	if vue_file && (c.vue.doc.script.type_export || c.vue.doc.script.has_error
-		|| c.vue.doc.script.setup_error) {
+		|| c.vue.doc.script.setup_error || c.vue.doc.crash != '') {
 		fatal := c.vue_parsing_error()
 		if fatal.len > 0 {
 			c.vue = VueView{}
@@ -5265,6 +5279,11 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 	// The comments that configure ESLint: they may change the rules of this file and they
 	// suppress findings.
 	inline := c.inline_config(root, config)
+	if thrown := loading_throw(inline.rules, config, inline.added, abs_path) {
+		return IError(thrown)
+	}
+	c.thrown = none
+	mut throwing := []RuleSetting{} // rules that could not read their options
 	c.scope_setup = ScopeSetup{
 		...c.file_scope_setup(config, inline)
 		typescript_rows: from_typescript
@@ -5276,6 +5295,14 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		if c.lint_stop.stop() {
 			return error(lint_stopped)
 		}
+		if setting.throws != '' {
+			// A rule of document_selector_rules: in another file it does nothing.
+			if c.is_vue() {
+				c.visiting_program(root)
+				c.throw_first(setting.name, setting.throws)
+			}
+			continue
+		}
 		if needs_types(setting.name) {
 			c.make_snapshot()!
 		}
@@ -5286,7 +5313,21 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		// The rules of eslint-plugin-import-x ask nothing of tsgo, and need the name the other modules
 		// know the file by.
 		rule_path := if setting.name.starts_with('import-x/') { abs_path } else { ts_path }
-		rule_findings := c.lint_rule(setting.name, root, rule_path, mut stats)!
+		rule_findings := c.lint_rule(setting.name, root, rule_path, mut stats) or {
+			if err is NodeThrow {
+				c.throw_first(setting.name, err.message)
+				continue
+			}
+			throws := option_throw(setting.name, err.msg())
+			if throws != '' {
+				throwing << RuleSetting{
+					...setting
+					throws: throws
+				}
+				continue
+			}
+			return err
+		}
 		stats.rule_ms[setting.name] += ms(rule_sw.elapsed())
 		for f in rule_findings {
 			findings << Finding{
@@ -5305,6 +5346,12 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		}
 		stats.unmatched += c.too_deep + c.late_unmatched
 	}
+	if thrown := loading_throw(throwing, config, inline.added, abs_path) {
+		return IError(thrown)
+	}
+	if thrown := c.node_throw(config, inline.lines, abs_path) {
+		return IError(thrown)
+	}
 	if svelte_file {
 		findings = c.svelte_move_findings(findings)
 	}
@@ -5315,7 +5362,8 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 	if c.is_vue() {
 		for setting in inline.rules {
 			if setting.name == vue_comment_directive {
-				findings = c.vue_comment_directive_postprocess(findings, setting)!
+				findings = c.vue_comment_directive_postprocess(findings, setting, config.places,
+					inline.added)!
 			}
 		}
 	}
@@ -5330,6 +5378,11 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		findings:      findings
 		syntax_errors: tree_has_error(tree)
 		unmatched:     stats.unmatched - unmatched_before
+		globals:       if c.watches_globals && inline.rules.any(needs_types(it.name)) {
+			c.outside_globals(root, !svelte_file && !is_module_text(root))!
+		} else {
+			[]string{}
+		}
 	}
 }
 
@@ -7158,7 +7211,7 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		vue_no_sparse_arrays, vue_operator_linebreak, vue_array_bracket_newline,
 		vue_array_bracket_spacing, vue_array_element_newline, vue_block_spacing, vue_brace_style,
 		vue_dot_notation, vue_eqeqeq, vue_key_spacing, vue_keyword_spacing,
-		vue_no_restricted_syntax, vue_no_useless_concat, vue_object_curly_newline,
+		vue_no_useless_concat, vue_object_curly_newline,
 		vue_object_curly_spacing, vue_object_property_newline, vue_prefer_template,
 		vue_no_implicit_coercion, vue_no_loss_of_precision, vue_no_negated_condition,
 		vue_object_shorthand, vue_space_infix_ops, vue_space_unary_ops, vue_template_curly_spacing,
@@ -7166,6 +7219,9 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		vue_comma_style, vue_no_constant_condition, vue_no_console, vue_quote_props,
 		vue_no_extra_parens {
 			return c.lint_vue_wrap(rule, root, abs_path, mut stats)!
+		}
+		vue_no_restricted_syntax {
+			return c.lint_vue_no_restricted_syntax(root, abs_path, mut stats)!
 		}
 		vue_max_attributes_per_line {
 			return c.lint_vue_max_attributes_per_line(root, abs_path, mut stats)!
@@ -9914,6 +9970,8 @@ mut:
 	check_ast_path                          string                             // with VESLINT_CHECK_DECODE, the file whose whole AST check_ast is
 	check_ast                               SourceFileAst                      // whole AST of check_ast_path
 	nodes                                   NodeTable                          // what was asked of tsgo about each node key (per file)
+	visited                                 int                                // the byte the node a rule that may throw is at starts at (visiting)
+	thrown                                  ?NodeThrow                         // the first thing a rule threw at a node of the file
 	late_unmatched                          int                                // nodes late_type could not analyze (per rule)
 	too_deep                                int                                // expressions not analyzed because they are nested too deeply, or because TypeScript reads another kind of node there (per rule)
 	contextual_cache                        map[u64]TypeResponse               // contextual type of each queried node (per file)
@@ -9986,6 +10044,10 @@ mut:
 	shared_asts      &DeclarationAsts = unsafe { nil }
 	// lexical scopes of the file (scope_tree), built on first use (per file)
 	file_scopes &ScopeTree = unsafe { nil }
+	// watches_globals: lint_file gives the names a file shares with the components of its project, and
+	// outside_names whether each name of the global scope is one (outside_globals.v).
+	watches_globals bool
+	outside_names   map[string]bool
 	// scope_project is what the compiler options of the project decide about the scopes of its
 	// files, scope_setup the setup of the file being linted (file_scope_setup) and
 	// scope_libs_cache the implicit variables of each list of libs (scope_libs).

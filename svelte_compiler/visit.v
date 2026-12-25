@@ -1,5 +1,6 @@
 module svelte_compiler
 
+import acorn { Key }
 import svelte
 
 // The analysis walk (2-analyze/index.js `visitors`): the universal visitor (svelte-ignore

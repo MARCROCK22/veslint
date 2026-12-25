@@ -45,7 +45,7 @@ fn build_same_types() []NodeType {
 	}
 	by_name.delete('')
 	mut types := []NodeType{}
-	for i in 0 .. int(estree.NodeType.ts_js_doc_nullable_type) + 1 {
+	for i in 0 .. int(estree.NodeType.ts_js_doc_unknown_type) + 1 {
 		types << by_name[unsafe { estree.NodeType(i) }.type_name()] or { NodeType.invalid }
 	}
 	return types

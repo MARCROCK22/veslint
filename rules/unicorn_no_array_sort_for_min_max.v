@@ -102,7 +102,7 @@ fn (mut c Checker) unasmm_has_known_non_numeric_elements(mut ctx UnCtx, node int
 	result := c.un_static_value_for_control_flow(mut ctx, node) or { return false }
 	// `some` does not call back for a hole.
 	return result.value.kind == .array_
-		&& result.value.elements.any(it.kind !in [.number_, .hole_])
+		&& js_elements(result.value).any(it.kind !in [.number_, .hole_])
 }
 
 // unasmm_sorted_source ports getSortedSource.

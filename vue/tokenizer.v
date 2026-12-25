@@ -114,6 +114,10 @@ pub:
 	// program, are (ecmaFeatures.jsx).
 	script_jsx   bool
 	fragment_jsx bool
+	// parserOptions.templateTokenizer: the values of a <template>'s `lang` whose tokenizer is
+	// pug_tokenizer (pug.v), and the names of the others, which veslint does not run.
+	pug_langs        []string
+	other_tokenizers map[string]string
 }
 
 struct Tokenizer {

@@ -293,6 +293,7 @@ fn (mut c Checker) upiterzip_problem(mut ctx UnCtx, node int) ?Finding {
 	finding := Finding{
 		stmt:       c.position_range(start, closing.end)
 		message_id: 'prefer-iterator-zip'
+		text_loc:   true
 	}
 	// A comment of what is replaced: no suggestion.
 	removed := loop.declaration_to_remove

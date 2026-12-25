@@ -2,9 +2,10 @@ module rules
 
 import tsgo { TypeResponse }
 
-// The modifiersType of a mapped type, which the tsgo API does not give (7.1.2 included), read
-// from its declaration and the type arguments of the type (type_sources.v), or from the parts of
-// the instance that 7.1 gives (mapped_parts_of_instance).
+// The modifiersType of a mapped type: TypeScript linked into veslint gives it
+// (modifiers_type_of_mapped_type). The API of a process of its own does not (7.1.2 included): it is
+// read from its declaration and the type arguments of the type (type_sources.v), or from the parts
+// of the instance that the API gives (mapped_parts_of_instance), as far as they tell it.
 
 // MappedParts is what the declaration of a mapped type and its type arguments tell of it.
 struct MappedParts {
@@ -14,12 +15,13 @@ struct MappedParts {
 	known     bool
 	modifiers TypeResponse
 	// The template is `T[K]`, with that same T and the type parameter of the mapped type: each
-	// property has the type of the property of the modifiers type.
+	// property has the type of the property of the modifiers type. Only told by read_mapped_parts,
+	// for property_sources.
 	identity bool
 }
 
-// mapped_parts reads the modifiersType of a mapped type, which the tsgo API of 7.0.2 does not
-// give, from its declaration: the type of the `T` of its `keyof T` constraint (or of the one of
+// mapped_parts gives the modifiersType of a mapped type. Where the API does not, it is read
+// from its declaration: the type of the `T` of its `keyof T` constraint (or of the one of
 // the type parameter its keys are, `K extends keyof T`) with the type arguments of the type.
 // Those are known for the type its declaration declares (there are none) and for a type with an
 // alias, whose type arguments are those of the alias: the declaration is the body of that alias,
@@ -29,6 +31,14 @@ struct MappedParts {
 fn (mut c Checker) mapped_parts(t TypeResponse) !MappedParts {
 	if t.id in c.mapped_parts_cache {
 		return c.mapped_parts_cache[t.id]
+	}
+	if c.client.linked() {
+		linked := MappedParts{
+			known:     true
+			modifiers: c.client.modifiers_type_of_mapped_type(c.snapshot, c.project, t.id)!
+		}
+		c.mapped_parts_cache[t.id] = linked
+		return linked
 	}
 	mut state := new_source_state()
 	parts := c.read_mapped_parts(t, 0, mut state)!

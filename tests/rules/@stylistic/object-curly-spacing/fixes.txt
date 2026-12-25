@@ -355,8 +355,8 @@ tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:49:21	@stylist
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:49:31	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	1398	1399		end	49	32
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:49:37	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	1404	1405		end	49	38
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:49:42	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	1409	1410		end	49	43
-tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:51:21	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ObjectExpression'.	fix	1483	1483	 	end	51	21
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:51:21	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ExportNamedDeclaration'.	fix	1483	1483	 	end	51	21
+tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:51:21	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ObjectExpression'.	fix	1483	1483	 	end	51	21
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:57:12	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	1598	1599		end	57	13
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:57:22	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	1608	1609		end	57	23
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:58:12	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'TSTypeLiteral'.	fix	1623	1623	 	end	58	12
@@ -374,14 +374,14 @@ tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:77:15	@stylist
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:78:10	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'TSEnumBody'.	fix	2189	2189	 	end	78	10
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:87:14	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	2714	2715		end	87	15
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:87:105	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	2805	2806		end	87	106
-tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:88:22	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ObjectExpression'.	fix	2830	2831	 	end	88	23
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:88:22	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ExportNamedDeclaration'.	fix	2830	2831	 	end	88	23
-tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:89:23	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ObjectExpression'.	fix	2856	2859	 	end	89	26
+tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:88:22	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ObjectExpression'.	fix	2830	2831	 	end	88	23
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:89:23	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ExportNamedDeclaration'.	fix	2856	2859	 	end	89	26
-tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:90:22	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ObjectExpression'.	fix	2883	2884	 	end	90	23
+tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:89:23	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ObjectExpression'.	fix	2856	2859	 	end	89	26
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:90:22	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ExportNamedDeclaration'.	fix	2883	2884	 	end	90	23
-tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:91:18	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'TSTypeLiteral'.	fix	2904	2905	 	end	91	19
+tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:90:22	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ObjectExpression'.	fix	2883	2884	 	end	90	23
 tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:91:18	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'ExportNamedDeclaration'.	fix	2904	2905	 	end	91	19
+tests/rules/@stylistic/object-curly-spacing/empty-always/cases.ts:91:18	@stylistic/object-curly-spacing	requiredSpaceInEmptyObject	A space is required in empty 'TSTypeLiteral'.	fix	2904	2905	 	end	91	19
 tests/rules/@stylistic/object-curly-spacing/empty-ignore/cases.ts:1:14	@stylistic/object-curly-spacing	requireSpaceAfter	A space is required after '{'.	fix	14	14	 	end	1	15
 tests/rules/@stylistic/object-curly-spacing/empty-ignore/cases.ts:1:27	@stylistic/object-curly-spacing	requireSpaceBefore	A space is required before '}'.	fix	26	26	 	end	1	28
 tests/rules/@stylistic/object-curly-spacing/empty-ignore/cases.ts:3:8	@stylistic/object-curly-spacing	requireSpaceAfter	A space is required after '{'.	fix	93	93	 	end	3	9
@@ -523,8 +523,8 @@ tests/rules/@stylistic/object-curly-spacing/empty-never/cases.ts:48:13	@stylisti
 tests/rules/@stylistic/object-curly-spacing/empty-never/cases.ts:48:18	@stylistic/object-curly-spacing	requireSpaceBefore	A space is required before '}'.	fix	1315	1315	 	end	48	19
 tests/rules/@stylistic/object-curly-spacing/empty-never/cases.ts:48:21	@stylistic/object-curly-spacing	requireSpaceAfter	A space is required after '{'.	fix	1319	1319	 	end	48	22
 tests/rules/@stylistic/object-curly-spacing/empty-never/cases.ts:48:42	@stylistic/object-curly-spacing	requireSpaceBefore	A space is required before '}'.	fix	1339	1339	 	end	48	43
-tests/rules/@stylistic/object-curly-spacing/empty-never/cases.ts:52:21	@stylistic/object-curly-spacing	unexpectedSpaceInEmptyObject	There should be no space in empty 'ObjectExpression'.	fix	1506	1507		end	52	22
 tests/rules/@stylistic/object-curly-spacing/empty-never/cases.ts:52:21	@stylistic/object-curly-spacing	unexpectedSpaceInEmptyObject	There should be no space in empty 'ExportNamedDeclaration'.	fix	1506	1507		end	52	22
+tests/rules/@stylistic/object-curly-spacing/empty-never/cases.ts:52:21	@stylistic/object-curly-spacing	unexpectedSpaceInEmptyObject	There should be no space in empty 'ObjectExpression'.	fix	1506	1507		end	52	22
 tests/rules/@stylistic/object-curly-spacing/empty-never/cases.ts:53:30	@stylistic/object-curly-spacing	unexpectedSpaceInEmptyObject	There should be no space in empty 'ExportNamedDeclaration'.	fix	1539	1540		end	53	31
 tests/rules/@stylistic/object-curly-spacing/empty-never/cases.ts:54:19	@stylistic/object-curly-spacing	unexpectedSpaceInEmptyObject	There should be no space in empty 'ExportNamedDeclaration'.	fix	1560	1561		end	54	20
 tests/rules/@stylistic/object-curly-spacing/empty-never/cases.ts:56:11	@stylistic/object-curly-spacing	requireSpaceAfter	A space is required after '{'.	fix	1575	1575	 	end	56	12

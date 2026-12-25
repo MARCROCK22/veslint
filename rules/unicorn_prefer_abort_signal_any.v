@@ -462,7 +462,7 @@ fn (mut c Checker) unevasa_alias_annotation(r &UnevasaRule, v int) int {
 		return -1
 	}
 	alias := c.es_index_of(r.t, variable.defs[0].node) or { return -1 }
-	if r.t.typ(alias) != .ts_type_alias_declaration {
+	if !c.un_is_type_alias(r.t, alias) {
 		return -1
 	}
 	return r.t.node(alias, .type_annotation) or { -1 }

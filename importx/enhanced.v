@@ -60,6 +60,7 @@ pub mut:
 	node_path         bool = true
 	builtin_modules   bool
 	directory_exports bool // allowPackageExportsInDirectoryResolve
+	newer             bool // as oxc-resolver 11 in what the fork has not taken from it (newer_paths)
 }
 
 // Enhanced resolves requests with its options.
@@ -69,6 +70,9 @@ pub struct Enhanced {
 mut:
 	files     &Files
 	tsconfigs map[string]TsconfigLoad
+	// What the tsconfig of a `newer` resolver adds: `customConditions` and `moduleSuffixes`.
+	conditions []string
+	suffixes   []string
 }
 
 // new_enhanced makes a resolver with these options.
@@ -418,6 +422,30 @@ fn (mut r Enhanced) load_index(path string, mut ctx EnhancedContext) !string {
 }
 
 fn (mut r Enhanced) load_alias_or_file(path string, mut ctx EnhancedContext) !string {
+	if r.suffixes.len > 0 {
+		for candidate in suffixed_names(path, r.suffixes) {
+			if found := given(r.load_alias_or_name(candidate, mut ctx)!) {
+				return found
+			}
+		}
+		return ''
+	}
+	return r.load_alias_or_name(path, mut ctx)!
+}
+
+// suffixed_names are the files `moduleSuffixes` looks for in the place of one: `./a.ios.ts` for `./a.ts`.
+fn suffixed_names(path string, suffixes []string) []string {
+	for extension in ['.d.ts', '.d.mts', '.d.cts', '.mjs', '.mts', '.cjs', '.cts', '.ts', '.js',
+		'.tsx', '.jsx', '.json'] {
+		if path.ends_with(extension) {
+			stem := path[..path.len - extension.len]
+			return suffixes.map(stem + it + extension)
+		}
+	}
+	return [path]
+}
+
+fn (mut r Enhanced) load_alias_or_name(path string, mut ctx EnhancedContext) !string {
 	if r.options.alias_fields.len > 0 {
 		if found := given_package(r.closest_manifest(path)!) {
 			if target := given(r.load_browser_field(path, none, found, mut ctx)!) {
@@ -440,7 +468,7 @@ fn (r &Enhanced) is_allowed(path string) bool {
 			if !matches(path) {
 				return false
 			}
-		} else {
+		} else if !r.options.newer || !is_inside(path, restriction.path) {
 			// unrs-resolver 1.13.0 finds nothing with a restriction to a directory.
 			return false
 		}
@@ -901,7 +929,8 @@ fn (mut r Enhanced) package_target(dir string, key string, target json2.Any, mat
 	}
 	if target is map[string]json2.Any {
 		for condition, value in target {
-			if condition == 'default' || condition in r.options.condition_names {
+			if condition == 'default' || condition in r.options.condition_names
+				|| condition in r.conditions {
 				if found := given(r.package_target(dir, key, value, matched, imports, mut ctx)!) {
 					return found
 				}

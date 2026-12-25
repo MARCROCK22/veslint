@@ -60,8 +60,9 @@ fn (mut c Checker) lint_vue_mustache_interpolation_spacing(root C.vt_node, abs_p
 					{}), [fix_remove_range(open.end, first.start)])!
 			}
 			if close.start != last.end {
-				findings << c.with_fixes(c.vue_report(last.end, close.end, 'unexpectedSpaceBefore',
-					{}), [fix_remove_range(last.end, close.start)])!
+				close_loc := c.vue.doc.end_loc(close.start, close.end)
+				findings << c.with_fixes(c.vue_report_locs(last.end, close.end, c.vue.doc.loc(last.end),
+					close_loc, 'unexpectedSpaceBefore', {}), [fix_remove_range(last.end, close.start)])!
 			}
 		}
 	}

@@ -137,3 +137,6 @@ tests/rules/unicorn/relative-url-style/jsx/cases.tsx:24:39	unicorn/relative-url-
 tests/rules/unicorn/relative-url-style/jsx/cases.tsx:24:55	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.
 tests/rules/unicorn/relative-url-style/jsx/cases.tsx:25:24	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.
 tests/rules/unicorn/relative-url-style/jsx/cases.tsx:25:39	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.
+tests/rules/unicorn/relative-url-style/vue-lines/cases.vue:3:19	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.
+tests/rules/unicorn/relative-url-style/vue-lines/cases.vue:3:70	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.
+tests/rules/unicorn/relative-url-style/vue-lines/cases.vue:4:35	unicorn/relative-url-style	never	Remove the `./` prefix from the relative URL.

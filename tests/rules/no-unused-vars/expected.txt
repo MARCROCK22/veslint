@@ -2057,6 +2057,11 @@ tests/rules/no-unused-vars/report-used/cases.ts:245:37	no-unused-vars	unusedVar	
 tests/rules/no-unused-vars/report-used/cases.ts:246:5	no-unused-vars	unusedVar	'ascaped' is assigned a value but never used. Allowed unused vars must match /^(_|p|Removable|reads|Used|T|n)/u.
 tests/rules/no-unused-vars/report-used/cases.ts:246:27	no-unused-vars	unusedVar	'ñandú' is assigned a value but never used. Allowed unused vars must match /^(_|p|Removable|reads|Used|T|n)/u.
 tests/rules/no-unused-vars/report-used/cases.ts:246:38	no-unused-vars	unusedVar	'日本' is assigned a value but never used. Allowed unused vars must match /^(_|p|Removable|reads|Used|T|n)/u.
+tests/rules/no-unused-vars/rest-default/cases.ts:2:7	no-unused-vars	unusedVar	'inDefault' is assigned a value but never used.
+tests/rules/no-unused-vars/rest-default/cases.ts:3:25	no-unused-vars	unusedVar	'items' is defined but never used.
+tests/rules/no-unused-vars/rest-default/cases.ts:4:27	no-unused-vars	unusedVar	'first' is assigned a value but never used.
+tests/rules/no-unused-vars/rest-default/cases.ts:5:25	no-unused-vars	unusedVar	'first' is assigned a value but never used.
+tests/rules/no-unused-vars/rest-default/cases.ts:5:39	no-unused-vars	unusedVar	'others' is defined but never used.
 tests/rules/no-unused-vars/rest-siblings/cases.ts:1:11	no-unused-vars	unusedVar	'declaredGlobal' is defined but never used.
 tests/rules/no-unused-vars/rest-siblings/cases.ts:1:27	no-unused-vars	unusedVar	'usedGlobal' is defined but never used.
 tests/rules/no-unused-vars/rest-siblings/cases.ts:5:8	no-unused-vars	unusedVar	'UnusedDefault' is defined but never used.
@@ -3098,6 +3103,14 @@ tests/rules/no-unused-vars/using-declarations/cases.ts:244:17	no-unused-vars	unu
 tests/rules/no-unused-vars/using-declarations/cases.ts:246:5	no-unused-vars	unusedVar	'ascaped' is assigned a value but never used.
 tests/rules/no-unused-vars/using-declarations/cases.ts:246:27	no-unused-vars	unusedVar	'ñandú' is assigned a value but never used.
 tests/rules/no-unused-vars/using-declarations/cases.ts:246:38	no-unused-vars	unusedVar	'日本' is assigned a value but never used.
+tests/rules/no-unused-vars/vue-lines/cases.vue:3:10	no-unused-vars	unusedVar	'some' is defined but never used.
+tests/rules/no-unused-vars/vue-lines/cases.vue:6:7	no-unused-vars	unusedVar	'a' is assigned a value but never used.
+tests/rules/no-unused-vars/vue-lines/cases.vue:6:11	no-unused-vars	unusedVar	'used' is defined but never used.
+tests/rules/no-unused-vars/vue-lines/cases.vue:6:20	no-unused-vars	unusedVar	'b' is assigned a value but never used.
+tests/rules/no-unused-vars/vue-lines/cases.vue:7:4	no-unused-vars	unusedVar	'notUsed' is defined but never used.
+tests/rules/no-unused-vars/vue-lines/cases.vue:8:1	no-unused-vars	unusedVar	'c' is assigned a value but never used.
+tests/rules/no-unused-vars/vue-lines/cases.vue:8:17	no-unused-vars	unusedVar	'f' is defined but never used.
+tests/rules/no-unused-vars/vue-lines/cases.vue:8:30	no-unused-vars	unusedVar	'e' is defined but never used.
 tests/rules/no-unused-vars/vue/cases.vue:2:10	no-unused-vars	unusedVar	'plainUnused' is defined but never used.
 tests/rules/no-unused-vars/vue/cases.vue:3:7	no-unused-vars	unusedVar	'inPlain' is assigned a value but never used.
 tests/rules/no-unused-vars/vue/cases.vue:8:8	no-unused-vars	unusedVar	'Component' is defined but never used.

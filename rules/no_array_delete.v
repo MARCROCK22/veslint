@@ -65,7 +65,7 @@ fn (c &Checker) nad_use_splice(node C.vt_node, member C.vt_node, object C.vt_nod
 	mut text := '${c.text(object)}.splice(${key}, 1)'
 	comments := nodes_of_kind(node, c'comment')
 	if comments.len > 0 {
-		indentation := ' '.repeat(utf16_column(c.src, node_start(node)))
+		indentation := ' '.repeat(c.parser_column(node_start(node)))
 		text = comments.map(c.text(it)).join('\n${indentation}') + '\n${indentation}${text}'
 	}
 	return fix_replace(node, text)

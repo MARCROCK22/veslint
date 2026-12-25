@@ -32,6 +32,9 @@ const uncbn_unknown_annotations = [estree.NodeType.ts_any_keyword, .ts_never_key
 
 const uncbn_promise_names = ['Promise', 'PromiseLike']
 
+// uncbn_generics_parameter stands for a definition that is a type parameter of `generics`, with no node.
+const uncbn_generics_parameter = -2
+
 const uncbn_non_boolean_expressions = [estree.NodeType.array_expression, .binary_expression,
 	.object_expression, .class_expression, .new_expression, .template_literal, .unary_expression,
 	.update_expression]
@@ -743,7 +746,9 @@ fn (mut c Checker) uncbn_ask_return(mut x UncbnContext, node int, nullish bool) 
 
 // ---- the types of the source: references and type parameters
 
-// uncbn_type_definitions ports getTypeDefinitions: the nodes of the types with the name.
+// uncbn_type_definitions ports getTypeDefinitions: the nodes of the types with the name;
+// uncbn_generics_parameter for a type parameter of the `generics` attribute of a .svelte file, a type
+// alias in the lint code.
 fn (mut c Checker) uncbn_type_definitions(x &UncbnContext, name string, scope int) []int {
 	if name == '' {
 		return []
@@ -757,7 +762,12 @@ fn (mut c Checker) uncbn_type_definitions(x &UncbnContext, name string, scope in
 	for def in tree.variables[v].defs {
 		if def.kind == .type_definition {
 			// By the name: a type parameter without a constraint has the node of the source of it.
-			out << unnames_parent(x.t, c.es_index_of(x.t, def.name) or { -1 })
+			definition := unnames_parent(x.t, c.es_index_of(x.t, def.name) or { -1 })
+			out << if definition >= 0 && c.svelte_wrapper_es_statement(x.t, definition) {
+				uncbn_generics_parameter
+			} else {
+				definition
+			}
 		}
 	}
 	return out
@@ -938,7 +948,8 @@ fn (mut c Checker) uncbn_has_unresolved(mut x UncbnContext, node int, state Uncb
 	if itself {
 		name := x.name(node)
 		if name != '' && x.resolution(node, state) == none
-			&& c.uncbn_type_definitions(x, name, scope).any(un_is_type(x.t, it, .ts_type_parameter)) {
+			&& c.uncbn_type_definitions(x, name, scope).any(it == uncbn_generics_parameter
+				|| un_is_type(x.t, it, .ts_type_parameter)) {
 			return true
 		}
 	}

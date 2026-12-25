@@ -37,7 +37,7 @@ fn unweb_jsx_attribute_name(t &estree.EsTree, attribute int) string {
 // unweb_static_string is the value of a found string.
 fn unweb_static_string(result ?StaticValue) ?string {
 	found := result?
-	return if found.value.kind == .string_ { stv_units_string(found.value.units) } else { none }
+	return if found.value.kind == .string_ { js_string_text(found.value) } else { none }
 }
 
 // unweb_jsx_string_value is the string of a JSX attribute: a string literal, or an expression
@@ -491,7 +491,7 @@ fn (mut c Checker) unweb_url_reference_kind(ctx &UnCtx, type_name int, scope int
 	visited[key] = true
 	mut kind := UnwebUrl.unknown
 	node := c.es_index_of(t, def.node) or { -1 }
-	if def.kind == .type_definition && un_is_type(t, node, .ts_type_alias_declaration) {
+	if def.kind == .type_definition && c.un_is_type_alias(t, node) {
 		kind = c.unweb_url_annotation_kind(ctx, t.node(node, .type_annotation) or { -1 },
 			c.unweb_definition_scope(ctx, def), mut visited)
 	} else if def.kind == .class_name {

@@ -18,8 +18,8 @@ tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts:30:3	
 tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts:30:3	@typescript-eslint/no-unsafe-call	errorTemplateTag	Unsafe use of a template tag whose type could not be resolved.	end	30	8
 tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts:31:3	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	31	18
 tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts:31:3	@typescript-eslint/no-unsafe-call	errorTemplateTag	Unsafe use of a template tag whose type could not be resolved.	end	31	8
-tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts:32:3	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	32	8
 tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts:32:3	@typescript-eslint/no-unsafe-call	errorTemplateTag	Unsafe use of a template tag whose type could not be resolved.	end	32	12
+tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts:32:3	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	32	8
 tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts:33:3	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	33	19
 tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts:33:3	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	33	8
 tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts:34:3	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	34	23

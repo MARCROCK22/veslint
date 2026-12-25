@@ -70,6 +70,7 @@ fn (mut c Checker) lint_no_unnecessary_template_expression(root C.vt_node, abs_p
 			findings << Finding{
 				stmt:       c.nute_position_before(template.interpolations[0], 2)
 				message_id: 'noUnnecessaryTemplateExpression'
+				text_loc:   true
 				has_fix:    true
 				fix:        fix_replace(template.node, code)
 			}
@@ -87,6 +88,7 @@ fn (mut c Checker) lint_no_unnecessary_template_expression(root C.vt_node, abs_p
 			findings << Finding{
 				stmt:       position_of(template.substitutions[i])
 				message_id: 'noUnnecessaryTemplateExpression'
+				text_loc:   true
 				has_fix:    true
 				fix:        fixes[k]
 			}
@@ -352,7 +354,7 @@ fn (mut c Checker) nute_literal_text(literal C.vt_node) string {
 		'regex' {
 			value := c.get_static_value(literal)
 			if value.found && value.value.kind == .regexp_ {
-				'/${stv_units_string(value.value.regexp.source)}/${value.value.regexp.flags}'.replace('\\',
+				'/${stv_units_string(js_regexp(value.value).source)}/${js_regexp(value.value).flags}'.replace('\\',
 					'\\\\')
 			} else {
 				'null'

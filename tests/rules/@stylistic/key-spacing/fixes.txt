@@ -1693,3 +1693,11 @@ tests/rules/@stylistic/key-spacing/single-multi/cases.ts:118:23	@stylistic/key-s
 tests/rules/@stylistic/key-spacing/single-multi/cases.ts:118:24	@stylistic/key-spacing	extraValue	Extra space before value for key 'a'.	fix	2247	2248		end	118	27
 tests/rules/@stylistic/key-spacing/single-multi/cases.ts:128:14	@stylistic/key-spacing	extraKey	Extra space after key 'é'.	fix	2432	2434		end	128	16
 tests/rules/@stylistic/key-spacing/single-multi/cases.ts:129:13	@stylistic/key-spacing	missingValue	Missing space before value for computed key '`a${c}`'.	fix	2451	2451	 	end	129	14
+tests/rules/@stylistic/key-spacing/vue-lines/cases.vue:4:10	@stylistic/key-spacing	missingValue	Missing space before value for key 'short'.	fix	56	56	     	end	4	11
+tests/rules/@stylistic/key-spacing/vue-lines/cases.vue:4:25	@stylistic/key-spacing	extraValue	Extra space before value for key 'muchLonger'.	fix	73	75		end	4	29
+tests/rules/@stylistic/key-spacing/vue-lines/cases.vue:5:9	@stylistic/key-spacing	missingValue	Missing space before value for key 'c'.	fix	86	86	          	end	5	10
+tests/rules/@stylistic/key-spacing/vue-lines/cases.vue:5:16	@stylistic/key-spacing	extraKey	Extra space after key 'dd'.	fix	93	94		end	5	17
+tests/rules/@stylistic/key-spacing/vue-lines/cases.vue:5:19	@stylistic/key-spacing	missingValue	Missing space before value for key 'dd'.	fix	96	96	        	end	5	20
+tests/rules/@stylistic/key-spacing/vue-lines/cases.vue:7:26	@stylistic/key-spacing	missingValue	Missing space before value for key 'deep'.	fix	127	127	 	end	7	27
+tests/rules/@stylistic/key-spacing/vue-lines/cases.vue:8:4	@stylistic/key-spacing	extraKey	Extra space after key 'e'.	fix	133	135		end	8	6
+tests/rules/@stylistic/key-spacing/vue-lines/cases.vue:8:8	@stylistic/key-spacing	missingValue	Missing space before value for key 'e'.	fix	137	137	   	end	8	9

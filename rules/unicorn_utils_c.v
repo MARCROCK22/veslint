@@ -1608,11 +1608,10 @@ fn (c &Checker) unc_remove_statement(t &estree.EsTree, tokens &SourceTokens, fir
 			end = inside[inside.len - 2].end
 		}
 	}
-	line_start := c.unim_line_start(start)
-	line_end := c.unim_line_end(end)
-	if js_trim(c.src[line_start..start]) == '' && js_trim(c.src[end..line_end]) == '' {
-		end = line_end
-		start = line_start
+	after := c.parser_line_after(end)
+	if js_trim(c.parser_line_before(start)) == '' && js_trim(after) == '' {
+		end = tsid_advance_units(c.src, end, utf16_length_of(after))
+		start = c.parser_line_start(start)
 		if start == 0 {
 			// No line terminator before: the one after, unless it is the end of the file.
 			end += c.unim_terminator_length(end)
@@ -1756,7 +1755,7 @@ mut:
 }
 
 // unc_regexp ports `new RegExp(pattern, flags)`, compiled once per Checker: an error for what V8
-// rejects, and for what jsregexp does not know (the `\p{…}` of strings of the `v` flag).
+// rejects.
 fn (mut c Checker) unc_regexp(pattern string, flags string) !UncRegexp {
 	return UncRegexp{
 		regex:  c.cached_js_regex(pattern, flags)!
@@ -1765,18 +1764,26 @@ fn (mut c Checker) unc_regexp(pattern string, flags string) !UncRegexp {
 	}
 }
 
-// unc_option_regexp is an item of an option whose items are regular expressions or strings: a string
-// is `new RegExp(string, 'u')`, and a RegExp comes as `{"regexp": source, "flags": flags}`.
+// unc_option_regexp is `isRegExp(item) ? item : new RegExp(item, 'u')` for an item of an option: a
+// RegExp comes as `{"regexp": source, "flags": flags}`, and what is no text is its String.
 fn (mut c Checker) unc_option_regexp(item json2.Any) !UncRegexp {
-	if item is string {
-		return c.unc_regexp(item, 'u')
-	}
 	if item is map[string]json2.Any {
 		if source := item['regexp'] {
 			return c.unc_regexp(source.str(), (item['flags'] or { json2.Any('') }).str())
 		}
 	}
-	return error('the option only accepts strings and regular expressions')
+	return c.unc_regexp(js_string_of_json(item), 'u')
+}
+
+// unc_pattern_error is what the rules that look at the items of the option `name` throw for one that is
+// neither a text nor a RegExp.
+fn unc_pattern_error(name string) string {
+	return 'The `${name}` option only accepts strings and regular expressions.'
+}
+
+// unc_is_pattern: an item of such an option is a text or a RegExp.
+fn unc_is_pattern(item json2.Any) bool {
+	return item is string || (item is map[string]json2.Any && 'regexp' in item)
 }
 
 // unc_option_regexps reads such an option (`ignore`): `options.ignore.map(pattern =>

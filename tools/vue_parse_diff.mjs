@@ -93,7 +93,8 @@ function any(value, inV) {
   return inV ? value : scalar(value);
 }
 
-const token = t => ({ type: t.type, value: t.value, range: [...t.range], loc: locOf(t) });
+// A token of a pug template may have no type, and no value or `true`, which the V side gives as empty.
+const token = t => ({ type: t.type ?? '', value: t.value === true ? '' : (t.value ?? ''), range: [...t.range], loc: locOf(t) });
 
 function error(e) {
   const out = { message: e.message, index: e.index, lineNumber: e.lineNumber, column: e.column };
@@ -115,6 +116,7 @@ function parseWith(oracle, code, file, jsx) {
     ecmaVersion: 'latest',
     sourceType: 'module',
     ecmaFeatures: { jsx },
+    templateTokenizer: { pug: 'vue-eslint-parser-template-tokenizer-pug' },
     loc: true,
     range: true,
     tokens: true,

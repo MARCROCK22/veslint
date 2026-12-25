@@ -1,7 +1,7 @@
 module packed
 
 // Identifiers are the characters outside ASCII of an identifier for a parser with tables of its own
-// (tools/gen_identifier_tables.mjs): the ones that start it, and the others it can have.
+// (tools/gen_regjsparser_ids.mjs): the ones that start it, and the others it can have.
 pub struct Identifiers {
 	start Ranges
 	part  Ranges

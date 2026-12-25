@@ -47,6 +47,10 @@ struct LintPlan {
 	module_facts &importx.FactsStore = rules.new_module_facts()
 	// No rule needs types: the checkers make a snapshot only if a file asks for one.
 	lazy bool
+	// The extensions of the .vue and .svelte files the projects may have (components.v).
+	component_extensions []string
+	// TypeScript is started with virtual files though no linted file needs one.
+	virtual_fs bool
 }
 
 // FileOutcome is what linting a file gave: its report, its findings (for --summary) and the
@@ -57,6 +61,8 @@ struct FileOutcome {
 	warnings string
 	// --fix could not write a pass of the file (FixWriter): the run ends with code 1.
 	write_failed bool
+	// The names the file shares with the components of its project (rules.FileLint.globals).
+	globals []string
 }
 
 // Worker lints files with its own TypeScript session, tree-sitter parsers and rule checkers.
@@ -75,6 +81,10 @@ mut:
 	tsx_parser      treesitter.Parser // .tsx files use the grammar's tsx dialect
 	vue_parsers     VueParsers
 	svelte_parsers  SvelteParsers
+	components      map[string]&Components // of each tsconfig, with --fix (take_turn)
+	component_files map[string]&ComponentTexts
+	component_names map[string]&Components // with the words of the texts as names (may_share)
+	raw_components  map[string]RawComponent
 	stats           rules.Stats
 	fixed_files     int
 	writer          FixWriter = new_fix_writer()
@@ -143,7 +153,7 @@ fn open_worker(plan &LintPlan, files []RuleFile) !&Worker {
 fn (mut w Worker) open(plan &LintPlan) ! {
 	mut sw := time.new_stopwatch()
 	cwd := os.dir(w.tsconfigs[0])
-	w.client = if plan.virtual.len > 0 {
+	w.client = if plan.virtual.len > 0 || plan.virtual_fs {
 		tsgo.start_virtual(tsgo.binary_path(), cwd, plan.timeout, plan.served, plan.virtual)!
 	} else {
 		tsgo.start_with_files(tsgo.binary_path(), cwd, plan.timeout, plan.served)!
@@ -289,6 +299,10 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 	mut second_previous := ''
 	mut warnings := ''
 	mut write_failed := false
+	mut turn_taken := !plan.fix
+	if plan.fix {
+		w.start_turn(plan, index)!
+	}
 	for {
 		pass++
 		if pass > 1 {
@@ -300,6 +314,9 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 				project))!
 			new_checker.set_project_directory(os.dir(f.tsconfig))
 			new_checker.share_modules(w.modules)
+			if plan.watches_globals(project_of(w.snap, project)) {
+				new_checker.watch_globals()
+			}
 			if plan.lazy {
 				new_checker.defer_snapshot(project)
 			}
@@ -332,7 +349,17 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 			w.parser
 		},
 			lint_config, src, if f.vue || f.svelte { f.abs_path } else { f.ts_path }, mut w.stats) or {
+			if err is rules.LintThrow {
+				return err
+			}
 			return error('${f.path}: ${err.msg()}')
+		}
+		if !turn_taken && result.globals.len > 0 {
+			turn_taken = true
+			if w.take_turn(plan, index, result.globals)! {
+				pass = 0
+				continue
+			}
 		}
 		if !plan.fix || pass > max_fix_passes {
 			break
@@ -355,6 +382,9 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 		bom := has_bom && !result.findings.any(it.has_fix && it.fix.start < 0)
 		mut facts := plan.module_facts
 		facts.keep(f.abs_path, src)
+		if pass == 1 {
+			w.writer.keep(f.path, f.src, f.has_bom)
+		}
 		w.writer.write(f.path, if bom { offsets.utf8_bom + output } else { output }) or {
 			// The file keeps the text of the last pass written, `src`, whose problems `result`
 			// has: they are reported, and the other files are still linted and fixed.
@@ -373,12 +403,14 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 				return error('${f.path}: ${err.msg()}')
 			}
 			w.client.serve(f.ts_path, doc.script.code)
+			w.keep_code(index, doc.script.code)
 		} else if f.svelte {
 			sdoc.free()
 			sdoc = w.svelte_parsers.parse(src, f.svelte_options) or {
 				return error('${f.path}: ${err.msg()}')
 			}
-			w.client.serve(f.ts_path, sdoc.virtual_code)
+			w.client.serve(f.ts_path, sdoc.program_code())
+			w.keep_code(index, sdoc.program_code())
 		} else if f.module.inserted > 0 || module.inserted > 0 {
 			// The module's virtual code is made again from the fixed text.
 			module = w.svelte_parsers.module_virtual(src) or {
@@ -427,6 +459,7 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 		findings:     result.findings
 		warnings:     warnings
 		write_failed: write_failed
+		globals:      result.globals
 	}
 }
 
@@ -512,6 +545,15 @@ fn (mut q FileQueue) take(worker int) int {
 	return -1
 }
 
+// end_at leaves only the files before one where a rule throws: ESLint stops at the first of them.
+fn (mut q FileQueue) end_at(index int) {
+	q.mutex.lock()
+	for w in 0 .. q.ends.len {
+		q.ends[w] = int_max(q.starts[w], int_min(q.ends[w], index))
+	}
+	q.mutex.unlock()
+}
+
 fn (mut q FileQueue) halt() {
 	q.mutex.lock()
 	q.stop = true
@@ -526,11 +568,13 @@ mut:
 	failed      bool
 	failed_at   int
 	error       string
+	thrown      bool // by a rule: ESLint stops there (rules.LintThrow)
 	stats       rules.Stats
 	requests    int
 	methods     map[string]tsgo.MethodStat
 	tsgo_ms     f64
 	fixed_files int
+	originals   []OriginalFile // the files it fixed, as they were
 	start_ms    f64
 	snapshot_ms f64
 	// VESLINT_TIMELINE: when each file was linted and the time of TypeScript in it.
@@ -580,10 +624,18 @@ fn run_worker(plan &LintPlan, queue &FileQueue, shared &SharedSession, number in
 		t0 := time.sys_mono_now()
 		g0 := w.client.inproc_ms()
 		outcome := w.lint(plan, index) or {
+			thrown := err is rules.LintThrow
+			if !out.failed || index < out.failed_at {
+				out.failed = true
+				out.failed_at = index
+				out.error = err.msg()
+				out.thrown = thrown
+			}
+			if thrown {
+				q.end_at(index)
+				continue
+			}
 			q.halt()
-			out.failed = true
-			out.failed_at = index
-			out.error = err.msg()
 			break
 		}
 		out.outcomes[index] = outcome
@@ -591,11 +643,15 @@ fn run_worker(plan &LintPlan, queue &FileQueue, shared &SharedSession, number in
 			out.timeline << TimelineEntry{index, t0, time.sys_mono_now(), w.client.inproc_ms() - g0}
 		}
 	}
+	if shared == unsafe { nil } && number == 0 && !plan.fix && !out.failed {
+		w.lint_shared_globals(plan, mut out)
+	}
 	out.stats = w.stats
 	out.requests = w.client.request_count()
 	out.methods = w.client.method_stats().clone()
 	out.tsgo_ms = w.client.inproc_ms()
 	out.fixed_files = w.fixed_files
+	out.originals = w.writer.originals
 	out.start_ms = w.start_ms
 	out.snapshot_ms = w.snapshot_ms
 	return out
@@ -631,6 +687,27 @@ fn lint_files(plan &LintPlan, files []RuleFile, count int) []WorkerResult {
 	}
 	mut results := threads.wait()
 	write_timeline(results, files)
+	if !plan.lazy && !results.any(it.failed) {
+		// What the workers found, with the session they shared or another one.
+		mut all := WorkerResult{}
+		for r in results {
+			for index, outcome in r.outcomes {
+				if outcome.globals.len > 0 {
+					all.outcomes[index] = outcome
+				}
+			}
+		}
+		if all.outcomes.len > 0 {
+			if shared != unsafe { nil } {
+				mut owner := shared.owner
+				owner.lint_shared_globals(plan, mut all)
+			} else if mut own := open_worker(plan, files) {
+				own.lint_shared_globals(plan, mut all)
+				own.close()
+			}
+			results << all
+		}
+	}
 	if shared != unsafe { nil } {
 		// The owner's requests (the snapshot) count with the first worker's.
 		results[0].requests += shared.owner.client.request_count()

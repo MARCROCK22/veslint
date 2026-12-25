@@ -300,12 +300,12 @@ fn uncoco_replacements(o OptionObject) ![]UncocoReplacement {
 		keys = custom.keys()
 	}
 	// The keys that are array indexes come first.
-	mut indexes := keys.filter(stv_canonical_index(it) >= 0)
+	mut indexes := keys.filter(js_array_index(it) >= 0)
 	if indexes.len > 0 {
 		indexes.sort_with_compare(fn (a &string, b &string) int {
-			return stv_canonical_index(*a) - stv_canonical_index(*b)
+			return int(js_array_index(*a) - js_array_index(*b))
 		})
-		indexes << keys.filter(stv_canonical_index(it) < 0)
+		indexes << keys.filter(js_array_index(it) < 0)
 		keys = indexes.clone()
 	}
 	mut defaults := map[string]string{}
@@ -378,8 +378,11 @@ fn (mut c Checker) uncoco_rule(o OptionObject) !UncocoRule {
 	if value := o.values['ignore'] {
 		for item in value.as_array() {
 			ignore << if item is string {
-				c.unc_regexp(item, 'v')!
+				c.unc_regexp(item, 'gv')!
 			} else {
+				if !unc_is_pattern(item) {
+					return error(unc_pattern_error('ignore'))
+				}
 				c.unc_option_regexp(item)!
 			}
 		}

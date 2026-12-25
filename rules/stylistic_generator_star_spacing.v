@@ -16,8 +16,16 @@ const sgss_messages = {
 }
 
 struct SgssMode {
-	before bool
-	after  bool
+	before SgssSpace = .unwanted
+	after  SgssSpace = .unwanted
+}
+
+// SgssSpace is what the options ask for on one side of the star. A comment may have it as undefined, which
+// is not the same as any space there is or not: checkSpacing reports both as unwanted ones.
+enum SgssSpace {
+	unwanted
+	wanted
+	undefined
 }
 
 struct SgssOptions {
@@ -33,18 +41,18 @@ fn sgss_definition(option json2.Any, defaults SgssMode) SgssMode {
 		return match option {
 			'before' {
 				SgssMode{
-					before: true
+					before: .wanted
 				}
 			}
 			'after' {
 				SgssMode{
-					after: true
+					after: .wanted
 				}
 			}
 			'both' {
 				SgssMode{
-					before: true
-					after:  true
+					before: .wanted
+					after:  .wanted
 				}
 			}
 			'neither' {
@@ -57,18 +65,26 @@ fn sgss_definition(option json2.Any, defaults SgssMode) SgssMode {
 	}
 	if option is map[string]json2.Any {
 		return SgssMode{
-			before: sty_option_bool(option, 'before') or { defaults.before }
-			after:  sty_option_bool(option, 'after') or { defaults.after }
+			before: sgss_space(option, 'before', defaults.before)
+			after:  sgss_space(option, 'after', defaults.after)
 		}
 	}
 	return defaults
+}
+
+fn sgss_space(option map[string]json2.Any, side string, missing SgssSpace) SgssSpace {
+	value := option[side] or { return missing }
+	if value is bool {
+		return if value { .wanted } else { .unwanted }
+	}
+	return .undefined
 }
 
 fn sgss_options(given []json2.Any) !SgssOptions {
 	options := sty_options(given, decoded_default_options(stylistic_generator_star_spacing))
 	null := json2.Any(json2.Null{})
 	defaults := sgss_definition(if options.len > 0 { options[0] } else { null }, SgssMode{
-		before: true
+		before: .wanted
 	})
 	object := sty_option_object(options, 0)
 	method := object['method'] or { null }
@@ -129,8 +145,9 @@ fn (c &Checker) sgss_check(t &estree.EsTree, tokens &SourceTokens, node int, opt
 }
 
 // sgss_check_spacing ports checkSpacing.
-fn (c &Checker) sgss_check_spacing(side string, required bool, left SourceToken, right SourceToken, mut findings []Finding) {
-	if (right.start != left.end) == required {
+fn (c &Checker) sgss_check_spacing(side string, space SgssSpace, left SourceToken, right SourceToken, mut findings []Finding) {
+	required := space == .wanted
+	if space != .undefined && (right.start != left.end) == required {
 		return
 	}
 	// `leftToken.value === '*'`, which the comment `/***/` is too.

@@ -1,0 +1,3 @@
+Invalid regular expression: /*/u: Nothing to repeat
+Occurred while linting <root>/two.ts:1
+Rule: "camelcase"

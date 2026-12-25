@@ -274,9 +274,10 @@ fn (mut c Checker) lint_prefer_readonly(root C.vt_node, abs_path string, mut sta
 			fixes << fix_insert_at(node_end(member.name_node), ': ${annotation}')
 		}
 		findings << c.with_fixes(Finding{
-			stmt:       c.prd_report_range(member)
-			message_id: 'preferReadonly'
-			data:       {
+			stmt:         c.prd_report_range(member)
+			text_loc_end: member.is_parameter
+			message_id:   'preferReadonly'
+			data:         {
 				'name': c.prd_name_text(member)
 			}
 		}, fixes)!

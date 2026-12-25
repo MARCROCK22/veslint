@@ -235,16 +235,18 @@ fn ucjfr_is_nullish(value JsAny) bool {
 
 fn ucjfr_is_utf8(value JsAny) bool {
 	return value.kind == .string_
-		&& unweb_js_lower(stv_units_string(value.units)) in ['utf8', 'utf-8']
+		&& unweb_js_lower(js_string_text(value)) in ['utf8', 'utf-8']
 }
 
 // ucjfr_single_encoding is the encoding of an object that only has that.
 fn ucjfr_single_encoding(value JsAny) ?JsAny {
-	return if value.kind == .object_ && value.keys.len == 1 && value.keys[0] == 'encoding' {
-		value.values[0]
-	} else {
-		none
+	if !stv_is_object(value) || value.kind == .function_ {
+		return none
 	}
+	mut r := JsRealm{}
+	keys, _ := r.enumerable(value)?
+	r.own(js_ref(value), 'encoding')?
+	return if keys.len == 1 { r.get(value, 'encoding')? } else { none }
 }
 
 // ucjfr_has_encoding_accessor ports hasEncodingAccessor: `Object.defineProperty(options, 'encoding',
@@ -301,7 +303,7 @@ fn (mut c Checker) ucjfr_defines_accessor(mut ctx UnCtx, call int, identifier in
 	method := c.un_property_name_in(t, callee) or { return false }
 	if method == 'defineProperty' {
 		name := c.un_static_value_if_no_side_effects(mut ctx, arguments[1]) or { return false }
-		return name.value.kind == .string_ && stv_units_string(name.value.units) == 'encoding'
+		return name.value.kind == .string_ && js_string_text(name.value) == 'encoding'
 			&& arguments.len > 2 && c.ucjfr_is_accessor(t, arguments[2])
 	}
 	if method != 'defineProperties' || t.typ(arguments[1]) != .object_expression {

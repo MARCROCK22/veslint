@@ -48,12 +48,29 @@ pub fn (mut c Client) parameter_type(snapshot int, project u64, signature_id int
 
 // intrinsic_type gives one of the types the checker has a getter for: `getAnyType`,
 // `getStringType`, `getNumberType`, `getBooleanType`, `getVoidType`, `getUndefinedType`,
-// `getNullType`, `getNeverType`, `getUnknownType`, `getBigIntType` and `getESSymbolType`.
+// `getNullType`, `getNeverType`, `getUnknownType`, `getBigIntType`, `getESSymbolType`,
+// `getFalseType` and `getNonPrimitiveType` (`object`).
 pub fn (mut c Client) intrinsic_type(method string, snapshot int, project u64) !TypeResponse {
 	return c.type_request(snapshot, method, json2.encode(ProjectParams{
 		snapshot: snapshot
 		project:  project
 	}))!
+}
+
+// nullable_type ports checker.getNullableType(type, flags): the union of the type with undefined, null
+// or both (TypeFlags).
+pub fn (mut c Client) nullable_type(snapshot int, project u64, type_id int, flags u32) !TypeResponse {
+	return c.type_request(snapshot, 'getNullableType',
+		'{"snapshot":${snapshot},"project":${project},"type":${type_id},"flags":${flags}}')!
+}
+
+// literal_type ports the getters of the literal types: `getStringLiteralType` and
+// `getNumberLiteralType`, with the value written in JSON, and `getBigIntLiteralType`, with the digits
+// of a value that is not negative (none for 0n).
+pub fn (mut c Client) literal_type(method string, snapshot int, project u64, value string) !TypeResponse {
+	key := if method == 'getBigIntLiteralType' { 'base10Value' } else { 'value' }
+	return c.type_request(snapshot, method,
+		'{"snapshot":${snapshot},"project":${project},"${key}":${value}}')!
 }
 
 // type_parameters_of_type gives the type parameters of the declared type of a class or an

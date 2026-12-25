@@ -6,11 +6,11 @@
 	    "items": string[];
 	    "title": string;
 	}
-	let {title, count = $bindable(0), items}: Properties = $props();
-	const doubled = $derived(count * 2);
-	const total = $derived.by<number>(() => items.length + doubled);
-	let name = $state("world");
-	const unused = $state(1);
+	let {title, count = $bindable(0), items}: Properties = $props(),
+	    doubled = $derived(count * 2),
+	    name = $state("world"),
+	    total = $derived.by<number>(() => items.length + doubled),
+	    unused = $state(1);
 	const store = writable(0);
 
 	$effect(() => {

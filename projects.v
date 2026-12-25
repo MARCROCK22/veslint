@@ -1,5 +1,6 @@
 module main
 
+import globs
 import hash.fnv1a
 import json2
 import os
@@ -181,9 +182,7 @@ fn (mut s ProjectSearch) close() {
 // (tryFindDefaultConfiguredProjectForOpenScriptInfo of TypeScript 6.0.3's server, which
 // typescript-eslint 8.77.0 uses): the tsconfig veslint picked (the closest one) when its program
 // has the file; else one of the projects it references (recursively) whose root files have it;
-// else the same search from the next tsconfig.json up (forEachConfigFileLocation, which stops at
-// `root`, the tsconfigRootDir, when the file is under it, and at a node_modules directory). ''
-// when none has it.
+// else the same search from the next one up (service_config). '' when none has it.
 fn (mut s ProjectSearch) service_project(tsconfig string, abs_path string, root string) !string {
 	mut seen := map[string]bool{}
 	mut current := tsconfig
@@ -197,9 +196,8 @@ fn (mut s ProjectSearch) service_project(tsconfig string, abs_path string, root 
 		if found := s.referenced_project(current, abs_path, mut seen) {
 			return found
 		}
-		current = ancestor_tsconfig(current, root, anywhere)
 		for current != '' && tsgo.path_key(current) in seen {
-			current = ancestor_tsconfig(current, root, anywhere)
+			current = ancestor_config(current, root, anywhere)
 		}
 	}
 	return ''
@@ -260,12 +258,24 @@ fn tsconfig_references(tsconfig string) []string {
 	return out
 }
 
-// ancestor_tsconfig is the next tsconfig.json above the directory of `tsconfig` (the
-// jsconfig.json of its directory, which tsserver looks at first, is not one veslint reads), within
-// `root` unless `anywhere`, and not past a node_modules directory; '' when there is none.
-fn ancestor_tsconfig(tsconfig string, root string, anywhere bool) string {
-	mut directory := os.dir(tsconfig)
+// service_config ports where the project service looks for the project of a file
+// (forEachConfigFileLocation of TypeScript 6.0.3's server): the tsconfig.json of `start` (without
+// `tsconfig`, not of that directory), its jsconfig.json (without `jsconfig`, not of that one), and
+// those of each directory above it, within `root` unless `anywhere`, and not past a node_modules
+// directory; '' when there is none.
+fn service_config(start string, root string, anywhere bool, tsconfig bool, jsconfig bool) string {
+	mut directory := start
+	mut first := true
 	for {
+		for name in ['tsconfig.json', 'jsconfig.json'] {
+			if first && !(if name == 'tsconfig.json' { tsconfig } else { jsconfig }) {
+				continue
+			}
+			candidate := os.join_path(directory, name)
+			if os.is_file(candidate) {
+				return candidate
+			}
+		}
 		if os.file_name(directory) == 'node_modules' {
 			return ''
 		}
@@ -274,15 +284,37 @@ fn ancestor_tsconfig(tsconfig string, root string, anywhere bool) string {
 			return ''
 		}
 		directory = parent
+		first = false
 		if !anywhere && !path_contains(root, directory) {
 			return ''
 		}
-		candidate := os.join_path(directory, 'tsconfig.json')
-		if os.is_file(candidate) {
-			return candidate
-		}
 	}
 	return ''
+}
+
+// ancestor_config is where that search goes on from the project `config`, which does not have the
+// file: a tsconfig.json leaves the jsconfig.json of its directory to look at.
+fn ancestor_config(config string, root string, anywhere bool) string {
+	return service_config(os.dir(config), root, anywhere, false, config.ends_with('tsconfig.json'))
+}
+
+// file_tsconfig is the project veslint takes at first for a file (absolute path) of the
+// configuration `entry`: with the project service, the first one it looks at, which is not above
+// the tsconfigRootDir when the file is under it (veslint's own configurations have no such limit);
+// with `parserOptions.project: true`, the closest tsconfig.json (getProjectConfigFiles of
+// typescript-estree); and with neither, the closest of the two, for what veslint asks of tsgo.
+fn file_tsconfig(abs_path string, entry ConfigEntry) !string {
+	if entry.types == .project {
+		return find_tsconfig(abs_path)!
+	}
+	directory := os.dir(abs_path)
+	root := entry.root_dir()
+	anywhere := entry.types != .service || !path_contains(root, directory)
+	found := service_config(directory, root, anywhere, true, true)
+	if found == '' {
+		return error('no tsconfig.json found for ${abs_path}; pass one with --project')
+	}
+	return found
 }
 
 // path_contains: `path` is `directory` or a path under it (containsPath, without case where file
@@ -304,7 +336,6 @@ fn path_contains(directory string, path string) bool {
 // (is_single_run). With --project (`forced`), a file keeps the tsconfig given.
 fn find_file_projects(mut client tsgo.Client, mut files []RuleFile, snap tsgo.UpdateSnapshotResponse, loaded &LoadedConfig, typed []bool, single_run bool, forced bool) !FileProjects {
 	mut result := FileProjects{}
-	patterns := loaded.service_patterns(files.filter(it.note == '').map(it.abs_path))
 	mut search := ProjectSearch{
 		client: client
 		snap:   snap
@@ -349,11 +380,18 @@ fn find_file_projects(mut client tsgo.Client, mut files []RuleFile, snap tsgo.Up
 				}
 			}
 			.service, .implicit {
+				if entry.service_problem != '' && !forced {
+					files[i] = RuleFile{
+						...f
+						fatal: entry.service_problem
+					}
+					continue
+				}
 				candidate := !forced && f.abs_path in loaded.default_project
 				found := if forced {
 					if search.program_has(tsconfig, f.ts_path)! { tsconfig } else { '' }
 				} else if candidate && tsconfig == default_project_tsconfig(f.abs_path, entry).path {
-					// No tsconfig.json at or above the file (without_tsconfig).
+					// No project at or above the file (without_tsconfig).
 					''
 				} else {
 					search.service_project(tsconfig, f.abs_path, entry.root_dir())!
@@ -372,7 +410,7 @@ fn find_file_projects(mut client tsgo.Client, mut files []RuleFile, snap tsgo.Up
 				} else if found != '' {
 					tsconfig = found
 				} else if entry.types == .service || (config_index < typed.len && typed[config_index]) {
-					fatal = service_not_found_message(f.abs_path, entry, patterns)
+					fatal = service_not_found_message(f.abs_path, entry)
 				}
 			}
 		}
@@ -401,6 +439,89 @@ fn find_file_projects(mut client tsgo.Client, mut files []RuleFile, snap tsgo.Up
 	return result
 }
 
+// share_project_service gives the configurations whose types come from the project service the options
+// of the one typescript-eslint has. It makes one for the process (populateProjectService of
+// typescript-estree 8.77.0), with the options of the first file it parses with one: that one's
+// allowDefaultProject, defaultProject (from that one's tsconfigRootDir) and maximum number of files
+// hold for the files of every configuration, and so does whether a single run may leave them to a
+// Program (useSingleRunProgramForProjectService: only without allowDefaultProject). It returns the
+// files, of `files` (absolute paths, in the order they are linted), that allowDefaultProject matches,
+// each by its path from the tsconfigRootDir of its own configuration (useProgramFromProjectService).
+fn share_project_service(mut configs []ConfigEntry, files []string, file_config map[string]int) map[string]bool {
+	mut matched := map[string]bool{}
+	mut shared := -1
+	for file in files {
+		index := file_config[file] or { continue }
+		if configs[index].uses_project_service() {
+			shared = index
+			break
+		}
+	}
+	if shared < 0 {
+		return matched
+	}
+	first := configs[shared]
+	patterns := first.allow_default_project
+	mut default_project := first.default_project
+	if patterns.len > 0 && default_project != '' && !os.is_abs_path(default_project) {
+		default_project = os.abs_path(os.join_path(first.root_dir(), default_project))
+	}
+	for i, entry in configs {
+		if !entry.uses_project_service() || (patterns.len == 0 && entry.allow_default_project.len == 0) {
+			continue
+		}
+		configs[i] = ConfigEntry{
+			...entry
+			allow_default_project: patterns
+			default_project:       default_project
+			default_project_limit: first.default_project_limit
+			service_program_root:  if patterns.len > 0 { '' } else { entry.service_program_root }
+		}
+	}
+	if patterns.len == 0 {
+		return matched
+	}
+	for file in files {
+		entry := configs[file_config[file] or { continue }]
+		if !entry.uses_project_service() {
+			continue
+		}
+		relative := node_relative(entry.root_dir(), file)
+		for pattern in patterns {
+			// A class in brackets veslint's port of minimatch cannot read matches nothing.
+			if globs.minimatch(relative, pattern, globs.MinimatchOptions{ dot: true }) or { false } {
+				matched[file] = true
+				break
+			}
+		}
+	}
+	return matched
+}
+
+// uses_project_service: typescript-eslint gets the types of its files from the project service.
+fn (e ConfigEntry) uses_project_service() bool {
+	return e.css.plugin == '' && e.types in [.service, .implicit]
+}
+
+// service_options_problem is the error typescript-estree's parser stops each file of a configuration
+// with for the options of its project service (createParseSettings), '' when it takes them: a pattern of
+// allowDefaultProject that is too wide (validateDefaultProjectForFilesGlob), or `project` too.
+fn service_options_problem(patterns []string, with_project bool) string {
+	explanation := '\n\nHaving many files run with the default project is known to cause performance issues and slow down linting.\n\nSee https://tseslint.com/allowdefaultproject-glob-too-wide\n'
+	for pattern in patterns {
+		if pattern == '*' {
+			return "allowDefaultProject contains the overly wide '*'.${explanation}"
+		}
+		if pattern.contains('**') {
+			return "allowDefaultProject glob '${pattern}' contains a disallowed '**'.${explanation}"
+		}
+	}
+	if with_project && os.getenv('TYPESCRIPT_ESLINT_IGNORE_PROJECT_AND_PROJECT_SERVICE_ERROR') != 'true' {
+		return 'Enabling "project" does nothing when "projectService" is enabled. You can remove the "project" setting.'
+	}
+	return ''
+}
+
 // default_project_tsconfig is the tsconfig veslint lints a file of the default project of
 // allowDefaultProject with, and its text: the project service puts such a file alone in an
 // inferred project (assignOrphanScriptInfoToInferredProject of TypeScript 6.0.3's server, with
@@ -427,12 +548,15 @@ struct VirtualFile {
 	text string
 }
 
-// without_tsconfig is what a file with no tsconfig.json at or above it is linted with: the tsconfig
-// of the default project when allowDefaultProject matches it, or typescript-eslint's parsing error
-// (`fatal`) for a configuration it gets the types with (veslint's own, only when a rule of it needs
-// types); none when typescript-eslint would lint it without a program, which veslint cannot.
-fn without_tsconfig(abs_path string, loaded &LoadedConfig, lint_configs []rules.LintConfig, files []string) ?(string, string) {
+// without_tsconfig is what a file with no project at or above it (file_tsconfig) is linted with: the
+// tsconfig of the default project when allowDefaultProject matches it, or typescript-eslint's parsing
+// error (`fatal`) for a configuration it gets the types with (veslint's own, only when a rule of it
+// needs types); none when typescript-eslint would lint it without a program, which veslint cannot.
+fn without_tsconfig(abs_path string, loaded &LoadedConfig, lint_configs []rules.LintConfig) ?(string, string) {
 	entry := loaded.config_entry(abs_path)
+	if entry.service_problem != '' {
+		return '', entry.service_problem
+	}
 	if entry.types in [.service, .implicit] && abs_path in loaded.default_project {
 		return default_project_tsconfig(abs_path, entry).path, ''
 	}
@@ -442,7 +566,7 @@ fn without_tsconfig(abs_path string, loaded &LoadedConfig, lint_configs []rules.
 			return none
 		}
 	}
-	fatal := missing_tsconfig_fatal(abs_path, entry, loaded.service_patterns(files))
+	fatal := missing_tsconfig_fatal(abs_path, entry)
 	if fatal == '' {
 		return none
 	}
@@ -471,17 +595,14 @@ fn too_many_default_files_message(files []string, limit int) string {
 		shown.map('- ${it}').join('\n') + '\n${more}\nIf you absolutely need more files included, set parserOptions.projectService.maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING to a larger value.'
 }
 
-// missing_tsconfig_fatal is the parsing error of a file without a tsconfig.json at or above it,
+// missing_tsconfig_fatal is the parsing error of a file without a project at or above it,
 // with a configuration typescript-eslint gets the types with; '' with one without types, which
 // typescript-eslint lints without a program.
-fn missing_tsconfig_fatal(abs_path string, entry ConfigEntry, patterns []string) string {
+fn missing_tsconfig_fatal(abs_path string, entry ConfigEntry) string {
 	return match entry.types {
-		.service {
-			service_not_found_message(abs_path, entry, patterns)
-		}
-		.implicit {
-			// When a rule needs types (without_tsconfig).
-			service_not_found_message(abs_path, entry, patterns)
+		.service, .implicit {
+			// The second one, when a rule needs types (without_tsconfig).
+			service_not_found_message(abs_path, entry)
 		}
 		.project {
 			if entry.projects.len > 0 {
@@ -499,8 +620,9 @@ fn missing_tsconfig_fatal(abs_path string, entry ConfigEntry, patterns []string)
 
 // service_not_found_message is typescript-estree's error for a file the project service has in no
 // project (openClientFileFromProjectService), with the allowDefaultProject patterns of the project
-// service (`patterns`, LoadedConfig.service_patterns) when it has some, which do not match it.
-fn service_not_found_message(abs_path string, entry ConfigEntry, patterns []string) string {
+// service (share_project_service) when it has some, which do not match it.
+fn service_not_found_message(abs_path string, entry ConfigEntry) string {
+	patterns := entry.allow_default_project
 	base := '${abs_path} was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject.'
 	if patterns.len == 0 {
 		return base

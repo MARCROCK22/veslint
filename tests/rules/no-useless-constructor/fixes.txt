@@ -68,6 +68,13 @@ tests/rules/no-useless-constructor/cases.ts:297:3	no-useless-constructor	noUsele
 tests/rules/no-useless-constructor/cases.ts:306:3	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	7244	7260		end	306	14
 tests/rules/no-useless-constructor/cases.ts:309:3	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	7302	7318		end	309	14
 tests/rules/no-useless-constructor/cases.ts:312:3	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	7362	7378		end	312	14
+tests/rules/no-useless-constructor/heads/cases.ts:2:22	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	78	95		end	2	33
+tests/rules/no-useless-constructor/heads/cases.ts:3:24	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	121	146		end	3	35
+tests/rules/no-useless-constructor/heads/cases.ts:5:3	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	171	190		end	5	14
+tests/rules/no-useless-constructor/heads/cases.ts:8:23	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	215	234		end	8	36
+tests/rules/no-useless-constructor/heads/cases.ts:9:27	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	263	287		end	9	45
+tests/rules/no-useless-constructor/heads/cases.ts:10:31	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	320	340		end	10	45
+tests/rules/no-useless-constructor/heads/cases.ts:11:25	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	367	408		end	11	40
 tests/rules/no-useless-constructor/svelte/cases.svelte:2:24	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	49	65		end	2	35
 tests/rules/no-useless-constructor/svelte/cases.svelte:5:31	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	127	171		end	5	42
 tests/rules/no-useless-constructor/svelte/cases.svelte:10:5	no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	282	298	;	end	10	16

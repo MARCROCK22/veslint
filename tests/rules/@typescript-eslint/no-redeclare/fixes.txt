@@ -55,3 +55,6 @@ tests/rules/@typescript-eslint/no-redeclare/no-merge/cases.ts:47:32	@typescript-
 tests/rules/@typescript-eslint/no-redeclare/no-merge/cases.ts:50:22	@typescript-eslint/no-redeclare	redeclared	't' is already defined.	end	50	23
 tests/rules/@typescript-eslint/no-redeclare/no-merge/cases.ts:51:40	@typescript-eslint/no-redeclare	redeclared	'u' is already defined.	end	51	41
 tests/rules/@typescript-eslint/no-redeclare/no-merge/cases.ts:57:5	@typescript-eslint/no-redeclare	redeclared	'y' is already defined.	end	57	6
+tests/rules/@typescript-eslint/no-redeclare/vue-lines/cases.vue:6:5	@typescript-eslint/no-redeclare	redeclared	'a' is already defined.	end	6	6
+tests/rules/@typescript-eslint/no-redeclare/vue-lines/cases.vue:6:27	@typescript-eslint/no-redeclare	redeclared	'b' is already defined.	end	6	28
+tests/rules/@typescript-eslint/no-redeclare/vue-lines/cases.vue:7:30	@typescript-eslint/no-redeclare	redeclared	'Other' is already defined.	end	7	35

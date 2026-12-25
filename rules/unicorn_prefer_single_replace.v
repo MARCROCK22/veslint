@@ -198,5 +198,5 @@ fn (mut c Checker) lint_unicorn_prefer_single_replace(root C.vt_node, abs_path s
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
-	return findings
+	return outer_first(findings)
 }

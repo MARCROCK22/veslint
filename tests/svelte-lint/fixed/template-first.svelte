@@ -9,8 +9,8 @@
 <script lang="ts">
 	import * as utility from "./util";
 
-	let first = 1;
-	const second = 2;
+	let first = 1,
+	    second = 2;
 	$: {
 
 	    first = second;

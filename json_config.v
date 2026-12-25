@@ -102,13 +102,15 @@ fn json_configuration(root json2.Any, path string, files []string, others []File
 			configs << json_config_entry(merge_configs(object, override.config), path)!
 		}
 	}
+	default_project := share_project_service(mut configs, all.map(it.abs), file_config)
 	return LoadedConfig{
-		configs:     configs
-		file_config: file_config
-		file_notes:  file_notes
-		unlinted:    unlinted.files
-		notices:     unlinted.notices
-		warning:     unread_sections_warning(path, object)
+		configs:         configs
+		file_config:     file_config
+		file_notes:      file_notes
+		default_project: default_project
+		unlinted:        unlinted.files
+		notices:         unlinted.notices
+		warning:         unread_sections_warning(path, object)
 	}
 }
 
@@ -163,7 +165,9 @@ fn json_config_entry(config map[string]json2.Any, path string) !ConfigEntry {
 		plugins:               plugins
 		project_programs:      uses_project_programs(config)
 		service_program_root:  single_run_program_root(config, os.getwd())
+		service_problem:       typing.problem
 		projects:              named_projects_of(config, tsconfig_root_dir(config))
+		extra_extensions:      extra_extensions_of(config)
 		report_unused:         linter_severity(linter['reportUnusedDisableDirectives'] or {
 			json2.Any(i64(1))
 		})

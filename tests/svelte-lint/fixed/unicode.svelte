@@ -1,6 +1,6 @@
 <script lang="ts">
-	const café = "naïve 😀";
-	const isEmoji = café == "😀";
+	const café = "naïve 😀",
+	    isEmoji = café == "😀";
 </script>
 
 <p title="ñ {café}">😀 {isEmoji} {café}</p>

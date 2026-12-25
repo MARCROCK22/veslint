@@ -79,8 +79,8 @@ veslint	no-extra-boolean-cast/v19	typescript-eslint's lib declares `Boolean`, wh
 eslint	no-extra-boolean-cast/v19	typescript-eslint's lib declares `Boolean`, which `globals: {Boolean: "off"}` does not remove
 veslint	no-implicit-coercion/i10	typescript-eslint's lib declares `Boolean`, which `globals: {Boolean: "off"}` does not remove: veslint fixes instead of suggesting
 eslint	no-implicit-coercion/i10	typescript-eslint's lib declares `Boolean`, which `globals: {Boolean: "off"}` does not remove: ESLint fixes instead of suggesting
-eslint	prefer-exponentiation-operator/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	prefer-exponentiation-operator/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	prefer-exponentiation-operator/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	prefer-exponentiation-operator/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
 # TypeScript rejects octal literals and escapes, decimals with leading zeros and `\8`/`\9`
 # escapes: typescript-eslint's parser fails on these cases, and veslint's (TypeScript's) too.
 eslint	no-loss-of-precision/r0/v31	typescript-eslint's parser: Decimals with leading zeros are not allowed.
@@ -449,30 +449,31 @@ eslint	no-implicit-globals/v43	typescript-eslint's scope manager has no function
 veslint	no-implicit-globals/v43	typescript-eslint's scope manager has no function scope for a CommonJS script
 eslint	no-implicit-globals/v44	typescript-eslint's scope manager has no function scope for a CommonJS script
 veslint	no-implicit-globals/v44	typescript-eslint's scope manager has no function scope for a CommonJS script
-# C10: a global of the lib that `off` leaves out (RegExp, String): ESLint leaves the reference
-# unresolved, veslint resolves it to the lib's variable.
-eslint	no-useless-backreference/v13	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	no-useless-backreference/v13	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	no-useless-backreference/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	no-useless-backreference/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	prefer-regex-literals/v54	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	prefer-regex-literals/v54	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	prefer-regex-literals/v55	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	prefer-regex-literals/v55	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	prefer-regex-literals/v63	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	prefer-regex-literals/v63	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	prefer-regex-literals/v64	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	prefer-regex-literals/v64	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
+# C10: a global that `off` takes out and TypeScript's lib declares (RegExp, String): the scope manager of
+# typescript-eslint's parser resolves the reference to the variable of the lib all the same, and so does
+# veslint (the cases are written for espree). ESLint and veslint report the same.
+eslint	no-useless-backreference/v13	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	no-useless-backreference/v13	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	no-useless-backreference/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	no-useless-backreference/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	prefer-regex-literals/v54	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	prefer-regex-literals/v54	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	prefer-regex-literals/v55	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	prefer-regex-literals/v55	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	prefer-regex-literals/v63	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	prefer-regex-literals/v63	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	prefer-regex-literals/v64	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	prefer-regex-literals/v64	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
 eslint	no-useless-backreference/v0	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-useless-backreference/v0	typescript-eslint's parser: Octal escape sequences are not allowed.
 eslint	no-useless-backreference/v28	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-useless-backreference/v28	typescript-eslint's parser: Octal escape sequences are not allowed.
 eslint	no-useless-escape/v17	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-useless-escape/v17	typescript-eslint's parser: Octal escape sequences are not allowed.
-eslint	no-misleading-character-class/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	no-misleading-character-class/v14	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-eslint	no-misleading-character-class/i113	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
-veslint	no-misleading-character-class/i113	ESLint 10.15 and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	no-misleading-character-class/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	no-misleading-character-class/v14	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+eslint	no-misleading-character-class/i113	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
+veslint	no-misleading-character-class/i113	ESLint and veslint resolve the global to TypeScript's lib although `off` removes it
 eslint	no-misleading-character-class/i116	typescript-eslint's parser: Octal escape sequences are not allowed.
 veslint	no-misleading-character-class/i116	TypeScript does not allow octal escapes in strings: veslint gives the string no value
 eslint	arrow-body-style/i60	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
@@ -1212,12 +1213,6 @@ veslint	sort-modules/r1/i346	disables rule-to-test/sort-modules, the name the te
 veslint	sort-modules/r1/v147	locales: zh-CN, which veslint does not collate
 veslint	sort-modules/r1/v189	locales: zh-CN, which veslint does not collate
 # eslint-plugin-vue's tests (tests/rules/vue/<rule>/upstream.ts.json, converted to TypeScript):
-# vue/no-restricted-syntax runs ESLint core's rule on the template's snippets (rules/vue_wrap.v):
-# its selectors match the ESTree nodes of the expressions, with their ESTree ancestors; a selector
-# that names vue-eslint-parser's V* nodes (`VElement > VExpressionContainer CallExpression`) matches
-# nothing, as veslint has no selector engine for the template's own nodes yet (listed with the
-# rule's prefix: no-restricted-syntax/i1 is also a case of ESLint core's rule).
-veslint	vue/no-restricted-syntax/i1	selectors on vue-eslint-parser's V* nodes are not matched
 # vue/no-restricted-call-after-await resolves a relative `module` from context.cwd and the imports
 # from the file's directory: the test lints <cwd>/test.vue from the root of eslint-plugin-vue's clone
 # (and `<cwd>/dist/index.js` is that package's `main`), the harness lints the case from the fixtures'
@@ -1227,17 +1222,19 @@ veslint	vue/no-restricted-call-after-await/i6	a relative `module` needs the file
 veslint	vue/no-restricted-call-after-await/i7	a relative `module` needs the file in the current directory
 veslint	vue/no-restricted-call-after-await/i8	an absolute `module` resolved through the clone's package.json
 # svelte/no-unused-svelte-ignore: eslint-plugin-svelte transforms a <style lang="…"> before it
-# compiles (postcss with the package's postcss.config.cjs, sass, less, stylus); veslint ports none
-# of them and strips the style (as eslint-plugin-svelte does when it cannot transform it), so the
-# CSS code of the svelte-ignore before it counts as used.
-veslint	svelte/no-unused-svelte-ignore/i16	<style lang="postcss">: postcss with postcss-nested (postcss.config.cjs) is not ported
-veslint	svelte/no-unused-svelte-ignore/i17	<style lang="postcss">: postcss with postcss-nested (postcss.config.cjs) is not ported
+# compiles (postcss with the package's postcss.config.cjs, sass, less, stylus). veslint compiles a
+# lang="postcss" when the configuration has no plugins (tests/svelte-lint/postcss); a plugin of PostCSS,
+# as the package's postcss-nested, and the other three are programs in JavaScript that it does not run. It strips
+# those styles (as eslint-plugin-svelte does when it cannot transform one), so the CSS code of the
+# svelte-ignore before it counts as used.
+veslint	svelte/no-unused-svelte-ignore/i16	<style lang="postcss">: postcss-nested (postcss.config.cjs) is not ported
+veslint	svelte/no-unused-svelte-ignore/i17	<style lang="postcss">: postcss-nested (postcss.config.cjs) is not ported
 veslint	svelte/no-unused-svelte-ignore/i18	<style lang="scss">: sass is not ported
 veslint	svelte/no-unused-svelte-ignore/i19	<style lang="sass">: sass is not ported
 veslint	svelte/no-unused-svelte-ignore/i20	<style lang="less">: less is not ported
 veslint	svelte/no-unused-svelte-ignore/i21	<style lang="stylus">: stylus is not ported
-veslint	svelte/no-unused-svelte-ignore/i25	<style lang="postcss">: postcss with postcss-nested (postcss.config.cjs) is not ported
-veslint	svelte/no-unused-svelte-ignore/i26	<style lang="postcss">: postcss with postcss-nested (postcss.config.cjs) is not ported
+veslint	svelte/no-unused-svelte-ignore/i25	<style lang="postcss">: postcss-nested (postcss.config.cjs) is not ported
+veslint	svelte/no-unused-svelte-ignore/i26	<style lang="postcss">: postcss-nested (postcss.config.cjs) is not ported
 # regexp/no-missing-g-flag with strictTypes: false on an undeclared `s`: with espree (the test) the
 # type tracker infers nothing and maybeString holds; with typescript-eslint's parser it has its
 # esTreeNodeToTSNodeMap (usedTS), maybeString is isString, and `s` is `any`: not reported.
@@ -1340,9 +1337,10 @@ eslint	indent._js_/i384	TypeScript reads `with` after a line break in an export 
 veslint	indent._js_/i384	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 eslint	indent._js_/i385	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 veslint	indent._js_/i385	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-# @stylistic/indent: an `await` with a line break after it in a template literal of a script, which
-# typescript-eslint's parser does not read as an await expression, and TypeScript's parser in veslint does.
+# @stylistic/indent: an `await` with a line break after it in a template literal of a script, where
+# TypeScript's parser leaves the end of the template for a second statement.
 eslint	indent._js_/i0	typescript-eslint's parser: Unterminated template literal.
+veslint	indent._js_/i0	typescript-eslint's parser: Unterminated template literal.
 # @stylistic/jsx-tag-spacing: a closing tag written `< /App>`, which espree reads (the test leaves these cases out for
 # TypeScript's parser: `no-ts`), is a syntax error for TypeScript ("Identifier expected").
 eslint	jsx-tag-spacing/v44	TypeScript rejects a closing tag written `< /App>` (Identifier expected)

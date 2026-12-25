@@ -34,6 +34,14 @@ struct VueView {
 mut:
 	doc     &vue.Document = unsafe { nil }
 	ts_path string // the twin, as tsgo knows it
+	// shifted: the lines of `sourceCode.lines` (text_lines) are not those the parser counts, which only end
+	// at a line feed: the file has a CR, a U+2028 or a U+2029 that ends a line alone.
+	shifted    bool
+	text_lines offsets.LineStarts
+	// line_feeds: `shifted`, also while a wrapper rule lints a snippet of the template (without `doc`).
+	line_feeds bool
+	// pug_tokens is the token store of a template the tokenizer of pug read (vue_tokens.v).
+	pug_tokens &VindStore = unsafe { nil }
 	// code_ends are the ends of the tokens of the twin's text (bytes), sorted: where TypeScript's
 	// nodes begin (their `pos` includes the leading trivia). Built on first use, per file.
 	code_ends     []int
@@ -68,9 +76,18 @@ fn (c &Checker) file_token_ends_of(ends TokenEnds) TokenEnds {
 // set_vue makes the next lint_file lint `doc`, a parsed .vue file whose text is the one lint_file
 // gets, and whose twin tsgo has at `ts_path`. lint_file forgets it when it returns.
 pub fn (mut c Checker) set_vue(doc &vue.Document, ts_path string) {
+	shifted := offsets.ends_lines_otherwise(doc.src)
 	c.vue = VueView{
-		doc:     doc
-		ts_path: ts_path
+		doc:        doc
+		ts_path:    ts_path
+		shifted:    shifted
+		line_feeds: shifted
+		text_lines: if shifted { offsets.line_starts(doc.src) } else { offsets.LineStarts{} }
+	}
+	if doc.pug {
+		c.vue.pug_tokens = &VindStore{
+			...new_vind_store(doc, doc.tokens, doc.comments, false)
+		}
 	}
 }
 
@@ -113,17 +130,32 @@ fn (c &Checker) is_typescript_source() bool {
 // and comments: those of vue-eslint-parser only end at a line feed, where sourceCode.lines also end at
 // CR, U+2028 and U+2029.
 fn (c &Checker) parser_line_starts(source string) offsets.LineStarts {
-	return if c.is_vue() { offsets.line_feed_starts(source) } else { offsets.line_starts(source) }
+	return if c.is_vue() || c.vue.line_feeds {
+		offsets.line_feed_starts(source)
+	} else {
+		offsets.line_starts(source)
+	}
+}
+
+// parser_breaks_line: what is before the text and after it are on different lines for the parser
+// (parser_line_starts): their `loc.line` is not the same.
+fn (c &Checker) parser_breaks_line(text string) bool {
+	return if c.vue.line_feeds { text.contains('\n') } else { es_has_line_break(text) }
+}
+
+// parser_column is `loc.start.column` of the node or token at a byte offset.
+fn (c &Checker) parser_column(offset int) int {
+	return if c.vue.shifted { c.vue.doc.loc(offset).column } else { utf16_column(c.src, offset) }
 }
 
 // parser_line_start is where `sourceCode.lines[loc.start.line - 1]` starts in the file, for the node or
 // token at a byte offset: its own line, but in a .vue file with a line that does not end at a line feed
 // before it (parser_line_starts), where it is an earlier one.
 fn (c &Checker) parser_line_start(offset int) int {
-	if !c.is_vue() {
+	if !c.vue.shifted {
 		return offsets.line_start_before(c.src, offset)
 	}
-	start := offsets.line_starts(c.src).start_of(c.vue.doc.loc(offset).line - 1)
+	start := c.vue.text_lines.start_of(c.vue.doc.loc(offset).line - 1)
 	return if start < 0 { c.src.len } else { start }
 }
 
@@ -136,6 +168,72 @@ fn (c &Checker) parser_line_text(offset int) string {
 		end++
 	}
 	return c.src[start..end]
+}
+
+// parser_line_before is `sourceCode.lines[line - 1].slice(0, column)` for the place of a node or token at
+// a byte offset (parser_line_start).
+fn (c &Checker) parser_line_before(offset int) string {
+	if !c.vue.shifted {
+		return c.src[c.parser_line_start(offset)..offset]
+	}
+	text := c.parser_line_text(offset)
+	mut left := c.vue.doc.loc(offset).column
+	mut end := 0
+	for end < text.len && left > 0 {
+		size := utf8_char_len(text[end])
+		left -= if size == 4 { 2 } else { 1 }
+		end += size
+	}
+	return text[..end]
+}
+
+// parser_line_after is `sourceCode.lines[line - 1].slice(column)` for the place of a node or token at a
+// byte offset (parser_line_start).
+fn (c &Checker) parser_line_after(offset int) string {
+	return c.parser_line_text(offset)[c.parser_line_before(offset).len..]
+}
+
+// parser_index is `sourceCode.getIndexFromLoc(loc.start)` for the node or token at a byte offset: the
+// offset itself, but in a .vue file whose lines the parser counts in another way (parser_line_start).
+fn (c &Checker) parser_index(offset int) int {
+	return if c.vue.shifted {
+		c.parser_line_start(offset) + c.parser_line_before(offset).len
+	} else {
+		offset
+	}
+}
+
+// parser_next_line_start is `sourceCode.getIndexFromLoc({ line: loc.start.line + 1, column: 0 })` for
+// the node or token at a byte offset, the end of the file when it has no other line.
+fn (c &Checker) parser_next_line_start(offset int) int {
+	mut end := c.parser_line_start(offset)
+	for end < c.src.len {
+		size := offsets.line_break_len(c.src, end)
+		if size > 0 {
+			return end + size
+		}
+		end++
+	}
+	return end
+}
+
+// ends_with_parser_line makes the place of a report that starts at a node end at
+// `{ line, column: sourceCode.lines[line - 1].length }`, with the line of that start.
+fn (c &Checker) ends_with_parser_line(finding Finding, start int) Finding {
+	if !c.vue.shifted {
+		return finding
+	}
+	at := c.vue.doc.loc(start)
+	return Finding{
+		...finding
+		text_loc:         false
+		text_loc_end:     false
+		line_loc:         true
+		fixed_line:       at.line
+		fixed_column:     at.column + 1
+		fixed_end_line:   at.line
+		fixed_end_column: utf16_length_of(c.parser_line_text(start)) + 1
+	}
 }
 
 // parse_text is the text tree-sitter parsed: the masked script of a .vue file (same length as the
@@ -303,6 +401,7 @@ fn (mut c Checker) vue_es_tree(root C.vt_node) {
 		src:         c.src
 		line_starts: c.vue.doc.line_starts.clone()
 		line_units:  line_units
+		text_lines:  c.vue.text_lines.all()
 	}
 	tree.nodes[tree.root].start = script.program_start
 	tree.nodes[tree.root].end = script.program_end

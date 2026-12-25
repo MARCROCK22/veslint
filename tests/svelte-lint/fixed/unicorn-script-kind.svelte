@@ -37,8 +37,8 @@
 
   }
 
-  declare const iterable: Iterable<object> | undefined;
-  declare const list: object[] | undefined;
+  declare const iterable: Iterable<object> | undefined,
+      list: object[] | undefined;
   export const weak = [new WeakSet(iterable), new WeakSet(list)];
 
   declare const box: {"size": number;text: string; "value": any;};
@@ -101,8 +101,8 @@
   }
   export function mapped (source: Record<string, number>, key: string) {
 
-      const entries = Object.fromEntries(Object.entries(source));
-      const kept = new Map([[1, /* kept */ "a"]]);
+      const entries = Object.fromEntries(Object.entries(source)),
+          kept = new Map([[1, /* Kept */ "a"]]);
       return [entries.a, entries[key], kept.get("a"), Object.keys(entries)];
 
   }

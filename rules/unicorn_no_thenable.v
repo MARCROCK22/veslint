@@ -110,7 +110,7 @@ fn (c &Checker) unt_finding(t &estree.EsTree, node int, message_id string) Findi
 // unt_is_string_then ports isStringThen: the static value of the node is `'then'`.
 fn (mut c Checker) unt_is_string_then(mut ctx UnCtx, node int) bool {
 	value := c.un_static_value_for_control_flow(mut ctx, node) or { return false }
-	return value.value.kind == .string_ && stv_units_string(value.value.units) == 'then'
+	return value.value.kind == .string_ && js_string_text(value.value) == 'then'
 }
 
 // unt_is_then_key ports isThenKey: the key of a property, class member or member expression is

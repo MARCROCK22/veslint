@@ -5,11 +5,11 @@ import treesitter { has_child_kind, node_field, node_kind, node_parent }
 
 // Calls typescript-eslint makes to the checker, over the tsgo API: getTypeOfSymbolAtLocation
 // (symbol_type_at), `symbol.members` (symbol_members) and getContextualTypeForArgumentAtIndex
-// (contextual_argument_type). What follows was read in the checker.go of TypeScript 7.0.2; the
-// fixtures `checker-calls/` of seven rules pass with 7.1.2.
+// (contextual_argument_type). What follows is in the checker.go of TypeScript 7.1.2; the fixtures
+// `checker-calls/` of seven rules check it.
 //
 // checker.getTypeOfSymbolAtLocation(symbol, location).
-// TypeScript 7.0.2 (GetTypeOfSymbolAtLocation in checker.go) answers the type of the symbol
+// TypeScript 7.1.2 (GetTypeOfSymbolAtLocation in checker.go) answers the type of the symbol
 // (getTypeOfSymbol) except in these cases:
 //   - the location is an identifier that refers to the symbol itself (alone or as the right side
 //     of a property access): the answer is the type of that expression, narrowed by control flow;
@@ -153,6 +153,28 @@ fn (mut c Checker) intrinsic(method string) !TypeResponse {
 		c.calls.intrinsic[method] = c.client.intrinsic_type(method, c.snapshot, c.project)!
 	}
 	return c.calls.intrinsic[method]
+}
+
+// literal_type ports the getters of the literal types (`getNumberLiteralType(0)`…), asked once: the
+// value is the JSON of Client.literal_type.
+fn (mut c Checker) literal_type(method string, value string) !TypeResponse {
+	key := '${method} ${value}'
+	if key !in c.calls.intrinsic {
+		c.calls.intrinsic[key] = c.client.literal_type(method, c.snapshot, c.project, value)!
+	}
+	return c.calls.intrinsic[key]
+}
+
+// non_nullish_or ports `getUnionType([getNonNullableType(getUnknownType()), …])` with undefined or null
+// (their TypeFlags): `{} | undefined` or `{} | null`, asked once.
+fn (mut c Checker) non_nullish_or(flags u32) !TypeResponse {
+	key := '{} ${flags}'
+	if key !in c.calls.intrinsic {
+		non_nullish := c.unc_non_nullable_type(c.intrinsic('getUnknownType')!)!
+		c.calls.intrinsic[key] = c.client.nullable_type(c.snapshot, c.project, non_nullish.id,
+			flags)!
+	}
+	return c.calls.intrinsic[key]
 }
 
 // contextual_argument_type ports checker.getContextualTypeForArgumentAtIndex(call, index), which

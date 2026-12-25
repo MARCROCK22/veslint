@@ -87,16 +87,9 @@ pub fn parse(source string) !Selector {
 	mut p := Parser{
 		input: utf16_units(source)
 	}
-	result := p.start() or { return p.syntax_error() }
-	if p.pos != p.input.len {
-		p.fail()
-		return p.syntax_error()
-	}
-	if p.regex_error != '' {
-		return SelectorError{
-			msg:    p.regex_error
-			offset: -1
-		}
+	result := p.start() or { return p.failure() }
+	if p.pos != p.input.len || p.regex_error != '' {
+		return p.failure()
 	}
 	return result
 }
@@ -104,30 +97,96 @@ pub fn parse(source string) !Selector {
 struct Parser {
 	input []u16
 mut:
-	pos      int
+	pos int
+	// What PEG.js keeps for its SyntaxError (peg$maxFailPos and peg$maxFailExpected): the farthest place
+	// something was expected at, and what, as its message says it. Only a second parse of a selector that
+	// does not parse keeps it.
+	explains bool
 	max_fail int
+	expected []string
 	// The first regular expression that failed to compile: PEG.js runs the action, so the
 	// parse throws, when the rule that builds it succeeds.
 	regex_error string
 }
 
-fn (mut p Parser) syntax_error() IError {
-	found := if p.max_fail < p.input.len {
-		'"${units_to_string(p.input[p.max_fail..p.max_fail + 1])}"'
-	} else {
-		'end of input'
+fn (p &Parser) failure() IError {
+	if p.regex_error != '' {
+		return SelectorError{
+			msg:    p.regex_error
+			offset: -1
+		}
 	}
+	return syntax_error(p.input)
+}
+
+// What the message says of the terminals of the grammar which are no literal text.
+const name_class = r'[^ [\],():#!=><~+.]'
+const digit_class = '[0-9]'
+const any_character = 'any character'
+
+// syntax_error is the SyntaxError of a selector that does not parse (peg$buildStructuredError).
+fn syntax_error(input []u16) IError {
+	mut p := Parser{
+		input:    input
+		explains: true
+	}
+	if _ := p.start() {
+		if p.pos < p.input.len {
+			p.fail('end of input')
+		}
+	}
+	p.expected.sort()
+	mut expected := []string{cap: p.expected.len}
+	for i, text in p.expected {
+		if i == 0 || text != p.expected[i - 1] {
+			expected << text
+		}
+	}
+	listed := match expected.len {
+		0 { '' }
+		1 { expected[0] }
+		2 { expected.join(' or ') }
+		else { expected[..expected.len - 1].join(', ') + ', or ' + expected.last() }
+	}
+	found := if p.max_fail < p.input.len { literal(p.input[p.max_fail]) } else { 'end of input' }
 	return SelectorError{
-		msg:    'Unexpected ${found} at position ${p.max_fail}.'
+		msg:    'Expected ${listed} but ${found} found.'
 		offset: p.max_fail
 	}
 }
 
-// fail records a failure at the current position (peg$fail).
-fn (mut p Parser) fail() {
+// literal ports literalEscape on a character, in its quotes.
+fn literal(unit u16) string {
+	text := match unit {
+		`\\` { r'\\' }
+		`"` { r'\"' }
+		0 { r'\0' }
+		`\t` { r'\t' }
+		`\n` { r'\n' }
+		`\r` { r'\r' }
+		else {
+			if unit < 0x20 || (unit >= 0x7f && unit <= 0x9f) {
+				'\\x${unit:02X}'
+			} else if unit >= 0xd800 && unit <= 0xdfff {
+				'\ufffd' // half a character, as it is printed
+			} else {
+				units_to_string([unit])
+			}
+		}
+	}
+	return '"${text}"'
+}
+
+// fail records what was expected at the current position (peg$fail).
+fn (mut p Parser) fail(expected string) {
+	if !p.explains || p.pos < p.max_fail {
+		return
+	}
 	if p.pos > p.max_fail {
 		p.max_fail = p.pos
+		p.expected.clear()
 	}
+	p.expected << expected
 }
 
 fn (p &Parser) at(c u8) bool {
@@ -139,15 +198,21 @@ fn (mut p Parser) lit(text string) bool {
 	if p.pos + text.len <= p.input.len {
 		for i in 0 .. text.len {
 			if p.input[p.pos + i] != u16(text[i]) {
-				p.fail()
+				p.fail_text(text)
 				return false
 			}
 		}
 		p.pos += text.len
 		return true
 	}
-	p.fail()
+	p.fail_text(text)
 	return false
+}
+
+fn (mut p Parser) fail_text(text string) {
+	if p.explains {
+		p.fail(if text == '\\' { r'"\\"' } else { '"${text}"' })
+	}
 }
 
 // start = _ selectors _ / _
@@ -177,7 +242,7 @@ fn (mut p Parser) spaces() {
 	for p.at(` `) {
 		p.pos++
 	}
-	p.fail()
+	p.fail('" "')
 }
 
 // identifierName = [^ [\],():#!=><~+.]+
@@ -186,11 +251,10 @@ fn (mut p Parser) identifier_name() ?string {
 	for p.pos < p.input.len && !is_reserved(p.input[p.pos]) {
 		p.pos++
 	}
+	p.fail(name_class)
 	if p.pos == start {
-		p.fail()
 		return none
 	}
-	p.fail()
 	return units_to_string(p.input[start..p.pos])
 }
 
@@ -214,7 +278,7 @@ fn (mut p Parser) binary_op() ?SelectorKind {
 				else { SelectorKind.adjacent }
 			}
 		}
-		p.fail()
+		p.fail_text(op.ascii_str())
 	}
 	p.pos = s0
 	if p.at(` `) {
@@ -222,7 +286,7 @@ fn (mut p Parser) binary_op() ?SelectorKind {
 		p.spaces()
 		return .descendant
 	}
-	p.fail()
+	p.fail('" "')
 	return none
 }
 
@@ -312,7 +376,7 @@ fn (mut p Parser) sequence() ?Selector {
 	if subject {
 		p.pos++
 	} else {
-		p.fail()
+		p.fail('"!"')
 	}
 	mut atoms := []Selector{}
 	for {
@@ -347,7 +411,7 @@ fn (mut p Parser) atom() ?Selector {
 			value: '*'
 		}
 	}
-	p.fail()
+	p.fail('"*"')
 	if s := p.identifier() {
 		return s
 	}
@@ -390,7 +454,7 @@ fn (mut p Parser) identifier() ?Selector {
 	if p.at(`#`) {
 		p.pos++
 	} else {
-		p.fail()
+		p.fail('"#"')
 	}
 	name := p.identifier_name() or {
 		p.pos = s0
@@ -497,7 +561,7 @@ fn (mut p Parser) attr_ops() ?string {
 		prefix = u8(p.input[p.pos]).ascii_str()
 		p.pos++
 	} else {
-		p.fail()
+		p.fail('[><!]')
 	}
 	if p.lit('=') {
 		return prefix + '='
@@ -508,7 +572,7 @@ fn (mut p Parser) attr_ops() ?string {
 		p.pos++
 		return op
 	}
-	p.fail()
+	p.fail('[><]')
 	return none
 }
 
@@ -520,7 +584,7 @@ fn (mut p Parser) attr_eq_ops() ?string {
 		prefix = '!'
 		p.pos++
 	} else {
-		p.fail()
+		p.fail('"!"')
 	}
 	if p.lit('=') {
 		return prefix + '='
@@ -532,9 +596,10 @@ fn (mut p Parser) attr_eq_ops() ?string {
 // string = '"' ([^\\"] / "\\" .)* '"' / "'" ([^\\'] / "\\" .)* "'", unescaped (strUnescape).
 fn (mut p Parser) string_value() ?Selector {
 	for quote in [u16(`"`), `'`] {
+		quoted := if quote == `"` { r'"\""' } else { '"\'"' }
 		s0 := p.pos
 		if p.pos >= p.input.len || p.input[p.pos] != quote {
-			p.fail()
+			p.fail(quoted)
 			continue
 		}
 		p.pos++
@@ -544,16 +609,18 @@ fn (mut p Parser) string_value() ?Selector {
 				p.pos++
 				continue
 			}
-			p.fail()
-			if p.at(`\\`) && p.pos + 1 < p.input.len {
+			p.fail(if quote == `"` { r'[^\\"]' } else { r"[^\\']" })
+			if !p.at(`\\`) {
+				p.fail_text('\\')
+				break
+			}
+			if p.pos + 1 < p.input.len {
 				p.pos += 2
 				continue
 			}
-			if p.at(`\\`) {
-				p.pos++
-				p.fail()
-				p.pos--
-			}
+			p.pos++
+			p.fail(any_character)
+			p.pos--
 			break
 		}
 		raw := p.input[start..p.pos].clone()
@@ -565,7 +632,7 @@ fn (mut p Parser) string_value() ?Selector {
 				str_value:  value
 			}
 		}
-		p.fail()
+		p.fail(quoted)
 		p.pos = s0
 	}
 	return none
@@ -608,7 +675,7 @@ fn (mut p Parser) number() ?Selector {
 	for p.pos < p.input.len && is_digit(p.input[p.pos]) {
 		p.pos++
 	}
-	p.fail()
+	p.fail(digit_class)
 	if !p.lit('.') {
 		p.pos = s0
 	}
@@ -616,7 +683,7 @@ fn (mut p Parser) number() ?Selector {
 	for p.pos < p.input.len && is_digit(p.input[p.pos]) {
 		p.pos++
 	}
-	p.fail()
+	p.fail(digit_class)
 	if p.pos == digits_start {
 		p.pos = s0
 		return none
@@ -651,7 +718,7 @@ fn (mut p Parser) type_value() ?Selector {
 	for p.pos < p.input.len && p.input[p.pos] != ` ` && p.input[p.pos] != `)` {
 		p.pos++
 	}
-	p.fail()
+	p.fail('[^ )]')
 	if p.pos == start {
 		p.pos = s0
 		return none
@@ -696,7 +763,7 @@ fn (mut p Parser) regex() ?Selector {
 	for p.pos < p.input.len && p.input[p.pos] in [u16(`i`), `m`, `s`, `u`] {
 		p.pos++
 	}
-	p.fail()
+	p.fail('[imsu]')
 	flags := units_to_string(p.input[flags_start..p.pos])
 	mut sel := Selector{
 		value_kind: .regexp
@@ -729,7 +796,7 @@ fn (mut p Parser) re_character_class() bool {
 			parts++
 			continue
 		}
-		p.fail()
+		p.fail(r'[^\]\\]')
 		if p.re_escape() {
 			parts++
 			continue
@@ -752,7 +819,7 @@ fn (mut p Parser) re_escape() bool {
 		p.pos++
 		return true
 	}
-	p.fail()
+	p.fail(any_character)
 	p.pos--
 	return false
 }
@@ -763,7 +830,7 @@ fn (mut p Parser) re_chars() bool {
 	for p.pos < p.input.len && p.input[p.pos] !in [u16(`/`), `\\`, `[`] {
 		p.pos++
 	}
-	p.fail()
+	p.fail(r'[^/\\[]')
 	return p.pos > start
 }
 
@@ -823,7 +890,7 @@ fn (mut p Parser) nth(prefix string, kind SelectorKind) ?Selector {
 	for p.pos < p.input.len && is_digit(p.input[p.pos]) {
 		p.pos++
 	}
-	p.fail()
+	p.fail(digit_class)
 	if p.pos == start {
 		p.pos = s0
 		return none

@@ -274,7 +274,7 @@ fn (c &Checker) unpdi_fix(ctx &UnCtx, node int, resources []UnpdiResource) ?Fix 
 		fixes << fix_replace_range(token.start, token.end, text)
 	}
 	body_indent := block_indent + unit
-	line_start := un_line_start(c.src, start)
+	line_start := c.parser_line_start(start)
 	replace_start := if js_trim(c.src[line_start..start]) == '' { line_start } else { start }
 	// Another indentation can change a string, a template or JSX text of several lines.
 	keep := un_has_multiline_token(t, ctx.tokens, node)

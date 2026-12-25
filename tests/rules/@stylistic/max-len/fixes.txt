@@ -480,6 +480,10 @@ tests/rules/@stylistic/max-len/object/cases.ts:37:1	@stylistic/max-len	max	This 
 tests/rules/@stylistic/max-len/object/cases.ts:38:1	@stylistic/max-len	max	This line has a length of 47. Maximum allowed is 30.	end	38	48
 tests/rules/@stylistic/max-len/object/cases.ts:39:1	@stylistic/max-len	max	This line has a length of 40. Maximum allowed is 30.	end	39	41
 tests/rules/@stylistic/max-len/object/cases.ts:40:1	@stylistic/max-len	max	This line has a length of 42. Maximum allowed is 30.	end	40	43
+tests/rules/@stylistic/max-len/vue-lines/cases.vue:5:1	@stylistic/max-len	max	This line has a length of 78. Maximum allowed is 40.	end	5	79
+tests/rules/@stylistic/max-len/vue-lines/cases.vue:7:1	@stylistic/max-len	max	This line has a length of 54. Maximum allowed is 40.	end	7	55
+tests/rules/@stylistic/max-len/vue-lines/cases.vue:8:1	@stylistic/max-len	max	This line has a length of 78. Maximum allowed is 40.	end	8	79
+tests/rules/@stylistic/max-len/vue-lines/cases.vue:9:1	@stylistic/max-len	max	This line has a length of 73. Maximum allowed is 40.	end	9	74
 tests/rules/@stylistic/max-len/zero/cases.ts:1:1	@stylistic/max-len	max	This line has a length of 21. Maximum allowed is 0.	end	1	22
 tests/rules/@stylistic/max-len/zero/cases.ts:2:1	@stylistic/max-len	max	This line has a length of 15. Maximum allowed is 0.	end	2	16
 tests/rules/@stylistic/max-len/zero/cases.ts:3:1	@stylistic/max-len	max	This line has a length of 35. Maximum allowed is 0.	end	3	36

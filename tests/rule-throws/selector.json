@@ -1,0 +1,1 @@
+{"rules": {"camelcase": ["error", {"allow": ["("]}], "no-restricted-syntax": ["error", "Identifier["]}}

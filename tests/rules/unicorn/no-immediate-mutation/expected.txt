@@ -43,3 +43,6 @@ tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:9:3	unicorn/no-imm
 tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:11:3	unicorn/no-immediate-mutation	initialization	Combine this initialization with the preceding declaration.
 tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:12:3	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
 tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:15:45	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
+tests/rules/unicorn/no-immediate-mutation/vue-lines/cases.vue:5:1	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
+tests/rules/unicorn/no-immediate-mutation/vue-lines/cases.vue:6:1	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.
+tests/rules/unicorn/no-immediate-mutation/vue-lines/cases.vue:7:34	unicorn/no-immediate-mutation	error	Immediate mutation on `Map` is not allowed.

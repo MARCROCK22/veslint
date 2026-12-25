@@ -39,12 +39,12 @@ fn (mut c Checker) lint_ban_tslint_comment(root C.vt_node, abs_path string, mut 
 		}
 		// The fix removes the comment, the UTF-16 unit before it on its line, if any, and the one
 		// after it (a whole character here: half of a surrogate pair cannot be written in UTF-8).
-		mut start := comment.start
-		if start > 0 && c.src[start - 1] != `\n` && c.src[start - 1] != `\r`
-			&& !btslc_ends_with_line_separator(c.src[..start]) {
+		// The range comes from the lines and columns of the comment (parser_index).
+		mut start := c.parser_index(comment.start)
+		if start > c.parser_line_start(comment.start) {
 			start = btslc_previous_char_start(c.src, start)
 		}
-		end := btslc_next_char_end(c.src, comment.end)
+		end := btslc_next_char_end(c.src, c.parser_index(comment.end))
 		findings << Finding{
 			stmt:       c.position_range(comment.start, comment.end)
 			message_id: 'commentDetected'
@@ -58,11 +58,6 @@ fn (mut c Checker) lint_ban_tslint_comment(root C.vt_node, abs_path string, mut 
 	stats.eval_ms += ms(sw.elapsed())
 	stats.checked += checked
 	return findings
-}
-
-// btslc_ends_with_line_separator tells whether the text ends with U+2028 or U+2029.
-fn btslc_ends_with_line_separator(text string) bool {
-	return text.ends_with(' ') || text.ends_with(' ')
 }
 
 // btslc_previous_char_start is the start of the character that ends at `offset`.

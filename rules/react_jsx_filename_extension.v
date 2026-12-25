@@ -20,11 +20,12 @@ fn (mut c Checker) lint_react_jsx_filename_extension(root C.vt_node, abs_path st
 	} else {
 		['.jsx']
 	}
+	filename := c.unnames_file_path(abs_path)
 	t := c.es_tree(root, abs_path) or { return [] }
 	sw := time.new_stopwatch()
 	stats.checked++
 	// No file ends with '': `filename.slice(-0)` is the whole name.
-	allowed := extensions.any(it != '' && abs_path.ends_with(it))
+	allowed := extensions.any(it != '' && filename.ends_with(it))
 	mut first := -1
 	for i in 0 .. t.nodes.len {
 		if rea_is_jsx(t, i) && t.visits(i) && (first < 0
@@ -34,7 +35,7 @@ fn (mut c Checker) lint_react_jsx_filename_extension(root C.vt_node, abs_path st
 		}
 	}
 	data := {
-		'ext': os.file_ext(abs_path)
+		'ext': os.file_ext(filename)
 	}
 	mut findings := []Finding{}
 	if first >= 0 {

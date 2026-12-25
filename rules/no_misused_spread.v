@@ -109,6 +109,7 @@ fn (mut c Checker) lint_no_misused_spread(root C.vt_node, abs_path string, mut s
 	for spread in spreads {
 		t := c.node_type(spread.argument) or { continue }
 		constrained := c.constrained(t)!
+		c.visiting(spread.node)
 		if c.type_matches_some_specifier(constrained, o.allow)! {
 			continue
 		}

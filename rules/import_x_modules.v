@@ -244,9 +244,7 @@ fn ix_visitor_options(o OptionObject, base IxVisitorOptions) !IxVisitorOptions {
 			return error('option `ignore` of `${o.rule}` must be a list')
 		}
 		for item in list.as_array() {
-			ignore << importx.regexp_of(item) or {
-				return error('option `ignore` of `${o.rule}` must be a list of regular expressions')
-			}
+			ignore << importx.regexp_of(item)!
 		}
 	}
 	return IxVisitorOptions{

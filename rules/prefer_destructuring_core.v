@@ -24,8 +24,9 @@ fn cepd_options(options []json2.Any) !CepdOptions {
 		o := option_object(core_prefer_destructuring, options, ['array', 'object', 'VariableDeclarator',
 			'AssignmentExpression'])!
 		flat := 'array' in o.values || 'object' in o.values
-		// The schema is a `oneOf`: the two shapes cannot be mixed, and an empty object is both.
-		if flat == ('VariableDeclarator' in o.values || 'AssignmentExpression' in o.values) {
+		// The schema is a `oneOf`: the two shapes cannot be mixed. It takes no empty object, which a comment
+		// may still leave the rule with (`{array: undefined}`): nothing is on.
+		if flat && ('VariableDeclarator' in o.values || 'AssignmentExpression' in o.values) {
 			return error('the first option of `${core_prefer_destructuring}` must have either `array` and `object`, or `VariableDeclarator` and `AssignmentExpression`')
 		}
 		for node_type in pd_node_types {

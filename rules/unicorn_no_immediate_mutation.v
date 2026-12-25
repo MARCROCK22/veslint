@@ -138,45 +138,6 @@ fn unim_is_new_with_optional_array(t &estree.EsTree, node int, constructors []st
 	return arguments.len == 0 || t.typ(arguments[0]) == .array_expression
 }
 
-// unim_line_start is the offset where the line of `offset` starts.
-fn (c &Checker) unim_line_start(offset int) int {
-	mut i := offset
-	for i > 0 {
-		b := c.src[i - 1]
-		if b == `\n` || b == `\r` {
-			return i
-		}
-		// U+2028 and U+2029: E2 80 A8 and E2 80 A9.
-		if i >= 3 && c.src[i - 3] == 0xe2 && c.src[i - 2] == 0x80 && c.src[i - 1] in [
-			u8(0xa8),
-			0xa9,
-		] {
-			return i
-		}
-		i--
-	}
-	return 0
-}
-
-// unim_line_end is the offset where the line of `offset` ends (its line terminator, or the end).
-fn (c &Checker) unim_line_end(offset int) int {
-	mut i := offset
-	for i < c.src.len {
-		b := c.src[i]
-		if b == `\n` || b == `\r` {
-			return i
-		}
-		if i + 2 < c.src.len && b == 0xe2 && c.src[i + 1] == 0x80 && c.src[i + 2] in [
-			u8(0xa8),
-			0xa9,
-		] {
-			return i
-		}
-		i++
-	}
-	return c.src.len
-}
-
 // unim_terminator_length is the length of the line terminator at `offset` (\r\n, \r, \n, U+2028,
 // U+2029), 0 for none.
 fn (c &Checker) unim_terminator_length(offset int) int {

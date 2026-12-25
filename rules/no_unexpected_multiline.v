@@ -33,7 +33,7 @@ fn (mut c Checker) lint_no_unexpected_multiline(root C.vt_node, abs_path string,
 						continue
 					}
 					before := c.source_tokens(root).before(node_start(args), false) or { continue }
-					if es_has_line_break(c.src[before.end..node_start(args)]) {
+					if c.parser_breaks_line(c.src[before.end..node_start(args)]) {
 						findings << Finding{
 							stmt:       c.position_range(node_start(args), node_start(args) + 1)
 							message_id: 'taggedTemplate'
@@ -115,7 +115,7 @@ fn (mut c Checker) num_check_break_after(root C.vt_node, n C.vt_node, message_id
 		open = tokens.after(open.end, false) or { return }
 	}
 	end := tokens.before(open.start, false) or { return }
-	if es_has_line_break(c.src[end.end..open.start]) {
+	if c.parser_breaks_line(c.src[end.end..open.start]) {
 		findings << Finding{
 			stmt:       c.position_range(open.start, open.end)
 			message_id: message_id

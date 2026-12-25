@@ -20,9 +20,9 @@ import tsgo { TypeResponse, handle_index, handle_path }
 //   --fix) takes the files of the project service from such a program too, made for the closest
 //   tsconfig (useSingleRunProgramForProjectService; single_run_program_root in eslint_config.v);
 // - `from: "package"` reads program.sourceFileToPackageName, the name TypeScript 6 gives a file
-//   it resolved inside a package of node_modules; package_id_name rebuilds it from the path and
-//   the package.json of the package, and resolve_package_id_name is typescript-eslint's own
-//   fallback without one. The name is compared with the `package` by whole path components.
+//   it resolved inside a package of node_modules: package_id_name, and resolve_package_id_name is
+//   typescript-eslint's own fallback without one. The name is compared with the `package` by whole
+//   path components.
 
 // TypeScript 7.1.2 SyntaxKind values (enums/syntaxKind.js).
 const specifier_kind_string_literal = u32(10)
@@ -45,6 +45,7 @@ struct TypeSpecifier {
 // SpecifierPattern is a Pattern of type-utils: a text to be equal to, or a regular expression.
 struct SpecifierPattern {
 	text     string
+	invalid  bool // the text of a regular expression that is none
 	is_regex bool
 	sticky   bool
 	regex    jsregexp.JsRegex
@@ -64,7 +65,10 @@ fn specifier_pattern(text string) !SpecifierPattern {
 		}
 	}
 	jsregexp.regexp_new(utf16_units(source), flags) or {
-		return error('Invalid regular expression in a type or value specifier: ${text}')
+		return SpecifierPattern{
+			text:    text
+			invalid: true
+		}
 	}
 	// `value.search(regexp)` looks from the start, whatever `g` and `d` say.
 	mode := flags.replace_each(['g', '', 'y', '', 'd', '', 'v', 'u'])
@@ -79,6 +83,11 @@ fn specifier_pattern(text string) !SpecifierPattern {
 // matches ports patternMatches for one pattern: `value.search(regexp) !== -1`, which with the `y`
 // flag only looks at the start.
 fn (p &SpecifierPattern) matches(value string) !bool {
+	if p.invalid {
+		return IError(NodeThrow{
+			message: 'Invalid regular expression in a type or value specifier: ${p.text}'
+		})
+	}
 	if !p.is_regex {
 		return p.text == value
 	}
@@ -328,7 +337,7 @@ fn (mut c Checker) declared_in_package(pkg SpecifierPattern, symbol tsgo.SymbolR
 		if !c.file_metadata(file)!.is_from_external_library {
 			continue
 		}
-		mut name := c.package_id_name(file)
+		mut name := c.package_id_name(file)!
 		if name == '' {
 			name = c.resolve_package_id_name(file)
 		}
@@ -501,11 +510,22 @@ fn types_package_name(pkg string) string {
 	return pkg
 }
 
-// package_id_name rebuilds program.sourceFileToPackageName for a file: '' outside node_modules or
-// in a package whose package.json has no name and version, and otherwise the name of the package
-// and the path of the file inside it (packageIdToPackageName of TypeScript 6's withPackageId, with
-// the package directory of parseNodeModuleFromPath).
-fn (mut c Checker) package_id_name(file string) string {
+// package_id_name is program.sourceFileToPackageName for a file, '' when it has none. TypeScript
+// linked into veslint tells it from how the file came into the program. With a process of its own
+// it is rebuilt from the path: '' outside node_modules or in a package whose package.json has no
+// name and version, and otherwise the name of the package and the path of the file inside it
+// (packageIdToPackageName of TypeScript 6's withPackageId, with the package directory of
+// parseNodeModuleFromPath). That is not the name of a file TypeScript resolved through a
+// package.json inside the package (`package/nested`), and gives one to a file that only a
+// `/// <reference path>` brings in, which has none.
+fn (mut c Checker) package_id_name(file string) !string {
+	if c.client.linked() {
+		if file !in c.package_name_cache {
+			c.package_name_cache[file] = c.client.package_name_of_file(c.snapshot, c.project,
+				file)!
+		}
+		return c.package_name_cache[file]
+	}
 	marker := '/node_modules/'
 	found := file.last_index(marker) or { return '' }
 	start := found + marker.len

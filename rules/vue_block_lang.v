@@ -110,11 +110,30 @@ fn (mut c Checker) lint_vue_block_lang(root C.vt_node, abs_path string, mut stat
 	doc := c.vue.doc
 	mut existing := map[string]bool{}
 	for element in doc.nodes[0].children {
+		if doc.nodes[element].typ == .v_element {
+			existing[doc.nodes[element].name] = true
+		}
+	}
+	// The listener of Program runs before those of the document's elements.
+	for o in blocks {
+		if !o.required || o.name in existing {
+			continue
+		}
+		findings << Finding{
+			stmt:         c.position_at(0)
+			message_id:   'missingBlock'
+			data:         {
+				'tag': o.name
+			}
+			fixed_line:   1
+			fixed_column: 1
+		}
+	}
+	for element in doc.nodes[0].children {
 		el := doc.nodes[element]
 		if el.typ != .v_element {
 			continue
 		}
-		existing[el.name] = true
 		stats.checked++
 		option := blocks.filter(it.name == el.name)
 		if option.len == 0 {
@@ -145,20 +164,6 @@ fn (mut c Checker) lint_vue_block_lang(root C.vt_node, abs_path string, mut stat
 			'tag':    el.name
 			'allows': vblang_allows(o.lang)
 		})
-	}
-	for o in blocks {
-		if !o.required || o.name in existing {
-			continue
-		}
-		findings << Finding{
-			stmt:         c.position_at(0)
-			message_id:   'missingBlock'
-			data:         {
-				'tag': o.name
-			}
-			fixed_line:   1
-			fixed_column: 1
-		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings

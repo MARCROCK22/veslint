@@ -165,7 +165,7 @@ fn main() {
 		return
 	}
 	if opts.print_config {
-		println(opts.loaded.resolved)
+		println(opts.loaded.printed_configuration())
 		return
 	}
 	if opts.ignored.len > 0 {
@@ -184,7 +184,7 @@ fn main() {
 	}
 	problems := run(opts, timeout) or {
 		eprintln('veslint: ${err.msg()}')
-		exit(1)
+		exit(if err is rules.LintThrow { 2 } else { 1 })
 	}
 	if problems > 0 {
 		exit(1)
@@ -827,14 +827,25 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		}
 		vue_options := if is_vue { opts.loaded.vue_parse_options(abs_path) } else { vue.Options{} }
 		if is_vue {
-			code, linted := vue_parsers.twin_code(src, vue_options) or {
+			twin := vue_parsers.twin(path, src, vue_options) or {
 				return error('${path}: ${err.msg()}')
 			}
-			if !linted {
+			if !twin.linted {
 				eprintln(vue_javascript_warning(path))
 				continue
 			}
-			twin_code = code
+			if twin.warning != '' {
+				eprintln(twin.warning)
+			}
+			if twin.crash != '' {
+				files << RuleFile{
+					path:     path
+					abs_path: abs_path
+					fatal:    twin.crash
+				}
+				continue
+			}
+			twin_code = twin.code
 		} else if is_svelte {
 			code, linted := svelte_parsers.twin_code(src, svelte_options) or {
 				return error('${path}: ${err.msg()}')
@@ -861,14 +872,16 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		} else if project_override != '' {
 			project_override
 		} else {
-			find_tsconfig(abs_path) or {
+			file_tsconfig(abs_path, opts.loaded.config_entry(abs_path)) or {
 				if is_vue || is_svelte {
-					return err
+					find_tsconfig(abs_path)!
+				} else {
+					found, message := without_tsconfig(abs_path, opts.loaded, lint_configs) or {
+						return err
+					}
+					fatal = message
+					found
 				}
-				found, message := without_tsconfig(abs_path, opts.loaded, lint_configs,
-					opts.files.map(os.abs_path(it))) or { return err }
-				fatal = message
-				found
 			}
 		}
 		for t in named {
@@ -947,16 +960,18 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		}
 	}
 	plan := &LintPlan{
-		loaded:         unsafe { &opts.loaded }
-		lint_configs:   lint_configs
-		fix:            opts.fix
-		fixes:          opts.fixes
-		timeout:        timeout
-		tsconfigs:      tsconfigs
-		forced_project: project_override != ''
-		served:         served
-		virtual:        virtual
-		lazy:           !opts.fix && !configs_need_types(lint_configs)
+		loaded:               unsafe { &opts.loaded }
+		lint_configs:         lint_configs
+		fix:                  opts.fix
+		fixes:                opts.fixes
+		timeout:              timeout
+		tsconfigs:            tsconfigs
+		forced_project:       project_override != ''
+		served:               served
+		virtual:              virtual
+		lazy:                 !opts.fix && !configs_need_types(lint_configs)
+		component_extensions: component_extensions(linted, opts.loaded)
+		virtual_fs:           opts.fix && component_extensions(linted, opts.loaded).len > 0
 	}
 	rules.set_linted_files(plan.module_facts, linted.map(it.abs_path), linted.map(lint_configs[opts.loaded.file_config[it.abs_path] or {
 		0
@@ -972,7 +987,9 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 	mut outcomes := map[int]FileOutcome{}
 	mut failed_at := files.len
 	mut failure := ''
+	mut thrown := false
 	mut fixed_files := 0
+	mut originals := []OriginalFile{}
 	mut stats := rules.Stats{}
 	for i, r in results {
 		for index, outcome in r.outcomes {
@@ -981,8 +998,10 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		if r.failed && r.failed_at < failed_at {
 			failed_at = r.failed_at
 			failure = r.error
+			thrown = r.thrown
 		}
 		fixed_files += r.fixed_files
+		originals << r.originals
 		merge_stats(mut stats, r.stats)
 		bench.tsgo_requests += r.requests
 		bench.tsgo_ms += r.tsgo_ms
@@ -999,9 +1018,17 @@ fn run_rules(opts Options, timeout time.Duration) !int {
 		if r.failed && r.failed_at < failed_at {
 			failed_at = r.failed_at
 			failure = r.error
+			thrown = r.thrown
 		}
 		fixed_files += r.fixed_files
+		originals << r.originals
 		merge_stats(mut stats, r.stats)
+	}
+	if thrown {
+		undo_fixes(originals)
+		return IError(rules.LintThrow{
+			text: failure
+		})
 	}
 	// The reports in the order of the files, up to the first that failed, as one worker gives them.
 	mut problems := 0
