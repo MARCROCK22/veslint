@@ -1,0 +1,150 @@
+declare const list: number[], readonly_: readonly number[], text: string, any: any, unknown_: unknown;
+declare const set: Set<number>, weak: WeakSet<object>, map: Map<number, number>, maybe: number[] | undefined;
+declare const box: { list: number[]; set: Set<number> };
+declare const typed: Uint8Array, tuple: [number, string], mixed: number[] | string;
+declare function getList(): number[];
+declare function getAny(): any;
+declare function expect(value: unknown): any;
+list.map(String);
+list.at(0);
+list.push(1);
+list.forEach(String);
+list['map'](String);
+list[`map`](String);
+list?.map(String);
+list.map?.(String);
+void list.map(String);
+await_(list.map(String));
+declare function await_(...all: unknown[]): void;
+const used = list.map(String);
+list.map(String), list.filter(Boolean);
+(list.map(String), 1);
+used && list.map(String);
+used ? list.map(String) : 1;
+list.map(String)!;
+list.map(String) as unknown;
+for (list.map(String); ; list.some(Boolean)) break;
+for (; list.some(Boolean); ) break;
+async function wait() {
+  await list.map(String);
+  await Promise.all(list.map(String));
+}
+[].concat([]);
+[1].slice();
+[1, 2].map(String).filter(Boolean);
+new Array(1).map(String);
+Array.from([1]).map(String);
+Array(1).map(String);
+new Set([1]).has(1);
+new Map().values();
+new Foo().map();
+class Foo { map() {} }
+getList().map(String);
+getAny().map(String);
+any.map(String);
+any.has(1);
+unknown_;
+text.at(0);
+text.concat('a');
+text.includes('a');
+'ñ 😀'.at(0);
+`a`.slice(1);
+({ map() {} }).map();
+(() => {}).at;
+set.has(1);
+set.union(set);
+set.add(1);
+set.values();
+set.keys();
+weak.has({});
+map.has(1);
+map.values();
+map.entries();
+list.values();
+list.keys();
+list.with(0, 1);
+any.with(0, 1);
+maybe?.map(String);
+readonly_.map(String);
+typed.map(Number);
+tuple.map(String);
+mixed.slice(1);
+box.list.map(String);
+box.set.has(1);
+expect(list).at(0);
+expect.soft(list).at(0);
+expect.element(list).includes(1);
+React.values();
+React.map();
+declare const React: any;
+Children.map();
+declare const Children: any[];
+undefined!.map(String);
+String(1).at(0);
+Number(1).toFixed();
+(list as any).map(String);
+(any as number[]).map(String);
+(any satisfies number[]).map(String);
+(<number[]>any).map(String);
+(any as Set<number>).has(1);
+const alias = list;
+alias.map(String);
+const alias2 = [1];
+alias2.map(String);
+let written = [1];
+written.map(String);
+written = [];
+written.map(String);
+const annotated: string = text;
+annotated.slice(1);
+const annotatedList: number[] = list;
+annotatedList.slice(1);
+const { list: destructured } = box;
+destructured.map(String);
+const object = {};
+(object as any).map();
+const self_ = () => self_;
+var twice = [1];
+var twice = [2];
+twice.map(String);
+function parameters(a: number[], b: string, c: any, d?: number[], e = [1], ...f: number[]) {
+  a.map(String);
+  b.at(0);
+  c.map(String);
+  d!.map(String);
+  e.map(String);
+  f.map(String);
+  a = [];
+  a.map(String);
+}
+for (const item of [list]) item.map(String);
+try { text; } catch (error: any) { error.map(String); }
+list.values().map(String);
+list.values().filter(Boolean);
+map.keys().map(String);
+class K {
+  #list = [1];
+  read(this: K) {
+    this.#list.map(String);
+    this.#map(1);
+    super_.map(String);
+  }
+  #map(n: number) { return n; }
+}
+declare const super_: number[];
+Temporal.Instant.from('a').add(1);
+new Temporal.PlainDate(1).with({});
+Temporal.PlainDate.from('a').round(1);
+Temporal.PlainMonthDay.from('a').add(1);
+Temporal.Now.instant().add(1);
+declare const Temporal: any;
+declare namespace Temporal { interface Duration { add(n: number): Duration; with(n: number): Duration } }
+declare const duration: Temporal.Duration;
+duration.add(1);
+duration.with(1);
+duration.negated();
+const instant = Temporal.Instant.from('a');
+instant.subtract(1);
+import('a').map;
+list.map(String)
+;[1].map(String)

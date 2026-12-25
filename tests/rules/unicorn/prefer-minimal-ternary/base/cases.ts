@@ -1,0 +1,16 @@
+declare const test: boolean;
+declare const box: { x: number; y: number; m(n: number): number };
+declare const other: typeof box;
+declare let target: number;
+const base = test ? box.x : other.x;
+const baseComputed = test ? box['x'] : other['x'];
+const baseDynamic = test ? box[target ? 'x' : 'y'] : other[target ? 'x' : 'y'];
+const property = test ? box.x : box.y;
+const calls = test ? box.m(1) : other.m(1);
+const both = test ? box.x : other.y;
+const parens = test ? (box as typeof other).x : other.x;
+target = test ? box.x : other.x;
+delete (test ? box.x : other.x);
+(test ? box.m : other.m)(1);
+const asserted = (test ? box.x : other.x)!;
+const wrapped = (test ? box.x : other.x) as number;

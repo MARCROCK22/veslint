@@ -7209,6 +7209,15 @@ fn (mut c Checker) unb_can_minimize_rest_call(t &estree.EsTree, consequent int, 
 // unb_type_safety_to_minimize ports getTypeSafetyToMinimize: whether factoring the branches
 // preserves their types; none without type information (or where upstream it would throw).
 fn (mut c Checker) unb_type_safety_to_minimize(t &estree.EsTree, tokens &SourceTokens, consequent int, alternate int, mut ctx UnbTypeContext) ?bool {
+	if c.vue_wrap_text.snippet != unsafe { nil } {
+		if !c.scope_setup.type_information {
+			return none
+		}
+		// TypeScript has no node for an expression of a Vue template: it gives its error type for all of
+		// them, which is compatible with itself, and no signature for the calls.
+		return t.typ(consequent) !in [.call_expression, .new_expression]
+			|| !c.unb_is_same_expression(t, tokens, t.node(consequent, .callee)?, t.node(alternate, .callee)?)
+	}
 	typ := c.unb_type_of(t, consequent, ctx.abs_path, mut ctx.stats)?
 	alternate_parts := unb_minimal_expression_parts(t, alternate)
 	for index, part in unb_minimal_expression_parts(t, consequent) {
@@ -7364,8 +7373,8 @@ fn (c &Checker) unb_minimal_expression_text(t &estree.EsTree, tokens &SourceToke
 		return '(${conditional_text(left, right)})'
 	}
 	replace := fn [c, t, left] (node int, text string) string {
-		return c.src[t.nodes[left].start..t.nodes[node].start] + text +
-			c.src[t.nodes[node].end..t.nodes[left].end]
+		return c.vue_wrap_source(t.nodes[left].start, t.nodes[node].start) + text +
+			c.vue_wrap_source(t.nodes[node].end, t.nodes[left].end)
 	}
 	// Literal values cannot be changed by the condition.
 	can_move_before_test := fn [t, condition] (expressions []int) bool {
