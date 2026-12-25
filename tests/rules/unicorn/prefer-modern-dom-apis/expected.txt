@@ -1,0 +1,62 @@
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:11:1	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.replaceWith(newChild)` over `parent.replaceChild(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:12:1	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.replaceWith(newChild)` over `parent.replaceChild(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:13:1	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.replaceWith(newChild)` over `parent.replaceChild(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:14:16	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.replaceWith(newChild)` over `parent.replaceChild(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:17:1	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.replaceWith(newChild)` over `parent.replaceChild(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:18:14	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.replaceWith(newChild)` over `parent.replaceChild(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:19:1	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.replaceWith(newChild)` over `parent.replaceChild(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:20:1	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.replaceWith(newChild)` over `parent.replaceChild(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:21:21	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.replaceWith(newChild)` over `parent.replaceChild(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:24:1	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.before(newChild)` over `parent.insertBefore(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:25:15	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `oldChild.before(newChild)` over `parent.insertBefore(newChild, oldChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:28:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:29:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:30:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:31:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.prepend()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:32:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.prepend()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:33:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.prepend()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:34:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:35:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.prepend()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:36:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:37:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:38:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:39:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:40:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:41:19	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:42:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:42:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:45:1	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.before('text')` over `parent.insertAdjacentText('beforebegin', 'text')`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:46:1	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.prepend("text")` over `parent.insertAdjacentText('afterbegin', "text")`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:47:1	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.append(`text`)` over `parent.insertAdjacentText('beforeend', `text`)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:48:1	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.after(anything)` over `parent.insertAdjacentText("afterend", anything)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:49:1	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.before(newChild)` over `parent.insertAdjacentElement('beforebegin', newChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:50:1	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.append(newChild)` over `parent.insertAdjacentElement('beforeend', newChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:51:1	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.before('text')` over `parent.insertAdjacentText('beforebegin', 'text')`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:52:18	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.before('text')` over `parent.insertAdjacentText('beforebegin', 'text')`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:53:21	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.before(newChild)` over `parent.insertAdjacentElement('beforebegin', newChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:54:2	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.before(newChild)` over `parent.insertAdjacentElement('beforebegin', newChild)`.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:57:1	unicorn/prefer-modern-dom-apis	replaceChildren	Prefer `parent.replaceChildren()` over directly removing `.firstChild` in a loop.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:58:1	unicorn/prefer-modern-dom-apis	replaceChildren	Prefer `parent.replaceChildren()` over directly removing `.lastChild` in a loop.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:61:1	unicorn/prefer-modern-dom-apis	replaceChildren	Prefer `anything.foo.replaceChildren()` over directly removing `.firstChild` in a loop.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:62:1	unicorn/prefer-modern-dom-apis	replaceChildren	Prefer `parent.replaceChildren()` over directly removing `.firstChild` in a loop.
+tests/rules/unicorn/prefer-modern-dom-apis/cases.ts:66:1	unicorn/prefer-modern-dom-apis	replaceChildren	Prefer `(parent as Element).replaceChildren()` over directly removing `.firstChild` in a loop.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:3:3	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:9:3	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `other.replaceWith(child)` over `parent.replaceChild(child, other)`.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:10:3	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `other.before(child)` over `parent.insertBefore(child, other)`.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:11:3	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:12:3	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.prepend()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:13:3	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.before('a')` over `parent.insertAdjacentText('beforebegin', 'a')`.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:14:3	unicorn/prefer-modern-dom-apis	replaceChildren	Prefer `parent.replaceChildren()` over directly removing `.firstChild` in a loop.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:16:24	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `other.replaceWith(child)` over `parent.replaceChild(child, other)`.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:17:26	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `other.replaceWith(child)` over `parent.replaceChild(child, other)`.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:18:26	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:19:26	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.append(child)` over `parent.insertAdjacentElement('beforeend', child)`.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:21:18	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `other.before(child)` over `parent.insertBefore(child, other)`.
+tests/rules/unicorn/prefer-modern-dom-apis/svelte/cases.svelte:22:11	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.prepend()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/vue/cases.vue:3:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/vue/cases.vue:9:1	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `other.replaceWith(child)` over `parent.replaceChild(child, other)`.
+tests/rules/unicorn/prefer-modern-dom-apis/vue/cases.vue:10:1	unicorn/prefer-modern-dom-apis	replaceChildOrInsertBefore	Prefer `other.before(child)` over `parent.insertBefore(child, other)`.
+tests/rules/unicorn/prefer-modern-dom-apis/vue/cases.vue:11:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.append()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/vue/cases.vue:12:1	unicorn/prefer-modern-dom-apis	preferParentInsertion	Prefer `.prepend()` for this `.insertBefore()` call.
+tests/rules/unicorn/prefer-modern-dom-apis/vue/cases.vue:13:1	unicorn/prefer-modern-dom-apis	insertAdjacentTextOrInsertAdjacentElement	Prefer `parent.before('a')` over `parent.insertAdjacentText('beforebegin', 'a')`.
+tests/rules/unicorn/prefer-modern-dom-apis/vue/cases.vue:14:1	unicorn/prefer-modern-dom-apis	replaceChildren	Prefer `parent.replaceChildren()` over directly removing `.firstChild` in a loop.

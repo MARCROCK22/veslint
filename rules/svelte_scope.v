@@ -34,6 +34,8 @@ pub:
 	bindings []int
 	// each_keys are the lint code ranges of the keys of the {#each} blocks.
 	each_keys [][2]int
+	// const_tags are the lint code offsets of the declarators of the `{@const}` tags.
+	const_tags []int
 }
 
 fn (c &Checker) svelte_scope_setup() SvelteScopeSetup {
@@ -46,6 +48,7 @@ fn (c &Checker) svelte_scope_setup() SvelteScopeSetup {
 		bindings:      doc.lint_bindings.map(c.svelte_file_to_lint(it, false)).filter(it >= 0)
 		each_keys:     doc.each_key_ranges().map([c.svelte_file_to_lint(it[0], false),
 			c.svelte_file_to_lint(it[1], true)]!).filter(it[0] >= 0)
+		const_tags:    doc.lint_const_tags
 	}
 }
 
@@ -66,6 +69,7 @@ fn (mut b ScopeBuilder) svelte_scope(setup SvelteScopeSetup) {
 		b.svelte_reactive_scope(module)
 		b.svelte_store_scope(module, globals)
 	}
+	b.svelte_const_tags_scope(setup.const_tags)
 	b.svelte_snippets_scope(setup.snippet_names)
 	b.svelte_binding_references(setup.bindings)
 	b.svelte_add_globals(globals)
@@ -321,6 +325,30 @@ fn (mut b ScopeBuilder) svelte_reactive_scope(module int) {
 		b.tree.declared[node_key(ref.identifier)] = v
 		b.tree.references[r].resolved = v
 		b.svelte_remove_through(r, module)
+	}
+}
+
+// svelte_const_tags_scope is the end of addVariableDeclarator (src/context/script-let.ts): the parent
+// of the definitions of a `{@const}` is its tag, which has no `kind`.
+fn (mut b ScopeBuilder) svelte_const_tags_scope(declarators []int) {
+	if declarators.len == 0 {
+		return
+	}
+	for v in 0 .. b.tree.variables.len {
+		mut defs := b.tree.variables[v].defs.clone()
+		mut changed := false
+		for i, def in defs {
+			if def.kind == .variable && node_start(def.node) in declarators {
+				defs[i] = ScopeDefinition{
+					...def
+					parent_kind: 'SvelteConstTag'
+				}
+				changed = true
+			}
+		}
+		if changed {
+			b.tree.variables[v].defs = defs
+		}
 	}
 }
 

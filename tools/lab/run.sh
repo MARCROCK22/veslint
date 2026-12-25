@@ -258,8 +258,20 @@ upr_rule() {
 	fi
 	return $code
 }
+# The packages of the clone of eslint-plugin-vue, which the generator links: ESLint's cases of vue/*
+# need them, and the wrapper rules, in veslint too, take @stylistic/eslint-plugin from there (without
+# it, ESLint core's rule).
+vue_packages() {
+	local rule
+	for rule in "$@"; do
+		if [[ $rule == vue/* && ! -d build/upstream/vue/node_modules/@stylistic/eslint-plugin ]]; then
+			bun tools/gen_upstream_cases.mjs "$rule" > /dev/null
+		fi
+	done
+}
 upr() {
 	build
+	vue_packages "$@"
 	step 'upr' each upr_rule "$@"
 }
 
@@ -288,14 +300,8 @@ upcmp_rule() {
 	return $code
 }
 upcmp() {
-	local rule
 	build
-	# The packages of the clone of eslint-plugin-vue, which the generator links.
-	for rule in "$@"; do
-		if [[ $rule == vue/* && ! -d build/upstream/vue/node_modules/@stylistic/eslint-plugin ]]; then
-			bun tools/gen_upstream_cases.mjs "$rule" > /dev/null
-		fi
-	done
+	vue_packages "$@"
 	step 'upcmp' each upcmp_rule "$@"
 }
 
