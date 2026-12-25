@@ -8,6 +8,7 @@
 #   tests/eval_project.sh recharts          # React components (.ts and .tsx)
 #   tests/eval_project.sh typescript        # the TypeScript 6.0.3 compiler: 381,000 lines, for scale
 #   STABLE=1 tests/eval_project.sh zod      # plus `stableTypeOrdering` (TypeScript 6 orders types like 7)
+#   PREPARE=1 tests/eval_project.sh zod     # only the sources and their tsconfig.veslint.json
 #
 # It prints the wall time of each tool and the peak resident memory of its processes.
 #
@@ -104,13 +105,13 @@ esac
 PROJECT_DIR=$ROOT/build/eval/$PROJECT
 mkdir -p "$OUT"
 
-[[ -x ./veslint ]] || make build
+[[ -x ./veslint || -n ${PREPARE:-} ]] || make build
 if [[ ! -d $ESLINT_DIR/node_modules/eslint ]]; then
 	echo "tests/eval_project.sh: run tests/eval_spider_byte.sh first (it installs ESLint in build/eval/spider-byte)" >&2
 	exit 2
 fi
 SEYFERT_PLUGIN=$ROOT/build/upstream/seyfert/node_modules/@slipher/eslint-plugin
-if [[ ! -d $SEYFERT_PLUGIN ]]; then
+if [[ ! -d $SEYFERT_PLUGIN && -z ${PREPARE:-} ]]; then
 	echo "tests/eval_project.sh: missing $SEYFERT_PLUGIN: see tests/upstream/README.md" >&2
 	exit 2
 fi
@@ -166,6 +167,7 @@ JS
 fi
 
 printf '%s\n' "$TSCONFIG" > "$PACKAGE/tsconfig.veslint.json"
+[[ -z ${PREPARE:-} ]] || exit 0
 cat > "$PACKAGE/veslint-eval.eslint.config.mjs" << CFG
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
