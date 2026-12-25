@@ -1769,8 +1769,8 @@ print(answer["code"])' "$TMP/throws.answer" "$TMP/throws.out" "$TMP/throws.err")
 		else
 			(cd "$throws" && "$ROOT/veslint" $mode --config "$name.json" $files) > "$TMP/throws.out" 2> "$TMP/throws.err" || code=$?
 		fi
-		# Windows writes the path with \, and no text of these has one.
-		{ if [[ $windows -eq 1 ]]; then tr '\\' /; else cat; fi; } < "$TMP/throws.err" |
+		# Windows writes the path with \.
+		{ if [[ $windows -eq 1 ]]; then sed '/^Occurred while linting /y|\\|/|'; else cat; fi; } < "$TMP/throws.err" |
 			sed -E "s|^veslint: ||; s#linting (.*/rule-throws-$name|<cwd>)/#linting <root>/#" > "$TMP/throws.text"
 		if [[ $code -eq 2 && ! -s "$TMP/throws.out" ]] && diff -u "tests/rule-throws/$name.txt" "$TMP/throws.text" &&
 			diff -r tests/rule-throws "$throws"; then
