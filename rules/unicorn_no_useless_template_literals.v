@@ -139,8 +139,12 @@ fn untxtl_interpolation_range(t &estree.EsTree, quasis []int, index int) (int, i
 }
 
 // untxtl_should_ignore ports shouldIgnoreTypeScriptTemplate: `string` is not assignable to the type
-// the place of the template wants (a template literal type), or there are no types.
+// the place of the template wants (a template literal type), or there are no types. The name of a .vue or
+// .svelte file is not one of TypeScript's: nothing is ignored there.
 fn (mut c Checker) untxtl_should_ignore(t &estree.EsTree, node int, abs_path string, mut stats Stats) !bool {
+	if !c.is_typescript_file() {
+		return false
+	}
 	if !c.scope_setup.type_information {
 		return true
 	}

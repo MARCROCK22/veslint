@@ -55,3 +55,4 @@ expect(1).toBe('   ');
 void json;
 export * as '   ' from './a';
 export {foo as '    '};
+export const prefix = "    ";
