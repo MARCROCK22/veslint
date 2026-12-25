@@ -29,3 +29,17 @@ tests/rules/unicorn/no-array-sort-for-min-max/cases.ts:48:7	unicorn/no-array-sor
 tests/rules/unicorn/no-array-sort-for-min-max/cases.ts:49:15	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.max()` instead of sorting to get the maximum value.
 tests/rules/unicorn/no-array-sort-for-min-max/cases.ts:54:10	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.
 tests/rules/unicorn/no-array-sort-for-min-max/cases.ts:93:1	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.
+tests/rules/unicorn/no-array-sort-for-min-max/svelte/cases.svelte:3:19	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.
+tests/rules/unicorn/no-array-sort-for-min-max/svelte/cases.svelte:8:19	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.max()` instead of sorting to get the maximum value.
+tests/rules/unicorn/no-array-sort-for-min-max/svelte/cases.svelte:9:24	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.max()` instead of sorting to get the maximum value.
+tests/rules/unicorn/no-array-sort-for-min-max/svelte/cases.svelte:11:16	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.
+tests/rules/unicorn/no-array-sort-for-min-max/svelte/cases.svelte:14:11	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.
+tests/rules/unicorn/no-array-sort-for-min-max/svelte/cases.svelte:14:52	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.
+tests/rules/unicorn/no-array-sort-for-min-max/svelte/cases.svelte:15:38	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.
+tests/rules/unicorn/no-array-sort-for-min-max/svelte/cases.svelte:16:6	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.
+tests/rules/unicorn/no-array-sort-for-min-max/svelte/cases.svelte:16:47	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.
+tests/rules/unicorn/no-array-sort-for-min-max/svelte/cases.svelte:17:9	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.max()` instead of sorting to get the maximum value.
+tests/rules/unicorn/no-array-sort-for-min-max/vue/cases.vue:3:17	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.
+tests/rules/unicorn/no-array-sort-for-min-max/vue/cases.vue:7:17	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.max()` instead of sorting to get the maximum value.
+tests/rules/unicorn/no-array-sort-for-min-max/vue/cases.vue:8:22	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.max()` instead of sorting to get the maximum value.
+tests/rules/unicorn/no-array-sort-for-min-max/vue/cases.vue:10:14	unicorn/no-array-sort-for-min-max	no-array-sort-for-min-max/error	Use `Math.min()` instead of sorting to get the minimum value.

@@ -35,6 +35,22 @@ fn unarrays1_flag(t &estree.EsTree, node int, key estree.Key) bool {
 	return t.flag(node, key) or { false }
 }
 
+// unarrays1_same_property: two member expressions have the same property.
+fn (mut c Checker) unarrays1_same_property(t &estree.EsTree, left int, right int) bool {
+	computed := unarrays1_flag(t, left, .computed)
+	if computed != unarrays1_flag(t, right, .computed) {
+		return false
+	}
+	left_property := t.node(left, .property) or { return false }
+	right_property := t.node(right, .property) or { return false }
+	if computed {
+		return c.un_is_same_reference(t, left_property, right_property)
+	}
+	return (t.string_of(left_property, .name) or { '' }) == (t.string_of(right_property, .name) or {
+		''
+	})
+}
+
 // unarrays1_declarator is definition.node of the definition of a variable: the VariableDeclarator its
 // name is in, -1 for none.
 fn (mut c Checker) unarrays1_declarator(ctx &UnCtx, def ScopeDefinition) int {

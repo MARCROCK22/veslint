@@ -1879,14 +1879,24 @@ fn un_line_start(src string, offset int) int {
 	return start
 }
 
-// un_line_indent ports getLineIndent: the leading tabs and spaces of the line where `offset` is.
+// un_line_indent ports getLineIndent: the leading tabs and spaces of the line where `offset` is. The
+// lint code of a .svelte file has the expressions of the template in other lines than the file.
 fn (c &Checker) un_line_indent(offset int) string {
-	start := un_line_start(c.src, offset)
+	mut src := c.src
+	mut at := offset
+	if c.is_svelte() {
+		in_file := c.svelte.doc.lint_to_file(offset, false)
+		if in_file >= 0 {
+			src = c.svelte.doc.src
+			at = in_file
+		}
+	}
+	start := un_line_start(src, at)
 	mut end := start
-	for end < c.src.len && c.src[end] in [` `, `\t`] {
+	for end < src.len && src[end] in [` `, `\t`] {
 		end++
 	}
-	return c.src[start..end]
+	return src[start..end]
 }
 
 // un_source_lines are sourceCode.lines: the lines of the source, split at every line break.
@@ -1996,6 +2006,22 @@ fn un_detect_indent_key(lines []string, ignore_single_spaces bool) (string, int)
 // lines, with the continuation lines of multi-line tokens and comments blanked), a tab when it is
 // not made of spaces.
 fn (c &Checker) un_indent_unit(t &estree.EsTree, tokens &SourceTokens) string {
+	if c.is_svelte() {
+		// The lines and the tokens of the markup count too.
+		doc := c.svelte.doc
+		mut lines := un_source_lines(doc.src)
+		starts := svnts_line_starts(doc.src)
+		mut all := doc.tokens.clone()
+		all << doc.comments
+		for token in all {
+			for line in svnts_line(starts, token.start) .. svnts_line(starts, token.end) {
+				if line < lines.len {
+					lines[line] = ''
+				}
+			}
+		}
+		return un_indent_unit_of(lines)
+	}
 	mut lines := un_source_lines(c.src)
 	for token in tokens.all {
 		start_line, _ := t.line_column(token.start)
@@ -2006,6 +2032,11 @@ fn (c &Checker) un_indent_unit(t &estree.EsTree, tokens &SourceTokens) string {
 			}
 		}
 	}
+	return un_indent_unit_of(lines)
+}
+
+// un_indent_unit_of is the indentation detect-indent finds in the lines.
+fn un_indent_unit_of(lines []string) string {
 	mut key, count := un_detect_indent_key(lines, true)
 	if count == 0 {
 		key, _ = un_detect_indent_key(lines, false)

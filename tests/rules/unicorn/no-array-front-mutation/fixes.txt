@@ -18,3 +18,13 @@ tests/rules/unicorn/no-array-front-mutation/cases.ts:47:11	unicorn/no-array-fron
 tests/rules/unicorn/no-array-front-mutation/cases.ts:61:8	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#shift()`.	end	61	13
 tests/rules/unicorn/no-array-front-mutation/cases.ts:63:7	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#shift()`.	end	63	12
 tests/rules/unicorn/no-array-front-mutation/cases.ts:72:15	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#shift()`.	end	72	20
+tests/rules/unicorn/no-array-front-mutation/svelte/cases.svelte:3:9	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#shift()`.	end	3	14
+tests/rules/unicorn/no-array-front-mutation/svelte/cases.svelte:10:9	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#unshift()`.	end	10	16
+tests/rules/unicorn/no-array-front-mutation/svelte/cases.svelte:13:17	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#shift()`.	end	13	22
+tests/rules/unicorn/no-array-front-mutation/svelte/cases.svelte:13:35	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#shift()`.	end	13	40
+tests/rules/unicorn/no-array-front-mutation/svelte/cases.svelte:14:32	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#unshift()`.	end	14	39
+tests/rules/unicorn/no-array-front-mutation/svelte/cases.svelte:15:12	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#shift()`.	end	15	17
+tests/rules/unicorn/no-array-front-mutation/svelte/cases.svelte:15:30	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#shift()`.	end	15	35
+tests/rules/unicorn/no-array-front-mutation/svelte/cases.svelte:16:35	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#unshift()`.	end	16	42
+tests/rules/unicorn/no-array-front-mutation/vue/cases.vue:3:7	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#shift()`.	end	3	12
+tests/rules/unicorn/no-array-front-mutation/vue/cases.vue:9:7	unicorn/no-array-front-mutation	no-array-front-mutation	Avoid front-of-array mutation with `Array#unshift()`.	end	9	14

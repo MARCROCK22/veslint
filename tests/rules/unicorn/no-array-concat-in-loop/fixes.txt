@@ -4,3 +4,8 @@ tests/rules/unicorn/no-array-concat-in-loop/cases.ts:18:18	unicorn/no-array-conc
 tests/rules/unicorn/no-array-concat-in-loop/cases.ts:25:18	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.	end	25	24
 tests/rules/unicorn/no-array-concat-in-loop/cases.ts:30:30	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.	end	30	36
 tests/rules/unicorn/no-array-concat-in-loop/cases.ts:36:17	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.	end	36	23
+tests/rules/unicorn/no-array-concat-in-loop/svelte/cases.svelte:4:19	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.	end	4	25
+tests/rules/unicorn/no-array-concat-in-loop/svelte/cases.svelte:10:52	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.	end	10	58
+tests/rules/unicorn/no-array-concat-in-loop/svelte/cases.svelte:15:94	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.	end	15	100
+tests/rules/unicorn/no-array-concat-in-loop/vue/cases.vue:4:16	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.	end	4	22
+tests/rules/unicorn/no-array-concat-in-loop/vue/cases.vue:9:50	unicorn/no-array-concat-in-loop	no-array-concat-in-loop	Do not use `Array#concat()` to accumulate an array in a loop.	end	9	56

@@ -25,3 +25,16 @@ tests/rules/unicorn/no-array-fill-with-reference-type/cases.ts:37:12	unicorn/no-
 tests/rules/unicorn/no-array-fill-with-reference-type/cases.ts:39:44	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
 tests/rules/unicorn/no-array-fill-with-reference-type/cases.ts:40:13	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
 tests/rules/unicorn/no-array-fill-with-reference-type/cases.ts:76:13	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/svelte/cases.svelte:3:45	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/svelte/cases.svelte:9:44	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/svelte/cases.svelte:10:14	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/svelte/cases.svelte:13:22	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/svelte/cases.svelte:13:41	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/svelte/cases.svelte:14:38	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/svelte/cases.svelte:15:17	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/svelte/cases.svelte:15:36	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/svelte/cases.svelte:16:26	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/svelte/cases.svelte:17:47	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/vue/cases.vue:3:43	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/vue/cases.vue:8:42	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.
+tests/rules/unicorn/no-array-fill-with-reference-type/vue/cases.vue:9:12	unicorn/no-array-fill-with-reference-type	no-array-fill-with-reference-type	Do not use a reference value as the fill value.

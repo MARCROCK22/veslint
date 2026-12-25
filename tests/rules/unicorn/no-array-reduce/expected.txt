@@ -101,3 +101,17 @@ tests/rules/unicorn/no-array-reduce/simple/cases.ts:48:9	unicorn/no-array-reduce
 tests/rules/unicorn/no-array-reduce/simple/cases.ts:49:10	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
 tests/rules/unicorn/no-array-reduce/simple/cases.ts:52:25	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
 tests/rules/unicorn/no-array-reduce/simple/cases.ts:53:26	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/svelte/cases.svelte:4:24	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/svelte/cases.svelte:7:27	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/svelte/cases.svelte:14:24	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/svelte/cases.svelte:16:24	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/svelte/cases.svelte:23:16	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/svelte/cases.svelte:23:69	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/svelte/cases.svelte:24:41	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/svelte/cases.svelte:25:11	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/svelte/cases.svelte:25:64	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/svelte/cases.svelte:26:32	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/vue/cases.vue:4:22	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/vue/cases.vue:7:24	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/vue/cases.vue:13:22	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.
+tests/rules/unicorn/no-array-reduce/vue/cases.vue:15:21	unicorn/no-array-reduce	reduce	`Array#reduce()` is not allowed. Prefer other types of loop for readability.

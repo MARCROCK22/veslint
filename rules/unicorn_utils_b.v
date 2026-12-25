@@ -157,8 +157,9 @@ fn (c &Checker) unb_needs_semicolon(t &estree.EsTree, tokens &SourceTokens, befo
 		at := s.file_offset(token.start)
 		return c.vue_wrap_text.program_start <= at && at < c.vue_wrap_text.program_end
 			&& ((token.kind == .punctuator && value in [']', ')'])
-			|| token.kind in [.string_, .null_, .boolean, .numeric, .regular_expression, .identifier]
-			|| (token.kind == .template && value.ends_with('`')))
+				|| token.kind in [.string_, .null_, .boolean, .numeric, .regular_expression,
+					.identifier]
+				|| (token.kind == .template && value.ends_with('`')))
 	}
 	// Parser wrapper tokens have no node.
 	last_block := un_node_by_range_index(t, token.start) or { return false }
@@ -1029,6 +1030,18 @@ fn (c &Checker) unb_should_add_parens_to_expression_statement_expression(t &estr
 		&& c.unb_starts_with_declaration_like_token(t, tokens, node)
 }
 
+// unb_is_in_svelte_text is isSvelteTextInterpolation(node.parent): the node is the expression of a
+// `{expression}` in the text of a .svelte file.
+fn (c &Checker) unb_is_in_svelte_text(t &estree.EsTree, node int) bool {
+	if !c.is_svelte() || (t.foreign[t.nodes[node].parent] or { '' }) != 'SvelteMustacheTag' {
+		return false
+	}
+	doc := c.svelte.doc
+	tag := &doc.nodes[doc.lint_parents[t.nodes[node].start] or { return false }]
+	return tag.kind == 'text' && (tag.parent < 0
+		|| doc.nodes[tag.parent].typ !in [.attribute, .style_directive])
+}
+
 // unb_should_add_parens_to_expression_start ports shouldAddParenthesesToExpressionStart: moving
 // `expression` to where `replacement` is would expose a block or declaration prefix (`let [` in a
 // `for` initializer too). A `-1` replacement is the expression itself.
@@ -1045,6 +1058,11 @@ fn (c &Checker) unb_should_add_parens_to_expression_start(t &estree.EsTree, toke
 			return false
 		}
 		parent := t.nodes[node].parent
+		if starts_with_regexp && c.unb_is_in_svelte_text(t, node) {
+			// `{/a/.test(b)}` would close a block.
+			before := tokens.before(t.nodes[node].start, true) or { return true }
+			return !before.is_comment()
+		}
 		if t.typ(parent) == .arrow_function_expression && t.node(parent, .body) or { -1 } == node {
 			return value == '{'
 		}

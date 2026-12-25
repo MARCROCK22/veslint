@@ -21,9 +21,9 @@ anything.flat(99).flat(98);
 (array as any[]).flat(20);
 [[1]].flat(2);
 array /* 😀 */ . /* ñ */ flat(2);
-array.flat(2 /* eslint-disable-line no-magic-numbers */);
+array.flat(2 /* the depth */);
 array.flat(
-	// eslint-disable-next-line no-magic-numbers
+	// The depth.
 	2,
 );
 
