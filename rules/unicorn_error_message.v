@@ -67,7 +67,7 @@ fn (mut c Checker) lint_unicorn_error_message(root C.vt_node, abs_path string, m
 				stmt:       c.es_tree_position(t, message)
 				message_id: 'message-is-not-a-string'
 			}
-		} else if result.value.units.len == 0 {
+		} else if js_string_length(result.value) == 0 {
 			findings << Finding{
 				stmt:       c.es_tree_position(t, message)
 				message_id: 'message-is-empty-string'

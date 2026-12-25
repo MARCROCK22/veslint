@@ -99,6 +99,11 @@ tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:8:5	unicorn
 tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:13:35	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.
 tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:14:37	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.
 tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:15:24	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `body` fetch option.
+tests/rules/unicorn/no-unnecessary-fetch-options/vue-lines/cases.vue:5:3	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.
+tests/rules/unicorn/no-unnecessary-fetch-options/vue-lines/cases.vue:6:3	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `headers` fetch option.
+tests/rules/unicorn/no-unnecessary-fetch-options/vue-lines/cases.vue:7:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.
+tests/rules/unicorn/no-unnecessary-fetch-options/vue-lines/cases.vue:7:34	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `cache` fetch option.
+tests/rules/unicorn/no-unnecessary-fetch-options/vue-lines/cases.vue:9:21	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `credentials` fetch option.
 tests/rules/unicorn/no-unnecessary-fetch-options/vue/cases.vue:3:33	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.
 tests/rules/unicorn/no-unnecessary-fetch-options/vue/cases.vue:8:3	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.
 tests/rules/unicorn/no-unnecessary-fetch-options/vue/cases.vue:12:34	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.

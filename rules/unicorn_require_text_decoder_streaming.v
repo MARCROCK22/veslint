@@ -410,7 +410,7 @@ fn (mut c Checker) urtds_suggestion(root C.vt_node, t &estree.EsTree, tokens &So
 	}
 	loop_end := t.nodes[loop].end
 	for comment in tokens.comments_after(loop_end) {
-		if !es_has_line_break(c.src[loop_end..comment.start]) {
+		if !c.parser_breaks_line(c.src[loop_end..comment.start]) {
 			return []
 		}
 	}

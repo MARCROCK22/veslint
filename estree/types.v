@@ -66,6 +66,9 @@ pub mut:
 	src         string
 	line_starts []int
 	line_units  []int
+	// text_lines are the starts of the lines of ESLint's `sourceCode.lines` when they are not those of the
+	// locations (line_starts): in a .vue file with a line that does not end at a line feed. Empty in any other.
+	text_lines []int
 	// visit, when not empty, are the nodes a rule's listeners get (by index): the others are
 	// still in the tree, but a traversal (steps) does not stop at them. A rule of ESLint run on the
 	// expressions of a Vue template gets only the nodes vue-eslint-parser's traversal visits, and
@@ -88,6 +91,13 @@ pub mut:
 	// index: the ones that give the parameters of a block ({#each}, {#snippet}…) their scope. The code
 	// in them is in the code path around the block.
 	wrapper_functions map[int]bool
+	// template: the nodes are the ones of a .vue file's document, which vue-eslint-parser visits by keys
+	// of its own (template_children). Only selectors read such a tree (rules/vue_selectors.v): it also
+	// has the objects a selector reaches from a node that are none, as tokens (their type in `foreign` is
+	// '' when they have no `type`, their `parent` no_parent, and `start` -1 when they have no `range`).
+	template bool
+	// locs are the ranges the `loc` of a node goes over, by index, when that is not its `range`.
+	locs map[int][]int
 	// css: the tree is the one of a .css file (rules/css_selectors.v), which only selectors read. Its
 	// nodes have no `range` and no `parent`, the columns of their `loc` count from 1, with an `offset`,
 	// and none is of a class (`:statement`).
@@ -96,14 +106,20 @@ pub mut:
 
 const no_foreign_props = []ForeignProp{}
 
+// no_parent is the `parent` of an object that has no such property (EsTree.template).
+pub const no_parent = -2
+
 // ForeignProp is a property of a node that is not ESTree's (its `prop.key` says nothing).
-// A property that is a list of strings, which no ESTree node has, is `strings` when `is_strings`.
+// A property that is a list of strings, which no ESTree node has, is `strings` when `is_strings`. One
+// that is `unvisited` is not among the visitor keys of the node: a selector reads it, but does not look
+// for nodes there (`:has`, siblings). The one named '' is what String(node) gives.
 pub struct ForeignProp {
 pub:
 	name       string
 	prop       Prop
 	strings    []string
 	is_strings bool
+	unvisited  bool
 }
 
 // foreign_props_of are the properties of a node that is not ESTree's (EsTree.foreign_props).

@@ -7,3 +7,6 @@ tests/rules/unicorn/no-unreadable-iife/cases.ts:11:31	unicorn/no-unreadable-iife
 tests/rules/unicorn/no-unreadable-iife/cases.ts:12:19	unicorn/no-unreadable-iife	no-unreadable-iife	IIFE with parenthesized arrow function body is considered unreadable.
 tests/rules/unicorn/no-unreadable-iife/cases.ts:15:19	unicorn/no-unreadable-iife	no-unreadable-iife	IIFE with parenthesized arrow function body is considered unreadable.
 tests/rules/unicorn/no-unreadable-iife/cases.ts:16:19	unicorn/no-unreadable-iife	no-unreadable-iife	IIFE with parenthesized arrow function body is considered unreadable.
+tests/rules/unicorn/no-unreadable-iife/vue-lines/cases.vue:5:17	unicorn/no-unreadable-iife	no-unreadable-iife	IIFE with parenthesized arrow function body is considered unreadable.
+tests/rules/unicorn/no-unreadable-iife/vue-lines/cases.vue:6:18	unicorn/no-unreadable-iife	no-unreadable-iife	IIFE with parenthesized arrow function body is considered unreadable.
+tests/rules/unicorn/no-unreadable-iife/vue-lines/cases.vue:7:18	unicorn/no-unreadable-iife	no-unreadable-iife	IIFE with parenthesized arrow function body is considered unreadable.

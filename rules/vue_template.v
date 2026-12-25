@@ -1,6 +1,5 @@
 module rules
 
-import estree
 import json2
 import vue
 
@@ -205,7 +204,7 @@ fn vue_tnode_children(doc &vue.Document, n VueTNode) []VueTNode {
 		.filter_callee {}
 		.estree {
 			es := &doc.snippets[n.snippet].es
-			for child in vue_es_children(es, n.es) {
+			for child in es.template_children(n.es) {
 				out << VueTNode{
 					kind:    .estree
 					snippet: n.snippet
@@ -304,56 +303,6 @@ fn vue_tnode_children(doc &vue.Document, n VueTNode) []VueTNode {
 	return out
 }
 
-// The keys of typescript-estree's visitor keys that eslint-visitor-keys 5 does not have: the
-// template traversal does not enter them (on ESTree types).
-const vue_ts_only_keys = ['typeArguments', 'typeParameters', 'typeAnnotation', 'returnType',
-	'superTypeArguments', 'implements', 'decorators']
-
-// vue_es_children are the children of an ESTree node of a template expression in the order of
-// vue-eslint-parser's traversal: an ESTree type by the keys of eslint-visitor-keys; a TS* type
-// (not in KEYS) by getFallbackKeys, its own properties in the order typescript-estree creates
-// them, which is alphabetical.
-fn vue_es_children(es &estree.EsTree, i int) []int {
-	typ := es.nodes[i].typ
-	mut out := []int{}
-	if typ.type_name().starts_with('TS') {
-		mut props := es.nodes[i].props.filter(it.kind in [.node, .list])
-		props.sort(a.key.key_name() < b.key.key_name())
-		for p in props {
-			if p.kind == .node {
-				out << p.idx
-			} else {
-				for item in es.lists[p.idx] {
-					if item >= 0 {
-						out << item
-					}
-				}
-			}
-		}
-		return out
-	}
-	for key in estree.keys_of(typ) {
-		if key.key_name() in vue_ts_only_keys {
-			continue
-		}
-		p := es.prop(i, key) or { continue }
-		match p.kind {
-			.node {
-				out << p.idx
-			}
-			.list {
-				for item in es.lists[p.idx] {
-					if item >= 0 {
-						out << item
-					}
-				}
-			}
-			else {}
-		}
-	}
-	return out
-}
-
 // vue_vnode_range is the range of a V* node as its `loc` gives it (a VOnExpression without
 // statements takes its loc from other places than its range).
 fn (c &Checker) vue_vnode_range(i int) (int, int) {
@@ -386,6 +335,23 @@ fn (c &Checker) vue_report(start int, end int, message_id string, data map[strin
 		stmt:       c.position_range(start, end)
 		message_id: message_id
 		data:       data
+	}
+}
+
+// vue_report_locs is vue_report with `loc: { start, end }` from the ends of nodes and tokens, whose places
+// in a pug template may not be those of their offsets (vue.Document.end_loc).
+fn (c &Checker) vue_report_locs(start int, end int, start_loc vue.Loc, end_loc vue.Loc, message_id string, data map[string]string) Finding {
+	finding := c.vue_report(start, end, message_id, data)
+	if !c.vue.doc.pug {
+		return finding
+	}
+	return Finding{
+		...finding
+		line_loc:         true
+		fixed_line:       start_loc.line
+		fixed_column:     start_loc.column + 1
+		fixed_end_line:   end_loc.line
+		fixed_end_column: end_loc.column + 1
 	}
 }
 

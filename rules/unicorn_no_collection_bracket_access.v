@@ -100,12 +100,12 @@ fn (mut c Checker) lint_unicorn_no_collection_bracket_access(root C.vt_node, abs
 // uncolba_has is `Reflect.has(collection.prototype, value)` of a string or symbol.
 fn uncolba_has(collection UncolbaCollection, value JsAny) bool {
 	if value.kind == .symbol_ {
-		return !value.registered && value.name in collection.symbols
+		return js_symbol_name(value) in collection.symbols
 	}
 	if value.kind != .string_ {
 		return false
 	}
-	name := stv_units_string(value.units)
+	name := js_string_text(value)
 	return name in collection.properties || name in uncolba_object_properties
 }
 

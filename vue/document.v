@@ -20,6 +20,17 @@ pub mut:
 	script        ScriptInfo
 	// options: the vueFeatures the document was parsed with.
 	options Options
+	// crash is what the template tokenizer threw, if it did: the message of ESLint's parsing error,
+	// and nothing else is parsed.
+	crash string
+	// unread_template is the tokenizer of the <template>'s lang in parserOptions.templateTokenizer
+	// when it is one veslint does not run: the template is as if it had none.
+	unread_template string
+	// pug: the tokenizer of pug read the template: its tokens may overlap.
+	pug bool
+	// late_ends are the nodes and the tokens of a pug template (place_key) that end with a `{{ }}` and its
+	// line: their `loc` ends one column before the line that follows (end_loc).
+	late_ends map[u64]bool
 	// line_terminators are the UTF-16 offsets right after each LF (vue-eslint-parser breaks
 	// lines at LF only); gaps the UTF-16 offsets of the source the decoded text skips.
 	line_terminators []int
@@ -46,10 +57,27 @@ pub fn (d &Document) loc(offset int) Loc {
 	return d.loc_u16(d.index.to_u16(offset))
 }
 
+// place_key names the place of a node or a token: the byte offsets of its start and of its end.
+fn place_key(start int, end int) u64 {
+	return (u64(u32(start)) << 32) | u64(u32(end))
+}
+
+// end_loc is the end of the `loc` of the node or the token at a place: the location of its offset, but for
+// the ones of late_ends.
+pub fn (d &Document) end_loc(start int, end int) Loc {
+	loc := d.loc(end)
+	late := d.late_ends.len > 0 && place_key(start, end) in d.late_ends
+	return if late { Loc{loc.line + 1, -1} } else { loc }
+}
+
 // loc_u16 is getLocFromIndex of a UTF-16 offset.
 fn (d &Document) loc_u16(u int) Loc {
-	line := sorted_last_index(d.line_terminators, u) + 1
-	column := u - if line == 1 { 0 } else { d.line_terminators[line - 2] }
+	return loc_in(d.line_terminators, u)
+}
+
+fn loc_in(line_terminators []int, u int) Loc {
+	line := sorted_last_index(line_terminators, u) + 1
+	column := u - if line == 1 { 0 } else { line_terminators[line - 2] }
 	return Loc{line, column}
 }
 
@@ -149,10 +177,15 @@ pub fn parse_sfc_with(src string, opts Options, parsers &Parsers) !&Document {
 		typ: .v_document_fragment
 	}
 	mut p := SfcParser{
-		tz:  new_tokenizer(src, opts)
-		doc: doc
+		tz:      new_tokenizer(src, opts)
+		doc:     doc
+		parsers: parsers
 	}
-	p.parse()
+	p.parse() or {
+		// What a template tokenizer throws: ESLint lints nothing of the file.
+		doc.crash = err.msg()
+		return doc
+	}
 	doc.line_terminators = p.tz.line_terminators
 	doc.gaps = p.tz.gaps
 	doc.errors = p.tz.errors
@@ -172,13 +205,16 @@ pub fn parse_sfc_with(src string, opts Options, parsers &Parsers) !&Document {
 	return doc
 }
 
-// select_template_body sets template_body: the first top-level <template>, if its lang is html.
+// select_template_body sets template_body: the first top-level <template>, if its lang is html or one
+// with a template tokenizer.
 fn (mut d Document) select_template_body() {
 	for c in d.nodes[0].children {
 		if d.nodes[c].typ == .v_element && d.nodes[c].name == 'template' {
 			lang := d.lang_of(c) or { 'html' }
-			if lang == 'html' {
+			if lang == 'html' || lang in d.options.pug_langs {
 				d.template_body = c
+			} else {
+				d.unread_template = d.options.other_tokenizers[lang]
 			}
 			return
 		}

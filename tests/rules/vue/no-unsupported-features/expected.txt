@@ -84,3 +84,4 @@ tests/rules/vue/no-unsupported-features/v-slot-i6/cases.vue:4:21	vue/no-unsuppor
 tests/rules/vue/no-unsupported-features/v-slot-i7/cases.vue:4:21	vue/no-unsupported-features	forbiddenVSlot	`v-slot` is not supported until Vue.js "2.6.0".
 tests/rules/vue/no-unsupported-features/v-slot-i8/cases.vue:4:21	vue/no-unsupported-features	forbiddenVSlot	`v-slot` is not supported until Vue.js "2.6.0".
 tests/rules/vue/no-unsupported-features/v-slot-i9/cases.vue:4:21	vue/no-unsupported-features	forbiddenVSlot	`v-slot` is not supported until Vue.js "2.6.0".
+tests/rules/vue/no-unsupported-features/vue-lines/cases.vue:5:3	vue/no-unsupported-features	forbiddenDefineOptions	`defineOptions()` macros are not supported until Vue.js "3.3.0".

@@ -1213,12 +1213,6 @@ veslint	sort-modules/r1/i346	disables rule-to-test/sort-modules, the name the te
 veslint	sort-modules/r1/v147	locales: zh-CN, which veslint does not collate
 veslint	sort-modules/r1/v189	locales: zh-CN, which veslint does not collate
 # eslint-plugin-vue's tests (tests/rules/vue/<rule>/upstream.ts.json, converted to TypeScript):
-# vue/no-restricted-syntax runs ESLint core's rule on the template's snippets (rules/vue_wrap.v):
-# its selectors match the ESTree nodes of the expressions, with their ESTree ancestors; a selector
-# that names vue-eslint-parser's V* nodes (`VElement > VExpressionContainer CallExpression`) matches
-# nothing, as veslint has no selector engine for the template's own nodes yet (listed with the
-# rule's prefix: no-restricted-syntax/i1 is also a case of ESLint core's rule).
-veslint	vue/no-restricted-syntax/i1	selectors on vue-eslint-parser's V* nodes are not matched
 # vue/no-restricted-call-after-await resolves a relative `module` from context.cwd and the imports
 # from the file's directory: the test lints <cwd>/test.vue from the root of eslint-plugin-vue's clone
 # (and `<cwd>/dist/index.js` is that package's `main`), the harness lints the case from the fixtures'
@@ -1343,9 +1337,10 @@ eslint	indent._js_/i384	TypeScript reads `with` after a line break in an export 
 veslint	indent._js_/i384	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 eslint	indent._js_/i385	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 veslint	indent._js_/i385	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-# @stylistic/indent: an `await` with a line break after it in a template literal of a script, which
-# typescript-eslint's parser does not read as an await expression, and TypeScript's parser in veslint does.
+# @stylistic/indent: an `await` with a line break after it in a template literal of a script, where
+# TypeScript's parser leaves the end of the template for a second statement.
 eslint	indent._js_/i0	typescript-eslint's parser: Unterminated template literal.
+veslint	indent._js_/i0	typescript-eslint's parser: Unterminated template literal.
 # @stylistic/jsx-tag-spacing: a closing tag written `< /App>`, which espree reads (the test leaves these cases out for
 # TypeScript's parser: `no-ts`), is a syntax error for TypeScript ("Identifier expected").
 eslint	jsx-tag-spacing/v44	TypeScript rejects a closing tag written `< /App>` (Identifier expected)

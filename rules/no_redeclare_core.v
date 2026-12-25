@@ -57,6 +57,7 @@ fn (mut c Checker) lint_core_no_redeclare(root C.vt_node, abs_path string, mut s
 			for i := 1; i < declarations.len; i++ {
 				findings << Finding{
 					stmt:       declarations[i].place
+					text_loc:   declarations[i].kind == 'comment'
 					message_id: if declarations[i].kind == first.kind {
 						'redeclared'
 					} else {

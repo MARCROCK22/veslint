@@ -58,11 +58,7 @@ fn upat_negative_integer(t &estree.EsTree, node int) f64 {
 	argument := t.node(node, .argument) or { return 0 }
 	value := t.get(argument, .value)
 	if t.typ(argument) == .literal && value is f64 {
-		number := JsAny{
-			kind:   .number_
-			number: value
-		}
-		if value > 0 && un_is_safe_integer(number) {
+		if value > 0 && un_is_safe_integer(js_any_number(value)) {
 			return value
 		}
 	}
@@ -229,7 +225,7 @@ fn (mut c Checker) upat_char_at_problem(mut ctx UnCtx, node int, o UpatOptions) 
 		// `charAt()` gives an empty string for a negative index, and `at()` counts from the end.
 		if value := c.un_static_value_if_no_side_effects(mut ctx, index) {
 			if value.value.kind != .symbol_ {
-				is_negative := stv_binary_operation('<', value.value, JsAny{ kind: .number_ }) or {
+				is_negative := stv_binary_operation('<', value.value, js_any_number(0)) or {
 					JsAny{}
 				}
 				if is_negative.kind == .boolean_ && is_negative.boolean {

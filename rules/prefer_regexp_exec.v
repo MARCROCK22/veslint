@@ -118,7 +118,7 @@ fn (mut c Checker) prx_candidate(call C.vt_node, member C.vt_node, argument C.vt
 	if !value.found && !c.prx_definitely_no_global_flag(argument) {
 		return none
 	}
-	if value.found && value.value.kind == .regexp_ && value.value.regexp.flags.contains('g') {
+	if value.found && value.value.kind == .regexp_ && js_regexp(value.value).flags.contains('g') {
 		return none
 	}
 	mut string_literal := false
@@ -168,5 +168,5 @@ fn (mut c Checker) prx_definitely_no_global_flag(n C.vt_node) bool {
 	if !flags.found {
 		return false
 	}
-	return flags.value.kind != .string_ || !stv_units_string(flags.value.units).contains('g')
+	return flags.value.kind != .string_ || !js_string_text(flags.value).contains('g')
 }

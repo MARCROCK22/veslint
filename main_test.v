@@ -685,3 +685,110 @@ fn test_others_key() {
 	assert others_key(group(['a.css']), ends) != others_key(group(['b.css']), ends)
 	assert others_key(group(['a.css']), json2.Any(json2.null)) == others_key([], ends)
 }
+
+// ---- The components of a project (components.v) ----
+
+fn test_matches_name() {
+	assert matches_name('*.vue', 'App.vue')
+	assert !matches_name('*.vue', 'App.vue.ts')
+	assert !matches_name('*.ts', 'App.vue')
+	assert matches_name('*', 'App.vue')
+	assert matches_name('**', 'App.vue')
+	assert matches_name('A?p.*', 'App.vue')
+	assert !matches_name('A?p.*', 'Ap.vue')
+	assert matches_name('*p*.v*', 'App.vue')
+	assert matches_name('App.vue', 'App.vue')
+	// A directory has everything under it.
+	assert matches_name('src', 'App.vue')
+}
+
+fn test_pattern_directory() {
+	assert pattern_directory('/p/src/**/*.ts') == '/p/src'
+	assert pattern_directory('/p/**/*') == '/p'
+	assert pattern_directory('/p/src') == '/p/src'
+	assert pattern_directory('/p/src/App.vue') == '/p/src'
+	assert pattern_directory('/p/s?c/x') == '/p'
+}
+
+fn test_words_of_a_text() {
+	assert words(r'const { a: b1, ...$c } = "d-é";') == ['const', 'a', 'b1', r'$c', 'd', 'é']
+	assert words('') == []
+}
+
+fn test_may_differ() {
+	file := fn (src string) bool {
+		return may_differ(&RuleFile{
+			src: src
+		})
+	}
+	// TypeScript reads the declarations of these on disk as in the code of the component.
+	assert !file('<script setup lang="ts">\nconst a = 1;\nfunction f() {}\nf();\n</script>\n')
+	assert !file('<script setup lang="ts">\nimport { a } from "a"\ninterface B {}\n</script>\n')
+	assert !file('<template><p/></template>\n')
+	// `<script …>` takes the statement that follows it, `</script>` goes on with the last one.
+	assert file('<script setup lang="ts">\ninterface A {}\nconst b = 1;\n</script>\n')
+	assert file('<script lang="ts">\nconst a = 1\n</script>\n')
+	// What is before the script, and two scripts.
+	assert file('<template>it\'s</template>\n<script lang="ts">\nconst a = 1;\n</script>\n')
+	assert file('<script lang="ts">\nconst a = 1;\n</script>\n<script setup lang="ts">\nconst b = 1;\n</script>\n')
+}
+
+fn test_config_files_follow_extends() {
+	dir := os.join_path(os.vtmp_dir(), 'veslint-config-files-${os.getpid()}')
+	os.mkdir_all(os.join_path(dir, 'base'))!
+	defer {
+		os.rmdir_all(dir) or {}
+	}
+	os.write_file(os.join_path(dir, 'base', 'tsconfig.json'), '{ "files": ["a.ts"], "include": ["\${configDir}/src"] }')!
+	os.write_file(os.join_path(dir, 'tsconfig.json'), '{ /* the base */ "extends": "./base/tsconfig" }')!
+	os.write_file(os.join_path(dir, 'own.json'), '{ "extends": ["./base/tsconfig.json"], "include": ["lib/*.vue"], }')!
+	unix := dir.replace('\\', '/')
+	inherited := config_files(os.join_path(dir, 'tsconfig.json'), dir, 0)
+	assert inherited.files or { [] } == ['${unix}/base/a.ts']
+	assert inherited.include or { [] } == ['${unix}/src']
+	own := config_files(os.join_path(dir, 'own.json'), dir, 0)
+	assert own.include or { [] } == ['${unix}/lib/*.vue']
+	assert config_files(os.join_path(dir, 'missing.json'), dir, 0).include == none
+}
+
+fn test_signatures_of_components() {
+	mut a := Components{
+		list: [
+			Component{
+				index:        0
+				present:      true
+				raw_globals:  {
+					'a': ['const a = 1']
+				}
+				code_globals: {
+					'a': ['const a = 1']
+					'T': ['interface T { x: 1 }']
+				}
+			},
+			Component{
+				index:        2
+				present:      true
+				raw_globals:  {
+					'a': ['const a = 2']
+				}
+				code_globals: {
+					'a': ['const a = 2']
+				}
+			},
+			Component{
+				raw_globals: {
+					'b': ['var b: 3']
+				}
+			},
+		]
+	}
+	// The second `const a` is dropped in any state.
+	assert a.signature('a', lint_program) == '0:const a = 1'
+	assert !a.differs(['a'], lint_program, 0)
+	// `<script …>` took the interface on disk: the first file does not have it before its turn.
+	assert a.differs(['T'], lint_program, -1)
+	assert !a.differs(['T'], lint_program, 0)
+	assert a.differs(['b'], lint_program, 0)
+	assert a.signature('b', no_components) == ''
+	assert !a.differs(['b'], 0, 2)
+}

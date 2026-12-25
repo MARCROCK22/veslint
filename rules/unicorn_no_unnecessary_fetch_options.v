@@ -192,7 +192,7 @@ fn (mut c Checker) unufo_is_default(ctx &UnCtx, name string, value int, result S
 	if result.value.kind != .string_ {
 		return false
 	}
-	text := stv_units_string(result.value.units)
+	text := js_string_text(result.value)
 	return if name == 'method' { text.to_upper() == default_value } else { text == default_value }
 }
 
@@ -388,7 +388,7 @@ fn (c &Checker) unufo_line_removal(ctx &UnCtx, property int, is_last bool) ?UnbR
 	mut end := t.nodes[property].end
 	line := t.line_of(start)
 	if t.line_of(end) != line || line + 1 >= t.line_starts.len
-		|| js_trim(c.src[t.line_starts[line]..start]) != '' {
+		|| js_trim(c.parser_line_before(start)) != '' {
 		return none
 	}
 	next := ctx.tokens.after(end, false)?
@@ -397,10 +397,10 @@ fn (c &Checker) unufo_line_removal(ctx &UnCtx, property int, is_last bool) ?UnbR
 	} else if !is_last {
 		return none
 	}
-	if js_trim(c.src[end..t.line_starts[line + 1]]) != '' {
+	if js_trim(c.parser_line_after(end)) != '' {
 		return none
 	}
-	return UnbRange{t.line_starts[line], t.line_starts[line + 1]}
+	return UnbRange{c.parser_line_start(start), c.parser_next_line_start(start)}
 }
 
 // unufo_inline_removal ports getPropertyInlineRemovalRange: a property that shares its line.

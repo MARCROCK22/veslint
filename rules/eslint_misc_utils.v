@@ -85,7 +85,7 @@ fn (mut c Checker) cmi_string_if_constant(t &estree.EsTree, node int, no_scope b
 		return none
 	}
 	ts := unwrap_parens(t.ts_node(node)?)
-	mut ctx := StvContext{
+	mut ctx := &StvContext{
 		no_scope: no_scope
 	}
 	result := c.stv_eval_top(ts, mut ctx)
@@ -99,7 +99,7 @@ fn (mut c Checker) cmi_string_if_constant(t &estree.EsTree, node int, no_scope b
 	if result.value.kind == .symbol_ {
 		return stv_symbol_string(result.value)
 	}
-	return stv_to_string(result.value)
+	return ctx.realm.to_units(result.value)
 }
 
 // cmi_regexp_calls are the calls and constructions of the global RegExp that ReferenceTracker finds, as

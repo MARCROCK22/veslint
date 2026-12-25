@@ -276,10 +276,10 @@ fn (mut c Checker) clps_member_key(n C.vt_node) string {
 		return ''
 	}
 	if result.value.kind == .symbol_ {
-		return if result.value.registered {
-			'yr${stv_units_string(result.value.units)}'
+		return if js_symbol_is_registered(result.value) {
+			'yr${js_any_string_value(result.value) or { '' }}'
 		} else {
-			'yw${result.value.name}'
+			'yw${js_symbol_name(result.value)}'
 		}
 	}
 	name := js_any_string_value(result.value) or { return '' }

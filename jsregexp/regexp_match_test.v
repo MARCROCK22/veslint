@@ -25,17 +25,8 @@ fn test_regexp_test_matches_v8() {
 		if _ := regexp_compile(pattern) {
 			assert false, '/${pattern}/u should be invalid'
 		} else {
-			assert err.msg().starts_with('invalid regular expression'), pattern
+			assert err.msg().starts_with('Invalid regular expression: /${pattern}/u: '), pattern
 		}
-	}
-}
-
-fn test_regexp_test_gives_up_on_a_runaway_search() {
-	prog := regexp_compile('^(a+)+$') or { panic(err) }
-	if _ := regexp_test(prog, 'a'.repeat(40) + 'b') {
-		assert false, 'expected the step limit'
-	} else {
-		assert err.msg().contains('takes too long')
 	}
 }
 

@@ -185,7 +185,7 @@ fn (c &Checker) unevpmto_add_option(t &estree.EsTree, tokens &SourceTokens, opti
 	if first.start == end - 1 {
 		return fix_replace_range(start, end, "{targetOrigin: '/'}")
 	}
-	separator := if es_has_line_break(c.src[start..first.start]) {
+	separator := if c.parser_breaks_line(c.src[start..first.start]) {
 		un_linebreak(c.src) + c.un_line_indent(first.start)
 	} else {
 		' '

@@ -291,7 +291,7 @@ fn (mut c Checker) nuec_enum_key_for_literal(t TypeResponse, value_node C.vt_nod
 fn nuec_same_value(t TypeResponse, value JsAny) bool {
 	type_value := t.value
 	if type_value is string {
-		return value.kind == .string_ && stv_units_string(value.units) == type_value
+		return value.kind == .string_ && js_string_text(value) == type_value
 	}
 	if type_value is f64 {
 		return value.kind == .number_ && value.number == type_value

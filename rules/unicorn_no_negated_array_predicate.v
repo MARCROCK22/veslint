@@ -43,7 +43,7 @@ fn (mut c Checker) lint_unicorn_no_negated_array_predicate(root C.vt_node, abs_p
 		}
 		bang := un_first_token(t, tokens, node, 0) or { continue }
 		after_bang := tokens.after(bang.end, false) or { continue }
-		same_line := !es_has_line_break(c.vue_wrap_source(bang.end, after_bang.start))
+		same_line := !c.parser_breaks_line(c.vue_wrap_source(bang.end, after_bang.start))
 		keyword_parent := c.unb_unparenthesized_keyword_argument_parent(t, tokens, node)
 		if un_is_type(t, keyword_parent, .yield_expression) && !same_line {
 			continue

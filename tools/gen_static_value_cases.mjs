@@ -4,15 +4,22 @@
 // typescript-eslint's parser, like the ported rules do (`getStaticValue(node, globalScope)`).
 // The expected values are eslint-utils' own answers, not a reading of its code.
 //
-// ESLint runs three times, in fresh processes with different time zones and locales: a value
-// that is not the same in the three depends on the environment (or on the clock) and is written
-// as `ENV`, which veslint must answer "not static" to.
+// ESLint runs once per environment, in fresh processes with their time zones and locales: a value
+// that is not the same in all of them is written with the one of each. The expected values are the
+// ones of the Node of rules/static_builtin_table.v: run this script with it.
 //
-// Node runs this script at development time only. Usage: node tools/gen_static_value_cases.mjs
+// Node runs this script at development time only.
+//
+//   node tools/gen_static_value_cases.mjs                      writes tests/static_value_cases.json
+//   node tools/gen_static_value_cases.mjs --random N SEED FILE N random statements in FILE, for
+//                                                              STV_CASES=FILE of the V test
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { promisify } from 'node:util';
+import vm from 'node:vm';
 import {
   builtinName,
   builtinObjects,
@@ -27,21 +34,20 @@ import {
 // The packages of the reference ESLint (tests/eval_spider_byte.sh installs them).
 const reference = createRequire(path.join(root, 'build/eval/spider-byte/package.json'));
 
+const isProbe = process.argv[2] === '--probe';
+const random = process.argv[2] === '--random';
+
 // ---------------------------------------------------------------------------------------------
 // The source: declarations, then one `(expression);` statement per line.
 
-// The limits of rules/static_value.v: what eslint-utils evaluates and veslint answers "not static"
-// to. A statement written under one of them may have no value in veslint; under none, veslint's
-// value must be eslint-utils'. the static_value_test.v part of rules/rules_test.v checks both, and that each limit still
-// holds.
+// What eslint-utils evaluates and veslint does not give the same value to (rules/static_value.v). A
+// statement written under one of them may differ in veslint, `clock` only in the value and not in its
+// type; under none, veslint's value must be eslint-utils'. The static_value_test.v part of
+// rules/rules_test.v checks both, and that each limit still holds.
 const limits = {
-  date: 'Date: `Date()`, `new Date(…)` and `Date.parse`',
-  'symbol-key': 'a property read or defined with a symbol key',
-  'builtin-property': 'the properties of the builtin functions other than their `length`, `name` and static members, and the prototype objects (`String.prototype`, and `__proto__` read from a primitive)',
-  'native-call': 'a builtin function outside callAllowed that a builtin calls, whose result veslint does not model (`JSON.stringify`, `Array.from`…): a callback of `every`, `filter`, `find`, `findIndex` or `some`, the `join` that `Array.prototype.toString` calls, the `toString` or `valueOf` of an object converted to a primitive (where the methods that convert their receiver are not called either)',
-  'bigint-size': 'a BigInt of more than 2^16 bits made by `**` or `<<` (V8 goes up to 2^30)',
-  'long-value': 'a string of more than 2^20 units made by `padStart`, `padEnd` or `String.raw`, or an array-like object of more than 2^20 elements as the receiver of an array method',
-  depth: 'an expression or a chain of constants more than 100 levels deep',
+  clock: 'what each evaluation gives another value to: the time (`Date()`, `new Date()`) and Math.random',
+  locale: 'the functions whose result depends on the language of the machine (toLocaleString)',
+  source: 'Function with a text, which compiles it (only another builtin function calls it)',
 };
 
 const chainLength = 130;
@@ -316,29 +322,22 @@ const objects = [
 const iterators = ['new Map().keys()', `new Set([1]).values()`, '[1, 2].entries()'];
 const builtins = ['String', 'Math', 'JSON', 'Map', 'Symbol'];
 const values = [...primitives, ...objects, ...builtins];
-// What veslint does not model.
+// Values that fewer statements use.
 const boxed = [`new String('str')`, 'new Number(7)', 'new Boolean(false)', 'Object(1n)', 'Object(Symbol.iterator)'];
 const dateValues = ['new Date(86400000)', 'new Date(NaN)'];
 const symbols = [`Symbol.for('k')`];
 const prototypes = ['Array.prototype', 'Object.prototype', 'String.prototype', 'Number.prototype', 'Function.prototype', 'RegExp.prototype', `'x'.slice`];
 const pairs = ['undefined', 'null', 'true', '0', '1', 'NaN', `''`, `'a'`, `'1'`, '1n', 'Symbol.iterator', '[2]', '{}', 'new Set([1])', 'String'];
 const paren = code => (/^[A-Za-z_$][\w.$]*$|^\[.*\]$|^'[^']*'$/.test(code) ? code : `(${code})`);
-// What veslint does not model, under its limit, and what it models now (no limit: ''): the objects
-// of primitives and the symbols of Symbol.for (as an object key, the symbol-key limit).
-const unmodelled = [
-  ['', boxed],
-  ['date', dateValues],
-  ['', symbols],
-  ['builtin-property', prototypes],
-];
+const others = [...boxed, ...dateValues, ...symbols, ...prototypes];
 // Strings with a surrogate without its pair: a V string cannot hold them, veslint's values can.
 const loneSurrogates = [String.raw`'\ud800'`, String.raw`'a\udc00b'`];
-// each adds a statement for each modelled value and, if `all`, under its limit for each other one.
+// each adds a statement for each value and, if `all`, for each of the others.
 const each = (make, all = false) => {
   add(values.map(make));
   if (!all) return;
   add(loneSurrogates.map(make));
-  for (const [name, list] of unmodelled) limit_or_core(name, () => add(list.map(make)));
+  add(others.map(make));
 };
 
 // Operators.
@@ -355,9 +354,7 @@ for (const operator of binary) {
     for (const b of operands) add(`${paren(a)} ${operator} ${paren(b)}`);
   }
   if (['==', '<', '+', '-'].includes(operator)) {
-    for (const [name, list] of unmodelled) {
-      limit_or_core(name, () => add(list.slice(0, 2).flatMap(v => [`${paren(v)} ${operator} 1`, `'1' ${operator} ${paren(v)}`, `${paren(v)} ${operator} ${paren(v)}`])));
-    }
+    add(others.flatMap(v => [`${paren(v)} ${operator} 1`, `'1' ${operator} ${paren(v)}`, `${paren(v)} ${operator} ${paren(v)}`]));
   }
 }
 for (const operator of ['&&', '||', '??', 'in', 'instanceof']) {
@@ -377,15 +374,15 @@ for (const operator of ['<<', '>>', '&', '|', '^']) {
 add('0n ** 12345678901234567890n', '1n ** 12345678901234567890n', '(-1n) ** 12345678901234567891n', '(-1n) ** 12345678901234567890n', '(-1n) ** 0n');
 add('-5n >> 1n', '-5n >> 100n', '5n >> 100n', '-1n >> 12345678901234567890n', '1n >> 12345678901234567890n', '-5n << -1n', '5n << 0n', '0n << 12345678901234567890n', '1n << 12345678901234567890n', '1n << 1000n', '(1n << 1000n) >> 999n');
 add('-1n & 255n', '-256n | 15n', '-7n ^ -8n', '12345678901234567890n & -12345678901234567891n', '-12345678901234567891n | 12345678901234567890n', '(2n ** 64n) ^ -1n', '(2n ** 70n - 1n) & -(2n ** 65n)');
-limit('bigint-size', () => add('(2n ** 70000n) > 0n', '(1n << 70000n) > 0n', '(3n ** 50000n) % 7n', '(-1n << 65536n) < 0n'));
+add('(2n ** 70000n) > 0n', '(1n << 70000n) > 0n', '(3n ** 50000n) % 7n', '(-1n << 65536n) < 0n');
 add(bigints.map(v => `${paren(v)} >>> 1n`), bigints.map(v => `~${paren(v)}`), bigints.map(v => `-${paren(v)}`), '2n ** 4294967296n', '2n ** -1n', '1n / 0n', '1n % 0n');
 each(v => `${paren(v)} ? 1 : 2`);
 each(v => `\`<\${${v}}>\``, true);
 each(v => `[...${paren(v)}]`, true);
 each(v => `({ ...${paren(v)} })`);
-add(values.filter(v => v !== 'Symbol.iterator').map(v => `({ [${v}]: 1 })`));
+add(values.map(v => `({ [${v}]: 1 })`));
 add(loneSurrogates.map(v => `({ [${v}]: 1 })`), String.raw`({ '\ud800': 1, '\ud801': 2 })`, String.raw`({ '\ud800': 1, ['\ud800']: 2, '\ufffd': 3 })`, String.raw`({ ['\ud800']: 1 })['\ud800']`, String.raw`({ ['\ud800']: 1 })['\ufffd']`, String.raw`Object.keys({ ['\ud800a']: 1 })`, String.raw`Object.entries({ '\udc00': 1 })`, String.raw`({ ...{ '\ud800': 1 } })`, String.raw`({ ['\ud83d' + '\ude00']: 1 })`, String.raw`Object.keys({ '\ud83d\ude00': 1, '😀': 2 })`);
-for (const [name, list] of unmodelled) limit_or_core(name === '' ? 'symbol-key' : name, () => add(list.map(v => `({ [${v}]: 1 })`)));
+add(others.map(v => `({ [${v}]: 1 })`));
 each(v => `String.raw\`a\${${v}}b\\n\``);
 
 // Property reads.
@@ -398,31 +395,27 @@ for (const key of keys) {
   add(values.filter(notBuiltin).map(v => `${paren(v)}[${key}]`));
   if ([`'length'`, `'constructor'`, `'toString'`, '0'].includes(key)) {
     add(loneSurrogates.map(v => `${v}[${key}]`));
-    for (const [name, list] of unmodelled) limit_or_core(name, () => add(list.map(v => `${paren(v)}[${key}]`)));
   }
-  limit('builtin-property', () => add(builtins.map(v => `${v}[${key}]`)));
+  add(others.map(v => `${paren(v)}[${key}]`));
+  add(builtins.map(v => `${v}[${key}]`));
   add(iterators.map(v => `${paren(v)}[${key}]`));
 }
 add(iterators.flatMap(v => [`typeof ${paren(v)}`, `!${paren(v)}`, `+${paren(v)}`, `${paren(v)} + ''`, `[...${paren(v)}]`, `({ ...${paren(v)} })`, `${paren(v)}()`, `${paren(v)}?.()`, `String(${v})`, `Object.keys(${v})`, `Array.of(...${paren(v)})`, `new Set(${v})`, `Object(${v})`]));
 add(iterators.flatMap(v => [`${paren(v)}?.x`, `${paren(v)}?.[0]`, `new Map([${v}])`]));
-limit('symbol-key', () => {
-  for (const key of ['Symbol.iterator', 'Symbol.toStringTag', 'Symbol.toPrimitive']) add(values.map(v => `${paren(v)}[${key}]`));
-});
+for (const key of ['Symbol.iterator', 'Symbol.toStringTag', 'Symbol.toPrimitive', 'Symbol.species']) add([...values, ...others, ...iterators].map(v => `${paren(v)}[${key}]`));
 // `__proto__` of a primitive is its prototype object; of an object, a getter eslint-utils does not
 // allow.
-limit('builtin-property', () => add(values.filter(v => primitives.includes(v)).map(v => `${paren(v)}.__proto__`)));
+add(values.filter(v => primitives.includes(v)).map(v => `${paren(v)}.__proto__`));
 add(values.filter(v => !primitives.includes(v)).map(v => `${paren(v)}.__proto__`));
-limit('builtin-property', () => add(values.map(v => `${paren(v)}.prototype`)));
+add(values.map(v => `${paren(v)}.prototype`));
 each(v => `${paren(v)}?.x`);
 each(v => `${paren(v)}?.[0]`);
 each(v => `${paren(v)}?.()`);
 each(v => `${paren(v)}()`);
 
-// Every own property of every builtin object that an expression names. veslint knows the
-// static members of the builtin functions and the methods of the values; the prototype objects
-// and the properties of the methods are a limit.
+// Every own property of every builtin object that an expression names.
 const expressible = name => !name.includes('%') && !name.startsWith('TypedArray');
-limit('builtin-property', () => {
+{
   for (const object of builtinObjects) {
     const name = builtinName(object);
     if (!expressible(name)) continue;
@@ -431,27 +424,23 @@ limit('builtin-property', () => {
     }
   }
   add(`'a'.slice.length`, `'a'.slice.name`, `'a'.slice.call`, `'a'.slice.prototype`, `[].concat.length`, `Int8Array.from`, `Int8Array.from.name`, `Function.prototype.name`, `typeof Function.prototype`, `String.toString`, `String.constructor`, `String.call`, `Math.max.name`, `map.get.name`, `set.has.length`);
-});
+}
 add(`isPrototypeOf`, `record.isPrototypeOf`, `isPrototypeOf === record.isPrototypeOf`, `list.isPrototypeOf === 'a'.isPrototypeOf`, `map.isPrototypeOf === isPrototypeOf`, `record.hasOwnProperty === isPrototypeOf`);
 add(`''.trimLeft === ''.trimStart`, `Number.parseInt === parseInt`, `new Set().keys === new Set().values`, `'a'.slice === 'b'.slice`, `[].concat === ''.concat`, `map.get === new Map().get`, `map.keys === set.keys`);
 
 // Calls of every function eslint-utils calls, Math aside: its functions have statements of their
 // own, and the js_math_test.v part of rules/rules_test.v checks the transcendental ones against V8 on millions of arguments.
-const limitOf = name => {
-  if (name === 'Date' || name === 'Date.parse') return 'date';
-  return '';
-};
 const stringArgs = ['', '0', '1', '-1', 'NaN', `'a'`, `'b', 1`, '1, 2', '-2, 5', 'undefined, 1', 'Infinity', `'1'`, 'null', '{}', '[1]', '/a/', 'Symbol.iterator', '1n', `'B', -Infinity`, '2, 1', `'', 2`, 'new Set()'];
 const stringReceivers = [`'abcabc'`, `' aB1 '`, `'😀b'`];
 const arrayArgs = ['', '0', '1', '-1', 'NaN', `'a'`, `'b', 1`, '1, 2', '-2, 5', 'undefined, 1', 'Infinity', 'null', '[1]', '2, -1', 'NaN, 1', 'new Map()', 'Symbol.iterator', '1n, 1n'];
 const callbackArgs = ['Boolean', 'String', 'Number', 'isNaN', 'Array.isArray', 'Number.isFinite', 'parseInt', 'Object', `''.includes, 'a1NaN'`, '1', ''];
 const arrayReceivers = ['[]', `[1, 2, 'a', NaN, 1]`, `['b', , 'a', undefined, null]`, '[[1, [2, [3, [4]]]], 0]', `[0, '', 'x', [], {}]`];
 const generalArgs = [...values, `'a', 'b'`, '1, 2', `'x', 16`, 'undefined, 2', '[1, 2], [1, 2]', 'NaN, NaN', '0, -0', `'%E4%F6%FC'`, `'a b&c=d/é😀;?:@#'`, `'2020-01-01T00:00:00Z'`];
-// Fewer of them for the functions veslint does not evaluate.
+// Fewer of them for Date, which reads its arguments its own way.
 const fewArgs = ['undefined', 'null', 'true', '1', '-1.5', `''`, `'abc'`, `'a b&c=d/é😀;?:@#'`, `'%E4%F6%FC'`, `'2020-01-01T00:00:00Z'`, '1n', 'Symbol.iterator', '[1, 2, 3]', '{}', 'String', `'a', 'b'`, '65, 0x1f600'];
 for (const name of callAllowedNames) {
   if (name.startsWith('Math.')) continue;
-  limit_or_core(limitOf(name), () => {
+  {
     if (name.startsWith('String.prototype.')) {
       const method = name.slice('String.prototype.'.length);
       for (const receiver of stringReceivers) add(stringArgs.map(args => `${receiver}.${method}(${args})`));
@@ -469,32 +458,25 @@ for (const name of callAllowedNames) {
       add(generalArgs.filter(args => !boxes(args)).map(args => `Object(${args})`), 'Object()', 'Object`a${1}`');
       add(generalArgs.filter(boxes).map(args => `Object(${args})`));
     } else {
-      // String.raw(String) reads the `length` of String.raw, a property of a builtin method.
-      const readsMethodLength = args => name === 'String.raw' && args === 'String';
-      add((limitOf(name) === '' ? generalArgs : fewArgs).filter(args => !readsMethodLength(args)).map(args => `${name}(${args})`), `${name}()`, `${name}\`a\${1}\``);
-      if (name === 'String.raw') limit('builtin-property', () => add(`String.raw(String)`));
+      const args = name === 'Date' ? fewArgs : generalArgs;
+      limit_or_core(name === 'Date' ? 'clock' : '', () => add(args.map(a => `${name}(${a})`), `${name}()`, `${name}\`a\${1}\``));
     }
-  });
+  }
   if (!/\.prototype\./.test(name)) {
-    // `new` of a function that is not a constructor throws; Date is a limit.
-    const constructed = name === 'Date' ? 'date' : '';
-    limit_or_core(constructed, () => add(`new ${name}()`, `new ${name}([[1, 2]])`, `new ${name}(null)`, `new ${name}`));
-    limit_or_core(constructed, () => add(`new ${name}(1)`, `new ${name}('a')`));
-    // As a callback, with three arguments; Date.parse's values depend on the time zone.
-    limit_or_core(name === 'Date.parse' ? 'date' : '', () => add(`[0, 'a', null].filter(${name})`));
+    // `new` of a function that is not a constructor throws.
+    limit_or_core(name === 'Date' ? 'clock' : '', () => add(`new ${name}()`, `new ${name}`));
+    add(`new ${name}([[1, 2]])`, `new ${name}(null)`, `new ${name}(1)`, `new ${name}('a')`);
+    // As a callback, with three arguments.
+    add(`[0, 'a', null].filter(${name})`);
   }
 }
 function limit_or_core(name, fill) {
   if (name === '') fill();
   else limit(name, fill);
 }
-// An object of a primitive, a Date or a symbol of Symbol.for as the argument of each function.
-for (const [name, list] of unmodelled.slice(0, 3)) {
-  for (const f of ['String', 'Number', 'Boolean', 'Object', 'Object.keys', 'Array.isArray', 'isNaN', 'parseInt', 'RegExp', 'Array.of', 'Object.is']) {
-    limit_or_core(name, () => add(list.map(v => `${f}(${v})`)));
-  }
-  limit_or_core(name, () => add(list.map(v => `'abc'.concat(${v})`), list.map(v => `[1].includes(${v})`), list.map(v => `new Set([${v}]).size`), list.map(v => `new Map([[${v}, 1]]).size`)));
-}
+// Each of the other values as the argument of each function.
+for (const f of ['String', 'Number', 'Boolean', 'Object', 'Object.keys', 'Array.isArray', 'isNaN', 'parseInt', 'RegExp', 'Array.of', 'Object.is']) add(others.map(v => `${f}(${v})`));
+add(others.map(v => `'abc'.concat(${v})`), others.map(v => `[1].includes(${v})`), others.map(v => `new Set([${v}]).size`), others.map(v => `new Map([[${v}, 1]]).size`));
 add('Object.freeze()', 'Object.freeze(1, 2)', 'Object.seal(list)', 'Object.preventExtensions(record)', 'Object.isFrozen(Object.freeze({}))', 'new Object.freeze(list)', 'Object.freeze?.(list)', `list.concat?.(3)`, `null?.concat(3)`, `list.missing?.(3)`, `list.missing(3)`, `(list.concat)(3)`, `(list?.concat)(3)`, `(list?.concat)?.(3)`, `(null?.concat)?.(3)`);
 // What eslint-utils does not call either.
 add(`Object.assign({}, record)`, `Object.fromEntries([['a', 1]])`, `Object.getOwnPropertyNames(record)`, `JSON.stringify(record)`, `'abc'.toLocaleUpperCase()`, `'ABC'.toLocaleLowerCase()`, `'abc'.localeCompare('b')`, `'abc'.repeat(2)`, `'abc'.split('')`, `'abc'.replace('a', 'b')`, `'abc'.match(/a/)`, `['a', 'b'].map(String)`, `[1, 2].reverse()`, `[1, 2].reduce(Math.max)`, `[3, 1].sort()`, `[1, 2].forEach(String)`, `[1, [2]].flatMap(String)`, `[1, 2].findLast(Boolean)`, `[1, 2].toReversed()`, `Number.isInteger(1)`, `Number.isSafeInteger(1)`, `Symbol()`, `Symbol('a')`, `Date.now()`, `Date.UTC(2020)`, `({}).toString()`, `({}).hasOwnProperty('a')`, `true.toString()`, `1n.toString()`, `/a/.toString()`, `/a/.test('a')`, `/a/.exec('a')`, `Array(3)`, `new Array(3)`, `Array.from('ab')`, `new Function('return 1')`, `(() => 1)()`, `(function () {})`, `class {}`, `new Klass()`, `declared()`, `this`, `import.meta`, `one++`, `one += 1`, `one = 5`, `[one, text] = [1, 'a']`, `one!`, `<any>one`, `one as const`, `(one)`, `text satisfies unknown`, `list<number>`, `map.set(1, 2)`, `map.delete(1)`, `map.forEach(String)`, `set.add(1)`, `set.union(set)`, `set.isSubsetOf(set)`, `Map.groupBy([1], String)`, `new WeakMap()`, `new WeakSet()`, `new Promise(String)`, `new Int8Array(2)`, `new ArrayBuffer(2)`, `new Proxy({}, {})`, `Reflect.ownKeys(record)`, `new Symbol()`, `new BigInt(1)`, `new parseInt('1')`, `new isNaN(1)`, `new Array.isArray([])`, `new ''.slice(1)`, `new (new Map().get)(1)`);
@@ -804,19 +786,17 @@ add(`Symbol.for('a') === Symbol.for('a')`, `Symbol.for('a').description`, `Strin
 add(`Symbol.for('a') === Symbol.for('b')`, `Symbol.for('Symbol.iterator') === Symbol.iterator`, `Symbol.for('Symbol.iterator').description === Symbol.iterator.description`, `Symbol.for() === Symbol.for('undefined')`, `Symbol.for(1) === Symbol.for('1')`, `Symbol.for({})`, `Symbol.for([1, 2]).description`, `Symbol.for(Symbol.iterator)`, `Symbol.for(1n).description`, String.raw`Symbol.for('\ud800').description`, String.raw`Symbol.keyFor(Symbol.for('\ud800'))`, `Symbol.keyFor('a')`, `Symbol.keyFor()`, `Symbol.keyFor(Symbol.for(''))`);
 add(`[Symbol.for('a')].includes(Symbol.for('a'))`, `[Symbol.for('a')].indexOf(Symbol.for('a'))`, `new Map([[Symbol.for('a'), 1]]).get(Symbol.for('a'))`, `new Set([Symbol.for('a'), Symbol.for('a'), Symbol.iterator]).size`, `Object.is(Symbol.for('a'), Symbol.for('a'))`, `Symbol.for('a') == Symbol.for('a')`, `Symbol.for('a') != Symbol.iterator`, `Symbol.for('a').toString()`, `Symbol.for('a').constructor`, `!Symbol.for('a')`, `[Symbol.for('a'), Symbol.iterator]`, `Symbol.for('x').description.length`);
 add(`Symbol.iterator.description`, `Symbol.iterator.toString`, `Symbol.iterator.constructor`, `Symbol.iterator === Symbol.iterator`, `Symbol.iterator === Symbol.asyncIterator`, `Symbol.dispose.description`, `typeof Symbol.iterator`, `Symbol.iterator + ''`, `[Symbol.iterator] + ''`, `Symbol.for(Symbol.iterator)`, `Symbol.keyFor('a')`);
-limit('symbol-key', () =>
-  add(
+add(
     `({ [Symbol.iterator]: 1 })`, `({ [Symbol.iterator]: 1, a: 2 }).a`, `({ [Symbol.iterator]: 1 })[Symbol.iterator]`, `list[Symbol.iterator]`, `list[Symbol.iterator] === list.values`, `[][Symbol.unscopables].flat`, `text[Symbol.iterator].name`,
     `Math[Symbol.toStringTag]`, `map[Symbol.toStringTag]`, `map[Symbol.iterator] === map.entries`, `map[Symbol.iterator]()`, `set[Symbol.iterator]()`, `list[Symbol.iterator]()`, `regexp[Symbol.match].name`, `RegExp[Symbol.species]`, `RegExp[Symbol.species]('a')`,
     `[...{ length: 2, 0: 'a', [Symbol.iterator]: [].values }]`, `({ [Symbol.toStringTag]: 'Tag' }) + ''`, `({ [Symbol.toPrimitive]: Boolean }) + 1`, `[].concat({ [Symbol.isConcatSpreadable]: true, length: 1, 0: 'a' })`, `'abc'.startsWith({ [Symbol.match]: false })`, `Symbol.iterator[Symbol.toPrimitive]`,
-  ),
 );
 add(
   `({ __proto__: null })`, `({ __proto__: null }).toString`, `({ __proto__: [1, 2] }).length`, `({ __proto__: { a: 1 }, b: 2 }).a`, `({ __proto__: 5 })`, `({ __proto__: record }).k`, `({ '__proto__': record }).k`, `({ ['__proto__']: null })`, `({ ['__proto__']: 1 })`, `({ ['__proto__']: record }).k`,
   `({ a: 1, ['__proto__']: 1 }).a`, `({ __proto__ })`, `({ __proto__, a: 1 }).a`, `({ ...{ ['__proto__']: record } }).k`, `[].__proto__`, `({}).__proto__`, `record.__proto__`, `String.__proto__`, `map.__proto__`,
   `({ __proto__: map }).size`, `({ __proto__: regexp }).source`, `Object.keys({ __proto__: { a: 1 }, b: 2 })`, `({ __proto__: null }) + ''`, `({ __proto__: null, __proto__: 1 })`,
 );
-limit('builtin-property', () => add(`'a'.__proto__`, `'a'.__proto__ === String.prototype`, `(1).__proto__`, `'a'['__proto__']`));
+add(`'a'.__proto__`, `'a'.__proto__ === String.prototype`, `(1).__proto__`, `'a'['__proto__']`);
 // The prototype of an object literal: what it inherits, what Object.prototype.toString and the
 // array methods read through it, and a `__proto__` that is an own property once the object no
 // longer inherits the setter.
@@ -826,8 +806,8 @@ add(`[, 1].every(Boolean)`, `[0, 1].find(Boolean)`, `[3, 4].findIndex(Number.isF
 // Callbacks: `this` is the second argument; find and findIndex visit the holes; the truth of what
 // the callback returns, also of the ones whose value veslint does not model.
 add(`[, 0, , 1].find(Boolean)`, `[, 0].findIndex(isNaN)`, `[, ''].some(isNaN)`, `['a', 'b'].filter(''.includes, 'xa')`, `[1, 2].every(set.has, set)`, `[1, 'k'].filter(map.has, map)`, `[0, 1].filter(Object)`, `[0, ''].every(Date)`, `[0, ''].some(Array)`, `[Symbol.iterator].some(Symbol)`, `[2 ** 53].every(Number.isSafeInteger)`, `[0.5].some(Number.isInteger)`, `[1].filter(Object.freeze)`, `[[1], {}].filter(Object.keys)`, `[null].some(Object.keys)`, `[1].some(isPrototypeOf)`, `[[]].some(isPrototypeOf)`);
-limit('builtin-property', () => add(`[1].some(Array.prototype.includes, [1])`));
-limit('native-call', () => add(`[1].some(JSON.stringify)`, `[[1]].every(Array.from)`, `[{}].find(Object.getPrototypeOf)`, `[[1]].some(Reflect.ownKeys)`, `({ toString: JSON.stringify }) + ''`, `({ f: [].toString, join: JSON.stringify }).f()`, `({ toString: [].toString, join: [].join, length: 1, 0: 'x' }) + ''`, `({ valueOf: ''.at }) + 1`));
+add(`[1].some(Array.prototype.includes, [1])`);
+add(`[1].some(JSON.stringify)`, `[[1]].every(Array.from)`, `[{}].find(Object.getPrototypeOf)`, `[[1]].some(Reflect.ownKeys)`, `({ toString: JSON.stringify }) + ''`, `({ f: [].toString, join: JSON.stringify }).f()`, `({ toString: [].toString, join: [].join, length: 1, 0: 'x' }) + ''`, `({ valueOf: ''.at }) + 1`);
 add(`[1, 2].every(1)`, `[].every(1)`, `[].some()`, `[1].filter(unknownName)`, `[1].find(() => true)`, `[1].some(declared)`, `[1].every(Map)`);
 add(`[1, [2, [3, [4]]]].flat(-1)`, `[1, [2, , [3]]].flat('2')`, `[[1, [2]], 'ab'].flat(Infinity)`, `[...map].flat()`);
 add(['', '2', 'NaN', '-Infinity', '1.9', 'null', `'x'`, '[1]', 'Symbol.iterator', '1n'].map(depth => `[1, [2, [3, [4]]]].flat(${depth})`));
@@ -857,9 +837,9 @@ add(`String.fromCodePoint(0x10ffff)`, `String.fromCodePoint(0xd800, 0xdc00)`, `S
 add('String.raw({ raw: ["a", "b", "c"] }, 1, 2, 3)', `String.raw({ raw: 'abc' }, 0, 1)`, 'String.raw({ raw: [] }, 1)');
 add('String.raw({}, 1)', 'String.raw()', 'String.raw`\\u{zz}${1}\\n`', 'String.raw`a${Symbol.iterator}`', 'String.raw`a${map}${[...set]}`');
 add(`String.raw({ raw: { length: 3, 0: 'x', 2: 'z' } }, 1, 2)`, `String.raw({ raw: ['a', 'b'] })`, `String.raw({ raw: ['a'] }, Symbol.iterator)`, `String.raw({ raw: ['a', 'b'] }, Symbol.iterator)`, `String.raw({ raw: { length: -1 } })`, `String.raw({ raw: { length: 2.9, 0: 1, 1: 2 } }, 0)`, `String.raw({ raw: 12 })`, `String.raw({ raw: null })`, `String.raw({ raw: 'ab' }, [1, 2], {})`, `String.raw('abc')`, `String.raw({ raw: ['a', 'b'] }, map)`, `String.raw({ raw: [[1], , 'c'] }, 2, 3)`, `String.raw({ raw: String })`);
-limit('long-value', () => add(`String.raw({ raw: { length: 1100000 } }).length`));
+add(`String.raw({ raw: { length: 1100000 } }).length`);
 add(`isPrototypeOf(1)`, `list.isPrototypeOf(list)`, `'a'.isPrototypeOf('a')`, `map.isPrototypeOf(map)`);
-limit('builtin-property', () => add(`Object.prototype.isPrototypeOf(list)`, `Array.prototype.isPrototypeOf(list)`));
+add(`Object.prototype.isPrototypeOf(list)`, `Array.prototype.isPrototypeOf(list)`);
 add(`isPrototypeOf(list)`, `isPrototypeOf({})`, `null.isPrototypeOf(1)`);
 add(`record.isPrototypeOf({})`, `(1).isPrototypeOf([])`, `isPrototypeOf(null)`, `isPrototypeOf(Symbol.iterator)`, `String.isPrototypeOf(String)`, `Math.isPrototypeOf(Math)`, `set.isPrototypeOf(new Set().values())`);
 // Math.f16round: ties to even, the subnormals, the largest finite value and no double rounding
@@ -886,12 +866,12 @@ add('`${{ valueOf: Boolean, toString: Number }}`', `[{ valueOf: Boolean }] + ''`
 add(`({ valueOf: 1, toString: 2 }) + ''`, `({ toString: Object }) + ''`, `({ valueOf: 1 })`, `({ valueOf: 1 }).valueOf`, `typeof { toString: 1 }`, `!{ valueOf: Boolean }`);
 add(String.raw`'\ud800'.length`, String.raw`'\ud800' + 'a'`, String.raw`'😀b\ud800'.at(-1)`, String.raw`'\ud83d' + '\ude00'`, String.raw`['\udc00'].join()`, String.raw`'a\ud800'.endsWith('\ud800')`);
 add(String.raw`'\ud83d\ude00'.length`, String.raw`'\u{1f600}'.codePointAt(0)`, String.raw`'\ud83d\ude00' === '😀'`);
-limit('long-value', () => add(`'ab'.padEnd(1100000).length`, `'ab'.padStart(2 ** 21, 'xy').length`, `({ f: [].includes, length: 2 ** 21 }).f(1)`));
+add(`'ab'.padEnd(1100000).length`, `'ab'.padStart(2 ** 21, 'xy').length`, `({ f: [].includes, length: 2 ** 21 }).f(1)`);
 add(`'a'.padEnd(Infinity)`, `'a'.padEnd(2 ** 31)`, `''.padEnd(2 ** 20).length`, `'a'.padEnd(2 ** 31, '')`);
-limit('depth', () => add(`deep${chainLength}`, `deep105`, `[deep102]`));
+add(`deep${chainLength}`, `deep105`, `[deep102]`);
 add('deep90', 'deep95', `[deep90, deep90].length`);
-limit('date', () =>
-  add(
+limit('clock', () => add('new Date()', 'Date()', 'new Date() - 0', 'Date(5)', '`${new Date()}`', '({ [Symbol.toPrimitive]: Date.now }) - 0', 'Date.parse({ toString: Date })'));
+add(
     split(String.raw`new Date(0)
 new Date(0) < new Date(1)
 +new Date(5)
@@ -900,7 +880,6 @@ Number(new Date(5))
 typeof new Date()
 !new Date()
 new Date() ? 1 : 2
-new Date() === new Date()
 new Date('2020-01-01T00:00:00Z')
 new Date('2020-01-01')
 new Date('2020-01-01T00:00:00')
@@ -911,8 +890,6 @@ String(new Date(NaN))
 String(new Date(5))
 new Date(5) + 1
 ${'`${new Date(5)}`'}
-new Date()
-Date()
 typeof Date()
 Date.parse('2020-01-01T00:00:00Z')
 Date.parse('2020-01-01T00:00:00.123+05:30')
@@ -938,7 +915,6 @@ new Date(NaN) == 'Invalid Date'
 [new Date(NaN), 1].join()
 isNaN(new Date(NaN))
 new Map([[new Date(0), 1]]).size`),
-  ),
 );
 add(`new Date(1n)`, `new Date(Symbol.iterator)`, `new Date(2020, 1n)`, `Date.now()`, `Date.UTC(2020, 0)`, `new Date(0).getTime()`, `new Date(0).toISOString()`, `'abc'.toLocaleUpperCase`, `(1234.5).toLocaleString()`, `[1, 2].toLocaleString()`);
 
@@ -1082,7 +1058,7 @@ const throwing = [
   '[...1]', '[...{}]', '[...null]', '[...Math]', 'Array.of(...1)',
   // A symbol in a template of String.raw.
   'String.raw`${Symbol.iterator}`',
-  // The same in what veslint does not evaluate.
+  // Others.
   `'a'.normalize('x')`, 'String.fromCodePoint(-1)', `decodeURI('%')`, `Symbol.keyFor('a')`, '(1).toString(1)', '[1].every(1)', '[1].flat(Symbol.iterator)', 'Symbol.for(Symbol.iterator)', 'new Date(Symbol.iterator)', 'new String(Symbol.iterator)',
   'isPrototypeOf({})', `({ valueOf: 1, toString: 2 }) + 1`, '({ [{ __proto__: null }]: 1 })', '1n << 1',
 ];
@@ -1110,21 +1086,21 @@ for (const x of [...throwing, ...notStatic]) add(around(x));
 // read another constant directly: hasMutationInProperty also takes `a[b.c]()` for a call on `b`,
 // and evaluating `b` then evaluates `b.c`, which evaluates `b`: see usedAsName.)
 let methods = 0;
-const method = (name, isStatic, limitName = '', callLimit = limitName) => {
+const method = (name, isStatic) => {
   const id = `method${methods++}`;
-  declare(`const ${id} = ['abc'];\n${id}[${name}]();`, callLimit);
-  limit_or_core(limitName, () => {
-    expect(id, isStatic);
-    expect(`${id}[0]`, isStatic);
-  });
+  declare(`const ${id} = ['abc'];\n${id}[${name}]();`);
+  expect(id, isStatic);
+  expect(`${id}[0]`, isStatic);
 };
 for (const x of throwing) method(x, false);
 for (const x of notStatic) method(x, true);
 // Static names: of a mutating method or not.
 for (const x of [`'push'`, `'sort'`, `'copyWithin'`, "`pu${'sh'}`", `['push'][0]`, `'PUSH'.toLowerCase()`, `new Map([[1, 'pop']]).get(1)`, `[...new Set(['shift'])][0]`, 'deepPush90']) method(x, false);
 for (const x of [`'at'`, `'slice'`, '1', 'null', 'undefined', `['push']`, `'Push'`, `new Set(['push'])`, 'deepAt90']) method(x, true);
-// The call itself is one veslint does not evaluate (a symbol key); the constant is static.
-method('Symbol.iterator', true, '', 'symbol-key');
+// A symbol is the name of no mutating method.
+method('Symbol.iterator', true);
+method('Symbol.asyncIterator', true);
+method(`Symbol['iterator']`, true);
 // Names made by calls of the functions static_builtins.v and unicode_normalization.v evaluate, and
 // by callbacks.
 method('String.fromCodePoint(112, 117, 115, 104)', false);
@@ -1135,20 +1111,391 @@ method('String.fromCodePoint(97)', true);
 method('(255).toString(16)', true);
 method(`[0, 'push'].find(Boolean)`, false);
 method(`[0, 'at'].find(Boolean)`, true);
-// Names veslint does not evaluate: the constant is not static for it, which is eslint-utils'
-// answer when the name is the one of a mutating method.
 method(`deepPush${chainLength}`, false);
-method(`Symbol.for('push')`, true, '', 'symbol-key');
-method(`deepAt${chainLength}`, true, 'depth');
-// More than 100 levels: not static, whatever is around.
-limit('depth', () => add(`[deep${chainLength}, 1]`, `deep${chainLength} || 1`, `deep${chainLength} + unknownName`, `typeof deep${chainLength}`, `({ a: deep${chainLength} })`));
+method(`Symbol.for('push')`, true);
+method(`deepAt${chainLength}`, true);
+add(`[deep${chainLength}, 1]`, `deep${chainLength} || 1`, `deep${chainLength} + unknownName`, `typeof deep${chainLength}`, `({ a: deep${chainLength} })`);
 add(`1 || deep${chainLength}`, `(deep${chainLength}, 2)`, `void deep${chainLength}`, `true ? 1 : deep${chainLength}`, `unknownName + deep${chainLength}`);
+
+// ---------------------------------------------------------------------------------------------
+// Date: the texts Date.parse reads (V8's ISO grammar and its legacy one), the arguments of the
+// constructor, and the conversions, which are in the time zone of the machine.
+const dateTexts = split(String.raw`2020
+2020-06
+2020-06-15
+2020-06-15T10:20
+2020-06-15T10:20:30
+2020-06-15T10:20:30.1
+2020-06-15T10:20:30.123456789
+2020-06-15T10:20Z
+2020-06-15T10:20:30z
+2020-06-15T10:20:30+05:30
+2020-06-15T10:20:30-0530
+2020-06-15T10:20:30+05
+2020-06-15t10:20:30
+2020-06-15 10:20:30
+2020-06-15 10:20:30Z
+2020-06-15T24:00:00
+2020-06-15T24:00:01
+2020-06-15T25:00
+2020-06-15T10
+2020-06-15T10:
+2020-06-15T1:2:3
+2020-6-15
+2020-06-5
+2020-13-01
+2020-00-01
+2020-02-30
+2020-02-29
+2019-02-29
+2020-06-31
+2020-06-32
++002020-06-15T00:00:00Z
+-000001-01-01T00:00:00Z
+-000000-01-01T00:00:00Z
++275760-09-13T00:00:00.000Z
++275760-09-13T00:00:00.001Z
+-271821-04-20T00:00:00.000Z
+-271821-04-19T23:59:59.999Z
++2020-06-15
+12020-06-15
+0099-01-01
+0001-01-01T00:00:00
+Jun 15, 2020
+June 15 2020 10:20
+15 June 2020 10:20:30 PM
+15 jun 2020 12:00 am
+15 jun 2020 12:00 pm
+15 jun 2020 13:00 pm
+Mon, 15 Jun 2020 10:20:30 GMT
+Mon, 15 Jun 2020 10:20:30 GMT+0200
+Mon, 15 Jun 2020 10:20:30 UTC-3
+Mon Jun 15 2020 10:20:30 GMT+0200 (Central European Summer Time)
+Mon Jun 15 2020 10:20:30 GMT+02:00
+Mon Jun 15 2020 10:20:30 +0200
+Mon Jun 15 2020 10:20:30 EST
+Mon Jun 15 2020 10:20:30 EDT
+Mon Jun 15 2020 10:20:30 CST
+Mon Jun 15 2020 10:20:30 CDT
+Mon Jun 15 2020 10:20:30 MST
+Mon Jun 15 2020 10:20:30 MDT
+Mon Jun 15 2020 10:20:30 PST
+Mon Jun 15 2020 10:20:30 PDT
+Mon Jun 15 2020 10:20:30 UT
+Mon Jun 15 2020 10:20:30 Z
+Mon Jun 15 2020 10:20:30 CET
+6/15/2020
+6/15/20
+6/15/49
+6/15/50
+6/15/99
+15/6/2020
+2020/6/15
+2020/06/15 10:20
+06-15-2020
+06.15.2020
+6 15 2020
+1 2 3
+1 2
+1
+12
+13
+32
+49
+50
+99
+100
+0
+-1
+2020 jun 15
+jun 2020
+jun 15
+2020 15 jun
+15 2020 jun
+Jan 32 2020
+Feb 30 2020
+Feb 29 2019
+(comment) Jun 15 2020
+Jun (com (nested) ment) 15 2020
+Jun 15 2020 (unclosed
+Jun 15 2020 10:20:30.5
+Jun 15 2020 10:20:30.1234567
+Jun 15 2020 10.5
+Jun 15 2020 24:00
+Jun 15 2020 24:01
+Jun 15 2020 10:60
+Jun 15 2020 10:20:60
+Jun 15 2020 1:2:3 am
+Jun 15 2020 0:30 pm
+Jun 15 2020 10 am
+Jun 15 2020 10:20 foo
+foo Jun 15 2020
+Junk 15 2020
+Ju 15 2020
+juno 15 2020
+Thu Jan 01 1970
+Thu, 01 Jan 1970 00:00:00 GMT
+1970-01-01T00:00:00.000+00:00
+2020-06-15T10:20:30.123Z 
+ 2020-06-15
+2020-06-15T10:20:30ZZ
+2020-06-15T10:20:30+24:00
+2020-06-15T10:20:30+23:59
+2020-06-15T10:20:30+12:60
+2020-06-15T10:20:30 +0530
+2020-06-15T10:20 PM
+2020-06-15Z
+2020-06-15+01:00
+2020-W25-1
+2020-167
+20200615
+20200615T102030
+1e3
+0x10
+12:30
+Jun 15 2020 12:30:
+Jun 15 2020 :30
+Jun 15, 2020, 10:20
+Jun 15 2020 GMT
+Jun 15 2020 10:20 GMT-
+Jun 15 2020 10:20 GMT+1
+Jun 15 2020 10:20 GMT+12
+Jun 15 2020 10:20 GMT+123
+Jun 15 2020 10:20 GMT+1234
+Jun 15 2020 10:20 GMT+12345
+Jun 15 2020 10:20 GMT+1:30
+2147483648
+Jan 1 2147483648
+Jan 99999999999999999999 2020
+Jan 1 275761
+Jan 1 -1
+Jan 1 0
+Jan 1 12
+Jan 1 +2020
+2020-01-01T00:00:00.
+2020-01-01T00:00:00.0
+Tue Nov 01 2016 02:00:00
+Sun Mar 08 2020 02:30:00
+Sun Nov 01 2020 01:30:00
+Sun Mar 29 2020 01:30:00
+Sun Oct 25 2020 01:30:00
+Sun Apr 05 2020 01:45:00
+Sun Oct 04 2020 02:15:00
+Fri Dec 30 2011 12:00:00
+Jan 1 1900 00:00:00
+Jan 1 1800 00:00:00
+Jul 1 2300 00:00:00
+Jul 1 1950 12:00:00`);
+add(dateTexts.map(text => `Date.parse(${JSON.stringify(text)})`));
+add(dateTexts.filter((_, i) => i % 6 === 0).flatMap(text => [`new Date(${JSON.stringify(text)})`, `new Date(${JSON.stringify(text)}) + ''`]));
+add(String.raw`Date.parse('Jun 15 2020')`, String.raw`Date.parse('Jun\t15\n2020')`, String.raw`Date.parse('\u200715 Jun 2020')`, String.raw`Date.parse('15 Jún 2020')`, `Date.parse('')`, `Date.parse(' ')`, `Date.parse('😀')`, 'Date.parse(2020)', 'Date.parse(null)', 'Date.parse([2020])', 'Date.parse(["2020-01-01"])', 'Date.parse(new Date(5000))', 'Date.parse(5n)');
+const instants = ['0', '-1', '1e12', '1583650800000', '1583652600000', '1604212200000', '1604215800000', '1585443600000', '1603587600000', '1586012400000', '1601740800000', '1325239200000', '1325325600000', '-2208988800000', '-5364662400000', '4102444800000', '10413792000000', '253402300800000', '8.64e15', '-8.64e15', '-62198755200000', '-62167219200000', '-61000000000000', '86399999.9', 'NaN'];
+add(instants.flatMap(t => [`new Date(${t}) + ''`, `String(new Date(${t}))`]));
+const fields = ['2020, 0', '2020, 2, 8, 2, 30', '2020, 10, 1, 1, 30', '2020, 2, 29, 1, 30', '2020, 9, 25, 1, 30', '2020, 3, 5, 1, 45', '2020, 9, 4, 2, 15', '2011, 11, 30, 12', '99, 0', '100, 0', '0, 0', '-1, 0', '49, 5, 6', '2020, 13', '2020, -1', '2020, 0, 0', '2020, 0, 1, 24, 60, 60, 1000', '2020, 0, 1.9, 1.9', '2020, NaN', 'NaN, 0', '2020, Infinity', '275760, 8, 13', '275760, 8, 14', '-271821, 3, 20', '-271821, 3, 19', `'2020', '5'`, '1900, 0, 1', '1850, 0, 1', 'null, null', 'undefined, 1', '2020, 0, 1, 0, 0, 0, 0, 5', '1e8, 1e8', '2020, 1e9', '[2020], [1]'];
+add(fields.flatMap(f => [`+new Date(${f})`, `new Date(${f}) + ''`]));
+add('new Date({ valueOf: Boolean })', `new Date({ toString: 'x'.at })`, 'new Date([5])', 'new Date([2020, 1])', 'new Date(new Date(NaN))', 'new Date(Object(5))', `new Date(new String('2020-01-01'))`, 'new Date({})', 'new Date({ [Symbol.toPrimitive]: Number })', 'new Date({ [Symbol.toPrimitive]: String })');
+add('new Date(5)[Symbol.toPrimitive]', '({ [Symbol.toPrimitive]: new Date(5)[Symbol.toPrimitive] }) + 1', '({ [Symbol.toPrimitive]: new Date(5)[Symbol.toPrimitive], valueOf: Array }) + 1', '[new Date(5)] + 1', '`${[new Date(NaN)]}`', 'new Date(5) + new Date(6)', 'new Date(5) * 2', 'new Date(5) < 6', 'new Date(5) > new Date(4)', `new Date(NaN) + 'x'`, 'new Date(5) == new Date(5)', '-new Date(5)', 'Object.keys(new Date(5))', '({ ...new Date(5) })', '[...new Date(5)]', 'typeof new Date(5)', 'new Date(5).constructor', 'Date.prototype', `Date.prototype + ''`, '+Date.prototype');
+add(['toString', 'toDateString', 'toTimeString', 'toISOString', 'toUTCString', 'getTime', 'getFullYear', 'getYear', 'getMonth', 'getDate', 'getDay', 'getHours', 'getMinutes', 'getSeconds', 'getMilliseconds', 'getTimezoneOffset', 'getUTCHours', 'getUTCDay', 'toJSON', 'valueOf', 'setTime', 'setHours', 'setMonth', 'setFullYear', 'setYear', 'setUTCMinutes'].flatMap(name => ['0', '1593576000000', 'NaN'].map(t => `[1].some(Date.prototype.${name}, new Date(${t}))`)));
+
+// The prototype objects, the properties of the builtin functions and the symbols.
+add(`'a'.constructor.prototype === String.prototype`, `(5).__proto__.constructor`, `true.__proto__ === Boolean.prototype`, `(1n).__proto__ === BigInt.prototype`, `Symbol.iterator.__proto__ === Symbol.prototype`, `'a'.__proto__.__proto__ === Object.prototype`, `'a'.__proto__.__proto__.__proto__`, `'a'?.__proto__.slice === 'b'.slice`, `'a'[['__proto__']]`, `Object.prototype.__proto__`, `String.__proto__ === Function.prototype`, `Function.prototype.length`, `Function.prototype === Object.prototype`, `Array.prototype.length`, `Array.prototype + ''`, `String.prototype + 'x'`, `Number.prototype + 1`, `Boolean.prototype + 1`, `Object.prototype + ''`, `RegExp.prototype + ''`, `RegExp.prototype.source`, `RegExp.prototype.flags`, `Symbol.prototype + ''`, `BigInt.prototype + ''`, `Map.prototype + ''`, `Map.prototype.size`, `Set.prototype.size`, `[...Array.prototype]`, `[...String.prototype]`, `Object.keys(String.prototype)`, `Object.keys(Math)`, `({ ...Math })`, `({ ...String })`, `JSON + ''`, `Math + ''`, `Reflect + ''`, `Object.prototype.toString.name`, `Array.isArray(Array.prototype)`, `Array.prototype[Symbol.unscopables].flat`, `Array.prototype[Symbol.unscopables]`, `Symbol.prototype[Symbol.toPrimitive]`, `Map[Symbol.species]`, `Array[Symbol.species]`, `Array.from.length`, `String.fromCharCode.length`, `String.raw.name`, `parseInt === Number.parseInt`, `Object.is(Array.prototype.values, [][Symbol.iterator])`, `Math.max.length + Math.min.length`, `'a'.at.name + 'a'.slice.length`, `Reflect.ownKeys.length`, `JSON.stringify.length`, `Promise.all.name`, `Proxy.length`, `Proxy.prototype`, `Proxy.revocable`, `Int8Array.prototype.slice`, `Int8Array.name`, `Uint8Array.BYTES_PER_ELEMENT`, `WeakMap.prototype`, `typeof Math.max`, `typeof Math`, `Math.max + ''`, `String + ''`, `Array.prototype.at + 1`, `\`\${parseInt}\``, `Object(Symbol.iterator)[Symbol.toPrimitive]`);
+add(`list[Symbol.iterator]()`, `[...list[Symbol.iterator]()]`, `[...'ab'[Symbol.iterator]()]`, `'ab'[Symbol.iterator]()`, `map[Symbol.iterator]()`, `new Set([1])[Symbol.iterator]()`, `list.values()[Symbol.iterator]()`, `list?.[Symbol.iterator]`, `({ [Symbol.iterator]: [][Symbol.iterator], length: 2, 0: 'a', 1: 'b' })`, `[...{ [Symbol.iterator]: ''[Symbol.iterator], toString: ''.at }]`, `new Set({ [Symbol.iterator]: [].entries, length: 1, 0: 'a' })`, `new Map({ [Symbol.iterator]: [].entries, length: 1, 0: 'a' })`, `[...{ [Symbol.iterator]: Object }]`, `[...{ [Symbol.iterator]: 1 }]`, `[...{ [Symbol.iterator]: null }]`, `[...{ [Symbol.iterator]: Boolean }]`, `Array.of(...{ [Symbol.iterator]: [].values })`);
+add(`({ [Symbol.toPrimitive]: String }) + 1`, `({ [Symbol.toPrimitive]: String }) * 1`, `\`\${{ [Symbol.toPrimitive]: String }}\``, `({ [Symbol.toPrimitive]: Object }) + 1`, `({ [Symbol.toPrimitive]: null, valueOf: Boolean }) + 1`, `({ [Symbol.toPrimitive]: undefined, toString: Boolean }) + ''`, `({ [Symbol.toPrimitive]: 1 }) + ''`, `({ [Symbol.toPrimitive]: Symbol.for }) == Symbol.for('default')`, `({ [{ [Symbol.toPrimitive]: String }]: 1 })`, `({ [{ [Symbol.toPrimitive]: Symbol.for }]: 1 })`, `list[{ [Symbol.toPrimitive]: Number }]`, `({ [Symbol.toPrimitive]: BigInt }) + 1n`, `({ [Symbol.toPrimitive]: isNaN }) == true`, `({ __proto__: { [Symbol.toPrimitive]: String } }) + ''`);
+add(`({ [Symbol.toStringTag]: 5 }) + ''`, `({ [Symbol.toStringTag]: '' }) + ''`, `({ __proto__: { [Symbol.toStringTag]: 'P' } }) + ''`, `({ toString: Object.prototype.toString, [Symbol.toStringTag]: 'X' }) + ''`, `({ toString: Date.prototype.toString }) + ''`, `Object.prototype.toString + ''`, `new Map() + ''`, `[].values() + ''`, `new Map().keys() + ''`, `'a'[Symbol.iterator]() + ''`, `({ f: [].toString }).f()`, `({ f: [].toString, join: 5 }).f()`, `({ f: [].toString, [Symbol.toStringTag]: 'T' }).f()`);
+add(`'abc'.startsWith({ [Symbol.match]: 1 })`, `'abc'.startsWith({ [Symbol.match]: 0, toString: ''.at })`, `'abc'.includes({ [Symbol.match]: undefined })`, `'/a/'.includes({ __proto__: /a/, [Symbol.match]: false })`, `RegExp({ [Symbol.match]: true, source: 'a', flags: 'g', constructor: RegExp })`, `RegExp({ [Symbol.match]: true, source: 'a', flags: 'g' })`, `RegExp({ [Symbol.match]: true, source: 'a', flags: 'g', constructor: RegExp }) + ''`, `RegExp({ [Symbol.match]: true, constructor: RegExp }).constructor`, `new RegExp({ [Symbol.match]: true, source: 'b' })`);
+add(`[1].concat({ [Symbol.isConcatSpreadable]: true, length: 3, 1: 'x' })`, `[1].concat({ [Symbol.isConcatSpreadable]: false, length: 1 })`, `({ f: [].concat, [Symbol.isConcatSpreadable]: true, length: 1, 0: 'z' }).f([2])`, `({ f: [].concat }).f(1)`, `({ f: [].slice, length: 3, 0: 'a', constructor: Object }).f(0, 2)`, `[].concat(Object('ab'))`, `[, 1].concat([, 2])`, `[1].concat([, ,])`);
+add(`[...list, , 1]`, `[, ...list]`, `[...list, ,]`, `[, ,].length`, `[...[, 1]]`, `[, ...'']`, `[...[, ,], ,].length`);
+add(`({ __proto__: null, a: 1 }).a`, `({ '__proto__': [1] }).length`, `({ ['__proto__']: [1] }).length`, `({ __proto__: null }) + ''`, `({ __proto__: String.prototype }).length`, `({ __proto__: String.prototype }) + ''`, `({ __proto__: Math }).PI`, `({ __proto__: 'a' }).length`, `({ __proto__: list })[1]`, `[...{ __proto__: list }]`, `Array.isArray({ __proto__: [] })`, `({ __proto__: new Set([1]) }).size`, `({ __proto__: /a/ }).flags`, `Object.keys({ __proto__: null, b: 1 })`, `({ ...{ __proto__: { z: 1 } } }).z`, `({ a: 1, __proto__: { a: 2 } }).a`, `({ __proto__: { __proto__: { q: 'deep' } } }).q`);
+
+// Every builtin function called by another one: as a callback on an element and with a receiver
+// of its own kind, as a conversion and as the `join` of Array.prototype.toString, whose
+// result is the value.
+const receivers = [
+  [/^(?:Array\.prototype|%Array)/, '[3, 1, 2]'],
+  [/^String\.prototype/, `Object('a b')`],
+  [/^Number\.prototype/, '255'],
+  [/^BigInt\.prototype/, '255n'],
+  [/^Boolean\.prototype/, 'true'],
+  [/^Symbol\.prototype/, 'Symbol.iterator'],
+  [/^RegExp\.prototype/, '/a(b)?/g'],
+  [/^Date\.prototype/, 'new Date(1593576000000)'],
+  [/^(?:Map\.prototype|%Map)/, `new Map([[1, 'a'], ['ab', 2]])`],
+  [/^(?:Set\.prototype|%Set)/, `new Set([1, 'ab'])`],
+  [/^Promise/, 'null'],
+  [/^Function\.prototype/, 'String'],
+  [/^(?:Array|Object|Reflect|JSON|Math|String|Number|BigInt|Symbol|Date|Map)\./, undefined],
+];
+const localized = /toLocale|localeCompare/;
+const builtinFunctions = builtinObjects.filter(f => typeof f === 'function').map(f => builtinName(f)).filter(expressible);
+for (const name of builtinFunctions) {
+  const [, receiver] = receivers.find(([pattern]) => pattern.test(name)) ?? [];
+  const now = /^Date\.now$|^Date$|^Math\.random$/.test(name);
+  limit_or_core(localized.test(name) ? 'locale' : now ? 'clock' : '', () => {
+    add(`['a'].some(${name})`, `[[3, 1]].filter(${name})`, `[{ a: 1 }].find(${name})`);
+    if (receiver !== undefined && receiver !== 'null') add(`['a b'].some(${name}, ${receiver})`, `[1].every(${name}, ${receiver})`);
+    add(`({ toString: ${name} }) + ''`, `({ [Symbol.toPrimitive]: ${name} }) + ''`, `({ length: 2, 0: 'x', 1: 'y', f: [].toString, join: ${name} }).f()`);
+  });
+}
+add(`[/a/g].filter(RegExp.prototype.test, /a/g)`, `['aa', 'b', 'a'].filter(RegExp.prototype.test, /a/g)`, `['aa', 'b', 'a'].filter(RegExp.prototype.test, /a/)`, `['x1', 'y', '22'].filter(RegExp.prototype.exec, /\\d/)`, `['k', 'z', 1].filter(Map.prototype.has, map)`, `['k', 'z', 1].filter(Set.prototype.has, set)`, `['k', 'z', 1].find(Map.prototype.get, map)`, `['b', 'a'].findIndex(Array.prototype.includes, ['a'])`, `['PI', 'x'].filter(Object.prototype.hasOwnProperty, Math)`, `[Math, 'a'].filter(Object.prototype.isPrototypeOf, Math)`, `['a', 'b'].filter(String.prototype.startsWith, 'abc')`, `[/(/, 1].filter(RegExp)`, `[1, [2], 'a'].filter(Array.isArray)`, `[{ a: 1 }, {}].map`, `[[], [1]].filter(Reflect.ownKeys)`, `[{ a: 1 }].find(Object.freeze)`, `[[2, 1]].find(Array.prototype.sort, [3, 1])`, `[[1, 2]].find(Reflect.deleteProperty)`, `({ f: [].toString, join: Object.keys }).f()`, `({ a: 1, f: [].toString, join: JSON.stringify }).f()`, `({ toString: [].join, length: 2, 0: 1, 1: 2 }) + ''`, `({ toString: [].reverse, valueOf: [].pop, length: 2, 0: 1, 1: 2 }) + ''`, `({ valueOf: [].shift, length: 2, 0: 1, 1: 2 }) + 1`, `({ valueOf: [].push }) + 1`, `({ length: 3, 0: 'c', 1: 'a', 2: 'b', f: [].toString, join: [].sort }).f()`, `({ length: 2, 0: 'c', 1: 'a', f: [].toString, join: [].toSorted }).f()`, `({ length: 2, 0: 'c', 1: 'a', f: [].toString, join: [].entries }).f()`);
+
+// As a callback, Function gets an index as the name of a parameter (a SyntaxError); from toJSON, a key.
+limit_or_core('source', () => add(`[{ x: { toJSON: Function } }].some(JSON.stringify)`, `[{ x: { toJSON: Function } }, undefined].filter(JSON.stringify).length`));
+
+// Sizes: what V8 bounds, and what veslint must not refuse before.
+add('(2n ** 100000n) % 1000007n', '(3n ** 200000n) % 1000003n', '(7n << 1000000n) >> 999999n', '(1n << 3000000n) > (1n << 2999999n)', '(5n ** 30000n) / (5n ** 29998n)', '((1n << 200000n) - 1n) & 255n', '-(1n << 200000n) | 1n', '(12345678901234567890n ** 3000n) % 97n', '(1n << 100000n) === (2n ** 100000n)', 'BigInt((1n << 5000n) + 1n)', '1n << 1073741824n', '(1n << 1073741823n) << 1n', '2n ** 1073741824n', '1n << 2n ** 64n', '-1n >> 2n ** 64n', '(-1n) << 1073741824n', '0n << 1073741824n', '3n ** 1073741824n', 'String(3n ** 5000n)', '`${7n ** 3000n}`.length', '(7n ** 3000n).toString(16)', '(7n ** 3000n).toString(36).length', 'Number(3n ** 5000n)', 'Number(3n ** 600n)', 'BigInt(String(3n ** 5000n)) === 3n ** 5000n');
+add(`'ab'.padEnd(5000001).length`, `'ab'.padEnd(5000001).at(-1)`, `'x'.padEnd(536870888).length`, `'x'.padEnd(536870889)`, `'x'.padEnd(536870888) + 'y'`, `'x'.padEnd(536870888).slice(-3)`, `'x'.padStart(2 ** 30)`, `\`\${'x'.padEnd(300000000)}\${'x'.padEnd(300000000)}\``, `'xy'.padEnd(3000)`, `'xy'.padEnd(1200000, '0123456789').indexOf('9', 1199990)`, `'xy'.padEnd(1200000).trim()`, `'é'.padEnd(1500000, 'é').normalize('NFD').length`, `[,'ab'.padEnd(2 ** 22)].join('x').length`, `'x'.padEnd(2 ** 22).toUpperCase().length`, `encodeURIComponent('é'.padEnd(300000, 'é')).length`);
+add(`({ f: [].includes, length: 3000000 }).f(undefined)`, `({ f: [].indexOf, length: 3000000 }).f(undefined)`, `({ f: [].lastIndexOf, length: 2 ** 53 - 1, 5: 'x' }).f('y', 10)`, `({ f: [].at, length: 2 ** 53, 9007199254740990: 'last' }).f(-1)`, `({ f: [].slice, length: 2 ** 40, 1099511627775: 'z' }).f(-1)`, `({ f: [].join, length: 2100000 }).f().length`, `({ f: [].toString, join: [].fill, length: 5000 }).f().length`, `new RegExp('a'.padEnd(100000, 'b')).source.length`);
+
+// Constants that use others twice, at each of many levels; each use has objects of its own.
+declare(`const twice0 = 'a';\n${Array.from({ length: 14 }, (_, i) => `const twice${i + 1} = twice${i} + twice${i};`).join('\n')}`);
+declare(`const pair0 = [1];\n${Array.from({ length: 12 }, (_, i) => `const pair${i + 1} = [pair${i}, pair${i}];`).join('\n')}`);
+declare(`const both0 = { a: 1 };\n${Array.from({ length: 10 }, (_, i) => `const both${i + 1} = { l: both${i}, r: both${i}, s: \`\${both${i}.l}\` };`).join('\n')}`);
+declare(`const samePattern = /x/g;\nconst sameMap = new Map([[1, pair2]]);\nconst sameSet = new Set([pair2, pair2]);\nconst sameIterator = [1, 2].values();\nconst sameFrozen = Object.freeze([1]);`);
+add('twice14.length', 'twice14 === twice13 + twice13', 'pair2', 'pair5[0] === pair5[1]', 'pair5 === pair5', 'pair5[0][1] === pair5[0][1]', 'pair12.length', 'both3', 'both10.l.r.l.a', 'both4.l === both4.r', 'samePattern === samePattern', 'sameMap.get(1) === sameMap.get(1)', 'sameMap', 'sameSet.size', '[...sameIterator, ...sameIterator]', '[sameFrozen, sameFrozen].every(Object.isFrozen)', 'Object.isFrozen(sameFrozen)', '[samePattern, samePattern].filter(RegExp.prototype.test, samePattern)', '[pair3, pair3].find(Array.prototype.push, pair1)', 'pair1', '[Object.is(pair1, pair1), Object.is(Math, Math)]');
+
+// Deep expressions and long chains of constants.
+declare(`const far0 = 'x';\n${Array.from({ length: 700 }, (_, i) => `const far${i + 1} = far${i};`).join('\n')}`);
+const nested = (n, open, core, close) => open.repeat(n) + core + close.repeat(n);
+add('far700', '[far700, far650] + 1', nested(600, '[', '', ']') + '.length', nested(400, '-(', '1', ')'), nested(400, '(1 + ', '2', ')'), `1${' + 1'.repeat(700)}`, `'a'${`.concat('b')`.repeat(300)}`, nested(300, '`${', '1', '}`'), nested(300, '{ a: ', '1', ' }').replace(/^/, '(').replace(/$/, ')') + '.a.a.a.b', nested(300, 'String(', '1', ')'), nested(500, 'true ? ', '5', ' : 0'), nested(300, '(1, ', '2', ')'));
+
+// Conversions of numbers.
+for (const radix of [2, 3, 7, 10, 16, 36]) {
+  add([`'12345678901234567890123'`, `'zz9'`, `'0x1f'`, `'-101.5'`, `'9007199254740993'`, `'1'.padEnd(320, '1')`].map(text => `parseInt(${text}, ${radix})`));
+  add(['0.1', '-255.75', '1e21', '1 / 3', '2 ** 60 + 0.5', '5e-324', '1.7976931348623157e308', '0.000001'].map(x => `(${x}).toString(${radix})`));
+}
+for (const x of ['0', '0.5', '1.005', '123.456', '1e21', '-1.45', '1e-10', '5e-324', '999999.5']) for (const f of ['toFixed(2)', 'toFixed(20)', 'toFixed(100)', 'toPrecision(3)', 'toPrecision(21)', 'toExponential()', 'toExponential(4)']) add(`(${x}).${f}`);
+
+// randomCases adds statements made at random of all of the above. Half of the ones that throw in
+// this process are left out: what is left has more values.
+function randomCases(count, seed) {
+  let state = seed >>> 0;
+  const next = n => {
+    // mulberry32
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), state | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return (((t ^ (t >>> 14)) >>> 0) / 4294967296 * n) | 0;
+  };
+  const pick = list => list[next(list.length)];
+  const wellKnownKeys = ['iterator', 'toPrimitive', 'toStringTag', 'isConcatSpreadable', 'match', 'species'].map(key => `Symbol.${key}`);
+  const functions = builtinFunctions.filter(name => !localized.test(name) && name !== 'Function' && !/^Date\.now$|^Date$|^Math\.random$|^Promise|^Proxy|Generator|Async/.test(name));
+  const callable = callAllowedNames.filter(name => !name.includes('.prototype.') && name !== 'Date');
+  const methods = {
+    string: callAllowedNames.filter(name => name.startsWith('String.prototype.')).map(name => name.slice(17)),
+    array: callAllowedNames.filter(name => name.startsWith('Array.prototype.')).map(name => name.slice(16)),
+    number: ['toString', 'toFixed', 'toPrecision', 'toExponential'],
+    map: ['get', 'has', 'entries', 'keys', 'values'],
+    set: ['has', 'entries', 'keys', 'values'],
+  };
+  const names = ['a', 'b', 'length', 'size', '0', '1', '2', 'name', 'constructor', 'valueOf', 'toString', 'source', 'flags', 'lastIndex', 'join', 'prototype', '__proto__', 'index'];
+  const texts = [`''`, `'a'`, `'ab'`, `'a,b'`, `'12'`, `' 7 '`, `'-0'`, `'0b11'`, `'é😀'`, `'aXbX'`, `'ß'`, `'İ'`, `'2020-02-30'`, `'Jan 5 1999'`, `'%41%'`, `'1e3'`, String.raw`'\ud800x'`, String.raw`'\n\t'`, `'constructor'`];
+  const digits = ['0', '-0', '1', '-1', '2', '3', '5', '10', '16', '36', '0.5', '-1.5', '1e21', '1e-7', 'NaN', 'Infinity', '-Infinity', '255', '4294967296', '2 ** 53', '1n', '-3n', '2n ** 65n', '0n'];
+  const patterns = ['/a/', '/b/g', '/(?<n>a)|x/gi', '/^$/m', '/[^a]/u', '/a+?/y', '/./s'];
+  const key = depth => {
+    const kind = next(8);
+    if (kind < 4) return pick(names).replace(/^(?=\d)/, '');
+    if (kind < 6) return `[${pick(wellKnownKeys)}]`;
+    return `[${value(depth - 1)}]`;
+  };
+  const member = depth => {
+    const k = key(depth);
+    return k.startsWith('[') ? k : /^\d/.test(k) ? `[${k}]` : `.${k}`;
+  };
+  const fn = () => (next(3) === 0 ? pick(['String', 'Number', 'Boolean', 'Object', 'Array', 'BigInt', 'Symbol.for', 'RegExp', 'Set', 'JSON.stringify', 'Reflect.ownKeys', 'Array.from']) : pick(functions));
+  const object = depth => {
+    const parts = Array.from({ length: next(5) }, () => {
+      const kind = next(9);
+      if (kind === 0) return `...${value(depth - 1)}`;
+      if (kind === 1) return `__proto__: ${value(depth - 1)}`;
+      if (kind === 2) return `length: ${pick(['0', '1', '2', '3', `'2'`, '-1', '1.5'])}`;
+      if (kind === 3) return `${pick(['toString', 'valueOf', '[Symbol.toPrimitive]', '[Symbol.iterator]', 'join', 'constructor', 'toJSON'])}: ${fn()}`;
+      return `${key(depth)}: ${value(depth - 1)}`;
+    });
+    // One __proto__ only: two are a syntax error.
+    let seen = false;
+    return `{ ${parts.filter(part => !part.startsWith('__proto__:') || (!seen && (seen = true))).join(', ')} }`;
+  };
+  const array = depth => `[${Array.from({ length: next(5) }, () => (next(9) === 0 ? '' : next(8) === 0 ? `...${iterable(depth - 1)}` : value(depth - 1))).join(', ')}]`;
+  const iterable = depth => pick([() => array(depth), () => pick(texts), () => `new Set(${array(depth)})`, () => `new Map([[${value(depth - 1)}, ${value(depth - 1)}]])`, () => value(depth)])();
+  const args = (depth, most = 3) => Array.from({ length: next(most + 1) }, () => (next(10) === 0 ? `...${iterable(depth - 1)}` : value(depth - 1))).join(', ');
+  const call = depth => {
+    const kind = next(9);
+    if (kind < 2) return `${pick(callable)}(${args(depth)})`;
+    if (kind === 2) return `${pick(texts)}.${pick(methods.string)}(${args(depth)})`;
+    if (kind === 3) return `(${value(depth - 1)} + '').${pick(methods.string)}(${pick([...texts, ...digits])})`;
+    if (kind === 4) return `${array(depth)}.${pick(methods.array)}(${args(depth)})`;
+    if (kind === 5) return `(${pick(digits)}).${pick(methods.number)}(${pick(['', '2', '16', '36', '7', '20'])})`;
+    if (kind === 6) return `${array(depth)}.${pick(['every', 'filter', 'find', 'findIndex', 'some'])}(${fn()}${next(2) ? `, ${value(depth - 1)}` : ''})`;
+    if (kind === 7) return `({ ...${object(depth)}, f: [].${pick(methods.array)} }).f(${args(depth)})`;
+    return pick([() => `new Map(${array(depth)}.entries()).${pick(methods.map)}(${value(depth - 1)})`, () => `new Set(${iterable(depth)}).${pick(methods.set)}(${value(depth - 1)})`, () => `new Date(${args(depth, 4) || '5'})`, () => `new ${pick(['String', 'Number', 'Boolean', 'Object', 'RegExp', 'Set', 'Map'])}(${args(depth, 1)})`])();
+  };
+  function value(depth) {
+    if (depth <= 0) return pick([() => pick(texts), () => pick(digits), () => pick(digits), () => pick(['null', 'undefined', 'true', 'false']), () => pick(patterns), () => pick(wellKnownKeys), () => pick(['[]', '({})', 'list', 'record', 'map', 'set', 'pair1', 'String', 'Math'])])();
+    const inner = () => value(depth - 1);
+    const kinds = [
+      () => value(0),
+      () => array(depth),
+      () => `(${object(depth)})`,
+      () => call(depth),
+      () => call(depth),
+      () => `(${inner()} ${pick(binary)} ${inner()})`,
+      () => `(${pick(['typeof', '!', '-', '+', '~', 'void'])} (${inner()}))`,
+      () => `(${inner()})${member(depth)}`,
+      () => `(${inner()})${member(depth)}`,
+      () => `\`a\${${inner()}}b\``,
+      () => `(${object(depth)} ${pick(['+ 1', `+ ''`, '* 1', '== 1', '< 2'])})`,
+      () => `(${inner()} ${pick(['&&', '||', '??'])} ${inner()})`,
+      () => `(${inner()} ? ${inner()} : ${inner()})`,
+      () => `({ ...${object(depth)}, f: [].toString, join: ${fn()} }).f()`,
+      () => `(${inner()})?.${pick(['a', 'length', '[0]', '[Symbol.iterator]', 'constructor'])}`,
+    ];
+    return pick(kinds)();
+  }
+  const { parse: parseTypeScript } = reference('@typescript-eslint/parser');
+  const seen = new Set();
+  // In a realm of its own, which some of them change.
+  const declared = `const list = [1, 2], record = { k: 'v', n: 2 }, map = new Map([[1, 'one'], ['k', [2]], [NaN, 0]]), set = new Set([1, 'a', 1, -0]), pair1 = [[1], [1]];`;
+  let context;
+  while (cases.length < count) {
+    const code = value(1 + next(3)).replace(/^\((\{.*\})\)$/, '$1');
+    if (seen.has(code) || code.length > 400 || code.includes('\n')) continue;
+    try {
+      new vm.Script(`(${code})`);
+      parseTypeScript(`(${code});`);
+    } catch {
+      // Not an expression (`-1 ** 2`), or not one of TypeScript (`1n?.[0] << ([] > /b/g)`, where it
+      // sees type arguments).
+      continue;
+    }
+    seen.add(code);
+    let threw = false;
+    if (cases.length % 100 === 0 || context === undefined) {
+      context = vm.createContext();
+      vm.runInContext(declared, context);
+    }
+    try {
+      vm.runInContext(`(${code})`, context, { timeout: 100 });
+    } catch (error) {
+      // A search in an array-like of 2 ** 53 elements never ends in ESLint either.
+      if (error.code === 'ERR_SCRIPT_EXECUTION_TIMEOUT') continue;
+      threw = true;
+    }
+    if (threw && next(6) !== 0) continue;
+    add(code);
+  }
+}
 
 // ---------------------------------------------------------------------------------------------
 // The probe: a rule that asks getStaticValue for every expression statement.
 
+// The random statements replace the others.
+if (random) {
+  cases.length = 0;
+  randomCases(Number(process.argv[3]), Number(process.argv[4]));
+}
 const allDeclarations = declarations + moreDeclarations;
-const source = `${allDeclarations}${cases.map(({ code }) => `(${code});`).join('\n')}\n`;
+// The probes of the environments read the source this process made.
+const source = isProbe ? fs.readFileSync(process.argv[3], 'utf8') : `${allDeclarations}${cases.map(({ code }) => `(${code});`).join('\n')}\n`;
 const tagRuns = list => {
   const out = [];
   for (const item of list) {
@@ -1172,11 +1519,19 @@ const wrappers = [
   [BigInt.prototype, BigInt.prototype.valueOf],
   [Symbol.prototype, Symbol.prototype.valueOf],
 ];
+// The strings and the BigInts with more units or digits, and longer arrays, are written as a digest
+// (FNV-1a of 32 bits) and as their length.
+const long = 2000;
+const digest = text => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+  return h.toString(16);
+};
 const serializeNumber = n => (Object.is(n, -0) ? '-0' : String(n));
 const serializeKey = key => (typeof key === 'symbol' ? serialize(key, 0) : hex(key));
 // serialize writes a value like stv_test_serialize of the static_value_test.v part of rules/rules_test.v: u(ndefined),
 // null, b(oolean), n(umber), s(tring, as UTF-16 units), i (BigInt), y (a well-known symbol) or
-// yr (a registered one), f (a builtin function) or ns (another builtin object) with its name,
+// yr (a registered one) or yu (one Symbol made), f (a builtin function) or ns (another builtin object) with its name,
 // a[…] (array, h: a hole), o{…} (object; o^proto{…} when its prototype is not Object.prototype),
 // r (RegExp), m{…} (Map), e[…] (Set), d (Date), w(…) (the object of a primitive) and t (an
 // iterator, with what is left of it).
@@ -1190,12 +1545,15 @@ function serialize(value, depth) {
     case 'number':
       return `n:${serializeNumber(value)}`;
     case 'string':
-      return `s:${hex(value)}`;
-    case 'bigint':
-      return `i:${value}`;
+      return value.length > long ? `s#${value.length}:${digest(value)}` : `s:${hex(value)}`;
+    case 'bigint': {
+      const digits = String(value);
+      return digits.length > long ? `i#${digits.length}:${digest(digits)}` : `i:${digits}`;
+    }
     case 'symbol': {
       const key = Symbol.keyFor(value);
-      return key === undefined ? `y:${symbolName(value)}` : `yr:${hex(key)}`;
+      if (key !== undefined) return `yr:${hex(key)}`;
+      return Symbol[value.description?.slice(7)] === value ? `y:${symbolName(value)}` : `yu:${value.description === undefined ? 'none' : hex(value.description)}`;
     }
   }
   if (value === null) return 'null';
@@ -1205,6 +1563,7 @@ function serialize(value, depth) {
   const proto = Object.getPrototypeOf(value);
   const extra = Reflect.ownKeys(value).length;
   if (Array.isArray(value) && proto === Array.prototype) {
+    if (value.length > long) return `a#${value.length}`;
     const items = Array.from({ length: value.length }, (_, i) => (i in value ? serialize(value[i], depth + 1) : 'h'));
     return `a[${items.join(';')}]`;
   }
@@ -1238,6 +1597,19 @@ function serialize(value, depth) {
   return `o${prototype}{${properties.join(';')}}`;
 }
 
+// The builtin objects as they were, for what a builtin function that another one calls adds to them
+// (`[1].some([].push, Math)`): in ESLint it stays for every expression after it (static_value.v).
+const builtinKeys = builtinObjects
+  .map(object => [object, Reflect.ownKeys(object)])
+  .filter(([object, keys]) => typeof object !== 'function' || keys.length > 2);
+function restoreBuiltins() {
+  for (const [object, keys] of builtinKeys) {
+    const now = Reflect.ownKeys(object);
+    if (now.length === keys.length) continue;
+    for (const key of now) if (!keys.includes(key)) delete object[key];
+  }
+}
+
 function probe() {
   const { Linter } = reference('eslint');
   const parser = reference('@typescript-eslint/parser');
@@ -1250,6 +1622,7 @@ function probe() {
         ExpressionStatement(node) {
           const result = getStaticValue(node.expression, globalScope);
           found.push({ line: node.loc.start.line, value: result == null ? 'NULL' : serialize(result.value, 0) });
+          restoreBuiltins();
         },
       };
     },
@@ -1265,32 +1638,55 @@ function probe() {
   return found;
 }
 
-if (process.argv[2] === '--probe') {
-  process.stdout.write(JSON.stringify(probe()));
+if (isProbe) {
+  fs.writeFileSync(process.argv[4], JSON.stringify(probe()));
+  // Array.fromAsync as a callback gives promises that nobody waits for: their steps would go on
+  // (for ever, on an array-like without an end) and what they reject would be an error.
+  process.exit(0);
 } else {
+  // Time zones with what the rules of a zone can have: none, an offset with minutes and seconds,
+  // daylight saving time of the north, of the south, of half an hour and below the standard time
+  // (Europe/Dublin), and a day that does not exist (Pacific/Apia).
   const environments = [
     { TZ: 'UTC', LC_ALL: 'C' },
-    { TZ: 'Asia/Kolkata', LC_ALL: 'es_MX.UTF-8' },
-    { TZ: 'America/St_Johns', LC_ALL: 'ja_JP.UTF-8' },
+    { TZ: 'Asia/Kolkata', LC_ALL: 'C' },
+    { TZ: 'America/St_Johns', LC_ALL: 'C' },
+    { TZ: 'America/New_York', LC_ALL: 'C' },
+    { TZ: 'Europe/Dublin', LC_ALL: 'C' },
+    { TZ: 'Australia/Lord_Howe', LC_ALL: 'C' },
+    { TZ: 'Pacific/Apia', LC_ALL: 'C' },
   ];
-  const runs = environments.map(env =>
-    JSON.parse(
-      execFileSync(process.execPath, [import.meta.filename, '--probe'], {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'static-value-'));
+  const sourceFile = path.join(folder, 'cases.ts');
+  fs.writeFileSync(sourceFile, source);
+  const run = promisify(execFile);
+  // As many at once as processors, and three at most: each takes 600 MB.
+  const runs = [];
+  const waiting = [...environments.entries()];
+  const work = async () => {
+    for (let next = waiting.shift(); next; next = waiting.shift()) {
+      const [i, env] = next;
+      const valuesFile = path.join(folder, `values-${i}.json`);
+      await run(process.execPath, [import.meta.filename, '--probe', sourceFile, valuesFile], {
         env: { ...process.env, LANG: env.LC_ALL, ...env },
-        maxBuffer: 1 << 28,
         encoding: 'utf8',
-      }),
-    ),
-  );
+      }).catch(error => {
+        throw new Error(error.stderr.slice(0, 2000));
+      });
+      runs[i] = JSON.parse(fs.readFileSync(valuesFile, 'utf8'));
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(3, os.availableParallelism()) }, work));
+  fs.rmSync(folder, { recursive: true });
   const [first] = runs;
-  let dependent = 0;
+  const environmentValues = [];
   const lines = first.map((entry, i) => {
     for (const run of runs) {
       if (run.length !== first.length || run[i].line !== entry.line) throw new Error('the runs do not have the same statements');
     }
     if (runs.every(run => run[i].value === entry.value)) return entry;
-    dependent++;
-    return { line: entry.line, value: 'ENV' };
+    environmentValues.push(runs.map(run => run[i].value));
+    return { line: entry.line, value: environmentValues.length - 1 };
   });
   const sourceLines = source.split('\n');
   const firstCase = allDeclarations.split('\n').length;
@@ -1306,11 +1702,13 @@ if (process.argv[2] === '--probe') {
     callAllowed: callAllowedNames,
     callPassThrough: callPassThroughNames,
     // The expression statements, in order: the ones of the declarations (their lines), then one
-    // per line from `firstCase`. The value of each, and the limit each was written under ('' for
-    // none) as runs: a count and the limit.
+    // per line from `firstCase`. The value of each, or the line of environmentValues with the one
+    // it has in each environment, and the limit each was written under ('' for none) as runs: a
+    // count and the limit.
     declarationLines: lines.filter(entry => entry.line < firstCase).map(entry => entry.line),
     firstCase,
     values: lines.map(entry => entry.value),
+    environmentValues,
     tags: tagRuns(lines.map(entry => tagOfLine.get(entry.line) ?? '')),
   };
   const caseLines = lines.filter(entry => entry.line >= firstCase);
@@ -1324,7 +1722,7 @@ if (process.argv[2] === '--probe') {
       throw new Error(`(${code}) is ${isStatic ? 'not ' : ''}static in eslint-utils ${declared}`);
     }
   }
-  fs.writeFileSync(path.join(root, 'tests/static_value_cases.json'), `${JSON.stringify(output)}\n`);
+  fs.writeFileSync(random ? process.argv[5] : path.join(root, 'tests/static_value_cases.json'), `${JSON.stringify(output)}\n`);
   const nulls = lines.filter(entry => entry.value === 'NULL').length;
-  console.error(`${lines.length} statements of ${sourceLines.length} lines: ${nulls} not static, ${dependent} that depend on the environment`);
+  console.error(`${lines.length} statements of ${sourceLines.length} lines: ${nulls} not static, ${environmentValues.length} that depend on the environment`);
 }

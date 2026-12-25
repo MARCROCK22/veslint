@@ -4,8 +4,7 @@ module jsregexp
 // set of code points and of strings that are not one code point; ignoring case, every operand gets
 // the code points of the case classes of its members before the operations, which gives the same as
 // MaybeSimpleCaseFolding of the specification. V8, which this follows, does not do it for `\p{ASCII}`
-// nor for the strings of one character of `\q{…}`, which it only folds. There is no data for the
-// properties of strings (`\p{RGI_Emoji}`): compiling a pattern with one fails.
+// nor for the strings of one character of `\q{…}`, which it only folds.
 
 struct RxClassSet {
 mut:
@@ -71,6 +70,13 @@ fn (mut p RxParser) class_v_operand() !RxClassOperand {
 	}
 	e := p.peek(0)
 	p.pos++
+	if e == `p` {
+		if set := p.string_property() {
+			return RxClassOperand{
+				set: set
+			}
+		}
+	}
 	is_set, ranges := p.class_escape(e)!
 	if is_set {
 		return RxClassOperand{
@@ -131,6 +137,38 @@ fn (mut p RxParser) class_v_strings() RxClassSet {
 	return set
 }
 
+// string_property reads the `{…}` of `\p{…}` when the property is one of strings, which only the `v`
+// mode has (`\p{RGI_Emoji}`).
+fn (mut p RxParser) string_property() ?RxClassSet {
+	mut end := p.pos + 1
+	for end < p.src.len && p.src[end] != `}` {
+		end++
+	}
+	if !p.sets || end >= p.src.len {
+		return none
+	}
+	name := rx_text(p.src[p.pos + 1..end])
+	if name !in regexp_string_properties {
+		return none
+	}
+	p.pos = end + 1
+	mut set := RxClassSet{}
+	for line in regexp_emoji_data.split('\n') {
+		fields := line.split('|')
+		if name != 'RGI_Emoji' && name != fields[0] {
+			continue
+		}
+		for point in fields[1].fields() {
+			set.ranges << u32(point.parse_uint(16, 32) or { 0 })
+		}
+		for text in fields[2].fields() {
+			set.strings << text.runes().map(u32(it))
+		}
+	}
+	set.ranges = p.closed(set.ranges)
+	return set
+}
+
 fn (p &RxParser) has_string(set RxClassSet, text []u32) bool {
 	if !p.icase {
 		return set.strings.any(it == text)
@@ -164,15 +202,8 @@ fn (p &RxParser) class_v_node(set RxClassSet) RxNode {
 	if set.strings.len == 0 {
 		return points
 	}
-	mut texts := set.strings.filter(it.len > 0)
-	texts.sort(a.len > b.len)
-	mut alternatives := []RxNode{}
-	for text in texts {
-		alternatives << RxNode{
-			kind:     .seq_
-			children: text.map(p.char_node(it))
-		}
-	}
+	texts := set.strings.filter(it.len > 0)
+	mut alternatives := p.strings_nodes(texts, 0)
 	alternatives << points
 	if texts.len < set.strings.len {
 		alternatives << RxNode{
@@ -183,4 +214,32 @@ fn (p &RxParser) class_v_node(set RxClassSet) RxNode {
 		kind:     .alt_
 		children: alternatives
 	}
+}
+
+// strings_nodes are the alternatives for strings that are the same one before `at`: one for each
+// character that is next, and then the end of a string.
+fn (p &RxParser) strings_nodes(texts [][]u32, at int) []RxNode {
+	mut next := map[u32][][]u32{}
+	for text in texts {
+		if at < text.len {
+			next[text[at]] << text
+		}
+	}
+	mut out := []RxNode{}
+	for c, group in next {
+		rest := p.strings_nodes(group, at + 1)
+		out << RxNode{
+			kind:     .seq_
+			children: [p.char_node(c), RxNode{
+				kind:     .alt_
+				children: rest
+			}]
+		}
+	}
+	if texts.any(it.len == at) {
+		out << RxNode{
+			kind: .empty
+		}
+	}
+	return out
 }

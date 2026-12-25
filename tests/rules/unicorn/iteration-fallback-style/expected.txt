@@ -34,5 +34,6 @@ tests/rules/unicorn/iteration-fallback-style/guard/cases.ts:2:26	unicorn/iterati
 tests/rules/unicorn/iteration-fallback-style/svelte/cases.svelte:3:30	unicorn/iteration-fallback-style	preferGuard	Prefer an `if` guard over the empty array fallback.
 tests/rules/unicorn/iteration-fallback-style/svelte/cases.svelte:12:28	unicorn/iteration-fallback-style	preferGuard	Prefer an `if` guard over the empty array fallback.
 tests/rules/unicorn/iteration-fallback-style/svelte/cases.svelte:23:51	unicorn/iteration-fallback-style	preferGuard	Prefer an `if` guard over the empty array fallback.
+tests/rules/unicorn/iteration-fallback-style/vue-lines/cases.vue:9:33	unicorn/iteration-fallback-style	preferGuard	Prefer an `if` guard over the empty array fallback.
 tests/rules/unicorn/iteration-fallback-style/vue/cases.vue:3:28	unicorn/iteration-fallback-style	preferGuard	Prefer an `if` guard over the empty array fallback.
 tests/rules/unicorn/iteration-fallback-style/vue/cases.vue:11:26	unicorn/iteration-fallback-style	preferGuard	Prefer an `if` guard over the empty array fallback.

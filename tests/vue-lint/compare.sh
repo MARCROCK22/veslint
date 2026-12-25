@@ -5,9 +5,8 @@
 # veslint, compared finding by finding: position, rule, messageId, message, fix, suggestions and
 # end (`--fixes` lines). The corpus (tests/vue-lint/corpus.py, written to WORK, build/vue-lint by
 # default) is the SFCs of the tests of eslint-plugin-vue (tests/rules/vue/*/upstream.json; the
-# JavaScript scripts with lang="ts" added) and tests/vue-lint/fixtures. A file ESLint cannot parse
-# (vue-eslint-parser throws for a script with syntax errors), or that a rule throws on, is not
-# compared. The differences must be those of tests/vue-lint/known.txt, which says why.
+# JavaScript scripts with lang="ts" added) and tests/vue-lint/fixtures. A rule that throws on a
+# file is not compared there. The differences must be those of tests/vue-lint/known.txt, which says why.
 #
 #   tests/vue-lint/compare.sh                    # the project service
 #   VUE_LINT_PROJECT=1 tests/vue-lint/compare.sh # parserOptions.project, on the groups only (a
@@ -15,6 +14,9 @@
 #                                                # memory for typescript-eslint): known-project.txt
 #   VUE_LINT_CORPUS=rules tests/vue-lint/compare.sh # the TypeScript cases of every rule, each as
 #                                                # the script of an SFC: known-rules.txt
+#   VUE_LINT_CORPUS=globals tests/vue-lint/compare.sh # the SFCs whose scripts are not modules, many in
+#                                                # each project, which see the names of the others
+#                                                # (components.v): known-globals.txt
 #   JOBS=2 tests/vue-lint/compare.sh /some/dir   # ESLint in 2 processes, the corpus in /some/dir
 #
 # ESLint's lines are kept in WORK under a key of the corpus, the configuration, the versions and
@@ -39,6 +41,8 @@ if [[ ${VUE_LINT_PROJECT:-} == 1 ]]; then
 	KNOWN=$ROOT/tests/vue-lint/known-project.txt
 elif [[ ${VUE_LINT_CORPUS:-} == rules ]]; then
 	KNOWN=$ROOT/tests/vue-lint/known-rules.txt
+elif [[ ${VUE_LINT_CORPUS:-} == globals ]]; then
+	KNOWN=$ROOT/tests/vue-lint/known-globals.txt
 fi
 for needed in "$ESLINT_PACKAGE" build/upstream/vue-deps/node_modules/vue-eslint-parser build/upstream/seyfert/node_modules; do
 	[[ -e $needed ]] || { echo "missing $needed (see the header of $0)" >&2; exit 2; }
@@ -51,7 +55,7 @@ mapfile -t groups < <(cd "$WORK" && ls -d g[0-9][0-9])
 alone=()
 [[ $mode == project ]] || mapfile -t alone < <(cd "$WORK" && ls -d s[0-9][0-9][0-9][0-9] 2> /dev/null)
 veslint_files=('g[0-9][0-9]/src/*.vue')
-[[ $mode == project ]] || veslint_files+=('s[0-9][0-9][0-9][0-9]/src/*.vue')
+[[ ${#alone[@]} -eq 0 ]] || veslint_files+=('s[0-9][0-9][0-9][0-9]/src/*.vue')
 jobs_files=()
 for g in "${groups[@]}"; do
 	jobs_files+=("$g/src/*.vue")
@@ -104,30 +108,34 @@ def read(name):
 def path_of(line):
     return line.split('\t', 1)[0].rsplit(':', 2)[0]
 eslint, veslint = read(sys.argv[1]), read(sys.argv[2])
+# The rules that threw on each file.
 skipped = {}
 for line in eslint:
     fields = line.split('\t')
-    if fields[1] in ('eslint', 'crash') and fields[2] == 'fatal':
-        skipped[path_of(line)] = fields
-eslint = [l for l in eslint if path_of(l) not in skipped]
-veslint = [l for l in veslint if path_of(l) not in skipped]
+    if fields[1] == 'crash':
+        skipped[path_of(line), fields[3].split(':')[0]] = fields[3]
+def compared(line):
+    rule = line.split('\t')[1]
+    return rule != 'crash' and (path_of(line), rule) not in skipped and (path_of(line), 'unknown') not in skipped
+eslint = [l for l in eslint if compared(l)]
+veslint = [l for l in veslint if compared(l)]
 e, v = collections.Counter(eslint), collections.Counter(veslint)
 with open(sys.argv[3], 'w', encoding='utf-8') as out:
-    for path in sorted(skipped):
-        out.write(f'not compared\t{path}\t{skipped[path][1]}\t{skipped[path][3]}\n')
+    for path, rule in sorted(skipped):
+        out.write(f'not compared\t{path}\tcrash\t{skipped[path, rule]}\n')
     for line in sorted((e - v).elements()):
         out.write('only eslint\t' + line + '\n')
     for line in sorted((v - e).elements()):
         out.write('only veslint\t' + line + '\n')
 files = {path_of(l) for l in eslint + veslint}
-print(f'{len(eslint)} ESLint findings, {len(veslint)} of veslint, {sum((e & v).values())} identical, in {len(files)} files ({len(skipped)} files not compared)')
+print(f'{len(eslint)} ESLint findings, {len(veslint)} of veslint, {sum((e & v).values())} identical, in {len(files)} files ({len(skipped)} times a rule of ESLint throws)')
 PY
 if [[ ! -f $KNOWN ]]; then
 	: > "$KNOWN"
 fi
 # known.txt has the differences, in groups after `#` lines that say why (compared sorted).
 if diff -u <(grep -v '^#' "$KNOWN" | LC_ALL=C sort) <(LC_ALL=C sort "$WORK/diff.txt") > "$WORK/known.diff"; then
-	echo "ok     every rule on $count SFCs ($mode): $(grep -v '^#' "$KNOWN" | grep -vc '^not compared') known differences, $(grep -c '^not compared' "$KNOWN") files not compared"
+	echo "ok     every rule on $count SFCs ($mode): $(grep -v '^#' "$KNOWN" | grep -vc '^not compared') known differences, $(grep -c '^not compared' "$KNOWN") times a rule of ESLint throws"
 else
 	echo "FAIL   the differences are not those of ${KNOWN#"$ROOT"/} (see $WORK/known.diff)"
 	head -n 400 "$WORK/known.diff"

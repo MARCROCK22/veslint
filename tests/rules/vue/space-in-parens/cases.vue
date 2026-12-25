@@ -13,5 +13,11 @@ console.log( 1 )
 <style>
 .a {
   width: v-bind("fn( w )");
+  height: v-bind( height );
+  color: v-bind( "color" );
+  margin: v-bind( /* the margin */ margin);
+  padding: v-bind(
+    padding );
+  top: v-bind(top);
 }
 </style>

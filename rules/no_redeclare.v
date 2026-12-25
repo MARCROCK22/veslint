@@ -81,6 +81,7 @@ fn (mut c Checker) lint_no_redeclare(root C.vt_node, abs_path string, mut stats 
 				findings << Finding{
 					stmt:       c.position_range(d.start, d.end)
 					message_id: if d.kind == first.kind { 'redeclared' } else { detail }
+					text_loc:   d.kind == 'comment'
 					data:       {
 						'id': tree.variables[v].name
 					}

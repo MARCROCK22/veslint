@@ -633,6 +633,9 @@ fn (c &Checker) sks_verify_import_attributes(ctx SksCtx, node int, mut findings 
 // sks_adjusted_column ports adjustedColumn: the graphemes from the start of the line to the
 // offset.
 fn (c &Checker) sks_adjusted_column(offset int) int {
+	if c.is_vue() {
+		return sty_string_length(c.parser_line_before(offset))
+	}
 	mut start := offset
 	for start > 0 {
 		b := c.src[start - 1]

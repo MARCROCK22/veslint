@@ -77,16 +77,24 @@ fn rea_line_start(t &estree.EsTree, offset int) int {
 
 // rea_line_text is sourceCode.lines[line - 1], without its line break.
 fn rea_line_text(t &estree.EsTree, line int) string {
-	start := t.line_starts[line - 1]
-	mut end := if line < t.line_starts.len { t.line_starts[line] } else { t.src.len }
+	starts := if t.text_lines.len > 0 { t.text_lines } else { t.line_starts }
+	start := starts[line - 1]
+	mut end := if line < starts.len { starts[line] } else { t.src.len }
 	text := t.src[start..end]
 	for line_break in ['\r\n', '\n', '\r', ' ', ' '] {
-		if line < t.line_starts.len && text.ends_with(line_break) {
+		if line < starts.len && text.ends_with(line_break) {
 			end -= line_break.len
 			break
 		}
 	}
 	return t.src[start..end]
+}
+
+// rea_line_before is `sourceCode.lines[line - 1].slice(0, column)` for the place of a node.
+fn rea_line_before(t &estree.EsTree, offset int) string {
+	line, column := t.line_column(offset)
+	units := utf16_units(rea_line_text(t, line))
+	return utf16_to_string(units[..if column < units.len { column } else { units.len }])
 }
 
 // rea_is_blank is `/^\s*$/.test(text)`.

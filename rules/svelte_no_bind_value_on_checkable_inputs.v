@@ -111,7 +111,7 @@ fn (mut c Checker) snbvci_static_string(root C.vt_node, abs_path string, expr in
 		if n.start == start && n.end == end && n.typ == e.typ {
 			value := c.un_static_value(t, k)
 			if value.found && value.value.kind == .string_ {
-				return stv_units_string(value.value.units)
+				return js_string_text(value.value)
 			}
 			return none
 		}

@@ -40,6 +40,7 @@ fn (mut c Checker) lint_unicorn_no_unreadable_iife(root C.vt_node, abs_path stri
 		findings << Finding{
 			stmt:        c.position_range(start, end)
 			message_id:  'no-unreadable-iife'
+			text_loc:    true
 			suggestions: suggestions
 		}
 	}

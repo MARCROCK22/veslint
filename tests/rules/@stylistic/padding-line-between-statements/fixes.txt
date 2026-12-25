@@ -388,3 +388,6 @@ tests/rules/@stylistic/padding-line-between-statements/types/cases.ts:110:1	@sty
 tests/rules/@stylistic/padding-line-between-statements/types/cases.ts:113:1	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	1283	1283	\n	end	113	19
 tests/rules/@stylistic/padding-line-between-statements/using-declarations/cases.ts:5:3	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	68	68	\n	end	5	6
 tests/rules/@stylistic/padding-line-between-statements/using-declarations/cases.ts:7:3	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	94	94	\n	end	7	14
+tests/rules/@stylistic/padding-line-between-statements/vue-lines/cases.vue:5:3	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	73	73	\n	end	5	12
+tests/rules/@stylistic/padding-line-between-statements/vue-lines/cases.vue:7:1	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	87	87	\n	end	7	12
+tests/rules/@stylistic/padding-line-between-statements/vue-lines/cases.vue:11:3	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	158	158	\n	end	11	12

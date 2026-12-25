@@ -20,8 +20,8 @@ tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:44:17	@ty
 tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:45:10	@typescript-eslint/no-redundant-type-constituents	literalOverridden	16 is overridden by number in this union type.	end	45	14
 tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:45:17	@typescript-eslint/no-redundant-type-constituents	literalOverridden	1.5 is overridden by number in this union type.	end	45	21
 tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:46:10	@typescript-eslint/no-redundant-type-constituents	literalOverridden	"a\\"b" is overridden by string in this union type.	end	46	15
-tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:47:11	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	47	23
 tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:47:11	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	47	14
+tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:47:11	@typescript-eslint/no-redundant-type-constituents	overrides	'any' overrides all other types in this union type.	end	47	23
 tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:48:11	@typescript-eslint/no-redundant-type-constituents	literalOverridden	"a" is overridden by string in this union type.	end	48	18
 tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:48:11	@typescript-eslint/no-redundant-type-constituents	literalOverridden	1 is overridden by number in this union type.	end	48	18
 tests/rules/@typescript-eslint/no-redundant-type-constituents/cases.ts:49:11	@typescript-eslint/no-redundant-type-constituents	literalOverridden	"a" | "b" is overridden by string in this union type.	end	49	19

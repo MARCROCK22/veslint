@@ -19,8 +19,8 @@ tests/rules/unicorn/max-nested-calls/cases.ts:19:8	unicorn/max-nested-calls	max-
 tests/rules/unicorn/max-nested-calls/cases.ts:19:20	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 3.	end	19	24
 tests/rules/unicorn/max-nested-calls/cases.ts:20:10	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 3.	end	20	14
 tests/rules/unicorn/max-nested-calls/cases.ts:22:7	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 3.	end	22	11
-tests/rules/unicorn/max-nested-calls/cases.ts:23:7	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 3.	end	23	11
 tests/rules/unicorn/max-nested-calls/cases.ts:23:7	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 3.	end	23	13
+tests/rules/unicorn/max-nested-calls/cases.ts:23:7	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 3.	end	23	11
 tests/rules/unicorn/max-nested-calls/cases.ts:29:19	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 3.	end	29	23
 tests/rules/unicorn/max-nested-calls/cases.ts:30:34	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 3.	end	30	38
 tests/rules/unicorn/max-nested-calls/cases.ts:32:40	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 3.	end	32	44
@@ -39,8 +39,8 @@ tests/rules/unicorn/max-nested-calls/max/cases.ts:9:11	unicorn/max-nested-calls	
 tests/rules/unicorn/max-nested-calls/max/cases.ts:10:7	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 1.	end	10	14
 tests/rules/unicorn/max-nested-calls/max/cases.ts:11:3	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 1.	end	11	6
 tests/rules/unicorn/max-nested-calls/max/cases.ts:11:10	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 1.	end	11	13
-tests/rules/unicorn/max-nested-calls/max/cases.ts:12:3	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 1.	end	12	9
 tests/rules/unicorn/max-nested-calls/max/cases.ts:12:3	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 1.	end	12	16
+tests/rules/unicorn/max-nested-calls/max/cases.ts:12:3	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 1.	end	12	9
 tests/rules/unicorn/max-nested-calls/max/cases.ts:12:5	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 1.	end	12	8
 tests/rules/unicorn/max-nested-calls/max/cases.ts:12:12	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 1.	end	12	15
 tests/rules/unicorn/max-nested-calls/svelte/cases.svelte:2:43	unicorn/max-nested-calls	max-nested-calls	Call is nested too deeply. Maximum allowed is 3.	end	2	52

@@ -113,7 +113,10 @@ fn (c &Checker) rus_html_attribute_problems(ctx RusContext, name string, raw str
 			if finding := c.rus_url_problem(ctx, c.position_range(at, at + candidate.value.len),
 				candidate.value, at, rus_test_url_bases)
 			{
-				out << finding
+				out << Finding{
+					...finding
+					text_loc: true
+				}
 			}
 		}
 		return out
@@ -135,7 +138,10 @@ fn (c &Checker) rus_html_attribute_problems(ctx RusContext, name string, raw str
 	if finding := c.rus_url_problem(ctx, c.position_range(at, at + value.len), url, at,
 		rus_test_url_bases)
 	{
-		out << finding
+		out << Finding{
+			...finding
+			text_loc: true
+		}
 	}
 	return out
 }
@@ -355,7 +361,7 @@ fn (mut c Checker) rus_url_call(root C.vt_node, ctx RusContext, t &estree.EsTree
 	base := c.unb_static_value_if_no_side_effects(root, t, args[1])
 	bases := if b := base {
 		if b.value.kind == .string_ {
-			[stv_units_string(b.value.units)]
+			[js_string_text(b.value)]
 		} else {
 			rus_test_url_bases
 		}

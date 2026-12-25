@@ -1,0 +1,24 @@
+first src/A.vue src/B.vue src/C.vue src/D.vue src/z.ts
+first-svelte src/A.svelte src/B.svelte src/C.svelte src/D.svelte src/z.ts
+first2 src/E.vue src/F.vue src/G.vue src/H.vue src/z.ts
+first2 src/F.vue
+fix src/A.vue src/B.vue src/C.vue src/D.vue src/z.ts
+fix src/B.vue
+force src/A.vue src/B.vue src/z.ts
+include src/A.vue src/B.vue src/a.ts src/z.ts
+include2 src/A.vue src/B.vue src/a.ts src/z.ts
+inline src/A.vue src/B.vue src/C.vue src/D.vue
+junk src/A.vue src/B.vue src/C.vue src/D.vue src/x.ts
+last src/A.vue src/B.vue src/z.ts
+mix src/a.ts src/b.vue src/c.ts src/sub/d.vue src/sub/e.ts src/z.vue
+onlyts src/y.ts src/z.ts
+props src/A.vue src/B.vue src/C.vue src/D.vue src/z.ts
+props src/B.vue
+same src/A.vue src/B.vue src/C.vue src/main.ts src/mod.ts
+same src/C.vue
+same src/main.ts
+same-svelte src/A.svelte src/B.svelte src/C.svelte src/main.ts src/mod.ts
+same-svelte src/B.svelte
+template src/A.vue src/B.vue src/C.vue src/main.ts
+unlinted src/A.vue src/B.vue src/z.ts
+unlinted-svelte src/A.svelte src/B.svelte src/z.ts

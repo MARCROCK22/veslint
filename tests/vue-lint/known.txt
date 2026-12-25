@@ -1,22 +1,13 @@
 # Differences of tests/vue-lint/compare.sh (the project service): ESLint 10.17.0 + vue-eslint-parser
 # 10.5.1 + typescript-eslint 8.77.0 against veslint, with every rule, on the SFCs of the tests of
 # eslint-plugin-vue and tests/vue-lint/fixtures. None is a difference of the Vue integration: each
-# is one veslint has on a .ts file too, or one of the TypeScript compilers.
+# is one of the TypeScript compilers, or a file on which a rule of ESLint throws.
 #
-# The script has a TypeScript syntax error: vue-eslint-parser throws it, and ESLint lints nothing.
-# Or a rule of ESLint throws on the file: eslint-plugin-vue's no-restricted-component-names reads the
-# `type` of the first argument of a `defineOptions()` without one (an upstream bug).
-not compared	g00/src/fixture_type-export.vue	eslint	Parsing error: ',' expected.
-not compared	g04/src/fixture_type-export-only.vue	eslint	Parsing error: ')' expected.
-not compared	g14/src/fixture_syntax-error-script.vue	eslint	Parsing error: Property destructuring pattern expected.
-not compared	g14/src/fixture_syntax-error-setup.vue	eslint	Parsing error: Variable declaration expected.
-not compared	s0087/src/fixture_syntax-error.vue	eslint	Parsing error: Variable declaration expected.
-not compared	s0089/src/fixture_tsx-jsx.vue	eslint	Parsing error: '>' expected.
-not compared	s0712/src/no-undef-components_i6.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
-not compared	s1288/src/script-indent_v233.vue	eslint	Parsing error: Expression expected.
-not compared	s1350/src/script-indent_v54.vue	eslint	Parsing error: Type expected.
-not compared	s1407/src/valid-define-options_i2.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
-not compared	s1408/src/valid-define-options_i3.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
+# eslint-plugin-vue's no-restricted-component-names throws: it reads the `type` of the first argument
+# of a `defineOptions()` without one (an upstream bug).
+not compared	s0713/src/no-undef-components_i6.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
+not compared	s1408/src/valid-define-options_i2.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
+not compared	s1409/src/valid-define-options_i3.vue	crash	vue/no-restricted-component-names: Cannot read properties of undefined (reading 'type')
 #
 # A variable of a method of an object literal with a property of `this` that does not exist: the checker
 # of either TypeScript gives it the error type or `any` according to which node a rule asks the type of

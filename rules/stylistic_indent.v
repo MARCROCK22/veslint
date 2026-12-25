@@ -2490,7 +2490,11 @@ fn (mut s StiState) jsx_text(node int, mut findings []Finding) {
 		return
 	}
 	parent_start := t.nodes[parent].start
-	parent_text := s.src[s.line_starts[s.line_of(parent_start) - 1]..parent_start]
+	parent_text := if t.text_lines.len > 0 {
+		rea_line_before(t, parent_start)
+	} else {
+		s.src[s.line_starts[s.line_of(parent_start) - 1]..parent_start]
+	}
 	mut parent_indent := 0
 	for parent_indent < parent_text.len && parent_text[parent_indent] == s.indent_char[0] {
 		parent_indent++

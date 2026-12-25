@@ -296,9 +296,9 @@ fn (c &Checker) vnuf_define_options_fix(t &estree.EsTree, call int) []Fix {
 	}
 	start := t.nodes[statement].start
 	mut remove_start := start
-	// The text of its line before it (lines broken by LF, as vue-eslint-parser counts them).
+	// The white space before it on its line, which starts after a LF for vue-eslint-parser.
 	line_start := c.src[..start].last_index_u8(`\n`) + 1
-	if js_trim(c.src[line_start..start]) == '' {
+	if js_trim(c.parser_line_before(start)) == '' {
 		remove_start = line_start
 	}
 	options := c.src[t.nodes[args[0]].start..t.nodes[args[0]].end]

@@ -45,7 +45,7 @@ fn (mut c Checker) lint_unicorn_no_conflicting_constraints(root C.vt_node, abs_p
 				if value.kind != .string_ {
 					continue
 				}
-				typ = unweb_js_lower(stv_units_string(value.units))
+				typ = unweb_js_lower(js_string_text(value))
 			}
 			is_length = typ == '' || typ in uncco_text_input_types
 			if !is_length && typ !in ['number', 'range'] {

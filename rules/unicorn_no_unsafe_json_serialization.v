@@ -61,7 +61,7 @@ fn (mut c Checker) lint_unicorn_no_unsafe_json_serialization(root C.vt_node, abs
 			}
 			if replacer.value.kind == .array_ {
 				has_names = true
-				for element in replacer.value.elements {
+				for element in js_elements(replacer.value) {
 					if element.kind in [.string_, .number_] {
 						kept << js_any_string_value(element) or { continue }
 					}

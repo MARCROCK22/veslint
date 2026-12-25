@@ -44,10 +44,10 @@ struct RxCgRef {
 }
 
 struct RxCgCtx {
-	flags       RxFlags
-	count       int
-	strict      bool
-	abs_path    string
+	flags    RxFlags
+	count    int
+	strict   bool
+	abs_path string
 }
 
 // The methods of WELL_KNOWN_ARRAY_METHODS: their element parameters and what they give.
@@ -332,7 +332,7 @@ fn (mut c Checker) rxcg_for_string_replace(root C.vt_node, t &estree.EsTree, cal
 		}
 		// verifyForReplaceReplacement: the replacement string's characters (code points).
 		mut chars := []RxStrToken{}
-		for r in regexpp.utf16_to_wtf8(evaluated.value.units).runes() {
+		for r in regexpp.utf16_to_wtf8(js_units(evaluated.value)).runes() {
 			chars << RxStrToken{
 				value: rx_from_code_point(u32(r))
 			}
@@ -384,8 +384,7 @@ fn (mut c Checker) rxcg_for_string_match_all(root C.vt_node, t &estree.EsTree, c
 				method_call := rxcg_call_of_callee(t, iteration_ref.node)
 				if method_call >= 0 {
 					for cg_ref in c.rxcg_for_array_method_of_match_all(root, t, method_call,
-						iteration_ref.name, argument, ctx)
-					{
+						iteration_ref.name, argument, ctx) {
 						use_ret = true
 						out << cg_ref
 						if cg_ref.typ == .unknown_ref {

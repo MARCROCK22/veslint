@@ -1,0 +1,1 @@
+{"rules": {"unicorn/filename-case": "error", "vue/comment-directive": "error", "@stylistic/eol-last": "error", "vue/no-v-html": "error", "no-var": "error"}}

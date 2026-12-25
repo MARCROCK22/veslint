@@ -144,6 +144,7 @@ mut:
 	analyses map[int]&regexp_ast.Analysis
 	// The identifiers rx_static_value is following, each in the value of the one before.
 	evaluating []int
+	values     map[int]StaticValue // rx_static_value of the constants, by their initializers
 }
 
 // rx_regexps are the regular expressions of the file, in the order the shared visitor of
@@ -404,7 +405,7 @@ fn (mut c Checker) rx_pattern_source_from_expression(root C.vt_node, t &estree.E
 		}
 		if flat.len == 1 && static_value.value.kind == .regexp_ {
 			// A reference to something that is a RegExp object, not owned.
-			source := static_value.value.regexp.source
+			source := js_regexp(static_value.value).source
 			return RxPatternSource{
 				node:             part
 				value:            source
@@ -416,7 +417,7 @@ fn (mut c Checker) rx_pattern_source_from_expression(root C.vt_node, t &estree.E
 				}]
 				has_regexp_value: true
 				regexp_source:    source
-				regexp_flags:     static_value.value.regexp.flags
+				regexp_flags:     js_regexp(static_value.value).flags
 			}
 		}
 		if static_value.value.kind != .string_ {
@@ -424,11 +425,11 @@ fn (mut c Checker) rx_pattern_source_from_expression(root C.vt_node, t &estree.E
 		}
 		items << RxSegment{
 			node:  part
-			value: static_value.value.units
+			value: js_units(static_value.value)
 			start: value.len
-			end:   value.len + static_value.value.units.len
+			end:   value.len + js_string_length(static_value.value)
 		}
-		value << static_value.value.units
+		value << js_units(static_value.value)
 	}
 	return RxPatternSource{
 		node:     e

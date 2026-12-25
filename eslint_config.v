@@ -380,6 +380,13 @@ const readSettings = async given => {
   }
   return settings;
 };
+const templateTokenizerName = tokenizer => {
+  const pug = 'vue-eslint-parser-template-tokenizer-pug';
+  const file =
+    typeof tokenizer === 'function' ? Object.keys(require.cache).find(key => require.cache[key]?.exports === tokenizer) : String(tokenizer);
+  if (file?.split(/[\\\\/]/).includes(pug)) return pug;
+  return typeof tokenizer === 'function' ? tokenizer.name || 'a class' : file;
+};
 // The configurations ESLint loads, each a ConfigArray, to know the languages they have.
 const configArrays = [];
 try {
@@ -672,10 +679,12 @@ for (const file of files) {
         if (given.projectService[name] !== undefined) parserOptions.projectService[name] = given.projectService[name];
       }
     }
-    if (given.extraFileExtensions?.length) parserOptions.extraFileExtensions = given.extraFileExtensions;
     if (given.programs != null) parserOptions.programs = true;
     if (given.disallowAutomaticSingleRunInference) parserOptions.disallowAutomaticSingleRunInference = true;
   }
+  // The program has the files with these extensions, and typescript-estree takes no program of a
+  // single run for a file of the project service then.
+  if ((service || given.project) && given.extraFileExtensions?.length) parserOptions.extraFileExtensions = given.extraFileExtensions;
   for (const name of ['sourceType', 'lib', 'jsxPragma', 'jsxFragmentName', 'isolatedDeclarations']) {
     if (given[name] !== undefined) parserOptions[name] = given[name];
   }
@@ -690,6 +699,14 @@ for (const file of files) {
     try {
       parserOptions[name] = JSON.parse(JSON.stringify(given[name]) ?? '{}');
     } catch {}
+  }
+  // The template tokenizers of vue-eslint-parser, one for each `lang`: the module of each one, by its
+  // package when it is the one veslint has (vue/pug.v), or the name of its class.
+  if (given.templateTokenizer && typeof given.templateTokenizer === 'object') {
+    parserOptions.templateTokenizer = {};
+    for (const [lang, tokenizer] of Object.entries(given.templateTokenizer)) {
+      if (tokenizer) parserOptions.templateTokenizer[lang] = templateTokenizerName(tokenizer);
+    }
   }
   // What eslint-plugin-import-x reads other modules with: the parser of the file, and the paths from
   // where it looks for the tsconfig.json of `esModuleInterop` (getTsconfigWithContext of
@@ -833,6 +850,8 @@ struct ConfigEntry {
 	// The tsconfig files `parserOptions.project` names (absolute paths), of which a file takes the
 	// first one that has it; empty for the closest tsconfig of each file.
 	projects []string
+	// The extraFileExtensions of the parser: the program has the files with them.
+	extra_extensions []string
 	// The shared settings of the configuration (`settings`), which rules read.
 	settings map[string]json2.Any
 	// Where typescript-eslint gets the types (projects.v), its options of the project service and
@@ -973,6 +992,20 @@ fn uses_project_programs(config map[string]json2.Any) bool {
 		return false
 	}
 	return js_truthy(options['project'] or { json2.Any(false) }) || 'programs' in options
+}
+
+// extra_extensions_of are the extraFileExtensions of the parser options of a configuration.
+fn extra_extensions_of(config map[string]json2.Any) []string {
+	language := config['languageOptions'] or { return [] }
+	if language !is map[string]json2.Any {
+		return []
+	}
+	parser := language.as_map()['parserOptions'] or { return [] }
+	if parser !is map[string]json2.Any {
+		return []
+	}
+	extensions := parser.as_map()['extraFileExtensions'] or { return [] }
+	return if extensions is []json2.Any { extensions.map(it.str()) } else { [] }
 }
 
 // single_run_program_root ports the options part of when typescript-estree takes a file of the
@@ -1430,6 +1463,7 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 			service_program_root:  single_run_program_root(config, base_dir)
 			service_problem:       typing.problem
 			projects:              named_projects_of(config, base_dir)
+			extra_extensions:      extra_extensions_of(config)
 			setup:                 rule_setup(section, path)!
 			// ESLint's default for a flat configuration is "warn".
 			report_unused:         linter_severity(linter['reportUnusedDisableDirectives'] or {

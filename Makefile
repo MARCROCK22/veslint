@@ -138,9 +138,11 @@ run: veslint
 # Not `v test .`: a V in vendor/ brings its own tests.
 TESTS = $(shell git ls-files -co --exclude-standard '*_test.v')
 
+# tests/run.sh runs also when a V test fails: one run in CI shows every failure.
 test: veslint
-	@start=$$(date +%s); VFLAGS="$$VFLAGS $(TEST_VFLAGS)" $(V) test $(TESTS) && echo "time   v test: $$(( $$(date +%s) - start )) s"
-	VFLAGS="$$VFLAGS $(TEST_VFLAGS)" V=$(V) tests/run.sh
+	@start=$$(date +%s); VFLAGS="$$VFLAGS $(TEST_VFLAGS)" $(V) test $(TESTS); failed=$$?; \
+	echo "time   v test: $$(( $$(date +%s) - start )) s"; \
+	VFLAGS="$$VFLAGS $(TEST_VFLAGS)" V=$(V) tests/run.sh && exit $$failed
 
 bench: veslint
 	$(V) run tests/gen_bench.vsh build/bench

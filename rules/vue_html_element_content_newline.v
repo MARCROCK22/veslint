@@ -155,8 +155,9 @@ fn (mut c Checker) vhecn_lint(opts VhecnOptions, multiline bool, mut stats Stats
 		if opts.ignore_when_empty && node.children.len == 0 && content_first.start >= content_end {
 			continue
 		}
+		last_loc := c.vue.doc.end_loc(content_last.start, content_last.end)
 		before := c.vu4_line(content_first.start) - c.vu4_line(content_start)
-		after := c.vu4_line(content_end) - c.vu4_line(content_last.end)
+		after := c.vu4_line(content_end) - last_loc.line
 		invalid_before := if !multiline {
 			true
 		} else if opts.allow_empty_lines {
@@ -192,8 +193,10 @@ fn (mut c Checker) vhecn_lint(opts VhecnOptions, multiline bool, mut stats Stats
 			if multiline {
 				data['actual'] = vhecn_phrase(after)
 			}
-			findings << c.with_fixes(c.vue_report(content_last.end, content_end, 'unexpectedBeforeOpeningBracket',
-				data), [fix_replace_range(content_last.end, content_end, '\n')])!
+			findings << c.with_fixes(c.vue_report_locs(content_last.end, content_end, last_loc,
+				c.vue.doc.loc(content_end), 'unexpectedBeforeOpeningBracket', data), [
+				fix_replace_range(content_last.end, content_end, '\n'),
+			])!
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())

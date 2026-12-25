@@ -226,7 +226,7 @@ fn (mut c Checker) svntlbg_reference_checker(e &SvscEs, b &SvscBridge, node int)
 					t.node(pp, .left) or { return none }
 				}
 				value := c.svntlbg_static(b, other)?
-				text := if value.kind == .string_ { stv_units_string(value.units) } else { '' }
+				text := if value.kind == .string_ { js_string_text(value) } else { '' }
 				if value.kind != .string_ || text !in ['undefined', 'object'] {
 					return none
 				}

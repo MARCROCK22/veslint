@@ -284,7 +284,7 @@ fn new_vind_store(doc &vue.Document, tokens []vue.Token, comments []vue.Token, e
 		take_token := j >= comments.len || (i < tokens.len && tokens[i].start < comments[j].start)
 		t := if take_token { tokens[i] } else { comments[j] }
 		start_loc := doc.loc(t.start)
-		end_loc := doc.loc(t.end)
+		end_loc := doc.end_loc(t.start, t.end)
 		if take_token {
 			s.code << s.all.len
 			i++
@@ -503,8 +503,10 @@ mut:
 	datas   []VindOff
 	ignored []bool
 	// parents are the parents of the ESTree nodes of the template the traversal visits.
-	parents  map[u64]VindNode
-	findings []Finding
+	parents map[u64]VindNode
+	// selectors is the tree of the template the `ignores` read, when one is more than a type.
+	selectors VueSelectorTree
+	findings  []Finding
 }
 
 fn (x &VindCtx) tree(sn int) &estree.EsTree {
@@ -558,7 +560,7 @@ fn (x &VindCtx) item(n VindNode) VindItem {
 		s:     x.doc.utf16(start)
 		e:     x.doc.utf16(end)
 		sline: x.doc.loc(ls).line
-		eline: x.doc.loc(le).line
+		eline: x.doc.end_loc(ls, le).line
 		ok:    true
 	}
 }
@@ -887,11 +889,15 @@ fn (mut x VindCtx) node_list(nodes []VindItem, left VindItem, right VindItem, of
 			first, last_token := x.first_last(node, if last.ok { last.e } else { 0 })
 			if last.ok && first >= 0 {
 				mut t := last
+				mut prev := -1
 				for {
 					n := x.tai(t)
-					if n < 0 || x.st.all[n].ue > x.st.all[first].us {
+					// An empty token (the text blocks of a pug template) comes after itself:
+					// the original never ends there.
+					if n < 0 || n == prev || x.st.all[n].ue > x.st.all[first].us {
 						break
 					}
+					prev = n
 					if base < 0 {
 						before_base << n
 					} else {
@@ -909,11 +915,13 @@ fn (mut x VindCtx) node_list(nodes []VindItem, left VindItem, right VindItem, of
 		}
 		if right_token >= 0 && last.ok {
 			mut t := last
+			mut prev := -1
 			for {
 				n := x.tai(t)
-				if n < 0 || x.st.all[n].ue > x.st.all[right_token].us {
+				if n < 0 || n == prev || x.st.all[n].ue > x.st.all[right_token].us {
 					break
 				}
+				prev = n
 				if base < 0 {
 					before_base << n
 				} else {
@@ -1442,36 +1450,48 @@ fn (mut x VindCtx) leave(n VindNode, typ string, ptype string, ignores []esquery
 	}
 }
 
-// ignore_matches: an `ignores` selector matches the node being left. A plain type (or `*`)
-// matches any node of that type; another selector is tried on the ESTree nodes, with their
-// ESTree ancestors (a selector across the V* nodes of the template does not match).
+// ignore_matches: an `ignores` selector matches the node being left.
 fn (x &VindCtx) ignore_matches(sel esquery.EslintSelector, n VindNode, typ string, ancestry []VindNode) !bool {
-	match sel.root.kind {
-		.wildcard {
-			return true
-		}
-		.identifier {
-			return esquery.js_lower(sel.root.value) == esquery.js_lower(typ)
-		}
-		else {}
-	}
-	if n.es < 0 {
+	if !sel.may_match(typ) {
 		return false
 	}
-	if types := sel.node_types {
-		if esquery.js_lower(typ) !in types {
-			return false
-		}
+	if vind_plain_ignore(sel) {
+		return true
 	}
-	mut list := []int{}
+	mut list := []int{cap: ancestry.len + 1}
 	for k := ancestry.len - 1; k >= 0; k-- {
-		a := ancestry[k]
-		if a.es < 0 || a.sn != n.sn {
-			break
-		}
-		list << a.es
+		list << x.selector_node(ancestry[k])
 	}
-	return esquery.matches(x.tree(n.sn), n.es, &sel.root, list)!
+	if x.script != unsafe { nil } {
+		return esquery.matches(x.script, n.es, &sel.root, list)!
+	}
+	// The parent of templateBody.
+	list << x.selectors.base
+	return esquery.matches(&x.selectors.t, x.selector_node(n), &sel.root, list)!
+}
+
+// vind_plain_ignore: the selector is `*` or a type, which matches any node its types are of.
+fn vind_plain_ignore(sel esquery.EslintSelector) bool {
+	return sel.root.kind in [.wildcard, .identifier]
+}
+
+// selector_node is the node in the tree the selectors read: the script's, or VindCtx.selectors.
+fn (x &VindCtx) selector_node(n VindNode) int {
+	if x.script != unsafe { nil } {
+		return n.es
+	}
+	return x.selectors.index(VueTNode{
+		kind:    if n.callee {
+			.filter_callee
+		} else if n.v >= 0 {
+			.vnode
+		} else {
+			.estree
+		}
+		v:       n.v
+		snippet: n.sn
+		es:      n.es
+	})
 }
 
 // run walks the traversal's events (`leaves[k]`: the event k leaves its node).
@@ -1504,10 +1524,14 @@ fn new_vind_ctx(doc &vue.Document, opts VindOptions, st VindStore) &VindCtx {
 	}
 }
 
-fn vind_parse_ignores(patterns []string) ![]esquery.EslintSelector {
+fn vind_parse_ignores(patterns []string, template bool) ![]esquery.EslintSelector {
 	mut out := []esquery.EslintSelector{}
 	for p in patterns {
-		out << esquery.parse_eslint('${p}:exit')!
+		out << if template {
+			esquery.parse_vue('${p}:exit')!
+		} else {
+			esquery.parse_eslint('${p}:exit')!
+		}
 	}
 	out.sort_with_compare(fn (a &esquery.EslintSelector, b &esquery.EslintSelector) int {
 		return a.compare(b)
@@ -1531,9 +1555,12 @@ fn (mut c Checker) lint_vue_html_indent(root C.vt_node, abs_path string, mut sta
 			})
 		}
 	}
-	ignores := vind_parse_ignores(opts.ignores)!
+	ignores := vind_parse_ignores(opts.ignores, true)!
 	doc := c.vue.doc
 	mut x := new_vind_ctx(doc, opts, new_vind_store(doc, doc.tokens, doc.comments, false))
+	if ignores.any(!vind_plain_ignore(it)) {
+		x.selectors = c.vue_selector_tree(unsafe { nil }, opts.ignores)
+	}
 	mut steps := []VindNode{}
 	mut leaves := []bool{}
 	for step in c.vue_template_steps() {
@@ -1573,7 +1600,7 @@ fn (mut c Checker) lint_vue_script_indent(root C.vt_node, abs_path string, mut s
 	}
 	sw := time.new_stopwatch()
 	opts := vind_options(c.rule_options(vue_script_indent), 0)
-	ignores := vind_parse_ignores(opts.ignores)!
+	ignores := vind_parse_ignores(opts.ignores, false)!
 	tree := c.es_tree(root, abs_path) or { return [] }
 	doc := c.vue.doc
 	mut x := new_vind_ctx(doc, opts, new_vind_store(doc, doc.script.tokens, doc.script.comments,

@@ -154,6 +154,7 @@ fn (mut c Checker) lint_unicorn_no_zero_fractions(root C.vt_node, abs_path strin
 		has_fix, fix := c.merge_fixes(fixes)!
 		findings << Finding{
 			stmt:       c.position_range(problem.start, problem.end)
+			text_loc:   true
 			message_id: problem.message_id
 			has_fix:    has_fix
 			fix:        fix

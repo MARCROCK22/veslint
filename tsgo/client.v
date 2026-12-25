@@ -249,6 +249,11 @@ pub fn (mut c Client) serve(path string, text string) {
 	}
 }
 
+// served_text is the text tsgo is given for a path instead of the one on disk, if any.
+pub fn (c &Client) served_text(path string) ?string {
+	return c.served[path_key(path)] or { return none }
+}
+
 // served_by_key keys the served texts by path_key, as tsgo's readFile callback names them.
 fn served_by_key(files map[string]string) map[string]string {
 	mut served := map[string]string{}
@@ -331,7 +336,8 @@ fn (mut c Client) answer_virtual_fs(method string, payload string) !bool {
 
 // directory_entries is the answer to getAccessibleEntries for a directory with virtual files: its
 // files and directories on disk (a symbolic link counts as what it points to, as TypeScript's
-// getAccessibleFileSystemEntries counts it) and the virtual ones.
+// getAccessibleFileSystemEntries counts it) and the virtual ones, sorted as TypeScript sorts them: the
+// order of the files of a program is the one of its directories.
 fn directory_entries(dir string, virtual_names []string) string {
 	mut files := []string{}
 	mut directories := []string{}
@@ -348,6 +354,8 @@ fn directory_entries(dir string, virtual_names []string) string {
 			files << name
 		}
 	}
+	files.sort()
+	directories.sort()
 	return '{"kind":"value","value":{"files":${json2.encode(files)},"directories":${json2.encode(directories)}}}'
 }
 

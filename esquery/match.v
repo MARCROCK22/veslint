@@ -127,6 +127,9 @@ fn has_visit(t &estree.EsTree, v int, a []int, sels []Selector) !bool {
 	}
 	mut children := t.children(v)
 	for p in t.foreign_props_of(v) {
+		if p.unvisited {
+			continue
+		}
 		if p.prop.kind == .node {
 			children << p.prop.idx
 		} else if p.prop.kind == .list {
@@ -176,15 +179,11 @@ fn in_path(t &estree.EsTree, node int, current JVal, path []string, from int) bo
 fn list_props(t &estree.EsTree, parent int) [][]int {
 	mut out := [][]int{}
 	for p in t.foreign_props_of(parent) {
-		if p.prop.kind == .list {
+		if p.prop.kind == .list && !p.unvisited {
 			out << t.lists[p.prop.idx]
 		}
 	}
-	for key in estree.keys_of(t.typ(parent)) {
-		if items := t.list(parent, key) {
-			out << items
-		}
-	}
+	out << t.child_lists(parent)
 	return out
 }
 

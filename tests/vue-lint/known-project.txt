@@ -1,12 +1,6 @@
 # Differences of `VUE_LINT_PROJECT=1 tests/vue-lint/compare.sh` (parserOptions.project, on the
 # groups of the corpus): the same reasons as known.txt, which says more.
 #
-# The script has a TypeScript syntax error: vue-eslint-parser throws it, and ESLint lints nothing.
-not compared	g00/src/fixture_type-export.vue	eslint	Parsing error: ',' expected.
-not compared	g04/src/fixture_type-export-only.vue	eslint	Parsing error: ')' expected.
-not compared	g14/src/fixture_syntax-error-script.vue	eslint	Parsing error: Property destructuring pattern expected.
-not compared	g14/src/fixture_syntax-error-setup.vue	eslint	Parsing error: Variable declaration expected.
-#
 # The error type or `any`, according to which node a rule asks the type of first.
 only eslint	g00/src/no-use-computed-property-like-method_i10.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	11	25
 only eslint	g03/src/no-deprecated-dollar-listeners-api_i3.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	10	26

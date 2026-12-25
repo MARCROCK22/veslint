@@ -182,7 +182,7 @@ fn (mut c Checker) rx_static_value(root C.vt_node, t &estree.EsTree, node int) S
 			if (c.rx_property_name(root, t, node) or { '' }) == 'source' {
 				object := c.rx_static_value(root, t, t.node(node, .object) or { -1 })
 				if object.found && object.value.kind == .regexp_ {
-					return stv_found(js_any_string(object.value.regexp.source))
+					return stv_found(js_any_string(js_regexp(object.value).source))
 				}
 			}
 		}
@@ -206,12 +206,20 @@ fn (mut c Checker) rx_static_value(root C.vt_node, t &estree.EsTree, node int) S
 		.identifier {
 			de_ref := c.rx_dereference_variable(root, t, node)
 			if de_ref != node {
+				// Once for each constant: one that uses another twice, at each of many levels, would take
+				// twice the time for each level.
+				if value := c.rx_file.values[de_ref] {
+					return value
+				}
 				if node in c.rx_file.evaluating {
 					return StaticValue{}
 				}
 				c.rx_file.evaluating << node
 				value := c.rx_static_value(root, t, de_ref)
 				c.rx_file.evaluating.pop()
+				if c.rx_file.evaluating.len == 0 || value.found {
+					c.rx_file.values[de_ref] = value
+				}
 				return value
 			}
 		}
@@ -741,9 +749,9 @@ fn (mut c Checker) rx_regexp_node_from_expression(root C.vt_node, t &estree.EsTr
 	}
 	// parseRegExpLiteral(regexp): the literal `/source/flags`.
 	mut literal := [u16(`/`)]
-	literal << evaluated.value.regexp.source
+	literal << js_regexp(evaluated.value).source
 	literal << u16(`/`)
-	literal << regexpp.to_utf16(evaluated.value.regexp.flags)
+	literal << regexpp.to_utf16(js_regexp(evaluated.value).flags)
 	ast := regexpp.parse_literal(literal, 0, literal.len, regexpp.Options{}) or { return none }
 	return ast
 }
