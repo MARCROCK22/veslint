@@ -1365,14 +1365,14 @@ else
 fi
 
 phase "directives, --fix, configurations and the command line"
-# `eslint --print-config`: numeric severities, the core require-await rule turned off and rules of
-# other plugins), with every rule of tests/rules and its default options.
+# `eslint --print-config`: numeric severities, a rule veslint does not have turned off and
+# rules of other plugins), with every rule of tests/rules and its default options.
 mapfile -t all_cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css | sorted)
 [[ $seyfert_skipped -eq 0 ]] || mapfile -t all_cases < <(printf '%s\n' "${all_cases[@]}" | grep -v '^tests/rules/seyfert/')
 cat > "$TMP/all.json" << 'JSON'
 {"rules": {
   "@typescript-eslint/no-floating-promises": [2], "@typescript-eslint/await-thenable": [2],
-  "require-await": [0], "@typescript-eslint/require-await": [2],
+  "indent": [0, 4], "@typescript-eslint/require-await": [2],
   "@typescript-eslint/return-await": [2, "in-try-catch"], "@typescript-eslint/no-misused-promises": [2],
   "@typescript-eslint/no-unsafe-argument": [2], "@typescript-eslint/no-unsafe-assignment": [2],
   "@typescript-eslint/no-unsafe-call": [2], "@typescript-eslint/no-unsafe-member-access": [2, {"allowOptionalChaining": false}],

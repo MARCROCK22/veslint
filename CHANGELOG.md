@@ -2,6 +2,14 @@
 
 Each version is a release on GitHub with the veslint binaries (Linux arm64 and x64, with glibc and with musl; macOS arm64 and x64; Windows x64) and the VS Code extension. The section of a version is the text of its release.
 
+## 0.54.0
+
+**60 rules more, 1,537 in all.** A rule that a configuration already had and veslint skipped with a warning is now linted, so a project that uses it can get problems it did not get from veslint before: the ones ESLint reports.
+
+- **ESLint core:** the 60 rules that were missing (#PR), so the 199 of ESLint 10.17.0 that are not deprecated: `no-undef`, `no-unused-vars`, `no-console`, `no-shadow`, `complexity`, `camelcase`, `sort-keys`, `sort-imports`, `one-var`, `func-style`, `no-magic-numbers`, `no-param-reassign`, `require-await`… A `.vue` or `.svelte` file is linted with them too.
+- **Fixed** (#PR):
+  - In a module, `await` as the name of a type, of a type parameter or of the parameter of an arrow function (`type await = 1`, `await => 1`) was a parsing error, and ESLint takes it.
+
 ## 0.53.0
 
 **346 rules more, 1,477 in all, and CSS files.** A rule that a configuration already had and veslint skipped with a warning is now linted, so a project that uses these plugins can get problems it did not get from veslint before: the ones ESLint reports.
