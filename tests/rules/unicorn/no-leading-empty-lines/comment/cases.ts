@@ -1,0 +1,5 @@
+
+
+/* A comment */
+
+export {};

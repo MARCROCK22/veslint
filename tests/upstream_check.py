@@ -190,6 +190,10 @@ class Runner:
         elif rule.startswith('import-x/'):
             # As directoryOf of tests/rules/import_x_plugin.mjs.
             cwd = '/' if os.path.isabs(case['file']) else os.path.join(self.fixtures, 'repo') if case['file'].startswith('repo/') else self.fixtures
+        elif rule == 'unicorn/no-missing-local-resource':
+            # The fixtures are in no Git repository: the rule takes the current directory for the
+            # project's, the `cwd` of the Linter in tests/rules/upstream_eslint.mjs.
+            cwd = self.fixtures
         else:
             cwd = ROOT
         if cwd not in self.servers:

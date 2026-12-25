@@ -1,0 +1,204 @@
+tests/rules/unicorn/expiring-todo-comments/cases.ts:7:1	unicorn/expiring-todo-comments	unicorn/avoidMultipleDates	Avoid using multiple expiration dates: 2000-01-01, 2001-01-01. message	end	7	42
+tests/rules/unicorn/expiring-todo-comments/cases.ts:19:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On '2 000-01-01' use '2000-01-01'. message	end	19	31
+tests/rules/unicorn/expiring-todo-comments/cases.ts:28:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >1.2.2. message	end	28	26
+tests/rules/unicorn/expiring-todo-comments/cases.ts:34:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1.2.3. message	end	34	27
+tests/rules/unicorn/expiring-todo-comments/cases.ts:37:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1.2. message	end	37	25
+tests/rules/unicorn/expiring-todo-comments/cases.ts:40:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. message	end	40	23
+tests/rules/unicorn/expiring-todo-comments/cases.ts:46:1	unicorn/expiring-todo-comments	unicorn/avoidMultiplePackageVersions	Avoid using multiple package versions: >1, >2. message	end	46	26
+tests/rules/unicorn/expiring-todo-comments/cases.ts:49:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On '> 1' use '>1'. message	end	49	23
+tests/rules/unicorn/expiring-todo-comments/cases.ts:52:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1.2.3-beta.1. message	end	52	34
+tests/rules/unicorn/expiring-todo-comments/cases.ts:55:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >1.2.3-beta. message	end	55	31
+tests/rules/unicorn/expiring-todo-comments/cases.ts:58:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1.2.3+build. message	end	58	33
+tests/rules/unicorn/expiring-todo-comments/cases.ts:67:1	unicorn/expiring-todo-comments	unicorn/havePackage	Due since a-dep was installed. message	end	67	26
+tests/rules/unicorn/expiring-todo-comments/cases.ts:73:1	unicorn/expiring-todo-comments	unicorn/havePackage	Due since a-dep was installed. message	end	73	27
+tests/rules/unicorn/expiring-todo-comments/cases.ts:82:1	unicorn/expiring-todo-comments	unicorn/dontHavePackage	Due since nope was removed. message	end	82	25
+tests/rules/unicorn/expiring-todo-comments/cases.ts:88:1	unicorn/expiring-todo-comments	unicorn/dontHavePackage	Due since m-dep was removed. message	end	88	26
+tests/rules/unicorn/expiring-todo-comments/cases.ts:91:1	unicorn/expiring-todo-comments	unicorn/havePackage	Due since @scope/i-dep was installed. message	end	91	33
+tests/rules/unicorn/expiring-todo-comments/cases.ts:100:1	unicorn/expiring-todo-comments	unicorn/havePackage	Due since e-dep was installed. message	end	100	26
+tests/rules/unicorn/expiring-todo-comments/cases.ts:106:1	unicorn/expiring-todo-comments	unicorn/dontHavePackage	Due since 2000-01-01 was removed. message	end	106	31
+tests/rules/unicorn/expiring-todo-comments/cases.ts:112:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: a-dep >= 1. message	end	112	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:115:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: a-dep > 1.2.2. message	end	115	32
+tests/rules/unicorn/expiring-todo-comments/cases.ts:121:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'a-dep@ >1' use 'a-dep@>1'. message	end	121	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:124:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'a-dep @>1' use 'a-dep@>1'. message	end	124	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:127:1	unicorn/expiring-todo-comments	unicorn/missingAtSymbol	Missing '@' on TODO argument. On 'a-dep>1' use 'a-dep@>1'. message	end	127	27
+tests/rules/unicorn/expiring-todo-comments/cases.ts:139:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: b-dep >= 2. message	end	139	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:145:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: c-dep >= 3. message	end	145	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:148:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: c-dep >= 3.0.0. message	end	148	33
+tests/rules/unicorn/expiring-todo-comments/cases.ts:151:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: d-dep >= 1. message	end	151	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:157:1	unicorn/expiring-todo-comments	unicorn/unsupportedCatalogProtocol	Cannot check dependency version because e-dep uses the unsupported `catalog:` protocol. message	end	157	28
+tests/rules/unicorn/expiring-todo-comments/cases.ts:160:1	unicorn/expiring-todo-comments	unicorn/unsupportedCatalogProtocol	Cannot check dependency version because o-dep uses the unsupported `catalog:` protocol. message	end	160	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:169:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: h-dep >= 1. message	end	169	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:172:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: h-dep >= 1.0.0-beta.1. message	end	172	40
+tests/rules/unicorn/expiring-todo-comments/cases.ts:175:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: h-dep > 1.0.0-beta. message	end	175	37
+tests/rules/unicorn/expiring-todo-comments/cases.ts:187:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: @scope/i-dep >= 4.5.6. message	end	187	40
+tests/rules/unicorn/expiring-todo-comments/cases.ts:190:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: j-dep >= 1. message	end	190	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:193:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: k-dep >= 5. message	end	193	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:205:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: n-dep >= 7. message	end	205	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:208:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: both-dep >= 2. message	end	208	32
+tests/rules/unicorn/expiring-todo-comments/cases.ts:214:1	unicorn/expiring-todo-comments	unicorn/missingAtSymbol	Missing '@' on TODO argument. On 'nope>1' use 'nope@>1'. message	end	214	26
+tests/rules/unicorn/expiring-todo-comments/cases.ts:220:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: p-dep >= 8. message	end	220	34
+tests/rules/unicorn/expiring-todo-comments/cases.ts:229:1	unicorn/expiring-todo-comments	unicorn/unsupportedCatalogProtocol	Cannot check peer dependency version because q-dep uses the unsupported `catalog:` protocol. message	end	229	34
+tests/rules/unicorn/expiring-todo-comments/cases.ts:235:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: s-dep >= 2. message	end	235	34
+tests/rules/unicorn/expiring-todo-comments/cases.ts:241:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: t-dep >= 0. message	end	241	34
+tests/rules/unicorn/expiring-todo-comments/cases.ts:247:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: u-dep >= 7. message	end	247	34
+tests/rules/unicorn/expiring-todo-comments/cases.ts:253:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: v-dep >= 2.0.0-beta. message	end	253	43
+tests/rules/unicorn/expiring-todo-comments/cases.ts:256:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: v-dep >= 2. message	end	256	34
+tests/rules/unicorn/expiring-todo-comments/cases.ts:259:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: w-dep >= 1.2. message	end	259	36
+tests/rules/unicorn/expiring-todo-comments/cases.ts:262:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: x-dep >= 0. message	end	262	34
+tests/rules/unicorn/expiring-todo-comments/cases.ts:274:1	unicorn/expiring-todo-comments	unicorn/missingAtSymbol	Missing '@' on TODO argument. On 'peer:p-dep>=8' use 'peer:p-dep@>=8'. message	end	274	33
+tests/rules/unicorn/expiring-todo-comments/cases.ts:277:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'peer:p-dep @>=8' use 'peer:p-dep@>=8'. message	end	277	35
+tests/rules/unicorn/expiring-todo-comments/cases.ts:280:1	unicorn/expiring-todo-comments	unicorn/engineMatches	Due since Node.js version matched: node>=22. message	end	280	36
+tests/rules/unicorn/expiring-todo-comments/cases.ts:286:1	unicorn/expiring-todo-comments	unicorn/engineMatches	Due since Node.js version matched: node>=22.1. message	end	286	38
+tests/rules/unicorn/expiring-todo-comments/cases.ts:292:1	unicorn/expiring-todo-comments	unicorn/engineMatches	Due since Node.js version matched: node>=8. message	end	292	35
+tests/rules/unicorn/expiring-todo-comments/cases.ts:295:1	unicorn/expiring-todo-comments	unicorn/missingAtSymbol	Missing '@' on TODO argument. On 'engine:node>=8' use 'engine:node@>=8'. message	end	295	34
+tests/rules/unicorn/expiring-todo-comments/cases.ts:298:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'engine:node @>=8' use 'engine:node@>=8'. message	end	298	36
+tests/rules/unicorn/expiring-todo-comments/cases.ts:322:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: a-dep >= 1. message	end	322	38
+tests/rules/unicorn/expiring-todo-comments/cases.ts:325:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. message	end	325	95
+tests/rules/unicorn/expiring-todo-comments/cases.ts:325:1	unicorn/expiring-todo-comments	unicorn/havePackage	Due since a-dep was installed. message	end	325	95
+tests/rules/unicorn/expiring-todo-comments/cases.ts:325:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: a-dep >= 1. message	end	325	95
+tests/rules/unicorn/expiring-todo-comments/cases.ts:325:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: p-dep >= 8. message	end	325	95
+tests/rules/unicorn/expiring-todo-comments/cases.ts:325:1	unicorn/expiring-todo-comments	unicorn/engineMatches	Due since Node.js version matched: node>=8. message	end	325	95
+tests/rules/unicorn/expiring-todo-comments/cases.ts:346:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: a-dep >= 1. message	end	346	40
+tests/rules/unicorn/expiring-todo-comments/cases.ts:346:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: a-dep >= 1. message	end	346	40
+tests/rules/unicorn/expiring-todo-comments/cases.ts:349:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. message	end	349	24
+tests/rules/unicorn/expiring-todo-comments/cases.ts:355:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. message	end	355	22
+tests/rules/unicorn/expiring-todo-comments/cases.ts:358:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. message : more	end	358	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:361:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. 	end	361	14
+tests/rules/unicorn/expiring-todo-comments/cases.ts:364:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. :	end	364	16
+tests/rules/unicorn/expiring-todo-comments/cases.ts:370:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. and [>=2]	end	370	29
+tests/rules/unicorn/expiring-todo-comments/cases.ts:373:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. [a] b ]	end	373	35
+tests/rules/unicorn/expiring-todo-comments/cases.ts:376:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. TODO [>=1]: x	end	376	19
+tests/rules/unicorn/expiring-todo-comments/cases.ts:379:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. x	end	379	18
+tests/rules/unicorn/expiring-todo-comments/cases.ts:382:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. x	end	382	18
+tests/rules/unicorn/expiring-todo-comments/cases.ts:385:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. x	end	385	16
+tests/rules/unicorn/expiring-todo-comments/cases.ts:397:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. x	end	397	18
+tests/rules/unicorn/expiring-todo-comments/cases.ts:403:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. x	end	403	20
+tests/rules/unicorn/expiring-todo-comments/cases.ts:406:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. x	end	411	4
+tests/rules/unicorn/expiring-todo-comments/cases.ts:406:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: a-dep >= 1. y	end	411	4
+tests/rules/unicorn/expiring-todo-comments/cases.ts:418:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. {{comparison}} {{message}}	end	418	43
+tests/rules/unicorn/expiring-todo-comments/crlf/cases.ts:1:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	4	4
+tests/rules/unicorn/expiring-todo-comments/crlf/cases.ts:1:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: a-dep >= 1. b	end	4	4
+tests/rules/unicorn/expiring-todo-comments/crlf/cases.ts:5:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	5	17
+tests/rules/unicorn/expiring-todo-comments/crlf/cases.ts:6:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. b	end	6	17
+tests/rules/unicorn/expiring-todo-comments/crlf/cases.ts:7:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. c	end	7	17
+tests/rules/unicorn/expiring-todo-comments/dates-overflow/cases.ts:1:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2025-02-28. message	end	1	30
+tests/rules/unicorn/expiring-todo-comments/dates-overflow/cases.ts:4:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2025-03-01. message	end	4	30
+tests/rules/unicorn/expiring-todo-comments/dates-overflow/cases.ts:13:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2025-02-29. message	end	13	30
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:1:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. message	end	1	30
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:4:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2025-06-14. message	end	4	30
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:13:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2025-02-30. message	end	13	30
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:31:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 0000-01-01. message	end	31	30
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:34:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 0001-01-01. message	end	34	30
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:40:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2025-02-29. message	end	40	30
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:43:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2025-05-31. message	end	43	35
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:43:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. message	end	43	35
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:46:1	unicorn/expiring-todo-comments	unicorn/avoidMultipleDates	Avoid using multiple expiration dates: 2025-01-01, 2025-01-02. message	end	46	42
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:49:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2025-01-01. message	end	49	31
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:52:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On '20 25-01-01' use '2025-01-01'. message	end	52	31
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:61:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. a	end	64	4
+tests/rules/unicorn/expiring-todo-comments/dates/cases.ts:61:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-02. b	end	64	4
+tests/rules/unicorn/expiring-todo-comments/svelte-warnings/cases.svelte:2:3	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO a'.	end	2	12
+tests/rules/unicorn/expiring-todo-comments/svelte-warnings/cases.svelte:6:28	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'fixme': 'a fixme'.	end	7	9
+tests/rules/unicorn/expiring-todo-comments/svelte-warnings/cases.svelte:10:11	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO b'.	end	10	23
+tests/rules/unicorn/expiring-todo-comments/svelte-warnings/cases.svelte:10:32	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO c'.	end	10	44
+tests/rules/unicorn/expiring-todo-comments/svelte/cases.svelte:2:3	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	2	19
+tests/rules/unicorn/expiring-todo-comments/svelte/cases.svelte:6:3	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	9	6
+tests/rules/unicorn/expiring-todo-comments/svelte/cases.svelte:6:3	unicorn/expiring-todo-comments	unicorn/havePackage	Due since a-dep was installed. b	end	9	6
+tests/rules/unicorn/expiring-todo-comments/svelte/cases.svelte:13:11	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	13	30
+tests/rules/unicorn/expiring-todo-comments/svelte/cases.svelte:13:39	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. b	end	13	58
+tests/rules/unicorn/expiring-todo-comments/svelte/cases.svelte:14:6	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. c	end	14	25
+tests/rules/unicorn/expiring-todo-comments/terms-warnings/cases.ts:1:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'Expire Condition': 'Expire Condition: a'.	end	1	23
+tests/rules/unicorn/expiring-todo-comments/terms-warnings/cases.ts:4:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'Expire Condition': 'expire condition'.	end	4	20
+tests/rules/unicorn/expiring-todo-comments/terms-warnings/cases.ts:7:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected '@todo': '@todo a'.	end	7	11
+tests/rules/unicorn/expiring-todo-comments/terms-warnings/cases.ts:10:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected '@todo': 'x@todo a'.	end	10	12
+tests/rules/unicorn/expiring-todo-comments/terms-warnings/cases.ts:16:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'a.b': 'a.b'.	end	16	7
+tests/rules/unicorn/expiring-todo-comments/terms-warnings/cases.ts:22:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'c++': 'c++ a'.	end	22	9
+tests/rules/unicorn/expiring-todo-comments/terms-warnings/cases.ts:28:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'ék': 'ék'.	end	28	6
+tests/rules/unicorn/expiring-todo-comments/terms-warnings/cases.ts:31:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'c++': 'c++'.	end	32	8
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:1:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	1	29
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:4:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	4	29
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:10:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	10	18
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:13:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	13	19
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:22:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	22	16
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:28:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	28	16
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:31:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	31	17
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:37:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	37	15
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:40:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	40	15
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:43:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	43	15
+tests/rules/unicorn/expiring-todo-comments/terms/cases.ts:46:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	46	16
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:1:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. too old	end	1	30
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:4:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Yet	end	8	6
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:4:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Another	end	8	6
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:4:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Way	end	8	6
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:11:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Invalid	end	15	6
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:11:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Invalid	end	15	6
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:24:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. too old	end	24	30
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:30:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. too old	end	30	42
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:36:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Combine date with package version	end	36	60
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:36:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >1. Combine date with package version	end	36	60
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:39:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Expired TODO and missing symbol	end	39	76
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:39:1	unicorn/expiring-todo-comments	unicorn/missingAtSymbol	Missing '@' on TODO argument. On 'semver>1' use 'semver@>1'. Expired TODO and missing symbol	end	39	76
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:42:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Big mix	end	42	131
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:42:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >1. Big mix	end	42	131
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:42:1	unicorn/expiring-todo-comments	unicorn/dontHavePackage	Due since popura was removed. Big mix	end	42	131
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:42:1	unicorn/expiring-todo-comments	unicorn/havePackage	Due since find-up-simple was installed. Big mix	end	42	131
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:42:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: find-up-simple >= 1. Big mix	end	42	131
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:42:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: eslint >= 9. Big mix	end	42	131
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:42:1	unicorn/expiring-todo-comments	unicorn/engineMatches	Due since Node.js version matched: node>=8. Big mix	end	42	131
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:42:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'semver @>=1' use 'semver@>=1'. Big mix	end	42	131
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:48:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Remove [fallback] once stable.	end	48	53
+tests/rules/unicorn/expiring-todo-comments/upstream-package-terms/cases.ts:60:1	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Update.	end	60	42
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:102:1	unicorn/expiring-todo-comments	unicorn/engineMatches	Due since Node.js version matched: node>=8. Invalid	end	106	6
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:109:1	unicorn/expiring-todo-comments	unicorn/avoidMultipleDates	Avoid using multiple expiration dates: 2200-12-12, 2200-12-12. Multiple dates	end	109	49
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:112:1	unicorn/expiring-todo-comments	unicorn/avoidMultipleDates	Avoid using multiple expiration dates: 2200-12-12, 2200-12-12. Multiple dates are still invalid	end	112	67
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:115:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >1. if your package.json version is >1	end	115	49
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:118:1	unicorn/expiring-todo-comments	unicorn/avoidMultiplePackageVersions	Avoid using multiple package versions: >1, >2. multiple package versions	end	118	44
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:121:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. if your package.json version is >=1	end	121	51
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:124:1	unicorn/expiring-todo-comments	unicorn/havePackage	Due since find-up-simple was installed. when you install `find-up-simple`	end	124	61
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:127:1	unicorn/expiring-todo-comments	unicorn/dontHavePackage	Due since popura was removed. when you uninstall `popura`	end	127	47
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:130:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: find-up-simple >= 1. when `find-up-simple` version is >= 1	end	130	68
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:133:1	unicorn/expiring-todo-comments	unicorn/engineMatches	Due since Node.js version matched: node>=8. when support is for node >= 8	end	133	57
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:136:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: eslint >= 9. when the peer eslint floor reaches >= 9	end	136	67
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:139:1	unicorn/expiring-todo-comments	unicorn/peerVersionMatches	Due since peer dependency version matched: eslint > 8. when the peer eslint floor reaches > 8	end	139	65
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:142:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: find-up-simple > 0.2.0. when `find-up-simple` version is > 0.2.0	end	142	74
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:145:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: @lubien/fixture-beta-package >= 1.0.0-alfa.1. when `@lubien/fixture-beta-package` version is >= 1.0.0-alfa.1	end	145	118
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:148:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: @lubien/fixture-beta-package >= 1.0.0-beta.1. when `@lubien/fixture-beta-package` version is >= 1.0.0-beta.1	end	148	118
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:151:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: @lubien/fixture-beta-package >= 1.0.0-beta.0. when `@lubien/fixture-beta-package` version is >= 1.0.0-beta.0	end	151	118
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:154:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: @lubien/fixture-beta-package > 0.9. when `@lubien/fixture-beta-package` prerelease version is > 0.9	end	154	109
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:157:1	unicorn/expiring-todo-comments	unicorn/missingAtSymbol	Missing '@' on TODO argument. On 'semver>1' use 'semver@>1'. Missing @.	end	157	31
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:160:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On '> 1' use '>1'. Remove whitespace when it can fix.	end	160	50
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:163:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'semver@> 1' use 'semver@>1'. Remove whitespace when it can fix.	end	163	57
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:166:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'semver @>1' use 'semver@>1'. Remove whitespace when it can fix.	end	166	57
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:169:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'semver@>= 1' use 'semver@>=1'. Remove whitespace when it can fix.	end	169	58
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:172:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'semver @>=1' use 'semver@>=1'. Remove whitespace when it can fix.	end	172	58
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:175:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'engine:node @>=1' use 'engine:node@>=1'. Remove whitespace when it can fix.	end	175	63
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:178:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'engine:node@>= 1' use 'engine:node@>=1'. Remove whitespace when it can fix.	end	178	63
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:181:1	unicorn/expiring-todo-comments	unicorn/avoidMultipleDates	Avoid using multiple expiration dates: 2200-12-12, 2200-12-12. Multiple dates and package versions	end	181	78
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:181:1	unicorn/expiring-todo-comments	unicorn/avoidMultiplePackageVersions	Avoid using multiple package versions: >1, >2. Multiple dates and package versions	end	181	78
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:184:1	unicorn/expiring-todo-comments	unicorn/dontHavePackage	Due since popura was removed. Combine not having a package with version match	end	184	87
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:184:1	unicorn/expiring-todo-comments	unicorn/versionMatches	Due since package version matched: find-up-simple >= 1. Combine not having a package with version match	end	184	87
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:187:1	unicorn/expiring-todo-comments	unicorn/havePackage	Due since find-up-simple was installed. Combine presence/absence of packages	end	187	73
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:187:1	unicorn/expiring-todo-comments	unicorn/dontHavePackage	Due since popura was removed. Combine presence/absence of packages	end	187	73
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:190:1	unicorn/expiring-todo-comments	unicorn/dontHavePackage	Due since popura was removed. Package uninstalled and whitespace error	end	190	73
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:190:1	unicorn/expiring-todo-comments	unicorn/removeWhitespaces	Avoid using whitespace on TODO argument. On 'semver @>=1' use 'semver@>=1'. Package uninstalled and whitespace error	end	190	73
+tests/rules/unicorn/expiring-todo-comments/upstream-package/cases.ts:193:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. Remove the fallback for [browser, node].	end	193	56
+tests/rules/unicorn/expiring-todo-comments/vue-warnings/cases.vue:2:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO a'.	end	2	10
+tests/rules/unicorn/expiring-todo-comments/vue-warnings/cases.vue:3:26	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'fixme': 'a fixme'.	end	4	7
+tests/rules/unicorn/expiring-todo-comments/vue/cases.vue:3:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	3	17
+tests/rules/unicorn/expiring-todo-comments/vue/cases.vue:7:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	10	4
+tests/rules/unicorn/expiring-todo-comments/vue/cases.vue:7:1	unicorn/expiring-todo-comments	unicorn/havePackage	Due since a-dep was installed. b	end	10	4
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:1:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO: a'.	end	1	11
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:4:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'a todo b'.	end	4	12
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:7:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO [invalid]: a'.	end	7	21
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:10:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a	end	10	17
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:22:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO: a'.	end	25	12
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:22:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': '* todo b'.	end	25	12
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:22:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'fixme': '* FIXME'.	end	25	12
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:31:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'This is a very long comment that has a...'.	end	31	96
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:34:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'fixme': 'fixme'.	end	34	9
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:37:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'xxx': 'XXX'.	end	37	7
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:40:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO'.	end	40	7
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:46:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': '* todo'.	end	46	12
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:52:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'todo...'.	end	52	74
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:61:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': '[todo'.	end	61	9
+tests/rules/unicorn/expiring-todo-comments/warnings/cases.ts:64:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO'.	end	66	9

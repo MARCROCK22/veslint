@@ -1,0 +1,1 @@
+[{"ignore": ["^Keep", {"regexp": "end\nstart", "flags": "i"}, {"regexp": "b", "flags": "y"}]}]
