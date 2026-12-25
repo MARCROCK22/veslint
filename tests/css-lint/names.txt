@@ -39,3 +39,50 @@ options: plain.css:6:17	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@
 options: plain.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
 options: plain.css:8:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	35
 options: plain.css:8:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	49
+issue: a.css:2:5	css/no-invalid-properties	unknownProperty	Unknown property 'widht' found.	end	2	10
+issue: a.css:3:14	css/no-invalid-properties	invalidPropertyValue	Invalid value 'flexx' for property 'display'. Expected [ <display-outside> || <display-inside> ] | <display-listitem> | <display-internal> | <display-box> | <display-legacy> | <-non-standard-display>.	end	3	19
+issue: a.css:6:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@medai' found.	end	6	7
+issue: a.css:16:5	css/no-duplicate-keyframe-selectors	duplicateKeyframeSelector	Unexpected duplicate selector 'from' found within keyframe block.	end	16	9
+issue: a.ts:1:1	no-debugger	unexpected	Unexpected 'debugger' statement.	end	1	10
+languages: a.css:1:16	styles/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+languages: a.css:4:3	styles/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	89	94		end	4	6
+languages: a.css:5:1	css/no-empty-blocks	error	Definition for rule 'css/no-empty-blocks' was not found.	end	5	92
+languages: a.css:5:1	styles/nope	error	Definition for rule 'styles/nope' was not found.	end	5	92
+languages: a.css:6:1	css/no-empty-blocks	error	Definition for rule 'css/no-empty-blocks' was not found.	end	6	51
+languages: a.css:7:3	styles/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	238	243		end	7	6
+languages: theme/b.css:1:39	styles/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - em.	end	1	43
+languages: a.css:1:16	styles/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+languages: a.css:4:3	styles/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	89	94		end	4	6
+languages: a.css:5:1	css/no-empty-blocks	error	Definition for rule 'css/no-empty-blocks' was not found.	end	5	92
+languages: a.css:5:1	styles/nope	error	Definition for rule 'styles/nope' was not found.	end	5	92
+languages: a.css:6:1	css/no-empty-blocks	error	Definition for rule 'css/no-empty-blocks' was not found.	end	6	51
+languages: a.css:7:3	styles/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	238	243		end	7	6
+languages: nested/f.css:1:3	styles/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	0	5		end	1	6
+languages: nested/f.css:2:16	styles/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	20	31		end	2	26	warning
+languages: theme/b.css:1:39	styles/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - em.	end	1	43
+languages: theme/b.css:1:39	styles/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - em.	end	1	43
+options: plain.css:1:5	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	12
+options: plain.css:1:19	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	26
+options: plain.css:1:32	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	39
+options: plain.css:1:47	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	54
+options: plain.css:1:67	css/no-invalid-properties	invalidPropertyValue	Invalid value 'brand' for property 'color'. Expected <color>.	end	1	72
+options: plain.css:1:93	css/no-invalid-properties	invalidPropertyValue	Invalid value 'nope' for property 'color'. Expected <color>.	end	1	97
+options: plain.css:1:99	css/no-invalid-properties	unknownProperty	Unknown property 'gone' found.	end	1	103
+options: plain.css:2:12	css/no-invalid-properties	invalidPropertyValue	Invalid value '1zz' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	15
+options: plain.css:2:36	css/no-invalid-properties	invalidPropertyValue	Invalid value 'mine' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	40
+options: plain.css:2:49	css/no-invalid-properties	invalidPropertyValue	Invalid value 'other' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	2	54
+options: plain.css:3:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@my-rule' found.	end	3	9
+options: plain.css:3:14	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'size' found for at-rule '@my-rule'.	end	3	18
+options: plain.css:3:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'name' found for at-rule '@my-rule'.	end	3	29
+options: plain.css:3:34	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'other' found for at-rule '@my-rule'.	end	3	39
+options: plain.css:3:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'size' found for at-rule '@my-rule'.	end	3	48
+options: plain.css:4:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@my-rule' found.	end	4	9
+options: plain.css:4:12	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'size' found for at-rule '@my-rule'.	end	4	16
+options: plain.css:5:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@my-rule' found.	end	5	9
+options: plain.css:5:14	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	262	278		end	5	17
+options: plain.css:6:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' found.	end	6	6
+options: plain.css:6:8	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' found.	end	6	13
+options: plain.css:6:17	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' found.	end	6	22
+options: plain.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
+options: plain.css:8:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	35
+options: plain.css:8:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	49

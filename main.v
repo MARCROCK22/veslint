@@ -280,33 +280,46 @@ fn parse_args(args []string) !Options {
 	}
 	// A directory brings its TypeScript files (directories.v); the ones ESLint's configuration does
 	// not lint are dropped below, without a word, as ESLint skips them. It also brings the files that
-	// a configuration may lint in another language, `others` (absolute paths), which stay only if one
-	// does (css_files.v).
+	// a configuration may lint in another language, which are added only if one does (css_files.v).
 	mut dirs := []string{}
 	mut from_dir := map[string]string{} // the directory each file of a directory comes from (absolute path)
-	mut others := map[string]bool{}
+	mut found_dirs := []FoundDirectory{}
 	mut css_dirs := map[string][]string{} // the .css files of each directory without TypeScript files
-	mut seen := map[string]bool{}
 	for target in targets {
-		if !os.is_dir(target) {
-			seen[os.abs_path(target)] = true
-			opts.files << target
+		if os.is_dir(target) {
+			dirs << target
+		}
+	}
+	// Each file is linted once, as in ESLint: one given by name is not one of a directory given too.
+	mut seen := map[string]bool{}
+	if dirs.len > 0 {
+		for target in targets {
+			if target !in dirs {
+				seen[os.abs_path(target)] = true
+			}
+		}
+	}
+	mut named := map[string]bool{}
+	for target in targets {
+		if target !in dirs {
+			abs := os.abs_path(target)
+			if abs !in named {
+				named[abs] = true
+				opts.files << target
+			}
 			continue
 		}
-		dirs << target
 		found := directory_files(target)
-		if found.typescript == 0 {
-			css := found.files.filter(rules.is_css_path(it)).map(os.abs_path(it))
+		if found.files.len == 0 {
+			css := found.others.filter(rules.is_css_path(it.path)).map(it.abs)
 			if css.len == 0 {
 				return error(no_files_message(target))
 			}
 			css_dirs[target] = css
 		}
+		start := opts.files.len
 		for file in found.files {
 			abs := os.abs_path(file)
-			if file in found.others {
-				others[abs] = true
-			}
 			if abs in seen {
 				continue
 			}
@@ -314,10 +327,32 @@ fn parse_args(args []string) !Options {
 			from_dir[abs] = target
 			opts.files << file
 		}
+		// Something else can have brought them only when there is something else.
+		others := if targets.len > 1 { found.others.filter(it.abs !in seen) } else { found.others }
+		if targets.len > 1 {
+			for file in others {
+				seen[file.abs] = true
+			}
+		}
+		found_dirs << FoundDirectory{target, start, opts.files.len, others}
 	}
 	if rule != '' {
+		if rules.is_css_rule(rule) {
+			mut css := map[string]bool{}
+			for found in found_dirs {
+				for file in found.others {
+					if rules.is_css_path(file.path) {
+						css[file.abs] = true
+					}
+				}
+			}
+			opts.files = with_others(opts.files, found_dirs, css, mut from_dir)
+		} else {
+			for dir, _ in css_dirs {
+				return error(no_files_message(dir))
+			}
+		}
 		opts.files = files_of_rule(rule, opts.files, from_dir, dirs)!
-		others.clear()
 		css_dirs.clear()
 	} else if config == '' && dirs.len == 0 {
 		// Type mode.
@@ -361,7 +396,7 @@ fn parse_args(args []string) !Options {
 		''
 	}
 	if rule_config != '' {
-		loaded := load_config_with(rule_config, opts.files, []string{}, true) or {
+		loaded := load_config_with(rule_config, opts.files, []FilePath{}, true) or {
 			return error('${err.msg()}\n(--rule takes the options of the rule from ${rule_config}; --no-config-lookup runs it with its default options)')
 		}
 		opts.loaded = only_rule_config(loaded, rule)
@@ -405,21 +440,25 @@ fn parse_args(args []string) !Options {
 		return error('--print-config needs --config with an ESLint configuration file')
 	}
 	if config != '' {
-		if others.len > 0 {
-			opts.loaded = load_config_with(config, opts.files.filter(os.abs_path(it) !in others),
-				opts.files.filter(os.abs_path(it) in others), lookup)!
-			opts.files = opts.files.filter(os.abs_path(it) !in others
-				|| os.abs_path(it) in opts.loaded.file_config)
-			for dir, files in css_dirs {
-				if !files.any(it in opts.loaded.file_config || it in opts.loaded.unlinted) {
-					return error(no_files_message(dir))
-				}
+		mut others := []FilePath{}
+		for found in found_dirs {
+			others << found.others
+		}
+		opts.loaded = load_config_with(config, opts.files, others, lookup)!
+		opts.files = with_others(opts.files, found_dirs, opts.loaded.linted_others(others), mut from_dir)
+		for dir, files in css_dirs {
+			if !files.any(it in opts.loaded.file_config || it in opts.loaded.unlinted) {
+				return error(no_files_message(dir))
 			}
-		} else {
-			opts.loaded = load_config_with(config, opts.files, []string{}, lookup)!
 		}
 		if from_dir.len > 0 && !opts.print_config {
-			drop_unlinted(mut opts, from_dir, dirs)!
+			// A directory with files that ESLint lints and veslint does not is not an ignored one.
+			told := if opts.loaded.unlinted.len > 0 {
+				found_dirs.filter(it.has_any(opts.loaded.unlinted)).map(it.dir)
+			} else {
+				[]string{}
+			}
+			drop_unlinted(mut opts, from_dir, dirs.filter(it !in told))!
 		}
 		// The rules and the ignored ones of every configuration, for the mode and the warning.
 		for entry in opts.loaded.configs {
@@ -496,7 +535,8 @@ fn drop_unlinted(mut opts Options, from_dir map[string]string, dirs []string) ! 
 		kept << file
 	}
 	for dir in dirs {
-		if dir !in linted {
+		// Its files may have come with another argument.
+		if dir !in linted && !kept.any(is_inside(it, dir) && os.abs_path(it) !in opts.loaded.file_notes) {
 			return error('You are linting "${dir}", but all of the files matching the glob pattern "${dir}" are ignored.')
 		}
 	}

@@ -24,8 +24,8 @@ struct JsonOverride {
 // its sections, with those of each element of `overrides` that is for the file merged over them in
 // order, as ESLint merges the objects of its configuration. A .css file has the configuration only when
 // it turns on rules of @eslint/css there, or has their language (json_css_plugin); `others` are files
-// of directories, of which only the .css ones are looked at.
-fn json_configuration(root json2.Any, path string, files []string, others []string) !LoadedConfig {
+// of directories, of which only the .css ones are looked at, and only when some section is for them.
+fn json_configuration(root json2.Any, path string, files []string, others []FilePath) !LoadedConfig {
 	load_config(path)!
 	object := root.as_map()
 	mut ignores := globs.new_ignores(json_patterns(object, 'ignores', path)!) or {
@@ -42,10 +42,12 @@ fn json_configuration(root json2.Any, path string, files []string, others []stri
 	mut file_config := map[string]int{}
 	mut file_notes := map[string]string{}
 	mut unlinted := Unlinted{}
-	mut all := files.clone()
-	all << others.filter(rules.is_css_path(it))
-	for position, file in all {
-		abs := os.abs_path(file)
+	mut all := files.map(FilePath{it, os.abs_path(it)})
+	if json_css_plugin(object) != '' || overrides.any(json_css_plugin(it.config) != '') {
+		all << others.filter(rules.is_css_path(it.path))
+	}
+	for position, given in all {
+		file, abs := given.path, given.abs
 		css := rules.is_css_path(file)
 		mut indexes := []string{}
 		// A file outside the directory of the JSON has no path its patterns could match.

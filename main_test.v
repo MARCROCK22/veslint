@@ -333,7 +333,7 @@ fn test_resolved_svelte_config_runes() {
 	base := os.join_path(os.temp_dir(), 'veslint-runes-${os.getpid()}')
 	text := '{"configs": [{"rules": {"prefer-const": "error"}, "languageOptions": {"parserOptions": {"svelteConfig": {"compilerOptions": {}}}}}], "files": [{"path": "a.svelte", "config": 0, "svelteConfigRunes": true}, {"path": "b.svelte", "config": 0, "svelteConfigRunes": false}, {"path": "c.svelte", "config": 0}]}'
 	files := ['a.svelte', 'b.svelte', 'c.svelte'].map(os.join_path(base, it))
-	loaded := loaded_from_resolved(text, 'veslint.json', base, files, []string{}) or { panic(err) }
+	loaded := loaded_from_resolved(text, 'veslint.json', base, files, []FilePath{}) or { panic(err) }
 	assert loaded.svelte_parse_options(files[0]) == svelte.ParseOptions{
 		config: .on
 	}
@@ -470,7 +470,7 @@ fn test_json_configuration_of_css_files() {
 		'theme/b.css',
 		'dist/b.css',
 		'theme/b.json',
-	].map(in_base(it)))!
+	].map(FilePath{it, in_base(it)}))!
 	config_of := fn [loaded, in_base] (file string) ?ConfigEntry {
 		index := loaded.file_config[in_base(file)] or { return none }
 		return loaded.configs[index]
@@ -513,6 +513,35 @@ fn test_files_of_rule() {
 		return
 	}
 	assert kept == ['an error']
+}
+
+// The .css files a configuration lints go among the files of their directory, in order.
+fn test_with_others() {
+	file := fn (path string) FilePath {
+		return FilePath{path, '/p/' + path}
+	}
+	found := [
+		FoundDirectory{'src', 1, 3, ['src/a.css', 'src/b.css', 'src/z.json'].map(file(it))},
+		FoundDirectory{'theme', 3, 3, ['theme/a.css'].map(file(it))},
+	]
+	files := ['x.ts', 'src/a.ts', 'src/c.ts', 'last.ts']
+	mut from_dir := map[string]string{}
+	assert with_others(files, found, map[string]bool{}, mut from_dir) == files
+	assert from_dir.len == 0
+	kept := {
+		'/p/src/b.css':   true
+		'/p/theme/a.css': true
+	}
+	assert with_others(files, found, kept, mut from_dir) == ['x.ts', 'src/a.ts', 'src/b.css', 'src/c.ts',
+		'theme/a.css', 'last.ts']
+	assert from_dir == {
+		'/p/src/b.css':   'src'
+		'/p/theme/a.css': 'theme'
+	}
+	assert found[0].has_any(kept)
+	assert !found[0].has_any({
+		'/p/src/x.css': true
+	})
 }
 
 // The files of other languages of a run: the .css files, and the extensions of the rest.

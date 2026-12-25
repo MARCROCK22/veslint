@@ -756,6 +756,7 @@ fn file_stamp(path string) string {
 // config_lookups is the closest eslint.config.* of the directory of each file, which ESLint
 // finds for it in lookup mode; of the .css files among `others`, only the ones no other file has.
 fn config_lookups(files []string, others []string) string {
+	mut configs := FlatConfigs{}
 	mut seen := map[string]bool{}
 	mut found := map[string]bool{}
 	mut lines := []string{}
@@ -765,7 +766,7 @@ fn config_lookups(files []string, others []string) string {
 			continue
 		}
 		seen[dir] = true
-		config := find_flat_config(dir) or { '' }
+		config := configs.closest(dir)
 		found[config] = true
 		lines << '${dir}\t${config}'
 	}
@@ -775,7 +776,7 @@ fn config_lookups(files []string, others []string) string {
 			continue
 		}
 		seen[dir] = true
-		config := find_flat_config(dir) or { '' }
+		config := configs.closest(dir)
 		if config !in found {
 			found[config] = true
 			lines << '${dir}\t${config}'

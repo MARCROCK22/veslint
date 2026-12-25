@@ -881,6 +881,19 @@ struct LoadedConfig {
 	notices  []string
 }
 
+// linted_others are the ones of `others` (load_config_with) that are linted: their absolute paths.
+fn (l &LoadedConfig) linted_others(others []FilePath) map[string]bool {
+	mut linted := map[string]bool{}
+	if l.configs.any(it.css.plugin != '') {
+		for file in others {
+			if file.abs in l.file_config {
+				linted[file.abs] = true
+			}
+		}
+	}
+	return linted
+}
+
 // lints_none tells whether none of `files` is linted: ESLint does not (they are ignored, or no
 // configuration is for them) or veslint does not (`unlinted`). There are no rules then, and the result
 // is ESLint's message for each one of the first.
@@ -985,7 +998,7 @@ fn (l &LoadedConfig) lint_config(index int) rules.LintConfig {
 // The server's requests take the resolution of their files out of a cached resolution of more
 // files when there is one, and out of the resolutions the server keeps in `memo` (resolve_cached).
 fn load_config_for(path string, files []string, mut memo ResolutionMemo) !LoadedConfig {
-	return load_config_resolving(path, files, []string{}, false, true, mut memo)
+	return load_config_resolving(path, files, []FilePath{}, false, true, mut memo)
 }
 
 // load_config_with is load_config_for; with `lookup`, `path` is an ESLint configuration file that
@@ -993,18 +1006,18 @@ fn load_config_for(path string, files []string, mut memo ResolutionMemo) !Loaded
 // eslint_resolver). `others` are the files of the directories of the run that ESLint lints only in
 // another language, which has to be in the configuration (css_files.v): the ones veslint lints with it
 // are then in `file_config`.
-fn load_config_with(path string, files []string, others []string, lookup bool) !LoadedConfig {
+fn load_config_with(path string, files []string, others []FilePath, lookup bool) !LoadedConfig {
 	mut memo := ResolutionMemo{}
 	return load_config_resolving(path, files, others, lookup, false, mut memo)
 }
 
 // load_config_resolving is load_config_with; `reuse` is resolve_cached's.
-fn load_config_resolving(path string, files []string, others []string, lookup bool, reuse bool, mut memo ResolutionMemo) !LoadedConfig {
+fn load_config_resolving(path string, files []string, others []FilePath, lookup bool, reuse bool, mut memo ResolutionMemo) !LoadedConfig {
 	if os.file_ext(path) in eslint_config_extensions {
 		if !os.is_file(path) {
 			return error('cannot read ${path}')
 		}
-		resolved := resolve_cached(os.abs_path(path), files.map(os.abs_path(it)), others.map(os.abs_path(it)),
+		resolved := resolve_cached(os.abs_path(path), files.map(os.abs_path(it)), others.map(it.abs),
 			lookup, reuse, mut memo)!
 		// What loaded_from_resolved makes of a resolution depends on it and on the files and the
 		// configuration as given (the directory of the process does not change).
@@ -1075,7 +1088,7 @@ fn resolve_with_bun_inputs(config_path string, files []string, others []string, 
 // directory of the configuration or of the saved JSON. The configuration of .css files has `css`, the
 // name of the plugin of @eslint/css in it, and a file in another language has the name of its
 // `language` and no configuration (css_files.v).
-fn loaded_from_resolved(text string, path string, base_dir string, files []string, others []string) !LoadedConfig {
+fn loaded_from_resolved(text string, path string, base_dir string, files []string, others []FilePath) !LoadedConfig {
 	root := json2.decode[json2.Any](text) or {
 		return error('${path}: the resolved configuration is not valid JSON (${err.msg()})')
 	}
@@ -1135,10 +1148,10 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 	mut file_runes := map[string]json2.Any{}
 	mut default_project := map[string]bool{}
 	mut unlinted := Unlinted{}
-	mut all := files.clone()
+	mut all := files.map(FilePath{it, os.abs_path(it)})
 	all << others
-	for i, file in all {
-		abs := os.abs_path(file)
+	for i, given in all {
+		file, abs := given.path, given.abs
 		item := by_path[abs] or {
 			if i >= files.len {
 				continue
