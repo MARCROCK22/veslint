@@ -44,6 +44,8 @@ const all = fs
   .readdirSync(root, { recursive: true })
   .filter(file => path.basename(file) === 'expected.txt' && !file.split(path.sep).includes('node_modules'))
   .map(file => path.dirname(file))
+  // CROSS_RULES (cross.sh): only some of them.
+  .filter(rule => new RegExp(process.env.CROSS_RULES ?? '').test(rule))
   .sort();
 // The rules of @eslint/css are for the language css/css alone, and the others for JavaScript's.
 const ported = all.filter(rule => !isCss(rule));
