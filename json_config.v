@@ -16,6 +16,7 @@ const json_ignored_note = 'File ignored because of a matching ignore pattern.'
 // are for the files that `files` matches and its `ignores` does not.
 struct JsonOverride {
 	files   []globs.Files // any of them; none: every file
+	named   []globs.Files // the ones of them that are not for every file (`**/*`)
 	ignores globs.Ignores
 	config  map[string]json2.Any
 }
@@ -23,9 +24,11 @@ struct JsonOverride {
 // json_configuration is the configuration of the files of the run in a JSON with a `rules` section:
 // its sections, with those of each element of `overrides` that is for the file merged over them in
 // order, as ESLint merges the objects of its configuration. A .css file has the configuration only when
-// it turns on rules that are for CSS alone there, or has their language (json_css_plugin); `others` are files
-// of directories, of which only the .css ones are looked at, and only when some section is for them.
-fn json_configuration(root json2.Any, path string, files []string, others []FilePath) !LoadedConfig {
+// it turns on rules that are for CSS alone there, or has their language (json_css_plugin), and any other
+// file is CSS where it has that language; `others` are files of directories, looked at when some section is
+// for CSS: the .css ones, and the rest where an element of `overrides` for their names (not one for every
+// file) gives it to them.
+fn json_configuration(root json2.Any, path string, files []string, others []OtherFiles) !LoadedConfig {
 	load_config(path)!
 	object := root.as_map()
 	mut ignores := globs.new_ignores(json_patterns(object, 'ignores', path)!) or {
@@ -42,15 +45,31 @@ fn json_configuration(root json2.Any, path string, files []string, others []File
 	mut file_config := map[string]int{}
 	mut file_notes := map[string]string{}
 	mut unlinted := Unlinted{}
-	mut all := files.map(FilePath{it, os.abs_path(it)})
-	if json_css_plugin(object) != '' || overrides.any(json_css_plugin(it.config) != '') {
-		mut listed := others.filter(rules.is_css_path(it.path))
+	mut all := files.map(FilePath{ path: it, abs: os.abs_path(it) })
+	by_language := json_has_css_language(object) || overrides.any(json_has_css_language(it.config))
+	if by_language || json_css_plugin(object) != ''
+		|| overrides.any(json_css_plugin(it.config) != '') {
+		mut listed := []FilePath{}
+		if by_language {
+			for group in others {
+				listed << group.matching([''])
+			}
+		} else {
+			listed = css_files(others)
+		}
+		mut named := map[string]bool{}
+		for file in all {
+			named[file.abs] = true
+		}
+		listed = listed.filter(it.abs !in named)
 		listed.sort(a.path < b.path)
 		all << listed
 	}
+	mut found := []FilePath{}
 	for position, given in all {
 		file, abs := given.path, given.abs
-		css := rules.is_css_path(file)
+		mut css := rules.is_css_path(file)
+		mut own := false // some element of `overrides` is for its name
 		mut indexes := []string{}
 		// A file outside the directory of the JSON has no path its patterns could match.
 		if relative := relative_to(base_dir, abs) {
@@ -63,8 +82,31 @@ fn json_configuration(root json2.Any, path string, files []string, others []File
 			for i, override in overrides {
 				if override.is_for(relative) {
 					indexes << i.str()
+					own = own || override.named.any(it.matches(relative))
 				}
 			}
+		}
+		if by_language && !css {
+			// The last one that says the language decides; the one of the JSON itself is not for the
+			// TypeScript files.
+			mut language := if is_typescript_path(file) {
+				json2.Any('')
+			} else {
+				object['language'] or { json2.Any('') }
+			}
+			for index in indexes {
+				language = overrides[index.int()].config['language'] or { language }
+			}
+			css = language.str().ends_with('/css')
+		}
+		if !css && !is_typescript_path(file) {
+			if position < files.len {
+				return error('${file}: ${only_typescript}')
+			}
+			continue
+		}
+		if position >= files.len && !own && !rules.is_css_path(file) {
+			continue
 		}
 		key := (if css { 'css ' } else { '' }) + indexes.join(',')
 		if key !in merged {
@@ -91,9 +133,12 @@ fn json_configuration(root json2.Any, path string, files []string, others []File
 				file_notes[abs] = no_configuration_note
 			}
 		} else if configs[index].css_problem != '' {
-			unlinted.add_syntax(file, abs, configs[index].css_problem)
+			unlinted.add_syntax(given, configs[index].css_problem)
 		} else {
 			file_config[abs] = index
+			if position >= files.len {
+				found << given
+			}
 		}
 	}
 	if configs.all(it.setup.rules.len == 0) {
@@ -108,10 +153,17 @@ fn json_configuration(root json2.Any, path string, files []string, others []File
 		file_config:     file_config
 		file_notes:      file_notes
 		default_project: default_project
+		others:          found
 		unlinted:        unlinted.files
 		notices:         unlinted.notices
 		warning:         unread_sections_warning(path, object)
 	}
+}
+
+// json_has_css_language: the sections give files the language of @eslint/css.
+fn json_has_css_language(config map[string]json2.Any) bool {
+	language := config['language'] or { return false }
+	return language.str().ends_with('/css')
 }
 
 fn (o &JsonOverride) is_for(relative string) bool {
@@ -196,8 +248,10 @@ fn json_overrides(root map[string]json2.Any, path string) ![]JsonOverride {
 			}
 			rule_setup(section.as_map(), at)!
 		}
+		files, named := json_files(config, at)!
 		out << JsonOverride{
-			files:   json_files(config, at)!
+			files:   files
+			named:   named
 			ignores: globs.new_ignores(json_patterns(config, 'ignores', at)!) or {
 				return error('${at}: `ignores`: ${err.msg()}')
 			}
@@ -208,23 +262,31 @@ fn json_overrides(root map[string]json2.Any, path string) ![]JsonOverride {
 }
 
 // json_files reads the `files` of an element of `overrides`: patterns, and lists of patterns that a
-// file must match all.
-fn json_files(config map[string]json2.Any, at string) ![]globs.Files {
-	given := config['files'] or { return []globs.Files{} }
+// file must match all; the second result is the ones that are not for every file, without which ESLint
+// lints no file of a directory (the universal patterns of @eslint/config-array).
+fn json_files(config map[string]json2.Any, at string) !([]globs.Files, []globs.Files) {
+	given := config['files'] or { return []globs.Files{}, []globs.Files{} }
 	mut out := []globs.Files{}
+	mut named := []globs.Files{}
 	for item in given.as_array() {
 		all := if given is []json2.Any && item is []json2.Any { item.as_array() } else { [item] }
 		if given !is []json2.Any || all.any(it !is string) {
 			break
 		}
-		out << globs.new_files(all.map(it.str())) or {
+		files := globs.new_files(all.map(it.str())) or {
 			return error('${at}: `files`: ${err.msg()}')
+		}
+		out << files
+		text := item.str()
+		if item is []json2.Any || !(text == '*' || text.starts_with('!') || text.ends_with('/*')
+			|| text.ends_with('/**')) {
+			named << files
 		}
 	}
 	if given !is []json2.Any || out.len == 0 || out.len != given.as_array().len {
 		return error('${at}: `files` must be a list of patterns (strings)')
 	}
-	return out
+	return out, named
 }
 
 // json_patterns reads the `ignores` of a JSON with a `rules` section or of an element of its

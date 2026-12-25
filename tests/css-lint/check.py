@@ -100,7 +100,7 @@ check('CSS files: --print-config, and linting with what it prints',
 for project in ['fix', 'fix-shared']:
     copy = os.path.join(work, project)
     os.makedirs(copy)
-    originals = sorted(name for name in os.listdir(os.path.join(here, project)) if name.endswith('.css'))
+    originals = sorted(name for name in os.listdir(os.path.join(here, project)) if name.endswith('css'))
     for name in originals:
         shutil.copy(os.path.join(here, project, name), copy)
     stdout, stderr, code = run(['--config', os.path.join(here, project, 'eslint.config.mjs'), '--fix', '--fixes', '.'], copy)
@@ -139,6 +139,11 @@ check('CSS files: --rule with a rule of another plugin', ([f'a.css:1:13{fraction
       ([f'a.ts:1:19{fraction}'], in_order(in_folder[0])), ([f'a.css:1:13{fraction}', f'sub/b.css:1:13{fraction}'], in_order(in_project[0])), ([[], 0], [in_order(only_css[0]), only_css[2]]),
       (True, not_css[2] == 2 and 'a.ts: unicorn/indent is not a rule for TypeScript files' in not_css[1]))
 
+# In a directory whose configuration gives the language to files of other names, on them too.
+stdout, _, _ = run(['--rule', 'css/no-important', '--fixes', '.'], os.path.join(here, 'extensions'))
+wanted = [line.removesuffix('\twarning') for line in read('extensions', 'expected.txt').split('\n') if '/no-important\t' in line]
+check('CSS files: --rule on files of other extensions', (wanted, [line.removesuffix('\twarning') for line in in_order(stdout)]))
+
 # A JSON configuration with such rules: the .css files have them where it turns on a rule that is for
 # CSS alone, or says their language.
 answers = []
@@ -150,6 +155,19 @@ for config in [{'rules': {'unicorn/no-zero-fractions': 'error'}},
     answers.append(in_order(run(['--config', 'rules.json', '.'], mixed)[0]))
 both = [f'a.css:1:13{fraction}', f'a.ts:1:19{fraction}']
 check('CSS files: rules of other plugins in a JSON configuration', (both[1:], answers[0]), (both, answers[1]), (both, answers[2]))
+
+# In a JSON configuration, the files of other extensions that an element of `overrides` gives the language
+# to: the ones of a directory when it is not one for every file.
+with open(os.path.join(mixed, 'b.pcss'), 'w') as f:
+    f.write('a { color: red !important }\n')
+found = '\tcss/no-important\tunexpectedImportant\tUnexpected !important flag found.'
+answers = []
+for files, given in [(['*.pcss'], '.'), (['**/*'], '.'), (['**/*'], 'b.pcss'), (['*.scss'], '.')]:
+    with open(os.path.join(mixed, 'rules.json'), 'w') as f:
+        json.dump({'rules': {'css/no-important': 'error'}, 'overrides': [{'files': files, 'language': 'css/css'}]}, f)
+    answers.append([line for line in in_order(run(['--config', 'rules.json', given], mixed)[0]) if line.startswith('b.pcss:')])
+only = [f'b.pcss:1:16{found}']
+check('CSS files: other extensions in a JSON configuration', *zip([only, [], only, []], answers))
 
 # With a configuration above, the rule has the options of it, whatever name the plugin has there.
 stdout, _, _ = run(['--rule', 'css/relative-font-units', '--fixes', '.'], os.path.join(here, 'languages'))
@@ -180,7 +198,17 @@ check('CSS files: --server answers what the command line prints, and lints the t
       (as_answer(absolute), got[0] if got else None), (as_answer(absolute[:1]), got[-1] if got else None),
       ([f'<cwd>{os.sep}{names[0]}:2:16\tcss/no-important\tunexpectedImportant\tUnexpected !important flag found.\tsuggestion\tremoveImportant\tRemove !important flag.\t53\t64\t\tend\t2\t26'], changed))
 
-# The cache of resolved configurations (config_cache.v) knows the .css files a resolution was for; a
+# And the text of one with another extension.
+sheet = os.path.join(here, 'extensions', 'a.pcss')
+with open(requests, 'w', encoding='utf-8') as f:
+    f.write(json.dumps({'config': 'eslint.config.mjs', 'id': 1, 'files': [sheet], 'texts': {sheet: 'a { color: red !important; }\nb { }\n'}}) + '\n')
+served = subprocess.run([sys.executable, os.path.join(root, 'tests/server_client.py'), veslint, os.path.join(here, 'extensions'), requests], env=env, capture_output=True, timeout=300)
+answers = [json.loads(line) for line in served.stdout.decode('utf-8').split('\n') if line]
+# The same text as extensions/a.css.
+wanted = [line.replace('a.css:', f'<cwd>{os.sep}a.pcss:', 1) for line in read('extensions', 'expected.txt').split('\n') if line.startswith('a.css:')]
+check('CSS files: --server lints the text of a file of another extension', (wanted, answers[0]['stdout'].split('\n')[:-1] if answers else served.stderr.decode('utf-8', 'replace')))
+
+# The cache of resolved configurations (config_cache.v) knows the CSS files a resolution was for; a
 # project without CSS in its configuration does not depend on the ones it has.
 if os.name != 'nt':
     bun = os.path.join(work, 'bun')
@@ -191,7 +219,7 @@ if os.name != 'nt':
     without_bun = {'PATH': bun + os.pathsep + os.environ['PATH']}
     plugin = os.path.join(root, 'build/upstream/css-deps/node_modules/@eslint/css/dist/index.js')
     parts = {
-        'css': "{ files: ['**/*.css'], plugins: { css }, language: 'css/css', rules: { 'css/no-empty-blocks': 'error' } }, ",
+        'css': "{ files: ['**/*.{css,pcss}'], plugins: { css }, language: 'css/css', rules: { 'css/no-empty-blocks': 'error' } }, ",
         'none': '',
     }
     problems = {}
@@ -214,4 +242,10 @@ if os.name != 'nt':
             f.write('b { }\n')
         new = run(['.'], project, VESLINT_CONFIG_CACHE='1', **without_bun)
         problems[name] = [len(in_order(first[0])), again == first, new == first, new[2]]
-    check('CSS files: the cache of resolved configurations', ([2, True, False, 2], problems['css']), ([1, True, True, 1], problems['none']))
+        # Now one of another extension.
+        first = run(['.'], project, VESLINT_CONFIG_CACHE='1')
+        with open(os.path.join(project, 'styles', 'c.pcss'), 'w') as f:
+            f.write('b { }\n')
+        new = run(['.'], project, VESLINT_CONFIG_CACHE='1', **without_bun)
+        problems[name] += [len(in_order(first[0])), new == first, new[2]]
+    check('CSS files: the cache of resolved configurations', ([2, True, False, 2, 3, False, 2], problems['css']), ([1, True, True, 1, 1, True, 1], problems['none']))

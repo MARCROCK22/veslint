@@ -169,7 +169,7 @@ const rulesSection = {
 };
 // The sections that are for every file and for those of an element of `overrides`.
 const sections = {
-  language: { type: 'string', description: 'The language of the files, `css/css` for .css files. A configuration that turns on a rule that is for CSS alone (`css/...`, `unicorn/indent`, `unicorn/no-loss-of-precision`) needs none: the .css files have those rules and the ones of other plugins that ESLint runs on CSS, and the other files all but the ones for CSS alone.' },
+  language: { type: 'string', description: 'The language of the files, `css/css` for .css files and, in an element of `overrides`, for files of any other extension (`.pcss`, `.scss`). A configuration that turns on a rule that is for CSS alone (`css/...`, `unicorn/indent`, `unicorn/no-loss-of-precision`) needs none: the .css files have those rules and the ones of other plugins that ESLint runs on CSS, and the other files all but the ones for CSS alone.' },
   languageOptions: {
     type: 'object',
     properties: {
@@ -178,7 +178,7 @@ const sections = {
       globals: { description: 'The global variables: whether each one can be written.', type: 'object', additionalProperties: { enum: [true, false, 'true', 'false', 'writable', 'writeable', 'readonly', 'readable', 'off', null] } },
       parserOptions,
       tolerant: { type: 'boolean', description: 'For .css files: a syntax error the parser recovers from is not reported.' },
-      customSyntax: { type: 'object', description: 'For .css files: what @eslint/css adds to the syntax of CSS (properties, types, at-rules, units), as data.' },
+      customSyntax: { type: 'object', description: 'For CSS files: what @eslint/css adds to the syntax of CSS (properties, types, at-rules, units), as data.' },
     },
   },
   linterOptions: {

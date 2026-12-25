@@ -1,0 +1,22 @@
+a.css:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+a.css:2:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	29	34		end	2	6
+a.pcss:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+a.pcss:2:5	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.	end	2	9
+b.postcss:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+c.scss:3:27	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	50	61		end	3	37
+c.scss:3:48	css/no-invalid-properties	invalidPropertyValue	Invalid value '$size' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	3	49
+c.scss:3:55	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@include' found.	end	3	63
+c.scss:4:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@mixin' found.	end	4	7
+c.scss:4:10	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	93	105		end	4	13
+c.scss:5:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@if' found.	end	5	4
+c.scss:5:19	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.	end	5	23
+d.wxss:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+e.sss:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+own/m.styl:1:16	styles/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+plain/styles:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+plain/styles.txt:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+script.ts:1:1	no-debugger	unexpected	Unexpected 'debugger' statement.	end	1	10
+sheet.ts:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+sheet.ts:2:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	29	34		end	2	6
+sub/h.pcss:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26	warning
+sub/h.pcss:2:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	29	34		end	2	6

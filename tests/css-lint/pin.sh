@@ -40,9 +40,9 @@ done < names.args
 echo "names: $(wc -l < names.txt) lines"
 for project in fix fix-shared; do
 	mkdir -p "$project/fixed" "$TMP/$project"
-	cp "$project"/*.css "$TMP/$project/"
+	cp "$project"/*.*css "$TMP/$project/"
 	(cd "$TMP/$project" && eslint_lines --config "$DIR/$project/eslint.config.mjs" --fix .) > "$project/fixed/expected.txt"
-	cp "$TMP/$project"/*.css "$project/fixed/"
+	cp "$TMP/$project"/*.*css "$project/fixed/"
 	echo "$project: $(wc -l < "$project/fixed/expected.txt") lines"
 done
 exit $failed

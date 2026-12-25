@@ -6,17 +6,14 @@ import rules
 import svelte
 import vue
 
-// CSS files. ESLint lints a .css file with the language of @eslint/css, where its configuration gives
-// it that language (`language: "css/css"`); veslint lints it with the rules of that plugin (rules/
-// css_file.v) and the ones of other plugins that ESLint runs on it too (rules/css_shared.v), and without
-// TypeScript. A .css file given by name is always looked at. The ones of a directory are when an
-// eslint.config.* lints them in that language or a JSON configuration turns on rules that are for CSS
-// alone there: a project without either is linted as if they were not there.
-
-// other_language_extensions are those of the files that ESLint lints only in a language that is not
-// JavaScript's: veslint has the one of CSS, and tells of the others.
-const other_language_extensions = ['.css', '.json', '.jsonc', '.json5', '.md', '.markdown', '.html',
-	'.htm', '.yml', '.yaml', '.toml']
+// CSS files. ESLint lints a file with the language of @eslint/css where its configuration gives it that
+// language (`language: "css/css"`), whatever its extension; veslint lints it with the rules of that plugin
+// (rules/css_file.v) and the ones of other plugins that ESLint runs on it too (rules/css_shared.v), and
+// without TypeScript. The files of a directory that are not TypeScript's are looked at when an
+// eslint.config.* gives a language to files with such names (languageEnds in eslint_resolver), or a JSON
+// configuration has rules that are for CSS alone or that language for them. Where nothing says the
+// language of the files (--rule without a configuration, a JSON that does not have it), the ones that end
+// in .css are CSS.
 
 // no_configuration_note is ESLint's message for a file that no part of the configuration is for.
 const no_configuration_note = 'File ignored because no matching configuration was supplied.'
@@ -30,8 +27,8 @@ mut:
 	notices []string
 }
 
-fn (mut u Unlinted) add(abs_path string, reason string, notice string) {
-	u.files[abs_path] = true
+fn (mut u Unlinted) add(file FilePath, reason string, notice string) {
+	u.files[file.abs] = true
 	if reason !in u.reasons {
 		u.reasons[reason] = true
 		u.notices << notice
@@ -39,17 +36,17 @@ fn (mut u Unlinted) add(abs_path string, reason string, notice string) {
 }
 
 // add_language adds a file in a language veslint does not have, `json/json` for instance.
-fn (mut u Unlinted) add_language(file string, abs_path string, language string) {
-	u.add(abs_path, language, if language == 'js/js' {
-		'warning: ${file}: not linted: its language in the configuration is JavaScript (js/js), and veslint lints a .css file only in the language css/css'
+fn (mut u Unlinted) add_language(file FilePath, language string) {
+	u.add(file, language, if language == 'js/js' {
+		'warning: ${file.path}: not linted: its language in the configuration is JavaScript (js/js), and veslint lints a .css file only in the language css/css'
 	} else {
-		'warning: veslint does not have the language ${language} of the configuration and does not lint its files (${file}, for one)'
+		'warning: veslint does not have the language ${language} of the configuration and does not lint its files (${file.path}, for one)'
 	})
 }
 
-// add_syntax adds a .css file whose customSyntax is not only data.
-fn (mut u Unlinted) add_syntax(file string, abs_path string, problem string) {
-	u.add(abs_path, problem, 'warning: veslint reads `customSyntax` only as data, and ${problem}: it does not lint the files with that configuration (${file}, for one)')
+// add_syntax adds a CSS file whose customSyntax is not only data.
+fn (mut u Unlinted) add_syntax(file FilePath, problem string) {
+	u.add(file, problem, 'warning: veslint reads `customSyntax` only as data, and ${problem}: it does not lint the files with that configuration (${file.path}, for one)')
 }
 
 // css_config_entry is the configuration of .css files, where the plugin of @eslint/css has the name
