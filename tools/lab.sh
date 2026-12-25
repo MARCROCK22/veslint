@@ -53,7 +53,8 @@ done
 conclusion=$(gh api "repos/$repository/actions/runs/$run" -q .conclusion)
 # The log and the patch of the last run of the branch stay there.
 result=${TMPDIR:-/tmp}/veslint-lab-${name//\//-}
-rm -f "$result/log.txt" "$result/changes.patch" "$result/build.txt"
+# The files of the run before, whatever the commands left: the download does not write over one.
+rm -f "${result:?}"/*
 if gh run download "$run" -R "$repository" -n lab -D "$result" 2> /dev/null; then
 	log=$result/log.txt
 	lines=${LAB_LINES:-300}

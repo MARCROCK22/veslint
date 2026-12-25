@@ -193,6 +193,9 @@ function samples(schema, rootSchema, depth = 0) {
   if ([s.type].flat().includes('string') || s.minLength !== undefined || s.maxLength !== undefined) {
     out.push('', 'a', 'ab', 'abc', 'abcd', '\u{1F600}', '\u{1F600}\u{1F600}', 'a"b\\.c\n\t\u0001\u007f\u2028é');
   }
+  if (s.format) {
+    out.push('2026-12-25', '2026-02-39', '2026-22-01', '2026-01-41', '2026-1-01', '26-01-01', '2026/01/01', '2026-01-01T00:00:00Z', ' 2026-01-01', '2026-01-01\n', '٢026-01-01');
+  }
   if ([s.type].flat().some(type => type === 'number' || type === 'integer')) {
     out.push(0, -0, 1.0, 1.5, 1e21, 1e-7, 123456789012345680000, 0.1 + 0.2);
   }
@@ -318,6 +321,12 @@ for (const id of ids) {
   const [namespace, owner, name] = pluginOf(id, plugins);
   (standIns[namespace] ??= {})[name] = standIn(owner.rules[name]);
 }
+// The options that a rule's schema takes and the rule throws with, when it is made or when it reports:
+// veslint says that they are not valid, and there is no message of ESLint to compare it with.
+const throwing = {
+  'unicorn/prefer-https': options => [options[0]?.ignore ?? []].flat().some(value => typeof value === 'string' && !value.startsWith('http://')),
+  'unicorn/template-indent': options => options[0]?.indent > 0xffff,
+};
 const schemas = {};
 const rules = [];
 for (const id of ids) {
@@ -330,7 +339,9 @@ for (const id of ids) {
   // The error of each case of css/use-baseline lists the names of all the features.
   const limit = name === 'naming-convention' ? first.length + 90 : id === 'css/use-baseline' ? first.length + 60 : 600;
   // A rule of ESLint core has no prefix either: `core` tells it from a typescript-eslint one.
-  rules.push({ rule: namespace === '@typescript-eslint' ? name : id, ...(namespace === '' ? { core: true } : {}), cases: casesOf(namespace, standIns[namespace], id, schema, first, limit).filter(c => id !== 'css/use-baseline' || !c.config?.includes(`<= ${new Date().getFullYear()}`)) });
+  rules.push({ rule: namespace === '@typescript-eslint' ? name : id, ...(namespace === '' ? { core: true } : {}), cases: casesOf(namespace, standIns[namespace], id, schema, first, limit)
+    .filter(c => id !== 'css/use-baseline' || !c.config?.includes(`<= ${new Date().getFullYear()}`))
+    .filter(c => c.config !== null || !throwing[id]?.(c.options)) });
 }
 
 // Schemas for what the rules do not exercise. Each is the meta.schema of a rule of its own.
@@ -361,6 +372,7 @@ const syntheticSchemas = {
   constant: [{ const: { a: [1, 2] } }, { const: null }, { const: 'x', type: 'string' }],
   enumeration: [{ enum: [[1], { a: 1, b: [null] }, null, 1, 'a', true] }, { type: 'boolean', enum: [true] }],
   lengths: [{ type: 'string', minLength: 2, maxLength: 3 }, { maxLength: 0 }, { type: 'string', maxLength: 2, enum: ['a', 'abc'] }],
+  format: [{ type: 'string', format: 'date' }, { format: 'date', minLength: 10 }, { oneOf: [{ type: 'string', format: 'date', enum: ['2026-01-01', 'x'] }, { type: 'number' }] }],
   'property-counts': [{ type: 'object', minProperties: 1, maxProperties: 2 }, { maxProperties: 0 }],
   // The names of the properties: a composite rule, whose errors stay before the one of the object.
   'property-names': [{ type: 'object', propertyNames: { minLength: 2, pattern: '^[a-z]+$' }, additionalProperties: { type: 'boolean' } },

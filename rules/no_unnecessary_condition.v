@@ -189,7 +189,7 @@ fn (c &Checker) nuco_spans(n C.vt_node, mut spans []Span) {
 				for arg in args {
 					a := unwrap_parens(arg)
 					nuco_expr_spans(a, mut spans)
-					if node_kind(a) in ['arrow_function', 'function_expression'] {
+					if node_kind(a) in ['arrow_function', 'function_expression', 'generator_function'] {
 						if body := node_field(a, 'body') {
 							if node_kind(body) == 'statement_block' {
 								statements := named_children(body)
@@ -534,7 +534,7 @@ fn (mut c Checker) nuco_check_call(call C.vt_node, o NucoOptions, mut findings [
 		return
 	}
 	callback := callbacks[0]
-	if node_kind(callback) in ['arrow_function', 'function_expression'] {
+	if node_kind(callback) in ['arrow_function', 'function_expression', 'generator_function'] {
 		body := node_field(callback, 'body') or { return }
 		// `() => something`
 		if node_kind(body) != 'statement_block' {
