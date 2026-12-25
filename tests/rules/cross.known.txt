@@ -15,7 +15,6 @@ not compared	tests/rules/jsx-a11y/no-redundant-roles/cases.tsx	jsx-a11y/control-
 not compared	tests/rules/jsx-a11y/no-static-element-interactions/options/cases.tsx	jsx-a11y/prefer-tag-over-role	propValue.lastIndexOf is not a function
 not compared	tests/rules/jsx-a11y/role-has-required-aria-props/cases.tsx	jsx-a11y/prefer-tag-over-role	propValue.lastIndexOf is not a function
 not compared	tests/rules/no-alert/declared/cases.ts	@typescript-eslint/consistent-type-exports	Maximum call stack size exceeded
-not compared	tests/rules/no-duplicate-imports/svelte-crlf/cases.svelte	eslint	Parsing error: Maximum call stack size exceeded
 not compared	tests/rules/no-eval/cases.ts	@typescript-eslint/no-use-before-define	Cannot read properties of undefined (reading 'range')
 not compared	tests/rules/no-redeclare/cases.ts	import-x/no-namespace	Cannot read properties of undefined (reading 'references')
 not compared	tests/rules/no-redeclare/no-builtin/cases.ts	import-x/no-namespace	Cannot read properties of undefined (reading 'references')
