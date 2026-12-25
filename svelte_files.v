@@ -116,7 +116,7 @@ fn (mut p SvelteParsers) twin_code(src string, options svelte.ParseOptions) !(st
 	defer {
 		doc.free()
 	}
-	return doc.virtual_code, svelte_is_typescript(doc)
+	return doc.program_code(), svelte_is_typescript(doc)
 }
 
 // svelte_report_positions are the line and column ESLint prints for the start (and, with `ends`,
@@ -296,6 +296,6 @@ fn prepare_svelte_file(mut svelte_parsers SvelteParsers, parser treesitter.Parse
 		offsets:   utf16
 		display:   display
 		svelte:    true
-		twin_code: doc.virtual_code
+		twin_code: doc.program_code()
 	}
 }
