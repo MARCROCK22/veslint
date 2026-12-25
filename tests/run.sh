@@ -1138,11 +1138,13 @@ fi
 # each read as vue-eslint-parser reads it), as ESLint gives it for each configuration of
 # tests/vue-lint/features (pinned by its pin.sh); and through an eslint.config.mjs, whose resolution
 # by ESLint keeps them (and svelteFeatures and svelteConfig: the runes of tests/svelte-lint/runes).
-features_configs=(css-off falsy filter-off interpolation-off jsx jsx-no-program lines macros none pug)
+features_configs=(css-off directives falsy filter-off interpolation-off jsx jsx-no-program lines macros none pug pug-text)
 features_files=(filters.vue interpolation.vue jsx.vue jsx-both.vue macros.vue pug.vue pug-error.vue style.vue)
 for config in "${features_configs[@]}"; do
 	files=("${features_files[@]}")
+	[[ $config != directives ]] || files=(disabled_first.vue)
 	[[ $config != lines ]] || files=(lines-directives.vue lines-jsx.vue)
+	[[ $config != pug-text ]] || files=(pug-text.vue pug-crash.vue)
 	(cd tests/vue-lint/features && ../../../veslint --config "$config.json" --fixes "${files[@]}" 2> /dev/null) |
 		sed "s|^|$config: |"
 done | sorted > "$TMP/vue-features.out"
@@ -1150,6 +1152,13 @@ if diff -u tests/vue-lint/features/expected.txt "$TMP/vue-features.out"; then
 	ok "Vue files: the vueFeatures and the templateTokenizer of parserOptions"
 else
 	ko "Vue files: the vueFeatures and the templateTokenizer of parserOptions"
+fi
+# vue/html-indent reads the text blocks of pug, on which that of ESLint crashes.
+(cd tests/vue-lint/features && timeout 60 ../../../veslint --config pug.json pug-text.vue) > "$TMP/pug-text.out" 2> /dev/null
+if [[ $? -eq 1 ]] && grep -qF 'vue/html-quotes' "$TMP/pug-text.out"; then
+	ok "Vue files: vue/html-indent on the text blocks of pug"
+else
+	ko "Vue files: vue/html-indent on the text blocks of pug"
 fi
 # A template tokenizer veslint does not have: the template is not linted, and a warning says so.
 sed 's/vue-eslint-parser-template-tokenizer-pug/my-tokenizer/' tests/vue-lint/features/pug.json > "$TMP/other-tokenizer.json"

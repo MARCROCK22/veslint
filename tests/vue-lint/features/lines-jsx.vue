@@ -18,9 +18,9 @@ declare const some: string;
       const f = <b>
     text
   </b>;
-const it = <p>it's a "text" > {'x'}</p>;
+const it = <p>it's a "text" {'x'}</p>;
 const lines = <div>first " line
-  it's the second } one   and "this" the third
+  it's the second one   and "this" the third
   and the fourth's</div>;
 const more = <p>
   don't</p>;

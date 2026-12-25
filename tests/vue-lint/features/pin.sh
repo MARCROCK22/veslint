@@ -7,10 +7,14 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 ROOT=$(cd ../../.. && pwd)
-for config in css-off falsy filter-off interpolation-off jsx jsx-no-program lines macros none pug; do
+for config in css-off directives falsy filter-off interpolation-off jsx jsx-no-program lines macros none pug pug-text; do
 	files=(filters.vue interpolation.vue jsx.vue jsx-both.vue macros.vue pug.vue pug-error.vue style.vue)
+	# A rule that reports before vue/comment-directive, at the place of its first comment.
+	[[ $config != directives ]] || files=(disabled_first.vue)
 	# Lines the parser counts otherwise than `sourceCode.lines` (U+2028).
 	[[ $config != lines ]] || files=(lines-directives.vue lines-jsx.vue)
+	# Text blocks, on which vue/html-indent of ESLint crashes.
+	[[ $config != pug-text ]] || files=(pug-text.vue pug-crash.vue)
 	FEATURES_CONFIG=$config.json node "$ROOT/build/eval/spider-byte/node_modules/eslint/bin/eslint.js" \
 		--config eslint.features.config.mjs --format json "${files[@]}" |
 		python3 "$ROOT/tests/eslint_lines.py" fixes | sed "s|^$PWD/||; s|^|$config: |"
