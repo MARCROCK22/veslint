@@ -163,8 +163,7 @@ fn unevents_next_statement(t &estree.EsTree, statement int) int {
 		return -1
 	}
 	statements := t.list(parent, .body) or { t.list(parent, .consequent) or { return -1 } }
-	index := statements.index(statement)
-	return if index >= 0 && index + 1 < statements.len { statements[index + 1] } else { -1 }
+	return if statement in statements { unb_sibling(t, statement, 1) } else { -1 }
 }
 
 // unevents_is_abort_controller_declarator ports isAbortControllerDeclarator: `const controller = new

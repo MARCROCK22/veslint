@@ -1394,10 +1394,16 @@ struct UnbDefinition {
 }
 
 fn (mut c Checker) unb_definition(t &estree.EsTree, def ScopeDefinition, scope int) UnbDefinition {
+	name := c.es_index_of(t, def.name) or { -1 }
 	return UnbDefinition{
 		def:   def
-		node:  c.es_index_of(t, def.node) or { -1 }
-		name:  c.es_index_of(t, def.name) or { -1 }
+		// An import specifier without `as` has the range of its name, which es_index_of gives.
+		node:  if def.kind == .import_binding && name >= 0 {
+			t.nodes[name].parent
+		} else {
+			c.es_index_of(t, def.node) or { -1 }
+		}
+		name:  name
 		scope: scope
 	}
 }
