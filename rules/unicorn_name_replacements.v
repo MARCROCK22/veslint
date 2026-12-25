@@ -600,7 +600,7 @@ fn (mut f CssFile) uncss_name_replacements() ! {
 		replacements := c.unnr_name_replacements(name.name, &o, ignore)
 		if replacements.total > 0 {
 			f.at(name.step, name.selector)
-			f.report_range(name.start, name.end, unnr_finding(Ident{}, name.name, replacements,
+			f.uncss_report_indexes(name.start, name.end, unnr_finding(Ident{}, name.name, replacements,
 				'identifier'))
 		}
 	}

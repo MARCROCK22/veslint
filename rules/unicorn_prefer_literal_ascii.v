@@ -251,7 +251,7 @@ fn (mut f CssFile) uncss_prefer_literal_ascii() {
 			u8(0)
 		})
 		if fixed != original && f.uncss_keeps_token(tokens, index, fixed) {
-			f.report_range(token.start, token.end, Finding{
+			f.uncss_report_indexes(token.start, token.end, Finding{
 				message_id: 'prefer-literal-ascii'
 				has_fix:    true
 				fix:        fix_replace_range(token.start, token.end, fixed)

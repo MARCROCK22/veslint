@@ -89,9 +89,27 @@ fn (mut f CssFile) uncss_on_root() {
 	f.at(0, '01StyleSheet')
 }
 
+// uncss_index_place is `sourceCode.getLocFromIndex(offset)`: at the end of the text it is where the root
+// ends, which css-tree puts before the end when it recovers from some errors there (`@media (a`).
+fn (f &CssFile) uncss_index_place(offset int) Place {
+	return f.locator.place(if offset > 0 && offset == f.src.len { f.root.end } else { offset })
+}
+
+// uncss_report_indexes reports a range of the text whose places the rule asks for by their indexes
+// (toLocation).
+fn (mut f CssFile) uncss_report_indexes(from int, to int, finding Finding) {
+	f.report(finding, from, f.uncss_index_place(from), f.uncss_index_place(to))
+}
+
 // uncss_add reports what code shared with the other languages found, whose place is a range of the
 // text.
 fn (mut f CssFile) uncss_add(finding Finding) {
+	f.uncss_report_indexes(finding.stmt.start_byte, finding.stmt.end_byte, finding)
+}
+
+// uncss_add_comment is uncss_add for a finding that is reported on a comment (`node`), which has its own
+// place.
+fn (mut f CssFile) uncss_add_comment(finding Finding) {
 	f.report_range(finding.stmt.start_byte, finding.stmt.end_byte, finding)
 }
 

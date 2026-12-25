@@ -388,7 +388,7 @@ fn (mut f CssFile) uncss_prefer_https() ! {
 		https_authority := uncss_https_authority(authority)
 		keeps_port := https_authority == authority
 			|| uncss_can_continue_port(f.src, url.authority_end, false)
-		f.report_range(url.start, url.authority_end, Finding{
+		f.uncss_report_indexes(url.start, url.authority_end, Finding{
 			message_id: 'prefer-https'
 			has_fix:    true
 			fix:        uncss_https_fix(url, https_authority, keeps_port)

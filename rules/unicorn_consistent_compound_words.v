@@ -384,7 +384,7 @@ fn (mut f CssFile) uncss_consistent_compound_words() ! {
 			continue
 		}
 		f.at(name.step, name.selector)
-		f.report_range(name.start, name.end, Finding{
+		f.uncss_report_indexes(name.start, name.end, Finding{
 			message_id: 'consistent-compound-words/error'
 			data:       {
 				'name':        name.name

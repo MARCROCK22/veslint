@@ -31,9 +31,51 @@ a.css:24:5	css/prefer-logical-properties	notLogicalProperty	Expected logical pro
 a.css:24:22	unicorn/no-shorthand-property-overrides	no-shorthand-property-overrides	The shorthand property `margin` overrides the previously declared `margin-top` property.	end	24	33
 a.css:24:42	css/prefer-logical-properties	notLogicalValue	Expected logical value 'inline-start' instead of 'left'.	suggestion	replaceWithLogicalValue	Replace 'left' with logical value 'inline-start'.	623	627	inline-start	end	24	46
 a.css:25:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	25	31
+blank.css:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.	end	1	1
 bom.css:1:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	1	36
 bom.css:1:5	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	4	9	inline-size	end	1	15
 empty.css:1:1	unicorn/no-empty-file	no-empty-file	Empty files are not allowed.	end	1	1
+indent-cr.css:1:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	3	2
+indent-cr.css:4:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	6	2
+indent-cr.css:7:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	10	2
+indent-cr.css:11:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	13	2
+indent-cr.css:14:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	18	2
+indent-cr.css:16:5	unicorn/no-missing-local-resource	missing	Resource `image.png` does not exist.	end	16	14
+indent-cr.css:19:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	23	2
+indent-cr.css:21:3	unicorn/no-missing-local-resource	missing	Resource `image.png` does not exist.	end	21	12
+indent-cr.css:24:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	26	2
+indent-cr.css:27:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	30	2
+indent-crlf.css:1:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	3	2
+indent-crlf.css:4:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	6	2
+indent-crlf.css:7:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	10	2
+indent-crlf.css:11:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	13	2
+indent-crlf.css:14:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	18	2
+indent-crlf.css:16:5	unicorn/no-missing-local-resource	missing	Resource `image.png` does not exist.	end	16	14
+indent-crlf.css:19:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	23	2
+indent-crlf.css:21:3	unicorn/no-missing-local-resource	missing	Resource `image.png` does not exist.	end	21	12
+indent-crlf.css:24:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	26	2
+indent-crlf.css:27:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	30	2
+indent-ff.css:1:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	3	2
+indent-ff.css:4:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	6	2
+indent-ff.css:7:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	10	2
+indent-ff.css:11:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	13	2
+indent-ff.css:14:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	18	2
+indent-ff.css:16:5	unicorn/no-missing-local-resource	missing	Resource `image.png` does not exist.	end	16	14
+indent-ff.css:19:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	23	2
+indent-ff.css:21:3	unicorn/no-missing-local-resource	missing	Resource `image.png` does not exist.	end	21	12
+indent-ff.css:24:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	26	2
+indent-ff.css:27:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	30	2
+indent-lf.css:1:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	3	2
+indent-lf.css:4:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	6	2
+indent-lf.css:7:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	10	2
+indent-lf.css:11:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	13	2
+indent-lf.css:14:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	18	2
+indent-lf.css:16:5	unicorn/no-missing-local-resource	missing	Resource `image.png` does not exist.	end	16	14
+indent-lf.css:19:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	23	2
+indent-lf.css:21:3	unicorn/no-missing-local-resource	missing	Resource `image.png` does not exist.	end	21	12
+indent-lf.css:24:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	26	2
+indent-lf.css:27:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	30	2
+indent-mixed.css:1:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	5	2
 indent.css:1:1	css/use-layers	missingLayer	Expected rule to be within a layer.	end	8	3
 indent.css:3:2	css/use-layers	missingLayer	Expected rule to be within a layer.	end	7	3
 indent.css:4:3	css/prefer-logical-properties	notLogicalProperty	Expected logical property 'inline-size' instead of 'width'.	suggestion	replaceWithLogicalProperty	Replace 'width' with logical property 'inline-size'.	26	31	inline-size	end	4	13

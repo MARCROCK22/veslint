@@ -135,6 +135,8 @@ tests/rules/unicorn/expiring-todo-comments/css/ignore/cases.css:23:49	unicorn/ex
 tests/rules/unicorn/expiring-todo-comments/css/ignore/cases.css:29:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO [bad argument]'.	end	29	26
 tests/rules/unicorn/expiring-todo-comments/css/ignore/cases.css:31:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO []'.	end	31	14
 tests/rules/unicorn/expiring-todo-comments/css/ignore/cases.css:34:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO [2000-01-0'.	end	34	21
+tests/rules/unicorn/expiring-todo-comments/css/upstream/cases.css:2:3	unicorn/expiring-todo-comments	unicorn/expiredTodo	Past due date: 2000-01-01. Drop	end	2	32
+tests/rules/unicorn/expiring-todo-comments/css/upstream/cases.css:3:3	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO: Add styles'.	end	3	25
 tests/rules/unicorn/expiring-todo-comments/css/warnings/cases.css:1:1	unicorn/expiring-todo-comments	unexpectedComment	Unexpected 'todo': 'TODO: something'.	end	1	22
 tests/rules/unicorn/expiring-todo-comments/css/warnings/cases.css:3:1	unicorn/expiring-todo-comments	unicorn/avoidMultipleDates	Avoid using multiple expiration dates: 2000-01-01, 2001-01-01. two dates	end	3	47
 tests/rules/unicorn/expiring-todo-comments/css/warnings/cases.css:5:1	unicorn/expiring-todo-comments	unicorn/reachedPackageVersion	Past due package version: >=1. a version	end	5	28

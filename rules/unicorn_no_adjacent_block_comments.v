@@ -126,6 +126,6 @@ fn (mut f CssFile) uncss_no_adjacent_block_comments() ! {
 	ignore := c.unc_option_regexps(unnabc_options(f.options)!, 'ignore')!
 	f.uncss_on_root()
 	for finding in c.uncss_adjacent_findings(f.src, f.uncss_comments(), ignore)! {
-		f.uncss_add(finding)
+		f.uncss_add_comment(finding)
 	}
 }

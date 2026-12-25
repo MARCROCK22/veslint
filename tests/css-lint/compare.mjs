@@ -1,11 +1,11 @@
-// compare.mjs VESLINT TEXTS: what every rule of @eslint/css and the ones of other plugins that run on .css
-// files say of many stylesheets, with ESLint 10.17.0 and with veslint: the problems, their order,
-// positions, fixes and suggestions. TEXTS is a JSON list of
-// stylesheets (`TEXTS=<file> node tools/css_diff.mjs`: the published ones of build/upstream/css-corpus,
-// css-tree's fixtures, the cases of the rules, and pieces of them mixed). Each is linted with the default
-// options and `tolerant`, and with other options. The ones some rule crashes on in ESLint are left out.
-// It is not part of `make test`: it needs build/upstream/css-deps, build/upstream/plugins-new, build/eval and
-// bun.
+// compare.mjs VESLINT TEXTS [SET]: what every rule of @eslint/css and the ones of other plugins that run on
+// .css files say of many stylesheets, with ESLint 10.17.0 and with veslint: the problems, their order,
+// positions, fixes and suggestions. TEXTS is a JSON list of stylesheets (`TEXTS=<file> node
+// tools/css_diff.mjs`: the published ones of build/upstream/css-corpus, css-tree's fixtures, the cases of
+// the rules, and pieces of them mixed). Each is linted with the default options and `tolerant`, and with
+// other options without it (SET, `tolerant` or `strict`: only one of them). The ones some rule crashes on
+// in ESLint are left out. It is not part of `make test`: it needs build/upstream/css-deps,
+// build/upstream/plugins-new, build/eval and bun.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -110,6 +110,7 @@ const texts = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 const work = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'css-compare-'));
 let failed = false;
 for (const [set, tolerant] of Object.entries(sets)) {
+  if (process.argv[4] !== undefined && process.argv[4] !== set) continue;
   const dir = path.join(work, set);
   texts.forEach((text, i) => {
     const folder = path.join(dir, String(Math.floor(i / 1000)).padStart(3, '0'));

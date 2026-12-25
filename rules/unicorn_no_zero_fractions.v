@@ -117,7 +117,7 @@ fn (mut f CssFile) uncss_no_zero_fractions() {
 				continue
 			}
 			problem := uncss_fraction_problem(number.raw, number.start) or { continue }
-			f.report_range(problem.start, problem.end, Finding{
+			f.uncss_report_indexes(problem.start, problem.end, Finding{
 				message_id: problem.message_id
 				has_fix:    true
 				fix:        fix_replace_range(number.start, number.start + number.raw.len,

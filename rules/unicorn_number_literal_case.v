@@ -75,7 +75,7 @@ fn (mut f CssFile) uncss_number_literal_case() ! {
 			end := number.start + number.raw.len
 			fixed := number.raw.to_lower_ascii()
 			if fixed != number.raw {
-				f.report_range(number.start, end, Finding{
+				f.uncss_report_indexes(number.start, end, Finding{
 					message_id: 'number-literal-case'
 					has_fix:    true
 					fix:        fix_replace_range(number.start, end, fixed)

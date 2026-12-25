@@ -3,6 +3,7 @@ tests/rules/unicorn/no-leading-empty-lines/cases.ts:1:1	unicorn/no-leading-empty
 tests/rules/unicorn/no-leading-empty-lines/comment/cases.ts:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.
 tests/rules/unicorn/no-leading-empty-lines/cr/cases.ts:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.
 tests/rules/unicorn/no-leading-empty-lines/crlf/cases.ts:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.
+tests/rules/unicorn/no-leading-empty-lines/css/blank/cases.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.
 tests/rules/unicorn/no-leading-empty-lines/css/bom/cases.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.
 tests/rules/unicorn/no-leading-empty-lines/css/cases.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.
 tests/rules/unicorn/no-leading-empty-lines/css/empty/cases.css:1:1	unicorn/no-leading-empty-lines	no-leading-empty-lines	Do not use empty lines at the beginning of a file.

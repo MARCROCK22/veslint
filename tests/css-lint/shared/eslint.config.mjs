@@ -16,7 +16,7 @@ export default [
   { files: ['**/*.css'], plugins, language: 'css/css', languageOptions: { tolerant: true } },
   // The rules in the order of the configuration, which decides among the reports of a place.
   {
-    files: ['a.css', 'order.css', 'comments.css', 'crlf.css'],
+    files: ['a.css', 'order.css', 'comments.css', 'crlf.css', 'unknown.css', 'unclosed.css', 'unclosed-url.css'],
     rules: { ...all('css', css), ...all('unicorn', unicorn, isForCss), '@stylistic/eol-last': 'warn', '@stylistic/linebreak-style': 'warn', '@stylistic/no-trailing-spaces': 'warn', 'mine/all': 'error', 'no-debugger': 'error', 'no-restricted-syntax': ['warn', 'Declaration', 'Atrule', 'String', 'Rule > Block', '*:exit'] },
   },
   {

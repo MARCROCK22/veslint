@@ -381,7 +381,7 @@ fn (mut f CssFile) uncss_no_missing_local_resource() ! {
 		if problem.start < 0 {
 			f.report_node(node, problem.finding)
 		} else {
-			f.report_range(problem.start, problem.end, problem.finding)
+			f.uncss_report_indexes(problem.start, problem.end, problem.finding)
 		}
 	}
 }

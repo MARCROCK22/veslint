@@ -151,7 +151,7 @@ fn (mut f CssFile) uncss_no_asterisk_prefix() {
 	f.uncss_on_root()
 	for comment in f.uncss_comments() {
 		if es_has_line_break(f.src[comment.start..comment.end]) {
-			f.uncss_add(f.checker.uncss_asterisk_finding(f.src, comment) or { continue })
+			f.uncss_add_comment(f.checker.uncss_asterisk_finding(f.src, comment) or { continue })
 		}
 	}
 }

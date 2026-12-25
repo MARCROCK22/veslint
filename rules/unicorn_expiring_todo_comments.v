@@ -799,11 +799,11 @@ fn (mut f CssFile) uncss_expiring_todo_comments() ! {
 	}
 	f.uncss_created()
 	for finding in run.findings {
-		f.uncss_add(finding)
+		f.uncss_add_comment(finding)
 	}
 	f.uncss_on_root()
 	for finding in unexpected {
-		f.uncss_add(finding)
+		f.uncss_add_comment(finding)
 	}
 }
 

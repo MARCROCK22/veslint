@@ -69,7 +69,7 @@ fn (mut f CssFile) uncss_eol_last() ! {
 	f.uncss_created()
 	for finding in f.checker.uncss_last_line_findings(f.src, mode) {
 		// `missing` has a place without an end.
-		f.report_range(finding.stmt.start_byte, f.src.len, Finding{
+		f.uncss_report_indexes(finding.stmt.start_byte, f.src.len, Finding{
 			...finding
 			no_end: finding.stmt.end_byte < 0
 		})

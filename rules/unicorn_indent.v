@@ -77,7 +77,7 @@ fn (mut f CssFile) uncss_indent() ! {
 			continue
 		}
 		unit := if o.tab { 'tab' } else { 'space' }
-		f.report_range(start, end, Finding{
+		f.uncss_report_indexes(start, end, Finding{
 			message_id: 'indent'
 			data:       {
 				'expected': expected.len.str()

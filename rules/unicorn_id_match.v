@@ -231,7 +231,7 @@ fn (mut f CssFile) uncss_id_match() ! {
 		tested := if name.is_dashed { name.name.trim_string_left('--') } else { name.name }
 		if !unc_matches_any_regexp(tested, pattern) {
 			f.at(name.step, name.selector)
-			f.report_range(name.start, name.end, Finding{
+			f.uncss_report_indexes(name.start, name.end, Finding{
 				message_id: 'notMatch'
 				data:       {
 					'name':    name.name

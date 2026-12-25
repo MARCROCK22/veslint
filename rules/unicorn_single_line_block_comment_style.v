@@ -87,6 +87,6 @@ fn (mut f CssFile) uncss_single_line_block_comment_style() ! {
 	ignore := c.unc_option_regexps(o, 'ignore')!
 	f.uncss_on_root()
 	for finding in c.uncss_block_style_findings(f.src, f.uncss_comments(), style, ignore)! {
-		f.uncss_add(finding)
+		f.uncss_add_comment(finding)
 	}
 }

@@ -33,6 +33,65 @@ tests/rules/unicorn/indent/cases.css:45:1	unicorn/indent	indent	Expected indenta
 tests/rules/unicorn/indent/cases.css:47:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	535	537	\t	end	47	3
 tests/rules/unicorn/indent/cases.css:48:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	542	544	\t	end	48	3
 tests/rules/unicorn/indent/cases.css:49:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	548	550	\t	end	49	3
+tests/rules/unicorn/indent/css/upstream-one/cases.css:2:1	unicorn/indent	indent	Expected indentation of 2 spaces.	fix	4	6	  	end	2	3
+tests/rules/unicorn/indent/css/upstream-one/cases.css:5:1	unicorn/indent	indent	Expected indentation of 2 spaces.	fix	25	27	  	end	5	3
+tests/rules/unicorn/indent/css/upstream-one/cases.css:8:1	unicorn/indent	indent	Expected indentation of 2 spaces.	fix	46	48	  	end	8	3
+tests/rules/unicorn/indent/css/upstream-one/cases.css:11:1	unicorn/indent	indent	Expected indentation of 2 spaces.	fix	66	68	  	end	11	3
+tests/rules/unicorn/indent/css/upstream-three/cases.css:2:1	unicorn/indent	indent	Expected indentation of 6 spaces.	fix	4	6	      	end	2	3
+tests/rules/unicorn/indent/css/upstream-three/cases.css:5:1	unicorn/indent	indent	Expected indentation of 6 spaces.	fix	25	27	      	end	5	3
+tests/rules/unicorn/indent/css/upstream-three/cases.css:8:1	unicorn/indent	indent	Expected indentation of 6 spaces.	fix	46	48	      	end	8	3
+tests/rules/unicorn/indent/css/upstream-three/cases.css:11:1	unicorn/indent	indent	Expected indentation of 6 spaces.	fix	66	68	      	end	11	3
+tests/rules/unicorn/indent/css/upstream/cases.css:2:1	unicorn/indent	indent	Expected indentation of 2 tabs.	fix	4	9	\t\t	end	2	6
+tests/rules/unicorn/indent/css/upstream/cases.css:5:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	27	29	\t	end	5	3
+tests/rules/unicorn/indent/css/upstream/cases.css:8:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	47	49	\t	end	8	3
+tests/rules/unicorn/indent/css/upstream/cases.css:12:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	83	85	\t	end	12	3
+tests/rules/unicorn/indent/css/upstream/cases.css:13:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	101	103	\t	end	13	3
+tests/rules/unicorn/indent/css/upstream/cases.css:16:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	114	116	\t	end	16	3
+tests/rules/unicorn/indent/css/upstream/cases.css:21:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	158	160	\t	end	21	3
+tests/rules/unicorn/indent/css/upstream/cases.css:22:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	177	181	\t	end	22	5
+tests/rules/unicorn/indent/css/upstream/cases.css:23:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	193	195	\t	end	23	3
+tests/rules/unicorn/indent/css/upstream/cases.css:25:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	200	202	\t	end	25	3
+tests/rules/unicorn/indent/css/upstream/cases.css:26:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	214	216	\t	end	26	3
+tests/rules/unicorn/indent/css/upstream/cases.css:29:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	234	236	\t	end	29	3
+tests/rules/unicorn/indent/css/upstream/cases.css:33:1	unicorn/indent	indent	Expected indentation of 2 tabs.	fix	303	308	\t\t	end	33	6
+tests/rules/unicorn/indent/css/upstream/cases.css:36:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	328	330	\t	end	36	3
+tests/rules/unicorn/indent/css/upstream/cases.css:39:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	350	352	\t	end	39	3
+tests/rules/unicorn/indent/css/upstream/cases.css:43:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	389	391	\t	end	43	3
+tests/rules/unicorn/indent/css/upstream/cases.css:44:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	408	410	\t	end	44	3
+tests/rules/unicorn/indent/css/upstream/cases.css:47:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	423	425	\t	end	47	3
+tests/rules/unicorn/indent/css/upstream/cases.css:52:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	471	473	\t	end	52	3
+tests/rules/unicorn/indent/css/upstream/cases.css:53:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	491	495	\t	end	53	5
+tests/rules/unicorn/indent/css/upstream/cases.css:54:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	508	510	\t	end	54	3
+tests/rules/unicorn/indent/css/upstream/cases.css:56:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	516	518	\t	end	56	3
+tests/rules/unicorn/indent/css/upstream/cases.css:57:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	531	533	\t	end	57	3
+tests/rules/unicorn/indent/css/upstream/cases.css:60:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	553	555	\t	end	60	3
+tests/rules/unicorn/indent/css/upstream/cases.css:64:1	unicorn/indent	indent	Expected indentation of 2 tabs.	fix	623	628	\t\t	end	64	6
+tests/rules/unicorn/indent/css/upstream/cases.css:67:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	646	648	\t	end	67	3
+tests/rules/unicorn/indent/css/upstream/cases.css:70:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	666	668	\t	end	70	3
+tests/rules/unicorn/indent/css/upstream/cases.css:74:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	702	704	\t	end	74	3
+tests/rules/unicorn/indent/css/upstream/cases.css:75:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	720	722	\t	end	75	3
+tests/rules/unicorn/indent/css/upstream/cases.css:78:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	733	735	\t	end	78	3
+tests/rules/unicorn/indent/css/upstream/cases.css:83:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	777	779	\t	end	83	3
+tests/rules/unicorn/indent/css/upstream/cases.css:84:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	796	800	\t	end	84	5
+tests/rules/unicorn/indent/css/upstream/cases.css:85:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	812	814	\t	end	85	3
+tests/rules/unicorn/indent/css/upstream/cases.css:87:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	819	821	\t	end	87	3
+tests/rules/unicorn/indent/css/upstream/cases.css:88:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	833	835	\t	end	88	3
+tests/rules/unicorn/indent/css/upstream/cases.css:91:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	853	855	\t	end	91	3
+tests/rules/unicorn/indent/css/upstream/cases.css:95:1	unicorn/indent	indent	Expected indentation of 2 tabs.	fix	921	926	\t\t	end	95	6
+tests/rules/unicorn/indent/css/upstream/cases.css:98:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	944	946	\t	end	98	3
+tests/rules/unicorn/indent/css/upstream/cases.css:101:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	964	966	\t	end	101	3
+tests/rules/unicorn/indent/css/upstream/cases.css:105:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1000	1002	\t	end	105	3
+tests/rules/unicorn/indent/css/upstream/cases.css:106:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1018	1020	\t	end	106	3
+tests/rules/unicorn/indent/css/upstream/cases.css:109:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1031	1033	\t	end	109	3
+tests/rules/unicorn/indent/css/upstream/cases.css:114:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1075	1077	\t	end	114	3
+tests/rules/unicorn/indent/css/upstream/cases.css:115:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1094	1098	\t	end	115	5
+tests/rules/unicorn/indent/css/upstream/cases.css:116:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1110	1112	\t	end	116	3
+tests/rules/unicorn/indent/css/upstream/cases.css:118:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1117	1119	\t	end	118	3
+tests/rules/unicorn/indent/css/upstream/cases.css:119:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1131	1133	\t	end	119	3
+tests/rules/unicorn/indent/css/upstream/cases.css:122:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1151	1153	\t	end	122	3
+tests/rules/unicorn/indent/css/upstream/cases.css:126:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1220	1222	\t	end	126	3
+tests/rules/unicorn/indent/css/upstream/cases.css:127:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1234	1236	\t	end	127	3
+tests/rules/unicorn/indent/css/upstream/cases.css:128:1	unicorn/indent	indent	Expected indentation of 1 tab.	fix	1247	1249	\t	end	128	3
 tests/rules/unicorn/indent/one/cases.css:6:1	unicorn/indent	indent	Expected indentation of 1 space.	fix	36	37	 	end	6	2
 tests/rules/unicorn/indent/one/cases.css:8:1	unicorn/indent	indent	Expected indentation of 2 spaces.	fix	65	67	  	end	8	3
 tests/rules/unicorn/indent/one/cases.css:9:1	unicorn/indent	indent	Expected indentation of 3 spaces.	fix	78	81	   	end	9	4

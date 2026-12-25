@@ -186,7 +186,7 @@ fn (mut f CssFile) uncss_escape_case() ! {
 		}
 		fixed := uncss_escape_fixed(original, lowercase)
 		if fixed != original {
-			f.report_range(token.start, token.end, Finding{
+			f.uncss_report_indexes(token.start, token.end, Finding{
 				message_id: if lowercase { 'escape-lowercase' } else { 'escape-uppercase' }
 				has_fix:    true
 				fix:        fix_replace_range(token.start, token.end, fixed)

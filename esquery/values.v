@@ -356,7 +356,7 @@ fn get_prop(t &estree.EsTree, obj JVal, key string) JVal {
 fn node_prop(t &estree.EsTree, i int, key string) JVal {
 	n := t.nodes[i]
 	if t.css {
-		return css_node_prop(t, i, key)
+		return uncss_node_prop(t, i, key)
 	}
 	match key {
 		'type' {
@@ -528,8 +528,8 @@ fn proto_member(proto string, key string) JVal {
 	return undefined_value
 }
 
-// css_node_prop ports `node[key]` for a node of css-tree, a plain object.
-fn css_node_prop(t &estree.EsTree, i int, key string) JVal {
+// uncss_node_prop ports `node[key]` for a node of css-tree, a plain object.
+fn uncss_node_prop(t &estree.EsTree, i int, key string) JVal {
 	if key == 'type' {
 		return str_value(t.type_name(i))
 	}
