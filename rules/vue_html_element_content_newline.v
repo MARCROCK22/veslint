@@ -156,7 +156,7 @@ fn (mut c Checker) vhecn_lint(opts VhecnOptions, multiline bool, mut stats Stats
 			continue
 		}
 		before := c.vu4_line(content_first.start) - c.vu4_line(content_start)
-		after := c.vu4_line(content_end) - c.vu4_line(content_last.end)
+		after := c.vu4_line(content_end) - c.vue.doc.end_loc(content_last.end).line
 		invalid_before := if !multiline {
 			true
 		} else if opts.allow_empty_lines {

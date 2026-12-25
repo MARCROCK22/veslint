@@ -40,6 +40,8 @@ mut:
 	text_lines offsets.LineStarts
 	// line_feeds: `shifted`, also while a wrapper rule lints a snippet of the template (without `doc`).
 	line_feeds bool
+	// pug_tokens is the token store of a template the tokenizer of pug read (vue_tokens.v).
+	pug_tokens &VindStore = unsafe { nil }
 	// code_ends are the ends of the tokens of the twin's text (bytes), sorted: where TypeScript's
 	// nodes begin (their `pos` includes the leading trivia). Built on first use, per file.
 	code_ends     []int
@@ -81,6 +83,11 @@ pub fn (mut c Checker) set_vue(doc &vue.Document, ts_path string) {
 		shifted:    shifted
 		line_feeds: shifted
 		text_lines: if shifted { offsets.line_starts(doc.src) } else { offsets.LineStarts{} }
+	}
+	if doc.pug {
+		c.vue.pug_tokens = &VindStore{
+			...new_vind_store(doc, doc.tokens, doc.comments, false)
+		}
 	}
 }
 

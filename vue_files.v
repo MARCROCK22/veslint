@@ -210,14 +210,20 @@ fn vue_report_positions(doc &vue.Document, findings []rules.Finding, ends bool) 
 			}
 			continue
 		}
-		loc := doc.loc(f.stmt.start_byte)
+		// A report on nothing but the end of a node (`loc: { start: a.loc.end, end: b.loc.start }`).
+		at_end := f.stmt.end_byte == f.stmt.start_byte
+		loc := if at_end { doc.end_loc(f.stmt.start_byte) } else { doc.loc(f.stmt.start_byte) }
 		starts << offsets.DisplayPos{
 			// A report without a place in the file: ESLint's line 0.
 			line: if f.stmt.row < 0 { 0 } else { loc.line }
 			col:  loc.column + 1
 		}
 		if ends {
-			end := doc.loc(if f.stmt.end_byte >= 0 { f.stmt.end_byte } else { f.stmt.start_byte })
+			end := if at_end || f.stmt.end_byte < 0 {
+				doc.loc(f.stmt.start_byte)
+			} else {
+				doc.end_loc(f.stmt.end_byte)
+			}
 			end_positions << offsets.DisplayPos{
 				line: end.line
 				col:  end.column + 1 + f.end_shift

@@ -26,6 +26,11 @@ pub mut:
 	// unread_template is the tokenizer of the <template>'s lang in parserOptions.templateTokenizer
 	// when it is one veslint does not run: the template is as if it had none.
 	unread_template string
+	// pug: the tokenizer of pug read the template: its tokens may overlap.
+	pug bool
+	// late_ends are the byte offsets where a `{{ }}` of a pug template ends together with its line: the
+	// end of its `loc` is one column before the next line (end_loc).
+	late_ends map[int]bool
 	// line_terminators are the UTF-16 offsets right after each LF (vue-eslint-parser breaks
 	// lines at LF only); gaps the UTF-16 offsets of the source the decoded text skips.
 	line_terminators []int
@@ -50,6 +55,13 @@ fn (mut d Document) add_node(n VNode) int {
 // loc is vue-eslint-parser's location of a byte offset.
 pub fn (d &Document) loc(offset int) Loc {
 	return d.loc_u16(d.index.to_u16(offset))
+}
+
+// end_loc is the end of the `loc` of the node or the token that ends at a byte offset (and starts before
+// it): the location of the offset, but for the ones of late_ends.
+pub fn (d &Document) end_loc(offset int) Loc {
+	loc := d.loc(offset)
+	return if d.late_ends.len > 0 && offset in d.late_ends { Loc{loc.line + 1, -1} } else { loc }
 }
 
 // loc_u16 is getLocFromIndex of a UTF-16 offset.

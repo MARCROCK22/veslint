@@ -284,7 +284,7 @@ fn new_vind_store(doc &vue.Document, tokens []vue.Token, comments []vue.Token, e
 		take_token := j >= comments.len || (i < tokens.len && tokens[i].start < comments[j].start)
 		t := if take_token { tokens[i] } else { comments[j] }
 		start_loc := doc.loc(t.start)
-		end_loc := doc.loc(t.end)
+		end_loc := doc.end_loc(t.end)
 		if take_token {
 			s.code << s.all.len
 			i++
@@ -560,7 +560,7 @@ fn (x &VindCtx) item(n VindNode) VindItem {
 		s:     x.doc.utf16(start)
 		e:     x.doc.utf16(end)
 		sline: x.doc.loc(ls).line
-		eline: x.doc.loc(le).line
+		eline: x.doc.end_loc(le).line
 		ok:    true
 	}
 }
@@ -889,11 +889,15 @@ fn (mut x VindCtx) node_list(nodes []VindItem, left VindItem, right VindItem, of
 			first, last_token := x.first_last(node, if last.ok { last.e } else { 0 })
 			if last.ok && first >= 0 {
 				mut t := last
+				mut prev := -1
 				for {
 					n := x.tai(t)
-					if n < 0 || x.st.all[n].ue > x.st.all[first].us {
+					// An empty token (the text blocks of a pug template) comes after itself:
+					// the original never ends there.
+					if n < 0 || n == prev || x.st.all[n].ue > x.st.all[first].us {
 						break
 					}
+					prev = n
 					if base < 0 {
 						before_base << n
 					} else {
@@ -911,11 +915,13 @@ fn (mut x VindCtx) node_list(nodes []VindItem, left VindItem, right VindItem, of
 		}
 		if right_token >= 0 && last.ok {
 			mut t := last
+			mut prev := -1
 			for {
 				n := x.tai(t)
-				if n < 0 || x.st.all[n].ue > x.st.all[right_token].us {
+				if n < 0 || n == prev || x.st.all[n].ue > x.st.all[right_token].us {
 					break
 				}
+				prev = n
 				if base < 0 {
 					before_base << n
 				} else {

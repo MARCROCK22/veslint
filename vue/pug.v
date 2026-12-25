@@ -522,6 +522,9 @@ fn (mut t PugTokenizer) text() {
 			open_end:    t.byte(before + 2)
 			close_start: t.byte(inner_end)
 		}
+		if t.char_at(inner_end + 2) == `\n` {
+			t.doc.late_ends[t.byte(inner_end + 2)] = true
+		}
 		last = close + 2
 		from = last
 	}
@@ -627,7 +630,7 @@ fn (mut t PugTokenizer) close_expansion(range PugRange) ! {
 // process_template_text is processTemplateText: the text of a <template lang="pug"> goes through the
 // tokenizer, whose tokens take the place of the text's.
 fn (mut p SfcParser) process_template_text(token IToken) ! {
-	if p.pug_depth > 1000 {
+	if p.pug_depth > 100 {
 		// A text right under the <template> is read as pug again, for ever when it is a space.
 		return pug_crash('Maximum call stack size exceeded')
 	}
@@ -636,6 +639,7 @@ fn (mut p SfcParser) process_template_text(token IToken) ! {
 	outer := p.pug
 	expression_enabled, namespace, state := p.tz.expression_enabled, p.tz.namespace, p.tz.state
 	p.pug = pug
+	p.doc.pug = true
 	p.pug_depth++
 	p.tz.expression_enabled = true
 	p.tz.namespace = .html
