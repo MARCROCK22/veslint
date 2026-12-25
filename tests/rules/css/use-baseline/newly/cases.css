@@ -1,0 +1,23 @@
+a { accent-color: red; backdrop-filter: blur(1px); color: red; width: stretch; appearance: none; }
+a { color: color-mix(in srgb, red, blue); width: abs(-1px); width: calc(1px + round(2px, 1px)); }
+a { word-break: auto-phrase; display: grid-lanes; display: grid; text-wrap: pretty; text-align: -webkit-center; }
+a { width: 1svh; height: 1cqw; width: 1ric; width: 1q; font-size: 1rcap; }
+a:has(b), a:focus-visible, a:is(b), a::marker, a:open, a::view-transition, a:NOT(b) { color: red }
+a { & b { color: red } &:hover { color: red } }
+@container (min-width: 1px) { a { color: red } }
+@layer x; @view-transition { navigation: auto } @media (prefers-color-scheme: dark) { a { color: red } }
+@media (inverted-colors: inverted) and (min-width: 1px) { a { color: red } }
+@media (width >= 1px) { a { color: red } }
+@property --x { syntax: "*"; inherits: false } @scope (a) { b { color: red } }
+@supports (accent-color: red) { a { accent-color: red; backdrop-filter: none } }
+@supports not (accent-color: red) { a { accent-color: red } }
+@supports (accent-color: red) or (backdrop-filter: none) { a { accent-color: red; backdrop-filter: none } }
+@supports selector(:has(a)) { a:has(b) { color: red } }
+@supports (width: abs(1px)) { a { width: abs(1px) } }
+@supports (display: grid-lanes) { a { display: grid-lanes; display: ruby } }
+a { font-size: revert-layer; color: unset; all: revert; color: rebeccapurple; }
+a { -webkit-box-reflect: below; ACCENT-COLOR: red; unknown-property: 1; }
+a[x="y" i], a:nth-child(2n of b) { color: red }
+/* 😀 */ a { content: "😀"; accent-color: auto; field-sizing: content; interpolate-size: allow-keywords; }
+@media print { a { accent-color: red !important } }
+a { transform: rotate(1turn); background: conic-gradient(red, blue); margin: anchor-size(width); }

@@ -9,6 +9,7 @@
 #   upr RULE...      the cases of upstream.json with veslint, as RuleTester checks them
 #   upcmp RULE...    ESLint and veslint on the same cases, line by line
 #   rule RULE...     cases, pin, upr and upcmp
+#   cross K/N        tests/rules/cross.sh, every rule on every fixture, on the K-th of N parts of them
 #   tables           generates again what depends on the list of rules (schemas, names, phases…)
 #   vtest FILE...    `v test`
 #   ves ARGS...      ./veslint ARGS
@@ -85,7 +86,7 @@ build() {
 }
 
 fixtures_of() { # rule: its cases files
-	find "tests/rules/$1" \( -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte \) \
+	find "tests/rules/$1" \( -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css \) \
 		-not -path '*/node_modules/*' | LC_ALL=C sort
 }
 
@@ -240,6 +241,12 @@ upstream_fixtures() { # rule: makes the directory its upstream cases are linted 
 			echo build/upstream/svelte/packages/eslint-plugin-svelte/tests/fixtures/rules
 			return
 			;;
+		css/*)
+			dir=$(mktemp -d -p "$tmp")/fixtures
+			mkdir -p "$dir"
+			echo "$dir"
+			return
+			;;
 	esac
 	dir=$(mktemp -d -p "$tmp")/fixtures
 	"$setup" "$dir" 1>&2
@@ -325,6 +332,11 @@ tables() {
 		tail -15 "$tmp/$script"
 	done
 	return $code
+}
+
+cross() {
+	build
+	CROSS_PART=${1:-1/1} step "cross ${1:-1/1}" tests/rules/cross.sh
 }
 
 vtest() { "$V" "${bundled[@]}" -cc gcc test "$@"; }

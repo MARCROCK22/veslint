@@ -1,0 +1,5 @@
+/* eslint css/no-empty-blocks: "error" */
+/* eslint css/no-important: "error" */
+/* eslint css/relative-font-units: ["off", { "allowUnits": ["em"] }] */
+/* eslint css/use-layers: "off", css/no-important: 1 */
+a { color: red }
