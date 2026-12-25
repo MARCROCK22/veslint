@@ -2098,8 +2098,13 @@ if tests/upstream/setup.sh "$TMP/upstream" 2> "$TMP/upstream-setup.err"; then
 	upstream_check "typescript-eslint's own tests" "$TMP/upstream" "$TMP/upstream-configs" "${typescript_eslint_upstream[@]}"
 	[[ ${#core_upstream[@]} -eq 0 ]] ||
 		upstream_check "ESLint's own tests of its core rules" "$TMP/upstream" "$TMP/upstream-core-configs" "${core_upstream[@]}"
+	# The rules that read the closest package.json of a file have to find none: one that is not an
+	# object stands for that, and hides the ones above the temporary directory (the Windows runners of
+	# GitHub have one).
+	echo '[]' > "$TMP/upstream/package.json"
 	[[ ${#unicorn_upstream[@]} -eq 0 ]] ||
 		upstream_check "eslint-plugin-unicorn's own tests" "$TMP/upstream" "$TMP/upstream-unicorn-configs" "${unicorn_upstream[@]}"
+	rm "$TMP/upstream/package.json"
 	[[ ${#stylistic_upstream[@]} -eq 0 ]] ||
 		upstream_check "@stylistic/eslint-plugin's own tests" "$TMP/upstream" "$TMP/upstream-stylistic-configs" "${stylistic_upstream[@]}"
 	[[ ${#perfectionist_upstream[@]} -eq 0 ]] ||
