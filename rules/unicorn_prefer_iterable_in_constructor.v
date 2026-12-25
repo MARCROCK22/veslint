@@ -164,12 +164,12 @@ fn (mut c Checker) upiterctor_loop_problem(mut ctx UnCtx, declaration int) ?Find
 	}
 	name := t.string_of(id, .name)?
 	// The loop declares the name of the collection.
-	names := if t.typ(pattern) == .array_pattern {
+	loop_names := if t.typ(pattern) == .array_pattern {
 		t.list(pattern, .elements) or { []int{} }
 	} else {
 		[pattern]
 	}
-	if names.any(upofe_is_same_identifier(t, it, id)) {
+	if loop_names.any(upofe_is_same_identifier(t, it, id)) {
 		return none
 	}
 	if c.upiterctor_is_unsafe_source(ctx, constructor_name, source) {
