@@ -1125,12 +1125,33 @@ template-first.svelte:7:2	@typescript-eslint/no-use-before-define	noUseBeforeDef
 template-first.svelte:7:2	no-use-before-define	usedBeforeDefined	'second' was used before it was defined.	end	7	8
 template-first.svelte:9:2	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'util' was used before it was defined.	end	9	6
 template-first.svelte:9:2	no-use-before-define	usedBeforeDefined	'util' was used before it was defined.	end	9	6
-template-only.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	5	1
+template-only.svelte:10:10	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	231	232		end	10	11
+template-only.svelte:10:11	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'a' found.	fix	232	233	"a"	end	10	15
+template-only.svelte:10:11	id-length	tooShort	Identifier name 'a' is too short (< 2).	end	10	12
+template-only.svelte:10:15	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	236	237		end	10	16
+template-only.svelte:10:35	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .c on a type that cannot be resolved.	end	10	36
+template-only.svelte:11:38	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .a on an `any` value.	end	11	39
+template-only.svelte:12:15	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	12	16
+template-only.svelte:12:15	no-magic-numbers	noMagic	No magic number: 1.	end	12	16
+template-only.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	13	1
 template-only.svelte:1:14	no-undef	undef	'visible' is not defined.	end	1	21
 template-only.svelte:1:22	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	21	23	===	end	1	24
 template-only.svelte:1:32	no-undef	undef	'greeting' is not defined.	end	1	40
 template-only.svelte:2:8	no-undef	undef	'list' is not defined.	end	2	12
 template-only.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
+template-only.svelte:5:26	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .id on an `any` value.	end	5	28
+template-only.svelte:5:8	no-undef	undef	'boxes' is not defined.	end	5	13
+template-only.svelte:6:16	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	6	26
+template-only.svelte:6:20	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .height on an `any` value.	end	6	26
+template-only.svelte:6:4	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	6	13
+template-only.svelte:6:8	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	6	13
+template-only.svelte:7:19	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	172	173		end	7	20
+template-only.svelte:7:20	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'width' found.	fix	173	178	"width"	end	7	36
+template-only.svelte:7:20	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.	end	7	36
+template-only.svelte:7:20	unicorn/no-unused-properties	no-unused-properties	Property `width` is defined but never used.	end	7	36
+template-only.svelte:7:31	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	7	36
+template-only.svelte:7:36	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	189	190		end	7	37
+template-only.svelte:8:16	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .unit on a type that cannot be resolved.	end	8	20
 unicode.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
 unicode.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 unicode.svelte:2:13	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	31	41	"naïve 😀"	end	2	23
