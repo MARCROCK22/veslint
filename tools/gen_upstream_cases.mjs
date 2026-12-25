@@ -9,7 +9,7 @@
 //
 // A rule is named by its id (`@typescript-eslint/await-thenable`, `vue/html-indent`); `vue/` alone
 // names every rule of eslint-plugin-vue, and `svelte/` every rule of eslint-plugin-svelte, whose
-// cases are not tied to a ported rule yet; so do `react/`, `react-hooks/` and `jsx-a11y/`.
+// cases are not tied to a ported rule yet; so do `react/`, `react-hooks/`, `jsx-a11y/` and `css/`.
 // The cases of eslint-plugin-import-x (`import-x/…`) come from tools/upstream/import-x-cases.mjs.
 //
 // Each test file is loaded as the test runner would load it, but @typescript-eslint/rule-tester and
@@ -54,6 +54,8 @@ const ESLINT_COMMENTS = path.join(ROOT, 'build/upstream/eslint-comments');
 const PLUGINS_NEW = path.join(ROOT, 'build/upstream/plugins-new/node_modules');
 const PROMISE = path.join(ROOT, 'build/upstream/promise');
 const REGEXP = path.join(ROOT, 'build/upstream/regexp');
+const CSS = path.join(ROOT, 'build/upstream/css');
+const CSS_DEPS = path.join(ROOT, 'build/upstream/css-deps/node_modules');
 const REACT_PLUGINS = path.join(ROOT, 'build/upstream/react-plugins/node_modules');
 const REACT = path.join(ROOT, 'build/upstream/react-plugin');
 const JSX_A11Y = path.join(ROOT, 'build/upstream/jsx-a11y');
@@ -245,6 +247,22 @@ const SOURCES = {
     dependencies: PLUGINS_NEW,
     stubs: { '@eslint/css': 'eslint-css.mjs' },
     needs: [path.join(ESLINT_COMMENTS, 'tests/lib/rules'), path.join(ESLINT_COMMENTS, 'lib/rules'), path.join(PLUGINS_NEW, 'eslint')],
+  },
+  // @eslint/css v2.0.1 (the `css/*` rules): tests/rules/<rule>.test.js of eslint/css, run by mocha with
+  // ESLint's RuleTester (tools/upstream/rule-tester.mjs records the cases) and the language css/css,
+  // with the packages of build/upstream/css-deps in place of the clone's devDependencies. Each case is
+  // a file.css, with the languageOptions it gives. The clone has no src/build, which its index.js
+  // imports: the published plugin takes its place.
+  'css/': {
+    label: '@eslint/css v2.0.1',
+    css: true,
+    clone: CSS,
+    tests: path.join(CSS, 'tests/rules'),
+    fixtures: realDir(path.join(CSS, 'tests')),
+    modules: path.join(CSS, 'node_modules'),
+    dependencies: CSS_DEPS,
+    stubs: { eslint: 'rule-tester.mjs' },
+    needs: [path.join(CSS, 'tests/rules'), path.join(CSS, 'src/rules'), path.join(CSS_DEPS, '@eslint/css/dist')],
   },
   // The React plugins: eslint-plugin-react v7.37.5 (tests/lib/rules/<rule>.js), eslint-plugin-react-hooks
   // 7.1.1 (the tests of rules-of-hooks and exhaustive-deps in facebook/react) and
@@ -541,6 +559,37 @@ function normalize(run, raw, kind, index, prefix, source) {
   return out;
 }
 
+// A case of @eslint/css: a file.css with its options and languageOptions. What JSON cannot say, a
+// `customSyntax` with functions (nodes and at-rules with a parser of their own, as those of
+// tailwind-csstree), veslint cannot either.
+const hasFunctions = value => typeof value === 'function' || (typeof value === 'object' && value !== null && Object.values(value).some(hasFunctions));
+function normalizeCss(run, raw, kind, index, prefix) {
+  const test = typeof raw === 'string' ? { code: raw } : raw;
+  const id = `${prefix}/${kind[0]}${index}`;
+  const others = [
+    ...Object.keys(run.config).filter(key => !['plugins', 'language'].includes(key)),
+    ...Object.keys(test).filter(key => !['name', 'code', 'options', 'languageOptions', 'errors', 'output'].includes(key)),
+  ];
+  if (others.length || run.config.language !== 'css/css') throw new Error(`${id}: ${others.join(', ') || run.config.language} is not handled`);
+  const out = { id, kind };
+  if (test.name) out.name = test.name;
+  out.code = test.code;
+  if (test.options?.length) out.options = test.options;
+  out.file = 'file.css';
+  out.tsconfig = null;
+  const { customSyntax, ...languageOptions } = test.languageOptions ?? {};
+  const functions = hasFunctions(customSyntax);
+  if (customSyntax && !functions) languageOptions.customSyntax = customSyntax;
+  if (Object.keys(languageOptions).length) out.languageOptions = languageOptions;
+  if (kind === 'invalid') {
+    out.errors = test.errors;
+    if ('output' in test && test.output !== undefined) out.output = test.output;
+  }
+  if (functions) out.skip = 'customSyntax with functions, the parsers of tailwind-csstree';
+  assertPlain(out, id);
+  return out;
+}
+
 const camelCase = name => name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
 
 // The test files of a rule (its name without the prefix of its plugin).
@@ -555,6 +604,10 @@ function testFiles(name, source) {
   }
   if (source.regexp) {
     const file = path.join(source.tests, `${name}.ts`);
+    return fs.existsSync(file) ? [file] : [];
+  }
+  if (source.css) {
+    const file = path.join(source.tests, `${name}.test.js`);
     return fs.existsSync(file) ? [file] : [];
   }
   if (source.react) {
@@ -619,6 +672,7 @@ async function ruleObjectOf(name, source) {
   // The source of the rule, which the test file imports: the same object.
   if (source.vue || source.regexp) return (await import(pathToFileURL(path.join(source.clone, 'lib/rules', `${name}.ts`)).href)).default;
   if (source.svelte) return (await import(pathToFileURL(path.join(source.clone, 'src/rules', `${name}.ts`)).href)).default;
+  if (source.css) return (await import(pathToFileURL(path.join(source.clone, 'src/rules', `${name}.js`)).href)).default;
   if (source.unicorn) return (await unicornPlugin()).rules[name];
   if (source.stylistic) return (await stylisticPlugin()).rules[name];
   // The rule of the published plugin, which the test files get (tools/upstream/react-test.mjs).
@@ -857,6 +911,16 @@ Bun.plugin({
   setup(build) {
     build.onLoad({ filter: /[\\/]vue[\\/]tests[\\/]eslint-compat\.ts$/ }, () => ({
       contents: `export * from ${JSON.stringify(path.join(ROOT, 'tools/upstream/vue-test.mjs'))};`,
+      loader: 'js',
+    }));
+  },
+});
+// The test files of @eslint/css import the plugin from the clone's src/index.js: the published one.
+Bun.plugin({
+  name: 'veslint-css-plugin',
+  setup(build) {
+    build.onLoad({ filter: /[\\/]upstream[\\/]css[\\/]src[\\/]index\.js$/ }, () => ({
+      contents: `export { default } from ${JSON.stringify(path.join(CSS_DEPS, '@eslint/css/dist/index.js'))};`,
       loader: 'js',
     }));
   },
@@ -1568,8 +1632,10 @@ const reactRules = Object.fromEntries(
         .filter(rule => testFiles(rule.slice(plugin.length + 1), SOURCES[`${plugin}/`]).length),
   ]),
 );
+// `css/` names every rule of @eslint/css (src/rules/<rule>.js of the clone).
+const cssRules = () => fs.readdirSync(path.join(CSS, 'src/rules')).map(entry => `css/${path.basename(entry, '.js')}`);
 const rules = process.argv.slice(2).length
-  ? process.argv.slice(2).flatMap(arg => (arg === 'vue/' ? vueRules() : arg === 'svelte/' ? svelteRules() : reactRules[arg] ? reactRules[arg]() : [arg]))
+  ? process.argv.slice(2).flatMap(arg => (arg === 'vue/' ? vueRules() : arg === 'svelte/' ? svelteRules() : arg === 'css/' ? cssRules() : reactRules[arg] ? reactRules[arg]() : [arg]))
   : fs
       .readdirSync(path.join(ROOT, 'tests/rules'), { recursive: true })
       .filter(file => path.basename(file) === 'expected.txt' && !file.split(path.sep).includes('node_modules'))
@@ -1705,6 +1771,14 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
         failed = true;
       }
     }
+    // @eslint/css: likewise.
+    if (source.css) {
+      const published = (await import(pathToFileURL(path.join(CSS_DEPS, '@eslint/css/dist/index.js')).href)).default;
+      if (JSON.stringify(messages) !== JSON.stringify(published.rules[name].meta.messages ?? {})) {
+        console.error(`${rule}: the messages of src/rules/${name}.js are not those of the published rule`);
+        failed = true;
+      }
+    }
     if (source.vue) {
       messages = vuePlugin().rules[name].meta.messages ?? {};
       if (JSON.stringify(messages) !== JSON.stringify(ruleObject.meta.messages ?? {})) {
@@ -1749,6 +1823,9 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
         // the ids of its cases carry the plugin, so that tests/upstream/known.txt tells them apart.
         : source.regexp
           ? `regexp/${name}`
+        // So do those of @eslint/css (no-duplicate-imports is a rule of ESLint core too).
+        : source.css
+          ? `css/${name}`
         // Those of the React plugins too.
         : source.react
           ? `${source.react}/${name}`
@@ -1810,6 +1887,10 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
         console.error(`${rule}: ${stem} runs ${run.name}; left out`);
         return;
       }
+      if (source.css) {
+        for (const kind of ['valid', 'invalid']) (run.tests[kind] ?? []).forEach((test, i) => cases.push(normalizeCss(run, test, kind, i, casePrefix)));
+        return;
+      }
       (run.tests.valid ?? []).forEach((test, i) => cases.push(normalize(run, test, 'valid', i, casePrefix, source)));
       (run.tests.invalid ?? []).forEach((test, i) => cases.push(normalize(run, test, 'invalid', i, casePrefix, source)));
     });
@@ -1843,7 +1924,7 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
   if (lints.length) text += `,\n"lints": [\n${lints.map(l => JSON.stringify(l)).join(',\n')}\n]`;
   text += '}\n';
   // The directory of a rule of eslint-plugin-vue may not exist yet: its cases come before its port.
-  if (source.vue || source.svelte || source.react) fs.mkdirSync(path.join(ROOT, 'tests/rules', rule), { recursive: true });
+  if (source.vue || source.svelte || source.react || source.css) fs.mkdirSync(path.join(ROOT, 'tests/rules', rule), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'tests/rules', rule, 'upstream.json'), text);
   const count = kind => cases.filter(c => c.kind === kind).length;
   const skipped = cases.filter(c => c.skip).length;

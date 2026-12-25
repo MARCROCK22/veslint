@@ -36,6 +36,9 @@ struct DirectiveComment {
 	column        int
 	end_line      int
 	end_column    int
+	// placed: the problems of the comment are reported at those lines and columns, which are not the
+	// ones the text gives (a .css file's: css.Locator).
+	placed bool
 mut:
 	rule_ids []string // of a disable or enable directive
 }
@@ -113,12 +116,23 @@ fn finding_column(src string, f Finding) int {
 // directive_problem is a problem about a comment: `level` is fatal, error or warning, and `rule`
 // the id of a rule that does not exist, or problem_rule.
 fn directive_problem(comment DirectiveComment, level string, rule string, text string) Finding {
-	return Finding{
+	problem := Finding{
 		stmt:       comment.at
 		rule:       rule
 		message_id: level
 		severity:   if level == 'warning' { 1 } else { 2 }
 		text:       text
+	}
+	if !comment.placed {
+		return problem
+	}
+	return Finding{
+		...problem
+		line_loc:         true
+		fixed_line:       comment.line
+		fixed_column:     comment.column
+		fixed_end_line:   comment.end_line
+		fixed_end_column: comment.end_column
 	}
 }
 
@@ -210,28 +224,34 @@ fn (mut c Checker) inline_config(root C.vt_node, config LintConfig) InlineConfig
 			end_column:    end_column
 		}
 	}
+	apply_directive_comments(c.src, mut result, config)
+	return result
+}
+
+// apply_directive_comments gives the InlineConfig of a file what its comments say.
+fn apply_directive_comments(src string, mut result InlineConfig, config LintConfig) {
 	if result.comments.len == 0 {
-		return result
+		return
 	}
 	if config.no_inline_config {
 		for comment in result.comments {
-			result.problems << directive_problem(comment, 'warning', problem_rule, "'${c.src[comment.start..comment.end]}' has no effect because you have 'noInlineConfig' setting in your config.")
+			result.problems << directive_problem(comment, 'warning', problem_rule, "'${src[comment.start..comment.end]}' has no effect because you have 'noInlineConfig' setting in your config.")
 		}
 		result.comments = []DirectiveComment{}
-		return result
+		return
 	}
-	c.apply_inline_rules(mut result, config)
+	apply_inline_rules(mut result, config)
 	collect_disable_directives(mut result, config)
-	return result
 }
 
 // apply_inline_rules ports the part of applyInlineConfig and of the linter that handles
 // `/* eslint … */`, `/* global … */`, `/* exported … */` and `/* eslint-env … */`.
-fn (mut c Checker) apply_inline_rules(mut result InlineConfig, config LintConfig) {
+fn apply_inline_rules(mut result InlineConfig, config LintConfig) {
 	mut settings := map[string]RuleSetting{}
 	for setting in config.rules {
 		settings[setting.name] = setting
 	}
+	configured_rules := config.rules.map(it.name)
 	mut configured := []string{} // rule ids a previous comment configured
 	for comment in result.comments {
 		match comment.label {
@@ -298,7 +318,7 @@ fn (mut c Checker) apply_inline_rules(mut result InlineConfig, config LintConfig
 							}, problem_rule, unused)
 						}
 					}
-					name := id
+					name := config.rule_name(id)
 					if name !in names {
 						// A rule veslint does not have: only its state is known.
 						configured << id
@@ -330,10 +350,20 @@ fn (mut c Checker) apply_inline_rules(mut result InlineConfig, config LintConfig
 							}
 						}
 					}
-					// validateRulesConfig skips a rule whose severity is the number 0 ("off" is not).
-					if reason != '' && !(json_kind(items[0]) == .number && json_number(items[0]) == 0) {
+					// validateRulesConfig skips a rule whose severity is the number 0; "off" is that number
+					// too since ESLint 10.17, the reference of the rules of @eslint/css.
+					skipped := severity == 0 && (is_css_rule(name) || json_kind(items[0]) == .number)
+					if reason != '' && !skipped {
 						result.problems << directive_problem(comment, 'error', id, 'Inline configuration for rule "${id}" is invalid:\n\t${reason}\n')
 						continue
+					}
+					// The language of a rule is not checked either when the configuration has the rule on
+					// and the comment only gives it a severity.
+					if severity > 0 && !(items.len == 1 && name in configured_rules) {
+						if language := config.unsupported_language(name) {
+							result.problems << directive_problem(comment, 'error', id, 'Inline configuration for rule "${id}" is invalid:\n\tRule does not support the language "${language}". Use a config block with "files" to apply the rule only to supported files, or disable it.\n')
+							continue
+						}
 					}
 					configured << id
 					result.added << name
@@ -786,7 +816,7 @@ struct UnusedDirective {
 // apply_disable_directives ports applyDisableDirectives: the findings of the rules and the
 // problems of the comments, without the ones a directive suppresses, plus the directives that
 // suppress nothing, in order.
-fn (mut c Checker) apply_disable_directives(findings []Finding, inline InlineConfig, config LintConfig) []Finding {
+fn apply_disable_directives(src string, findings []Finding, inline InlineConfig, config LintConfig) []Finding {
 	mut all := findings.clone()
 	all << inline.problems
 	if all.len == 0 && inline.directives.len == 0 {
@@ -796,7 +826,7 @@ fn (mut c Checker) apply_disable_directives(findings []Finding, inline InlineCon
 	mut columns := []int{cap: all.len}
 	for f in all {
 		lines << finding_line(inline.lines, f)
-		columns << finding_column(c.src, f)
+		columns << finding_column(src, f)
 	}
 	mut order := []int{len: all.len, init: index}
 	order.sort_with_compare(fn [lines, columns] (a &int, b &int) int {
@@ -885,8 +915,8 @@ fn (mut c Checker) apply_disable_directives(findings []Finding, inline InlineCon
 				unused_enable << entry
 			}
 		}
-		unused << c.unused_directive_reports(unused_disable, inline, config)
-		unused << c.unused_directive_reports(unused_enable, inline, config)
+		unused << unused_directive_reports(src, unused_disable, inline, config)
+		unused << unused_directive_reports(src, unused_enable, inline, config)
 	}
 	mut out := []Finding{}
 	for i, index in order {
@@ -902,7 +932,7 @@ fn (mut c Checker) apply_disable_directives(findings []Finding, inline InlineCon
 	mut out_lines := out.map(finding_line(inline.lines, it))
 	mut out_columns := []int{cap: out.len}
 	for f in out {
-		out_columns << finding_column(c.src, f)
+		out_columns << finding_column(src, f)
 	}
 	mut out_order := []int{len: out.len, init: index}
 	out_order.sort_with_compare(fn [out_lines, out_columns] (a &int, b &int) int {
@@ -979,7 +1009,7 @@ fn used_enable_directives(entries []DirectiveEntry) []bool {
 // unused_directive_reports ports processUnusedDirectives and the messages of applyDirectives: the
 // unused directives of a comment give one report when they are all of its rules, and one per rule
 // otherwise; each with the fix that removes the comment or the rule.
-fn (mut c Checker) unused_directive_reports(entries []DirectiveEntry, inline InlineConfig, config LintConfig) []Finding {
+fn unused_directive_reports(src string, entries []DirectiveEntry, inline InlineConfig, config LintConfig) []Finding {
 	mut groups := [][]DirectiveEntry{}
 	mut group_of := map[int]int{} // comment -> group
 	for entry in entries {
@@ -999,7 +1029,7 @@ fn (mut c Checker) unused_directive_reports(entries []DirectiveEntry, inline Inl
 		remaining := comment.rule_ids.filter(it !in group_rules)
 		if remaining.len > 0 {
 			for entry in group {
-				has_fix, fix := c.directive_rule_removal(comment, entry.rule)
+				has_fix, fix := directive_rule_removal(src, comment, entry.rule)
 				out << unused_directive_finding(comment, enable, "'${entry.rule}'", config,
 					has_fix, fix)
 			}
@@ -1054,9 +1084,9 @@ fn unused_directive_finding(comment DirectiveComment, enable bool, description s
 
 // directive_rule_removal ports createIndividualDirectivesRemoval: the fix that takes one rule out
 // of the list of a comment, with one of the commas around it.
-fn (mut c Checker) directive_rule_removal(comment DirectiveComment, rule string) (bool, Fix) {
+fn directive_rule_removal(src string, comment DirectiveComment, rule string) (bool, Fix) {
 	list_text := comment.value
-	list_start := c.src.index_after(list_text, comment.start) or { return false, Fix{} }
+	list_start := src.index_after(list_text, comment.start) or { return false, Fix{} }
 	// escape-string-regexp
 	mut escaped := []u8{}
 	for ch in rule.bytes() {

@@ -58,7 +58,7 @@ reference_in_groups() { # tag files...: reference_of on groups of consecutive fi
 # 26.13.0) stops matching an alternation in a regexp modifier group with the `u` flag at some point
 # of the run: `/^(?i:get|set)\p{Lu}/u` of naming-convention's regex fixture no longer matches
 # `SetÉtat`, which it matches in a new process (and in veslint).
-mapfile -t all_cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte | sort)
+mapfile -t all_cases < <(find tests/rules -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css | sort)
 # ESLint's lines of a rule directory are kept in build/eslint-cache/reference under the key of its
 # files, this configuration and the versions of ESLint and its plugins (tests/rules/eslint_cache.mjs):
 # ESLint lints only the cases of the directories without them.
@@ -106,7 +106,7 @@ fail=0
 mapfile -t rule_dirs < <(find tests/rules -name expected.txt | sed 's|/expected\.txt$||' | sort)
 for dir in "${rule_dirs[@]}"; do
 	rule=${dir#tests/rules/}
-	grep -P "^tests/rules/${rule}/(.+/)?cases\.(?:tsx?|vue|svelte):.*\t${rule}\t" "$TMP/reference.txt" | sort > "$TMP/ref.txt"
+	grep -P "^tests/rules/${rule}/(.+/)?cases\.(?:tsx?|vue|svelte|css):.*\t${rule}\t" "$TMP/reference.txt" | sort > "$TMP/ref.txt"
 	cat "$dir/expected.txt" "$dir/limitations.txt" 2> /dev/null | sort > "$TMP/expected.txt"
 	known=$(cat "$dir/limitations.txt" 2> /dev/null | wc -l)
 	if diff -u "$TMP/ref.txt" "$TMP/expected.txt" > "$TMP/diff.txt"; then
@@ -117,7 +117,7 @@ for dir in "${rule_dirs[@]}"; do
 		fail=1
 	fi
 	if [[ -f $dir/fixes.txt ]]; then
-		grep -P "^tests/rules/${rule}/(.+/)?cases\.(?:tsx?|vue|svelte):.*\t${rule}\t" "$TMP/reference.fixes.txt" | sort > "$TMP/ref.txt"
+		grep -P "^tests/rules/${rule}/(.+/)?cases\.(?:tsx?|vue|svelte|css):.*\t${rule}\t" "$TMP/reference.fixes.txt" | sort > "$TMP/ref.txt"
 		# fixes.known.txt: where veslint fixes on purpose otherwise than the reference, pairs of
 		# lines `eslint<TAB><its line>` and `veslint<TAB><veslint's line>` (documented in internals.md);
 		# an empty line of veslint's: it does not report that finding on purpose (limitations.txt).
@@ -254,7 +254,7 @@ for json in tests/config-errors/*.json; do
 	fi
 done
 # Any other message (parse errors, a rule in another rule's file) is a failure.
-if grep -vP "^tests/rules/((?:svelte/@[^/]+/|@eslint-community/eslint-comments/|@[^/]+/|seyfert/|unicorn/|perfectionist/|marcrock/|promise/|regexp/|import-x/|react/|react-hooks/|jsx-a11y/|vue/|svelte/)?[^/]+)/(?:.+/)?cases\.(?:tsx?|vue|svelte):[0-9]+:[0-9]+\t\1\t" "$TMP/reference.txt" > "$TMP/others.txt"; then
+if grep -vP "^tests/rules/((?:svelte/@[^/]+/|@eslint-community/eslint-comments/|@[^/]+/|seyfert/|unicorn/|perfectionist/|marcrock/|promise/|regexp/|import-x/|react/|react-hooks/|jsx-a11y/|vue/|svelte/|css/)?[^/]+)/(?:.+/)?cases\.(?:tsx?|vue|svelte|css):[0-9]+:[0-9]+\t\1\t" "$TMP/reference.txt" > "$TMP/others.txt"; then
 	echo "FAIL   unexpected ESLint messages:"
 	cat "$TMP/others.txt"
 	fail=1
@@ -354,6 +354,8 @@ upstream_tests "eslint-plugin-import-x's tests" tests/upstream/import-x/setup.sh
 upstream_tests "eslint-plugin-react's tests" tests/upstream/setup.sh react
 upstream_tests "eslint-plugin-react-hooks' tests" tests/upstream/setup.sh react-hooks
 upstream_tests "eslint-plugin-jsx-a11y's tests" tests/upstream/setup.sh jsx-a11y
+# @eslint/css's tests, each case a file.css of an empty directory.
+upstream_tests "@eslint/css's tests" mkdir css
 # eslint-plugin-vue's tests of the vue/* rules veslint has (tests/upstream/README.md): ESLint gives
 # what each test expects on tests/rules/vue/<rule>/upstream.json; the cases converted to TypeScript
 # (upstream.ts.json) are what tests/rules/vue/upstream_ts.mjs makes of them now; and on every

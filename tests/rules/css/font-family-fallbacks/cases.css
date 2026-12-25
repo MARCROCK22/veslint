@@ -1,0 +1,16 @@
+a { font-family: Arial; }
+a { font-family: Arial, sans-serif; }
+a { font-family: "Open Sans", Arial; }
+a { font-family: sans-serif; font-family: serif, Arial; font-family: SERIF; }
+a { font-family: inherit; font-family: var(--f); font-family: var(--g); font-family: Arial, var(--f); }
+a { font: 12px Arial; font: 12px/1 Arial, sans-serif; font: 12px "x", y; font: caption; font: var(--f); }
+a { font: bold 1em/2 Open Sans; font: 1em Open Sans, monospace; font: 1em var(--g); }
+:root { --f: Arial, sans-serif; --g: Arial; --h: system-ui; }
+a { font-family: var(--h); font-family: var(--none); font-family: var(--none, Arial); font-family: "sans-serif"; }
+@font-face { font-family: Arial; src: url(x) }
+@media print { a { font-family: Arial; & b { font-family: x, y; } } }
+a { FONT-FAMILY: Arial !important; font-family: ui-sans-serif; font-family: a, emoji; font-family: math; }
+/* 😀 */ a { font-family: "😀"; font: 1px "😀"; }
+a { font-family: Arial
+	, Helvetica
+	; }

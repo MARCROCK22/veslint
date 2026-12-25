@@ -195,6 +195,8 @@ mut:
 	// trees: the last tree of the files linted last, which their next text is parsed from (an
 	// edit re-parses what it changed)
 	trees &treesitter.TreeCache = unsafe { nil }
+	// css_linter lints the .css files (css_files.v).
+	css_linter rules.CssLinter
 	// config_memo: the resolutions of the configuration of the requests' files (config_cache.v)
 	config_memo ResolutionMemo
 	// generation counts the times tsgo was stopped (stop)
@@ -413,7 +415,10 @@ fn (mut s Server) handle(item ServerRequest) ServerAnswer {
 		}
 	}
 	for path, text in texts {
-		s.set_served(path, text)
+		// TypeScript does not read a .css file.
+		if !rules.is_css_path(path) {
+			s.set_served(path, text)
+		}
 	}
 	// As they are given: they are printed so.
 	files := request_list(request, 'files')
@@ -471,7 +476,7 @@ fn (mut s Server) set_served(path string, text string) {
 // are the unsaved texts of the request, by absolute path, already served.
 fn (mut s Server) lint(id i64, config string, project string, files []string, texts map[string]string, fixes bool) ServerAnswer {
 	for path in files {
-		if !is_typescript_path(path) {
+		if !is_typescript_path(path) && !rules.is_css_path(path) {
 			return ServerAnswer{
 				id:     id
 				code:   2
@@ -524,6 +529,9 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 	if loaded.warning != '' {
 		errors.writeln(loaded.warning)
 	}
+	for notice in loaded.notices {
+		errors.writeln(notice)
+	}
 	resolver_warning := loaded.resolver_warning(mut s.modules)
 	if resolver_warning != '' {
 		errors.writeln(resolver_warning)
@@ -564,6 +572,10 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 			}
 			continue
 		}
+		if abs_path in loaded.unlinted {
+			continue
+		}
+		css := rules.is_css_path(path)
 		mut src := ''
 		mut has_bom := false
 		if text := texts[abs_path] {
@@ -581,11 +593,23 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 			}
 			src = disk
 			has_bom = bom
-			if not_utf8 {
+			if css {
+				// Nothing to tell TypeScript.
+			} else if not_utf8 {
 				s.set_served(abs_path, disk)
 			} else {
 				s.stop_serving(abs_path)
 			}
+		}
+		if css {
+			entries << RuleFile{
+				path:     path
+				abs_path: abs_path
+				src:      src
+				has_bom:  has_bom
+				css:      true
+			}
+			continue
 		}
 		// A `.svelte.ts` module: tsgo reads its virtual code (svelte/module.v).
 		mut module := svelte.ModuleVirtual{}
@@ -733,7 +757,7 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 	phase.restart()
 	// The tsconfigs of the default project's files (find_file_projects) are virtual files.
 	for path, text in default_project_tsconfigs(loaded, entries.filter(it.note == ''
-		&& it.fatal == '').map(it.abs_path)) {
+		&& it.fatal == '' && !it.css).map(it.abs_path)) {
 		s.set_twin(path, text)
 	}
 	if tsconfigs.len > 0 {
@@ -819,6 +843,26 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 		}
 		config_index := loaded.file_config[f.abs_path] or { 0 }
 		mut lint_config := lint_configs[config_index]
+		if f.css {
+			phase.restart()
+			mut writer := FixWriter{}
+			outcome, _ := lint_css_file(mut s.css_linter, mut writer, lint_config, f, false, fixes, mut
+				stats) or {
+				errors.writeln('veslint: ${f.path}: ${err.msg()}')
+				return ServerAnswer{
+					id:     id
+					code:   1
+					stdout: out.str()
+					stderr: errors.str()
+				}
+			}
+			s.prof.lint_ms += since_ms(phase)
+			errors.write_string(outcome.report.stderr)
+			out.write_string(outcome.report.stdout)
+			problems += outcome.report.problems
+			warnings += outcome.report.warnings
+			continue
+		}
 		if f.abs_path in loaded.file_runes {
 			// A runes function of the svelteConfig: what it gave for this file (file_language).
 			lint_config = rules.LintConfig{
@@ -1046,7 +1090,7 @@ fn (mut s Server) snapshot_for(tsconfigs []string, lazy bool) ! {
 // source_extensions are those of the files whose text a tsconfig.json does not read: what it reads
 // is JSON (itself and the files it extends) and the names of the files in its directories.
 const source_extensions = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs', '.vue',
-	'.svelte']
+	'.svelte', '.css']
 
 // only_sources_changed: the changes are only of the text of source files (none created, deleted
 // or reset), which leave the parsed tsconfig files as they are.

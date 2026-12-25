@@ -1,0 +1,24 @@
+a { }
+a {}
+a { /* why */ }
+a { ; }
+a { color: red }
+@media print { }
+@media print { a { } }
+@media print { a { color: red } b { } }
+@layer x { }
+@layer x;
+@font-face { }
+@keyframes k { }
+@keyframes k { from { } to { color: red } }
+@supports (display: grid) { }
+@page { }
+@page { @top-left { } }
+a { & b { } }
+a { &:hover { color: red } @media print { } }
+@container (min-width: 1px) {
+
+}
+@property --x { }
+@unknown { }
+/* 😀 */ a { } b { }

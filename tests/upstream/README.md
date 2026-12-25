@@ -648,3 +648,19 @@ that `upstream.ts.json` is what `upstream_ts.mjs --check` makes now, and that ve
 case, ESLint's lines on every converted case. For the 34 rules of batch SR0: 316 cases and lints,
 212 with their test's expectation, 73 with ESLint's on the converted case, 29 lints, 2 not
 convertible (block-lang's `lang="sass"` and `lang="scss"` scripts).
+
+## @eslint/css (the `css/*` rules)
+
+The 15 rules of @eslint/css 2.0.1 come with the cases of `tests/rules/*.test.js` at the tag
+`css-v2.0.1`: 1,167 cases of RuleTester with `language: "css/css"`, over the text of `file.css`. The
+clone is in `build/upstream/css` and the packages (the published plugin with its `@eslint/css-tree`,
+ESLint, `dedent`) in `build/upstream/css-deps`, whose versions `tests/oracles/css-deps` pins. The
+tests import the rules from `src/`; `tools/gen_upstream_cases.mjs` gives them the published plugin,
+which has the same rules bundled.
+
+`languageOptions` of a case (`tolerant`, `customSyntax`) goes to `upstream.json` as it is, and to
+veslint's configuration. Seven cases of no-invalid-at-rules are left out: their `customSyntax` is
+`tailwind3` or `tailwind4` of `tailwind-csstree`, whose parsers are JavaScript functions.
+
+One pass of fixes is compared, as ESLint's RuleTester does, and unused disable directives are not
+reported.

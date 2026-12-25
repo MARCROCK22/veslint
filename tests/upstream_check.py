@@ -227,8 +227,8 @@ class Runner:
         # verifies with a config array of its own, without the default `linterOptions`: a case's
         # `// eslint-disable-next-line prefer-template` is not reported as unused), nor do
         # @eslint-community/eslint-plugin-eslint-comments' (ESLint 10's RuleTester), nor do those of
-        # the React plugins.
-        report = 0 if rule.startswith(('unicorn/', 'svelte/', '@eslint-community/eslint-comments/', 'react/', 'react-hooks/', 'jsx-a11y/')) else 1
+        # the React plugins and of @eslint/css.
+        report = 0 if rule.startswith(('unicorn/', 'css/', 'svelte/', '@eslint-community/eslint-comments/', 'react/', 'react-hooks/', 'jsx-a11y/')) else 1
         # A case of eslint-plugin-vue's and eslint-plugin-react's tests may test another rule
         # (jsx-uses-vars' run no-unused-vars).
         tested = case.get('rule', rule) if rule.startswith(('vue/', 'react/')) else rule
