@@ -54,6 +54,8 @@ mut:
 	max        f64
 	// characterClass: one of its strings, at any depth, is empty (`[\q{}]`, `[a--[\q{b|}]]`).
 	empty_string bool
+	// characterClass: it has strings, at any depth (`[\q{abc}]`).
+	strings bool
 }
 
 struct UpsraTree {
@@ -270,6 +272,7 @@ fn (mut p UpsraParser) node(i int) ?int {
 				negative:     n.negate
 				body:         p.elements(n.elements, true)?
 				empty_string: p.has_empty_string(i)
+				strings:      p.has_strings(i)
 			})
 		}
 		.expression_character_class {
@@ -277,6 +280,7 @@ fn (mut p UpsraParser) node(i int) ?int {
 				typ:          .character_class
 				negative:     n.negate
 				empty_string: p.has_empty_string(i)
+				strings:      p.has_strings(i)
 			})
 		}
 		.character {
@@ -311,6 +315,28 @@ fn (p &UpsraParser) has_empty_string(i int) bool {
 		}
 		.class_intersection, .class_subtraction {
 			p.has_empty_string(n.left) || p.has_empty_string(n.right)
+		}
+		else {
+			false
+		}
+	}
+}
+
+// has_strings: the class has a `\q{…}`, also in the operands of its set operations.
+fn (p &UpsraParser) has_strings(i int) bool {
+	n := p.ast.nodes[i]
+	return match n.kind {
+		.class_string_disjunction {
+			true
+		}
+		.character_class {
+			n.elements.any(p.has_strings(it))
+		}
+		.expression_character_class {
+			p.has_strings(n.expression)
+		}
+		.class_intersection, .class_subtraction {
+			p.has_strings(n.left) || p.has_strings(n.right)
 		}
 		else {
 			false
@@ -430,21 +456,21 @@ fn upsra_pattern_replacement(t &estree.EsTree, node int) ?string {
 }
 
 // upsra_can_match_empty ports canRegExpMatchEmpty (shared/regexp-ast.js): the pattern can consume
-// zero characters.
-fn upsra_can_match_empty(tree &UpsraTree, node int) bool {
+// zero characters. With `assume_strings` (assumeClassStringsCanMatchEmpty), so can any class with strings.
+fn upsra_can_match_empty(tree &UpsraTree, node int, assume_strings bool) bool {
 	n := tree.nodes[node]
 	return match n.typ {
 		.alternative, .group_ignore, .group_normal {
-			n.body.all(upsra_can_match_empty(tree, it))
+			n.body.all(upsra_can_match_empty(tree, it, assume_strings))
 		}
 		.disjunction {
-			n.body.any(upsra_can_match_empty(tree, it))
+			n.body.any(upsra_can_match_empty(tree, it, assume_strings))
 		}
 		.character_class {
-			n.empty_string
+			n.empty_string || (assume_strings && n.strings)
 		}
 		.quantifier {
-			n.min == 0 || n.body.all(upsra_can_match_empty(tree, it))
+			n.min == 0 || n.body.all(upsra_can_match_empty(tree, it, assume_strings))
 		}
 		.value, .dot, .class_escape, .other {
 			false
@@ -467,7 +493,7 @@ fn upsra_regexp_literal_with_global_flag(t &estree.EsTree, node int) ?string {
 		return none
 	}
 	tree := upsra_parse(info)?
-	if tree.nodes.any(it.typ == .group_normal) || upsra_can_match_empty(&tree, tree.root) {
+	if tree.nodes.any(it.typ == .group_normal) || upsra_can_match_empty(&tree, tree.root, false) {
 		return none
 	}
 	flags := if info.flags.contains('g') { info.flags } else { 'g${info.flags}' }

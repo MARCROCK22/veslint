@@ -1,0 +1,1 @@
+[{"targets": ["chrome 80", "and chrome > 50", "firefox >= 78", "not firefox > 100", "ios_saf 14", "samsung 12", "op_mob 80"]}]

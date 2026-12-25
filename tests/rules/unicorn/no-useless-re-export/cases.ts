@@ -1,0 +1,36 @@
+// unicorn/no-useless-re-export
+
+export { before } from './a';
+export * from './a';
+export { after, after2 } from './a';
+export { far } from './a';
+export type { Type } from './a';
+export { type Type2, value } from './a';
+export * from './a';
+export { a as a } from './a';
+export { a as b } from './a';
+export { default } from './a';
+export { default as c } from './a';
+export * from './a';
+export { 'd e' } from './a';
+export * from './a';
+export { 'd e' as 'd e' } from './a';
+export { 'f' as g } from './a';
+export * from './a';
+export { h as 'h' } from './a';
+export * from './a';
+export { other } from './b';
+export * from './a';
+export { attributes } from './a' with { type: 'json' };
+export * from './a';
+export {} from './a';
+export * from './a';
+export { 'default' } from './a';
+export * from './a';
+const local = 1;
+export { local };
+export * from './a';
+export { local as local2, type Type3 } from './a';
+export { near } from "./a";
+import { near2 } from './a';
+export * as space from './a';
