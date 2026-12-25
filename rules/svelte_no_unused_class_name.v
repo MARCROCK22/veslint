@@ -56,7 +56,11 @@ fn (mut c Checker) lint_svelte_no_unused_class_name(root C.vt_node, abs_path str
 			continue
 		}
 		if bad != '' {
-			c.visited = 0
+			// At `Program:exit`, of a Program that starts with the file.
+			c.visited = Visit{
+				end:  max_int
+				exit: true
+			}
 			return IError(NodeThrow{
 				message: bad
 			})

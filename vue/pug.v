@@ -1,5 +1,6 @@
 module vue
 
+import jsregexp
 import treesitter
 import tsparse
 
@@ -360,7 +361,7 @@ fn (mut t PugTokenizer) close_level(range PugRange, clear_guard bool) ! {
 		}
 		t.buffer << IToken{
 			typ:   .end_tag
-			name:  js_to_lower(tag.name)
+			name:  jsregexp.lower_case(tag.name)
 			start: t.byte(range.start)
 			end:   t.byte(range.end)
 		}
@@ -431,7 +432,7 @@ fn (mut t PugTokenizer) start_tag() IToken {
 		typ:          .start_tag
 		start:        t.byte(range.start)
 		end:          t.byte(end)
-		name:         js_to_lower(name)
+		name:         jsregexp.lower_case(name)
 		raw_name:     name
 		self_closing: self_closing
 		attributes:   attributes

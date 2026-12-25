@@ -178,7 +178,11 @@ fn (mut c Checker) lint_stylistic_no_extra_parens(root C.vt_node, abs_path strin
 				// The listeners wait for the end of the Program.
 				c.visiting_program(root)
 			} else {
-				c.visited = t.nodes[event.node].start
+				c.visited = Visit{
+					start: t.nodes[event.node].start
+					end:   t.nodes[event.node].end
+					exit:  event.init_exit
+				}
 			}
 			return IError(NodeThrow{
 				message: bad
