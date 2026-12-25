@@ -53,14 +53,38 @@ fn vue_javascript_warning(path string) string {
 	return 'warning: ${path}: not linted: its <script> is JavaScript, and veslint lints only TypeScript (lang="ts" or "tsx")'
 }
 
-// twin_code is the code tsgo is given for a .vue file (its twin's text) and whether the file is
-// linted: not when its script is JavaScript.
-fn (mut p VueParsers) twin_code(src string, options vue.Options) !(string, bool) {
+// vue_template_warning is the warning for a .vue file whose template is not linted, because the
+// configuration gives its lang a template tokenizer veslint does not have; '' for the others.
+fn vue_template_warning(path string, doc &vue.Document) string {
+	if doc.unread_template == '' {
+		return ''
+	}
+	return 'warning: ${path}: its <template> is not linted: veslint does not run the template tokenizer `${doc.unread_template}` of the configuration (it has ${vue.pug_tokenizer})'
+}
+
+// VueTwin is what tsgo is given for a .vue file.
+struct VueTwin {
+	// code is the text of its twin, and linted whether the file is linted: not when its script is
+	// JavaScript.
+	code   string
+	linted bool
+	// crash is ESLint's parsing error for the file, when its template tokenizer throws, and warning
+	// vue_template_warning's.
+	crash   string
+	warning string
+}
+
+fn (mut p VueParsers) twin(path string, src string, options vue.Options) !VueTwin {
 	mut doc := p.parse(src, options)!
 	defer {
 		doc.free()
 	}
-	return doc.script.code, doc.script.lang != .js
+	return VueTwin{
+		code:    doc.script.code
+		linted:  doc.script.lang != .js || doc.crash != ''
+		crash:   doc.crash
+		warning: vue_template_warning(path, doc)
+	}
 }
 
 // include_twins makes sure that the tsconfig of each .vue file has its twin in its program, as

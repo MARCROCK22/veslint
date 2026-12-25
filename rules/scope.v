@@ -568,13 +568,29 @@ fn scope_import_x_tsconfigs(parser map[string]json2.Any) []string {
 
 // scope_vue_features gives the options a .vue file is parsed with: ecmaFeatures.jsx (`jsx`) and
 // whether typescript-estree parses the script with a program (`program`: has_program) decide
-// where it reads JSX (vue.Options.script_jsx and fragment_jsx), and the vueFeatures are
-// scope_vue_feature_flags'.
+// where it reads JSX (vue.Options.script_jsx and fragment_jsx), the vueFeatures are
+// scope_vue_feature_flags', and parserOptions.templateTokenizer names the tokenizer of each lang of a
+// <template>.
 fn scope_vue_features(parser map[string]json2.Any, jsx bool, program bool) vue.Options {
+	mut pug_langs := []string{}
+	mut other_tokenizers := map[string]string{}
+	if tokenizers := parser['templateTokenizer'] {
+		if tokenizers is map[string]json2.Any {
+			for lang, name in tokenizers {
+				if name.str() == vue.pug_tokenizer {
+					pug_langs << lang
+				} else if name.str() != '' {
+					other_tokenizers[lang] = name.str()
+				}
+			}
+		}
+	}
 	return vue.Options{
 		...scope_vue_feature_flags(parser)
-		script_jsx:   jsx && !program
-		fragment_jsx: jsx
+		script_jsx:       jsx && !program
+		fragment_jsx:     jsx
+		pug_langs:        pug_langs
+		other_tokenizers: other_tokenizers
 	}
 }
 

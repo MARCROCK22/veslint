@@ -1134,20 +1134,68 @@ else
 	ko "Vue files: a JavaScript script (code $code)"
 	cat "$TMP/vue-javascript.out" "$TMP/vue-javascript.err"
 fi
-# parserOptions.vueFeatures (filter, interpolationAsNonHTML, styleCSSVariableInjection, customMacros,
+# parserOptions.templateTokenizer (vue/pug.v) and parserOptions.vueFeatures (filter, interpolationAsNonHTML, styleCSSVariableInjection, customMacros,
 # each read as vue-eslint-parser reads it), as ESLint gives it for each configuration of
 # tests/vue-lint/features (pinned by its pin.sh); and through an eslint.config.mjs, whose resolution
 # by ESLint keeps them (and svelteFeatures and svelteConfig: the runes of tests/svelte-lint/runes).
-features_configs=(css-off falsy filter-off interpolation-off jsx jsx-no-program macros none)
-features_files=(filters.vue interpolation.vue jsx.vue jsx-both.vue macros.vue style.vue)
+features_configs=(css-off falsy filter-off interpolation-off jsx jsx-no-program lines macros none pug)
+features_files=(filters.vue interpolation.vue jsx.vue jsx-both.vue macros.vue pug.vue pug-error.vue style.vue)
 for config in "${features_configs[@]}"; do
-	(cd tests/vue-lint/features && ../../../veslint --config "$config.json" --fixes "${features_files[@]}" 2> /dev/null) |
+	files=("${features_files[@]}")
+	[[ $config != lines ]] || files=(lines-directives.vue lines-jsx.vue)
+	(cd tests/vue-lint/features && ../../../veslint --config "$config.json" --fixes "${files[@]}" 2> /dev/null) |
 		sed "s|^|$config: |"
 done | sorted > "$TMP/vue-features.out"
 if diff -u tests/vue-lint/features/expected.txt "$TMP/vue-features.out"; then
-	ok "Vue files: the vueFeatures of parserOptions"
+	ok "Vue files: the vueFeatures and the templateTokenizer of parserOptions"
 else
-	ko "Vue files: the vueFeatures of parserOptions"
+	ko "Vue files: the vueFeatures and the templateTokenizer of parserOptions"
+fi
+# A template tokenizer veslint does not have: the template is not linted, and a warning says so.
+sed 's/vue-eslint-parser-template-tokenizer-pug/my-tokenizer/' tests/vue-lint/features/pug.json > "$TMP/other-tokenizer.json"
+(cd tests/vue-lint/features && ../../../veslint --config "$TMP/other-tokenizer.json" pug.vue filters.vue) > "$TMP/other-tokenizer.out" 2> "$TMP/other-tokenizer.err"
+if [[ $(grep -c '^warning: ' "$TMP/other-tokenizer.err") -eq 1 ]] && grep -qF 'warning: pug.vue: its <template> is not linted: veslint does not run the template tokenizer `my-tokenizer`' "$TMP/other-tokenizer.err" &&
+	grep -qF 'prefer-const' "$TMP/other-tokenizer.out" && ! grep -qF 'vue/html-quotes' <(grep '^pug.vue' "$TMP/other-tokenizer.out"); then
+	ok "Vue files: a template tokenizer veslint does not have"
+else
+	ko "Vue files: a template tokenizer veslint does not have"
+	cat "$TMP/other-tokenizer.out" "$TMP/other-tokenizer.err"
+fi
+# The names of .vue and .svelte files without imports and exports (components.v), which are global: each
+# file is linted with the program ESLint has at its turn, with the project service and with the programs
+# of `project`, alone and with others, and with --fix (tests/vue-lint/globals, pinned by its pin.sh).
+# The server answers the same, also after other requests.
+globals_lint() { # mode options files...
+	local mode=$1
+	shift
+	"$ROOT/veslint" --config "$GLOBALS/$mode.json" --fixes "$@" 2> /dev/null
+}
+globals_serve() { # mode files...
+	[[ $2 != --fix ]] || return 0
+	python3 - "$GLOBALS/$1.json" "${@:2}" << 'PY'
+import json, os, subprocess, sys
+directory = os.getcwd().replace('\\', '/') + '/'
+config, files = sys.argv[1], [directory + f for f in sys.argv[2:]]
+server = subprocess.Popen([os.environ['ROOT'] + '/veslint', '--server'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding='utf-8')
+for number, part in enumerate([files, files[-1:], files[:1], files]):
+    server.stdin.write(json.dumps({'id': number, 'config': config, 'fixes': True, 'files': part}) + '\n')
+    server.stdin.flush()
+    answer = json.loads(server.stdout.readline())
+sys.stdout.reconfigure(newline='\n')
+sys.stdout.write(answer['stdout'].replace(directory, ''))
+server.stdin.close()
+server.wait()
+PY
+}
+export ROOT
+export -f globals_lint globals_serve
+tests/vue-lint/globals/globals.sh globals_lint > "$TMP/globals-components.out"
+tests/vue-lint/globals/globals.sh globals_serve | grep -v ' --fix: ' > "$TMP/globals-server.out"
+if diff -u tests/vue-lint/globals/expected.txt "$TMP/globals-components.out" &&
+	diff -u <(grep -v ' --fix: ' tests/vue-lint/globals/expected.txt) "$TMP/globals-server.out"; then
+	ok "Vue and Svelte files: the global names of their scripts ($(wc -l < tests/vue-lint/globals/expected.txt) lines)"
+else
+	ko "Vue and Svelte files: the global names of their scripts"
 fi
 if command -v bun > /dev/null && [[ -d build/eval/spider-byte/node_modules/eslint ]]; then
 	(cd tests/vue-lint/features && FEATURES_CONFIG=$PWD/falsy.json VESLINT_ESLINT_DIR=../../../build/eval/spider-byte \

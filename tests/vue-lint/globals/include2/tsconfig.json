@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": [
+    "src/z.ts",
+    "src/**/*.d.ts",
+    "src/B.vue",
+    "src/**/*",
+    "src/**/*.vue"
+  ]
+}

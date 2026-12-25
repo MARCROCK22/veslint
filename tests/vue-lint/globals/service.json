@@ -1,0 +1,27 @@
+{
+  "languageOptions": {
+    "parserOptions": {
+      "projectService": true,
+      "extraFileExtensions": [
+        ".vue",
+        ".svelte"
+      ]
+    }
+  },
+  "rules": {
+    "@typescript-eslint/restrict-template-expressions": [
+      "error",
+      {
+        "allowAny": false,
+        "allowArray": false,
+        "allowBoolean": false,
+        "allowNever": false,
+        "allowNullish": false,
+        "allowNumber": false,
+        "allowRegExp": false,
+        "allow": []
+      }
+    ],
+    "@typescript-eslint/no-unnecessary-type-assertion": "error"
+  }
+}

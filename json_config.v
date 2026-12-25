@@ -164,6 +164,7 @@ fn json_config_entry(config map[string]json2.Any, path string) !ConfigEntry {
 		project_programs:      uses_project_programs(config)
 		service_program_root:  single_run_program_root(config, os.getwd())
 		projects:              named_projects_of(config, tsconfig_root_dir(config))
+		extra_extensions:      extra_extensions_of(config)
 		report_unused:         linter_severity(linter['reportUnusedDisableDirectives'] or {
 			json2.Any(i64(1))
 		})

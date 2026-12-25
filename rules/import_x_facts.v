@@ -948,6 +948,13 @@ fn (w &IxModuleWalk) module_comment() ?importx.DocComment {
 // vue_syntax_problem is the error vue-eslint-parser gives for a .vue file whose script TypeScript's
 // parser or typescript-estree rejects: none when there is none in the code.
 fn vue_syntax_problem(doc &vue.Document) ?SyntaxProblem {
+	if doc.crash != '' {
+		// What a template tokenizer throws has no location.
+		return SyntaxProblem{
+			message: doc.crash
+			column:  -1
+		}
+	}
 	s := &doc.script
 	code := if s.setup_error { s.codes.last() } else { s.code }
 	// The pre-pass reads with the template's dialect, the script with its own (vue.Options).
