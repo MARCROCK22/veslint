@@ -762,7 +762,7 @@ fn (mut r JsRealm) reflect_function(name string, args []JsAny) ?JsAny {
 // locale_text is a number or a date for a locale. With arguments it is the call of another function,
 // which only asks whether the text is empty.
 fn (mut r JsRealm) locale_text(args []JsAny) ?JsAny {
-	r.locale_list(js_arg(args, 0))?
+	r.locale_tags(js_arg(args, 0))?
 	if args.len == 0 || js_arg(args, 1).kind == .null_ {
 		return none
 	}

@@ -809,6 +809,15 @@ fn resolve(tags []LocaleTag) ResolvedLocale {
 	}
 }
 
+// locale_error is the message of the RangeError V8 throws for a locale that is not a language tag.
+pub const locale_error = 'Incorrect locale information provided'
+
+// is_language_tag tells whether `Intl.getCanonicalLocales(text)` takes a text.
+pub fn is_language_tag(text string) bool {
+	_ := locale_tag(text) or { return false }
+	return true
+}
+
 // CollatorCache is the collators that were asked for, by their locales.
 struct CollatorCache {
 mut:
@@ -818,9 +827,16 @@ mut:
 
 const collator_cache = &CollatorCache{}
 
+const root_collator = &Collator{
+	is_root: true
+}
+
 // new_collator is `Intl.Collator(locales)`, with its default options: the one of `a.localeCompare(b, locales)`.
-// It fails with the message of the RangeError V8 throws for what is not a language tag.
+// It fails with locale_error for one that is not a language tag.
 pub fn new_collator(locales []string) !&Collator {
+	if locales.len == 0 || (locales.len == 1 && locales[0] == 'en-US') {
+		return root_collator
+	}
 	key := locales.join('\n')
 	mut cache := unsafe { collator_cache }
 	cache.mutex.lock()
@@ -842,7 +858,7 @@ fn make_collator(locales []string) !&Collator {
 	mut tags := []LocaleTag{cap: locales.len}
 	mut seen := []string{}
 	for text in locales {
-		tag := locale_tag(text) or { return error('Incorrect locale information provided') }
+		tag := locale_tag(text) or { return error(locale_error) }
 		if tag.str() !in seen {
 			seen << tag.str()
 			tags << tag
@@ -856,6 +872,9 @@ fn make_collator(locales []string) !&Collator {
 		'lower' { CaseFirst.lower }
 		'false' { CaseFirst.off }
 		else { if options & 0x300 == 0x300 { CaseFirst.upper } else { CaseFirst.off } }
+	}
+	if isnil(own) && !resolved.numeric && case_first == .off {
+		return root_collator
 	}
 	shifted := options & 0xc != 0
 	mut latin := if isnil(own) { tables().root.latin } else { own.latin }

@@ -6,3 +6,8 @@ specifier plain.ts code.ts
 first two.ts
 pattern plain.ts code.ts
 text plain.ts
+locales names.ts
+locales-program names.ts
+locales-exit names.ts
+locales-natural accents.ts
+locale props.tsx

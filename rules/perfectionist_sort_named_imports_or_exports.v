@@ -109,9 +109,9 @@ fn (mut ctx PfContext) pfne_sort(specifiers []int, matched_ast_selectors []strin
 	mut nodes := []PfSortingNode{}
 	for part in formatted_members {
 		sorted << pf_sort_nodes_by_groups(part, pf_default_comparator_computer, options,
-			false)
+			false)!
 		sorted_excluding_disabled << pf_sort_nodes_by_groups(part, pf_default_comparator_computer,
-			options, true)
+			options, true)!
 		nodes << part
 	}
 	ctx.pf_report_all_errors(nodes, sorted, sorted_excluding_disabled, options, ids)!

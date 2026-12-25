@@ -1,0 +1,1 @@
+{"rules": {"perfectionist/sort-objects": ["error", {"type": "natural", "locales": "de-"}]}}

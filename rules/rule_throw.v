@@ -1,7 +1,8 @@
 module rules
 
+import estree
 import offsets
-import treesitter { named_children, node_kind, node_start }
+import treesitter { named_children, node_end, node_kind, node_start }
 
 // A rule of ESLint may throw: with options that its schema takes and it cannot use, as a pattern that is
 // no regular expression. ESLint stops the whole run at the first one and gives nothing of any file, and so
@@ -101,12 +102,33 @@ fn (cfg &LintConfig) rule_id(name string) string {
 	}
 }
 
+// Visit is a moment of the traversal: ESLint gets to a node, or leaves it.
+struct Visit {
+	start int // the bytes of the node
+	end   int
+	exit  bool
+}
+
+// is_before tells whether ESLint gets to the moment before another one.
+fn (v Visit) is_before(other Visit) bool {
+	at := if v.exit { v.end } else { v.start }
+	other_at := if other.exit { other.end } else { other.start }
+	if at != other_at {
+		return at < other_at
+	}
+	if v.exit != other.exit {
+		return v.exit
+	}
+	return if v.exit { v.start > other.start } else { v.end > other.end }
+}
+
 // NodeThrow is what a rule throws at a node of the traversal: the error of its lint.
 struct NodeThrow {
 	Error
 	message string
 	rule    string
-	at      int // the byte the node starts at
+	place   int // of the rule in the order ESLint runs them
+	visit   Visit
 }
 
 fn (e NodeThrow) msg() string {
@@ -115,44 +137,70 @@ fn (e NodeThrow) msg() string {
 
 // visiting tells which node a rule that may throw is at.
 fn (mut c Checker) visiting(node C.vt_node) {
-	c.visited = node_start(node)
+	c.visited = Visit{
+		start: node_start(node)
+		end:   node_end(node)
+	}
+}
+
+// leaving tells which node a rule that may throw is at, when ESLint leaves it.
+fn (mut c Checker) leaving(t &estree.EsTree, node int) {
+	c.visited = Visit{
+		start: t.nodes[node].start
+		end:   t.nodes[node].end
+		exit:  true
+	}
+}
+
+// leaving_program: the rule is at the end of the Program.
+fn (mut c Checker) leaving_program(root C.vt_node) {
+	c.visiting_program(root)
+	c.visited = Visit{
+		...c.visited
+		exit: true
+	}
 }
 
 // visiting_program: the rule is at the Program, which starts at its first token (in a .vue file, where
 // vue-eslint-parser says).
 fn (mut c Checker) visiting_program(root C.vt_node) {
-	c.visited = 0
+	mut start := 0
 	if c.is_vue() {
-		c.visited = int_max(c.vue.doc.script.program_start, 0)
-		return
-	}
-	for child in named_children(root) {
-		if node_kind(child) !in ['comment', 'hash_bang_line'] {
-			c.visiting(child)
-			return
+		start = int_max(c.vue.doc.script.program_start, 0)
+	} else {
+		for child in named_children(root) {
+			if node_kind(child) !in ['comment', 'hash_bang_line'] {
+				start = node_start(child)
+				break
+			}
 		}
+	}
+	c.visited = Visit{
+		start: start
+		end:   max_int // every node is in it
 	}
 }
 
 // throw_first keeps what a rule threw at the node it was visiting, unless another one threw before it
-// in the file: ESLint stops at the first one.
-fn (mut c Checker) throw_first(rule string, message string) {
+// in the file: ESLint stops at the first one. `place` is that of the rule (rule_place).
+fn (mut c Checker) throw_first(rule string, place int, message string) {
 	if first := c.thrown {
-		if first.at <= c.visited {
+		if first.visit.is_before(c.visited) || (first.visit == c.visited && first.place <= place) {
 			return
 		}
 	}
 	c.thrown = NodeThrow{
 		message: message
 		rule:    rule
-		at:      c.visited
+		place:   place
+		visit:   c.visited
 	}
 }
 
 // node_throw is the error of what the rules of a file threw at its nodes.
 fn (c &Checker) node_throw(config LintConfig, lines offsets.LineStarts, path string) ?LintThrow {
 	thrown := c.thrown or { return none }
-	line, _ := c.line_column(lines, thrown.at)
+	line, _ := c.line_column(lines, thrown.visit.start)
 	return LintThrow{
 		text: '${thrown.message}\nOccurred while linting ${path}:${line}\nRule: "${config.rule_id(thrown.rule)}"'
 	}

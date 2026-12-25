@@ -107,7 +107,10 @@ fn (mut c Checker) lint_perfectionist_sort_modules(root C.vt_node, abs_path stri
 		block_types:             block_types
 	}
 	for body in c.pfmo_modules(t) {
-		ctx.pfmo_analyze_module(mut c, root, body, setup)!
+		ctx.pfmo_analyze_module(mut c, root, body, setup) or {
+			c.visiting_program(root)
+			return err
+		}
 	}
 	stats.checked++
 	stats.eval_ms += ms(sw.elapsed())
@@ -248,7 +251,7 @@ fn (mut ctx PfContext) pfmo_analyze_module(mut c Checker, root C.vt_node, body [
 				PfComparatorComputer(pf_default_comparator_computer)
 			}
 			result := pf_sort_nodes_by_groups_with(partition, computer, options, ignore_eslint_disabled,
-				is_node_ignored, unsafe { nil })
+				is_node_ignored, unsafe { nil })!
 			if ignore_eslint_disabled {
 				sorted_excluding_disabled << result
 			} else {
@@ -884,7 +887,7 @@ fn pfmo_comparator_computer(usage &PfmoUsage) PfComparatorComputer {
 			return pf_default_comparator_computer(options)
 		}
 		return PfComparator{
-			cmp: fn [usage] (a &PfSortingNode, b &PfSortingNode) int {
+			cmp: fn [usage] (a &PfSortingNode, b &PfSortingNode) !int {
 				return pfmo_compare_usage(usage, a.node, b.node)
 			}
 		}

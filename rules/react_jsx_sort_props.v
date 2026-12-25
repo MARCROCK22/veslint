@@ -1,11 +1,10 @@
 module rules
 
+import collation
 import json2
 import time
 
-// Port of the `react/jsx-sort-props` rule of eslint-plugin-react 7.37.5: the props are in order. Of
-// the locales that have an order of their own for Latin letters, only Czech and Slovak are known: any
-// other one compares as Node's, en-US.
+// Port of the `react/jsx-sort-props` rule of eslint-plugin-react 7.37.5: the props are in order.
 
 const rjso_messages = {
 	'noUnreservedProps':      'A customized reserved first list must only contain a subset of React reserved props. Remove: {{unreservedWords}}'
@@ -31,6 +30,7 @@ struct RjsoOptions {
 	reserved_first  bool
 	reserved        []string
 	locale          string // of localeCompare, '' for the one of the system
+	collator        &collation.Collator // the one of the locale, nil when it is not a language tag
 	error_id        string // of a list of reserved props that is not valid
 	unreserved      string
 }
@@ -66,6 +66,11 @@ fn rjso_options(options []json2.Any) RjsoOptions {
 		}
 	}
 	return RjsoOptions{
+		collator:        collation.new_collator(if locale in ['auto', ''] {
+			[]string{}
+		} else {
+			[locale]
+		}) or { unsafe { nil } }
 		ignore_case:     rea_flag(given, 'ignoreCase', false)
 		callbacks_last:  rea_flag(given, 'callbacksLast', false)
 		shorthand_first: rea_flag(given, 'shorthandFirst', false)
@@ -117,25 +122,10 @@ fn (r &RjsoRule) rjso_prop(node int) RjsoProp {
 	}
 }
 
-// rjso_czech makes the `ch` of a name go after its `h`: a Greek letter follows the Latin ones.
-fn rjso_czech(name string) string {
-	return name.replace_each(['ch', 'hω', 'cH', 'hΩ', 'Ch', 'Hω', 'CH', 'HΩ'])
-}
-
-// rjso_is_locale tells a language tag from what localeCompare throws for.
-fn rjso_is_locale(locale string) bool {
-	parts := locale.split('-')
-	return parts[0].len in [2, 3, 5, 6, 7, 8] && parts[0].bytes().all(it.is_letter())
-		&& parts[1..].all(it.len > 0 && it.len < 9 && it.bytes().all(it.is_alnum()))
-}
-
 // rjso_names compares two names, below zero when the first one goes first.
 fn (o RjsoOptions) rjso_names(a RjsoProp, b RjsoProp) int {
-	if o.locale.all_before('-').to_lower_ascii() in ['cs', 'sk'] {
-		return js_locale_compare(rjso_czech(a.lower), rjso_czech(b.lower))
-	}
 	if o.ignore_case || o.locale != '' {
-		return js_locale_compare(a.lower, b.lower)
+		return o.collator.compare(a.lower, b.lower)
 	}
 	return if a.name == b.name {
 		0
@@ -371,8 +361,7 @@ fn (mut c Checker) lint_react_jsx_sort_props(root C.vt_node, abs_path string, mu
 	options := rjso_options(c.rule_options(react_jsx_sort_props))
 	f := c.rea_file(root, abs_path) or { return [] }
 	sw := time.new_stopwatch()
-	throws := options.locale != '' && !rjso_is_locale(options.locale) && options.error_id == ''
-		&& !options.no_alphabetical
+	throws := isnil(options.collator) && options.error_id == '' && !options.no_alphabetical
 	mut r := RjsoRule{
 		f:       f
 		options: options
@@ -382,7 +371,11 @@ fn (mut c Checker) lint_react_jsx_sort_props(root C.vt_node, abs_path string, mu
 			stats.checked++
 			if throws
 				&& jau_attributes(f.t, step.node).any(f.t.typ(it) == .jsx_attribute) {
-				return []
+				// The first attribute is compared with itself.
+				c.visiting(f.t.nodes[step.node].ts)
+				return IError(NodeThrow{
+					message: collation.locale_error
+				})
 			}
 			r.rjso_check(c, step.node)
 		}

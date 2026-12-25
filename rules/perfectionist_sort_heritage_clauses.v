@@ -97,9 +97,9 @@ fn (mut ctx PfContext) pfhc_sort_heritage_clause(node int, matched_ast_selectors
 	}
 	for nodes in formatted_members {
 		sorted := pf_sort_nodes_by_groups(nodes, pf_default_comparator_computer, options,
-			false)
+			false)!
 		sorted_excluding_disabled := pf_sort_nodes_by_groups(nodes, pf_default_comparator_computer,
-			options, true)
+			options, true)!
 		ctx.pf_report_all_errors(nodes, sorted, sorted_excluding_disabled, options, pfhc_message_ids)!
 	}
 }

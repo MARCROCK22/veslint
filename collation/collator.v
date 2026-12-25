@@ -36,12 +36,17 @@ pub struct Collator {
 	shifted            bool
 	// Two ASCII strings compare as in the root.
 	plain_ascii bool = true
+	// The order of the root with no setting: `compare`.
+	is_root bool
 	// The element of each code point below latin_limit that has one alone, max_u64 for the others.
 	latin []u64
 }
 
 // compare is `Math.sign(a.localeCompare(b, locales))`, or that of Intl.Collator's compare: -1, 0 or 1.
 pub fn (c &Collator) compare(a string, b string) int {
+	if c.is_root {
+		return compare(a, b)
+	}
 	if a == b {
 		return 0
 	}

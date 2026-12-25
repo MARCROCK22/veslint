@@ -1,5 +1,6 @@
 module rules
 
+import collation
 import jsregexp
 import math
 
@@ -220,7 +221,8 @@ fn (mut r JsRealm) string_method(name string, this JsAny, args []JsAny) ?JsAny {
 		}
 		'toLocaleUpperCase', 'toLocaleLowerCase' {
 			// Of the default locale, which is taken to be one with the rules of the root.
-			locale := r.locale_list(a)?
+			tags := r.locale_tags(a)?
+			locale := if tags.len > 0 { tags[0].to_lower() } else { '' }
 			return js_checked_string(js_locale_case(js_units(s), locale, name == 'toLocaleUpperCase'))
 		}
 		'normalize' {
@@ -232,8 +234,8 @@ fn (mut r JsRealm) string_method(name string, this JsAny, args []JsAny) ?JsAny {
 		}
 		'localeCompare' {
 			other := r.to_string(a)?
-			r.locale_list(b)?
-			return js_any_number(js_locale_compare(stv_key_string(js_units(s)), stv_key_string(js_units(other))))
+			collator := collation.new_collator(r.locale_tags(b)?) or { return none }
+			return js_any_number(collator.compare(stv_key_string(js_units(s)), stv_key_string(js_units(other))))
 		}
 		'trim' {
 			return js_trim_string(s, true, true)
@@ -282,12 +284,11 @@ fn js_checked_string(units []u16) ?JsAny {
 	return if units.len > js_max_string { none } else { js_any_string(units) }
 }
 
-// locale_list ports CanonicalizeLocaleList for what a function that takes the locales of a text is
-// given: none for its TypeError and for the RangeError of a tag that is not one; the first locale,
-// or '' for none.
-fn (mut r JsRealm) locale_list(v JsAny) ?string {
+// locale_tags ports CanonicalizeLocaleList for what a function that takes the locales of a text is
+// given: none for its TypeError and for the RangeError of a tag that is not one.
+fn (mut r JsRealm) locale_tags(v JsAny) ?[]string {
 	if js_is_undefined(v) {
-		return ''
+		return []string{}
 	}
 	mut tags := []string{}
 	if v.kind == .string_ {
@@ -305,107 +306,11 @@ fn (mut r JsRealm) locale_list(v JsAny) ?string {
 		}
 	}
 	for tag in tags {
-		if !js_is_language_tag(tag) {
+		if !collation.is_language_tag(tag) {
 			return none
 		}
 	}
-	return if tags.len > 0 { tags[0].to_lower() } else { '' }
-}
-
-// js_is_language_tag ports IsStructurallyValidLanguageTag (a Unicode locale identifier of UTS 35).
-fn js_is_language_tag(tag string) bool {
-	parts := tag.to_lower().split('-')
-	for part in parts {
-		if part.len == 0 || part.len > 8 || !part.bytes().all(it.is_letter() || it.is_digit()) {
-			return false
-		}
-	}
-	is_word := fn (s string) bool {
-		return s.bytes().all(it.is_letter())
-	}
-	// js_language_id: where the language, the script, the region and the variants from `i` on end.
-	language_id := fn [parts, is_word] (start int) int {
-		mut i := start
-		if i >= parts.len || parts[i].len < 2 || parts[i].len == 4 || !is_word(parts[i]) {
-			return -1
-		}
-		i++
-		if i < parts.len && parts[i].len == 4 && is_word(parts[i]) {
-			i++
-		}
-		if i < parts.len && ((parts[i].len == 2 && is_word(parts[i]))
-			|| (parts[i].len == 3 && parts[i].bytes().all(it.is_digit()))) {
-			i++
-		}
-		mut variants := []string{}
-		for i < parts.len && (parts[i].len >= 5 || (parts[i].len == 4 && parts[i][0].is_digit())) {
-			if parts[i] in variants {
-				return -1
-			}
-			variants << parts[i]
-			i++
-		}
-		return i
-	}
-	mut i := language_id(0)
-	if i < 0 {
-		return false
-	}
-	mut singletons := []string{}
-	for i < parts.len {
-		singleton := parts[i]
-		if singleton.len != 1 || singleton in singletons {
-			return false
-		}
-		singletons << singleton
-		i++
-		start := i
-		if singleton == 'x' {
-			return i < parts.len
-		}
-		if singleton == 't' {
-			if i < parts.len && parts[i].len != 1 && is_word(parts[i]) {
-				i = language_id(i)
-				if i < 0 {
-					return false
-				}
-			}
-			for i < parts.len && parts[i].len == 2 {
-				if !parts[i][0].is_letter() || !parts[i][1].is_digit() {
-					return false
-				}
-				i++
-				first := i
-				for i < parts.len && parts[i].len > 2 {
-					i++
-				}
-				if i == first {
-					return false
-				}
-			}
-		} else if singleton == 'u' {
-			for i < parts.len && parts[i].len > 2 {
-				i++
-			}
-			for i < parts.len && parts[i].len == 2 {
-				if !parts[i][1].is_letter() {
-					return false
-				}
-				i++
-				for i < parts.len && parts[i].len > 2 {
-					i++
-				}
-			}
-		} else {
-			for i < parts.len && parts[i].len > 1 {
-				i++
-			}
-		}
-		if i == start {
-			return false
-		}
-	}
-	return true
+	return tags
 }
 
 // js_locale_case is the case mapping of a locale: Turkish and Azerbaijani have a dotless i, and the

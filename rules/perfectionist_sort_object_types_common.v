@@ -246,9 +246,9 @@ fn (mut ctx PfContext) pfot_sort(elements []int, parent_nodes []int, matched_ast
 	for part in formatted_members {
 		nodes << part
 		sorted << pf_sort_nodes_by_groups_with(part, pf_name_or_value_comparator_computer,
-			options, false, unsafe { nil }, is_node_ignored_for_group)
+			options, false, unsafe { nil }, is_node_ignored_for_group)!
 		sorted_excluding_disabled << pf_sort_nodes_by_groups_with(part, pf_name_or_value_comparator_computer,
-			options, true, unsafe { nil }, is_node_ignored_for_group)
+			options, true, unsafe { nil }, is_node_ignored_for_group)!
 	}
 	ctx.pf_report_all_errors(nodes, sorted, sorted_excluding_disabled, options, ids)!
 }

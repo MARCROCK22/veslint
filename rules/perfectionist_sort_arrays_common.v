@@ -129,9 +129,9 @@ fn (mut ctx PfContext) pfsa_sort_array(node int, matched_ast_selectors []string,
 	mut nodes := []PfSortingNode{}
 	for part in formatted_members {
 		sorted << pf_sort_nodes_by_groups(part, pf_default_comparator_computer, options,
-			false)
+			false)!
 		sorted_excluding_disabled << pf_sort_nodes_by_groups(part, pf_default_comparator_computer,
-			options, true)
+			options, true)!
 		nodes << part
 	}
 	ctx.pf_report_all_errors(nodes, sorted, sorted_excluding_disabled, options, ids)!
@@ -146,7 +146,10 @@ fn (mut ctx PfContext) pf_sorters(node_types []estree.NodeType, sorter fn (mut c
 		if !step.leave || ctx.t.typ(step.node) !in node_types {
 			continue
 		}
-		sorter(mut ctx, step.node, matched[step.node] or { []string{} })!
+		sorter(mut ctx, step.node, matched[step.node] or { []string{} }) or {
+			ctx.checker.leaving(ctx.t, step.node)
+			return err
+		}
 	}
 }
 

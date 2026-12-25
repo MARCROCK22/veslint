@@ -1,0 +1,1 @@
+{"settings": {"perfectionist": {"locales": "en_US"}}, "rules": {"perfectionist/sort-exports": "error", "perfectionist/sort-imports": "error", "perfectionist/sort-enums": "error", "perfectionist/sort-objects": "error", "perfectionist/sort-variable-declarations": "error"}}

@@ -1,0 +1,3 @@
+Incorrect locale information provided
+Occurred while linting <root>/names.ts:7
+Rule: "perfectionist/sort-objects"

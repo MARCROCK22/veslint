@@ -5299,7 +5299,8 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 			// A rule of document_selector_rules: in another file it does nothing.
 			if c.is_vue() {
 				c.visiting_program(root)
-				c.throw_first(setting.name, setting.throws)
+				c.throw_first(setting.name, rule_place(setting.name, config.places, inline.added),
+					setting.throws)
 			}
 			continue
 		}
@@ -5315,7 +5316,8 @@ fn (mut c Checker) lint_file_in_lifetime(parser Parser, config LintConfig, src s
 		rule_path := if setting.name.starts_with('import-x/') { abs_path } else { ts_path }
 		rule_findings := c.lint_rule(setting.name, root, rule_path, mut stats) or {
 			if err is NodeThrow {
-				c.throw_first(setting.name, err.message)
+				c.throw_first(setting.name, rule_place(setting.name, config.places, inline.added),
+					err.message)
 				continue
 			}
 			throws := option_throw(setting.name, err.msg())
@@ -9970,7 +9972,7 @@ mut:
 	check_ast_path                          string                             // with VESLINT_CHECK_DECODE, the file whose whole AST check_ast is
 	check_ast                               SourceFileAst                      // whole AST of check_ast_path
 	nodes                                   NodeTable                          // what was asked of tsgo about each node key (per file)
-	visited                                 int                                // the byte the node a rule that may throw is at starts at (visiting)
+	visited                                 Visit                                // where a rule that may throw is (visiting)
 	thrown                                  ?NodeThrow                         // the first thing a rule threw at a node of the file
 	late_unmatched                          int                                // nodes late_type could not analyze (per rule)
 	too_deep                                int                                // expressions not analyzed because they are nested too deeply, or because TypeScript reads another kind of node there (per rule)

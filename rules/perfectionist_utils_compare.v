@@ -12,15 +12,15 @@ import sync
 // `compare`, which the `natural` type uses.
 //
 // localeCompare (of the `alphabetical` type, and of natural-orderby for the parts of a string that
-// are not numbers when they are not ASCII) is Node's ICU collation for its default locale:
-// collation.compare. The `locales` option is not read: a locale that collates like the root one
-// (`en-US`, the default, `en`, `en-GB`…) gives the same order; others are a known limit.
+// are not numbers when they are not ASCII) is Node's Intl.Collator of the `locales` option
+// (collation/). With locales that are not language tags it throws, and so do the comparisons here: the
+// first two nodes they compare stop the lint.
 
 // PfComparator is a comparator built from options (ComparatorByOptionsComputer); `unsorted` is
 // unsortedComparator, which computeComparators drops.
 struct PfComparator {
 	unsorted bool
-	cmp      fn (a &PfSortingNode, b &PfSortingNode) int = unsafe { nil }
+	cmp      fn (a &PfSortingNode, b &PfSortingNode) !int = unsafe { nil }
 }
 
 // PfComparatorComputer ports ComparatorByOptionsComputer: the comparator of the options.
@@ -61,38 +61,38 @@ fn pf_string_comparator(options map[string]json2.Any, by_value bool) PfComparato
 			}
 			list := groups.as_array()
 			return PfComparator{
-				cmp: fn [list, settings] (a &PfSortingNode, b &PfSortingNode) int {
+				cmp: fn [list, settings] (a &PfSortingNode, b &PfSortingNode) !int {
 					return pf_subgroup_order_compare(a, b, list, settings.order)
 				}
 			}
 		}
 		'alphabetical' {
 			return PfComparator{
-				cmp: fn [settings, by_value] (a &PfSortingNode, b &PfSortingNode) int {
+				cmp: fn [settings, by_value] (a &PfSortingNode, b &PfSortingNode) !int {
 					return pf_compare_alphabetically(pf_node_value(a, by_value), pf_node_value(b,
-						by_value), settings)
+						by_value), settings)!
 				}
 			}
 		}
 		'line-length' {
 			return PfComparator{
-				cmp: fn [settings] (a &PfSortingNode, b &PfSortingNode) int {
+				cmp: fn [settings] (a &PfSortingNode, b &PfSortingNode) !int {
 					return pf_ordered_value(a.size - b.size, settings.order)
 				}
 			}
 		}
 		'natural' {
 			return PfComparator{
-				cmp: fn [settings, by_value] (a &PfSortingNode, b &PfSortingNode) int {
+				cmp: fn [settings, by_value] (a &PfSortingNode, b &PfSortingNode) !int {
 					return pf_compare_naturally(pf_node_value(a, by_value), pf_node_value(b,
-						by_value), settings)
+						by_value), settings)!
 				}
 			}
 		}
 		'custom' {
 			alphabet := pf_alphabet(settings.alphabet)
 			return PfComparator{
-				cmp: fn [settings, by_value, alphabet] (a &PfSortingNode, b &PfSortingNode) int {
+				cmp: fn [settings, by_value, alphabet] (a &PfSortingNode, b &PfSortingNode) !int {
 					return pf_compare_by_custom_sort(pf_node_value(a, by_value), pf_node_value(b,
 						by_value), settings, alphabet)
 				}
@@ -117,14 +117,42 @@ struct PfCompareSettings {
 	ignore_case        bool
 	special_characters string
 	alphabet           string
+	// Of the `locales`, nil when they are not language tags. natural-orderby reads '' as no locale.
+	collator         &collation.Collator
+	natural_collator &collation.Collator
+}
+
+// pf_collator is the collator of the `locales` option: a text or a list of them.
+fn pf_collator(locales json2.Any) &collation.Collator {
+	list := match locales {
+		string { [locales] }
+		[]json2.Any { pf_string_list(locales) }
+		else { []string{} }
+	}
+	return collation.new_collator(list) or { unsafe { nil } }
+}
+
+// pf_locales_throw is what localeCompare throws with a locale that is not a language tag.
+fn pf_locales_throw() IError {
+	return IError(NodeThrow{
+		message: collation.locale_error
+	})
 }
 
 fn pf_compare_settings(options map[string]json2.Any) PfCompareSettings {
+	locales := options['locales'] or { json2.Any([]json2.Any{}) }
+	collator := pf_collator(locales)
 	return PfCompareSettings{
 		order:              pf_opt_string(options, 'order')
 		ignore_case:        pf_opt_truthy(options, 'ignoreCase')
 		special_characters: pf_opt_string(options, 'specialCharacters')
 		alphabet:           pf_opt_string(options, 'alphabet')
+		collator:           collator
+		natural_collator:   if locales is string && locales == '' {
+			pf_collator([]json2.Any{})
+		} else {
+			collator
+		}
 	}
 }
 
@@ -284,16 +312,19 @@ fn pf_remove_match(_ []u16) []u16 {
 }
 
 // pf_compare_alphabetically ports compareAlphabetically.
-fn pf_compare_alphabetically(a string, b string, settings PfCompareSettings) int {
-	result := collation.compare(pf_format_string(a, settings.ignore_case, settings.special_characters),
+fn pf_compare_alphabetically(a string, b string, settings PfCompareSettings) !int {
+	if isnil(settings.collator) {
+		return pf_locales_throw()
+	}
+	result := settings.collator.compare(pf_format_string(a, settings.ignore_case, settings.special_characters),
 		pf_format_string(b, settings.ignore_case, settings.special_characters))
 	return pf_ordered_value(result, settings.order)
 }
 
 // pf_compare_naturally ports compareNaturally.
-fn pf_compare_naturally(a string, b string, settings PfCompareSettings) int {
+fn pf_compare_naturally(a string, b string, settings PfCompareSettings) !int {
 	result := pf_natural_compare(pf_format_string(a, settings.ignore_case, settings.special_characters),
-		pf_format_string(b, settings.ignore_case, settings.special_characters))
+		pf_format_string(b, settings.ignore_case, settings.special_characters), settings.natural_collator)!
 	return pf_ordered_value(result, settings.order)
 }
 
@@ -381,9 +412,9 @@ struct PfNaturalValue {
 	value         string
 }
 
-// pf_natural_compare ports baseCompare (ascending) for two strings.
-fn pf_natural_compare(a string, b string) int {
-	return pf_natural_compare_values(pf_natural_mapped(a), pf_natural_mapped(b))
+// pf_natural_compare ports baseCompare (ascending) for two strings, with the collator of the locale.
+fn pf_natural_compare(a string, b string, collator &collation.Collator) !int {
+	return pf_natural_compare_values(pf_natural_mapped(a), pf_natural_mapped(b), collator)!
 }
 
 // pf_natural_mapped ports getMappedValueRecord for a string.
@@ -500,7 +531,7 @@ fn pf_natural_numeric_chunk(chunk string, index int, chunks []string) ?f64 {
 }
 
 // pf_natural_compare_values ports compareValues for two strings.
-fn pf_natural_compare_values(a PfNaturalValue, b PfNaturalValue) int {
+fn pf_natural_compare_values(a PfNaturalValue, b PfNaturalValue, collator &collation.Collator) !int {
 	if a.value == b.value {
 		return 0
 	}
@@ -509,7 +540,7 @@ fn pf_natural_compare_values(a PfNaturalValue, b PfNaturalValue) int {
 			return pf_compare_numbers(na, nb)
 		}
 	}
-	return pf_natural_compare_chunks(a.chunks, b.chunks)
+	return pf_natural_compare_chunks(a.chunks, b.chunks, collator)!
 }
 
 fn pf_compare_numbers(a f64, b f64) int {
@@ -531,7 +562,7 @@ fn pf_utf16_compare(a string, b string) int {
 }
 
 // pf_natural_compare_chunks ports compareChunks.
-fn pf_natural_compare_chunks(chunks_a []PfNaturalChunk, chunks_b []PfNaturalChunk) int {
+fn pf_natural_compare_chunks(chunks_a []PfNaturalChunk, chunks_b []PfNaturalChunk, collator &collation.Collator) !int {
 	size := math.min(chunks_a.len, chunks_b.len)
 	for i in 0 .. size {
 		chunk_a := chunks_a[i]
@@ -556,7 +587,10 @@ fn pf_natural_compare_chunks(chunks_a []PfNaturalChunk, chunks_b []PfNaturalChun
 			// RE_UNICODE_CHARACTERS: a character past U+0080 makes it localeCompare.
 			both := chunk_a.normalized + chunk_b.normalized
 			if utf16_units(both).any(it > 0x80) {
-				return collation.compare(chunk_a.normalized, chunk_b.normalized)
+				if isnil(collator) {
+					return pf_locales_throw()
+				}
+				return collator.compare(chunk_a.normalized, chunk_b.normalized)
 			}
 			return pf_utf16_compare(chunk_a.normalized, chunk_b.normalized)
 		}

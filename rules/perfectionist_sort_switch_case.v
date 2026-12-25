@@ -27,7 +27,10 @@ fn (mut c Checker) lint_perfectionist_sort_switch_case(root C.vt_node, abs_path 
 		if step.leave || t.typ(step.node) != .switch_statement {
 			continue
 		}
-		ctx.pfsw_sort_switch(step.node)!
+		ctx.pfsw_sort_switch(step.node) or {
+			c.visiting(t.nodes[step.node].ts)
+			return err
+		}
 	}
 	stats.checked++
 	stats.eval_ms += ms(sw.elapsed())
@@ -156,7 +159,7 @@ fn (mut ctx PfContext) pfsw_sort_switch(switch_node int) ! {
 	no_options := map[string]json2.Any{}
 	mut has_unsorted_nodes := false
 	for group in case_name_groups {
-		sorted := pf_sort_nodes(group, pf_default_comparator_computer, options, false, [])
+		sorted := pf_sort_nodes(group, pf_default_comparator_computer, options, false, [])!
 		for index, node in sorted {
 			if node.node != group[index].node {
 				has_unsorted_nodes = true
@@ -253,7 +256,7 @@ fn (mut ctx PfContext) pfsw_sort_switch(switch_node int) ! {
 	// fallbackSort: the computer ignores the options it is given).
 	main := pf_default_comparator_computer(options)
 	comparator := PfComparator{
-		cmp: fn [last_block_to_keep_in_place, default_blocks, main] (a &PfSortingNode, b &PfSortingNode) int {
+		cmp: fn [last_block_to_keep_in_place, default_blocks, main] (a &PfSortingNode, b &PfSortingNode) !int {
 			if a.node == last_block_to_keep_in_place {
 				return 1
 			}
@@ -269,10 +272,10 @@ fn (mut ctx PfContext) pfsw_sort_switch(switch_node int) ! {
 			if main.unsorted {
 				return 0
 			}
-			return main.cmp(a, b)
+			return main.cmp(a, b)!
 		}
 	}
-	sorted_blocks := pf_stable_sort(blocks, [comparator])
+	sorted_blocks := pf_stable_sort(blocks, [comparator])!
 	mut block_index := map[int]int{}
 	for index, block in sorted_blocks {
 		block_index[block.node] = index
