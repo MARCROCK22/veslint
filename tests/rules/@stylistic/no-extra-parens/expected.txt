@@ -752,6 +752,13 @@ tests/rules/@stylistic/no-extra-parens/spread/cases.ts:175:7	@stylistic/no-extra
 tests/rules/@stylistic/no-extra-parens/spread/cases.ts:176:11	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
 tests/rules/@stylistic/no-extra-parens/spread/cases.ts:177:9	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
 tests/rules/@stylistic/no-extra-parens/spread/cases.ts:178:5	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
+tests/rules/@stylistic/no-extra-parens/svelte-ignored/cases.svelte:2:10	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
+tests/rules/@stylistic/no-extra-parens/svelte-ignored/cases.svelte:3:10	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
+tests/rules/@stylistic/no-extra-parens/svelte-ignored/cases.svelte:4:2	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
+tests/rules/@stylistic/no-extra-parens/svelte-ignored/cases.svelte:6:15	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
+tests/rules/@stylistic/no-extra-parens/svelte-ignored/cases.svelte:7:10	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
+tests/rules/@stylistic/no-extra-parens/svelte-ignored/cases.svelte:16:25	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
+tests/rules/@stylistic/no-extra-parens/svelte-ignored/cases.svelte:16:30	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
 tests/rules/@stylistic/no-extra-parens/svelte/cases.svelte:2:3	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
 tests/rules/@stylistic/no-extra-parens/svelte/cases.svelte:4:17	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
 tests/rules/@stylistic/no-extra-parens/svelte/cases.svelte:5:3	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.
