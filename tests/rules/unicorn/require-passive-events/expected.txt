@@ -28,3 +28,7 @@ tests/rules/unicorn/require-passive-events/cases.ts:42:26	unicorn/require-passiv
 tests/rules/unicorn/require-passive-events/cases.ts:43:26	unicorn/require-passive-events	require-passive-events	Use `{passive: true}` for this high-frequency event listener.
 tests/rules/unicorn/require-passive-events/cases.ts:45:26	unicorn/require-passive-events	require-passive-events	Use `{passive: true}` for this high-frequency event listener.
 tests/rules/unicorn/require-passive-events/cases.ts:46:36	unicorn/require-passive-events	require-passive-events	Use `{passive: true}` for this high-frequency event listener.
+tests/rules/unicorn/require-passive-events/svelte/cases.svelte:8:27	unicorn/require-passive-events	require-passive-events	Use `{passive: true}` for this high-frequency event listener.
+tests/rules/unicorn/require-passive-events/svelte/cases.svelte:11:50	unicorn/require-passive-events	require-passive-events	Use `{passive: true}` for this high-frequency event listener.
+tests/rules/unicorn/require-passive-events/svelte/cases.svelte:12:26	unicorn/require-passive-events	require-passive-events	Use `{passive: true}` for this high-frequency event listener.
+tests/rules/unicorn/require-passive-events/vue/cases.vue:8:25	unicorn/require-passive-events	require-passive-events	Use `{passive: true}` for this high-frequency event listener.

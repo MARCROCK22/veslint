@@ -1,0 +1,46 @@
+tests/rules/unicorn/explicit-timer-delay/cases.ts:3:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:4:1	unicorn/explicit-timer-delay	missing-delay	`setInterval` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:5:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:6:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:7:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:8:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:9:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:10:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:11:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:14:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:17:1	unicorn/explicit-timer-delay	missing-delay	`setInterval` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:18:1	unicorn/explicit-timer-delay	missing-delay	`setInterval` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:19:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:27:12	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:27:29	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/cases.ts:28:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:3:22	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:4:26	unicorn/explicit-timer-delay	redundant-delay	`setInterval` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:5:22	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:6:22	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:7:22	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:8:22	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:9:22	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:17:30	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:18:30	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:19:22	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:20:31	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:21:22	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:22:21	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:23:29	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:24:35	unicorn/explicit-timer-delay	redundant-delay	`setInterval` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/cases.ts:28:3	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/svelte/cases.svelte:4:24	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/svelte/cases.svelte:6:45	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/svelte/cases.svelte:6:79	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/vue/cases.vue:4:22	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/never/vue/cases.vue:5:29	unicorn/explicit-timer-delay	redundant-delay	`setTimeout` should not have an explicit delay of `0`.
+tests/rules/unicorn/explicit-timer-delay/svelte/cases.svelte:3:20	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/svelte/cases.svelte:7:3	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/svelte/cases.svelte:8:3	unicorn/explicit-timer-delay	missing-delay	`setInterval` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/svelte/cases.svelte:11:24	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/svelte/cases.svelte:11:47	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/svelte/cases.svelte:13:16	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/vue/cases.vue:3:18	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/vue/cases.vue:7:1	unicorn/explicit-timer-delay	missing-delay	`setTimeout` should have an explicit delay argument.
+tests/rules/unicorn/explicit-timer-delay/vue/cases.vue:8:1	unicorn/explicit-timer-delay	missing-delay	`setInterval` should have an explicit delay argument.
