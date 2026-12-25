@@ -616,7 +616,9 @@ const addPart = part => {
   fileParts.push(partIndexes.get(partKey));
 };
 // A file that is not one of the kinds veslint lints as TypeScript: one in the language of
-// @eslint/css has its configuration, and one in any other language only the name of it.
+// @eslint/css has its configuration, and one in any other language only the name of it. What a
+// configuration gives is made once for all its files: a customSyntax is large.
+const cssConfigs = new Map();
 const addOther = async (file, config) => {
   const language = languageOf(config);
   if (!language.css) {
@@ -624,10 +626,14 @@ const addOther = async (file, config) => {
     fileParts.push(-1);
     return language.name;
   }
-  const part = { pluginRules: [], typescriptEslint: false, ruleDefaults: {} };
-  addRuleDefaults(config, part);
-  addAbsentRules(config);
-  out.push({ path: file, config: configIndex(await cssConfig(config, language)) });
+  if (!cssConfigs.has(config)) {
+    const part = { pluginRules: [], typescriptEslint: false, ruleDefaults: {} };
+    addRuleDefaults(config, part);
+    addAbsentRules(config);
+    cssConfigs.set(config, { index: configIndex(await cssConfig(config, language)), part });
+  }
+  const { index, part } = cssConfigs.get(config);
+  out.push({ path: file, config: index });
   addPart(part);
   return language.name;
 };
