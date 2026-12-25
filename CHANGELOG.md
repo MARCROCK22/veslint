@@ -2,6 +2,42 @@
 
 Each version is a release on GitHub with the veslint binaries (Linux arm64 and x64, with glibc and with musl; macOS arm64 and x64; Windows x64) and the VS Code extension. The section of a version is the text of its release.
 
+## 0.55.0
+
+**Most of the known differences with ESLint are gone.** There are no new rules: the ones veslint has give now what ESLint gives in cases that the "Limits" of the README, or the lists of the comparisons, left out (#77). A project can get problems it did not get from veslint before: the ones ESLint reports.
+
+- **Vue:**
+  - `vue/no-restricted-syntax`, `no-restricted-syntax` and the `ignores` of `vue/html-indent` take selectors of any node of a template (`VElement`, `VAttribute`, `VText`…).
+  - Pug templates are linted when `parserOptions.templateTokenizer` names `vue-eslint-parser-template-tokenizer-pug`. With any other tokenizer the template is not linted, and a warning says so.
+  - The scripts of `.vue` and `.svelte` files without `import` or `export` see the global names of the other components as in ESLint.
+  - The rules that compare lines give ESLint's result in `.vue` files with a U+2028, a U+2029 or a CR without its LF.
+  - `vue/space-in-parens` checks the parentheses of a `v-bind()` in a `<style>` too.
+  - `vue/no-bare-strings-in-template` no longer overflows the stack on a tag that starts with a digit.
+- **Svelte:**
+  - `svelte/valid-compile` gives every error of JavaScript that Svelte's compiler has and TypeScript does not (a `break` outside a loop, a duplicated parameter, `super` outside a method, a reserved word as a name…), at its exact place.
+  - The errors of the expressions of the markup are the ones of Svelte's own parser.
+  - The places of `svelte/valid-compile` in a script go through the transpiled JavaScript and its source map, as in eslint-plugin-svelte.
+  - A `<style lang="postcss">` is compiled when the project's PostCSS configuration has no plugins.
+  - A component without a script is typed as JavaScript, as in ESLint.
+  - `no-useless-return` reports a `return` at the top of a component's script, `unicorn/consistent-boolean-name` and other rules of unicorn no longer read a type parameter of the `generics` attribute as a type alias, and the report of a component's file name (`unicorn/name-replacements`) ends where the file does.
+- **Types:**
+  - The messages that print a type have the text of TypeScript 6, the one typescript-eslint uses: where a long type is cut, the quotes, the escapes and the optional members. The members of a union may still come in another order.
+  - `prefer-readonly-parameter-types` reads the branches of a conditional type as they are declared, and `no-unnecessary-type-assertion` knows whether a property of any mapped type is readonly.
+  - The specifiers with `from: "package"` name each file as TypeScript does, also the ones that a `/// <reference path>` brings.
+  - The properties missing on the `this` of an object of options, and the ones assigned to a function, have the type ESLint gives them.
+- **Parsing errors** are the ones of typescript-eslint's parser in dozens more cases of broken code.
+- **The configuration:**
+  - An option whose pattern is not a regular expression, or whose selector does not parse, stops the run as in ESLint: the same text, exit code 2 and no file fixed.
+  - The options a comment gives to a rule veslint does not have are validated, with ESLint's error. A directive for such a rule is reported as unused when nothing in the file could use it.
+  - The comments that configure rules read `undefined`, dates between `#` and a quoted `"__proto__"` as ESLint does.
+  - The cache of resolved configurations sees the new files of the directories a configuration lists, the modules it looked for and were not there, and the new `tsconfig.json` files of a glob. It does not keep a configuration that runs a command or asks for the date or a random number. `VESLINT_CONFIG_CACHE=0` is no longer needed for those.
+  - The patterns of `allowDefaultProject` are the ones of the first configuration with the project service, and a `jsconfig.json` is a project.
+- **`import-x`:** 16 more resolvers: alias, alias-array, custom-alias, jest, vite, meteor, reactnative, react-native, nuxt, jsconfig, module-alias, babel-plugin-root-import, exports, exports-imports, @tophat's require and oxc.
+- **Fixed:**
+  - `no-useless-constructor`: the report of a constructor with type parameters ends after them.
+  - `no-unused-vars`: the default value of a rest parameter (an error) no longer counts as an assignment or a use.
+  - `--server` no longer fails on a later request after it has read a temporary program.
+
 ## 0.54.0
 
 **62 rules more, 1,539 in all.** A rule that a configuration already had and veslint skipped with a warning is now linted, so a project that uses it can get problems it did not get from veslint before: the ones ESLint reports.
