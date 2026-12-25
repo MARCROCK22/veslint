@@ -164,3 +164,121 @@ fn test_code_points_wtf8() {
 	assert code_points('\xed\xb8\x80\xed\xa0\xbd') == [u32(0xde00), 0xd83d]
 	assert code_points('\xf0\x9f\x98\x80') == [u32(0x1f600)]
 }
+
+// --- The locales. ---
+
+// The cases of the locales come from tools/gen_collation_locale_cases.mjs, which says what the lines of
+// tests/collation_locale_cases.txt are. COLLATION_LOCALE_CASES is another file with more of them.
+
+fn locale_cases() []string {
+	own := os.join_path(@VMODROOT, 'tests', 'collation_locale_cases.txt')
+	path := os.getenv_opt('COLLATION_LOCALE_CASES') or { own }
+	return os.read_lines(path) or { panic(err) }.filter(!it.starts_with('#'))
+}
+
+// sorted_places are the places of the strings in the order of a collator.
+fn sorted_places(collator &Collator, strings []string) []int {
+	mut places := []int{len: strings.len, init: index}
+	places.sort_with_compare(fn [collator, strings] (a &int, b &int) int {
+		order := collator.compare(strings[*a], strings[*b])
+		return if order != 0 { order } else { *a - *b }
+	})
+	return places
+}
+
+fn test_orders_like_node() {
+	base := read_cases().strings
+	mut orders := 0
+	mut failures := []string{}
+	for line in locale_cases() {
+		fields := line.split('\t')
+		if fields[0] != 'o' {
+			continue
+		}
+		orders++
+		locale := fields[1]
+		step := fields[2].int()
+		mut strings := []string{}
+		for i := fields[3].int(); i < base.len; i += step {
+			strings << base[i]
+		}
+		strings << fields[5..].map(unescape(it))
+		collator := new_collator([locale]) or { panic(err) }
+		places := sorted_places(collator, strings)
+		mut digests := []string{}
+		eighth := (places.len + 7) / 8
+		mut start := 0
+		for start < places.len {
+			mut digest := u32(0x811c9dc5)
+			for i in start .. if start + eighth < places.len { start + eighth } else { places.len } {
+				equal := i > 0 && collator.compare(strings[places[i - 1]], strings[places[i]]) == 0
+				digest = (digest ^ u32(places[i] * 2 + if equal { 1 } else { 0 })) * 16777619
+			}
+			digests << '${digest:08x}'
+			start += eighth
+		}
+		if digests.join(' ') != fields[4] {
+			// The order, for a look at it.
+			path := os.join_path(os.temp_dir(), 'collation-${locale}.txt')
+			os.write_lines(path, places.map(hex_points(strings[it]))) or { panic(err) }
+			failures << '${locale}: ${digests.join(' ')}, Node ${fields[4]}: the order is in ${path}'
+		}
+	}
+	for failure in failures {
+		eprintln(failure)
+	}
+	assert orders > 120
+	assert failures.len == 0
+}
+
+fn test_choices_like_node() {
+	mut choices := 0
+	mut failures := []string{}
+	for line in locale_cases() {
+		fields := line.split('\t')
+		if fields[0] != 'l' {
+			continue
+		}
+		choices++
+		locales := fields[1].split(' ')
+		got := chosen_locale(locales)
+		if got != fields[2] {
+			failures << '[${fields[1]}]: ${got}, Node ${fields[2]}'
+		}
+	}
+	if failures.len > 0 {
+		eprintln('${failures.len} of ${choices} choices differ from Node:')
+		for failure in failures[..if failures.len < 80 { failures.len } else { 80 }] {
+			eprintln('  ${failure}')
+		}
+	}
+	assert choices > 2000
+	assert failures.len == 0
+}
+
+fn chosen_locale(locales []string) string {
+	mut tags := []LocaleTag{}
+	for locale in locales {
+		tags << locale_tag(locale) or { return 'RangeError' }
+	}
+	resolved := resolve(tags)
+	collator := new_collator(locales) or { return 'RangeError' }
+	collation := if resolved.collation == 'standard' { 'default' } else { resolved.collation }
+	case_first := match collator.case_first {
+		.off { 'false' }
+		.lower { 'lower' }
+		.upper { 'upper' }
+	}
+	return '${resolved.locale} ${collation} ${collator.numeric} ${case_first}'
+}
+
+fn test_the_default_locale() {
+	collator := new_collator([])!
+	assert collator.compare('résumé', 'Resume') == 1
+	assert collator.compare('a', 'B') == -1
+	if _ := new_collator(['en', 'not a locale']) {
+		assert false
+	} else {
+		assert err.msg() == 'Incorrect locale information provided'
+	}
+}

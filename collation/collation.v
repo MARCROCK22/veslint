@@ -3,18 +3,17 @@ module collation
 import packed
 import sync
 
-// The order of strings of ICU's root collation, which Node's `a.localeCompare(b)` gives with its
-// default locale (en-US, the same as the root: ICU 78.3, CLDR 48, Unicode 17), at its default
-// strength (tertiary), with variable characters not ignored, no backwards secondary, and with
-// ICU's normalization mode on (V8 turns it on): what eslint-plugin-perfectionist's alphabetical
-// order (and natural-orderby, for what is not a number) and typescript-eslint's
-// switch-exhaustiveness-check compare with.
+// The order of strings of ICU's collators as Node's `a.localeCompare(b, locales)` and
+// `Intl.Collator(locales)` give it (ICU 78.3, CLDR 48, Unicode 17): at its default strength (tertiary)
+// and with ICU's normalization mode on (V8 turns it on). compare is that of the default locale (en-US,
+// the same as the root collation): what eslint-plugin-perfectionist's alphabetical order (and
+// natural-orderby, for what is not a number) and typescript-eslint's switch-exhaustiveness-check
+// compare with. collator.v has the comparison, locales.v chooses the locale and its settings and
+// tailoring.v reads its order; this file has the root and how a text is read.
 //
 // Strings are compared as ICU compares them (RuleBasedCollator::compare, CollationCompare::
 // compareUpToQuaternary): each one becomes a list of collation elements, which are compared level
-// by level: the primary weights that are not 0, then the secondary ones, then the tertiary ones
-// (without the case bits); the end of a list weighs less than any weight; equal at the three
-// levels is 0. The code points are read as ICU's FCDUTF16CollationIterator reads them: as they
+// by level. The code points are read as ICU's FCDUTF16CollationIterator reads them: as they
 // are where the text passes the FCD check, the segments that fail it replaced by their NFD (so
 // canonically equivalent strings are equal, but for the few mappings of FractionalUCA.txt that are
 // not canonically closed, such as U+FDD1 U+AC00). Their elements are found as ICU's
@@ -23,8 +22,8 @@ import sync
 // (L·), the elements of each other code point from the table (Hangul syllables: those of their
 // jamo), or the implicit one (Han characters in radical-stroke order, then the unassigned code
 // points, lone surrogates included, by code point). table.v (tools/gen_collation_table.mjs) holds
-// the data, read from ICU's FractionalUCA.txt, with the weights of ICU: locales.v puts between them
-// those of the tailoring of a locale.
+// the data, read from ICU's FractionalUCA.txt, with the weights of ICU, which those of the tailorings
+// go between.
 //
 // The strings are WTF-8, as veslint keeps JavaScript strings: a lone surrogate is a code point of
 // its own (3 bytes, ED A0..BF xx). Two ASCII strings take a faster way (ascii_primary), which
@@ -171,10 +170,7 @@ pub fn compare(a string, b string) int {
 	if is_ascii(a) && is_ascii(b) {
 		return compare_ascii(a, b)
 	}
-	t := tables()
-	mut ca := t.fcd(code_points(a))
-	mut cb := t.fcd(code_points(b))
-	return compare_elements(t.elements(mut ca), t.elements(mut cb))
+	return tables().root.compare_text(a, b)
 }
 
 fn is_ascii(s string) bool {
@@ -231,82 +227,6 @@ fn compare_ascii(a string, b string) int {
 		}
 		i++
 		j++
-	}
-	return 0
-}
-
-// A collation element is a u64, as in ICU: 32 bits of the primary weight, 16 of the secondary one and
-// 16 of the tertiary one, whose two highest bits are those of the case.
-const primary_shift = 32
-
-@[inline]
-fn secondary(e u64) u64 {
-	return (e >> 16) & 0xffff
-}
-
-@[inline]
-fn tertiary(e u64) u64 {
-	return e & 0x3f3f
-}
-
-// compare_elements compares the elements of two strings level by level (the end of a list is
-// below any weight).
-fn compare_elements(a []u64, b []u64) int {
-	mut i := 0
-	mut j := 0
-	for {
-		for i < a.len && a[i] >> primary_shift == 0 {
-			i++
-		}
-		for j < b.len && b[j] >> primary_shift == 0 {
-			j++
-		}
-		if i >= a.len || j >= b.len {
-			if i < a.len || j < b.len {
-				return if i >= a.len { -1 } else { 1 }
-			}
-			break
-		}
-		pa := a[i] >> primary_shift
-		pb := b[j] >> primary_shift
-		if pa != pb {
-			return if pa < pb { -1 } else { 1 }
-		}
-		i++
-		j++
-	}
-	for level in 0 .. 2 {
-		i = 0
-		j = 0
-		for {
-			mut wa := u64(0)
-			for i < a.len {
-				wa = if level == 0 { secondary(a[i]) } else { tertiary(a[i]) }
-				if wa != 0 {
-					break
-				}
-				i++
-			}
-			mut wb := u64(0)
-			for j < b.len {
-				wb = if level == 0 { secondary(b[j]) } else { tertiary(b[j]) }
-				if wb != 0 {
-					break
-				}
-				j++
-			}
-			if i >= a.len || j >= b.len {
-				if i < a.len || j < b.len {
-					return if i >= a.len { -1 } else { 1 }
-				}
-				break
-			}
-			if wa != wb {
-				return if wa < wb { -1 } else { 1 }
-			}
-			i++
-			j++
-		}
 	}
 	return 0
 }
@@ -396,26 +316,26 @@ mut:
 	run_ce    []int
 	run_count []int
 	ces       []u64
-	// Contractions, sorted, by their first code point: con_first[k] starts the contractions
-	// con_begin[k]..con_begin[k + 1]; contraction c has the code points
-	// con_cps[con_cp[c]..con_cp[c + 1]] after the first one and the elements
-	// ces[con_ce[c]..con_ce[c] + con_count[c]]; con_trailing[k]: one of them ends with a
-	// non-starter (discontiguous contractions are possible).
-	con_first    []u32
-	con_begin    []int
-	con_trailing []bool
-	con_cp       []int
-	con_cps      []u32
-	con_ce       []int
-	con_count    []int
-	// Prefix contexts: the elements of pre_cp[k] after the code points pre_cps[pre_at[k]..pre_at[k + 1]].
-	pre_cp    []u32
-	pre_at    []int
-	pre_cps   []u32
-	pre_ce    []int
-	pre_count []int
-	// The element of each code point below latin_limit that has one alone (max_u64 for the others).
-	latin []u64
+	// The code points with contexts: the ones after a prefix (the longest one first), then without one.
+	contexts map[u32][]Context
+	// The order of the root.
+	root Collator
+}
+
+// Context is what a code point has after a prefix: its elements alone, and those of the contractions
+// that start with it.
+struct Context {
+	prefix []u32
+	alone  []u64
+	// The rest of the contractions, and whether one ends with a non-starter: discontiguous contractions
+	// are possible.
+	suffixes []Suffix
+	trailing bool
+}
+
+struct Suffix {
+	points   []u32
+	elements []u64
 }
 
 const latin_limit = u32(0x180)
@@ -436,9 +356,22 @@ fn load_tables() {
 	}
 }
 
+// ElementReader reads a stream with collation elements.
+struct ElementReader {
+	packed.Reader
+mut:
+	place u64 // of the last primary read, in primaries
+}
+
+fn element_reader(data string) ElementReader {
+	return ElementReader{
+		Reader: packed.reader(data)
+	}
+}
+
 // element reads a collation element (see writeElements of the generator), with the place of its primary
-// when `place`; p is the place of the last primary read.
-fn (mut t Tables) element(mut r packed.Reader, mut p &u64, place bool) u64 {
+// when `place`.
+fn (t &Tables) element(mut r ElementReader, place bool) u64 {
 	a := r.num()
 	mut primary := u64(0)
 	if a & 1 == 1 {
@@ -446,13 +379,11 @@ fn (mut t Tables) element(mut r packed.Reader, mut p &u64, place bool) u64 {
 	} else {
 		z := a >> 1
 		if z & 1 == 0 {
-			primary = *p + (z >> 1)
+			primary = r.place + (z >> 1)
 		} else {
-			primary = *p - (z >> 1) - 1
+			primary = r.place - (z >> 1) - 1
 		}
-		unsafe {
-			*p = primary
-		}
+		r.place = primary
 		if !place {
 			primary = t.primaries[int(primary)]
 		}
@@ -519,10 +450,9 @@ fn (mut t Tables) load() {
 		end = last
 	}
 	t.place_han(groups, sizes)
-	r = packed.reader(data_singles)
+	mut e := element_reader(data_singles)
 	end = -1
-	mut p := u64(0)
-	runs := r.int()
+	runs := e.int()
 	t.run_start = []u32{cap: runs}
 	t.run_end = []u32{cap: runs}
 	t.run_kind = []u8{cap: runs}
@@ -530,77 +460,108 @@ fn (mut t Tables) load() {
 	t.run_count = []int{cap: runs}
 	t.ces = []u64{cap: runs * 5 / 4}
 	for _ in 0 .. runs {
-		start := u32(end + 1 + i64(r.num()))
-		h := r.num()
+		start := u32(end + 1 + i64(e.num()))
+		h := e.num()
 		last := start + u32(h >> 1)
 		kind := u8(h & 1)
-		count := if kind == 0 { r.int() } else { 1 }
+		count := if kind == 0 { e.int() } else { 1 }
 		t.run_start << start
 		t.run_end << last
 		t.run_kind << kind
 		t.run_ce << t.ces.len
 		t.run_count << count
 		for _ in 0 .. count {
-			t.ces << t.element(mut r, mut &p, kind == 1)
+			t.ces << t.element(mut e, kind == 1)
 		}
 		end = last
 	}
-	r = packed.reader(data_contractions)
-	p = 0
-	for _ in 0 .. r.int() {
-		n := r.int()
-		first := u32(r.num())
-		if t.con_first.len == 0 || t.con_first[t.con_first.len - 1] != first {
-			t.con_first << first
-			t.con_begin << t.con_cp.len
-			t.con_trailing << false
+	// The contractions, sorted: those of a code point are together.
+	e = element_reader(data_contractions)
+	mut first := u32(0)
+	mut suffixes := []Suffix{}
+	for _ in 0 .. e.int() {
+		n := e.int()
+		cp := u32(e.num())
+		if cp != first {
+			t.add_contractions(first, suffixes)
+			first = cp
+			suffixes = []
 		}
-		t.con_cp << t.con_cps.len
-		for _ in 1 .. n {
-			t.con_cps << u32(r.num())
-		}
-		if t.lccc(t.con_cps[t.con_cps.len - 1]) != 0 {
-			t.con_trailing[t.con_trailing.len - 1] = true
-		}
-		count := r.int()
-		t.con_ce << t.ces.len
-		t.con_count << count
-		for _ in 0 .. count {
-			t.ces << t.element(mut r, mut &p, false)
+		suffixes << Suffix{
+			points:   read_points(mut e.Reader, n - 1)
+			elements: t.read_elements(mut e)
 		}
 	}
-	t.con_begin << t.con_cp.len
-	t.con_cp << t.con_cps.len
-	r = packed.reader(data_prefixes)
-	p = 0
-	for _ in 0 .. r.int() {
-		n := r.int()
-		t.pre_at << t.pre_cps.len
-		for _ in 0 .. n {
-			t.pre_cps << u32(r.num())
-		}
-		t.pre_cp << u32(r.num())
-		count := r.int()
-		t.pre_ce << t.ces.len
-		t.pre_count << count
-		for _ in 0 .. count {
-			t.ces << t.element(mut r, mut &p, false)
+	t.add_contractions(first, suffixes)
+	e = element_reader(data_prefixes)
+	mut prefixed := map[u32][]Context{}
+	for _ in 0 .. e.int() {
+		n := e.int()
+		prefix := read_points(mut e.Reader, n)
+		cp := u32(e.num())
+		prefixed[cp] << Context{
+			prefix: prefix
+			alone:  t.read_elements(mut e)
 		}
 	}
-	t.pre_at << t.pre_cps.len
-	for cp in u32(0) .. latin_limit {
-		mut e := max_u64
-		if cp !in t.pre_cp && t.contraction_start(cp) < 0 {
-			k := find_run(t.run_start, t.run_end, cp)
-			if k >= 0 && t.run_kind[k] == 1 {
-				e = t.run_element(k, cp)
-			} else if k >= 0 && t.run_count[k] == 1 {
-				e = t.ces[t.run_ce[k]]
-			} else if k >= 0 && t.run_count[k] == 0 {
-				e = 0
+	for cp, mut contexts in prefixed {
+		contexts.sort(a.prefix.len > b.prefix.len)
+		if cp in t.contexts {
+			contexts << t.contexts[cp]
+		} else {
+			contexts << Context{
+				alone: t.single(cp)
 			}
 		}
-		t.latin << e
+		t.contexts[cp] = contexts
+	}
+	mut latin := []u64{cap: int(latin_limit)}
+	for cp in u32(0) .. latin_limit {
+		elements := t.single(cp)
+		latin << if cp in t.contexts || elements.len > 1 {
+			max_u64
+		} else if elements.len == 1 {
+			elements[0]
+		} else {
+			0
+		}
+	}
+	t.root = Collator{
+		latin: latin
+	}
+}
+
+fn read_points(mut r packed.Reader, count int) []u32 {
+	mut points := []u32{cap: count}
+	for _ in 0 .. count {
+		points << u32(r.num())
+	}
+	return points
+}
+
+// read_elements reads a number of elements, then each one.
+fn (t &Tables) read_elements(mut r ElementReader) []u64 {
+	count := r.int()
+	mut elements := []u64{cap: count}
+	for _ in 0 .. count {
+		elements << t.element(mut r, false)
+	}
+	return elements
+}
+
+fn (mut t Tables) add_contractions(first u32, suffixes []Suffix) {
+	if suffixes.len > 0 {
+		t.contexts[first] = [t.with_suffixes([], t.single(first), suffixes)]
+	}
+}
+
+// with_suffixes is the context of a prefix.
+fn (t &Tables) with_suffixes(prefix []u32, alone []u64, suffixes []Suffix) Context {
+	return Context{
+		prefix:   prefix
+		alone:    alone
+		suffixes: suffixes
+		trailing: suffixes.any(t.lccc(it.points.last()) != 0)
 	}
 }
 
@@ -809,163 +770,38 @@ fn (t &Tables) fcd(cps []u32) []u32 {
 	return out
 }
 
-// append_single appends the elements of the code point cps[i] alone (with its prefix context).
-fn (t &Tables) append_single(cps []u32, i int, mut out []u64) {
-	cp := cps[i]
-	if t.pre_cp.len > 0 && cp in t.pre_cp {
-		mut best := -1
-		mut best_len := 0
-		for k, c in t.pre_cp {
-			if c != cp {
-				continue
-			}
-			prefix := t.pre_cps[t.pre_at[k]..t.pre_at[k + 1]]
-			if prefix.len > i || prefix.len <= best_len {
-				continue
-			}
-			if cps[i - prefix.len..i] == prefix {
-				best = k
-				best_len = prefix.len
-			}
-		}
-		if best >= 0 {
-			out << t.ces[t.pre_ce[best]..t.pre_ce[best] + t.pre_count[best]]
-			return
-		}
-	}
+// single is the elements of a code point alone, without its contexts.
+fn (t &Tables) single(cp u32) []u64 {
 	k := find_run(t.run_start, t.run_end, cp)
 	if k >= 0 {
-		if t.run_kind[k] == 1 {
-			out << t.run_element(k, cp)
+		return if t.run_kind[k] == 1 {
+			[t.run_element(k, cp)]
 		} else {
-			out << t.ces[t.run_ce[k]..t.run_ce[k] + t.run_count[k]]
+			t.ces[t.run_ce[k]..t.run_ce[k] + t.run_count[k]]
 		}
-		return
 	}
-	if cp >= hangul_s_base && cp < hangul_s_base + hangul_s_count {
-		// A Hangul syllable: the elements of its jamo (Collation::HANGUL_TAG).
-		jamo := t.nfd([cp])
-		for n in 0 .. jamo.len {
-			t.append_single(jamo, n, mut out)
-		}
-		return
+	primary := if find_run(t.han_start, t.han_end, cp) >= 0 {
+		t.han_primary(cp)
+	} else {
+		unassigned_primary(cp)
 	}
-	if find_run(t.han_start, t.han_end, cp) >= 0 {
-		out << (t.han_primary(cp) << primary_shift) | common_st
-		return
-	}
-	out << (unassigned_primary(cp) << primary_shift) | common_st
+	return [(primary << primary_shift) | common_st]
 }
 
-// contraction finds the contraction of the code points after the first one (index k of
-// con_first): its index or -1, and whether a longer contraction starts with them.
-fn (t &Tables) contraction(k int, suffix []u32) (int, bool) {
-	mut value := -1
+// find is the suffix of a contraction that is `points` (its index or -1), and whether a longer one
+// starts with them.
+fn (c &Context) find(points []u32) (int, bool) {
+	mut found := -1
 	mut longer := false
-	for c in t.con_begin[k] .. t.con_begin[k + 1] {
-		cps := t.con_cps[t.con_cp[c]..t.con_cp[c + 1]]
-		if cps.len < suffix.len || cps[..suffix.len] != suffix {
+	for i, suffix in c.suffixes {
+		if suffix.points.len < points.len || suffix.points[..points.len] != points {
 			continue
 		}
-		if cps.len == suffix.len {
-			value = c
+		if suffix.points.len == points.len {
+			found = i
 		} else {
 			longer = true
 		}
 	}
-	return value, longer
-}
-
-fn (t &Tables) contraction_start(cp u32) int {
-	mut low := 0
-	mut high := t.con_first.len - 1
-	for low <= high {
-		mid := (low + high) / 2
-		if t.con_first[mid] < cp {
-			low = mid + 1
-		} else if t.con_first[mid] > cp {
-			high = mid - 1
-		} else {
-			return mid
-		}
-	}
-	return -1
-}
-
-// elements are the collation elements of the code points of a string (fcd), as ICU's
-// CollationIterator gives them:
-// at each position the longest contraction (UCA S2.1), extended by each non-starter after it
-// that is not blocked and makes a longer contraction (S2.1.1–S2.1.3: such a mark is removed, the
-// marks skipped stay, in order, after the contraction).
-fn (t &Tables) elements(mut cps []u32) []u64 {
-	mut out := []u64{cap: cps.len + 4}
-	mut i := 0
-	for i < cps.len {
-		if cps[i] < latin_limit && t.latin[cps[i]] != max_u64 {
-			out << t.latin[cps[i]]
-			i++
-			continue
-		}
-		k := t.contraction_start(cps[i])
-		if k < 0 {
-			t.append_single(cps, i, mut out)
-			i++
-			continue
-		}
-		// The longest contiguous match S.
-		mut suffix := []u32{}
-		mut best := -1
-		mut best_len := 0
-		for j in i + 1 .. cps.len {
-			suffix << cps[j]
-			value, longer := t.contraction(k, suffix)
-			if value >= 0 {
-				best = value
-				best_len = suffix.len
-			}
-			if !longer {
-				break
-			}
-		}
-		end := i + 1 + best_len
-		// Discontiguous: the non-starters after S, from the one after the first that follows S
-		// (which did not match), while they are not starters; a code point is a non-starter by
-		// its leading class, and blocks those after it by its trailing class (FCD16, as ICU).
-		mut matched := []int{}
-		if t.con_trailing[k] && end + 1 < cps.len && t.lccc(cps[end]) != 0
-			&& t.lccc(cps[end + 1]) != 0 {
-			mut s := cps[i + 1..end].clone()
-			mut prev_cc := t.tccc(cps[end])
-			for m in end + 1 .. cps.len {
-				cc := t.lccc(cps[m])
-				if cc == 0 {
-					break
-				}
-				if prev_cc < cc {
-					s << cps[m]
-					value, longer := t.contraction(k, s)
-					if value >= 0 {
-						best = value
-						matched << m
-						if !longer {
-							break
-						}
-						continue
-					}
-					s.delete_last()
-				}
-				prev_cc = t.tccc(cps[m])
-			}
-		}
-		if best >= 0 {
-			out << t.ces[t.con_ce[best]..t.con_ce[best] + t.con_count[best]]
-		} else {
-			t.append_single(cps, i, mut out)
-		}
-		for m := matched.len - 1; m >= 0; m-- {
-			cps.delete(matched[m])
-		}
-		i = end
-	}
-	return out
+	return found, longer
 }

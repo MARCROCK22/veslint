@@ -24,6 +24,7 @@ import { common, firstUnassignedPrimary, readRoot, unassignedPrimary } from './c
 
 const dir = process.argv[2];
 const lines = fs.readFileSync(path.join(dir, 'collations.txt'), 'utf8').split('\n').filter(Boolean);
+const implicit = p => [(BigInt(p) << 32n) | BigInt(common * 0x10000 + common)];
 const hex = n => `U+${n.toString(16).toUpperCase().padStart(4, '0')}`;
 
 // --- The dump. ---
@@ -56,7 +57,7 @@ for (const line of lines) {
     const cp = parseInt(fields[1], 16);
     const context = field => (field === '-' ? [] : field.split('.').map(h => parseInt(h, 16)));
     if (!t.points.has(cp)) t.points.set(cp, []);
-    t.points.get(cp).push({ prefix: context(fields[2]), suffix: context(fields[3]), elements: fields.slice(4).map(h => BigInt(`0x${h}`)) });
+    t.points.get(cp).push({ prefix: context(fields[2]), suffix: context(fields[3]), elements: fields.slice(4).flatMap(h => (h === 'implicit' ? implicit(unassignedPrimary(cp)) : [BigInt(`0x${h}`)])) });
   } else {
     // `N`: a code point that matches nothing alone, which no tailoring of ICU has.
     throw new Error(`cannot use "${line}"`);
@@ -68,7 +69,6 @@ const root = tailorings[0].points;
 {
   const { hanPrimaries, singles, contractions, prefixed } = readRoot(path.join(dir, 'FractionalUCA.txt'));
   const element = e => (BigInt(e.p) << 32n) | BigInt(e.s * 0x10000 + e.t);
-  const implicit = p => [(BigInt(p) << 32n) | BigInt(common * 0x10000 + common)];
   const expected = new Map();
   const key = (prefix, cp, suffix) => `${prefix.join('.')}|${cp}|${suffix.join('.')}`;
   for (const [cp, p] of hanPrimaries) expected.set(key([], cp, []), implicit(p));
