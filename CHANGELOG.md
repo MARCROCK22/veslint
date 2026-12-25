@@ -2,6 +2,25 @@
 
 Each version is a release on GitHub with the veslint binaries (Linux arm64 and x64, with glibc and with musl; macOS arm64 and x64; Windows x64) and the VS Code extension. The section of a version is the text of its release.
 
+## 0.53.0
+
+**346 rules more, 1,477 in all, and CSS files.** A rule that a configuration already had and veslint skipped with a warning is now linted, so a project that uses these plugins can get problems it did not get from veslint before: the ones ESLint reports.
+
+- **eslint-plugin-unicorn:** the 277 rules that were missing (#PR), so all 382 of version 81. 160 of them use types.
+- **@stylistic/eslint-plugin:** the 39 that were missing (#PR), so all 94: the 20 of JSX, `padding-line-between-statements`, `max-len`, `lines-around-comment`, `multiline-comment-style`, `operator-linebreak`…
+- **eslint-plugin-perfectionist:** the 10 that were missing (#PR), so all 24: `sort-objects`, `sort-interfaces`, `sort-object-types`, `sort-modules`, `sort-jsx-props`…
+- **CSS** (#70, #71): veslint lints `.css` files with the 15 rules of @eslint/css 2.0.1, with the problems, positions, fixes, suggestions and parsing errors ESLint gives, also in VS Code. A project whose configuration has no CSS is linted as before. For each other language of a configuration (JSON, Markdown, HTML) veslint prints a notice: it does not lint those files.
+- **New versions** (#PR): the rules are those of ESLint 10.17.0, typescript-eslint 8.77.0 (with `no-unsafe-class-instance-assignment`, `no-unsafe-operand` and `no-unused-destructure-type-properties`, which are new), eslint-plugin-unicorn 81.0.2, @stylistic/eslint-plugin 6.1.1, eslint-plugin-perfectionist 5.14.0, eslint-plugin-vue 10.14.0 (with `no-deprecated-html-elements` and `no-dollar-el`), eslint-plugin-import-x 4.20.4 and eslint-plugin-svelte with Svelte 5.63.0. The types are those of TypeScript 7.1.2 instead of 7.1.0-beta.
+- **Faster with types, with more memory** (#PR): all the rules on the TypeScript compiler take 20 % less time and 32 % more memory (6.4 → 8.4 GB); on zod 2 % less time and 8 % more memory, on recharts 5 % and 11 %. A lint without types stays as it was.
+- **Fixed** (#PR):
+  - An index signature such as `[...other]: T` left its file without linting, and nothing said so.
+  - Nodes that had no type, so the rules that need it reported nothing there: a method with a comment after its decorator, a class that extends something in parentheses, the names of a nested namespace, a field with a comment before its `;`, the exports of a `<script setup>` next to a `<script>`.
+  - The attributes of an import (`with { type: 'json' }`) are no longer read as an object literal by `no-dupe-keys`, `object-shorthand`, `@typescript-eslint/no-deprecated` and others, and a class with a decorator between `export` and `default` is read as ESLint reads it.
+  - `no-const-assign` and `no-shadow-restricted-names` see the variable of a `for…in` or `for…of`.
+  - `.vue` files: the fixes in a template with CRLF line ends or with entities (`&lt;`), the columns after a lone CR, U+2028 or U+2029, and the names of a `<script setup>`, which the `<script>` next to it does not see.
+  - `.svelte` files: the rules that look at the statement next to another one, or at the function around it, take the scripts and the blocks of the template (`{#if}`, `{#each}`, `{@const}`) as ESLint does.
+  - `veslint . src` failed with "all of the files … are ignored", and a file given by its name and by its folder was linted twice (#71).
+
 ## 0.52.1
 
 - **Half of a surrogate pair** (#66), such as the escape `\ud83d` of a cut emoji, in a JSON configuration (the `alphabet` of a `perfectionist/*` rule) or in the text of an open file: veslint said that the configuration was `not valid JSON` and ended with code 2, and `veslint --server` (the editor) refused the text. Both are linted now.
