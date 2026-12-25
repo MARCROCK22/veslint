@@ -1,0 +1,26 @@
+tests/rules/unicorn/no-confusing-array-with/cases.ts:10:7	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	10	11
+tests/rules/unicorn/no-confusing-array-with/cases.ts:11:7	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	11	11
+tests/rules/unicorn/no-confusing-array-with/cases.ts:12:7	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	12	11
+tests/rules/unicorn/no-confusing-array-with/cases.ts:13:7	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	13	11
+tests/rules/unicorn/no-confusing-array-with/cases.ts:15:7	unicorn/no-confusing-array-with	length-index	Avoid using `.length` as the index in `Array#with()`.	end	15	11
+tests/rules/unicorn/no-confusing-array-with/cases.ts:16:7	unicorn/no-confusing-array-with	length-index	Avoid using `.length` as the index in `Array#with()`.	end	16	11
+tests/rules/unicorn/no-confusing-array-with/cases.ts:17:7	unicorn/no-confusing-array-with	length-index	Avoid using `.length` as the index in `Array#with()`.	end	17	11
+tests/rules/unicorn/no-confusing-array-with/cases.ts:18:21	unicorn/no-confusing-array-with	length-index	Avoid using `.length` as the index in `Array#with()`.	end	18	25
+tests/rules/unicorn/no-confusing-array-with/cases.ts:19:11	unicorn/no-confusing-array-with	length-index	Avoid using `.length` as the index in `Array#with()`.	end	19	15
+tests/rules/unicorn/no-confusing-array-with/cases.ts:20:8	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	20	12
+tests/rules/unicorn/no-confusing-array-with/cases.ts:20:21	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	20	25
+tests/rules/unicorn/no-confusing-array-with/cases.ts:21:7	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	21	11
+tests/rules/unicorn/no-confusing-array-with/cases.ts:22:15	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	22	19
+tests/rules/unicorn/no-confusing-array-with/cases.ts:23:10	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	23	14
+tests/rules/unicorn/no-confusing-array-with/cases.ts:26:3	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	26	7
+tests/rules/unicorn/no-confusing-array-with/cases.ts:27:8	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	27	12
+tests/rules/unicorn/no-confusing-array-with/svelte/cases.svelte:3:23	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	3	27
+tests/rules/unicorn/no-confusing-array-with/svelte/cases.svelte:8:23	unicorn/no-confusing-array-with	length-index	Avoid using `.length` as the index in `Array#with()`.	end	8	27
+tests/rules/unicorn/no-confusing-array-with/svelte/cases.svelte:11:17	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	11	21
+tests/rules/unicorn/no-confusing-array-with/svelte/cases.svelte:11:41	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	11	45
+tests/rules/unicorn/no-confusing-array-with/svelte/cases.svelte:12:32	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	12	36
+tests/rules/unicorn/no-confusing-array-with/svelte/cases.svelte:13:12	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	13	16
+tests/rules/unicorn/no-confusing-array-with/svelte/cases.svelte:13:36	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	13	40
+tests/rules/unicorn/no-confusing-array-with/svelte/cases.svelte:14:14	unicorn/no-confusing-array-with	length-index	Avoid using `.length` as the index in `Array#with()`.	end	14	18
+tests/rules/unicorn/no-confusing-array-with/vue/cases.vue:3:21	unicorn/no-confusing-array-with	negative-index	Avoid using a negative index with `Array#with()`.	end	3	25
+tests/rules/unicorn/no-confusing-array-with/vue/cases.vue:7:21	unicorn/no-confusing-array-with	length-index	Avoid using `.length` as the index in `Array#with()`.	end	7	25

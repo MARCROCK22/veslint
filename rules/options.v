@@ -555,6 +555,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		stylistic_padded_blocks { spbl_options(options)! }
 		stylistic_padding_line_between_statements { spls_options(options)! }
 		stylistic_wrap_iife { swif_options(options)! }
+		unicorn_no_array_reduce { unared_options(options)! }
 		stylistic_jsx_closing_bracket_location { sjcbl_options(options)! }
 		stylistic_jsx_closing_tag_location { sjctl_line_aligned(options)! }
 		stylistic_jsx_curly_brace_presence { sjcbp_options(options)! }

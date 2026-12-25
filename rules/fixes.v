@@ -71,6 +71,9 @@ fn utf16_column(src string, offset int) int {
 // the same range; none for no fixes, and an error if
 // two overlap ("Fix objects must not be overlapped in a report.", which ESLint throws).
 fn (c &Checker) merge_fixes(fixes []Fix) !(bool, Fix) {
+	if c.vue_wrap_text.snippet != unsafe { nil } {
+		return c.vue_wrap_merge_fixes(fixes)
+	}
 	given := if c.is_svelte() && fixes.len > 1 { c.svelte_file_fixes(fixes) } else { fixes }
 	return merge_fixes_in(c.src, given)
 }
