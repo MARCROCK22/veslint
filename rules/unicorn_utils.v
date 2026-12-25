@@ -358,9 +358,9 @@ fn un_enter_order(t &estree.EsTree) []int {
 
 // un_indent_string ports getIndentString: the white space right before the node on its line.
 fn (c &Checker) un_indent_string(t &estree.EsTree, node int) string {
-	start := t.nodes[node].start
-	line_start := un_line_start(c.src, start)
-	mut before := c.src[line_start..start].runes()
+	src, start := c.un_place_in_file(t.nodes[node].start)
+	line_start := un_line_start(src, start)
+	mut before := src[line_start..start].runes()
 	if c.is_vue() && c.parser_line_start(start) != line_start {
 		// `lines[line - 1].slice(0, column)` of another line.
 		before = c.un_parser_line_before(start)
@@ -1914,18 +1914,33 @@ fn un_line_start(src string, offset int) int {
 	return start
 }
 
-// un_line_indent ports getLineIndent: the leading tabs and spaces of the line where `offset` is. The
-// lint code of a .svelte file has the expressions of the template in other lines than the file.
-fn (c &Checker) un_line_indent(offset int) string {
-	mut src := c.src
-	mut at := offset
+// un_place_in_file is the text whose lines have the place `offset` of the tree, and where it is there:
+// the file for the template of a .svelte file, whose expressions the lint code has after the scripts.
+fn (c &Checker) un_place_in_file(offset int) (string, int) {
 	if c.is_svelte() {
 		in_file := c.svelte.doc.lint_to_file(offset, false)
 		if in_file >= 0 {
-			src = c.svelte.doc.src
-			at = in_file
+			return c.svelte.doc.src, in_file
 		}
 	}
+	return c.src, offset
+}
+
+// un_starts_at_line_indent: only white space goes before the node on its line, which is
+// `getIndentString(node, context).length === sourceCode.getLoc(node).start.column`.
+fn (c &Checker) un_starts_at_line_indent(t &estree.EsTree, node int) bool {
+	indent := c.un_indent_string(t, node)
+	if c.is_vue() {
+		return utf16_length_of(indent) == c.vue.doc.loc(t.nodes[node].start).column
+	}
+	src, at := c.un_place_in_file(t.nodes[node].start)
+	return un_line_start(src, at) + indent.len == at
+}
+
+// un_line_indent ports getLineIndent: the leading tabs and spaces of the line where `offset` is. The
+// lint code of a .svelte file has the expressions of the template in other lines than the file.
+fn (c &Checker) un_line_indent(offset int) string {
+	src, at := c.un_place_in_file(offset)
 	start := if c.is_vue() { c.parser_line_start(at) } else { un_line_start(src, at) }
 	mut end := start
 	for end < src.len && src[end] in [` `, `\t`] {

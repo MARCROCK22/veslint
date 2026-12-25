@@ -5,6 +5,7 @@ module browserslist
 // electron-to-chromium 1.5.514,
 // node-releases 2.0.70,
 // baseline-browser-mapping 2.11.46.
+// The data of caniuse-lite is that of https://caniuse.com, under the license CC BY 4.0.
 
 // The Firefox ESR.
 const firefox_esr = '153'
