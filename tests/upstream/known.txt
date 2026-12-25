@@ -1337,8 +1337,8 @@ eslint	indent._js_/i384	TypeScript reads `with` after a line break in an export 
 veslint	indent._js_/i384	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 eslint	indent._js_/i385	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
 veslint	indent._js_/i385	TypeScript reads `with` after a line break in an export as a with statement ('(' expected)
-# @stylistic/indent: an `await` with a line break after it in a template literal of a script, which
-# typescript-eslint's parser does not read as an await expression, and TypeScript's parser in veslint does.
+# @stylistic/indent: an `await` with a line break after it in a template literal of a script, where
+# TypeScript's parser leaves the end of the template for a second statement.
 eslint	indent._js_/i0	typescript-eslint's parser: Unterminated template literal.
 veslint	indent._js_/i0	typescript-eslint's parser: Unterminated template literal.
 # @stylistic/jsx-tag-spacing: a closing tag written `< /App>`, which espree reads (the test leaves these cases out for
