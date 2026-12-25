@@ -1350,3 +1350,70 @@ veslint	prefer-smaller-scope/r1/i18	TypeScript 7.1 rejects a type parameter name
 # unicorn/no-invalid-boolean-attribute-value: a `file.js` case whose element has its type only in a JSDoc comment.
 eslint	no-invalid-boolean-attribute-value/r1/i126	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	no-invalid-boolean-attribute-value/r1/i126	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+# unicorn/expiring-todo-comments: the plugin's test finds the plugin's own package.json above the file it lints; there is
+# none above the fixtures directory. These cases are linted under its dependencies in the fixtures
+# tests/rules/unicorn/expiring-todo-comments/upstream-package and upstream-package-terms.
+eslint	expiring-todo-comments/r0/v15	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/v15	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/v23	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/v23	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/v24	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/v24	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/v25	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/v25	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i14	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i14	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i17	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i17	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i27	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i27	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i28	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i28	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i29	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i29	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i30	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i30	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i31	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i31	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i32	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i32	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i33	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i33	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i34	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i34	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i43	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i43	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i44	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i44	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i45	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i45	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i46	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i46	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i47	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i47	reads the plugin's own package.json: a case of the fixtures upstream-package
+eslint	expiring-todo-comments/r0/i48	reads the plugin's own package.json: a case of the fixtures upstream-package
+veslint	expiring-todo-comments/r0/i48	reads the plugin's own package.json: a case of the fixtures upstream-package
+# The comments of these cases name `rule-to-test/<rule>`, the name RuleTester gives the rule. ESLint also reports that it has
+# no definition; veslint without a list of plugins takes the rules of a plugin it does not know as defined. The problems of
+# the rule are the same in both.
+veslint	expiring-todo-comments/r0/v41	names rule-to-test/expiring-todo-comments, the name RuleTester gives the rule
+veslint	expiring-todo-comments/r0/v42	names rule-to-test/expiring-todo-comments, the name RuleTester gives the rule
+veslint	no-manually-wrapped-comments/r0/v53	names rule-to-test/no-manually-wrapped-comments, the name RuleTester gives the rule
+veslint	no-adjacent-block-comments/r0/v42	names rule-to-test/no-adjacent-block-comments, the name RuleTester gives the rule
+veslint	single-line-block-comment-style/r4/v19	names rule-to-test/single-line-block-comment-style, the name RuleTester gives the rule
+# unicorn/no-abusive-eslint-disable: directives that name rules of plugins nobody defines.
+veslint	no-abusive-eslint-disable/r0/v7	names a rule of a plugin the configuration does not have
+veslint	no-abusive-eslint-disable/r0/v8	names a rule of a plugin the configuration does not have
+veslint	no-abusive-eslint-disable/r0/v9	names a rule of a plugin the configuration does not have
+veslint	no-abusive-eslint-disable/r0/v10	names a rule of a plugin the configuration does not have
+veslint	no-abusive-eslint-disable/r0/v11	names a rule of a plugin the configuration does not have
+veslint	no-abusive-eslint-disable/r0/v15	names rule-to-test/no-abusive-eslint-disable, the name RuleTester gives the rule
+veslint	no-leading-empty-lines/r0/v12	names rule-to-test/no-leading-empty-lines, the name RuleTester gives the rule
+veslint	prefer-https/r0/v24	names rule-to-test/prefer-https, the name RuleTester gives the rule
+# unicorn/no-empty-file: cases of `.gitignore` with eslint-parser-plain, linted as TypeScript here.
+eslint	no-empty-file/r0/v37	the text of a .gitignore is not TypeScript
+veslint	no-empty-file/r0/v37	the text of a .gitignore is not TypeScript
+eslint	no-empty-file/r0/i60	the snapshot has ESLint's message for a .gitignore without a configuration
+veslint	no-empty-file/r0/i60	the snapshot has ESLint's message for a .gitignore without a configuration
+eslint	no-empty-file/r0/i61	the snapshot has ESLint's message for a .gitignore without a configuration
+veslint	no-empty-file/r0/i61	the snapshot has ESLint's message for a .gitignore without a configuration

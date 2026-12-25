@@ -599,13 +599,22 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
 		unicorn_prefer_query_selector { updqs_options(options)! }
 		unicorn_require_css_escape { udce_options(options)! }
-		unicorn_prefer_continue { upcon_options(options)! }
-		unicorn_prefer_early_return { upear_options(options)! }
-		unicorn_prefer_combined_guards { upcog_options(options)! }
+		unicorn_comment_content { uncoco_options(options)! }
+		unicorn_expiring_todo_comments { unetc_options(options)! }
+		unicorn_no_adjacent_block_comments { unnabc_options(options)! }
+		unicorn_single_line_block_comment_style { unslbcs_check_options(options)! }
+		unicorn_no_empty_file { unnef_check_options(options)! }
+		unicorn_prefer_https { unph_options(options)! }
+		unicorn_no_missing_local_resource { unnmlr_check_options(options)! }
+		unicorn_template_indent { unti_check_options(options)! }
+		unicorn_consistent_export_decorator_position { uncedp_check_options(options)! }
 		unicorn_prefer_add_event_listener { unevael_options(options)! }
 		unicorn_explicit_timer_delay { unevetd_options(options)! }
 		unicorn_prefer_queue_microtask { unevpqm_options(options)! }
 		unicorn_consistent_json_file_read { ucjfr_options(options)! }
+		unicorn_prefer_continue { upcon_options(options)! }
+		unicorn_prefer_early_return { upear_options(options)! }
+		unicorn_prefer_combined_guards { upcog_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

@@ -1,0 +1,81 @@
+tests/rules/unicorn/template-indent/cases.ts:8:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	446	462	\n  one\n  \ttwo\n  three\n	end	12	2
+tests/rules/unicorn/template-indent/cases.ts:14:16	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	507	542	\n    one\n      two\n\n        three\n     \n      four\n  	end	21	2
+tests/rules/unicorn/template-indent/cases.ts:29:24	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	677	691	\n        one\n      	end	30	15
+tests/rules/unicorn/template-indent/cases.ts:30:31	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	709	736	\n            one  \n          	end	32	12
+tests/rules/unicorn/template-indent/cases.ts:34:19	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	765	851	\n      one\n      ${value}\n        ${value} two ${value}\n          ${dedent`\ninner\n   more\n`}\n      \\n escaped\n    	end	43	8
+tests/rules/unicorn/template-indent/cases.ts:38:13	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	816	831	\n      inner\n         more\n    	end	41	2
+tests/rules/unicorn/template-indent/cases.ts:46:33	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	893	918	\n  <div>\n     <p></p>\n  </div>\n	end	50	2
+tests/rules/unicorn/template-indent/cases.ts:51:32	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	953	966	\n  <div>\n  </div>\n	end	53	8
+tests/rules/unicorn/template-indent/cases.ts:77:31	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1298	1301	\n  a\n	end	79	2
+tests/rules/unicorn/template-indent/cases.ts:79:4	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1305	1308	\n  b\n	end	81	2
+tests/rules/unicorn/template-indent/cases.ts:86:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1369	1385	\n  \n  \n    a\n  b\n	end	90	2
+tests/rules/unicorn/template-indent/cases.ts:94:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1450	1458	\n   \n	end	96	5
+tests/rules/unicorn/template-indent/cases.ts:103:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1566	1581	\n  a   b\n       c\n   d\n	end	109	2
+tests/rules/unicorn/template-indent/cases.ts:110:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1612	1616	\n\t  a\n\t	end	112	3
+tests/rules/unicorn/template-indent/cases.ts:113:32	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1651	1654	\n     a\n   	end	115	2
+tests/rules/unicorn/template-indent/cases.ts:116:30	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1687	1717	\n  é 𝒳 ${value} 😀\n    é${value}\n	end	119	2
+tests/rules/unicorn/template-indent/cases.ts:120:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1748	1758	\n\t  a\n\t    b\n\t	end	123	3
+tests/rules/unicorn/template-indent/crlf/cases.ts:8:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	453	473	\r\n  one\r\n  \ttwo\r\n  three\r\n	end	12	2
+tests/rules/unicorn/template-indent/crlf/cases.ts:14:16	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	520	562	\r\n    one\r\n      two\r\n\r\n        three\r\n     \r\n      four\r\n  	end	21	2
+tests/rules/unicorn/template-indent/crlf/cases.ts:29:24	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	705	720	\r\n        one\r\n      	end	30	15
+tests/rules/unicorn/template-indent/crlf/cases.ts:30:31	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	738	767	\r\n            one  \r\n          	end	32	12
+tests/rules/unicorn/template-indent/crlf/cases.ts:34:19	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	798	893	\r\n      one\r\n      ${value}\r\n        ${value} two ${value}\r\n          ${dedent`\r\ninner\r\n   more\r\n`}\r\n      \\n escaped\r\n    	end	43	8
+tests/rules/unicorn/template-indent/crlf/cases.ts:38:13	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	853	871	\r\n      inner\r\n         more\r\n    	end	41	2
+tests/rules/unicorn/template-indent/crlf/cases.ts:46:33	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	938	967	\r\n  <div>\r\n     <p></p>\r\n  </div>\r\n	end	50	2
+tests/rules/unicorn/template-indent/crlf/cases.ts:51:32	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1003	1018	\r\n  <div>\r\n  </div>\r\n	end	53	8
+tests/rules/unicorn/template-indent/crlf/cases.ts:77:31	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1374	1379	\r\n  a\r\n	end	79	2
+tests/rules/unicorn/template-indent/crlf/cases.ts:79:4	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1383	1388	\r\n  b\r\n	end	81	2
+tests/rules/unicorn/template-indent/crlf/cases.ts:86:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1454	1474	\r\n  \r\n  \r\n    a\r\n  b\r\n	end	90	2
+tests/rules/unicorn/template-indent/crlf/cases.ts:94:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1543	1553	\r\n   \r\n	end	96	5
+tests/rules/unicorn/template-indent/crlf/cases.ts:103:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1668	1687	\r\n  a   b\r\n       c\r\n   d\r\n	end	109	2
+tests/rules/unicorn/template-indent/crlf/cases.ts:110:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1719	1725	\r\n\t  a\r\n\t	end	112	3
+tests/rules/unicorn/template-indent/crlf/cases.ts:113:32	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1761	1766	\r\n     a\r\n   	end	115	2
+tests/rules/unicorn/template-indent/crlf/cases.ts:116:30	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1800	1833	\r\n  é 𝒳 ${value} 😀\r\n    é${value}\r\n	end	119	2
+tests/rules/unicorn/template-indent/crlf/cases.ts:120:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	1865	1878	\r\n\t  a\r\n\t    b\r\n\t	end	123	3
+tests/rules/unicorn/template-indent/indent-comments/cases.ts:13:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	470	477	\n a\n   b\n	end	16	2
+tests/rules/unicorn/template-indent/indent-none/cases.ts:8:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	446	459	\n   a\n   \t\tb\n   \t\t\t\tc\n	end	12	2
+tests/rules/unicorn/template-indent/indent-none/cases.ts:13:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	491	506	\n   a\n       b\n       c\n	end	17	2
+tests/rules/unicorn/template-indent/indent-none/cases.ts:23:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	588	599	\n   a\n    b\n   c\n	end	27	2
+tests/rules/unicorn/template-indent/indent-none/cases.ts:28:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	630	635	\n   a\n   b\n	end	31	2
+tests/rules/unicorn/template-indent/indent-one/cases.ts:14:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	495	502	\n  a\n    b\n	end	17	2
+tests/rules/unicorn/template-indent/indent-tabs/cases.ts:15:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	487	498	\n\t\t  a\n\t\tb\n	end	18	2
+tests/rules/unicorn/template-indent/indent-template/cases.ts:13:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	510	517	\n  a\n    b\n 	end	16	2
+tests/rules/unicorn/template-indent/indent-three/cases.ts:14:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	505	512	\n   a\n     b\n	end	17	2
+tests/rules/unicorn/template-indent/mixed-line-endings/cases.ts:13:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	491	503	\r  a\n\r  b\r\n\r	end	18	2
+tests/rules/unicorn/template-indent/mixed-line-endings/cases.ts:19:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	534	545	\n\r\n  a\n	end	22	4
+tests/rules/unicorn/template-indent/mixed-line-endings/cases.ts:23:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	577	590	\n a \r\n \n\r b\n	end	27	4
+tests/rules/unicorn/template-indent/mixed-line-endings/cases.ts:28:28	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	621	627	\r\r a\r	end	31	2
+tests/rules/unicorn/template-indent/options-tab/cases.ts:2:30	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	94	101	\n   \ta\n  	end	4	4
+tests/rules/unicorn/template-indent/options/cases.ts:5:25	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	269	272	\n   a\n	end	7	2
+tests/rules/unicorn/template-indent/options/cases.ts:11:31	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	341	344	\n   a\n	end	13	2
+tests/rules/unicorn/template-indent/options/cases.ts:14:30	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	377	384	\n   a\n     b\n	end	17	2
+tests/rules/unicorn/template-indent/options/cases.ts:18:35	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	423	426	\n   a\n	end	20	2
+tests/rules/unicorn/template-indent/options/cases.ts:22:21	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	470	473	\n   a\n	end	24	2
+tests/rules/unicorn/template-indent/options/cases.ts:25:32	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	509	512	\n   a\n	end	27	2
+tests/rules/unicorn/template-indent/options/cases.ts:27:14	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	526	529	\n   a\n	end	29	2
+tests/rules/unicorn/template-indent/options/cases.ts:29:13	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	542	545	\n   a\n	end	31	2
+tests/rules/unicorn/template-indent/options/cases.ts:38:12	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	628	631	\n\t   a\n\t	end	40	2
+tests/rules/unicorn/template-indent/selectors/cases.ts:8:7	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	199	202	\n  b\n	end	10	2
+tests/rules/unicorn/template-indent/selectors/cases.ts:12:26	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	235	238	\n  a\n	end	14	2
+tests/rules/unicorn/template-indent/selectors/cases.ts:15:24	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	266	269	\n  a\n	end	17	2
+tests/rules/unicorn/template-indent/selectors/cases.ts:18:27	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	300	303	\n  a\n	end	20	2
+tests/rules/unicorn/template-indent/svelte-selectors/cases.svelte:3:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	151	158	\n\t\ta\n\t\t  b\n\t	end	6	2
+tests/rules/unicorn/template-indent/svelte-selectors/cases.svelte:11:24	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	248	272	\n\t\ta\n\t\t${value}\n\t	end	14	2
+tests/rules/unicorn/template-indent/svelte-selectors/cases.svelte:22:15	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	347	350	\n\ta\n	end	24	2
+tests/rules/unicorn/template-indent/svelte-selectors/cases.svelte:30:25	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	441	459	\n\t<p>\n\t${value}</p>\n	end	33	2
+tests/rules/unicorn/template-indent/svelte-selectors/cases.svelte:35:9	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	481	484	\n\ta\n	end	37	2
+tests/rules/unicorn/template-indent/svelte-selectors/cases.svelte:38:24	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	527	530	\n\t\ta\n\t	end	40	2
+tests/rules/unicorn/template-indent/svelte-spaces/cases.svelte:7:12	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	119	128	\n      a\n      b\n    	end	10	6
+tests/rules/unicorn/template-indent/svelte/cases.svelte:3:29	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	151	158	\n\t\ta\n\t\t  b\n\t	end	6	2
+tests/rules/unicorn/template-indent/svelte/cases.svelte:11:24	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	248	272	\n\t\ta\n\t\t${value}\n\t	end	14	2
+tests/rules/unicorn/template-indent/svelte/cases.svelte:17:17	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	304	307	\n\ta\n	end	19	2
+tests/rules/unicorn/template-indent/svelte/cases.svelte:19:11	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	318	332	\n\ta\n\t  ${value}\n	end	22	2
+tests/rules/unicorn/template-indent/svelte/cases.svelte:22:15	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	347	350	\n\ta\n	end	24	2
+tests/rules/unicorn/template-indent/svelte/cases.svelte:25:22	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	387	390	\n\ta\n	end	27	2
+tests/rules/unicorn/template-indent/svelte/cases.svelte:28:20	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	413	416	\n\t\t\tb\n\t\t	end	30	2
+tests/rules/unicorn/template-indent/svelte/cases.svelte:30:25	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	441	459	\n\t<p>\n\t${value}</p>\n	end	33	2
+tests/rules/unicorn/template-indent/svelte/cases.svelte:38:24	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	527	530	\n\t\ta\n\t	end	40	2
+tests/rules/unicorn/template-indent/vue-selectors/cases.vue:3:30	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	122	129	\n      a\n        b\n  	end	6	2
+tests/rules/unicorn/template-indent/vue-selectors/cases.vue:10:22	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	218	227	\n    a\n	end	12	2
+tests/rules/unicorn/template-indent/vue/cases.vue:3:30	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	122	129	\n      a\n        b\n  	end	6	2
+tests/rules/unicorn/template-indent/vue/cases.vue:10:22	unicorn/template-indent	template-indent	Templates should be properly indented.	fix	218	227	\n    a\n	end	12	2
