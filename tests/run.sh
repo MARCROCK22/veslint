@@ -1350,14 +1350,14 @@ fi
 
 # CSS files (css_files.v, rules/css_file.v): the projects of tests/css-lint give what ESLint gives with
 # @eslint/css, as pinned by tests/css-lint/pin.sh; their configurations need its packages.
-if command -v bun > /dev/null && [[ -d build/upstream/css-deps/node_modules && -d build/eval/spider-byte/node_modules ]]; then
+if command -v bun > /dev/null && [[ -d build/upstream/css-deps/node_modules && -d build/upstream/plugins-new/node_modules && -d build/eval/spider-byte/node_modules ]]; then
 	mkdir -p "$TMP/css-lint"
 	code=0
 	python3 tests/css-lint/check.py ./veslint "$TMP/css-lint" > "$TMP/css-lint.log" 2>&1 || code=$?
 	report "$TMP/css-lint.log"
 	[[ $code -eq 0 ]] || ko "CSS files: tests/css-lint/check.py (code $code)"
 else
-	echo "skip   CSS files with their configurations: they need bun and build/upstream/css-deps (tests/oracles/setup.sh)"
+	echo "skip   CSS files with their configurations: they need bun, build/upstream/css-deps and build/upstream/plugins-new (tests/oracles/setup.sh)"
 fi
 
 # The React Compiler's own test cases, with every rule of the compiler (tests/react-compiler-lint): what

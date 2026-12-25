@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """check.py VESLINT DIRECTORY: the projects of tests/css-lint with veslint (css_files.v, rules/css_file.v),
 which must give what ESLint gives (pinned by pin.sh) and, in notices.txt, what it tells it does not
-lint. Prints a line `ok     …` or `FAIL   …` for each check. It needs bun and build/upstream/css-deps, which
-resolve the configurations; DIRECTORY, which is empty, is for the files it writes."""
+lint. Prints a line `ok     …` or `FAIL   …` for each check. It needs bun, build/eval,
+build/upstream/css-deps and build/upstream/plugins-new, which resolve the configurations; DIRECTORY, which is
+empty, is for the files it writes."""
 import difflib
 import json
 import os
@@ -61,6 +62,11 @@ def code_of(lines):
     return 1 if any(not line.endswith('\twarning') for line in lines) else 0
 
 
+def ended(code, stderr):
+    """The exit code, with what veslint said when it did not lint."""
+    return code if code in (0, 1) else f'{code}: {stderr.strip()}'
+
+
 # Each project as `eslint .` and `veslint .` lint it: the problems, their order, positions, fixes and
 # suggestions.
 told = json.loads(read('notices.json'))
@@ -69,7 +75,7 @@ for project in ['issue', 'languages', 'nested', 'directives', 'errors', 'options
     args = ['--config', 'rules.json'] if project == 'json' else []
     stdout, stderr, code = run([*args, '--fixes', '.'], os.path.join(here, project))
     check(f"CSS files: ESLint's problems in tests/css-lint/{project} ({len(expected)} lines)",
-          (expected, in_order(stdout)), (told.get(project, []), notices(stderr)), (code_of(expected), code))
+          (expected, in_order(stdout)), (told.get(project, []), notices(stderr)), (code_of(expected), ended(code, stderr)))
 
 # Files given by name.
 lines = []
@@ -99,7 +105,7 @@ for project in ['fix', 'fix-shared']:
         shutil.copy(os.path.join(here, project, name), copy)
     stdout, stderr, code = run(['--config', os.path.join(here, project, 'eslint.config.mjs'), '--fix', '--fixes', '.'], copy)
     left = read(project, 'fixed', 'expected.txt').split('\n')[:-1]
-    pairs = [(left, in_order(stdout)), (code_of(left), code)]
+    pairs = [(left, in_order(stdout)), (code_of(left), ended(code, stderr))]
     for name in originals:
         with open(os.path.join(copy, name), encoding='utf-8', newline='') as f:
             pairs.append((read(project, 'fixed', name), f.read()))

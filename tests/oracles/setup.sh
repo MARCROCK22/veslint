@@ -13,11 +13,13 @@
 #                its tests find in their node_modules
 #   svelte       build/upstream/svelte: a clone of eslint-plugin-svelte, whose fixtures are its tests
 #   css-deps     build/upstream/css-deps: @eslint/css and css-tree
+#   plugins-new  build/upstream/plugins-new: the plugins of eslint-comments, promise and regexp, the first
+#                of which a configuration of tests/css-lint has
 #
 # These are the ones without arguments. tests/rules/reference.sh, tests/rules/cross.sh and the
 # generators of tools/ need the rest too, which `all` installs with them:
 #
-#   perfectionist-deps, plugins-new, react-plugins
+#   perfectionist-deps, react-plugins
 #                build/upstream/<name>: the other plugins
 #   css-corpus   build/upstream/css-corpus: published stylesheets for tools/css_diff.mjs
 #   clones       build/upstream/<name>: the sources and the tests of ESLint and of the plugins (the
@@ -100,8 +102,8 @@ link() {
 	ln -s "$1" "$2"
 }
 
-all=(eval types seyfert vue-deps svelte-deps import-x svelte css-deps perfectionist-deps plugins-new react-plugins css-corpus clones)
-[[ $# -gt 0 ]] || set -- "${all[@]:0:8}"
+all=(eval types seyfert vue-deps svelte-deps import-x svelte css-deps plugins-new perfectionist-deps react-plugins css-corpus clones)
+[[ $# -gt 0 ]] || set -- "${all[@]:0:9}"
 [[ $1 != all ]] || set -- "${all[@]}"
 for name in "$@"; do
 	case $name in
