@@ -53,3 +53,4 @@ tests/rules/unicorn/no-redundant-comparison/cases.ts:42:5	unicorn/no-redundant-c
 tests/rules/unicorn/no-redundant-comparison/svelte/cases.svelte:10:33	unicorn/no-redundant-comparison	no-redundant-comparison	This comparison is redundant because it is already implied by the other conditions.
 tests/rules/unicorn/no-redundant-comparison/svelte/cases.svelte:10:60	unicorn/no-redundant-comparison	no-redundant-comparison	This comparison is redundant because it is already implied by the other conditions.
 tests/rules/unicorn/no-redundant-comparison/vue/cases.vue:8:14	unicorn/no-redundant-comparison	no-redundant-comparison	This comparison is redundant because it is already implied by the other conditions.
+tests/rules/unicorn/no-redundant-comparison/vue/cases.vue:13:48	unicorn/no-redundant-comparison	no-redundant-comparison	This comparison is redundant because it is already implied by the other conditions.

@@ -99,3 +99,6 @@ tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:19:24	unicorn
 tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:2:22	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	40	58	'é'.length	end	2	26
 tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:6:14	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	170	198	String(props.value)	end	6	19
 tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:7:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	199	222	;[1].includes(1)	end	7	5
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:11:42	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	392	406	typed	end	11	47
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:11:67	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	408	422	typed	end	11	72
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:11:74	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	424	437	typed	end	11	78

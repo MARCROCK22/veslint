@@ -86,3 +86,8 @@ tests/rules/unicorn/no-subtraction-comparison/vue/cases.vue:11:47	unicorn/no-sub
 tests/rules/unicorn/no-subtraction-comparison/vue/cases.vue:11:67	unicorn/no-subtraction-comparison	no-subtraction-comparison/error	Prefer comparing the values directly over comparing the difference with `0`.
 tests/rules/unicorn/no-subtraction-comparison/vue/cases.vue:11:88	unicorn/no-subtraction-comparison	no-subtraction-comparison/error	Prefer comparing the values directly over comparing the difference with `0`.
 tests/rules/unicorn/no-subtraction-comparison/vue/cases.vue:12:25	unicorn/no-subtraction-comparison	no-subtraction-comparison/error	Prefer comparing the values directly over comparing the difference with `0`.
+tests/rules/unicorn/no-subtraction-comparison/vue/cases.vue:16:25	unicorn/no-subtraction-comparison	no-subtraction-comparison/error	Prefer comparing the values directly over comparing the difference with `0`.
+tests/rules/unicorn/no-subtraction-comparison/vue/cases.vue:16:41	unicorn/no-subtraction-comparison	no-subtraction-comparison/error	Prefer comparing the values directly over comparing the difference with `0`.
+tests/rules/unicorn/no-subtraction-comparison/vue/cases.vue:16:54	unicorn/no-subtraction-comparison	no-subtraction-comparison/error	Prefer comparing the values directly over comparing the difference with `0`.
+tests/rules/unicorn/no-subtraction-comparison/vue/cases.vue:16:83	unicorn/no-subtraction-comparison	no-subtraction-comparison/error	Prefer comparing the values directly over comparing the difference with `0`.
+tests/rules/unicorn/no-subtraction-comparison/vue/cases.vue:16:97	unicorn/no-subtraction-comparison	no-subtraction-comparison/error	Prefer comparing the values directly over comparing the difference with `0`.
