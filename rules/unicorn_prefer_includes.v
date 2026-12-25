@@ -52,14 +52,15 @@ fn (mut c Checker) upincl_some_problem(mut ctx UnCtx, node int) ?Finding {
 
 // upincl_is_boolean_like_type ports isBooleanLikeType: `boolean` or `true`.
 fn (mut c Checker) upincl_is_boolean_like_type(typ TypeResponse) !bool {
-	if typ.intrinsic_name in ['boolean', 'true'] || typ.flags & u32(256) != 0 {
+	if typ.intrinsic_name == 'boolean' || typ.flags & sbe_type_flag_boolean != 0 || is_true_literal(typ) {
 		return true
 	}
 	if typ.flags & type_flag_union == 0 {
 		return false
 	}
-	type_names := c.members_of(typ)!.map(it.intrinsic_name)
-	return 'true' in type_names && type_names.all(it in ['true', 'false'])
+	members := c.members_of(typ)!
+	return members.any(is_true_literal(it))
+		&& members.all(is_true_literal(it) || is_false_literal(it))
 }
 
 // upincl_is_array_or_tuple_type ports isArrayOrTupleType.

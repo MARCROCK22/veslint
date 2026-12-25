@@ -218,9 +218,15 @@ fn (mut c Checker) uafind_variable_fixes(mut ctx UnCtx, id int, filter_call int,
 			return true
 		})?
 		fixes << c.unc_rename_variable(ctx.root, t, v, name)
-		// Prevent possible variable conflicts: extendFixRange over the program.
-		fixes << fix_insert_at(t.nodes[t.root].start, '')
-		fixes << fix_insert_at(t.nodes[t.root].end, '')
+		// Prevent possible variable conflicts: extendFixRange over the program, which is the whole file in
+		// Svelte (the tree has the code of the template after it).
+		start, end := if c.is_svelte() {
+			0, c.svelte.doc.src.len
+		} else {
+			t.nodes[t.root].start, t.nodes[t.root].end
+		}
+		fixes << fix_insert_at(start, '')
+		fixes << fix_insert_at(end, '')
 	}
 	for access in zero_index {
 		fixes << c.unc_remove_member_property(t, ctx.tokens, access)?

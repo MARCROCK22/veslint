@@ -311,7 +311,11 @@ fn (mut c Checker) unfl_entries(mut ctx UnCtx, node int, mut visited []int) Unfl
 			])
 		}
 		else {
-			return if c.unfl_is_no_entries_dom_collection(ctx, node) { .unsupported } else { .unknown }
+			return if c.unfl_is_no_entries_dom_collection(ctx, node) {
+				.unsupported
+			} else {
+				.unknown
+			}
 		}
 	}
 }
@@ -435,7 +439,7 @@ fn unfl_is_increment(t &estree.EsTree, update int, index_name string) bool {
 			b := t.node(right, .right) or { return false }
 			return (upsp_is_identifier_named(t, a, index_name) && unb_is_number_literal_of(t, b, 1))
 				|| (upsp_is_identifier_named(t, b, index_name)
-				&& unb_is_number_literal_of(t, a, 1))
+					&& unb_is_number_literal_of(t, a, 1))
 		}
 		else {
 			return false
@@ -453,7 +457,7 @@ fn unfl_is_increment_with_length(t &estree.EsTree, update int, index_name string
 	return expressions.len == 2 && ((unfl_is_increment(t, expressions[0], index_name)
 		&& upsp_is_identifier_named(t, expressions[1], length_name))
 		|| (unfl_is_increment(t, expressions[1], index_name)
-		&& upsp_is_identifier_named(t, expressions[0], length_name)))
+			&& upsp_is_identifier_named(t, expressions[0], length_name)))
 }
 
 // unfl_is_static_non_array ports isStaticNonArray: a value that is known not to be an array.
@@ -505,7 +509,8 @@ fn unfl_is_member_changed(t &estree.EsTree, node int) bool {
 		current = t.nodes[current].parent
 	}
 	target := t.nodes[current].parent
-	return t.typ(target) in [.assignment_expression, .assignment_pattern, .for_of_statement, .for_in_statement]
+	return t.typ(target) in [.assignment_expression, .assignment_pattern, .for_of_statement,
+		.for_in_statement]
 		&& (t.node(target, .left) or { -1 }) == current
 }
 
@@ -630,7 +635,7 @@ fn (mut c Checker) unfl_problem(mut ctx UnCtx, node int) ?Finding {
 
 	// The declaration of the element (`const element = array[index]`).
 	mut element_index := -1 // of the reference
-	mut element_node := -1  // the declarator
+	mut element_node := -1 // the declarator
 	for i, member in members {
 		if t.typ(t.nodes[member].parent) == .variable_declarator {
 			element_index = i

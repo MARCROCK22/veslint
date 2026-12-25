@@ -49,7 +49,7 @@ fn ugroup_references_name(t &estree.EsTree, node int, name string) bool {
 fn ugroup_has_write(tree &ScopeTree, t &estree.EsTree, v int, identifier int) bool {
 	return v >= 0
 		&& tree.variables[v].references.any(tree.references[it].write
-		&& node_start(tree.references[it].identifier) != t.nodes[identifier].start)
+			&& node_start(tree.references[it].identifier) != t.nodes[identifier].start)
 }
 
 // ugroup_expression is the expression of an ExpressionStatement, -1 for another statement.
@@ -273,7 +273,11 @@ fn (mut c Checker) ugroup_map_set_value(t &estree.EsTree, expression int, parts 
 		return -1
 	}
 	arguments := upsp_arguments(t, expression)
-	return if c.ugroup_is_expected_key(t, arguments[0], key, identifier) { arguments[1] } else { -1 }
+	return if c.ugroup_is_expected_key(t, arguments[0], key, identifier) {
+		arguments[1]
+	} else {
+		-1
+	}
 }
 
 // ugroup_is_map_set_array ports isMapSetArrayExpression: `result.set(key, [element])`.
@@ -332,8 +336,8 @@ fn (mut c Checker) ugroup_map_get_set_key(t &estree.EsTree, statements []int, pa
 	key := if binding.expression >= 0 { binding.expression } else { get_key }
 	return if c.ugroup_is_expected_key(t, get_key, key, binding.identifier)
 		&& ugroup_is_push(t, ugroup_expression(t, statements[1]), parts.element, [
-		upsp_name(t, group),
-	])
+			upsp_name(t, group),
+		])
 		&& un_is_same_identifier(t, c.ugroup_map_set_value(t, ugroup_expression(t, statements[2]), parts, key, binding.identifier), group) {
 		key
 	} else {
@@ -423,8 +427,7 @@ fn (c &Checker) ugroup_call_text(t &estree.EsTree, tokens &SourceTokens, method 
 	} else {
 		name
 	}
-	return '${method}(${c.un_parenthesized_text(t, tokens, array)}, ${parameter} => ${c.unc_concise_arrow_body_text(t,
-		tokens, key)})'
+	return '${method}(${c.un_parenthesized_text(t, tokens, array)}, ${parameter} => ${c.unc_concise_arrow_body_text(t, tokens, key)})'
 }
 
 // ---- Array#reduce()
@@ -460,10 +463,10 @@ fn ugroup_has_function_reference(t &estree.EsTree, node int, function int) bool 
 	return ugroup_references_name(t, node, 'arguments')
 		|| (name != '' && ugroup_references_name(t, node, name))
 		|| unc_contains_node(t, node, fn (t &estree.EsTree, node int) bool {
-		return t.typ(node) == .this_expression || (t.typ(node) == .meta_property
-			&& upsp_is_identifier_named(t, t.node(node, .meta) or { -1 }, 'new')
-			&& upsp_is_identifier_named(t, t.node(node, .property) or { -1 }, 'target'))
-	})
+			return t.typ(node) == .this_expression || (t.typ(node) == .meta_property
+				&& upsp_is_identifier_named(t, t.node(node, .meta) or { -1 }, 'new')
+				&& upsp_is_identifier_named(t, t.node(node, .property) or { -1 }, 'target'))
+		})
 }
 
 // ugroup_reduce_problem ports getGroupByProblem.
@@ -592,8 +595,8 @@ fn (mut c Checker) ugroup_loop_fixes(t &estree.EsTree, tokens &SourceTokens, dec
 	if un_has_comment_in_range(tokens, t.nodes[init].start, end)
 		|| t.node(parts.accumulator, .type_annotation) != none || unb_has_type_arguments(t, init)
 		|| unc_contains_node(t, key, fn (t &estree.EsTree, node int) bool {
-		return t.typ(node) in [.await_expression, .yield_expression]
-	}) {
+			return t.typ(node) in [.await_expression, .yield_expression]
+		}) {
 		return []
 	}
 	if un_has_side_effect(t, key) {
