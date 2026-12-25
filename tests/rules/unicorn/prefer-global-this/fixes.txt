@@ -1,0 +1,117 @@
+tests/rules/unicorn/prefer-global-this/cases.ts:5:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	61	67	globalThis	end	5	7
+tests/rules/unicorn/prefer-global-this/cases.ts:6:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	69	73	globalThis	end	6	5
+tests/rules/unicorn/prefer-global-this/cases.ts:7:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `global`.	fix	75	81	globalThis	end	7	7
+tests/rules/unicorn/prefer-global-this/cases.ts:9:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	95	101	globalThis	end	9	7
+tests/rules/unicorn/prefer-global-this/cases.ts:10:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	107	113	globalThis	end	10	7
+tests/rules/unicorn/prefer-global-this/cases.ts:11:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	129	135	globalThis	end	11	7
+tests/rules/unicorn/prefer-global-this/cases.ts:12:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	142	148	globalThis	end	12	7
+tests/rules/unicorn/prefer-global-this/cases.ts:13:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	159	165	globalThis	end	13	7
+tests/rules/unicorn/prefer-global-this/cases.ts:14:5	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	177	183	globalThis	end	14	11
+tests/rules/unicorn/prefer-global-this/cases.ts:15:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	191	197	globalThis	end	15	7
+tests/rules/unicorn/prefer-global-this/cases.ts:16:2	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	205	211	globalThis	end	16	8
+tests/rules/unicorn/prefer-global-this/cases.ts:18:7	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	257	263	globalThis	end	18	13
+tests/rules/unicorn/prefer-global-this/cases.ts:19:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	270	274	globalThis	end	19	5
+tests/rules/unicorn/prefer-global-this/cases.ts:20:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	280	284	globalThis	end	20	5
+tests/rules/unicorn/prefer-global-this/cases.ts:21:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	294	298	globalThis	end	21	5
+tests/rules/unicorn/prefer-global-this/cases.ts:22:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `global`.	fix	307	313	globalThis	end	22	7
+tests/rules/unicorn/prefer-global-this/cases.ts:23:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `global`.	fix	319	325	globalThis	end	23	7
+tests/rules/unicorn/prefer-global-this/cases.ts:24:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `global`.	fix	335	341	globalThis	end	24	7
+tests/rules/unicorn/prefer-global-this/cases.ts:28:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	410	416	globalThis	end	28	7
+tests/rules/unicorn/prefer-global-this/cases.ts:29:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	425	431	globalThis	end	29	7
+tests/rules/unicorn/prefer-global-this/cases.ts:31:15	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	468	474	globalThis	end	31	21
+tests/rules/unicorn/prefer-global-this/cases.ts:32:15	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	490	494	globalThis	end	32	19
+tests/rules/unicorn/prefer-global-this/cases.ts:33:13	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	508	514	globalThis	end	33	19
+tests/rules/unicorn/prefer-global-this/cases.ts:33:27	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	522	526	globalThis	end	33	31
+tests/rules/unicorn/prefer-global-this/cases.ts:33:41	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	536	542	globalThis	end	33	47
+tests/rules/unicorn/prefer-global-this/cases.ts:34:12	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	557	563	globalThis	end	34	18
+tests/rules/unicorn/prefer-global-this/cases.ts:34:23	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	568	572	globalThis	end	34	27
+tests/rules/unicorn/prefer-global-this/cases.ts:35:14	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	595	601	globalThis	end	35	20
+tests/rules/unicorn/prefer-global-this/cases.ts:36:5	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	620	626	globalThis	end	36	11
+tests/rules/unicorn/prefer-global-this/cases.ts:36:13	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	628	632	globalThis	end	36	17
+tests/rules/unicorn/prefer-global-this/cases.ts:37:41	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	675	681	globalThis	end	37	47
+tests/rules/unicorn/prefer-global-this/cases.ts:40:24	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	40	30
+tests/rules/unicorn/prefer-global-this/cases.ts:40:42	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	40	48
+tests/rules/unicorn/prefer-global-this/cases.ts:41:24	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	866	872	globalThis	end	41	30
+tests/rules/unicorn/prefer-global-this/cases.ts:47:8	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	974	980	globalThis	end	47	14
+tests/rules/unicorn/prefer-global-this/cases.ts:54:16	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	1168	1174	globalThis	end	54	22
+tests/rules/unicorn/prefer-global-this/cases.ts:56:10	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	1186	1192	globalThis	end	56	16
+tests/rules/unicorn/prefer-global-this/cases.ts:60:12	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	1271	1275	globalThis	end	60	16
+tests/rules/unicorn/prefer-global-this/cases.ts:63:19	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	1345	1351	globalThis	end	63	25
+tests/rules/unicorn/prefer-global-this/cases.ts:64:13	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	1365	1371	globalThis	end	64	19
+tests/rules/unicorn/prefer-global-this/cases.ts:65:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	1373	1379	globalThis	end	65	7
+tests/rules/unicorn/prefer-global-this/cases.ts:66:11	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	1403	1409	globalThis	end	66	17
+tests/rules/unicorn/prefer-global-this/cases.ts:68:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	68	7
+tests/rules/unicorn/prefer-global-this/cases.ts:69:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	1424	1430	globalThis	end	69	7
+tests/rules/unicorn/prefer-global-this/cases.ts:72:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	1485	1491	globalThis	end	72	7
+tests/rules/unicorn/prefer-global-this/cases.ts:73:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	73	7
+tests/rules/unicorn/prefer-global-this/cases.ts:74:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	74	7
+tests/rules/unicorn/prefer-global-this/cases.ts:75:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	end	75	5
+tests/rules/unicorn/prefer-global-this/cases.ts:76:4	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	76	10
+tests/rules/unicorn/prefer-global-this/cases.ts:77:4	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	77	10
+tests/rules/unicorn/prefer-global-this/cases.ts:78:7	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	78	13
+tests/rules/unicorn/prefer-global-this/cases.ts:79:7	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	79	13
+tests/rules/unicorn/prefer-global-this/cases.ts:79:16	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	1643	1647	globalThis	end	79	20
+tests/rules/unicorn/prefer-global-this/cases.ts:80:2	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	80	8
+tests/rules/unicorn/prefer-global-this/cases.ts:80:10	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	end	80	14
+tests/rules/unicorn/prefer-global-this/cases.ts:81:2	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	81	8
+tests/rules/unicorn/prefer-global-this/cases.ts:81:11	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	1700	1704	globalThis	end	81	15
+tests/rules/unicorn/prefer-global-this/cases.ts:82:6	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	end	82	12
+tests/rules/unicorn/prefer-global-this/cases.ts:83:6	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	1749	1755	globalThis	end	83	12
+tests/rules/unicorn/prefer-global-this/cases.ts:84:17	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	1790	1796	globalThis	end	84	23
+tests/rules/unicorn/prefer-global-this/cases.ts:107:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2170	2176	globalThis	end	107	7
+tests/rules/unicorn/prefer-global-this/cases.ts:108:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2184	2190	globalThis	end	108	7
+tests/rules/unicorn/prefer-global-this/cases.ts:109:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2195	2201	globalThis	end	109	7
+tests/rules/unicorn/prefer-global-this/cases.ts:110:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2212	2218	globalThis	end	110	7
+tests/rules/unicorn/prefer-global-this/cases.ts:111:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2230	2236	globalThis	end	111	7
+tests/rules/unicorn/prefer-global-this/cases.ts:112:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2265	2271	globalThis	end	112	7
+tests/rules/unicorn/prefer-global-this/cases.ts:113:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2289	2295	globalThis	end	113	7
+tests/rules/unicorn/prefer-global-this/cases.ts:114:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2309	2315	globalThis	end	114	7
+tests/rules/unicorn/prefer-global-this/cases.ts:116:19	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2363	2369	globalThis	end	116	25
+tests/rules/unicorn/prefer-global-this/cases.ts:120:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2449	2455	globalThis	end	120	7
+tests/rules/unicorn/prefer-global-this/cases.ts:121:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2488	2494	globalThis	end	121	7
+tests/rules/unicorn/prefer-global-this/cases.ts:122:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2528	2534	globalThis	end	122	7
+tests/rules/unicorn/prefer-global-this/cases.ts:123:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2566	2572	globalThis	end	123	7
+tests/rules/unicorn/prefer-global-this/cases.ts:125:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2618	2624	globalThis	end	125	7
+tests/rules/unicorn/prefer-global-this/cases.ts:126:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2659	2665	globalThis	end	126	7
+tests/rules/unicorn/prefer-global-this/cases.ts:129:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2782	2788	globalThis	end	129	7
+tests/rules/unicorn/prefer-global-this/cases.ts:130:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2826	2832	globalThis	end	130	7
+tests/rules/unicorn/prefer-global-this/cases.ts:131:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	2867	2873	globalThis	end	131	7
+tests/rules/unicorn/prefer-global-this/cases.ts:134:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	2972	2976	globalThis	end	134	5
+tests/rules/unicorn/prefer-global-this/cases.ts:135:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `global`.	fix	3008	3014	globalThis	end	135	7
+tests/rules/unicorn/prefer-global-this/cases.ts:138:9	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	3090	3096	globalThis	end	138	15
+tests/rules/unicorn/prefer-global-this/cases.ts:139:6	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	3115	3121	globalThis	end	139	12
+tests/rules/unicorn/prefer-global-this/cases.ts:140:10	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	3136	3142	globalThis	end	140	16
+tests/rules/unicorn/prefer-global-this/cases.ts:141:10	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	3155	3159	globalThis	end	141	14
+tests/rules/unicorn/prefer-global-this/cases.ts:142:16	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	3187	3193	globalThis	end	142	22
+tests/rules/unicorn/prefer-global-this/cases.ts:143:23	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	3217	3223	globalThis	end	143	29
+tests/rules/unicorn/prefer-global-this/cases.ts:143:45	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	3239	3245	globalThis	end	143	51
+tests/rules/unicorn/prefer-global-this/cases.ts:144:17	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	3275	3281	globalThis	end	144	23
+tests/rules/unicorn/prefer-global-this/cases.ts:145:8	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	3295	3301	globalThis	end	145	14
+tests/rules/unicorn/prefer-global-this/cases.ts:146:45	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	3351	3357	globalThis	end	146	51
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:2:2	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	27	33	globalThis	end	2	8
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:3:19	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	57	63	globalThis	end	3	25
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:8:2	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	132	136	globalThis	end	8	6
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:10:5	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	162	168	globalThis	end	10	11
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:11:2	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	183	189	globalThis	end	11	8
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:15:31	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	312	318	globalThis	end	15	37
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:16:47	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	375	381	globalThis	end	16	53
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:16:63	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	391	397	globalThis	end	16	69
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:17:2	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	411	417	globalThis	end	17	8
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:18:2	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	420	424	globalThis	end	18	6
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:20:11	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	456	462	globalThis	end	20	17
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:21:6	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	469	475	globalThis	end	21	12
+tests/rules/unicorn/prefer-global-this/svelte/cases.svelte:21:18	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `global`.	fix	481	487	globalThis	end	21	24
+tests/rules/unicorn/prefer-global-this/tsx/cases.tsx:2:12	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	40	46	globalThis	end	2	18
+tests/rules/unicorn/prefer-global-this/tsx/cases.tsx:2:31	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	59	65	globalThis	end	2	37
+tests/rules/unicorn/prefer-global-this/tsx/cases.tsx:2:45	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	73	77	globalThis	end	2	49
+tests/rules/unicorn/prefer-global-this/tsx/cases.tsx:3:12	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	98	104	globalThis	end	3	18
+tests/rules/unicorn/prefer-global-this/tsx/cases.tsx:3:26	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	112	118	globalThis	end	3	32
+tests/rules/unicorn/prefer-global-this/tsx/cases.tsx:3:51	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	137	143	globalThis	end	3	57
+tests/rules/unicorn/prefer-global-this/tsx/cases.tsx:5:12	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `global`.	fix	185	191	globalThis	end	5	18
+tests/rules/unicorn/prefer-global-this/tsx/cases.tsx:6:12	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	215	221	globalThis	end	6	18
+tests/rules/unicorn/prefer-global-this/tsx/cases.tsx:7:18	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	247	253	globalThis	end	7	24
+tests/rules/unicorn/prefer-global-this/vue/cases.vue:6:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	105	111	globalThis	end	6	7
+tests/rules/unicorn/prefer-global-this/vue/cases.vue:7:33	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	149	155	globalThis	end	7	39
+tests/rules/unicorn/prefer-global-this/vue/cases.vue:7:47	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `self`.	fix	163	167	globalThis	end	7	51
+tests/rules/unicorn/prefer-global-this/vue/cases.vue:12:3	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `global`.	fix	272	278	globalThis	end	12	9
+tests/rules/unicorn/prefer-global-this/vue/cases.vue:14:1	unicorn/prefer-global-this	prefer-global-this/error	Prefer `globalThis` over `window`.	fix	299	305	globalThis	end	14	7

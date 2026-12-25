@@ -1,0 +1,8 @@
+tests/rules/unicorn/no-barrel-files/cases.ts:1:1	unicorn/no-barrel-files	no-barrel-files	Barrel files are not allowed.
+tests/rules/unicorn/no-barrel-files/default-as/cases.ts:1:1	unicorn/no-barrel-files	no-barrel-files	Barrel files are not allowed.
+tests/rules/unicorn/no-barrel-files/shebang/cases.ts:1:1	unicorn/no-barrel-files	no-barrel-files	Barrel files are not allowed.
+tests/rules/unicorn/no-barrel-files/star/cases.ts:1:1	unicorn/no-barrel-files	no-barrel-files	Barrel files are not allowed.
+tests/rules/unicorn/no-barrel-files/strings/cases.ts:1:1	unicorn/no-barrel-files	no-barrel-files	Barrel files are not allowed.
+tests/rules/unicorn/no-barrel-files/type/cases.ts:1:1	unicorn/no-barrel-files	no-barrel-files	Barrel files are not allowed.
+tests/rules/unicorn/no-barrel-files/vue-two/cases.vue:2:1	unicorn/no-barrel-files	no-barrel-files	Barrel files are not allowed.
+tests/rules/unicorn/no-barrel-files/vue/cases.vue:5:19	unicorn/no-barrel-files	no-barrel-files	Barrel files are not allowed.

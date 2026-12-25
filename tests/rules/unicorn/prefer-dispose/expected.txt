@@ -1,0 +1,45 @@
+tests/rules/unicorn/prefer-dispose/cases.ts:25:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:36:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:54:25	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:55:25	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:56:25	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:59:25	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:60:25	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:62:25	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:78:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `await using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:85:3	unicorn/prefer-dispose	prefer-dispose/error	Prefer `await using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:102:3	unicorn/prefer-dispose	prefer-dispose/error	Prefer `await using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:111:3	unicorn/prefer-dispose	prefer-dispose/error	Prefer `await using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:148:29	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:150:38	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:153:25	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:154:26	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:160:23	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:168:25	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:182:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:191:3	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:201:25	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:204:3	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:214:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:216:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:219:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:227:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:231:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:236:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:240:20	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:245:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:253:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:262:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:270:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:277:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:283:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:291:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:298:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/cases.ts:307:1	unicorn/prefer-dispose	prefer-dispose/error	Prefer `await using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/svelte/cases.svelte:23:3	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/svelte/cases.svelte:41:2	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/svelte/cases.svelte:48:48	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/svelte/cases.svelte:52:3	unicorn/prefer-dispose	prefer-dispose/error	Prefer `await using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/vue/cases.vue:11:1	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/vue/cases.vue:20:7	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.
+tests/rules/unicorn/prefer-dispose/vue/cases.vue:34:1	unicorn/prefer-dispose	prefer-dispose/error	Prefer `using` (Explicit Resource Management) over the `try`/`finally` disposal pattern.

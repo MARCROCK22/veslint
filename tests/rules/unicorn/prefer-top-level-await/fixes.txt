@@ -1,0 +1,98 @@
+tests/rules/unicorn/prefer-top-level-await/cases.ts:14:9	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	14	13
+tests/rules/unicorn/prefer-top-level-await/cases.ts:15:9	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	15	14
+tests/rules/unicorn/prefer-top-level-await/cases.ts:16:9	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	16	16
+tests/rules/unicorn/prefer-top-level-await/cases.ts:17:19	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	17	24
+tests/rules/unicorn/prefer-top-level-await/cases.ts:18:30	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	18	37
+tests/rules/unicorn/prefer-top-level-await/cases.ts:19:20	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	19	25
+tests/rules/unicorn/prefer-top-level-await/cases.ts:20:28	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	20	33
+tests/rules/unicorn/prefer-top-level-await/cases.ts:21:8	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	21	12
+tests/rules/unicorn/prefer-top-level-await/cases.ts:22:9	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	22	13
+tests/rules/unicorn/prefer-top-level-await/cases.ts:23:11	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	23	15
+tests/rules/unicorn/prefer-top-level-await/cases.ts:24:22	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	24	27
+tests/rules/unicorn/prefer-top-level-await/cases.ts:26:18	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	26	22
+tests/rules/unicorn/prefer-top-level-await/cases.ts:30:13	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	30	17
+tests/rules/unicorn/prefer-top-level-await/cases.ts:31:23	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	31	27
+tests/rules/unicorn/prefer-top-level-await/cases.ts:32:35	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	32	39
+tests/rules/unicorn/prefer-top-level-await/cases.ts:33:11	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	33	15
+tests/rules/unicorn/prefer-top-level-await/cases.ts:34:24	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	34	28
+tests/rules/unicorn/prefer-top-level-await/cases.ts:43:21	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	43	25
+tests/rules/unicorn/prefer-top-level-await/cases.ts:48:15	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	48	19
+tests/rules/unicorn/prefer-top-level-await/cases.ts:51:59	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	51	63
+tests/rules/unicorn/prefer-top-level-await/cases.ts:52:50	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	52	54
+tests/rules/unicorn/prefer-top-level-await/cases.ts:53:28	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	53	32
+tests/rules/unicorn/prefer-top-level-await/cases.ts:54:29	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	54	33
+tests/rules/unicorn/prefer-top-level-await/cases.ts:55:31	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	55	35
+tests/rules/unicorn/prefer-top-level-await/cases.ts:56:28	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	56	32
+tests/rules/unicorn/prefer-top-level-await/cases.ts:57:28	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	57	32
+tests/rules/unicorn/prefer-top-level-await/cases.ts:58:25	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	58	29
+tests/rules/unicorn/prefer-top-level-await/cases.ts:65:17	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	65	22
+tests/rules/unicorn/prefer-top-level-await/cases.ts:66:15	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	66	20
+tests/rules/unicorn/prefer-top-level-await/cases.ts:67:17	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	67	22
+tests/rules/unicorn/prefer-top-level-await/cases.ts:68:22	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	68	27
+tests/rules/unicorn/prefer-top-level-await/cases.ts:70:8	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	70	12
+tests/rules/unicorn/prefer-top-level-await/cases.ts:71:8	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	71	15
+tests/rules/unicorn/prefer-top-level-await/cases.ts:73:17	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	73	22
+tests/rules/unicorn/prefer-top-level-await/cases.ts:77:12	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	77	17
+tests/rules/unicorn/prefer-top-level-await/cases.ts:78:10	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	78	15
+tests/rules/unicorn/prefer-top-level-await/cases.ts:79:3	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	79	8
+tests/rules/unicorn/prefer-top-level-await/cases.ts:80:5	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	80	10
+tests/rules/unicorn/prefer-top-level-await/cases.ts:81:10	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	81	15
+tests/rules/unicorn/prefer-top-level-await/cases.ts:82:30	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	82	35
+tests/rules/unicorn/prefer-top-level-await/cases.ts:84:19	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	84	24
+tests/rules/unicorn/prefer-top-level-await/cases.ts:85:25	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	85	30
+tests/rules/unicorn/prefer-top-level-await/cases.ts:86:30	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	86	35
+tests/rules/unicorn/prefer-top-level-await/cases.ts:87:15	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	87	20
+tests/rules/unicorn/prefer-top-level-await/cases.ts:88:12	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	88	16
+tests/rules/unicorn/prefer-top-level-await/cases.ts:91:8	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	91	12
+tests/rules/unicorn/prefer-top-level-await/cases.ts:92:12	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	92	17
+tests/rules/unicorn/prefer-top-level-await/cases.ts:95:11	unicorn/prefer-top-level-await	iife	Prefer top-level await over an async IIFE.	end	95	13
+tests/rules/unicorn/prefer-top-level-await/cases.ts:96:2	unicorn/prefer-top-level-await	iife	Prefer top-level await over an async IIFE.	end	96	17
+tests/rules/unicorn/prefer-top-level-await/cases.ts:97:2	unicorn/prefer-top-level-await	iife	Prefer top-level await over an async IIFE.	end	97	22
+tests/rules/unicorn/prefer-top-level-await/cases.ts:98:24	unicorn/prefer-top-level-await	iife	Prefer top-level await over an async IIFE.	end	98	26
+tests/rules/unicorn/prefer-top-level-await/cases.ts:102:20	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	102	24
+tests/rules/unicorn/prefer-top-level-await/cases.ts:103:20	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	103	25
+tests/rules/unicorn/prefer-top-level-await/cases.ts:104:11	unicorn/prefer-top-level-await	iife	Prefer top-level await over an async IIFE.	end	104	13
+tests/rules/unicorn/prefer-top-level-await/cases.ts:105:2	unicorn/prefer-top-level-await	iife	Prefer top-level await over an async IIFE.	end	105	17
+tests/rules/unicorn/prefer-top-level-await/cases.ts:109:11	unicorn/prefer-top-level-await	iife	Prefer top-level await over an async IIFE.	end	109	13
+tests/rules/unicorn/prefer-top-level-await/cases.ts:110:11	unicorn/prefer-top-level-await	iife	Prefer top-level await over an async IIFE.	end	110	13
+tests/rules/unicorn/prefer-top-level-await/cases.ts:124:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	3717	3722	await run()	end	124	6
+tests/rules/unicorn/prefer-top-level-await/cases.ts:127:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `arrow` call.	suggestion	add-await	Insert `await`.	3746	3753	await arrow()	end	127	8
+tests/rules/unicorn/prefer-top-level-await/cases.ts:128:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `expression` call.	suggestion	add-await	Insert `await`.	3755	3767	await expression()	end	128	13
+tests/rules/unicorn/prefer-top-level-await/cases.ts:132:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `destructured` call.	suggestion	add-await	Insert `await`.	3801	3815	await destructured()	end	132	15
+tests/rules/unicorn/prefer-top-level-await/cases.ts:134:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	3826	3833	await run?.()	end	134	8
+tests/rules/unicorn/prefer-top-level-await/cases.ts:135:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	3835	3841	await run()!	end	135	6
+tests/rules/unicorn/prefer-top-level-await/cases.ts:136:2	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	3844	3856	await (run() as any)	end	136	7
+tests/rules/unicorn/prefer-top-level-await/cases.ts:137:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	3859	3871	await (run() as any)	end	137	6
+tests/rules/unicorn/prefer-top-level-await/cases.ts:138:7	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	138	11
+tests/rules/unicorn/prefer-top-level-await/cases.ts:139:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	end	139	6
+tests/rules/unicorn/prefer-top-level-await/cases.ts:140:2	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	3909	3914	await run()	end	140	7
+tests/rules/unicorn/prefer-top-level-await/cases.ts:141:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	end	141	6
+tests/rules/unicorn/prefer-top-level-await/cases.ts:142:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	end	142	6
+tests/rules/unicorn/prefer-top-level-await/cases.ts:143:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	end	143	6
+tests/rules/unicorn/prefer-top-level-await/cases.ts:144:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	3965	3970	(await run())	end	144	6
+tests/rules/unicorn/prefer-top-level-await/cases.ts:145:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	3977	3983	(await run()!)	end	145	6
+tests/rules/unicorn/prefer-top-level-await/cases.ts:146:2	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	3991	3996	await run()	end	146	7
+tests/rules/unicorn/prefer-top-level-await/cases.ts:147:6	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4009	4014	await run()	end	147	11
+tests/rules/unicorn/prefer-top-level-await/cases.ts:148:2	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4017	4022	await run()	end	148	7
+tests/rules/unicorn/prefer-top-level-await/cases.ts:149:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4024	4029	await run()	end	149	6
+tests/rules/unicorn/prefer-top-level-await/cases.ts:149:9	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4032	4037	await run()	end	149	14
+tests/rules/unicorn/prefer-top-level-await/cases.ts:150:5	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4043	4048	await run()	end	150	10
+tests/rules/unicorn/prefer-top-level-await/cases.ts:151:6	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4056	4061	await run()	end	151	11
+tests/rules/unicorn/prefer-top-level-await/cases.ts:152:4	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4068	4073	await run()	end	152	9
+tests/rules/unicorn/prefer-top-level-await/cases.ts:157:2	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4143	4148	await run()	end	157	7
+tests/rules/unicorn/prefer-top-level-await/cases.ts:159:5	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4195	4200	await run()	end	159	10
+tests/rules/unicorn/prefer-top-level-await/cases.ts:160:21	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4230	4235	await run()	end	160	26
+tests/rules/unicorn/prefer-top-level-await/cases.ts:162:12	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4295	4300	await run()	end	162	17
+tests/rules/unicorn/prefer-top-level-await/cases.ts:163:12	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4314	4319	await run()	end	163	17
+tests/rules/unicorn/prefer-top-level-await/cases.ts:163:20	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `arrow` call.	suggestion	add-await	Insert `await`.	4322	4329	await arrow()	end	163	27
+tests/rules/unicorn/prefer-top-level-await/cases.ts:164:13	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4343	4348	await run()	end	164	18
+tests/rules/unicorn/prefer-top-level-await/cases.ts:182:19	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4877	4882	await run()	end	182	24
+tests/rules/unicorn/prefer-top-level-await/cases.ts:182:34	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	182	38
+tests/rules/unicorn/prefer-top-level-await/cases.ts:183:26	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	4930	4935	await run()	end	183	31
+tests/rules/unicorn/prefer-top-level-await/vue/cases.vue:9:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `shared` call.	suggestion	add-await	Insert `await`.	222	230	await shared()	end	9	9
+tests/rules/unicorn/prefer-top-level-await/vue/cases.vue:10:9	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	10	13
+tests/rules/unicorn/prefer-top-level-await/vue/cases.vue:19:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	416	421	await run()	end	19	6
+tests/rules/unicorn/prefer-top-level-await/vue/cases.vue:20:1	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `arrow` call.	suggestion	add-await	Insert `await`.	423	430	await arrow()	end	20	8
+tests/rules/unicorn/prefer-top-level-await/vue/cases.vue:21:3	unicorn/prefer-top-level-await	identifier	Prefer top-level await over an async function `run` call.	suggestion	add-await	Insert `await`.	434	439	(await run())	end	21	8
+tests/rules/unicorn/prefer-top-level-await/vue/cases.vue:22:11	unicorn/prefer-top-level-await	iife	Prefer top-level await over an async IIFE.	end	22	13
+tests/rules/unicorn/prefer-top-level-await/vue/cases.vue:23:9	unicorn/prefer-top-level-await	promise	Prefer top-level await over using a promise chain.	end	23	14

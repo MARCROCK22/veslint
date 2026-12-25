@@ -1,0 +1,69 @@
+tests/rules/unicorn/prefer-promise-try/cases.ts:7:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	152	191	Promise.try(() => load())	end	7	40
+tests/rules/unicorn/prefer-promise-try/cases.ts:8:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	193	237	Promise.try(() => load())	end	8	45
+tests/rules/unicorn/prefer-promise-try/cases.ts:10:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	292	340	Promise.try(() => anything.load())	end	10	49
+tests/rules/unicorn/prefer-promise-try/cases.ts:11:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	342	391	Promise.try(() => anything?.load())	end	11	50
+tests/rules/unicorn/prefer-promise-try/cases.ts:12:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	393	443	Promise.try(() => anything.load?.())	end	12	51
+tests/rules/unicorn/prefer-promise-try/cases.ts:14:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	502	542	Promise.try(() => load()!)	end	14	41
+tests/rules/unicorn/prefer-promise-try/cases.ts:15:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	544	590	Promise.try(() => load() as any)	end	15	47
+tests/rules/unicorn/prefer-promise-try/cases.ts:16:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	592	636	Promise.try(() => <any>load())	end	16	45
+tests/rules/unicorn/prefer-promise-try/cases.ts:17:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	638	694	Promise.try(() => load() satisfies number)	end	17	57
+tests/rules/unicorn/prefer-promise-try/cases.ts:18:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	696	737	Promise.try(() => load())	end	18	42
+tests/rules/unicorn/prefer-promise-try/cases.ts:20:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	789	839	Promise.try(() => ({ a: load }).a())	end	20	51
+tests/rules/unicorn/prefer-promise-try/cases.ts:21:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	841	901	Promise.try(() => function () { return 1; }())	end	21	61
+tests/rules/unicorn/prefer-promise-try/cases.ts:22:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	903	947	Promise.try(() => (() => 1)())	end	22	45
+tests/rules/unicorn/prefer-promise-try/cases.ts:23:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	949	992	Promise.try(() => load(1, 2))	end	23	44
+tests/rules/unicorn/prefer-promise-try/cases.ts:24:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	994	1039	Promise.try(() => load((1, 2)))	end	24	46
+tests/rules/unicorn/prefer-promise-try/cases.ts:27:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	1146	1213	Promise.try(() => load((resolve: any) => resolve(1)))	end	27	68
+tests/rules/unicorn/prefer-promise-try/cases.ts:30:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	1309	1360	Promise.try(() => anything.eval('1'))	end	30	52
+tests/rules/unicorn/prefer-promise-try/cases.ts:31:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	1362	1409	Promise.try(() => (0, eval)('1'))	end	31	48
+tests/rules/unicorn/prefer-promise-try/cases.ts:54:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	54	48
+tests/rules/unicorn/prefer-promise-try/cases.ts:55:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	55	47
+tests/rules/unicorn/prefer-promise-try/cases.ts:56:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	56	48
+tests/rules/unicorn/prefer-promise-try/cases.ts:57:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	57	45
+tests/rules/unicorn/prefer-promise-try/cases.ts:60:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	60	48
+tests/rules/unicorn/prefer-promise-try/cases.ts:61:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	61	47
+tests/rules/unicorn/prefer-promise-try/cases.ts:62:10	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	62	49
+tests/rules/unicorn/prefer-promise-try/cases.ts:63:9	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	2637	2676	Promise.try(() => load())	end	63	48
+tests/rules/unicorn/prefer-promise-try/cases.ts:66:2	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	2699	2740	Promise.try(() => load())	end	66	41
+tests/rules/unicorn/prefer-promise-try/cases.ts:67:3	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	2742	2785	Promise.try(() => load())	end	67	42
+tests/rules/unicorn/prefer-promise-try/cases.ts:68:6	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	68	45
+tests/rules/unicorn/prefer-promise-try/cases.ts:69:6	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	69	45
+tests/rules/unicorn/prefer-promise-try/cases.ts:70:6	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	70	45
+tests/rules/unicorn/prefer-promise-try/cases.ts:71:6	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	2952	2991	Promise.try(() => load())	end	71	45
+tests/rules/unicorn/prefer-promise-try/cases.ts:72:6	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	72	45
+tests/rules/unicorn/prefer-promise-try/cases.ts:73:15	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3072	3111	Promise.try(() => load())	end	73	54
+tests/rules/unicorn/prefer-promise-try/cases.ts:74:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3124	3163	Promise.try(() => load())	end	74	40
+tests/rules/unicorn/prefer-promise-try/cases.ts:75:2	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3180	3221	Promise.try(() => load())	end	75	41
+tests/rules/unicorn/prefer-promise-try/cases.ts:76:16	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3253	3292	Promise.try(() => load())	end	76	55
+tests/rules/unicorn/prefer-promise-try/cases.ts:78:23	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3336	3377	 Promise.try(() => load())	end	78	62
+tests/rules/unicorn/prefer-promise-try/cases.ts:79:20	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3397	3438	 Promise.try(() => load())	end	79	59
+tests/rules/unicorn/prefer-promise-try/cases.ts:80:9	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3448	3487	Promise.try(() => load())	end	80	48
+tests/rules/unicorn/prefer-promise-try/cases.ts:83:8	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3524	3565	 Promise.try(() => load())	end	83	47
+tests/rules/unicorn/prefer-promise-try/cases.ts:84:9	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3574	3615	 Promise.try(() => load())	end	84	48
+tests/rules/unicorn/prefer-promise-try/cases.ts:85:18	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3634	3673	Promise.try(() => load())	end	85	57
+tests/rules/unicorn/prefer-promise-try/cases.ts:86:3	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	3687	3728	Promise.try(() => load()) 	end	86	42
+tests/rules/unicorn/prefer-promise-try/cases.ts:94:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	94	33
+tests/rules/unicorn/prefer-promise-try/cases.ts:95:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	95	37
+tests/rules/unicorn/prefer-promise-try/cases.ts:96:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	96	55
+tests/rules/unicorn/prefer-promise-try/cases.ts:97:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	97	43
+tests/rules/unicorn/prefer-promise-try/cases.ts:98:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	98	38
+tests/rules/unicorn/prefer-promise-try/cases.ts:100:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	100	40
+tests/rules/unicorn/prefer-promise-try/cases.ts:101:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	101	34
+tests/rules/unicorn/prefer-promise-try/cases.ts:118:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	118	33
+tests/rules/unicorn/prefer-promise-try/cases.ts:120:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	120	39
+tests/rules/unicorn/prefer-promise-try/cases.ts:122:7	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	122	39
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:3:2	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	61	100	Promise.try(() => load())	end	3	41
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:7:2	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	133	172	Promise.try(() => load())	end	7	41
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:8:3	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	175	221	Promise.try(() => load())	end	8	47
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:9:2	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	9	30
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:11:17	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	307	346	Promise.try(() => load())	end	11	56
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:14:24	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	382	421	Promise.try(() => load())	end	14	63
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:15:33	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	465	506	 Promise.try(() => load())	end	15	72
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:16:2	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	16	30
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:17:3	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	17	42
+tests/rules/unicorn/prefer-promise-try/svelte/cases.svelte:18:9	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	605	644	Promise.try(() => load())	end	18	48
+tests/rules/unicorn/prefer-promise-try/vue/cases.vue:7:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	169	208	Promise.try(() => load())	end	7	40
+tests/rules/unicorn/prefer-promise-try/vue/cases.vue:8:30	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	239	283	Promise.try(() => load())	end	8	74
+tests/rules/unicorn/prefer-promise-try/vue/cases.vue:12:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	323	362	Promise.try(() => load())	end	12	40
+tests/rules/unicorn/prefer-promise-try/vue/cases.vue:13:4	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	fix	366	407	Promise.try(() => load())	end	13	43
+tests/rules/unicorn/prefer-promise-try/vue/cases.vue:14:1	unicorn/prefer-promise-try	prefer-promise-try	Prefer `Promise.try()` over promise-wrapping boilerplate.	end	14	29

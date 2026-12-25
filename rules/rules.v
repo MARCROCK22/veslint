@@ -1357,6 +1357,24 @@ pub const unicorn_no_loop_iterable_mutation = 'unicorn/no-loop-iterable-mutation
 pub const unicorn_no_unsafe_promise_all_settled_values = 'unicorn/no-unsafe-promise-all-settled-values'
 pub const unicorn_prefer_else_if = 'unicorn/prefer-else-if'
 pub const unicorn_no_multiple_promise_resolver_calls = 'unicorn/no-multiple-promise-resolver-calls'
+pub const unicorn_prefer_await = 'unicorn/prefer-await'
+pub const unicorn_prefer_top_level_await = 'unicorn/prefer-top-level-await'
+pub const unicorn_no_async_iterator_callback = 'unicorn/no-async-iterator-callback'
+pub const unicorn_no_async_promise_finally = 'unicorn/no-async-promise-finally'
+pub const unicorn_prefer_promise_static_methods = 'unicorn/prefer-promise-static-methods'
+pub const unicorn_prefer_promise_try = 'unicorn/prefer-promise-try'
+pub const unicorn_prefer_promise_with_resolvers = 'unicorn/prefer-promise-with-resolvers'
+pub const unicorn_prefer_then_catch = 'unicorn/prefer-then-catch'
+pub const unicorn_prefer_dispose = 'unicorn/prefer-dispose'
+pub const unicorn_no_using_resource_escape = 'unicorn/no-using-resource-escape'
+pub const unicorn_import_style = 'unicorn/import-style'
+pub const unicorn_no_barrel_files = 'unicorn/no-barrel-files'
+pub const unicorn_no_exports_in_scripts = 'unicorn/no-exports-in-scripts'
+pub const unicorn_no_useless_re_export = 'unicorn/no-useless-re-export'
+pub const unicorn_prefer_identifier_import_export_specifiers = 'unicorn/prefer-identifier-import-export-specifiers'
+pub const unicorn_prefer_global_this = 'unicorn/prefer-global-this'
+pub const unicorn_no_unnecessary_global_this = 'unicorn/no-unnecessary-global-this'
+pub const unicorn_no_optional_chaining_on_undeclared_variable = 'unicorn/no-optional-chaining-on-undeclared-variable'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1800,7 +1818,14 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_combined_guards, unicorn_require_proxy_trap_boolean_return,
 	unicorn_no_declarations_before_early_exit, unicorn_no_loop_iterable_mutation,
 	unicorn_no_unsafe_promise_all_settled_values, unicorn_prefer_else_if,
-	unicorn_no_multiple_promise_resolver_calls]
+	unicorn_no_multiple_promise_resolver_calls, unicorn_prefer_await, unicorn_prefer_top_level_await,
+	unicorn_no_async_iterator_callback, unicorn_no_async_promise_finally,
+	unicorn_prefer_promise_static_methods, unicorn_prefer_promise_try,
+	unicorn_prefer_promise_with_resolvers, unicorn_prefer_then_catch, unicorn_prefer_dispose,
+	unicorn_no_using_resource_escape, unicorn_import_style, unicorn_no_barrel_files,
+	unicorn_no_exports_in_scripts, unicorn_no_useless_re_export,
+	unicorn_prefer_identifier_import_export_specifiers, unicorn_prefer_global_this,
+	unicorn_no_unnecessary_global_this, unicorn_no_optional_chaining_on_undeclared_variable]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2173,7 +2198,11 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_no_useless_else,
 	unicorn_no_useless_continue, unicorn_prefer_continue, unicorn_prefer_early_return,
 	unicorn_require_proxy_trap_boolean_return, unicorn_no_declarations_before_early_exit,
-	unicorn_no_multiple_promise_resolver_calls]
+	unicorn_no_multiple_promise_resolver_calls, unicorn_prefer_promise_try,
+	unicorn_prefer_promise_with_resolvers, unicorn_no_using_resource_escape, unicorn_import_style,
+	unicorn_no_barrel_files, unicorn_no_exports_in_scripts, unicorn_no_useless_re_export,
+	unicorn_prefer_identifier_import_export_specifiers, unicorn_prefer_global_this,
+	unicorn_no_unnecessary_global_this, unicorn_no_optional_chaining_on_undeclared_variable]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3538,6 +3567,24 @@ pub const default_options = {
 	unicorn_no_unsafe_promise_all_settled_values:           '[]'
 	unicorn_prefer_else_if:                                 '[]'
 	unicorn_no_multiple_promise_resolver_calls:             '[]'
+	unicorn_prefer_await:                                   '[]'
+	unicorn_prefer_top_level_await:                         '[]'
+	unicorn_no_async_iterator_callback:                     '[]'
+	unicorn_no_async_promise_finally:                       '[]'
+	unicorn_prefer_promise_static_methods:                  '[]'
+	unicorn_prefer_promise_try:                             '[]'
+	unicorn_prefer_promise_with_resolvers:                  '[]'
+	unicorn_prefer_then_catch:                              '[]'
+	unicorn_prefer_dispose:                                 '[]'
+	unicorn_no_using_resource_escape:                       '[]'
+	unicorn_import_style:                                   '[{}]'
+	unicorn_no_barrel_files:                                '[]'
+	unicorn_no_exports_in_scripts:                          '[]'
+	unicorn_no_useless_re_export:                           '[]'
+	unicorn_prefer_identifier_import_export_specifiers:     '[]'
+	unicorn_prefer_global_this:                             '[]'
+	unicorn_no_unnecessary_global_this:                     '[]'
+	unicorn_no_optional_chaining_on_undeclared_variable:    '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5109,6 +5156,24 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_unsafe_promise_all_settled_values { unupas_messages }
 		unicorn_prefer_else_if { upei_messages }
 		unicorn_no_multiple_promise_resolver_calls { unmprc_messages }
+		unicorn_prefer_await { unpaw_messages }
+		unicorn_prefer_top_level_await { unptla_messages }
+		unicorn_no_async_iterator_callback { unaic_messages }
+		unicorn_no_async_promise_finally { unapf_messages }
+		unicorn_prefer_promise_static_methods { unpps_messages }
+		unicorn_prefer_promise_try { unppt_messages }
+		unicorn_prefer_promise_with_resolvers { unppwr_messages }
+		unicorn_prefer_then_catch { unptc_messages }
+		unicorn_prefer_dispose { unpdi_messages }
+		unicorn_no_using_resource_escape { unure_messages }
+		unicorn_import_style { unis_messages }
+		unicorn_no_barrel_files { unbf_messages }
+		unicorn_no_exports_in_scripts { uneis_messages }
+		unicorn_no_useless_re_export { unurx_messages }
+		unicorn_prefer_identifier_import_export_specifiers { unpii_messages }
+		unicorn_prefer_global_this { unpgt_messages }
+		unicorn_no_unnecessary_global_this { unugt_messages }
+		unicorn_no_optional_chaining_on_undeclared_variable { unocu_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9476,6 +9541,60 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_no_multiple_promise_resolver_calls {
 			return c.lint_unicorn_no_multiple_promise_resolver_calls(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_await {
+			return c.lint_unicorn_prefer_await(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_top_level_await {
+			return c.lint_unicorn_prefer_top_level_await(root, abs_path, mut stats)!
+		}
+		unicorn_no_async_iterator_callback {
+			return c.lint_unicorn_no_async_iterator_callback(root, abs_path, mut stats)!
+		}
+		unicorn_no_async_promise_finally {
+			return c.lint_unicorn_no_async_promise_finally(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_promise_static_methods {
+			return c.lint_unicorn_prefer_promise_static_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_promise_try {
+			return c.lint_unicorn_prefer_promise_try(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_promise_with_resolvers {
+			return c.lint_unicorn_prefer_promise_with_resolvers(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_then_catch {
+			return c.lint_unicorn_prefer_then_catch(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dispose {
+			return c.lint_unicorn_prefer_dispose(root, abs_path, mut stats)!
+		}
+		unicorn_no_using_resource_escape {
+			return c.lint_unicorn_no_using_resource_escape(root, abs_path, mut stats)!
+		}
+		unicorn_import_style {
+			return c.lint_unicorn_import_style(root, abs_path, mut stats)!
+		}
+		unicorn_no_barrel_files {
+			return c.lint_unicorn_no_barrel_files(root, abs_path, mut stats)!
+		}
+		unicorn_no_exports_in_scripts {
+			return c.lint_unicorn_no_exports_in_scripts(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_re_export {
+			return c.lint_unicorn_no_useless_re_export(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_identifier_import_export_specifiers {
+			return c.lint_unicorn_prefer_identifier_import_export_specifiers(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_global_this {
+			return c.lint_unicorn_prefer_global_this(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_global_this {
+			return c.lint_unicorn_no_unnecessary_global_this(root, abs_path, mut stats)!
+		}
+		unicorn_no_optional_chaining_on_undeclared_variable {
+			return c.lint_unicorn_no_optional_chaining_on_undeclared_variable(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
