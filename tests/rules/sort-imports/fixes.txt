@@ -1,0 +1,260 @@
+tests/rules/sort-imports/all-options/cases.ts:2:1	sort-imports	unexpectedSyntaxOrder	Expected 'all' syntax before 'none' syntax.	end	2	28
+tests/rules/sort-imports/all-options/cases.ts:3:13	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	59	63	a, b	end	3	14
+tests/rules/sort-imports/all-options/cases.ts:4:1	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'multiple' syntax.	end	4	29
+tests/rules/sort-imports/all-options/cases.ts:6:1	sort-imports	unexpectedSyntaxOrder	Expected 'all' syntax before 'none' syntax.	end	6	27
+tests/rules/sort-imports/all-options/cases.ts:7:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	28
+tests/rules/sort-imports/all-options/cases.ts:11:19	sort-imports	sortMembersAlphabetically	Member 'y' of the import declaration should be sorted alphabetically.	fix	319	323	y, z	end	11	20
+tests/rules/sort-imports/all-options/cases.ts:12:1	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'multiple' syntax.	end	12	27
+tests/rules/sort-imports/all-options/cases.ts:14:1	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'none' syntax.	end	14	41
+tests/rules/sort-imports/all-options/cases.ts:15:18	sort-imports	sortMembersAlphabetically	Member 'S' of the import declaration should be sorted alphabetically.	fix	453	457	S, T	end	15	19
+tests/rules/sort-imports/all-options/cases.ts:16:18	sort-imports	sortMembersAlphabetically	Member 'U' of the import declaration should be sorted alphabetically.	fix	488	505	type u, U, type V	end	16	19
+tests/rules/sort-imports/all-options/cases.ts:17:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	17	45
+tests/rules/sort-imports/all-options/cases.ts:17:26	sort-imports	sortMembersAlphabetically	Member 'k' of the import declaration should be sorted alphabetically.	fix	538	555	k, x as m, l as n	end	17	27
+tests/rules/sort-imports/all-options/cases.ts:18:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	18	55
+tests/rules/sort-imports/all-options/cases.ts:18:24	sort-imports	sortMembersAlphabetically	Member 'h' of the import declaration should be sorted alphabetically.	fix	583	612	'a string' as h, default as i	end	18	39
+tests/rules/sort-imports/all-options/cases.ts:19:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	19	52
+tests/rules/sort-imports/all-options/cases.ts:19:30	sort-imports	sortMembersAlphabetically	Member 'd1' of the import declaration should be sorted alphabetically.	end	19	32
+tests/rules/sort-imports/all-options/cases.ts:20:14	sort-imports	sortMembersAlphabetically	Member 'e1' of the import declaration should be sorted alphabetically.	end	20	16
+tests/rules/sort-imports/all-options/cases.ts:21:30	sort-imports	sortMembersAlphabetically	Member 'f1' of the import declaration should be sorted alphabetically.	end	21	32
+tests/rules/sort-imports/all-options/cases.ts:23:6	sort-imports	sortMembersAlphabetically	Member 'g1' of the import declaration should be sorted alphabetically.	end	23	8
+tests/rules/sort-imports/all-options/cases.ts:24:27	sort-imports	sortMembersAlphabetically	Member 'j1' of the import declaration should be sorted alphabetically.	fix	870	876	j1, j2	end	24	29
+tests/rules/sort-imports/all-options/cases.ts:27:2	sort-imports	sortMembersAlphabetically	Member 'r1' of the import declaration should be sorted alphabetically.	fix	926	940	r1,\n\tr2 ,\n\n\tr3	end	27	4
+tests/rules/sort-imports/all-options/cases.ts:31:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	31	44
+tests/rules/sort-imports/all-options/cases.ts:31:14	sort-imports	sortMembersAlphabetically	Member 'a1' of the import declaration should be sorted alphabetically.	fix	967	985	A1, a1, b1, B1, C1	end	31	16
+tests/rules/sort-imports/all-options/cases.ts:32:21	sort-imports	sortMembersAlphabetically	Member 'p2' of the import declaration should be sorted alphabetically.	fix	1011	1037	p1 , p2   as   p2,p3 as p3	end	32	33
+tests/rules/sort-imports/all-options/cases.ts:39:34	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	39	60
+tests/rules/sort-imports/all-options/cases.ts:39:74	sort-imports	sortMembersAlphabetically	Member 't1' of the import declaration should be sorted alphabetically.	fix	1207	1213	t1, t2	end	39	76
+tests/rules/sort-imports/all-options/cases.ts:41:14	sort-imports	sortMembersAlphabetically	Member 's1' of the import declaration should be sorted alphabetically.	fix	1270	1276	s1, s2	end	41	16
+tests/rules/sort-imports/all-options/cases.ts:42:1	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'multiple' syntax.	end	42	24
+tests/rules/sort-imports/all-options/cases.ts:42:25	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	42	47
+tests/rules/sort-imports/all-options/cases.ts:42:64	sort-imports	sortMembersAlphabetically	Member 'z1' of the import declaration should be sorted alphabetically.	fix	1376	1389	z1, É, é1, 𐐀	end	42	66
+tests/rules/sort-imports/all-options/cases.ts:44:46	sort-imports	sortMembersAlphabetically	Member 'hh1' of the import declaration should be sorted alphabetically.	fix	1452	1501	aa, bb, cc, dd, ee, ff, ff1, gg, gg1, hh, hh1, ii	end	44	49
+tests/rules/sort-imports/all-options/cases.ts:45:66	sort-imports	sortMembersAlphabetically	Member 'Same' of the import declaration should be sorted alphabetically.	fix	1561	1586	Same, same, same as same2	end	45	70
+tests/rules/sort-imports/all-options/cases.ts:46:41	sort-imports	sortMembersAlphabetically	Member 'x9' of the import declaration should be sorted alphabetically.	fix	1638	1644	x9, y9	end	46	43
+tests/rules/sort-imports/all-options/cases.ts:46:61	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'multiple' syntax.	end	46	89
+tests/rules/sort-imports/cases.ts:3:13	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	59	63	a, b	end	3	14
+tests/rules/sort-imports/cases.ts:5:1	sort-imports	unexpectedSyntaxOrder	Expected 'none' syntax before 'single' syntax.	end	5	27
+tests/rules/sort-imports/cases.ts:7:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	28
+tests/rules/sort-imports/cases.ts:11:19	sort-imports	sortMembersAlphabetically	Member 'y' of the import declaration should be sorted alphabetically.	fix	319	323	y, z	end	11	20
+tests/rules/sort-imports/cases.ts:13:1	sort-imports	unexpectedSyntaxOrder	Expected 'none' syntax before 'single' syntax.	end	13	24
+tests/rules/sort-imports/cases.ts:15:1	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	15	40
+tests/rules/sort-imports/cases.ts:15:18	sort-imports	sortMembersAlphabetically	Member 'S' of the import declaration should be sorted alphabetically.	fix	453	457	S, T	end	15	19
+tests/rules/sort-imports/cases.ts:16:18	sort-imports	sortMembersAlphabetically	Member 'U' of the import declaration should be sorted alphabetically.	fix	488	505	U, type V, type u	end	16	19
+tests/rules/sort-imports/cases.ts:17:26	sort-imports	sortMembersAlphabetically	Member 'k' of the import declaration should be sorted alphabetically.	fix	538	555	k, x as m, l as n	end	17	27
+tests/rules/sort-imports/cases.ts:18:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	18	55
+tests/rules/sort-imports/cases.ts:18:24	sort-imports	sortMembersAlphabetically	Member 'h' of the import declaration should be sorted alphabetically.	fix	583	612	'a string' as h, default as i	end	18	39
+tests/rules/sort-imports/cases.ts:19:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	19	52
+tests/rules/sort-imports/cases.ts:19:30	sort-imports	sortMembersAlphabetically	Member 'd1' of the import declaration should be sorted alphabetically.	end	19	32
+tests/rules/sort-imports/cases.ts:20:14	sort-imports	sortMembersAlphabetically	Member 'e1' of the import declaration should be sorted alphabetically.	end	20	16
+tests/rules/sort-imports/cases.ts:21:30	sort-imports	sortMembersAlphabetically	Member 'f1' of the import declaration should be sorted alphabetically.	end	21	32
+tests/rules/sort-imports/cases.ts:23:6	sort-imports	sortMembersAlphabetically	Member 'g1' of the import declaration should be sorted alphabetically.	end	23	8
+tests/rules/sort-imports/cases.ts:24:27	sort-imports	sortMembersAlphabetically	Member 'j1' of the import declaration should be sorted alphabetically.	fix	870	876	j1, j2	end	24	29
+tests/rules/sort-imports/cases.ts:27:2	sort-imports	sortMembersAlphabetically	Member 'r1' of the import declaration should be sorted alphabetically.	fix	926	940	r1,\n\tr2 ,\n\n\tr3	end	27	4
+tests/rules/sort-imports/cases.ts:31:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	31	44
+tests/rules/sort-imports/cases.ts:31:18	sort-imports	sortMembersAlphabetically	Member 'C1' of the import declaration should be sorted alphabetically.	fix	967	985	A1, B1, C1, a1, b1	end	31	20
+tests/rules/sort-imports/cases.ts:32:21	sort-imports	sortMembersAlphabetically	Member 'p2' of the import declaration should be sorted alphabetically.	fix	1011	1037	p1 , p2   as   p2,p3 as p3	end	32	33
+tests/rules/sort-imports/cases.ts:37:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	37	27
+tests/rules/sort-imports/cases.ts:39:34	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	39	60
+tests/rules/sort-imports/cases.ts:39:61	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	39	104
+tests/rules/sort-imports/cases.ts:39:74	sort-imports	sortMembersAlphabetically	Member 't1' of the import declaration should be sorted alphabetically.	fix	1207	1213	t1, t2	end	39	76
+tests/rules/sort-imports/cases.ts:41:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	41	59
+tests/rules/sort-imports/cases.ts:41:14	sort-imports	sortMembersAlphabetically	Member 's1' of the import declaration should be sorted alphabetically.	fix	1270	1276	s1, s2	end	41	16
+tests/rules/sort-imports/cases.ts:42:25	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	42	47
+tests/rules/sort-imports/cases.ts:42:48	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	42	88
+tests/rules/sort-imports/cases.ts:42:64	sort-imports	sortMembersAlphabetically	Member 'z1' of the import declaration should be sorted alphabetically.	fix	1376	1389	z1, É, é1, 𐐀	end	42	66
+tests/rules/sort-imports/cases.ts:44:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	44	74
+tests/rules/sort-imports/cases.ts:44:46	sort-imports	sortMembersAlphabetically	Member 'hh1' of the import declaration should be sorted alphabetically.	fix	1452	1501	aa, bb, cc, dd, ee, ff, ff1, gg, gg1, hh, hh1, ii	end	44	49
+tests/rules/sort-imports/cases.ts:45:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	45	35
+tests/rules/sort-imports/cases.ts:45:17	sort-imports	sortMembersAlphabetically	Member 'K3' of the import declaration should be sorted alphabetically.	fix	1526	1535	K, K3, k2	end	45	19
+tests/rules/sort-imports/cases.ts:45:66	sort-imports	sortMembersAlphabetically	Member 'Same' of the import declaration should be sorted alphabetically.	fix	1561	1586	Same, same, same as same2	end	45	70
+tests/rules/sort-imports/cases.ts:46:41	sort-imports	sortMembersAlphabetically	Member 'x9' of the import declaration should be sorted alphabetically.	fix	1638	1644	x9, y9	end	46	43
+tests/rules/sort-imports/crlf/cases.ts:4:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	4	19
+tests/rules/sort-imports/crlf/cases.ts:5:1	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	8	12
+tests/rules/sort-imports/crlf/cases.ts:7:2	sort-imports	sortMembersAlphabetically	Member 'c' of the import declaration should be sorted alphabetically.	fix	73	79	c,\r\n\td	end	7	3
+tests/rules/sort-imports/declarations-only/cases.ts:5:1	sort-imports	unexpectedSyntaxOrder	Expected 'none' syntax before 'single' syntax.	end	5	27
+tests/rules/sort-imports/declarations-only/cases.ts:7:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	28
+tests/rules/sort-imports/declarations-only/cases.ts:13:1	sort-imports	unexpectedSyntaxOrder	Expected 'none' syntax before 'single' syntax.	end	13	24
+tests/rules/sort-imports/declarations-only/cases.ts:15:1	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	15	40
+tests/rules/sort-imports/declarations-only/cases.ts:18:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	18	55
+tests/rules/sort-imports/declarations-only/cases.ts:19:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	19	52
+tests/rules/sort-imports/declarations-only/cases.ts:31:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	31	44
+tests/rules/sort-imports/declarations-only/cases.ts:37:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	37	27
+tests/rules/sort-imports/declarations-only/cases.ts:39:34	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	39	60
+tests/rules/sort-imports/declarations-only/cases.ts:39:61	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	39	104
+tests/rules/sort-imports/declarations-only/cases.ts:41:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	41	59
+tests/rules/sort-imports/declarations-only/cases.ts:42:25	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	42	47
+tests/rules/sort-imports/declarations-only/cases.ts:42:48	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	42	88
+tests/rules/sort-imports/declarations-only/cases.ts:44:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	44	74
+tests/rules/sort-imports/declarations-only/cases.ts:45:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	45	35
+tests/rules/sort-imports/ignore-case/cases.ts:3:13	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	59	63	a, b	end	3	14
+tests/rules/sort-imports/ignore-case/cases.ts:5:1	sort-imports	unexpectedSyntaxOrder	Expected 'none' syntax before 'single' syntax.	end	5	27
+tests/rules/sort-imports/ignore-case/cases.ts:7:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	28
+tests/rules/sort-imports/ignore-case/cases.ts:11:19	sort-imports	sortMembersAlphabetically	Member 'y' of the import declaration should be sorted alphabetically.	fix	319	323	y, z	end	11	20
+tests/rules/sort-imports/ignore-case/cases.ts:13:1	sort-imports	unexpectedSyntaxOrder	Expected 'none' syntax before 'single' syntax.	end	13	24
+tests/rules/sort-imports/ignore-case/cases.ts:15:1	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	15	40
+tests/rules/sort-imports/ignore-case/cases.ts:15:18	sort-imports	sortMembersAlphabetically	Member 'S' of the import declaration should be sorted alphabetically.	fix	453	457	S, T	end	15	19
+tests/rules/sort-imports/ignore-case/cases.ts:16:18	sort-imports	sortMembersAlphabetically	Member 'U' of the import declaration should be sorted alphabetically.	fix	488	505	type u, U, type V	end	16	19
+tests/rules/sort-imports/ignore-case/cases.ts:17:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	17	45
+tests/rules/sort-imports/ignore-case/cases.ts:17:26	sort-imports	sortMembersAlphabetically	Member 'k' of the import declaration should be sorted alphabetically.	fix	538	555	k, x as m, l as n	end	17	27
+tests/rules/sort-imports/ignore-case/cases.ts:18:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	18	55
+tests/rules/sort-imports/ignore-case/cases.ts:18:24	sort-imports	sortMembersAlphabetically	Member 'h' of the import declaration should be sorted alphabetically.	fix	583	612	'a string' as h, default as i	end	18	39
+tests/rules/sort-imports/ignore-case/cases.ts:19:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	19	52
+tests/rules/sort-imports/ignore-case/cases.ts:19:30	sort-imports	sortMembersAlphabetically	Member 'd1' of the import declaration should be sorted alphabetically.	end	19	32
+tests/rules/sort-imports/ignore-case/cases.ts:20:14	sort-imports	sortMembersAlphabetically	Member 'e1' of the import declaration should be sorted alphabetically.	end	20	16
+tests/rules/sort-imports/ignore-case/cases.ts:21:30	sort-imports	sortMembersAlphabetically	Member 'f1' of the import declaration should be sorted alphabetically.	end	21	32
+tests/rules/sort-imports/ignore-case/cases.ts:23:6	sort-imports	sortMembersAlphabetically	Member 'g1' of the import declaration should be sorted alphabetically.	end	23	8
+tests/rules/sort-imports/ignore-case/cases.ts:24:27	sort-imports	sortMembersAlphabetically	Member 'j1' of the import declaration should be sorted alphabetically.	fix	870	876	j1, j2	end	24	29
+tests/rules/sort-imports/ignore-case/cases.ts:27:2	sort-imports	sortMembersAlphabetically	Member 'r1' of the import declaration should be sorted alphabetically.	fix	926	940	r1,\n\tr2 ,\n\n\tr3	end	27	4
+tests/rules/sort-imports/ignore-case/cases.ts:31:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	31	44
+tests/rules/sort-imports/ignore-case/cases.ts:31:14	sort-imports	sortMembersAlphabetically	Member 'a1' of the import declaration should be sorted alphabetically.	fix	967	985	A1, a1, b1, B1, C1	end	31	16
+tests/rules/sort-imports/ignore-case/cases.ts:32:21	sort-imports	sortMembersAlphabetically	Member 'p2' of the import declaration should be sorted alphabetically.	fix	1011	1037	p1 , p2   as   p2,p3 as p3	end	32	33
+tests/rules/sort-imports/ignore-case/cases.ts:37:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	37	27
+tests/rules/sort-imports/ignore-case/cases.ts:39:34	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	39	60
+tests/rules/sort-imports/ignore-case/cases.ts:39:61	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	39	104
+tests/rules/sort-imports/ignore-case/cases.ts:39:74	sort-imports	sortMembersAlphabetically	Member 't1' of the import declaration should be sorted alphabetically.	fix	1207	1213	t1, t2	end	39	76
+tests/rules/sort-imports/ignore-case/cases.ts:41:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	41	59
+tests/rules/sort-imports/ignore-case/cases.ts:41:14	sort-imports	sortMembersAlphabetically	Member 's1' of the import declaration should be sorted alphabetically.	fix	1270	1276	s1, s2	end	41	16
+tests/rules/sort-imports/ignore-case/cases.ts:42:25	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	42	47
+tests/rules/sort-imports/ignore-case/cases.ts:42:48	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	42	88
+tests/rules/sort-imports/ignore-case/cases.ts:42:64	sort-imports	sortMembersAlphabetically	Member 'z1' of the import declaration should be sorted alphabetically.	fix	1376	1389	z1, É, é1, 𐐀	end	42	66
+tests/rules/sort-imports/ignore-case/cases.ts:44:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	44	74
+tests/rules/sort-imports/ignore-case/cases.ts:44:46	sort-imports	sortMembersAlphabetically	Member 'hh1' of the import declaration should be sorted alphabetically.	fix	1452	1501	aa, bb, cc, dd, ee, ff, ff1, gg, gg1, hh, hh1, ii	end	44	49
+tests/rules/sort-imports/ignore-case/cases.ts:45:66	sort-imports	sortMembersAlphabetically	Member 'Same' of the import declaration should be sorted alphabetically.	fix	1561	1586	Same, same, same as same2	end	45	70
+tests/rules/sort-imports/ignore-case/cases.ts:46:41	sort-imports	sortMembersAlphabetically	Member 'x9' of the import declaration should be sorted alphabetically.	fix	1638	1644	x9, y9	end	46	43
+tests/rules/sort-imports/jsx/cases.tsx:1:13	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	9	13	a, b	end	1	14
+tests/rules/sort-imports/jsx/cases.tsx:2:28	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	2	56
+tests/rules/sort-imports/members-only/cases.ts:3:13	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	59	63	a, b	end	3	14
+tests/rules/sort-imports/members-only/cases.ts:11:19	sort-imports	sortMembersAlphabetically	Member 'y' of the import declaration should be sorted alphabetically.	fix	319	323	y, z	end	11	20
+tests/rules/sort-imports/members-only/cases.ts:15:18	sort-imports	sortMembersAlphabetically	Member 'S' of the import declaration should be sorted alphabetically.	fix	453	457	S, T	end	15	19
+tests/rules/sort-imports/members-only/cases.ts:16:18	sort-imports	sortMembersAlphabetically	Member 'U' of the import declaration should be sorted alphabetically.	fix	488	505	U, type V, type u	end	16	19
+tests/rules/sort-imports/members-only/cases.ts:17:26	sort-imports	sortMembersAlphabetically	Member 'k' of the import declaration should be sorted alphabetically.	fix	538	555	k, x as m, l as n	end	17	27
+tests/rules/sort-imports/members-only/cases.ts:18:24	sort-imports	sortMembersAlphabetically	Member 'h' of the import declaration should be sorted alphabetically.	fix	583	612	'a string' as h, default as i	end	18	39
+tests/rules/sort-imports/members-only/cases.ts:19:30	sort-imports	sortMembersAlphabetically	Member 'd1' of the import declaration should be sorted alphabetically.	end	19	32
+tests/rules/sort-imports/members-only/cases.ts:20:14	sort-imports	sortMembersAlphabetically	Member 'e1' of the import declaration should be sorted alphabetically.	end	20	16
+tests/rules/sort-imports/members-only/cases.ts:21:30	sort-imports	sortMembersAlphabetically	Member 'f1' of the import declaration should be sorted alphabetically.	end	21	32
+tests/rules/sort-imports/members-only/cases.ts:23:6	sort-imports	sortMembersAlphabetically	Member 'g1' of the import declaration should be sorted alphabetically.	end	23	8
+tests/rules/sort-imports/members-only/cases.ts:24:27	sort-imports	sortMembersAlphabetically	Member 'j1' of the import declaration should be sorted alphabetically.	fix	870	876	j1, j2	end	24	29
+tests/rules/sort-imports/members-only/cases.ts:27:2	sort-imports	sortMembersAlphabetically	Member 'r1' of the import declaration should be sorted alphabetically.	fix	926	940	r1,\n\tr2 ,\n\n\tr3	end	27	4
+tests/rules/sort-imports/members-only/cases.ts:31:18	sort-imports	sortMembersAlphabetically	Member 'C1' of the import declaration should be sorted alphabetically.	fix	967	985	A1, B1, C1, a1, b1	end	31	20
+tests/rules/sort-imports/members-only/cases.ts:32:21	sort-imports	sortMembersAlphabetically	Member 'p2' of the import declaration should be sorted alphabetically.	fix	1011	1037	p1 , p2   as   p2,p3 as p3	end	32	33
+tests/rules/sort-imports/members-only/cases.ts:39:74	sort-imports	sortMembersAlphabetically	Member 't1' of the import declaration should be sorted alphabetically.	fix	1207	1213	t1, t2	end	39	76
+tests/rules/sort-imports/members-only/cases.ts:41:14	sort-imports	sortMembersAlphabetically	Member 's1' of the import declaration should be sorted alphabetically.	fix	1270	1276	s1, s2	end	41	16
+tests/rules/sort-imports/members-only/cases.ts:42:64	sort-imports	sortMembersAlphabetically	Member 'z1' of the import declaration should be sorted alphabetically.	fix	1376	1389	z1, É, é1, 𐐀	end	42	66
+tests/rules/sort-imports/members-only/cases.ts:44:46	sort-imports	sortMembersAlphabetically	Member 'hh1' of the import declaration should be sorted alphabetically.	fix	1452	1501	aa, bb, cc, dd, ee, ff, ff1, gg, gg1, hh, hh1, ii	end	44	49
+tests/rules/sort-imports/members-only/cases.ts:45:17	sort-imports	sortMembersAlphabetically	Member 'K3' of the import declaration should be sorted alphabetically.	fix	1526	1535	K, K3, k2	end	45	19
+tests/rules/sort-imports/members-only/cases.ts:45:66	sort-imports	sortMembersAlphabetically	Member 'Same' of the import declaration should be sorted alphabetically.	fix	1561	1586	Same, same, same as same2	end	45	70
+tests/rules/sort-imports/members-only/cases.ts:46:41	sort-imports	sortMembersAlphabetically	Member 'x9' of the import declaration should be sorted alphabetically.	fix	1638	1644	x9, y9	end	46	43
+tests/rules/sort-imports/separated-groups/cases.ts:3:13	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	59	63	a, b	end	3	14
+tests/rules/sort-imports/separated-groups/cases.ts:5:1	sort-imports	unexpectedSyntaxOrder	Expected 'none' syntax before 'single' syntax.	end	5	27
+tests/rules/sort-imports/separated-groups/cases.ts:7:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	28
+tests/rules/sort-imports/separated-groups/cases.ts:11:19	sort-imports	sortMembersAlphabetically	Member 'y' of the import declaration should be sorted alphabetically.	fix	319	323	y, z	end	11	20
+tests/rules/sort-imports/separated-groups/cases.ts:13:1	sort-imports	unexpectedSyntaxOrder	Expected 'none' syntax before 'single' syntax.	end	13	24
+tests/rules/sort-imports/separated-groups/cases.ts:15:1	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	15	40
+tests/rules/sort-imports/separated-groups/cases.ts:15:18	sort-imports	sortMembersAlphabetically	Member 'S' of the import declaration should be sorted alphabetically.	fix	453	457	S, T	end	15	19
+tests/rules/sort-imports/separated-groups/cases.ts:16:18	sort-imports	sortMembersAlphabetically	Member 'U' of the import declaration should be sorted alphabetically.	fix	488	505	U, type V, type u	end	16	19
+tests/rules/sort-imports/separated-groups/cases.ts:17:26	sort-imports	sortMembersAlphabetically	Member 'k' of the import declaration should be sorted alphabetically.	fix	538	555	k, x as m, l as n	end	17	27
+tests/rules/sort-imports/separated-groups/cases.ts:18:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	18	55
+tests/rules/sort-imports/separated-groups/cases.ts:18:24	sort-imports	sortMembersAlphabetically	Member 'h' of the import declaration should be sorted alphabetically.	fix	583	612	'a string' as h, default as i	end	18	39
+tests/rules/sort-imports/separated-groups/cases.ts:19:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	19	52
+tests/rules/sort-imports/separated-groups/cases.ts:19:30	sort-imports	sortMembersAlphabetically	Member 'd1' of the import declaration should be sorted alphabetically.	end	19	32
+tests/rules/sort-imports/separated-groups/cases.ts:20:14	sort-imports	sortMembersAlphabetically	Member 'e1' of the import declaration should be sorted alphabetically.	end	20	16
+tests/rules/sort-imports/separated-groups/cases.ts:21:30	sort-imports	sortMembersAlphabetically	Member 'f1' of the import declaration should be sorted alphabetically.	end	21	32
+tests/rules/sort-imports/separated-groups/cases.ts:23:6	sort-imports	sortMembersAlphabetically	Member 'g1' of the import declaration should be sorted alphabetically.	end	23	8
+tests/rules/sort-imports/separated-groups/cases.ts:24:27	sort-imports	sortMembersAlphabetically	Member 'j1' of the import declaration should be sorted alphabetically.	fix	870	876	j1, j2	end	24	29
+tests/rules/sort-imports/separated-groups/cases.ts:27:2	sort-imports	sortMembersAlphabetically	Member 'r1' of the import declaration should be sorted alphabetically.	fix	926	940	r1,\n\tr2 ,\n\n\tr3	end	27	4
+tests/rules/sort-imports/separated-groups/cases.ts:31:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	31	44
+tests/rules/sort-imports/separated-groups/cases.ts:31:18	sort-imports	sortMembersAlphabetically	Member 'C1' of the import declaration should be sorted alphabetically.	fix	967	985	A1, B1, C1, a1, b1	end	31	20
+tests/rules/sort-imports/separated-groups/cases.ts:32:21	sort-imports	sortMembersAlphabetically	Member 'p2' of the import declaration should be sorted alphabetically.	fix	1011	1037	p1 , p2   as   p2,p3 as p3	end	32	33
+tests/rules/sort-imports/separated-groups/cases.ts:39:34	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	39	60
+tests/rules/sort-imports/separated-groups/cases.ts:39:61	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	39	104
+tests/rules/sort-imports/separated-groups/cases.ts:39:74	sort-imports	sortMembersAlphabetically	Member 't1' of the import declaration should be sorted alphabetically.	fix	1207	1213	t1, t2	end	39	76
+tests/rules/sort-imports/separated-groups/cases.ts:41:14	sort-imports	sortMembersAlphabetically	Member 's1' of the import declaration should be sorted alphabetically.	fix	1270	1276	s1, s2	end	41	16
+tests/rules/sort-imports/separated-groups/cases.ts:42:25	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	42	47
+tests/rules/sort-imports/separated-groups/cases.ts:42:48	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	42	88
+tests/rules/sort-imports/separated-groups/cases.ts:42:64	sort-imports	sortMembersAlphabetically	Member 'z1' of the import declaration should be sorted alphabetically.	fix	1376	1389	z1, É, é1, 𐐀	end	42	66
+tests/rules/sort-imports/separated-groups/cases.ts:44:46	sort-imports	sortMembersAlphabetically	Member 'hh1' of the import declaration should be sorted alphabetically.	fix	1452	1501	aa, bb, cc, dd, ee, ff, ff1, gg, gg1, hh, hh1, ii	end	44	49
+tests/rules/sort-imports/separated-groups/cases.ts:45:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	45	35
+tests/rules/sort-imports/separated-groups/cases.ts:45:17	sort-imports	sortMembersAlphabetically	Member 'K3' of the import declaration should be sorted alphabetically.	fix	1526	1535	K, K3, k2	end	45	19
+tests/rules/sort-imports/separated-groups/cases.ts:45:66	sort-imports	sortMembersAlphabetically	Member 'Same' of the import declaration should be sorted alphabetically.	fix	1561	1586	Same, same, same as same2	end	45	70
+tests/rules/sort-imports/separated-groups/cases.ts:46:41	sort-imports	sortMembersAlphabetically	Member 'x9' of the import declaration should be sorted alphabetically.	fix	1638	1644	x9, y9	end	46	43
+tests/rules/sort-imports/separators/cases.ts:13:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	13	19
+tests/rules/sort-imports/svelte-crlf/cases.svelte:5:16	sort-imports	sortMembersAlphabetically	Member 'y_y' of the import declaration should be sorted alphabetically.	fix	333	341	y_y, z_z	end	5	19
+tests/rules/sort-imports/svelte-crlf/cases.svelte:6:2	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	6	20
+tests/rules/sort-imports/svelte-crlf/cases.svelte:6:30	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	6	55
+tests/rules/sort-imports/svelte-crlf/cases.svelte:6:42	sort-imports	sortMembersAlphabetically	Member 'v' of the import declaration should be sorted alphabetically.	fix	427	431	v, w	end	6	43
+tests/rules/sort-imports/svelte-crlf/cases.svelte:16:21	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	16	46
+tests/rules/sort-imports/svelte-crlf/cases.svelte:16:33	sort-imports	sortMembersAlphabetically	Member 't' of the import declaration should be sorted alphabetically.	fix	931	935	t, u	end	16	34
+tests/rules/sort-imports/svelte-groups/cases.svelte:2:14	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	36	40	a, b	end	2	15
+tests/rules/sort-imports/svelte-groups/cases.svelte:8:2	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	8	55
+tests/rules/sort-imports/svelte-groups/cases.svelte:8:14	sort-imports	sortMembersAlphabetically	Member 'c' of the import declaration should be sorted alphabetically.	end	8	15
+tests/rules/sort-imports/svelte-groups/cases.svelte:9:14	sort-imports	sortMembersAlphabetically	Member 'f' of the import declaration should be sorted alphabetically.	fix	188	192	f, g	end	9	15
+tests/rules/sort-imports/svelte-template-first/cases.svelte:5:16	sort-imports	sortMembersAlphabetically	Member 'y_y' of the import declaration should be sorted alphabetically.	fix	329	337	y_y, z_z	end	5	19
+tests/rules/sort-imports/svelte-template-first/cases.svelte:6:2	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	6	20
+tests/rules/sort-imports/svelte-template-first/cases.svelte:6:30	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	6	55
+tests/rules/sort-imports/svelte-template-first/cases.svelte:6:42	sort-imports	sortMembersAlphabetically	Member 'v' of the import declaration should be sorted alphabetically.	fix	422	426	v, w	end	6	43
+tests/rules/sort-imports/svelte-template-first/cases.svelte:16:21	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	16	46
+tests/rules/sort-imports/svelte-template-first/cases.svelte:16:33	sort-imports	sortMembersAlphabetically	Member 't' of the import declaration should be sorted alphabetically.	fix	916	920	t, u	end	16	34
+tests/rules/sort-imports/svelte/cases.svelte:2:14	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	36	40	a, b	end	2	15
+tests/rules/sort-imports/svelte/cases.svelte:7:2	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	20
+tests/rules/sort-imports/svelte/cases.svelte:8:2	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	8	55
+tests/rules/sort-imports/svelte/cases.svelte:8:14	sort-imports	sortMembersAlphabetically	Member 'c' of the import declaration should be sorted alphabetically.	end	8	15
+tests/rules/sort-imports/svelte/cases.svelte:9:14	sort-imports	sortMembersAlphabetically	Member 'f' of the import declaration should be sorted alphabetically.	fix	188	192	f, g	end	9	15
+tests/rules/sort-imports/syntax-order/cases.ts:2:1	sort-imports	unexpectedSyntaxOrder	Expected 'all' syntax before 'none' syntax.	end	2	28
+tests/rules/sort-imports/syntax-order/cases.ts:3:1	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'all' syntax.	end	3	33
+tests/rules/sort-imports/syntax-order/cases.ts:3:13	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	59	63	a, b	end	3	14
+tests/rules/sort-imports/syntax-order/cases.ts:4:1	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'multiple' syntax.	end	4	29
+tests/rules/sort-imports/syntax-order/cases.ts:6:1	sort-imports	unexpectedSyntaxOrder	Expected 'all' syntax before 'none' syntax.	end	6	27
+tests/rules/sort-imports/syntax-order/cases.ts:7:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	28
+tests/rules/sort-imports/syntax-order/cases.ts:9:1	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'all' syntax.	end	9	35
+tests/rules/sort-imports/syntax-order/cases.ts:11:19	sort-imports	sortMembersAlphabetically	Member 'y' of the import declaration should be sorted alphabetically.	fix	319	323	y, z	end	11	20
+tests/rules/sort-imports/syntax-order/cases.ts:12:1	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'multiple' syntax.	end	12	27
+tests/rules/sort-imports/syntax-order/cases.ts:14:1	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'none' syntax.	end	14	41
+tests/rules/sort-imports/syntax-order/cases.ts:15:18	sort-imports	sortMembersAlphabetically	Member 'S' of the import declaration should be sorted alphabetically.	fix	453	457	S, T	end	15	19
+tests/rules/sort-imports/syntax-order/cases.ts:16:18	sort-imports	sortMembersAlphabetically	Member 'U' of the import declaration should be sorted alphabetically.	fix	488	505	U, type V, type u	end	16	19
+tests/rules/sort-imports/syntax-order/cases.ts:17:26	sort-imports	sortMembersAlphabetically	Member 'k' of the import declaration should be sorted alphabetically.	fix	538	555	k, x as m, l as n	end	17	27
+tests/rules/sort-imports/syntax-order/cases.ts:18:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	18	55
+tests/rules/sort-imports/syntax-order/cases.ts:18:24	sort-imports	sortMembersAlphabetically	Member 'h' of the import declaration should be sorted alphabetically.	fix	583	612	'a string' as h, default as i	end	18	39
+tests/rules/sort-imports/syntax-order/cases.ts:19:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	19	52
+tests/rules/sort-imports/syntax-order/cases.ts:19:30	sort-imports	sortMembersAlphabetically	Member 'd1' of the import declaration should be sorted alphabetically.	end	19	32
+tests/rules/sort-imports/syntax-order/cases.ts:20:14	sort-imports	sortMembersAlphabetically	Member 'e1' of the import declaration should be sorted alphabetically.	end	20	16
+tests/rules/sort-imports/syntax-order/cases.ts:21:30	sort-imports	sortMembersAlphabetically	Member 'f1' of the import declaration should be sorted alphabetically.	end	21	32
+tests/rules/sort-imports/syntax-order/cases.ts:23:6	sort-imports	sortMembersAlphabetically	Member 'g1' of the import declaration should be sorted alphabetically.	end	23	8
+tests/rules/sort-imports/syntax-order/cases.ts:24:27	sort-imports	sortMembersAlphabetically	Member 'j1' of the import declaration should be sorted alphabetically.	fix	870	876	j1, j2	end	24	29
+tests/rules/sort-imports/syntax-order/cases.ts:27:2	sort-imports	sortMembersAlphabetically	Member 'r1' of the import declaration should be sorted alphabetically.	fix	926	940	r1,\n\tr2 ,\n\n\tr3	end	27	4
+tests/rules/sort-imports/syntax-order/cases.ts:31:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	31	44
+tests/rules/sort-imports/syntax-order/cases.ts:31:18	sort-imports	sortMembersAlphabetically	Member 'C1' of the import declaration should be sorted alphabetically.	fix	967	985	A1, B1, C1, a1, b1	end	31	20
+tests/rules/sort-imports/syntax-order/cases.ts:32:21	sort-imports	sortMembersAlphabetically	Member 'p2' of the import declaration should be sorted alphabetically.	fix	1011	1037	p1 , p2   as   p2,p3 as p3	end	32	33
+tests/rules/sort-imports/syntax-order/cases.ts:34:1	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'multiple' syntax.	end	34	40
+tests/rules/sort-imports/syntax-order/cases.ts:37:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	37	27
+tests/rules/sort-imports/syntax-order/cases.ts:39:34	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	39	60
+tests/rules/sort-imports/syntax-order/cases.ts:39:74	sort-imports	sortMembersAlphabetically	Member 't1' of the import declaration should be sorted alphabetically.	fix	1207	1213	t1, t2	end	39	76
+tests/rules/sort-imports/syntax-order/cases.ts:41:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	41	59
+tests/rules/sort-imports/syntax-order/cases.ts:41:14	sort-imports	sortMembersAlphabetically	Member 's1' of the import declaration should be sorted alphabetically.	fix	1270	1276	s1, s2	end	41	16
+tests/rules/sort-imports/syntax-order/cases.ts:42:1	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'multiple' syntax.	end	42	24
+tests/rules/sort-imports/syntax-order/cases.ts:42:25	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	42	47
+tests/rules/sort-imports/syntax-order/cases.ts:42:64	sort-imports	sortMembersAlphabetically	Member 'z1' of the import declaration should be sorted alphabetically.	fix	1376	1389	z1, É, é1, 𐐀	end	42	66
+tests/rules/sort-imports/syntax-order/cases.ts:44:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	44	74
+tests/rules/sort-imports/syntax-order/cases.ts:44:46	sort-imports	sortMembersAlphabetically	Member 'hh1' of the import declaration should be sorted alphabetically.	fix	1452	1501	aa, bb, cc, dd, ee, ff, ff1, gg, gg1, hh, hh1, ii	end	44	49
+tests/rules/sort-imports/syntax-order/cases.ts:45:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	45	35
+tests/rules/sort-imports/syntax-order/cases.ts:45:17	sort-imports	sortMembersAlphabetically	Member 'K3' of the import declaration should be sorted alphabetically.	fix	1526	1535	K, K3, k2	end	45	19
+tests/rules/sort-imports/syntax-order/cases.ts:45:66	sort-imports	sortMembersAlphabetically	Member 'Same' of the import declaration should be sorted alphabetically.	fix	1561	1586	Same, same, same as same2	end	45	70
+tests/rules/sort-imports/syntax-order/cases.ts:46:41	sort-imports	sortMembersAlphabetically	Member 'x9' of the import declaration should be sorted alphabetically.	fix	1638	1644	x9, y9	end	46	43
+tests/rules/sort-imports/syntax-order/cases.ts:46:61	sort-imports	unexpectedSyntaxOrder	Expected 'single' syntax before 'multiple' syntax.	end	46	89
+tests/rules/sort-imports/vue-crlf/cases.vue:6:15	sort-imports	sortMembersAlphabetically	Member 'y_y' of the import declaration should be sorted alphabetically.	fix	115	123	y_y, z_z	end	6	18
+tests/rules/sort-imports/vue-crlf/cases.vue:7:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	19
+tests/rules/sort-imports/vue-crlf/cases.vue:7:29	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	7	54
+tests/rules/sort-imports/vue-crlf/cases.vue:7:41	sort-imports	sortMembersAlphabetically	Member 'v' of the import declaration should be sorted alphabetically.	fix	208	212	v, w	end	7	42
+tests/rules/sort-imports/vue-crlf/cases.vue:15:20	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	15	45
+tests/rules/sort-imports/vue-crlf/cases.vue:15:32	sort-imports	sortMembersAlphabetically	Member 't' of the import declaration should be sorted alphabetically.	fix	563	567	t, u	end	15	33
+tests/rules/sort-imports/vue-separators/cases.vue:10:58	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	10	76
+tests/rules/sort-imports/vue-separators/cases.vue:10:78	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	10	96
+tests/rules/sort-imports/vue-template-first/cases.vue:6:15	sort-imports	sortMembersAlphabetically	Member 'y_y' of the import declaration should be sorted alphabetically.	fix	110	118	y_y, z_z	end	6	18
+tests/rules/sort-imports/vue-template-first/cases.vue:7:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	7	19
+tests/rules/sort-imports/vue-template-first/cases.vue:7:29	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	7	54
+tests/rules/sort-imports/vue-template-first/cases.vue:7:41	sort-imports	sortMembersAlphabetically	Member 'v' of the import declaration should be sorted alphabetically.	fix	202	206	v, w	end	7	42
+tests/rules/sort-imports/vue-template-first/cases.vue:15:20	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	15	45
+tests/rules/sort-imports/vue-template-first/cases.vue:15:32	sort-imports	sortMembersAlphabetically	Member 't' of the import declaration should be sorted alphabetically.	fix	549	553	t, u	end	15	33
+tests/rules/sort-imports/vue/cases.vue:2:13	sort-imports	sortMembersAlphabetically	Member 'a' of the import declaration should be sorted alphabetically.	fix	28	32	a, b	end	2	14
+tests/rules/sort-imports/vue/cases.vue:8:1	sort-imports	sortImportsAlphabetically	Imports should be sorted alphabetically.	end	8	19
+tests/rules/sort-imports/vue/cases.vue:9:1	sort-imports	unexpectedSyntaxOrder	Expected 'multiple' syntax before 'single' syntax.	end	9	26
+tests/rules/sort-imports/vue/cases.vue:9:13	sort-imports	sortMembersAlphabetically	Member 'c' of the import declaration should be sorted alphabetically.	fix	147	151	c, d	end	9	14

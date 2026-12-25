@@ -1,0 +1,541 @@
+tests/rules/sort-keys/all-options/cases.ts:2:24	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'b' should be before 'a'.	end	2	25
+tests/rules/sort-keys/all-options/cases.ts:2:30	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'c' should be before 'b'.	end	2	31
+tests/rules/sort-keys/all-options/cases.ts:3:23	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'B' should be before 'a'.	end	3	24
+tests/rules/sort-keys/all-options/cases.ts:3:29	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'c' should be before 'B'.	end	3	30
+tests/rules/sort-keys/all-options/cases.ts:3:35	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'D' should be before 'c'.	end	3	36
+tests/rules/sort-keys/all-options/cases.ts:3:65	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'C' should be before 'a'.	end	3	66
+tests/rules/sort-keys/all-options/cases.ts:4:25	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '10' should be before '1'.	end	4	27
+tests/rules/sort-keys/all-options/cases.ts:4:38	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '3' should be before '2'.	end	4	41
+tests/rules/sort-keys/all-options/cases.ts:4:46	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '10' should be before '3'.	end	4	49
+tests/rules/sort-keys/all-options/cases.ts:4:77	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '1000' should be before '0.5'.	end	4	82
+tests/rules/sort-keys/all-options/cases.ts:4:108	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'a10' should be before 'a1'.	end	4	111
+tests/rules/sort-keys/all-options/cases.ts:4:141	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'a-1' should be before 'a 1'.	end	4	146
+tests/rules/sort-keys/all-options/cases.ts:4:151	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'a1b' should be before 'a-1'.	end	4	154
+tests/rules/sort-keys/all-options/cases.ts:5:44	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'é' should be before ''.	end	5	47
+tests/rules/sort-keys/all-options/cases.ts:5:66	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'É' should be before 'e'.	end	5	67
+tests/rules/sort-keys/all-options/cases.ts:5:72	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '𐐀' should be before 'É'.	end	5	74
+tests/rules/sort-keys/all-options/cases.ts:5:79	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '￿' should be before '𐐀'.	end	5	87
+tests/rules/sort-keys/all-options/cases.ts:5:123	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'Z' should be before '$'.	end	5	124
+tests/rules/sort-keys/all-options/cases.ts:8:78	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'generator' should be before 'a'.	end	8	87
+tests/rules/sort-keys/all-options/cases.ts:8:115	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'quoted' should be before 'another'.	end	8	123
+tests/rules/sort-keys/all-options/cases.ts:9:80	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'B' should be before 'a'.	end	9	81
+tests/rules/sort-keys/all-options/cases.ts:42:84	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'b' should be before 'a'.	end	42	85
+tests/rules/sort-keys/all-options/cases.ts:49:141	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'a' should be before '__proto__'.	end	49	142
+tests/rules/sort-keys/all-options/cases.ts:49:147	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'constructor' should be before 'a'.	end	49	160
+tests/rules/sort-keys/all-options/cases.ts:50:22	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'b' should be before 'a'.	end	50	23
+tests/rules/sort-keys/all-options/cases.ts:50:28	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'd' should be before 'b'.	end	50	29
+tests/rules/sort-keys/all-options/cases.ts:50:64	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'c' should be before 'a'.	end	50	65
+tests/rules/sort-keys/bom/cases.svelte:2:74	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	2	75
+tests/rules/sort-keys/cases.ts:2:57	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	2	58
+tests/rules/sort-keys/cases.ts:2:63	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	2	64
+tests/rules/sort-keys/cases.ts:3:23	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'a'.	end	3	24
+tests/rules/sort-keys/cases.ts:3:35	sort-keys	sortKeys	Expected object keys to be in ascending order. 'D' should be before 'c'.	end	3	36
+tests/rules/sort-keys/cases.ts:3:65	sort-keys	sortKeys	Expected object keys to be in ascending order. 'C' should be before 'a'.	end	3	66
+tests/rules/sort-keys/cases.ts:3:94	sort-keys	sortKeys	Expected object keys to be in ascending order. 'A' should be before 'a'.	end	3	95
+tests/rules/sort-keys/cases.ts:4:46	sort-keys	sortKeys	Expected object keys to be in ascending order. '10' should be before '3'.	end	4	49
+tests/rules/sort-keys/cases.ts:4:54	sort-keys	sortKeys	Expected object keys to be in ascending order. '1' should be before '10'.	end	4	56
+tests/rules/sort-keys/cases.ts:4:61	sort-keys	sortKeys	Expected object keys to be in ascending order. '01' should be before '1'.	end	4	65
+tests/rules/sort-keys/cases.ts:4:70	sort-keys	sortKeys	Expected object keys to be in ascending order. '0.5' should be before '01'.	end	4	72
+tests/rules/sort-keys/cases.ts:4:123	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a02' should be before 'a2'.	end	4	126
+tests/rules/sort-keys/cases.ts:4:131	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a 1' should be before 'a02'.	end	4	136
+tests/rules/sort-keys/cases.ts:4:159	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a1a' should be before 'a1b'.	end	4	162
+tests/rules/sort-keys/cases.ts:5:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a b' should be before 'b-c'.	end	5	32
+tests/rules/sort-keys/cases.ts:5:37	sort-keys	sortKeys	Expected object keys to be in ascending order. '' should be before 'a b'.	end	5	39
+tests/rules/sort-keys/cases.ts:5:52	sort-keys	sortKeys	Expected object keys to be in ascending order. 'z' should be before 'é'.	end	5	53
+tests/rules/sort-keys/cases.ts:5:58	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'z'.	end	5	61
+tests/rules/sort-keys/cases.ts:5:92	sort-keys	sortKeys	Expected object keys to be in ascending order. '😀' should be before '￿'.	end	5	103
+tests/rules/sort-keys/cases.ts:5:109	sort-keys	sortKeys	Expected object keys to be in ascending order. '_' should be before '😀'.	end	5	110
+tests/rules/sort-keys/cases.ts:5:116	sort-keys	sortKeys	Expected object keys to be in ascending order. '$' should be before '_'.	end	5	117
+tests/rules/sort-keys/cases.ts:5:130	sort-keys	sortKeys	Expected object keys to be in ascending order. '#' should be before 'Z'.	end	5	133
+tests/rules/sort-keys/cases.ts:6:34	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	6	35
+tests/rules/sort-keys/cases.ts:6:74	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'z'.	end	6	75
+tests/rules/sort-keys/cases.ts:6:90	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	6	91
+tests/rules/sort-keys/cases.ts:6:109	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a1' should be before 'b'.	end	6	111
+tests/rules/sort-keys/cases.ts:6:154	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a0' should be before 'a1'.	end	6	156
+tests/rules/sort-keys/cases.ts:6:171	sort-keys	sortKeys	Expected object keys to be in ascending order. 'w' should be before 'x'.	end	6	172
+tests/rules/sort-keys/cases.ts:6:198	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a2' should be before 'w'.	end	6	200
+tests/rules/sort-keys/cases.ts:7:36	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	7	37
+tests/rules/sort-keys/cases.ts:7:53	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	7	54
+tests/rules/sort-keys/cases.ts:8:31	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	8	32
+tests/rules/sort-keys/cases.ts:8:69	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	8	70
+tests/rules/sort-keys/cases.ts:8:101	sort-keys	sortKeys	Expected object keys to be in ascending order. 'another' should be before 'generator'.	end	8	108
+tests/rules/sort-keys/cases.ts:8:131	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'quoted'.	end	8	132
+tests/rules/sort-keys/cases.ts:9:24	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'x'.	end	9	25
+tests/rules/sort-keys/cases.ts:9:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	9	28
+tests/rules/sort-keys/cases.ts:9:38	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	9	39
+tests/rules/sort-keys/cases.ts:9:49	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	9	50
+tests/rules/sort-keys/cases.ts:9:57	sort-keys	sortKeys	Expected object keys to be in ascending order. 'x' should be before 'y'.	end	9	58
+tests/rules/sort-keys/cases.ts:9:69	sort-keys	sortKeys	Expected object keys to be in ascending order. 'p' should be before 'q'.	end	9	70
+tests/rules/sort-keys/cases.ts:9:80	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'a'.	end	9	81
+tests/rules/sort-keys/cases.ts:9:98	sort-keys	sortKeys	Expected object keys to be in ascending order. 'm' should be before 'n'.	end	9	99
+tests/rules/sort-keys/cases.ts:12:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'd' should be before 'e'.	end	12	3
+tests/rules/sort-keys/cases.ts:14:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	14	3
+tests/rules/sort-keys/cases.ts:16:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	16	3
+tests/rules/sort-keys/cases.ts:19:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	19	3
+tests/rules/sort-keys/cases.ts:22:28	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	22	29
+tests/rules/sort-keys/cases.ts:24:4	sort-keys	sortKeys	Expected object keys to be in ascending order. 'x' should be before 'y'.	end	24	5
+tests/rules/sort-keys/cases.ts:25:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'w' should be before 'x'.	end	25	3
+tests/rules/sort-keys/cases.ts:29:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'v' should be before 'w'.	end	29	3
+tests/rules/sort-keys/cases.ts:35:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 't' should be before 'u'.	end	35	3
+tests/rules/sort-keys/cases.ts:39:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 's' should be before 't'.	end	39	3
+tests/rules/sort-keys/cases.ts:40:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'r' should be before 's'.	end	40	3
+tests/rules/sort-keys/cases.ts:42:36	sort-keys	sortKeys	Expected object keys to be in ascending order. 'f' should be before 'g'.	end	42	37
+tests/rules/sort-keys/cases.ts:42:64	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	42	65
+tests/rules/sort-keys/cases.ts:42:70	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'c'.	end	42	71
+tests/rules/sort-keys/cases.ts:43:39	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	43	40
+tests/rules/sort-keys/cases.ts:43:45	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'c'.	end	43	46
+tests/rules/sort-keys/cases.ts:44:57	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	44	58
+tests/rules/sort-keys/cases.ts:44:79	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	44	80
+tests/rules/sort-keys/cases.ts:45:30	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	45	31
+tests/rules/sort-keys/cases.ts:48:47	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'type'.	end	48	48
+tests/rules/sort-keys/cases.ts:49:23	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	49	24
+tests/rules/sort-keys/cases.ts:49:65	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	49	66
+tests/rules/sort-keys/cases.ts:49:101	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	49	102
+tests/rules/sort-keys/cases.ts:49:165	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'constructor'.	end	49	166
+tests/rules/sort-keys/cases.ts:50:34	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	50	35
+tests/rules/sort-keys/cases.ts:50:58	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	50	59
+tests/rules/sort-keys/crlf/cases.ts:6:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	6	3
+tests/rules/sort-keys/desc/cases.ts:2:24	sort-keys	sortKeys	Expected object keys to be in descending order. 'b' should be before 'a'.	end	2	25
+tests/rules/sort-keys/desc/cases.ts:2:30	sort-keys	sortKeys	Expected object keys to be in descending order. 'c' should be before 'b'.	end	2	31
+tests/rules/sort-keys/desc/cases.ts:3:29	sort-keys	sortKeys	Expected object keys to be in descending order. 'c' should be before 'B'.	end	3	30
+tests/rules/sort-keys/desc/cases.ts:3:59	sort-keys	sortKeys	Expected object keys to be in descending order. 'a' should be before 'B'.	end	3	60
+tests/rules/sort-keys/desc/cases.ts:4:25	sort-keys	sortKeys	Expected object keys to be in descending order. '10' should be before '1'.	end	4	27
+tests/rules/sort-keys/desc/cases.ts:4:32	sort-keys	sortKeys	Expected object keys to be in descending order. '2' should be before '10'.	end	4	33
+tests/rules/sort-keys/desc/cases.ts:4:38	sort-keys	sortKeys	Expected object keys to be in descending order. '3' should be before '2'.	end	4	41
+tests/rules/sort-keys/desc/cases.ts:4:77	sort-keys	sortKeys	Expected object keys to be in descending order. '1000' should be before '0.5'.	end	4	82
+tests/rules/sort-keys/desc/cases.ts:4:108	sort-keys	sortKeys	Expected object keys to be in descending order. 'a10' should be before 'a1'.	end	4	111
+tests/rules/sort-keys/desc/cases.ts:4:116	sort-keys	sortKeys	Expected object keys to be in descending order. 'a2' should be before 'a10'.	end	4	118
+tests/rules/sort-keys/desc/cases.ts:4:141	sort-keys	sortKeys	Expected object keys to be in descending order. 'a-1' should be before 'a 1'.	end	4	146
+tests/rules/sort-keys/desc/cases.ts:4:151	sort-keys	sortKeys	Expected object keys to be in descending order. 'a1b' should be before 'a-1'.	end	4	154
+tests/rules/sort-keys/desc/cases.ts:5:44	sort-keys	sortKeys	Expected object keys to be in descending order. 'é' should be before ''.	end	5	47
+tests/rules/sort-keys/desc/cases.ts:5:66	sort-keys	sortKeys	Expected object keys to be in descending order. 'É' should be before 'e'.	end	5	67
+tests/rules/sort-keys/desc/cases.ts:5:72	sort-keys	sortKeys	Expected object keys to be in descending order. '𐐀' should be before 'É'.	end	5	74
+tests/rules/sort-keys/desc/cases.ts:5:79	sort-keys	sortKeys	Expected object keys to be in descending order. '￿' should be before '𐐀'.	end	5	87
+tests/rules/sort-keys/desc/cases.ts:5:123	sort-keys	sortKeys	Expected object keys to be in descending order. 'Z' should be before '$'.	end	5	124
+tests/rules/sort-keys/desc/cases.ts:6:51	sort-keys	sortKeys	Expected object keys to be in descending order. 'z' should be before 'a'.	end	6	54
+tests/rules/sort-keys/desc/cases.ts:6:163	sort-keys	sortKeys	Expected object keys to be in descending order. 'x' should be before 'a0'.	end	6	164
+tests/rules/sort-keys/desc/cases.ts:8:78	sort-keys	sortKeys	Expected object keys to be in descending order. 'generator' should be before 'a'.	end	8	87
+tests/rules/sort-keys/desc/cases.ts:8:115	sort-keys	sortKeys	Expected object keys to be in descending order. 'quoted' should be before 'another'.	end	8	123
+tests/rules/sort-keys/desc/cases.ts:8:140	sort-keys	sortKeys	Expected object keys to be in descending order. 'constructor' should be before 'b'.	end	8	151
+tests/rules/sort-keys/desc/cases.ts:22:2	sort-keys	sortKeys	Expected object keys to be in descending order. 'z' should be before 'a'.	end	22	3
+tests/rules/sort-keys/desc/cases.ts:42:84	sort-keys	sortKeys	Expected object keys to be in descending order. 'b' should be before 'a'.	end	42	85
+tests/rules/sort-keys/desc/cases.ts:49:141	sort-keys	sortKeys	Expected object keys to be in descending order. 'a' should be before '__proto__'.	end	49	142
+tests/rules/sort-keys/desc/cases.ts:49:147	sort-keys	sortKeys	Expected object keys to be in descending order. 'constructor' should be before 'a'.	end	49	160
+tests/rules/sort-keys/desc/cases.ts:50:22	sort-keys	sortKeys	Expected object keys to be in descending order. 'b' should be before 'a'.	end	50	23
+tests/rules/sort-keys/desc/cases.ts:50:28	sort-keys	sortKeys	Expected object keys to be in descending order. 'd' should be before 'b'.	end	50	29
+tests/rules/sort-keys/desc/cases.ts:50:64	sort-keys	sortKeys	Expected object keys to be in descending order. 'c' should be before 'a'.	end	50	65
+tests/rules/sort-keys/groups/cases.ts:2:57	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	2	58
+tests/rules/sort-keys/groups/cases.ts:2:63	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	2	64
+tests/rules/sort-keys/groups/cases.ts:3:23	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'a'.	end	3	24
+tests/rules/sort-keys/groups/cases.ts:3:35	sort-keys	sortKeys	Expected object keys to be in ascending order. 'D' should be before 'c'.	end	3	36
+tests/rules/sort-keys/groups/cases.ts:3:65	sort-keys	sortKeys	Expected object keys to be in ascending order. 'C' should be before 'a'.	end	3	66
+tests/rules/sort-keys/groups/cases.ts:3:94	sort-keys	sortKeys	Expected object keys to be in ascending order. 'A' should be before 'a'.	end	3	95
+tests/rules/sort-keys/groups/cases.ts:4:46	sort-keys	sortKeys	Expected object keys to be in ascending order. '10' should be before '3'.	end	4	49
+tests/rules/sort-keys/groups/cases.ts:4:54	sort-keys	sortKeys	Expected object keys to be in ascending order. '1' should be before '10'.	end	4	56
+tests/rules/sort-keys/groups/cases.ts:4:61	sort-keys	sortKeys	Expected object keys to be in ascending order. '01' should be before '1'.	end	4	65
+tests/rules/sort-keys/groups/cases.ts:4:70	sort-keys	sortKeys	Expected object keys to be in ascending order. '0.5' should be before '01'.	end	4	72
+tests/rules/sort-keys/groups/cases.ts:4:123	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a02' should be before 'a2'.	end	4	126
+tests/rules/sort-keys/groups/cases.ts:4:131	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a 1' should be before 'a02'.	end	4	136
+tests/rules/sort-keys/groups/cases.ts:4:159	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a1a' should be before 'a1b'.	end	4	162
+tests/rules/sort-keys/groups/cases.ts:5:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a b' should be before 'b-c'.	end	5	32
+tests/rules/sort-keys/groups/cases.ts:5:37	sort-keys	sortKeys	Expected object keys to be in ascending order. '' should be before 'a b'.	end	5	39
+tests/rules/sort-keys/groups/cases.ts:5:52	sort-keys	sortKeys	Expected object keys to be in ascending order. 'z' should be before 'é'.	end	5	53
+tests/rules/sort-keys/groups/cases.ts:5:58	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'z'.	end	5	61
+tests/rules/sort-keys/groups/cases.ts:5:92	sort-keys	sortKeys	Expected object keys to be in ascending order. '😀' should be before '￿'.	end	5	103
+tests/rules/sort-keys/groups/cases.ts:5:109	sort-keys	sortKeys	Expected object keys to be in ascending order. '_' should be before '😀'.	end	5	110
+tests/rules/sort-keys/groups/cases.ts:5:116	sort-keys	sortKeys	Expected object keys to be in ascending order. '$' should be before '_'.	end	5	117
+tests/rules/sort-keys/groups/cases.ts:5:130	sort-keys	sortKeys	Expected object keys to be in ascending order. '#' should be before 'Z'.	end	5	133
+tests/rules/sort-keys/groups/cases.ts:6:34	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	6	35
+tests/rules/sort-keys/groups/cases.ts:6:74	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'z'.	end	6	75
+tests/rules/sort-keys/groups/cases.ts:6:90	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	6	91
+tests/rules/sort-keys/groups/cases.ts:6:109	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a1' should be before 'b'.	end	6	111
+tests/rules/sort-keys/groups/cases.ts:6:154	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a0' should be before 'a1'.	end	6	156
+tests/rules/sort-keys/groups/cases.ts:6:171	sort-keys	sortKeys	Expected object keys to be in ascending order. 'w' should be before 'x'.	end	6	172
+tests/rules/sort-keys/groups/cases.ts:6:198	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a2' should be before 'w'.	end	6	200
+tests/rules/sort-keys/groups/cases.ts:7:36	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	7	37
+tests/rules/sort-keys/groups/cases.ts:7:53	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	7	54
+tests/rules/sort-keys/groups/cases.ts:8:31	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	8	32
+tests/rules/sort-keys/groups/cases.ts:8:69	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	8	70
+tests/rules/sort-keys/groups/cases.ts:8:101	sort-keys	sortKeys	Expected object keys to be in ascending order. 'another' should be before 'generator'.	end	8	108
+tests/rules/sort-keys/groups/cases.ts:8:131	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'quoted'.	end	8	132
+tests/rules/sort-keys/groups/cases.ts:9:24	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'x'.	end	9	25
+tests/rules/sort-keys/groups/cases.ts:9:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	9	28
+tests/rules/sort-keys/groups/cases.ts:9:38	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	9	39
+tests/rules/sort-keys/groups/cases.ts:9:49	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	9	50
+tests/rules/sort-keys/groups/cases.ts:9:57	sort-keys	sortKeys	Expected object keys to be in ascending order. 'x' should be before 'y'.	end	9	58
+tests/rules/sort-keys/groups/cases.ts:9:69	sort-keys	sortKeys	Expected object keys to be in ascending order. 'p' should be before 'q'.	end	9	70
+tests/rules/sort-keys/groups/cases.ts:9:80	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'a'.	end	9	81
+tests/rules/sort-keys/groups/cases.ts:9:98	sort-keys	sortKeys	Expected object keys to be in ascending order. 'm' should be before 'n'.	end	9	99
+tests/rules/sort-keys/groups/cases.ts:12:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'd' should be before 'e'.	end	12	3
+tests/rules/sort-keys/groups/cases.ts:16:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	16	3
+tests/rules/sort-keys/groups/cases.ts:22:28	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	22	29
+tests/rules/sort-keys/groups/cases.ts:25:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'w' should be before 'x'.	end	25	3
+tests/rules/sort-keys/groups/cases.ts:29:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'v' should be before 'w'.	end	29	3
+tests/rules/sort-keys/groups/cases.ts:40:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'r' should be before 's'.	end	40	3
+tests/rules/sort-keys/groups/cases.ts:42:36	sort-keys	sortKeys	Expected object keys to be in ascending order. 'f' should be before 'g'.	end	42	37
+tests/rules/sort-keys/groups/cases.ts:42:64	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	42	65
+tests/rules/sort-keys/groups/cases.ts:42:70	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'c'.	end	42	71
+tests/rules/sort-keys/groups/cases.ts:43:39	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	43	40
+tests/rules/sort-keys/groups/cases.ts:43:45	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'c'.	end	43	46
+tests/rules/sort-keys/groups/cases.ts:44:57	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	44	58
+tests/rules/sort-keys/groups/cases.ts:44:79	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	44	80
+tests/rules/sort-keys/groups/cases.ts:45:30	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	45	31
+tests/rules/sort-keys/groups/cases.ts:48:47	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'type'.	end	48	48
+tests/rules/sort-keys/groups/cases.ts:49:23	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	49	24
+tests/rules/sort-keys/groups/cases.ts:49:65	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	49	66
+tests/rules/sort-keys/groups/cases.ts:49:101	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	49	102
+tests/rules/sort-keys/groups/cases.ts:49:165	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'constructor'.	end	49	166
+tests/rules/sort-keys/groups/cases.ts:50:34	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	50	35
+tests/rules/sort-keys/groups/cases.ts:50:58	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	50	59
+tests/rules/sort-keys/ignore-computed/cases.ts:2:57	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	2	58
+tests/rules/sort-keys/ignore-computed/cases.ts:2:63	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	2	64
+tests/rules/sort-keys/ignore-computed/cases.ts:3:23	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'a'.	end	3	24
+tests/rules/sort-keys/ignore-computed/cases.ts:3:35	sort-keys	sortKeys	Expected object keys to be in ascending order. 'D' should be before 'c'.	end	3	36
+tests/rules/sort-keys/ignore-computed/cases.ts:3:65	sort-keys	sortKeys	Expected object keys to be in ascending order. 'C' should be before 'a'.	end	3	66
+tests/rules/sort-keys/ignore-computed/cases.ts:3:94	sort-keys	sortKeys	Expected object keys to be in ascending order. 'A' should be before 'a'.	end	3	95
+tests/rules/sort-keys/ignore-computed/cases.ts:4:46	sort-keys	sortKeys	Expected object keys to be in ascending order. '10' should be before '3'.	end	4	49
+tests/rules/sort-keys/ignore-computed/cases.ts:4:54	sort-keys	sortKeys	Expected object keys to be in ascending order. '1' should be before '10'.	end	4	56
+tests/rules/sort-keys/ignore-computed/cases.ts:4:61	sort-keys	sortKeys	Expected object keys to be in ascending order. '01' should be before '1'.	end	4	65
+tests/rules/sort-keys/ignore-computed/cases.ts:4:70	sort-keys	sortKeys	Expected object keys to be in ascending order. '0.5' should be before '01'.	end	4	72
+tests/rules/sort-keys/ignore-computed/cases.ts:4:123	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a02' should be before 'a2'.	end	4	126
+tests/rules/sort-keys/ignore-computed/cases.ts:4:131	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a 1' should be before 'a02'.	end	4	136
+tests/rules/sort-keys/ignore-computed/cases.ts:4:159	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a1a' should be before 'a1b'.	end	4	162
+tests/rules/sort-keys/ignore-computed/cases.ts:5:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a b' should be before 'b-c'.	end	5	32
+tests/rules/sort-keys/ignore-computed/cases.ts:5:37	sort-keys	sortKeys	Expected object keys to be in ascending order. '' should be before 'a b'.	end	5	39
+tests/rules/sort-keys/ignore-computed/cases.ts:5:52	sort-keys	sortKeys	Expected object keys to be in ascending order. 'z' should be before 'é'.	end	5	53
+tests/rules/sort-keys/ignore-computed/cases.ts:5:58	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'z'.	end	5	61
+tests/rules/sort-keys/ignore-computed/cases.ts:5:92	sort-keys	sortKeys	Expected object keys to be in ascending order. '😀' should be before '￿'.	end	5	103
+tests/rules/sort-keys/ignore-computed/cases.ts:5:109	sort-keys	sortKeys	Expected object keys to be in ascending order. '_' should be before '😀'.	end	5	110
+tests/rules/sort-keys/ignore-computed/cases.ts:5:116	sort-keys	sortKeys	Expected object keys to be in ascending order. '$' should be before '_'.	end	5	117
+tests/rules/sort-keys/ignore-computed/cases.ts:5:130	sort-keys	sortKeys	Expected object keys to be in ascending order. '#' should be before 'Z'.	end	5	133
+tests/rules/sort-keys/ignore-computed/cases.ts:7:36	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	7	37
+tests/rules/sort-keys/ignore-computed/cases.ts:7:53	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	7	54
+tests/rules/sort-keys/ignore-computed/cases.ts:8:31	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	8	32
+tests/rules/sort-keys/ignore-computed/cases.ts:8:69	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	8	70
+tests/rules/sort-keys/ignore-computed/cases.ts:8:101	sort-keys	sortKeys	Expected object keys to be in ascending order. 'another' should be before 'generator'.	end	8	108
+tests/rules/sort-keys/ignore-computed/cases.ts:9:24	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'x'.	end	9	25
+tests/rules/sort-keys/ignore-computed/cases.ts:9:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	9	28
+tests/rules/sort-keys/ignore-computed/cases.ts:9:38	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	9	39
+tests/rules/sort-keys/ignore-computed/cases.ts:9:49	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	9	50
+tests/rules/sort-keys/ignore-computed/cases.ts:9:57	sort-keys	sortKeys	Expected object keys to be in ascending order. 'x' should be before 'y'.	end	9	58
+tests/rules/sort-keys/ignore-computed/cases.ts:9:69	sort-keys	sortKeys	Expected object keys to be in ascending order. 'p' should be before 'q'.	end	9	70
+tests/rules/sort-keys/ignore-computed/cases.ts:9:80	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'a'.	end	9	81
+tests/rules/sort-keys/ignore-computed/cases.ts:9:98	sort-keys	sortKeys	Expected object keys to be in ascending order. 'm' should be before 'n'.	end	9	99
+tests/rules/sort-keys/ignore-computed/cases.ts:12:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'd' should be before 'e'.	end	12	3
+tests/rules/sort-keys/ignore-computed/cases.ts:14:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	14	3
+tests/rules/sort-keys/ignore-computed/cases.ts:16:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	16	3
+tests/rules/sort-keys/ignore-computed/cases.ts:19:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	19	3
+tests/rules/sort-keys/ignore-computed/cases.ts:22:28	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	22	29
+tests/rules/sort-keys/ignore-computed/cases.ts:24:4	sort-keys	sortKeys	Expected object keys to be in ascending order. 'x' should be before 'y'.	end	24	5
+tests/rules/sort-keys/ignore-computed/cases.ts:25:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'w' should be before 'x'.	end	25	3
+tests/rules/sort-keys/ignore-computed/cases.ts:29:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'v' should be before 'w'.	end	29	3
+tests/rules/sort-keys/ignore-computed/cases.ts:40:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'r' should be before 's'.	end	40	3
+tests/rules/sort-keys/ignore-computed/cases.ts:42:36	sort-keys	sortKeys	Expected object keys to be in ascending order. 'f' should be before 'g'.	end	42	37
+tests/rules/sort-keys/ignore-computed/cases.ts:42:64	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	42	65
+tests/rules/sort-keys/ignore-computed/cases.ts:42:70	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'c'.	end	42	71
+tests/rules/sort-keys/ignore-computed/cases.ts:43:39	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	43	40
+tests/rules/sort-keys/ignore-computed/cases.ts:43:45	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'c'.	end	43	46
+tests/rules/sort-keys/ignore-computed/cases.ts:44:57	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	44	58
+tests/rules/sort-keys/ignore-computed/cases.ts:44:79	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	44	80
+tests/rules/sort-keys/ignore-computed/cases.ts:45:30	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	45	31
+tests/rules/sort-keys/ignore-computed/cases.ts:48:47	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'type'.	end	48	48
+tests/rules/sort-keys/ignore-computed/cases.ts:49:23	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	49	24
+tests/rules/sort-keys/ignore-computed/cases.ts:49:65	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	49	66
+tests/rules/sort-keys/ignore-computed/cases.ts:49:101	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	49	102
+tests/rules/sort-keys/ignore-computed/cases.ts:49:165	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'constructor'.	end	49	166
+tests/rules/sort-keys/ignore-computed/cases.ts:50:34	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	50	35
+tests/rules/sort-keys/ignore-computed/cases.ts:50:58	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	50	59
+tests/rules/sort-keys/insensitive/cases.ts:2:57	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'b' should be before 'c'.	end	2	58
+tests/rules/sort-keys/insensitive/cases.ts:2:63	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	2	64
+tests/rules/sort-keys/insensitive/cases.ts:3:59	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'B'.	end	3	60
+tests/rules/sort-keys/insensitive/cases.ts:4:46	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. '10' should be before '3'.	end	4	49
+tests/rules/sort-keys/insensitive/cases.ts:4:54	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. '1' should be before '10'.	end	4	56
+tests/rules/sort-keys/insensitive/cases.ts:4:61	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. '01' should be before '1'.	end	4	65
+tests/rules/sort-keys/insensitive/cases.ts:4:70	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. '0.5' should be before '01'.	end	4	72
+tests/rules/sort-keys/insensitive/cases.ts:4:123	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a02' should be before 'a2'.	end	4	126
+tests/rules/sort-keys/insensitive/cases.ts:4:131	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a 1' should be before 'a02'.	end	4	136
+tests/rules/sort-keys/insensitive/cases.ts:4:159	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a1a' should be before 'a1b'.	end	4	162
+tests/rules/sort-keys/insensitive/cases.ts:5:27	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a b' should be before 'b-c'.	end	5	32
+tests/rules/sort-keys/insensitive/cases.ts:5:37	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. '' should be before 'a b'.	end	5	39
+tests/rules/sort-keys/insensitive/cases.ts:5:52	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'z' should be before 'é'.	end	5	53
+tests/rules/sort-keys/insensitive/cases.ts:5:58	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'e' should be before 'z'.	end	5	61
+tests/rules/sort-keys/insensitive/cases.ts:5:92	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. '😀' should be before '￿'.	end	5	103
+tests/rules/sort-keys/insensitive/cases.ts:5:109	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. '_' should be before '😀'.	end	5	110
+tests/rules/sort-keys/insensitive/cases.ts:5:116	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. '$' should be before '_'.	end	5	117
+tests/rules/sort-keys/insensitive/cases.ts:5:130	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. '#' should be before 'Z'.	end	5	133
+tests/rules/sort-keys/insensitive/cases.ts:6:34	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	6	35
+tests/rules/sort-keys/insensitive/cases.ts:6:74	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'c' should be before 'z'.	end	6	75
+tests/rules/sort-keys/insensitive/cases.ts:6:90	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'b' should be before 'c'.	end	6	91
+tests/rules/sort-keys/insensitive/cases.ts:6:109	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a1' should be before 'b'.	end	6	111
+tests/rules/sort-keys/insensitive/cases.ts:6:154	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a0' should be before 'a1'.	end	6	156
+tests/rules/sort-keys/insensitive/cases.ts:6:171	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'w' should be before 'x'.	end	6	172
+tests/rules/sort-keys/insensitive/cases.ts:6:198	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a2' should be before 'w'.	end	6	200
+tests/rules/sort-keys/insensitive/cases.ts:7:36	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	7	37
+tests/rules/sort-keys/insensitive/cases.ts:7:53	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'c' should be before 'd'.	end	7	54
+tests/rules/sort-keys/insensitive/cases.ts:8:31	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'b' should be before 'c'.	end	8	32
+tests/rules/sort-keys/insensitive/cases.ts:8:69	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	8	70
+tests/rules/sort-keys/insensitive/cases.ts:8:101	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'another' should be before 'generator'.	end	8	108
+tests/rules/sort-keys/insensitive/cases.ts:8:131	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'b' should be before 'quoted'.	end	8	132
+tests/rules/sort-keys/insensitive/cases.ts:9:24	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'b' should be before 'x'.	end	9	25
+tests/rules/sort-keys/insensitive/cases.ts:9:27	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	9	28
+tests/rules/sort-keys/insensitive/cases.ts:9:38	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'y' should be before 'z'.	end	9	39
+tests/rules/sort-keys/insensitive/cases.ts:9:49	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'b' should be before 'c'.	end	9	50
+tests/rules/sort-keys/insensitive/cases.ts:9:57	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'x' should be before 'y'.	end	9	58
+tests/rules/sort-keys/insensitive/cases.ts:9:69	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'p' should be before 'q'.	end	9	70
+tests/rules/sort-keys/insensitive/cases.ts:9:98	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'm' should be before 'n'.	end	9	99
+tests/rules/sort-keys/insensitive/cases.ts:12:2	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'd' should be before 'e'.	end	12	3
+tests/rules/sort-keys/insensitive/cases.ts:14:2	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'c' should be before 'd'.	end	14	3
+tests/rules/sort-keys/insensitive/cases.ts:16:2	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'b' should be before 'c'.	end	16	3
+tests/rules/sort-keys/insensitive/cases.ts:19:2	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	19	3
+tests/rules/sort-keys/insensitive/cases.ts:22:28	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'y' should be before 'z'.	end	22	29
+tests/rules/sort-keys/insensitive/cases.ts:24:4	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'x' should be before 'y'.	end	24	5
+tests/rules/sort-keys/insensitive/cases.ts:25:2	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'w' should be before 'x'.	end	25	3
+tests/rules/sort-keys/insensitive/cases.ts:29:2	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'v' should be before 'w'.	end	29	3
+tests/rules/sort-keys/insensitive/cases.ts:35:2	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 't' should be before 'u'.	end	35	3
+tests/rules/sort-keys/insensitive/cases.ts:39:2	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 's' should be before 't'.	end	39	3
+tests/rules/sort-keys/insensitive/cases.ts:40:2	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'r' should be before 's'.	end	40	3
+tests/rules/sort-keys/insensitive/cases.ts:42:36	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'f' should be before 'g'.	end	42	37
+tests/rules/sort-keys/insensitive/cases.ts:42:64	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'c' should be before 'd'.	end	42	65
+tests/rules/sort-keys/insensitive/cases.ts:42:70	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'c'.	end	42	71
+tests/rules/sort-keys/insensitive/cases.ts:43:39	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'c' should be before 'd'.	end	43	40
+tests/rules/sort-keys/insensitive/cases.ts:43:45	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'c'.	end	43	46
+tests/rules/sort-keys/insensitive/cases.ts:44:57	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	44	58
+tests/rules/sort-keys/insensitive/cases.ts:44:79	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	44	80
+tests/rules/sort-keys/insensitive/cases.ts:45:30	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'c' should be before 'd'.	end	45	31
+tests/rules/sort-keys/insensitive/cases.ts:48:47	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'type'.	end	48	48
+tests/rules/sort-keys/insensitive/cases.ts:49:23	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	49	24
+tests/rules/sort-keys/insensitive/cases.ts:49:65	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	49	66
+tests/rules/sort-keys/insensitive/cases.ts:49:101	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	49	102
+tests/rules/sort-keys/insensitive/cases.ts:49:165	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'B' should be before 'constructor'.	end	49	166
+tests/rules/sort-keys/insensitive/cases.ts:50:34	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'c' should be before 'd'.	end	50	35
+tests/rules/sort-keys/insensitive/cases.ts:50:58	sort-keys	sortKeys	Expected object keys to be in insensitive ascending order. 'a' should be before 'b'.	end	50	59
+tests/rules/sort-keys/jsx/cases.tsx:2:29	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	2	30
+tests/rules/sort-keys/jsx/cases.tsx:2:49	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	2	50
+tests/rules/sort-keys/jsx/cases.tsx:2:79	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.	end	2	80
+tests/rules/sort-keys/jsx/cases.tsx:2:96	sort-keys	sortKeys	Expected object keys to be in ascending order. 'h' should be before 'i'.	end	2	97
+tests/rules/sort-keys/min-keys/cases.ts:3:23	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'a'.	end	3	24
+tests/rules/sort-keys/min-keys/cases.ts:3:35	sort-keys	sortKeys	Expected object keys to be in ascending order. 'D' should be before 'c'.	end	3	36
+tests/rules/sort-keys/min-keys/cases.ts:4:46	sort-keys	sortKeys	Expected object keys to be in ascending order. '10' should be before '3'.	end	4	49
+tests/rules/sort-keys/min-keys/cases.ts:4:54	sort-keys	sortKeys	Expected object keys to be in ascending order. '1' should be before '10'.	end	4	56
+tests/rules/sort-keys/min-keys/cases.ts:4:61	sort-keys	sortKeys	Expected object keys to be in ascending order. '01' should be before '1'.	end	4	65
+tests/rules/sort-keys/min-keys/cases.ts:4:70	sort-keys	sortKeys	Expected object keys to be in ascending order. '0.5' should be before '01'.	end	4	72
+tests/rules/sort-keys/min-keys/cases.ts:4:123	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a02' should be before 'a2'.	end	4	126
+tests/rules/sort-keys/min-keys/cases.ts:4:131	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a 1' should be before 'a02'.	end	4	136
+tests/rules/sort-keys/min-keys/cases.ts:4:159	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a1a' should be before 'a1b'.	end	4	162
+tests/rules/sort-keys/min-keys/cases.ts:5:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a b' should be before 'b-c'.	end	5	32
+tests/rules/sort-keys/min-keys/cases.ts:5:37	sort-keys	sortKeys	Expected object keys to be in ascending order. '' should be before 'a b'.	end	5	39
+tests/rules/sort-keys/min-keys/cases.ts:5:52	sort-keys	sortKeys	Expected object keys to be in ascending order. 'z' should be before 'é'.	end	5	53
+tests/rules/sort-keys/min-keys/cases.ts:5:58	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'z'.	end	5	61
+tests/rules/sort-keys/min-keys/cases.ts:5:92	sort-keys	sortKeys	Expected object keys to be in ascending order. '😀' should be before '￿'.	end	5	103
+tests/rules/sort-keys/min-keys/cases.ts:5:109	sort-keys	sortKeys	Expected object keys to be in ascending order. '_' should be before '😀'.	end	5	110
+tests/rules/sort-keys/min-keys/cases.ts:5:116	sort-keys	sortKeys	Expected object keys to be in ascending order. '$' should be before '_'.	end	5	117
+tests/rules/sort-keys/min-keys/cases.ts:5:130	sort-keys	sortKeys	Expected object keys to be in ascending order. '#' should be before 'Z'.	end	5	133
+tests/rules/sort-keys/min-keys/cases.ts:6:34	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	6	35
+tests/rules/sort-keys/min-keys/cases.ts:6:74	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'z'.	end	6	75
+tests/rules/sort-keys/min-keys/cases.ts:6:90	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	6	91
+tests/rules/sort-keys/min-keys/cases.ts:6:109	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a1' should be before 'b'.	end	6	111
+tests/rules/sort-keys/min-keys/cases.ts:6:154	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a0' should be before 'a1'.	end	6	156
+tests/rules/sort-keys/min-keys/cases.ts:6:171	sort-keys	sortKeys	Expected object keys to be in ascending order. 'w' should be before 'x'.	end	6	172
+tests/rules/sort-keys/min-keys/cases.ts:6:198	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a2' should be before 'w'.	end	6	200
+tests/rules/sort-keys/min-keys/cases.ts:7:36	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	7	37
+tests/rules/sort-keys/min-keys/cases.ts:8:31	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	8	32
+tests/rules/sort-keys/min-keys/cases.ts:8:69	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	8	70
+tests/rules/sort-keys/min-keys/cases.ts:8:101	sort-keys	sortKeys	Expected object keys to be in ascending order. 'another' should be before 'generator'.	end	8	108
+tests/rules/sort-keys/min-keys/cases.ts:8:131	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'quoted'.	end	8	132
+tests/rules/sort-keys/min-keys/cases.ts:9:24	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'x'.	end	9	25
+tests/rules/sort-keys/min-keys/cases.ts:9:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	9	28
+tests/rules/sort-keys/min-keys/cases.ts:9:80	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'a'.	end	9	81
+tests/rules/sort-keys/min-keys/cases.ts:12:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'd' should be before 'e'.	end	12	3
+tests/rules/sort-keys/min-keys/cases.ts:14:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	14	3
+tests/rules/sort-keys/min-keys/cases.ts:16:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	16	3
+tests/rules/sort-keys/min-keys/cases.ts:19:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	19	3
+tests/rules/sort-keys/min-keys/cases.ts:22:28	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	22	29
+tests/rules/sort-keys/min-keys/cases.ts:24:4	sort-keys	sortKeys	Expected object keys to be in ascending order. 'x' should be before 'y'.	end	24	5
+tests/rules/sort-keys/min-keys/cases.ts:25:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'w' should be before 'x'.	end	25	3
+tests/rules/sort-keys/min-keys/cases.ts:29:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'v' should be before 'w'.	end	29	3
+tests/rules/sort-keys/min-keys/cases.ts:35:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 't' should be before 'u'.	end	35	3
+tests/rules/sort-keys/min-keys/cases.ts:39:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 's' should be before 't'.	end	39	3
+tests/rules/sort-keys/min-keys/cases.ts:40:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'r' should be before 's'.	end	40	3
+tests/rules/sort-keys/min-keys/cases.ts:42:64	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	42	65
+tests/rules/sort-keys/min-keys/cases.ts:42:70	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'c'.	end	42	71
+tests/rules/sort-keys/min-keys/cases.ts:49:165	sort-keys	sortKeys	Expected object keys to be in ascending order. 'B' should be before 'constructor'.	end	49	166
+tests/rules/sort-keys/min-keys/cases.ts:50:34	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	50	35
+tests/rules/sort-keys/natural-insensitive/cases.ts:2:24	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'b' should be before 'a'.	end	2	25
+tests/rules/sort-keys/natural-insensitive/cases.ts:2:30	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'c' should be before 'b'.	end	2	31
+tests/rules/sort-keys/natural-insensitive/cases.ts:3:23	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'B' should be before 'a'.	end	3	24
+tests/rules/sort-keys/natural-insensitive/cases.ts:3:29	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'c' should be before 'B'.	end	3	30
+tests/rules/sort-keys/natural-insensitive/cases.ts:3:35	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'D' should be before 'c'.	end	3	36
+tests/rules/sort-keys/natural-insensitive/cases.ts:3:65	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'C' should be before 'a'.	end	3	66
+tests/rules/sort-keys/natural-insensitive/cases.ts:4:25	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '10' should be before '1'.	end	4	27
+tests/rules/sort-keys/natural-insensitive/cases.ts:4:38	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '3' should be before '2'.	end	4	41
+tests/rules/sort-keys/natural-insensitive/cases.ts:4:46	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '10' should be before '3'.	end	4	49
+tests/rules/sort-keys/natural-insensitive/cases.ts:4:77	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '1000' should be before '0.5'.	end	4	82
+tests/rules/sort-keys/natural-insensitive/cases.ts:4:108	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'a10' should be before 'a1'.	end	4	111
+tests/rules/sort-keys/natural-insensitive/cases.ts:4:141	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'a-1' should be before 'a 1'.	end	4	146
+tests/rules/sort-keys/natural-insensitive/cases.ts:4:151	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'a1b' should be before 'a-1'.	end	4	154
+tests/rules/sort-keys/natural-insensitive/cases.ts:5:44	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'é' should be before ''.	end	5	47
+tests/rules/sort-keys/natural-insensitive/cases.ts:5:66	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'É' should be before 'e'.	end	5	67
+tests/rules/sort-keys/natural-insensitive/cases.ts:5:72	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '𐐀' should be before 'É'.	end	5	74
+tests/rules/sort-keys/natural-insensitive/cases.ts:5:79	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. '￿' should be before '𐐀'.	end	5	87
+tests/rules/sort-keys/natural-insensitive/cases.ts:5:123	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'Z' should be before '$'.	end	5	124
+tests/rules/sort-keys/natural-insensitive/cases.ts:6:51	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'z' should be before 'a'.	end	6	54
+tests/rules/sort-keys/natural-insensitive/cases.ts:6:163	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'x' should be before 'a0'.	end	6	164
+tests/rules/sort-keys/natural-insensitive/cases.ts:8:78	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'generator' should be before 'a'.	end	8	87
+tests/rules/sort-keys/natural-insensitive/cases.ts:8:115	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'quoted' should be before 'another'.	end	8	123
+tests/rules/sort-keys/natural-insensitive/cases.ts:8:140	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'constructor' should be before 'b'.	end	8	151
+tests/rules/sort-keys/natural-insensitive/cases.ts:9:80	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'B' should be before 'a'.	end	9	81
+tests/rules/sort-keys/natural-insensitive/cases.ts:22:2	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'z' should be before 'a'.	end	22	3
+tests/rules/sort-keys/natural-insensitive/cases.ts:42:84	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'b' should be before 'a'.	end	42	85
+tests/rules/sort-keys/natural-insensitive/cases.ts:49:141	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'a' should be before '__proto__'.	end	49	142
+tests/rules/sort-keys/natural-insensitive/cases.ts:49:147	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'constructor' should be before 'a'.	end	49	160
+tests/rules/sort-keys/natural-insensitive/cases.ts:50:22	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'b' should be before 'a'.	end	50	23
+tests/rules/sort-keys/natural-insensitive/cases.ts:50:28	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'd' should be before 'b'.	end	50	29
+tests/rules/sort-keys/natural-insensitive/cases.ts:50:64	sort-keys	sortKeys	Expected object keys to be in natural insensitive descending order. 'c' should be before 'a'.	end	50	65
+tests/rules/sort-keys/natural/cases.ts:2:57	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'b' should be before 'c'.	end	2	58
+tests/rules/sort-keys/natural/cases.ts:2:63	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	2	64
+tests/rules/sort-keys/natural/cases.ts:3:23	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'B' should be before 'a'.	end	3	24
+tests/rules/sort-keys/natural/cases.ts:3:35	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'D' should be before 'c'.	end	3	36
+tests/rules/sort-keys/natural/cases.ts:3:65	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'C' should be before 'a'.	end	3	66
+tests/rules/sort-keys/natural/cases.ts:3:94	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'A' should be before 'a'.	end	3	95
+tests/rules/sort-keys/natural/cases.ts:4:32	sort-keys	sortKeys	Expected object keys to be in natural ascending order. '2' should be before '10'.	end	4	33
+tests/rules/sort-keys/natural/cases.ts:4:54	sort-keys	sortKeys	Expected object keys to be in natural ascending order. '1' should be before '10'.	end	4	56
+tests/rules/sort-keys/natural/cases.ts:4:61	sort-keys	sortKeys	Expected object keys to be in natural ascending order. '01' should be before '1'.	end	4	65
+tests/rules/sort-keys/natural/cases.ts:4:70	sort-keys	sortKeys	Expected object keys to be in natural ascending order. '0.5' should be before '01'.	end	4	72
+tests/rules/sort-keys/natural/cases.ts:4:116	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a2' should be before 'a10'.	end	4	118
+tests/rules/sort-keys/natural/cases.ts:4:123	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a02' should be before 'a2'.	end	4	126
+tests/rules/sort-keys/natural/cases.ts:4:131	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a 1' should be before 'a02'.	end	4	136
+tests/rules/sort-keys/natural/cases.ts:4:159	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a1a' should be before 'a1b'.	end	4	162
+tests/rules/sort-keys/natural/cases.ts:5:27	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a b' should be before 'b-c'.	end	5	32
+tests/rules/sort-keys/natural/cases.ts:5:37	sort-keys	sortKeys	Expected object keys to be in natural ascending order. '' should be before 'a b'.	end	5	39
+tests/rules/sort-keys/natural/cases.ts:5:52	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'z' should be before 'é'.	end	5	53
+tests/rules/sort-keys/natural/cases.ts:5:58	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'e' should be before 'z'.	end	5	61
+tests/rules/sort-keys/natural/cases.ts:5:92	sort-keys	sortKeys	Expected object keys to be in natural ascending order. '😀' should be before '￿'.	end	5	103
+tests/rules/sort-keys/natural/cases.ts:5:109	sort-keys	sortKeys	Expected object keys to be in natural ascending order. '_' should be before '😀'.	end	5	110
+tests/rules/sort-keys/natural/cases.ts:5:116	sort-keys	sortKeys	Expected object keys to be in natural ascending order. '$' should be before '_'.	end	5	117
+tests/rules/sort-keys/natural/cases.ts:5:130	sort-keys	sortKeys	Expected object keys to be in natural ascending order. '#' should be before 'Z'.	end	5	133
+tests/rules/sort-keys/natural/cases.ts:6:34	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	6	35
+tests/rules/sort-keys/natural/cases.ts:6:74	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'c' should be before 'z'.	end	6	75
+tests/rules/sort-keys/natural/cases.ts:6:90	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'b' should be before 'c'.	end	6	91
+tests/rules/sort-keys/natural/cases.ts:6:109	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a1' should be before 'b'.	end	6	111
+tests/rules/sort-keys/natural/cases.ts:6:154	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a0' should be before 'a1'.	end	6	156
+tests/rules/sort-keys/natural/cases.ts:6:171	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'w' should be before 'x'.	end	6	172
+tests/rules/sort-keys/natural/cases.ts:6:198	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a2' should be before 'w'.	end	6	200
+tests/rules/sort-keys/natural/cases.ts:7:36	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	7	37
+tests/rules/sort-keys/natural/cases.ts:7:53	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'c' should be before 'd'.	end	7	54
+tests/rules/sort-keys/natural/cases.ts:8:31	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'b' should be before 'c'.	end	8	32
+tests/rules/sort-keys/natural/cases.ts:8:69	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	8	70
+tests/rules/sort-keys/natural/cases.ts:8:101	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'another' should be before 'generator'.	end	8	108
+tests/rules/sort-keys/natural/cases.ts:8:131	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'b' should be before 'quoted'.	end	8	132
+tests/rules/sort-keys/natural/cases.ts:9:24	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'b' should be before 'x'.	end	9	25
+tests/rules/sort-keys/natural/cases.ts:9:27	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	9	28
+tests/rules/sort-keys/natural/cases.ts:9:38	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'y' should be before 'z'.	end	9	39
+tests/rules/sort-keys/natural/cases.ts:9:49	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'b' should be before 'c'.	end	9	50
+tests/rules/sort-keys/natural/cases.ts:9:57	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'x' should be before 'y'.	end	9	58
+tests/rules/sort-keys/natural/cases.ts:9:69	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'p' should be before 'q'.	end	9	70
+tests/rules/sort-keys/natural/cases.ts:9:80	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'B' should be before 'a'.	end	9	81
+tests/rules/sort-keys/natural/cases.ts:9:98	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'm' should be before 'n'.	end	9	99
+tests/rules/sort-keys/natural/cases.ts:12:2	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'd' should be before 'e'.	end	12	3
+tests/rules/sort-keys/natural/cases.ts:14:2	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'c' should be before 'd'.	end	14	3
+tests/rules/sort-keys/natural/cases.ts:16:2	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'b' should be before 'c'.	end	16	3
+tests/rules/sort-keys/natural/cases.ts:19:2	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	19	3
+tests/rules/sort-keys/natural/cases.ts:22:28	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'y' should be before 'z'.	end	22	29
+tests/rules/sort-keys/natural/cases.ts:24:4	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'x' should be before 'y'.	end	24	5
+tests/rules/sort-keys/natural/cases.ts:25:2	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'w' should be before 'x'.	end	25	3
+tests/rules/sort-keys/natural/cases.ts:29:2	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'v' should be before 'w'.	end	29	3
+tests/rules/sort-keys/natural/cases.ts:35:2	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 't' should be before 'u'.	end	35	3
+tests/rules/sort-keys/natural/cases.ts:39:2	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 's' should be before 't'.	end	39	3
+tests/rules/sort-keys/natural/cases.ts:40:2	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'r' should be before 's'.	end	40	3
+tests/rules/sort-keys/natural/cases.ts:42:36	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'f' should be before 'g'.	end	42	37
+tests/rules/sort-keys/natural/cases.ts:42:64	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'c' should be before 'd'.	end	42	65
+tests/rules/sort-keys/natural/cases.ts:42:70	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'c'.	end	42	71
+tests/rules/sort-keys/natural/cases.ts:43:39	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'c' should be before 'd'.	end	43	40
+tests/rules/sort-keys/natural/cases.ts:43:45	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'c'.	end	43	46
+tests/rules/sort-keys/natural/cases.ts:44:57	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	44	58
+tests/rules/sort-keys/natural/cases.ts:44:79	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	44	80
+tests/rules/sort-keys/natural/cases.ts:45:30	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'c' should be before 'd'.	end	45	31
+tests/rules/sort-keys/natural/cases.ts:48:47	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'type'.	end	48	48
+tests/rules/sort-keys/natural/cases.ts:49:23	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	49	24
+tests/rules/sort-keys/natural/cases.ts:49:65	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	49	66
+tests/rules/sort-keys/natural/cases.ts:49:101	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	49	102
+tests/rules/sort-keys/natural/cases.ts:49:165	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'B' should be before 'constructor'.	end	49	166
+tests/rules/sort-keys/natural/cases.ts:50:34	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'c' should be before 'd'.	end	50	35
+tests/rules/sort-keys/natural/cases.ts:50:58	sort-keys	sortKeys	Expected object keys to be in natural ascending order. 'a' should be before 'b'.	end	50	59
+tests/rules/sort-keys/svelte-crlf/cases.svelte:1:67	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a_a' should be before 'b_b'.	end	1	70
+tests/rules/sort-keys/svelte-crlf/cases.svelte:2:68	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	2	69
+tests/rules/sort-keys/svelte-crlf/cases.svelte:8:54	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	8	55
+tests/rules/sort-keys/svelte-crlf/cases.svelte:9:88	sort-keys	sortKeys	Expected object keys to be in ascending order. 'é' should be before '𝒜b'.	end	9	89
+tests/rules/sort-keys/svelte-crlf/cases.svelte:9:94	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'é'.	end	9	95
+tests/rules/sort-keys/svelte-crlf/cases.svelte:12:102	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.	end	12	103
+tests/rules/sort-keys/svelte-crlf/cases.svelte:17:30	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	17	31
+tests/rules/sort-keys/svelte-groups/cases.svelte:2:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	2	28
+tests/rules/sort-keys/svelte-groups/cases.svelte:6:51	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	6	52
+tests/rules/sort-keys/svelte-groups/cases.svelte:6:62	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	6	63
+tests/rules/sort-keys/svelte-groups/cases.svelte:9:3	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	9	4
+tests/rules/sort-keys/svelte-groups/cases.svelte:15:19	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	15	20
+tests/rules/sort-keys/svelte-groups/cases.svelte:15:39	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	15	40
+tests/rules/sort-keys/svelte-groups/cases.svelte:15:71	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.	end	15	72
+tests/rules/sort-keys/svelte-groups/cases.svelte:15:91	sort-keys	sortKeys	Expected object keys to be in ascending order. 'g' should be before 'h'.	end	15	92
+tests/rules/sort-keys/svelte-groups/cases.svelte:16:17	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	16	18
+tests/rules/sort-keys/svelte-groups/cases.svelte:16:49	sort-keys	sortKeys	Expected object keys to be in ascending order. 'j' should be before 'k'.	end	16	50
+tests/rules/sort-keys/svelte-groups/cases.svelte:20:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'l' should be before 'm'.	end	20	3
+tests/rules/sort-keys/svelte-groups/cases.svelte:22:17	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	22	18
+tests/rules/sort-keys/svelte-groups/cases.svelte:22:46	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	22	47
+tests/rules/sort-keys/svelte-groups/cases.svelte:23:32	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	23	33
+tests/rules/sort-keys/svelte-groups/cases.svelte:24:20	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	24	21
+tests/rules/sort-keys/svelte-groups/cases.svelte:25:16	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	25	17
+tests/rules/sort-keys/svelte-groups/cases.svelte:26:14	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	26	15
+tests/rules/sort-keys/svelte-groups/cases.svelte:26:40	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	26	41
+tests/rules/sort-keys/svelte-groups/cases.svelte:27:15	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	27	16
+tests/rules/sort-keys/svelte-groups/cases.svelte:28:31	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	28	32
+tests/rules/sort-keys/svelte-groups/cases.svelte:28:54	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	28	55
+tests/rules/sort-keys/svelte-groups/cases.svelte:28:79	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.	end	28	80
+tests/rules/sort-keys/svelte-groups/cases.svelte:28:108	sort-keys	sortKeys	Expected object keys to be in ascending order. 'g' should be before 'h'.	end	28	109
+tests/rules/sort-keys/svelte-template-first/cases.svelte:1:67	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a_a' should be before 'b_b'.	end	1	70
+tests/rules/sort-keys/svelte-template-first/cases.svelte:2:68	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	2	69
+tests/rules/sort-keys/svelte-template-first/cases.svelte:8:54	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	8	55
+tests/rules/sort-keys/svelte-template-first/cases.svelte:9:88	sort-keys	sortKeys	Expected object keys to be in ascending order. 'é' should be before '𝒜b'.	end	9	89
+tests/rules/sort-keys/svelte-template-first/cases.svelte:9:94	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'é'.	end	9	95
+tests/rules/sort-keys/svelte-template-first/cases.svelte:12:102	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.	end	12	103
+tests/rules/sort-keys/svelte-template-first/cases.svelte:17:30	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	17	31
+tests/rules/sort-keys/svelte-template-only/cases.svelte:2:74	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	2	75
+tests/rules/sort-keys/svelte/cases.svelte:2:27	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	2	28
+tests/rules/sort-keys/svelte/cases.svelte:6:51	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	6	52
+tests/rules/sort-keys/svelte/cases.svelte:6:62	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	6	63
+tests/rules/sort-keys/svelte/cases.svelte:9:3	sort-keys	sortKeys	Expected object keys to be in ascending order. 'b' should be before 'c'.	end	9	4
+tests/rules/sort-keys/svelte/cases.svelte:11:3	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	11	4
+tests/rules/sort-keys/svelte/cases.svelte:15:19	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	15	20
+tests/rules/sort-keys/svelte/cases.svelte:15:39	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	15	40
+tests/rules/sort-keys/svelte/cases.svelte:15:71	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.	end	15	72
+tests/rules/sort-keys/svelte/cases.svelte:15:91	sort-keys	sortKeys	Expected object keys to be in ascending order. 'g' should be before 'h'.	end	15	92
+tests/rules/sort-keys/svelte/cases.svelte:16:17	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	16	18
+tests/rules/sort-keys/svelte/cases.svelte:16:49	sort-keys	sortKeys	Expected object keys to be in ascending order. 'j' should be before 'k'.	end	16	50
+tests/rules/sort-keys/svelte/cases.svelte:19:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'm' should be before 'n'.	end	19	3
+tests/rules/sort-keys/svelte/cases.svelte:20:2	sort-keys	sortKeys	Expected object keys to be in ascending order. 'l' should be before 'm'.	end	20	3
+tests/rules/sort-keys/svelte/cases.svelte:22:17	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	22	18
+tests/rules/sort-keys/svelte/cases.svelte:22:46	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	22	47
+tests/rules/sort-keys/svelte/cases.svelte:23:32	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	23	33
+tests/rules/sort-keys/svelte/cases.svelte:24:20	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	24	21
+tests/rules/sort-keys/svelte/cases.svelte:25:16	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	25	17
+tests/rules/sort-keys/svelte/cases.svelte:26:14	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	26	15
+tests/rules/sort-keys/svelte/cases.svelte:26:40	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	26	41
+tests/rules/sort-keys/svelte/cases.svelte:27:15	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	27	16
+tests/rules/sort-keys/svelte/cases.svelte:28:31	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	28	32
+tests/rules/sort-keys/svelte/cases.svelte:28:54	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	28	55
+tests/rules/sort-keys/svelte/cases.svelte:28:79	sort-keys	sortKeys	Expected object keys to be in ascending order. 'e' should be before 'f'.	end	28	80
+tests/rules/sort-keys/svelte/cases.svelte:28:108	sort-keys	sortKeys	Expected object keys to be in ascending order. 'g' should be before 'h'.	end	28	109
+tests/rules/sort-keys/vue-crlf/cases.vue:9:87	sort-keys	sortKeys	Expected object keys to be in ascending order. 'é' should be before '𝒜b'.	end	9	88
+tests/rules/sort-keys/vue-crlf/cases.vue:9:93	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'é'.	end	9	94
+tests/rules/sort-keys/vue-crlf/cases.vue:16:29	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	16	30
+tests/rules/sort-keys/vue-separators/cases.vue:6:84	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	6	85
+tests/rules/sort-keys/vue-template-first/cases.vue:9:87	sort-keys	sortKeys	Expected object keys to be in ascending order. 'é' should be before '𝒜b'.	end	9	88
+tests/rules/sort-keys/vue-template-first/cases.vue:9:93	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'é'.	end	9	94
+tests/rules/sort-keys/vue-template-first/cases.vue:16:29	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	16	30
+tests/rules/sort-keys/vue/cases.vue:2:29	sort-keys	sortKeys	Expected object keys to be in ascending order. 'data' should be before 'name'.	end	2	33
+tests/rules/sort-keys/vue/cases.vue:2:53	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	2	54
+tests/rules/sort-keys/vue/cases.vue:2:64	sort-keys	sortKeys	Expected object keys to be in ascending order. 'c' should be before 'd'.	end	2	65
+tests/rules/sort-keys/vue/cases.vue:2:77	sort-keys	sortKeys	Expected object keys to be in ascending order. 'computed' should be before 'data'.	end	2	85
+tests/rules/sort-keys/vue/cases.vue:2:97	sort-keys	sortKeys	Expected object keys to be in ascending order. 'y' should be before 'z'.	end	2	98
+tests/rules/sort-keys/vue/cases.vue:2:107	sort-keys	sortKeys	Expected object keys to be in ascending order. 'components' should be before 'computed'.	end	2	117
+tests/rules/sort-keys/vue/cases.vue:6:19	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	6	20
+tests/rules/sort-keys/vue/cases.vue:7:26	sort-keys	sortKeys	Expected object keys to be in ascending order. 'a' should be before 'b'.	end	7	27
+tests/rules/sort-keys/vue/cases.vue:7:45	sort-keys	sortKeys	Expected object keys to be in ascending order. 'default' should be before 'type'.	end	7	52

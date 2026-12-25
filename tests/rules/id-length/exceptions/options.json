@@ -1,0 +1,1 @@
+[{"min":3,"max":5,"exceptions":["x","y"],"exceptionPatterns":["^fo{2}$","\\p{Script=Han}"]}]
