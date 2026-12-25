@@ -527,7 +527,6 @@
   {
    "eslint": "no-unused-private-class-members",
    "missingIn": [
-    "veslint",
     "Biome"
    ]
   },

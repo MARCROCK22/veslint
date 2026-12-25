@@ -19,48 +19,48 @@
 </style>
 <rect class="bg" width="760" height="556" rx="8"/>
 <text class="title" x="24" y="38">Rules without types: 56 rules of @eslint/js and typescript-eslint recommended</text>
-<text class="sub" x="24" y="58">Command line on the whole project: wall-clock time, mean of 5 runs (less is better).</text>
-<text class="sub" x="24" y="74">Intel Core i3-4150T CPU, 4 CPUs, Linux. Each panel has its own scale.</text>
-<text class="panel" x="24" y="105">zod<tspan class="sub" dx="8">125 files, 37,778 lines</tspan></text>
+<text class="sub" x="24" y="58">Command line on the whole project: wall-clock time, mean of 10 runs (less is better).</text>
+<text class="sub" x="24" y="74">Each panel has its own scale.</text>
+<text class="panel" x="24" y="105">zod<tspan class="sub" dx="8">125 files, 37,778 lines (AMD EPYC 7763, 4 CPUs, Linux)</tspan></text>
 <text class="tool" x="106" y="130" text-anchor="end">ESLint</text>
 <path class="rest" d="M116,116h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
-<text class="value" x="494" y="130">4.1 s</text>
+<text class="value" x="494" y="130">3.1 s</text>
 <text class="tool accent-text" x="106" y="158" text-anchor="end">veslint</text>
-<path class="accent" d="M116,144h19.63779582032015a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-19.63779582032015z"/>
-<text class="value" x="147.63779582032015" y="158">0.26 s<tspan class="parity" dx="8">same problems as ESLint</tspan></text>
+<path class="accent" d="M116,144h20.370330284138863a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-20.370330284138863z"/>
+<text class="value" x="148.37033028413887" y="158">0.21 s<tspan class="parity" dx="8">same problems as ESLint</tspan></text>
 <text class="tool" x="106" y="186" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,172h3.738859926001877a3.738859926001877,3.738859926001877 0 0 1 3.738859926001877,3.738859926001877v10.522280147996245a3.738859926001877,3.738859926001877 0 0 1 -3.738859926001877,3.738859926001877h-3.738859926001877z"/>
-<text class="value" x="131.47771985200376" y="186">0.08 s<tspan class="parity" dx="8">895 of ESLint's 972 problems</tspan></text>
+<path class="rest" d="M116,172h5.1072543020909205a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-5.1072543020909205z"/>
+<text class="value" x="133.10725430209092" y="186">0.08 s<tspan class="parity" dx="8">895 of ESLint's 972 problems</tspan></text>
 <text class="tool" x="106" y="214" text-anchor="end">Biome</text>
-<path class="rest" d="M116,200h34.27494135229822a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-34.27494135229822z"/>
-<text class="value" x="162.2749413522982" y="214">0.43 s<tspan class="parity" dx="8">887 of ESLint's 972 problems</tspan></text>
+<path class="rest" d="M116,200h16.43660918404386a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-16.43660918404386z"/>
+<text class="value" x="144.43660918404385" y="214">0.17 s<tspan class="parity" dx="8">887 of ESLint's 972 problems</tspan></text>
 <line class="axis" x1="116" y1="112" x2="116" y2="222"/>
-<text class="panel" x="24" y="257">recharts<tspan class="sub" dx="8">294 files, 51,054 lines</tspan></text>
+<text class="panel" x="24" y="257">recharts<tspan class="sub" dx="8">294 files, 51,054 lines (AMD EPYC 9V45, 4 CPUs, Linux)</tspan></text>
 <text class="tool" x="106" y="282" text-anchor="end">ESLint</text>
 <path class="rest" d="M116,268h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
-<text class="value" x="494" y="282">4.3 s</text>
+<text class="value" x="494" y="282">1.9 s</text>
 <text class="tool accent-text" x="106" y="310" text-anchor="end">veslint</text>
-<path class="accent" d="M116,296h21.979956377992668a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-21.979956377992668z"/>
-<text class="value" x="149.97995637799266" y="310">0.30 s<tspan class="parity" dx="8">same problems as ESLint</tspan></text>
+<path class="accent" d="M116,296h19.519250921442076a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-19.519250921442076z"/>
+<text class="value" x="147.51925092144208" y="310">0.12 s<tspan class="parity" dx="8">same problems as ESLint</tspan></text>
 <text class="tool" x="106" y="338" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,324h3.531964292355763a3.531964292355763,3.531964292355763 0 0 1 3.531964292355763,3.531964292355763v10.936071415288474a3.531964292355763,3.531964292355763 0 0 1 -3.531964292355763,3.531964292355763h-3.531964292355763z"/>
-<text class="value" x="131.06392858471153" y="338">0.08 s<tspan class="parity" dx="8">331 of ESLint's 380 problems</tspan></text>
+<path class="rest" d="M116,324h4.919307141616683a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-4.919307141616683z"/>
+<text class="value" x="132.91930714161668" y="338">0.05 s<tspan class="parity" dx="8">331 of ESLint's 380 problems</tspan></text>
 <text class="tool" x="106" y="366" text-anchor="end">Biome</text>
-<path class="rest" d="M116,352h18.913613446828823a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-18.913613446828823z"/>
-<text class="value" x="146.91361344682883" y="366">0.27 s<tspan class="parity" dx="8">362 of ESLint's 380 problems</tspan></text>
+<path class="rest" d="M116,352h14.244613219987738a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-14.244613219987738z"/>
+<text class="value" x="142.24461321998774" y="366">0.10 s<tspan class="parity" dx="8">362 of ESLint's 380 problems</tspan></text>
 <line class="axis" x1="116" y1="264" x2="116" y2="374"/>
-<text class="panel" x="24" y="409">TypeScript compiler<tspan class="sub" dx="8">602 files, 381,174 lines</tspan></text>
+<text class="panel" x="24" y="409">TypeScript compiler<tspan class="sub" dx="8">602 files, 381,174 lines (AMD EPYC 7763, 4 CPUs, Linux)</tspan></text>
 <text class="tool" x="106" y="434" text-anchor="end">ESLint</text>
 <path class="rest" d="M116,420h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
-<text class="value" x="494" y="434">24 s</text>
+<text class="value" x="494" y="434">17 s</text>
 <text class="tool accent-text" x="106" y="462" text-anchor="end">veslint</text>
-<path class="accent" d="M116,448h21.15054630513781a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-21.15054630513781z"/>
-<text class="value" x="149.15054630513782" y="462">1.7 s<tspan class="parity" dx="8">same problems as ESLint</tspan></text>
+<path class="accent" d="M116,448h22.826587517317183a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-22.826587517317183z"/>
+<text class="value" x="150.8265875173172" y="462">1.2 s<tspan class="parity" dx="8">same problems as ESLint</tspan></text>
 <text class="tool" x="106" y="490" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,476h2.8765243325911913a2.8765243325911913,2.8765243325911913 0 0 1 2.8765243325911913,2.8765243325911913v12.246951334817616a2.8765243325911913,2.8765243325911913 0 0 1 -2.8765243325911913,2.8765243325911913h-2.8765243325911913z"/>
-<text class="value" x="129.75304866518238" y="490">0.38 s<tspan class="parity" dx="8">957 of ESLint's 1,330 problems</tspan></text>
+<path class="rest" d="M116,476h3.4787161096201498a3.4787161096201498,3.4787161096201498 0 0 1 3.4787161096201498,3.4787161096201498v11.0425677807597a3.4787161096201498,3.4787161096201498 0 0 1 -3.4787161096201498,3.4787161096201498h-3.4787161096201498z"/>
+<text class="value" x="130.9574322192403" y="490">0.32 s<tspan class="parity" dx="8">969 of ESLint's 1,330 problems</tspan></text>
 <text class="tool" x="106" y="518" text-anchor="end">Biome</text>
-<path class="rest" d="M116,504h24.99643777323607a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-24.99643777323607z"/>
-<text class="value" x="152.99643777323607" y="518">1.9 s<tspan class="parity" dx="8">879 of ESLint's 1,330 problems</tspan></text>
+<path class="rest" d="M116,504h15.945073890721751a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-15.945073890721751z"/>
+<text class="value" x="143.94507389072174" y="518">0.91 s<tspan class="parity" dx="8">879 of ESLint's 1,330 problems</tspan></text>
 <line class="axis" x1="116" y1="416" x2="116" y2="526"/>
 </svg>
