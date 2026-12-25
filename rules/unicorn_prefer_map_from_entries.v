@@ -4,8 +4,9 @@ import estree
 import time
 
 // Port of the `unicorn/prefer-map-from-entries` rule of eslint-plugin-unicorn 81.0.2 (it has no
-// options), with its suggestion (its fix is only for JavaScript: with strict null checks `Map#get()`
-// can add `undefined` to the type of a value).
+// options), with its suggestion (in TypeScript source: with strict null checks `Map#get()` can add
+// `undefined` to the type of a value) and its fix (elsewhere, a .vue or .svelte file whose SourceFile
+// has another ScriptKind).
 
 const upmapfe_messages = {
 	'prefer-map-from-entries':            'Prefer `new Map()` over `Object.fromEntries()` when using the result as a map.'
@@ -23,12 +24,13 @@ fn (mut c Checker) lint_unicorn_prefer_map_from_entries(root C.vt_node, abs_path
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	ctx := c.un_ctx(root, t, tokens, abs_path)
+	needs_type_review := c.is_typescript_source() || c.unc_has_javascript_type_checking(tokens)!
 	for node in 0 .. t.nodes.len {
 		if t.typ(node) != .variable_declarator {
 			continue
 		}
 		stats.checked++
-		if finding := c.upmapfe_problem(ctx, node) {
+		if finding := c.upmapfe_problem(ctx, node, needs_type_review) {
 			findings << finding
 		}
 	}
@@ -36,7 +38,7 @@ fn (mut c Checker) lint_unicorn_prefer_map_from_entries(root C.vt_node, abs_path
 	return findings
 }
 
-fn (mut c Checker) upmapfe_problem(ctx &UnCtx, node int) ?Finding {
+fn (mut c Checker) upmapfe_problem(ctx &UnCtx, node int, needs_type_review bool) ?Finding {
 	t := ctx.t
 	id := t.node(node, .id)?
 	init := t.node(node, .init)?
@@ -62,10 +64,15 @@ fn (mut c Checker) upmapfe_problem(ctx &UnCtx, node int) ?Finding {
 	for operation in operations {
 		fixes << fix_replace_range(operation.start, operation.end, operation.replacement)
 	}
-	mut finding := c.uncollections_suggest(Finding{
+	problem := Finding{
 		stmt:       c.es_tree_position(t, init)
 		message_id: 'prefer-map-from-entries'
-	}, 'prefer-map-from-entries/suggestion', {}, fixes)
+	}
+	mut finding := if needs_type_review {
+		c.uncollections_suggest(problem, 'prefer-map-from-entries/suggestion', {}, fixes)
+	} else {
+		c.uncollections_add_fix(problem, fixes)
+	}
 	finding = c.uncollections_comment_safe(ctx.tokens, finding, callee, [])
 	for operation in operations {
 		finding = c.uncollections_comment_safe(ctx.tokens, finding, UnbRange{operation.start, operation.end}, [])

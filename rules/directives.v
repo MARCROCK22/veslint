@@ -85,8 +85,8 @@ mut:
 	lines offsets.LineStarts
 }
 
-// line_column is ESLint's position of a byte offset in a message: 1-based line and column, the
-// column in UTF-16 units.
+// line_column is ESLint's position of a node, a token or a comment at a byte offset in a message:
+// 1-based line and column, the column in UTF-16 units.
 fn (c &Checker) line_column(lines offsets.LineStarts, offset int) (int, int) {
 	if c.is_svelte() {
 		// svelte-eslint-parser's location of the place of the file.
@@ -95,6 +95,9 @@ fn (c &Checker) line_column(lines offsets.LineStarts, offset int) (int, int) {
 			loc := c.svelte.doc.loc(file)
 			return loc.line, loc.column + 1
 		}
+	} else if c.is_vue() {
+		loc := c.vue.doc.loc(offset)
+		return loc.line, loc.column + 1
 	}
 	return lines.line_index(offset) + 1, utf16_column(c.src, offset) + 1
 }
@@ -196,7 +199,7 @@ fn parse_list_config(value string) []string {
 fn (mut c Checker) inline_config(root C.vt_node, config LintConfig) InlineConfig {
 	mut result := InlineConfig{
 		rules: config.rules.clone()
-		lines: offsets.line_starts(c.src)
+		lines: c.parser_line_starts(c.src)
 	}
 	for place in c.comment_places(root) {
 		text := c.src[place.start_byte..place.end_byte]

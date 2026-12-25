@@ -140,4 +140,8 @@ const b1 = x as Foo;
 const b2 = x as const;
 const b3 = { a: 1 } as Foo;
 const b4 = [] as Foo[];
+// The targets of a destructuring assignment.
+let c1: any, c2: any;
+[<any>c1, <any>c2[0]] = [1, 2];
+for ([<any>c1] of [[1]]) x.foo;
 export {};

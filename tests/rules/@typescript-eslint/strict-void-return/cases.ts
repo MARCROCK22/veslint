@@ -355,3 +355,4 @@ const asyncMethods: { m: () => void; n: () => void } = {
   n: async () => sideEffect(),
 };
 void asyncMethods;
+run(async () => (sideEffect() /* in the parentheses */));

@@ -231,7 +231,7 @@ fn (c &Checker) scst_validate_item_spacing(t &estree.EsTree, tokens &SourceToken
 
 // scst_fix ports getFixerFunction and getReplacedText.
 fn (c &Checker) scst_fix(style_type string, before SourceToken, comma SourceToken, after SourceToken) Fix {
-	text := c.src[before.end..comma.start] + c.src[comma.end..after.start]
+	text := c.vue_wrap_source(before.end, comma.start) + c.vue_wrap_source(comma.end, after.start)
 	replaced := match style_type {
 		// LINEBREAK_MATCHER has no `g` flag: only the first line break goes.
 		'between' { ',' + scst_remove_first_line_break(text) }

@@ -1428,3 +1428,5 @@ eslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc c
 eslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+# unicorn/prefer-includes: TypeScript 7.1's lib.esnext.iterator.d.ts has `IteratorObject.includes`, TypeScript 6's does not.
+veslint	prefer-includes/r10/v5	the union of an array and an iterator has `includes` with TypeScript 7.1's lib, so the rule reports `some`
