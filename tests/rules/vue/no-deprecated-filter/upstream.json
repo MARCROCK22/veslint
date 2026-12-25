@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-filter", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-filter.test.ts"],
+{"rule": "vue/no-deprecated-filter", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-filter.test.ts"],
 "messages": {"noDeprecatedFilter":"Filters are deprecated."},
 "cases": [
 {"id":"no-deprecated-filter/v0","kind":"valid","code":"<template>{{ msg }}</template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

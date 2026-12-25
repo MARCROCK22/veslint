@@ -5540,15 +5540,15 @@ fn (mut c Checker) unb_ts_property_names(t &estree.EsTree, member int, mut ctx U
 	} else {
 		[key_type]
 	}
-	mut names := []string{}
+	mut key_names := []string{}
 	for typ in types {
 		if typ.flags & (type_flag_string_literal | type_flag_number_literal) == 0 {
 			return none
 		}
 		value := typ.value
-		names << if value is string { value } else { js_number_to_string(value.f64()) }
+		key_names << if value is string { value } else { js_number_to_string(value.f64()) }
 	}
-	return names
+	return key_names
 }
 
 // unb_declared_type_node is the ESTree node of the type of a declaration
@@ -5609,7 +5609,7 @@ fn (mut c Checker) unb_has_boolean_property_type(t &estree.EsTree, expression in
 		symbol := c.unb_symbol_at(t, property, mut ctx) or { return false }
 		return c.unb_is_known_boolean_property(t, expression, symbol, mut ctx)!
 	}
-	names := c.unb_ts_property_names(t, operand, mut ctx) or { return false }
+	key_names := c.unb_ts_property_names(t, operand, mut ctx) or { return false }
 	receiver := unb_unwrap_ts(t, t.node(operand, .object) or { return false })
 	// TypeScript can keep a nested receiver narrowed after a call changes it.
 	if t.typ(receiver) in [.member_expression, .chain_expression] {
@@ -5635,12 +5635,12 @@ fn (mut c Checker) unb_has_boolean_property_type(t &estree.EsTree, expression in
 	}
 	// Array methods can remove or shift tuple elements without updating their declared types.
 	reads_index := (t.flag(operand, .computed) or { false })
-		&& names.any(it != '' && it.bytes().all(it.is_digit()))
+		&& key_names.any(it != '' && it.bytes().all(it.is_digit()))
 	for typ in receiver_types {
 		if reads_index && c.client.is_array_like_type(c.snapshot, c.project, typ.id)! {
 			return false
 		}
-		for name in names {
+		for name in key_names {
 			if !c.unb_is_known_boolean_property(t, expression, c.property(typ, name)!, mut ctx)! {
 				return false
 			}

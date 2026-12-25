@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_end, node_kind, node_parent, node_start }
 
-// Port of the `@typescript-eslint/no-explicit-any` rule of typescript-eslint 8.72.2, with its
+// Port of the `@typescript-eslint/no-explicit-any` rule of typescript-eslint 8.77.0, with its
 // options `fixToUnknown` and `ignoreRestArgs`, its fix and its suggestions.
 
 const nea_messages = {

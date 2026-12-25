@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/define-emits-declaration` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/define-emits-declaration` rule of eslint-plugin-vue 10.14.0 (option
 // "type-based", the default, "type-literal" or "runtime"): in a `<script setup lang="ts">`, a
 // `defineEmits` with arguments (type-based, type-literal), with type arguments (runtime), or
 // whose type argument has call signatures or is a function type (type-literal).

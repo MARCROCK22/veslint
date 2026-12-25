@@ -32,16 +32,19 @@ const written = [
   'a/**/b', 'a/**/b/**/c', '**/a/**', '**/a/*/b/**', '**/a/**/b/**/c/**', 'a/', 'a/*/', 'a//b', 'a///b', '*/', '**/',
   '[ab]', '[!ab]', '[a', '[]a]', '[a-c].ts', '[c-a]', '[_]', '[*]', '[[:alpha:]]', '[[:digit:]]*', '[[:print:]]', '[[:punct:]]a', '[![:space:]]', '[.]', '[.][.]', '.[.]', '[a]b', 'x[a]', 'x\\[a]', '\\a', '\\*', 'a\\', 'a\\/b',
   '@(a|b)', '?(a|b)c', '*(a|b)', '+(a|b)', '!(a|b)', '!(a)', '!(a|b)*', 'x!(a)', '!(*.ts)', '*.!(ts)', 'a+(b|c)d', '@(a|@(b|c))', '!(!(a))', '*(*(a))', '@(a', 'a|b', 'a)', '@()', '?()', '!()', '+()', 'x@()', '@(|a)', '@(a*|b?)', '@(.)', '@(..)', '!(.)', '**/@(a|b)/**', 'src/!(generated)/**', '*(?)', '+(*|.x*)', '@(.a|b)', '*(.a|b)', '!(a)b', '!(a)!(b)', '!(a@(b|c))d', '+(a|?(b))', '@(+(a))', '@(?(a|b)|c)', '+(*(a|b)|c)', '@(a|+(b|@(c|!(d))))', '@(a|@(b|@(c|@(d|@(a)))))', '!(@(a)|b)c',
-  '{a,b}', '{a,b}/{c,d}', '{1..3}.ts', 'a{b}c', '{a,b', '{}a', '{,a}b', 'a{,/b}', '**/{a,b}/**', '!{a,b}', '${a,b}',
+  '{a,b}', '{a,b}/{c,d}', '{1..3}.ts', 'a{b}c', '{a,b', '{}a', '{,a}b', '{+1..3}.ts', '{a}{b,c}', '{a{1..2}}', '{.a,*}', 'a{,/b}', '**/{a,b}/**', '!{a,b}', '${a,b}',
   'C:/a', 'c:/a/*', '\\\\a\\b', 'é', '?é', '日*', '😀', '[[:alpha:]]日', 'a b', 'a+b', 'a.b', '(a)', 'a(b)', '(a|b)', '(?:a)', '[[]', 'a]', 'a}', 'a?', 'a.?', '](a)', '{a}', '(?!a)', '*(', 'a@(', '\\{a,b}', '\\(a|b)', '*a', '\\!a',
 ];
+// Without `[c-a]`, a class of no characters, which is in `written`: in braces (`{a*,[c-a]}`) it spoils the
+// other members too, because minimatch matches them as one `@(a*|[c-a])` and the class takes the rest of
+// that text.
 const names = ['a', 'b', 'c', 'ab', 'abc', 'x', 'xa', 'src', 'dist', '.a', '.', '..', 'a.ts', 'b.ts', '@scope', '~', 'é', '日本', 'A'];
 const piece = depth => {
   const kind = random();
   if (kind < 0.35) return pick(['a', 'b', 'c', 'ab', 'x', 'ts', '.ts', '.', 'd', '.d', '1', '-', ',', '|', '(', ')', '[', ']', '{', '}', '\\', '!', '@', 'é', 'A']);
   if (kind < 0.55) return '*';
   if (kind < 0.62) return '?';
-  if (kind < 0.72) return `[${pick(['', '', '!', '^'])}${pick(['ab', 'a-c', '[:alpha:]', '[:digit:]x', '.', '!a', 'a-', '\\]a', '[:lower:][:graph:]', 'a', 'c-a'])}]`;
+  if (kind < 0.72) return `[${pick(['', '', '!', '^'])}${pick(['ab', 'a-c', '[:alpha:]', '[:digit:]x', '.', '!a', 'a-', '\\]a', '[:lower:][:graph:]', 'a', '^a', '.a'])}]`;
   if (depth > 3) return 'a';
   if (kind < 0.9) return `${pick(['@', '?', '*', '+', '!'])}(${times(1, 3, () => times(0, 2, () => piece(depth + 1)).join('')).join('|')})`;
   return `{${times(1, 3, () => times(0, 2, () => (random() < 0.15 ? `${piece(depth + 1)}/${piece(depth + 1)}` : piece(depth + 1))).join('')).join(',')}}`;

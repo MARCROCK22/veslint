@@ -1,4 +1,4 @@
-{"rule": "vue/no-arrow-functions-in-watch", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-arrow-functions-in-watch.test.ts"],
+{"rule": "vue/no-arrow-functions-in-watch", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-arrow-functions-in-watch.test.ts"],
 "messages": {"noArrowFunctionsInWatch":"You should not use an arrow function to define a watcher."},
 "cases": [
 {"id":"no-arrow-functions-in-watch/v0","kind":"valid","code":"\n        export default {}\n      ","filename":"test.vue","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

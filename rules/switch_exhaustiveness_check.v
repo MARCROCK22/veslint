@@ -6,7 +6,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { Ident, children, named_children, node_end, node_field, node_kind, node_start, nodes_of_kind, position_of }
 
-// Port of the `switch-exhaustiveness-check` rule of typescript-eslint 8.72.2, with all its options
+// Port of the `switch-exhaustiveness-check` rule of typescript-eslint 8.77.0, with all its options
 // and its `addMissingCases` suggestion.
 
 const sec_messages = {

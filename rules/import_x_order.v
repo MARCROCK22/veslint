@@ -7,7 +7,7 @@ import json2
 import math
 import time
 
-// Port of the `import-x/order` rule of eslint-plugin-import-x 4.20.1, with its options and its fixes.
+// Port of the `import-x/order` rule of eslint-plugin-import-x 4.20.4, with its options and its fixes.
 
 const ix_order_messages = {
 	'error':                             '{{error}}'
@@ -600,8 +600,20 @@ fn (l &IxOrderLint) joins_statements(node int) bool {
 		&& ix_continues(l.src[after.start])
 }
 
+// is_export_statement ports isCJSExportStatement: unlike an import, `exports.a = a` runs where it is, so
+// it only moves past other exports.
+fn (mut l IxOrderLint) is_export_statement(node int) bool {
+	t := l.t
+	if t.typ(node) != .expression_statement {
+		return false
+	}
+	expression := prm_child(t, node, .expression)
+	return t.typ(expression) == .assignment_expression
+		&& l.cjs_export_name(prm_child(t, expression, .left)) != ''
+}
+
 // can_reorder ports canReorderItems.
-fn (l &IxOrderLint) can_reorder(first int, second int, force_fix bool) bool {
+fn (mut l IxOrderLint) can_reorder(first int, second int, force_fix bool, is_exports bool) bool {
 	t := l.t
 	if force_fix && t.typ(first) == .import_declaration && t.typ(second) == .import_declaration
 		&& !l.joins_statements(second) {
@@ -615,7 +627,13 @@ fn (l &IxOrderLint) can_reorder(first int, second int, force_fix bool) bool {
 	if from < 0 {
 		return false
 	}
-	return body[from..to + 1].all(l.can_cross(it))
+	for node in body[from..to + 1] {
+		moves_past := if is_exports { l.is_export_statement(node) } else { l.can_cross(node) }
+		if !moves_past {
+			return false
+		}
+	}
+	return true
 }
 
 // description ports makeImportDescription.
@@ -677,7 +695,7 @@ fn ix_before_description(value string) string {
 }
 
 // move_all_fix ports makeMoveAllFix: one fix that moves all the imports of a block.
-fn (l &IxOrderLint) move_all_fix(entries []IxEntry, moves []IxMove, before bool, is_exports bool, force_fix bool) []Fix {
+fn (mut l IxOrderLint) move_all_fix(entries []IxEntry, moves []IxMove, before bool, is_exports bool, force_fix bool) []Fix {
 	src := l.src
 	eol := if src.contains('\r\n') { '\r\n' } else { '\n' }
 	mut insertions := []IxInsertion{}
@@ -688,7 +706,7 @@ fn (l &IxOrderLint) move_all_fix(entries []IxEntry, moves []IxMove, before bool,
 			continue
 		}
 		target_root, root := l.root_of(target.node), l.root_of(entry.node)
-		if !is_exports && !l.can_reorder(target_root, root, force_fix) {
+		if !l.can_reorder(target_root, root, force_fix, is_exports) {
 			continue
 		}
 		at := if before { l.insertion_start(target_root) } else { l.line_end(target_root) }
@@ -801,8 +819,8 @@ fn (mut l IxOrderLint) report_moved(mut entries []IxEntry, move IxMove, before b
 	mut fixes := []Fix{}
 	if category == .named {
 		fixes = l.named_fix(first.node, second.node, before)
-	} else if category == .exports
-		|| l.can_reorder(l.root_of(first.node), l.root_of(second.node), force_fix) {
+	} else if l.can_reorder(l.root_of(first.node), l.root_of(second.node), force_fix,
+		category == .exports) {
 		fixes = if shared.len > 0 {
 			shared.clone()
 		} else {

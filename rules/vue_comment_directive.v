@@ -4,7 +4,7 @@ import json2
 import offsets
 import vue
 
-// Port of the `vue/comment-directive` rule of eslint-plugin-vue 10.12.1 together with the
+// Port of the `vue/comment-directive` rule of eslint-plugin-vue 10.14.0 together with the
 // postprocess of its processor (`vue/vue`): the `<!-- eslint-disable -->`, `<!-- eslint-enable -->`,
 // `<!-- eslint-disable-line -->` and `<!-- eslint-disable-next-line -->` comments of a .vue file
 // (and those comments in the JavaScript comments of template expressions), with or without rule
@@ -436,6 +436,8 @@ fn (mut c Checker) vue_comment_directive_postprocess(findings []Finding, setting
 	mut line_all := map[string]bool{}
 	mut block_rules := map[string][]string{}
 	mut line_rules := map[string][]string{}
+	// The rules `<!-- eslint-enable rule -->` enabled while `<!-- eslint-disable -->` is active.
+	mut enabled_rules := map[string]bool{}
 	mut used := map[string]bool{}
 	mut unused_keys := []string{}
 	mut unused_reports := map[string]VcdItem{}
@@ -446,12 +448,15 @@ fn (mut c Checker) vue_comment_directive_postprocess(findings []Finding, setting
 			match e.message_id {
 				'disableBlock' {
 					block_all[e.key] = true
+					enabled_rules.clear()
 				}
 				'disableLine' {
 					line_all[e.key] = true
 				}
 				'enableBlock' {
 					block_all.clear()
+					block_rules.clear()
+					enabled_rules.clear()
 				}
 				'enableLine' {
 					line_all.clear()
@@ -464,6 +469,9 @@ fn (mut c Checker) vue_comment_directive_postprocess(findings []Finding, setting
 				}
 				'enableBlockRule' {
 					block_rules.delete(e.rule)
+					if block_all.len > 0 {
+						enabled_rules[e.rule] = true
+					}
 				}
 				'enableLineRule' {
 					line_rules.delete(e.rule)
@@ -473,6 +481,7 @@ fn (mut c Checker) vue_comment_directive_postprocess(findings []Finding, setting
 					line_all.clear()
 					block_rules.clear()
 					line_rules.clear()
+					enabled_rules.clear()
 				}
 				else {
 					// An unused report, by the key of its place (messageToKey).
@@ -487,9 +496,11 @@ fn (mut c Checker) vue_comment_directive_postprocess(findings []Finding, setting
 		}
 		f := findings[item.finding]
 		mut keys := []string{}
-		keys << block_all.keys()
-		keys << line_all.keys()
 		rule_id := f.eslint_id()
+		if rule_id == '' || rule_id !in enabled_rules {
+			keys << block_all.keys()
+		}
+		keys << line_all.keys()
 		if rule_id != '' {
 			keys << block_rules[rule_id] or { []string{} }
 			keys << line_rules[rule_id] or { []string{} }

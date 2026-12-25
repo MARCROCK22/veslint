@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { named_children, node_field, node_kind, node_start, position_of }
 
-// Port of the `prefer-object-has-own` rule of ESLint 10.15.0, with its fix (it has no options).
+// Port of the `prefer-object-has-own` rule of ESLint 10.17.0, with its fix (it has no options).
 
 const poho_messages = {
 	'useHasOwn': "Use 'Object.hasOwn()' instead of 'Object.prototype.hasOwnProperty.call()'."

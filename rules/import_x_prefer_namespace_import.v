@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `import-x/prefer-namespace-import` rule of eslint-plugin-import-x 4.20.1, with its
+// Port of the `import-x/prefer-namespace-import` rule of eslint-plugin-import-x 4.20.4, with its
 // options.
 
 const ix_prefer_namespace_import_messages = {

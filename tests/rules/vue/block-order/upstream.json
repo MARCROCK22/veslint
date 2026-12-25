@@ -1,4 +1,4 @@
-{"rule": "vue/block-order", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/block-order.test.ts"],
+{"rule": "vue/block-order", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/block-order.test.ts"],
 "messages": {"unexpected":"'<{{elementName}}{{elementAttributes}}>' should be above '<{{firstUnorderedName}}{{firstUnorderedAttributes}}>' on line {{line}}."},
 "cases": [
 {"id":"block-order/v0","kind":"valid","code":"<script></script><template></template><style></style>","parser":"vue-eslint-parser","sfc":true,"script":"js"},

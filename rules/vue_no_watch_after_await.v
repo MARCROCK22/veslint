@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-watch-after-await` rule of eslint-plugin-vue 10.12.1 (no options): a call
+// Port of the `vue/no-watch-after-await` rule of eslint-plugin-vue 10.14.0 (no options): a call
 // of `watch` or `watchEffect` of the composition API in a `setup` function after an `await` of
 // that function, unless its stop handle may be used.
 

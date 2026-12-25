@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { has_child_kind, node_field, node_kind, node_parent, position_of }
 
-// Port of the `no-unsafe-optional-chaining` rule of ESLint 10.15.0, with its option.
+// Port of the `no-unsafe-optional-chaining` rule of ESLint 10.17.0, with its option.
 
 const nuoc_messages = {
 	'unsafeOptionalChain': "Unsafe usage of optional chaining. If it short-circuits with 'undefined' the evaluation will throw TypeError."

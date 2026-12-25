@@ -1,4 +1,4 @@
-{"rule": "vue/prefer-separate-static-class", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/prefer-separate-static-class.test.ts"],
+{"rule": "vue/prefer-separate-static-class", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/prefer-separate-static-class.test.ts"],
 "messages": {"preferSeparateStaticClass":"Static class \"{{className}}\" should be in a static `class` attribute."},
 "cases": [
 {"id":"prefer-separate-static-class/v0","kind":"valid","code":"<template><div class=\"static-class\" /></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

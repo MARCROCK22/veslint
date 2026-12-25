@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `arrow-body-style` rule of ESLint 10.15.0, with its options and its fixes.
+// Port of the `arrow-body-style` rule of ESLint 10.17.0, with its options and its fixes.
 
 const abs_messages = {
 	'unexpectedOtherBlock':  'Unexpected block statement surrounding arrow body.'
@@ -108,10 +108,12 @@ fn (mut c Checker) lint_arrow_body_style(root C.vt_node, abs_path string, mut st
 fn (mut c Checker) abs_unwrap_fixes(root C.vt_node, arrow C.vt_node, body C.vt_node, statement C.vt_node, argument C.vt_node) []Fix {
 	tokens := c.source_tokens(root)
 	body_end := c.es_end(body)
-	// A token after the block that would continue the value (hasASIProblem).
+	// A token after the block that would continue the value, or the expression of a class field
+	// (hasASIProblem).
 	if after := tokens.after(body_end, false) {
 		text := c.src[after.start..after.end]
-		if after.kind == .punctuator && text.len > 0 && text[0] in [`(`, `[`, `/`, `\``, `+`, `-`] {
+		if (text.len > 0 && text[0] in [`(`, `[`, `/`, `\``, `+`, `-`])
+			|| c.can_continue_expression_in_class_body(after) {
 			return []Fix{}
 		}
 	}

@@ -1076,7 +1076,7 @@ fn (x &SviCtx) ignore_matches(sel esquery.EslintSelector, r svelte.Ref, typ stri
 			return true
 		}
 		.identifier {
-			return sel.root.value == typ
+			return esquery.js_lower(sel.root.value) == esquery.js_lower(typ)
 		}
 		else {}
 	}
@@ -1084,7 +1084,7 @@ fn (x &SviCtx) ignore_matches(sel esquery.EslintSelector, r svelte.Ref, typ stri
 		return false
 	}
 	if types := sel.node_types {
-		if typ !in types {
+		if esquery.js_lower(typ) !in types {
 			return false
 		}
 	}

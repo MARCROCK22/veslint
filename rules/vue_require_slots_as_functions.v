@@ -3,13 +3,13 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-slots-as-functions` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/require-slots-as-functions` rule of eslint-plugin-vue 10.14.0 (no options): a
 // slot of `this.$slots` in a Vue object used as a value (its property read, destructured, spread
 // or put in an array), directly or through the variable it is assigned to, reported at its
 // property (once per such use).
 
 const vue_require_slots_as_functions_messages = {
-	'unexpected': 'Property in `$slots` should be used as function.'
+	'unexpected': 'Property in `$slots` should be used as a function.'
 }
 
 fn (mut c Checker) lint_vue_require_slots_as_functions(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

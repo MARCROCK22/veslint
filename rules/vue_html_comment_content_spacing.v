@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/html-comment-content-spacing` rule of eslint-plugin-vue 10.12.1 (options:
+// Port of the `vue/html-comment-content-spacing` rule of eslint-plugin-vue 10.14.0 (options:
 // "always", the default, or "never", and `{exceptions}`): the space after `<!--` (or its
 // decoration) and before `-->` of the HTML comments of the template, with the fixes that add or
 // remove it.
@@ -51,7 +51,11 @@ fn (mut c Checker) lint_vue_html_comment_content_spacing(root C.vt_node, abs_pat
 			continue
 		}
 		// After `<!--`.
-		before := if comment.open_decoration.present { comment.open_decoration } else { comment.open }
+		before := if comment.open_decoration.present {
+			comment.open_decoration
+		} else {
+			comment.open
+		}
 		if vhc_line(lines, before.end) == vhc_line(lines, value.start) {
 			if o.requires_space {
 				if before.end >= value.start {
@@ -72,7 +76,11 @@ fn (mut c Checker) lint_vue_html_comment_content_spacing(root C.vt_node, abs_pat
 			}
 		}
 		// Before `-->`.
-		after := if comment.close_decoration.present { comment.close_decoration } else { comment.close }
+		after := if comment.close_decoration.present {
+			comment.close_decoration
+		} else {
+			comment.close
+		}
 		if vhc_line(lines, value.end) == vhc_line(lines, after.start) {
 			if o.requires_space {
 				if value.end >= after.start {

@@ -1,6 +1,6 @@
 module rules
 
-// The TypeScript listeners of eslint-plugin-vue 10.12.1's indent-ts.ts (see vue_indent.v).
+// The TypeScript listeners of eslint-plugin-vue 10.14.0's indent-ts.ts (see vue_indent.v).
 
 // vind_type_node_types are TYPE_NODE_TYPES of ts-utils/ts-ast.ts (isTypeNode).
 const vind_type_node_types = ['TSAbstractKeyword', 'TSAnyKeyword', 'TSAsyncKeyword', 'TSArrayType',

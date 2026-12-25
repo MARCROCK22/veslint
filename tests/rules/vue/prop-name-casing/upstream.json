@@ -1,4 +1,4 @@
-{"rule": "vue/prop-name-casing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/prop-name-casing.test.ts"],
+{"rule": "vue/prop-name-casing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/prop-name-casing.test.ts"],
 "messages": {"invalidCase":"Prop \"{{name}}\" is not in {{caseType}}."},
 "cases": [
 {"id":"prop-name-casing/v0","kind":"valid","code":"\n        export default {\n          props: ['greetingText']\n        }\n      ","filename":"test.vue","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

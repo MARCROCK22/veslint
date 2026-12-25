@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-model-definition", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-model-definition.test.ts"],
+{"rule": "vue/no-deprecated-model-definition", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-model-definition.test.ts"],
 "messages": {"deprecatedModel":"`model` definition is deprecated.","vue3Compat":"`model` definition is deprecated. You may use the Vue 3-compatible `modelValue`/`update:modelValue` though.","changeToModelValue":"Change to `modelValue`/`update:modelValue`.","changeToKebabModelValue":"Change to `model-value`/`update:model-value`."},
 "cases": [
 {"id":"no-deprecated-model-definition/v0","kind":"valid","code":"\n        <script>\n        export default { name: 'test' }\n        </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

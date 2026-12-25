@@ -1,4 +1,4 @@
-{"rule": "vue/max-props", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/max-props.test.ts"],
+{"rule": "vue/max-props", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/max-props.test.ts"],
 "messages": {"tooManyProps":"Component has too many props ({{propCount}}). Maximum allowed is {{limit}}."},
 "cases": [
 {"id":"max-props/v0","kind":"valid","code":"\n      <script setup>\n      defineProps({ prop1: '', prop2: '' })\n      </script>\n      ","options":[{"maxProps":5}],"filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"js"},

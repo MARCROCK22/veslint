@@ -1,5 +1,5 @@
 // Generates estree/tables.v: the NodeType and Key enums and the visitor keys of
-// @typescript-eslint/visitor-keys 8.72.2.
+// @typescript-eslint/visitor-keys 8.77.0.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';

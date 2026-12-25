@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/require-emit-validator` rule of eslint-plugin-vue 10.12.1 (no options): an emit
+// Port of the `vue/require-emit-validator` rule of eslint-plugin-vue 10.14.0 (no options): an emit
 // of the options or of `defineEmits` without a validator function (an item of an array, or a
 // property whose value is not a function or an identifier), with a suggestion for a `null` one.
 

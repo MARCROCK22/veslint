@@ -92,7 +92,7 @@ if (-not (Test-Path build/libtree-sitter-typescript.a) -or -not (Test-Path $buil
 # tsgo/inproc/main.go as a module of its own, api_*.go added to internal/api and convert*.go to internal/parser by an overlay (with parser.go patched)
 # and internal/api/session.go replaced by a copy with session.patch applied. Rebuilt when one of
 # tsgo/inproc's sources is newer than the archive.
-$tsCommit = '3e9236361fa97a9e6c685f4833ac457ae2d8c50a'
+$tsCommit = '715a8bf8d11b6ffac48be74167ea8caefa09e7a7'
 $checkout = 'build/upstream/typescript-go'
 if (-not (Test-Path "$checkout/tsc")) {
 	New-Item -ItemType Directory -Force $checkout | Out-Null
@@ -104,7 +104,7 @@ if (-not (Test-Path "$checkout/tsc")) {
 }
 $module = (Resolve-Path "$checkout/tsc").Path.Replace('\', '/')
 if ((git -C $module rev-parse HEAD) -ne $tsCommit) {
-	throw "$module is not at $tsCommit (TypeScript 7.1.0-beta, the one veslint uses)"
+	throw "$module is not at $tsCommit (TypeScript 7.1.2, the one veslint uses)"
 }
 $inproc = (Resolve-Path tsgo/inproc).Path.Replace('\', '/')
 $archive = 'tsgo/inproc/out/libveslint_tsgo.a'

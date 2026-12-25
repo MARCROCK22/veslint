@@ -108,3 +108,29 @@ function ownString() {
   return String(plain);
 }
 void [outerString, ownString];
+// typescript-eslint 8.77: [Symbol.toPrimitive] of any kind of member.
+class PrimitiveMethod {
+  [Symbol.toPrimitive]() { return 'a'; }
+}
+class PrimitiveProperty {
+  [Symbol.toPrimitive] = () => 'a';
+}
+class PrimitiveGetter {
+  get [Symbol.toPrimitive]() { return () => 'a'; }
+}
+class PrimitiveQuoted {
+  ['Symbol.toPrimitive']() { return 'a'; }
+  [Symbol.iterator]() { return [][Symbol.iterator](); }
+}
+class PrimitiveDerived extends PrimitiveMethod {}
+interface PrimitiveSignature { [Symbol.toPrimitive]: (hint: string) => string }
+interface PrimitiveMethodSignature { [Symbol.toPrimitive](hint: string): string }
+declare const signature: PrimitiveSignature;
+declare const methodSignature: PrimitiveMethodSignature;
+const literalPrimitive = { [Symbol.toPrimitive]: () => 'a' };
+const literalMethod = { [Symbol.toPrimitive]() { return 'a'; } };
+export const primitives = [
+  `${new PrimitiveMethod()}`, `${new PrimitiveProperty()}`, `${new PrimitiveGetter()}`, `${new PrimitiveQuoted()}`,
+  `${new PrimitiveDerived()}`, `${signature}`, `${methodSignature}`, `${literalPrimitive}`, `${literalMethod}`,
+  String(new PrimitiveProperty()), '' + new PrimitiveMethod(), new PrimitiveMethod().toString(), [signature].join(),
+];

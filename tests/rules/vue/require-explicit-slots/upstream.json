@@ -1,4 +1,4 @@
-{"rule": "vue/require-explicit-slots", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/require-explicit-slots.test.ts"],
+{"rule": "vue/require-explicit-slots", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/require-explicit-slots.test.ts"],
 "messages": {"requireExplicitSlots":"Slots must be explicitly defined.","alreadyDefinedSlot":"Slot {{slotName}} is already defined."},
 "cases": [
 {"id":"require-explicit-slots/v0","kind":"valid","code":"\n      <template><slot /></template>\n      <script setup lang=\"tsx\">\n      defineSlots<{ default(): any }>()\n      </script>","filename":"test.vue","parser":"vue-eslint-parser","parserOptions":{"parser":"@typescript-eslint/parser"},"languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"tsx"},

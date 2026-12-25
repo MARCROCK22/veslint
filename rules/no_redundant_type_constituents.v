@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { node_field, node_kind, node_parent, nodes_of_kinds, position_of }
 
-// Port of the `no-redundant-type-constituents` rule of typescript-eslint 8.72.2 (it has no
+// Port of the `no-redundant-type-constituents` rule of typescript-eslint 8.77.0 (it has no
 // options).
 
 const nrtc_messages = {
@@ -63,6 +63,10 @@ fn (mut c Checker) lint_no_redundant_type_constituents(root C.vt_node, abs_path 
 		containers << node
 		for member in type_members(node) {
 			c.nrtc_spans(member, mut spans)
+			if c.nrtc_syntactic_part(member) == none {
+				// checkArrayAndTupleTypes asks for the type of every member, also of a union.
+				spans << c.type_node_span(member)
+			}
 		}
 	}
 	c.resolve_spans(spans, abs_path, mut stats)!
@@ -71,7 +75,11 @@ fn (mut c Checker) lint_no_redundant_type_constituents(root C.vt_node, abs_path 
 	mut findings := []Finding{}
 	mut cache := map[u64][]NrtcPart{}
 	for node in containers {
-		if node_kind(node) == 'union_type' {
+		is_union := node_kind(node) == 'union_type'
+		if !is_union || !nrtc_in_type_parameter_constraint(node) {
+			c.nrtc_check_arrays_and_tuples(node, is_union, mut findings)!
+		}
+		if is_union {
 			c.nrtc_check_union(node, mut cache, mut findings)!
 		} else {
 			c.nrtc_check_intersection(node, mut cache, mut findings)!
@@ -312,6 +320,91 @@ fn nrtc_primitive_name(flag u32) string {
 		nrtc_flag_boolean { 'boolean' }
 		type_flag_number { 'number' }
 		else { 'string' }
+	}
+}
+
+// NrtcTyped ports TypeNodeWithType.
+struct NrtcTyped {
+	node C.vt_node
+	typ  TypeResponse
+}
+
+// nrtc_in_type_parameter_constraint ports isInTypeParameterConstraint: a tuple in a constraint makes
+// TypeScript infer tuples (`T extends unknown[] | []`), so there it is not redundant.
+fn nrtc_in_type_parameter_constraint(node C.vt_node) bool {
+	mut current := node
+	for {
+		current = node_parent(current) or { return false }
+		match node_kind(current) {
+			// `extends C` of a type parameter, or the constraint of `infer U extends C`.
+			'constraint', 'infer_type' { return true }
+			'type_parameter' { return false }
+			else {}
+		}
+	}
+	return false
+}
+
+// nrtc_check_arrays_and_tuples ports checkArrayAndTupleTypes: a tuple whose elements are all the
+// array's element type, and that is assignable to the array, is overridden by it in a union
+// (`string[] | [string]`) and overrides it in an intersection (`string[] & [string]`).
+fn (mut c Checker) nrtc_check_arrays_and_tuples(node C.vt_node, is_union bool, mut findings []Finding) ! {
+	mut arrays := []NrtcTyped{}
+	mut tuples := []NrtcTyped{}
+	for member in type_members(node) {
+		if c.nrtc_syntactic_part(member) != none {
+			continue
+		}
+		t := c.node_type(member) or { continue }
+		wanted := if is_union { type_flag_union } else { type_flag_intersection }
+		parts := if t.flags & wanted != 0 { c.members_of(t)! } else { [t] }
+		for part in parts {
+			if c.is_tuple(part)! {
+				tuples << NrtcTyped{member, part}
+			} else if c.is_array(part)! {
+				arrays << NrtcTyped{member, part}
+			}
+		}
+	}
+	if arrays.len == 0 {
+		return
+	}
+	// `overridden`, in insertion order.
+	mut nodes := []C.vt_node{}
+	mut type_names := [][]string{}
+	for tuple in tuples {
+		for array in arrays {
+			element := (c.type_args(array.typ)!)[0] or { continue }
+			if node_key(tuple.node) == node_key(array.node)
+				|| !c.assignable(tuple.typ.id, array.typ.id)!
+				|| !(c.type_args(tuple.typ)!).all(it.id == element.id) {
+				continue
+			}
+			overridden := if is_union { tuple } else { array }
+			name := c.type_string(overridden.typ)!
+			mut index := -1
+			for i, other in nodes {
+				if node_key(other) == node_key(overridden.node) {
+					index = i
+				}
+			}
+			if index < 0 {
+				nodes << overridden.node
+				type_names << [name]
+			} else if name !in type_names[index] {
+				type_names[index] << name
+			}
+		}
+	}
+	for i, overridden in nodes {
+		findings << Finding{
+			stmt:       position_of(overridden)
+			message_id: 'overridden'
+			data:       {
+				'container': if is_union { 'union' } else { 'intersection' }
+				'typeName':  type_names[i].join(if is_union { ' | ' } else { ' & ' })
+			}
+		}
 	}
 }
 

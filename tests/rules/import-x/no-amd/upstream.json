@@ -1,4 +1,4 @@
-{"rule": "import-x/no-amd", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/no-amd.spec.ts"],
+{"rule": "import-x/no-amd", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/no-amd.spec.ts"],
 "messages": {"amd":"Expected imports instead of AMD {{type}}()."},
 "cases": [
 {"id":"import-x/no-amd/v0","kind":"valid","code":"import \"x\";","file":"repo/file.ts","tsconfig":null,"parserOptions":{"ecmaVersion":2015,"sourceType":"module"}},

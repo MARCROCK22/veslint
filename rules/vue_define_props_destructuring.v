@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/define-props-destructuring` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/define-props-destructuring` rule of eslint-plugin-vue 10.14.0 (option
 // `destructure`: "only-when-assigned", the default, "always" or "never"): a `defineProps` (with
 // props) not destructured where it should be, destructured where it should not, or destructured
 // with `withDefaults`.

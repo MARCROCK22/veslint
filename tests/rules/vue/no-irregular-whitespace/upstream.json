@@ -1,4 +1,4 @@
-{"rule": "vue/no-irregular-whitespace", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-irregular-whitespace.test.ts"],
+{"rule": "vue/no-irregular-whitespace", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-irregular-whitespace.test.ts"],
 "messages": {"disallow":"Irregular whitespace not allowed."},
 "cases": [
 {"id":"no-irregular-whitespace/v0","kind":"valid","code":"var a = \t\r\n b","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2018},"sfc":false,"script":"js"},

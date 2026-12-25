@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { named_children, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `logical-assignment-operators` rule of ESLint 10.15.0, with its options, its fixes
+// Port of the `logical-assignment-operators` rule of ESLint 10.17.0, with its options, its fixes
 // and its suggestions.
 
 const lao_messages = {
@@ -272,7 +272,13 @@ fn (mut c Checker) lao_logical(root C.vt_node, strict bool, node C.vt_node, mut 
 			&& (parent_precedence == -1 || 1 < parent_precedence)
 		start := node_start(node)
 		end := c.es_end(node)
-		if !c.es_is_parenthesised(node) && outer {
+		adds_parens := !c.es_is_parenthesised(node) && outer
+		first_right := c.source_tokens(root).after(node_start(right), false) or { return }
+		if (adds_parens || c.token_text(first_right) == '(') && is_start_of_expression_statement(node)
+			&& c.eslint_needs_preceding_semicolon(node, start) {
+			fixes << fix_insert_at(start, ';')
+		}
+		if adds_parens {
 			fixes << fix_insert_at(start, '(')
 			fixes << fix_insert_at(end, ')')
 		}

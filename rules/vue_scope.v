@@ -1,5 +1,6 @@
 module rules
 
+import treesitter { has_child_kind, node_field, node_kind, node_parent }
 import vue
 
 // What vue-eslint-parser adds to the scopes of a .vue file with a <script setup>
@@ -113,7 +114,8 @@ fn (mut b ScopeBuilder) vue_script_setup_scope(setup VueScopeSetup) {
 }
 
 // vue_mark_component is markSetupReferenceVariableAsUsed: the name, its camelCase or its
-// PascalCase, the first that is a variable of the script.
+// PascalCase, the first that is a default import of a `.vue` file, else the first that is a
+// variable of the script.
 fn (mut b ScopeBuilder) vue_mark_component(variables map[string]int, mut marked map[string]bool, name string) bool {
 	camel := vue.camelized(name)
 	first := camel.runes()
@@ -122,13 +124,43 @@ fn (mut b ScopeBuilder) vue_mark_component(variables map[string]int, mut marked 
 	} else {
 		camel
 	}
-	for candidate in [name, camel, pascal] {
+	candidates := [name, camel, pascal]
+	for candidate in candidates {
+		if v := variables[candidate] {
+			if b.vue_is_vue_file_import(b.tree.variables[v]) {
+				b.vue_mark_used(variables, mut marked, candidate, vue.TemplateUse{})
+				return true
+			}
+		}
+	}
+	for candidate in candidates {
 		if candidate in variables {
 			b.vue_mark_used(variables, mut marked, candidate, vue.TemplateUse{})
 			return true
 		}
 	}
 	return false
+}
+
+// vue_is_vue_file_import is isVueFileImport: the first definition of the variable is the default
+// import (not `import type`) of a `.vue` file.
+fn (b &ScopeBuilder) vue_is_vue_file_import(variable ScopeVariable) bool {
+	if variable.defs.len == 0 || variable.defs[0].kind != .import_binding {
+		return false
+	}
+	// `import name from …`: the identifier is a child of the import clause itself.
+	id := variable.defs[0].node
+	clause := node_parent(id) or { return false }
+	if node_kind(id) != 'identifier' || node_kind(clause) != 'import_clause' {
+		return false
+	}
+	statement := node_parent(clause) or { return false }
+	if has_child_kind(statement, 'type') {
+		return false
+	}
+	source := node_field(statement, 'source') or { return false }
+	raw := b.text(source)
+	return raw.len > 2 && (cooked_string(raw[1..raw.len - 1], false) or { '' }).ends_with('.vue')
 }
 
 // vue_mark_used is markVariableAsUsed: once per name, a variable with a definition gets a

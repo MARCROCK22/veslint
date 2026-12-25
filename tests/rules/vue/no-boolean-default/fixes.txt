@@ -5,7 +5,24 @@ tests/rules/vue/no-boolean-default/destructure/cases.vue:2:23	vue/no-boolean-def
 tests/rules/vue/no-boolean-default/false-destructure/cases.vue:2:13	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	2	17
 tests/rules/vue/no-boolean-default/false-setup/cases.vue:5:6	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	5	10
 tests/rules/vue/no-boolean-default/false-setup/cases.vue:7:6	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	7	10
+tests/rules/vue/no-boolean-default/false-setup/cases.vue:8:6	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	8	10
 tests/rules/vue/no-boolean-default/false/cases.vue:4:34	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	4	38
 tests/rules/vue/no-boolean-default/setup/cases.vue:5:6	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	5	10
 tests/rules/vue/no-boolean-default/setup/cases.vue:6:6	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	6	11
 tests/rules/vue/no-boolean-default/setup/cases.vue:7:6	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	7	10
+tests/rules/vue/no-boolean-default/setup/cases.vue:8:6	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	8	10
+tests/rules/vue/no-boolean-default/v10-14-false/cases.vue:4:34	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	4	38
+tests/rules/vue/no-boolean-default/v10-14-false/cases.vue:6:44	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	6	48
+tests/rules/vue/no-boolean-default/v10-14-false/cases.vue:9:38	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	9	48
+tests/rules/vue/no-boolean-default/v10-14-false/cases.vue:14:34	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	14	45
+tests/rules/vue/no-boolean-default/v10-14-setup-false/cases.vue:9:6	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	9	10
+tests/rules/vue/no-boolean-default/v10-14-setup-false/cases.vue:10:6	vue/no-boolean-default	defaultFalse	Boolean prop should only be defaulted to false.	end	10	10
+tests/rules/vue/no-boolean-default/v10-14-setup/cases.vue:9:6	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	9	10
+tests/rules/vue/no-boolean-default/v10-14-setup/cases.vue:10:6	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	10	10
+tests/rules/vue/no-boolean-default/v10-14-setup/cases.vue:11:6	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	11	11
+tests/rules/vue/no-boolean-default/v10-14/cases.vue:4:34	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	4	38
+tests/rules/vue/no-boolean-default/v10-14/cases.vue:5:36	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	5	41
+tests/rules/vue/no-boolean-default/v10-14/cases.vue:6:44	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	6	48
+tests/rules/vue/no-boolean-default/v10-14/cases.vue:7:44	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	7	49
+tests/rules/vue/no-boolean-default/v10-14/cases.vue:9:38	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	9	48
+tests/rules/vue/no-boolean-default/v10-14/cases.vue:14:34	vue/no-boolean-default	noBooleanDefault	Boolean prop should not set a default (Vue defaults it to false).	end	14	45

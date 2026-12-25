@@ -1,4 +1,4 @@
-{"rule": "import-x/export", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/export.spec.ts"],
+{"rule": "import-x/export", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/export.spec.ts"],
 "messages": {"noNamed":"No named exports found in module '{{module}}'.","multiDefault":"Multiple default exports.","multiNamed":"Multiple exports of name '{{name}}'."},
 "cases": [
 {"id":"import-x/export/r1/v0","kind":"valid","code":"import \"./malformed.js\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},

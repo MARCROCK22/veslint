@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-router-link-tag-prop", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-router-link-tag-prop.test.ts"],
+{"rule": "vue/no-deprecated-router-link-tag-prop", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-router-link-tag-prop.test.ts"],
 "messages": {"deprecated":"'tag' property on '{{element}}' component is deprecated. Use scoped slots instead."},
 "cases": [
 {"id":"no-deprecated-router-link-tag-prop/v0","kind":"valid","code":"\n      <template>\n        <RouterLink to=\"/\">Home</RouterLink>\n      </template>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020,"sourceType":"module"},"sfc":true,"script":"none"},

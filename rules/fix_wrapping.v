@@ -2,7 +2,7 @@ module rules
 
 import treesitter { children, node_kind, node_parent, prev_sibling }
 
-// Port of typescript-eslint 8.72.2's util/getWrappingFixer.js: fixes that wrap a node in other
+// Port of typescript-eslint 8.77.0's util/getWrappingFixer.js: fixes that wrap a node in other
 // code, with the parentheses and the leading `;` the result needs where it goes.
 //
 // getWrappingFixer({ node, innerNode, wrap }) becomes two steps, with EsNode (fix_tokens.v) for

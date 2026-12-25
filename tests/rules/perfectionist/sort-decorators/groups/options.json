@@ -1,0 +1,1 @@
+[{"groups":["inputs",{"newlinesBetween":1},"unknown","last"],"customGroups":[{"groupName":"inputs","elementNamePattern":"^In"},{"groupName":"last","elementNamePattern":"^Z","type":"unsorted"}],"newlinesBetween":0,"type":"natural","partitionByComment":true}]

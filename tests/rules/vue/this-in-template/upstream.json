@@ -1,4 +1,4 @@
-{"rule": "vue/this-in-template", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/this-in-template.test.ts"],
+{"rule": "vue/this-in-template", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/this-in-template.test.ts"],
 "messages": {"unexpected":"Unexpected usage of 'this'.","expected":"Expected 'this'."},
 "cases": [
 {"id":"this-in-template/v0","kind":"valid","code":"","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2020},"sfc":false,"script":"js"},

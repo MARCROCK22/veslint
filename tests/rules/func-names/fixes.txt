@@ -19,7 +19,12 @@ tests/rules/func-names/cases.ts:12:3	func-names	unnamed	Unexpected unnamed priva
 tests/rules/func-names/cases.ts:14:16	func-names	unnamed	Unexpected unnamed function.	end	14	25
 tests/rules/func-names/cases.ts:28:3	func-names	unnamed	Unexpected unnamed method 'p'.	end	28	22
 tests/rules/func-names/cases.ts:29:3	func-names	unnamed	Unexpected unnamed method 'q'.	end	30	16
-tests/rules/func-names/cases.ts:32:16	func-names	unnamed	Unexpected unnamed function.	end	32	25
+tests/rules/func-names/cases.ts:32:3	func-names	unnamed	Unexpected unnamed method 't'.	end	32	25
+tests/rules/func-names/cases.ts:37:5	func-names	unnamed	Unexpected unnamed function.	end	37	36
+tests/rules/func-names/cases.ts:38:7	func-names	unnamed	Unexpected unnamed method 'a'.	end	38	50
+tests/rules/func-names/cases.ts:40:3	func-names	unnamed	Unexpected unnamed static method 'a'.	end	40	32
+tests/rules/func-names/cases.ts:41:3	func-names	unnamed	Unexpected unnamed private async generator method #b.	end	41	55
+tests/rules/func-names/cases.ts:43:3	func-names	unnamed	Unexpected unnamed method 'd'.	end	43	29
 tests/rules/func-names/never/cases.ts:4:5	func-names	named	Unexpected named function 'named'.	end	4	19
 tests/rules/func-names/never/cases.ts:5:11	func-names	named	Unexpected named function 'b'.	end	5	21
 tests/rules/func-names/never/cases.ts:6:5	func-names	unnamed	Unexpected unnamed generator function.	end	6	15

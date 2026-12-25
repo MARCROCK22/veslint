@@ -1,4 +1,4 @@
-{"rule": "vue/attribute-hyphenation", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/attribute-hyphenation.test.ts"],
+{"rule": "vue/attribute-hyphenation", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/attribute-hyphenation.test.ts"],
 "messages": {"mustBeHyphenated":"Attribute '{{text}}' must be hyphenated.","cannotBeHyphenated":"Attribute '{{text}}' can't be hyphenated."},
 "cases": [
 {"id":"attribute-hyphenation/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

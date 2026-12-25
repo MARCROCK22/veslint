@@ -1,4 +1,4 @@
-{"rule": "vue/no-extra-parens", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-extra-parens.test.ts"],
+{"rule": "vue/no-extra-parens", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-extra-parens.test.ts"],
 "messages": {"unexpected":"Unnecessary parentheses around expression."},
 "cases": [
 {"id":"no-extra-parens/v0","kind":"valid","code":"<template>\n      <button\n        :class=\"{\n          a: b || c,\n          [d + e]: f\n        }\"\n      />\n    </template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

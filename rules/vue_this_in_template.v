@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/this-in-template` rule of eslint-plugin-vue 10.12.1 (option "never", the
+// Port of the `vue/this-in-template` rule of eslint-plugin-vue 10.14.0 (option "never", the
 // default, or "always"), on the template's scope (the variables of the enclosing elements: v-for,
 // slot scopes):
 // - "never": `this` as the object of a member access with a static name that is not a variable of

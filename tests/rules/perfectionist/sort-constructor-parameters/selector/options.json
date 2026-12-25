@@ -1,0 +1,1 @@
+[{"useConfigurationIf":{"matchesAstSelector":"MethodDefinition[value.params.length=3]"},"type":"line-length","order":"desc"},{"useConfigurationIf":{"allNamesMatchPattern":"^x"},"partitionByNewLine":true,"partitionByComment":"^Part"}]

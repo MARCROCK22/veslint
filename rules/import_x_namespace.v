@@ -9,7 +9,7 @@ import time
 import treesitter { Ident }
 import tsparse
 
-// Port of the `import-x/namespace` rule of eslint-plugin-import-x 4.20.1, with its option.
+// Port of the `import-x/namespace` rule of eslint-plugin-import-x 4.20.4, with its option.
 
 const ix_namespace_messages = {
 	'noNamesFound':            "No exported names found in module '{{module}}'."
@@ -262,12 +262,11 @@ fn (mut c Checker) ix_check_dereference(mut n IxNamespaces, dereference int, obj
 		property := prm_child(t, node, .property)
 		if t.flag(node, .computed) or { false } {
 			if !n.allow_computed {
-				of := prm_child(t, node, .object)
 				n.findings << Finding{
 					stmt:       c.es_tree_position(t, property)
 					message_id: 'computedReference'
 					data:       {
-						'namespace': if of == object { name } else { 'false' }
+						'namespace': path.join('.')
 					}
 				}
 			}
@@ -291,14 +290,33 @@ fn (mut c Checker) ix_check_dereference(mut n IxNamespaces, dereference int, obj
 }
 
 // ix_check_pattern ports testKey: `const { a: { b } } = ns`.
-fn (mut c Checker) ix_check_pattern(mut n IxNamespaces, pattern int, mut namespace importx.ModuleInfo, mut path []string) {
+fn (mut c Checker) ix_check_pattern(mut n IxNamespaces, given int, mut namespace importx.ModuleInfo, mut path []string) {
 	t := n.t
+	// `const { a: { b } = {} } = ns`: a default wraps the pattern.
+	pattern := if given >= 0 && t.typ(given) == .assignment_pattern {
+		prm_child(t, given, .left)
+	} else {
+		given
+	}
 	if pattern < 0 || t.typ(pattern) != .object_pattern {
 		return
 	}
 	for property in t.list(pattern, .properties) or { []int{} } {
 		key := prm_child(t, property, .key)
 		if t.typ(property) == .rest_element || key < 0 {
+			continue
+		}
+		if t.flag(property, .computed) or { false } {
+			// `const { [key]: value } = ns` reads the member the value of `key` names.
+			if !n.allow_computed {
+				n.findings << Finding{
+					stmt:       c.es_tree_position(t, key)
+					message_id: 'computedReference'
+					data:       {
+						'namespace': path.join('.')
+					}
+				}
+			}
 			continue
 		}
 		if t.typ(key) != .identifier {

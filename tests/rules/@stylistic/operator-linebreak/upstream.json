@@ -1,4 +1,4 @@
-{"rule": "@stylistic/operator-linebreak", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/operator-linebreak/operator-linebreak.test.ts"],
+{"rule": "@stylistic/operator-linebreak", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/operator-linebreak/operator-linebreak.test.ts"],
 "messages": {"operatorAtBeginning":"'{{operator}}' should be placed at the beginning of the line.","operatorAtEnd":"'{{operator}}' should be placed at the end of the line.","badLinebreak":"Bad line breaking before and after '{{operator}}'.","noLinebreak":"There should be no line break before or after '{{operator}}'."},
 "cases": [
 {"id":"operator-linebreak/v0","kind":"valid","code":"1 + 1","file":"file.ts","tsconfig":null},
