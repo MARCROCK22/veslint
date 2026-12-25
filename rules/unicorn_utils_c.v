@@ -864,6 +864,10 @@ fn (mut c Checker) unc_function_or_class_of_definition(t &estree.EsTree, def Sco
 	mut node := -1
 	if def.kind in [.function_name, .class_name] {
 		node = c.es_index_of(t, def.node) or { -1 }
+		// A {#snippet} of a .svelte file is no function for ESLint.
+		if node >= 0 && c.svelte_wrapper_function(t, node) {
+			return -1
+		}
 	} else {
 		node = un_unwrap_ts_expression(t, c.unb_definition_initializer_of(t, def, '') or { return -1 })
 	}
