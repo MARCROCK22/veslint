@@ -1333,3 +1333,6 @@ veslint	jsx-one-expression-per-line/i138	the expected output takes several passe
 # reads again with `await` an await expression and rejects, and typescript-eslint's TypeScript 6 parser accepts.
 veslint	prefer-smaller-scope/r1/i17	TypeScript 7.1 rejects a type named `await` in a module
 veslint	prefer-smaller-scope/r1/i18	TypeScript 7.1 rejects a type parameter named `await` in a module
+# unicorn/no-invalid-boolean-attribute-value: a `file.js` case whose element has its type only in a JSDoc comment.
+eslint	no-invalid-boolean-attribute-value/r1/i126	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+veslint	no-invalid-boolean-attribute-value/r1/i126	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file

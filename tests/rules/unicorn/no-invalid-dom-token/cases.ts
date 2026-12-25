@@ -1,0 +1,80 @@
+declare const element: HTMLElement;
+declare const link: HTMLLinkElement;
+declare const list: DOMTokenList;
+declare const maybe: DOMTokenList | undefined;
+declare const mixed: DOMTokenList | Set<string>;
+declare const name: string;
+declare const anything: any;
+const empty = '';
+const spaced = 'a b';
+const set = new Set<string>();
+
+// empty
+element.classList.add('');
+element.classList.add('a', '', 'b');
+element.classList.remove(``);
+element.classList.toggle('');
+element.classList.replace('a', '');
+element.classList.replace('', '');
+element.classList.add(empty);
+element.classList.add('' as string);
+link.relList.add('');
+anything.sandbox.add('');
+anything.part.remove('');
+anything.sizes.add('');
+anything.blocking.add('');
+anything.htmlFor.add('');
+anything.controlsList.add('');
+list.add('');
+maybe?.add('');
+maybe!.add('');
+
+// whitespace
+element.classList.add('a b');
+element.classList.add(' a ');
+element.classList.add(' ');
+element.classList.add('\t');
+element.classList.add('a\nb', "c'd e");
+element.classList.add(`a b`);
+element.classList.add(`a ${name}`);
+element.classList.add(`${name}b ${name}`);
+element.classList.add(('a b'));
+element.classList.add(/* a */ 'a b');
+element.classList.add((/* a */ 'a b'));
+element.classList.add('a b' as string);
+element.classList.add('a b' /* a */ as string);
+element.classList.add(spaced);
+element.classList.add('a ' + 'b');
+element.classList.remove(...anything, 'a b');
+element.classList.toggle('a b');
+element.classList.toggle('a b', anything);
+element.classList.replace('a b', 'c d');
+element?.classList.add('a b');
+element.classList?.add('a b');
+element.classList!.add('a b');
+element['classList']['add']('a b');
+(element.classList as DOMTokenList).add('a b');
+list.add('a b');
+
+// not reported
+element.classList.add('a');
+element.classList.add();
+element.classList.add('a\u00A0b');
+element.classList.add(name);
+element.classList.add(`${name}`);
+element.classList.add(1 as never);
+element.classList.toggle('a', '' as never);
+element.classList.replace(...anything, 'a b');
+element.classList.replace('a', 'b', '' as never);
+element.classList.contains('a b');
+element.classList.item('' as never);
+new element.classList.add('');
+set.add('');
+set.add('a b');
+mixed.add('');
+anything.add('');
+[].classList.add('');
+add('');
+
+declare function add(value: string): void;
+export {};

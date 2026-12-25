@@ -164,6 +164,11 @@ fn (mut c Conv) build_lint_code() {
 				doc.lint_parents[at] = l.target
 			}
 		}
+		if l.kind == .variable_declarator && l.segments.len > 0 {
+			if at := pre_to_lint[l.segments[0].pre_start] {
+				doc.lint_const_tags << at
+			}
+		}
 	}
 	doc.lint_code = out.bytestr()
 	doc.lint_start = first + 1
