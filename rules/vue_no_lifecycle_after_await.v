@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-lifecycle-after-await` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/no-lifecycle-after-await` rule of eslint-plugin-vue 10.14.0 (no options): a
 // call of a lifecycle hook of the composition API (imported from `vue` and its kin, or the global)
 // in a `setup` function after an `await` of that function, unless it passes a target instance.
 

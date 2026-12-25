@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/define-macros-order` rule of eslint-plugin-vue 10.12.1 (options `order`, by
+// Port of the `vue/define-macros-order` rule of eslint-plugin-vue 10.14.0 (options `order`, by
 // default ["defineProps", "defineEmits"], and `defineExposeLast`): the statements of the
 // compiler macros (and of other calls the order names) of `<script setup>` must come first, in
 // that order, with the fix that moves them; with `defineExposeLast`, defineExpose must be the last
@@ -220,14 +220,14 @@ fn vdmo_is_skipped(t &estree.EsTree, node int) bool {
 }
 
 // vdmo_line_start_index is getLineStartIndex: the end of `prev` when `token` starts on the line
-// it ends on, else the start of the line of `token`.
+// it ends on, else getIndexFromLoc of the start of the line of `token`.
 fn (c &Checker) vdmo_line_start_index(t &estree.EsTree, token_start int, prev_end int) int {
 	token_line, _ := t.line_column(token_start)
 	prev_line, _ := t.line_column(prev_end)
 	if token_line == prev_line {
 		return prev_end
 	}
-	return vx6_line_start_index(c.src, token_start)
+	return c.parser_line_start(token_start)
 }
 
 // vdmo_cut is the range moveNodeBefore and moveNodeToLast remove, and the token before the node.

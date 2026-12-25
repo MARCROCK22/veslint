@@ -1,4 +1,4 @@
-{"rule": "@stylistic/space-before-blocks", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/space-before-blocks/space-before-blocks._js_.test.ts","packages/eslint-plugin/rules/space-before-blocks/space-before-blocks._ts_.test.ts"],
+{"rule": "@stylistic/space-before-blocks", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/space-before-blocks/space-before-blocks._js_.test.ts","packages/eslint-plugin/rules/space-before-blocks/space-before-blocks._ts_.test.ts"],
 "messages": {"unexpectedSpace":"Unexpected space before opening brace.","missingSpace":"Missing space before opening brace."},
 "cases": [
 {"id":"space-before-blocks._js_/v0","kind":"valid","code":"if(a) {}","file":"file.ts","tsconfig":null,"parser":"espree"},

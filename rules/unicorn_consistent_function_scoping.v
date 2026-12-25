@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_kind, node_start }
 
-// Port of the `unicorn/consistent-function-scoping` rule of eslint-plugin-unicorn 79.0.0, with its
+// Port of the `unicorn/consistent-function-scoping` rule of eslint-plugin-unicorn 81.0.2, with its
 // option `checkArrowFunctions`. The scopes are veslint's ScopeTree (scope.v), whose blocks are
 // tree-sitter nodes: ucfs_acquire ports ScopeManager#acquire for an ESTree node.
 
@@ -333,10 +333,18 @@ fn (mut c Checker) ucfs_should_skip_function(tree &ScopeTree, t &estree.EsTree, 
 	// Skip over junk like the block statement inside of a function declaration or the pieces of
 	// an arrow function.
 	if parent_node >= 0 && t.typ(parent_node) == .variable_declarator {
+		if c.is_svelte() && t.nodes[parent_node].start in c.svelte.doc.lint_const_tags {
+			// In a SvelteConstTag, which has no scope.
+			return true
+		}
 		parent_node = t.nodes[parent_node].parent
 	}
 	if parent_node >= 0 && t.typ(parent_node) == .variable_declaration {
 		parent_node = t.nodes[parent_node].parent
+		if parent_node >= 0 && c.svelte_outer_statements(t, parent_node) {
+			// In a Svelte node.
+			return true
+		}
 	}
 	// Only skip a ReturnStatement for arrow functions.
 	if parent_node >= 0 && t.typ(parent_node) == .return_statement
@@ -356,6 +364,8 @@ fn (mut c Checker) ucfs_should_skip_function(tree &ScopeTree, t &estree.EsTree, 
 		return true
 	}
 	// Checked last, since it walks the whole function body.
-	return (t.typ(node) == .arrow_function_expression && ucfs_is_node_contains_lexical_this(t, node))
+	return (t.typ(node) == .arrow_function_expression && ucfs_is_node_contains_lexical_this(t, node)) || 
+	// Direct eval can read the outer scope without a reference the analyzer can see.
+	unc_contains_node(t, node, unc_is_direct_eval_call)
 		|| c.ucfs_check_references(tree, t, scope, parent_scopes)
 }

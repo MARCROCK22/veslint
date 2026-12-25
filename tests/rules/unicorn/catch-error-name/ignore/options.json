@@ -1,0 +1,1 @@
+[{"ignore": ["^e$", {"regexp": "^IGNORE", "flags": "i"}, {"regexp": "^stateful$", "flags": "g"}]}]

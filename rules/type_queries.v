@@ -7,7 +7,7 @@ import treesitter { children, has_child_kind, node_end, node_field, node_kind, n
 // Type queries to tsgo, with caches by id. The type of each expression is requested per node
 // (getTypeAtLocations), and it is the exact one, like checker.getTypeAtLocation in typescript-eslint.
 
-// Values of TypeScript 7.1.0-beta (node_modules/typescript/dist/enums/*.enum.js).
+// Values of TypeScript 7.1.2 (node_modules/typescript/enums/*.js).
 const type_flag_any = u32(1)
 
 const type_flag_unknown = u32(2)
@@ -90,50 +90,51 @@ const signature_kind_construct = 1
 
 const max_type_depth = 8
 
-// SyntaxKind of TypeScript 7.1.0-beta (dist/enums/syntaxKind.enum.js).
-const syntax_kind_await_expression = u32(225)
+// SyntaxKind of TypeScript 7.1.2 (enums/syntaxKind.js).
+const syntax_kind_await_expression = u32(224)
 
-const syntax_kind_element_access_expression = u32(214)
+const syntax_kind_element_access_expression = u32(213)
 
-const syntax_kind_call_expression = u32(215)
+const syntax_kind_call_expression = u32(214)
 
-const syntax_kind_tagged_template_expression = u32(217)
+const syntax_kind_tagged_template_expression = u32(216)
 
-const syntax_kind_method_declaration = u32(176)
+const syntax_kind_method_declaration = u32(175)
 
-const syntax_kind_object_literal_expression = u32(212)
+const syntax_kind_object_literal_expression = u32(211)
 
-const syntax_kind_expression_with_type_arguments = u32(235)
+const syntax_kind_expression_with_type_arguments = u32(234)
 
-const syntax_kind_type_reference = u32(185)
+const syntax_kind_type_reference = u32(184)
 
-const syntax_kind_literal_type = u32(203)
+const syntax_kind_literal_type = u32(202)
 
 // SyntaxKind of declarations and their parts, to look at them in the AstTree of their file
-// (declaration_ast): TypeScript 7.1.0-beta values.
+// (declaration_ast): TypeScript 7.1.2 values.
 const syntax_kind_identifier = u32(79)
 const syntax_kind_void_keyword = u32(115)
 const syntax_kind_private_keyword = u32(122)
 const syntax_kind_protected_keyword = u32(123)
 const syntax_kind_static_keyword = u32(125)
-const syntax_kind_computed_property_name = u32(169)
-const syntax_kind_type_parameter = u32(170)
-const syntax_kind_parameter = u32(171)
-const syntax_kind_decorator = u32(172)
-const syntax_kind_property_declaration = u32(174)
-const syntax_kind_method_signature = u32(175)
-const syntax_kind_property_access_expression = u32(213)
-const syntax_kind_function_expression = u32(220)
-const syntax_kind_class_expression = u32(233)
-const syntax_kind_function_declaration = u32(264)
-const syntax_kind_class_declaration = u32(265)
-const syntax_kind_interface_declaration = u32(266)
-const syntax_kind_type_alias_declaration = u32(267)
-const syntax_kind_enum_declaration = u32(268)
-const syntax_kind_property_assignment = u32(304)
-const syntax_kind_enum_member = u32(307)
-const syntax_kind_jsdoc = u32(316)
-const syntax_kind_jsdoc_deprecated_tag = u32(326)
+const syntax_kind_computed_property_name = u32(168)
+const syntax_kind_type_parameter = u32(169)
+const syntax_kind_parameter = u32(170)
+const syntax_kind_decorator = u32(171)
+const syntax_kind_property_signature = u32(172)
+const syntax_kind_property_declaration = u32(173)
+const syntax_kind_method_signature = u32(174)
+const syntax_kind_property_access_expression = u32(212)
+const syntax_kind_function_expression = u32(219)
+const syntax_kind_class_expression = u32(232)
+const syntax_kind_function_declaration = u32(263)
+const syntax_kind_class_declaration = u32(264)
+const syntax_kind_interface_declaration = u32(265)
+const syntax_kind_type_alias_declaration = u32(266)
+const syntax_kind_enum_declaration = u32(267)
+const syntax_kind_property_assignment = u32(303)
+const syntax_kind_enum_member = u32(306)
+const syntax_kind_jsdoc = u32(315)
+const syntax_kind_jsdoc_deprecated_tag = u32(325)
 
 fn (mut c Checker) constituents(t TypeResponse) ![]TypeResponse {
 	if (t.flags & type_flag_union) != 0 {
@@ -516,12 +517,13 @@ fn (mut c Checker) resolve_new(spans []Span, abs_path string, mut stats Stats) !
 	units := c.ts_spans(bytes)
 	mut ranges := []int{cap: 3 * variants.len}
 	for j, s in variants {
-		ranges << units[2 * j]
+		ranges << units[2 * j] + if units[2 * j] >= 0 { c.jsx_value_space(s.first) } else { 0 }
 		ranges << units[2 * j + 1]
 		ranges << int(s.kind)
 	}
 	found_nodes := c.file_nodes(abs_path, ranges)!
 	c.nodes.path = c.ast.path
+	c.nodes.source_id = c.ast.source_id
 	mut keys := []u64{cap: order.len}
 	mut nodes := []tsgo.AstNode{cap: order.len}
 	mut i := 0
@@ -532,15 +534,18 @@ fn (mut c Checker) resolve_new(spans []Span, abs_path string, mut stats Stats) !
 		for s in variants[starts[g]..starts[g + 1]] {
 			node := found_nodes[i]
 			i++
+			// The `import.defer` of `import.defer(…)`, an `import` as the one of `import(…)` for the
+			// grammar and for ESTree: TypeScript has no type nor symbol for it, and panics when asked.
+			deferred := node.kind == syntax_kind_meta_property && node_kind(s.first) == 'import'
 			// A wrapper of a .svelte file's lint code is no node of ESLint's: it has nothing to
 			// analyze.
-			optional = optional && (s.optional || c.svelte_wrapper_node(s.first))
+			optional = optional && (s.optional || deferred || c.svelte_wrapper_node(s.first))
 			if found {
 				continue
 			}
 			// The kind of the node found is the span's when it has one, else the innermost node's
 			// with the range.
-			if node.index == 0 {
+			if node.index == 0 || deferred {
 				continue
 			}
 			c.nodes.set_node(key, node.index, node.kind)
@@ -551,8 +556,12 @@ fn (mut c Checker) resolve_new(spans []Span, abs_path string, mut stats Stats) !
 			found = true
 		}
 		// An expression-like node inside a type query (`typeof import('./x')['default']`) is not an
-		// expression for TypeScript: it has no counterpart and nothing to analyze.
-		if !found && !optional && !inside_type_query(variants[starts[g]].first) {
+		// expression for TypeScript: it has no counterpart and nothing to analyze. Nor have the
+		// options of an import type, nor what the script of a Vue file leaves out (as the `as b` of
+		// `export { a as b }` in a <script setup>), which vue-eslint-parser does not give TypeScript.
+		if !found && !optional && !inside_type_query(variants[starts[g]].first)
+			&& !inside_import_options(variants[starts[g]].first)
+			&& !(c.is_vue() && ranges[3 * starts[g]] < 0) {
 			stats.unmatched++
 		}
 	}
@@ -563,6 +572,36 @@ fn (mut c Checker) resolve_new(spans []Span, abs_path string, mut stats Stats) !
 	unmatched, typed_nodes := c.request_key_types(keys, nodes)!
 	stats.unmatched += unmatched
 	stats.nodes += typed_nodes
+}
+
+// jsx_value_space is how much later than the token before it TypeScript has the start of a node that is
+// the first of the value of a JSX attribute, but for a string: its scanner skips the white space after
+// the `=` (since TypeScript 7.1.2), and then reads the first token of the value with what is before it
+// (a comment). In UTF-16 units; 0 for any other node.
+fn (c &Checker) jsx_value_space(first C.vt_node) int {
+	start := node_start(first)
+	if start == 0 || start >= c.src.len || c.src[start] !in [`{`, `<`]
+		|| c.src[start - 1] in [`=`, `(`, `,`, `{`] {
+		return 0
+	}
+	mut node := first
+	for node_kind(node) != 'jsx_attribute' {
+		node = node_parent(node) or { return 0 }
+		if node_kind(node) != 'jsx_attribute' && node_start(node) != start {
+			return 0
+		}
+	}
+	mut at := c.tokens.last_end(start)
+	mut units := 0
+	for at < start {
+		r, len := uncomments_char_at(c.src, at)
+		if len == 0 || !is_js_space(r) {
+			break
+		}
+		units++
+		at += len
+	}
+	return units
 }
 
 // request_late_types requests the types of keys whose node was found without its type.
@@ -619,7 +658,8 @@ fn (mut c Checker) late_type(n C.vt_node) !TypeResponse {
 // fixed in 7.1), so the nodes are split in halves until the ones it panics on are alone. `failed`
 // gets their indexes, counted from `offset`, and their types stay empty.
 fn (mut c Checker) request_types(nodes []tsgo.AstNode, offset int, mut failed map[int]bool) ![]&TypeResponse {
-	return c.client.types_at_nodes(c.snapshot, c.project, c.nodes.path, nodes) or {
+	return c.client.types_at_nodes(c.snapshot, c.project, c.nodes.path, c.nodes.source_id,
+		nodes) or {
 		if !tsgo.is_panic(err) {
 			return err
 		}
@@ -663,10 +703,11 @@ fn (mut c Checker) file_nodes(abs_path string, ranges []int) ![]tsgo.AstNode {
 			sent << ranges[i + 2]
 		}
 	}
-	path, found := c.client.nodes_at_ranges(c.snapshot, c.project, abs_path, sent)!
+	path, source_id, found := c.client.nodes_at_ranges(c.snapshot, c.project, abs_path, sent)!
 	if c.ast_path != abs_path {
 		c.ast = SourceFileAst{
-			path: path
+			path:      path
+			source_id: source_id
 		}
 		c.ast_path = abs_path
 		c.file_tree_loaded = false
@@ -680,7 +721,7 @@ fn (mut c Checker) file_nodes(abs_path string, ranges []int) ![]tsgo.AstNode {
 		}
 	}
 	if check_file_nodes {
-		c.check_file_nodes(abs_path, path, ranges, nodes)!
+		c.check_file_nodes(abs_path, path, source_id, ranges, nodes)!
 	}
 	return nodes
 }
@@ -689,13 +730,13 @@ fn (mut c Checker) file_nodes(abs_path string, ranges []int) ![]tsgo.AstNode {
 // AST of the file.
 const check_file_nodes = os.getenv('VESLINT_CHECK_DECODE') != ''
 
-fn (mut c Checker) check_file_nodes(abs_path string, path string, ranges []int, nodes []tsgo.AstNode) ! {
+fn (mut c Checker) check_file_nodes(abs_path string, path string, source_id u64, ranges []int, nodes []tsgo.AstNode) ! {
 	if c.check_ast_path != abs_path {
 		c.check_ast = c.client.source_file_ast(c.snapshot, c.project, abs_path)!
 		c.check_ast_path = abs_path
 	}
-	if c.check_ast.path != path {
-		return error('veslint/nodesAtRanges gave the path `${path}` for `${abs_path}`, the AST `${c.check_ast.path}`')
+	if c.check_ast.path != path || c.check_ast.source_id != source_id {
+		return error('veslint/nodesAtRanges gave the file `${path}` (${source_id}) for `${abs_path}`, the AST `${c.check_ast.path}` (${c.check_ast.source_id})')
 	}
 	for i, node in nodes {
 		want := c.check_ast.find(ranges[3 * i], ranges[3 * i + 1], u32(ranges[3 * i + 2])) or {
@@ -755,8 +796,9 @@ fn (mut c Checker) contextual_type(n C.vt_node) !TypeResponse {
 
 // The kinds of node checker.resolveSignature takes: a call, a `new`, a tagged template, a
 // decorator and the opening of a JSX element. tsgo panics on a node of another kind.
-const resolvable_kinds = [u32(172), 215, 216, 217, 287, 288]
-const syntax_kind_import_type = u32(207)
+const resolvable_kinds = [u32(171), 214, 215, 216, 286, 287]
+const syntax_kind_import_type = u32(206)
+const syntax_kind_meta_property = u32(237)
 
 // resolved_signature ports checker.getResolvedSignature for a call of the file: asked once,
 // whichever rules ask. Without a tsgo node for the call, a signature with id 0. The same when
@@ -857,6 +899,22 @@ fn range_span(first C.vt_node, last C.vt_node) Span {
 		first: first
 		end:   node_end(last)
 	}
+}
+
+// inside_import_options: the node is part of the options of an import type (`import('./x', { with:
+// { 'resolution-mode': 'import' } })`): an object for the grammar and for ESTree, the import
+// attributes for TypeScript.
+fn inside_import_options(n C.vt_node) bool {
+	mut node := n
+	for _ in 0 .. max_expression_depth {
+		node = node_parent(node) or { return false }
+		match node_kind(node) {
+			'import_type' { return true }
+			'object', 'pair', 'arguments', 'call_expression', 'member_expression' {}
+			else { return false }
+		}
+	}
+	return false
 }
 
 // inside_type_query: the node is part of the operand of a `typeof` in a type.
@@ -1026,7 +1084,7 @@ fn (mut c Checker) number_index_type(t TypeResponse) !TypeResponse {
 
 // well_known_property_name gives the name of the `[Symbol.<name>]` property: "__@<name>@<id>",
 // where id is the one tsgo gives the symbol of `SymbolConstructor.<name>` (the id of its
-// reference, not the int of the client; checked with 7.1.0-beta).
+// reference, not the int of the client; checked with 7.1.2).
 fn (mut c Checker) well_known_property_name(name string) !string {
 	if name in c.well_known_names {
 		return c.well_known_names[name]

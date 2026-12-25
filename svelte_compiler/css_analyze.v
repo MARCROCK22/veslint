@@ -359,6 +359,8 @@ fn (mut z Analyzer) css_visit(node int, rule int, mut w CssWalk) ! {
 			}
 			z.css_next(node, rule, mut w)!
 		}
+		// The arguments of a pseudo-element are parsed but neither analysed nor warned about.
+		'PseudoElementSelector' {}
 		else {
 			z.css_next(node, rule, mut w)!
 		}
@@ -392,6 +394,9 @@ fn (mut z Analyzer) warn_unused_visit(node int, mut path []int) {
 			if is_keyframes_name(t.name(node)) {
 				return
 			}
+		}
+		'PseudoElementSelector' {
+			return
 		}
 		'PseudoClassSelector' {
 			if t.name(node) != 'is' && t.name(node) != 'where' {

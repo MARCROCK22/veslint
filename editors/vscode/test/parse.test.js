@@ -93,7 +93,7 @@ test('standard error: warnings, the summary and errors', () => {
 });
 
 test('the documentation of a rule', () => {
-  assert.equal(ruleDocumentation('@typescript-eslint/await-thenable'), 'https://typescript-eslint.io/rules/await-thenable');
+  assert.equal(ruleDocumentation('@typescript-eslint/await-thenable'), 'https://typescript-eslint.io/rules/await-thenable/');
   assert.equal(ruleDocumentation('no-debugger'), 'https://eslint.org/docs/latest/rules/no-debugger');
   assert.equal(ruleDocumentation('seyfert/group-exists'), 'https://github.com/tiramisulabs/extra/tree/main/packages/eslint-plugin/docs/group-exists.md');
   assert.equal(ruleDocumentation('css/no-important'), 'https://github.com/eslint/css/blob/main/docs/rules/no-important.md');

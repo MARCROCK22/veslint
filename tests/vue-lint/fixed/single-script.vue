@@ -4,11 +4,11 @@
 
 <script lang="ts">
 async function later (): Promise<number> {
-    return Promise.resolve(1);
+
+  return Promise.resolve(1);
+
 }
-const msg = "hello";
+const message = "hello";
 later();
-export default {data () {
-    return { msg };
-}};
+export default {data: () => ({msg: message})};
 </script>

@@ -4,7 +4,7 @@ import jsregexp
 import time
 import x.json2
 
-// Port of the `@stylistic/spaced-comment` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/spaced-comment` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`"always"`, the default, or `"never"`, and `exceptions`, `markers`, and per comment type
 // `line` and `block`, with `balanced`) and its fixes. The regular expressions are built as the rule
 // builds them and run by jsregexp.
@@ -191,8 +191,8 @@ fn (mut c Checker) lint_stylistic_spaced_comment(root C.vt_node, abs_path string
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	options := sspc_options(c.rule_options(stylistic_spaced_comment))!
-	t := c.es_tree(root, abs_path) or { return findings }
-	for comment in c.un_tokens(t).comments {
+	_, tokens := c.file_view(c.es_tree(root, abs_path) or { return findings })
+	for comment in tokens.comments {
 		if comment.kind == .shebang_comment {
 			continue
 		}

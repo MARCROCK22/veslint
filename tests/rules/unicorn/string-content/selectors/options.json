@@ -1,0 +1,1 @@
+[{"patterns": {"no": "yes"}, "selectors": ["CallExpression > .arguments", "Property > Literal.value", "Literal[value='no']", "TemplateElement:exit", "Identifier"]}]

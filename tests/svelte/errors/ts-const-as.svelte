@@ -1,0 +1,1 @@
+{#if a}{@const b = a as string}{b}{/if}

@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": "*", "next": "return"}, {"blankLine": "always", "prev": "*", "next": ["break", "continue", "throw", "debugger"]}]

@@ -7,13 +7,13 @@ import x.json2
 import treesitter { named_children, node_end, node_kind }
 import tsgo { TypeResponse }
 
-// Port of the `marcrock/prefer-at` rule of @marcrock22/eslintcf 0.0.1 (src/rules/preferAt.ts and
+// Port of the `marcrock/prefer-at` rule of @marcrock22/eslintcf 0.0.3 (src/rules/preferAt.ts and
 // the helpers it vendors from eslint-plugin-unicorn in src/rules/preferAt/helpers.ts), with its
 // fixes and suggestions: a fork of unicorn's prefer-at (index access, `String#charAt`, the first
 // element of `.slice(…)`, get-last functions) that leaves alone an index access whose element is
 // provably present (`split('<non-empty>')[0]`, a tuple, a statically known length, a dominating
 // length guard), and that reports `.at(0)` on such a split (fixed to `[0]`). The helpers are the
-// versions the fork vendors, not unicorn 79.0.0's (rules/unicorn_utils.v): isSameReference,
+// versions the fork vendors, not unicorn 81.0.2's (rules/unicorn_utils.v): isSameReference,
 // isLeftHandSide, needsSemicolon, shouldAddParenthesesToMemberExpressionObject and the negative
 // index ones are ported here.
 

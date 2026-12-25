@@ -1,4 +1,4 @@
-{"rule": "vue/no-deprecated-slot-attribute", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-deprecated-slot-attribute.test.ts"],
+{"rule": "vue/no-deprecated-slot-attribute", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-deprecated-slot-attribute.test.ts"],
 "messages": {"forbiddenSlotAttribute":"`slot` attributes are deprecated."},
 "cases": [
 {"id":"no-deprecated-slot-attribute/v0","kind":"valid","code":"<template>\n      <LinkList>\n        <template v-slot:name><a /></template>\n      </LinkList>\n    </template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

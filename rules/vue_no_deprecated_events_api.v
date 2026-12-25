@@ -2,12 +2,12 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-events-api` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/no-deprecated-events-api` rule of eslint-plugin-vue 10.14.0 (no options): a
 // call of `this.$on`, `this.$off` or `this.$once` (not an optional call) in a Vue object,
 // reported at the property.
 
 const vue_no_deprecated_events_api_messages = {
-	'noDeprecatedEventsApi': 'The Events api `$on`, `$off` `$once` is deprecated. Using external library instead, for example mitt.'
+	'noDeprecatedEventsApi': 'The events API (`$on`, `$off` and `$once`) is deprecated. Use an external library instead, for example mitt.'
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_events_api(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

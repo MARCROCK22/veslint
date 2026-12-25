@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `@stylistic/no-extra-semi` rule of @stylistic/eslint-plugin 6.0.1, with its fixes.
+// Port of the `@stylistic/no-extra-semi` rule of @stylistic/eslint-plugin 6.1.1, with its fixes.
 
 const snes_messages = {
 	'unexpected': 'Unnecessary semicolon.'
@@ -91,6 +91,6 @@ fn snes_is_top_level_expression_statement(t &estree.EsTree, node int) bool {
 	if parent < 0 {
 		return false
 	}
-	return t.typ(parent) == .program
+	return unb_is_in_program(t, node)
 		|| (t.typ(parent) == .block_statement && unb_is_function(t, t.nodes[parent].parent))
 }

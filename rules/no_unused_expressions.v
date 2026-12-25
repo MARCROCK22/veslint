@@ -4,8 +4,8 @@ import json2
 import time
 import treesitter { named_children, node_field, node_kind, node_parent, position_of }
 
-// Port of the `no-unused-expressions` rule of typescript-eslint 8.72.2, which extends the rule of
-// ESLint 10.15.0 with the same name, with its options `allowShortCircuit`, `allowTaggedTemplates`,
+// Port of the `no-unused-expressions` rule of typescript-eslint 8.77.0, which extends the rule of
+// ESLint 10.17.0 with the same name, with its options `allowShortCircuit`, `allowTaggedTemplates`,
 // `allowTernary`, `enforceForJSX` and `ignoreDirectives`. What the wrapper adds (optional calls
 // and `import()` are valid, a TypeScript expression is checked by its expression, directives are
 // skipped) the core rule of ESLint 10 already does.
@@ -58,13 +58,22 @@ fn (mut c Checker) lint_no_unused_expressions(root C.vt_node, abs_path string, m
 		checked++
 		// A directive of typescript-estree (`directive` is set), or, with ignoreDirectives, a
 		// statement that looks like one at the start of a function or a module (isDirective).
-		if nuex_in_prologue(statement, true) {
+		in_script := c.svelte_in_script_body(statement)
+		if nuex_in_prologue(statement, true) && !(in_script && c.svelte.doc.before_script) {
 			continue
+		}
+		if node_kind(expression) == 'string' && c.is_svelte() {
+			// The body of a `$:` statement, which svelte-eslint-parser has parsed in a function.
+			if parent := node_parent(statement) {
+				if c.is_svelte_reactive_statement(parent) {
+					continue
+				}
+			}
 		}
 		if !c.nuex_is_disallowed(expression, o, 0) {
 			continue
 		}
-		if o.ignore_directives && nuex_in_prologue(statement, false) {
+		if o.ignore_directives && !in_script && nuex_in_prologue(statement, false) {
 			continue
 		}
 		findings << Finding{

@@ -9,3 +9,5 @@ tests/rules/no-promise-executor-return/cases.ts:7:3	no-promise-executor-return	r
 tests/rules/no-promise-executor-return/cases.ts:10:3	no-promise-executor-return	returnsValue	Return values from promise executor functions cannot be read.
 tests/rules/no-promise-executor-return/cases.ts:12:20	no-promise-executor-return	returnsValue	Return values from promise executor functions cannot be read.
 tests/rules/no-promise-executor-return/cases.ts:13:21	no-promise-executor-return	returnsValue	Return values from promise executor functions cannot be read.
+tests/rules/no-promise-executor-return/generators/cases.ts:6:55	no-promise-executor-return	returnsValue	Return values from promise executor functions cannot be read.
+tests/rules/no-promise-executor-return/generators/cases.ts:10:92	no-promise-executor-return	returnsValue	Return values from promise executor functions cannot be read.

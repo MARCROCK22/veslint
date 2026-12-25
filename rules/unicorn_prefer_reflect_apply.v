@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-reflect-apply` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-reflect-apply` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fix.
 
 const upra_messages = {
@@ -15,6 +15,7 @@ fn (mut c Checker) lint_unicorn_prefer_reflect_apply(root C.vt_node, abs_path st
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
+	mut ctx := c.un_ctx(root, t, tokens, abs_path)
 	for node in 0 .. t.nodes.len {
 		if t.typ(node) != .call_expression {
 			continue
@@ -30,7 +31,7 @@ fn (mut c Checker) lint_unicorn_prefer_reflect_apply(root C.vt_node, abs_path st
 			continue
 		}
 		arguments := t.list(node, .arguments) or { continue }
-		mut replacement := c.upra_fix_direct_apply_call(t, tokens, node)
+		mut replacement := c.upra_fix_direct_apply_call(mut ctx, node)
 		if replacement == '' {
 			replacement = c.upra_fix_function_prototype_call(t, tokens, node)
 		}
@@ -89,7 +90,7 @@ fn upra_method_name(t &estree.EsTree, node int) ?string {
 fn (c &Checker) upra_is_apply_signature(t &estree.EsTree, argument1 int, argument2 int) bool {
 	return (c.unb_is_null_literal(t, argument1) || t.typ(argument1) == .this_expression)
 		&& (t.typ(argument2) == .array_expression || (t.typ(argument2) == .identifier
-		&& (t.string_of(argument2, .name) or { '' }) == 'arguments'))
+			&& (t.string_of(argument2, .name) or { '' }) == 'arguments'))
 }
 
 // upra_target_text ports getTargetText: a SequenceExpression keeps its parentheses.
@@ -104,9 +105,20 @@ fn (c &Checker) upra_text(t &estree.EsTree, node int) string {
 	return c.src[t.nodes[node].start..t.nodes[node].end]
 }
 
+// upra_may_be_nullish ports mayBeNullish.
+fn (mut c Checker) upra_may_be_nullish(mut ctx UnCtx, target int) bool {
+	if ctx.t.typ(unb_unwrap_ts(ctx.t, target)) == .chain_expression {
+		return true
+	}
+	result := c.un_static_value_for_control_flow(mut ctx, target) or { return false }
+	return result.value.kind in [.null_, .undefined_]
+}
+
 // upra_fix_direct_apply_call ports fixDirectApplyCall: `foo.apply(null, [42])`; the text of the
 // replacement, or '' without a fix.
-fn (c &Checker) upra_fix_direct_apply_call(t &estree.EsTree, tokens &SourceTokens, node int) string {
+fn (mut c Checker) upra_fix_direct_apply_call(mut ctx UnCtx, node int) string {
+	t := ctx.t
+	tokens := ctx.tokens
 	callee := t.node(node, .callee) or { return '' }
 	arguments := t.list(node, .arguments) or { return '' }
 	object := t.node(callee, .object) or { return '' }
@@ -115,8 +127,11 @@ fn (c &Checker) upra_fix_direct_apply_call(t &estree.EsTree, tokens &SourceToken
 		|| c.un_has_unparenthesized_optional_chain_element(t, tokens, object) {
 		return ''
 	}
-	return 'Reflect.apply(${c.upra_target_text(t, tokens, object)}, ${c.upra_text(t, arguments[0])}, ${c.upra_text(t,
-		arguments[1])})'
+	// Accessing `.apply` on a nullish value throws before evaluating arguments.
+	if unb_has_possible_side_effect(t, arguments[1]) && c.upra_may_be_nullish(mut ctx, object) {
+		return ''
+	}
+	return 'Reflect.apply(${c.upra_target_text(t, tokens, object)}, ${c.upra_text(t, arguments[0])}, ${c.upra_text(t, arguments[1])})'
 }
 
 // upra_fix_function_prototype_call ports fixFunctionPrototypeCall:
@@ -138,6 +153,5 @@ fn (c &Checker) upra_fix_function_prototype_call(t &estree.EsTree, tokens &Sourc
 		|| arguments.len != 3 || !c.upra_is_apply_signature(t, arguments[1], arguments[2]) {
 		return ''
 	}
-	return 'Reflect.apply(${c.upra_target_text(t, tokens, arguments[0])}, ${c.upra_text(t,
-		arguments[1])}, ${c.upra_text(t, arguments[2])})'
+	return 'Reflect.apply(${c.upra_target_text(t, tokens, arguments[0])}, ${c.upra_text(t, arguments[1])}, ${c.upra_text(t, arguments[2])})'
 }

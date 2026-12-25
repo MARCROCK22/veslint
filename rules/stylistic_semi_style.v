@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/semi-style` rule of @stylistic/eslint-plugin 6.0.1, with its option
+// Port of the `@stylistic/semi-style` rule of @stylistic/eslint-plugin 6.1.1, with its option
 // (`"last"`, the default, or `"first"`) and its fixes.
 
 const ssms_messages = {
@@ -33,7 +33,8 @@ fn (mut c Checker) lint_stylistic_semi_style(root C.vt_node, abs_path string, mu
 			.expression_statement, .import_declaration, .return_statement, .throw_statement,
 			.variable_declaration, .property_definition, .accessor_property {
 				stats.checked++
-				if option == 'first' && ssms_is_last_child(t, node) {
+				if option == 'first' && !c.svelte_outer_statements(t, t.nodes[node].parent)
+					&& ssms_is_last_child(t, node) {
 					continue
 				}
 				last_token := un_last_token(t, tokens, node) or { continue }

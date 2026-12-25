@@ -45,7 +45,6 @@ tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:60:23	@styl
 tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:63:22	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:64:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:64:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
-tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:65:8	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:67:2	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:68:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:68:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
@@ -56,6 +55,24 @@ tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:75:7	@styli
 tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:75:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceBetween	Unexpected space between the '?' and the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:79:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:79:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:81:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:81:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:84:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:84:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:86:26	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:86:41	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:87:27	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:87:56	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:87:56	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-after/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:4:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -134,6 +151,7 @@ tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:61:23	@styli
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:61:32	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:62:17	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:64:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:65:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:68:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:71:2	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:72:18	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -144,6 +162,29 @@ tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:74:33	@styli
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:75:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:75:13	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceBetween	Unexpected space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:77:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:79:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:81:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:84:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:86:26	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:86:27	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:87:27	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:87:56	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/before-only/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:3:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:4:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -255,6 +296,7 @@ tests/rules/@stylistic/type-annotation-spacing/cases.ts:61:32	@stylistic/type-an
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:62:17	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:62:17	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:63:22	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:65:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:65:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:67:2	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:71:2	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -270,6 +312,18 @@ tests/rules/@stylistic/type-annotation-spacing/cases.ts:75:13	@stylistic/type-an
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:75:13	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:75:24	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
 tests/rules/@stylistic/type-annotation-spacing/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceBetween	Unexpected space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:77:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:77:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:86:27	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:86:40	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:4:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -348,6 +402,7 @@ tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:61:23	@stylistic/t
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:61:32	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:62:17	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:64:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:65:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:68:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:71:2	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:72:18	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -358,6 +413,29 @@ tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:74:33	@stylistic/t
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:75:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:75:13	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceBetween	Unexpected space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:77:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:79:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:81:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:84:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:86:26	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:86:27	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:87:27	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:87:56	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/colon/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:3:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:4:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -430,12 +508,23 @@ tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:61:32	@s
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:62:17	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:62:17	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:63:22	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:65:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:65:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:67:2	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:71:2	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:71:2	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:72:18	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:72:18	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:77:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:77:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:86:27	@stylistic/type-annotation-spacing	expectedSpaceBetween	Expected a space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:86:27	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:86:40	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/ignore-property/cases.ts:86:41	@stylistic/type-annotation-spacing	expectedSpaceBetween	Expected a space between the '?' and the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:7:59	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:7:59	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:8:23	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
@@ -485,6 +574,15 @@ tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:62:17	@stylistic/
 tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:72:27	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:74:33	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:75:13	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:87:56	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/ignore/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:3:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:4:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -582,6 +680,7 @@ tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:61:32	@stylist
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:62:17	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:62:17	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:63:22	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:65:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:65:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:67:2	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:72:27	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -594,6 +693,18 @@ tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:75:13	@stylist
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:75:13	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:75:24	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
 tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceBetween	Unexpected space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:77:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:77:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:86:40	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:86:41	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/parameter/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:3:8	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:3:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:4:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
@@ -673,7 +784,6 @@ tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:62:17	@stylisti
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:63:22	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:63:22	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:64:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
-tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:65:8	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:65:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:67:2	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:67:2	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
@@ -688,6 +798,18 @@ tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:75:7	@stylistic
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:75:13	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:75:24	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
 tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceBetween	Unexpected space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:77:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:79:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:81:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:84:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:86:40	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:86:41	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:87:56	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/property/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:4:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -770,6 +892,7 @@ tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:61:
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:61:32	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:62:17	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:64:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:65:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:68:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:71:2	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:72:18	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -780,6 +903,28 @@ tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:75:
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:75:13	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:75:24	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceBetween	Unexpected space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:77:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:79:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:81:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:84:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:86:27	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:86:40	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:87:56	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark-before/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:3:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:4:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -893,6 +1038,7 @@ tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:61:32	@sty
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:62:17	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:62:17	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:63:22	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:65:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:65:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:67:2	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:71:2	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -906,6 +1052,22 @@ tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:74:33	@sty
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:74:33	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:75:13	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:75:13	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:77:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:77:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:86:26	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:86:27	@stylistic/type-annotation-spacing	expectedSpaceBetween	Expected a space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:86:27	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:86:41	@stylistic/type-annotation-spacing	expectedSpaceBetween	Expected a space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:87:27	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceBetween	Expected a space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/question-mark/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:3:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:4:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -1015,6 +1177,7 @@ tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:61:32	@styli
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:62:17	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:62:17	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:63:22	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:65:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:65:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:67:2	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:71:2	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
@@ -1029,6 +1192,19 @@ tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:75:13	@styli
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:75:13	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:75:24	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
 tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceBetween	Unexpected space between the '?' and the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:77:8	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:77:8	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:86:14	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:86:27	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:86:40	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:86:55	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:87:15	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:87:28	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/return-type/cases.ts:87:65	@stylistic/type-annotation-spacing	expectedSpaceAfter	Expected a space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:2:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:3:8	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:5:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
@@ -1107,7 +1283,6 @@ tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:62:17	@stylisti
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:63:22	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:64:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:64:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
-tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:65:8	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:67:2	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:68:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:68:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
@@ -1123,3 +1298,15 @@ tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:75:13	@stylisti
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:75:24	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceBetween	Unexpected space between the '?' and the ':'.
 tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:75:26	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:78:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:79:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:79:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:80:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:81:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:81:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:82:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:84:7	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:84:7	@stylistic/type-annotation-spacing	expectedSpaceBefore	Expected a space before the ':'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:86:40	@stylistic/type-annotation-spacing	unexpectedSpaceBefore	Unexpected space before the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:86:41	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the '?:'.
+tests/rules/@stylistic/type-annotation-spacing/variable/cases.ts:87:56	@stylistic/type-annotation-spacing	unexpectedSpaceAfter	Unexpected space after the ':'.

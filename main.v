@@ -666,7 +666,7 @@ fn run(opts Options, timeout time.Duration) !int {
 		if w.idents.len == 0 {
 			continue
 		}
-		project := projects[w.tsconfig]
+		project := project_of(snap, projects[w.tsconfig]).handle
 		symbols, types := query_file(mut client, snap.snapshot, project, w, opts.per_identifier, mut
 			bench)!
 		check_invariant(w, symbols, opts.all_identifiers)!
@@ -1351,14 +1351,16 @@ fn config_snapshot(mut client tsgo.Client, base tsgo.UpdateSnapshotResponse, tsc
 	}
 }
 
-// project_options are the compiler options of a project of the snapshot.
-fn project_options(snap tsgo.UpdateSnapshotResponse, project string) tsgo.CompilerOptions {
+// project_of is the project of the snapshot with an id (one without options when it has none).
+fn project_of(snap tsgo.UpdateSnapshotResponse, id string) tsgo.ProjectResponse {
 	for p in snap.projects {
-		if p.id == project {
-			return p.compiler_options()
+		if p.id == id {
+			return p
 		}
 	}
-	return tsgo.CompilerOptions{}
+	return tsgo.ProjectResponse{
+		id: id
+	}
 }
 
 // map_projects maps each tsconfig to the id of its project in the snapshot.
@@ -1388,7 +1390,7 @@ fn is_project_of(p tsgo.ProjectResponse, tsconfig string) bool {
 
 // query_file asks for the symbols and types of every identifier of a file: one request of each
 // kind per file or, with --per-identifier, one per identifier.
-fn query_file(mut client tsgo.Client, snapshot int, project string, w FileWork, per_identifier bool, mut bench BenchReport) !([]tsgo.SymbolResponse, []tsgo.TypeResponse) {
+fn query_file(mut client tsgo.Client, snapshot int, project u64, w FileWork, per_identifier bool, mut bench BenchReport) !([]tsgo.SymbolResponse, []tsgo.TypeResponse) {
 	if !per_identifier {
 		mut sw := time.new_stopwatch()
 		symbols := client.symbols_at(snapshot, project, w.ts_path, w.offsets)!
@@ -1533,11 +1535,11 @@ mut:
 	bases map[string]int
 }
 
-fn cache_key(project string, type_id int) string {
+fn cache_key(project u64, type_id int) string {
 	return '${project}#${type_id}'
 }
 
-fn (mut tc TypeCache) name(mut client tsgo.Client, snapshot int, project string, type_id int, mut bench BenchReport) !string {
+fn (mut tc TypeCache) name(mut client tsgo.Client, snapshot int, project u64, type_id int, mut bench BenchReport) !string {
 	key := cache_key(project, type_id)
 	if key in tc.names {
 		bench.type_cache_hits++
@@ -1549,7 +1551,7 @@ fn (mut tc TypeCache) name(mut client tsgo.Client, snapshot int, project string,
 	return name
 }
 
-fn (mut tc TypeCache) base(mut client tsgo.Client, snapshot int, project string, type_id int, mut bench BenchReport) !int {
+fn (mut tc TypeCache) base(mut client tsgo.Client, snapshot int, project u64, type_id int, mut bench BenchReport) !int {
 	key := cache_key(project, type_id)
 	if key in tc.bases {
 		bench.type_cache_hits++
@@ -1562,7 +1564,7 @@ fn (mut tc TypeCache) base(mut client tsgo.Client, snapshot int, project string,
 }
 
 // describe returns the text of the type and, for a literal, its base type too.
-fn (mut tc TypeCache) describe(mut client tsgo.Client, snapshot int, project string, t tsgo.TypeResponse, mut bench BenchReport) !string {
+fn (mut tc TypeCache) describe(mut client tsgo.Client, snapshot int, project u64, t tsgo.TypeResponse, mut bench BenchReport) !string {
 	if t.is_null() {
 		return '<no type>'
 	}

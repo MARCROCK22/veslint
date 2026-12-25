@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/brace-style` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/brace-style` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`"1tbs"`, the default, `"stroustrup"` or `"allman"`, and `allowSingleLine`) and its fixes.
 
 const sbs_messages = {
@@ -39,6 +39,7 @@ fn (mut c Checker) lint_stylistic_brace_style(root C.vt_node, abs_path string, m
 	options := sbs_options(c.rule_options(stylistic_brace_style))!
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
+	file_tree, file_tokens := c.file_view(t)
 	for step in t.steps() {
 		if step.leave {
 			continue
@@ -47,7 +48,17 @@ fn (mut c Checker) lint_stylistic_brace_style(root C.vt_node, abs_path string, m
 		match t.typ(node) {
 			.block_statement {
 				parent := t.nodes[node].parent
-				if parent >= 0 && t.typ(parent) in [.program, .block_statement, .static_block, .switch_case] {
+				if parent == t.root && c.is_svelte() && !c.svelte_wrapper_es_statement(t, node) {
+					// For ESLint a block of the script is in the SvelteScriptElement, which is not among
+					// STATEMENT_LIST_PARENTS, and the token before it may be the tag's.
+					stats.checked++
+					open := un_first_token(file_tree, file_tokens, node, 0) or { continue }
+					close := un_last_token(file_tree, file_tokens, node) or { continue }
+					c.sbs_validate_pair(file_tree, file_tokens, open, close, options, mut findings)
+					continue
+				}
+				if parent >= 0 && t.typ(parent) in [.program, .block_statement, .static_block,
+					.switch_case] {
 					continue
 				}
 				stats.checked++

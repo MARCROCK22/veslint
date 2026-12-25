@@ -1,5 +1,5 @@
 <script lang="ts">
-	import {writable} from "svelte/store";
+	import { writable } from "svelte/store";
 
 	export let size: number;
 	export let label = "none";
@@ -9,13 +9,17 @@
 
 	$: doubled = clicks * 2;
 	$: if (clicks > 3) {
+
 	    console.log("many");
+
 	}
-	$: ({length} = $items);
+	$: ({ length } = $items);
 
 	function handle () {
+
 	    clicks += 1;
 	    $written = clicks;
+
 	}
 </script>
 

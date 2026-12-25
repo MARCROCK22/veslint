@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-deprecated-destroyed-lifecycle` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-deprecated-destroyed-lifecycle` rule of eslint-plugin-vue 10.14.0 (no
 // options): the `destroyed` and `beforeDestroy` hooks of a Vue object, with the fix that renames
 // them `unmounted` and `beforeUnmount`.
 

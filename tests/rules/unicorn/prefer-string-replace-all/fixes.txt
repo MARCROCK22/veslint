@@ -12,6 +12,8 @@ tests/rules/unicorn/prefer-string-replace-all/cases.ts:17:18	unicorn/prefer-stri
 tests/rules/unicorn/prefer-string-replace-all/cases.ts:18:19	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	730	735	All('a'	end	18	26
 tests/rules/unicorn/prefer-string-replace-all/cases.ts:19:18	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	766	775	All('\\x41B'	end	19	25
 tests/rules/unicorn/prefer-string-replace-all/cases.ts:23:17	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	858	858	All	end	23	24
+tests/rules/unicorn/prefer-string-replace-all/cases.ts:35:30	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	1264	1302	text81.replaceAll(/[\\q{ab|cd}]/gv, '-')	end	35	34
+tests/rules/unicorn/prefer-string-replace-all/cases.ts:36:26	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	1304	1338	text81.replaceAll(/a[\\q{}]/gv, '-')	end	36	30
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:8:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	358	364	All('!'	end	8	12
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:9:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	381	389	All('!'	end	9	12
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:10:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	406	412	All('$'	end	10	12
@@ -168,7 +170,6 @@ tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:217:16	unicorn/p
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:218:17	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	5862	5887	foo.replaceAll(/\\d/g, '-')	end	218	21
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:219:21	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	5889	5918	foo.replaceAll(/\\p{L}/gu, '-')	end	219	25
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:222:21	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	5980	6009	foo.replaceAll(/(?:a)+/g, '-')	end	222	25
-tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:223:22	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	6011	6041	foo.replaceAll(/[\\q{}]/gv, '-')	end	223	26
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:224:17	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	6043	6068	foo.replaceAll(/[]/g, '-')	end	224	21
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:225:17	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	6070	6095	foo.replaceAll(/\\1/g, '-')	end	225	21
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:226:19	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	6097	6124	foo.replaceAll(/\\400/g, '-')	end	226	23
@@ -182,13 +183,11 @@ tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:238:17	unicorn/p
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:239:23	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	6482	6518	foo.replaceAll('\\u{1}\\u{1f}', '\\u{2029}')	end	239	27
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:240:16	unicorn/prefer-string-replace-all	split-join	Prefer `String#replaceAll()` over `String#split().join()`.	fix	6520	6544	foo.replaceAll('a', '$$')	end	240	20
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:242:22	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	6606	6606	All	end	242	29
-tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:244:36	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	6702	6702	All	end	244	43
-tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:245:20	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	6737	6737	All	end	245	27
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:246:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	6757	6757	All	end	246	12
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:247:24	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	6810	6810	All	end	247	31
+tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:249:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	6900	6900	All	end	249	12
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:251:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	6986	6986	All	end	251	12
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:253:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	7064	7064	All	end	253	12
-tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:255:20	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	7174	7174	All	end	255	27
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:256:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	7194	7200	All(('a'	end	256	12
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:257:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	7218	7218	All	end	257	12
 tests/rules/unicorn/prefer-string-replace-all/patterns/cases.ts:261:5	unicorn/prefer-string-replace-all	method	Prefer `String#replaceAll()` over `String#replace()`.	fix	7374	7374	All	end	261	12

@@ -1,0 +1,56 @@
+tests/rules/unicorn/prefer-unary-minus/cases.ts:5:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	195	201	-x	end	5	17
+tests/rules/unicorn/prefer-unary-minus/cases.ts:6:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	213	219	-x	end	6	17
+tests/rules/unicorn/prefer-unary-minus/cases.ts:7:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over dividing by `-1`.	fix	231	237	-x	end	7	17
+tests/rules/unicorn/prefer-unary-minus/cases.ts:11:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	303	310	-(-x)	end	11	18
+tests/rules/unicorn/prefer-unary-minus/cases.ts:12:15	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	326	332	-y	end	12	21
+tests/rules/unicorn/prefer-unary-minus/cases.ts:13:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	344	356	-(x + y)	end	13	23
+tests/rules/unicorn/prefer-unary-minus/cases.ts:14:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	368	379	-(x, y)	end	14	22
+tests/rules/unicorn/prefer-unary-minus/cases.ts:15:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	391	401	-(x * y)	end	15	21
+tests/rules/unicorn/prefer-unary-minus/cases.ts:16:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	413	419	-x	end	16	17
+tests/rules/unicorn/prefer-unary-minus/cases.ts:17:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	435	448	-(list[0]!)	end	17	24
+tests/rules/unicorn/prefer-unary-minus/cases.ts:18:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	460	472	-call(x)	end	18	23
+tests/rules/unicorn/prefer-unary-minus/cases.ts:19:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	484	492	-(x++)	end	19	19
+tests/rules/unicorn/prefer-unary-minus/cases.ts:20:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	504	512	-(--x)	end	20	19
+tests/rules/unicorn/prefer-unary-minus/cases.ts:21:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	524	542	-(x as number)	end	21	29
+tests/rules/unicorn/prefer-unary-minus/cases.ts:22:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	554	565	-(x ** 2)	end	22	22
+tests/rules/unicorn/prefer-unary-minus/cases.ts:25:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	627	649	-(mixed as number)	end	25	33
+tests/rules/unicorn/prefer-unary-minus/cases.ts:26:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	661	669	-any	end	26	19
+tests/rules/unicorn/prefer-unary-minus/cases.ts:30:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	end	30	29
+tests/rules/unicorn/prefer-unary-minus/cases.ts:31:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	778	801	-call(/* kept */ x)	end	31	35
+tests/rules/unicorn/prefer-unary-minus/cases.ts:32:25	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	827	833	-x	end	32	31
+tests/rules/unicorn/prefer-unary-minus/cases.ts:33:13	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	859	865	-x	end	33	19
+tests/rules/unicorn/prefer-unary-minus/cases.ts:34:13	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	890	896	-x	end	34	19
+tests/rules/unicorn/prefer-unary-minus/cases.ts:35:15	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	918	924	-x	end	35	21
+tests/rules/unicorn/prefer-unary-minus/cases.ts:36:14	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	941	945	 -x	end	36	18
+tests/rules/unicorn/prefer-unary-minus/cases.ts:37:14	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	960	964	-x	end	37	18
+tests/rules/unicorn/prefer-unary-minus/cases.ts:38:16	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	981	987	-x	end	38	22
+tests/rules/unicorn/prefer-unary-minus/cases.ts:39:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1000	1012	-typeof(x)	end	39	24
+tests/rules/unicorn/prefer-unary-minus/cases.ts:40:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1025	1032	-+x	end	40	19
+tests/rules/unicorn/prefer-unary-minus/cases.ts:41:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1045	1052	-!x	end	41	19
+tests/rules/unicorn/prefer-unary-minus/cases.ts:42:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1065	1081	-(() => 1)()	end	42	28
+tests/rules/unicorn/prefer-unary-minus/cases.ts:43:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1094	1100	-ñ	end	43	18
+tests/rules/unicorn/prefer-unary-minus/cases.ts:43:21	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1103	1121	-'ñ 😀'.length	end	43	39
+tests/rules/unicorn/prefer-unary-minus/cases.ts:44:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1134	1142	-x	end	44	20
+tests/rules/unicorn/prefer-unary-minus/cases.ts:45:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1155	1163	-x	end	45	20
+tests/rules/unicorn/prefer-unary-minus/cases.ts:46:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1176	1184	-x	end	46	20
+tests/rules/unicorn/prefer-unary-minus/cases.ts:47:13	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1198	1212	-await_(x)	end	47	27
+tests/rules/unicorn/prefer-unary-minus/cases.ts:50:10	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1289	1293	-x	end	50	14
+tests/rules/unicorn/prefer-unary-minus/cases.ts:53:9	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1328	1332	 -x	end	53	13
+tests/rules/unicorn/prefer-unary-minus/cases.ts:56:1	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1348	1354	;-x	end	56	7
+tests/rules/unicorn/prefer-unary-minus/cases.ts:58:2	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1367	1379	-([x][0]!)	end	58	14
+tests/rules/unicorn/prefer-unary-minus/cases.ts:60:10	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1413	1433	-await call(x)	end	60	30
+tests/rules/unicorn/prefer-unary-minus/cases.ts:62:17	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1453	1469	-(x ? 1 : 2)	end	62	33
+tests/rules/unicorn/prefer-unary-minus/cases.ts:63:18	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1488	1500	-(y = 2)	end	63	30
+tests/rules/unicorn/prefer-unary-minus/cases.ts:64:17	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1518	1525	-(x!)	end	64	24
+tests/rules/unicorn/prefer-unary-minus/cases.ts:65:18	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1544	1558	-(<number>x)	end	65	32
+tests/rules/unicorn/prefer-unary-minus/cases.ts:66:14	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1573	1598	-new Date().getTime()	end	66	39
+tests/rules/unicorn/prefer-unary-minus/cases.ts:67:16	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1615	1619	-x	end	67	20
+tests/rules/unicorn/prefer-unary-minus/cases.ts:71:12	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	1671	1683	-this.#p	end	71	24
+tests/rules/unicorn/prefer-unary-minus/svelte/cases.svelte:2:38	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	63	67	-n	end	2	42
+tests/rules/unicorn/prefer-unary-minus/svelte/cases.svelte:6:27	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over dividing by `-1`.	fix	187	196	-size	end	6	36
+tests/rules/unicorn/prefer-unary-minus/svelte/cases.svelte:8:11	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	218	227	-size	end	8	20
+tests/rules/unicorn/prefer-unary-minus/svelte/cases.svelte:8:23	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	230	239	-size	end	8	32
+tests/rules/unicorn/prefer-unary-minus/svelte/cases.svelte:9:6	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	268	277	-size	end	9	15
+tests/rules/unicorn/prefer-unary-minus/svelte/cases.svelte:9:28	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	290	305	-(size + 1)	end	9	43
+tests/rules/unicorn/prefer-unary-minus/vue/cases.vue:3:25	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	117	126	-size	end	3	34
+tests/rules/unicorn/prefer-unary-minus/vue/cases.vue:4:14	unicorn/prefer-unary-minus	prefer-unary-minus	Prefer the unary minus operator over multiplying by `-1`.	fix	141	149	-big	end	4	22

@@ -8,7 +8,7 @@ import time
 import treesitter { Ident }
 import x.json2
 
-// Port of the `@stylistic/indent` rule of @stylistic/eslint-plugin 6.0.1 (rules/indent/indent.ts
+// Port of the `@stylistic/indent` rule of @stylistic/eslint-plugin 6.1.1 (rules/indent/indent.ts
 // and its utils: the OffsetStorage of the desired offsets of the tokens, TokenInfo, the handlers of
 // the node listeners and the validator), with all its options and its fixes. Tokens and comments
 // are their index in SourceTokens.all; offsets are bytes of the source (ESLint's are UTF-16 units:
@@ -48,9 +48,9 @@ const sti_known_nodes = ['AssignmentExpression', 'AssignmentPattern', 'ArrayExpr
 	'TSInterfaceBody', 'TSInterfaceDeclaration', 'TSInterfaceHeritage', 'TSImportEqualsDeclaration',
 	'TSLiteralType', 'TSMappedType', 'TSMethodSignature', 'TSModuleBlock', 'TSModuleDeclaration',
 	'TSNonNullExpression', 'TSParameterProperty', 'TSPropertySignature', 'TSQualifiedName', 'TSRestType',
-	'TSThisType', 'TSTupleType', 'TSTypeAliasDeclaration', 'TSTypeAnnotation', 'TSTypeLiteral',
-	'TSTypeOperator', 'TSTypeParameter', 'TSTypeParameterDeclaration', 'TSTypeParameterInstantiation',
-	'TSTypeReference', 'Decorator']
+	'TSThisType', 'TSTupleType', 'TSTypeAliasDeclaration', 'TSTypeAnnotation', 'TSTypeAssertion',
+	'TSTypeLiteral', 'TSTypeOperator', 'TSTypeParameter', 'TSTypeParameterDeclaration',
+	'TSTypeParameterInstantiation', 'TSTypeReference', 'Decorator']
 
 // StiOff is the value of an option that is an offset: a number of indent levels, `"first"` or
 // `"off"` (ElementListOffset, and the options that are a number or `"off"`).
@@ -273,9 +273,6 @@ mut:
 	n_es    int
 	parents []int    // of each node in the traversal (ESLint's `parent`), for a .svelte file
 	values  []string // the `value` of each token of `all`, for a .svelte file
-	// stale_columns: the tokens of a .svelte file whose `loc` starts that many bytes after their
-	// range (the `extends` of the `generics` attribute, svelte.Token.loc_start), by their index.
-	stale_columns map[int]int
 	// The offsets where the lines start (ESLint's lines).
 	line_starts []int
 	all         []SourceToken // tokens and comments
@@ -701,11 +698,10 @@ fn sti_new_state(t &estree.EsTree, all []SourceToken, src string, line_starts []
 
 // sti_svelte_state is the state of the rule on a .svelte file: its document's ESTree (in offsets
 // of the file), its tokens and comments (svelte-eslint-parser's, with their values) and its lines
-// (svelte-eslint-parser's: they end at LF, CRLF and CR).
+// (svelte-eslint-parser's: they end at LF, CRLF, CR, U+2028 and U+2029).
 fn sti_svelte_state(doc &svelte.Document, opts StiOptions) StiState {
 	mut all := []SourceToken{cap: doc.tokens.len + doc.comments.len}
 	mut values := []string{cap: doc.tokens.len + doc.comments.len}
-	mut stale_columns := map[int]int{}
 	mut i := 0
 	mut j := 0
 	for i < doc.tokens.len || j < doc.comments.len {
@@ -723,9 +719,6 @@ fn sti_svelte_state(doc &svelte.Document, opts StiOptions) StiState {
 			kind:  sti_svelte_token_kind(token.typ)
 		}
 		values << token.value
-		if token.loc_start > token.start {
-			stale_columns[all.len - 1] = token.loc_start - token.start
-		}
 	}
 	src := doc.src
 	mut starts := [0]
@@ -737,12 +730,15 @@ fn sti_svelte_state(doc &svelte.Document, opts StiOptions) StiState {
 			starts << k + 1
 		} else if src[k] == `\n` {
 			starts << k + 1
+		} else if src[k] == 0xe2 && k + 2 < src.len && src[k + 1] == 0x80
+			&& src[k + 2] in [u8(0xa8), 0xa9] {
+			k += 2
+			starts << k + 1
 		}
 	}
 	mut s := sti_new_state(&doc.es, all, src, starts, opts)
 	s.sv = unsafe { doc }
 	s.values = values
-	s.stale_columns = stale_columns.move()
 	return s
 }
 
@@ -778,7 +774,7 @@ fn (s &StiState) sv_selector_matches(sel esquery.EslintSelector, node int, ances
 			return true
 		}
 		.identifier {
-			return sel.root.value == s.type_name(node)
+			return esquery.js_lower(sel.root.value) == esquery.js_lower(s.type_name(node))
 		}
 		else {}
 	}
@@ -786,7 +782,7 @@ fn (s &StiState) sv_selector_matches(sel esquery.EslintSelector, node int, ances
 		return false
 	}
 	if types := sel.node_types {
-		if s.type_name(node) !in types {
+		if esquery.js_lower(s.type_name(node)) !in types {
 			return false
 		}
 	}
@@ -1010,11 +1006,9 @@ fn (s &StiState) is_first_of_line(ai int) bool {
 	return int(s.first_of_line[int(s.line[ai])]) == ai
 }
 
-// indent_start is `token.range[0] - token.loc.start.column`: the start of its line, or, for a token
-// with a stale `loc`, as many bytes before.
+// indent_start is `token.range[0] - token.loc.start.column`: the start of its line.
 fn (s &StiState) indent_start(ai int) int {
-	start := s.line_starts[int(s.line[ai]) - 1]
-	return if s.stale_columns.len == 0 { start } else { start - s.stale_columns[ai] }
+	return s.line_starts[int(s.line[ai]) - 1]
 }
 
 // token_indent is tokenInfo.getTokenIndent(token): the text of its line before it.
@@ -1307,7 +1301,11 @@ fn sti_last_char_start(text string) int {
 
 // add_element_list_indent ports addElementListIndent.
 fn (mut s StiState) add_element_list_indent(elements []int, start int, end int, offset StiOff) {
-	if start < 0 || end < 0 || s.same_line(start, end) {
+	if start < 0 || end < 0 {
+		return
+	}
+	if s.same_line(start, end) {
+		s.set_offset(end, start, 0)
 		return
 	}
 	// Offset every token in the list by one level (mainly for comments; the others are overridden).
@@ -2109,11 +2107,13 @@ fn (mut s StiState) enter(node int, mut findings []Finding) {
 			if s.type_name(s.parent(node)) in ['FunctionDeclaration', 'FunctionExpression'] {
 				return
 			}
-			colon := s.first_token(node)
-			if colon < 0 {
+			// The annotation of a type predicate starts at the type itself, without a delimiter.
+			delimiter := s.first_token(node)
+			if delimiter < 0 || s.value(delimiter) !in [':', '=>']
+				|| s.all[delimiter].kind != .punctuator {
 				return
 			}
-			s.set_offset(s.token_after(s.all[colon].end, .any, ''), colon, 1)
+			s.set_offset(s.token_after(s.all[delimiter].end, .any, ''), delimiter, 1)
 		}
 		.ts_type_alias_declaration {
 			if annotation := t.node(node, .type_annotation) {
@@ -2179,6 +2179,11 @@ fn (mut s StiState) enter(node int, mut findings []Finding) {
 			if default_ := t.node(node, .default_) {
 				s.check_assignment_operator(s.token_before(t.nodes[default_].start, .eq, ''))
 			}
+		}
+		.ts_type_assertion {
+			annotation := t.node(node, .type_annotation) or { return }
+			s.add_element_list_indent([annotation], s.first_token(node), s.token_after(t.nodes[annotation].end,
+				.value, '>'), StiOff{.number, 1})
 		}
 		.ts_type_parameter_declaration, .ts_type_parameter_instantiation {
 			params := t.list(node, .params) or { []int{} }
@@ -2558,8 +2563,8 @@ fn (s &StiState) report(ai int, needed string) Finding {
 	}
 	return Finding{
 		stmt:       Ident{
-			start_byte: s.line_starts[int(s.line[ai]) - 1]
-			end_byte:   s.all[ai].start + s.stale_columns[ai]
+			start_byte: s.indent_start(ai)
+			end_byte:   s.all[ai].start
 		}
 		message_id: 'wrongIndentation'
 		data:       s.message_data(f64(utf16_length_of(needed)), spaces, tabs)

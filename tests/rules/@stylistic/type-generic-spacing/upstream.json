@@ -1,4 +1,4 @@
-{"rule": "@stylistic/type-generic-spacing", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/type-generic-spacing/type-generic-spacing.test.ts"],
+{"rule": "@stylistic/type-generic-spacing", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/type-generic-spacing/type-generic-spacing.test.ts"],
 "messages": {"genericSpacingMismatch":"Generic spaces mismatch"},
 "cases": [
 {"id":"type-generic-spacing/r0/v0","kind":"valid","code":"const foo: Array<number> = []","file":"file.ts","tsconfig":null},
@@ -29,6 +29,8 @@
 {"id":"type-generic-spacing/r0/v25","kind":"valid","code":"declare function foo<T> (): void","file":"file.ts","tsconfig":null},
 {"id":"type-generic-spacing/r0/v26","kind":"valid","code":"interface Foo extends Bar<T> {}","file":"file.ts","tsconfig":null},
 {"id":"type-generic-spacing/r0/v27","kind":"valid","code":"interface Foo extends Bar<T>{}","file":"file.ts","tsconfig":null},
+{"id":"type-generic-spacing/r0/v28","kind":"valid","code":"type Foo = Bar</* comment */T>","file":"file.ts","tsconfig":null},
+{"id":"type-generic-spacing/r0/v29","kind":"valid","code":"type Foo = Bar<T/* comment */>","file":"file.ts","tsconfig":null},
 {"id":"type-generic-spacing/r0/i0","kind":"invalid","code":"const val: Set< string> = new Set()","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"}],"output":"const val: Set<string> = new Set()"},
 {"id":"type-generic-spacing/r0/i1","kind":"invalid","code":"const val: Array<  number > = []","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"},{"messageId":"genericSpacingMismatch"}],"output":"const val: Array<number> = []"},
 {"id":"type-generic-spacing/r0/i2","kind":"invalid","code":"const val = callback< string  >(() => 'foo')","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"},{"messageId":"genericSpacingMismatch"}],"output":"const val = callback<string>(() => 'foo')"},
@@ -43,6 +45,9 @@
 {"id":"type-generic-spacing/r0/i11","kind":"invalid","code":"interface Log<T> {\n  foo <T>(name: T): void\n  bar: <T> () => void\n  baz: new <T> () => void\n}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"},{"messageId":"genericSpacingMismatch"},{"messageId":"genericSpacingMismatch"}],"output":"interface Log<T> {\n  foo<T>(name: T): void\n  bar: <T>() => void\n  baz: new <T>() => void\n}"},
 {"id":"type-generic-spacing/r0/i12","kind":"invalid","code":"interface Log {\n  foo<  T >(name: T): void\n}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"},{"messageId":"genericSpacingMismatch"}],"output":"interface Log {\n  foo<T>(name: T): void\n}"},
 {"id":"type-generic-spacing/r0/i13","kind":"invalid","code":"const toSortedImplementation = Array.prototype.toSorted || function <    T >(name: T): void {}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"},{"messageId":"genericSpacingMismatch"}],"output":"const toSortedImplementation = Array.prototype.toSorted || function <T>(name: T): void {}"},
+{"id":"type-generic-spacing/r0/i14","kind":"invalid","code":"type Foo = Bar< /* comment */ T>","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"}],"output":"type Foo = Bar</* comment */T>"},
+{"id":"type-generic-spacing/r0/i15","kind":"invalid","code":"type Foo = Bar<T /* comment */ >","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"}],"output":"type Foo = Bar<T/* comment */>"},
+{"id":"type-generic-spacing/r0/i16","kind":"invalid","code":"class Foo /* comment */ <T> {}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"}],"output":"class Foo /* comment */<T> {}"},
 {"id":"type-generic-spacing/r1/v0","kind":"valid","code":"const foo = function bar<T>() {}","file":"file.ts","tsconfig":null},
 {"id":"type-generic-spacing/r1/v1","kind":"valid","code":"function foo <T>() {}","options":[{"before":true}],"file":"file.ts","tsconfig":null},
 {"id":"type-generic-spacing/r1/v2","kind":"valid","code":"type Foo <T> = T","options":[{"before":true}],"file":"file.ts","tsconfig":null},
@@ -56,5 +61,8 @@
 {"id":"type-generic-spacing/r1/i3","kind":"invalid","code":"const Foo = class Bar <T> {}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"}],"output":"const Foo = class Bar<T> {}"},
 {"id":"type-generic-spacing/r1/i4","kind":"invalid","code":"class Foo<T> {}","options":[{"before":true}],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"}],"output":"class Foo <T> {}"},
 {"id":"type-generic-spacing/r1/i5","kind":"invalid","code":"const val = foo<string>()","options":[{"before":true,"after":true}],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"},{"messageId":"genericSpacingMismatch"}],"output":"const val = foo <string> ()"},
-{"id":"type-generic-spacing/r1/i6","kind":"invalid","code":"interface Foo { foo<T>(name: T): void }","options":[{"before":true,"after":true}],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"},{"messageId":"genericSpacingMismatch"}],"output":"interface Foo { foo <T> (name: T): void }"}
+{"id":"type-generic-spacing/r1/i6","kind":"invalid","code":"interface Foo { foo<T>(name: T): void }","options":[{"before":true,"after":true}],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"},{"messageId":"genericSpacingMismatch"}],"output":"interface Foo { foo <T> (name: T): void }"},
+{"id":"type-generic-spacing/r1/i7","kind":"invalid","code":"class Foo // comment\n<T> implements Bar {}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"}],"output":null},
+{"id":"type-generic-spacing/r1/i8","kind":"invalid","code":"function foo // comment\n<T>(name: T) {}","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"}],"output":null},
+{"id":"type-generic-spacing/r1/i9","kind":"invalid","code":"type Foo = Bar< // comment\n  T>","file":"file.ts","tsconfig":null,"errors":[{"messageId":"genericSpacingMismatch"}],"output":null}
 ]}

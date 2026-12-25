@@ -22,26 +22,60 @@ const rule_events = {
 	'@stylistic/comma-spacing':                                        'end'
 	'@stylistic/comma-style':                                          'enter ArrayExpression'
 	'@stylistic/computed-property-spacing':                            'enter MemberExpression'
+	'@stylistic/curly-newline':                                        'enter BlockStatement'
 	'@stylistic/dot-location':                                         'enter MemberExpression'
 	'@stylistic/eol-last':                                             'start'
 	'@stylistic/exp-jsx-props-style':                                  'enter JSXOpeningElement'
 	'@stylistic/function-call-argument-newline':                       'enter CallExpression'
 	'@stylistic/function-call-spacing':                                'enter CallExpression'
 	'@stylistic/function-paren-newline':                               'enter CallExpression'
+	'@stylistic/generator-star-spacing':                               'enter FunctionExpression'
 	'@stylistic/implicit-arrow-linebreak':                             'enter ArrowFunctionExpression'
 	'@stylistic/indent':                                               'end'
+	'@stylistic/indent-binary-ops':                                    'enter LogicalExpression'
+	'@stylistic/jsx-child-element-spacing':                            'enter JSXElement'
+	'@stylistic/jsx-closing-bracket-location':                         'exit JSXOpeningElement'
+	'@stylistic/jsx-closing-tag-location':                             'enter JSXClosingElement'
+	'@stylistic/jsx-curly-brace-presence':                             'enter JSXExpressionContainer'
+	'@stylistic/jsx-curly-newline':                                    'enter JSXExpressionContainer'
+	'@stylistic/jsx-curly-spacing':                                    'enter JSXExpressionContainer'
+	'@stylistic/jsx-equals-spacing':                                   'enter JSXOpeningElement'
+	'@stylistic/jsx-first-prop-new-line':                              'enter JSXOpeningElement'
+	'@stylistic/jsx-function-call-newline':                            'enter CallExpression'
+	'@stylistic/jsx-indent-props':                                     'enter JSXOpeningElement'
+	'@stylistic/jsx-max-props-per-line':                               'enter JSXOpeningElement'
+	'@stylistic/jsx-newline':                                          'end'
+	'@stylistic/jsx-one-expression-per-line':                          'enter JSXElement'
+	'@stylistic/jsx-pascal-case':                                      'enter JSXOpeningElement'
+	'@stylistic/jsx-quotes':                                           'enter JSXAttribute'
+	'@stylistic/jsx-self-closing-comp':                                'enter JSXOpeningElement'
+	'@stylistic/jsx-shorthand-boolean':                                'enter JSXAttribute'
+	'@stylistic/jsx-shorthand-fragment':                               'enter JSXOpeningElement'
+	'@stylistic/jsx-tag-spacing':                                      'enter JSXOpeningElement'
+	'@stylistic/jsx-wrap-multilines':                                  'enter JSXElement'
 	'@stylistic/key-spacing':                                          'enter ObjectExpression'
 	'@stylistic/keyword-spacing':                                      'enter IfStatement'
+	'@stylistic/line-comment-position':                                'start'
+	'@stylistic/linebreak-style':                                      'start'
+	'@stylistic/lines-around-comment':                                 'start'
 	'@stylistic/lines-between-class-members':                          'enter ClassBody'
 	'@stylistic/list-style':                                           'enter ArrayExpression'
+	'@stylistic/max-len':                                              'start'
+	'@stylistic/max-statements-per-line':                              'enter VariableDeclaration'
 	'@stylistic/member-delimiter-style':                               'enter TSInterfaceBody'
+	'@stylistic/multiline-comment-style':                              'start'
 	'@stylistic/multiline-ternary':                                    'enter ConditionalExpression'
 	'@stylistic/new-parens':                                           'enter NewExpression'
-	'@stylistic/no-extra-parens':                                      'end'
+	'@stylistic/newline-per-chained-call':                             'exit CallExpression'
+	'@stylistic/no-confusing-arrow':                                   'enter ArrowFunctionExpression'
+	'@stylistic/no-extra-parens':                                      'enter MemberExpression'
 	'@stylistic/no-extra-semi':                                        'enter EmptyStatement'
 	'@stylistic/no-floating-decimal':                                  'enter Literal'
+	'@stylistic/no-mixed-operators':                                   'enter BinaryExpression'
 	'@stylistic/no-mixed-spaces-and-tabs':                             'end'
 	'@stylistic/no-multi-spaces':                                      'start'
+	'@stylistic/no-multiple-empty-lines':                              'end'
+	'@stylistic/no-tabs':                                              'start'
 	'@stylistic/no-trailing-spaces':                                   'start'
 	'@stylistic/no-whitespace-before-property':                        'enter MemberExpression'
 	'@stylistic/nonblock-statement-body-position':                     'enter IfStatement'
@@ -49,6 +83,9 @@ const rule_events = {
 	'@stylistic/object-curly-spacing':                                 'enter ObjectExpression'
 	'@stylistic/object-property-newline':                              'enter ObjectExpression'
 	'@stylistic/one-var-declaration-per-line':                         'enter VariableDeclaration'
+	'@stylistic/operator-linebreak':                                   'enter BinaryExpression'
+	'@stylistic/padded-blocks':                                        'enter BlockStatement'
+	'@stylistic/padding-line-between-statements':                      'end'
 	'@stylistic/quote-props':                                          'enter Property'
 	'@stylistic/quotes':                                               'enter Literal'
 	'@stylistic/rest-spread-spacing':                                  'enter SpreadElement'
@@ -67,6 +104,8 @@ const rule_events = {
 	'@stylistic/type-annotation-spacing':                              'enter TSTypeAnnotation'
 	'@stylistic/type-generic-spacing':                                 'enter TSTypeParameterDeclaration'
 	'@stylistic/type-named-tuple-spacing':                             'enter TSNamedTupleMember'
+	'@stylistic/wrap-iife':                                            'enter CallExpression'
+	'@stylistic/wrap-regex':                                           'enter Literal'
 	'@stylistic/yield-star-spacing':                                   'enter YieldExpression'
 	'@typescript-eslint/adjacent-overload-signatures':                 'enter ClassBody'
 	'@typescript-eslint/array-type':                                   'enter TSTypeReference'
@@ -144,14 +183,17 @@ const rule_events = {
 	'@typescript-eslint/no-unsafe-argument':                           'enter CallExpression'
 	'@typescript-eslint/no-unsafe-assignment':                         'enter VariableDeclarator'
 	'@typescript-eslint/no-unsafe-call':                               'enter Identifier'
+	'@typescript-eslint/no-unsafe-class-instance-assignment':          'enter VariableDeclarator'
 	'@typescript-eslint/no-unsafe-declaration-merging':                'enter ClassDeclaration'
-	'@typescript-eslint/no-unsafe-enum-assignment':                    'enter VariableDeclarator'
+	'@typescript-eslint/no-unsafe-enum-assignment':                    'enter ReturnStatement'
 	'@typescript-eslint/no-unsafe-enum-comparison':                    'enter BinaryExpression'
 	'@typescript-eslint/no-unsafe-function-type':                      'enter TSTypeReference'
 	'@typescript-eslint/no-unsafe-member-access':                      'enter MemberExpression'
+	'@typescript-eslint/no-unsafe-operand':                            'enter BinaryExpression'
 	'@typescript-eslint/no-unsafe-return':                             'enter ReturnStatement'
 	'@typescript-eslint/no-unsafe-type-assertion':                     'enter TSAsExpression'
 	'@typescript-eslint/no-unsafe-unary-minus':                        'enter UnaryExpression'
+	'@typescript-eslint/no-unused-destructure-type-properties':        'enter ObjectPattern'
 	'@typescript-eslint/no-unused-expressions':                        'enter ExpressionStatement'
 	'@typescript-eslint/no-unused-private-class-members':              'end'
 	'@typescript-eslint/no-unused-vars':                               'end'
@@ -199,7 +241,7 @@ const rule_events = {
 	'arrow-body-style':                                                'exit ArrowFunctionExpression'
 	'block-scoped-var':                                                'enter VariableDeclaration'
 	'consistent-this':                                                 'enter VariableDeclarator'
-	'constructor-super':                                               'end'
+	'constructor-super':                                               'exit CallExpression'
 	'curly':                                                           'enter IfStatement'
 	'default-case-last':                                               'enter SwitchStatement'
 	'dot-notation':                                                    'enter MemberExpression'
@@ -362,7 +404,7 @@ const rule_events = {
 	'no-obj-calls':                                                    'start'
 	'no-object-constructor':                                           'enter CallExpression'
 	'no-promise-executor-return':                                      'enter ReturnStatement'
-	'no-proto':                                                        'enter MemberExpression'
+	'no-proto':                                                        'enter Property'
 	'no-prototype-builtins':                                           'enter CallExpression'
 	'no-regex-spaces':                                                 'enter NewExpression'
 	'no-restricted-exports':                                           'enter ExportNamedDeclaration'
@@ -376,7 +418,7 @@ const rule_events = {
 	'no-self-compare':                                                 'enter BinaryExpression'
 	'no-sequences':                                                    'enter SequenceExpression'
 	'no-setter-return':                                                'enter ReturnStatement'
-	'no-shadow-restricted-names':                                      'enter FunctionDeclaration'
+	'no-shadow-restricted-names':                                      'enter VariableDeclaration'
 	'no-sparse-arrays':                                                'enter ArrayExpression'
 	'no-template-curly-in-string':                                     'enter Literal'
 	'no-this-before-super':                                            'end'
@@ -405,19 +447,29 @@ const rule_events = {
 	'object-shorthand':                                                'exit Property'
 	'operator-assignment':                                             'enter AssignmentExpression'
 	'perfectionist/sort-array-includes':                               'exit ArrayExpression'
+	'perfectionist/sort-arrays':                                       'exit ArrayExpression'
 	'perfectionist/sort-classes':                                      'exit ClassBody'
+	'perfectionist/sort-constructor-parameters':                       'exit MethodDefinition'
+	'perfectionist/sort-decorators':                                   'enter PropertyDefinition'
+	'perfectionist/sort-enums':                                        'exit TSEnumDeclaration'
 	'perfectionist/sort-export-attributes':                            'exit ExportNamedDeclaration'
 	'perfectionist/sort-exports':                                      'end'
 	'perfectionist/sort-heritage-clauses':                             'exit TSInterfaceDeclaration'
 	'perfectionist/sort-import-attributes':                            'exit ImportDeclaration'
 	'perfectionist/sort-imports':                                      'end'
+	'perfectionist/sort-interfaces':                                   'exit TSInterfaceDeclaration'
 	'perfectionist/sort-intersection-types':                           'exit TSIntersectionType'
+	'perfectionist/sort-jsx-props':                                    'exit JSXElement'
 	'perfectionist/sort-maps':                                         'exit NewExpression'
+	'perfectionist/sort-modules':                                      'start'
 	'perfectionist/sort-named-exports':                                'exit ExportNamedDeclaration'
 	'perfectionist/sort-named-imports':                                'exit ImportDeclaration'
+	'perfectionist/sort-object-types':                                 'exit TSTypeLiteral'
+	'perfectionist/sort-objects':                                      'exit ObjectExpression'
 	'perfectionist/sort-sets':                                         'exit ArrayExpression'
 	'perfectionist/sort-switch-case':                                  'enter SwitchStatement'
 	'perfectionist/sort-union-types':                                  'exit TSUnionType'
+	'perfectionist/sort-variable-declarations':                        'exit VariableDeclaration'
 	'prefer-arrow-callback':                                           'exit FunctionExpression'
 	'prefer-const':                                                    'end'
 	'prefer-exponentiation-operator':                                  'start'
@@ -448,6 +500,7 @@ const rule_events = {
 	'promise/valid-params':                                            'enter CallExpression'
 	'radix':                                                           'end'
 	'react-hooks/capitalized-calls':                                   'start'
+	'react-hooks/component-hook-factories':                            'start'
 	'react-hooks/config':                                              'start'
 	'react-hooks/error-boundaries':                                    'start'
 	'react-hooks/exhaustive-deps':                                     'enter CallExpression'
@@ -676,7 +729,7 @@ const rule_events = {
 	'seyfert/required-options-order':                                  'enter Decorator'
 	'sort-vars':                                                       'enter VariableDeclaration'
 	'strict':                                                          'enter FunctionDeclaration'
-	'svelte/@typescript-eslint/no-unnecessary-condition':              'enter LogicalExpression'
+	'svelte/@typescript-eslint/no-unnecessary-condition':              'enter ConditionalExpression'
 	'svelte/block-lang':                                               'end'
 	'svelte/button-has-type':                                          'enter SvelteStartTag'
 	'svelte/comment-directive':                                        'enter SvelteHTMLComment'
@@ -758,108 +811,385 @@ const rule_events = {
 	'svelte/valid-style-parse':                                        'enter SvelteStyleElement'
 	'symbol-description':                                              'end'
 	'unicode-bom':                                                     'start'
+	'unicorn/better-dom-traversing':                                   'enter MemberExpression'
+	'unicorn/catch-error-name':                                        'enter Identifier'
+	'unicorn/class-reference-in-static-methods':                       'enter Identifier'
+	'unicorn/comment-content':                                         'start'
+	'unicorn/consistent-arrow-return-style':                           'enter ArrowFunctionExpression'
 	'unicorn/consistent-assert':                                       'enter ImportDeclaration'
+	'unicorn/consistent-boolean-name':                                 'start'
+	'unicorn/consistent-class-member-order':                           'enter ClassBody'
+	'unicorn/consistent-compound-words':                               'end'
+	'unicorn/consistent-conditional-object-spread':                    'enter LogicalExpression'
 	'unicorn/consistent-date-clone':                                   'enter NewExpression'
+	'unicorn/consistent-destructuring':                                'end'
 	'unicorn/consistent-empty-array-spread':                           'enter ArrayExpression'
 	'unicorn/consistent-existence-index-check':                        'enter VariableDeclarator'
+	'unicorn/consistent-export-decorator-position':                    'enter ExportNamedDeclaration'
 	'unicorn/consistent-function-scoping':                             'exit FunctionDeclaration'
+	'unicorn/consistent-function-style':                               'enter FunctionExpression'
+	'unicorn/consistent-json-file-read':                               'enter CallExpression'
+	'unicorn/consistent-optional-chaining':                            'enter LogicalExpression'
 	'unicorn/consistent-template-literal-escape':                      'enter TemplateElement'
+	'unicorn/consistent-tuple-labels':                                 'enter TSTupleType'
 	'unicorn/custom-error-definition':                                 'enter ClassDeclaration'
+	'unicorn/default-export-style':                                    'start'
+	'unicorn/dom-node-dataset':                                        'enter CallExpression'
+	'unicorn/empty-brace-spaces':                                      'enter ObjectExpression'
 	'unicorn/error-message':                                           'enter NewExpression'
 	'unicorn/escape-case':                                             'enter Literal'
+	'unicorn/expiring-todo-comments':                                  'start'
 	'unicorn/explicit-length-check':                                   'enter MemberExpression'
+	'unicorn/explicit-timer-delay':                                    'enter CallExpression'
+	'unicorn/filename-case':                                           'start'
+	'unicorn/id-match':                                                'enter Identifier'
+	'unicorn/import-style':                                            'enter ImportDeclaration'
 	'unicorn/isolated-functions':                                      'exit ArrowFunctionExpression'
+	'unicorn/iteration-fallback-style':                                'enter ForOfStatement'
+	'unicorn/logical-assignment-operators':                            'enter IfStatement'
+	'unicorn/max-nested-calls':                                        'enter CallExpression'
+	'unicorn/name-replacements':                                       'end'
 	'unicorn/new-for-builtins':                                        'end'
+	'unicorn/no-abusive-eslint-disable':                               'start'
 	'unicorn/no-accessor-recursion':                                   'enter ThisExpression'
+	'unicorn/no-accidental-bitwise-operator':                          'enter BinaryExpression'
+	'unicorn/no-adjacent-block-comments':                              'start'
 	'unicorn/no-anonymous-default-export':                             'enter ExportDefaultDeclaration'
 	'unicorn/no-array-callback-reference':                             'enter CallExpression'
+	'unicorn/no-array-concat-in-loop':                                 'enter AssignmentExpression'
+	'unicorn/no-array-fill-with-reference-type':                       'enter CallExpression'
+	'unicorn/no-array-from-fill':                                      'enter CallExpression'
+	'unicorn/no-array-front-mutation':                                 'enter CallExpression'
 	'unicorn/no-array-method-this-argument':                           'enter CallExpression'
+	'unicorn/no-array-reduce':                                         'enter CallExpression'
 	'unicorn/no-array-reverse':                                        'enter CallExpression'
 	'unicorn/no-array-sort':                                           'enter CallExpression'
+	'unicorn/no-array-sort-for-min-max':                               'enter MemberExpression'
+	'unicorn/no-array-splice':                                         'enter CallExpression'
+	'unicorn/no-asterisk-prefix-in-documentation-comments':            'start'
+	'unicorn/no-async-iterator-callback':                              'enter CallExpression'
+	'unicorn/no-async-promise-finally':                                'enter CallExpression'
 	'unicorn/no-await-expression-member':                              'enter MemberExpression'
 	'unicorn/no-await-in-promise-methods':                             'enter AwaitExpression'
+	'unicorn/no-barrel-files':                                         'start'
+	'unicorn/no-blob-to-file':                                         'enter VariableDeclarator'
+	'unicorn/no-boolean-sort-comparator':                              'enter CallExpression'
+	'unicorn/no-break-in-nested-loop':                                 'enter BreakStatement'
+	'unicorn/no-canvas-to-image':                                      'enter CallExpression'
+	'unicorn/no-caught-error-message-rewrite':                         'enter ThrowStatement'
+	'unicorn/no-chained-comparison':                                   'enter BinaryExpression'
+	'unicorn/no-collection-bracket-access':                            'enter MemberExpression'
+	'unicorn/no-computed-property-existence-check':                    'enter MemberExpression'
+	'unicorn/no-conflicting-constraints':                              'enter JSXOpeningElement'
+	'unicorn/no-confusing-array-splice':                               'enter CallExpression'
+	'unicorn/no-confusing-array-with':                                 'enter CallExpression'
 	'unicorn/no-console-spaces':                                       'enter CallExpression'
-	'unicorn/no-for-each':                                             'end'
+	'unicorn/no-constant-zero-expression':                             'enter BinaryExpression'
+	'unicorn/no-declarations-before-early-exit':                       'exit BlockStatement'
+	'unicorn/no-document-cookie':                                      'end'
+	'unicorn/no-double-comparison':                                    'enter LogicalExpression'
+	'unicorn/no-duplicate-if-branches':                                'enter IfStatement'
+	'unicorn/no-duplicate-logical-operands':                           'enter LogicalExpression'
+	'unicorn/no-duplicate-loops':                                      'enter ForOfStatement'
+	'unicorn/no-duplicate-set-values':                                 'enter NewExpression'
+	'unicorn/no-empty-file':                                           'start'
+	'unicorn/no-error-property-assignment':                            'enter AssignmentExpression'
+	'unicorn/no-exports-in-scripts':                                   'enter ExportNamedDeclaration'
+	'unicorn/no-for-each':                                             'enter CallExpression'
+	'unicorn/no-for-loop':                                             'enter ForStatement'
+	'unicorn/no-global-object-property-assignment':                    'enter MemberExpression'
 	'unicorn/no-immediate-mutation':                                   'enter VariableDeclarator'
+	'unicorn/no-impossible-length-comparison':                         'enter BinaryExpression'
+	'unicorn/no-incomplete-accessor-override':                         'enter ClassDeclaration'
+	'unicorn/no-incorrect-query-selector':                             'enter Identifier'
+	'unicorn/no-incorrect-template-string-interpolation':              'enter TemplateLiteral'
+	'unicorn/no-ineffective-csp-directives':                           'enter JSXOpeningElement'
 	'unicorn/no-instanceof-builtins':                                  'enter BinaryExpression'
+	'unicorn/no-invalid-argument-count':                               'enter CallExpression'
+	'unicorn/no-invalid-boolean-attribute-value':                      'enter CallExpression'
+	'unicorn/no-invalid-character-comparison':                         'enter BinaryExpression'
+	'unicorn/no-invalid-dom-token':                                    'enter CallExpression'
 	'unicorn/no-invalid-fetch-options':                                'enter CallExpression'
+	'unicorn/no-invalid-file-input-accept':                            'enter JSXOpeningElement'
+	'unicorn/no-invalid-integrity':                                    'enter JSXOpeningElement'
+	'unicorn/no-invalid-intl-options':                                 'end'
+	'unicorn/no-invalid-property-descriptor':                          'enter CallExpression'
+	'unicorn/no-invalid-remove-event-listener':                        'enter CallExpression'
+	'unicorn/no-invalid-response-options':                             'enter NewExpression'
+	'unicorn/no-invalid-style-set-property':                           'enter CallExpression'
+	'unicorn/no-invalid-temporal-arithmetic':                          'enter CallExpression'
+	'unicorn/no-invalid-url-protocol-comparison':                      'enter BinaryExpression'
+	'unicorn/no-invalid-well-known-symbol-methods':                    'enter MethodDefinition'
 	'unicorn/no-keyword-prefix':                                       'enter Identifier'
+	'unicorn/no-late-current-target-access':                           'enter MemberExpression'
+	'unicorn/no-late-event-control':                                   'exit CallExpression'
+	'unicorn/no-leading-empty-lines':                                  'start'
 	'unicorn/no-lonely-if':                                            'enter IfStatement'
-	'unicorn/no-named-default':                                        'enter ImportSpecifier'
+	'unicorn/no-loop-iterable-mutation':                               'exit ForOfStatement'
+	'unicorn/no-magic-array-flat-depth':                               'enter CallExpression'
+	'unicorn/no-magic-escape-sequences':                               'enter Literal'
+	'unicorn/no-manually-wrapped-comments':                            'start'
+	'unicorn/no-mismatched-map-key':                                   'enter IfStatement'
+	'unicorn/no-misrefactored-assignment':                             'enter AssignmentExpression'
+	'unicorn/no-missing-local-resource':                               'enter NewExpression'
+	'unicorn/no-multiple-promise-resolver-calls':                      'end'
+	'unicorn/no-named-default':                                        'enter ExportSpecifier'
+	'unicorn/no-negated-array-predicate':                              'enter UnaryExpression'
+	'unicorn/no-negated-comparison':                                   'enter UnaryExpression'
 	'unicorn/no-negated-condition':                                    'enter ConditionalExpression'
 	'unicorn/no-negation-in-equality-check':                           'enter BinaryExpression'
 	'unicorn/no-nested-ternary':                                       'enter ConditionalExpression'
 	'unicorn/no-new-array':                                            'enter NewExpression'
 	'unicorn/no-new-buffer':                                           'enter NewExpression'
+	'unicorn/no-non-function-verb-prefix':                             'enter VariableDeclarator'
+	'unicorn/no-nonstandard-builtin-properties':                       'enter MemberExpression'
+	'unicorn/no-null':                                                 'enter Literal'
+	'unicorn/no-object-as-default-parameter':                          'enter AssignmentPattern'
+	'unicorn/no-object-methods-with-collections':                      'enter CallExpression'
+	'unicorn/no-optional-chaining-on-undeclared-variable':             'enter ChainExpression'
+	'unicorn/no-prevent-default-in-passive-listener':                  'exit CallExpression'
 	'unicorn/no-process-exit':                                         'end'
+	'unicorn/no-redundant-comparison':                                 'enter LogicalExpression'
+	'unicorn/no-repeated-call-wrappers':                               'end'
+	'unicorn/no-return-array-push':                                    'enter CallExpression'
+	'unicorn/no-selector-as-dom-name':                                 'enter CallExpression'
+	'unicorn/no-shorthand-property-overrides':                         'enter JSXAttribute'
 	'unicorn/no-single-promise-in-promise-methods':                    'enter CallExpression'
 	'unicorn/no-static-only-class':                                    'enter ClassDeclaration'
+	'unicorn/no-subtraction-comparison':                               'enter BinaryExpression'
 	'unicorn/no-thenable':                                             'enter ObjectExpression'
 	'unicorn/no-this-assignment':                                      'enter VariableDeclarator'
+	'unicorn/no-this-outside-of-class':                                'enter ThisExpression'
+	'unicorn/no-top-level-assignment-in-function':                     'end'
+	'unicorn/no-top-level-side-effects':                               'exit CallExpression'
+	'unicorn/no-transition-all':                                       'enter AssignmentExpression'
+	'unicorn/no-two-element-array-literal-loop':                       'enter ForOfStatement'
 	'unicorn/no-typeof-undefined':                                     'enter BinaryExpression'
+	'unicorn/no-uncalled-method':                                      'enter MemberExpression'
+	'unicorn/no-undeclared-class-members':                             'end'
 	'unicorn/no-unnecessary-array-flat-depth':                         'enter CallExpression'
+	'unicorn/no-unnecessary-array-flat-map':                           'enter ArrayExpression'
 	'unicorn/no-unnecessary-array-splice-count':                       'enter CallExpression'
 	'unicorn/no-unnecessary-await':                                    'enter AwaitExpression'
+	'unicorn/no-unnecessary-boolean-comparison':                       'enter BinaryExpression'
+	'unicorn/no-unnecessary-default-arguments':                        'end'
+	'unicorn/no-unnecessary-fetch-options':                            'enter CallExpression'
+	'unicorn/no-unnecessary-global-this':                              'enter MemberExpression'
+	'unicorn/no-unnecessary-nested-ternary':                           'enter ConditionalExpression'
+	'unicorn/no-unnecessary-parameters':                               'end'
+	'unicorn/no-unnecessary-polyfills':                                'enter Literal'
 	'unicorn/no-unnecessary-slice-end':                                'enter CallExpression'
+	'unicorn/no-unnecessary-splice':                                   'enter CallExpression'
+	'unicorn/no-unnecessary-string-trim':                              'enter CallExpression'
 	'unicorn/no-unreadable-array-destructuring':                       'enter ArrayPattern'
+	'unicorn/no-unreadable-for-of-expression':                         'enter ForOfStatement'
 	'unicorn/no-unreadable-iife':                                      'enter CallExpression'
+	'unicorn/no-unreadable-new-expression':                            'enter NewExpression'
+	'unicorn/no-unreadable-object-destructuring':                      'enter Property'
+	'unicorn/no-unsafe-buffer-conversion':                             'enter NewExpression'
+	'unicorn/no-unsafe-dom-html':                                      'enter MemberExpression'
+	'unicorn/no-unsafe-json-serialization':                            'enter CallExpression'
+	'unicorn/no-unsafe-promise-all-settled-values':                    'exit CallExpression'
+	'unicorn/no-unsafe-property-key':                                  'enter MemberExpression'
+	'unicorn/no-unsafe-sqlite-interpolation':                          'end'
+	'unicorn/no-unsafe-string-replacement':                            'enter CallExpression'
+	'unicorn/no-unused-builtin-method-return':                         'enter CallExpression'
+	'unicorn/no-unused-iterator-helper':                               'enter CallExpression'
 	'unicorn/no-unused-properties':                                    'end'
+	'unicorn/no-url-in-search-params':                                 'enter NewExpression'
+	'unicorn/no-useless-boolean-cast':                                 'enter ArrowFunctionExpression'
+	'unicorn/no-useless-coercion':                                     'enter UnaryExpression'
 	'unicorn/no-useless-collection-argument':                          'enter NewExpression'
+	'unicorn/no-useless-compound-assignment':                          'enter AssignmentExpression'
+	'unicorn/no-useless-concat':                                       'enter BinaryExpression'
+	'unicorn/no-useless-continue':                                     'enter ContinueStatement'
+	'unicorn/no-useless-delete-check':                                 'enter IfStatement'
+	'unicorn/no-useless-else':                                         'exit IfStatement'
 	'unicorn/no-useless-error-capture-stack-trace':                    'enter CallExpression'
-	'unicorn/no-useless-fallback-in-spread':                           'enter ObjectExpression'
+	'unicorn/no-useless-fallback-in-spread':                           'enter LogicalExpression'
 	'unicorn/no-useless-iterator-to-array':                            'enter CallExpression'
 	'unicorn/no-useless-length-check':                                 'end'
+	'unicorn/no-useless-logical-operand':                              'enter LogicalExpression'
+	'unicorn/no-useless-override':                                     'enter MethodDefinition'
 	'unicorn/no-useless-promise-resolve-reject':                       'enter CallExpression'
+	'unicorn/no-useless-re-export':                                    'end'
+	'unicorn/no-useless-recursion':                                    'enter ReturnStatement'
+	'unicorn/no-useless-set-construction':                             'enter NewExpression'
 	'unicorn/no-useless-spread':                                       'enter ArrayExpression'
 	'unicorn/no-useless-switch-case':                                  'enter SwitchStatement'
-	'unicorn/no-useless-undefined':                                    'enter Identifier'
+	'unicorn/no-useless-template-literals':                            'enter TemplateLiteral'
+	'unicorn/no-useless-undefined':                                    'enter ConditionalExpression'
+	'unicorn/no-using-resource-escape':                                'enter ReturnStatement'
+	'unicorn/no-xor-as-exponentiation':                                'enter BinaryExpression'
 	'unicorn/no-zero-fractions':                                       'enter Literal'
+	'unicorn/number-literal-case':                                     'enter Literal'
+	'unicorn/numeric-separators-style':                                'enter Literal'
+	'unicorn/operator-assignment':                                     'enter AssignmentExpression'
+	'unicorn/prefer-abort-signal-any':                                 'enter VariableDeclarator'
+	'unicorn/prefer-abort-signal-timeout':                             'enter VariableDeclarator'
+	'unicorn/prefer-add-event-listener':                               'exit AssignmentExpression'
+	'unicorn/prefer-add-event-listener-options':                       'enter CallExpression'
+	'unicorn/prefer-aggregate-error':                                  'enter IfStatement'
+	'unicorn/prefer-array-find':                                       'enter CallExpression'
 	'unicorn/prefer-array-flat':                                       'enter CallExpression'
 	'unicorn/prefer-array-flat-map':                                   'enter CallExpression'
+	'unicorn/prefer-array-from-async':                                 'enter VariableDeclaration'
+	'unicorn/prefer-array-from-map':                                   'enter CallExpression'
+	'unicorn/prefer-array-from-range':                                 'enter ArrayExpression'
 	'unicorn/prefer-array-index-of':                                   'enter CallExpression'
+	'unicorn/prefer-array-iterable-methods':                           'enter ForOfStatement'
+	'unicorn/prefer-array-last-methods':                               'enter CallExpression'
+	'unicorn/prefer-array-slice':                                      'enter CallExpression'
 	'unicorn/prefer-array-some':                                       'enter BinaryExpression'
+	'unicorn/prefer-at':                                               'enter CallExpression'
+	'unicorn/prefer-await':                                            'enter CallExpression'
 	'unicorn/prefer-bigint-literals':                                  'enter CallExpression'
 	'unicorn/prefer-blob-reading-methods':                             'enter CallExpression'
+	'unicorn/prefer-block-statement-over-iife':                        'enter ExpressionStatement'
+	'unicorn/prefer-boolean-return':                                   'enter IfStatement'
 	'unicorn/prefer-class-fields':                                     'enter ClassBody'
+	'unicorn/prefer-classlist-toggle':                                 'enter ConditionalExpression'
 	'unicorn/prefer-code-point':                                       'enter CallExpression'
+	'unicorn/prefer-combined-guards':                                  'enter IfStatement'
+	'unicorn/prefer-continue':                                         'enter ForOfStatement'
 	'unicorn/prefer-date-now':                                         'enter CallExpression'
 	'unicorn/prefer-default-parameters':                               'enter AssignmentExpression'
+	'unicorn/prefer-direct-iteration':                                 'enter CallExpression'
+	'unicorn/prefer-dispose':                                          'enter TryStatement'
+	'unicorn/prefer-dom-node-append':                                  'enter CallExpression'
+	'unicorn/prefer-dom-node-html-methods':                            'enter MemberExpression'
+	'unicorn/prefer-dom-node-remove':                                  'enter CallExpression'
+	'unicorn/prefer-dom-node-replace-children':                        'enter AssignmentExpression'
+	'unicorn/prefer-dom-node-text-content':                            'enter Identifier'
+	'unicorn/prefer-early-return':                                     'enter FunctionDeclaration'
+	'unicorn/prefer-else-if':                                          'exit BlockStatement'
+	'unicorn/prefer-error-is-error':                                   'enter BinaryExpression'
+	'unicorn/prefer-escaped-irregular-whitespace':                     'enter Literal'
+	'unicorn/prefer-event-target':                                     'enter Identifier'
 	'unicorn/prefer-export-from':                                      'end'
+	'unicorn/prefer-flat-math-min-max':                                'enter CallExpression'
+	'unicorn/prefer-get-or-insert-computed':                           'enter CallExpression'
+	'unicorn/prefer-global-number-constants':                          'end'
+	'unicorn/prefer-global-this':                                      'start'
+	'unicorn/prefer-group-by':                                         'enter CallExpression'
+	'unicorn/prefer-has-check':                                        'enter CallExpression'
+	'unicorn/prefer-hoisting-branch-code':                             'enter IfStatement'
+	'unicorn/prefer-https':                                            'start'
+	'unicorn/prefer-identifier-import-export-specifiers':              'enter ExportSpecifier'
 	'unicorn/prefer-import-meta-properties':                           'enter MetaProperty'
+	'unicorn/prefer-includes':                                         'enter BinaryExpression'
+	'unicorn/prefer-includes-over-repeated-comparisons':               'enter LogicalExpression'
+	'unicorn/prefer-iterable-in-constructor':                          'enter VariableDeclaration'
+	'unicorn/prefer-iterator-concat':                                  'enter ArrayExpression'
+	'unicorn/prefer-iterator-helpers':                                 'enter CallExpression'
+	'unicorn/prefer-iterator-to-array':                                'enter ArrayExpression'
+	'unicorn/prefer-iterator-to-array-at-end':                         'enter CallExpression'
+	'unicorn/prefer-iterator-zip':                                     'exit ForStatement'
+	'unicorn/prefer-json-import':                                      'enter VariableDeclarator'
+	'unicorn/prefer-keyboard-event-key':                               'enter Identifier'
+	'unicorn/prefer-literal-ascii':                                    'enter Literal'
+	'unicorn/prefer-location-assign':                                  'enter AssignmentExpression'
 	'unicorn/prefer-logical-operator-over-ternary':                    'enter ConditionalExpression'
+	'unicorn/prefer-map-from-entries':                                 'enter VariableDeclarator'
+	'unicorn/prefer-map-get':                                          'enter IfStatement'
+	'unicorn/prefer-math-abs':                                         'enter ConditionalExpression'
+	'unicorn/prefer-math-constants':                                   'enter Literal'
 	'unicorn/prefer-math-min-max':                                     'enter ConditionalExpression'
 	'unicorn/prefer-math-trunc':                                       'enter BinaryExpression'
+	'unicorn/prefer-minimal-ternary':                                  'enter ConditionalExpression'
+	'unicorn/prefer-modern-dom-apis':                                  'enter CallExpression'
 	'unicorn/prefer-modern-math-apis':                                 'enter CallExpression'
 	'unicorn/prefer-module':                                           'enter Identifier'
+	'unicorn/prefer-named-character-references':                       'enter Literal'
 	'unicorn/prefer-native-coercion-functions':                        'enter ArrowFunctionExpression'
 	'unicorn/prefer-negative-index':                                   'enter CallExpression'
 	'unicorn/prefer-node-protocol':                                    'enter Literal'
+	'unicorn/prefer-number-coercion':                                  'end'
+	'unicorn/prefer-number-is-safe-integer':                           'enter BinaryExpression'
 	'unicorn/prefer-number-properties':                                'end'
+	'unicorn/prefer-object-define-properties':                         'enter ExpressionStatement'
+	'unicorn/prefer-object-destructuring-defaults':                    'enter VariableDeclarator'
 	'unicorn/prefer-object-from-entries':                              'enter CallExpression'
+	'unicorn/prefer-object-iterable-methods':                          'enter ForOfStatement'
+	'unicorn/prefer-observer-apis':                                    'enter CallExpression'
+	'unicorn/prefer-optional-catch-binding':                           'enter CatchClause'
+	'unicorn/prefer-options-parameter':                                'enter FunctionDeclaration'
+	'unicorn/prefer-path2d':                                           'end'
+	'unicorn/prefer-private-class-fields':                             'end'
+	'unicorn/prefer-promise-static-methods':                           'enter NewExpression'
+	'unicorn/prefer-promise-try':                                      'enter NewExpression'
+	'unicorn/prefer-promise-with-resolvers':                           'enter NewExpression'
 	'unicorn/prefer-prototype-methods':                                'end'
+	'unicorn/prefer-query-selector':                                   'enter CallExpression'
+	'unicorn/prefer-queue-microtask':                                  'enter MemberExpression'
 	'unicorn/prefer-reflect-apply':                                    'enter CallExpression'
+	'unicorn/prefer-regexp-escape':                                    'enter CallExpression'
+	'unicorn/prefer-regexp-exec':                                      'enter CallExpression'
+	'unicorn/prefer-regexp-test':                                      'enter CallExpression'
 	'unicorn/prefer-response-static-json':                             'enter NewExpression'
+	'unicorn/prefer-scoped-selector':                                  'enter CallExpression'
+	'unicorn/prefer-set-has':                                          'enter Identifier'
+	'unicorn/prefer-set-methods':                                      'enter NewExpression'
 	'unicorn/prefer-set-size':                                         'enter MemberExpression'
+	'unicorn/prefer-short-arrow-method':                               'enter Property'
+	'unicorn/prefer-short-escape-sequences':                           'enter Literal'
 	'unicorn/prefer-simple-condition-first':                           'enter LogicalExpression'
+	'unicorn/prefer-simple-sort-comparator':                           'enter CallExpression'
+	'unicorn/prefer-simplified-conditions':                            'enter UnaryExpression'
+	'unicorn/prefer-single-array-predicate':                           'enter LogicalExpression'
 	'unicorn/prefer-single-call':                                      'enter CallExpression'
+	'unicorn/prefer-single-object-destructuring':                      'enter BlockStatement'
+	'unicorn/prefer-single-replace':                                   'enter CallExpression'
+	'unicorn/prefer-smaller-scope':                                    'enter TSTypeAliasDeclaration'
+	'unicorn/prefer-split-limit':                                      'enter MemberExpression'
 	'unicorn/prefer-spread':                                           'enter CallExpression'
+	'unicorn/prefer-string-coercion':                                  'enter CallExpression'
+	'unicorn/prefer-string-match-all':                                 'enter WhileStatement'
+	'unicorn/prefer-string-pad-start-end':                             'enter BinaryExpression'
 	'unicorn/prefer-string-raw':                                       'enter TaggedTemplateExpression'
+	'unicorn/prefer-string-repeat':                                    'enter Literal'
 	'unicorn/prefer-string-replace-all':                               'enter CallExpression'
 	'unicorn/prefer-string-slice':                                     'enter CallExpression'
+	'unicorn/prefer-string-starts-ends-with':                          'enter CallExpression'
 	'unicorn/prefer-string-trim-start-end':                            'enter CallExpression'
 	'unicorn/prefer-structured-clone':                                 'enter CallExpression'
 	'unicorn/prefer-switch':                                           'end'
+	'unicorn/prefer-temporal':                                         'end'
+	'unicorn/prefer-temporal-conversion':                              'enter CallExpression'
 	'unicorn/prefer-ternary':                                          'enter IfStatement'
+	'unicorn/prefer-then-catch':                                       'enter CallExpression'
+	'unicorn/prefer-toggle-attribute':                                 'enter IfStatement'
+	'unicorn/prefer-top-level-await':                                  'enter CallExpression'
 	'unicorn/prefer-type-error':                                       'enter ThrowStatement'
+	'unicorn/prefer-type-literal-last':                                'enter TSUnionType'
+	'unicorn/prefer-uint8array-base64':                                'enter CallExpression'
+	'unicorn/prefer-uint8array-hex':                                   'enter CallExpression'
+	'unicorn/prefer-unary-minus':                                      'enter BinaryExpression'
+	'unicorn/prefer-unicode-code-point-escapes':                       'enter Literal'
+	'unicorn/prefer-url-can-parse':                                    'enter TryStatement'
+	'unicorn/prefer-url-href':                                         'enter CallExpression'
+	'unicorn/prefer-url-search-parameters':                            'enter CallExpression'
+	'unicorn/prefer-while-loop-condition':                             'enter WhileStatement'
 	'unicorn/relative-url-style':                                      'enter NewExpression'
 	'unicorn/require-array-join-separator':                            'enter CallExpression'
+	'unicorn/require-array-sort-compare':                              'enter CallExpression'
+	'unicorn/require-css-escape':                                      'enter CallExpression'
 	'unicorn/require-module-attributes':                               'enter ImportExpression'
 	'unicorn/require-module-specifiers':                               'enter ImportDeclaration'
 	'unicorn/require-number-to-fixed-digits-argument':                 'enter CallExpression'
+	'unicorn/require-passive-events':                                  'enter CallExpression'
+	'unicorn/require-post-message-target-origin':                      'enter CallExpression'
+	'unicorn/require-proxy-trap-boolean-return':                       'exit NewExpression'
+	'unicorn/require-spread-parentheses':                              'enter SpreadElement'
+	'unicorn/require-text-decoder-streaming':                          'enter CallExpression'
+	'unicorn/single-line-block-comment-style':                         'start'
+	'unicorn/string-content':                                          'enter Literal'
 	'unicorn/switch-case-braces':                                      'enter SwitchCase'
 	'unicorn/switch-case-break-position':                              'enter SwitchCase'
+	'unicorn/template-indent':                                         'enter TemplateLiteral'
 	'unicorn/text-encoding-identifier-case':                           'enter Literal'
 	'unicorn/throw-new-error':                                         'enter CallExpression'
+	'unicorn/try-complexity':                                          'exit BlockStatement'
 	'use-isnan':                                                       'enter BinaryExpression'
 	'valid-typeof':                                                    'enter UnaryExpression'
 	'vars-on-top':                                                     'enter VariableDeclaration'
@@ -939,6 +1269,7 @@ const rule_events = {
 	'vue/no-deprecated-filter':                                        'end'
 	'vue/no-deprecated-functional-template':                           'start'
 	'vue/no-deprecated-html-element-is':                               'end'
+	'vue/no-deprecated-html-elements':                                 'end'
 	'vue/no-deprecated-inline-template':                               'end'
 	'vue/no-deprecated-model-definition':                              'exit ObjectExpression'
 	'vue/no-deprecated-props-default-this':                            'enter ThisExpression'
@@ -951,6 +1282,7 @@ const rule_events = {
 	'vue/no-deprecated-v-on-native-modifier':                          'end'
 	'vue/no-deprecated-v-on-number-modifiers':                         'end'
 	'vue/no-deprecated-vue-config-keycodes':                           'enter MemberExpression'
+	'vue/no-dollar-el':                                                'enter MemberExpression'
 	'vue/no-dupe-keys':                                                'enter CallExpression'
 	'vue/no-dupe-v-else-if':                                           'end'
 	'vue/no-duplicate-attr-inheritance':                               'end'
@@ -1055,7 +1387,7 @@ const rule_events = {
 	'vue/quote-props':                                                 'end'
 	'vue/require-component-is':                                        'end'
 	'vue/require-default-export':                                      'end'
-	'vue/require-default-prop':                                        'enter CallExpression'
+	'vue/require-default-prop':                                        'exit ObjectExpression'
 	'vue/require-direct-export':                                       'enter ArrowFunctionExpression'
 	'vue/require-emit-validator':                                      'enter CallExpression'
 	'vue/require-explicit-emits':                                      'end'
@@ -1125,107 +1457,113 @@ const rule_events = {
 // the fixtures of tests/rules) to the ones with the shortest: of two nodes that start at one place,
 // the longer one is entered first and left last.
 const event_node_types = [
-	'ClassDeclaration',
 	'FunctionDeclaration',
 	'SvelteStyleElement',
+	'ForOfStatement',
+	'TryStatement',
 	'SvelteEachBlock',
+	'ClassDeclaration',
 	'SwitchStatement',
 	'TSModuleDeclaration',
 	'SvelteIfBlock',
 	'SvelteSnippetBlock',
 	'Decorator',
-	'ExportNamedDeclaration',
 	'ForStatement',
-	'ClassBody',
-	'TSEnumDeclaration',
+	'ExportNamedDeclaration',
+	'WhileStatement',
 	'TSInterfaceDeclaration',
-	'ImportDeclaration',
+	'ClassBody',
 	'SvelteConstTag',
-	'TSTypeAliasDeclaration',
-	'ExportAllDeclaration',
-	'ForInStatement',
-	'WithStatement',
-	'TSInterfaceBody',
-	'MethodDefinition',
+	'ImportDeclaration',
 	'IfStatement',
-	'SvelteElement',
-	'ExportDefaultDeclaration',
-	'LabeledStatement',
-	'TSParameterProperty',
-	'SwitchCase',
-	'SvelteReactiveStatement',
-	'StaticBlock',
-	'SvelteHTMLComment',
-	'TSMethodSignature',
-	'ImportExpression',
-	'VariableDeclaration',
-	'ObjectExpression',
+	'MethodDefinition',
 	'NewExpression',
-	'CatchClause',
-	'JSXOpeningElement',
-	'VariableDeclarator',
+	'ForInStatement',
+	'StaticBlock',
+	'WithStatement',
+	'ExportDefaultDeclaration',
+	'TSTypeAliasDeclaration',
+	'SvelteElement',
+	'ExportAllDeclaration',
+	'TSEnumDeclaration',
+	'SvelteReactiveStatement',
+	'TSParameterProperty',
+	'SvelteHTMLComment',
 	'ConditionalExpression',
-	'BlockStatement',
 	'ArrowFunctionExpression',
+	'ObjectExpression',
+	'SwitchCase',
 	'CallExpression',
-	'FunctionExpression',
+	'LabeledStatement',
+	'CatchClause',
+	'VariableDeclarator',
+	'ImportExpression',
+	'TSInterfaceBody',
+	'ObjectPattern',
+	'JSXOpeningElement',
+	'VariableDeclaration',
+	'TSTypeLiteral',
 	'JSXElement',
+	'FunctionExpression',
 	'SvelteStyleDirective',
 	'PropertyDefinition',
 	'TSAsExpression',
 	'LogicalExpression',
 	'SvelteDirective',
-	'ThrowStatement',
-	'ChainExpression',
 	'SvelteAttribute',
-	'TSIntersectionType',
-	'SvelteStartTag',
-	'AwaitExpression',
-	'JSXAttribute',
-	'ObjectPattern',
-	'TSUnionType',
-	'TaggedTemplateExpression',
-	'TemplateLiteral',
-	'AssignmentPattern',
-	'MemberExpression',
 	'AssignmentExpression',
+	'BlockStatement',
+	'SvelteStartTag',
+	'ThrowStatement',
+	'TSUnionType',
+	'AwaitExpression',
+	'TSIntersectionType',
+	'MemberExpression',
+	'TSTupleType',
+	'TaggedTemplateExpression',
+	'BinaryExpression',
+	'TSMethodSignature',
+	'ChainExpression',
+	'JSXAttribute',
+	'AssignmentPattern',
 	'ReturnStatement',
 	'JSXSpreadAttribute',
+	'SpreadElement',
 	'MetaProperty',
-	'ExpressionStatement',
-	'JSXFragment',
 	'SvelteDebugTag',
 	'ArrayExpression',
-	'SpreadElement',
-	'BinaryExpression',
-	'TSNamedTupleMember',
+	'TemplateLiteral',
+	'JSXFragment',
 	'TSTypeAssertion',
-	'TSTypeParameterInstantiation',
-	'YieldExpression',
-	'ArrayPattern',
-	'TSTypeReference',
+	'TSNamedTupleMember',
 	'Property',
+	'TSTypeParameterInstantiation',
+	'ArrayPattern',
+	'YieldExpression',
+	'TSTypeReference',
+	'UnaryExpression',
+	'ContinueStatement',
+	'ExpressionStatement',
+	'Literal',
 	'DebuggerStatement',
 	'JSXExpressionContainer',
 	'ImportNamespaceSpecifier',
 	'TSTypeAnnotation',
-	'ImportSpecifier',
-	'BreakStatement',
 	'JSXText',
+	'BreakStatement',
 	'JSXClosingElement',
-	'UnaryExpression',
 	'SvelteMustacheTag',
-	'Literal',
-	'TSTypeParameter',
-	'ImportDefaultSpecifier',
-	'TemplateElement',
 	'TSEnumMember',
 	'TSTypeParameterDeclaration',
+	'ImportDefaultSpecifier',
 	'SequenceExpression',
+	'TemplateElement',
+	'Identifier',
+	'ExportSpecifier',
+	'TSTypeParameter',
 	'TSNonNullExpression',
 	'ThisExpression',
 	'TSVoidKeyword',
-	'Identifier',
 	'TSAnyKeyword',
 	'EmptyStatement',
 ]

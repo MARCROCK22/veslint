@@ -1,0 +1,1 @@
+[{"groups":["shorthand-prop",{"newlinesBetween":0},"keys","unknown",{"newlinesBetween":1},"multiline-prop","callbacks"],"customGroups":[{"groupName":"keys","elementNamePattern":"^(key|ref)$","type":"unsorted"},{"groupName":"callbacks","elementNamePattern":"^on[A-Z]","elementValuePattern":"=>"}],"newlinesBetween":"ignore"}]

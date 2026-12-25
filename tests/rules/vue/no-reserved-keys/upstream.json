@@ -1,4 +1,4 @@
-{"rule": "vue/no-reserved-keys", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-reserved-keys.test.ts"],
+{"rule": "vue/no-reserved-keys", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-reserved-keys.test.ts"],
 "messages": {"reserved":"Key '{{name}}' is reserved.","startsWithUnderscore":"Keys starting with '_' are reserved in '{{name}}' group."},
 "cases": [
 {"id":"no-reserved-keys/v0","kind":"valid","code":"\n        export default {\n          props: ['foo'],\n          computed: {\n            bar () {\n            }\n          },\n          data () {\n            return {\n              dat: null\n            }\n          },\n          methods: {\n            _foo () {},\n            test () {\n            }\n          }\n        }\n      ","filename":"test.vue","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

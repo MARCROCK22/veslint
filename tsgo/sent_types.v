@@ -24,7 +24,7 @@ fn (c &Client) sends_types_once() bool {
 	return c.inproc != 0 && !c.no_helpers
 }
 
-fn (mut c Client) sent_types_of(snapshot int, project string) &SentTypes {
+fn (mut c Client) sent_types_of(snapshot int, project u64) &SentTypes {
 	key := '${snapshot} ${project}'
 	if sent := c.sent_types[key] {
 		return sent
@@ -46,7 +46,7 @@ fn (mut c Client) forget_sent_types(snapshot int) {
 
 // sent_types_request asks `method` (veslint/typesAtLocations or veslint/typesOfType), and gives
 // the types themselves.
-fn (mut c Client) sent_types_request(snapshot int, project string, method string, params string) ![]TypeResponse {
+fn (mut c Client) sent_types_request(snapshot int, project u64, method string, params string) ![]TypeResponse {
 	refs := c.sent_type_refs_request(snapshot, project, method, params)!
 	return refs.map(*it)
 }
@@ -55,7 +55,7 @@ fn (mut c Client) sent_types_request(snapshot int, project string, method string
 // VESLINT_CHECK_DECODE set, TypeScript also answers the JSON of getTypeAtLocations or
 // getTypesOfType for the same types (the method with `Checked`), which must be what the client
 // made of the answer.
-fn (mut c Client) sent_type_refs_request(snapshot int, project string, method string, params string) ![]&TypeResponse {
+fn (mut c Client) sent_type_refs_request(snapshot int, project u64, method string, params string) ![]&TypeResponse {
 	view, buffer := c.inproc_request_view(if check_fast_decode {
 		method + 'Checked'
 	} else {

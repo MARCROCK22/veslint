@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { has_child_kind, named_children, node_field, node_kind, node_parent, position_of }
 
-// Port of the `consistent-type-assertions` rule of typescript-eslint 8.72.2, with its options
+// Port of the `consistent-type-assertions` rule of typescript-eslint 8.77.0, with its options
 // `assertionStyle` ('as', 'angle-bracket' or 'never'), `objectLiteralTypeAssertions` and
 // `arrayLiteralTypeAssertions` ('allow', 'allow-as-parameter' or 'never'), its fix and its
 // suggestions.
@@ -196,6 +196,10 @@ fn cta_parent_precedence(n C.vt_node) int {
 					}
 				}
 			}
+			return precedence_primary
+		}
+		'array_pattern' {
+			// The ArrayLiteralExpression of a destructuring assignment.
 			return precedence_primary
 		}
 		'spread_element' {

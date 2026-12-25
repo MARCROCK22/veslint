@@ -111,7 +111,7 @@ function parseStderr(stderr) {
 // a rule.
 function ruleDocumentation(rule) {
   if (rule === 'eslint') return null;
-  if (rule.startsWith('@typescript-eslint/')) return `https://typescript-eslint.io/rules/${rule.slice('@typescript-eslint/'.length)}`;
+  if (rule.startsWith('@typescript-eslint/')) return `https://typescript-eslint.io/rules/${rule.slice('@typescript-eslint/'.length)}/`;
   if (rule.startsWith('seyfert/')) {
     return `https://github.com/tiramisulabs/extra/tree/main/packages/eslint-plugin/docs/${rule.slice('seyfert/'.length)}.md`;
   }

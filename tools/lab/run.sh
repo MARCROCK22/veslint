@@ -9,6 +9,7 @@
 #   upr RULE...      the cases of upstream.json with veslint, as RuleTester checks them
 #   upcmp RULE...    ESLint and veslint on the same cases, line by line
 #   rule RULE...     cases, pin, upr and upcmp
+#   cross K/N        tests/rules/cross.sh, every rule on every fixture, on the K-th of N parts of them
 #   tables           generates again what depends on the list of rules (schemas, names, phases…)
 #   vtest FILE...    `v test`
 #   ves ARGS...      ./veslint ARGS
@@ -71,6 +72,11 @@ build() {
 		finish 1
 	fi
 	grep -E '^time' "$out/build.txt"
+	# `make veslint` (-prod) does not build with it, where this build only warns.
+	if grep -A4 -F 'duplicate of a const name' "$out/build.txt"; then
+		echo 'FAIL   a variable has the name of a constant of its module: make veslint does not build'
+		failed=1
+	fi
 	# The warnings of the files of the branch.
 	local file
 	for file in "${v_files[@]}"; do
@@ -152,7 +158,7 @@ lint_fixtures() {
 		[[ ${#group[@]} -gt 0 ]] || return 0
 		args=(--rule "$rule")
 		linter=''
-		[[ $rule != @eslint-community/eslint-comments/* ]] || linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
+		[[ $rule != @eslint-community/eslint-comments/* && $rule != unicorn/no-abusive-eslint-disable ]] || linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
 		if [[ -n $group_key || -n $linter ]]; then
 			options='[]'
 			[[ -z $group_key ]] || options=$(< "$group_key")
@@ -259,8 +265,20 @@ upr_rule() {
 	fi
 	return $code
 }
+# The packages of the clone of eslint-plugin-vue, which the generator links: ESLint's cases of vue/*
+# need them, and the wrapper rules, in veslint too, take @stylistic/eslint-plugin from there (without
+# it, ESLint core's rule).
+vue_packages() {
+	local rule
+	for rule in "$@"; do
+		if [[ $rule == vue/* && ! -d build/upstream/vue/node_modules/@stylistic/eslint-plugin ]]; then
+			bun tools/gen_upstream_cases.mjs "$rule" > /dev/null
+		fi
+	done
+}
 upr() {
 	build
+	vue_packages "$@"
 	step 'upr' each upr_rule "$@"
 }
 
@@ -290,6 +308,7 @@ upcmp_rule() {
 }
 upcmp() {
 	build
+	vue_packages "$@"
 	step 'upcmp' each upcmp_rule "$@"
 }
 
@@ -304,15 +323,22 @@ rule() {
 
 tables() {
 	build
-	local code=0 script
+	local code=0 script arguments
 	for script in gen_rule_schemas gen_eslint_rule_names gen_config_schema gen_rule_phases gen_rule_option_cases; do
-		step "$script" node "tools/$script.mjs" > "$tmp/$script" 2>&1 || {
+		arguments=()
+		[[ $script != gen_rule_phases ]] || arguments=("$JOBS")
+		step "$script" node "tools/$script.mjs" "${arguments[@]}" > "$tmp/$script" 2>&1 || {
 			code=1
 			echo "FAIL   $script"
 		}
 		tail -15 "$tmp/$script"
 	done
 	return $code
+}
+
+cross() {
+	build
+	CROSS_PART=${1:-1/1} step "cross ${1:-1/1}" tests/rules/cross.sh
 }
 
 vtest() { "$V" "${bundled[@]}" -cc gcc test "$@"; }

@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_start }
 
-// Port of the `unicorn/switch-case-braces` rule of eslint-plugin-unicorn 79.0.0, with its fix.
+// Port of the `unicorn/switch-case-braces` rule of eslint-plugin-unicorn 81.0.2, with its fix.
 
 const uscb_messages = {
 	'switch-case-braces/empty':       'Unexpected braces in empty case clause.'
@@ -27,8 +27,8 @@ fn uscb_options(options []json2.Any) !string {
 fn uscb_needs_case_block(t &estree.EsTree, node int) bool {
 	return (t.typ(node) == .variable_declaration && (t.string_of(node, .kind) or { '' }) != 'var')
 		|| t.typ(node) in [.class_declaration, .function_declaration, .ts_declare_function,
-		.ts_enum_declaration, .ts_interface_declaration, .ts_module_declaration,
-		.ts_type_alias_declaration]
+			.ts_enum_declaration, .ts_interface_declaration, .ts_module_declaration,
+			.ts_type_alias_declaration]
 }
 
 // uscb_declaration_allowed_in_avoid_block ports isDeclarationAllowedInAvoidBlock.

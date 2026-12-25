@@ -44,7 +44,7 @@ install() {
 clones=(
 	"typescript-eslint typescript-eslint/typescript-eslint v8.77.0 packages/eslint-plugin/src packages/eslint-plugin/tests packages/eslint-plugin/typings packages/rule-tester/src packages/type-utils/src packages/utils/src packages/scope-manager/src packages/typescript-estree/src"
 	"eslint eslint/eslint v10.17.0 tests/lib/rules tests/_utils tests/fixtures lib conf"
-	"unicorn sindresorhus/eslint-plugin-unicorn v81.0.2 test rules docs"
+	"unicorn sindresorhus/eslint-plugin-unicorn v81.0.2 test rules docs scripts"
 	"stylistic eslint-stylistic/eslint-stylistic v6.1.1 packages/eslint-plugin shared"
 	"perfectionist azat-io/eslint-plugin-perfectionist v5.14.0"
 	"eslintcf MARCROCK22/eslintcf v0.0.3"
@@ -106,10 +106,10 @@ all=(eval types seyfert vue-deps svelte-deps import-x svelte css-deps perfection
 for name in "$@"; do
 	case $name in
 		eval) install eval "$root/build/eval/spider-byte" ;;
-		types | vue-deps | svelte-deps | import-x | perfectionist-deps | react-plugins | css-deps | css-corpus)
+		types | vue-deps | svelte-deps | import-x | react-plugins | css-deps | css-corpus)
 			install "$name" "$root/build/upstream/$name"
 			;;
-		seyfert | plugins-new)
+		seyfert | plugins-new | perfectionist-deps)
 			install "$name" "$root/build/upstream/$name"
 			# The ESLint and the TypeScript 6 of build/eval, where the plugins look for them (without a
 			# link Node finds veslint's own TypeScript 7, which has no compiler API).

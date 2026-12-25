@@ -1,0 +1,58 @@
+tests/rules/unicorn/catch-error-name/cases.ts:19:15	unicorn/catch-error-name	catch-error-name	The catch parameter `err` should be named `error__`.	fix	644	658	error__) { log(error__	end	19	18
+tests/rules/unicorn/catch-error-name/cases.ts:20:15	unicorn/catch-error-name	catch-error-name	The catch parameter `err` should be named `error__`.	fix	677	700	error__: unknown) { log(error__	end	20	27
+tests/rules/unicorn/catch-error-name/cases.ts:21:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	719	783	error__: any) { log(error__, { e: error__ }, [error__], `${error__}`, error__ as Error, <Error>error__, error__!, error__	end	21	21
+tests/rules/unicorn/catch-error-name/cases.ts:22:15	unicorn/catch-error-name	catch-error-name	The catch parameter `_` should be named `error__`.	fix	820	830	error__) { log(error__	end	22	16
+tests/rules/unicorn/catch-error-name/cases.ts:23:15	unicorn/catch-error-name	catch-error-name	The catch parameter `__` should be named `error__`.	fix	849	851	error__	end	23	17
+tests/rules/unicorn/catch-error-name/cases.ts:24:15	unicorn/catch-error-name	catch-error-name	The catch parameter `_e` should be named `error__`.	fix	870	872	error__	end	24	17
+tests/rules/unicorn/catch-error-name/cases.ts:25:15	unicorn/catch-error-name	catch-error-name	The catch parameter `errors` should be named `error__`.	fix	891	911	error__) { log(error__	end	25	21
+tests/rules/unicorn/catch-error-name/cases.ts:27:15	unicorn/catch-error-name	catch-error-name	The catch parameter `exception` should be named `error__`.	fix	969	1007	error__ /* why */) { throw error__	end	27	24
+tests/rules/unicorn/catch-error-name/cases.ts:28:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1025	1049	error__) { const { message = error__	end	28	16
+tests/rules/unicorn/catch-error-name/cases.ts:29:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1113	1139	error__) { ({ e: error__ } = { e: 1 }); error__	end	29	16
+tests/rules/unicorn/catch-error-name/cases.ts:32:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1231	1265	error__) { const error = 1; log(error, error__	end	32	16
+tests/rules/unicorn/catch-error-name/cases.ts:33:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1284	1285	error__	end	33	16
+tests/rules/unicorn/catch-error-name/cases.ts:34:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1334	1335	error__	end	34	16
+tests/rules/unicorn/catch-error-name/cases.ts:35:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1367	1392	error__) { log(error, error_, error__	end	35	16
+tests/rules/unicorn/catch-error-name/cases.ts:38:16	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1493	1503	error__) { log(error__	end	38	17
+tests/rules/unicorn/catch-error-name/cases.ts:39:16	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1523	1533	error__) { log(error__	end	39	17
+tests/rules/unicorn/catch-error-name/cases.ts:40:16	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1560	1603	error__) {\n\t\ttry {} catch (e) { log(e); }\n\t\tlog(error__	end	40	17
+tests/rules/unicorn/catch-error-name/cases.ts:41:17	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1581	1591	error__) { log(error__	end	41	18
+tests/rules/unicorn/catch-error-name/cases.ts:44:16	unicorn/catch-error-name	catch-error-name	The catch parameter `first` should be named `error__`.	fix	1624	1668	error__) {\n\t\ttry {} catch (second) { log(error__	end	44	21
+tests/rules/unicorn/catch-error-name/cases.ts:45:17	unicorn/catch-error-name	catch-error-name	The catch parameter `second` should be named `error__`.	fix	1649	1676	error__) { log(first, error__	end	45	23
+tests/rules/unicorn/catch-error-name/cases.ts:51:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1727	1737	error__ => log(error__	end	51	16
+tests/rules/unicorn/catch-error-name/cases.ts:52:16	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1756	1769	error__) => { log(error__	end	52	17
+tests/rules/unicorn/catch-error-name/cases.ts:53:25	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1800	1810	error__) { log(error__	end	53	26
+tests/rules/unicorn/catch-error-name/cases.ts:54:30	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1846	1856	error__) { log(error__	end	54	31
+tests/rules/unicorn/catch-error-name/cases.ts:55:22	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1884	1904	error__: Error) => { log(error__	end	55	30
+tests/rules/unicorn/catch-error-name/cases.ts:56:16	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1926	1947	error__?: Error) => { log(error__	end	56	25
+tests/rules/unicorn/catch-error-name/cases.ts:57:16	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	1969	2004	error__: Error, other?: unknown) => log(error__	end	57	24
+tests/rules/unicorn/catch-error-name/cases.ts:58:24	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	2038	2048	error__ => log(error__	end	58	25
+tests/rules/unicorn/catch-error-name/cases.ts:59:40	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	2091	2101	error__) { log(error__	end	59	41
+tests/rules/unicorn/catch-error-name/cases.ts:60:35	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	2142	2156	error__ => { throw error__	end	60	36
+tests/rules/unicorn/catch-error-name/cases.ts:61:26	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	2187	2207	error__: unknown) => log(error__	end	61	36
+tests/rules/unicorn/catch-error-name/cases.ts:62:13	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	2223	2233	error__ => log(error__	end	62	14
+tests/rules/unicorn/catch-error-name/cases.ts:63:36	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	2272	2282	error__ => log(error__	end	63	37
+tests/rules/unicorn/catch-error-name/cases.ts:64:16	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	2301	2311	error__ => log(error__	end	64	17
+tests/rules/unicorn/catch-error-name/cases.ts:66:15	unicorn/catch-error-name	catch-error-name	The catch parameter `_` should be named `error__`.	fix	2355	2365	error__ => log(error__	end	66	16
+tests/rules/unicorn/catch-error-name/cases.ts:83:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	end	83	16
+tests/rules/unicorn/catch-error-name/cases.ts:84:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	end	84	16
+tests/rules/unicorn/catch-error-name/cases.ts:85:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	2977	2978	error__	end	85	16
+tests/rules/unicorn/catch-error-name/cases.ts:86:16	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	end	86	17
+tests/rules/unicorn/catch-error-name/cases.ts:89:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	3132	3190	error__) {\n\ttype e = string;\n\tconst value: e = '';\n\tlog(value, error__	end	89	16
+tests/rules/unicorn/catch-error-name/cases.ts:94:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	3209	3281	error__) {\n\tclass A { e = error__; [`${error__}`]() { return error__; } }\n\tlog(A, { e: error__, f: { e: error__	end	94	16
+tests/rules/unicorn/catch-error-name/cases.ts:98:15	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error__`.	fix	3322	3360	error__) { type T = typeof error__; const x: T = error__	end	98	16
+tests/rules/unicorn/catch-error-name/ignore/cases.ts:7:15	unicorn/catch-error-name	catch-error-name	The catch parameter `ee` should be named `error`.	fix	177	189	error) { log(error	end	7	17
+tests/rules/unicorn/catch-error-name/ignore/cases.ts:12:15	unicorn/catch-error-name	catch-error-name	The catch parameter `err` should be named `error`.	fix	377	391	error => log(error	end	12	18
+tests/rules/unicorn/catch-error-name/name/cases.ts:5:15	unicorn/catch-error-name	catch-error-name	The catch parameter `error` should be named `exception`.	fix	117	135	exception) { log(exception	end	5	20
+tests/rules/unicorn/catch-error-name/name/cases.ts:9:15	unicorn/catch-error-name	catch-error-name	The catch parameter `err` should be named `exception_`.	fix	295	339	exception_: unknown) { const exception = 1; log(exception_	end	9	27
+tests/rules/unicorn/catch-error-name/name/cases.ts:10:15	unicorn/catch-error-name	catch-error-name	The catch parameter `error` should be named `exception`.	fix	369	387	exception => log(exception	end	10	20
+tests/rules/unicorn/catch-error-name/name/cases.ts:11:19	unicorn/catch-error-name	catch-error-name	The catch parameter `error` should be named `exception`.	fix	409	429	exception => log({ error: exception	end	11	24
+tests/rules/unicorn/catch-error-name/svelte/cases.svelte:2:66	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error_`.	fix	91	109	error_ => console.log(error_	end	2	67
+tests/rules/unicorn/catch-error-name/svelte/cases.svelte:8:39	unicorn/catch-error-name	catch-error-name	The catch parameter `err` should be named `error_`.	fix	260	291	error_: unknown) { console.log(error_	end	8	51
+tests/rules/unicorn/catch-error-name/svelte/cases.svelte:9:25	unicorn/catch-error-name	catch-error-name	The catch parameter `reason` should be named `error_`.	fix	320	348	error_ => console.log(error_	end	9	31
+tests/rules/unicorn/catch-error-name/svelte/cases.svelte:12:38	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error_`.	fix	407	425	error_ => console.log(error_	end	12	39
+tests/rules/unicorn/catch-error-name/svelte/cases.svelte:13:57	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error_`.	fix	502	520	error_) { console.log(error_	end	13	58
+tests/rules/unicorn/catch-error-name/svelte/cases.svelte:16:36	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error_`.	fix	704	705	error_	end	16	37
+tests/rules/unicorn/catch-error-name/vue/cases.vue:5:39	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error_`.	fix	121	139	error_) { console.log(error_	end	5	40
+tests/rules/unicorn/catch-error-name/vue/cases.vue:6:18	unicorn/catch-error-name	catch-error-name	The catch parameter `e` should be named `error_`.	fix	161	179	error_ => console.log(error_	end	6	19
+tests/rules/unicorn/catch-error-name/vue/cases.vue:15:36	unicorn/catch-error-name	catch-error-name	The catch parameter `err` should be named `error_`.	fix	342	373	error_: unknown) { console.log(error_	end	15	48
+tests/rules/unicorn/catch-error-name/vue/cases.vue:16:30	unicorn/catch-error-name	catch-error-name	The catch parameter `reason` should be named `error_`.	fix	407	435	error_ => console.log(error_	end	16	36

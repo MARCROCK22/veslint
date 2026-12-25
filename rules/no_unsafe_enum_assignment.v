@@ -3,8 +3,9 @@ module rules
 import estree
 import time
 import tsgo { TypeResponse, handle_index, handle_path }
+import treesitter { node_end, node_kind, node_parent }
 
-// Port of the `@typescript-eslint/no-unsafe-enum-assignment` rule of typescript-eslint 8.72.2 (it
+// Port of the `@typescript-eslint/no-unsafe-enum-assignment` rule of typescript-eslint 8.77.0 (it
 // has no options), with its FunctionSignature (util/FunctionSignature.ts) and the getEnumTypes of
 // rules/enum-utils/shared.ts (nuec_enum_types of rules/no_unsafe_enum_comparison.v). The listeners
 // run in ESLint's traversal order, as markChecked depends on it. Types are asked to tsgo for the
@@ -26,11 +27,11 @@ const nuea_bitwise_operators = ['&', '^', '|']
 
 const nuea_maximum_depth = 5
 
-const nuea_syntax_kind_get_accessor = u32(179)
-const nuea_syntax_kind_property_signature = u32(173)
-const nuea_syntax_kind_variable_declaration = u32(262)
-const nuea_syntax_kind_mapped_type = u32(202)
-const nuea_syntax_kind_type_literal = u32(189)
+const nuea_syntax_kind_get_accessor = u32(178)
+const nuea_syntax_kind_property_signature = u32(172)
+const nuea_syntax_kind_variable_declaration = u32(261)
+const nuea_syntax_kind_mapped_type = u32(201)
+const nuea_syntax_kind_type_literal = u32(188)
 
 // NueaState is what the rule keeps while it lints a file.
 struct NueaState {
@@ -183,6 +184,10 @@ fn (c &Checker) nuea_span(t &estree.EsTree, node int) ?Span {
 	if t.typ(node) == .function_expression && parent >= 0
 		&& t.typ(parent) in [.method_definition, .ts_abstract_method_definition] {
 		return member_span(ts)
+	}
+	if t.typ(node) in [.function_declaration, .function_expression] {
+		// With the `export` of a declaration.
+		return function_span(ts)
 	}
 	if nuea_is_type_node(t, node) {
 		return c.type_node_span(ts)
@@ -593,12 +598,23 @@ fn (mut c Checker) nuea_heritage_member_types(mut s NueaState, node int) ![]Type
 	// each `implements` (as tsgo 7.1 gives their types).
 	mut spans := []Span{}
 	if super_class := t.node(class, .super_class) {
-		end := if args := t.node(class, .super_type_arguments) {
-			t.nodes[args].end
-		} else {
-			t.nodes[super_class].end
-		}
-		if first := t.ts_node(super_class) {
+		if expression := t.ts_node(super_class) {
+			// With the parentheses around it, which ESTree does not have.
+			mut first := expression
+			for {
+				parent := node_parent(first) or { break }
+				if node_kind(parent) != 'parenthesized_expression' {
+					break
+				}
+				first = parent
+			}
+			end := if args := t.node(class, .super_type_arguments) {
+				t.nodes[args].end
+			} else if node_key(first) != node_key(expression) {
+				node_end(first)
+			} else {
+				t.nodes[super_class].end
+			}
 			spans << heritage_span(first, end, syntax_kind_expression_with_type_arguments)
 		}
 	}
@@ -678,7 +694,14 @@ fn (mut c Checker) nuea_check_computed_member(mut s NueaState, node int) ! {
 	for declaration in symbol.declarations {
 		receivers << c.nuea_mapped_key_constraint_types(declaration)!
 	}
-	if receivers.len == 0 {
+	mut has_enum := false
+	for receiver in receivers {
+		if c.nuea_enum_types(mut s, receiver)!.len > 0 {
+			has_enum = true
+			break
+		}
+	}
+	if !has_enum {
 		return
 	}
 	sender := c.nuea_type(mut s, property)!

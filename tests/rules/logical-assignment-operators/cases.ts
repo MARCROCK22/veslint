@@ -20,3 +20,16 @@ a = b || a;
 a = a + b;
 a ||= b;
 b || (a = b);
+
+// A semicolon before the parentheses the fix leaves at the start of a statement (10.17.0).
+declare function fn(): any;
+fn()
+a || (a = 0) || b
+fn()
+a || ((a) = b)
+fn();
+a || ((a) = b)
+fn()
+a && (a = b)
+fn()
+o.p ?? ((o.p) = b)

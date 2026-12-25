@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { children, first_named_child, has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 
-// Port of the `no-confusing-void-expression` rule of typescript-eslint 8.72.2, with all its options,
+// Port of the `no-confusing-void-expression` rule of typescript-eslint 8.77.0, with all its options,
 // its fixes and its `voidExprWrapVoid` suggestion.
 
 const ncve_messages = {
@@ -301,7 +301,8 @@ fn (c &Checker) ncve_invalid_ancestor(node C.vt_node, o NcveOptions, depth int) 
 			}
 		}
 		'expression_statement' {
-			return none
+			// An expression of a .svelte file's template is in a Svelte node, not in a statement.
+			return if c.svelte_wrapper_statement(parent) { parent } else { none }
 		}
 		'binary_expression' {
 			if estree_binary_kind(parent) == 'LogicalExpression' {

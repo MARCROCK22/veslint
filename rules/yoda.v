@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { node_field, node_kind, node_start, position_of }
 
-// Port of the `yoda` rule of ESLint 10.15.0, with its options and its fix.
+// Port of the `yoda` rule of ESLint 10.17.0, with its options and its fix.
 
 const yoda_messages = {
 	'expected': 'Expected literal to be on the {{expectedSide}} side of {{operator}}.'
@@ -250,13 +250,13 @@ fn (mut c Checker) yoda_fix(root C.vt_node, node C.vt_node, left C.vt_node, righ
 	needs_parens := ((at_statement_start || after_default)
 		&& c.yoda_starts_function_or_class(tokens, first_right, end))
 		|| ((at_statement_start || after_arrow) && first_right.kind == .punctuator
-		&& c.token_text(first_right) == '{')
+			&& c.token_text(first_right) == '{')
 	if needs_parens {
 		flipped = '(${flipped})'
 	}
 	if prefix == '' && at_statement_start && (needs_parens || c.yoda_can_continue_expression(first_right))
 		&& (c.eslint_needs_preceding_semicolon(node, start)
-		|| c.yoda_continues_postfix_update(first_right, token_before)) {
+			|| c.yoda_continues_postfix_update(first_right, token_before)) {
 		prefix = ';'
 	}
 	return true, fix_replace_range(start, end, prefix + flipped + suffix)
@@ -289,5 +289,5 @@ fn (c &Checker) yoda_continues_postfix_update(token SourceToken, token_before ?S
 	before := token_before or { return false }
 	return before.kind == .punctuator && c.token_text(before) in ['++', '--']
 		&& (token.kind == .regular_expression
-		|| (token.kind == .punctuator && c.token_text(token) in ['+', '-']))
+			|| (token.kind == .punctuator && c.token_text(token) in ['+', '-']))
 }

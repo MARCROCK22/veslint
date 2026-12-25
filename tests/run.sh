@@ -201,12 +201,16 @@ lint_cases() { # rule files...
 	run_group() {
 		[[ ${#group[@]} -eq 0 ]] && return
 		local args=(--rule "$rule")
-		# The fixtures of the rules of @eslint-community/eslint-plugin-eslint-comments are linted
-		# without the reports of unused directives, as tests/rules/eslint.reference.config.mjs lints them.
-		if [[ -n $group_key || $rule == @eslint-community/eslint-comments/* ]]; then
-			local options=']' linter=''
+		# The fixtures of the rules of @eslint-community/eslint-plugin-eslint-comments and of
+		# unicorn/no-abusive-eslint-disable are linted without the reports of unused directives, as
+		# tests/rules/eslint.reference.config.mjs lints them.
+		local linter=''
+		[[ $rule == @eslint-community/eslint-comments/* || $rule == unicorn/no-abusive-eslint-disable ]] \
+			&& linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
+		if [[ -n $group_key || -n $linter ]]; then
+			local options=']'
 			[[ -n $group_key ]] && options=", $(< "$group_key")" && options=", ${options#, \[}"
-			[[ $rule == @eslint-community/eslint-comments/* ]] && linter='"linterOptions": {"reportUnusedDisableDirectives": 0}, '
+			[[ $options != ', ]' ]] || options=']' # an options.json without any: []
 			printf '{%s"rules": {"%s": ["error"%s}}' "$linter" "$rule" "$options" > "$TMP/$out.config.json"
 			args=(--config "$TMP/$out.config.json")
 		fi
@@ -749,7 +753,7 @@ else
 	ko "--rule warns about unanalyzed nodes"
 	cat "$TMP/deep.err"
 fi
-# tsgo 7.0.2 panicked on the empty array literals whose type is the empty tuple; 7.1.0-beta answers
+# tsgo 7.0.2 panicked on the empty array literals whose type is the empty tuple; 7.1.2 answers
 # them, so their fixtures are analyzed whole.
 : > "$TMP/empty-tuple.err"
 ./veslint --rule @typescript-eslint/no-unsafe-assignment \
@@ -1063,8 +1067,12 @@ fi
 # tests/vue-lint/fixed (both pinned from ESLint by tests/vue-lint/pin.sh; tests/vue-lint/compare.sh
 # compares thousands of SFCs). The server answers what the command line prints for them, the
 # identifier mode reads their scripts, and a .vue file whose script is JavaScript is not linted.
+# The first run has an @stylistic/eslint-plugin, whose rules the wrappers of eslint-plugin-vue then
+# are, and the one with --fix none, so those of ESLint core, as when they were pinned.
 code=0
-(cd tests/vue-lint/fixtures && ../../../veslint --config ../rules.json --fixes ./*.vue) > "$TMP/vue.out" 2> "$TMP/vue.err" || code=$?
+mkdir -p "$TMP/vue-stylistic/node_modules/@stylistic/eslint-plugin"
+echo '{"version": "6.1.1"}' > "$TMP/vue-stylistic/node_modules/@stylistic/eslint-plugin/package.json"
+(cd tests/vue-lint/fixtures && VESLINT_ESLINT_DIR=$TMP/vue-stylistic ../../../veslint --config ../rules.json --fixes ./*.vue) > "$TMP/vue.out" 2> "$TMP/vue.err" || code=$?
 if [[ $code -eq 1 ]] && diff -u tests/vue-lint/expected.txt <(sed 's|^\./||' "$TMP/vue.out" | sorted); then
 	ok "Vue files: ESLint's problems, fixes and suggestions ($(wc -l < tests/vue-lint/expected.txt) lines)"
 else
@@ -1369,7 +1377,7 @@ cat > "$TMP/all.json" << 'JSON'
   "@typescript-eslint/return-await": [2, "in-try-catch"], "@typescript-eslint/no-misused-promises": [2],
   "@typescript-eslint/no-unsafe-argument": [2], "@typescript-eslint/no-unsafe-assignment": [2],
   "@typescript-eslint/no-unsafe-call": [2], "@typescript-eslint/no-unsafe-member-access": [2, {"allowOptionalChaining": false}],
-  "@typescript-eslint/no-unsafe-return": [2], "semi": [2, "always"], "@stylistic/indent-binary-ops": [1, 2]
+  "@typescript-eslint/no-unsafe-return": [2], "semi": [2, "always"], "quotes": [1, "double"]
 JSON
 # A rule whose schema needs options (tests/rules/required_options.json) gets those.
 python3 -c 'import json; [print(f", \"{r}\": {json.dumps([2, *o])}") for r, o in json.load(open("tests/rules/required_options.json")).items()]' >> "$TMP/all.json"
@@ -1457,7 +1465,7 @@ for ((n = 0; n < jobs_started; n++)); do
 	fi
 done
 if [[ $jobs_started -eq 0 ]]; then
-	if [[ $code -eq 1 && $rerun_failed -eq 0 && -s "$TMP/all.out" ]] && grep -q 'ignores them: semi, @stylistic/indent-binary-ops$' "$TMP/all.err"; then
+	if [[ $code -eq 1 && $rerun_failed -eq 0 && -s "$TMP/all.out" ]] && grep -q 'ignores them: semi, quotes$' "$TMP/all.err"; then
 		ok "--config with every rule on every fixture ($(wc -l < "$TMP/all.out") findings; each rule alone on them with VESLINT_MATRIX=1)"
 	else
 		ko "--config with every rule on every fixture (code $code)"
@@ -1470,7 +1478,7 @@ fi
 if [[ $jobs_started -eq 0 ]]; then
 	:
 elif [[ $code -eq 1 && $rerun_failed -eq 0 ]] && diff <(sort "$TMP/all.out") <(grep -vxF -f <(grep -v '^#' tests/rules/every.known.txt) "$TMP/per-rule.out" | sort) > /dev/null &&
-	grep -q 'ignores them: semi, @stylistic/indent-binary-ops$' "$TMP/all.err"; then
+	grep -q 'ignores them: semi, quotes$' "$TMP/all.err"; then
 	ok "--config with every rule: the same findings as each --rule ($(wc -l < "$TMP/all.out"))"
 else
 	ko "--config with every rule (code $code)"
@@ -1507,9 +1515,10 @@ printf '{"rules": {"@typescript-eslint/no-for-in-array": ["error", {"anything": 
 # tests/config-errors below).
 expect_usage_error "--config rejects options for a rule that has none" \
 	'Value [{"anything":true}] should NOT have more than 0 items.' --config "$TMP/options.json" app.ts
-printf '{"rules": {"@typescript-eslint/restrict-template-expressions": ["error", {"allow": [{"from": "package", "name": "x"}]}]}}' > "$TMP/package.json"
+# Not package.json: the rules that read the closest one of a file would find it above the fixtures.
+printf '{"rules": {"@typescript-eslint/restrict-template-expressions": ["error", {"allow": [{"from": "package", "name": "x"}]}]}}' > "$TMP/package-specifier.json"
 expect_usage_error "--config rejects a package type specifier without its package" \
-	"Value {\"from\":\"package\",\"name\":\"x\"} should have required property 'package'." --config "$TMP/package.json" app.ts
+	"Value {\"from\":\"package\",\"name\":\"x\"} should have required property 'package'." --config "$TMP/package-specifier.json" app.ts
 printf '{"rules": {"@typescript-eslint/restrict-template-expressions": ["error", {"allowStrings": true}]}}' > "$TMP/unknown.json"
 expect_usage_error "--config rejects unknown options" \
 	'Unexpected property "allowStrings". Expected properties: "allowAny", "allowArray", "allowBoolean", "allowNullish", "allowNumber", "allowRegExp", "allowNever", "allow".' --config "$TMP/unknown.json" app.ts
@@ -1653,7 +1662,7 @@ sandbox() {
 }
 
 expect_error "missing binary" "make deps" "$(sandbox missing)" app.ts
-expect_error "different version" "\`Version 7.1.0-beta\` was expected" "$(sandbox version-mismatch)" app.ts
+expect_error "different version" "\`Version 7.1.2\` was expected" "$(sandbox version-mismatch)" app.ts
 # The version check has the timeout of a request: a binary that never answers `--version`, or that
 # answers and does not exit, is killed (the check for fake tsgo processes below finds it otherwise).
 expect_error "timeout of a --version that never answers" "--version\` did not finish within" \
@@ -2044,19 +2053,19 @@ upstream_rules_of() { # plugin directory of tests/rules
 mapfile -t typescript_eslint_upstream < <(upstream_rules_of @typescript-eslint)
 mapfile -t seyfert_upstream < <(upstream_rules_of seyfert)
 # The rules of ESLint core (tests/rules/<rule>/upstream.json, from tests/lib/rules/<rule>.js of
-# ESLint 10.15.0): their JavaScript cases are linted as TypeScript in typescript-eslint's fixtures.
+# ESLint 10.17.0): their JavaScript cases are linted as TypeScript in typescript-eslint's fixtures.
 mapfile -t core_upstream < <(find tests/rules -mindepth 2 -maxdepth 2 -name upstream.json | sed -E 's|^tests/rules/(.*)/upstream\.json$|\1|' | sorted)
 # The rules of eslint-plugin-unicorn (tests/rules/unicorn/<rule>/upstream.json, from test/<rule>.js
-# of v79.0.0), the same way.
+# of v81.0.2), the same way.
 mapfile -t unicorn_upstream < <(upstream_rules_of unicorn)
 # The rules of @stylistic/eslint-plugin (tests/rules/@stylistic/<rule>/upstream.json, from
-# rules/<rule>/*.test.ts of eslint-stylistic v6.0.1), the same way.
+# rules/<rule>/*.test.ts of eslint-stylistic v6.1.1), the same way.
 mapfile -t stylistic_upstream < <([[ -d tests/rules/@stylistic ]] && upstream_rules_of @stylistic)
 # The rules of eslint-plugin-perfectionist (tests/rules/perfectionist/<rule>/upstream.json, from
-# test/rules/<rule>.test.ts of v5.13.0), the same way.
+# test/rules/<rule>.test.ts of v5.14.0), the same way.
 mapfile -t perfectionist_upstream < <([[ -d tests/rules/perfectionist ]] && upstream_rules_of perfectionist)
 # The rules of @marcrock22/eslintcf (tests/rules/marcrock/<rule>/upstream.json, from
-# src/rules/__test__/<rule>.test.ts of MARCROCK22/eslintcf at 0c25278), the same way.
+# src/rules/__test__/<rule>.test.ts of MARCROCK22/eslintcf at v0.0.3), the same way.
 mapfile -t marcrock_upstream < <([[ -d tests/rules/marcrock ]] && upstream_rules_of marcrock)
 # The rules of @eslint-community/eslint-plugin-eslint-comments
 # (tests/rules/@eslint-community/eslint-comments/<rule>/upstream.json, from tests/lib/rules/<rule>.js of
@@ -2069,7 +2078,7 @@ mapfile -t promise_upstream < <([[ -d tests/rules/promise ]] && upstream_rules_o
 # tests/lib/rules/<rule>.ts of v3.3.3 and its snapshots), the same way.
 mapfile -t regexp_upstream < <([[ -d tests/rules/regexp ]] && upstream_rules_of regexp)
 # The rules of eslint-plugin-import-x (tests/rules/import-x/<rule>/upstream.json, from
-# test/rules/<rule>.spec.ts of v4.20.1), in the fixtures of tests/upstream/import-x/setup.sh.
+# test/rules/<rule>.spec.ts of v4.20.4), in the fixtures of tests/upstream/import-x/setup.sh.
 mapfile -t import_x_upstream < <([[ -d tests/rules/import-x ]] && upstream_rules_of import-x)
 # The rules of the React plugins (tests/rules/{react,react-hooks,jsx-a11y}/<rule>/upstream.json, from
 # eslint-plugin-react v7.37.5, eslint-plugin-react-hooks 7.1.1 and eslint-plugin-jsx-a11y v6.10.2),
@@ -2081,8 +2090,13 @@ if tests/upstream/setup.sh "$TMP/upstream" 2> "$TMP/upstream-setup.err"; then
 	upstream_check "typescript-eslint's own tests" "$TMP/upstream" "$TMP/upstream-configs" "${typescript_eslint_upstream[@]}"
 	[[ ${#core_upstream[@]} -eq 0 ]] ||
 		upstream_check "ESLint's own tests of its core rules" "$TMP/upstream" "$TMP/upstream-core-configs" "${core_upstream[@]}"
+	# The rules that read the closest package.json of a file have to find none: one that is not an
+	# object stands for that, and hides the ones above the temporary directory (the Windows runners of
+	# GitHub have one).
+	echo '[]' > "$TMP/upstream/package.json"
 	[[ ${#unicorn_upstream[@]} -eq 0 ]] ||
 		upstream_check "eslint-plugin-unicorn's own tests" "$TMP/upstream" "$TMP/upstream-unicorn-configs" "${unicorn_upstream[@]}"
+	rm "$TMP/upstream/package.json"
 	[[ ${#stylistic_upstream[@]} -eq 0 ]] ||
 		upstream_check "@stylistic/eslint-plugin's own tests" "$TMP/upstream" "$TMP/upstream-stylistic-configs" "${stylistic_upstream[@]}"
 	[[ ${#perfectionist_upstream[@]} -eq 0 ]] ||

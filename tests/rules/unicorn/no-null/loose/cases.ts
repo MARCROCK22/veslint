@@ -1,0 +1,10 @@
+export {};
+declare const gl: WebGLRenderingContext, foo: any;
+gl.useProgram(null);
+gl.bindBuffer(1, null);
+foo.useProgram(null);
+document.createAttributeNS(null, 'a');
+document.body.onclick = null;
+document.createElement('video').srcObject = null;
+Object.create(null);
+let value: string | null = null;

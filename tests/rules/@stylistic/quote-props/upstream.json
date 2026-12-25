@@ -1,4 +1,4 @@
-{"rule": "@stylistic/quote-props", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/quote-props/quote-props._js_.test.ts","packages/eslint-plugin/rules/quote-props/quote-props._ts_.test.ts"],
+{"rule": "@stylistic/quote-props", "upstream": "@stylistic/eslint-plugin v6.1.1", "files": ["packages/eslint-plugin/rules/quote-props/quote-props._js_.test.ts","packages/eslint-plugin/rules/quote-props/quote-props._ts_.test.ts"],
 "messages": {"requireQuotesDueToReservedWord":"Properties should be quoted as '{{property}}' is a reserved word.","inconsistentlyQuotedProperty":"Inconsistently quoted property '{{key}}' found.","unnecessarilyQuotedProperty":"Unnecessarily quoted property '{{property}}' found.","unquotedReservedProperty":"Unquoted reserved word '{{property}}' used as key.","unquotedNumericProperty":"Unquoted number literal '{{property}}' used as key.","unquotedPropertyFound":"Unquoted property '{{property}}' found.","redundantQuoting":"Properties shouldn't be quoted as all quotes are redundant."},
 "cases": [
 {"id":"quote-props._js_/v0","kind":"valid","code":"({ '0': 0 })","file":"file.ts","tsconfig":null,"parser":"espree"},
@@ -143,6 +143,8 @@
 {"id":"quote-props._js_/i48","kind":"invalid","code":"import \"./foo\" with { a: \"foo\", \":\": \"foo\", c: \"foo\" }","options":["consistent-as-needed"],"file":"file.ts","tsconfig":null,"parser":"espree","errors":[{"messageId":"inconsistentlyQuotedProperty","data":{"key":"a"}},{"messageId":"inconsistentlyQuotedProperty","data":{"key":"c"}}],"output":"import \"./foo\" with { \"a\": \"foo\", \":\": \"foo\", \"c\": \"foo\" }"},
 {"id":"quote-props._js_/i49","kind":"invalid","code":"export {foo} from \"./foo\" with { a: \"foo\" }","file":"file.ts","tsconfig":null,"parser":"espree","errors":[{"messageId":"unquotedPropertyFound","data":{"property":"a"}}],"output":"export {foo} from \"./foo\" with { \"a\": \"foo\" }"},
 {"id":"quote-props._js_/i50","kind":"invalid","code":"export * from \"./foo\" with { a: \"foo\" }","file":"file.ts","tsconfig":null,"parser":"espree","errors":[{"messageId":"unquotedPropertyFound","data":{"property":"a"}}],"output":"export * from \"./foo\" with { \"a\": \"foo\" }"},
+{"id":"quote-props._js_/i51","kind":"invalid","code":"({ \"1e-7\": 1, \"1e+21\": 2 })","options":["as-needed"],"file":"file.ts","tsconfig":null,"parser":"espree","errors":[{"messageId":"unnecessarilyQuotedProperty","data":{"property":"1e-7"}},{"messageId":"unnecessarilyQuotedProperty","data":{"property":"1e+21"}}],"output":"({ 1e-7: 1, 1e+21: 2 })"},
+{"id":"quote-props._js_/i52","kind":"invalid","code":"({ \"π\": 1, \"\": 2 })","options":["as-needed"],"file":"file.ts","tsconfig":null,"parser":"espree","errors":[{"messageId":"unnecessarilyQuotedProperty","data":{"property":"π"}}],"output":"({ π: 1, \"\": 2 })"},
 {"id":"quote-props._ts_/v0","kind":"valid","code":"type x = { \"a\": 1, b(): void, \"c\"(): void }","file":"file.ts","tsconfig":null},
 {"id":"quote-props._ts_/v1","kind":"valid","code":"interface x { \"a\": 1, b(): void, \"c\"(): void }","file":"file.ts","tsconfig":null},
 {"id":"quote-props._ts_/v2","kind":"valid","code":"enum x { \"a\" }","file":"file.ts","tsconfig":null},
@@ -152,6 +154,10 @@
 {"id":"quote-props._ts_/v6","kind":"valid","code":"type x = { \"a\": 1, \"b-b\": 1 }","options":["consistent-as-needed"],"file":"file.ts","tsconfig":null},
 {"id":"quote-props._ts_/v7","kind":"valid","code":"interface x { \"a\": 1, \"b-b\": 1 }","options":["consistent-as-needed"],"file":"file.ts","tsconfig":null},
 {"id":"quote-props._ts_/v8","kind":"valid","code":"enum x { \"a\" = 1, \"b-b\" = 2 }","options":["consistent-as-needed"],"file":"file.ts","tsconfig":null},
+{"id":"quote-props._ts_/v9","kind":"valid","code":"type x = typeof import(\"foo\", { with: { \"type\": \"json\" } })","file":"file.ts","tsconfig":null},
+{"id":"quote-props._ts_/v10","kind":"valid","code":"type x = typeof import(\"foo\", { with: { type: \"json\" } })","options":["as-needed",{"keywords":true}],"file":"file.ts","tsconfig":null},
+{"id":"quote-props._ts_/v11","kind":"valid","code":"type x = typeof import(\"foo\", { with: { \"resolution-mode\": \"import\" } })","options":["consistent"],"file":"file.ts","tsconfig":null},
+{"id":"quote-props._ts_/v12","kind":"valid","code":"type x = typeof import(\"foo\", { with: { type: \"json\" } })","options":["consistent-as-needed",{"keywords":true}],"file":"file.ts","tsconfig":null},
 {"id":"quote-props._ts_/i0","kind":"invalid","code":"type x = { a: 1 }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unquotedPropertyFound"}],"output":"type x = { \"a\": 1 }"},
 {"id":"quote-props._ts_/i1","kind":"invalid","code":"interface x { a: 1 }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unquotedPropertyFound"}],"output":"interface x { \"a\": 1 }"},
 {"id":"quote-props._ts_/i2","kind":"invalid","code":"enum x { a = 1 }","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unquotedPropertyFound"}],"output":"enum x { \"a\" = 1 }"},
@@ -160,5 +166,7 @@
 {"id":"quote-props._ts_/i5","kind":"invalid","code":"enum x { \"a\" = 1, \"b-b\" = 2 }","options":["as-needed"],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"unnecessarilyQuotedProperty"}],"output":"enum x { a = 1, \"b-b\" = 2 }"},
 {"id":"quote-props._ts_/i6","kind":"invalid","code":"type x = { a: 1, \"b-b\": 1 }","options":["consistent-as-needed"],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"inconsistentlyQuotedProperty"}],"output":"type x = { \"a\": 1, \"b-b\": 1 }"},
 {"id":"quote-props._ts_/i7","kind":"invalid","code":"interface x { a: 1, \"b-b\": 1 }","options":["consistent-as-needed"],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"inconsistentlyQuotedProperty"}],"output":"interface x { \"a\": 1, \"b-b\": 1 }"},
-{"id":"quote-props._ts_/i8","kind":"invalid","code":"enum x { a = 1, \"b-b\" = 2 }","options":["consistent-as-needed"],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"inconsistentlyQuotedProperty"}],"output":"enum x { \"a\" = 1, \"b-b\" = 2 }"}
+{"id":"quote-props._ts_/i8","kind":"invalid","code":"enum x { a = 1, \"b-b\" = 2 }","options":["consistent-as-needed"],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"inconsistentlyQuotedProperty"}],"output":"enum x { \"a\" = 1, \"b-b\" = 2 }"},
+{"id":"quote-props._ts_/i9","kind":"invalid","code":"type x = typeof import(\"foo\", { with: { type: \"json\" } })","file":"file.ts","tsconfig":null,"errors":[{"messageId":"unquotedPropertyFound"}],"output":"type x = typeof import(\"foo\", { with: { \"type\": \"json\" } })"},
+{"id":"quote-props._ts_/i10","kind":"invalid","code":"type x = typeof import(\"foo\", { with: { \"type\": \"json\" } })","options":["as-needed"],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"unnecessarilyQuotedProperty"}],"output":"type x = typeof import(\"foo\", { with: { type: \"json\" } })"}
 ]}

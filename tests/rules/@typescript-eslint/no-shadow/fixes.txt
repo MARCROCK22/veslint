@@ -269,3 +269,6 @@ tests/rules/@typescript-eslint/no-shadow/no-ignores/cases.ts:160:9	@typescript-e
 tests/rules/@typescript-eslint/no-shadow/no-ignores/cases.ts:165:16	@typescript-eslint/no-shadow	noShadow	'outer' is already declared in the upper scope on line 2 column 7.	end	165	21
 tests/rules/@typescript-eslint/no-shadow/no-ignores/cases.ts:166:13	@typescript-eslint/no-shadow	noShadow	'Space' is already declared in the upper scope on line 164 column 11.	end	166	18
 tests/rules/@typescript-eslint/no-shadow/no-ignores/cases.ts:175:9	@typescript-eslint/no-shadow	noShadow	'allowed' is already declared in the upper scope on line 173 column 7.	end	175	16
+tests/rules/@typescript-eslint/no-shadow/optional/cases.ts:3:22	@typescript-eslint/no-shadow	noShadow	'value' is already declared in the upper scope on line 2 column 14.	end	3	28
+tests/rules/@typescript-eslint/no-shadow/optional/cases.ts:4:23	@typescript-eslint/no-shadow	noShadow	'value' is already declared in the upper scope on line 2 column 14.	end	4	29
+tests/rules/@typescript-eslint/no-shadow/optional/cases.ts:5:11	@typescript-eslint/no-shadow	noShadow	'other' is already declared in the upper scope on line 4 column 31.	end	5	17

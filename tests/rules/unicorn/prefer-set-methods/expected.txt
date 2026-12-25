@@ -1,0 +1,53 @@
+tests/rules/unicorn/prefer-set-methods/cases.ts:11:12	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:12:12	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:13:12	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:14:12	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:15:12	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:16:12	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:17:12	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:18:12	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:19:17	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:20:18	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:23:3	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:25:3	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:26:10	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:30:12	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:31:12	unicorn/prefer-set-methods	prefer-set-methods/difference	Use `Set#difference()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:32:12	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:33:12	unicorn/prefer-set-methods	prefer-set-methods/difference	Use `Set#difference()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:34:12	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:35:12	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:36:12	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:37:12	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:39:13	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:40:16	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:43:4	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:44:9	unicorn/prefer-set-methods	prefer-set-methods/difference	Use `Set#difference()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/cases.ts:48:12	unicorn/prefer-set-methods	prefer-set-methods/is-subset-of	Use `Set#isSubsetOf()` to check whether a Set is a subset of another Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:49:12	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:50:12	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:51:12	unicorn/prefer-set-methods	prefer-set-methods/is-subset-of	Use `Set#isSubsetOf()` to check whether a Set is a subset of another Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:52:13	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:53:12	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:54:13	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:55:18	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:56:12	unicorn/prefer-set-methods	prefer-set-methods/is-subset-of	Use `Set#isSubsetOf()` to check whether a Set is a subset of another Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:59:12	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:60:12	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:61:12	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:62:12	unicorn/prefer-set-methods	prefer-set-methods/is-subset-of	Use `Set#isSubsetOf()` to check whether a Set is a subset of another Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:63:12	unicorn/prefer-set-methods	prefer-set-methods/is-subset-of	Use `Set#isSubsetOf()` to check whether a Set is a subset of another Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:64:13	unicorn/prefer-set-methods	prefer-set-methods/is-subset-of	Use `Set#isSubsetOf()` to check whether a Set is a subset of another Set.
+tests/rules/unicorn/prefer-set-methods/cases.ts:65:12	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:66:12	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/cases.ts:67:5	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/svelte/cases.svelte:4:22	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/svelte/cases.svelte:8:18	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/svelte/cases.svelte:9:20	unicorn/prefer-set-methods	prefer-set-methods/is-subset-of	Use `Set#isSubsetOf()` to check whether a Set is a subset of another Set.
+tests/rules/unicorn/prefer-set-methods/svelte/cases.svelte:12:18	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/svelte/cases.svelte:12:52	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/svelte/cases.svelte:13:6	unicorn/prefer-set-methods	prefer-set-methods/is-disjoint-from	Use `Set#isDisjointFrom()` to check whether Sets have any elements in common.
+tests/rules/unicorn/prefer-set-methods/svelte/cases.svelte:14:8	unicorn/prefer-set-methods	prefer-set-methods/difference	Use `Set#difference()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/vue/cases.vue:4:20	unicorn/prefer-set-methods	prefer-set-methods/union	Use `Set#union()` instead of spreading Sets into a new Set.
+tests/rules/unicorn/prefer-set-methods/vue/cases.vue:7:16	unicorn/prefer-set-methods	prefer-set-methods/intersection	Use `Set#intersection()` instead of filtering by `Set#has()`.
+tests/rules/unicorn/prefer-set-methods/vue/cases.vue:8:18	unicorn/prefer-set-methods	prefer-set-methods/is-subset-of	Use `Set#isSubsetOf()` to check whether a Set is a subset of another Set.

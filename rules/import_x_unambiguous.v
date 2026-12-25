@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `import-x/unambiguous` rule of eslint-plugin-import-x 4.20.1, which has no options.
+// Port of the `import-x/unambiguous` rule of eslint-plugin-import-x 4.20.4, which has no options.
 
 const ix_unambiguous_messages = {
 	'module': 'This module could be parsed as a valid script.'

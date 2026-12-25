@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { writable } from "svelte/store";
 
-	interface Props {
-	    "title": string;
+	interface Properties {
 	    "count"?: number;
 	    "items": string[];
+	    "title": string;
 	}
-	let { title, count = $bindable(0), items }: Props = $props();
+	let {title, count = $bindable(0), items}: Properties = $props();
 	const doubled = $derived(count * 2);
 	const total = $derived.by<number>(() => items.length + doubled);
 	let name = $state("world");
@@ -14,18 +14,24 @@
 	const store = writable(0);
 
 	$effect(() => {
+
 	    console.log(title,
 total);
+
 	});
 
+	async function load () {
+
+	    return {status: 200};
+
+	}
+
 	function onClick (event: MouseEvent): void {
+
 	    count += 1;
 	    $store += 1;
 	    console.log(event.button == 0);
-	}
 
-	async function load () {
-	    return { status: 200 };
 	}
 </script>
 

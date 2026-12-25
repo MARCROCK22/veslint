@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": ["if", "for", "while", "do", "switch", "try"], "next": "*"}, {"blankLine": "never", "prev": "*", "next": ["if", "for", "while", "do", "switch", "try"]}]

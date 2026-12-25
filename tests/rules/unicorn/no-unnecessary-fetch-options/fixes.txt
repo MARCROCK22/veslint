@@ -1,0 +1,104 @@
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:15:18	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	429	433		end	15	20
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:16:18	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	451	456		end	16	20
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:17:19	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	474	480		end	17	21
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:18:19	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	498	504		end	18	21
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:19:18	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	523	542		end	19	20
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:20:18	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	560	586		end	20	20
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:21:31	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	604	621		end	21	33
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:22:18	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	end	22	29
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:23:31	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	end	23	33
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:24:18	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	end	24	20
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:25:18	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	end	25	20
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:26:18	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	end	26	20
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:29:18	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	856	860		end	29	20
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:30:20	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	880	884		end	30	22
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:31:18	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	902	907		end	31	20
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:34:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	943	960		end	34	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:35:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	978	995		end	35	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:36:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	1013	1030		end	36	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:37:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	1048	1074		end	37	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:38:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	1092	1111		end	38	27
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:39:20	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	1129	1150		end	39	28
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:40:20	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	1168	1190		end	40	28
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:41:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	1208	1227		end	41	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:42:29	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	end	42	35
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:43:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	end	43	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:44:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	1339	1354	{}	end	44	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:45:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `body` fetch option.	fix	1384	1403		end	45	23
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:46:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `body` fetch option.	fix	1421	1435		end	46	23
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:47:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `body` fetch option.	fix	1453	1469		end	47	23
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:49:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `body` fetch option.	end	49	23
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:50:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `window` fetch option.	fix	1560	1600		end	50	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:50:38	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `signal` fetch option.	fix	1580	1599		end	50	44
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:53:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `keepalive` fetch option.	fix	1705	1725		end	53	28
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:55:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `integrity` fetch option.	fix	1786	1803		end	55	28
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:56:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `cache` fetch option.	fix	1821	1903		end	56	24
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:56:37	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `credentials` fetch option.	fix	1842	1870		end	56	48
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:56:65	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `mode` fetch option.	fix	1870	1884		end	56	69
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:56:79	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `redirect` fetch option.	fix	1882	1902		end	56	87
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:57:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `referrer` fetch option.	fix	1921	1969		end	57	27
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:57:45	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `referrerPolicy` fetch option.	fix	1948	1968		end	57	59
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:58:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `headers` fetch option.	fix	1987	2002		end	58	26
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:59:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `headers` fetch option.	fix	2020	2035		end	59	26
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:60:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `headers` fetch option.	end	60	26
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:61:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `headers` fetch option.	end	61	26
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:63:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `headers` fetch option.	fix	2185	2226		end	63	26
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:67:37	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	2321	2338		end	67	43
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:68:37	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	2374	2391		end	68	43
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:69:44	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	2434	2451		end	69	50
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:70:46	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	2496	2513		end	70	52
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:72:22	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	2600	2617		end	72	28
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:73:23	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	2639	2656		end	73	29
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:75:21	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `body` fetch option.	fix	2713	2732		end	75	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:78:22	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	2827	2844		end	78	28
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:79:31	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	2874	2891		end	79	37
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:83:23	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	3014	3031		end	83	29
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:88:17	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	3259	3276		end	88	23
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:89:17	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	3292	3309		end	89	23
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:96:23	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	3538	3555		end	96	29
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:101:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	3717	3732		end	101	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:102:43	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	3792	3807		end	102	49
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:103:43	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	3851	3867		end	103	49
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:104:43	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	3913	3928		end	104	49
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:105:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	3965	3980		end	105	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:105:34	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `cache` fetch option.	fix	3980	3998		end	105	39
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:106:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4039	4074		end	106	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:106:34	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `cache` fetch option.	fix	4055	4073		end	106	39
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:107:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4094	4127	{}	end	107	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:107:34	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `cache` fetch option.	fix	4108	4126		end	107	39
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:108:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4160	4175		end	108	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:108:34	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `body` fetch option.	fix	4175	4187		end	108	38
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:112:2	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4289	4305		end	112	8
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:117:2	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4378	4393		end	117	8
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:121:2	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4441	4456		end	121	8
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:125:2	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4483	4499	 \n\t	end	125	8
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:129:26	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4569	4584		end	129	32
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:132:26	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4632	4647		end	132	32
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:135:2	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4672	4687		end	135	8
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:138:20	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4751	4767		end	138	26
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:142:2	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `headers` fetch option.	fix	4817	4831	\n\t\t	end	142	9
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:147:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `headers` fetch option.	fix	4891	4905	\n\t\t	end	147	26
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:151:2	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	4943	4959	\n\t 	end	151	8
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:154:2	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	end	154	8
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:158:2	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	5059	5099		end	158	8
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:159:2	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `cache` fetch option.	fix	5079	5098		end	159	7
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:162:11	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	5131	5146		end	162	17
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:171:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	5347	5362		end	171	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:172:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	5380	5399		end	172	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:176:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	5551	5584		end	176	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:180:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	5728	5750		end	180	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:181:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	end	181	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:182:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	5813	5843		end	182	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:183:19	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	end	183	25
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:184:20	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	end	184	28
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:221:31	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	6941	6958		end	221	37
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:221:48	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	6959	6963		end	221	50
+tests/rules/unicorn/no-unnecessary-fetch-options/cases.ts:222:45	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	7008	7012		end	222	47
+tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:3:35	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	88	92		end	3	37
+tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:8:5	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	184	203		end	8	11
+tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:13:35	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	326	330		end	13	37
+tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:14:37	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	380	395		end	14	43
+tests/rules/unicorn/no-unnecessary-fetch-options/svelte/cases.svelte:15:24	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `body` fetch option.	fix	445	466		end	15	28
+tests/rules/unicorn/no-unnecessary-fetch-options/vue/cases.vue:3:33	unicorn/no-unnecessary-fetch-options	empty-options	Remove unnecessary empty fetch options.	fix	77	81		end	3	35
+tests/rules/unicorn/no-unnecessary-fetch-options/vue/cases.vue:8:3	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	175	192		end	8	9
+tests/rules/unicorn/no-unnecessary-fetch-options/vue/cases.vue:12:34	unicorn/no-unnecessary-fetch-options	property	Remove unnecessary `method` fetch option.	fix	300	315		end	12	40

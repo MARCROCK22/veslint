@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"noEmit":true,"target":"es2022","jsx":"preserve","lib":["es2022","dom"]},"include":["*.tsx"]}

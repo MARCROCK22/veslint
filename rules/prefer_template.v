@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { node_field, node_kind, node_start, position_of }
 
-// Port of the `prefer-template` rule of ESLint 10.15.0, with its fix (it has no options).
+// Port of the `prefer-template` rule of ESLint 10.17.0, with its fix (it has no options).
 
 const ptpl_messages = {
 	'unexpectedStringConcatenation': 'Unexpected string concatenation.'
@@ -140,10 +140,10 @@ fn (mut c Checker) ptpl_text_between(n C.vt_node, start int, end int) string {
 	mut out := ''
 	mut previous := start
 	for token in tokens.inside(start, end, false) {
-		out += c.src[previous..token.start]
+		out += c.vue_wrap_source(previous, token.start)
 		previous = token.end
 	}
-	return out + c.src[previous..end]
+	return out + c.vue_wrap_source(previous, end)
 }
 
 // ptpl_string_template ports the conversion of a string literal into a template.

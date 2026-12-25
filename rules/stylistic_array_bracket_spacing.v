@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/array-bracket-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/array-bracket-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`"always"` or `"never"`, the default, and the exceptions `singleValue`,
 // `objectsInArrays` and `arraysInArrays`) and its fixes.
 
@@ -16,10 +16,10 @@ const sabs_messages = {
 }
 
 struct SabsOptions {
-	spaced                     bool
-	single_element_exception   bool
+	spaced                      bool
+	single_element_exception    bool
 	objects_in_arrays_exception bool
-	arrays_in_arrays_exception bool
+	arrays_in_arrays_exception  bool
 }
 
 fn sabs_options(given []json2.Any) !SabsOptions {

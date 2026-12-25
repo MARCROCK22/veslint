@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `perfectionist/sort-sets` rule of eslint-plugin-perfectionist 5.13.0: the elements
+// Port of the `perfectionist/sort-sets` rule of eslint-plugin-perfectionist 5.14.0: the elements
 // of the array (or of `new Array(…)`) a `new Set(…)` is made from, sorted as sort-array-includes
 // sorts them (perfectionist_sort_arrays_common.v), with the same options and defaults.
 

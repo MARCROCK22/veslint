@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/v-slot-style` rule of eslint-plugin-vue 10.12.1 (option "shorthand" or
+// Port of the `vue/v-slot-style` rule of eslint-plugin-vue 10.14.0 (option "shorthand" or
 // "longform" for every slot, or an object with `atComponent` ("v-slot" by default), `default` and
 // `named` ("shorthand" by default)): a `v-slot` written in another style than the expected one for
 // its place (the default slot on a component, the default slot on a <template>, a named slot),

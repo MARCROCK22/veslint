@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { has_child_kind, named_children, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `consistent-type-imports` rule of typescript-eslint 8.72.2, with its options
+// Port of the `consistent-type-imports` rule of typescript-eslint 8.77.0, with its options
 // `prefer`, `fixStyle` and `disallowTypeAnnotations`, and its fixes. As in typescript-eslint with
 // a program, a file with a decorator is left alone when the project sets both
 // `experimentalDecorators` and `emitDecoratorMetadata`.
@@ -63,6 +63,7 @@ struct CtiImport {
 	node       C.vt_node
 	source     C.vt_node
 	type_only  bool // importKind 'type'
+	deferred   bool // `import defer * as X`
 	specifiers []CtiSpecifier
 	attributes int
 }
@@ -98,7 +99,10 @@ fn (mut c Checker) lint_consistent_type_imports(root C.vt_node, abs_path string,
 			// the import_type for tree-sitter.
 			mut whole := node
 			if parent := node_parent(node) {
-				if node_kind(parent) == 'generic_type' {
+				if node_kind(parent) == 'instantiation_expression' {
+					// `typeof import('x').a<T>`: the arguments are of the TSImportType too.
+					whole = parent
+				} else if node_kind(parent) == 'generic_type' {
 					if name := node_field(parent, 'name') {
 						if node_key(name) == node_key(node) {
 							whole = parent
@@ -191,6 +195,13 @@ fn (mut c Checker) lint_consistent_type_imports(root C.vt_node, abs_path string,
 			references := tree.variables[v].references
 			if references.len == 0 {
 				unused_specifiers << specifier
+			} else if tree.variables[v].defs.any(it.kind in [.function_name, .variable]) {
+				// The name is also a value of the file: the import can only be the type.
+				if references.any(tree.references[it].type_ref) {
+					type_specifiers << specifier
+				} else {
+					unused_specifiers << specifier
+				}
 			} else if references.all(cti_is_type_reference(tree.references[it], declaration.type_only)) {
 				type_specifiers << specifier
 			} else {
@@ -226,8 +237,16 @@ fn (mut c Checker) lint_consistent_type_imports(root C.vt_node, abs_path string,
 			}
 			type_names := report.type_specifiers.map('"${tree.variables[tree.declared_variable(it.local)].name}"')
 			fixes := c.cti_fix_to_type_import(report, source, imports, o)
+			// Consecutive type specifiers are what is reported; else the whole declaration.
+			first := cti_index(declaration.specifiers, report.type_specifiers[0])
+			last := cti_index(declaration.specifiers, report.type_specifiers.last())
 			findings << c.with_fixes(Finding{
-				stmt:       position_of(declaration.node)
+				stmt:       if last - first == report.type_specifiers.len - 1 {
+					c.position_range(node_start(report.type_specifiers[0].node),
+						node_end(report.type_specifiers.last().node))
+				} else {
+					position_of(declaration.node)
+				}
 				message_id: 'someImportsAreOnlyTypes'
 				data:       {
 					'typeImports': cti_word_list(type_names)
@@ -311,9 +330,20 @@ fn (c &Checker) cti_import(node C.vt_node) ?CtiImport {
 		node:       node
 		source:     source
 		type_only:  has_child_kind(node, 'type')
+		deferred:   has_child_kind(node, treesitter.unknown_token)
 		specifiers: specifiers
 		attributes: attributes
 	}
+}
+
+// cti_index is the index of a specifier among those of its declaration.
+fn cti_index(specifiers []CtiSpecifier, specifier CtiSpecifier) int {
+	for i, other in specifiers {
+		if other.same(specifier) {
+			return i
+		}
+	}
+	return -1
 }
 
 // cti_estree_parent is the ESTree parent of an identifier: its parent without parentheses.
@@ -467,7 +497,17 @@ fn (mut c Checker) cti_fix_insert_type(declaration CtiImport, is_default bool) [
 	import_token := c.cti_token_between(node, node_start(node), c.cti_end(node), 'import') or {
 		return fixes
 	}
-	fixes << fix_insert_at(import_token.end, ' type')
+	if declaration.deferred {
+		// `import defer * as Foo`: `type` in place of `defer`, as `import type defer` is not valid.
+		token := c.source_tokens(node).after(import_token.end, false) or { return fixes }
+		fixes << Fix{
+			start: token.start
+			end:   token.end
+			text:  'type'
+		}
+	} else {
+		fixes << fix_insert_at(import_token.end, ' type')
+	}
 	if is_default {
 		if opening := c.cti_token_between(node, import_token.end, node_start(declaration.source),
 			'{')

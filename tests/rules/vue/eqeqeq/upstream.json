@@ -1,5 +1,5 @@
-{"rule": "vue/eqeqeq", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/eqeqeq.test.ts"],
-"messages": {"unexpected":"Expected '{{expectedOperator}}' and instead saw '{{actualOperator}}'.","replaceOperator":"Use '{{expectedOperator}}' instead of '{{actualOperator}}'."},
+{"rule": "vue/eqeqeq", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/eqeqeq.test.ts"],
+"messages": {"unexpected":"Expected '{{expectedOperator}}' and instead saw '{{actualOperator}}'.","replaceOperator":"Use '{{expectedOperator}}' instead of '{{actualOperator}}'.","addUndefinedComparison":"Use '{{expectedOperator}}' to compare with both null and undefined."},
 "cases": [
 {"id":"eqeqeq/v0","kind":"valid","code":"<template><div :attr=\"a === 1\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},
 {"id":"eqeqeq/v1","kind":"valid","code":"\n    <style>\n    .text {\n      color: v-bind(a === 1 ? 'red' : 'blue')\n    }\n    </style>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

@@ -1,10 +1,11 @@
 module rules
 
 import json2
+import offsets
 import time
 import treesitter { children, node_end, node_kind, node_start }
 
-// Port of the `no-irregular-whitespace` rule of ESLint 10.15.0, with its options.
+// Port of the `no-irregular-whitespace` rule of ESLint 10.17.0, with its options.
 
 const niw_messages = {
 	'noIrregularWhitespace': 'Irregular whitespace not allowed.'
@@ -69,7 +70,8 @@ fn (mut c Checker) lint_no_irregular_whitespace(root C.vt_node, abs_path string,
 	o := niw_options(c.rule_options(no_irregular_whitespace))!
 	mut findings := []Finding{}
 	stats.checked++
-	if !niw_has_irregular(c.src) {
+	src := c.file_text()
+	if !niw_has_irregular(src) {
 		stats.eval_ms += ms(sw.elapsed())
 		return findings
 	}
@@ -78,8 +80,8 @@ fn (mut c Checker) lint_no_irregular_whitespace(root C.vt_node, abs_path string,
 	mut errors := [][]int{}
 	mut i := 0
 	mut in_run := false
-	for i < c.src.len {
-		r, size := niw_rune_at(c.src, i)
+	for i < src.len {
+		r, size := niw_rune_at(src, i)
 		if r in niw_spaces {
 			if !in_run {
 				errors << [i, i + size]
@@ -93,8 +95,8 @@ fn (mut c Checker) lint_no_irregular_whitespace(root C.vt_node, abs_path string,
 		i += size
 	}
 	i = 0
-	for i < c.src.len {
-		r, size := niw_rune_at(c.src, i)
+	for i < src.len {
+		r, size := niw_rune_at(src, i)
 		if r in niw_terminators {
 			errors << [i, i + size]
 		}
@@ -145,8 +147,12 @@ fn (mut c Checker) lint_no_irregular_whitespace(root C.vt_node, abs_path string,
 			}
 		}
 	}
+	for mut range in allowed {
+		range[0] = c.file_offset(range[0], false)
+		range[1] = c.file_offset(range[1], true)
+	}
 	if o.skip_comments {
-		for comment in c.source_tokens(root).comments {
+		for comment in c.file_comments(root) {
 			text := c.src[comment.start..comment.end]
 			value := if text.starts_with('//') { text[2..] } else { text[2..text.len - 2] }
 			if niw_has_irregular(value) {
@@ -154,9 +160,17 @@ fn (mut c Checker) lint_no_irregular_whitespace(root C.vt_node, abs_path string,
 			}
 		}
 	}
+	by_loc := c.is_vue() && (src.contains('\u2028') || src.contains('\u2029'))
+	lines := if by_loc { offsets.line_starts(src) } else { offsets.LineStarts{} }
 	for error in errors {
 		offset := error[0]
-		if allowed.any(offset >= it[0] && offset < it[1]) {
+		if by_loc {
+			place := NiwPlace{lines.line_index(offset), utf16_column(src, offset)}
+			if allowed.any(niw_vue_place(src, it[0]).is_until(place)
+				&& !niw_vue_place(src, it[1]).is_until(place)) {
+				continue
+			}
+		} else if allowed.any(offset >= it[0] && offset < it[1]) {
 			continue
 		}
 		findings << Finding{
@@ -167,6 +181,33 @@ fn (mut c Checker) lint_no_irregular_whitespace(root C.vt_node, abs_path string,
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// NiwPlace is a place of the file by its line and its column (`loc`), both from 0.
+struct NiwPlace {
+	line   int
+	column int
+}
+
+// is_until: the place is at or before the other.
+fn (p NiwPlace) is_until(other NiwPlace) bool {
+	return p.line < other.line || (p.line == other.line && p.column <= other.column)
+}
+
+// niw_vue_place is the `loc` of the nodes of a .vue file at a byte offset. The rule compares places by
+// `loc`, and vue-eslint-parser's lines only end at a line feed, where the lines of ESLint, which the
+// irregular whitespace is found in, also end at a U+2028 or a U+2029: after one of them the places of the
+// two are not the same.
+fn niw_vue_place(src string, offset int) NiwPlace {
+	before := src[..offset]
+	line_start := (before.last_index('\n') or { -1 }) + 1
+	mut column := 0
+	for b in before[line_start..].bytes() {
+		if b & 0xC0 != 0x80 {
+			column += if b >= 0xF0 { 2 } else { 1 }
+		}
+	}
+	return NiwPlace{before.count('\n'), column}
 }
 
 // niw_rune_at is the character that starts at a byte offset, and its size.

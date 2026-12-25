@@ -1,4 +1,4 @@
-{"rule": "vue/valid-define-props", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-define-props.test.ts"],
+{"rule": "vue/valid-define-props", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-define-props.test.ts"],
 "messages": {"hasTypeAndArg":"`defineProps` has both a type-only props and an argument.","referencingLocally":"`defineProps` is referencing locally declared variables.","multiple":"`defineProps` has been called multiple times.","notDefined":"Props are not defined.","definedInBoth":"Props are defined in both `defineProps` and `export default {}`."},
 "cases": [
 {"id":"valid-define-props/v0","kind":"valid","code":"\n      <script setup>\n        /* ✓ GOOD */\n        defineProps({ msg: String })\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015,"sourceType":"module"},"sfc":true,"script":"js"},

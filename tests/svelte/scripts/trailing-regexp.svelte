@@ -1,0 +1,1 @@
+<script lang="ts" module>let a = 1</script><script lang="ts">/x/.test("" + a)</script>{a}

@@ -12,21 +12,26 @@ size?: number }>(),
 const emit = defineEmits<(e: "change", value: T) => void>();
 const model = defineModel<string>();
 const inputRef = ref<HTMLInputElement | null>(null);
-const vFocus = {"mounted": (el: HTMLElement) => {
-  el.focus();
+const vFocus = {"mounted": (element: HTMLElement) => {
+
+    element.focus();
+
 }};
 const label = ref("a");
 const total = computed(() => props.size * 2);
 const unused = 1;
 
 async function save (value: T) {
+
   load(1);
   if (maybe) {
+
     emit("change",
 value);
   }
   await load(2);
   return value;
+
 }
 
 defineExpose({ save });

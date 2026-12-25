@@ -5,7 +5,7 @@ import math
 import time
 import x.json2
 
-// Port of the `@stylistic/key-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/key-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`beforeColon`, `afterColon`, `mode`, `align` as a string or an object, `singleLine`,
 // `multiLine` and `ignoredNodes`) and its fixes: the spaces around the colon of the properties of
 // objects and object patterns and of import attributes, and before and after the type annotation
@@ -99,11 +99,13 @@ fn sks_init_option_property(from map[string]json2.Any) SksLine {
 	mode := sks_truthy_string(from, 'mode') or { 'strict' }
 	before := sks_number(from, 'beforeColon', 0)
 	after := sks_number(from, 'afterColon', 1)
-	align := from['align'] or { return SksLine{
-		mode:   mode
-		before: before
-		after:  after
-	} }
+	align := from['align'] or {
+		return SksLine{
+			mode:   mode
+			before: before
+			after:  after
+		}
+	}
 	if align is map[string]json2.Any {
 		return SksLine{
 			mode:      mode

@@ -1,0 +1,159 @@
+tests/rules/unicorn/prefer-regexp-test/cases.ts:12:9	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:13:14	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:13:33	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:14:13	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:19:17	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:19:39	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:19:56	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:19:90	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:19:111	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:20:28	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:20:48	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:20:92	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:21:11	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:21:31	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:22:10	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:22:80	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:22:114	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:26:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:27:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:27:26	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:27:48	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:29:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:29:65	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:29:86	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:30:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:30:29	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:30:55	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:30:82	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:31:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:31:31	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:31:62	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:31:102	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:32:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:32:42	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:32:71	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:32:98	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:34:8	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:35:18	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:39:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:39:28	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:39:52	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:39:75	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:39:98	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:40:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:40:27	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:41:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:41:32	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:41:59	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:41:85	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:42:4	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:42:30	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:42:57	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:42:92	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:43:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:43:58	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:43:96	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:44:11	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:44:39	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:44:65	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:47:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:49:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:51:20	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:52:20	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:53:40	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:58:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:61:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:62:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:63:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:64:6	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:64:45	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:68:13	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:70:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:71:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:83:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:83:27	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:83:37	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:83:56	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:83:68	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:86:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:86:35	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:86:49	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:86:92	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:88:26	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:88:44	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:92:8	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:92:36	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:92:65	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:92:107	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:94:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:94:85	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:14	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:26	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:50	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:74	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:86	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:96	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:104:34	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:104:61	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:104:83	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/cases.ts:104:96	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/node-tests/cases.ts:8:9	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/node-tests/cases.ts:14:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/node-tests/cases.ts:15:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/node-tests/cases.ts:16:14	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/node-tests/cases.ts:18:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:3:25	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:8:27	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:14:2	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:15:7	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:16:13	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:17:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:18:13	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:19:8	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:20:19	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:21:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:22:2	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:23:20	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:23:57	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:24:6	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:24:44	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:25:10	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:26:6	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:27:6	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:28:24	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:29:30	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:30:2	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:31:8	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:31:55	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:3:23	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:7:16	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:8:15	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:14:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:14:41	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:14:68	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:15:17	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:15:47	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:15:85	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:16:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:16:43	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:16:67	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:18:23	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:18:56	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:19:25	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:20:31	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:20:70	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:21:25	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:22:22	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:22:70	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:22:91	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:23:20	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:23:67	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:24:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:26:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:28:1	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:30:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:32:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:33:12	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:34:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:35:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.

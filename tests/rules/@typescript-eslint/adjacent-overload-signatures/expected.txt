@@ -29,3 +29,9 @@ tests/rules/@typescript-eslint/adjacent-overload-signatures/cases.ts:137:3	@type
 tests/rules/@typescript-eslint/adjacent-overload-signatures/cases.ts:144:3	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All foo signatures should be adjacent.
 tests/rules/@typescript-eslint/adjacent-overload-signatures/cases.ts:148:5	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All baz signatures should be adjacent.
 tests/rules/@typescript-eslint/adjacent-overload-signatures/cases.ts:161:3	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All foo signatures should be adjacent.
+tests/rules/@typescript-eslint/adjacent-overload-signatures/ignore-accessors/cases.ts:9:3	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All method signatures should be adjacent.
+tests/rules/@typescript-eslint/adjacent-overload-signatures/ignore-accessors/cases.ts:18:3	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All b signatures should be adjacent.
+tests/rules/@typescript-eslint/adjacent-overload-signatures/ignore-accessors/cases.ts:21:3	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All a signatures should be adjacent.
+tests/rules/@typescript-eslint/adjacent-overload-signatures/ignore-accessors/cases.ts:23:86	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All c signatures should be adjacent.
+tests/rules/@typescript-eslint/adjacent-overload-signatures/svelte/cases.svelte:11:5	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All m signatures should be adjacent.
+tests/rules/@typescript-eslint/adjacent-overload-signatures/svelte/cases.svelte:16:5	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All h signatures should be adjacent.

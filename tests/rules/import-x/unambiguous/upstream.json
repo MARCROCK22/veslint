@@ -1,4 +1,4 @@
-{"rule": "import-x/unambiguous", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/unambiguous.spec.ts"],
+{"rule": "import-x/unambiguous", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/unambiguous.spec.ts"],
 "messages": {"module":"This module could be parsed as a valid script."},
 "cases": [
 {"id":"import-x/unambiguous/v0","kind":"valid","code":"function x() {}","file":"repo/file.ts","tsconfig":null,"parserOptions":{"sourceType":"commonjs"}},

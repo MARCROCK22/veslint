@@ -2,11 +2,11 @@ module rules
 
 import time
 
-// Port of the `vue/no-deprecated-functional-template` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-deprecated-functional-template` rule of eslint-plugin-vue 10.14.0 (no
 // options): a `functional` attribute on the `<template>` of the file.
 
 const vue_no_deprecated_functional_template_messages = {
-	'unexpected': 'The `functional` template are deprecated.'
+	'unexpected': 'The `functional` template is deprecated.'
 }
 
 fn (mut c Checker) lint_vue_no_deprecated_functional_template(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {

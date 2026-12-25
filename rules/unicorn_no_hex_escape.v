@@ -1,6 +1,6 @@
 module rules
 
-// `unicorn/no-hex-escape` of eslint-plugin-unicorn 79.0.0: a deprecated rule, "Replaced by
+// `unicorn/no-hex-escape` of eslint-plugin-unicorn 81.0.2: a deprecated rule, "Replaced by
 // `unicorn/prefer-literal-ascii` and `unicorn/prefer-unicode-code-point-escapes`, which cover more
 // cases." (rules/utils/create-deprecated-rules.js), which reports nothing (`create: () => ({})`).
 

@@ -1,0 +1,1 @@
+["^[\\p{Ll}\\p{Lu}$]+$", {"properties": true}]

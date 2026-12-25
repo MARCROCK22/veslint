@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { children, has_child_kind, named_children, node_field, node_kind, node_parent, nodes_of_kinds, position_of }
 
-// Port of the `strict-void-return` rule of typescript-eslint 8.72.2, with its `allowReturnAny`
+// Port of the `strict-void-return` rule of typescript-eslint 8.77.0, with its `allowReturnAny`
 // option and its suggestions.
 
 const svr_messages = {
@@ -134,6 +134,9 @@ fn (mut c Checker) lint_strict_void_return(root C.vt_node, abs_path string, mut 
 				}
 			}
 			'object' {
+				if is_import_attributes(node) {
+					continue
+				}
 				for property in named_children(node) {
 					match node_kind(property) {
 						'pair' {
@@ -182,8 +185,8 @@ fn (mut c Checker) lint_strict_void_return(root C.vt_node, abs_path string, mut 
 					name := node_field(member, 'name') or { continue }
 					match node_kind(member) {
 						'method_definition' {
-							// A constructor has no name in TypeScript.
-							if c.pfa_is_constructor(member) {
+							// A constructor has no name in TypeScript, for which a static one is a constructor too.
+							if c.svr_is_ts_constructor(member) {
 								continue
 							}
 							members << SvrMember{
@@ -602,7 +605,7 @@ fn (mut c Checker) svr_wrap_in_async_iife_fixes(function C.vt_node, body C.vt_no
 		fixes << fix_insert_at(c.es_end(function), ')()')
 	} else {
 		fixes << fix_insert_before(body, '{ (async () => ')
-		fixes << fix_insert_after(body, ')(); }')
+		fixes << fix_insert_at(c.es_end(body), ')(); }')
 	}
 	return fixes
 }
@@ -664,5 +667,21 @@ fn svr_walk_statements(body []C.vt_node, mut out []C.vt_node) {
 				out << statement
 			}
 		}
+	}
+}
+
+// svr_is_ts_constructor: TypeScript parses the member as a constructor (parseConstructorName):
+// it is named `constructor` or `'constructor'`, with any modifiers.
+fn (c &Checker) svr_is_ts_constructor(member C.vt_node) bool {
+	for token in ['get', 'set', '*'] {
+		if has_child_kind(member, token) {
+			return false
+		}
+	}
+	name := node_field(member, 'name') or { return false }
+	return match node_kind(name) {
+		'property_identifier' { c.identifier_name(name) == 'constructor' }
+		'string' { (c.literal_name(name) or { '' }) == 'constructor' }
+		else { false }
 	}
 }

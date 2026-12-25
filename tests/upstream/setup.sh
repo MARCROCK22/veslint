@@ -3,7 +3,7 @@
 # copy of tests/upstream/fixtures), with the node_modules its cases import: @types/node and
 # @types/react with their dependencies, from build/upstream/types/node_modules (see README.md), and
 # typescript and @typescript-eslint/{types,utils} of build/eval (TypeScript 6.0.3, typescript-eslint
-# 8.72.2). Exits with 2, naming what is missing, when one of them is not there.
+# 8.77.0). Exits with 2, naming what is missing, when one of them is not there.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 DIR=$1
@@ -34,6 +34,7 @@ ln -s "$EVAL/typescript" "$DIR/node_modules/typescript"
 for package in types utils; do
 	ln -s "$EVAL/@typescript-eslint/$package" "$DIR/node_modules/@typescript-eslint/$package"
 done
-# The file the cases of unicorn's tests with `allowDefaultProject` lint (no tsconfig.json has it: the
-# default project of the project service): it must exist for the program of veslint to have it.
+# The files the cases of unicorn's tests with `allowDefaultProject` lint (no tsconfig.json has them:
+# the default project of the project service): they must exist for the program of veslint to have them.
 : > "$DIR/default-project.ts"
+: > "$DIR/default-project.tsx"

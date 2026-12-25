@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/prefer-export-from` rule of eslint-plugin-unicorn 79.0.0 (option
+// Port of the `unicorn/prefer-export-from` rule of eslint-plugin-unicorn 81.0.2 (option
 // `checkUsedVariables`), with its fix and its suggestion.
 
 const upef_messages = {
@@ -75,7 +75,9 @@ fn (mut c Checker) lint_unicorn_prefer_export_from(root C.vt_node, abs_path stri
 	for node in 0 .. t.nodes.len {
 		match t.typ(node) {
 			.import_declaration {
-				if (t.list(node, .specifiers) or { []int{} }).len > 0 {
+				// Direct re-exports evaluate their dependencies.
+				if (t.list(node, .specifiers) or { []int{} }).len > 0
+					&& unc_module_request_phase(t, node) == 'evaluation' {
 					import_declarations << node
 				}
 			}
@@ -145,7 +147,7 @@ fn (mut c Checker) lint_unicorn_prefer_export_from(root C.vt_node, abs_path stri
 			&& variables.any(tree.variables[it.variable].references.len != it.exports.len) {
 			continue
 		}
-		should_use_suggestion := !check_used_variables
+		has_unused_import := !check_used_variables
 			&& variables.any(tree.variables[it.variable].references.len == 0)
 		for item in variables {
 			for exported in item.exports {
@@ -153,11 +155,12 @@ fn (mut c Checker) lint_unicorn_prefer_export_from(root C.vt_node, abs_path stri
 					continue
 				}
 				mut finding := Finding{
-					stmt:       c.es_tree_position(t, exported.node)
-					message_id: 'error'
-					data:       {
+					stmt:        c.es_tree_position(t, exported.node)
+					message_id:  'error'
+					data:        {
 						'exported': exported.text
 					}
+					fix_in_file: c.is_svelte()
 				}
 				// The fix removes the import and export declarations, a comment in them would be
 				// dropped.
@@ -169,10 +172,13 @@ fn (mut c Checker) lint_unicorn_prefer_export_from(root C.vt_node, abs_path stri
 				would_remove_comment := [item.imported.declaration, export_declaration].any(tokens.comments_inside(t.nodes[it].start,
 					t.nodes[it].end).len > 0)
 				if !would_remove_comment {
-					fixes := c.upef_fix(t, tree, tokens, item.imported, exported, export_declarations)
-					has_fix, fix := c.merge_fixes(fixes)!
+					fixes := c.upef_fix(t, tree, tokens, item.imported, exported, export_declarations) or {
+						[]Fix{}
+					}
+					has_fix, fix := c.upef_merge_fixes(t, fixes)!
 					if has_fix {
-						if !should_use_suggestion {
+						// A live re-export can expose a snapshot binding early in a module cycle.
+						if !has_unused_import && t.typ(exported.node) == .export_specifier {
 							finding = Finding{
 								...finding
 								has_fix: true
@@ -197,6 +203,25 @@ fn (mut c Checker) lint_unicorn_prefer_export_from(root C.vt_node, abs_path stri
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// upef_merge_fixes merges the fixes in the file: what goes at the end of the Program goes at the end of a
+// .svelte file, after its template.
+fn (c &Checker) upef_merge_fixes(t &estree.EsTree, fixes []Fix) !(bool, Fix) {
+	if !c.is_svelte() {
+		return c.merge_fixes(fixes)
+	}
+	doc := c.svelte.doc
+	program_end := t.nodes[t.root].end
+	mut moved := []Fix{cap: fixes.len}
+	for fix in fixes {
+		if fix.start == program_end && fix.end == program_end {
+			moved << fix_insert_at(doc.src.len, fix.text)
+		} else {
+			moved << svelte_move_fix(doc, fix) or { return false, Fix{} }
+		}
+	}
+	return merge_fixes_in(doc.src, moved)
 }
 
 // upef_specifier_name ports getSpecifierName.
@@ -282,6 +307,11 @@ fn (c &Checker) upef_imported(t &estree.EsTree, tree &ScopeTree, v int, specifie
 fn (mut c Checker) upef_exports(t &estree.EsTree, tree &ScopeTree, tokens &SourceTokens, imported UpefImported) []UpefExported {
 	mut exports := []UpefExported{}
 	for r in tree.variables[imported.variable].references {
+		// The reference svelte-eslint-parser adds to an exported variable has a copy of its
+		// identifier, which is in no export.
+		if tree.references[r].virtual {
+			continue
+		}
 		identifier := c.es_index_of(t, tree.references[r].identifier) or { continue }
 		exported := c.upef_exported(t, tree, tokens, identifier) or { continue }
 		// There is no substitution for `import * as foo from 'foo'; export default foo;`.
@@ -401,14 +431,9 @@ fn (c &Checker) upef_remove_import_or_export(t &estree.EsTree, tokens &SourceTok
 			return c.un_remove_specifier(t, tokens, node, false)
 		}
 		.export_default_declaration, .export_named_declaration {
-			needs := c.unb_needs_semicolon(t, tokens, tokens.before(t.nodes[node].start, false),
-				none)
 			return [
-				fix_replace_range(t.nodes[node].start, t.nodes[node].end, if needs {
-					';'
-				} else {
-					''
-				}),
+				fix_replace_range(t.nodes[node].start, t.nodes[node].end, c.unc_statement_separator(t,
+					tokens, node, node)),
 			]
 		}
 		else {
@@ -432,50 +457,64 @@ fn (c &Checker) upef_source_and_assertions(t &estree.EsTree, tokens &SourceToken
 	return ''
 }
 
-// upef_source_value is `declaration.source.value`.
-fn upef_source_value(t &estree.EsTree, declaration int) ?string {
-	source := t.node(declaration, .source)?
-	value := t.get(source, .value)
-	if value is string {
-		return value
+// upef_may_change_export_timing ports mayChangeExportTiming: with CommonJS emit, snapshot exports
+// assign at their original statement, after any intervening code.
+fn upef_may_change_export_timing(t &estree.EsTree, tokens &SourceTokens, imported UpefImported, exported UpefExported) bool {
+	if t.typ(exported.node) == .export_specifier {
+		return false
 	}
-	return none
+	after := tokens.after(t.nodes[imported.declaration].end, false) or { return true }
+	first := un_first_token(t, tokens, exported.node, 0) or { return true }
+	return after.start != first.start
 }
 
-// upef_fix ports the fix function of getFixFunction.
-fn (c &Checker) upef_fix(t &estree.EsTree, tree &ScopeTree, tokens &SourceTokens, imported UpefImported, exported UpefExported, export_declarations []int) []Fix {
-	source_value := upef_source_value(t, imported.declaration) or { return [] }
+// upef_fix ports getFixFunction, with `isTypeScript`: none when there is no fix.
+fn (c &Checker) upef_fix(t &estree.EsTree, tree &ScopeTree, tokens &SourceTokens, imported UpefImported, exported UpefExported, export_declarations []int) ?[]Fix {
+	import_declaration := imported.declaration
+	import_end := t.nodes[import_declaration].end
 	should_export_as_type := imported.is_type || exported.is_type
-	mut export_declaration := -1
-	if should_export_as_type {
-		// If a type export declaration already exists, reuse it, else use a value export
-		// declaration with an inline type specifier.
-		for declaration in export_declarations {
-			if upef_is_type_kind(t, declaration, .export_kind)
-				&& (upef_source_value(t, declaration) or { continue }) == source_value {
-				export_declaration = declaration
-				break
-			}
-		}
+	is_type_only_import := upef_is_type_kind(t, import_declaration, .import_kind)
+	is_namespace_import := imported.name.kind == .namespace
+	// A type-only namespace export has no inline form that preserves dependency evaluation.
+	if is_namespace_import && should_export_as_type && !is_type_only_import {
+		return none
 	}
-	if export_declaration < 0 {
-		for declaration in export_declarations {
-			if !upef_is_type_kind(t, declaration, .export_kind)
-				&& (upef_source_value(t, declaration) or { continue }) == source_value {
-				export_declaration = declaration
-				break
+	if !should_export_as_type && upef_may_change_export_timing(t, tokens, imported, exported) {
+		return none
+	}
+	can_remove_import := tree.variables[imported.variable].references.len == 1
+	// TypeScript can erase requests or emit them as require calls between executable statements.
+	keep_import_position := !is_type_only_import
+	replace_import := keep_import_position && can_remove_import
+		&& (t.list(import_declaration, .specifiers) or { []int{} }).len == 1
+	// A trailing comment can control the next line, so leave that boundary intact.
+	if keep_import_position && !replace_import
+		&& un_last_trailing_comment_on_same_line(t, tokens, import_end) != none {
+		return none
+	}
+	mut export_declaration := -1
+	if !keep_import_position {
+		// Prefer a type export declaration when reusing an existing declaration.
+		for as_type in [true, false] {
+			for declaration in export_declarations {
+				if export_declaration < 0
+					&& upef_is_type_kind(t, declaration, .export_kind) == as_type
+					&& unc_is_same_module_request(t, import_declaration, declaration) {
+					export_declaration = declaration
+				}
 			}
 		}
 	}
 	mut fixes := []Fix{}
-	program_end := t.nodes[t.root].end
-	if imported.name.kind == .namespace {
-		fixes << fix_insert_at(program_end, '${un_linebreak(c.src)}export ${if should_export_as_type {
-			'type '
-		} else {
-			''
-		}}* as ${exported.text} ${c.upef_source_and_assertions(t, tokens, imported.declaration)}')
+	mut added := '' // the specifiers of a new export declaration
+	if is_namespace_import {
+		added = '${if should_export_as_type { 'type ' } else { '' }}* as ${exported.text}'
 	} else {
+		is_type_only_export := if export_declaration >= 0 {
+			upef_is_type_kind(t, export_declaration, .export_kind)
+		} else {
+			is_type_only_import
+		}
 		mut specifier_text := if exported.name.same(imported.name) {
 			exported.text
 		} else {
@@ -483,8 +522,7 @@ fn (c &Checker) upef_fix(t &estree.EsTree, tree &ScopeTree, tokens &SourceTokens
 		}
 		// Add an inline type specifier if the value is a type and the export declaration is a
 		// value declaration.
-		if should_export_as_type && (export_declaration < 0
-			|| !upef_is_type_kind(t, export_declaration, .export_kind)) {
+		if should_export_as_type && !is_type_only_export {
 			specifier_text = 'type ${specifier_text}'
 		}
 		if export_declaration >= 0 {
@@ -502,11 +540,21 @@ fn (c &Checker) upef_fix(t &estree.EsTree, tree &ScopeTree, tokens &SourceTokens
 				}
 			}
 		} else {
-			fixes << fix_insert_at(program_end, '${un_linebreak(c.src)}export {${specifier_text}} ${c.upef_source_and_assertions(t, tokens, imported.declaration)}')
+			added = '${if is_type_only_export { 'type ' } else { '' }}{${specifier_text}}'
 		}
 	}
-	import_has_side_effects := exported.is_type && !imported.is_type
-	if tree.variables[imported.variable].references.len == 1 && !import_has_side_effects {
+	if added != '' {
+		text := 'export ${added} ${c.upef_source_and_assertions(t, tokens, import_declaration)}'
+		import_start := t.nodes[import_declaration].start
+		fixes << if replace_import {
+			fix_replace_range(import_start, import_end, text)
+		} else if keep_import_position {
+			fix_insert_at(import_end, un_linebreak(c.src) + c.un_line_indent(import_start) + text)
+		} else {
+			fix_insert_at(t.nodes[t.root].end, un_linebreak(c.src) + text)
+		}
+	}
+	if can_remove_import && !replace_import {
 		fixes << c.upef_remove_import_or_export(t, tokens, imported.node)
 	}
 	fixes << c.upef_remove_import_or_export(t, tokens, exported.node)

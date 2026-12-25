@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": "cjs-import", "next": "*"}, {"blankLine": "never", "prev": "cjs-import", "next": "cjs-import"}, {"blankLine": "always", "prev": "*", "next": "cjs-export"}, {"blankLine": "never", "prev": "cjs-export", "next": "cjs-export"}]

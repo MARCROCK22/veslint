@@ -1,4 +1,4 @@
-{"rule": "marcrock/no-newline-if-body-class-empty", "upstream": "@marcrock22/eslintcf 0.0.1 (MARCROCK22/eslintcf 0c25278)", "files": ["src/rules/__test__/noNewlineIfBodyClassEmptyRule.test.ts"],
+{"rule": "marcrock/no-newline-if-body-class-empty", "upstream": "@marcrock22/eslintcf v0.0.3", "files": ["src/rules/__test__/noNewlineIfBodyClassEmptyRule.test.ts"],
 "messages": {"noNewLine":"Empty body class should not have a newline."},
 "cases": [
 {"id":"no-newline-if-body-class-empty/v0","kind":"valid","code":"class Foo {}","file":"file.ts","tsconfig":null},

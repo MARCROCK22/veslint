@@ -400,17 +400,16 @@ func (c *VeslintConverter) statement(n *ast.Node, field uint16) {
 		block := s.CaseBlock
 		c.open(c.named(sSwitchBody), c.field(fBody), c.start(block))
 		for _, clause := range block.AsCaseBlock().Clauses.Nodes {
-			cc := clause.AsCaseOrDefaultClause()
 			if clause.Kind == ast.KindCaseClause {
 				c.open(c.named(sSwitchCase), 0, c.start(clause))
 				c.tok(0)
-				c.expressions(cc.Expression, c.field(fValue))
+				c.expressions(clause.AsCaseClause().Expression, c.field(fValue))
 			} else {
 				c.open(c.named(sSwitchDefault), 0, c.start(clause))
 				c.tok(0)
 			}
 			c.tok(0)
-			for _, st := range cc.Statements.Nodes {
+			for _, st := range clause.StatementList().Nodes {
 				c.statement(st, c.field(fBody))
 			}
 			c.closeHere()
@@ -549,7 +548,15 @@ func (c *VeslintConverter) declarationStatement(n *ast.Node, field uint16) {
 			break
 		}
 		inner = c.field(fDeclaration)
-		if isDefault && consumed < len(mods.Nodes) && mods.Nodes[consumed].Kind == ast.KindDefaultKeyword {
+		// `export @a default class {}`: the decorators before `default` are the export's too.
+		next := consumed
+		for next < len(mods.Nodes) && mods.Nodes[next].Kind == ast.KindDecorator {
+			next++
+		}
+		if isDefault && next < len(mods.Nodes) && mods.Nodes[next].Kind == ast.KindDefaultKeyword {
+			for ; consumed < next; consumed++ {
+				c.decorator(mods.Nodes[consumed], c.field(fDecorator))
+			}
 			c.tokNode(mods.Nodes[consumed], 0)
 			consumed++
 			if anonymousDefault(n) {
@@ -1141,9 +1148,24 @@ func (c *VeslintConverter) indexSignature(m *ast.Node, mods []*ast.Node) {
 	c.tok(0) // [
 	for _, p := range s.Parameters.Nodes {
 		pd := p.AsParameterDeclaration()
+		if pd.DotDotDotToken != nil || pd.Initializer != nil || pd.Name().Kind != ast.KindIdentifier {
+			// `[...rest]`: an error of TypeScript's checker, not of its parser. It is written as
+			// the parameter of a function.
+			c.parameter(p)
+			continue
+		}
 		c.identifier(pd.Name(), c.named(sIdentifier), c.field(fName))
+		if pd.QuestionToken != nil {
+			c.tokNode(pd.QuestionToken, 0)
+		}
+		// `[a, b]: T` too.
+		if pd.Type != nil {
+			c.tok(0)
+			c.typ(pd.Type, c.field(fIndexType))
+		}
+	}
+	if kind, _, _ := c.peek(); kind == ast.KindCommaToken {
 		c.tok(0)
-		c.typ(pd.Type, c.field(fIndexType))
 	}
 	c.tok(0) // ]
 	if s.Type != nil {
@@ -1260,7 +1282,8 @@ func (c *VeslintConverter) importDeclaration(n *ast.Node, field uint16) {
 	c.tok(0)
 	if s.ImportClause != nil {
 		ic := s.ImportClause.AsImportClause()
-		if ic.IsTypeOnly() {
+		if ic.PhaseModifier != ast.KindUnknown {
+			// `type`, or `defer`: a leaf without a symbol, as the grammar has none for it.
 			c.tok(0)
 		}
 		c.openNext(c.named(sImportClause), 0)
@@ -1317,7 +1340,13 @@ func (c *VeslintConverter) importAttributes(n *ast.Node) {
 	a := n.AsImportAttributes()
 	c.open(c.named(sImportAttribute), 0, c.start(n))
 	c.tok(0) // with / assert
-	c.openNext(c.named(sObject), 0)
+	c.attributesObject(a, 0)
+	c.close(n.End())
+}
+
+// attributesObject writes the object of import attributes: `{ type: "json" }`.
+func (c *VeslintConverter) attributesObject(a *ast.ImportAttributes, field uint16) {
+	c.openNext(c.named(sObject), field)
 	c.tok(0)
 	for _, at := range a.Attributes.Nodes {
 		ia := at.AsImportAttribute()
@@ -1328,7 +1357,6 @@ func (c *VeslintConverter) importAttributes(n *ast.Node) {
 		c.close(at.End())
 	}
 	c.closeAfter(ast.KindCloseBraceToken)
-	c.close(n.End())
 }
 
 func (c *VeslintConverter) exportDeclaration(n *ast.Node, field uint16) {
@@ -1513,6 +1541,13 @@ func (c *VeslintConverter) expression(n *ast.Node, field uint16) {
 		c.open(c.named(sCallExpression), field, c.start(n))
 		if e.Expression.Kind == ast.KindImportKeyword {
 			c.open(c.named(sImport), c.field(fFunction), c.start(e.Expression))
+			c.tok(0)
+			c.close(e.Expression.End())
+		} else if e.Expression.Kind == ast.KindMetaProperty && e.Expression.AsMetaProperty().KeywordToken == ast.KindImportKeyword && e.Expression.Name().Text() == "defer" {
+			// `import.defer(…)`: an ImportExpression too, its `import` with the three tokens.
+			c.open(c.named(sImport), c.field(fFunction), c.start(e.Expression))
+			c.tok(0)
+			c.tok(0)
 			c.tok(0)
 			c.close(e.Expression.End())
 		} else {
@@ -2300,6 +2335,18 @@ func (c *VeslintConverter) importType(n *ast.Node, field uint16) {
 		c.entityAsExpression(lt.AsTypeReferenceNode().TypeName, 0)
 	} else {
 		c.typ(lt, 0)
+	}
+	if t.Attributes != nil {
+		// The options, `{ with: { type: "json" } }`: the AST only has the object of the attributes.
+		c.tok(0) // ,
+		c.openNext(c.named(sObject), 0)
+		c.tok(0)
+		c.openNext(c.named(sPair), 0)
+		c.tokAs(c.named(sPropertyIdentifier), c.field(fKey), VeslintNamed) // with / assert
+		c.tok(0)
+		c.attributesObject(t.Attributes.AsImportAttributes(), c.field(fValue))
+		c.closeHere()
+		c.closeAfter(ast.KindCloseBraceToken)
 	}
 	c.closeAfter(ast.KindCloseParenToken)
 	c.closeHere()

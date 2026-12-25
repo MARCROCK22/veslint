@@ -47,6 +47,9 @@ mut:
 	wrap_cache map[int]VueWrapCached
 	// The snippets each set of flags of the wrapper rules visits (vue_wrap_snippets).
 	wrap_snippets map[int][]VueWrapSnippet
+	// The VExpressionContainer of each snippet (vue_wrap_containers), built on first use.
+	wrap_containers     map[int]int
+	has_wrap_containers bool
 }
 
 // file_token_ends_of are the token ends of the file from those of its tree (TokenEnds): for a
@@ -92,10 +95,36 @@ fn (c &Checker) is_typescript_file() bool {
 
 // is_ts_script_kind: TypeScript reads the file as ScriptKind TS or TSX. A .vue file is of the
 // kind TypeScript gives an extra extension (Deferred) in the project service, and TS in the
-// programs typescript-eslint makes for `parserOptions.project`. So is a .svelte file (but the
-// first one the project service opens for a project, before its program has the others).
+// programs typescript-eslint makes for `parserOptions.project`. So is a .svelte file. The first file
+// the project service opens of a project, before its program has the others, is TS too: that is
+// the order of the files, which veslint only follows in a project of one file. Without a program
+// typescript-eslint parses any extension it does not know as TS or TSX.
 fn (c &Checker) is_ts_script_kind() bool {
-	return (!c.is_vue() && !c.is_svelte()) || c.project_programs
+	return (!c.is_vue() && !c.is_svelte()) || c.project_programs || c.project_of_one_file
+		|| !c.scope_setup.type_information
+}
+
+// is_typescript_source ports eslint-plugin-unicorn's isTypeScriptSource(node, context).
+fn (c &Checker) is_typescript_source() bool {
+	return c.is_typescript_file() || c.is_ts_script_kind()
+}
+
+// parser_line_starts are the lines the parser of the file counts for the `loc` of its nodes, tokens
+// and comments: those of vue-eslint-parser only end at a line feed, where sourceCode.lines also end at
+// CR, U+2028 and U+2029.
+fn (c &Checker) parser_line_starts(source string) offsets.LineStarts {
+	return if c.is_vue() { offsets.line_feed_starts(source) } else { offsets.line_starts(source) }
+}
+
+// parser_line_start is where `sourceCode.lines[loc.start.line - 1]` starts in the file, for the node or
+// token at a byte offset: its own line, but in a .vue file with a line that does not end at a line feed
+// before it (parser_line_starts), where it is an earlier one.
+fn (c &Checker) parser_line_start(offset int) int {
+	if !c.is_vue() {
+		return offsets.line_start_before(c.src, offset)
+	}
+	start := offsets.line_starts(c.src).start_of(c.vue.doc.loc(offset).line - 1)
+	return if start < 0 { c.src.len } else { start }
 }
 
 // parse_text is the text tree-sitter parsed: the masked script of a .vue file (same length as the
@@ -157,7 +186,12 @@ fn (mut c Checker) ts_spans(pairs []int) []int {
 	script := &c.vue.doc.script
 	mut bytes := []int{cap: pairs.len}
 	for i := 0; i + 1 < pairs.len; i += 2 {
-		start := script.file_to_synthetic(pairs[i], false)
+		mut start := script.file_to_synthetic(pairs[i], false)
+		if start < 0 && c.src[pairs[i]..].starts_with('export') {
+			// The synthetic code has the declarations a <script setup> exports without their
+			// `export`: TypeScript's node starts at what follows.
+			start = script.file_to_synthetic(pairs[i] + 'export'.len, false)
+		}
 		end := script.file_to_synthetic(c.tokens.last_end(pairs[i + 1]), true)
 		if start < 0 || end < 0 {
 			bytes << -1

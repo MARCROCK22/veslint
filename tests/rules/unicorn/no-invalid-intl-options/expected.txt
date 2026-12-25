@@ -1,0 +1,121 @@
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:14:32	unicorn/no-invalid-intl-options	unknown	`minimumFractionDigit` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:15:32	unicorn/no-invalid-intl-options	unknown	`minimumFractionDigit` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:16:33	unicorn/no-invalid-intl-options	unknown	`minimumFractionDigit` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:17:32	unicorn/no-invalid-intl-options	unknown	`currencydisplay` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:18:32	unicorn/no-invalid-intl-options	unknown	`styel` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:19:32	unicorn/no-invalid-intl-options	unknown	`styel` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:21:32	unicorn/no-invalid-intl-options	unknown	`minimumFractionDigit` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:22:43	unicorn/no-invalid-intl-options	unknown	`minimumFractionDigit` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:23:33	unicorn/no-invalid-intl-options	unknown	`minimumFractionDigit` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:24:32	unicorn/no-invalid-intl-options	unknown	`completelyDifferent` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:25:51	unicorn/no-invalid-intl-options	unknown	`minutes` is not a recognized Intl.DateTimeFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:25:71	unicorn/no-invalid-intl-options	unknown	`timeZoneNames` is not a recognized Intl.DateTimeFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:26:34	unicorn/no-invalid-intl-options	unknown	`háur` is not a recognized Intl.DateTimeFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:26:53	unicorn/no-invalid-intl-options	unknown	`héur` is not a recognized Intl.DateTimeFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:27:34	unicorn/no-invalid-intl-options	unknown	`hoursdisplay` is not a recognized Intl.DurationFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:27:56	unicorn/no-invalid-intl-options	unknown	`minute` is not a recognized Intl.DurationFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:30:32	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:31:51	unicorn/no-invalid-intl-options	invalid	`currency` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:32:47	unicorn/no-invalid-intl-options	invalid	`unit` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:34:32	unicorn/no-invalid-intl-options	invalid	`numberingSystem` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:35:32	unicorn/no-invalid-intl-options	invalid	`numberingSystem` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:36:32	unicorn/no-invalid-intl-options	invalid	`useGrouping` must be one of "min2", "auto", "always", "true", "false".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:40:32	unicorn/no-invalid-intl-options	invalid	`minimumIntegerDigits` must be a number between 1 and 21.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:40:57	unicorn/no-invalid-intl-options	invalid	`minimumFractionDigits` must be a number between 0 and 100.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:42:32	unicorn/no-invalid-intl-options	invalid	`minimumIntegerDigits` must be a number between 1 and 21.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:43:32	unicorn/no-invalid-intl-options	invalid	`minimumIntegerDigits` must be a number between 1 and 21.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:43:78	unicorn/no-invalid-intl-options	invalid	`style` must be convertible to a string.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:45:32	unicorn/no-invalid-intl-options	invalid	`roundingIncrement` must be one of 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:48:32	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:51:58	unicorn/no-invalid-intl-options	conflicting	`maximumFractionDigits` must be greater than or equal to `minimumFractionDigits`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:52:61	unicorn/no-invalid-intl-options	conflicting	`maximumSignificantDigits` must be greater than or equal to `minimumSignificantDigits`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:53:61	unicorn/no-invalid-intl-options	ignored	`maximumFractionDigits` is ignored when significant-digit rounding takes precedence.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:53:87	unicorn/no-invalid-intl-options	ignored	`minimumFractionDigits` is ignored when significant-digit rounding takes precedence.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:57:32	unicorn/no-invalid-intl-options	conflicting	`roundingIncrement` requires equal `minimumFractionDigits` and `maximumFractionDigits`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:58:32	unicorn/no-invalid-intl-options	conflicting	`roundingIncrement` cannot be combined with significant-digit rounding.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:59:32	unicorn/no-invalid-intl-options	conflicting	`roundingIncrement` requires `roundingPriority` to be "auto".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:60:32	unicorn/no-invalid-intl-options	conflicting	`roundingIncrement` requires fraction-digit rounding instead of the default compact rounding.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:62:32	unicorn/no-invalid-intl-options	ignored	`compactDisplay` is ignored unless `notation` is "compact".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:64:31	unicorn/no-invalid-intl-options	invalid	`type` must be one of "cardinal", "ordinal".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:64:82	unicorn/no-invalid-intl-options	conflicting	`maximumFractionDigits` must be greater than or equal to `minimumFractionDigits`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:67:32	unicorn/no-invalid-intl-options	required	The `currency` option is required when `style` is "currency".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:68:32	unicorn/no-invalid-intl-options	required	The `unit` option is required when `style` is "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:68:47	unicorn/no-invalid-intl-options	ignored	`currency` is ignored unless `style` is "currency".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:69:32	unicorn/no-invalid-intl-options	ignored	`currencyDisplay` is ignored unless `style` is "currency".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:69:57	unicorn/no-invalid-intl-options	ignored	`unitDisplay` is ignored unless `style` is "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:71:31	unicorn/no-invalid-intl-options	required	The `type` option is required for Intl.DisplayNames.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:72:48	unicorn/no-invalid-intl-options	ignored	`languageDisplay` is ignored unless `type` is "language".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:73:32	unicorn/no-invalid-intl-options	required	The `type` option is required for Intl.DisplayNames.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:76:53	unicorn/no-invalid-intl-options	conflicting	`weekday` cannot be combined with `dateStyle`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:76:70	unicorn/no-invalid-intl-options	ignored	`formatMatcher` is ignored when `dateStyle` or `timeStyle` is used.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:77:75	unicorn/no-invalid-intl-options	conflicting	`hour` cannot be combined with `timeStyle`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:78:49	unicorn/no-invalid-intl-options	ignored	`hourCycle` is ignored when `hour12` is provided.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:79:53	unicorn/no-invalid-intl-options	invalid	`hourCycle` must be one of "h11", "h12", "h23", "h24".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:80:34	unicorn/no-invalid-intl-options	invalid	`fractionalSecondDigits` must be a number between 1 and 3.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:80:94	unicorn/no-invalid-intl-options	invalid	`calendar` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:81:34	unicorn/no-invalid-intl-options	conflicting	`timeStyle` cannot be used with `toLocaleDateString()`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:82:34	unicorn/no-invalid-intl-options	conflicting	`dateStyle` cannot be used with `toLocaleTimeString()`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:84:34	unicorn/no-invalid-intl-options	invalid	`month` must be one of "numeric", "2-digit", "long", "short", "narrow".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:85:40	unicorn/no-invalid-intl-options	conflicting	`timeStyle` cannot be used with `toLocaleDateString()`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:86:42	unicorn/no-invalid-intl-options	conflicting	`timeStyle` cannot be used with `toLocaleDateString()`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:87:43	unicorn/no-invalid-intl-options	conflicting	`timeStyle` cannot be used with `toLocaleDateString()`.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:90:52	unicorn/no-invalid-intl-options	conflicting	`minutes` must continue the preceding numeric or fractional unit style.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:91:59	unicorn/no-invalid-intl-options	conflicting	`microseconds` must continue the preceding numeric or fractional unit style.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:92:52	unicorn/no-invalid-intl-options	conflicting	`minutes` must continue the preceding numeric or fractional unit style.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:93:52	unicorn/no-invalid-intl-options	conflicting	`millisecondsDisplay` cannot be "always" for a fractional unit.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:95:34	unicorn/no-invalid-intl-options	invalid	`years` must be one of "long", "short", "narrow".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:95:59	unicorn/no-invalid-intl-options	invalid	`fractionalDigits` must be a number between 0 and 9.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:98:28	unicorn/no-invalid-intl-options	invalid	`sensitivity` must be one of "base", "accent", "case", "variant".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:99:30	unicorn/no-invalid-intl-options	invalid	`type` must be one of "conjunction", "disjunction", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:100:38	unicorn/no-invalid-intl-options	invalid	`numeric` must be one of "always", "auto".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:101:29	unicorn/no-invalid-intl-options	invalid	`granularity` must be one of "grapheme", "word", "sentence".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:102:24	unicorn/no-invalid-intl-options	invalid	`language` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:102:42	unicorn/no-invalid-intl-options	invalid	`script` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:102:57	unicorn/no-invalid-intl-options	invalid	`region` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:102:71	unicorn/no-invalid-intl-options	invalid	`variants` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:103:71	unicorn/no-invalid-intl-options	invalid	`variants` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:104:24	unicorn/no-invalid-intl-options	invalid	`firstDayOfWeek` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:104:45	unicorn/no-invalid-intl-options	unknown	`localeMatcher` is not a recognized Intl.Locale option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:107:28	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:108:30	unicorn/no-invalid-intl-options	invalid	`dateStyle` must be one of "full", "long", "medium", "short".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:109:24	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:110:27	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:111:25	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:112:26	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:113:27	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:114:29	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:115:47	unicorn/no-invalid-intl-options	unknown	`usage` is not a recognized Intl.Collator.supportedLocalesOf option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:116:27	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:117:47	unicorn/no-invalid-intl-options	invalid	`localeMatcher` must be one of "lookup", "best fit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:118:47	unicorn/no-invalid-intl-options	unknown	`style` is not a recognized Intl.NumberFormat.supportedLocalesOf option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:120:39	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:123:27	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:126:32	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:127:35	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:128:31	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:129:29	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:130:31	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:131:42	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:135:35	unicorn/no-invalid-intl-options	invalid	`sensitivity` must be one of "base", "accent", "case", "variant".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:137:36	unicorn/no-invalid-intl-options	unknown	`numerics` is not a recognized String.localeCompare option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:138:43	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:141:39	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:142:41	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:143:32	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:144:38	unicorn/no-invalid-intl-options	invalid	`usage` must be one of "sort", "search".
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:156:33	unicorn/no-invalid-intl-options	unknown	`__proto__` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/cases.ts:158:33	unicorn/no-invalid-intl-options	invalid	`style` must be one of "decimal", "percent", "currency", "unit".
+tests/rules/unicorn/no-invalid-intl-options/crlf/cases.ts:2:2	unicorn/no-invalid-intl-options	unknown	`styel` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/crlf/cases.ts:3:2	unicorn/no-invalid-intl-options	unknown	`é` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/linter/cases.ts:1:30	unicorn/no-invalid-intl-options	required	The `currency` option is required when `style` is "currency".
+tests/rules/unicorn/no-invalid-intl-options/linter/cases.ts:2:50	unicorn/no-invalid-intl-options	conflicting	`seconds` must continue the preceding numeric or fractional unit style.
+tests/rules/unicorn/no-invalid-intl-options/linter/cases.ts:3:24	unicorn/no-invalid-intl-options	invalid	`variants` must be a well-formed identifier.
+tests/rules/unicorn/no-invalid-intl-options/svelte/cases.svelte:3:54	unicorn/no-invalid-intl-options	unknown	`styel` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/svelte/cases.svelte:7:44	unicorn/no-invalid-intl-options	required	The `type` option is required for Intl.DisplayNames.
+tests/rules/unicorn/no-invalid-intl-options/svelte/cases.svelte:8:45	unicorn/no-invalid-intl-options	conflicting	`maximumFractionDigits` must be greater than or equal to `minimumFractionDigits`.
+tests/rules/unicorn/no-invalid-intl-options/svelte/cases.svelte:11:34	unicorn/no-invalid-intl-options	unknown	`styel` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/svelte/cases.svelte:12:48	unicorn/no-invalid-intl-options	conflicting	`timeStyle` cannot be used with `toLocaleDateString()`.
+tests/rules/unicorn/no-invalid-intl-options/vue/cases.vue:3:53	unicorn/no-invalid-intl-options	unknown	`styel` is not a recognized Intl.NumberFormat option.
+tests/rules/unicorn/no-invalid-intl-options/vue/cases.vue:4:59	unicorn/no-invalid-intl-options	conflicting	`timeStyle` cannot be used with `toLocaleDateString()`.
+tests/rules/unicorn/no-invalid-intl-options/vue/cases.vue:8:43	unicorn/no-invalid-intl-options	required	The `type` option is required for Intl.DisplayNames.
+tests/rules/unicorn/no-invalid-intl-options/vue/cases.vue:9:44	unicorn/no-invalid-intl-options	conflicting	`maximumFractionDigits` must be greater than or equal to `minimumFractionDigits`.

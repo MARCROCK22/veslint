@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-duplicate-attributes` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-duplicate-attributes` rule of eslint-plugin-vue 10.14.0 (options
 // `allowCoexistClass` and `allowCoexistStyle`, both true by default: a `class` and a `:class`, or a
 // `style` and a `:style`, may be on the same element).
 

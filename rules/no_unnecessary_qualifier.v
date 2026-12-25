@@ -4,7 +4,7 @@ import time
 import tsgo { SymbolResponse, handle_index, handle_kind, handle_path }
 import treesitter { Ident, children, has_child_kind, next_sibling, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `no-unnecessary-qualifier` rule of typescript-eslint 8.72.2 (it has no options),
+// Port of the `no-unnecessary-qualifier` rule of typescript-eslint 8.77.0 (it has no options),
 // with its fix.
 //
 // checker.getSymbolsInScope is not in the tsgo API, so getSymbolInScope
@@ -24,8 +24,8 @@ const nuq_messages = {
 	'unnecessaryQualifier': "Qualifier is unnecessary since '{{ name }}' is in scope."
 }
 
-// SyntaxKind and SymbolFlags of TypeScript 7.1.0-beta.
-const nuq_syntax_kind_module_declaration = u32(269)
+// SyntaxKind and SymbolFlags of TypeScript 7.1.2.
+const nuq_syntax_kind_module_declaration = u32(268)
 const nuq_symbol_flag_alias = u32(2097152)
 
 // NuqAccess is a MemberExpression (not computed) whose object is an entity name, or a
@@ -270,6 +270,11 @@ fn nuq_access(n C.vt_node) ?NuqAccess {
 			}
 		}
 		'nested_identifier' {
+			// The name of `namespace A.B.C {}`: TypeScript has a module in another, and no node for
+			// `A.B`; the module of a qualifier there is never one that is in scope.
+			if nuq_is_module_name(n) {
+				return none
+			}
 			return NuqAccess{
 				node:      n
 				qualifier: node_field(n, 'object')?
@@ -280,6 +285,20 @@ fn nuq_access(n C.vt_node) ?NuqAccess {
 			return none
 		}
 	}
+}
+
+// nuq_is_module_name: the nested_identifier is the name of a namespace declaration, or part of it.
+fn nuq_is_module_name(n C.vt_node) bool {
+	mut node := n
+	for _ in 0 .. max_expression_depth {
+		node = node_parent(node) or { return false }
+		match node_kind(node) {
+			'nested_identifier' {}
+			'internal_module', 'module' { return true }
+			else { return false }
+		}
+	}
+	return false
 }
 
 // nuq_in_import_type: a member_expression of the names after `import('…')` in a type, which
@@ -407,10 +426,10 @@ fn (mut c Checker) nuq_namespace_in_scope(symbol SymbolResponse, scope []string,
 	return !alias.is_null() && c.nuq_namespace_in_scope(alias, scope, depth + 1)!
 }
 
-// SyntaxKind and SymbolFlags of TypeScript 7.1.0-beta.
-const nuq_syntax_kind_source_file = u32(308)
-const nuq_syntax_kind_export_specifier = u32(283)
-const nuq_syntax_kind_namespace_export = u32(282)
+// SyntaxKind and SymbolFlags of TypeScript 7.1.2.
+const nuq_syntax_kind_source_file = u32(307)
+const nuq_syntax_kind_export_specifier = u32(282)
+const nuq_syntax_kind_namespace_export = u32(281)
 
 // SymbolFlags.ModuleMember: Variable | Function | Class | Interface | Enum | Module | TypeAlias |
 // Alias.

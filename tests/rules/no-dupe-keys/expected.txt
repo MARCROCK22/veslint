@@ -9,3 +9,4 @@ tests/rules/no-dupe-keys/cases.ts:11:21	no-dupe-keys	unexpected	Duplicate key 'm
 tests/rules/no-dupe-keys/cases.ts:12:16	no-dupe-keys	unexpected	Duplicate key 'v'.
 tests/rules/no-dupe-keys/cases.ts:13:23	no-dupe-keys	unexpected	Duplicate key 'k'.
 tests/rules/no-dupe-keys/cases.ts:14:23	no-dupe-keys	unexpected	Duplicate key 't'.
+tests/rules/no-dupe-keys/cases.ts:27:63	no-dupe-keys	unexpected	Duplicate key 'type'.

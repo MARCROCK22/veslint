@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/no-keyword-prefix` rule of eslint-plugin-unicorn 79.0.0, with its options
+// Port of the `unicorn/no-keyword-prefix` rule of eslint-plugin-unicorn 81.0.2, with its options
 // (`disallowedPrefixes`, `checkProperties`, `onlyCamelCase`).
 
 const unkp_messages = {
@@ -177,7 +177,11 @@ fn (c &Checker) unkp_identifier(t &estree.EsTree, node int, options &UnkpOptions
 	}
 	keyword := unkp_find_keyword_prefix(name, options)
 	parent_type := t.typ(parent)
-	effective_parent := if parent_type == .member_expression { t.nodes[parent].parent } else { parent }
+	effective_parent := if parent_type == .member_expression {
+		t.nodes[parent].parent
+	} else {
+		parent
+	}
 	allowed_parent := effective_parent >= 0
 		&& t.typ(effective_parent) in [.call_expression, .new_expression]
 	if parent_type == .member_expression {
@@ -205,7 +209,8 @@ fn (c &Checker) unkp_identifier(t &estree.EsTree, node int, options &UnkpOptions
 				r.report(c, t, node, k)
 			}
 		}
-	} else if parent_type in [.import_specifier, .import_namespace_specifier, .import_default_specifier] {
+	} else if parent_type in [.import_specifier, .import_namespace_specifier,
+		.import_default_specifier] {
 		// Only the local name of an import.
 		if k := keyword {
 			local := t.node(parent, .local) or { -1 }

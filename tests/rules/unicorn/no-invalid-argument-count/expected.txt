@@ -1,0 +1,82 @@
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:3:16	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:3:37	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:3:49	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:3:90	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:3:123	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:4:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:4:13	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:4:29	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:5:5	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 7 arguments, but got 8 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:5:39	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:5:62	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 3 arguments, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:5:76	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 3 arguments, but got 4 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:6:24	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, 2 arguments, 5 arguments, or 6 arguments, but got 4 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:6:84	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, 2 arguments, 5 arguments, or 6 arguments, but got at least 7 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:7:20	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got at least 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:7:48	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at least 1 argument, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:7:83	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:7:97	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:8:28	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:9:54	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:9:134	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:13:76	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:14:56	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:15:58	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:17:33	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:17:46	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:17:61	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:18:69	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:20:90	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:21:82	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:23:30	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:24:2	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:24:58	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:25:81	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 3 arguments, but got 4 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:27:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:27:5	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:27:16	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:27:28	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:28:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 2 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:28:15	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:28:39	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:28:50	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:28:73	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at least 1 argument, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:28:87	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/cases.ts:28:109	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 3 arguments, but got 4 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:2:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:2:16	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:2:41	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got at least 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:2:61	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:2:75	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:3:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:3:12	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:3:44	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:4:5	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument or 3 arguments, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:4:28	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument or 3 arguments, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:5:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at least 2 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:5:43	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:5:57	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:6:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:6:34	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:6:63	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 2 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:7:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument or 2 arguments, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:7:8	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument or 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:7:22	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:7:80	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:7:117	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:8:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 1 argument, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:9:17	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/options/cases.ts:9:30	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at least 2 arguments, but got 0 arguments.
+tests/rules/unicorn/no-invalid-argument-count/svelte/cases.svelte:3:3	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/svelte/cases.svelte:8:3	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/svelte/cases.svelte:8:13	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/svelte/cases.svelte:8:28	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/svelte/cases.svelte:11:11	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/svelte/cases.svelte:11:30	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/svelte/cases.svelte:11:41	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 3 arguments.
+tests/rules/unicorn/no-invalid-argument-count/svelte/cases.svelte:14:9	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/svelte/cases.svelte:14:55	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/vue/cases.vue:3:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/vue/cases.vue:7:1	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected 0 arguments, but got 1 argument.
+tests/rules/unicorn/no-invalid-argument-count/vue/cases.vue:7:11	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected at most 1 argument, but got 2 arguments.
+tests/rules/unicorn/no-invalid-argument-count/vue/cases.vue:7:26	unicorn/no-invalid-argument-count	no-invalid-argument-count	Expected between 1 and 2 arguments, but got 3 arguments.

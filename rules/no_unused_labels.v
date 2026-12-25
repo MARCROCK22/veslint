@@ -3,7 +3,7 @@ module rules
 import time
 import treesitter { node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `no-unused-labels` rule of ESLint 10.15.0, with its fix (it has no options).
+// Port of the `no-unused-labels` rule of ESLint 10.17.0, with its fix (it has no options).
 
 const nul_messages = {
 	'unused': "'{{name}}:' is defined but never used."
@@ -62,7 +62,8 @@ fn (mut c Checker) nul_is_fixable(root C.vt_node, node C.vt_node, label C.vt_nod
 	for node_kind(ancestor) == 'labeled_statement' {
 		ancestor = node_parent(ancestor) or { return true }
 	}
-	mut directive_place := node_kind(ancestor) == 'program'
+	// The statements of a .svelte file are in a SvelteScriptElement, not in the Program.
+	mut directive_place := node_kind(ancestor) == 'program' && !c.is_svelte()
 	if node_kind(ancestor) == 'statement_block' {
 		if parent := node_parent(ancestor) {
 			directive_place = node_kind(parent) in nul_function_kinds

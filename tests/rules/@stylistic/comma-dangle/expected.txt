@@ -75,6 +75,8 @@ tests/rules/@stylistic/comma-dangle/cases.ts:66:32	@stylistic/comma-dangle	unexp
 tests/rules/@stylistic/comma-dangle/cases.ts:67:36	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.
 tests/rules/@stylistic/comma-dangle/cases.ts:69:43	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.
 tests/rules/@stylistic/comma-dangle/cases.ts:72:34	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.
+tests/rules/@stylistic/comma-dangle/cases.ts:80:87	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.
+tests/rules/@stylistic/comma-dangle/cases.ts:80:90	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.
 tests/rules/@stylistic/comma-dangle/only-multiline/cases.ts:2:23	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.
 tests/rules/@stylistic/comma-dangle/only-multiline/cases.ts:12:24	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.
 tests/rules/@stylistic/comma-dangle/only-multiline/cases.ts:16:19	@stylistic/comma-dangle	unexpected	Unexpected trailing comma.

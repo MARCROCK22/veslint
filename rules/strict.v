@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { named_children, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `strict` rule of ESLint 10.15.0.
+// Port of the `strict` rule of ESLint 10.17.0.
 
 const strict_messages = {
 	'function':               "Use the function form of 'use strict'."
@@ -56,7 +56,8 @@ fn (mut c Checker) lint_strict(root C.vt_node, abs_path string, mut stats Stats)
 		mode: mode
 	}
 	statements := strict_statements(root)
-	directives := c.strict_directives(statements)
+	// The Program of a .svelte file has its elements, not the statements of its scripts.
+	directives := if c.is_svelte() { []C.vt_node{} } else { c.strict_directives(statements) }
 	if mode == 'global' {
 		if statements.len > 0 && directives.len == 0 {
 			st.findings << Finding{

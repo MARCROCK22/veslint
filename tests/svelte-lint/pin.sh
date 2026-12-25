@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pin.sh: pins what ESLint 10.15.0 + svelte-eslint-parser 1.10.1 + typescript-eslint 8.72.2 give for
+# pin.sh: pins what ESLint 10.17.0 + svelte-eslint-parser 1.13.0 + typescript-eslint 8.77.0 give for
 # the .svelte files of tests/svelte-lint/fixtures (their project: tsconfig.json, env.d.ts, util.ts), which
 # the "Svelte files" section of tests/run.sh compares veslint with:
 #   - rules.json: the rules (every rule veslint has when it is pinned), with their default options;

@@ -1,0 +1,335 @@
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:2:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line	fix	46	50	\ntext\n	end	2	27
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:3:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	80	90	\n<b>one</b>	end	3	33
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:3:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	`one` must be placed on a new line	fix	83	86	\none\n	end	3	29
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:3:33	@stylistic/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line	fix	90	95	\n{' '}\ntwo\n{' '}	end	3	38
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:3:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	95	98	\n{3}\n	end	3	41
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line	fix	142	147	\n<i />	end	6	15
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	157	164	\n{' '}\n<App />	end	7	17
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line	fix	164	174	\n{' '}\nmore\n	end	8	5
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	178	181	\n{' '}\n{2}	end	8	12
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line	fix	198	208	\n{' '}\ntext\n	end	10	5
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:13:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line	fix	250	257	\n  text\n	end	14	7
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:15:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	285	288	\n{' '}\n{1}\n	end	15	24
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:16:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`a ` must be placed on a new line	fix	315	317	\na\n{' '}	end	16	25
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:16:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	317	320	\n{1}	end	16	28
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:16:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b ` must be placed on a new line	fix	320	323	\n{' '}\nb\n{' '}	end	16	31
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:16:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	323	326	\n{2}	end	16	34
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:16:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` c ` must be placed on a new line	fix	326	329	\n{' '}\nc\n{' '}\n	end	16	37
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:17:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	360	363	\n{' '}\n{1}	end	17	27
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:17:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{' '}` must be placed on a new line	fix	363	368	\n{' '}	end	17	32
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:17:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	368	371	\n{2}\n{' '}\n	end	17	35
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	407	410	\n{' '}\n{1}	end	19	8
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b  c ` must be placed on a new line	fix	410	417	\n{' '}\nb\n  c	end	20	5
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	417	420	\n{' '}\n{2}	end	20	8
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line	fix	426	436	\n{' '}\nd &nbsp;\n{' '}	end	21	16
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	436	443	\n<App />	end	21	23
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line	fix	443	447	\n{' '}\n𝒜\n{' '}	end	21	27
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line	fix	447	454	\n<a:b />	end	21	34
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e` must be placed on a new line	fix	454	457	\n{' '}\ne\n	end	22	1
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:25:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	494	497	\n{1}	end	25	5
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:26:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	500	503	{2}\n	end	26	6
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	536	543	<App />\n{' '}\n	end	28	10
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line	fix	574	589	\n{/* comment */}	end	29	38
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	590	607	\n{' '}\n<App\n    foo\n  />	end	31	5
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text` must be placed on a new line	fix	607	613	\n{' '}\ntext\n	end	32	1
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:34:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	649	655	\n{' '}\ntext\n{' '}	end	34	12
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:34:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	655	658	\n{2}	end	34	15
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:36:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	689	692	\n{1}	end	36	26
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:36:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	692	698	\n{' '}\ntext\n{' '}	end	36	32
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:36:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	698	701	\n{2}	end	36	35
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:39:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	738	744	\n{' '}\ntext\n{' '}	end	39	12
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:39:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	744	747	\n{2}\n	end	39	15
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:40:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	777	780	\n{1}\n	end	40	26
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:41:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<a.b.c />` must be placed on a new line	fix	810	819	\n<a.b.c />\n	end	41	32
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:42:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<></>` must be placed on a new line	fix	849	854	\n<></>\n	end	42	28
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>  a</>` must be placed on a new line	fix	884	893	\n<>\n  a</>\n	end	44	7
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:43:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  a` must be placed on a new line	fix	886	890	\n  a\n	end	44	4
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:45:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	924	927	\n{' '}\n{1}\n{' '}\n	end	45	27
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:50:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	975	978	\n{' '}\n{2}	end	50	11
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:50:11	@stylistic/jsx-one-expression-per-line	moveToNewLine	`   text   ` must be placed on a new line	fix	978	988	\n{' '}\ntext\n{' '}	end	50	21
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:50:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	988	991	\n{3}	end	50	24
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:53:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text  ` must be placed on a new line	fix	1023	1030	\ntext\n	end	54	3
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:54:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line	fix	1033	1038	\ntext\n	end	55	5
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:56:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\ttext\t` must be placed on a new line	fix	1068	1074	\n\ttext\t	end	56	29
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:56:29	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1074	1077	\n{1}\n{' '}\n	end	56	32
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:57:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	1108	1123	\n<App>text</App>	end	57	38
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:57:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line	fix	1113	1117	\ntext\n	end	57	32
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:57:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	1124	1142	\n{' '}\n<App>{'x'} y</App>\n	end	57	57
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:57:44	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{'x'}` must be placed on a new line	fix	1129	1134	\n{'x'}	end	57	49
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:57:49	@stylistic/jsx-one-expression-per-line	moveToNewLine	` y` must be placed on a new line	fix	1134	1136	\n{' '}\ny\n	end	57	51
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:58:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line	fix	1172	1179	\n  text\n	end	59	7
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:60:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  1}` must be placed on a new line	fix	1209	1216	\n{\n  1\n}	end	62	2
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:62:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	1216	1222	\n{' '}\ntext\n{' '}	end	62	8
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:62:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  2}` must be placed on a new line	fix	1222	1229	\n{\n  2\n}\n	end	64	2
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:65:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`The params are ` must be placed on a new line	fix	1259	1274	\nThe params are\n{' '}	end	65	38
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:65:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1274	1277	\n{1}\n	end	65	41
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:68:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1329	1332	\n{1}\n	end	68	9
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:69:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`before ` must be placed on a new line	fix	1363	1370	\nbefore\n{' '}	end	69	31
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:69:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1370	1375	\n<b />	end	69	36
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:69:36	@stylistic/jsx-one-expression-per-line	moveToNewLine	` after` must be placed on a new line	fix	1375	1381	\n{' '}\nafter\n	end	69	42
+tests/rules/@stylistic/jsx-one-expression-per-line/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1425	1430	\n<b />	end	72	11
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:3:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	80	90	\n<b>one</b>	end	3	33
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:3:33	@stylistic/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line	fix	90	95	\n{' '}\ntwo\n{' '}	end	3	38
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:3:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	95	98	\n{3}\n	end	3	41
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line	fix	142	147	\n<i />	end	6	15
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	157	164	\n{' '}\n<App />	end	7	17
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line	fix	164	174	\n{' '}\nmore\n	end	8	5
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	178	181	\n{' '}\n{2}	end	8	12
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line	fix	198	208	\n{' '}\ntext\n	end	10	5
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:13:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line	fix	250	257	\n  text\n	end	14	7
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:15:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	285	288	\n{' '}\n{1}\n	end	15	24
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:16:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`a ` must be placed on a new line	fix	315	317	\na\n{' '}	end	16	25
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:16:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	317	320	\n{1}	end	16	28
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:16:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b ` must be placed on a new line	fix	320	323	\n{' '}\nb\n{' '}	end	16	31
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:16:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	323	326	\n{2}	end	16	34
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:16:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` c ` must be placed on a new line	fix	326	329	\n{' '}\nc\n{' '}\n	end	16	37
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:17:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	360	363	\n{' '}\n{1}	end	17	27
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:17:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{' '}` must be placed on a new line	fix	363	368	\n{' '}	end	17	32
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:17:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	368	371	\n{2}\n{' '}\n	end	17	35
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	407	410	\n{' '}\n{1}	end	19	8
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b  c ` must be placed on a new line	fix	410	417	\n{' '}\nb\n  c	end	20	5
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	417	420	\n{' '}\n{2}	end	20	8
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line	fix	426	436	\n{' '}\nd &nbsp;\n{' '}	end	21	16
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	436	443	\n<App />	end	21	23
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line	fix	443	447	\n{' '}\n𝒜\n{' '}	end	21	27
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line	fix	447	454	\n<a:b />	end	21	34
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e` must be placed on a new line	fix	454	457	\n{' '}\ne\n	end	22	1
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:25:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	494	497	\n{1}	end	25	5
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:26:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	500	503	{2}\n	end	26	6
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	536	543	<App />\n{' '}\n	end	28	10
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line	fix	574	589	\n{/* comment */}	end	29	38
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	590	607	\n{' '}\n<App\n    foo\n  />	end	31	5
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text` must be placed on a new line	fix	607	613	\n{' '}\ntext\n	end	32	1
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:34:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	649	655	\n{' '}\ntext\n{' '}	end	34	12
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:34:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	655	658	\n{2}	end	34	15
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:36:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	689	692	\n{1}	end	36	26
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:36:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	692	698	\n{' '}\ntext\n{' '}	end	36	32
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:36:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	698	701	\n{2}	end	36	35
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:39:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	738	744	\n{' '}\ntext\n{' '}	end	39	12
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:39:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	744	747	\n{2}\n	end	39	15
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>  a</>` must be placed on a new line	fix	884	893	\n<>\n  a</>\n	end	44	7
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:43:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  a` must be placed on a new line	fix	886	890	\n  a\n	end	44	4
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:45:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	924	927	\n{' '}\n{1}\n{' '}\n	end	45	27
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:50:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	975	978	\n{' '}\n{2}	end	50	11
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:50:11	@stylistic/jsx-one-expression-per-line	moveToNewLine	`   text   ` must be placed on a new line	fix	978	988	\n{' '}\ntext\n{' '}	end	50	21
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:50:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	988	991	\n{3}	end	50	24
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:53:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text  ` must be placed on a new line	fix	1023	1030	\ntext\n	end	54	3
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:54:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line	fix	1033	1038	\ntext\n	end	55	5
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:56:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\ttext\t` must be placed on a new line	fix	1068	1074	\n\ttext\t	end	56	29
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:56:29	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1074	1077	\n{1}\n{' '}\n	end	56	32
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:57:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	1108	1123	\n<App>text</App>	end	57	38
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:57:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	1124	1142	\n{' '}\n<App>{'x'} y</App>\n	end	57	57
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:57:44	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{'x'}` must be placed on a new line	fix	1129	1134	\n{'x'}	end	57	49
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:57:49	@stylistic/jsx-one-expression-per-line	moveToNewLine	` y` must be placed on a new line	fix	1134	1136	\n{' '}\ny\n	end	57	51
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:58:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line	fix	1172	1179	\n  text\n	end	59	7
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:60:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  1}` must be placed on a new line	fix	1209	1216	\n{\n  1\n}	end	62	2
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:62:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	1216	1222	\n{' '}\ntext\n{' '}	end	62	8
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:62:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  2}` must be placed on a new line	fix	1222	1229	\n{\n  2\n}\n	end	64	2
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:65:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`The params are ` must be placed on a new line	fix	1259	1274	\nThe params are\n{' '}	end	65	38
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:65:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1274	1277	\n{1}\n	end	65	41
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:68:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1329	1332	\n{1}\n	end	68	9
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:69:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`before ` must be placed on a new line	fix	1363	1370	\nbefore\n{' '}	end	69	31
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:69:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1370	1375	\n<b />	end	69	36
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:69:36	@stylistic/jsx-one-expression-per-line	moveToNewLine	` after` must be placed on a new line	fix	1375	1381	\n{' '}\nafter\n	end	69	42
+tests/rules/@stylistic/jsx-one-expression-per-line/child/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1425	1430	\n<b />	end	72	11
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:2:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line	fix	47	51	\ntext\n	end	2	27
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:3:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	82	92	\n<b>one</b>	end	3	33
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:3:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	`one` must be placed on a new line	fix	85	88	\none\n	end	3	29
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:3:33	@stylistic/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line	fix	92	97	\n{' '}\ntwo\n{' '}	end	3	38
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:3:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	97	100	\n{3}\n	end	3	41
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line	fix	147	152	\n<i />	end	6	15
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	163	170	\n{' '}\n<App />	end	7	17
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more\r    ` must be placed on a new line	fix	170	181	\n{' '}\nmore\r\n	end	8	5
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	185	188	\n{' '}\n{2}	end	8	12
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text\r    ` must be placed on a new line	fix	206	217	\n{' '}\ntext\r\n	end	10	5
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:13:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\r  text` must be placed on a new line	fix	262	270	\r\n  text\n	end	14	7
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:15:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	299	302	\n{' '}\n{1}\n	end	15	24
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:16:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`a ` must be placed on a new line	fix	330	332	\na\n{' '}	end	16	25
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:16:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	332	335	\n{1}	end	16	28
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:16:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b ` must be placed on a new line	fix	335	338	\n{' '}\nb\n{' '}	end	16	31
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:16:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	338	341	\n{2}	end	16	34
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:16:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` c ` must be placed on a new line	fix	341	344	\n{' '}\nc\n{' '}\n	end	16	37
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:17:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	376	379	\n{' '}\n{1}	end	17	27
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:17:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{' '}` must be placed on a new line	fix	379	384	\n{' '}	end	17	32
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:17:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	384	387	\n{2}\n{' '}\n	end	17	35
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	425	428	\n{' '}\n{1}	end	19	8
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b\r  c ` must be placed on a new line	fix	428	436	\n{' '}\nb\r\n  c	end	20	5
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	436	439	\n{' '}\n{2}	end	20	8
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line	fix	446	456	\n{' '}\nd &nbsp;\n{' '}	end	21	16
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	456	463	\n<App />	end	21	23
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line	fix	463	467	\n{' '}\n𝒜\n{' '}	end	21	27
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line	fix	467	474	\n<a:b />	end	21	34
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e\r` must be placed on a new line	fix	474	478	\n{' '}\ne\r\n	end	22	1
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:25:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	518	521	\n{1}	end	25	5
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:26:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	525	528	{2}\n	end	26	6
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	563	570	<App />\n{' '}\n	end	28	10
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line	fix	602	617	\n{/* comment */}	end	29	38
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	618	637	\n{' '}\n<App\r\n    foo\r\n  />	end	31	5
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text\r` must be placed on a new line	fix	637	644	\n{' '}\ntext\r\n	end	32	1
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:34:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	682	688	\n{' '}\ntext\n{' '}	end	34	12
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:34:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	688	691	\n{2}	end	34	15
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:36:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	724	727	\n{1}	end	36	26
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:36:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	727	733	\n{' '}\ntext\n{' '}	end	36	32
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:36:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	733	736	\n{2}	end	36	35
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:39:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	776	782	\n{' '}\ntext\n{' '}	end	39	12
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:39:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	782	785	\n{2}\n	end	39	15
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:40:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	816	819	\n{1}\n	end	40	26
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:41:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<a.b.c />` must be placed on a new line	fix	850	859	\n<a.b.c />\n	end	41	32
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:42:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<></>` must be placed on a new line	fix	890	895	\n<></>\n	end	42	28
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>\r  a</>` must be placed on a new line	fix	926	936	\n<>\r\n  a</>\n	end	44	7
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:43:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\r  a` must be placed on a new line	fix	928	933	\r\n  a\n	end	44	4
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:45:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	968	971	\n{' '}\n{1}\n{' '}\n	end	45	27
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:50:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	1024	1027	\n{' '}\n{2}	end	50	11
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:50:11	@stylistic/jsx-one-expression-per-line	moveToNewLine	`   text   ` must be placed on a new line	fix	1027	1037	\n{' '}\ntext\n{' '}	end	50	21
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:50:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	1037	1040	\n{3}	end	50	24
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:53:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text\r  ` must be placed on a new line	fix	1075	1083	\ntext\r\n	end	54	3
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:54:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\rtext` must be placed on a new line	fix	1086	1092	\r\ntext\n	end	55	5
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:56:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\ttext\t` must be placed on a new line	fix	1123	1129	\n\ttext\t	end	56	29
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:56:29	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1129	1132	\n{1}\n{' '}\n	end	56	32
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:57:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	1164	1179	\n<App>text</App>	end	57	38
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:57:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line	fix	1169	1173	\ntext\n	end	57	32
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:57:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	1180	1198	\n{' '}\n<App>{'x'} y</App>\n	end	57	57
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:57:44	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{'x'}` must be placed on a new line	fix	1185	1190	\n{'x'}	end	57	49
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:57:49	@stylistic/jsx-one-expression-per-line	moveToNewLine	` y` must be placed on a new line	fix	1190	1192	\n{' '}\ny\n	end	57	51
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:58:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\r  text` must be placed on a new line	fix	1229	1237	\r\n  text\n	end	59	7
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:60:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{\r  1\r}` must be placed on a new line	fix	1268	1277	\n{\r\n  1\r\n}	end	62	2
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:62:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	1277	1283	\n{' '}\ntext\n{' '}	end	62	8
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:62:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{\r  2\r}` must be placed on a new line	fix	1283	1292	\n{\r\n  2\r\n}\n	end	64	2
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:65:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`The params are ` must be placed on a new line	fix	1323	1338	\nThe params are\n{' '}	end	65	38
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:65:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1338	1341	\n{1}\n	end	65	41
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:68:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1396	1399	\n{1}\n	end	68	9
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:69:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`before ` must be placed on a new line	fix	1431	1438	\nbefore\n{' '}	end	69	31
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:69:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1438	1443	\n<b />	end	69	36
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:69:36	@stylistic/jsx-one-expression-per-line	moveToNewLine	` after` must be placed on a new line	fix	1443	1449	\n{' '}\nafter\n	end	69	42
+tests/rules/@stylistic/jsx-one-expression-per-line/crlf/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1496	1501	\n<b />	end	72	11
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:3:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	80	90	\n<b>one</b>	end	3	33
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:3:33	@stylistic/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line	fix	90	95	\n{' '}\ntwo\n{' '}	end	3	38
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:3:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	95	98	\n{3}\n	end	3	41
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line	fix	142	147	\n<i />	end	6	15
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	157	164	\n{' '}\n<App />	end	7	17
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line	fix	164	174	\n{' '}\nmore\n	end	8	5
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	178	181	\n{' '}\n{2}	end	8	12
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line	fix	198	208	\n{' '}\ntext\n	end	10	5
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	407	410	\n{' '}\n{1}	end	19	8
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b  c ` must be placed on a new line	fix	410	417	\n{' '}\nb\n  c	end	20	5
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	417	420	\n{' '}\n{2}	end	20	8
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line	fix	426	436	\n{' '}\nd &nbsp;\n{' '}	end	21	16
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	436	443	\n<App />	end	21	23
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line	fix	443	447	\n{' '}\n𝒜\n{' '}	end	21	27
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line	fix	447	454	\n<a:b />	end	21	34
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e` must be placed on a new line	fix	454	457	\n{' '}\ne\n	end	22	1
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	536	543	<App />\n{' '}\n	end	28	10
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line	fix	574	589	\n{/* comment */}	end	29	38
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	590	607	\n{' '}\n<App\n    foo\n  />	end	31	5
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text` must be placed on a new line	fix	607	613	\n{' '}\ntext\n	end	32	1
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:41:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<a.b.c />` must be placed on a new line	fix	810	819	\n<a.b.c />\n	end	41	32
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:42:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<></>` must be placed on a new line	fix	849	854	\n<></>\n	end	42	28
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>  a</>` must be placed on a new line	fix	884	893	\n<>\n  a</>\n	end	44	7
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:57:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	1108	1123	\n<App>text</App>	end	57	38
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:57:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	1124	1142	\n{' '}\n<App>{'x'} y</App>\n	end	57	57
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:69:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`before ` must be placed on a new line	fix	1363	1370	\nbefore\n{' '}	end	69	31
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:69:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1370	1375	\n<b />	end	69	36
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:69:36	@stylistic/jsx-one-expression-per-line	moveToNewLine	` after` must be placed on a new line	fix	1375	1381	\n{' '}\nafter\n	end	69	42
+tests/rules/@stylistic/jsx-one-expression-per-line/elements/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1425	1430	\n<b />	end	72	11
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line	fix	142	147	\n<i />	end	6	15
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	157	164	\n{' '}\n<App />	end	7	17
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line	fix	164	174	\n{' '}\nmore\n	end	8	5
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	178	181	\n{' '}\n{2}	end	8	12
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line	fix	198	208	\n{' '}\ntext\n	end	10	5
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:13:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line	fix	257	257	\n	end	14	7
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	407	410	\n{' '}\n{1}	end	19	8
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b  c ` must be placed on a new line	fix	410	417	\n{' '}\nb\n  c	end	20	5
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	417	420	\n{' '}\n{2}	end	20	8
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line	fix	426	436	\n{' '}\nd &nbsp;\n{' '}	end	21	16
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	436	443	\n<App />	end	21	23
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line	fix	443	447	\n{' '}\n𝒜\n{' '}	end	21	27
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line	fix	447	454	\n<a:b />	end	21	34
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e` must be placed on a new line	fix	454	457	\n{' '}\ne\n	end	22	1
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:25:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	494	497	\n{1}	end	25	5
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:26:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	500	503	{2}\n	end	26	6
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	543	543	\n	end	28	10
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line	fix	574	589	\n{/* comment */}	end	29	38
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	590	607	\n{' '}\n<App\n    foo\n  />	end	31	5
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text` must be placed on a new line	fix	607	613	\n{' '}\ntext\n	end	32	1
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:36:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	689	689	\n	end	36	26
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:39:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	747	747	\n	end	39	15
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>  a</>` must be placed on a new line	fix	884	893	\n<>\n  a</>\n	end	44	7
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:43:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  a` must be placed on a new line	fix	890	890	\n	end	44	4
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:50:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	975	978	\n{' '}\n{2}	end	50	11
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:50:11	@stylistic/jsx-one-expression-per-line	moveToNewLine	`   text   ` must be placed on a new line	fix	978	988	\n{' '}\ntext\n{' '}	end	50	21
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:50:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	988	991	\n{3}	end	50	24
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:53:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text  ` must be placed on a new line	fix	1023	1030	\ntext\n	end	54	3
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:54:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line	fix	1033	1038	\ntext\n	end	55	5
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:58:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line	fix	1179	1179	\n	end	59	7
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:60:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  1}` must be placed on a new line	fix	1209	1216	\n{\n  1\n}	end	62	2
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:62:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	1216	1222	\n{' '}\ntext\n{' '}	end	62	8
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:62:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  2}` must be placed on a new line	fix	1222	1229	\n{\n  2\n}\n	end	64	2
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:68:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1329	1332	\n{1}\n	end	68	9
+tests/rules/@stylistic/jsx-one-expression-per-line/line/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1425	1430	\n<b />	end	72	11
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:3:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	80	90	\n<b>one</b>	end	3	33
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:3:33	@stylistic/jsx-one-expression-per-line	moveToNewLine	` two ` must be placed on a new line	fix	90	95	\n{' '}\ntwo\n{' '}	end	3	38
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:3:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	95	98	\n{3}\n	end	3	41
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:6:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`i` must be placed on a new line	fix	142	147	\n<i />	end	6	15
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:7:10	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	157	164	\n{' '}\n<App />	end	7	17
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:7:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` more    ` must be placed on a new line	fix	164	174	\n{' '}\nmore\n	end	8	5
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:8:9	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	178	181	\n{' '}\n{2}	end	8	12
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:9:17	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text    ` must be placed on a new line	fix	198	208	\n{' '}\ntext\n	end	10	5
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:13:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line	fix	250	257	\n  text\n	end	14	7
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:15:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	285	288	\n{' '}\n{1}\n	end	15	24
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:16:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`a ` must be placed on a new line	fix	315	317	\na\n{' '}	end	16	25
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:16:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	317	320	\n{1}	end	16	28
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:16:28	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b ` must be placed on a new line	fix	320	323	\n{' '}\nb\n{' '}	end	16	31
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:16:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	323	326	\n{2}	end	16	34
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:16:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` c ` must be placed on a new line	fix	326	329	\n{' '}\nc\n{' '}\n	end	16	37
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:17:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	360	363	\n{' '}\n{1}	end	17	27
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:17:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{' '}` must be placed on a new line	fix	363	368	\n{' '}	end	17	32
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:17:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	368	371	\n{2}\n{' '}\n	end	17	35
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:19:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	407	410	\n{' '}\n{1}	end	19	8
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:19:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	` b  c ` must be placed on a new line	fix	410	417	\n{' '}\nb\n  c	end	20	5
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:20:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	417	420	\n{' '}\n{2}	end	20	8
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:21:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` d &nbsp; ` must be placed on a new line	fix	426	436	\n{' '}\nd &nbsp;\n{' '}	end	21	16
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:21:16	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	436	443	\n<App />	end	21	23
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:21:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	` 𝒜 ` must be placed on a new line	fix	443	447	\n{' '}\n𝒜\n{' '}	end	21	27
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:21:27	@stylistic/jsx-one-expression-per-line	moveToNewLine	`[object Object]` must be placed on a new line	fix	447	454	\n<a:b />	end	21	34
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:21:34	@stylistic/jsx-one-expression-per-line	moveToNewLine	` e` must be placed on a new line	fix	454	457	\n{' '}\ne\n	end	22	1
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:25:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	494	497	\n{1}	end	25	5
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:26:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	500	503	{2}\n	end	26	6
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:28:3	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	536	543	<App />\n{' '}\n	end	28	10
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:29:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{/* comment */}` must be placed on a new line	fix	574	589	\n{/* comment */}	end	29	38
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:29:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	590	607	\n{' '}\n<App\n    foo\n  />	end	31	5
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:31:5	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text` must be placed on a new line	fix	607	613	\n{' '}\ntext\n	end	32	1
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:34:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	649	655	\n{' '}\ntext\n{' '}	end	34	12
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:34:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	655	658	\n{2}	end	34	15
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:36:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	689	692	\n{1}	end	36	26
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:36:26	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	692	698	\n{' '}\ntext\n{' '}	end	36	32
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:36:32	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	698	701	\n{2}	end	36	35
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:39:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	738	744	\n{' '}\ntext\n{' '}	end	39	12
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:39:12	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	744	747	\n{2}\n	end	39	15
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:40:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	777	780	\n{1}\n	end	40	26
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:41:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<a.b.c />` must be placed on a new line	fix	810	819	\n<a.b.c />\n	end	41	32
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:42:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<></>` must be placed on a new line	fix	849	854	\n<></>\n	end	42	28
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:43:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`<>  a</>` must be placed on a new line	fix	884	893	\n<>\n  a</>\n	end	44	7
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:43:25	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  a` must be placed on a new line	fix	886	890	\n  a\n	end	44	4
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:45:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	924	927	\n{' '}\n{1}\n{' '}\n	end	45	27
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:50:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{2}` must be placed on a new line	fix	975	978	\n{' '}\n{2}	end	50	11
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:50:11	@stylistic/jsx-one-expression-per-line	moveToNewLine	`   text   ` must be placed on a new line	fix	978	988	\n{' '}\ntext\n{' '}	end	50	21
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:50:21	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{3}` must be placed on a new line	fix	988	991	\n{3}	end	50	24
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:53:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text  ` must be placed on a new line	fix	1023	1030	\ntext\n	end	54	3
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:54:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`text` must be placed on a new line	fix	1033	1038	\ntext\n	end	55	5
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:56:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`\ttext\t` must be placed on a new line	fix	1068	1074	\n\ttext\t	end	56	29
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:56:29	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1074	1077	\n{1}\n{' '}\n	end	56	32
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:57:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	1108	1123	\n<App>text</App>	end	57	38
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:57:39	@stylistic/jsx-one-expression-per-line	moveToNewLine	`App` must be placed on a new line	fix	1124	1142	\n{' '}\n<App>{'x'} y</App>\n	end	57	57
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:57:44	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{'x'}` must be placed on a new line	fix	1129	1134	\n{'x'}	end	57	49
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:57:49	@stylistic/jsx-one-expression-per-line	moveToNewLine	` y` must be placed on a new line	fix	1134	1136	\n{' '}\ny\n	end	57	51
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:58:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`  text` must be placed on a new line	fix	1172	1179	\n  text\n	end	59	7
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:60:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  1}` must be placed on a new line	fix	1209	1216	\n{\n  1\n}	end	62	2
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:62:2	@stylistic/jsx-one-expression-per-line	moveToNewLine	` text ` must be placed on a new line	fix	1216	1222	\n{' '}\ntext\n{' '}	end	62	8
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:62:8	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{  2}` must be placed on a new line	fix	1222	1229	\n{\n  2\n}\n	end	64	2
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:65:23	@stylistic/jsx-one-expression-per-line	moveToNewLine	`The params are ` must be placed on a new line	fix	1259	1274	\nThe params are\n{' '}	end	65	38
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:65:38	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1274	1277	\n{1}\n	end	65	41
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:68:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`{1}` must be placed on a new line	fix	1329	1332	\n{1}\n	end	68	9
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:69:24	@stylistic/jsx-one-expression-per-line	moveToNewLine	`before ` must be placed on a new line	fix	1363	1370	\nbefore\n{' '}	end	69	31
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:69:31	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1370	1375	\n<b />	end	69	36
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:69:36	@stylistic/jsx-one-expression-per-line	moveToNewLine	` after` must be placed on a new line	fix	1375	1381	\n{' '}\nafter\n	end	69	42
+tests/rules/@stylistic/jsx-one-expression-per-line/literal/cases.tsx:72:6	@stylistic/jsx-one-expression-per-line	moveToNewLine	`b` must be placed on a new line	fix	1425	1430	\n<b />	end	72	11

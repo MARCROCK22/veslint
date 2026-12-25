@@ -5,7 +5,7 @@ import json2
 import time
 import treesitter { node_end, node_start }
 
-// Port of the `unicorn/no-immediate-mutation` rule of eslint-plugin-unicorn 79.0.0, with its
+// Port of the `unicorn/no-immediate-mutation` rule of eslint-plugin-unicorn 81.0.2, with its
 // option `checkConditionals`, its fixes and its suggestions. veslint lints TypeScript only, where
 // the rule never fixes a conditional mutation (isTypeScriptFile).
 
@@ -21,9 +21,17 @@ const unim_messages = {
 	'suggestion/conditional':    'Move the conditional mutation to the {{assignType}}.'
 }
 
-fn unim_options(options []json2.Any) !bool {
-	o := option_object(unicorn_no_immediate_mutation, options, ['checkConditionals'])!
-	return o.bool_value('checkConditionals') or { false }
+struct UnimOptions {
+	check_collections  bool
+	check_conditionals bool
+}
+
+fn unim_options(options []json2.Any) !UnimOptions {
+	o := option_object(unicorn_no_immediate_mutation, options, ['checkCollections', 'checkConditionals'])!
+	return UnimOptions{
+		check_collections:  o.bool_value('checkCollections')!
+		check_conditionals: o.bool_value('checkConditionals')!
+	}
 }
 
 // UnimCase is one of the violation cases: array, object with an assignment, object with
@@ -46,7 +54,11 @@ struct UnimInfo {
 
 fn (mut c Checker) lint_unicorn_no_immediate_mutation(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
-	check_conditionals := unim_options(c.rule_options(unicorn_no_immediate_mutation))!
+	o := unim_options(c.rule_options(unicorn_no_immediate_mutation))!
+	mut cases := [UnimCase.array, .object_assignment, .object_assign]
+	if o.check_collections {
+		cases << [UnimCase.set, .map]
+	}
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
@@ -61,8 +73,8 @@ fn (mut c Checker) lint_unicorn_no_immediate_mutation(root C.vt_node, abs_path s
 			}
 			.variable_declarator, .assignment_expression {
 				stats.checked++
-				for case in [UnimCase.array, .object_assignment, .object_assign, .set, .map] {
-					if f := c.unim_case_problem(mut ctx, node, case, check_conditionals) {
+				for case in cases {
+					if f := c.unim_case_problem(mut ctx, node, case, o.check_conditionals) {
 						findings << f
 					}
 				}
@@ -184,48 +196,11 @@ fn (c &Checker) unim_terminator_length(offset int) int {
 	return 0
 }
 
-// unim_remove_statement ports removeStatement (fix/remove-statement.js): removes the statements
-// from `first` to `last` with the whitespace of their own line, or replaces them with `;` when the
-// expression before them needs a boundary.
-fn (c &Checker) unim_remove_statement(t &estree.EsTree, tokens &SourceTokens, first int, last int, preserve_semicolon bool) Fix {
-	if c.un_needs_semicolon(t, tokens, tokens.before(t.nodes[first].start, false), none) {
-		return fix_replace_range(t.nodes[first].start, t.nodes[last].end, ';')
-	}
-	mut end := t.nodes[last].end
-	if preserve_semicolon {
-		inside := tokens.inside(t.nodes[last].start, t.nodes[last].end, false)
-		if inside.len >= 2 && c.token_is(inside.last(), ';') {
-			end = inside[inside.len - 2].end
-		}
-	}
-	mut start := t.nodes[first].start
-	line_start := c.unim_line_start(start)
-	line_end := c.unim_line_end(end)
-	if js_trim(c.src[line_start..start]) == '' && js_trim(c.src[end..line_end]) == '' {
-		end = line_end
-		start = line_start
-		if start == 0 {
-			// No preceding line terminator: the trailing one, unless it is the end of the file.
-			end += c.unim_terminator_length(end)
-		} else {
-			// The line terminator before the line.
-			if start >= 2 && c.src[start - 2] == `\r` && c.src[start - 1] == `\n` {
-				start -= 2
-			} else if start >= 3 && c.src[start - 3] == 0xe2 && c.src[start - 2] == 0x80 {
-				start -= 3
-			} else {
-				start--
-			}
-		}
-	}
-	return fix_remove_range(start, end)
-}
-
 // unim_remove_statement_after_assign ports removeStatementAfterAssign.
 fn (c &Checker) unim_remove_statement_after_assign(t &estree.EsTree, tokens &SourceTokens, statement int) Fix {
 	before := tokens.before(t.nodes[statement].start, false)
 	preserve := if token := before { !c.token_is(token, ';') } else { true }
-	return c.unim_remove_statement(t, tokens, statement, statement, preserve)
+	return c.unc_remove_statement(t, tokens, statement, statement, preserve)
 }
 
 // unim_append_list ports appendListTextToArrayExpressionOrObjectExpression.
@@ -853,20 +828,40 @@ fn unim_is_simple_value(t &estree.EsTree, from int) bool {
 		return false
 	}
 	match t.typ(node) {
-		.identifier, .literal, .function_expression, .arrow_function_expression {
+		.identifier, .literal, .this_expression, .function_expression, .arrow_function_expression {
 			return true
 		}
 		.template_literal {
 			return (t.list(node, .expressions) or { []int{} }).len == 0
 		}
 		.unary_expression {
+			operator := t.string_of(node, .operator) or { '' }
+			if operator in ['!', 'void', 'typeof'] {
+				return unim_is_simple_value(t, t.node(node, .argument) or { -1 })
+			}
 			argument := un_unwrap_ts_expression(t, t.node(node, .argument) or { return false })
-			if argument < 0 || (t.string_of(node, .operator) or { '' }) != '-'
-				|| t.typ(argument) != .literal {
+			if operator !in ['+', '-', '~'] || t.typ(argument) != .literal {
 				return false
 			}
 			v := t.get(argument, .value)
 			return v is f64 || t.prop(argument, .bigint) != none
+		}
+		.logical_expression {
+			return unim_is_simple_value(t, t.node(node, .left) or { -1 })
+				&& unim_is_simple_value(t, t.node(node, .right) or { -1 })
+		}
+		.conditional_expression {
+			return unim_is_simple_value(t, t.node(node, .test) or { -1 })
+				&& unim_is_simple_value(t, t.node(node, .consequent) or { -1 })
+				&& unim_is_simple_value(t, t.node(node, .alternate) or { -1 })
+		}
+		.sequence_expression {
+			return (t.list(node, .expressions) or { []int{} }).all(unim_is_simple_value(t, it))
+		}
+		.binary_expression {
+			return (t.string_of(node, .operator) or { '' }) in ['===', '!==']
+				&& unim_is_simple_value(t, t.node(node, .left) or { -1 })
+				&& unim_is_simple_value(t, t.node(node, .right) or { -1 })
 		}
 		.array_expression {
 			return (t.list(node, .elements) or { []int{} }).all(it < 0 || unim_is_simple_value(t, it))
@@ -911,7 +906,8 @@ fn (mut c Checker) unim_initialization_problem(mut ctx UnCtx, declaration int) ?
 	}
 	for declarator in declarators {
 		v := c.unim_variable(ctx, declarator)
-		if v < 0 || c.unim_has_variable_in_nodes(ctx, v, [right]) {
+		if v < 0 || (kind != 'var' && !unb_is_function(t, un_unwrap_ts_expression(t, right))
+			&& c.unim_has_variable_in_nodes(ctx, v, [right])) {
 			return none
 		}
 	}
@@ -934,16 +930,16 @@ fn (mut c Checker) unim_initialization_problem(mut ctx UnCtx, declaration int) ?
 		texts := remaining.map(c.src[t.nodes[it].start..t.nodes[it].end])
 		fixes << fix_replace_range(t.nodes[declaration].start, t.nodes[declaration].end, '${kind} ${texts.join(', ')};')
 	} else {
-		fixes << c.unim_remove_statement(t, tokens, declaration, declaration, false)
+		fixes << c.unc_remove_statement(t, tokens, declaration, declaration, false)
 	}
 	target := if t.typ(left) == .identifier { t.node(declarators[0], .id)? } else { left }
 	target_text := c.src[t.nodes[target].start..t.nodes[target].end]
 	fixes << fix_replace_range(t.nodes[next_statement].start, t.nodes[next_statement].end,
 		'${kind} ${target_text} = ${c.un_parenthesized_text(t, tokens, right)};')
-	// In TypeScript an unannotated variable would narrow its inferred type; destructuring and
-	// other initializers can run user code.
-	suggest := t.typ(left) == .array_pattern || c.un_is_parenthesized(t, tokens, left)
-		|| !unim_is_simple_value(t, right)
+	// In TypeScript an unannotated variable would narrow its inferred type; the destructuring and
+	// other initializers of a `let` can run user code that observes its temporal dead zone.
+	suggest := c.un_is_parenthesized(t, tokens, left)
+		|| (kind != 'var' && (t.typ(left) == .array_pattern || !unim_is_simple_value(t, right)))
 		|| declarators.any(t.node(t.node(it, .id) or { -1 }, .type_annotation) == none)
 	return c.unim_finding(base, fixes, suggest, Suggestion{
 		message_id: 'suggestion/initialization'

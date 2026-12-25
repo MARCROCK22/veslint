@@ -1,12 +1,12 @@
 // Every rule veslint has, with its default options, on .vue files as a Vue project lints them:
-// vue-eslint-parser 10.4.2 with typescript-eslint's parser for the scripts and the types of the
+// vue-eslint-parser 10.5.1 with typescript-eslint's parser for the scripts and the types of the
 // project service (extraFileExtensions ['.vue']), or of `parserOptions.project` with
 // VUE_LINT_PROJECT=1. For tests/vue-lint/compare.sh and pin.sh, which run ESLint in the directory
 // of the files (the tsconfigRootDir). The rules are the directories of tests/rules with an
 // expected.txt, as in tests/rules/eslint.cross.config.mjs, or those of the JSON file
 // VUE_LINT_RULES names (a `rules` section); the `seyfert/*` rules are those of
 // @slipher/eslint-plugin 1.1.0 (build/upstream/seyfert), the `vue/*` rules those of eslint-plugin-vue
-// 10.12.1 (build/upstream/vue-deps).
+// 10.14.0 (build/upstream/vue-deps).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -24,7 +24,7 @@ import { reactPlugins } from '../rules/react_plugins.mjs';
 const { plugin: seyfert } = createRequire(import.meta.url)(
   '../../build/upstream/seyfert/node_modules/@slipher/eslint-plugin',
 );
-// eslint-plugin-vue 10.12.1, for the vue/* rules, with its processor (as its configurations set it).
+// eslint-plugin-vue 10.14.0, for the vue/* rules, with its processor (as its configurations set it).
 const vue = createRequire(import.meta.url)('../../build/upstream/vue-deps/node_modules/eslint-plugin-vue');
 
 // @eslint-community/eslint-plugin-eslint-comments 4.8.1, eslint-plugin-promise 7.3.0 and
@@ -40,8 +40,8 @@ const ported = process.env.VUE_LINT_RULES
   ? Object.keys(JSON.parse(fs.readFileSync(process.env.VUE_LINT_RULES, 'utf8')).rules)
   : fs
       .readdirSync(rules, { recursive: true })
-      // The svelte/* rules belong to another plugin, which this configuration does not load.
-      .filter(file => path.basename(file) === 'expected.txt' && !file.split(path.sep).includes('node_modules') && file.split(path.sep)[0] !== 'svelte')
+      // The svelte/* and css/* rules belong to other plugins, which this configuration does not load.
+      .filter(file => path.basename(file) === 'expected.txt' && !file.split(path.sep).includes('node_modules') && !['svelte', 'css'].includes(file.split(path.sep)[0]))
       .map(file => path.dirname(file))
       .sort();
 // `project: true` is the closest tsconfig.json of each file.

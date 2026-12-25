@@ -29,9 +29,9 @@ fn (mut c Checker) lint_seyfert_no_deep_imports(root C.vt_node, abs_path string,
 		checked++
 		if !asked {
 			asked = true
-			resolved := c.client.resolve_module_name(c.project, 'seyfert', os.dir(abs_path))!
+			resolved := c.client.resolve_module_name(c.project_id, 'seyfert', os.dir(abs_path))!
 			if resolved != '' {
-				root_exports = c.client.module_export_names(c.snapshot, c.project, resolved)!
+				root_exports = c.client.module_export_names(c.snapshot, c.project, c.project_id, resolved)!
 			}
 		}
 		if root_exports.len == 0 {

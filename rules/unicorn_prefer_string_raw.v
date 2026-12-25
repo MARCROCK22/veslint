@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-string-raw` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-string-raw` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fixes and suggestion. veslint lints TypeScript files only (isTypeScriptFile).
 
 const upsr_messages = {
@@ -29,6 +29,17 @@ fn upsr_unescape(text string, quote string) string {
 	return out.bytestr()
 }
 
+// upsr_is_import_type_attribute ports isTypeScriptImportAttribute: a property of the `with` of
+// `import('…', {with: {…}})` as a type.
+fn upsr_is_import_type_attribute(t &estree.EsTree, property int) bool {
+	attributes := t.nodes[property].parent
+	container := if attributes >= 0 { t.nodes[attributes].parent } else { -1 }
+	options := if container >= 0 { t.nodes[container].parent } else { -1 }
+	import_type := if options >= 0 { t.nodes[options].parent } else { -1 }
+	return un_is_type(t, import_type, .ts_import_type)
+		&& t.node(import_type, .options) or { -1 } == options
+}
+
 // upsr_restricted ports isStringLiteralRequired (utils/is-string-literal-required.js): where
 // another expression cannot take the place of the string (a directive, a key, a module source, a
 // literal type…).
@@ -44,7 +55,11 @@ fn upsr_restricted(t &estree.EsTree, node int) bool {
 		.expression_statement {
 			t.string_of(parent, .directive) != none
 		}
-		.property, .property_definition, .method_definition, .accessor_property {
+		.property {
+			(!(t.flag(parent, .computed) or { false }) && at(.key))
+				|| (at(.value) && upsr_is_import_type_attribute(t, parent))
+		}
+		.property_definition, .method_definition, .accessor_property {
 			!(t.flag(parent, .computed) or { false }) && at(.key)
 		}
 		.ts_abstract_property_definition, .ts_abstract_method_definition,
@@ -195,14 +210,8 @@ fn (mut c Checker) lint_unicorn_prefer_string_raw(root C.vt_node, abs_path strin
 // suggestion when the fix may widen it.
 fn (mut c Checker) upsr_problem(t &estree.EsTree, node int, fixes []Fix, abs_path string, mut stats Stats) !(bool, Finding) {
 	parent := t.nodes[node].parent
-	if t.typ(parent) in [.ts_as_expression, .ts_type_assertion] {
-		annotation := t.node(parent, .type_annotation) or { -1 }
-		if annotation >= 0 && t.typ(annotation) == .ts_type_reference {
-			name := t.node(annotation, .type_name) or { -1 }
-			if name >= 0 && (t.string_of(name, .name) or { '' }) == 'const' {
-				return false, Finding{}
-			}
-		}
+	if unb_is_const_assertion(t, parent) {
+		return false, Finding{}
 	}
 	mut binding := -1
 	if t.typ(parent) == .variable_declarator && t.node(parent, .init) or { -1 } == node {
@@ -285,9 +294,12 @@ fn (mut c Checker) upsr_unnecessary(root C.vt_node, t &estree.EsTree, tokens &So
 	}
 	raw_quasi := c.un_text(t, quasi)
 	// A line break, a bare `\r` too, is not allowed in a string literal; `\u2028` and `\u2029` are
-	// kept in the template literal too.
+	// kept in the template literal too. So is the template where a string literal could create a
+	// directive or expose a later one: earlier statements may change in a parallel fix or disappear
+	// in what TypeScript emits.
 	suggestion := if (t.list(quasi, .expressions) or { []int{} }).len > 0
-		|| raw_quasi.contains_any('\n\r\u2028\u2029') {
+		|| es_has_line_break(raw_quasi)
+		|| unc_is_in_directive_statement_list(t, unb_outermost_ts(t, node)) {
 		raw_quasi
 	} else {
 		"'" + raw_quasi[1..raw_quasi.len - 1].replace("'", "\\'") + "'"

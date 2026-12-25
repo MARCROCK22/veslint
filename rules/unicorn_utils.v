@@ -6,7 +6,7 @@ import treesitter { Ident }
 
 // Helpers of eslint-plugin-unicorn (rules/utils, rules/fix and rules/ast) that its ported rules
 // share, on the ESTree of the estree module and the tokens of fix_tokens.v. Offsets are bytes of
-// the source. They were ported from 64.0.0; those that 79.0.0 changed, and the new ones, say so
+// the source. They were ported from 64.0.0; those that 81.0.2 changed, and the new ones, say so
 // (the ones that read static values, JSDoc and types are in unicorn_utils_types.v).
 
 // un_tokens are the tokens of the file of the tree.
@@ -101,7 +101,7 @@ fn (c &Checker) un_parentheses(t &estree.EsTree, tokens &SourceTokens, node int)
 	mut syntax := ?SourceToken(none)
 	for {
 		before := tokens.before(head, false) or { break }
-		if !c.token_is(before, '(') {
+		if !c.token_is(before, '(') || c.un_is_svelte_wrapper_paren(before.start, head, tail) {
 			break
 		}
 		after := tokens.after(tail, false) or { break }
@@ -127,6 +127,17 @@ fn (c &Checker) un_parentheses(t &estree.EsTree, tokens &SourceTokens, node int)
 	return out
 }
 
+// un_is_svelte_wrapper_paren is whether the `(` is only of the lint code, which writes an expression
+// of a Svelte template as `(expression);`: the file has no parentheses around what [head, tail) is.
+fn (c &Checker) un_is_svelte_wrapper_paren(paren int, head int, tail int) bool {
+	if !c.is_svelte() || c.svelte.doc.lint_to_file(paren, false) >= 0 {
+		return false
+	}
+	before := c.sv_token_before(c.svelte.doc.lint_to_file(head, false), false) or { return true }
+	after := c.sv_token_after(c.svelte.doc.lint_to_file(tail, true), false) or { return true }
+	return !sv_is_punctuator(before, '(') || !sv_is_punctuator(after, ')')
+}
+
 // un_is_parenthesized ports isParenthesized of unicorn's utils/parentheses.
 fn (c &Checker) un_is_parenthesized(t &estree.EsTree, tokens &SourceTokens, node int) bool {
 	return c.un_parentheses(t, tokens, node).len > 0
@@ -144,7 +155,7 @@ fn (c &Checker) un_parenthesized_range(t &estree.EsTree, tokens &SourceTokens, n
 // un_parenthesized_text ports getParenthesizedText.
 fn (c &Checker) un_parenthesized_text(t &estree.EsTree, tokens &SourceTokens, node int) string {
 	start, end := c.un_parenthesized_range(t, tokens, node)
-	return c.src[start..end]
+	return c.vue_wrap_source(start, end)
 }
 
 // un_remove_spaces_after ports removeSpacesAfter: removes the white space (`\s`) that follows the
@@ -181,7 +192,7 @@ fn un_node_by_range_index(t &estree.EsTree, offset int) ?int {
 }
 
 // un_needs_semicolon ports needsSemicolon: whether code that starts with `code` and goes right
-// after the token `before` needs a `;` first; the needsSemicolon of 79.0.0 (unb_needs_semicolon).
+// after the token `before` needs a `;` first; the needsSemicolon of 81.0.2 (unb_needs_semicolon).
 fn (c &Checker) un_needs_semicolon(t &estree.EsTree, tokens &SourceTokens, before ?SourceToken, code ?string) bool {
 	return c.unb_needs_semicolon(t, tokens, before, code)
 }
@@ -198,14 +209,15 @@ fn (c &Checker) un_remove_parentheses(t &estree.EsTree, tokens &SourceTokens, no
 	return c.un_parentheses(t, tokens, node).map(fix_remove_range(it.start, it.end))
 }
 
-// un_problematic_token: a keyword in lower case, `of` or `await`, which code right next to it
-// would join (isProblematicToken of fix-space-around-keywords.js).
+// un_problematic_token: a keyword in lower case, `of`, `await`, `as` or `satisfies`, which code
+// right next to it would join (isProblematicToken of fix-space-around-keywords.js of
+// eslint-plugin-unicorn 81.0.2).
 fn (c &Checker) un_problematic_token(token SourceToken) bool {
 	text := c.token_text(token)
 	if token.kind == .keyword {
 		return text.bytes().all(it >= `a` && it <= `z`)
 	}
-	return token.kind == .identifier && text in ['of', 'await']
+	return token.kind == .identifier && text in ['of', 'await', 'as', 'satisfies']
 }
 
 // un_fix_space_around_keyword ports fixSpaceAroundKeyword: a space between the node (with its
@@ -252,12 +264,7 @@ fn (mut c Checker) un_static_property_name(t &estree.EsTree, node int) ?string {
 	if t.typ(property) == .identifier && !(t.flag(node, .computed) or { false }) {
 		return t.string_of(property, .name)
 	}
-	ts := t.ts_node(property)?
-	result := c.get_static_value_unscoped(ts)
-	if !result.found {
-		return none
-	}
-	return js_any_string_value(result.value)
+	return c.un_string_if_constant(t, property)
 }
 
 // un_equal_literal_value ports equalLiteralValue: the same regular expression, BigInt or value
@@ -287,7 +294,7 @@ fn un_equal_literal_value(t &estree.EsTree, left int, right int) bool {
 	}
 }
 
-// un_is_same_reference ports isSameReference (eslint-plugin-unicorn 79.0.0): two expressions that
+// un_is_same_reference ports isSameReference (eslint-plugin-unicorn 81.0.2): two expressions that
 // reference the same value (`a`, `a.b`, `a['b']`, `a[0]`, `this`…), without `?.` chains and
 // TypeScript wrappers; static strings are compared by their value.
 fn (mut c Checker) un_is_same_reference(t &estree.EsTree, left_node int, right_node int) bool {
@@ -331,7 +338,7 @@ fn (mut c Checker) un_is_same_reference(t &estree.EsTree, left_node int, right_n
 
 // un_text is sourceCode.getText(node).
 fn (c &Checker) un_text(t &estree.EsTree, node int) string {
-	return c.src[t.nodes[node].start..t.nodes[node].end]
+	return c.vue_wrap_source(t.nodes[node].start, t.nodes[node].end)
 }
 
 // un_logical_child_needs_parens ports shouldAddParenthesesToLogicalExpressionChild.
@@ -351,12 +358,13 @@ fn un_enter_order(t &estree.EsTree) []int {
 
 // un_indent_string ports getIndentString: the white space right before the node on its line.
 fn (c &Checker) un_indent_string(t &estree.EsTree, node int) string {
-	start := t.nodes[node].start
-	mut line_start := start
-	for line_start > 0 && c.src[line_start - 1] !in [`\n`, `\r`] {
-		line_start--
+	src, start := c.un_place_in_file(t.nodes[node].start)
+	line_start := un_line_start(src, start)
+	mut before := src[line_start..start].runes()
+	if c.is_vue() && c.parser_line_start(start) != line_start {
+		// `lines[line - 1].slice(0, column)` of another line.
+		before = c.un_parser_line_before(start)
 	}
-	before := c.src[line_start..start].runes()
 	mut i := before.len
 	for i > 0 && is_js_space(before[i - 1]) {
 		i--
@@ -364,30 +372,41 @@ fn (c &Checker) un_indent_string(t &estree.EsTree, node int) string {
 	return before[i..].string()
 }
 
-// Words getAvailableVariableName never gives: Babel's keywords, its reserved words in strict code
-// and in a module (`await`, `enum`, `eval`, `arguments`), and TypeScript's reserved words.
+// un_parser_line_before is `sourceCode.lines[line - 1].slice(0, column)` for the place of a node of a
+// .vue file (parser_line_start).
+fn (c &Checker) un_parser_line_before(offset int) []rune {
+	mut left := c.vue.doc.loc(offset).column
+	mut out := []rune{}
+	for r in c.src[c.parser_line_start(offset)..].runes() {
+		if left <= 0 || uncomments_is_line_ending(r) {
+			break
+		}
+		out << r
+		left -= if r > 0xffff { 2 } else { 1 }
+	}
+	return out
+}
+
+// Words getAvailableVariableName never gives: those of identifier-regex (the keywords, the reserved
+// words of strict code and of a module, and the global properties), and TypeScript's reserved words.
 const un_reserved_names = ['break', 'case', 'catch', 'continue', 'debugger', 'default', 'do', 'else',
 	'finally', 'for', 'function', 'if', 'return', 'switch', 'throw', 'try', 'var', 'const', 'while',
 	'with', 'new', 'this', 'super', 'class', 'extends', 'export', 'import', 'null', 'true', 'false',
 	'in', 'instanceof', 'typeof', 'void', 'delete', 'implements', 'interface', 'let', 'package',
 	'private', 'protected', 'public', 'static', 'yield', 'await', 'enum', 'eval', 'arguments',
 	'as', 'any', 'boolean', 'constructor', 'declare', 'get', 'module', 'require', 'number', 'set',
-	'string', 'symbol', 'type', 'from', 'of']
+	'string', 'symbol', 'type', 'from', 'of', 'globalThis', 'Infinity', 'NaN', 'undefined']
 
-// un_valid_identifier ports isValidIdentifier of get-available-variable-name.js for an ASCII name
-// (the names veslint's rules generate).
+// un_valid_identifier ports isValidIdentifier of get-available-variable-name.js.
 fn un_valid_identifier(name string) bool {
-	if name == '' || name in un_reserved_names || name[0].is_digit() {
-		return false
-	}
-	return name.bytes().all(it.is_letter() || it.is_digit() || it in [`_`, `$`])
+	return name !in un_reserved_names && unb_is_identifier(name)
 }
 
-// un_scopes ports getScopes: the scope and all the scopes inside it, depth first.
+// un_scopes ports getScopes: the scope and all the scopes inside it, level by level.
 fn un_scopes(tree &ScopeTree, scope int) []int {
 	mut out := [scope]
-	for child in tree.scopes[scope].children {
-		out << un_scopes(tree, child)
+	for i := 0; i < out.len; i++ {
+		out << tree.scopes[out[i]].children
 	}
 	return out
 }
@@ -516,25 +535,34 @@ fn (c &Checker) un_replace_node_and_spaces_before(t &estree.EsTree, tokens &Sour
 	return fixes
 }
 
+// un_replace_range_and_spaces_before is the last step of replaceNodeOrTokenAndSpacesBefore: the white
+// space before the range goes too, but its first line break and what is before it.
 fn (c &Checker) un_replace_range_and_spaces_before(start int, end int, replacement string) Fix {
-	token := SourceToken{
-		start: start
-		end:   end
-	}
-	before := c.src[..token.start].runes()
+	before := c.src[..start].runes()
 	mut i := before.len
+	mut at := start
 	for i > 0 && is_js_space(before[i - 1]) {
+		// The white space a character reference of a Vue template stands for is none in the file.
+		width := before[i - 1].length_in_bytes()
+		if c.vue_wrap_source(at - width, at).starts_with('&') {
+			break
+		}
+		at -= width
 		i--
 	}
-	spaces := before[i..].string()
-	line_break := if spaces.starts_with('\r\n') {
-		'\r\n'
-	} else if spaces.starts_with('\n') || spaces.starts_with('\r') {
-		spaces[..1]
-	} else {
-		''
+	spaces := before[i..]
+	mut kept := 0
+	for j, r in spaces {
+		if r in [`\n`, `\r`, 0x2028, 0x2029] {
+			kept = if r == `\r` && j + 1 < spaces.len && spaces[j + 1] == `\n` {
+				j + 2
+			} else {
+				j + 1
+			}
+			break
+		}
 	}
-	return fix_replace_range(token.start - spaces.len, token.end, line_break + replacement)
+	return fix_replace_range(start - spaces[kept..].string().len, end, replacement)
 }
 
 // un_is_empty_node ports isEmptyNode (without `additionalEmpty`): an empty statement, or a block
@@ -698,7 +726,7 @@ fn un_is_method_call(t &estree.EsTree, node int, o UnMethodCall) bool {
 }
 
 // un_new_callee_needs_parens ports shouldAddParenthesesToNewExpressionCallee (eslint-plugin-unicorn
-// 79.0.0): a member expression whose object chain (through template tags and TypeScript
+// 81.0.2): a member expression whose object chain (through template tags and TypeScript
 // wrappers, up to a parenthesized one) ends with a call (`new (a().b)()`).
 fn (c &Checker) un_new_callee_needs_parens(t &estree.EsTree, tokens &SourceTokens, node int) bool {
 	if t.typ(node) != .member_expression {
@@ -897,7 +925,7 @@ fn (c &Checker) un_new_with_parentheses(t &estree.EsTree, tokens &SourceTokens, 
 		&& t.nodes[callee].end < t.nodes[node].end
 }
 
-// un_switch_new_to_call ports switchNewExpressionToCallExpression (eslint-plugin-unicorn 79.0.0):
+// un_switch_new_to_call ports switchNewExpressionToCallExpression (eslint-plugin-unicorn 81.0.2):
 // `new Foo()` becomes `Foo()`, in parentheses when the call would become the arguments of an
 // outer `new`, or when the callee on another line would leave a `return`, `throw` or `yield`
 // alone.
@@ -989,7 +1017,7 @@ fn un_is_string_literal(t &estree.EsTree, node int) bool {
 }
 
 // un_static_string_value ports getStaticStringValue of ast/literal.js (eslint-plugin-unicorn
-// 79.0.0): the value of a string literal, or the cooked text of a template literal without
+// 81.0.2): the value of a string literal, or the cooked text of a template literal without
 // expressions (none when its cooked value is undefined).
 fn un_static_string_value(t &estree.EsTree, node int) ?string {
 	if node < 0 {
@@ -1070,12 +1098,24 @@ fn (mut c Checker) un_reference_node(t &estree.EsTree, ts C.vt_node) ?int {
 	parent := t.nodes[node].parent
 	if parent >= 0 && t.typ(parent) == .property && (t.flag(parent, .shorthand) or { false })
 		&& t.node(parent, .key) or { -1 } == node {
-		return t.node(parent, .value) or { node }
+		value := t.node(parent, .value) or { return node }
+		// `{ a = 1 }`: the name is the left side of the value.
+		return if t.typ(value) == .assignment_pattern {
+			t.node(value, .left) or { value }
+		} else {
+			value
+		}
 	}
 	// `export { a }`: `local` and `exported` have the same range; the reference is `local`.
 	if parent >= 0 && t.typ(parent) == .export_specifier
 		&& t.node(parent, .exported) or { -1 } == node {
 		return t.node(parent, .local) or { node }
+	}
+	// `import { a }`: so do `imported` and `local`.
+	if parent >= 0 && t.typ(parent) == .import_specifier
+		&& t.node(parent, .imported) or { -1 } == node {
+		local := t.node(parent, .local) or { return node }
+		return if t.nodes[local].start == t.nodes[node].start { local } else { node }
 	}
 	return node
 }
@@ -1083,7 +1123,7 @@ fn (mut c Checker) un_reference_node(t &estree.EsTree, ts C.vt_node) ?int {
 // un_is_left_hand_side ports isLeftHandSide: the node is written (assigned, updated, destructured
 // into or deleted).
 fn un_is_left_hand_side(t &estree.EsTree, from int) bool {
-	// eslint-plugin-unicorn 79.0.0: through optional chains and TypeScript wrappers.
+	// eslint-plugin-unicorn 81.0.2: through optional chains and TypeScript wrappers.
 	node := un_outermost_chain_and_ts_expression(t, from)
 	parent := t.nodes[node].parent
 	if parent < 0 {
@@ -1138,12 +1178,30 @@ fn (c &Checker) un_replace_reference_identifier(t &estree.EsTree, node int, repl
 		&& un_same_range(t, node, t.node(parent, .exported) or { -1 }) {
 		return fix_replace_range(start, end, '${replacement} as ${name}')
 	}
-	if annotation := t.node(node, .type_annotation) {
-		optional := t.flag(node, .optional) or { false }
-		return fix_replace_range(start, t.nodes[annotation].start, replacement +
-			if optional { '?' } else { '' })
+	// The first token of an Identifier, which may have a `?` and a type annotation after it.
+	return fix_replace_range(start, if t.typ(node) == .identifier {
+		c.un_name_end(start, end)
+	} else {
+		end
+	}, replacement)
+}
+
+// un_name_end is the end of the name that starts at `start`, `end` at most.
+fn (c &Checker) un_name_end(start int, end int) int {
+	mut at := start
+	for at < end {
+		ch := c.src[at]
+		if ch == `\\` && at + 2 < end && c.src[at + 2] == `{` {
+			// `\u{61}`
+			for at < end && c.src[at] != `}` {
+				at++
+			}
+		} else if ch != `\\` && ch != `_` && ch != `$` && ch < 0x80 && !ch.is_alnum() {
+			break
+		}
+		at++
 	}
-	return fix_replace_range(start, end, replacement)
+	return if at > end { end } else { at }
 }
 
 // un_string_if_constant ports getStringIfConstant(node) of eslint-utils without a scope: the
@@ -1352,7 +1410,7 @@ fn un_is_boolean_call(t &estree.EsTree, node int) bool {
 }
 
 // un_is_boolean_expression ports isBooleanExpression of utils/boolean.js of 64.0.0 (any `Boolean`
-// call; un_is_boolean_expression_in is the one of 79.0.0, with the global `Boolean` only).
+// call; un_is_boolean_expression_in is the one, with the global `Boolean` only).
 fn un_is_boolean_expression(t &estree.EsTree, node int) bool {
 	parent := t.nodes[node].parent
 	if un_is_logic_not(t, node) || (un_is_logic_not(t, parent) && t.node(parent, .argument) or { -1 } == node)
@@ -1373,8 +1431,8 @@ fn un_is_control_flow_test(t &estree.EsTree, node int) bool {
 		.do_while_statement, .for_statement] && t.node(parent, .test) or { -1 } == node {
 		return true
 	}
-	// `{#if test}` (the test of a SvelteIfBlock is its `expression`).
-	if t.foreign[parent] or { '' } == 'SvelteIfBlock' {
+	// `{#if test}` (the test of a SvelteIfBlock is its `expression`), `v-if="test"`.
+	if t.foreign[parent] or { '' } in ['SvelteIfBlock', vue_wrap_boolean_value] {
 		return true
 	}
 	if un_is_logical(t, parent) {
@@ -1390,22 +1448,29 @@ fn (c &Checker) un_replace_member_property(t &estree.EsTree, tokens &SourceToken
 	return fix_replace_range(start, t.nodes[member].end, text)
 }
 
-// un_is_function_self_used_inside ports isFunctionSelfUsedInside: `this`, `arguments` or the name of
-// the function is used inside it.
+// un_is_function_self_used_inside ports isFunctionSelfUsedInside: the function uses its own `this`,
+// `super`, `new.target`, `arguments` or name.
 fn (mut c Checker) un_is_function_self_used_inside(root C.vt_node, t &estree.EsTree, function int) bool {
 	if t.typ(function) == .arrow_function_expression {
 		return false
 	}
-	// functionScope.thisFound: typescript-eslint's scope manager never sets it, so a `this` inside
-	// does not count.
+	if body := t.node(function, .body) {
+		if ucfs_is_node_contains_lexical_this(t, body) {
+			return true
+		}
+	}
+	if (t.list(function, .params) or { []int{} }).any(ucfs_is_node_contains_lexical_this(t, it)) {
+		return true
+	}
 	tree := c.scope_tree(root)
 	scope := tree.function_scope_of(t.ts_node(function) or { return false })
 	if scope < 0 {
 		return false
 	}
-	arguments := tree.find_variable(scope, 'arguments', -1)
-	if arguments >= 0 && tree.variables[arguments].references.any(tree.references[it].from == scope) {
-		return true
+	if arguments := tree.set_get(scope, 'arguments') {
+		if tree.variables[arguments].references.len > 0 {
+			return true
+		}
 	}
 	if id := t.node(function, .id) {
 		v := tree.find_variable(scope, t.string_of(id, .name) or { '' }, -1)
@@ -1417,7 +1482,7 @@ fn (mut c Checker) un_is_function_self_used_inside(root C.vt_node, t &estree.EsT
 }
 
 // un_member_object_needs_parens ports shouldAddParenthesesToMemberExpressionObject(node, context)
-// (eslint-plugin-unicorn 79.0.0), where the node stays where it is.
+// (eslint-plugin-unicorn 81.0.2), where the node stays where it is.
 fn (c &Checker) un_member_object_needs_parens(t &estree.EsTree, tokens &SourceTokens, node int) bool {
 	return c.un_member_object_needs_parens_at(t, tokens, node, node)
 }
@@ -1465,7 +1530,7 @@ fn un_is_node_matches(t &estree.EsTree, node int, names_or_paths []string) bool 
 }
 
 // un_const_initializer ports getConstVariableInitializer (utils/get-const-variable-initializer.js
-// of eslint-plugin-unicorn 79.0.0): the initializer of
+// of eslint-plugin-unicorn 81.0.2): the initializer of
 // the only definition of the variable of an identifier, a `const` declarator.
 fn (mut c Checker) un_const_initializer(root C.vt_node, t &estree.EsTree, node int) ?int {
 	if t.typ(node) != .identifier {
@@ -1490,7 +1555,7 @@ fn (mut c Checker) un_const_initializer(root C.vt_node, t &estree.EsTree, node i
 }
 
 // un_argument_removal_range ports getArgumentRemovalRange (fix/remove-argument.js of
-// eslint-plugin-unicorn 79.0.0): the range removing an argument removes, with its parentheses and
+// eslint-plugin-unicorn 81.0.2): the range removing an argument removes, with its parentheses and
 // the comma (the following one and the gap after it for the first of several).
 fn (c &Checker) un_argument_removal_range(t &estree.EsTree, tokens &SourceTokens, node int) ?UnRange {
 	call := t.nodes[node].parent
@@ -1638,7 +1703,7 @@ fn un_range(t &estree.EsTree, node int) UnRange {
 }
 
 // un_would_remove_comments ports wouldRemoveComments of utils/comments.js (eslint-plugin-unicorn
-// 79.0.0): a comment entirely in [start, end) that is in none of the preserved ranges.
+// 81.0.2): a comment entirely in [start, end) that is in none of the preserved ranges.
 fn un_would_remove_comments(tokens &SourceTokens, start int, end int, preserved []UnRange) bool {
 	for comment in tokens.comments_inside(start, end) {
 		if comment.end > end {
@@ -1712,7 +1777,7 @@ fn (c &Checker) un_starts_with_declaration_like_token(t &estree.EsTree, tokens &
 }
 
 // un_expression_statement_needs_parens ports shouldAddParenthesesToExpressionStatementExpression
-// (eslint-plugin-unicorn 79.0.0): an expression statement cannot start with `{`, `class`,
+// (eslint-plugin-unicorn 81.0.2): an expression statement cannot start with `{`, `class`,
 // `function`, `async function` or `let [`.
 fn (c &Checker) un_expression_statement_needs_parens(t &estree.EsTree, tokens &SourceTokens, node int) bool {
 	return !c.un_is_parenthesized(t, tokens, node)
@@ -1877,14 +1942,39 @@ fn un_line_start(src string, offset int) int {
 	return start
 }
 
-// un_line_indent ports getLineIndent: the leading tabs and spaces of the line where `offset` is.
+// un_place_in_file is the text whose lines have the place `offset` of the tree, and where it is there:
+// the file for the template of a .svelte file, whose expressions the lint code has after the scripts.
+fn (c &Checker) un_place_in_file(offset int) (string, int) {
+	if c.is_svelte() {
+		in_file := c.svelte.doc.lint_to_file(offset, false)
+		if in_file >= 0 {
+			return c.svelte.doc.src, in_file
+		}
+	}
+	return c.src, offset
+}
+
+// un_starts_at_line_indent: only white space goes before the node on its line, which is
+// `getIndentString(node, context).length === sourceCode.getLoc(node).start.column`.
+fn (c &Checker) un_starts_at_line_indent(t &estree.EsTree, node int) bool {
+	indent := c.un_indent_string(t, node)
+	if c.is_vue() {
+		return utf16_length_of(indent) == c.vue.doc.loc(t.nodes[node].start).column
+	}
+	src, at := c.un_place_in_file(t.nodes[node].start)
+	return un_line_start(src, at) + indent.len == at
+}
+
+// un_line_indent ports getLineIndent: the leading tabs and spaces of the line where `offset` is. The
+// lint code of a .svelte file has the expressions of the template in other lines than the file.
 fn (c &Checker) un_line_indent(offset int) string {
-	start := un_line_start(c.src, offset)
+	src, at := c.un_place_in_file(offset)
+	start := if c.is_vue() { c.parser_line_start(at) } else { un_line_start(src, at) }
 	mut end := start
-	for end < c.src.len && c.src[end] in [` `, `\t`] {
+	for end < src.len && src[end] in [` `, `\t`] {
 		end++
 	}
-	return c.src[start..end]
+	return src[start..end]
 }
 
 // un_source_lines are sourceCode.lines: the lines of the source, split at every line break.
@@ -1994,6 +2084,22 @@ fn un_detect_indent_key(lines []string, ignore_single_spaces bool) (string, int)
 // lines, with the continuation lines of multi-line tokens and comments blanked), a tab when it is
 // not made of spaces.
 fn (c &Checker) un_indent_unit(t &estree.EsTree, tokens &SourceTokens) string {
+	if c.is_svelte() {
+		// The lines and the tokens of the markup count too.
+		doc := c.svelte.doc
+		mut lines := un_source_lines(doc.src)
+		starts := svnts_line_starts(doc.src)
+		mut all := doc.tokens.clone()
+		all << doc.comments
+		for token in all {
+			for line in svnts_line(starts, token.start) .. svnts_line(starts, token.end) {
+				if line < lines.len {
+					lines[line] = ''
+				}
+			}
+		}
+		return un_indent_unit_of(lines)
+	}
 	mut lines := un_source_lines(c.src)
 	for token in tokens.all {
 		start_line, _ := t.line_column(token.start)
@@ -2004,6 +2110,11 @@ fn (c &Checker) un_indent_unit(t &estree.EsTree, tokens &SourceTokens) string {
 			}
 		}
 	}
+	return un_indent_unit_of(lines)
+}
+
+// un_indent_unit_of is the indentation detect-indent finds in the lines.
+fn un_indent_unit_of(lines []string) string {
 	mut key, count := un_detect_indent_key(lines, true)
 	if count == 0 {
 		key, _ = un_detect_indent_key(lines, false)
@@ -2158,16 +2269,17 @@ fn (mut c Checker) un_is_length_minus_one_of(t &estree.EsTree, from int, object 
 fn (mut c Checker) un_function_head_location(t &estree.EsTree, node int) Ident {
 	if t.typ(node) == .arrow_function_expression {
 		if body := t.node(node, .body) {
-			tokens := c.source_tokens(t.nodes[t.root].ts)
-			mut at := t.nodes[body].start
-			for {
-				token := tokens.before(at, false) or { break }
-				if c.src[token.start..token.end] == '=>' {
-					return c.position_range(token.start, token.end)
-				}
-				at = token.start
+			if arrow := c.es_tree_arrow_before(t, body) {
+				return arrow
 			}
 		}
 	}
-	return c.es_tree_function_head(t, node)
+	parent := t.nodes[node].parent
+	start := if parent >= 0
+		&& t.typ(parent) in [.property, .method_definition, .property_definition] {
+		t.nodes[parent].start
+	} else {
+		t.nodes[node].start
+	}
+	return c.position_range(start, c.es_tree_params_paren(t, node))
 }

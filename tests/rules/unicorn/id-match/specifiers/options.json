@@ -1,0 +1,1 @@
+["^[^_]+$", {"checkNamedSpecifiers": false, "properties": true}]

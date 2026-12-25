@@ -16,3 +16,6 @@ tests/rules/unicorn/no-new-array/cases.ts:30:12	unicorn/no-new-array	error	`new 
 tests/rules/unicorn/no-new-array/cases.ts:32:12	unicorn/no-new-array	error	`new Array()` is unclear in intent; use an array literal or `Array.from()`.	end	32	30
 tests/rules/unicorn/no-new-array/cases.ts:34:12	unicorn/no-new-array	error	`new Array()` is unclear in intent; use an array literal or `Array.from()`.	fix	882	898	[fixed]	end	34	28
 tests/rules/unicorn/no-new-array/cases.ts:35:12	unicorn/no-new-array	error	`new Array()` is unclear in intent; use an array literal or `Array.from()`.	suggestion	spread	Spread the argument.	911	930	[...items]	end	35	31
+tests/rules/unicorn/no-new-array/cases.ts:39:17	unicorn/no-new-array	error	`new Array()` is unclear in intent; use an array literal or `Array.from()`.	end	39	52
+tests/rules/unicorn/no-new-array/cases.ts:41:1	unicorn/no-new-array	error	`new Array()` is unclear in intent; use an array literal or `Array.from()`.	end	41	40
+tests/rules/unicorn/no-new-array/cases.ts:42:1	unicorn/no-new-array	error	`new Array()` is unclear in intent; use an array literal or `Array.from()`.	end	42	27

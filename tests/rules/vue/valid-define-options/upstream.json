@@ -1,4 +1,4 @@
-{"rule": "vue/valid-define-options", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-define-options.test.ts"],
+{"rule": "vue/valid-define-options", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-define-options.test.ts"],
 "messages": {"referencingLocally":"`defineOptions` is referencing locally declared variables.","multiple":"`defineOptions` has been called multiple times.","notDefined":"Options are not defined.","disallowProp":"`defineOptions()` cannot be used to declare `{{propName}}`. Use `{{insteadMacro}}()` instead.","typeArgs":"`defineOptions()` cannot accept type arguments."},
 "cases": [
 {"id":"valid-define-options/v0","kind":"valid","code":"\n      <script setup>\n      defineOptions({ name: 'foo' })\n      </script>\n      ","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015,"sourceType":"module"},"sfc":true,"script":"js"},

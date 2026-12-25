@@ -1,4 +1,4 @@
-{"rule": "func-name-matching", "upstream": "eslint v10.15.0", "files": ["tests/lib/rules/func-name-matching.js"],
+{"rule": "func-name-matching", "upstream": "eslint v10.17.0", "files": ["tests/lib/rules/func-name-matching.js"],
 "messages": {"matchProperty":"Function name `{{funcName}}` should match property name `{{name}}`.","matchVariable":"Function name `{{funcName}}` should match variable name `{{name}}`.","notMatchProperty":"Function name `{{funcName}}` should not match property name `{{name}}`.","notMatchVariable":"Function name `{{funcName}}` should not match variable name `{{name}}`."},
 "cases": [
 {"id":"func-name-matching/v0","kind":"valid","code":"var foo;","file":"file.ts","tsconfig":null},
@@ -155,6 +155,11 @@
 {"id":"func-name-matching/v151","kind":"valid","code":"class C { #x; foo() { a.b.#x = function y() {}; } }","options":["always"],"file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":2022}},
 {"id":"func-name-matching/v152","kind":"valid","code":"class C { #x; foo() { a.b.#x = function y() {}; } }","options":["never"],"file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":2022}},
 {"id":"func-name-matching/v153","kind":"valid","code":"var obj = { '\\u1885': function foo() {} };","file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":5,"sourceType":"script"}},
+{"id":"func-name-matching/v154","kind":"valid","code":"obj['𐐨'] = function foo() {};","file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":5,"sourceType":"script"}},
+{"id":"func-name-matching/v155","kind":"valid","code":"obj.𐐨 = function 𐐨() {};","file":"file.ts","tsconfig":null},
+{"id":"func-name-matching/v156","kind":"valid","code":"obj['𐐨'] = function 𐐨() {};","file":"file.ts","tsconfig":null},
+{"id":"func-name-matching/v157","kind":"valid","code":"𐐨 = function 𐐨() {};","file":"file.ts","tsconfig":null},
+{"id":"func-name-matching/v158","kind":"valid","code":"obj.𐐨 = function 𐐩() {};","options":["never"],"file":"file.ts","tsconfig":null},
 {"id":"func-name-matching/i0","kind":"invalid","code":"let foo = function bar() {};","options":["always"],"file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":6},"errors":[{"messageId":"matchVariable","data":{"funcName":"bar","name":"foo"}}]},
 {"id":"func-name-matching/i1","kind":"invalid","code":"let foo = function bar() {};","file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":6},"errors":[{"messageId":"matchVariable","data":{"funcName":"bar","name":"foo"}}]},
 {"id":"func-name-matching/i2","kind":"invalid","code":"foo = function bar() {};","file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":6},"errors":[{"messageId":"matchVariable","data":{"funcName":"bar","name":"foo"}}]},
@@ -219,5 +224,9 @@
 {"id":"func-name-matching/i61","kind":"invalid","code":"class C { static x = function x() {}; }","options":["never"],"file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":2022},"errors":[{"messageId":"notMatchProperty","data":{"funcName":"x","name":"x"}}]},
 {"id":"func-name-matching/i62","kind":"invalid","code":"(class { x = function y() {}; })","options":["always"],"file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":2022},"errors":[{"messageId":"matchProperty","data":{"funcName":"y","name":"x"}}]},
 {"id":"func-name-matching/i63","kind":"invalid","code":"(class { x = function x() {}; })","options":["never"],"file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":2022},"errors":[{"messageId":"notMatchProperty","data":{"funcName":"x","name":"x"}}]},
-{"id":"func-name-matching/i64","kind":"invalid","code":"var obj = { '\\u1885': function foo() {} };","file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":6},"errors":[{"messageId":"matchProperty","data":{"funcName":"foo","name":"ᢅ"}}]}
+{"id":"func-name-matching/i64","kind":"invalid","code":"var obj = { '\\u1885': function foo() {} };","file":"file.ts","tsconfig":null,"languageOptions":{"ecmaVersion":6},"errors":[{"messageId":"matchProperty","data":{"funcName":"foo","name":"ᢅ"}}]},
+{"id":"func-name-matching/i65","kind":"invalid","code":"obj.𐐨 = function 𐐩() {};","file":"file.ts","tsconfig":null,"errors":[{"messageId":"matchProperty","data":{"funcName":"𐐩","name":"𐐨"}}]},
+{"id":"func-name-matching/i66","kind":"invalid","code":"obj['𐐨'] = function 𐐩() {};","file":"file.ts","tsconfig":null,"errors":[{"messageId":"matchProperty","data":{"funcName":"𐐩","name":"𐐨"}}]},
+{"id":"func-name-matching/i67","kind":"invalid","code":"𐐨 = function 𐐩() {};","file":"file.ts","tsconfig":null,"errors":[{"messageId":"matchVariable","data":{"funcName":"𐐩","name":"𐐨"}}]},
+{"id":"func-name-matching/i68","kind":"invalid","code":"obj.𐐨 = function 𐐨() {};","options":["never"],"file":"file.ts","tsconfig":null,"errors":[{"messageId":"notMatchProperty","data":{"funcName":"𐐨","name":"𐐨"}}]}
 ]}

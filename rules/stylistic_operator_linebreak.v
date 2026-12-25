@@ -3,9 +3,9 @@ module rules
 import estree
 import json2
 
-// Port of the `operator-linebreak` rule of @stylistic/eslint-plugin 6.0.1 (`"after"`, `"before"`,
-// `"none"` or null, and `overrides` per operator, `"ignore"` among them), with its fixes, for
-// vue/operator-linebreak (vue_wrap.v), which has it as its base and not as a rule of its own. With
+// Port of the `@stylistic/operator-linebreak` rule of @stylistic/eslint-plugin 6.1.1 (`"after"`,
+// `"before"`, `"none"` or null, and `overrides` per operator, `"ignore"` among them), with its
+// fixes. It is the base of vue/operator-linebreak too (vue_wrap.v). With
 // `c.vue_wrap_core` it gives what ESLint core's operator-linebreak gives: the node types of
 // JavaScript only, and its fix, which does not move the operator across a block comment.
 
@@ -21,7 +21,7 @@ struct SolbOptions {
 	overrides map[string]string
 }
 
-fn solb_options(given []json2.Any) SolbOptions {
+fn solb_options(given []json2.Any) !SolbOptions {
 	first := if given.len > 0 { given[0] } else { json2.Any(json2.Null{}) }
 	used_default := !(first is string && first != '')
 	mut overrides := map[string]string{}
@@ -84,8 +84,8 @@ fn (c &Checker) solb_fix(x SolbCtx, operator SourceToken, desired string) ?Fix {
 			swap_after = after_any
 		}
 	}
-	text_before := c.src[swap_before.end..operator.start]
-	text_after := c.src[operator.end..swap_after.start]
+	text_before := c.vue_wrap_source(swap_before.end, operator.start)
+	text_after := c.vue_wrap_source(operator.end, swap_after.start)
 	break_before := !sty_same_line(x.t, before, operator)
 	break_after := !sty_same_line(x.t, operator, after)
 	mut new_before := ''
@@ -97,12 +97,12 @@ fn (c &Checker) solb_fix(x SolbCtx, operator SourceToken, desired string) ?Fix {
 		new_before = text_after
 		new_after = text_before
 	} else {
-		new_before = if desired == 'before' || text_before.trim_space() != '' {
+		new_before = if desired == 'before' || !slay_is_white_spaces(text_before) {
 			text_before
 		} else {
 			solb_strip_linebreaks(text_before)
 		}
-		new_after = if desired == 'after' || text_after.trim_space() != '' {
+		new_after = if desired == 'after' || !slay_is_white_spaces(text_after) {
 			text_after
 		} else {
 			solb_strip_linebreaks(text_after)
@@ -139,8 +139,9 @@ fn (c &Checker) solb_validate(x SolbCtx, node int, right_side int, operator stri
 	right := x.tokens.after(op_token.end, false) or { return }
 	override := x.options.overrides[operator] or { '' }
 	mut style := if override != '' { override } else { x.options.global }
-	if !x.core && style != 'ignore' && t.typ(node) == .ts_type_alias_declaration
-		&& c.token_text(right) in ['|', '&'] {
+	// The `=` of a type alias stays next to its leading `|` or `&`, but with an override `before`.
+	if !x.core && override != 'before' && style != 'ignore'
+		&& t.typ(node) == .ts_type_alias_declaration && c.token_text(right) in ['|', '&'] {
 		style = 'after'
 	}
 	same_left := sty_same_line(t, left, op_token)
@@ -175,7 +176,7 @@ fn (c &Checker) solb_validate(x SolbCtx, node int, right_side int, operator stri
 
 fn (mut c Checker) lint_stylistic_operator_linebreak(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	mut findings := []Finding{}
-	options := solb_options(c.rule_options(vue_wrap_operator_linebreak))
+	options := solb_options(c.rule_options(stylistic_operator_linebreak))!
 	t := c.es_tree(root, abs_path) or { return findings }
 	x := SolbCtx{
 		t:       t
@@ -238,5 +239,32 @@ fn (mut c Checker) lint_stylistic_operator_linebreak(root C.vt_node, abs_path st
 			else {}
 		}
 	}
+	if c.is_svelte() {
+		c.solb_svelte_generics(x, mut findings)
+	}
 	return findings
+}
+
+// solb_svelte_generics checks the type parameters of the `generics` attribute of a .svelte file, which
+// are type aliases in the code veslint parses.
+fn (mut c Checker) solb_svelte_generics(x SolbCtx, mut findings []Finding) {
+	doc := c.svelte.doc
+	for attribute in doc.nodes {
+		if attribute.generic_params.len == 0 {
+			continue
+		}
+		file := SolbCtx{
+			...x
+			t:      &estree.EsTree{
+				...doc.es
+				src:         x.t.src
+				line_starts: x.t.line_starts
+				line_units:  x.t.line_units
+			}
+			tokens: c.svelte_source_tokens()
+		}
+		for param in attribute.generic_params {
+			c.solb_validate(file, param, doc.es.node(param, .default_) or { -1 }, '=', mut findings)
+		}
+	}
 }

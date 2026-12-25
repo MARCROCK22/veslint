@@ -1,5 +1,5 @@
-{"rule": "vue/valid-template-root", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-template-root.test.ts"],
-"messages": {"emptySrc":"The template root with 'src' attribute is required to be empty.","noChild":"The template requires child element."},
+{"rule": "vue/valid-template-root", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-template-root.test.ts"],
+"messages": {"emptySrc":"The template root with 'src' attribute is required to be empty.","noChild":"The template requires a child element."},
 "cases": [
 {"id":"valid-template-root/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},
 {"id":"valid-template-root/v1","kind":"valid","code":"<template><div>abc</div></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},
@@ -22,7 +22,7 @@
 {"id":"valid-template-root/v18","kind":"valid","code":"<template><div v-for=\"x in list\"></div></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},
 {"id":"valid-template-root/v19","kind":"valid","code":"<template><slot></slot></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},
 {"id":"valid-template-root/v20","kind":"valid","code":"<template><template></template></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},
-{"id":"valid-template-root/i0","kind":"invalid","code":"<template>\n</template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none","errors":[{"message":"The template requires child element.","line":1,"column":1,"endLine":2,"endColumn":12}]},
+{"id":"valid-template-root/i0","kind":"invalid","code":"<template>\n</template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none","errors":[{"message":"The template requires a child element.","line":1,"column":1,"endLine":2,"endColumn":12}]},
 {"id":"valid-template-root/i1","kind":"invalid","code":"<template src=\"foo.html\">abc</template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none","errors":[{"message":"The template root with 'src' attribute is required to be empty.","line":1,"column":26,"endLine":1,"endColumn":29}]},
 {"id":"valid-template-root/i2","kind":"invalid","code":"<template src=\"foo.html\"><div></div></template>","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none","errors":[{"message":"The template root with 'src' attribute is required to be empty.","line":1,"column":26,"endLine":1,"endColumn":37}]}
 ]}

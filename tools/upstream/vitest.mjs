@@ -2,7 +2,7 @@
 // typescript-eslint: a `describe` block runs, so that the RuleTester.run calls inside it are
 // recorded; the bodies of `it`/`test` (unit tests of helpers) do not run. `describe.for(table)`
 // runs its block once per item of the table, with the item; `each(table)` too, with the items of
-// each row as the arguments when every row is a list.
+// each row as the arguments when every row is a list; `skipIf` and `runIf` look at their condition.
 //
 // While `globalThis.__veslintTests` is an array (the tests of @slipher/eslint-plugin that lint a
 // project on disk), `it`/`test` add their test to it, named with the `describe` blocks around it,
@@ -21,9 +21,11 @@ const chain = run =>
             )
         : key === 'for'
           ? table => chain((name, fn) => table.forEach(item => run(name, () => fn?.(item))))
-          : key === 'skip' || key === 'todo'
-            ? chain(noop)
-            : chain(run),
+          : key === 'skipIf' || key === 'runIf'
+            ? condition => chain(Boolean(condition) === (key === 'runIf') ? run : noop)
+            : key === 'skip' || key === 'todo'
+              ? chain(noop)
+              : chain(run),
   });
 
 const blocks = [];
@@ -40,7 +42,9 @@ export const it = chain((name, fn) => globalThis.__veslintTests?.push({ name: [.
 export const test = it;
 export const beforeAll = noop;
 export const afterAll = noop;
-export const beforeEach = noop;
+// Kept, with the `describe` blocks it is of, while the generator asks for them: it runs them before
+// the tests of those blocks.
+export const beforeEach = fn => globalThis.__veslintBeforeEach?.push({ name: [...blocks, ''].join(' > '), fn });
 export const afterEach = noop;
 
 const shown = value => JSON.stringify(value) ?? String(value);

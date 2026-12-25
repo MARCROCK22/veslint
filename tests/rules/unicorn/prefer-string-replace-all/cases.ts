@@ -26,3 +26,11 @@ const z4 = text.replace(pattern, '');
 const z5 = text.replace('a', 'b');
 const z6 = text.replace?.(/a/g, 'b');
 const z7 = text.replace(/a/g);
+
+// 81.0.2: classes of the `v` flag that match the empty string.
+declare const text81: string;
+text81.split(/[\q{}]/v).join('-');
+text81.split(/[\q{ab|}]/v).join('-');
+text81.split(/(?:[\q{}]){2}/v).join('-');
+text81.split(/[\q{ab|cd}]/v).join('-');
+text81.split(/a[\q{}]/v).join('-');

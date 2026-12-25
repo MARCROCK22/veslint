@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/type-annotation-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/type-annotation-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`before` and `after`, and their `overrides` for `colon`, and `variable`, `parameter`,
 // `property`, `returnType` and `questionMark` (the `?` of an optional annotation), each of them or
 // `"ignore"`) and its fixes.
@@ -111,9 +111,9 @@ const stas_function_types = [estree.NodeType.arrow_function_expression, .functio
 	.function_expression]
 
 const stas_function_or_function_types = [estree.NodeType.arrow_function_expression,
-	.function_declaration, .function_expression, .ts_call_signature_declaration,
-	.ts_constructor_type, .ts_construct_signature_declaration, .ts_declare_function,
-	.ts_empty_body_function_expression, .ts_function_type, .ts_method_signature]
+	.function_declaration, .function_expression, .ts_call_signature_declaration, .ts_constructor_type,
+	.ts_construct_signature_declaration, .ts_declare_function, .ts_empty_body_function_expression,
+	.ts_function_type, .ts_method_signature]
 
 // isClassOrTypeElement of @typescript-eslint/utils.
 const stas_class_or_type_elements = [estree.NodeType.property_definition, .function_expression,
@@ -199,7 +199,10 @@ fn (c &Checker) stas_check(t &estree.EsTree, tokens &SourceTokens, type_annotati
 			previous = tokens.before(previous.start, false) or { return }
 		}
 	}
-	has_next_space := tokens.is_space_between(punctuator_end.end, annotation_start)
+	// The type can be wrapped in parentheses or preceded by a comment: the token right after the
+	// colon, not the type.
+	next_token := tokens.after(punctuator_end.end, true) or { return }
+	has_next_space := tokens.is_space_between(punctuator_end.end, next_token.start)
 	if after && !has_next_space {
 		findings << c.stas_report(punctuator_end, 'expectedSpaceAfter', {
 			'type': typ
@@ -207,7 +210,7 @@ fn (c &Checker) stas_check(t &estree.EsTree, tokens &SourceTokens, type_annotati
 	} else if !after && has_next_space {
 		findings << c.stas_report(punctuator_end, 'unexpectedSpaceAfter', {
 			'type': typ
-		}, fix_remove_range(punctuator_end.end, annotation_start))
+		}, fix_remove_range(punctuator_end.end, next_token.start))
 	}
 	has_previous_space := tokens.is_space_between(previous.end, punctuator_start.start)
 	if before && !has_previous_space {

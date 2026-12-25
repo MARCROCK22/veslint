@@ -95,9 +95,11 @@ pub fn (d &Document) has_plain_attribute(element int, name string) bool {
 	return false
 }
 
-// is_script_setup is isScriptSetupElement.
+// is_script_setup is isScriptSetupElement: `<script setup>`, and `<script vapor>` as in
+// @vue/compiler-sfc (eslint-plugin-vue's rules take only `setup`: vue_build_script_setup).
 pub fn (d &Document) is_script_setup(element int) bool {
-	return d.nodes[element].name == 'script' && d.has_plain_attribute(element, 'setup')
+	return d.nodes[element].name == 'script'
+		&& (d.has_plain_attribute(element, 'setup') || d.has_plain_attribute(element, 'vapor'))
 }
 
 // top_elements are the top-level elements named `name` (lower-cased), in order.
@@ -125,7 +127,7 @@ pub fn (mut d Document) free() {
 	}
 }
 
-// parse_sfc parses a .vue file (UTF-8, without BOM) as vue-eslint-parser 10.4.2 does with
+// parse_sfc parses a .vue file (UTF-8, without BOM) as vue-eslint-parser 10.5.1 does with
 // typescript-eslint's parser for its scripts and template expressions. To parse many files,
 // make the Parsers once and use parse_sfc_with.
 pub fn parse_sfc(src string) !&Document {

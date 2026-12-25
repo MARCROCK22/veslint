@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": "ts-method", "next": "ts-method"}, {"blankLine": "never", "prev": "*", "next": "ts-method"}, {"blankLine": "always", "prev": "ts-method", "next": "*"}]

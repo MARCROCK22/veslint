@@ -5,7 +5,7 @@ import offsets
 import time
 import treesitter { has_child_kind, named_children, node_field, node_kind, node_parent, node_start }
 
-// Port of the `unified-signatures` rule of typescript-eslint 8.72.2, with its options
+// Port of the `unified-signatures` rule of typescript-eslint 8.77.0, with its options
 // `ignoreDifferentlyNamedParameters` and `ignoreOverloadsWithDifferentJSDoc`.
 
 const us_messages = {
@@ -86,6 +86,10 @@ fn (mut c Checker) lint_unified_signatures(root C.vt_node, abs_path string, mut 
 	for node in c.nodes_of_kinds(root, ['function_signature', 'method_signature',
 		'abstract_method_signature', 'call_signature', 'construct_signature'], []) {
 		scope_node, holder := us_scope_of(node) or { continue }
+		// The statements of a .svelte file are in a SvelteScriptElement, not in the Program.
+		if node_kind(scope_node) == 'program' && c.is_svelte() {
+			continue
+		}
 		key := c.us_overload_key(node) or { continue }
 		checked++
 		scope_key := node_key(scope_node)

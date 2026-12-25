@@ -5,7 +5,7 @@ import time
 import tsgo { ParameterResponse, SymbolResponse, TypeResponse }
 import treesitter { Ident, first_named_child, has_child_kind, named_children, next_sibling, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kind, position_of, prev_sibling }
 
-// Port of the `no-misused-promises` rule of typescript-eslint 8.72.2 with its default options:
+// Port of the `no-misused-promises` rule of typescript-eslint 8.77.0 with its default options:
 // checksConditionals, checksSpreads and checksVoidReturn (arguments, properties, return values,
 // variables and inherited methods; not JSX attributes, since veslint does not read .tsx). Limits
 // of the port: internals.md, "Rules" section.
@@ -176,7 +176,7 @@ fn (mut c Checker) lint_no_misused_promises(root C.vt_node, abs_path string, mut
 		t.assignments << c.nodes_of_kind(root, c'augmented_assignment_expression')
 	}
 	if o.properties {
-		for object in c.nodes_of_kind(root, c'object') {
+		for object in c.nodes_of_kind(root, c'object').filter(!is_import_attributes(it)) {
 			for prop in named_children(object) {
 				if node_kind(prop) in ['pair', 'shorthand_property_identifier', 'method_definition'] {
 					t.properties << prop
@@ -897,29 +897,43 @@ fn heritage_span(first C.vt_node, end int, kind u32) Span {
 }
 
 // member_span covers what TypeScript considers the member: its decorators (which in tree-sitter
-// come before, as siblings) and the `;` or `,` that closes it.
+// come before, as siblings, with comments in between) and the `;` or `,` that closes it.
 fn member_span(member C.vt_node) Span {
 	mut first := member
+	mut node := member
 	for {
-		prev := prev_sibling(first) or { break }
-		if node_kind(prev) != 'decorator' {
+		node = prev_sibling(node) or { break }
+		kind := node_kind(node)
+		if kind == 'comment' {
+			continue
+		}
+		if kind != 'decorator' {
 			break
 		}
-		first = prev
+		first = node
 	}
 	mut end := node_end(member)
 	if node_kind(member) != 'method_definition' {
-		if next := next_sibling(member) {
-			if node_kind(next) in [';', ','] {
-				end = node_end(next)
-			}
-		}
+		end = member_separator_end(member) or { end }
 	}
 	return Span{
 		key:   node_key(member)
 		first: first
 		end:   end
 	}
+}
+
+// member_separator_end is the end of the `;` or `,` after a member, which may have comments before it;
+// none without one.
+fn member_separator_end(member C.vt_node) ?int {
+	mut node := member
+	for {
+		node = next_sibling(node)?
+		if node_kind(node) != 'comment' {
+			break
+		}
+	}
+	return if node_kind(node) in [';', ','] { node_end(node) } else { none }
 }
 
 // inherited_method_findings ports checkClassLikeOrInterfaceNode.

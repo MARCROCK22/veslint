@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `no-negated-condition` rule of ESLint 10.15.0 (it has no options).
+// Port of the `no-negated-condition` rule of ESLint 10.17.0 (it has no options).
 
 const nnc_messages = {
 	'unexpectedNegated': 'Unexpected negated condition.'

@@ -1,6 +1,6 @@
 // The rules and the settings of config.json on the project of tests/import-x-lint, as a project with
-// Vue and Svelte lints it: .vue files with vue-eslint-parser 10.4.2, .svelte files with
-// svelte-eslint-parser 1.10.1 and the others with typescript-eslint's parser, which the other two read
+// Vue and Svelte lints it: .vue files with vue-eslint-parser 10.5.1, .svelte files with
+// svelte-eslint-parser 1.13.0 and the others with typescript-eslint's parser, which the other two read
 // the scripts with. For pin.sh, which runs ESLint in the directory of the project.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';

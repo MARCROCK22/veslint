@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/semi` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/semi` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`"always"`, the default, with `omitLastInOneLineBlock` and `omitLastInOneLineClassBody`, or
 // `"never"`, with `beforeStatementContinuationChars`) and its fixes.
 
@@ -123,20 +123,10 @@ fn ssemi_last_token(ctx SsemiContext, node int, skip int) ?SourceToken {
 fn (c &Checker) ssemi_report(ctx SsemiContext, node int, missing bool) ?Finding {
 	last_token := ssemi_last_token(ctx, node, 0)?
 	if !missing {
-		// From the end of the last token to getNextLocation: the next character of its line, the
-		// start of the next line, or no end at the end of the file.
-		line, _ := ctx.t.line_column(last_token.end)
-		line_start := if ctx.t.line_starts.len >= line { ctx.t.line_starts[line - 1] } else { 0 }
-		line_end, next_start := sntr_line_end(c.src, line_start)
-		end := if last_token.end < line_end {
-			last_token.end + utf8_char_len(c.src[last_token.end])
-		} else if next_start >= 0 {
-			next_start
-		} else {
-			-1
-		}
+		// From the end of the last token to getNextLocation.
+		place := c.sty_to_next_location(last_token.end)
 		return Finding{
-			stmt:       c.position_range(last_token.end, end)
+			...place
 			message_id: 'missingSemi'
 			has_fix:    true
 			fix:        fix_insert_at(last_token.end, ';')

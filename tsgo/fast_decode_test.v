@@ -27,14 +27,14 @@ fn test_types_as_json2() {
 }
 
 fn test_symbols_as_json2() {
-	same_as_json2[[]SymbolResponse]('[{"reference":{"kind":0,"file":{"fileName":"/p/a.ts","path":"/p/a.ts","contentHash":"h","parseOptionsKey":"k","scriptKind":3,"nodeId":"n1"},"id":5},"name":"x","flags":2,"checkFlags":0,"declarations":["1.2./p/a.ts","3.4./p/a.ts"],"valueDeclaration":"1.2./p/a.ts","parent":{"id":4,"file":"n1"},"exportSymbol":{"id":6}},null,{"reference":{"kind":1,"snapshot":2,"project":"/p/tsconfig.json","id":18446744073},"name":"__type","flags":2048,"checkFlags":8}]',
+	same_as_json2[[]SymbolResponse]('[{"reference":{"kind":0,"file":{"fileName":"/p/a.ts","path":"/p/a.ts","contentHash":"h","parseOptionsKey":"k","scriptKind":3,"nodeId":"n1"},"id":5},"name":"x","flags":2,"checkFlags":0,"declarations":["1.2.#7./p/a.ts","3.4.#7./p/a.ts"],"valueDeclaration":"1.2.#7./p/a.ts","parent":{"id":4,"file":"n1"},"exportSymbol":{"id":6}},null,{"reference":{"kind":1,"snapshot":2,"project":7,"id":18446744073},"name":"__type","flags":2048,"checkFlags":8}]',
 		fast_symbols)
 	same_as_json2[SymbolResponse]('{"reference":{"kind":1,"snapshot":1,"id":3},"name":"\\u2028","flags":4,"checkFlags":0}',
 		fast_symbol)
 }
 
 fn test_signatures_as_json2() {
-	same_as_json2[[]SignatureResponse]('[{"id":1,"flags":0,"declaration":"1.2./p/a.ts","typeParameters":[3,4],"parameters":[{"id":1,"file":"n1"},{"id":2}],"thisParameter":{"id":9,"file":"n2"},"target":7},{"id":2,"flags":4}]',
+	same_as_json2[[]SignatureResponse]('[{"id":1,"flags":0,"declaration":"1.2.#7./p/a.ts","typeParameters":[3,4],"parameters":[{"id":1,"file":"n1"},{"id":2}],"thisParameter":{"id":9,"file":"n2"},"target":7},{"id":2,"flags":4}]',
 		fast_signatures)
 	same_as_json2[SignatureResponse]('{"id":1,"flags":0}', fast_signature)
 }

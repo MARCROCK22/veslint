@@ -5,7 +5,7 @@ import estree
 import json2
 import time
 
-// Port of the `array-callback-return` rule of ESLint 10.15.0, with its options and suggestions, on
+// Port of the `array-callback-return` rule of ESLint 10.17.0, with its options and suggestions, on
 // the code path events of the codepath module.
 
 const acr_messages = {

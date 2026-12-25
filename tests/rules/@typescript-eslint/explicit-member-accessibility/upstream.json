@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/explicit-member-accessibility", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/explicit-member-accessibility.test.ts"],
+{"rule": "@typescript-eslint/explicit-member-accessibility", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/explicit-member-accessibility.test.ts"],
 "messages": {"addExplicitAccessibility":"Add '{{ type }}' accessibility modifier","missingAccessibility":"Missing accessibility modifier on {{type}} {{name}}.","unwantedPublicAccessibility":"Public accessibility modifier on {{type}} {{name}}."},
 "cases": [
 {"id":"explicit-member-accessibility/v0","kind":"valid","code":"\nclass Test {\n  public constructor(private foo: string) {}\n}\n      ","options":[{"accessibility":"explicit","overrides":{"parameterProperties":"explicit"}}],"file":"file.ts","tsconfig":null},

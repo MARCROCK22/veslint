@@ -5,8 +5,6 @@
 <script lang="ts">
 const text = "crlf";
 export default {
-    data () {
-    return {text: text};
-  },
+    data: () => ({text: text})
 };
 </script>

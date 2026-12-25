@@ -296,7 +296,7 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 		}
 		project := w.projects[f.tsconfig]
 		if project !in w.checkers {
-			mut new_checker := rules.new_checker(w.client, w.snap.snapshot, project, project_options(w.snap,
+			mut new_checker := rules.new_checker(w.client, w.snap.snapshot, project_of(w.snap,
 				project))!
 			new_checker.set_project_directory(os.dir(f.tsconfig))
 			new_checker.share_modules(w.modules)

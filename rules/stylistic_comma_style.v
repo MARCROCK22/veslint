@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/comma-style` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/comma-style` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`"last"`, the default, or `"first"`, and `exceptions`, the node types not to check) and its
 // fixes.
 
@@ -60,7 +60,8 @@ fn (mut c Checker) lint_stylistic_comma_style(root C.vt_node, abs_path string, m
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	for step in t.steps() {
-		if step.leave {
+		if step.leave || c.svelte_wrapper_function(t, step.node)
+			|| c.svelte_function_bindings(t, step.node) {
 			continue
 		}
 		node := step.node
@@ -230,7 +231,7 @@ fn (c &Checker) scst_validate_item_spacing(t &estree.EsTree, tokens &SourceToken
 
 // scst_fix ports getFixerFunction and getReplacedText.
 fn (c &Checker) scst_fix(style_type string, before SourceToken, comma SourceToken, after SourceToken) Fix {
-	text := c.src[before.end..comma.start] + c.src[comma.end..after.start]
+	text := c.vue_wrap_source(before.end, comma.start) + c.vue_wrap_source(comma.end, after.start)
 	replaced := match style_type {
 		// LINEBREAK_MATCHER has no `g` flag: only the first line break goes.
 		'between' { ',' + scst_remove_first_line_break(text) }

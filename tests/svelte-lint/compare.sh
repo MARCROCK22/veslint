@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # compare.sh [WORK]: every rule veslint has, with its default options and the types on, on
-# thousands of .svelte files, with ESLint 10.15.0 + svelte-eslint-parser 1.10.1 + typescript-eslint's
-# parser 8.72.2 (an object, so every file is TypeScript; projectService, extraFileExtensions
+# thousands of .svelte files, with ESLint 10.17.0 + svelte-eslint-parser 1.13.0 + typescript-eslint's
+# parser 8.77.0 (an object, so every file is TypeScript; projectService, extraFileExtensions
 # ['.svelte']) and with veslint, compared finding by finding: position, rule, messageId, message,
 # fix, suggestions and end (`--fixes` lines). The corpus (tests/svelte-lint/corpus.py, written to
 # WORK, build/svelte-lint by default) is the .svelte files of the tests of eslint-plugin-svelte
@@ -13,6 +13,8 @@
 #   tests/svelte-lint/compare.sh                       # the project service
 #   SVELTE_LINT_PROJECT=1 tests/svelte-lint/compare.sh # parserOptions.project, on the groups only:
 #                                                      # known-project.txt
+#   SVELTE_LINT_CORPUS=rules tests/svelte-lint/compare.sh # the TypeScript cases of every rule, each as
+#                                                      # the script of a component: known-rules.txt
 #   JOBS=2 tests/svelte-lint/compare.sh /some/dir      # ESLint in 2 processes, the corpus in /some/dir
 #
 # ESLint's lines are kept in WORK under a key of the corpus, the configuration, the versions and
@@ -35,6 +37,8 @@ mode=service
 if [[ ${SVELTE_LINT_PROJECT:-} == 1 ]]; then
 	mode=project
 	KNOWN=$ROOT/tests/svelte-lint/known-project.txt
+elif [[ ${SVELTE_LINT_CORPUS:-} == rules ]]; then
+	KNOWN=$ROOT/tests/svelte-lint/known-rules.txt
 fi
 for needed in "$ESLINT_PACKAGE" build/upstream/svelte-deps/node_modules/svelte-eslint-parser build/upstream/vue-deps/node_modules/eslint-plugin-vue build/upstream/seyfert/node_modules; do
 	[[ -e $needed ]] || { echo "missing $needed (see the header of $0)" >&2; exit 2; }
@@ -44,7 +48,7 @@ mkdir -p "$WORK/node_modules"
 count=$(python3 tests/svelte-lint/corpus.py "$WORK") || exit 2
 # ESLint runs in WORK, with `typescript` in its node_modules, as in a project: svelte-eslint-parser
 # makes the JavaScript program of a file without `lang` with the newest `typescript` it reaches from
-# the current directory, which, without it, can be veslint's own (7.1.0-beta in the node_modules of
+# the current directory, which, without it, can be veslint's own (7.1.2 in the node_modules of
 # the checkout, the native compiler, without the JavaScript API: "Cannot read properties of
 # undefined (reading 'JavaScriptFile')" on every such file when WORK is under build/).
 ln -sfn "$ROOT/build/upstream/svelte-deps/node_modules/typescript" "$WORK/node_modules/typescript"
@@ -99,7 +103,7 @@ fi
 python3 - "$ESLINT_LINES" "$WORK/veslint.txt" "$WORK/diff.txt" <<'PY'
 import collections, sys
 def read(name):
-    return [line for line in open(name, encoding='utf-8', errors='replace').read().splitlines() if line.count('\t') >= 3]
+    return [line for line in open(name, encoding='utf-8', errors='replace', newline='\n').read().split('\n') if line.count('\t') >= 3]
 def path_of(line):
     return line.split('\t', 1)[0].rsplit(':', 2)[0]
 eslint, veslint = read(sys.argv[1]), read(sys.argv[2])
@@ -129,5 +133,6 @@ if diff -u <(grep -v '^#' "$KNOWN" | LC_ALL=C sort) <(LC_ALL=C sort "$WORK/diff.
 	echo "ok     every rule on $count .svelte files ($mode): $(grep -v '^#' "$KNOWN" | grep -vc '^not compared') known differences, $(grep -c '^not compared' "$KNOWN") files not compared"
 else
 	echo "FAIL   the differences are not those of ${KNOWN#"$ROOT"/} (see $WORK/known.diff)"
+	head -n 400 "$WORK/known.diff"
 	exit 1
 fi

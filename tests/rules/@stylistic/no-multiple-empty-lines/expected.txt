@@ -1,0 +1,77 @@
+tests/rules/@stylistic/no-multiple-empty-lines/bof-one/cases.ts:2:1	@stylistic/no-multiple-empty-lines	blankBeginningOfFile	Too many blank lines at the beginning of file. Max of 1 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/bof/cases.ts:1:1	@stylistic/no-multiple-empty-lines	blankBeginningOfFile	Too many blank lines at the beginning of file. Max of 0 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/bof/cases.ts:7:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/bof/cases.ts:21:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/bof/cases.ts:25:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/bof/cases.ts:29:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/bof/cases.ts:34:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/bof/cases.ts:38:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/bof/cases.ts:50:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 2 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/bom/cases.ts:1:1	@stylistic/no-multiple-empty-lines	blankBeginningOfFile	Too many blank lines at the beginning of file. Max of 0 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/bom/cases.ts:5:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 0 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both-more/cases.ts:6:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both-more/cases.ts:17:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both-more/cases.ts:20:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both-more/cases.ts:24:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both-more/cases.ts:28:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both-more/cases.ts:33:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both-more/cases.ts:37:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both-more/cases.ts:41:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both/cases.ts:1:1	@stylistic/no-multiple-empty-lines	blankBeginningOfFile	Too many blank lines at the beginning of file. Max of 0 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both/cases.ts:6:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both/cases.ts:17:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both/cases.ts:20:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both/cases.ts:24:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both/cases.ts:28:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both/cases.ts:33:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both/cases.ts:37:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both/cases.ts:41:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/both/cases.ts:48:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 0 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/cases.ts:3:1	@stylistic/no-multiple-empty-lines	blankBeginningOfFile	Too many blank lines at the beginning of file. Max of 2 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/cases.ts:7:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/cases.ts:21:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/cases.ts:25:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/cases.ts:29:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/cases.ts:34:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/cases.ts:38:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/cases.ts:50:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 2 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/crlf/cases.ts:1:1	@stylistic/no-multiple-empty-lines	blankBeginningOfFile	Too many blank lines at the beginning of file. Max of 0 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/crlf/cases.ts:6:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/crlf/cases.ts:9:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 0 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/eof-one/cases.ts:49:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 1 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/eof/cases.ts:3:1	@stylistic/no-multiple-empty-lines	blankBeginningOfFile	Too many blank lines at the beginning of file. Max of 2 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/eof/cases.ts:7:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/eof/cases.ts:21:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/eof/cases.ts:25:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/eof/cases.ts:29:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/eof/cases.ts:34:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/eof/cases.ts:38:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 2 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/eof/cases.ts:48:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 0 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/jsx/cases.tsx:25:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/jsx/cases.tsx:33:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/one/cases.ts:2:1	@stylistic/no-multiple-empty-lines	blankBeginningOfFile	Too many blank lines at the beginning of file. Max of 1 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/one/cases.ts:6:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/one/cases.ts:17:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/one/cases.ts:20:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/one/cases.ts:24:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/one/cases.ts:28:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/one/cases.ts:33:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/one/cases.ts:37:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/one/cases.ts:41:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/one/cases.ts:49:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 1 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/only-lines/cases.ts:2:1	@stylistic/no-multiple-empty-lines	blankBeginningOfFile	Too many blank lines at the beginning of file. Max of 1 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/other-breaks/cases.ts:3:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/other-breaks/cases.ts:7:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 1 blank line not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/spaces-at-end-eof/cases.ts:2:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 0 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/spaces-at-end/cases.ts:3:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 1 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/three/cases.ts:30:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 3 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/zero/cases.ts:1:1	@stylistic/no-multiple-empty-lines	blankBeginningOfFile	Too many blank lines at the beginning of file. Max of 0 allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/zero/cases.ts:5:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 0 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/zero/cases.ts:16:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 0 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/zero/cases.ts:19:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 0 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/zero/cases.ts:23:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 0 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/zero/cases.ts:27:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 0 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/zero/cases.ts:32:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 0 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/zero/cases.ts:36:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 0 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/zero/cases.ts:40:1	@stylistic/no-multiple-empty-lines	consecutiveBlank	More than 0 blank lines not allowed.
+tests/rules/@stylistic/no-multiple-empty-lines/zero/cases.ts:48:1	@stylistic/no-multiple-empty-lines	blankEndOfFile	Too many blank lines at the end of file. Max of 0 allowed.

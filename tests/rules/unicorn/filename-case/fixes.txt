@@ -1,0 +1,30 @@
+tests/rules/unicorn/filename-case/BadName/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `BadName` is not in kebab case. Rename it to `bad-name`.
+tests/rules/unicorn/filename-case/FooBar/snake_name/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `FooBar` is not in kebab case. Rename it to `foo-bar`.
+tests/rules/unicorn/filename-case/_FOO-BAR/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `_FOO-BAR` is not in kebab case. Rename it to `_foo-bar`.
+tests/rules/unicorn/filename-case/__FooBar__/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `__FooBar__` is not in kebab case. Rename it to `__foo-bar__`.
+tests/rules/unicorn/filename-case/acronyms/HTMLParser/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `HTMLParser` is not in camel case with acronyms. Rename it to `htmlParser`.
+tests/rules/unicorn/filename-case/camel/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `filename-case` is not in camel case. Rename it to `filenameCase`.
+tests/rules/unicorn/filename-case/good-name/deepName/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `deepName` is not in kebab case. Rename it to `deep-name`.
+tests/rules/unicorn/filename-case/ignore/notIgnored/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `notIgnored` is not in kebab case. Rename it to `not-ignored`.
+tests/rules/unicorn/filename-case/jsx/BadName/cases.tsx:1:1	unicorn/filename-case	directory-case	Directory name `BadName` is not in kebab case. Rename it to `bad-name`.
+tests/rules/unicorn/filename-case/many/1_/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `1_` is not in camel case, pascal case, or kebab case. Rename it to `1`.
+tests/rules/unicorn/filename-case/many/FooBar/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `FooBar` is not in camel case or snake case. Rename it to `fooBar` or `foo_bar`.
+tests/rules/unicorn/filename-case/many/_foo_bar/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `_foo_bar` is not in camel case, pascal case, or kebab case. Rename it to `_fooBar`, `_FooBar`, or `_foo-bar`.
+tests/rules/unicorn/filename-case/many/emptyCases/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `emptyCases` is not in kebab case. Rename it to `empty-cases`.
+tests/rules/unicorn/filename-case/many/four_Cases/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `four_Cases` is not in camel case, pascal case, kebab case, camel case with acronyms, or snake case. Rename it to `fourCases`, `FourCases`, `four-cases`, or `four_cases`.
+tests/rules/unicorn/filename-case/many/none_Chosen/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `none_Chosen` is not in kebab case. Rename it to `none-chosen`.
+tests/rules/unicorn/filename-case/pascal-file/cases.ts:1:1	unicorn/filename-case	filename-case	Filename is not in pascal case. Rename it to `Cases.ts`.
+tests/rules/unicorn/filename-case/pascal/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `tests` is not in pascal case. Rename it to `Tests`.
+tests/rules/unicorn/filename-case/roots/itself/cases.ts:1:1	unicorn/filename-case	filename-case	Filename is not in pascal case. Rename it to `Cases.ts`.
+tests/rules/unicorn/filename-case/roots/kebab-name/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `kebab-name` is not in snake case. Rename it to `kebab_name`.
+tests/rules/unicorn/filename-case/roots/noRoot/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `noRoot` is not in kebab case. Rename it to `no-root`.
+tests/rules/unicorn/filename-case/roots/regexpRoot/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `regexpRoot` is not in kebab case. Rename it to `regexp-root`.
+tests/rules/unicorn/filename-case/roots/tooLong/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `tooLong` is not in pascal case. Rename it to `TooLong`.
+tests/rules/unicorn/filename-case/snake_name/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `snake_name` is not in kebab case. Rename it to `snake-name`.
+tests/rules/unicorn/filename-case/svelte/ScriptOnly/cases.svelte:1:1	unicorn/filename-case	directory-case	Directory name `ScriptOnly` is not in kebab case. Rename it to `script-only`.
+tests/rules/unicorn/filename-case/svelte/TemplateOnly/cases.svelte:1:1	unicorn/filename-case	directory-case	Directory name `TemplateOnly` is not in kebab case. Rename it to `template-only`.
+tests/rules/unicorn/filename-case/svelte/pascal/cases.svelte:1:1	unicorn/filename-case	filename-case	Filename is not in pascal case. Rename it to `Cases.svelte`.
+tests/rules/unicorn/filename-case/tests__/cases.ts:1:1	unicorn/filename-case	directory-case	Directory name `tests__` is not in kebab case. Rename it to `tests`.
+tests/rules/unicorn/filename-case/vue/ScriptOnly/cases.vue:1:1	unicorn/filename-case	directory-case	Directory name `ScriptOnly` is not in kebab case. Rename it to `script-only`.
+tests/rules/unicorn/filename-case/vue/TemplateOnly/cases.vue:1:1	unicorn/filename-case	directory-case	Directory name `TemplateOnly` is not in kebab case. Rename it to `template-only`.
+tests/rules/unicorn/filename-case/vue/pascal/cases.vue:1:1	unicorn/filename-case	filename-case	Filename is not in pascal case. Rename it to `Cases.vue`.

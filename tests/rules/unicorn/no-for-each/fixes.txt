@@ -3,7 +3,7 @@ tests/rules/unicorn/no-for-each/cases.ts:8:6	unicorn/no-for-each	no-for-each/err
 tests/rules/unicorn/no-for-each/cases.ts:11:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	276	338	for (const x of list) {\n  if (x > 1) continue;\n  use(x);\n}	end	11	13
 tests/rules/unicorn/no-for-each/cases.ts:15:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	339	396	for (const x of list) {\n  if (x)  { use(x); continue; }\n  use(x);\n}	end	15	13
 tests/rules/unicorn/no-for-each/cases.ts:19:8	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	19	15
-tests/rules/unicorn/no-for-each/cases.ts:20:8	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	suggestion	no-for-each/suggestion	Switch to `for…of`.	426	453	if (get()) for (const x of get()) use(x)	end	20	15
+tests/rules/unicorn/no-for-each/cases.ts:20:8	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	20	15
 tests/rules/unicorn/no-for-each/cases.ts:21:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	455	497	for (let x of list) { x = x + 1; use(x); }	end	21	13
 tests/rules/unicorn/no-for-each/cases.ts:22:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	498	540	for (const { length } of list) use(length);	end	22	13
 tests/rules/unicorn/no-for-each/cases.ts:23:25	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	554	585	() => { for (const x of list) use(x) }	end	23	32
@@ -13,7 +13,7 @@ tests/rules/unicorn/no-for-each/cases.ts:30:6	unicorn/no-for-each	no-for-each/er
 tests/rules/unicorn/no-for-each/cases.ts:31:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	31	13
 tests/rules/unicorn/no-for-each/cases.ts:32:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	32	13
 tests/rules/unicorn/no-for-each/cases.ts:33:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	33	13
-tests/rules/unicorn/no-for-each/cases.ts:38:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	847	889	for (const x of list) { use(this); }	end	38	13
+tests/rules/unicorn/no-for-each/cases.ts:38:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	38	13
 tests/rules/unicorn/no-for-each/cases.ts:39:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	39	13
 tests/rules/unicorn/no-for-each/cases.ts:41:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	936	966	for (const y of list) use(x + y);	end	41	13
 tests/rules/unicorn/no-for-each/cases.ts:42:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	967	993	for (const x of list) use(x);	end	42	13
@@ -27,3 +27,19 @@ tests/rules/unicorn/no-for-each/cases.ts:61:7	unicorn/no-for-each	no-for-each/er
 tests/rules/unicorn/no-for-each/cases.ts:62:7	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	1790	1836	for (const x of known) { if (x)  { bar(x); continue; } }	end	62	14
 tests/rules/unicorn/no-for-each/cases.ts:64:29	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	1901	1934	{ if (maybeKnown) for (const x of maybeKnown) bar(x); }	end	64	36
 tests/rules/unicorn/no-for-each/cases.ts:65:13	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	65	20
+tests/rules/unicorn/no-for-each/cases.ts:71:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	71	13
+tests/rules/unicorn/no-for-each/cases.ts:72:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	72	13
+tests/rules/unicorn/no-for-each/cases.ts:73:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	73	13
+tests/rules/unicorn/no-for-each/cases.ts:75:6	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	75	13
+tests/rules/unicorn/no-for-each/cases.ts:77:9	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	77	16
+tests/rules/unicorn/no-for-each/cases.ts:78:9	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	78	16
+tests/rules/unicorn/no-for-each/cases.ts:79:9	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	79	16
+tests/rules/unicorn/no-for-each/cases.ts:80:9	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	80	16
+tests/rules/unicorn/no-for-each/cases.ts:81:9	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	2812	2857	for (const value of values) { consume(value); }	end	81	16
+tests/rules/unicorn/no-for-each/cases.ts:86:23	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	86	30
+tests/rules/unicorn/no-for-each/cases.ts:87:50	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	3035	3080	for (const value of this.items) { use(value); }	end	87	57
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:4:10	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	106	151	{ if (known) for (const item of known) {\n    use(item);\n  } }	end	4	17
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:9:10	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	183	228	{ if (known) for (const item of known) {\n    use(item);\n  } }	end	9	17
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:13:12	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	252	301	if (known) for (const item of known) {\n      use(item);\n    }	end	13	19
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:18:33	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	fix	341	380	if (known) for (const item of known) { use(item); }	end	18	40
+tests/rules/unicorn/no-for-each/svelte/cases.svelte:21:10	unicorn/no-for-each	no-for-each/error	Use `for…of` instead of `.forEach(…)`.	end	21	17

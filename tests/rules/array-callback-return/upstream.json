@@ -1,4 +1,4 @@
-{"rule": "array-callback-return", "upstream": "eslint v10.15.0", "files": ["tests/lib/rules/array-callback-return.js"],
+{"rule": "array-callback-return", "upstream": "eslint v10.17.0", "files": ["tests/lib/rules/array-callback-return.js"],
 "messages": {"expectedAtEnd":"{{arrayMethodName}}() expects a value to be returned at the end of {{name}}.","expectedInside":"{{arrayMethodName}}() expects a return value from {{name}}.","expectedReturnValue":"{{arrayMethodName}}() expects a return value from {{name}}.","expectedNoReturnValue":"{{arrayMethodName}}() expects no useless return value from {{name}}.","wrapBraces":"Wrap the expression in `{}`.","prependVoid":"Prepend `void` to the expression."},
 "cases": [
 {"id":"array-callback-return/v0","kind":"valid","code":"foo.every(function(){}())","file":"file.ts","tsconfig":null},

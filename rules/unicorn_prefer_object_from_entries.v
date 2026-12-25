@@ -5,7 +5,7 @@ import time
 import x.json2
 import treesitter { node_end, node_start }
 
-// Port of the `unicorn/prefer-object-from-entries` rule of eslint-plugin-unicorn 79.0.0, with its
+// Port of the `unicorn/prefer-object-from-entries` rule of eslint-plugin-unicorn 81.0.2, with its
 // `functions` option and its fixes.
 
 const upofe_messages = {
@@ -133,8 +133,8 @@ fn (mut c Checker) upofe_reduce_property(t &estree.EsTree, call int) int {
 		if properties.len == 2 && t.typ(properties[0]) == .spread_element
 			&& upofe_is_property(t, properties[1]) && !upofe_is_prototype_property(t, properties[1])
 			&& upofe_is_same_identifier(t, first_parameter, t.node(properties[0], .argument) or {
-			-1
-		}) {
+				-1
+			}) {
 			return properties[1]
 		}
 	}
@@ -390,9 +390,8 @@ fn (mut c Checker) upofe_for_of_loop_problem(mut ctx UnCtx, declaration int) ?Fi
 		// The `for…of` statement disappears, so the declaration becomes an expression statement
 		// the next statement could continue
 		fixes := [
-			fix_replace_range(t.nodes[init].start, t.nodes[init].end, 'Object.fromEntries(${c.un_parenthesized_text(t,
-				tokens, right)})'),
-			c.upofe_remove_statement(t, tokens, loop),
+			fix_replace_range(t.nodes[init].start, t.nodes[init].end, 'Object.fromEntries(${c.un_parenthesized_text(t, tokens, right)})'),
+			c.unc_remove_statement(t, tokens, loop, loop, false),
 		]
 		if has_fix, fix := c.merge_fixes(fixes) {
 			finding = Finding{
@@ -410,32 +409,4 @@ fn (mut c Checker) upofe_declared_variable(ctx &UnCtx, declarator int) int {
 	ts := ctx.t.ts_node(declarator) or { return -1 }
 	variables := c.es_declared_variables(ctx.root, ts)
 	return if variables.len > 0 { variables[0] } else { -1 }
-}
-
-// upofe_remove_statement ports removeStatement (fix/remove-statement.js) of one statement, without
-// preserveSemiColon.
-fn (c &Checker) upofe_remove_statement(t &estree.EsTree, tokens &SourceTokens, statement int) Fix {
-	if c.unb_needs_semicolon(t, tokens, tokens.before(t.nodes[statement].start, false), none) {
-		return fix_replace_range(t.nodes[statement].start, t.nodes[statement].end, ';')
-	}
-	mut start := t.nodes[statement].start
-	mut end := t.nodes[statement].end
-	line_start := c.unim_line_start(start)
-	line_end := c.unim_line_end(end)
-	if js_trim(c.src[line_start..start]) == '' && js_trim(c.src[end..line_end]) == '' {
-		end = line_end
-		start = line_start
-		if start == 0 {
-			// On the first line there is no preceding line terminator to absorb, so take the
-			// trailing one instead, unless it is the end of the file.
-			end += c.unim_terminator_length(end)
-		} else if start >= 2 && c.src[start - 2] == `\r` && c.src[start - 1] == `\n` {
-			start -= 2
-		} else if start >= 3 && c.src[start - 3] == 0xe2 && c.src[start - 2] == 0x80 {
-			start -= 3
-		} else {
-			start--
-		}
-	}
-	return fix_remove_range(start, end)
 }

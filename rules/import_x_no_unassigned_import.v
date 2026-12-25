@@ -6,7 +6,7 @@ import json2
 import os
 import time
 
-// Port of the `import-x/no-unassigned-import` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/no-unassigned-import` rule of eslint-plugin-import-x 4.20.4, with its options.
 
 const ix_no_unassigned_import_messages = {
 	'unassigned': 'Imported module should be assigned'
@@ -49,8 +49,9 @@ fn (mut c Checker) lint_import_x_no_unassigned_import(root C.vt_node, abs_path s
 			}
 			source = ix_source_value(t, node)
 		} else {
+			// An expression of a Svelte template is in no statement for ESLint.
 			place = prm_child(t, node, .expression)
-			if !ix_is_static_require(t, place) {
+			if !ix_is_static_require(t, place) || c.svelte_wrapper_es_statement(t, node) {
 				continue
 			}
 			args := t.list(place, .arguments) or { continue }

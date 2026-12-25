@@ -46,10 +46,10 @@ const schema_rule_keywords = ['type', '\$comment', 'maximum', 'exclusiveMaximum'
 // The rules of each group of ajv's RULES that this validator implements, in ajv's order. A group
 // with a type only runs on data of that type.
 const schema_number_rules = ['maximum', 'minimum', 'exclusiveMaximum', 'exclusiveMinimum']
-const schema_string_rules = ['maxLength', 'minLength', 'pattern']
+const schema_string_rules = ['maxLength', 'minLength', 'pattern', 'format']
 const schema_array_rules = ['maxItems', 'minItems', 'items', 'uniqueItems']
-const schema_object_rules = ['maxProperties', 'minProperties', 'required', 'dependencies', 'properties',
-	'additionalProperties', 'patternProperties']
+const schema_object_rules = ['maxProperties', 'minProperties', 'required', 'dependencies',
+	'propertyNames', 'properties', 'additionalProperties', 'patternProperties']
 const schema_any_rules = ['const', 'enum', 'not', 'anyOf', 'oneOf', 'allOf', 'if']
 
 // rule_options_problems validates the options of a ported rule like ESLint does, under the
@@ -529,7 +529,8 @@ fn schema_true(s map[string]json2.Any, key string) bool {
 }
 
 // string_rules are maxLength and minLength (lib/dot/_limitLength.jst; the length is counted in
-// code points, ucs2length) and pattern (lib/dot/pattern.jst: `new RegExp(pattern)`, without flags).
+// code points, ucs2length), pattern (lib/dot/pattern.jst: `new RegExp(pattern)`, without flags) and
+// format (lib/dot/format.jst).
 fn (mut v SchemaValidator) string_rules(s map[string]json2.Any, data json2.Any) bool {
 	length := f64(data.str().runes().len)
 	if limit := schema_number(s, 'maxLength') {
@@ -559,6 +560,25 @@ fn (mut v SchemaValidator) string_rules(s map[string]json2.Any, data json2.Any) 
 				v.add('pattern', 'should match pattern "${pattern}"', data)
 				return false
 			}
+		}
+	}
+	format := schema_string(s, 'format')
+	if format == 'date' && !schema_is_date(data.str()) {
+		v.add('format', 'should match format "${format}"', data)
+		return false
+	}
+	return true
+}
+
+// schema_is_date is the format `date` of ajv (formats.fast of lib/compile/formats.js), the only one
+// that the schemas of the ported rules have: /^\d\d\d\d-[0-1]\d-[0-3]\d$/.
+fn schema_is_date(text string) bool {
+	if text.len != 10 || text[5] > `1` || text[8] > `3` {
+		return false
+	}
+	for i in 0 .. text.len {
+		if (i in [4, 7] && text[i] != `-`) || (i !in [4, 7] && !text[i].is_digit()) {
+			return false
 		}
 	}
 	return true
@@ -685,8 +705,8 @@ fn (mut v SchemaValidator) unique_items_rule(s map[string]json2.Any, data json2.
 	return false
 }
 
-// object_rules are maxProperties, minProperties (lib/dot/_limitProperties.jst), required and
-// properties.
+// object_rules are maxProperties, minProperties (lib/dot/_limitProperties.jst), required,
+// dependencies, propertyNames and properties.
 fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, composite bool) bool {
 	object := data.as_map()
 	if limit := schema_number(s, 'maxProperties') {
@@ -725,6 +745,18 @@ fn (mut v SchemaValidator) object_rules(s map[string]json2.Any, data json2.Any, 
 	for name, sub in schema_map(s, 'dependencies') {
 		if name in object && schema_has_rules(sub) && !v.validate(sub, data, composite) {
 			return false
+		}
+	}
+	// lib/dot/propertyNames.jst: each name against the schema, as a composite rule; the errors of
+	// the first one that does not fit are followed by one of the object.
+	if names := s['propertyNames'] {
+		if schema_has_rules(names) {
+			for key in js_object_keys(object) {
+				if !v.validate(names, json2.Any(key), true) {
+					v.add('propertyNames', "property name '${key}' is invalid", data)
+					return false
+				}
+			}
 		}
 	}
 	if 'properties' !in s && 'additionalProperties' !in s && 'patternProperties' !in s {

@@ -14,3 +14,10 @@ tests/rules/unicorn/prefer-class-fields/cases.ts:88:3	unicorn/prefer-class-field
 tests/rules/unicorn/prefer-class-fields/cases.ts:128:3	unicorn/prefer-class-fields	prefer-class-fields/error	Prefer class field declaration over `this` assignment in constructor for static values.
 tests/rules/unicorn/prefer-class-fields/cases.ts:133:3	unicorn/prefer-class-fields	prefer-class-fields/error	Prefer class field declaration over `this` assignment in constructor for static values.
 tests/rules/unicorn/prefer-class-fields/cases.ts:136:42	unicorn/prefer-class-fields	prefer-class-fields/error	Prefer class field declaration over `this` assignment in constructor for static values.
+tests/rules/unicorn/prefer-class-fields/cases.ts:148:3	unicorn/prefer-class-fields	prefer-class-fields/error	Prefer class field declaration over `this` assignment in constructor for static values.
+tests/rules/unicorn/prefer-class-fields/cases.ts:149:3	unicorn/prefer-class-fields	prefer-class-fields/error	Prefer class field declaration over `this` assignment in constructor for static values.
+tests/rules/unicorn/prefer-class-fields/cases.ts:150:3	unicorn/prefer-class-fields	prefer-class-fields/error	Prefer class field declaration over `this` assignment in constructor for static values.
+tests/rules/unicorn/prefer-class-fields/cases.ts:160:3	unicorn/prefer-class-fields	prefer-class-fields/error	Prefer class field declaration over `this` assignment in constructor for static values.
+tests/rules/unicorn/prefer-class-fields/cases.ts:170:3	unicorn/prefer-class-fields	prefer-class-fields/error	Prefer class field declaration over `this` assignment in constructor for static values.
+tests/rules/unicorn/prefer-class-fields/cases.ts:180:3	unicorn/prefer-class-fields	prefer-class-fields/error	Prefer class field declaration over `this` assignment in constructor for static values.
+tests/rules/unicorn/prefer-class-fields/cases.ts:186:3	unicorn/prefer-class-fields	prefer-class-fields/error	Prefer class field declaration over `this` assignment in constructor for static values.

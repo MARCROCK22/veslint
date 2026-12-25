@@ -26,3 +26,4 @@ tests/rules/strict/never/cases.ts:11:3	strict	nonSimpleParameterList	'use strict
 tests/rules/strict/never/cases.ts:17:5	strict	module	'use strict' is unnecessary inside of modules.
 tests/rules/strict/never/cases.ts:22:3	strict	module	'use strict' is unnecessary inside of modules.
 tests/rules/strict/never/cases.ts:23:3	strict	module	'use strict' is unnecessary inside of modules.
+tests/rules/strict/svelte/cases.svelte:5:5	strict	module	'use strict' is unnecessary inside of modules.

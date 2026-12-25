@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-undef-properties` rule of eslint-plugin-vue 10.12.1 (option ignores,
+// Port of the `vue/no-undef-properties` rule of eslint-plugin-vue 10.14.0 (option ignores,
 // default ['/^\$/']): a property the component or its template reads (through `this`, the
 // parameters of `data`, computed properties, setup and render, the props variable of
 // defineProps, the watchers and exposes, the template's expressions and the `v-bind()` of the

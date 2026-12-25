@@ -38,3 +38,20 @@ declare module 'inner' {
   import { b } from './a';
   export { a, b };
 }
+// A side effect next to nothing but types is what loads the module (4.20.4).
+import './m';
+import type { A1 } from './m';
+import type { A2 } from './m';
+import './n';
+import { type A3 } from './n';
+import './o';
+import './o';
+import type { A4 } from './o';
+import './p';
+import * as p2 from './p';
+import type { A5 } from './p';
+import './q';
+import type * as q2 from './q';
+import { type A6 } from './q';
+export { p2 };
+export type { A1, A2, A3, A4, A5, A6, q2 };

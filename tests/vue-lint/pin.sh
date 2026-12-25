@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# pin.sh: pins what ESLint 10.15.0 + vue-eslint-parser 10.4.2 + typescript-eslint 8.72.2 give for
+# pin.sh: pins what ESLint 10.17.0 + vue-eslint-parser 10.5.1 + typescript-eslint 8.77.0 give for
 # the .vue files of tests/vue-lint/fixtures (their project: tsconfig.json, env.d.ts, util.ts), which
 # the "Vue files" section of tests/run.sh compares veslint with:
 #   - rules.json: the rules (every rule veslint has when it is pinned), with their default options;
 #   - expected.txt: ESLint's problems with those rules and the types of the project service, as
 #     `veslint --fixes` lines (sorted);
 #   - fixed/<file>.vue: each file after `eslint --fix`, and fixed/expected.txt what is left.
+# The wrappers of eslint-plugin-vue are those of @stylistic/eslint-plugin in expected.txt
+# (eslint_each.mjs loads the plugin where it resolves) and those of ESLint core in fixed/.
 # Run it after changing the fixtures or the rules, and check the differences: veslint must give the
 # same. It needs what tests/vue-lint/compare.sh needs.
 set -uo pipefail

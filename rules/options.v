@@ -63,6 +63,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		triple_slash_reference { tsr_options(options)! }
 		consistent_generic_constructors { cgc_option(options)! }
 		consistent_type_assertions { cta_options(options)! }
+		adjacent_overload_signatures { aos_options(options)! }
 		consistent_type_definitions { ctd_option(options)! }
 		unified_signatures { us_options(options)! }
 		no_require_imports { nri_options(options)! }
@@ -148,6 +149,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		no_explicit_any { nea_options(options)! }
 		unicorn_prefer_single_call { upsg_options(options)! }
 		unicorn_no_immediate_mutation { unim_options(options)! }
+		unicorn_no_useless_spread { unus_options(options)! }
+		unicorn_custom_error_definition { ucedf_options(options)! }
 		unicorn_prefer_export_from { upef_options(options)! }
 		unicorn_relative_url_style { rus_options(options)! }
 		stylistic_array_bracket_spacing { sabs_options(options)! }
@@ -326,6 +329,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		}
 		vue_no_deprecated_model_definition { vue_no_deprecated_model_definition_options(options)! }
 		vue_match_component_file_name { vue_match_component_file_name_options(options)! }
+		vue_match_component_import_name { vmcin_options(options)! }
+		vue_require_name_property { vrnp_options(options)! }
 		vue_enforce_style_attribute { vue_enforce_style_attribute_options(options)! }
 		vue_require_direct_export { vue_require_direct_export_options(options)! }
 		vue_no_restricted_component_names { vue_no_restricted_component_names_options(options)! }
@@ -534,6 +539,115 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		react_hooks_gating { rcc_check_options(options)! }
 		react_hooks_rule_suppression { rcc_check_options(options)! }
 		react_hooks_fbt { rcc_check_options(options)! }
+		stylistic_curly_newline { sscn_options(options)! }
+		stylistic_generator_star_spacing { sgss_options(options)! }
+		stylistic_indent_binary_ops { sibo_options(options)! }
+		stylistic_line_comment_position { slcp_options(options)! }
+		stylistic_linebreak_style { slbs_options(options)! }
+		stylistic_lines_around_comment { slac_options(options)! }
+		stylistic_max_len { smxl_options(options)! }
+		stylistic_max_statements_per_line { smsl_options(options)! }
+		stylistic_multiline_comment_style { smcs_options(options)! }
+		stylistic_newline_per_chained_call { snpc_options(options)! }
+		stylistic_no_confusing_arrow { snca_options(options)! }
+		stylistic_no_mixed_operators { snmo_options(options)! }
+		stylistic_no_multiple_empty_lines { snme_options(options)! }
+		stylistic_no_tabs { sntab_options(options)! }
+		stylistic_operator_linebreak { solb_options(options)! }
+		stylistic_padded_blocks { spbl_options(options)! }
+		stylistic_padding_line_between_statements { spls_options(options)! }
+		stylistic_wrap_iife { swif_options(options)! }
+		unicorn_no_array_reduce { unared_options(options)! }
+		stylistic_jsx_closing_bracket_location { sjcbl_options(options)! }
+		stylistic_jsx_closing_tag_location { sjctl_line_aligned(options)! }
+		stylistic_jsx_curly_brace_presence { sjcbp_options(options)! }
+		stylistic_jsx_curly_newline { sjcn_options(options)! }
+		stylistic_jsx_curly_spacing { sjcs_options(options)! }
+		stylistic_jsx_equals_spacing { sjes_always(options)! }
+		stylistic_jsx_first_prop_new_line { sjfp_mode(options)! }
+		stylistic_jsx_function_call_newline { sjfc_always(options)! }
+		stylistic_jsx_indent_props { sjip_options(options)! }
+		stylistic_jsx_max_props_per_line { sjmp_options(options)! }
+		stylistic_jsx_newline { sjnl_options(options)! }
+		stylistic_jsx_one_expression_per_line { sjoe_allow(options)! }
+		stylistic_jsx_pascal_case { sjpc_options(options)! }
+		stylistic_jsx_quotes { sjqu_prefers_single(options)! }
+		stylistic_jsx_self_closing_comp { sjsc_options(options)! }
+		stylistic_jsx_tag_spacing { sjts_options(options)! }
+		stylistic_jsx_wrap_multilines { sjwm_options(options)! }
+		perfectionist_sort_interfaces { pf_options(options)! }
+		perfectionist_sort_object_types { pf_options(options)! }
+		perfectionist_sort_enums { pf_options(options)! }
+		perfectionist_sort_variable_declarations { pf_options(options)! }
+		perfectionist_sort_arrays { pf_options(options)! }
+		perfectionist_sort_decorators { pf_options(options)! }
+		perfectionist_sort_constructor_parameters { pf_options(options)! }
+		perfectionist_sort_jsx_props { pf_options(options)! }
+		perfectionist_sort_objects { pf_options(options)! }
+		perfectionist_sort_modules { pf_options(options)! }
+		vue_no_deprecated_html_elements { vndhe_options(options)! }
+		unicorn_class_reference_in_static_methods { uncrs_options(options)! }
+		unicorn_consistent_class_member_order { unccm_options(options)! }
+		unicorn_prefer_smaller_scope { unpss_options(options)! }
+		unicorn_no_top_level_side_effects { untse_options(options)! }
+		unicorn_string_content { untxsc_options(options)! }
+		unicorn_prefer_named_character_references { untxnc_options(options)! }
+		unicorn_number_literal_case { untxnl_options(options)! }
+		unicorn_numeric_separators_style { untxns_options(options)! }
+		unicorn_prefer_string_repeat { untxsr_options(options)! }
+		unicorn_dom_node_dataset { udnd_options(options)! }
+		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
+		unicorn_prefer_query_selector { updqs_options(options)! }
+		unicorn_require_css_escape { udce_options(options)! }
+		unicorn_comment_content { uncoco_options(options)! }
+		unicorn_expiring_todo_comments { unetc_options(options)! }
+		unicorn_no_adjacent_block_comments { unnabc_options(options)! }
+		unicorn_single_line_block_comment_style { unslbcs_check_options(options)! }
+		unicorn_no_empty_file { unnef_check_options(options)! }
+		unicorn_prefer_https { unph_options(options)! }
+		unicorn_no_missing_local_resource { unnmlr_check_options(options)! }
+		unicorn_template_indent { unti_check_options(options)! }
+		unicorn_consistent_export_decorator_position { uncedp_check_options(options)! }
+		unicorn_prefer_add_event_listener { unevael_options(options)! }
+		unicorn_explicit_timer_delay { unevetd_options(options)! }
+		unicorn_prefer_queue_microtask { unevpqm_options(options)! }
+		unicorn_consistent_json_file_read { ucjfr_options(options)! }
+		unicorn_prefer_array_find { uafind_options(options)! }
+		unicorn_prefer_at { upat_options(options)! }
+		unicorn_prefer_includes_over_repeated_comparisons { uincrep_options(options)! }
+		unicorn_iteration_fallback_style { uifs_options(options)! }
+		unicorn_prefer_continue { upcon_options(options)! }
+		unicorn_prefer_early_return { upear_options(options)! }
+		unicorn_prefer_combined_guards { upcog_options(options)! }
+		unicorn_import_style { unis_check_options(options)! }
+		unicorn_prefer_set_has { upsethas_options(options)! }
+		unicorn_consistent_function_style { ucfst_options(options)! }
+		unicorn_default_export_style { udes_options(options)! }
+		unicorn_prefer_short_arrow_method { upsam_options(options)! }
+		unicorn_try_complexity { utryc_options(options)! }
+		unicorn_no_invalid_argument_count { uniac_options(options)! }
+		unicorn_prefer_options_parameter { upopp_options(options)! }
+		unicorn_no_unnecessary_parameters { unparams_options(options)! }
+		unicorn_no_unnecessary_polyfills { unnup_check_options(options)! }
+		unicorn_prefer_minimal_ternary { upmint_options(options)! }
+		unicorn_logical_assignment_operators { lao_options(options)! }
+		unicorn_operator_assignment { oa_never(options)! }
+		unicorn_no_break_in_nested_loop { unbinl_options(options)! }
+		unicorn_consistent_conditional_object_spread { unccos_options(options)! }
+		unicorn_catch_error_name { uncen_options(options)! }
+		unicorn_consistent_compound_words { unccw_options(options)! }
+		unicorn_name_replacements { unnr_options(options)! }
+		unicorn_id_match { unidm_options(options)! }
+		unicorn_filename_case { unfnc_options(options)! }
+		unicorn_no_non_function_verb_prefix { unnfv_options(options)! }
+		unicorn_max_nested_calls { unmnc_options(options)! }
+		unicorn_consistent_boolean_name { uncbn_options(options)! }
+		unicorn_prefer_simplified_conditions { unpsc_options(options)! }
+		unicorn_no_negated_comparison { unnnc_options(options)! }
+		unicorn_no_null { unnull_options(options)! }
+		unicorn_prefer_temporal { uptemp_options(options)! }
+		unicorn_prefer_uint8array_base64 { uu8b_options(options)! }
+		unicorn_prefer_uint8array_hex { uu8h_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)
@@ -603,7 +717,8 @@ pub fn effective_options(name string, options []json2.Any) ![]json2.Any {
 	// ESLint merges the options of its core rules with deepMergeArrays, which keeps the options
 	// past the defaults (`curly`'s "consistent"); createRule of @stylistic keeps them too.
 	stylistic := name.starts_with('@stylistic/')
-	if (!name.contains('/') || stylistic) && options.len > merged.len {
+	if (!name.contains('/') || stylistic || name == unicorn_logical_assignment_operators)
+		&& options.len > merged.len {
 		// One by one: `<<` of an array would add it as one value (json2.Any has arrays). The
 		// slice is taken before the loop: V evaluates `options[merged.len..]` again on every
 		// iteration (tests/v-bugs/13-for-in-slice-start-reevaluated).
@@ -616,8 +731,9 @@ pub fn effective_options(name string, options []json2.Any) ![]json2.Any {
 	if reads {
 		// A rule takes as many options as it has defaults for, and at least one; the schema of a
 		// rule of ESLint core limits its options (`curly` has a second one without a default).
-		// The core rule that init-declarations extends takes a second option.
-		limit := if name == init_declarations {
+		// The core rules that init-declarations and unicorn's logical-assignment-operators extend take
+		// a second option.
+		limit := if name in [init_declarations, unicorn_logical_assignment_operators] {
 			2
 		} else if defaults.len > 1 {
 			defaults.len

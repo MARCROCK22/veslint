@@ -190,6 +190,11 @@ class Runner:
         elif rule.startswith('import-x/'):
             # As directoryOf of tests/rules/import_x_plugin.mjs.
             cwd = '/' if os.path.isabs(case['file']) else os.path.join(self.fixtures, 'repo') if case['file'].startswith('repo/') else self.fixtures
+        elif rule in ('unicorn/no-missing-local-resource', 'unicorn/filename-case'):
+            # The fixtures are in no Git repository: the first rule takes the current directory for
+            # the project's; the second checks the directories under it. That is the `cwd` of the
+            # Linter in tests/rules/upstream_eslint.mjs.
+            cwd = self.fixtures
         else:
             cwd = ROOT
         if cwd not in self.servers:
@@ -243,7 +248,9 @@ class Runner:
         # The shared settings of the case (eslint-plugin-perfectionist's tests set `settings`).
         if case.get('settings'):
             config['settings'] = case['settings']
-        text = json.dumps(config, sort_keys=True)
+        # The keys as the case has them: the order of an option's is that of unicorn/string-content's
+        # patterns.
+        text = json.dumps(config)
         path = os.path.join(self.configs, hashlib.sha1(text.encode()).hexdigest()[:16] + '.json')
         if not os.path.exists(path):
             with open(path, 'w', encoding='utf-8') as f:

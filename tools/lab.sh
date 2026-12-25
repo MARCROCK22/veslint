@@ -13,7 +13,8 @@
 #   tools/lab.sh --wait RUN   the rest of the work of a run whose wait was interrupted
 #
 # The exit code is 0 when every command went well. LAB_NAME: another name for the branch. LAB_LINES:
-# how many lines of the log to print (300).
+# how many lines of the log to print (300). LAB_APPLY=0: leaves the changes of the run in its patch,
+# for runs in parallel that change the same files.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 repository=$(git remote get-url origin | sed -E 's|^.*github\.com[:/]||; s|\.git$||')
@@ -47,12 +48,13 @@ else
 fi
 
 while [[ $(gh api "repos/$repository/actions/runs/$run" -q .status 2> /dev/null || true) != completed ]]; do
-	sleep 15
+	sleep 30
 done
 conclusion=$(gh api "repos/$repository/actions/runs/$run" -q .conclusion)
 # The log and the patch of the last run of the branch stay there.
 result=${TMPDIR:-/tmp}/veslint-lab-${name//\//-}
-rm -f "$result/log.txt" "$result/changes.patch" "$result/build.txt"
+# The files of the run before, whatever the commands left: the download does not write over one.
+rm -f "${result:?}"/*
 if gh run download "$run" -R "$repository" -n lab -D "$result" 2> /dev/null; then
 	log=$result/log.txt
 	lines=${LAB_LINES:-300}
@@ -63,7 +65,9 @@ if gh run download "$run" -R "$repository" -n lab -D "$result" 2> /dev/null; the
 	else
 		cat "$log"
 	fi
-	if [[ -s $result/changes.patch ]]; then
+	if [[ -s $result/changes.patch && ${LAB_APPLY:-1} == 0 ]]; then
+		echo "not applied here: $result/changes.patch"
+	elif [[ -s $result/changes.patch ]]; then
 		if git apply --whitespace=nowarn "$result/changes.patch"; then
 			echo "applied here: $(git apply --numstat "$result/changes.patch" | wc -l) files"
 		else

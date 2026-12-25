@@ -53,7 +53,7 @@ fn test_invariant_detects_bytes_sent_instead_of_utf16() {
 	}
 	_ = client.initialize() or { panic(err) }
 	snap := client.create_snapshot([cfg]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	good := FileWork{
 		path:     'app.ts'
 		abs_path: file

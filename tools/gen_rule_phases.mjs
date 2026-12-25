@@ -4,7 +4,9 @@
 // an event the one of the rule the configuration has first (sort_rule_findings). Each rule runs in
 // ESLint on its own fixtures (tests/rules, with tests/rules/eslint.reference.config.mjs), with its
 // listeners wrapped to know which one calls `context.report`. The event of a rule that reports in
-// several is the one with more reports.
+// several is the one with more reports. Those of .vue and .svelte files count only for the rules of
+// their plugins and for a rule with no other: a rule that runs on a template too does it at the end of
+// the program.
 //   node tools/gen_rule_phases.mjs [JOBS]
 // All the rules take about 20 minutes of two CPUs: what ESLint gives for the fixtures of a rule is
 // kept in build/rule-phases, under the key of their text. It needs what tests/rules/reference.sh
@@ -39,13 +41,18 @@ async function lint(files) {
   const { builtinRules } = require('eslint/use-at-your-own-risk');
   const config = (await import(path.join(root, 'tests/rules/eslint.reference.config.mjs'))).default;
   const counts = {};
+  const otherCounts = {};
   // The sizes of the nodes of each type: how many, and the sum of the logarithms of their lengths.
   const allSizes = {};
   const wrap = (id, rule) => {
     const create = rule.create;
     rule.create = function (context) {
       let event;
-      const count = (counts[id] ??= {});
+      counts[id] ??= {};
+      const isOther =
+        (context.filename.endsWith('.vue') && !id.startsWith('vue/')) ||
+        (context.filename.endsWith('.svelte') && !id.startsWith('svelte/'));
+      const count = ((isOther ? otherCounts : counts)[id] ??= {});
       const sizes = (allSizes[id] ??= {});
       const own = Object.create(context, {
         report: {
@@ -98,7 +105,7 @@ async function lint(files) {
       console.error(`${file}: ${String(error?.message ?? error).split('\n')[0]}`);
     }
   }
-  process.stdout.write(`\n@@${JSON.stringify(Object.fromEntries(Object.keys(counts).map(id => [id, { count: counts[id], sizes: allSizes[id] }])))}`);
+  process.stdout.write(`\n@@${JSON.stringify(Object.fromEntries(Object.keys(counts).map(id => [id, { count: counts[id], otherCount: otherCounts[id] ?? {}, sizes: allSizes[id] }])))}`);
 }
 
 async function generate(jobs) {
@@ -106,7 +113,13 @@ async function generate(jobs) {
   fs.mkdirSync(cache, { recursive: true });
   // The directory of a rule is the one with an expected.txt, and its path is the rule's id.
   const all = fs.readdirSync('tests/rules', { recursive: true }).filter(file => !file.includes('node_modules'));
-  const rules = all.filter(file => path.basename(file) === 'expected.txt').map(file => path.dirname(file)).sort();
+  // The rules of files in other languages (css/*) are out: their findings are not in this order.
+  const isCases = file => /^cases\.(tsx?|vue|svelte)$/.test(path.basename(file));
+  const rules = all
+    .filter(file => path.basename(file) === 'expected.txt')
+    .map(file => path.dirname(file))
+    .filter(rule => all.some(file => file.startsWith(`${rule}/`) && isCases(file)))
+    .sort();
   const results = {};
   const missing = [];
   for (const rule of rules) {
@@ -114,7 +127,7 @@ async function generate(jobs) {
     const hash = createHash('sha1');
     for (const file of files) hash.update(file).update(fs.readFileSync(`tests/rules/${file}`));
     const entry = `${cache}/${hash.digest('hex')}.json`;
-    const cases = files.filter(file => /^cases\.(tsx?|vue|svelte)$/.test(path.basename(file))).map(file => `tests/rules/${file}`);
+    const cases = files.filter(isCases).map(file => `tests/rules/${file}`);
     if (fs.existsSync(entry)) results[rule] = JSON.parse(fs.readFileSync(entry, 'utf8'));
     else missing.push({ rule, entry, cases });
   }
@@ -132,7 +145,8 @@ async function generate(jobs) {
         const files = group.flatMap(item => item.cases);
         const out = await new Promise(resolve =>
           execFile(process.execPath, [self, '--lint', ...files], { maxBuffer: 1 << 28 }, (error, stdout, stderr) => {
-            if (error) console.error(stderr.slice(-2000));
+            // A file ESLint fails on, or the end of the process.
+            if (error || stderr !== '') console.error(stderr.slice(-2000));
             resolve(stdout);
           }),
         );
@@ -155,7 +169,8 @@ async function generate(jobs) {
   }
   const events = {};
   const order = Object.keys(types).sort((a, b) => types[b][1] / types[b][0] - types[a][1] / types[a][0] || (a < b ? -1 : 1));
-  for (const [id, { count }] of Object.entries(results)) {
+  for (const [id, { count: own, otherCount = {} }] of Object.entries(results)) {
+    const count = Object.keys(own).length > 0 ? own : otherCount;
     // A selector that matches the program too (`*:exit`).
     for (const [event, as] of [['enter Program', 'start'], ['exit Program', 'end']]) {
       if (event in count) count[as] = (count[as] ?? 0) + count[event];
@@ -164,6 +179,8 @@ async function generate(jobs) {
     const most = Math.max(...Object.values(count), 0);
     if (most > 0) events[id] = Object.keys(count).sort().find(event => count[event] === most);
   }
+  // The rules of the React Compiler all report when they are made, the ones without findings here too.
+  for (const id of rules) if (id.startsWith('react-hooks/')) events[id] ??= 'start';
   const used = new Set(Object.values(events).map(event => event.split(' ')[1]));
   const lines = Object.keys(events).sort().map(id => `\t'${id}': '${events[id]}'`);
   fs.writeFileSync(
@@ -186,6 +203,13 @@ ${order.filter(type => used.has(type)).map(type => `\t'${type}',`).join('\n')}
 ]
 `,
   );
+  // A rule with findings on its fixtures reports in some event: without one, its fixtures miss a
+  // package (tests/rules/seyfert/setup.sh) or ESLint failed on them.
+  const lost = rules.filter(rule => !(rule in events) && fs.readFileSync(`tests/rules/${rule}/expected.txt`, 'utf8').trim() !== '');
+  if (lost.length > 0) {
+    console.error(`no event for ${lost.join(', ')}, which have findings on their fixtures`);
+    process.exitCode = 1;
+  }
   const several = Object.values(results).filter(({ count }) => Object.keys(count).length > 1);
   console.log(`${lines.length} rules, ${several.length} that report in several events`);
 }

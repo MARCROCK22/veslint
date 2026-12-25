@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # compare.sh [WORK]: every rule veslint has, with its default options and the types on, on the
-# script of thousands of .vue files, with ESLint 10.15.0 + vue-eslint-parser 10.4.2 +
-# typescript-eslint's parser 8.72.2 (projectService, extraFileExtensions ['.vue']) and with
+# script of thousands of .vue files, with ESLint 10.17.0 + vue-eslint-parser 10.5.1 +
+# typescript-eslint's parser 8.77.0 (projectService, extraFileExtensions ['.vue']) and with
 # veslint, compared finding by finding: position, rule, messageId, message, fix, suggestions and
 # end (`--fixes` lines). The corpus (tests/vue-lint/corpus.py, written to WORK, build/vue-lint by
 # default) is the SFCs of the tests of eslint-plugin-vue (tests/rules/vue/*/upstream.json; the
@@ -13,6 +13,8 @@
 #   VUE_LINT_PROJECT=1 tests/vue-lint/compare.sh # parserOptions.project, on the groups only (a
 #                                                # program per project of one SFC is too much
 #                                                # memory for typescript-eslint): known-project.txt
+#   VUE_LINT_CORPUS=rules tests/vue-lint/compare.sh # the TypeScript cases of every rule, each as
+#                                                # the script of an SFC: known-rules.txt
 #   JOBS=2 tests/vue-lint/compare.sh /some/dir   # ESLint in 2 processes, the corpus in /some/dir
 #
 # ESLint's lines are kept in WORK under a key of the corpus, the configuration, the versions and
@@ -35,6 +37,8 @@ mode=service
 if [[ ${VUE_LINT_PROJECT:-} == 1 ]]; then
 	mode=project
 	KNOWN=$ROOT/tests/vue-lint/known-project.txt
+elif [[ ${VUE_LINT_CORPUS:-} == rules ]]; then
+	KNOWN=$ROOT/tests/vue-lint/known-rules.txt
 fi
 for needed in "$ESLINT_PACKAGE" build/upstream/vue-deps/node_modules/vue-eslint-parser build/upstream/seyfert/node_modules; do
 	[[ -e $needed ]] || { echo "missing $needed (see the header of $0)" >&2; exit 2; }
@@ -93,7 +97,7 @@ fi
 python3 - "$ESLINT_LINES" "$WORK/veslint.txt" "$WORK/diff.txt" <<'PY'
 import collections, sys
 def read(name):
-    return [line for line in open(name, encoding='utf-8', errors='replace').read().splitlines() if line.count('\t') >= 3]
+    return [line for line in open(name, encoding='utf-8', errors='replace', newline='\n').read().split('\n') if line.count('\t') >= 3]
 def path_of(line):
     return line.split('\t', 1)[0].rsplit(':', 2)[0]
 eslint, veslint = read(sys.argv[1]), read(sys.argv[2])
@@ -123,5 +127,6 @@ if diff -u <(grep -v '^#' "$KNOWN" | LC_ALL=C sort) <(LC_ALL=C sort "$WORK/diff.
 	echo "ok     every rule on $count SFCs ($mode): $(grep -v '^#' "$KNOWN" | grep -vc '^not compared') known differences, $(grep -c '^not compared' "$KNOWN") files not compared"
 else
 	echo "FAIL   the differences are not those of ${KNOWN#"$ROOT"/} (see $WORK/known.diff)"
+	head -n 400 "$WORK/known.diff"
 	exit 1
 fi

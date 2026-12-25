@@ -5,7 +5,7 @@ import jsregexp
 import time
 import treesitter { named_children, node_field, node_kind, node_parent, node_start, position_of }
 
-// Port of the `object-shorthand` rule of ESLint 10.15.0, with its options and its fixes.
+// Port of the `object-shorthand` rule of ESLint 10.17.0, with its options and its fixes.
 
 const os_messages = {
 	'expectedAllPropertiesShorthanded': 'Expected shorthand for all properties.'
@@ -65,7 +65,7 @@ fn (mut c Checker) lint_object_shorthand(root C.vt_node, abs_path string, mut st
 			methods_with_super[node_key(method)] = true
 		}
 	}
-	for object in c.nodes_of_kinds(root, ['object'], []) {
+	for object in c.nodes_of_kinds(root, ['object'], []).filter(!is_import_attributes(it)) {
 		stats.checked++
 		properties := named_children(object).filter(node_kind(it) in ['pair', 'method_definition',
 			'shorthand_property_identifier', 'spread_element'])
@@ -375,7 +375,7 @@ fn (mut c Checker) os_longform_fix(root C.vt_node, method C.vt_node, key C.vt_no
 	if es_is_generator_function(method) {
 		header = '${header}*'
 	}
-	return true, fix_replace_range(node_start(method), last.end, '${c.src[first.start..last.end]}: ${header}')
+	return true, fix_replace_range(node_start(method), last.end, '${c.vue_wrap_source(first.start, last.end)}: ${header}')
 }
 
 // os_shorthand_fix ports makeFunctionShorthand: `key(params) {…}`.
@@ -392,7 +392,7 @@ fn (mut c Checker) os_shorthand_fix(root C.vt_node, property C.vt_node, key C.vt
 	if es_is_generator_function(value) {
 		prefix += '*'
 	}
-	prefix += c.src[first.start..last.end]
+	prefix += c.vue_wrap_source(first.start, last.end)
 	value_end := c.es_end(value)
 	fix_end := c.es_end(property)
 	if node_kind(value) != 'arrow_function' {
@@ -405,7 +405,7 @@ fn (mut c Checker) os_shorthand_fix(root C.vt_node, property C.vt_node, key C.vt
 		} else {
 			function_token
 		}
-		return true, fix_replace_range(first.start, fix_end, prefix + c.src[before_params.end..value_end])
+		return true, fix_replace_range(first.start, fix_end, prefix + c.vue_wrap_source(before_params.end, value_end))
 	}
 	body := node_field(value, 'body') or { return false, Fix{} }
 	mut arrow_token := tokens.before(node_start(body), false) or { return false, Fix{} }
@@ -417,12 +417,12 @@ fn (mut c Checker) os_shorthand_fix(root C.vt_node, property C.vt_node, key C.vt
 		first_value = tokens.after(first_value.end, false) or { return false, Fix{} }
 	}
 	slice_end := (tokens.before(arrow_token.start, false) or { return false, Fix{} }).end
-	old := c.src[first_value.start..slice_end]
+	old := c.vue_wrap_source(first_value.start, slice_end)
 	add_parens := if parameter := node_field(value, 'parameter') {
 		node_start(parameter) == first_value.start
 	} else {
 		false
 	}
 	params := if add_parens { '(${old})' } else { old }
-	return true, fix_replace_range(first.start, fix_end, prefix + params + c.src[arrow_token.end..value_end])
+	return true, fix_replace_range(first.start, fix_end, prefix + params + c.vue_wrap_source(arrow_token.end, value_end))
 }

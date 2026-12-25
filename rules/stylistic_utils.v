@@ -3,7 +3,7 @@ module rules
 import estree
 import x.json2
 
-// Helpers of @stylistic/eslint-plugin 6.0.1 (shared/utils of eslint-stylistic) and of ESLint's
+// Helpers of @stylistic/eslint-plugin 6.1.1 (shared/utils of eslint-stylistic) and of ESLint's
 // SourceCode that its rules use, on the ESTree and the tokens of typescript-estree.
 
 // sty_same_line ports isTokenOnSameLine(left, right): the end of `left` and the start of `right`
@@ -135,12 +135,46 @@ fn (c &Checker) sty_token_value(token SourceToken) string {
 	return c.src[token.start..token.end]
 }
 
+// sty_to_next_location is a report from the end of a token to its getNextLocation: the next column,
+// the start of the next line at the end of a line, or no end at the end of the file. The rule looks the
+// line of the token up in sourceCode.lines, which in a .vue file with lines that do not end at a line
+// feed is another one (parser_line_starts).
+fn (c &Checker) sty_to_next_location(offset int) Finding {
+	if c.is_vue() {
+		lines := un_source_lines(c.src)
+		if lines.len != c.vue.doc.line_starts.len {
+			loc := c.vue.doc.loc(offset)
+			mut line := loc.line
+			mut column := loc.column + 1
+			if loc.column >= utf16_length_of(lines[line - 1]) {
+				if line >= lines.len {
+					return Finding{
+						stmt: c.position_range(offset, -1)
+					}
+				}
+				line++
+				column = 0
+			}
+			return Finding{
+				stmt:             c.position_range(offset, offset)
+				line_loc:         true
+				fixed_line:       loc.line
+				fixed_column:     loc.column + 1
+				fixed_end_line:   line
+				fixed_end_column: column + 1
+			}
+		}
+	}
+	return Finding{
+		stmt: c.position_range(offset, sty_next_location(c.src, offset))
+	}
+}
+
 // sty_next_location ports getNextLocation for the position at the byte offset: the offset of the
 // next column (one UTF-16 unit: after a character outside the BMP, a byte offset inside it, which
 // is its low surrogate, where ESLint's column + 1 is), the start of the next line at the end of a
 // line, and -1 (null) at the end of the file.
-fn sty_next_location(t &estree.EsTree, offset int) int {
-	src := t.src
+fn sty_next_location(src string, offset int) int {
 	if offset >= src.len {
 		return -1
 	}

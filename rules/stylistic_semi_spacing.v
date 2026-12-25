@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/semi-spacing` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/semi-spacing` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`before`, false by default, and `after`, true by default) and its fixes.
 
 const ssmi_messages = {
@@ -35,10 +35,10 @@ fn ssmi_options(given []json2.Any) !SsmiOptions {
 
 // The nodes whose last token is checked (checkNode).
 const ssmi_checked_nodes = [estree.NodeType.variable_declaration, .expression_statement,
-	.break_statement, .continue_statement, .debugger_statement, .do_while_statement,
-	.return_statement, .throw_statement, .import_declaration, .export_named_declaration,
-	.export_all_declaration, .export_default_declaration, .property_definition, .accessor_property,
-	.ts_declare_function, .ts_type_alias_declaration]
+	.break_statement, .continue_statement, .debugger_statement, .do_while_statement, .return_statement,
+	.throw_statement, .import_declaration, .export_named_declaration, .export_all_declaration,
+	.export_default_declaration, .property_definition, .accessor_property, .ts_declare_function,
+	.ts_type_alias_declaration]
 
 fn (mut c Checker) lint_stylistic_semi_spacing(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
@@ -85,7 +85,8 @@ fn (c &Checker) ssmi_check_node(t &estree.EsTree, tokens &SourceTokens, node int
 
 // ssmi_check_semicolon_spacing ports checkSemicolonSpacing.
 fn (c &Checker) ssmi_check_semicolon_spacing(t &estree.EsTree, tokens &SourceTokens, token SourceToken, options SsmiOptions, mut findings []Finding) {
-	if !c.token_is(token, ';') {
+	if !c.token_is(token, ';')
+		|| (c.is_svelte() && c.svelte.doc.lint_to_file(token.start, false) < 0) {
 		return
 	}
 	token_before := tokens.before(token.start, false)

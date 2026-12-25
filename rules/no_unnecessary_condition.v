@@ -6,7 +6,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { Ident, named_children, node_field, node_kind, nodes_of_kinds, position_of }
 
-// Port of the `no-unnecessary-condition` rule of typescript-eslint 8.72.2, with all its options and
+// Port of the `no-unnecessary-condition` rule of typescript-eslint 8.77.0, with all its options and
 // its `suggestRemoveOptionalChain` suggestion.
 
 const nuco_messages = {
@@ -189,7 +189,7 @@ fn (c &Checker) nuco_spans(n C.vt_node, mut spans []Span) {
 				for arg in args {
 					a := unwrap_parens(arg)
 					nuco_expr_spans(a, mut spans)
-					if node_kind(a) in ['arrow_function', 'function_expression'] {
+					if node_kind(a) in ['arrow_function', 'function_expression', 'generator_function'] {
 						if body := node_field(a, 'body') {
 							if node_kind(body) == 'statement_block' {
 								statements := named_children(body)
@@ -387,12 +387,9 @@ fn (mut c Checker) nuco_possibly_non_nullish_computed_member(n C.vt_node) !bool 
 		return false
 	}
 	mut property_types := []TypeResponse{}
-	for key in c.constituents(property_type)! {
-		if key.flags & (type_flag_string_literal | type_flag_number_literal) == 0 {
-			return false
-		}
+	for name in c.literal_property_names(property_type)! {
 		// getTypeOfPropertyOfName
-		prop := c.property(object_type, literal_type_name(key))!
+		prop := c.property(object_type, name)!
 		if prop.is_null() {
 			return false
 		}
@@ -537,7 +534,7 @@ fn (mut c Checker) nuco_check_call(call C.vt_node, o NucoOptions, mut findings [
 		return
 	}
 	callback := callbacks[0]
-	if node_kind(callback) in ['arrow_function', 'function_expression'] {
+	if node_kind(callback) in ['arrow_function', 'function_expression', 'generator_function'] {
 		body := node_field(callback, 'body') or { return }
 		// `() => something`
 		if node_kind(body) != 'statement_block' {
@@ -968,6 +965,20 @@ fn literal_type_name(t TypeResponse) string {
 		return js_number_to_string(value)
 	}
 	return ''
+}
+
+// literal_property_names ports getLiteralPropertyNames: the names of the properties a key of that
+// type can be (`'a' | 1` gives `a` and `1`), or none at all unless every part of the type is a
+// string or number literal.
+fn (mut c Checker) literal_property_names(t TypeResponse) ![]string {
+	mut out := []string{}
+	for part in c.constituents(t)! {
+		if part.flags & (type_flag_string_literal | type_flag_number_literal) == 0 {
+			return []string{}
+		}
+		out << literal_type_name(part)
+	}
+	return out
 }
 
 // nuco_static_value ports toStaticValue.

@@ -3,7 +3,7 @@ module rules
 import jsregexp
 import treesitter { Ident, children, named_children, next_sibling, node_end, node_field, node_kind, node_parent, node_start, position_of }
 
-// Ports of the helpers of ESLint 10.15.0's lib/rules/utils/ast-utils.js that the rules of ESLint
+// Ports of the helpers of ESLint 10.17.0's lib/rules/utils/ast-utils.js that the rules of ESLint
 // core use. A tree-sitter node stands for the ESTree node it is without its parentheses, which
 // are not ESTree nodes (unwrap_parens). There is no ChainExpression either: skipChainExpression is
 // that too.
@@ -302,6 +302,14 @@ fn (c &Checker) es_binding_end(n C.vt_node) int {
 	if typ := node_field(parent, 'type') {
 		return c.es_end(typ)
 	}
+	if node_kind(parent) == 'optional_parameter' {
+		// `x?`: the token after the name.
+		for child in children(parent) {
+			if node_kind(child) == '?' {
+				return node_end(child)
+			}
+		}
+	}
 	return c.es_end(n)
 }
 
@@ -330,9 +338,15 @@ fn (c &Checker) es_declaration_position(n C.vt_node) Ident {
 	return c.position_range(node_start(n), end)
 }
 
+// is_import_attributes: an `object` that is the `{ type: 'json' }` of an import or an export, a list of
+// ImportAttribute nodes in ESTree and not an ObjectExpression.
+fn is_import_attributes(object C.vt_node) bool {
+	return node_kind(node_parent(object) or { return false }) == 'import_attribute'
+}
+
 // es_text ports sourceCode.getText(node): the text of the node without a trailing comment.
 fn (c &Checker) es_text(n C.vt_node) string {
-	return c.src[node_start(n)..c.es_end(n)]
+	return c.vue_wrap_source(node_start(n), c.es_end(n))
 }
 
 // es_property_key is the key of an ESTree Property, MethodDefinition, PropertyDefinition,
@@ -486,7 +500,7 @@ fn (c &Checker) es_function_name_with_kind(f C.vt_node) string {
 	parent_kind := node_kind(parent)
 	is_method := kind == 'method_definition'
 	in_class := is_method && node_kind(node_parent(f) or { f }) == 'class_body'
-	is_field := parent_kind == 'public_field_definition' && !es_is_accessor_field(parent)
+	is_field := parent_kind == 'public_field_definition'
 	is_property := (is_method && !in_class) || parent_kind == 'pair'
 	mut private := false
 	mut computed := false
@@ -646,18 +660,19 @@ fn es_is_accessor_field(n C.vt_node) bool {
 }
 
 // es_function_head ports getFunctionHeadLoc of ESLint's ast-utils: from the Property,
-// MethodDefinition or PropertyDefinition the function is the value of (its decorators included),
-// or from the function, to the opening paren of its parameters; or the `=>` of another arrow.
+// MethodDefinition, PropertyDefinition or AccessorProperty the function is the value of (its
+// decorators included), or from the function, to the opening paren of its parameters; or the `=>`
+// of another arrow.
 fn (mut c Checker) es_function_head(f C.vt_node) Ident {
 	if node_kind(f) == 'method_definition' {
-		return c.position_range(es_member_start(f), c.es_params_paren(f))
+		return c.position_range(es_member_start(f), c.es_opening_paren(f))
 	}
 	if parent := cti_estree_parent(f) {
 		kind := node_kind(parent)
-		if kind == 'pair' || (kind == 'public_field_definition' && !es_is_accessor_field(parent)) {
+		if kind in ['pair', 'public_field_definition'] {
 			if value := node_field(parent, 'value') {
 				if node_key(unwrap_parens(value)) == node_key(f) {
-					return c.position_range(node_start(parent), c.es_params_paren(f))
+					return c.position_range(node_start(parent), c.es_opening_paren(f))
 				}
 			}
 		}
@@ -669,12 +684,23 @@ fn (mut c Checker) es_function_head(f C.vt_node) Ident {
 			}
 		}
 	}
-	return c.position_range(node_start(f), c.es_params_paren(f))
+	return c.position_range(node_start(f), c.es_opening_paren(f))
 }
 
-// es_params_paren ports the start of getOpeningParenOfParams: for an arrow function with a single
-// parameter, the `(` before it or the parameter itself; otherwise the first `(` after the name of
-// the function, or in the function.
+// es_opening_paren ports the start of getOpeningParenOfParams of ESLint's ast-utils: as
+// es_params_paren, but the `(` after the type parameters, which may have others.
+fn (mut c Checker) es_opening_paren(f C.vt_node) int {
+	if _ := node_field(f, 'type_parameters') {
+		if params := node_field(f, 'parameters') {
+			return node_start(params)
+		}
+	}
+	return c.es_params_paren(f)
+}
+
+// es_params_paren ports the start of getOpeningParenOfParams of typescript-eslint: for an arrow
+// function with a single parameter, the `(` before it or the parameter itself; otherwise the first
+// `(` after the name of the function, or in the function.
 fn (mut c Checker) es_params_paren(f C.vt_node) int {
 	tokens := c.source_tokens(f)
 	if node_kind(f) == 'arrow_function' {
@@ -1197,13 +1223,14 @@ fn (mut c Checker) es_declared_variables(root C.vt_node, n C.vt_node) []int {
 
 // es_modifying_references ports getModifyingReferences: the writes that are not the initializer,
 // one per identifier (a destructuring default writes it twice). It asks `init === false`: the
-// reference of a .svelte's bind: directive, whose `init` is undefined, is not one.
+// reference of a .svelte's bind: directive, whose `init` is undefined, is not one, nor is that of a
+// prop, whose `init` is null.
 fn es_modifying_references(tree &ScopeTree, v int) []int {
 	mut out := []int{}
 	references := tree.variables[v].references
 	for i, r in references {
 		reference := tree.references[r]
-		if reference.init || !reference.write || reference.svelte_bind {
+		if reference.init || !reference.write || reference.svelte_bind || reference.virtual {
 			continue
 		}
 		if i > 0 && node_key(tree.references[references[i - 1]].identifier) == node_key(reference.identifier) {
@@ -1227,7 +1254,7 @@ fn es_function_position(f C.vt_node) Ident {
 	return position_of(f)
 }
 
-// es_is_argument_of_global_method_call ports isArgumentOfGlobalMethodCall of ESLint 10.15.0: the
+// es_is_argument_of_global_method_call ports isArgumentOfGlobalMethodCall of ESLint 10.17.0: the
 // node is the argument at `index` of a call of `object.method`, where `object` references the
 // global variable.
 fn (mut c Checker) es_is_argument_of_global_method_call(root C.vt_node, n C.vt_node, object string, method string, index int) bool {
@@ -1251,7 +1278,7 @@ fn (mut c Checker) es_is_argument_of_global_method_call(root C.vt_node, n C.vt_n
 	return c.es_is_global_reference(root, callee_object)
 }
 
-// es_is_property_descriptor ports isPropertyDescriptor of ESLint 10.15.0: the object (an
+// es_is_property_descriptor ports isPropertyDescriptor of ESLint 10.17.0: the object (an
 // ObjectExpression) is the descriptor of `Object.defineProperty` or `Reflect.defineProperty`, or
 // the value of a property of the descriptors of `Object.create` or `Object.defineProperties`.
 fn (mut c Checker) es_is_property_descriptor(root C.vt_node, n C.vt_node) bool {

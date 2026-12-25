@@ -24,6 +24,7 @@ enum JKind {
 	bigint
 	node     // idx: the node
 	list     // idx: index in EsTree.lists
+	strings  // a list of strings: aux is its index in the foreign properties of the node idx
 	range    // idx: the node whose `range` it is
 	loc      // idx: the node whose `loc` it is
 	position // idx: the node, aux: 0 for loc.start, 1 for loc.end
@@ -149,6 +150,16 @@ fn get_prop(t &estree.EsTree, obj JVal, key string) JVal {
 			}
 			if index := array_index(key) {
 				return if index < items.len { node_value(items[index]) } else { undefined_value }
+			}
+			return proto_member('array', key)
+		}
+		.strings {
+			items := foreign_strings(t, obj)
+			if key == 'length' {
+				return num_value(items.len)
+			}
+			if index := array_index(key) {
+				return if index < items.len { str_value(items[index]) } else { undefined_value }
 			}
 			return proto_member('array', key)
 		}
@@ -329,7 +340,7 @@ fn node_prop(t &estree.EsTree, i int, key string) JVal {
 	n := t.nodes[i]
 	match key {
 		'type' {
-			return str_value(n.typ.type_name())
+			return str_value(t.type_name(i))
 		}
 		'parent' {
 			return node_value(n.parent)
@@ -347,6 +358,19 @@ fn node_prop(t &estree.EsTree, i int, key string) JVal {
 			}
 		}
 		else {}
+	}
+	for k, p in t.foreign_props_of(i) {
+		if p.name == key {
+			return if p.is_strings {
+				JVal{
+					kind: .strings
+					idx:  i
+					aux:  k
+				}
+			} else {
+				prop_value(i, p.prop)
+			}
+		}
 	}
 	if k := estree.key_from_name(key) {
 		if p := t.prop(i, k) {
@@ -484,6 +508,11 @@ fn proto_member(proto string, key string) JVal {
 	return undefined_value
 }
 
+// foreign_strings are the items of a value of kind `strings`.
+fn foreign_strings(t &estree.EsTree, v JVal) []string {
+	return t.foreign_props_of(v.idx)[v.aux].strings
+}
+
 // get_path ports esquery's getPath.
 fn get_path(t &estree.EsTree, node int, path []string) JVal {
 	mut obj := node_value(node)
@@ -547,6 +576,9 @@ fn js_string(t &estree.EsTree, v JVal) string {
 				parts << if item < 0 { '' } else { '[object Object]' }
 			}
 			parts.join(',')
+		}
+		.strings {
+			foreign_strings(t, v).join(',')
 		}
 		.range {
 			n := t.nodes[v.idx]

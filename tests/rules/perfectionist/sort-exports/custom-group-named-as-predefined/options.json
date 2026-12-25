@@ -1,0 +1,1 @@
+[{"groups": ["type-export", "wildcard-export", "unknown"], "customGroups": [{"groupName": "type-export", "elementNamePattern": "^\\./z"}, {"groupName": "unused", "elementNamePattern": "."}]}]

@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { node_field, node_kind, position_of }
 
-// Port of the `no-shadow-restricted-names` rule of ESLint 10.15.0, with its option.
+// Port of the `no-shadow-restricted-names` rule of ESLint 10.17.0, with its option.
 
 const nsrn_messages = {
 	'shadowingRestrictedName': "Shadowing of global property '{{name}}'."
@@ -24,7 +24,8 @@ fn (mut c Checker) lint_no_shadow_restricted_names(root C.vt_node, abs_path stri
 	}
 	mut findings := []Finding{}
 	mut reported := map[u64]bool{}
-	kinds := ['lexical_declaration', 'variable_declaration', 'function_declaration',
+	// A for-in or for-of for its declaration, which has no node of its own.
+	kinds := ['lexical_declaration', 'variable_declaration', 'for_in_statement', 'function_declaration',
 		'function_expression', 'generator_function', 'generator_function_declaration', 'arrow_function',
 		'method_definition', 'catch_clause', 'import_statement', 'class_declaration',
 		'abstract_class_declaration', 'class']

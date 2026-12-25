@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": "require", "next": "*"}, {"blankLine": "any", "prev": "require", "next": "require"}, {"blankLine": "always", "prev": "*", "next": "exports"}, {"blankLine": "never", "prev": "exports", "next": "exports"}]

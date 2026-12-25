@@ -10,9 +10,8 @@ import jsregexp
 import refa
 import time
 import tsparse
-import tsgo { Client, CompilerOptions, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
+import tsgo { Client, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
 import treesitter { Ident, Parser, TokenEnds, children, first_named_child, named_children, node_end, node_field, node_kind, node_start, root_node, token_ends, tree_has_error }
-import offsets
 import os
 
 // Lint rules ported to V. Each rule lives in its own file of this module and shares what is
@@ -140,7 +139,7 @@ pub const seyfert_declare_description = 'seyfert/declare-description'
 pub const seyfert_no_deep_imports = 'seyfert/no-deep-imports'
 pub const seyfert_no_hanging_middleware = 'seyfert/no-hanging-middleware'
 pub const seyfert_group_exists = 'seyfert/group-exists'
-// ESLint core 10.15.0: a rule id without a plugin.
+// ESLint core 10.17.0: a rule id without a plugin.
 pub const no_compare_neg_zero = 'no-compare-neg-zero'
 pub const use_isnan = 'use-isnan'
 pub const valid_typeof = 'valid-typeof'
@@ -1152,6 +1151,139 @@ pub const react_hooks_gating = 'react-hooks/gating'
 pub const react_hooks_rule_suppression = 'react-hooks/rule-suppression'
 pub const react_hooks_fbt = 'react-hooks/fbt'
 pub const react_hooks_component_hook_factories = 'react-hooks/component-hook-factories'
+pub const stylistic_curly_newline = '@stylistic/curly-newline'
+pub const stylistic_generator_star_spacing = '@stylistic/generator-star-spacing'
+pub const stylistic_indent_binary_ops = '@stylistic/indent-binary-ops'
+pub const stylistic_line_comment_position = '@stylistic/line-comment-position'
+pub const stylistic_linebreak_style = '@stylistic/linebreak-style'
+pub const stylistic_lines_around_comment = '@stylistic/lines-around-comment'
+pub const stylistic_max_len = '@stylistic/max-len'
+pub const stylistic_max_statements_per_line = '@stylistic/max-statements-per-line'
+pub const stylistic_multiline_comment_style = '@stylistic/multiline-comment-style'
+pub const stylistic_newline_per_chained_call = '@stylistic/newline-per-chained-call'
+pub const stylistic_no_confusing_arrow = '@stylistic/no-confusing-arrow'
+pub const stylistic_no_mixed_operators = '@stylistic/no-mixed-operators'
+pub const stylistic_no_multiple_empty_lines = '@stylistic/no-multiple-empty-lines'
+pub const stylistic_no_tabs = '@stylistic/no-tabs'
+pub const stylistic_operator_linebreak = '@stylistic/operator-linebreak'
+pub const stylistic_padded_blocks = '@stylistic/padded-blocks'
+pub const stylistic_padding_line_between_statements = '@stylistic/padding-line-between-statements'
+pub const stylistic_wrap_iife = '@stylistic/wrap-iife'
+pub const stylistic_wrap_regex = '@stylistic/wrap-regex'
+pub const unicorn_no_array_concat_in_loop = 'unicorn/no-array-concat-in-loop'
+pub const unicorn_no_array_fill_with_reference_type = 'unicorn/no-array-fill-with-reference-type'
+pub const unicorn_no_array_from_fill = 'unicorn/no-array-from-fill'
+pub const unicorn_no_array_front_mutation = 'unicorn/no-array-front-mutation'
+pub const unicorn_no_array_reduce = 'unicorn/no-array-reduce'
+pub const unicorn_no_array_sort_for_min_max = 'unicorn/no-array-sort-for-min-max'
+pub const stylistic_jsx_child_element_spacing = '@stylistic/jsx-child-element-spacing'
+pub const stylistic_jsx_closing_bracket_location = '@stylistic/jsx-closing-bracket-location'
+pub const stylistic_jsx_closing_tag_location = '@stylistic/jsx-closing-tag-location'
+pub const stylistic_jsx_curly_brace_presence = '@stylistic/jsx-curly-brace-presence'
+pub const stylistic_jsx_curly_newline = '@stylistic/jsx-curly-newline'
+pub const stylistic_jsx_curly_spacing = '@stylistic/jsx-curly-spacing'
+pub const stylistic_jsx_equals_spacing = '@stylistic/jsx-equals-spacing'
+pub const stylistic_jsx_first_prop_new_line = '@stylistic/jsx-first-prop-new-line'
+pub const stylistic_jsx_function_call_newline = '@stylistic/jsx-function-call-newline'
+pub const stylistic_jsx_indent_props = '@stylistic/jsx-indent-props'
+pub const stylistic_jsx_max_props_per_line = '@stylistic/jsx-max-props-per-line'
+pub const stylistic_jsx_newline = '@stylistic/jsx-newline'
+pub const stylistic_jsx_one_expression_per_line = '@stylistic/jsx-one-expression-per-line'
+pub const stylistic_jsx_pascal_case = '@stylistic/jsx-pascal-case'
+pub const stylistic_jsx_quotes = '@stylistic/jsx-quotes'
+pub const stylistic_jsx_self_closing_comp = '@stylistic/jsx-self-closing-comp'
+pub const stylistic_jsx_shorthand_boolean = '@stylistic/jsx-shorthand-boolean'
+pub const stylistic_jsx_shorthand_fragment = '@stylistic/jsx-shorthand-fragment'
+pub const stylistic_jsx_tag_spacing = '@stylistic/jsx-tag-spacing'
+pub const stylistic_jsx_wrap_multilines = '@stylistic/jsx-wrap-multilines'
+pub const perfectionist_sort_interfaces = 'perfectionist/sort-interfaces'
+pub const perfectionist_sort_object_types = 'perfectionist/sort-object-types'
+pub const perfectionist_sort_enums = 'perfectionist/sort-enums'
+pub const perfectionist_sort_variable_declarations = 'perfectionist/sort-variable-declarations'
+pub const perfectionist_sort_arrays = 'perfectionist/sort-arrays'
+pub const perfectionist_sort_decorators = 'perfectionist/sort-decorators'
+pub const perfectionist_sort_constructor_parameters = 'perfectionist/sort-constructor-parameters'
+pub const perfectionist_sort_jsx_props = 'perfectionist/sort-jsx-props'
+pub const perfectionist_sort_objects = 'perfectionist/sort-objects'
+pub const perfectionist_sort_modules = 'perfectionist/sort-modules'
+pub const no_unsafe_class_instance_assignment = '@typescript-eslint/no-unsafe-class-instance-assignment'
+pub const no_unsafe_operand = '@typescript-eslint/no-unsafe-operand'
+pub const no_unused_destructure_type_properties = '@typescript-eslint/no-unused-destructure-type-properties'
+pub const vue_no_deprecated_html_elements = 'vue/no-deprecated-html-elements'
+pub const vue_no_dollar_el = 'vue/no-dollar-el'
+pub const unicorn_class_reference_in_static_methods = 'unicorn/class-reference-in-static-methods'
+pub const unicorn_consistent_class_member_order = 'unicorn/consistent-class-member-order'
+pub const unicorn_no_undeclared_class_members = 'unicorn/no-undeclared-class-members'
+pub const unicorn_prefer_private_class_fields = 'unicorn/prefer-private-class-fields'
+pub const unicorn_no_this_outside_of_class = 'unicorn/no-this-outside-of-class'
+pub const unicorn_no_incomplete_accessor_override = 'unicorn/no-incomplete-accessor-override'
+pub const unicorn_no_useless_override = 'unicorn/no-useless-override'
+pub const unicorn_no_invalid_well_known_symbol_methods = 'unicorn/no-invalid-well-known-symbol-methods'
+pub const unicorn_no_invalid_property_descriptor = 'unicorn/no-invalid-property-descriptor'
+pub const unicorn_prefer_object_define_properties = 'unicorn/prefer-object-define-properties'
+pub const unicorn_no_error_property_assignment = 'unicorn/no-error-property-assignment'
+pub const unicorn_no_caught_error_message_rewrite = 'unicorn/no-caught-error-message-rewrite'
+pub const unicorn_prefer_error_is_error = 'unicorn/prefer-error-is-error'
+pub const unicorn_no_global_object_property_assignment = 'unicorn/no-global-object-property-assignment'
+pub const unicorn_no_top_level_assignment_in_function = 'unicorn/no-top-level-assignment-in-function'
+pub const unicorn_prefer_aggregate_error = 'unicorn/prefer-aggregate-error'
+pub const unicorn_prefer_smaller_scope = 'unicorn/prefer-smaller-scope'
+pub const unicorn_no_top_level_side_effects = 'unicorn/no-top-level-side-effects'
+pub const unicorn_string_content = 'unicorn/string-content'
+pub const unicorn_prefer_literal_ascii = 'unicorn/prefer-literal-ascii'
+pub const unicorn_prefer_escaped_irregular_whitespace = 'unicorn/prefer-escaped-irregular-whitespace'
+pub const unicorn_prefer_short_escape_sequences = 'unicorn/prefer-short-escape-sequences'
+pub const unicorn_prefer_named_character_references = 'unicorn/prefer-named-character-references'
+pub const unicorn_no_magic_escape_sequences = 'unicorn/no-magic-escape-sequences'
+pub const unicorn_prefer_unicode_code_point_escapes = 'unicorn/prefer-unicode-code-point-escapes'
+pub const unicorn_number_literal_case = 'unicorn/number-literal-case'
+pub const unicorn_numeric_separators_style = 'unicorn/numeric-separators-style'
+pub const unicorn_no_useless_concat = 'unicorn/no-useless-concat'
+pub const unicorn_no_useless_template_literals = 'unicorn/no-useless-template-literals'
+pub const unicorn_no_incorrect_template_string_interpolation = 'unicorn/no-incorrect-template-string-interpolation'
+pub const unicorn_prefer_string_coercion = 'unicorn/prefer-string-coercion'
+pub const unicorn_prefer_string_repeat = 'unicorn/prefer-string-repeat'
+pub const unicorn_prefer_string_pad_start_end = 'unicorn/prefer-string-pad-start-end'
+pub const unicorn_no_unnecessary_string_trim = 'unicorn/no-unnecessary-string-trim'
+pub const unicorn_no_invalid_character_comparison = 'unicorn/no-invalid-character-comparison'
+pub const unicorn_prefer_regexp_escape = 'unicorn/prefer-regexp-escape'
+pub const unicorn_better_dom_traversing = 'unicorn/better-dom-traversing'
+pub const unicorn_dom_node_dataset = 'unicorn/dom-node-dataset'
+pub const unicorn_prefer_dom_node_append = 'unicorn/prefer-dom-node-append'
+pub const unicorn_prefer_dom_node_html_methods = 'unicorn/prefer-dom-node-html-methods'
+pub const unicorn_prefer_dom_node_remove = 'unicorn/prefer-dom-node-remove'
+pub const unicorn_prefer_dom_node_replace_children = 'unicorn/prefer-dom-node-replace-children'
+pub const unicorn_prefer_dom_node_text_content = 'unicorn/prefer-dom-node-text-content'
+pub const unicorn_prefer_modern_dom_apis = 'unicorn/prefer-modern-dom-apis'
+pub const unicorn_prefer_query_selector = 'unicorn/prefer-query-selector'
+pub const unicorn_prefer_scoped_selector = 'unicorn/prefer-scoped-selector'
+pub const unicorn_prefer_toggle_attribute = 'unicorn/prefer-toggle-attribute'
+pub const unicorn_prefer_classlist_toggle = 'unicorn/prefer-classlist-toggle'
+pub const unicorn_no_incorrect_query_selector = 'unicorn/no-incorrect-query-selector'
+pub const unicorn_no_selector_as_dom_name = 'unicorn/no-selector-as-dom-name'
+pub const unicorn_no_invalid_dom_token = 'unicorn/no-invalid-dom-token'
+pub const unicorn_require_css_escape = 'unicorn/require-css-escape'
+pub const unicorn_no_invalid_boolean_attribute_value = 'unicorn/no-invalid-boolean-attribute-value'
+pub const unicorn_no_unsafe_dom_html = 'unicorn/no-unsafe-dom-html'
+pub const unicorn_prefer_keyboard_event_key = 'unicorn/prefer-keyboard-event-key'
+pub const unicorn_no_unnecessary_fetch_options = 'unicorn/no-unnecessary-fetch-options'
+pub const unicorn_no_invalid_response_options = 'unicorn/no-invalid-response-options'
+pub const unicorn_no_ineffective_csp_directives = 'unicorn/no-ineffective-csp-directives'
+pub const unicorn_no_invalid_file_input_accept = 'unicorn/no-invalid-file-input-accept'
+pub const unicorn_no_invalid_integrity = 'unicorn/no-invalid-integrity'
+pub const unicorn_no_conflicting_constraints = 'unicorn/no-conflicting-constraints'
+pub const unicorn_no_transition_all = 'unicorn/no-transition-all'
+pub const unicorn_no_shorthand_property_overrides = 'unicorn/no-shorthand-property-overrides'
+pub const unicorn_no_invalid_style_set_property = 'unicorn/no-invalid-style-set-property'
+pub const unicorn_no_url_in_search_params = 'unicorn/no-url-in-search-params'
+pub const unicorn_prefer_url_href = 'unicorn/prefer-url-href'
+pub const unicorn_no_invalid_url_protocol_comparison = 'unicorn/no-invalid-url-protocol-comparison'
+pub const unicorn_prefer_url_can_parse = 'unicorn/prefer-url-can-parse'
+pub const unicorn_prefer_url_search_parameters = 'unicorn/prefer-url-search-parameters'
+pub const unicorn_no_unsafe_json_serialization = 'unicorn/no-unsafe-json-serialization'
+pub const unicorn_consistent_json_file_read = 'unicorn/consistent-json-file-read'
+pub const unicorn_prefer_json_import = 'unicorn/prefer-json-import'
+pub const unicorn_no_unsafe_sqlite_interpolation = 'unicorn/no-unsafe-sqlite-interpolation'
 pub const css_font_family_fallbacks = 'css/font-family-fallbacks'
 pub const css_no_duplicate_imports = 'css/no-duplicate-imports'
 pub const css_no_duplicate_keyframe_selectors = 'css/no-duplicate-keyframe-selectors'
@@ -1167,6 +1299,204 @@ pub const css_relative_font_units = 'css/relative-font-units'
 pub const css_selector_complexity = 'css/selector-complexity'
 pub const css_use_baseline = 'css/use-baseline'
 pub const css_use_layers = 'css/use-layers'
+pub const unicorn_no_array_splice = 'unicorn/no-array-splice'
+pub const unicorn_no_unnecessary_splice = 'unicorn/no-unnecessary-splice'
+pub const unicorn_no_confusing_array_splice = 'unicorn/no-confusing-array-splice'
+pub const unicorn_no_confusing_array_with = 'unicorn/no-confusing-array-with'
+pub const unicorn_no_return_array_push = 'unicorn/no-return-array-push'
+pub const unicorn_no_magic_array_flat_depth = 'unicorn/no-magic-array-flat-depth'
+pub const unicorn_no_negated_array_predicate = 'unicorn/no-negated-array-predicate'
+pub const unicorn_no_unnecessary_array_flat_map = 'unicorn/no-unnecessary-array-flat-map'
+pub const unicorn_no_boolean_sort_comparator = 'unicorn/no-boolean-sort-comparator'
+pub const unicorn_require_array_sort_compare = 'unicorn/require-array-sort-compare'
+pub const unicorn_prefer_simple_sort_comparator = 'unicorn/prefer-simple-sort-comparator'
+pub const unicorn_prefer_single_array_predicate = 'unicorn/prefer-single-array-predicate'
+pub const unicorn_prefer_flat_math_min_max = 'unicorn/prefer-flat-math-min-max'
+pub const unicorn_no_two_element_array_literal_loop = 'unicorn/no-two-element-array-literal-loop'
+pub const unicorn_comment_content = 'unicorn/comment-content'
+pub const unicorn_expiring_todo_comments = 'unicorn/expiring-todo-comments'
+pub const unicorn_no_manually_wrapped_comments = 'unicorn/no-manually-wrapped-comments'
+pub const unicorn_no_adjacent_block_comments = 'unicorn/no-adjacent-block-comments'
+pub const unicorn_single_line_block_comment_style = 'unicorn/single-line-block-comment-style'
+pub const unicorn_no_asterisk_prefix_in_documentation_comments = 'unicorn/no-asterisk-prefix-in-documentation-comments'
+pub const unicorn_no_abusive_eslint_disable = 'unicorn/no-abusive-eslint-disable'
+pub const unicorn_no_empty_file = 'unicorn/no-empty-file'
+pub const unicorn_no_leading_empty_lines = 'unicorn/no-leading-empty-lines'
+pub const unicorn_empty_brace_spaces = 'unicorn/empty-brace-spaces'
+pub const unicorn_prefer_https = 'unicorn/prefer-https'
+pub const unicorn_no_missing_local_resource = 'unicorn/no-missing-local-resource'
+pub const unicorn_template_indent = 'unicorn/template-indent'
+pub const unicorn_consistent_export_decorator_position = 'unicorn/consistent-export-decorator-position'
+pub const unicorn_prefer_add_event_listener = 'unicorn/prefer-add-event-listener'
+pub const unicorn_prefer_add_event_listener_options = 'unicorn/prefer-add-event-listener-options'
+pub const unicorn_no_invalid_remove_event_listener = 'unicorn/no-invalid-remove-event-listener'
+pub const unicorn_no_late_current_target_access = 'unicorn/no-late-current-target-access'
+pub const unicorn_no_late_event_control = 'unicorn/no-late-event-control'
+pub const unicorn_no_prevent_default_in_passive_listener = 'unicorn/no-prevent-default-in-passive-listener'
+pub const unicorn_require_passive_events = 'unicorn/require-passive-events'
+pub const unicorn_prefer_abort_signal_any = 'unicorn/prefer-abort-signal-any'
+pub const unicorn_prefer_abort_signal_timeout = 'unicorn/prefer-abort-signal-timeout'
+pub const unicorn_prefer_event_target = 'unicorn/prefer-event-target'
+pub const unicorn_explicit_timer_delay = 'unicorn/explicit-timer-delay'
+pub const unicorn_prefer_queue_microtask = 'unicorn/prefer-queue-microtask'
+pub const unicorn_prefer_location_assign = 'unicorn/prefer-location-assign'
+pub const unicorn_no_document_cookie = 'unicorn/no-document-cookie'
+pub const unicorn_no_canvas_to_image = 'unicorn/no-canvas-to-image'
+pub const unicorn_no_blob_to_file = 'unicorn/no-blob-to-file'
+pub const unicorn_prefer_observer_apis = 'unicorn/prefer-observer-apis'
+pub const unicorn_require_post_message_target_origin = 'unicorn/require-post-message-target-origin'
+pub const unicorn_prefer_path2d = 'unicorn/prefer-path2d'
+pub const unicorn_prefer_array_find = 'unicorn/prefer-array-find'
+pub const unicorn_prefer_array_from_async = 'unicorn/prefer-array-from-async'
+pub const unicorn_prefer_array_from_map = 'unicorn/prefer-array-from-map'
+pub const unicorn_prefer_array_from_range = 'unicorn/prefer-array-from-range'
+pub const unicorn_prefer_array_iterable_methods = 'unicorn/prefer-array-iterable-methods'
+pub const unicorn_prefer_array_last_methods = 'unicorn/prefer-array-last-methods'
+pub const unicorn_prefer_array_slice = 'unicorn/prefer-array-slice'
+pub const unicorn_prefer_at = 'unicorn/prefer-at'
+pub const unicorn_prefer_includes = 'unicorn/prefer-includes'
+pub const unicorn_prefer_includes_over_repeated_comparisons = 'unicorn/prefer-includes-over-repeated-comparisons'
+pub const unicorn_prefer_split_limit = 'unicorn/prefer-split-limit'
+pub const unicorn_no_duplicate_loops = 'unicorn/no-duplicate-loops'
+pub const unicorn_no_unreadable_for_of_expression = 'unicorn/no-unreadable-for-of-expression'
+pub const unicorn_iteration_fallback_style = 'unicorn/iteration-fallback-style'
+pub const unicorn_prefer_direct_iteration = 'unicorn/prefer-direct-iteration'
+pub const unicorn_no_for_loop = 'unicorn/no-for-loop'
+pub const unicorn_prefer_group_by = 'unicorn/prefer-group-by'
+pub const unicorn_no_useless_else = 'unicorn/no-useless-else'
+pub const unicorn_no_useless_continue = 'unicorn/no-useless-continue'
+pub const unicorn_prefer_continue = 'unicorn/prefer-continue'
+pub const unicorn_prefer_early_return = 'unicorn/prefer-early-return'
+pub const unicorn_prefer_combined_guards = 'unicorn/prefer-combined-guards'
+pub const unicorn_require_proxy_trap_boolean_return = 'unicorn/require-proxy-trap-boolean-return'
+pub const unicorn_no_declarations_before_early_exit = 'unicorn/no-declarations-before-early-exit'
+pub const unicorn_no_loop_iterable_mutation = 'unicorn/no-loop-iterable-mutation'
+pub const unicorn_no_unsafe_promise_all_settled_values = 'unicorn/no-unsafe-promise-all-settled-values'
+pub const unicorn_prefer_else_if = 'unicorn/prefer-else-if'
+pub const unicorn_no_multiple_promise_resolver_calls = 'unicorn/no-multiple-promise-resolver-calls'
+pub const unicorn_prefer_await = 'unicorn/prefer-await'
+pub const unicorn_prefer_top_level_await = 'unicorn/prefer-top-level-await'
+pub const unicorn_no_async_iterator_callback = 'unicorn/no-async-iterator-callback'
+pub const unicorn_no_async_promise_finally = 'unicorn/no-async-promise-finally'
+pub const unicorn_prefer_promise_static_methods = 'unicorn/prefer-promise-static-methods'
+pub const unicorn_prefer_promise_try = 'unicorn/prefer-promise-try'
+pub const unicorn_prefer_promise_with_resolvers = 'unicorn/prefer-promise-with-resolvers'
+pub const unicorn_prefer_then_catch = 'unicorn/prefer-then-catch'
+pub const unicorn_prefer_dispose = 'unicorn/prefer-dispose'
+pub const unicorn_no_using_resource_escape = 'unicorn/no-using-resource-escape'
+pub const unicorn_import_style = 'unicorn/import-style'
+pub const unicorn_no_barrel_files = 'unicorn/no-barrel-files'
+pub const unicorn_no_exports_in_scripts = 'unicorn/no-exports-in-scripts'
+pub const unicorn_no_useless_re_export = 'unicorn/no-useless-re-export'
+pub const unicorn_prefer_identifier_import_export_specifiers = 'unicorn/prefer-identifier-import-export-specifiers'
+pub const unicorn_prefer_global_this = 'unicorn/prefer-global-this'
+pub const unicorn_no_unnecessary_global_this = 'unicorn/no-unnecessary-global-this'
+pub const unicorn_no_optional_chaining_on_undeclared_variable = 'unicorn/no-optional-chaining-on-undeclared-variable'
+pub const unicorn_no_collection_bracket_access = 'unicorn/no-collection-bracket-access'
+pub const unicorn_no_computed_property_existence_check = 'unicorn/no-computed-property-existence-check'
+pub const unicorn_no_mismatched_map_key = 'unicorn/no-mismatched-map-key'
+pub const unicorn_no_object_methods_with_collections = 'unicorn/no-object-methods-with-collections'
+pub const unicorn_no_useless_set_construction = 'unicorn/no-useless-set-construction'
+pub const unicorn_prefer_set_methods = 'unicorn/prefer-set-methods'
+pub const unicorn_prefer_set_has = 'unicorn/prefer-set-has'
+pub const unicorn_prefer_has_check = 'unicorn/prefer-has-check'
+pub const unicorn_prefer_map_get = 'unicorn/prefer-map-get'
+pub const unicorn_prefer_get_or_insert_computed = 'unicorn/prefer-get-or-insert-computed'
+pub const unicorn_prefer_map_from_entries = 'unicorn/prefer-map-from-entries'
+pub const unicorn_no_useless_delete_check = 'unicorn/no-useless-delete-check'
+pub const unicorn_no_duplicate_set_values = 'unicorn/no-duplicate-set-values'
+pub const unicorn_prefer_iterable_in_constructor = 'unicorn/prefer-iterable-in-constructor'
+pub const unicorn_prefer_iterator_concat = 'unicorn/prefer-iterator-concat'
+pub const unicorn_prefer_iterator_helpers = 'unicorn/prefer-iterator-helpers'
+pub const unicorn_prefer_iterator_to_array = 'unicorn/prefer-iterator-to-array'
+pub const unicorn_prefer_iterator_to_array_at_end = 'unicorn/prefer-iterator-to-array-at-end'
+pub const unicorn_prefer_iterator_zip = 'unicorn/prefer-iterator-zip'
+pub const unicorn_no_unused_iterator_helper = 'unicorn/no-unused-iterator-helper'
+pub const unicorn_prefer_object_iterable_methods = 'unicorn/prefer-object-iterable-methods'
+pub const unicorn_consistent_function_style = 'unicorn/consistent-function-style'
+pub const unicorn_default_export_style = 'unicorn/default-export-style'
+pub const unicorn_prefer_short_arrow_method = 'unicorn/prefer-short-arrow-method'
+pub const unicorn_consistent_arrow_return_style = 'unicorn/consistent-arrow-return-style'
+pub const unicorn_no_repeated_call_wrappers = 'unicorn/no-repeated-call-wrappers'
+pub const unicorn_no_uncalled_method = 'unicorn/no-uncalled-method'
+pub const unicorn_no_useless_recursion = 'unicorn/no-useless-recursion'
+pub const unicorn_prefer_block_statement_over_iife = 'unicorn/prefer-block-statement-over-iife'
+pub const unicorn_try_complexity = 'unicorn/try-complexity'
+pub const unicorn_prefer_optional_catch_binding = 'unicorn/prefer-optional-catch-binding'
+pub const unicorn_consistent_tuple_labels = 'unicorn/consistent-tuple-labels'
+pub const unicorn_no_invalid_argument_count = 'unicorn/no-invalid-argument-count'
+pub const unicorn_prefer_options_parameter = 'unicorn/prefer-options-parameter'
+pub const unicorn_no_object_as_default_parameter = 'unicorn/no-object-as-default-parameter'
+pub const unicorn_no_unnecessary_parameters = 'unicorn/no-unnecessary-parameters'
+pub const unicorn_no_unnecessary_default_arguments = 'unicorn/no-unnecessary-default-arguments'
+pub const unicorn_no_unnecessary_polyfills = 'unicorn/no-unnecessary-polyfills'
+pub const unicorn_no_unnecessary_nested_ternary = 'unicorn/no-unnecessary-nested-ternary'
+pub const unicorn_prefer_minimal_ternary = 'unicorn/prefer-minimal-ternary'
+pub const unicorn_logical_assignment_operators = 'unicorn/logical-assignment-operators'
+pub const unicorn_operator_assignment = 'unicorn/operator-assignment'
+pub const unicorn_no_misrefactored_assignment = 'unicorn/no-misrefactored-assignment'
+pub const unicorn_no_useless_compound_assignment = 'unicorn/no-useless-compound-assignment'
+pub const unicorn_no_xor_as_exponentiation = 'unicorn/no-xor-as-exponentiation'
+pub const unicorn_no_accidental_bitwise_operator = 'unicorn/no-accidental-bitwise-operator'
+pub const unicorn_prefer_unary_minus = 'unicorn/prefer-unary-minus'
+pub const unicorn_prefer_math_abs = 'unicorn/prefer-math-abs'
+pub const unicorn_prefer_math_constants = 'unicorn/prefer-math-constants'
+pub const unicorn_prefer_global_number_constants = 'unicorn/prefer-global-number-constants'
+pub const unicorn_prefer_number_coercion = 'unicorn/prefer-number-coercion'
+pub const unicorn_prefer_number_is_safe_integer = 'unicorn/prefer-number-is-safe-integer'
+pub const unicorn_no_nonstandard_builtin_properties = 'unicorn/no-nonstandard-builtin-properties'
+pub const unicorn_prefer_while_loop_condition = 'unicorn/prefer-while-loop-condition'
+pub const unicorn_no_break_in_nested_loop = 'unicorn/no-break-in-nested-loop'
+pub const unicorn_no_unused_builtin_method_return = 'unicorn/no-unused-builtin-method-return'
+pub const unicorn_consistent_destructuring = 'unicorn/consistent-destructuring'
+pub const unicorn_prefer_single_object_destructuring = 'unicorn/prefer-single-object-destructuring'
+pub const unicorn_prefer_object_destructuring_defaults = 'unicorn/prefer-object-destructuring-defaults'
+pub const unicorn_no_unreadable_object_destructuring = 'unicorn/no-unreadable-object-destructuring'
+pub const unicorn_consistent_conditional_object_spread = 'unicorn/consistent-conditional-object-spread'
+pub const unicorn_require_spread_parentheses = 'unicorn/require-spread-parentheses'
+pub const unicorn_no_unreadable_new_expression = 'unicorn/no-unreadable-new-expression'
+pub const unicorn_no_unsafe_property_key = 'unicorn/no-unsafe-property-key'
+pub const unicorn_prefer_type_literal_last = 'unicorn/prefer-type-literal-last'
+pub const unicorn_prefer_regexp_exec = 'unicorn/prefer-regexp-exec'
+pub const unicorn_prefer_regexp_test = 'unicorn/prefer-regexp-test'
+pub const unicorn_prefer_string_match_all = 'unicorn/prefer-string-match-all'
+pub const unicorn_prefer_single_replace = 'unicorn/prefer-single-replace'
+pub const unicorn_prefer_string_starts_ends_with = 'unicorn/prefer-string-starts-ends-with'
+pub const unicorn_no_unsafe_string_replacement = 'unicorn/no-unsafe-string-replacement'
+pub const unicorn_catch_error_name = 'unicorn/catch-error-name'
+pub const unicorn_consistent_compound_words = 'unicorn/consistent-compound-words'
+pub const unicorn_name_replacements = 'unicorn/name-replacements'
+pub const unicorn_id_match = 'unicorn/id-match'
+pub const unicorn_filename_case = 'unicorn/filename-case'
+pub const unicorn_no_non_function_verb_prefix = 'unicorn/no-non-function-verb-prefix'
+pub const unicorn_max_nested_calls = 'unicorn/max-nested-calls'
+pub const unicorn_consistent_boolean_name = 'unicorn/consistent-boolean-name'
+pub const unicorn_no_unnecessary_boolean_comparison = 'unicorn/no-unnecessary-boolean-comparison'
+pub const unicorn_no_useless_coercion = 'unicorn/no-useless-coercion'
+pub const unicorn_no_useless_logical_operand = 'unicorn/no-useless-logical-operand'
+pub const unicorn_prefer_simplified_conditions = 'unicorn/prefer-simplified-conditions'
+pub const unicorn_no_negated_comparison = 'unicorn/no-negated-comparison'
+pub const unicorn_no_double_comparison = 'unicorn/no-double-comparison'
+pub const unicorn_no_chained_comparison = 'unicorn/no-chained-comparison'
+pub const unicorn_no_subtraction_comparison = 'unicorn/no-subtraction-comparison'
+pub const unicorn_no_redundant_comparison = 'unicorn/no-redundant-comparison'
+pub const unicorn_no_duplicate_logical_operands = 'unicorn/no-duplicate-logical-operands'
+pub const unicorn_no_duplicate_if_branches = 'unicorn/no-duplicate-if-branches'
+pub const unicorn_prefer_hoisting_branch_code = 'unicorn/prefer-hoisting-branch-code'
+pub const unicorn_prefer_boolean_return = 'unicorn/prefer-boolean-return'
+pub const unicorn_no_impossible_length_comparison = 'unicorn/no-impossible-length-comparison'
+pub const unicorn_no_constant_zero_expression = 'unicorn/no-constant-zero-expression'
+pub const unicorn_consistent_optional_chaining = 'unicorn/consistent-optional-chaining'
+pub const unicorn_no_null = 'unicorn/no-null'
+pub const unicorn_no_useless_boolean_cast = 'unicorn/no-useless-boolean-cast'
+pub const unicorn_no_invalid_intl_options = 'unicorn/no-invalid-intl-options'
+pub const unicorn_no_invalid_temporal_arithmetic = 'unicorn/no-invalid-temporal-arithmetic'
+pub const unicorn_prefer_temporal = 'unicorn/prefer-temporal'
+pub const unicorn_prefer_temporal_conversion = 'unicorn/prefer-temporal-conversion'
+pub const unicorn_prefer_uint8array_base64 = 'unicorn/prefer-uint8array-base64'
+pub const unicorn_prefer_uint8array_hex = 'unicorn/prefer-uint8array-hex'
+pub const unicorn_no_unsafe_buffer_conversion = 'unicorn/no-unsafe-buffer-conversion'
+pub const unicorn_require_text_decoder_streaming = 'unicorn/require-text-decoder-streaming'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1529,11 +1859,148 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
 	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
-	css_font_family_fallbacks, css_no_duplicate_imports, css_no_duplicate_keyframe_selectors,
-	css_no_empty_blocks, css_no_important, css_no_invalid_at_rule_placement, css_no_invalid_at_rules,
-	css_no_invalid_named_grid_areas, css_no_invalid_properties, css_no_unmatchable_selectors,
-	css_prefer_logical_properties, css_relative_font_units, css_selector_complexity, css_use_baseline,
-	css_use_layers]
+	stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops,
+	stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment,
+	stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style,
+	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
+	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
+	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
+	stylistic_wrap_regex, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
+	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
+	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
+	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
+	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
+	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
+	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
+	stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types,
+	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
+	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
+	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
+	no_unsafe_class_instance_assignment, no_unsafe_operand, no_unused_destructure_type_properties,
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods,
+	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
+	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
+	unicorn_no_incomplete_accessor_override, unicorn_no_useless_override,
+	unicorn_no_invalid_well_known_symbol_methods, unicorn_no_invalid_property_descriptor,
+	unicorn_prefer_object_define_properties, unicorn_no_error_property_assignment,
+	unicorn_no_caught_error_message_rewrite, unicorn_prefer_error_is_error,
+	unicorn_no_global_object_property_assignment, unicorn_no_top_level_assignment_in_function,
+	unicorn_prefer_aggregate_error, unicorn_prefer_smaller_scope, unicorn_no_top_level_side_effects,
+	unicorn_string_content, unicorn_prefer_literal_ascii, unicorn_prefer_escaped_irregular_whitespace,
+	unicorn_prefer_short_escape_sequences, unicorn_prefer_named_character_references,
+	unicorn_no_magic_escape_sequences, unicorn_prefer_unicode_code_point_escapes,
+	unicorn_number_literal_case, unicorn_numeric_separators_style, unicorn_no_useless_concat,
+	unicorn_no_useless_template_literals, unicorn_no_incorrect_template_string_interpolation,
+	unicorn_prefer_string_coercion, unicorn_prefer_string_repeat, unicorn_prefer_string_pad_start_end,
+	unicorn_no_unnecessary_string_trim, unicorn_no_invalid_character_comparison,
+	unicorn_prefer_regexp_escape, unicorn_better_dom_traversing, unicorn_dom_node_dataset,
+	unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods,
+	unicorn_prefer_dom_node_remove, unicorn_prefer_dom_node_replace_children,
+	unicorn_prefer_dom_node_text_content, unicorn_prefer_modern_dom_apis,
+	unicorn_prefer_query_selector, unicorn_prefer_scoped_selector, unicorn_prefer_toggle_attribute,
+	unicorn_prefer_classlist_toggle, unicorn_no_incorrect_query_selector,
+	unicorn_no_selector_as_dom_name, unicorn_no_invalid_dom_token, unicorn_require_css_escape,
+	unicorn_no_invalid_boolean_attribute_value, unicorn_no_unsafe_dom_html,
+	unicorn_prefer_keyboard_event_key, css_font_family_fallbacks, css_no_duplicate_imports,
+	css_no_duplicate_keyframe_selectors, css_no_empty_blocks, css_no_important,
+	css_no_invalid_at_rule_placement, css_no_invalid_at_rules, css_no_invalid_named_grid_areas,
+	css_no_invalid_properties, css_no_unmatchable_selectors, css_prefer_logical_properties,
+	css_relative_font_units, css_selector_complexity, css_use_baseline, css_use_layers,
+	unicorn_no_array_concat_in_loop, unicorn_no_array_fill_with_reference_type,
+	unicorn_no_array_from_fill, unicorn_no_array_front_mutation, unicorn_no_array_reduce,
+	unicorn_no_array_sort_for_min_max, unicorn_no_array_splice, unicorn_no_unnecessary_splice,
+	unicorn_no_confusing_array_splice, unicorn_no_confusing_array_with, unicorn_no_return_array_push,
+	unicorn_no_magic_array_flat_depth, unicorn_no_negated_array_predicate,
+	unicorn_no_unnecessary_array_flat_map, unicorn_no_boolean_sort_comparator,
+	unicorn_require_array_sort_compare, unicorn_prefer_simple_sort_comparator,
+	unicorn_prefer_single_array_predicate, unicorn_prefer_flat_math_min_max,
+	unicorn_no_two_element_array_literal_loop, unicorn_prefer_add_event_listener,
+	unicorn_prefer_add_event_listener_options, unicorn_no_invalid_remove_event_listener,
+	unicorn_no_late_current_target_access, unicorn_no_late_event_control,
+	unicorn_no_prevent_default_in_passive_listener, unicorn_require_passive_events,
+	unicorn_prefer_abort_signal_any, unicorn_prefer_abort_signal_timeout, unicorn_prefer_event_target,
+	unicorn_explicit_timer_delay, unicorn_prefer_queue_microtask, unicorn_prefer_location_assign,
+	unicorn_no_document_cookie, unicorn_no_canvas_to_image, unicorn_no_blob_to_file,
+	unicorn_prefer_observer_apis, unicorn_require_post_message_target_origin, unicorn_prefer_path2d,
+	unicorn_no_unnecessary_fetch_options, unicorn_no_invalid_response_options,
+	unicorn_no_ineffective_csp_directives, unicorn_no_invalid_file_input_accept,
+	unicorn_no_invalid_integrity, unicorn_no_conflicting_constraints, unicorn_no_transition_all,
+	unicorn_no_shorthand_property_overrides, unicorn_no_invalid_style_set_property,
+	unicorn_no_url_in_search_params, unicorn_prefer_url_href,
+	unicorn_no_invalid_url_protocol_comparison, unicorn_prefer_url_can_parse,
+	unicorn_prefer_url_search_parameters, unicorn_no_unsafe_json_serialization,
+	unicorn_consistent_json_file_read, unicorn_prefer_json_import,
+	unicorn_no_unsafe_sqlite_interpolation, unicorn_prefer_array_find, unicorn_prefer_array_from_async,
+	unicorn_prefer_array_from_map, unicorn_prefer_array_from_range,
+	unicorn_prefer_array_iterable_methods, unicorn_prefer_array_last_methods,
+	unicorn_prefer_array_slice, unicorn_prefer_at, unicorn_prefer_includes,
+	unicorn_prefer_includes_over_repeated_comparisons, unicorn_prefer_split_limit,
+	unicorn_no_duplicate_loops, unicorn_no_unreadable_for_of_expression,
+	unicorn_iteration_fallback_style, unicorn_prefer_direct_iteration, unicorn_no_for_loop,
+	unicorn_prefer_group_by, unicorn_comment_content, unicorn_expiring_todo_comments,
+	unicorn_no_manually_wrapped_comments, unicorn_no_adjacent_block_comments,
+	unicorn_single_line_block_comment_style, unicorn_no_asterisk_prefix_in_documentation_comments,
+	unicorn_no_abusive_eslint_disable, unicorn_no_empty_file, unicorn_no_leading_empty_lines,
+	unicorn_empty_brace_spaces, unicorn_prefer_https, unicorn_no_missing_local_resource,
+	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_no_useless_else,
+	unicorn_no_useless_continue, unicorn_prefer_continue, unicorn_prefer_early_return,
+	unicorn_prefer_combined_guards, unicorn_require_proxy_trap_boolean_return,
+	unicorn_no_declarations_before_early_exit, unicorn_no_loop_iterable_mutation,
+	unicorn_no_unsafe_promise_all_settled_values, unicorn_prefer_else_if,
+	unicorn_no_multiple_promise_resolver_calls, unicorn_prefer_await, unicorn_prefer_top_level_await,
+	unicorn_no_async_iterator_callback, unicorn_no_async_promise_finally,
+	unicorn_prefer_promise_static_methods, unicorn_prefer_promise_try,
+	unicorn_prefer_promise_with_resolvers, unicorn_prefer_then_catch, unicorn_prefer_dispose,
+	unicorn_no_using_resource_escape, unicorn_import_style, unicorn_no_barrel_files,
+	unicorn_no_exports_in_scripts, unicorn_no_useless_re_export,
+	unicorn_prefer_identifier_import_export_specifiers, unicorn_prefer_global_this,
+	unicorn_no_unnecessary_global_this, unicorn_no_optional_chaining_on_undeclared_variable,
+	unicorn_no_collection_bracket_access, unicorn_no_computed_property_existence_check,
+	unicorn_no_mismatched_map_key, unicorn_no_object_methods_with_collections,
+	unicorn_no_useless_set_construction, unicorn_prefer_set_methods, unicorn_prefer_set_has,
+	unicorn_prefer_has_check, unicorn_prefer_map_get, unicorn_prefer_get_or_insert_computed,
+	unicorn_prefer_map_from_entries, unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
+	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_concat,
+	unicorn_prefer_iterator_helpers, unicorn_prefer_iterator_to_array,
+	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_iterator_zip,
+	unicorn_no_unused_iterator_helper, unicorn_prefer_object_iterable_methods,
+	unicorn_consistent_function_style, unicorn_default_export_style, unicorn_prefer_short_arrow_method,
+	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
+	unicorn_no_uncalled_method, unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife,
+	unicorn_try_complexity, unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
+	unicorn_no_invalid_argument_count, unicorn_prefer_options_parameter,
+	unicorn_no_object_as_default_parameter, unicorn_no_unnecessary_parameters,
+	unicorn_no_unnecessary_default_arguments, unicorn_no_unnecessary_polyfills,
+	unicorn_no_unnecessary_nested_ternary, unicorn_prefer_minimal_ternary,
+	unicorn_logical_assignment_operators, unicorn_operator_assignment,
+	unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment,
+	unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator,
+	unicorn_prefer_unary_minus, unicorn_prefer_math_abs, unicorn_prefer_math_constants,
+	unicorn_prefer_global_number_constants, unicorn_prefer_number_coercion,
+	unicorn_prefer_number_is_safe_integer, unicorn_no_nonstandard_builtin_properties,
+	unicorn_prefer_while_loop_condition, unicorn_no_break_in_nested_loop,
+	unicorn_no_unused_builtin_method_return, unicorn_consistent_destructuring,
+	unicorn_prefer_single_object_destructuring, unicorn_prefer_object_destructuring_defaults,
+	unicorn_no_unreadable_object_destructuring, unicorn_consistent_conditional_object_spread,
+	unicorn_require_spread_parentheses, unicorn_no_unreadable_new_expression,
+	unicorn_no_unsafe_property_key, unicorn_prefer_type_literal_last, unicorn_prefer_regexp_exec,
+	unicorn_prefer_regexp_test, unicorn_prefer_string_match_all, unicorn_prefer_single_replace,
+	unicorn_prefer_string_starts_ends_with, unicorn_no_unsafe_string_replacement,
+	unicorn_catch_error_name, unicorn_consistent_compound_words, unicorn_name_replacements,
+	unicorn_id_match, unicorn_filename_case, unicorn_no_non_function_verb_prefix,
+	unicorn_max_nested_calls, unicorn_consistent_boolean_name,
+	unicorn_no_unnecessary_boolean_comparison, unicorn_no_useless_coercion,
+	unicorn_no_useless_logical_operand, unicorn_prefer_simplified_conditions,
+	unicorn_no_negated_comparison, unicorn_no_double_comparison, unicorn_no_chained_comparison,
+	unicorn_no_subtraction_comparison, unicorn_no_redundant_comparison,
+	unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches,
+	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
+	unicorn_no_impossible_length_comparison, unicorn_no_constant_zero_expression,
+	unicorn_consistent_optional_chaining, unicorn_no_null, unicorn_no_useless_boolean_cast,
+	unicorn_no_invalid_intl_options, unicorn_no_invalid_temporal_arithmetic, unicorn_prefer_temporal,
+	unicorn_prefer_temporal_conversion, unicorn_prefer_uint8array_base64,
+	unicorn_prefer_uint8array_hex, unicorn_no_unsafe_buffer_conversion,
+	unicorn_require_text_decoder_streaming]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1588,18 +2055,14 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_custom_error_definition, unicorn_no_instanceof_builtins, unicorn_new_for_builtins,
 	unicorn_no_hex_escape, unicorn_escape_case, unicorn_consistent_template_literal_escape,
 	unicorn_no_console_spaces, unicorn_prefer_code_point, unicorn_text_encoding_identifier_case,
-	unicorn_no_zero_fractions, unicorn_prefer_bigint_literals,
-	unicorn_require_number_to_fixed_digits_argument, unicorn_prefer_math_trunc,
-	unicorn_prefer_modern_math_apis, unicorn_prefer_native_coercion_functions, unicorn_no_new_array,
-	unicorn_prefer_negative_index, unicorn_consistent_existence_index_check,
-	unicorn_explicit_length_check, unicorn_no_unnecessary_slice_end, array_callback_return,
-	no_lonely_if, no_negated_condition, no_throw_literal, require_atomic_updates,
-	class_methods_use_this, no_explicit_any, unicorn_consistent_empty_array_spread,
-	unicorn_no_useless_fallback_in_spread, unicorn_no_useless_collection_argument,
+	unicorn_no_zero_fractions, unicorn_prefer_bigint_literals, unicorn_prefer_modern_math_apis,
+	unicorn_no_new_array, unicorn_prefer_negative_index, unicorn_explicit_length_check,
+	array_callback_return, no_lonely_if, no_negated_condition, no_throw_literal,
+	require_atomic_updates, class_methods_use_this, no_explicit_any,
+	unicorn_consistent_empty_array_spread, unicorn_no_useless_fallback_in_spread,
 	unicorn_no_useless_iterator_to_array, unicorn_no_immediate_mutation,
 	unicorn_prefer_blob_reading_methods, unicorn_prefer_response_static_json,
-	unicorn_no_await_expression_member, unicorn_no_await_in_promise_methods,
-	unicorn_no_invalid_fetch_options, unicorn_no_unnecessary_await, unicorn_no_thenable,
+	unicorn_no_await_in_promise_methods, unicorn_no_unnecessary_await, unicorn_no_thenable,
 	unicorn_no_single_promise_in_promise_methods, unicorn_no_useless_promise_resolve_reject,
 	unicorn_prefer_node_protocol, unicorn_no_process_exit, unicorn_no_named_default,
 	unicorn_require_module_attributes, unicorn_require_module_specifiers,
@@ -1853,11 +2316,95 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	react_hooks_set_state_in_render, react_hooks_invariant, react_hooks_todo, react_hooks_syntax,
 	react_hooks_unsupported_syntax, react_hooks_config, react_hooks_gating,
 	react_hooks_rule_suppression, react_hooks_fbt, react_hooks_component_hook_factories,
+	stylistic_curly_newline, stylistic_generator_star_spacing, stylistic_indent_binary_ops,
+	stylistic_line_comment_position, stylistic_linebreak_style, stylistic_lines_around_comment,
+	stylistic_max_len, stylistic_max_statements_per_line, stylistic_multiline_comment_style,
+	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
+	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
+	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
+	stylistic_wrap_regex, stylistic_jsx_child_element_spacing, stylistic_jsx_closing_bracket_location,
+	stylistic_jsx_closing_tag_location, stylistic_jsx_curly_brace_presence,
+	stylistic_jsx_curly_newline, stylistic_jsx_curly_spacing, stylistic_jsx_equals_spacing,
+	stylistic_jsx_first_prop_new_line, stylistic_jsx_function_call_newline, stylistic_jsx_indent_props,
+	stylistic_jsx_max_props_per_line, stylistic_jsx_newline, stylistic_jsx_one_expression_per_line,
+	stylistic_jsx_pascal_case, stylistic_jsx_quotes, stylistic_jsx_self_closing_comp,
+	stylistic_jsx_shorthand_boolean, stylistic_jsx_shorthand_fragment, stylistic_jsx_tag_spacing,
+	stylistic_jsx_wrap_multilines, perfectionist_sort_interfaces, perfectionist_sort_object_types,
+	perfectionist_sort_enums, perfectionist_sort_variable_declarations, perfectionist_sort_arrays,
+	perfectionist_sort_decorators, perfectionist_sort_constructor_parameters,
+	perfectionist_sort_jsx_props, perfectionist_sort_objects, perfectionist_sort_modules,
+	vue_no_deprecated_html_elements, vue_no_dollar_el, unicorn_class_reference_in_static_methods,
+	unicorn_consistent_class_member_order, unicorn_no_undeclared_class_members,
+	unicorn_prefer_private_class_fields, unicorn_no_this_outside_of_class,
+	unicorn_no_incomplete_accessor_override, unicorn_no_invalid_property_descriptor,
+	unicorn_prefer_object_define_properties, unicorn_no_error_property_assignment,
+	unicorn_no_caught_error_message_rewrite, unicorn_prefer_error_is_error,
+	unicorn_no_global_object_property_assignment, unicorn_no_top_level_assignment_in_function,
+	unicorn_no_top_level_side_effects, unicorn_string_content, unicorn_prefer_literal_ascii,
+	unicorn_prefer_escaped_irregular_whitespace, unicorn_prefer_short_escape_sequences,
+	unicorn_prefer_named_character_references, unicorn_no_magic_escape_sequences,
+	unicorn_prefer_unicode_code_point_escapes, unicorn_number_literal_case,
+	unicorn_numeric_separators_style, unicorn_no_useless_concat,
+	unicorn_no_incorrect_template_string_interpolation, unicorn_prefer_string_repeat,
+	unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods,
+	unicorn_prefer_dom_node_remove, unicorn_prefer_query_selector, unicorn_prefer_scoped_selector,
+	unicorn_prefer_classlist_toggle, unicorn_no_incorrect_query_selector,
+	unicorn_no_selector_as_dom_name, unicorn_require_css_escape, unicorn_no_unsafe_dom_html,
 	css_font_family_fallbacks, css_no_duplicate_imports, css_no_duplicate_keyframe_selectors,
 	css_no_empty_blocks, css_no_important, css_no_invalid_at_rule_placement, css_no_invalid_at_rules,
 	css_no_invalid_named_grid_areas, css_no_invalid_properties, css_no_unmatchable_selectors,
 	css_prefer_logical_properties, css_relative_font_units, css_selector_complexity, css_use_baseline,
-	css_use_layers]
+	css_use_layers, unicorn_no_array_concat_in_loop, unicorn_no_array_from_fill,
+	unicorn_prefer_flat_math_min_max, unicorn_no_two_element_array_literal_loop,
+	unicorn_prefer_add_event_listener, unicorn_prefer_add_event_listener_options,
+	unicorn_no_invalid_remove_event_listener, unicorn_no_prevent_default_in_passive_listener,
+	unicorn_require_passive_events, unicorn_prefer_abort_signal_timeout, unicorn_prefer_event_target,
+	unicorn_explicit_timer_delay, unicorn_prefer_queue_microtask, unicorn_prefer_location_assign,
+	unicorn_no_document_cookie, unicorn_no_canvas_to_image, unicorn_no_blob_to_file,
+	unicorn_no_invalid_response_options, unicorn_no_ineffective_csp_directives,
+	unicorn_no_invalid_file_input_accept, unicorn_no_invalid_integrity,
+	unicorn_no_conflicting_constraints, unicorn_no_shorthand_property_overrides,
+	unicorn_prefer_url_can_parse, unicorn_consistent_json_file_read, unicorn_prefer_json_import,
+	unicorn_no_unsafe_sqlite_interpolation, unicorn_prefer_split_limit,
+	unicorn_iteration_fallback_style, unicorn_comment_content, unicorn_expiring_todo_comments,
+	unicorn_no_manually_wrapped_comments, unicorn_no_adjacent_block_comments,
+	unicorn_single_line_block_comment_style, unicorn_no_asterisk_prefix_in_documentation_comments,
+	unicorn_no_abusive_eslint_disable, unicorn_no_empty_file, unicorn_no_leading_empty_lines,
+	unicorn_empty_brace_spaces, unicorn_prefer_https, unicorn_no_missing_local_resource,
+	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_no_useless_else,
+	unicorn_no_useless_continue, unicorn_prefer_continue, unicorn_prefer_early_return,
+	unicorn_require_proxy_trap_boolean_return, unicorn_no_declarations_before_early_exit,
+	unicorn_no_multiple_promise_resolver_calls, unicorn_prefer_promise_try,
+	unicorn_prefer_promise_with_resolvers, unicorn_no_using_resource_escape, unicorn_import_style,
+	unicorn_no_barrel_files, unicorn_no_exports_in_scripts, unicorn_no_useless_re_export,
+	unicorn_prefer_identifier_import_export_specifiers, unicorn_prefer_global_this,
+	unicorn_no_unnecessary_global_this, unicorn_no_optional_chaining_on_undeclared_variable,
+	unicorn_prefer_set_has, unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
+	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
+	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_to_array,
+	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_object_iterable_methods,
+	unicorn_consistent_function_style, unicorn_default_export_style, unicorn_prefer_short_arrow_method,
+	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
+	unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
+	unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
+	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter,
+	unicorn_no_unnecessary_polyfills, unicorn_logical_assignment_operators,
+	unicorn_operator_assignment, unicorn_no_misrefactored_assignment,
+	unicorn_no_useless_compound_assignment, unicorn_no_xor_as_exponentiation,
+	unicorn_no_accidental_bitwise_operator, unicorn_prefer_math_constants,
+	unicorn_prefer_global_number_constants, unicorn_prefer_number_coercion,
+	unicorn_prefer_number_is_safe_integer, unicorn_no_nonstandard_builtin_properties,
+	unicorn_prefer_while_loop_condition, unicorn_no_break_in_nested_loop,
+	unicorn_consistent_destructuring, unicorn_prefer_single_object_destructuring,
+	unicorn_prefer_object_destructuring_defaults, unicorn_no_unreadable_object_destructuring,
+	unicorn_consistent_conditional_object_spread, unicorn_require_spread_parentheses,
+	unicorn_no_unreadable_new_expression, unicorn_prefer_type_literal_last,
+	unicorn_prefer_string_match_all, unicorn_prefer_single_replace, unicorn_catch_error_name,
+	unicorn_consistent_compound_words, unicorn_name_replacements, unicorn_id_match,
+	unicorn_filename_case, unicorn_max_nested_calls, unicorn_no_negated_comparison,
+	unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches,
+	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
+	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -1882,7 +2429,7 @@ fn first_indexes(list []string) map[string]int {
 }
 
 // default_options are the default options of each rule (`defaultOptions` of typescript-eslint
-// 8.72.2, as JSON). For the rules that do not read options (see check_options), veslint only
+// 8.77.0, as JSON). For the rules that do not read options (see check_options), veslint only
 // applies these.
 pub const default_options = {
 	no_floating_promises:                                   '[{"allowForKnownSafeCalls":[],"allowForKnownSafePromises":[],"checkThenables":false,"ignoreIIFE":false,"ignoreVoid":true}]'
@@ -1943,7 +2490,7 @@ pub const default_options = {
 	consistent_return:                                      '[{"treatUndefinedAsUnspecified":false}]'
 	prefer_destructuring:                                   '[{"AssignmentExpression":{"array":true,"object":true},"VariableDeclarator":{"array":true,"object":true}},{}]'
 	prefer_readonly:                                        '[{"onlyInlineLambdas":false}]'
-	strict_boolean_expressions:                             '[{"allowAny":false,"allowNullableBoolean":false,"allowNullableEnum":false,"allowNullableNumber":false,"allowNullableObject":true,"allowNullableString":false,"allowNumber":true,"allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing":false,"allowString":true}]'
+	strict_boolean_expressions:                             '[{"allowAny":false,"allowEnum":false,"allowNullableBoolean":false,"allowNullableEnum":false,"allowNullableNumber":false,"allowNullableObject":true,"allowNullableString":false,"allowNumber":true,"allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing":false,"allowString":true}]'
 	no_unnecessary_type_parameters:                         '[]'
 	naming_convention:                                      '[{"format":["camelCase"],"leadingUnderscore":"allow","selector":"default","trailingUnderscore":"allow"},{"format":["camelCase","PascalCase"],"selector":"import"},{"format":["camelCase","UPPER_CASE"],"leadingUnderscore":"allow","selector":"variable","trailingUnderscore":"allow"},{"format":["PascalCase"],"selector":"typeLike"}]'
 	no_duplicate_enum_values:                               '[]'
@@ -1961,7 +2508,7 @@ pub const default_options = {
 	no_misused_new:                                         '[]'
 	no_useless_empty_export:                                '[]'
 	no_extraneous_class:                                    '[{"allowConstructorOnly":false,"allowEmpty":false,"allowStaticOnly":false,"allowWithDecorator":false}]'
-	adjacent_overload_signatures:                           '[]'
+	adjacent_overload_signatures:                           '[{"ignoreAccessors":false}]'
 	no_dupe_class_members:                                  '[]'
 	class_literal_property_style:                           '["fields"]'
 	no_empty_function:                                      '[{"allow":[]}]'
@@ -2145,7 +2692,7 @@ pub const default_options = {
 	unicorn_no_nested_ternary:                              '[]'
 	unicorn_no_typeof_undefined:                            '[{"checkGlobalVariables":false}]'
 	unicorn_prefer_logical_operator_over_ternary:           '[]'
-	unicorn_prefer_ternary:                                 '["always",{"checkVaryingBase":false,"checkComputedMemberAccess":false}]'
+	unicorn_prefer_ternary:                                 '["always",{"checkVaryingBase":false,"checkComputedMemberAccess":false,"checkNestedTernaries":false}]'
 	unicorn_prefer_switch:                                  '[{"minimumCases":3,"emptyDefaultCase":"no-default-comment"}]'
 	unicorn_switch_case_braces:                             '["always"]'
 	unicorn_switch_case_break_position:                     '[]'
@@ -2160,7 +2707,7 @@ pub const default_options = {
 	unicorn_prefer_type_error:                              '[]'
 	unicorn_no_useless_error_capture_stack_trace:           '[]'
 	unicorn_prefer_structured_clone:                        '[{"functions":[]}]'
-	unicorn_custom_error_definition:                        '[]'
+	unicorn_custom_error_definition:                        '[{"checkNamePlacement":false}]'
 	unicorn_no_instanceof_builtins:                         '[{"useErrorIsError":false,"strategy":"loose","include":[],"exclude":[]}]'
 	unicorn_new_for_builtins:                               '[]'
 	unicorn_no_hex_escape:                                  '[]'
@@ -2212,9 +2759,9 @@ pub const default_options = {
 	unicorn_no_useless_fallback_in_spread:                  '[]'
 	unicorn_no_useless_collection_argument:                 '[]'
 	unicorn_no_useless_iterator_to_array:                   '[]'
-	unicorn_no_useless_spread:                              '[]'
+	unicorn_no_useless_spread:                              '[{"checkConditionalPushSpreads":false}]'
 	unicorn_prefer_single_call:                             '[{"ignore":[]}]'
-	unicorn_no_immediate_mutation:                          '[{"checkConditionals":false}]'
+	unicorn_no_immediate_mutation:                          '[{"checkCollections":true,"checkConditionals":false}]'
 	unicorn_prefer_blob_reading_methods:                    '[]'
 	unicorn_prefer_response_static_json:                    '[]'
 	unicorn_no_await_expression_member:                     '[]'
@@ -2247,7 +2794,7 @@ pub const default_options = {
 	unicorn_consistent_function_scoping:                    '[{"checkArrowFunctions":true}]'
 	unicorn_isolated_functions:                             '[{"functions":["makeSynchronous","workerize"],"selectors":[],"comments":["@isolated"],"overrideGlobals":{}}]'
 	unicorn_no_useless_undefined:                           '[{"checkArguments":true,"checkArrowFunctionBody":true}]'
-	unicorn_no_keyword_prefix:                              '[{}]'
+	unicorn_no_keyword_prefix:                              '[{"disallowedPrefixes":["new","class"],"checkProperties":true,"onlyCamelCase":true}]'
 	unicorn_prefer_object_from_entries:                     '[{"functions":[]}]'
 	unicorn_prefer_default_parameters:                      '[{"checkFallbackExpressions":true}]'
 	unicorn_no_unused_properties:                           '[]'
@@ -2298,7 +2845,7 @@ pub const default_options = {
 	stylistic_semi:                                         '["always"]'
 	stylistic_object_curly_newline:                         '[]'
 	stylistic_object_property_newline:                      '[{"allowAllPropertiesOnSameLine":false}]'
-	stylistic_list_style:                                   '[{"empty":"ignore","singleLine":{"spacing":"never","maxItems":1.7976931348623157e+308},"multiLine":{"minItems":0},"overrides":{"{}":{"singleLine":{"spacing":"always"}}}}]'
+	stylistic_list_style:                                   '[{"empty":"ignore","singleLine":{"maxItems":1.7976931348623157e+308},"multiLine":{"minItems":0}}]'
 	stylistic_exp_jsx_props_style:                          '[{"singleLine":{"maxItems":1.7976931348623157e+308},"multiLine":{"minItems":0,"maxItemsPerLine":1}}]'
 	stylistic_arrow_parens:                                 '["always"]'
 	stylistic_comma_dangle:                                 '["never"]'
@@ -3016,6 +3563,139 @@ pub const default_options = {
 	react_hooks_rule_suppression:                           '[]'
 	react_hooks_fbt:                                        '[]'
 	react_hooks_component_hook_factories:                   '[]'
+	stylistic_curly_newline:                                '[]'
+	stylistic_generator_star_spacing:                       '[{"before":true,"after":false}]'
+	stylistic_indent_binary_ops:                            '[2]'
+	stylistic_line_comment_position:                        '["above"]'
+	stylistic_linebreak_style:                              '["unix"]'
+	stylistic_lines_around_comment:                         '[{"beforeBlockComment":true}]'
+	stylistic_max_len:                                      '[{"code":80,"tabWidth":4}]'
+	stylistic_max_statements_per_line:                      '[{"max":1}]'
+	stylistic_multiline_comment_style:                      '["starred-block"]'
+	stylistic_newline_per_chained_call:                     '[{"ignoreChainWithDepth":2}]'
+	stylistic_no_confusing_arrow:                           '[{"allowParens":true,"onlyOneSimpleParam":false}]'
+	stylistic_no_mixed_operators:                           '[{"groups":[["+","-","*","/","%","**"],["&","|","^","~","<<",">>",">>>"],["==","!=","===","!==",">",">=","<","<="],["&&","||"],["in","instanceof"]],"allowSamePrecedence":true}]'
+	stylistic_no_multiple_empty_lines:                      '[{"max":2}]'
+	stylistic_no_tabs:                                      '[{"allowIndentationTabs":false}]'
+	stylistic_operator_linebreak:                           '[null]'
+	stylistic_padded_blocks:                                '["always",{"allowSingleLineBlocks":false}]'
+	stylistic_padding_line_between_statements:              '[]'
+	stylistic_wrap_iife:                                    '["outside",{"functionPrototypeMethods":false}]'
+	stylistic_wrap_regex:                                   '[]'
+	unicorn_no_array_concat_in_loop:                        '[]'
+	unicorn_no_array_fill_with_reference_type:              '[]'
+	unicorn_no_array_from_fill:                             '[]'
+	unicorn_no_array_front_mutation:                        '[]'
+	unicorn_no_array_reduce:                                '[{"allowSimpleOperations":true}]'
+	unicorn_no_array_sort_for_min_max:                      '[]'
+	stylistic_jsx_child_element_spacing:                    '[]'
+	stylistic_jsx_closing_bracket_location:                 '["tag-aligned"]'
+	stylistic_jsx_closing_tag_location:                     '["tag-aligned"]'
+	stylistic_jsx_curly_brace_presence:                     '[{"props":"never","children":"never","propElementValues":"ignore"}]'
+	stylistic_jsx_curly_newline:                            '["consistent"]'
+	stylistic_jsx_curly_spacing:                            '[{"when":"never","allowMultiline":true}]'
+	stylistic_jsx_equals_spacing:                           '["never"]'
+	stylistic_jsx_first_prop_new_line:                      '["multiline-multiprop"]'
+	stylistic_jsx_function_call_newline:                    '["multiline"]'
+	stylistic_jsx_indent_props:                             '[4]'
+	stylistic_jsx_max_props_per_line:                       '[{"maximum":1}]'
+	stylistic_jsx_newline:                                  '[{"prevent":false,"allowMultilines":false}]'
+	stylistic_jsx_one_expression_per_line:                  '[{"allow":"none"}]'
+	stylistic_jsx_pascal_case:                              '[{"allowAllCaps":false,"allowLeadingUnderscore":false,"allowNamespace":false}]'
+	stylistic_jsx_quotes:                                   '["prefer-double"]'
+	stylistic_jsx_self_closing_comp:                        '[{"component":true,"html":true}]'
+	stylistic_jsx_shorthand_boolean:                        '[]'
+	stylistic_jsx_shorthand_fragment:                       '[]'
+	stylistic_jsx_tag_spacing:                              '[{"closingSlash":"never","beforeSelfClosing":"always","afterOpening":"never","beforeClosing":"allow"}]'
+	stylistic_jsx_wrap_multilines:                          '[{"declaration":"parens","assignment":"parens","return":"parens","arrow":"parens","condition":"ignore","logical":"ignore","prop":"ignore","propertyValue":"ignore"}]'
+	perfectionist_sort_interfaces:                          '[]'
+	perfectionist_sort_object_types:                        '[]'
+	perfectionist_sort_enums:                               '[]'
+	perfectionist_sort_variable_declarations:               '[]'
+	perfectionist_sort_arrays:                              '[]'
+	perfectionist_sort_decorators:                          '[]'
+	perfectionist_sort_constructor_parameters:              '[]'
+	perfectionist_sort_jsx_props:                           '[]'
+	perfectionist_sort_objects:                             '[]'
+	perfectionist_sort_modules:                             '[]'
+	no_unsafe_class_instance_assignment:                    '[]'
+	no_unsafe_operand:                                      '[]'
+	no_unused_destructure_type_properties:                  '[]'
+	vue_no_deprecated_html_elements:                        '[]'
+	vue_no_dollar_el:                                       '[]'
+	unicorn_class_reference_in_static_methods:              '[{"preferThis":true,"preferSuper":true}]'
+	unicorn_consistent_class_member_order:                  '[{"order":["static-field","static-block","static-method","private-field","public-field","constructor","private-method","public-method"]}]'
+	unicorn_no_undeclared_class_members:                    '[]'
+	unicorn_prefer_private_class_fields:                    '[]'
+	unicorn_no_this_outside_of_class:                       '[]'
+	unicorn_no_incomplete_accessor_override:                '[]'
+	unicorn_no_useless_override:                            '[]'
+	unicorn_no_invalid_well_known_symbol_methods:           '[]'
+	unicorn_no_invalid_property_descriptor:                 '[]'
+	unicorn_prefer_object_define_properties:                '[]'
+	unicorn_no_error_property_assignment:                   '[]'
+	unicorn_no_caught_error_message_rewrite:                '[]'
+	unicorn_prefer_error_is_error:                          '[]'
+	unicorn_no_global_object_property_assignment:           '[]'
+	unicorn_no_top_level_assignment_in_function:            '[]'
+	unicorn_prefer_aggregate_error:                         '[]'
+	unicorn_prefer_smaller_scope:                           '[{"checkTypeAliases":true}]'
+	unicorn_no_top_level_side_effects:                      '[{"allow":{},"checkUnknownCalls":false}]'
+	unicorn_string_content:                                 '[{"patterns":{},"selectors":[]}]'
+	unicorn_prefer_literal_ascii:                           '[]'
+	unicorn_prefer_escaped_irregular_whitespace:            '[]'
+	unicorn_prefer_short_escape_sequences:                  '[]'
+	unicorn_prefer_named_character_references:              '[{"checkStrings":false}]'
+	unicorn_no_magic_escape_sequences:                      '[]'
+	unicorn_prefer_unicode_code_point_escapes:              '[]'
+	unicorn_number_literal_case:                            '[{"hexadecimalValue":"uppercase"}]'
+	unicorn_numeric_separators_style:                       '[{"onlyIfContainsSeparator":false,"binary":{"minimumDigits":0,"groupLength":4},"octal":{"minimumDigits":0,"groupLength":4},"hexadecimal":{"minimumDigits":0,"groupLength":2},"number":{"minimumDigits":5,"groupLength":3}}]'
+	unicorn_no_useless_concat:                              '[]'
+	unicorn_no_useless_template_literals:                   '[]'
+	unicorn_no_incorrect_template_string_interpolation:     '[]'
+	unicorn_prefer_string_coercion:                         '[]'
+	unicorn_prefer_string_repeat:                           '[{"minimumRepetitions":3}]'
+	unicorn_prefer_string_pad_start_end:                    '[]'
+	unicorn_no_unnecessary_string_trim:                     '[]'
+	unicorn_no_invalid_character_comparison:                '[]'
+	unicorn_prefer_regexp_escape:                           '[]'
+	unicorn_better_dom_traversing:                          '[]'
+	unicorn_dom_node_dataset:                               '[{"preferAttributes":false}]'
+	unicorn_prefer_dom_node_append:                         '[]'
+	unicorn_prefer_dom_node_html_methods:                   '[{"checkGetHTML":true,"checkSetHTML":false}]'
+	unicorn_prefer_dom_node_remove:                         '[]'
+	unicorn_prefer_dom_node_replace_children:               '[]'
+	unicorn_prefer_dom_node_text_content:                   '[]'
+	unicorn_prefer_modern_dom_apis:                         '[]'
+	unicorn_prefer_query_selector:                          '[{"allowWithVariables":false}]'
+	unicorn_prefer_scoped_selector:                         '[]'
+	unicorn_prefer_toggle_attribute:                        '[]'
+	unicorn_prefer_classlist_toggle:                        '[]'
+	unicorn_no_incorrect_query_selector:                    '[]'
+	unicorn_no_selector_as_dom_name:                        '[]'
+	unicorn_no_invalid_dom_token:                           '[]'
+	unicorn_require_css_escape:                             '[{"checkAllSelectors":false}]'
+	unicorn_no_invalid_boolean_attribute_value:             '[]'
+	unicorn_no_unsafe_dom_html:                             '[]'
+	unicorn_prefer_keyboard_event_key:                      '[]'
+	unicorn_no_unnecessary_fetch_options:                   '[]'
+	unicorn_no_invalid_response_options:                    '[]'
+	unicorn_no_ineffective_csp_directives:                  '[]'
+	unicorn_no_invalid_file_input_accept:                   '[]'
+	unicorn_no_invalid_integrity:                           '[]'
+	unicorn_no_conflicting_constraints:                     '[]'
+	unicorn_no_transition_all:                              '[]'
+	unicorn_no_shorthand_property_overrides:                '[]'
+	unicorn_no_invalid_style_set_property:                  '[]'
+	unicorn_no_url_in_search_params:                        '[]'
+	unicorn_prefer_url_href:                                '[]'
+	unicorn_no_invalid_url_protocol_comparison:             '[]'
+	unicorn_prefer_url_can_parse:                           '[]'
+	unicorn_prefer_url_search_parameters:                   '[]'
+	unicorn_no_unsafe_json_serialization:                   '[]'
+	unicorn_consistent_json_file_read:                      '["string"]'
+	unicorn_prefer_json_import:                             '[]'
+	unicorn_no_unsafe_sqlite_interpolation:                 '[]'
 	css_font_family_fallbacks:                              '[]'
 	css_no_duplicate_imports:                               '[]'
 	css_no_duplicate_keyframe_selectors:                    '[]'
@@ -3031,6 +3711,204 @@ pub const default_options = {
 	css_selector_complexity:                                '[{"maxIds":1.7976931348623157e+308,"maxClasses":1.7976931348623157e+308,"maxTypes":1.7976931348623157e+308,"maxAttributes":1.7976931348623157e+308,"maxPseudoClasses":1.7976931348623157e+308,"maxUniversals":1.7976931348623157e+308,"maxCompounds":1.7976931348623157e+308,"maxCombinators":1.7976931348623157e+308,"disallowCombinators":[],"disallowPseudoClasses":[],"disallowPseudoElements":[],"disallowAttributes":[],"disallowAttributeMatchers":[]}]'
 	css_use_baseline:                                       '[{"available":"widely","allowAtRules":[],"allowFunctions":[],"allowMediaConditions":[],"allowProperties":[],"allowPropertyValues":{},"allowSelectors":[],"allowUnits":[]}]'
 	css_use_layers:                                         '[{"allowUnnamedLayers":false,"requireImportLayers":true,"layerNamePattern":""}]'
+	unicorn_no_array_splice:                                '[]'
+	unicorn_no_unnecessary_splice:                          '[]'
+	unicorn_no_confusing_array_splice:                      '[]'
+	unicorn_no_confusing_array_with:                        '[]'
+	unicorn_no_return_array_push:                           '[]'
+	unicorn_no_magic_array_flat_depth:                      '[]'
+	unicorn_no_negated_array_predicate:                     '[]'
+	unicorn_no_unnecessary_array_flat_map:                  '[]'
+	unicorn_no_boolean_sort_comparator:                     '[]'
+	unicorn_require_array_sort_compare:                     '[]'
+	unicorn_prefer_simple_sort_comparator:                  '[]'
+	unicorn_prefer_single_array_predicate:                  '[]'
+	unicorn_prefer_flat_math_min_max:                       '[]'
+	unicorn_no_two_element_array_literal_loop:              '[]'
+	unicorn_comment_content:                                '[{"checkUniformCase":true,"extendDefaultReplacements":true,"replacements":{},"ignore":[]}]'
+	unicorn_expiring_todo_comments:                         '[{"terms":["todo","fixme","xxx"],"ignore":[],"checkDates":false,"checkDatesOnPullRequests":false,"allowWarningComments":true}]'
+	unicorn_no_manually_wrapped_comments:                   '[]'
+	unicorn_no_adjacent_block_comments:                     '[{"ignore":[]}]'
+	unicorn_single_line_block_comment_style:                '["multiline",{"ignore":[]}]'
+	unicorn_no_asterisk_prefix_in_documentation_comments:   '[]'
+	unicorn_no_abusive_eslint_disable:                      '[]'
+	unicorn_no_empty_file:                                  '[{"allowComments":false}]'
+	unicorn_no_leading_empty_lines:                         '[]'
+	unicorn_empty_brace_spaces:                             '[]'
+	unicorn_prefer_https:                                   '[{"ignore":[]}]'
+	unicorn_no_missing_local_resource:                      '[{"ignore":[]}]'
+	unicorn_template_indent:                                '[{"tags":["outdent","dedent","gql","sql","html","styled"],"functions":["dedent","stripIndent"],"selectors":[],"comments":["HTML","indent"]}]'
+	unicorn_consistent_export_decorator_position:           '["above"]'
+	unicorn_prefer_add_event_listener:                      '[{"excludedPackages":["koa","sax"]}]'
+	unicorn_prefer_add_event_listener_options:              '[]'
+	unicorn_no_invalid_remove_event_listener:               '[]'
+	unicorn_no_late_current_target_access:                  '[]'
+	unicorn_no_late_event_control:                          '[]'
+	unicorn_no_prevent_default_in_passive_listener:         '[]'
+	unicorn_require_passive_events:                         '[]'
+	unicorn_prefer_abort_signal_any:                        '[]'
+	unicorn_prefer_abort_signal_timeout:                    '[]'
+	unicorn_prefer_event_target:                            '[]'
+	unicorn_explicit_timer_delay:                           '["always"]'
+	unicorn_prefer_queue_microtask:                         '[{"checkSetImmediate":false,"checkSetTimeout":false}]'
+	unicorn_prefer_location_assign:                         '[]'
+	unicorn_no_document_cookie:                             '[]'
+	unicorn_no_canvas_to_image:                             '[]'
+	unicorn_no_blob_to_file:                                '[]'
+	unicorn_prefer_observer_apis:                           '[]'
+	unicorn_require_post_message_target_origin:             '[]'
+	unicorn_prefer_path2d:                                  '[]'
+	unicorn_prefer_array_find:                              '[{"checkFromLast":true}]'
+	unicorn_prefer_array_from_async:                        '[]'
+	unicorn_prefer_array_from_map:                          '[]'
+	unicorn_prefer_array_from_range:                        '[]'
+	unicorn_prefer_array_iterable_methods:                  '[]'
+	unicorn_prefer_array_last_methods:                      '[]'
+	unicorn_prefer_array_slice:                             '[]'
+	unicorn_prefer_at:                                      '[{"getLastElementFunctions":[],"checkAllIndexAccess":false}]'
+	unicorn_prefer_includes:                                '[]'
+	unicorn_prefer_includes_over_repeated_comparisons:      '[{"minimumComparisons":3}]'
+	unicorn_prefer_split_limit:                             '[]'
+	unicorn_no_duplicate_loops:                             '[]'
+	unicorn_no_unreadable_for_of_expression:                '[]'
+	unicorn_iteration_fallback_style:                       '["guard"]'
+	unicorn_prefer_direct_iteration:                        '[]'
+	unicorn_no_for_loop:                                    '[]'
+	unicorn_prefer_group_by:                                '[]'
+	unicorn_no_useless_else:                                '[]'
+	unicorn_no_useless_continue:                            '[]'
+	unicorn_prefer_continue:                                '[{"maximumStatements":1,"checkShortBodies":false}]'
+	unicorn_prefer_early_return:                            '[{"maximumStatements":1,"checkShortBodies":false}]'
+	unicorn_prefer_combined_guards:                         '[{"checkCompoundConditions":false,"checkMultiStatementBodies":false}]'
+	unicorn_require_proxy_trap_boolean_return:              '[]'
+	unicorn_no_declarations_before_early_exit:              '[]'
+	unicorn_no_loop_iterable_mutation:                      '[]'
+	unicorn_no_unsafe_promise_all_settled_values:           '[]'
+	unicorn_prefer_else_if:                                 '[]'
+	unicorn_no_multiple_promise_resolver_calls:             '[]'
+	unicorn_prefer_await:                                   '[]'
+	unicorn_prefer_top_level_await:                         '[]'
+	unicorn_no_async_iterator_callback:                     '[]'
+	unicorn_no_async_promise_finally:                       '[]'
+	unicorn_prefer_promise_static_methods:                  '[]'
+	unicorn_prefer_promise_try:                             '[]'
+	unicorn_prefer_promise_with_resolvers:                  '[]'
+	unicorn_prefer_then_catch:                              '[]'
+	unicorn_prefer_dispose:                                 '[]'
+	unicorn_no_using_resource_escape:                       '[]'
+	unicorn_import_style:                                   '[{}]'
+	unicorn_no_barrel_files:                                '[]'
+	unicorn_no_exports_in_scripts:                          '[]'
+	unicorn_no_useless_re_export:                           '[]'
+	unicorn_prefer_identifier_import_export_specifiers:     '[]'
+	unicorn_prefer_global_this:                             '[]'
+	unicorn_no_unnecessary_global_this:                     '[]'
+	unicorn_no_optional_chaining_on_undeclared_variable:    '[]'
+	unicorn_no_collection_bracket_access:                   '[]'
+	unicorn_no_computed_property_existence_check:           '[]'
+	unicorn_no_mismatched_map_key:                          '[]'
+	unicorn_no_object_methods_with_collections:             '[]'
+	unicorn_no_useless_set_construction:                    '[]'
+	unicorn_prefer_set_methods:                             '[]'
+	unicorn_prefer_set_has:                                 '[{"minimumItems":0}]'
+	unicorn_prefer_has_check:                               '[]'
+	unicorn_prefer_map_get:                                 '[]'
+	unicorn_prefer_get_or_insert_computed:                  '[]'
+	unicorn_prefer_map_from_entries:                        '[]'
+	unicorn_no_useless_delete_check:                        '[]'
+	unicorn_no_duplicate_set_values:                        '[]'
+	unicorn_prefer_iterable_in_constructor:                 '[]'
+	unicorn_prefer_iterator_concat:                         '[]'
+	unicorn_prefer_iterator_helpers:                        '[]'
+	unicorn_prefer_iterator_to_array:                       '[]'
+	unicorn_prefer_iterator_to_array_at_end:                '[]'
+	unicorn_prefer_iterator_zip:                            '[]'
+	unicorn_no_unused_iterator_helper:                      '[]'
+	unicorn_prefer_object_iterable_methods:                 '[]'
+	unicorn_consistent_function_style:                      '[{"default":"ignore","namedFunctions":"ignore","namedExports":"ignore","callbacks":"ignore","objectProperties":"ignore","reassignedVariables":"ignore","typedVariables":"ignore"}]'
+	unicorn_default_export_style:                           '[{"functions":"inline","classes":"inline"}]'
+	unicorn_prefer_short_arrow_method:                      '["always"]'
+	unicorn_consistent_arrow_return_style:                  '[]'
+	unicorn_no_repeated_call_wrappers:                      '[]'
+	unicorn_no_uncalled_method:                             '[]'
+	unicorn_no_useless_recursion:                           '[]'
+	unicorn_prefer_block_statement_over_iife:               '[]'
+	unicorn_try_complexity:                                 '[{"max":1}]'
+	unicorn_prefer_optional_catch_binding:                  '[]'
+	unicorn_consistent_tuple_labels:                        '[]'
+	unicorn_no_invalid_argument_count:                      '[{}]'
+	unicorn_prefer_options_parameter:                       '[{"checkWithoutOptionsObject":false}]'
+	unicorn_no_object_as_default_parameter:                 '[]'
+	unicorn_no_unnecessary_parameters:                      '[{"minimumCallCount":2}]'
+	unicorn_no_unnecessary_default_arguments:               '[]'
+	unicorn_no_unnecessary_polyfills:                       '[{}]'
+	unicorn_no_unnecessary_nested_ternary:                  '[]'
+	unicorn_prefer_minimal_ternary:                         '[{"checkVaryingBase":false,"checkComputedMemberAccess":false}]'
+	unicorn_logical_assignment_operators:                   '["always"]'
+	unicorn_operator_assignment:                            '["always"]'
+	unicorn_no_misrefactored_assignment:                    '[]'
+	unicorn_no_useless_compound_assignment:                 '[]'
+	unicorn_no_xor_as_exponentiation:                       '[]'
+	unicorn_no_accidental_bitwise_operator:                 '[]'
+	unicorn_prefer_unary_minus:                             '[]'
+	unicorn_prefer_math_abs:                                '[]'
+	unicorn_prefer_math_constants:                          '[]'
+	unicorn_prefer_global_number_constants:                 '[]'
+	unicorn_prefer_number_coercion:                         '[]'
+	unicorn_prefer_number_is_safe_integer:                  '[]'
+	unicorn_no_nonstandard_builtin_properties:              '[]'
+	unicorn_prefer_while_loop_condition:                    '[]'
+	unicorn_no_break_in_nested_loop:                        '[{"checkContinue":false}]'
+	unicorn_no_unused_builtin_method_return:                '[]'
+	unicorn_consistent_destructuring:                       '[]'
+	unicorn_prefer_single_object_destructuring:             '[]'
+	unicorn_prefer_object_destructuring_defaults:           '[]'
+	unicorn_no_unreadable_object_destructuring:             '[]'
+	unicorn_consistent_conditional_object_spread:           '["logical"]'
+	unicorn_require_spread_parentheses:                     '[]'
+	unicorn_no_unreadable_new_expression:                   '[]'
+	unicorn_no_unsafe_property_key:                         '[]'
+	unicorn_prefer_type_literal_last:                       '[]'
+	unicorn_prefer_regexp_exec:                             '[]'
+	unicorn_prefer_regexp_test:                             '[]'
+	unicorn_prefer_string_match_all:                        '[]'
+	unicorn_prefer_single_replace:                          '[]'
+	unicorn_prefer_string_starts_ends_with:                 '[]'
+	unicorn_no_unsafe_string_replacement:                   '[]'
+	unicorn_catch_error_name:                               '[{"name":"error","ignore":[]}]'
+	unicorn_consistent_compound_words:                      '[{}]'
+	unicorn_name_replacements:                              '[{}]'
+	unicorn_id_match:                                       '["^.+$",{"classFields":false,"ignoreDestructuring":false,"onlyDeclarations":false,"properties":false,"checkNamedSpecifiers":true}]'
+	unicorn_filename_case:                                  '[{}]'
+	unicorn_no_non_function_verb_prefix:                    '[{"verbs":["get","set","unset","delete","add","remove","destroy","create"],"ignore":[]}]'
+	unicorn_max_nested_calls:                               '[{"max":3}]'
+	unicorn_consistent_boolean_name:                        '[{"checkVariables":"always","checkArguments":"always","checkFunctions":"always","checkMethods":"never","checkFields":"never","ignore":[],"wrappers":{}}]'
+	unicorn_no_unnecessary_boolean_comparison:              '[]'
+	unicorn_no_useless_coercion:                            '[]'
+	unicorn_no_useless_logical_operand:                     '[]'
+	unicorn_prefer_simplified_conditions:                   '[{"negatedConditions":"simplify"}]'
+	unicorn_no_negated_comparison:                          '[{"checkLogicalExpressions":false}]'
+	unicorn_no_double_comparison:                           '[]'
+	unicorn_no_chained_comparison:                          '[]'
+	unicorn_no_subtraction_comparison:                      '[]'
+	unicorn_no_redundant_comparison:                        '[]'
+	unicorn_no_duplicate_logical_operands:                  '[]'
+	unicorn_no_duplicate_if_branches:                       '[]'
+	unicorn_prefer_hoisting_branch_code:                    '[]'
+	unicorn_prefer_boolean_return:                          '[]'
+	unicorn_no_impossible_length_comparison:                '[]'
+	unicorn_no_constant_zero_expression:                    '[]'
+	unicorn_consistent_optional_chaining:                   '[]'
+	unicorn_no_null:                                        '[{"checkArguments":true,"checkStrictEquality":false}]'
+	unicorn_no_useless_boolean_cast:                        '[]'
+	unicorn_no_invalid_intl_options:                        '[]'
+	unicorn_no_invalid_temporal_arithmetic:                 '[]'
+	unicorn_prefer_temporal:                                '[{"checkDateNow":false,"checkReferences":false,"checkMethods":false}]'
+	unicorn_prefer_temporal_conversion:                     '[]'
+	unicorn_prefer_uint8array_base64:                       '[{"checkBufferDecoding":true}]'
+	unicorn_prefer_uint8array_hex:                          '[{"checkBufferDecoding":true}]'
+	unicorn_no_unsafe_buffer_conversion:                    '[]'
+	unicorn_require_text_decoder_streaming:                 '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3076,6 +3954,12 @@ pub:
 	// The report's `loc` is a line and a column without an end (`{ line: 0, column: 0 }`, a
 	// selector error of vue/block-order): the line has no end with --fixes.
 	no_end bool
+	// ESLint's column of the end is that of the place plus this (func-call-spacing of ESLint core ends
+	// at `column - 1` of a token, which is column 0 when the token starts its line).
+	end_shift int
+	// The fix of a .svelte file's report is already at offsets of the file and not of the lint code
+	// (svelte_merge_fixes: it goes from the script to the template).
+	fix_in_file bool
 	// The id of the rule in ESLint's lines, when the configuration has another name for its plugin
 	// (CssOptions.plugin).
 	listed_id string
@@ -4393,6 +5277,139 @@ pub fn message(rule string, finding Finding) string {
 		react_hooks_rule_suppression { rcc_messages }
 		react_hooks_fbt { rcc_messages }
 		react_hooks_component_hook_factories { rcc_messages }
+		stylistic_curly_newline { sscn_messages }
+		stylistic_generator_star_spacing { sgss_messages }
+		stylistic_indent_binary_ops { sibo_messages }
+		stylistic_line_comment_position { slcp_messages }
+		stylistic_linebreak_style { slbs_messages }
+		stylistic_lines_around_comment { slac_messages }
+		stylistic_max_len { smxl_messages }
+		stylistic_max_statements_per_line { smsl_messages }
+		stylistic_multiline_comment_style { smcs_messages }
+		stylistic_newline_per_chained_call { snpc_messages }
+		stylistic_no_confusing_arrow { snca_messages }
+		stylistic_no_mixed_operators { snmo_messages }
+		stylistic_no_multiple_empty_lines { snme_messages }
+		stylistic_no_tabs { sntab_messages }
+		stylistic_operator_linebreak { solb_messages }
+		stylistic_padded_blocks { spbl_messages }
+		stylistic_padding_line_between_statements { spls_messages }
+		stylistic_wrap_iife { swif_messages }
+		stylistic_wrap_regex { swrx_messages }
+		unicorn_no_array_concat_in_loop { unacil_messages }
+		unicorn_no_array_fill_with_reference_type { unafrt_messages }
+		unicorn_no_array_from_fill { unaff_messages }
+		unicorn_no_array_front_mutation { unafm_messages }
+		unicorn_no_array_reduce { unared_messages }
+		unicorn_no_array_sort_for_min_max { unasmm_messages }
+		stylistic_jsx_child_element_spacing { sjces_messages }
+		stylistic_jsx_closing_bracket_location { sjcbl_messages }
+		stylistic_jsx_closing_tag_location { sjctl_messages }
+		stylistic_jsx_curly_brace_presence { sjcbp_messages }
+		stylistic_jsx_curly_newline { sjcn_messages }
+		stylistic_jsx_curly_spacing { sjcs_messages }
+		stylistic_jsx_equals_spacing { sjes_messages }
+		stylistic_jsx_first_prop_new_line { sjfp_messages }
+		stylistic_jsx_function_call_newline { sjfc_messages }
+		stylistic_jsx_indent_props { sjip_messages }
+		stylistic_jsx_max_props_per_line { sjmp_messages }
+		stylistic_jsx_newline { sjnl_messages }
+		stylistic_jsx_one_expression_per_line { sjoe_messages }
+		stylistic_jsx_pascal_case { sjpc_messages }
+		stylistic_jsx_quotes { sjqu_messages }
+		stylistic_jsx_self_closing_comp { sjsc_messages }
+		stylistic_jsx_shorthand_boolean { sjsb_messages }
+		stylistic_jsx_shorthand_fragment { sjsf_messages }
+		stylistic_jsx_tag_spacing { sjts_messages }
+		stylistic_jsx_wrap_multilines { sjwm_messages }
+		perfectionist_sort_interfaces { pfit_messages }
+		perfectionist_sort_object_types { pfot_messages }
+		perfectionist_sort_enums { pfen_messages }
+		perfectionist_sort_variable_declarations { pfvd_messages }
+		perfectionist_sort_arrays { pfar_messages }
+		perfectionist_sort_decorators { pfde_messages }
+		perfectionist_sort_constructor_parameters { pfcp_messages }
+		perfectionist_sort_jsx_props { pfjx_messages }
+		perfectionist_sort_objects { pfob_messages }
+		perfectionist_sort_modules { pfmo_messages }
+		no_unsafe_class_instance_assignment { nucia_messages }
+		no_unsafe_operand { nuop_messages }
+		no_unused_destructure_type_properties { nudt_messages }
+		vue_no_deprecated_html_elements { vndhe_messages }
+		vue_no_dollar_el { vnde_messages }
+		unicorn_class_reference_in_static_methods { uncrs_messages }
+		unicorn_consistent_class_member_order { unccm_messages }
+		unicorn_no_undeclared_class_members { unucm_messages }
+		unicorn_prefer_private_class_fields { unppf_messages }
+		unicorn_no_this_outside_of_class { unthis_messages }
+		unicorn_no_incomplete_accessor_override { uniao_messages }
+		unicorn_no_useless_override { unuo_messages }
+		unicorn_no_invalid_well_known_symbol_methods { uniwk_messages }
+		unicorn_no_invalid_property_descriptor { unipd_messages }
+		unicorn_prefer_object_define_properties { unpodp_messages }
+		unicorn_no_error_property_assignment { unepa_messages }
+		unicorn_no_caught_error_message_rewrite { uncem_messages }
+		unicorn_prefer_error_is_error { unpeie_messages }
+		unicorn_no_global_object_property_assignment { ungop_messages }
+		unicorn_no_top_level_assignment_in_function { untla_messages }
+		unicorn_prefer_aggregate_error { unpae_messages }
+		unicorn_prefer_smaller_scope { unpss_messages }
+		unicorn_no_top_level_side_effects { untse_messages }
+		unicorn_string_content { untxsc_messages }
+		unicorn_prefer_literal_ascii { untxla_messages }
+		unicorn_prefer_escaped_irregular_whitespace { untxiw_messages }
+		unicorn_prefer_short_escape_sequences { untxse_messages }
+		unicorn_prefer_named_character_references { untxnc_messages }
+		unicorn_no_magic_escape_sequences { untxme_messages }
+		unicorn_prefer_unicode_code_point_escapes { untxcp_messages }
+		unicorn_number_literal_case { untxnl_messages }
+		unicorn_numeric_separators_style { untxns_messages }
+		unicorn_no_useless_concat { untxuc_messages }
+		unicorn_no_useless_template_literals { untxtl_messages }
+		unicorn_no_incorrect_template_string_interpolation { untxti_messages }
+		unicorn_prefer_string_coercion { untxco_messages }
+		unicorn_prefer_string_repeat { untxsr_messages }
+		unicorn_prefer_string_pad_start_end { untxpd_messages }
+		unicorn_no_unnecessary_string_trim { untxtr_messages }
+		unicorn_no_invalid_character_comparison { untxic_messages }
+		unicorn_prefer_regexp_escape { untxre_messages }
+		unicorn_better_dom_traversing { ubdt_messages }
+		unicorn_dom_node_dataset { udnd_messages }
+		unicorn_prefer_dom_node_append { updna_messages }
+		unicorn_prefer_dom_node_html_methods { updnh_messages }
+		unicorn_prefer_dom_node_remove { updnr_messages }
+		unicorn_prefer_dom_node_replace_children { updnc_messages }
+		unicorn_prefer_dom_node_text_content { updnt_messages }
+		unicorn_prefer_modern_dom_apis { updma_messages }
+		unicorn_prefer_query_selector { updqs_messages }
+		unicorn_prefer_scoped_selector { updss_messages }
+		unicorn_prefer_toggle_attribute { updta_messages }
+		unicorn_prefer_classlist_toggle { updct_messages }
+		unicorn_no_incorrect_query_selector { udiq_messages }
+		unicorn_no_selector_as_dom_name { udsn_messages }
+		unicorn_no_invalid_dom_token { udit_messages }
+		unicorn_require_css_escape { udce_messages }
+		unicorn_no_invalid_boolean_attribute_value { udba_messages }
+		unicorn_no_unsafe_dom_html { uduh_messages }
+		unicorn_prefer_keyboard_event_key { udke_messages }
+		unicorn_no_unnecessary_fetch_options { unufo_messages }
+		unicorn_no_invalid_response_options { uniro_messages }
+		unicorn_no_ineffective_csp_directives { unicd_messages }
+		unicorn_no_invalid_file_input_accept { unifia_messages }
+		unicorn_no_invalid_integrity { uniint_messages }
+		unicorn_no_conflicting_constraints { uncco_messages }
+		unicorn_no_transition_all { untra_messages }
+		unicorn_no_shorthand_property_overrides { unspo_messages }
+		unicorn_no_invalid_style_set_property { unissp_messages }
+		unicorn_no_url_in_search_params { unuisp_messages }
+		unicorn_prefer_url_href { upurlh_messages }
+		unicorn_no_invalid_url_protocol_comparison { uniupc_messages }
+		unicorn_prefer_url_can_parse { upucp_messages }
+		unicorn_prefer_url_search_parameters { upusp_messages }
+		unicorn_no_unsafe_json_serialization { unujs_messages }
+		unicorn_consistent_json_file_read { ucjfr_messages }
+		unicorn_prefer_json_import { upji_messages }
+		unicorn_no_unsafe_sqlite_interpolation { unusi_messages }
 		css_font_family_fallbacks { css_fff_messages }
 		css_no_duplicate_imports { css_ndi_messages }
 		css_no_duplicate_keyframe_selectors { css_ndk_messages }
@@ -4408,6 +5425,204 @@ pub fn message(rule string, finding Finding) string {
 		css_selector_complexity { css_sc_messages }
 		css_use_baseline { css_ub_messages }
 		css_use_layers { css_ul_messages }
+		unicorn_no_array_splice { unaspl_messages }
+		unicorn_no_unnecessary_splice { ununs_messages }
+		unicorn_no_confusing_array_splice { uncas_messages }
+		unicorn_no_confusing_array_with { uncaw_messages }
+		unicorn_no_return_array_push { unrap_messages }
+		unicorn_no_magic_array_flat_depth { unmafd_messages }
+		unicorn_no_negated_array_predicate { unnap_messages }
+		unicorn_no_unnecessary_array_flat_map { unuafm_messages }
+		unicorn_no_boolean_sort_comparator { unbsc_messages }
+		unicorn_require_array_sort_compare { unrasc_messages }
+		unicorn_prefer_simple_sort_comparator { unpssc_messages }
+		unicorn_prefer_single_array_predicate { unpsap_messages }
+		unicorn_prefer_flat_math_min_max { unpfmm_messages }
+		unicorn_no_two_element_array_literal_loop { unteal_messages }
+		unicorn_comment_content { uncoco_messages }
+		unicorn_expiring_todo_comments { unetc_messages }
+		unicorn_no_manually_wrapped_comments { unnmwc_messages }
+		unicorn_no_adjacent_block_comments { unnabc_messages }
+		unicorn_single_line_block_comment_style { unslbcs_messages }
+		unicorn_no_asterisk_prefix_in_documentation_comments { unnapdc_messages }
+		unicorn_no_abusive_eslint_disable { unnaed_messages }
+		unicorn_no_empty_file { unnef_messages }
+		unicorn_no_leading_empty_lines { unnlel_messages }
+		unicorn_empty_brace_spaces { unebs_messages }
+		unicorn_prefer_https { unph_messages }
+		unicorn_no_missing_local_resource { unnmlr_messages }
+		unicorn_template_indent { unti_messages }
+		unicorn_consistent_export_decorator_position { uncedp_messages }
+		unicorn_prefer_add_event_listener { unevael_messages }
+		unicorn_prefer_add_event_listener_options { unevaelo_messages }
+		unicorn_no_invalid_remove_event_listener { unevirel_messages }
+		unicorn_no_late_current_target_access { unevlcta_messages }
+		unicorn_no_late_event_control { unevlec_messages }
+		unicorn_no_prevent_default_in_passive_listener { unevpdpl_messages }
+		unicorn_require_passive_events { unevrpe_messages }
+		unicorn_prefer_abort_signal_any { unevasa_messages }
+		unicorn_prefer_abort_signal_timeout { unevast_messages }
+		unicorn_prefer_event_target { unevpet_messages }
+		unicorn_explicit_timer_delay { unevetd_messages }
+		unicorn_prefer_queue_microtask { unevpqm_messages }
+		unicorn_prefer_location_assign { unevpla_messages }
+		unicorn_no_document_cookie { unevdc_messages }
+		unicorn_no_canvas_to_image { unevcti_messages }
+		unicorn_no_blob_to_file { unevbtf_messages }
+		unicorn_prefer_observer_apis { unevpoa_messages }
+		unicorn_require_post_message_target_origin { unevpmto_messages }
+		unicorn_prefer_path2d { unevp2d_messages }
+		unicorn_prefer_array_find { uafind_messages }
+		unicorn_prefer_array_from_async { uaasync_messages }
+		unicorn_prefer_array_from_map { uamap_messages }
+		unicorn_prefer_array_from_range { uarange_messages }
+		unicorn_prefer_array_iterable_methods { uaiter_messages }
+		unicorn_prefer_array_last_methods { ualast_messages }
+		unicorn_prefer_array_slice { uaslice_messages }
+		unicorn_prefer_at { upat_messages }
+		unicorn_prefer_includes { upincl_messages }
+		unicorn_prefer_includes_over_repeated_comparisons { uincrep_messages }
+		unicorn_prefer_split_limit { usplim_messages }
+		unicorn_no_duplicate_loops { undl_messages }
+		unicorn_no_unreadable_for_of_expression { unfoe_messages }
+		unicorn_iteration_fallback_style { uifs_messages }
+		unicorn_prefer_direct_iteration { updi_messages }
+		unicorn_no_for_loop { unfl_messages }
+		unicorn_prefer_group_by { ugroup_messages }
+		unicorn_no_useless_else { unuel_messages }
+		unicorn_no_useless_continue { unuco_messages }
+		unicorn_prefer_continue { upcon_messages }
+		unicorn_prefer_early_return { upear_messages }
+		unicorn_prefer_combined_guards { upcog_messages }
+		unicorn_require_proxy_trap_boolean_return { urptb_messages }
+		unicorn_no_declarations_before_early_exit { undbe_messages }
+		unicorn_no_loop_iterable_mutation { unlim_messages }
+		unicorn_no_unsafe_promise_all_settled_values { unupas_messages }
+		unicorn_prefer_else_if { upei_messages }
+		unicorn_no_multiple_promise_resolver_calls { unmprc_messages }
+		unicorn_prefer_await { unpaw_messages }
+		unicorn_prefer_top_level_await { unptla_messages }
+		unicorn_no_async_iterator_callback { unaic_messages }
+		unicorn_no_async_promise_finally { unapf_messages }
+		unicorn_prefer_promise_static_methods { unpps_messages }
+		unicorn_prefer_promise_try { unppt_messages }
+		unicorn_prefer_promise_with_resolvers { unppwr_messages }
+		unicorn_prefer_then_catch { unptc_messages }
+		unicorn_prefer_dispose { unpdi_messages }
+		unicorn_no_using_resource_escape { unure_messages }
+		unicorn_import_style { unis_messages }
+		unicorn_no_barrel_files { unbf_messages }
+		unicorn_no_exports_in_scripts { uneis_messages }
+		unicorn_no_useless_re_export { unurx_messages }
+		unicorn_prefer_identifier_import_export_specifiers { unpii_messages }
+		unicorn_prefer_global_this { unpgt_messages }
+		unicorn_no_unnecessary_global_this { unugt_messages }
+		unicorn_no_optional_chaining_on_undeclared_variable { unocu_messages }
+		unicorn_no_collection_bracket_access { uncolba_messages }
+		unicorn_no_computed_property_existence_check { uncompexist_messages }
+		unicorn_no_mismatched_map_key { unmismap_messages }
+		unicorn_no_object_methods_with_collections { unobjcol_messages }
+		unicorn_no_useless_set_construction { unusetcon_messages }
+		unicorn_prefer_set_methods { upsetmeth_messages }
+		unicorn_prefer_set_has { upsethas_messages }
+		unicorn_prefer_has_check { uphascheck_messages }
+		unicorn_prefer_map_get { upmapget_messages }
+		unicorn_prefer_get_or_insert_computed { upgoic_messages }
+		unicorn_prefer_map_from_entries { upmapfe_messages }
+		unicorn_no_useless_delete_check { unudelchk_messages }
+		unicorn_no_duplicate_set_values { undupset_messages }
+		unicorn_prefer_iterable_in_constructor { upiterctor_messages }
+		unicorn_prefer_iterator_concat { upiterconcat_messages }
+		unicorn_prefer_iterator_helpers { upiterhelp_messages }
+		unicorn_prefer_iterator_to_array { upitertoarr_messages }
+		unicorn_prefer_iterator_to_array_at_end { upitertoend_messages }
+		unicorn_prefer_iterator_zip { upiterzip_messages }
+		unicorn_no_unused_iterator_helper { ununusediter_messages }
+		unicorn_prefer_object_iterable_methods { upobjiter_messages }
+		unicorn_consistent_function_style { ucfst_messages }
+		unicorn_default_export_style { udes_messages }
+		unicorn_prefer_short_arrow_method { upsam_messages }
+		unicorn_consistent_arrow_return_style { ucars_messages }
+		unicorn_no_repeated_call_wrappers { unrcw_messages }
+		unicorn_no_uncalled_method { unucalled_messages }
+		unicorn_no_useless_recursion { unurec_messages }
+		unicorn_prefer_block_statement_over_iife { upbsi_messages }
+		unicorn_try_complexity { utryc_messages }
+		unicorn_prefer_optional_catch_binding { upocb_messages }
+		unicorn_consistent_tuple_labels { uctl_messages }
+		unicorn_no_invalid_argument_count { uniac_messages }
+		unicorn_prefer_options_parameter { upopp_messages }
+		unicorn_no_object_as_default_parameter { unoadp_messages }
+		unicorn_no_unnecessary_parameters { unparams_messages }
+		unicorn_no_unnecessary_default_arguments { unuda_messages }
+		unicorn_no_unnecessary_polyfills { unnup_messages }
+		unicorn_no_unnecessary_nested_ternary { ununt_messages }
+		unicorn_prefer_minimal_ternary { upmint_messages }
+		unicorn_logical_assignment_operators { unlao_messages }
+		unicorn_operator_assignment { unoa_messages }
+		unicorn_no_misrefactored_assignment { unmra_messages }
+		unicorn_no_useless_compound_assignment { unucoa_messages }
+		unicorn_no_xor_as_exponentiation { unxae_messages }
+		unicorn_no_accidental_bitwise_operator { unabo_messages }
+		unicorn_prefer_unary_minus { uprum_messages }
+		unicorn_prefer_math_abs { uprma_messages }
+		unicorn_prefer_math_constants { upmc_messages }
+		unicorn_prefer_global_number_constants { upgnc_messages }
+		unicorn_prefer_number_coercion { upnc_messages }
+		unicorn_prefer_number_is_safe_integer { upnsi_messages }
+		unicorn_no_nonstandard_builtin_properties { unnbp_messages }
+		unicorn_prefer_while_loop_condition { upwlc_messages }
+		unicorn_no_break_in_nested_loop { unbinl_messages }
+		unicorn_no_unused_builtin_method_return { unubmr_messages }
+		unicorn_consistent_destructuring { uncdestr_messages }
+		unicorn_prefer_single_object_destructuring { upsod_messages }
+		unicorn_prefer_object_destructuring_defaults { upodd_messages }
+		unicorn_no_unreadable_object_destructuring { unuod_messages }
+		unicorn_consistent_conditional_object_spread { unccos_messages }
+		unicorn_require_spread_parentheses { unrsp_messages }
+		unicorn_no_unreadable_new_expression { ununew_messages }
+		unicorn_no_unsafe_property_key { ununspk_messages }
+		unicorn_prefer_type_literal_last { uptll_messages }
+		unicorn_prefer_regexp_exec { uprexec_messages }
+		unicorn_prefer_regexp_test { upretest_messages }
+		unicorn_prefer_string_match_all { upsmall_messages }
+		unicorn_prefer_single_replace { upsinglerepl_messages }
+		unicorn_prefer_string_starts_ends_with { upssew_messages }
+		unicorn_no_unsafe_string_replacement { ununssr_messages }
+		unicorn_catch_error_name { uncen_messages }
+		unicorn_consistent_compound_words { unccw_messages }
+		unicorn_name_replacements { unnr_messages }
+		unicorn_id_match { unidm_messages }
+		unicorn_filename_case { unfnc_messages }
+		unicorn_no_non_function_verb_prefix { unnfv_messages }
+		unicorn_max_nested_calls { unmnc_messages }
+		unicorn_consistent_boolean_name { uncbn_messages }
+		unicorn_no_unnecessary_boolean_comparison { unnubc_messages }
+		unicorn_no_useless_coercion { unnuco_messages }
+		unicorn_no_useless_logical_operand { unnulo_messages }
+		unicorn_prefer_simplified_conditions { unpsc_messages }
+		unicorn_no_negated_comparison { unnnc_messages }
+		unicorn_no_double_comparison { unndc_messages }
+		unicorn_no_chained_comparison { unncc_messages }
+		unicorn_no_subtraction_comparison { unnsc_messages }
+		unicorn_no_redundant_comparison { unnrc_messages }
+		unicorn_no_duplicate_logical_operands { unndlo_messages }
+		unicorn_no_duplicate_if_branches { unndib_messages }
+		unicorn_prefer_hoisting_branch_code { unphbc_messages }
+		unicorn_prefer_boolean_return { unpbr_messages }
+		unicorn_no_impossible_length_comparison { unnilc_messages }
+		unicorn_no_constant_zero_expression { unncze_messages }
+		unicorn_consistent_optional_chaining { uncoc_messages }
+		unicorn_no_null { unnull_messages }
+		unicorn_no_useless_boolean_cast { unnubca_messages }
+		unicorn_no_invalid_intl_options { uniio_messages }
+		unicorn_no_invalid_temporal_arithmetic { unitar_messages }
+		unicorn_prefer_temporal { uptemp_messages }
+		unicorn_prefer_temporal_conversion { uptconv_messages }
+		unicorn_prefer_uint8array_base64 { uu8b_messages }
+		unicorn_prefer_uint8array_hex { uu8h_messages }
+		unicorn_no_unsafe_buffer_conversion { unubuf_messages }
+		unicorn_require_text_decoder_streaming { urtds_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -4928,6 +6143,10 @@ const max_rule_rank = 100_000
 
 // lint_rule applies a rule to the tree of the file prepared by lint_file.
 fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
+	// The rules of @eslint/css run on the .css files (css_file.v).
+	if is_css_rule(rule) {
+		return []Finding{}
+	}
 	match rule {
 		no_floating_promises { return c.lint_no_floating_promises(root, abs_path, mut stats)! }
 		await_thenable { return c.lint_await_thenable(root, abs_path, mut stats)! }
@@ -8199,13 +9418,1000 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		react_hooks_component_hook_factories {
 			return c.lint_react_hooks_component_hook_factories(root, abs_path, mut stats)!
 		}
-		else {
-			// The rules of @eslint/css run on the .css files (css_file.v).
-			if is_css_rule(rule) {
-				return []Finding{}
-			}
-			return error('unknown rule: ${rule}')
+		stylistic_curly_newline {
+			return c.lint_stylistic_curly_newline(root, abs_path, mut stats)!
 		}
+		stylistic_generator_star_spacing {
+			return c.lint_stylistic_generator_star_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_indent_binary_ops {
+			return c.lint_stylistic_indent_binary_ops(root, abs_path, mut stats)!
+		}
+		stylistic_line_comment_position {
+			return c.lint_stylistic_line_comment_position(root, abs_path, mut stats)!
+		}
+		stylistic_linebreak_style {
+			return c.lint_stylistic_linebreak_style(root, abs_path, mut stats)!
+		}
+		stylistic_lines_around_comment {
+			return c.lint_stylistic_lines_around_comment(root, abs_path, mut stats)!
+		}
+		stylistic_max_len {
+			return c.lint_stylistic_max_len(root, abs_path, mut stats)!
+		}
+		stylistic_max_statements_per_line {
+			return c.lint_stylistic_max_statements_per_line(root, abs_path, mut stats)!
+		}
+		stylistic_multiline_comment_style {
+			return c.lint_stylistic_multiline_comment_style(root, abs_path, mut stats)!
+		}
+		stylistic_newline_per_chained_call {
+			return c.lint_stylistic_newline_per_chained_call(root, abs_path, mut stats)!
+		}
+		stylistic_no_confusing_arrow {
+			return c.lint_stylistic_no_confusing_arrow(root, abs_path, mut stats)!
+		}
+		stylistic_no_mixed_operators {
+			return c.lint_stylistic_no_mixed_operators(root, abs_path, mut stats)!
+		}
+		stylistic_no_multiple_empty_lines {
+			return c.lint_stylistic_no_multiple_empty_lines(root, abs_path, mut stats)!
+		}
+		stylistic_no_tabs {
+			return c.lint_stylistic_no_tabs(root, abs_path, mut stats)!
+		}
+		stylistic_operator_linebreak {
+			return c.lint_stylistic_operator_linebreak(root, abs_path, mut stats)!
+		}
+		stylistic_padded_blocks {
+			return c.lint_stylistic_padded_blocks(root, abs_path, mut stats)!
+		}
+		stylistic_padding_line_between_statements {
+			return c.lint_stylistic_padding_line_between_statements(root, abs_path, mut stats)!
+		}
+		stylistic_wrap_iife {
+			return c.lint_stylistic_wrap_iife(root, abs_path, mut stats)!
+		}
+		stylistic_wrap_regex {
+			return c.lint_stylistic_wrap_regex(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_concat_in_loop {
+			return c.lint_unicorn_no_array_concat_in_loop(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_fill_with_reference_type {
+			return c.lint_unicorn_no_array_fill_with_reference_type(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_from_fill {
+			return c.lint_unicorn_no_array_from_fill(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_front_mutation {
+			return c.lint_unicorn_no_array_front_mutation(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_reduce {
+			return c.lint_unicorn_no_array_reduce(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_sort_for_min_max {
+			return c.lint_unicorn_no_array_sort_for_min_max(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_child_element_spacing {
+			return c.lint_stylistic_jsx_child_element_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_closing_bracket_location {
+			return c.lint_stylistic_jsx_closing_bracket_location(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_closing_tag_location {
+			return c.lint_stylistic_jsx_closing_tag_location(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_brace_presence {
+			return c.lint_stylistic_jsx_curly_brace_presence(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_newline {
+			return c.lint_stylistic_jsx_curly_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_curly_spacing {
+			return c.lint_stylistic_jsx_curly_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_equals_spacing {
+			return c.lint_stylistic_jsx_equals_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_first_prop_new_line {
+			return c.lint_stylistic_jsx_first_prop_new_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_function_call_newline {
+			return c.lint_stylistic_jsx_function_call_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_indent_props {
+			return c.lint_stylistic_jsx_indent_props(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_max_props_per_line {
+			return c.lint_stylistic_jsx_max_props_per_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_newline {
+			return c.lint_stylistic_jsx_newline(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_one_expression_per_line {
+			return c.lint_stylistic_jsx_one_expression_per_line(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_pascal_case {
+			return c.lint_stylistic_jsx_pascal_case(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_quotes {
+			return c.lint_stylistic_jsx_quotes(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_self_closing_comp {
+			return c.lint_stylistic_jsx_self_closing_comp(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_shorthand_boolean {
+			return c.lint_stylistic_jsx_shorthand_boolean(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_shorthand_fragment {
+			return c.lint_stylistic_jsx_shorthand_fragment(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_tag_spacing {
+			return c.lint_stylistic_jsx_tag_spacing(root, abs_path, mut stats)!
+		}
+		stylistic_jsx_wrap_multilines {
+			return c.lint_stylistic_jsx_wrap_multilines(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_interfaces {
+			return c.lint_perfectionist_sort_interfaces(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_object_types {
+			return c.lint_perfectionist_sort_object_types(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_enums {
+			return c.lint_perfectionist_sort_enums(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_variable_declarations {
+			return c.lint_perfectionist_sort_variable_declarations(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_arrays {
+			return c.lint_perfectionist_sort_arrays(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_decorators {
+			return c.lint_perfectionist_sort_decorators(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_constructor_parameters {
+			return c.lint_perfectionist_sort_constructor_parameters(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_jsx_props {
+			return c.lint_perfectionist_sort_jsx_props(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_objects {
+			return c.lint_perfectionist_sort_objects(root, abs_path, mut stats)!
+		}
+		perfectionist_sort_modules {
+			return c.lint_perfectionist_sort_modules(root, abs_path, mut stats)!
+		}
+		no_unsafe_class_instance_assignment {
+			return c.lint_no_unsafe_class_instance_assignment(root, abs_path, mut stats)!
+		}
+		no_unsafe_operand {
+			return c.lint_no_unsafe_operand(root, abs_path, mut stats)!
+		}
+		no_unused_destructure_type_properties {
+			return c.lint_no_unused_destructure_type_properties(root, abs_path, mut stats)!
+		}
+		vue_no_deprecated_html_elements {
+			return c.lint_vue_no_deprecated_html_elements(root, abs_path, mut stats)!
+		}
+		vue_no_dollar_el {
+			return c.lint_vue_no_dollar_el(root, abs_path, mut stats)!
+		}
+		unicorn_class_reference_in_static_methods {
+			return c.lint_unicorn_class_reference_in_static_methods(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_class_member_order {
+			return c.lint_unicorn_consistent_class_member_order(root, abs_path, mut stats)!
+		}
+		unicorn_no_undeclared_class_members {
+			return c.lint_unicorn_no_undeclared_class_members(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_private_class_fields {
+			return c.lint_unicorn_prefer_private_class_fields(root, abs_path, mut stats)!
+		}
+		unicorn_no_this_outside_of_class {
+			return c.lint_unicorn_no_this_outside_of_class(root, abs_path, mut stats)!
+		}
+		unicorn_no_incomplete_accessor_override {
+			return c.lint_unicorn_no_incomplete_accessor_override(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_override {
+			return c.lint_unicorn_no_useless_override(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_well_known_symbol_methods {
+			return c.lint_unicorn_no_invalid_well_known_symbol_methods(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_property_descriptor {
+			return c.lint_unicorn_no_invalid_property_descriptor(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_object_define_properties {
+			return c.lint_unicorn_prefer_object_define_properties(root, abs_path, mut stats)!
+		}
+		unicorn_no_error_property_assignment {
+			return c.lint_unicorn_no_error_property_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_caught_error_message_rewrite {
+			return c.lint_unicorn_no_caught_error_message_rewrite(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_error_is_error {
+			return c.lint_unicorn_prefer_error_is_error(root, abs_path, mut stats)!
+		}
+		unicorn_no_global_object_property_assignment {
+			return c.lint_unicorn_no_global_object_property_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_top_level_assignment_in_function {
+			return c.lint_unicorn_no_top_level_assignment_in_function(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_aggregate_error {
+			return c.lint_unicorn_prefer_aggregate_error(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_smaller_scope {
+			return c.lint_unicorn_prefer_smaller_scope(root, abs_path, mut stats)!
+		}
+		unicorn_no_top_level_side_effects {
+			return c.lint_unicorn_no_top_level_side_effects(root, abs_path, mut stats)!
+		}
+		unicorn_string_content {
+			return c.lint_unicorn_string_content(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_literal_ascii {
+			return c.lint_unicorn_prefer_literal_ascii(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_escaped_irregular_whitespace {
+			return c.lint_unicorn_prefer_escaped_irregular_whitespace(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_short_escape_sequences {
+			return c.lint_unicorn_prefer_short_escape_sequences(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_named_character_references {
+			return c.lint_unicorn_prefer_named_character_references(root, abs_path, mut stats)!
+		}
+		unicorn_no_magic_escape_sequences {
+			return c.lint_unicorn_no_magic_escape_sequences(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_unicode_code_point_escapes {
+			return c.lint_unicorn_prefer_unicode_code_point_escapes(root, abs_path, mut stats)!
+		}
+		unicorn_number_literal_case {
+			return c.lint_unicorn_number_literal_case(root, abs_path, mut stats)!
+		}
+		unicorn_numeric_separators_style {
+			return c.lint_unicorn_numeric_separators_style(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_concat {
+			return c.lint_unicorn_no_useless_concat(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_template_literals {
+			return c.lint_unicorn_no_useless_template_literals(root, abs_path, mut stats)!
+		}
+		unicorn_no_incorrect_template_string_interpolation {
+			return c.lint_unicorn_no_incorrect_template_string_interpolation(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_string_coercion {
+			return c.lint_unicorn_prefer_string_coercion(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_string_repeat {
+			return c.lint_unicorn_prefer_string_repeat(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_string_pad_start_end {
+			return c.lint_unicorn_prefer_string_pad_start_end(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_string_trim {
+			return c.lint_unicorn_no_unnecessary_string_trim(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_character_comparison {
+			return c.lint_unicorn_no_invalid_character_comparison(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_regexp_escape {
+			return c.lint_unicorn_prefer_regexp_escape(root, abs_path, mut stats)!
+		}
+		unicorn_better_dom_traversing {
+			return c.lint_unicorn_better_dom_traversing(root, abs_path, mut stats)!
+		}
+		unicorn_dom_node_dataset {
+			return c.lint_unicorn_dom_node_dataset(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_append {
+			return c.lint_unicorn_prefer_dom_node_append(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_html_methods {
+			return c.lint_unicorn_prefer_dom_node_html_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_remove {
+			return c.lint_unicorn_prefer_dom_node_remove(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_replace_children {
+			return c.lint_unicorn_prefer_dom_node_replace_children(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_text_content {
+			return c.lint_unicorn_prefer_dom_node_text_content(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_modern_dom_apis {
+			return c.lint_unicorn_prefer_modern_dom_apis(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_query_selector {
+			return c.lint_unicorn_prefer_query_selector(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_scoped_selector {
+			return c.lint_unicorn_prefer_scoped_selector(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_toggle_attribute {
+			return c.lint_unicorn_prefer_toggle_attribute(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_classlist_toggle {
+			return c.lint_unicorn_prefer_classlist_toggle(root, abs_path, mut stats)!
+		}
+		unicorn_no_incorrect_query_selector {
+			return c.lint_unicorn_no_incorrect_query_selector(root, abs_path, mut stats)!
+		}
+		unicorn_no_selector_as_dom_name {
+			return c.lint_unicorn_no_selector_as_dom_name(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_dom_token {
+			return c.lint_unicorn_no_invalid_dom_token(root, abs_path, mut stats)!
+		}
+		unicorn_require_css_escape {
+			return c.lint_unicorn_require_css_escape(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_boolean_attribute_value {
+			return c.lint_unicorn_no_invalid_boolean_attribute_value(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_dom_html {
+			return c.lint_unicorn_no_unsafe_dom_html(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_keyboard_event_key {
+			return c.lint_unicorn_prefer_keyboard_event_key(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_fetch_options {
+			return c.lint_unicorn_no_unnecessary_fetch_options(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_response_options {
+			return c.lint_unicorn_no_invalid_response_options(root, abs_path, mut stats)!
+		}
+		unicorn_no_ineffective_csp_directives {
+			return c.lint_unicorn_no_ineffective_csp_directives(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_file_input_accept {
+			return c.lint_unicorn_no_invalid_file_input_accept(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_integrity {
+			return c.lint_unicorn_no_invalid_integrity(root, abs_path, mut stats)!
+		}
+		unicorn_no_conflicting_constraints {
+			return c.lint_unicorn_no_conflicting_constraints(root, abs_path, mut stats)!
+		}
+		unicorn_no_transition_all {
+			return c.lint_unicorn_no_transition_all(root, abs_path, mut stats)!
+		}
+		unicorn_no_shorthand_property_overrides {
+			return c.lint_unicorn_no_shorthand_property_overrides(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_style_set_property {
+			return c.lint_unicorn_no_invalid_style_set_property(root, abs_path, mut stats)!
+		}
+		unicorn_no_url_in_search_params {
+			return c.lint_unicorn_no_url_in_search_params(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_url_href {
+			return c.lint_unicorn_prefer_url_href(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_url_protocol_comparison {
+			return c.lint_unicorn_no_invalid_url_protocol_comparison(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_url_can_parse {
+			return c.lint_unicorn_prefer_url_can_parse(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_url_search_parameters {
+			return c.lint_unicorn_prefer_url_search_parameters(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_json_serialization {
+			return c.lint_unicorn_no_unsafe_json_serialization(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_json_file_read {
+			return c.lint_unicorn_consistent_json_file_read(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_json_import {
+			return c.lint_unicorn_prefer_json_import(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_sqlite_interpolation {
+			return c.lint_unicorn_no_unsafe_sqlite_interpolation(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_splice {
+			return c.lint_unicorn_no_array_splice(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_splice {
+			return c.lint_unicorn_no_unnecessary_splice(root, abs_path, mut stats)!
+		}
+		unicorn_no_confusing_array_splice {
+			return c.lint_unicorn_no_confusing_array_splice(root, abs_path, mut stats)!
+		}
+		unicorn_no_confusing_array_with {
+			return c.lint_unicorn_no_confusing_array_with(root, abs_path, mut stats)!
+		}
+		unicorn_no_return_array_push {
+			return c.lint_unicorn_no_return_array_push(root, abs_path, mut stats)!
+		}
+		unicorn_no_magic_array_flat_depth {
+			return c.lint_unicorn_no_magic_array_flat_depth(root, abs_path, mut stats)!
+		}
+		unicorn_no_negated_array_predicate {
+			return c.lint_unicorn_no_negated_array_predicate(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_array_flat_map {
+			return c.lint_unicorn_no_unnecessary_array_flat_map(root, abs_path, mut stats)!
+		}
+		unicorn_no_boolean_sort_comparator {
+			return c.lint_unicorn_no_boolean_sort_comparator(root, abs_path, mut stats)!
+		}
+		unicorn_require_array_sort_compare {
+			return c.lint_unicorn_require_array_sort_compare(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_simple_sort_comparator {
+			return c.lint_unicorn_prefer_simple_sort_comparator(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_single_array_predicate {
+			return c.lint_unicorn_prefer_single_array_predicate(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_flat_math_min_max {
+			return c.lint_unicorn_prefer_flat_math_min_max(root, abs_path, mut stats)!
+		}
+		unicorn_no_two_element_array_literal_loop {
+			return c.lint_unicorn_no_two_element_array_literal_loop(root, abs_path, mut stats)!
+		}
+		unicorn_comment_content {
+			return c.lint_unicorn_comment_content(root, abs_path, mut stats)!
+		}
+		unicorn_expiring_todo_comments {
+			return c.lint_unicorn_expiring_todo_comments(root, abs_path, mut stats)!
+		}
+		unicorn_no_manually_wrapped_comments {
+			return c.lint_unicorn_no_manually_wrapped_comments(root, abs_path, mut stats)!
+		}
+		unicorn_no_adjacent_block_comments {
+			return c.lint_unicorn_no_adjacent_block_comments(root, abs_path, mut stats)!
+		}
+		unicorn_single_line_block_comment_style {
+			return c.lint_unicorn_single_line_block_comment_style(root, abs_path, mut stats)!
+		}
+		unicorn_no_asterisk_prefix_in_documentation_comments {
+			return c.lint_unicorn_no_asterisk_prefix_in_documentation_comments(root, abs_path, mut stats)!
+		}
+		unicorn_no_abusive_eslint_disable {
+			return c.lint_unicorn_no_abusive_eslint_disable(root, abs_path, mut stats)!
+		}
+		unicorn_no_empty_file {
+			return c.lint_unicorn_no_empty_file(root, abs_path, mut stats)!
+		}
+		unicorn_no_leading_empty_lines {
+			return c.lint_unicorn_no_leading_empty_lines(root, abs_path, mut stats)!
+		}
+		unicorn_empty_brace_spaces {
+			return c.lint_unicorn_empty_brace_spaces(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_https {
+			return c.lint_unicorn_prefer_https(root, abs_path, mut stats)!
+		}
+		unicorn_no_missing_local_resource {
+			return c.lint_unicorn_no_missing_local_resource(root, abs_path, mut stats)!
+		}
+		unicorn_template_indent {
+			return c.lint_unicorn_template_indent(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_export_decorator_position {
+			return c.lint_unicorn_consistent_export_decorator_position(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_add_event_listener {
+			return c.lint_unicorn_prefer_add_event_listener(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_add_event_listener_options {
+			return c.lint_unicorn_prefer_add_event_listener_options(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_remove_event_listener {
+			return c.lint_unicorn_no_invalid_remove_event_listener(root, abs_path, mut stats)!
+		}
+		unicorn_no_late_current_target_access {
+			return c.lint_unicorn_no_late_current_target_access(root, abs_path, mut stats)!
+		}
+		unicorn_no_late_event_control {
+			return c.lint_unicorn_no_late_event_control(root, abs_path, mut stats)!
+		}
+		unicorn_no_prevent_default_in_passive_listener {
+			return c.lint_unicorn_no_prevent_default_in_passive_listener(root, abs_path, mut stats)!
+		}
+		unicorn_require_passive_events {
+			return c.lint_unicorn_require_passive_events(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_abort_signal_any {
+			return c.lint_unicorn_prefer_abort_signal_any(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_abort_signal_timeout {
+			return c.lint_unicorn_prefer_abort_signal_timeout(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_event_target {
+			return c.lint_unicorn_prefer_event_target(root, abs_path, mut stats)!
+		}
+		unicorn_explicit_timer_delay {
+			return c.lint_unicorn_explicit_timer_delay(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_queue_microtask {
+			return c.lint_unicorn_prefer_queue_microtask(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_location_assign {
+			return c.lint_unicorn_prefer_location_assign(root, abs_path, mut stats)!
+		}
+		unicorn_no_document_cookie {
+			return c.lint_unicorn_no_document_cookie(root, abs_path, mut stats)!
+		}
+		unicorn_no_canvas_to_image {
+			return c.lint_unicorn_no_canvas_to_image(root, abs_path, mut stats)!
+		}
+		unicorn_no_blob_to_file {
+			return c.lint_unicorn_no_blob_to_file(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_observer_apis {
+			return c.lint_unicorn_prefer_observer_apis(root, abs_path, mut stats)!
+		}
+		unicorn_require_post_message_target_origin {
+			return c.lint_unicorn_require_post_message_target_origin(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_path2d {
+			return c.lint_unicorn_prefer_path2d(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_find {
+			return c.lint_unicorn_prefer_array_find(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_from_async {
+			return c.lint_unicorn_prefer_array_from_async(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_from_map {
+			return c.lint_unicorn_prefer_array_from_map(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_from_range {
+			return c.lint_unicorn_prefer_array_from_range(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_iterable_methods {
+			return c.lint_unicorn_prefer_array_iterable_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_last_methods {
+			return c.lint_unicorn_prefer_array_last_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_slice {
+			return c.lint_unicorn_prefer_array_slice(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_at {
+			return c.lint_unicorn_prefer_at(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_includes {
+			return c.lint_unicorn_prefer_includes(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_includes_over_repeated_comparisons {
+			return c.lint_unicorn_prefer_includes_over_repeated_comparisons(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_split_limit {
+			return c.lint_unicorn_prefer_split_limit(root, abs_path, mut stats)!
+		}
+		unicorn_no_duplicate_loops {
+			return c.lint_unicorn_no_duplicate_loops(root, abs_path, mut stats)!
+		}
+		unicorn_no_unreadable_for_of_expression {
+			return c.lint_unicorn_no_unreadable_for_of_expression(root, abs_path, mut stats)!
+		}
+		unicorn_iteration_fallback_style {
+			return c.lint_unicorn_iteration_fallback_style(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_direct_iteration {
+			return c.lint_unicorn_prefer_direct_iteration(root, abs_path, mut stats)!
+		}
+		unicorn_no_for_loop {
+			return c.lint_unicorn_no_for_loop(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_group_by {
+			return c.lint_unicorn_prefer_group_by(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_else {
+			return c.lint_unicorn_no_useless_else(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_continue {
+			return c.lint_unicorn_no_useless_continue(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_continue {
+			return c.lint_unicorn_prefer_continue(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_early_return {
+			return c.lint_unicorn_prefer_early_return(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_combined_guards {
+			return c.lint_unicorn_prefer_combined_guards(root, abs_path, mut stats)!
+		}
+		unicorn_require_proxy_trap_boolean_return {
+			return c.lint_unicorn_require_proxy_trap_boolean_return(root, abs_path, mut stats)!
+		}
+		unicorn_no_declarations_before_early_exit {
+			return c.lint_unicorn_no_declarations_before_early_exit(root, abs_path, mut stats)!
+		}
+		unicorn_no_loop_iterable_mutation {
+			return c.lint_unicorn_no_loop_iterable_mutation(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_promise_all_settled_values {
+			return c.lint_unicorn_no_unsafe_promise_all_settled_values(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_else_if {
+			return c.lint_unicorn_prefer_else_if(root, abs_path, mut stats)!
+		}
+		unicorn_no_multiple_promise_resolver_calls {
+			return c.lint_unicorn_no_multiple_promise_resolver_calls(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_await {
+			return c.lint_unicorn_prefer_await(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_top_level_await {
+			return c.lint_unicorn_prefer_top_level_await(root, abs_path, mut stats)!
+		}
+		unicorn_no_async_iterator_callback {
+			return c.lint_unicorn_no_async_iterator_callback(root, abs_path, mut stats)!
+		}
+		unicorn_no_async_promise_finally {
+			return c.lint_unicorn_no_async_promise_finally(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_promise_static_methods {
+			return c.lint_unicorn_prefer_promise_static_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_promise_try {
+			return c.lint_unicorn_prefer_promise_try(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_promise_with_resolvers {
+			return c.lint_unicorn_prefer_promise_with_resolvers(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_then_catch {
+			return c.lint_unicorn_prefer_then_catch(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dispose {
+			return c.lint_unicorn_prefer_dispose(root, abs_path, mut stats)!
+		}
+		unicorn_no_using_resource_escape {
+			return c.lint_unicorn_no_using_resource_escape(root, abs_path, mut stats)!
+		}
+		unicorn_import_style {
+			return c.lint_unicorn_import_style(root, abs_path, mut stats)!
+		}
+		unicorn_no_barrel_files {
+			return c.lint_unicorn_no_barrel_files(root, abs_path, mut stats)!
+		}
+		unicorn_no_exports_in_scripts {
+			return c.lint_unicorn_no_exports_in_scripts(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_re_export {
+			return c.lint_unicorn_no_useless_re_export(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_identifier_import_export_specifiers {
+			return c.lint_unicorn_prefer_identifier_import_export_specifiers(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_global_this {
+			return c.lint_unicorn_prefer_global_this(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_global_this {
+			return c.lint_unicorn_no_unnecessary_global_this(root, abs_path, mut stats)!
+		}
+		unicorn_no_optional_chaining_on_undeclared_variable {
+			return c.lint_unicorn_no_optional_chaining_on_undeclared_variable(root, abs_path, mut stats)!
+		}
+		unicorn_no_collection_bracket_access {
+			return c.lint_unicorn_no_collection_bracket_access(root, abs_path, mut stats)!
+		}
+		unicorn_no_computed_property_existence_check {
+			return c.lint_unicorn_no_computed_property_existence_check(root, abs_path, mut stats)!
+		}
+		unicorn_no_mismatched_map_key {
+			return c.lint_unicorn_no_mismatched_map_key(root, abs_path, mut stats)!
+		}
+		unicorn_no_object_methods_with_collections {
+			return c.lint_unicorn_no_object_methods_with_collections(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_set_construction {
+			return c.lint_unicorn_no_useless_set_construction(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_set_methods {
+			return c.lint_unicorn_prefer_set_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_set_has {
+			return c.lint_unicorn_prefer_set_has(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_has_check {
+			return c.lint_unicorn_prefer_has_check(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_map_get {
+			return c.lint_unicorn_prefer_map_get(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_get_or_insert_computed {
+			return c.lint_unicorn_prefer_get_or_insert_computed(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_map_from_entries {
+			return c.lint_unicorn_prefer_map_from_entries(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_delete_check {
+			return c.lint_unicorn_no_useless_delete_check(root, abs_path, mut stats)!
+		}
+		unicorn_no_duplicate_set_values {
+			return c.lint_unicorn_no_duplicate_set_values(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterable_in_constructor {
+			return c.lint_unicorn_prefer_iterable_in_constructor(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_concat {
+			return c.lint_unicorn_prefer_iterator_concat(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_helpers {
+			return c.lint_unicorn_prefer_iterator_helpers(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_to_array {
+			return c.lint_unicorn_prefer_iterator_to_array(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_to_array_at_end {
+			return c.lint_unicorn_prefer_iterator_to_array_at_end(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_zip {
+			return c.lint_unicorn_prefer_iterator_zip(root, abs_path, mut stats)!
+		}
+		unicorn_no_unused_iterator_helper {
+			return c.lint_unicorn_no_unused_iterator_helper(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_object_iterable_methods {
+			return c.lint_unicorn_prefer_object_iterable_methods(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_function_style {
+			return c.lint_unicorn_consistent_function_style(root, abs_path, mut stats)!
+		}
+		unicorn_default_export_style {
+			return c.lint_unicorn_default_export_style(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_short_arrow_method {
+			return c.lint_unicorn_prefer_short_arrow_method(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_arrow_return_style {
+			return c.lint_unicorn_consistent_arrow_return_style(root, abs_path, mut stats)!
+		}
+		unicorn_no_repeated_call_wrappers {
+			return c.lint_unicorn_no_repeated_call_wrappers(root, abs_path, mut stats)!
+		}
+		unicorn_no_uncalled_method {
+			return c.lint_unicorn_no_uncalled_method(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_recursion {
+			return c.lint_unicorn_no_useless_recursion(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_block_statement_over_iife {
+			return c.lint_unicorn_prefer_block_statement_over_iife(root, abs_path, mut stats)!
+		}
+		unicorn_try_complexity {
+			return c.lint_unicorn_try_complexity(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_optional_catch_binding {
+			return c.lint_unicorn_prefer_optional_catch_binding(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_tuple_labels {
+			return c.lint_unicorn_consistent_tuple_labels(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_argument_count {
+			return c.lint_unicorn_no_invalid_argument_count(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_options_parameter {
+			return c.lint_unicorn_prefer_options_parameter(root, abs_path, mut stats)!
+		}
+		unicorn_no_object_as_default_parameter {
+			return c.lint_unicorn_no_object_as_default_parameter(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_parameters {
+			return c.lint_unicorn_no_unnecessary_parameters(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_default_arguments {
+			return c.lint_unicorn_no_unnecessary_default_arguments(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_polyfills {
+			return c.lint_unicorn_no_unnecessary_polyfills(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_nested_ternary {
+			return c.lint_unicorn_no_unnecessary_nested_ternary(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_minimal_ternary {
+			return c.lint_unicorn_prefer_minimal_ternary(root, abs_path, mut stats)!
+		}
+		unicorn_logical_assignment_operators {
+			return c.lint_unicorn_logical_assignment_operators(root, abs_path, mut stats)!
+		}
+		unicorn_operator_assignment {
+			return c.lint_unicorn_operator_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_misrefactored_assignment {
+			return c.lint_unicorn_no_misrefactored_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_compound_assignment {
+			return c.lint_unicorn_no_useless_compound_assignment(root, abs_path, mut stats)!
+		}
+		unicorn_no_xor_as_exponentiation {
+			return c.lint_unicorn_no_xor_as_exponentiation(root, abs_path, mut stats)!
+		}
+		unicorn_no_accidental_bitwise_operator {
+			return c.lint_unicorn_no_accidental_bitwise_operator(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_unary_minus {
+			return c.lint_unicorn_prefer_unary_minus(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_math_abs {
+			return c.lint_unicorn_prefer_math_abs(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_math_constants {
+			return c.lint_unicorn_prefer_math_constants(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_global_number_constants {
+			return c.lint_unicorn_prefer_global_number_constants(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_number_coercion {
+			return c.lint_unicorn_prefer_number_coercion(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_number_is_safe_integer {
+			return c.lint_unicorn_prefer_number_is_safe_integer(root, abs_path, mut stats)!
+		}
+		unicorn_no_nonstandard_builtin_properties {
+			return c.lint_unicorn_no_nonstandard_builtin_properties(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_while_loop_condition {
+			return c.lint_unicorn_prefer_while_loop_condition(root, abs_path, mut stats)!
+		}
+		unicorn_no_break_in_nested_loop {
+			return c.lint_unicorn_no_break_in_nested_loop(root, abs_path, mut stats)!
+		}
+		unicorn_no_unused_builtin_method_return {
+			return c.lint_unicorn_no_unused_builtin_method_return(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_destructuring {
+			return c.lint_unicorn_consistent_destructuring(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_single_object_destructuring {
+			return c.lint_unicorn_prefer_single_object_destructuring(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_object_destructuring_defaults {
+			return c.lint_unicorn_prefer_object_destructuring_defaults(root, abs_path, mut stats)!
+		}
+		unicorn_no_unreadable_object_destructuring {
+			return c.lint_unicorn_no_unreadable_object_destructuring(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_conditional_object_spread {
+			return c.lint_unicorn_consistent_conditional_object_spread(root, abs_path, mut stats)!
+		}
+		unicorn_require_spread_parentheses {
+			return c.lint_unicorn_require_spread_parentheses(root, abs_path, mut stats)!
+		}
+		unicorn_no_unreadable_new_expression {
+			return c.lint_unicorn_no_unreadable_new_expression(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_property_key {
+			return c.lint_unicorn_no_unsafe_property_key(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_type_literal_last {
+			return c.lint_unicorn_prefer_type_literal_last(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_regexp_exec {
+			return c.lint_unicorn_prefer_regexp_exec(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_regexp_test {
+			return c.lint_unicorn_prefer_regexp_test(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_string_match_all {
+			return c.lint_unicorn_prefer_string_match_all(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_single_replace {
+			return c.lint_unicorn_prefer_single_replace(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_string_starts_ends_with {
+			return c.lint_unicorn_prefer_string_starts_ends_with(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_string_replacement {
+			return c.lint_unicorn_no_unsafe_string_replacement(root, abs_path, mut stats)!
+		}
+		unicorn_catch_error_name {
+			return c.lint_unicorn_catch_error_name(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_compound_words {
+			return c.lint_unicorn_consistent_compound_words(root, abs_path, mut stats)!
+		}
+		unicorn_name_replacements {
+			return c.lint_unicorn_name_replacements(root, abs_path, mut stats)!
+		}
+		unicorn_id_match {
+			return c.lint_unicorn_id_match(root, abs_path, mut stats)!
+		}
+		unicorn_filename_case {
+			return c.lint_unicorn_filename_case(root, abs_path, mut stats)!
+		}
+		unicorn_no_non_function_verb_prefix {
+			return c.lint_unicorn_no_non_function_verb_prefix(root, abs_path, mut stats)!
+		}
+		unicorn_max_nested_calls {
+			return c.lint_unicorn_max_nested_calls(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_boolean_name {
+			return c.lint_unicorn_consistent_boolean_name(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_boolean_comparison {
+			return c.lint_unicorn_no_unnecessary_boolean_comparison(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_coercion {
+			return c.lint_unicorn_no_useless_coercion(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_logical_operand {
+			return c.lint_unicorn_no_useless_logical_operand(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_simplified_conditions {
+			return c.lint_unicorn_prefer_simplified_conditions(root, abs_path, mut stats)!
+		}
+		unicorn_no_negated_comparison {
+			return c.lint_unicorn_no_negated_comparison(root, abs_path, mut stats)!
+		}
+		unicorn_no_double_comparison {
+			return c.lint_unicorn_no_double_comparison(root, abs_path, mut stats)!
+		}
+		unicorn_no_chained_comparison {
+			return c.lint_unicorn_no_chained_comparison(root, abs_path, mut stats)!
+		}
+		unicorn_no_subtraction_comparison {
+			return c.lint_unicorn_no_subtraction_comparison(root, abs_path, mut stats)!
+		}
+		unicorn_no_redundant_comparison {
+			return c.lint_unicorn_no_redundant_comparison(root, abs_path, mut stats)!
+		}
+		unicorn_no_duplicate_logical_operands {
+			return c.lint_unicorn_no_duplicate_logical_operands(root, abs_path, mut stats)!
+		}
+		unicorn_no_duplicate_if_branches {
+			return c.lint_unicorn_no_duplicate_if_branches(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_hoisting_branch_code {
+			return c.lint_unicorn_prefer_hoisting_branch_code(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_boolean_return {
+			return c.lint_unicorn_prefer_boolean_return(root, abs_path, mut stats)!
+		}
+		unicorn_no_impossible_length_comparison {
+			return c.lint_unicorn_no_impossible_length_comparison(root, abs_path, mut stats)!
+		}
+		unicorn_no_constant_zero_expression {
+			return c.lint_unicorn_no_constant_zero_expression(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_optional_chaining {
+			return c.lint_unicorn_consistent_optional_chaining(root, abs_path, mut stats)!
+		}
+		unicorn_no_null {
+			return c.lint_unicorn_no_null(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_boolean_cast {
+			return c.lint_unicorn_no_useless_boolean_cast(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_intl_options {
+			return c.lint_unicorn_no_invalid_intl_options(root, abs_path, mut stats)!
+		}
+		unicorn_no_invalid_temporal_arithmetic {
+			return c.lint_unicorn_no_invalid_temporal_arithmetic(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_temporal {
+			return c.lint_unicorn_prefer_temporal(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_temporal_conversion {
+			return c.lint_unicorn_prefer_temporal_conversion(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_uint8array_base64 {
+			return c.lint_unicorn_prefer_uint8array_base64(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_uint8array_hex {
+			return c.lint_unicorn_prefer_uint8array_hex(root, abs_path, mut stats)!
+		}
+		unicorn_no_unsafe_buffer_conversion {
+			return c.lint_unicorn_no_unsafe_buffer_conversion(root, abs_path, mut stats)!
+		}
+		unicorn_require_text_decoder_streaming {
+			return c.lint_unicorn_require_text_decoder_streaming(root, abs_path, mut stats)!
+		}
+		else { return error('unknown rule: ${rule}') }
 	}
 }
 
@@ -8223,13 +10429,16 @@ mut:
 	syntax_baseline int = -1
 	// rows_from_typescript: the file's rows are TypeScript's parse (parser_source.v).
 	rows_from_typescript                    bool
-	no_implicit_this                        bool // isStrictCompilerOptionEnabled(…, 'noImplicitThis') of the project
-	strict_null_checks                      bool // isStrictCompilerOptionEnabled(…, 'strictNullChecks') of the project
-	no_unchecked_indexed_access             bool // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
-	no_property_access_from_index_signature bool // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
-	exact_optional_property_types           bool // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
-	decorator_metadata                      bool // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
-	project                                 string
+	no_implicit_this                        bool   // isStrictCompilerOptionEnabled(…, 'noImplicitThis') of the project
+	strict_null_checks                      bool   // isStrictCompilerOptionEnabled(…, 'strictNullChecks') of the project
+	no_unchecked_indexed_access             bool   // isCompilerOptionEnabled(…, 'noUncheckedIndexedAccess') of the project
+	no_property_access_from_index_signature bool   // isCompilerOptionEnabled(…, 'noPropertyAccessFromIndexSignature') of the project
+	exact_optional_property_types           bool   // isCompilerOptionEnabled(…, 'exactOptionalPropertyTypes') of the project
+	check_js                                bool   // `checkJs` of the project
+	project_of_one_file                     bool   // the project has one root file, but for .d.ts files (is_ts_script_kind)
+	decorator_metadata                      bool   // experimentalDecorators and emitDecoratorMetadata of the project (consistent-type-imports)
+	project                                 u64    // the project's handle, which the requests take
+	project_id                              string // its id: the path of its tsconfig
 	src                                     string
 	tokens                                  TokenEnds                          // token ends of the file (per file)
 	node_index                              treesitter.NodeIndex               // nodes of the file by kind (per file)
@@ -8359,9 +10568,13 @@ mut:
 	// rea_versions are the versions of React installed for each folder.
 	file_rea     &ReaFile = unsafe { nil }
 	rea_versions map[string]string
+	// unnup is what unicorn/no-unnecessary-polyfills has read of its data, kept for the whole run.
+	unnup &UnnupData = unsafe { nil }
 	// file_jxa is what the `jsx-a11y/*` rules share of the file (jsx_a11y_utils.v), built on first
 	// use.
 	file_jxa &JxaFile = unsafe { nil }
+	// file_unb is what the helpers of the `unicorn/*` rules remember of the file (unicorn_utils_b.v).
+	file_unb UnbFile
 	// jxa_emoji is the regular expression of `jsx-a11y/accessible-emoji`, compiled on first use.
 	jxa_emoji       jsregexp.JsRegex
 	jxa_emoji_ready bool
@@ -8395,6 +10608,9 @@ mut:
 	// from its V* nodes, while a wrapper rule runs on a snippet: their parent is none of the
 	// snippet's.
 	vue_wrap_roots map[u64]bool
+	// vue_wrap_text is where that snippet is in the file (vue_wrap.v), for the rules that compare the
+	// code with the text of the file.
+	vue_wrap_text VueWrapText
 	// regex_cache: the regular expressions a rule compiles from its options, by flags and pattern,
 	// compiled once for the whole run (cached_js_regex)
 	regex_cache map[string]jsregexp.JsRegex
@@ -8446,16 +10662,21 @@ pub fn (mut c Checker) share_declaration_asts(asts &DeclarationAsts) {
 	c.shared_asts = asts
 }
 
-pub fn new_checker(client &Client, snapshot int, project string, options CompilerOptions) !&Checker {
+// new_checker is a checker for the files of a project of the snapshot.
+pub fn new_checker(client &Client, snapshot int, project tsgo.ProjectResponse) !&Checker {
+	options := project.compiler_options()
 	mut checker := &Checker{
 		client:                                  client
 		snapshot:                                snapshot
-		project:                                 project
+		project:                                 project.handle
+		project_id:                              project.id
 		no_implicit_this:                        options.no_implicit_this_enabled()
 		strict_null_checks:                      options.strict_null_checks_enabled()
 		no_unchecked_indexed_access:             options.no_unchecked_indexed_access_enabled()
 		no_property_access_from_index_signature: options.no_property_access_from_index_signature_enabled()
 		exact_optional_property_types:           options.exact_optional_property_types_enabled()
+		check_js:                                options.check_js or { false }
+		project_of_one_file:                     project.parsed_command_line.file_names.count(!it.ends_with('.d.ts')) == 1
 		decorator_metadata:                      (options.experimental_decorators or { false })
 			&& (options.emit_decorator_metadata or { false })
 		scope_project:                           new_scope_project(options)
@@ -8582,7 +10803,8 @@ fn (mut c Checker) make_snapshot() ! {
 	for p in snap.projects {
 		if tsgo.path_key(p.id) == key || tsgo.path_key(p.config_file_name) == key {
 			c.snapshot = snap.snapshot
-			c.project = p.id
+			c.project = p.handle
+			c.project_id = p.id
 			c.snapshot_tsconfig = ''
 			c.snapshot_made = true
 			return

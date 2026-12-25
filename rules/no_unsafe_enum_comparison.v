@@ -4,7 +4,7 @@ import time
 import tsgo { TypeResponse, handle_index, handle_path }
 import treesitter { named_children, node_field, node_kind, nodes_of_kinds, position_of }
 
-// Port of the `no-unsafe-enum-comparison` rule of typescript-eslint 8.72.2 (it has no options), with
+// Port of the `no-unsafe-enum-comparison` rule of typescript-eslint 8.77.0 (it has no options), with
 // its `replaceValueWithEnum` suggestion.
 
 const nuec_messages = {
@@ -16,14 +16,14 @@ const nuec_messages = {
 // The operators of `BinaryExpression[operator=/^[<>!=]?={0,2}$/]`.
 const nuec_operators = ['<', '>', '<=', '>=', '==', '!=', '===', '!==']
 
-// TypeFlags.EnumLike and TypeFlags.EnumLiteral of TypeScript 7.1.0-beta.
+// TypeFlags.EnumLike and TypeFlags.EnumLiteral of TypeScript 7.1.2.
 const nuec_enum_like = u32(98304)
 const nuec_enum_literal = u32(32768)
 
-// SymbolFlags.EnumMember of TypeScript 7.1.0-beta.
+// SymbolFlags.EnumMember of TypeScript 7.1.2.
 const nuec_symbol_enum_member = u32(8)
 
-// SyntaxKind.StringLiteral of TypeScript 7.1.0-beta.
+// SyntaxKind.StringLiteral of TypeScript 7.1.2.
 const nuec_kind_string_literal = u32(10)
 
 // NuecComparison is a comparison or a `case`, with the ESTree nodes of both sides.

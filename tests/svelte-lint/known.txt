@@ -1,5 +1,5 @@
-# Differences of tests/svelte-lint/compare.sh (the project service): ESLint 10.15.0 + svelte-eslint-parser
-# 1.10.1 + typescript-eslint 8.72.2 against veslint, with every rule, on the .svelte files of the tests of
+# Differences of tests/svelte-lint/compare.sh (the project service): ESLint 10.17.0 + svelte-eslint-parser
+# 1.13.0 + typescript-eslint 8.77.0 against veslint, with every rule, on the .svelte files of the tests of
 # eslint-plugin-svelte and svelte-eslint-parser and tests/svelte-lint/fixtures. Each group says why.
 #
 # A rule of ESLint throws on the file: typescript-eslint's no-unused-vars reads the `type` of the node
@@ -10,6 +10,7 @@ not compared	g02/src/no-immutable-reactive-statements_i2.svelte	crash	@typescrip
 not compared	g02/src/no-unused-svelte-ignore_i15.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 not compared	g03/src/valid-compile_v24.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 not compared	g04/src/parser_integrations_scope-tests_ts-scope01-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
+not compared	g05/src/parser_integrations_type-info-tests_no-unnecessary-condition-export-let04-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 not compared	g06/src/prefer-destructured-store-props_v3.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 not compared	g06/src/require-store-reactive-access_i15.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 not compared	g07/src/parser_parser_ast_style-in-script-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
@@ -23,86 +24,51 @@ not compared	g13/src/require-store-reactive-access_v10.svelte	crash	@typescript-
 not compared	g13/src/require-store-reactive-access_v3.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 not compared	g15/src/parser_integrations_type-info-tests_no-unnecessary-condition01-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 not compared	g15/src/parser_integrations_type-info-tests_no-unnecessary-condition03-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
-not compared	s0044/src/indent_i37.svelte	crash	@typescript-eslint/only-throw-error: Non-null Assertion Failed: Variable e should exist in scope manager
-not compared	s0176/src/no-extra-reactive-curlies_v0.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
-not compared	s0180/src/no-immutable-reactive-statements_i1.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
-not compared	s0229/src/no-reactive-functions_i0.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
-not compared	s0231/src/no-reactive-literals_i0.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
-not compared	s0232/src/no-reactive-literals_v0.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
-not compared	s0419/src/parser_integrations_type-info-tests_issue226-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
-not compared	s0555/src/parser_parser_ast_ts-issue226-type-output.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
-#
-# eslint-plugin-svelte's indent fixtures written one token per line. Their scripts parse as
-# typescript-estree reads them (tools/svelte_parse_diff.mjs); these are open differences of the rules
-# on that code (the ranges of semi-style's fixes at the end of the script, quotes in a tagged template,
-# types of the virtual code), not of the parser.
-only eslint	g00/src/indent_v0.svelte:5:11	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	5	16
-only eslint	g00/src/indent_v0.svelte:7:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .height on an `any` value.	end	7	19
-only eslint	g04/src/indent_i84.svelte:9:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	87	90	;\n	end	9	2
-only eslint	g04/src/indent_i85.svelte:9:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	93	96	;\n	end	9	2
-only eslint	g05/src/indent_i24.svelte:21:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	141	144	;\n	end	21	2
-only eslint	g05/src/indent_i66.svelte:22:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	127	130	;\n	end	22	2
-only eslint	g11/src/indent_i67.svelte:25:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	151	154	;\n	end	25	2
-only eslint	g12/src/indent_i4.svelte:5:5	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	5	10
-only eslint	g12/src/indent_i4.svelte:7:5	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .height on an `any` value.	end	7	11
-only eslint	s0027/src/indent_i17.svelte:3:1	@stylistic/brace-style	nextLineOpen	Opening curly brace does not appear on the same line as controlling statement.	fix	43	44	 	end	3	2
-only eslint	s0035/src/indent_i26.svelte:16:1	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	fix	76	79	"a"	end	16	4
-only eslint	s0035/src/indent_i26.svelte:30:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	120	123	;\n	end	30	2
-only eslint	s0039/src/indent_i32.svelte:35:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	108	111	;\n	end	35	2
-only eslint	s0066/src/indent_i63.svelte:40:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	165	168	;\n	end	40	2
-only eslint	s0070/src/indent_i71.svelte:50:1	@stylistic/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	251	262	\ninfer\nU\n	end	50	2
-only veslint	g04/src/indent_i49.svelte:13:1	@typescript-eslint/triple-slash-reference	tripleSlashReference	Do not use a triple slash reference for helpers.d.ts, use `import` style instead.	end	13	38
-only veslint	g04/src/indent_i49.svelte:14:1	@typescript-eslint/triple-slash-reference	tripleSlashReference	Do not use a triple slash reference for lib/rules/index.d.ts, use `import` style instead.	end	14	46
-only veslint	g04/src/indent_i84.svelte:9:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	87	89	;\n	end	9	2
-only veslint	g04/src/indent_i85.svelte:9:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	93	95	;\n	end	9	2
-only veslint	g05/src/indent_i66.svelte:22:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	127	129	;\n	end	22	2
-only veslint	g11/src/indent_i67.svelte:25:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	151	153	;\n	end	25	2
-only veslint	g14/src/indent_i39.svelte:23:12	@typescript-eslint/naming-convention	doesNotMatchFormat	Function name `example_2` must match one of the following formats: camelCase	end	23	21
-only veslint	g14/src/indent_i39.svelte:31:10	@typescript-eslint/naming-convention	doesNotMatchFormat	Function name `example_3` must match one of the following formats: camelCase	end	31	19
-only veslint	s0027/src/indent_i17.svelte:3:1	no-lone-blocks	redundantBlock	Block is redundant.	end	7	2
-only veslint	s0035/src/indent_i26.svelte:16:1	@stylistic/quotes	wrongQuotes	Strings must use doublequote.	end	16	4
-only veslint	s0035/src/indent_i26.svelte:30:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	120	122	;\n	end	30	2
-only veslint	s0039/src/indent_i32.svelte:35:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	108	110	;\n	end	35	2
-only veslint	s0066/src/indent_i63.svelte:40:1	@stylistic/semi-style	expectedSemiColon	Expected this semicolon to be at the end of the previous line.	fix	165	167	;\n	end	40	2
+not compared	s0048/src/indent_i37.svelte	crash	@typescript-eslint/only-throw-error: Non-null Assertion Failed: Variable e should exist in scope manager
+not compared	s0180/src/no-extra-reactive-curlies_v0.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
+not compared	s0184/src/no-immutable-reactive-statements_i1.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
+not compared	s0233/src/no-reactive-functions_i0.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
+not compared	s0235/src/no-reactive-literals_i0.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
+not compared	s0236/src/no-reactive-literals_v0.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
+not compared	s0424/src/parser_integrations_type-info-tests_issue226-input.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
+not compared	s0599/src/parser_parser_ast_ts-issue226-type-output.svelte	crash	@typescript-eslint/no-unused-vars: Cannot read properties of undefined (reading 'type')
 #
 # TypeScript 7.1 (tsgo) and 6.0.3 (typescript-eslint) give different types, as on a .ts file:
 # `Array.from(x)` of an undeclared `x` (the {#each} of the virtual code) is `unknown[]` for tsgo and
 # `any[]` for TypeScript 6; a union's members in another order; a store of an unresolved name.
+only eslint	g00/src/indent_v0.svelte:5:11	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	5	16
+only eslint	g00/src/indent_v0.svelte:5:7	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	5	16
+only eslint	g00/src/indent_v0.svelte:7:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .height on an `any` value.	end	7	19
+only eslint	g00/src/indent_v0.svelte:7:9	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	7	19
 only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:1:28	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .id on an `any` value.	end	1	30
 only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:2:12	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .name on an `any` value.	end	2	16
 only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:2:26	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .qty on an `any` value.	end	2	29
 only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:6:31	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .id on an `any` value.	end	6	33
 only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:7:21	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .name on an `any` value.	end	7	25
 only eslint	g04/src/parser_parser_ast_docs_template-syntax_06-hash-each_04-input.svelte:7:35	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .qty on an `any` value.	end	7	38
+only eslint	g07/src/mustache-spacing_i4.svelte:2:15	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	2	24
 only eslint	g07/src/mustache-spacing_i4.svelte:2:19	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	2	24
+only eslint	g07/src/mustache-spacing_i4.svelte:2:27	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	2	37
 only eslint	g07/src/mustache-spacing_i4.svelte:2:31	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .height on an `any` value.	end	2	37
 only eslint	g07/src/parser_parser_ast_docs_template-syntax_06-hash-each_02-input.svelte:4:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .name on an `any` value.	end	4	17
 only eslint	g07/src/parser_parser_ast_docs_template-syntax_06-hash-each_02-input.svelte:4:27	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .qty on an `any` value.	end	4	30
 only eslint	g09/src/parser_parser_ast_svelte5_docs_snippets_01-input.svelte:14:13	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .href on an `any` value.	end	14	17
 only eslint	g09/src/parser_parser_ast_svelte5_docs_snippets_01-input.svelte:15:18	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .href on an `any` value.	end	15	22
 only eslint	g11/src/parser_parser_ast_docs_template-syntax_06-hash-each_06-input.svelte:2:11	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .text on an `any` value.	end	2	15
+only eslint	g12/src/indent_i4.svelte:5:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	5	10
+only eslint	g12/src/indent_i4.svelte:5:5	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .width on an `any` value.	end	5	10
+only eslint	g12/src/indent_i4.svelte:7:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.	end	7	11
+only eslint	g12/src/indent_i4.svelte:7:5	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .height on an `any` value.	end	7	11
 only eslint	g12/src/parser_parser_ast_docs_template-syntax_06-hash-each_03-input.svelte:2:21	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .name on an `any` value.	end	2	25
 only eslint	g12/src/parser_parser_ast_docs_template-syntax_06-hash-each_03-input.svelte:2:35	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .qty on an `any` value.	end	2	38
-only eslint	s0393/src/no-unused-svelte-ignore_v8.svelte:5:33	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `RequestInfo | URL`.	end	5	36
-only eslint	s0393/src/no-unused-svelte-ignore_v8.svelte:9:22	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `RequestInfo | URL`.	end	9	25
+only eslint	s0397/src/no-unused-svelte-ignore_v8.svelte:5:33	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `RequestInfo | URL`.	end	5	36
+only eslint	s0397/src/no-unused-svelte-ignore_v8.svelte:9:22	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `RequestInfo | URL`.	end	9	25
+only veslint	g00/src/indent_v0.svelte:5:7	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	5	16
+only veslint	g00/src/indent_v0.svelte:7:9	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	7	19
 only veslint	g00/src/prefer-destructured-store-props_v4.svelte:5:14	@typescript-eslint/restrict-template-expressions	invalidType	Invalid type "unknown" of template literal expression.	end	5	17
-only veslint	s0393/src/no-unused-svelte-ignore_v8.svelte:5:33	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `URL | RequestInfo`.	end	5	36
-only veslint	s0393/src/no-unused-svelte-ignore_v8.svelte:9:22	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `URL | RequestInfo`.	end	9	25
-#
-# The last statement of the script without `;`, followed by a comment: svelte-eslint-parser's range of
-# that statement ends where the comment ends (the separator `;` it adds after the script is trimmed
-# back to the end of the trimmed text), so prefer-const's fix replaces the comment too.
-only eslint	s0537/src/parser_parser_ast_svelte5_ts-snippet01-type-output.svelte:2:9	prefer-const	useConst	'msg' is never reassigned. Use 'const' instead.	fix	23	50	const msg = "" // msg: string	end	2	12
-only eslint	s0540/src/parser_parser_ast_trailing-comment01-input.svelte:3:7	prefer-const	useConst	'b' is never reassigned. Use 'const' instead.	fix	34	50	const b = /a/\n  //	end	3	8
-only veslint	s0537/src/parser_parser_ast_svelte5_ts-snippet01-type-output.svelte:2:9	prefer-const	useConst	'msg' is never reassigned. Use 'const' instead.	fix	23	35	const msg = ""	end	2	12
-only veslint	s0540/src/parser_parser_ast_trailing-comment01-input.svelte:3:7	prefer-const	useConst	'b' is never reassigned. Use 'const' instead.	fix	34	45	const b = /a/	end	3	8
-#
-# A project of one file: the project service opens the linted file first, as ScriptKind TS (the other
-# .svelte files of a project come from its `include` as ScriptKind Deferred, which veslint gives every
-# .svelte file in the project service): unicorn/prefer-spread suggests instead of fixing.
-only eslint	s0244/src/no-reactive-reassign_v0.svelte:16:10	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.	suggestion	spread	Use the spread operator.	339	353	[...array2]	end	16	15
-only eslint	s0244/src/no-reactive-reassign_v0.svelte:17:10	unicorn/prefer-spread	array-concat	Prefer the spread operator over `Array#concat(…)`.	suggestion	spread	Use the spread operator.	363	378	[...array3]	end	17	16
-only eslint	s0583/src/parser_parser_ast_tutorial_each-block-bindings-input.svelte:9:17	unicorn/prefer-spread	array-concat	Prefer the spread operator over `Array#concat(…)`.	suggestion	spread	Use the spread operator.	203	242	[...todos, { done: false, text: '' }]	end	9	23
-only veslint	s0244/src/no-reactive-reassign_v0.svelte:16:10	unicorn/prefer-spread	array-slice	Prefer the spread operator over `Array#slice()`.	fix	339	353	[...array2]	end	16	15
-only veslint	s0244/src/no-reactive-reassign_v0.svelte:17:10	unicorn/prefer-spread	array-concat	Prefer the spread operator over `Array#concat(…)`.	fix	363	378	[...array3]	end	17	16
-only veslint	s0583/src/parser_parser_ast_tutorial_each-block-bindings-input.svelte:9:17	unicorn/prefer-spread	array-concat	Prefer the spread operator over `Array#concat(…)`.	fix	203	242	[...todos, { done: false, text: '' }]	end	9	23
+only veslint	g07/src/mustache-spacing_i4.svelte:2:15	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	2	24
+only veslint	g07/src/mustache-spacing_i4.svelte:2:27	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	2	37
+only veslint	g12/src/indent_i4.svelte:5:1	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	5	10
+only veslint	g12/src/indent_i4.svelte:7:1	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.	end	7	11
+only veslint	s0397/src/no-unused-svelte-ignore_v8.svelte:5:33	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `URL | RequestInfo`.	end	5	36
+only veslint	s0397/src/no-unused-svelte-ignore_v8.svelte:9:22	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `URL | RequestInfo`.	end	9	25

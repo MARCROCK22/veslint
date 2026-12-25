@@ -1,7 +1,7 @@
 // The ESLint side of tests/vue-lint/features (pin.sh): the `rules` and the parserOptions (vueFeatures)
 // of the JSON configuration FEATURES_CONFIG names, on .vue files as a Vue project lints them
-// (vue-eslint-parser 10.4.2 with typescript-eslint's parser and the project service, and
-// eslint-plugin-vue 10.12.1 with its processor).
+// (vue-eslint-parser 10.5.1 with typescript-eslint's parser and the project service, and
+// eslint-plugin-vue 10.14.0 with its processor).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import vueParser from '../../../build/upstream/vue-deps/node_modules/vue-eslint-parser/dist/index.cjs';

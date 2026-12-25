@@ -3,9 +3,9 @@ module rules
 import json2
 import jsregexp
 import offsets
-import treesitter { Ident, node_end, node_start, nodes_of_kind, position_of }
+import treesitter { Ident }
 
-// The comments that configure ESLint, like ESLint 10.15.0 applies them (its JS language's
+// The comments that configure ESLint, like ESLint 10.17.0 applies them (its JS language's
 // getInlineConfigNodes, applyInlineConfig and getDisableDirectives, @eslint/plugin-kit's
 // ConfigCommentParser and lib/linter/apply-disable-directives.js):
 //   - `/* eslint rule: value */` changes the rules of the file;
@@ -85,8 +85,8 @@ mut:
 	lines offsets.LineStarts
 }
 
-// line_column is ESLint's position of a byte offset in a message: 1-based line and column, the
-// column in UTF-16 units.
+// line_column is ESLint's position of a node, a token or a comment at a byte offset in a message:
+// 1-based line and column, the column in UTF-16 units.
 fn (c &Checker) line_column(lines offsets.LineStarts, offset int) (int, int) {
 	if c.is_svelte() {
 		// svelte-eslint-parser's location of the place of the file.
@@ -95,6 +95,9 @@ fn (c &Checker) line_column(lines offsets.LineStarts, offset int) (int, int) {
 			loc := c.svelte.doc.loc(file)
 			return loc.line, loc.column + 1
 		}
+	} else if c.is_vue() {
+		loc := c.vue.doc.loc(offset)
+		return loc.line, loc.column + 1
 	}
 	return lines.line_index(offset) + 1, utf16_column(c.src, offset) + 1
 }
@@ -196,10 +199,10 @@ fn parse_list_config(value string) []string {
 fn (mut c Checker) inline_config(root C.vt_node, config LintConfig) InlineConfig {
 	mut result := InlineConfig{
 		rules: config.rules.clone()
-		lines: offsets.line_starts(c.src)
+		lines: c.parser_line_starts(c.src)
 	}
-	for node in c.nodes_of_kind(root, c'comment') {
-		text := c.text(node)
+	for place in c.comment_places(root) {
+		text := c.src[place.start_byte..place.end_byte]
 		is_line := text.starts_with('//')
 		if !is_line && (text.len < 4 || !text.ends_with('*/')) {
 			continue
@@ -209,15 +212,15 @@ fn (mut c Checker) inline_config(root C.vt_node, config LintConfig) InlineConfig
 		if is_line && label !in ['eslint-disable-line', 'eslint-disable-next-line'] {
 			continue
 		}
-		line, column := c.line_column(result.lines, node_start(node))
-		end_line, end_column := c.line_column(result.lines, node_end(node))
+		line, column := c.line_column(result.lines, place.start_byte)
+		end_line, end_column := c.line_column(result.lines, place.end_byte)
 		result.comments << DirectiveComment{
 			label:         label
 			value:         directive_value
 			justification: justification
-			start:         node_start(node)
-			end:           node_end(node)
-			at:            position_of(node)
+			start:         place.start_byte
+			end:           place.end_byte
+			at:            place
 			line:          line
 			column:        column
 			end_line:      end_line
@@ -339,9 +342,9 @@ fn apply_inline_rules(mut result InlineConfig, config LintConfig) {
 						options = config.base_options[name].clone()
 					} else if items.len == 1 && name in config.off_problems {
 						reason = config.off_problems[name]
-					} else {
+					} else if severity > 0 {
 						reason = js_trim(rule_options_problems(name, items[1..]))
-						if reason == '' && severity > 0 {
+						if reason == '' {
 							// What veslint itself cannot take (a pattern that is not a regular
 							// expression, which makes the rule throw in ESLint).
 							options = effective_options(name, items[1..]) or {
@@ -350,10 +353,8 @@ fn apply_inline_rules(mut result InlineConfig, config LintConfig) {
 							}
 						}
 					}
-					// validateRulesConfig skips a rule whose severity is the number 0; "off" is that number
-					// too since ESLint 10.17, the reference of the rules of @eslint/css.
-					skipped := severity == 0 && (is_css_rule(name) || json_kind(items[0]) == .number)
-					if reason != '' && !skipped {
+					// validateRulesConfig skips a rule that is turned off.
+					if reason != '' && severity > 0 {
 						result.problems << directive_problem(comment, 'error', id, 'Inline configuration for rule "${id}" is invalid:\n\t${reason}\n')
 						continue
 					}

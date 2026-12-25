@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/no-array-method-this-argument` rule of eslint-plugin-unicorn 79.0.0 (it has
+// Port of the `unicorn/no-array-method-this-argument` rule of eslint-plugin-unicorn 81.0.2 (it has
 // no options), with its fix and suggestions.
 
 const unamta_messages = {
@@ -14,8 +14,8 @@ const unamta_messages = {
 }
 
 const unamta_ignored = ['lodash.every', '_.every', 'underscore.every', 'lodash.filter', '_.filter',
-	'underscore.filter', 'Vue.filter', 'R.filter', 'lodash.find', '_.find', 'underscore.find', 'R.find',
-	'lodash.findLast', '_.findLast', 'underscore.findLast', 'R.findLast', 'lodash.findIndex',
+	'underscore.filter', 'Vue.filter', 'R.filter', 'lodash.find', '_.find', 'underscore.find',
+	'R.find', 'lodash.findLast', '_.findLast', 'underscore.findLast', 'R.findLast', 'lodash.findIndex',
 	'_.findIndex', 'underscore.findIndex', 'R.findIndex', 'lodash.findLastIndex', '_.findLastIndex',
 	'underscore.findLastIndex', 'R.findLastIndex', 'lodash.flatMap', '_.flatMap', 'lodash.forEach',
 	'_.forEach', 'React.Children.forEach', 'Children.forEach', 'R.forEach', 'lodash.map', '_.map',
@@ -43,8 +43,8 @@ fn (mut c Checker) lint_unicorn_no_array_method_this_argument(root C.vt_node, ab
 		) && !un_is_node_matches(t, t.node(node, .callee) or { continue }, unamta_ignored)
 			&& !un_is_node_value_not_function(t, arguments[0])
 			&& !c.un_should_skip_known_non_array_receiver(mut ctx, t.node(t.node(node, .callee) or {
-			continue
-		}, .object) or { continue }) {
+				continue
+			}, .object) or { continue }) {
 			findings << c.unamta_problem(t, tokens, node, arguments[0], arguments[1], 'error-prototype-method')!
 		}
 		// `Array.from()` and `Array.fromAsync()`
@@ -78,7 +78,7 @@ fn (mut c Checker) unamta_problem(t &estree.EsTree, tokens &SourceTokens, call i
 	} else {
 		c.un_remove_argument(t, tokens, this_argument)
 	}
-	if t.typ(callback) == .arrow_function_expression {
+	if t.typ(unb_unwrap_ts(t, callback)) == .arrow_function_expression {
 		// Removing it also removes its evaluation: only fixed when it is simple.
 		if t.typ(this_argument) in [.identifier, .literal, .this_expression]
 			|| un_static_string_value(t, this_argument) != none {

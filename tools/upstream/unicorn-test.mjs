@@ -2,19 +2,21 @@
 // its test files: `test(…)` (eslint-ava-rule-tester, cases with their errors), `test.snapshot(…)`
 // (cases whose errors are in an AVA snapshot) and `test.typescript(…)`/`test.vue(…)` (with that
 // parser) record their cases instead of running them. normalizeTestCase and avoidTestTitleConflict
-// are those of v79.0.0.
+// are those of v81.0.2.
 import path from 'node:path';
 import url from 'node:url';
 
 export const recorded = (globalThis.__veslintRecorded ??= []);
 
-// The parsers of test/utils/parsers.js, by name only: a case that names one keeps its name.
-export const parsers = {
-  typescript: { name: 'typescript', meta: { name: 'typescript' } },
-  vue: { name: 'vue', meta: { name: 'vue' } },
-  html: { name: 'html', meta: { name: 'html' } },
-  svelte: { name: 'svelte', meta: { name: 'svelte' } },
-};
+// The parsers of test/utils/parsers.js, by name only: a case that names one, or its implementation,
+// keeps its name.
+const parserNamed = name => ({
+  name,
+  meta: { name },
+  implementation: { name, meta: { name } },
+  mergeParserOptions: options => ({ ...options }),
+});
+export const parsers = Object.fromEntries(['typescript', 'vue', 'html', 'svelte'].map(name => [name, parserNamed(name)]));
 
 // scripts/parsers.js (v79: the test files import the parsers from it), by name only too.
 export const typescriptEslintParser = parsers.typescript;
@@ -44,8 +46,7 @@ function only(...arguments_) {
   return { ...normalizeTestCase(arguments_[0]), only: true };
 }
 
-export function getTester(importMeta) {
-  const ruleId = path.basename(url.fileURLToPath(importMeta.url), '.js');
+export function getTester(importMeta, ruleId = path.basename(url.fileURLToPath(importMeta.url), '.js')) {
   const record = (mode, tests, parser) => {
     const { testerOptions = {}, valid = [], invalid = [] } = tests;
     const languageOptions = { ...testerOptions.languageOptions };

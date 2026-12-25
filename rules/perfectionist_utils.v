@@ -1,14 +1,13 @@
 module rules
 
-import esquery
 import estree
 import json2
 import jsregexp
 import math
 import treesitter { Ident }
 
-// The shared engine of eslint-plugin-perfectionist 5.13.0 (utils/), which its sorting rules use:
-// the options (complete, getSettings, the validations), the groups (computeGroup,
+// The shared engine of eslint-plugin-perfectionist 5.14.0 (utils/), which its sorting rules use:
+// the options (complete, getSettings, the validations), the groups (GroupMatcher,
 // doesCustomGroupMatch, getGroupIndex, computeOverriddenOptionsByGroupIndex), the partitions (by
 // comment and by new line), the sort (sortNodes, sortNodesByGroups), the reports
 // (reportAllErrors, reportErrors, getNewlinesBetweenErrors) and the fixes (makeFixes and the
@@ -51,7 +50,6 @@ struct PfMessageIds {
 // (context.settings); the reports go to `findings`.
 @[heap]
 struct PfContext {
-	checker  &Checker
 	t        &estree.EsTree
 	tokens   &SourceTokens
 	src      string
@@ -59,6 +57,7 @@ struct PfContext {
 	options  []json2.Any
 	settings map[string]json2.Any
 mut:
+	checker             &Checker
 	disabled_lines_done bool
 	disabled_lines      map[int]bool
 	findings            []Finding
@@ -204,10 +203,16 @@ fn pf_get_settings(settings map[string]json2.Any) !map[string]json2.Any {
 // validateSettingsValues (the settings a rule uses, that the options do not override, must fit
 // their schema).
 fn pf_complete(options map[string]json2.Any, defaults map[string]json2.Any, settings map[string]json2.Any) !map[string]json2.Any {
+	return pf_complete_with_schemas(options, defaults, settings, map[string]json2.Any{})
+}
+
+// pf_complete_with_schemas ports complete with the commonJsonSchemas of a rule: `common` are the
+// ones that differ from the settings' schemas.
+fn pf_complete_with_schemas(options map[string]json2.Any, defaults map[string]json2.Any, settings map[string]json2.Any, common map[string]json2.Any) !map[string]json2.Any {
 	given := options.clone()
 	mut invalid := []string{}
 	for key, value in settings {
-		schema := pf_settings_schema_map[key] or { continue }
+		schema := common[key] or { pf_settings_schema_map[key] or { continue } }
 		if key in defaults && key !in given && !pf_matches_json_schema(value, schema) {
 			invalid << key
 		}
@@ -328,8 +333,13 @@ fn pf_validate_groups_config(options map[string]json2.Any, selectors []string, m
 		''
 	})
 	groups := pf_opt_list(options, 'groups')
-	invalid := pf_compute_groups_names(groups).filter(!pf_is_predefined_group(selectors,
-		modifiers, it) && it !in custom_group_names)
+	mut invalid := []string{}
+	for name in pf_compute_groups_names(groups) {
+		if name != 'unknown' && pf_parse_predefined_group(name, selectors, modifiers) == none
+			&& name !in custom_group_names {
+			invalid << name
+		}
+	}
 	if invalid.len > 0 {
 		return error('Invalid group(s): ${invalid.join(', ')}')
 	}
@@ -361,26 +371,36 @@ fn pf_validate_groups_config(options map[string]json2.Any, selectors []string, m
 	}
 }
 
-// pf_is_predefined_group ports isPredefinedGroup: `unknown`, or a selector after modifiers, each
-// once.
-fn pf_is_predefined_group(selectors []string, modifiers []string, input string) bool {
-	if input == 'unknown' {
-		return true
-	}
-	elements := input.split('-')
-	selector_words := pf_longest_allowed_word(elements, selectors) or { return false }
+// PfPredefinedGroup is a parsed name of `groups` (GroupName of group-matcher.ts): its selector and
+// its modifiers, as indexes of allSelectors and allModifiers, the modifiers in the order of the
+// latter.
+struct PfPredefinedGroup {
+	name      string
+	selector  int
+	modifiers []int
+}
+
+// pf_parse_predefined_group ports parsePredefinedGroup: a selector after modifiers, each once.
+fn pf_parse_predefined_group(name string, selectors []string, modifiers []string) ?PfPredefinedGroup {
+	elements := name.split('-')
+	selector_words := pf_longest_allowed_word(elements, selectors)?
 	mut to_parse := elements[..elements.len - selector_words].clone()
-	mut parsed := []string{}
+	mut parsed := []int{}
 	for to_parse.len > 0 {
-		count := pf_longest_allowed_word(to_parse, modifiers) or { return false }
-		word := to_parse[to_parse.len - count..].join('-')
-		if word in parsed {
-			return false
+		count := pf_longest_allowed_word(to_parse, modifiers)?
+		modifier := modifiers.index(to_parse[to_parse.len - count..].join('-'))
+		if modifier in parsed {
+			return none
 		}
-		parsed << word
+		parsed << modifier
 		to_parse = to_parse[..to_parse.len - count].clone()
 	}
-	return true
+	parsed.sort()
+	return PfPredefinedGroup{
+		name:      name
+		selector:  selectors.index(elements[elements.len - selector_words..].join('-'))
+		modifiers: parsed
+	}
 }
 
 // pf_longest_allowed_word ports computeLongestAllowedWord: how many of the last elements (3, 2
@@ -558,70 +578,6 @@ fn pf_does_group_match(group json2.Any, group_name string) bool {
 	return false
 }
 
-// pf_generate_predefined_groups ports generatePredefinedGroups: for each selector, every
-// permutation of every combination of the modifiers before it (the most modifiers first), then the
-// selector alone.
-fn pf_generate_predefined_groups(selectors []string, modifiers []string) []string {
-	mut combinations := [][]string{}
-	for i := modifiers.len; i > 0; i-- {
-		combinations << pf_array_combinations(modifiers, i)
-	}
-	mut permutations := [][]string{}
-	for combination in combinations {
-		permutations << pf_permutations(combination)
-	}
-	mut out := []string{}
-	for selector in selectors {
-		for permutation in permutations {
-			mut parts := permutation.clone()
-			parts << selector
-			out << parts.join('-')
-		}
-		out << selector
-	}
-	return out
-}
-
-// pf_array_combinations ports getArrayCombinations.
-fn pf_array_combinations(array []string, number int) [][]string {
-	mut result := [][]string{}
-	mut comb := []string{}
-	pf_combinations_backtrack(array, number, 0, mut comb, mut result)
-	return result
-}
-
-fn pf_combinations_backtrack(array []string, number int, start int, mut comb []string, mut result [][]string) {
-	if comb.len == number {
-		result << comb.clone()
-		return
-	}
-	for i in start .. array.len {
-		comb << array[i]
-		pf_combinations_backtrack(array, number, i + 1, mut comb, mut result)
-		comb.delete_last()
-	}
-}
-
-// pf_permutations ports getPermutations (by swaps, in its order).
-fn pf_permutations(elements []string) [][]string {
-	mut items := elements.clone()
-	mut result := [][]string{}
-	pf_permutations_backtrack(mut items, 0, mut result)
-	return result
-}
-
-fn pf_permutations_backtrack(mut elements []string, first int, mut result [][]string) {
-	if first == elements.len {
-		result << elements.clone()
-		return
-	}
-	for i in first .. elements.len {
-		elements[first], elements[i] = elements[i], elements[first]
-		pf_permutations_backtrack(mut elements, first + 1, mut result)
-		elements[first], elements[i] = elements[i], elements[first]
-	}
-}
-
 // PfElement is what doesCustomGroupMatch reads of an element.
 struct PfElement {
 	name            string
@@ -631,22 +587,77 @@ struct PfElement {
 	decorator_names []string
 }
 
-// pf_compute_group ports computeGroup: the first custom group in `groups` the element matches,
-// or its first predefined group in `groups`, or `unknown`.
-fn pf_compute_group(options map[string]json2.Any, predefined_groups []string, element PfElement) !string {
-	groups_set := pf_compute_groups_names(pf_opt_list(options, 'groups'))
+// PfGroupMatcher ports GroupMatcher: the groups of `groups` an element can be in. The custom groups
+// keep their order; the predefined ones (custom group names included: a custom group with the name
+// of a predefined one leaves it as a fallback) go by their selector, the ones with more modifiers
+// first, then by their modifiers.
+struct PfGroupMatcher {
+	selectors         []string
+	modifiers         []string
+	custom_groups     []map[string]json2.Any
+	predefined_groups []PfPredefinedGroup
+}
+
+fn pf_group_matcher(options map[string]json2.Any, selectors []string, modifiers []string) PfGroupMatcher {
+	group_names := pf_compute_groups_names(pf_opt_list(options, 'groups'))
+	mut custom_groups := []map[string]json2.Any{}
 	for custom_group in pf_opt_list(options, 'customGroups') {
-		if custom_group !is map[string]json2.Any {
-			continue
-		}
-		group_name := pf_opt_string(custom_group.as_map(), 'groupName')
-		if pf_does_custom_group_match(custom_group.as_map(), element)! && group_name in groups_set {
-			return group_name
+		if custom_group is map[string]json2.Any {
+			object := custom_group.as_map()
+			if pf_opt_string(object, 'groupName') in group_names {
+				custom_groups << object
+			}
 		}
 	}
-	for group in predefined_groups {
-		if group in groups_set {
-			return group
+	mut predefined_groups := []PfPredefinedGroup{}
+	for name in group_names {
+		group := pf_parse_predefined_group(name, selectors, modifiers) or { continue }
+		// Before the first one that goes after it: a stable sort.
+		mut at := predefined_groups.len
+		for i, other in predefined_groups {
+			if pf_compare_predefined_groups(group, other) < 0 {
+				at = i
+				break
+			}
+		}
+		predefined_groups.insert(at, group)
+	}
+	return PfGroupMatcher{
+		selectors:         selectors
+		modifiers:         modifiers
+		custom_groups:     custom_groups
+		predefined_groups: predefined_groups
+	}
+}
+
+// pf_compare_predefined_groups ports GroupName#compare.
+fn pf_compare_predefined_groups(a PfPredefinedGroup, b PfPredefinedGroup) int {
+	if a.selector != b.selector {
+		return if a.selector < b.selector { -1 } else { 1 }
+	}
+	if a.modifiers.len != b.modifiers.len {
+		return if a.modifiers.len > b.modifiers.len { -1 } else { 1 }
+	}
+	for i, modifier in a.modifiers {
+		if modifier != b.modifiers[i] {
+			return if modifier < b.modifiers[i] { -1 } else { 1 }
+		}
+	}
+	return 0
+}
+
+// compute_group ports GroupMatcher#computeGroup: the first custom group the element matches, or
+// its first predefined group, or `unknown`.
+fn (m &PfGroupMatcher) compute_group(element PfElement) !string {
+	for custom_group in m.custom_groups {
+		if pf_does_custom_group_match(custom_group, element)! {
+			return pf_opt_string(custom_group, 'groupName')
+		}
+	}
+	for group in m.predefined_groups {
+		if m.selectors[group.selector] in element.selectors
+			&& group.modifiers.all(m.modifiers[it] in element.modifiers) {
+			return group.name
 		}
 	}
 	return 'unknown'
@@ -1144,64 +1155,128 @@ fn (ctx &PfContext) pf_should_partition(options map[string]json2.Any, last_node 
 
 // --- Sort --------------------------------------------------------------------------------------
 
-// pf_stable_sort sorts the indexes of `nodes` by the comparators, keeping the order of equal ones
-// (Array.prototype.toSorted is stable): a merge sort.
+// pf_stable_sort is Array.prototype.toSorted with the comparators: V8's sort, a TimSort. The
+// comparators of `usage` with a fallbackSort do not give an order (a node goes before the ones that
+// use it, and is only compared by name with the others), so that the result depends on which nodes
+// are compared: up to 63 nodes they are the ones V8 compares, as it only counts the nodes already in
+// order and inserts the others one by one. With more, the runs are merged without V8's galloping.
 fn pf_stable_sort(nodes []PfSortingNode, comparators []PfComparator) []PfSortingNode {
 	if nodes.len < 2 || comparators.len == 0 {
 		return nodes.clone()
 	}
-	cmp := fn [comparators] (a &PfSortingNode, b &PfSortingNode) int {
-		for comparator in comparators {
-			// unsortedComparator gives 0.
-			if comparator.unsorted {
-				continue
-			}
-			result := comparator.cmp(a, b)
-			if result != 0 {
-				return result
-			}
-		}
-		return 0
+	mut order := []int{len: nodes.len, init: index}
+	mut minimum := nodes.len
+	mut odd := 0
+	for minimum >= 64 {
+		odd |= minimum & 1
+		minimum >>= 1
 	}
-	mut items := nodes.clone()
-	mut buffer := []PfSortingNode{len: items.len}
-	mut width := 1
-	for width < items.len {
-		mut lo := 0
-		for lo < items.len {
-			mid := if lo + width < items.len { lo + width } else { items.len }
-			hi := if lo + 2 * width < items.len { lo + 2 * width } else { items.len }
-			mut i := lo
+	minimum += odd
+	mut starts := []int{}
+	mut low := 0
+	for low < order.len {
+		mut end := pf_make_run(nodes, comparators, mut order, low)
+		if end - low < minimum {
+			start := end
+			end = if low + minimum < order.len { low + minimum } else { order.len }
+			pf_insert_into_run(nodes, comparators, mut order, low, start, end)
+		}
+		starts << low
+		low = end
+	}
+	starts << order.len
+	mut buffer := []int{len: order.len}
+	for starts.len > 2 {
+		mut merged := []int{}
+		mut k := 0
+		for run := 0; run < starts.len - 1; run += 2 {
+			mid := starts[run + 1]
+			end := if run + 2 < starts.len { starts[run + 2] } else { mid }
+			mut i := starts[run]
 			mut j := mid
-			mut k := lo
-			for i < mid && j < hi {
-				if unsafe { cmp(&items[j], &items[i]) } < 0 {
-					buffer[k] = items[j]
-					j++
-				} else {
-					buffer[k] = items[i]
+			merged << i
+			for i < mid || j < end {
+				if j >= end || (i < mid
+					&& pf_compare_nodes(comparators, &nodes[order[j]], &nodes[order[i]]) >= 0) {
+					buffer[k] = order[i]
 					i++
+				} else {
+					buffer[k] = order[j]
+					j++
 				}
 				k++
 			}
-			for i < mid {
-				buffer[k] = items[i]
-				i++
-				k++
-			}
-			for j < hi {
-				buffer[k] = items[j]
-				j++
-				k++
-			}
-			lo = hi
 		}
+		merged << order.len
+		starts = merged.clone()
 		unsafe {
-			items, buffer = buffer, items
+			order, buffer = buffer, order
 		}
-		width *= 2
 	}
-	return items
+	return order.map(nodes[it])
+}
+
+// pf_compare_nodes is the callback of sortNodes: the first comparator that tells the nodes apart
+// (unsortedComparator gives 0).
+fn pf_compare_nodes(comparators []PfComparator, a &PfSortingNode, b &PfSortingNode) int {
+	for comparator in comparators {
+		if comparator.unsorted {
+			continue
+		}
+		result := comparator.cmp(a, b)
+		if result != 0 {
+			return result
+		}
+	}
+	return 0
+}
+
+// pf_make_run is CountAndMakeRun: the end of the run at `low`, the nodes already in order or in the
+// strict opposite one, which it reverses.
+fn pf_make_run(nodes []PfSortingNode, comparators []PfComparator, mut order []int, low int) int {
+	if low + 1 >= order.len {
+		return low + 1
+	}
+	is_descending := pf_compare_nodes(comparators, &nodes[order[low + 1]], &nodes[order[low]]) < 0
+	mut end := low + 2
+	for end < order.len {
+		is_lower := pf_compare_nodes(comparators, &nodes[order[end]], &nodes[order[end - 1]]) < 0
+		if is_lower != is_descending {
+			break
+		}
+		end++
+	}
+	if is_descending {
+		mut i := low
+		mut j := end - 1
+		for i < j {
+			order[i], order[j] = order[j], order[i]
+			i++
+			j--
+		}
+	}
+	return end
+}
+
+// pf_insert_into_run is BinaryInsertionSort: the nodes from `start` inserted in the run at `low`.
+fn pf_insert_into_run(nodes []PfSortingNode, comparators []PfComparator, mut order []int, low int, start int, end int) {
+	for at := start; at < end; at++ {
+		pivot := order[at]
+		mut left := low
+		mut right := at
+		for left < right {
+			mid := left + (right - left) / 2
+			if pf_compare_nodes(comparators, &nodes[pivot], &nodes[order[mid]]) < 0 {
+				right = mid
+			} else {
+				left = mid + 1
+			}
+		}
+		for i := at; i > left; i-- {
+			order[i] = order[i - 1]
+		}
+		order[left] = pivot
+	}
 }
 
 // pf_sort_nodes ports sortNodes: the nodes sorted by the comparators of the options, the ignored
@@ -1251,11 +1326,14 @@ fn pf_sort_nodes_by_groups(nodes []PfSortingNode, computer PfComparatorComputer,
 	return sorted
 }
 
-// pf_can_report_errors ports canReportErrors for rules without dependencies or a
-// newlinesBetweenValueGetter.
-fn pf_can_report_errors(options map[string]json2.Any, computer PfComparatorComputer, ids PfMessageIds) bool {
+// pf_can_report_errors ports canReportErrors for rules without a newlinesBetweenValueGetter.
+fn pf_can_report_errors(options map[string]json2.Any, computer PfComparatorComputer, ids PfMessageIds, can_have_dependencies bool) bool {
 	has_groups := pf_opt_list(options, 'groups').len > 0
-	if ids.unexpected_order != '' && (has_groups || pf_compute_comparators(computer, options).len > 0) {
+	if ids.unexpected_order != '' && (has_groups || can_have_dependencies
+		|| pf_compute_comparators(computer, options).len > 0) {
+		return true
+	}
+	if ids.unexpected_dependency_order != '' && can_have_dependencies {
 		return true
 	}
 	can_report_spacing := has_groups || pf_get_newlines_between_option(options, 0, 0) != pf_ignore
@@ -1289,6 +1367,10 @@ fn (mut ctx PfContext) pf_report_all_errors(nodes []PfSortingNode, sorted []PfSo
 	mut fixes_done := [false, false]
 	mut has_fixes := [false, false]
 	mut fixes := [Fix{}, Fix{}]
+	mut index_excluding_disabled := map[int]int{}
+	for index, node in sorted_excluding_disabled {
+		index_excluding_disabled[node.node] = index
+	}
 	for i, right in nodes {
 		mut message_ids := []string{}
 		right_group_index := pf_get_group_index(groups, right.group)
@@ -1299,7 +1381,7 @@ fn (mut ctx PfContext) pf_report_all_errors(nodes []PfSortingNode, sorted []PfSo
 			left_index_of_group := pf_get_group_index(groups, left.group)
 			left_group_index = left_index_of_group
 			left_index := index_of[left.node] or { 0 }
-			index_of_right_excluding_disabled := sorted_excluding_disabled.map(it.node).index(right.node)
+			index_of_right_excluding_disabled := index_excluding_disabled[right.node] or { -1 }
 			if left_index > right_index
 				|| (left.is_eslint_disabled && left_index >= index_of_right_excluding_disabled) {
 				message_ids << if left_index_of_group == right_group_index
@@ -1465,7 +1547,11 @@ fn (ctx &PfContext) pf_make_order_fixes(nodes []PfSortingNode, sorted []PfSortin
 			value := ctx.src[token.start..token.end]
 			is_next_token_safe_character = value == ';' || value == ','
 		}
-		following_token := if i + 1 < sorted.len {
+		// The code between two nodes stays where it is: the next sorted node only follows this one
+		// when there is none.
+		is_next_node_adjacent := i + 1 < nodes.len
+			&& ctx.tokens.inside(ctx.t.nodes[node].end, ctx.t.nodes[nodes[i + 1].node].start, false).len == 0
+		following_token := if is_next_node_adjacent && i + 1 < sorted.len {
 			ctx.tokens.after(ctx.t.nodes[sorted[i + 1].node].start, false)
 		} else {
 			next_token
@@ -1493,6 +1579,10 @@ fn (ctx &PfContext) pf_make_order_fixes(nodes []PfSortingNode, sorted []PfSortin
 // pf_does_node_end_with_expression ports doesNodeEndWithExpression.
 fn pf_does_node_end_with_expression(t &estree.EsTree, node int) bool {
 	return match t.typ(node) {
+		.export_named_declaration {
+			declaration := t.node(node, .declaration) or { return false }
+			declaration >= 0 && pf_does_node_end_with_expression(t, declaration)
+		}
 		.variable_declaration {
 			true
 		}
@@ -1766,7 +1856,7 @@ fn pf_without_invalid_newlines(value string) string {
 
 // pf_matched_ast_selectors ports what buildAstListeners collects: for each node of those types,
 // the `useConfigurationIf.matchesAstSelector` of the options that match it.
-fn (ctx &PfContext) pf_matched_ast_selectors(node_types []estree.NodeType) !map[int][]string {
+fn (mut ctx PfContext) pf_matched_ast_selectors(node_types []estree.NodeType) !map[int][]string {
 	mut selectors := []string{}
 	for option in ctx.options {
 		if option is map[string]json2.Any {
@@ -1782,7 +1872,7 @@ fn (ctx &PfContext) pf_matched_ast_selectors(node_types []estree.NodeType) !map[
 	if selectors.len == 0 {
 		return out
 	}
-	for m in esquery.run(ctx.t, selectors)! {
+	for m in ctx.checker.selector_matches(ctx.t, selectors)! {
 		if ctx.t.typ(m.node) !in node_types {
 			continue
 		}
@@ -1834,6 +1924,12 @@ fn (ctx &PfContext) pf_matched_context_options(node_names []string, matched_ast_
 		}
 	}
 	return false, map[string]json2.Any{}
+}
+
+// pf_decorator_name ports getDecoratorName: the text of the decorator without the `@`, up to its
+// arguments.
+fn (ctx &PfContext) pf_decorator_name(decorator int) string {
+	return ctx.text(decorator).trim_string_left('@').all_before('(')
 }
 
 // pf_range_to_diff ports rangeToDiff: the length of the node (UTF-16 units), without a last `;`

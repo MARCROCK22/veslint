@@ -1,0 +1,1 @@
+["multiline", {"ignore": ["^\\s*Keep", {"regexp": "^\nkeep a\\.\n$", "flags": ""}, {"regexp": "TWO", "flags": "gi"}]}]

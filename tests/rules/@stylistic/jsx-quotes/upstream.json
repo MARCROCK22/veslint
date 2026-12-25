@@ -1,0 +1,22 @@
+{"rule": "@stylistic/jsx-quotes", "upstream": "@stylistic/eslint-plugin v6.0.1", "files": ["packages/eslint-plugin/rules/jsx-quotes/jsx-quotes.test.ts"],
+"messages": {"unexpected":"Unexpected usage of {{description}}."},
+"cases": [
+{"id":"jsx-quotes/v0","kind":"valid","code":"<foo bar=\"baz\" />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v1","kind":"valid","code":"<foo bar='\"' />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v2","kind":"valid","code":"<foo bar=\"'\" />","options":["prefer-single"],"file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v3","kind":"valid","code":"<foo bar='baz' />","options":["prefer-single"],"file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v4","kind":"valid","code":"<foo bar=\"baz\">\"</foo>","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v5","kind":"valid","code":"<foo bar='baz'>'</foo>","options":["prefer-single"],"file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v6","kind":"valid","code":"<foo bar={'baz'} />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v7","kind":"valid","code":"<foo bar={\"baz\"} />","options":["prefer-single"],"file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v8","kind":"valid","code":"<foo bar={baz} />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v9","kind":"valid","code":"<foo bar />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v10","kind":"valid","code":"<foo bar='&quot;' />","options":["prefer-single"],"file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v11","kind":"valid","code":"<foo bar=\"&quot;\" />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v12","kind":"valid","code":"<foo bar='&#39;' />","options":["prefer-single"],"file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/v13","kind":"valid","code":"<foo bar=\"&#39;\" />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}}},
+{"id":"jsx-quotes/i0","kind":"invalid","code":"<foo bar='baz' />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"unexpected","data":{"description":"singlequote"},"line":1,"column":10}],"output":"<foo bar=\"baz\" />"},
+{"id":"jsx-quotes/i1","kind":"invalid","code":"<foo bar=\"baz\" />","options":["prefer-single"],"file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"unexpected","data":{"description":"doublequote"},"line":1,"column":10}],"output":"<foo bar='baz' />"},
+{"id":"jsx-quotes/i2","kind":"invalid","code":"<foo bar=\"&quot;\" />","options":["prefer-single"],"file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"unexpected","data":{"description":"doublequote"},"line":1,"column":10}],"output":"<foo bar='&quot;' />"},
+{"id":"jsx-quotes/i3","kind":"invalid","code":"<foo bar='&#39;' />","file":"react.tsx","tsconfig":null,"parserOptions":{"ecmaFeatures":{"jsx":true}},"errors":[{"messageId":"unexpected","data":{"description":"singlequote"},"line":1,"column":10}],"output":"<foo bar=\"&#39;\" />"}
+]}

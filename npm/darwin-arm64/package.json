@@ -1,6 +1,6 @@
 {
   "name": "@marcrock22/veslint-darwin-arm64",
-  "version": "0.52.1",
+  "version": "0.53.0",
   "description": "The veslint binary for macOS arm64 (Apple silicon). Install @marcrock22/veslint, which runs it.",
   "files": [
     "veslint"
@@ -12,7 +12,7 @@
     "arm64"
   ],
   "dependencies": {
-    "@typescript/typescript-darwin-arm64": "7.1.0-beta"
+    "@typescript/typescript-darwin-arm64": "7.1.2"
   },
   "author": "MARCROCK22",
   "repository": {

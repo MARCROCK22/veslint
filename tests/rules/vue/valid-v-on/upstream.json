@@ -1,4 +1,4 @@
-{"rule": "vue/valid-v-on", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-v-on.test.ts"],
+{"rule": "vue/valid-v-on", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-v-on.test.ts"],
 "messages": {"unsupportedModifier":"'v-on' directives don't support the modifier '{{modifier}}'.","avoidKeyword":"Avoid using JavaScript keyword as \"v-on\" value: {{value}}.","expectedValueOrVerb":"'v-on' directives require a value or verb modifier (like 'stop' or 'prevent')."},
 "cases": [
 {"id":"valid-v-on/v0","kind":"valid","code":"","filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

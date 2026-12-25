@@ -1,3 +1,5 @@
+tests/rules/svelte/infinite-reactive-loop/await-legacy/cases.svelte:9:3	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	9	4
+tests/rules/svelte/infinite-reactive-loop/await-legacy/cases.svelte:13:3	svelte/infinite-reactive-loop	unexpectedCall	Possibly it may occur an infinite reactive loop because this function may update `a`.	end	13	9
 tests/rules/svelte/infinite-reactive-loop/cases.svelte:11:3	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	11	4
 tests/rules/svelte/infinite-reactive-loop/cases.svelte:18:3	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	18	4
 tests/rules/svelte/infinite-reactive-loop/cases.svelte:22:3	svelte/infinite-reactive-loop	unexpectedCall	Possibly it may occur an infinite reactive loop because this function may update `a`.	end	22	9
@@ -5,3 +7,15 @@ tests/rules/svelte/infinite-reactive-loop/cases.svelte:27:3	svelte/infinite-reac
 tests/rules/svelte/infinite-reactive-loop/cases.svelte:35:3	svelte/infinite-reactive-loop	unexpectedCall	Possibly it may occur an infinite reactive loop because this function may update `d`.	end	35	11
 tests/rules/svelte/infinite-reactive-loop/cases.svelte:43:4	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	43	5
 tests/rules/svelte/infinite-reactive-loop/cases.svelte:46:21	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	46	22
+tests/rules/svelte/infinite-reactive-loop/declared-type/cases.svelte:8:3	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	8	4
+tests/rules/svelte/infinite-reactive-loop/declared-type/cases.svelte:12:3	svelte/infinite-reactive-loop	unexpectedCall	Possibly it may occur an infinite reactive loop because this function may update `a`.	end	12	9
+tests/rules/svelte/infinite-reactive-loop/function-await/cases.svelte:6:3	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	6	4
+tests/rules/svelte/infinite-reactive-loop/function-await/cases.svelte:10:3	svelte/infinite-reactive-loop	unexpectedCall	Possibly it may occur an infinite reactive loop because this function may update `a`.	end	10	9
+tests/rules/svelte/infinite-reactive-loop/imported-store/cases.svelte:7:3	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	7	4
+tests/rules/svelte/infinite-reactive-loop/imported-store/cases.svelte:11:3	svelte/infinite-reactive-loop	unexpectedCall	Possibly it may occur an infinite reactive loop because this function may update `a`.	end	11	9
+tests/rules/svelte/infinite-reactive-loop/module-await/cases.svelte:10:3	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	10	4
+tests/rules/svelte/infinite-reactive-loop/module-await/cases.svelte:14:3	svelte/infinite-reactive-loop	unexpectedCall	Possibly it may occur an infinite reactive loop because this function may update `a`.	end	14	9
+tests/rules/svelte/infinite-reactive-loop/store-named-state/cases.svelte:8:3	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	8	4
+tests/rules/svelte/infinite-reactive-loop/store-named-state/cases.svelte:12:3	svelte/infinite-reactive-loop	unexpectedCall	Possibly it may occur an infinite reactive loop because this function may update `a`.	end	12	9
+tests/rules/svelte/infinite-reactive-loop/type-reference/cases.svelte:8:3	svelte/infinite-reactive-loop	unexpected	Possibly it may occur an infinite reactive loop.	end	8	4
+tests/rules/svelte/infinite-reactive-loop/type-reference/cases.svelte:12:3	svelte/infinite-reactive-loop	unexpectedCall	Possibly it may occur an infinite reactive loop because this function may update `a`.	end	12	9

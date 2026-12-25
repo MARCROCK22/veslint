@@ -9,6 +9,11 @@ tests/rules/logical-assignment-operators/cases.ts:13:1	logical-assignment-operat
 tests/rules/logical-assignment-operators/cases.ts:14:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (??=).	fix	209	225	o.p ??= b	end	14	17
 tests/rules/logical-assignment-operators/cases.ts:15:11	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).	fix	237	249	(a ||= b)	end	15	23
 tests/rules/logical-assignment-operators/cases.ts:16:1	logical-assignment-operators	assignment	Assignment (=) can be replaced with operator assignment (||=).	fix	253	261	||= (	end	16	13
+tests/rules/logical-assignment-operators/cases.ts:27:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).	fix	455	467	;(a ||= 0)	end	27	13
+tests/rules/logical-assignment-operators/cases.ts:29:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).	fix	478	492	;(a) ||= b	end	29	15
+tests/rules/logical-assignment-operators/cases.ts:31:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (||=).	fix	499	513	(a) ||= b	end	31	15
+tests/rules/logical-assignment-operators/cases.ts:33:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (&&=).	fix	519	531	a &&= b	end	33	13
+tests/rules/logical-assignment-operators/cases.ts:35:1	logical-assignment-operators	logical	Logical expression can be replaced with an assignment (??=).	fix	537	555	;(o.p) ??= b	end	35	19
 tests/rules/logical-assignment-operators/if/cases.ts:6:1	logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator &&=.	fix	104	117	a &&= b;	end	6	14
 tests/rules/logical-assignment-operators/if/cases.ts:7:1	logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator ||=.	fix	118	132	a ||= b;	end	7	15
 tests/rules/logical-assignment-operators/if/cases.ts:8:1	logical-assignment-operators	if	'if' statement can be replaced with a logical operator assignment with operator ??=.	fix	133	154	a ??= b;	end	8	22

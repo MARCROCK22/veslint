@@ -310,11 +310,14 @@ fn (mut s Server) stop() {
 	s.typed = false
 }
 
-// drop_checkers forgets the checkers, and releases the snapshots they made.
+// drop_checkers forgets the checkers, and releases the snapshots they made. No other snapshot holds
+// the ASTs of those, so tsgo parses their files again for the next one and gives them other ids
+// (AstTree.source_id): the declaration ASTs go too.
 fn (mut s Server) drop_checkers() ! {
 	for _, checker in s.checkers {
 		if made := checker.made_snapshot() {
 			s.client.release_snapshot(made)!
+			s.asts = map[string]&rules.DeclarationAsts{}
 		}
 	}
 	s.dispose_checkers()
@@ -882,7 +885,7 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 		project_id := s.projects[f.tsconfig] or { '' }
 		phase.restart()
 		if project_id !in s.checkers {
-			mut checker := rules.new_checker(s.client, s.snap.snapshot, project_id, project_options(s.snap,
+			mut checker := rules.new_checker(s.client, s.snap.snapshot, project_of(s.snap,
 				project_id)) or {
 				s.stop()
 				errors.writeln('veslint: ${err.msg()}')

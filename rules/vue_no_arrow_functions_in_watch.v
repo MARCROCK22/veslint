@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-arrow-functions-in-watch` rule of eslint-plugin-vue 10.12.1 (no options):
+// Port of the `vue/no-arrow-functions-in-watch` rule of eslint-plugin-vue 10.14.0 (no options):
 // an arrow function as a handler of the `watch` option of a Vue object.
 
 const vue_no_arrow_functions_in_watch_messages = {

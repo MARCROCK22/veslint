@@ -48,4 +48,6 @@ const k = (
     <OldButton />
   </NewButton>
 );
-export { a, b, c, d, e, f, g, h, i, j, k };
+declare function Slot(props: { content: unknown }): JSX.Element;
+const l = <Slot content= <OldButton /> />;
+export { a, b, c, d, e, f, g, h, i, j, k, l };

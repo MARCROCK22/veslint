@@ -7,15 +7,50 @@ build/eval/spider-byte-mut-return-await/src/locales/en-US/common.ts	`await` outs
 build/eval/spider-byte-mut-return-await/src/locales/es-419/common.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 build/eval/spider-byte-mut-return-await/src/utils/images/_.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 build/eval/spider-byte-mut-return-await/src/utils/images/ranked.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
+tests/rules/@stylistic/jsx-closing-bracket-location/after/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-closing-bracket-location/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-closing-bracket-location/crlf/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-closing-bracket-location/line/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-closing-bracket-location/location/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-closing-bracket-location/object/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-closing-bracket-location/off/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-closing-bracket-location/props/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-tag-spacing/all/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-tag-spacing/allow/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-tag-spacing/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-tag-spacing/crlf/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-tag-spacing/never/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/jsx-tag-spacing/proportional/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@stylistic/no-extra-parens/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/@typescript-eslint/no-confusing-void-expression/await-script/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
+tests/rules/@typescript-eslint/no-extraneous-class/allow-with-decorator/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/@typescript-eslint/no-extraneous-class/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 tests/rules/@typescript-eslint/no-floating-promises/await-script/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 tests/rules/@typescript-eslint/no-unnecessary-template-expression/await-outside-async/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 tests/rules/@typescript-eslint/no-unsafe-argument/await-script/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 tests/rules/@typescript-eslint/no-unsafe-call/await-outside-async/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 tests/rules/@typescript-eslint/no-unsafe-member-access/await-outside-async/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
 tests/rules/@typescript-eslint/restrict-template-expressions/await-outside-async/cases.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
+tests/rules/arrow-body-style/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/import-x/no-anonymous-default-export/class/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/import-x/no-empty-named-blocks/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/jsx-a11y/aria-props/cases.tsx	tree-sitter ends the name of a JSX attribute at a letter that is not ASCII
+tests/rules/perfectionist/sort-decorators/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/perfectionist/sort-interfaces/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/react/jsx-tag-spacing/all/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/react/jsx-tag-spacing/cases.tsx	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/seyfert/declare-description/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/unicorn/class-reference-in-static-methods/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/unicorn/consistent-export-decorator-position/default-7-above/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/unicorn/consistent-export-decorator-position/default-7-after/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/unicorn/consistent-export-decorator-position/default-7-before/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/unicorn/no-magic-escape-sequences/jsx/cases.tsx	tree-sitter puts the white space before a character reference of a JSX string in the reference
+tests/rules/unicorn/no-this-outside-of-class/cases.ts	`this` in the expression of a decorator is an identifier for tree-sitter
+tests/rules/unicorn/no-top-level-side-effects/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/unicorn/no-undeclared-class-members/cases.ts	`this` in the expression of a decorator is an identifier for tree-sitter
+tests/rules/unicorn/prefer-export-from/defer/cases.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
+tests/rules/unicorn/prefer-named-character-references/jsx/cases.tsx	tree-sitter puts the white space before a character reference of a JSX string in the reference
 tests/scope/await-outside.ts	`await` outside an async function is a name in TypeScript (a call, an index, a tagged template, a binary operand); tree-sitter reads an await expression
-tests/scope/patterns-invalid.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/0011a62ef8dd94fd.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/02610384a37b5acb.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly
 up/074b37d68dd15492.ts	tree-sitter has an error where TypeScript (and typescript-estree) parse cleanly

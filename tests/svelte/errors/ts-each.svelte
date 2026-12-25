@@ -1,0 +1,1 @@
+{#each a as { b }: { b: string }}{b}{/each}

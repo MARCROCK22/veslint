@@ -4,12 +4,13 @@ import json2
 import svelte
 
 // The static reading of svelte.config.js (svelte_config.v): the cases of svelte-eslint-parser's
-// tests/src/svelte-config/parser.ts, and more whose results its parseConfig 1.10.1 gave.
+// tests/src/svelte-config/parser.ts, and more whose results its parseConfig 1.13.0 gives.
 
 struct SvcfgCase {
 	code   string
 	runes  int = -1
 	routes string
+	async  bool
 }
 
 const svcfg_cases = [
@@ -49,10 +50,9 @@ const svcfg_cases = [
 	SvcfgCase{
 		code: 'export default {compilerOptions:{}}'
 	},
-	// The cache of an object makes a repeated key keep its first value in a static object.
 	SvcfgCase{
 		code:   "export default {kit:{files:{routes:'a', routes:'b'}}}"
-		routes: 'a'
+		routes: 'b'
 	},
 	SvcfgCase{
 		code: "export default {kit:{files:{routes:'a', hooks: () => 1}}}"
@@ -102,6 +102,68 @@ const svcfg_cases = [
 	SvcfgCase{
 		code: 'export default {compilerOptions: {runes: null}}'
 	},
+	SvcfgCase{
+		code:  'export default {compilerOptions: {experimental: {async: true}}}'
+		async: true
+	},
+	SvcfgCase{
+		code: 'export default {compilerOptions: {experimental: {async: 1, customRenderer: true}}}'
+	},
+	SvcfgCase{
+		code:  'const experimental = {async: true}; export default {compilerOptions: {runes: true, experimental}}'
+		runes: 1
+		async: true
+	},
+	// Spreads: what they surely do not have, `null` and `undefined`.
+	SvcfgCase{
+		code:  'const a = {}; export default {compilerOptions: {runes: true, ...a, ...null, ...undefined}}'
+		runes: 1
+	},
+	SvcfgCase{
+		code: 'export default {compilerOptions: {runes: true, ...{runes: unknownThing}}}'
+	},
+	SvcfgCase{
+		code:  'export default {compilerOptions: {runes: true, ...unknownThing}}'
+		runes: 1
+	},
+	SvcfgCase{
+		code: 'export default {compilerOptions: {...unknownThing}}'
+	},
+	// The rest of a pattern, computed keys, array patterns.
+	SvcfgCase{
+		code:   "const {compilerOptions, ...rest} = {compilerOptions: {runes: true}, kit: {files: {routes: 'r'}}}; export default rest"
+		routes: 'r'
+	},
+	SvcfgCase{
+		code:  "const {'kit': kit, a: {b, ...rest}} = {a: {b: 1, runes: false}, kit: 1}; export default {compilerOptions: rest}"
+		runes: 0
+	},
+	SvcfgCase{
+		code:   "const {[key]: a, ...rest} = {kit: {files: {routes: 'r'}}}; export default rest"
+		routes: ''
+	},
+	SvcfgCase{
+		code:   "const key = 'k'; const {[key]: kit} = {k: {files: {routes: 'r'}}}; export default {kit}"
+		routes: 'r'
+	},
+	SvcfgCase{
+		code:   "const {a, b: {c}, files} = {files: {routes: 'r'}, b: {}}; export default {kit: {files}}"
+		routes: 'r'
+	},
+	SvcfgCase{
+		code:   "const {hooks, ...files} = {routes: 'r', hooks: 1}; export default {kit: {files}}"
+		routes: 'r'
+	},
+	SvcfgCase{
+		code: 'const [...rest] = [{runes: true}]; export default {compilerOptions: rest}'
+	},
+	// Cycles.
+	SvcfgCase{
+		code: 'const a = {...a, runes: b}, b = a; export default {compilerOptions: a}'
+	},
+	SvcfgCase{
+		code: 'const files = {routes: files}; export default {kit: {files}}'
+	},
 ]
 
 fn test_svelte_config_static_reading() {
@@ -109,6 +171,7 @@ fn test_svelte_config_static_reading() {
 		got := svcfg_parse(case.code)
 		assert got.runes == case.runes, case.code
 		assert got.routes == case.routes, case.code
+		assert got.async == case.async, case.code
 	}
 }
 

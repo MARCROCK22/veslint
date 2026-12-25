@@ -3,7 +3,7 @@ module rules
 import time
 import x.json2
 
-// Port of the `@stylistic/no-trailing-spaces` rule of @stylistic/eslint-plugin 6.0.1, with its
+// Port of the `@stylistic/no-trailing-spaces` rule of @stylistic/eslint-plugin 6.1.1, with its
 // options (`skipBlankLines` and `ignoreComments`) and its fixes.
 
 const sntr_messages = {
@@ -28,14 +28,13 @@ fn (mut c Checker) lint_stylistic_no_trailing_spaces(root C.vt_node, abs_path st
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	options := sntr_options(c.rule_options(stylistic_no_trailing_spaces))!
-	t := c.es_tree(root, abs_path) or { return findings }
+	t := c.file_tree(c.es_tree(root, abs_path) or { return findings })
 	stats.checked++
 	src := c.file_text()
 	// getCommentLineNumbers: the lines of the comments, but the last one of a block comment.
 	mut comment_lines := map[int]bool{}
 	if options.ignore_comments {
-		tokens := c.un_tokens(t)
-		for comment in tokens.comments {
+		for comment in c.file_comments(root) {
 			start_line, _ := t.line_column(comment.start)
 			mut end_line, _ := t.line_column(comment.end)
 			if comment.kind == .block_comment {

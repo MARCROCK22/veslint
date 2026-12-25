@@ -20,3 +20,9 @@ const n = { __proto__: null, '__proto__': v };
 const p = { [v]: 1, [v]: 2 };
 const q = { a: 1, b: 2 };
 const r = { ...v, ...v };
+// The attributes of an import or an export are no object literal.
+export * from './data.json' with { type: 'json', type: 'json' };
+export { default as data } from './data.json' with { type: 'json', 'type': 'json' };
+import other from './data.json' with { type: 'json', type: 'json' };
+const dynamic = import('./data.json', { with: { type: 'json', type: 'json' } });
+export { dynamic, other };

@@ -1,0 +1,1 @@
+[{"checkUnknownCalls":true,"allow":{"@company/config":["defineConfig","builders.create","default"],"react":["custom"],"constructor":["create"],"vue":[]}}]

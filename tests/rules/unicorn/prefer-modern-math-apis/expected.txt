@@ -28,3 +28,6 @@ tests/rules/unicorn/prefer-modern-math-apis/cases.ts:43:13	unicorn/prefer-modern
 tests/rules/unicorn/prefer-modern-math-apis/cases.ts:44:13	unicorn/prefer-modern-math-apis	prefer-modern-math-apis	Prefer `Math.log2(…)` over `Math.log(…) * Math.LOG2E`.
 tests/rules/unicorn/prefer-modern-math-apis/cases.ts:45:18	unicorn/prefer-modern-math-apis	prefer-modern-math-apis	Prefer `Math.abs(…)` over `Math.sqrt(…)`.
 tests/rules/unicorn/prefer-modern-math-apis/cases.ts:46:18	unicorn/prefer-modern-math-apis	prefer-modern-math-apis	Prefer `Math.hypot(…)` over `Math.sqrt(…)`.
+tests/rules/unicorn/prefer-modern-math-apis/cases.ts:51:12	unicorn/prefer-modern-math-apis	prefer-modern-math-apis	Prefer `Math.hypot(…)` over `Math.sqrt(…)`.
+tests/rules/unicorn/prefer-modern-math-apis/cases.ts:52:16	unicorn/prefer-modern-math-apis	prefer-modern-math-apis	Prefer `Math.log2(…)` over `Math.LOG2E * Math.log(…)`.
+tests/rules/unicorn/prefer-modern-math-apis/cases.ts:55:8	unicorn/prefer-modern-math-apis	prefer-modern-math-apis	Prefer `Math.log2(…)` over `Math.log(…) / Math.LN2`.

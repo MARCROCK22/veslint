@@ -1,6 +1,6 @@
 module rules
 
-// The case converters and checkers of vue_casing.v against eslint-plugin-vue 10.12.1's casing.ts:
+// The case converters and checkers of vue_casing.v against eslint-plugin-vue 10.14.0's casing.ts:
 // each row is an input and what kebabCase, isKebabCase, snakeCase, isSnakeCase, camelCase,
 // isCamelCase, pascalCase, isPascalCase and capitalize give for it (Node 26).
 struct VcaseRow {

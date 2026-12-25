@@ -1,7 +1,7 @@
 // Extracts the test cases of the upstream tests of the rules veslint ports, so that the fixtures
 // carry every case the rule has upstream: typescript-eslint's own tests and those of
 // @slipher/eslint-plugin (the `seyfert/*` rules). Run with bun from the project root, after the
-// sparse clones of typescript-eslint v8.72.2 in build/upstream/typescript-eslint and of
+// sparse clones of typescript-eslint v8.77.0 in build/upstream/typescript-eslint and of
 // tiramisulabs/extra at 221401c7c2 in build/upstream/extra, with seyfert 5.2.0 in
 // build/upstream/seyfert (see tests/upstream/README.md):
 //
@@ -28,6 +28,9 @@ import { pathToFileURL } from 'node:url';
 import { check, fixPasses } from '../tests/rules/upstream_expect.mjs';
 
 const ROOT = path.resolve(import.meta.dir, '..');
+// With CI=true typescript-estree takes this for a single run, where a file it parses again (the cases
+// share the files of their fixtures) gets an isolated program, without TypeScript's libs.
+process.env.TSESTREE_SINGLE_RUN = 'false';
 const DEPENDENCIES = path.join(ROOT, 'build/eval/spider-byte/node_modules');
 
 // Its real path: the test files name it through __dirname, which the runtime resolves (the clone
@@ -65,7 +68,7 @@ const REACT_HOOKS = path.join(ROOT, 'build/upstream/react-repo/packages/eslint-p
 // the files of the cases are written relative to.
 const SOURCES = {
   '@typescript-eslint/': {
-    label: 'typescript-eslint v8.72.2',
+    label: 'typescript-eslint v8.77.0',
     clone: TYPESCRIPT_ESLINT,
     tests: path.join(TYPESCRIPT_ESLINT, 'packages/eslint-plugin/tests'),
     fixtures: realDir(path.join(TYPESCRIPT_ESLINT, 'packages/eslint-plugin/tests/fixtures')),
@@ -84,11 +87,11 @@ const SOURCES = {
     leave: ['seyfert', '@slipher'],
     extra: { seyfert: SEYFERT },
   },
-  // ESLint core (a rule id without a plugin): tests/lib/rules/<rule>.js of ESLint v10.15.0, written
+  // ESLint core (a rule id without a plugin): tests/lib/rules/<rule>.js of ESLint v10.17.0, written
   // for JavaScript. Each case is linted as TypeScript, in the file.ts (react.tsx with JSX) of
   // typescript-eslint's fixtures, without types.
   '': {
-    label: 'eslint v10.15.0',
+    label: 'eslint v10.17.0',
     core: true,
     clone: ESLINT,
     tests: path.join(ESLINT, 'tests/lib/rules'),
@@ -96,28 +99,32 @@ const SOURCES = {
     modules: path.join(ESLINT, 'node_modules'),
     needs: [path.join(ESLINT, 'tests/lib/rules'), path.join(ESLINT, 'lib/rules')],
   },
-  // eslint-plugin-unicorn v79.0.0 (the `unicorn/*` rules): test/<rule>.js, written for JavaScript
+  // eslint-plugin-unicorn v81.0.2 (the `unicorn/*` rules): test/<rule>.js, written for JavaScript
   // and linted, like ESLint core's, as TypeScript in the file.ts (react.tsx with JSX) of
   // typescript-eslint's fixtures. The cases of `test.snapshot` have no errors written: their
   // expectation is what ESLint gives with the configuration of the tests (espree and the globals of
-  // test/utils/language-options.js), what made the snapshot.
+  // test/utils/language-options.js), what made the snapshot. A case that ESLint reports otherwise as
+  // TypeScript has what it gives there (`expectation: "eslint"`, unicornExpectation).
   'unicorn/': {
-    label: 'eslint-plugin-unicorn v79.0.0',
+    label: 'eslint-plugin-unicorn v81.0.2',
     unicorn: true,
     clone: UNICORN,
     tests: path.join(UNICORN, 'test'),
     fixtures: realDir(path.join(TYPESCRIPT_ESLINT, 'packages/eslint-plugin/tests/fixtures')),
     modules: path.join(UNICORN, 'node_modules'),
-    needs: [path.join(UNICORN, 'test'), path.join(UNICORN_DEPS, 'outdent')],
+    needs: [path.join(UNICORN, 'test'), path.join(UNICORN, 'scripts'), path.join(UNICORN_DEPS, 'outdent')],
     extra: { outdent: path.join(UNICORN_DEPS, 'outdent') },
+    stubs: Object.fromEntries(
+      ['@eslint/css', '@eslint/json', '@eslint/markdown', '@html-eslint/eslint-plugin', 'eslint-plugin-toml', 'eslint-plugin-yml', 'eslint-soml'].map(name => [name, 'unicorn-language.mjs']),
+    ),
   },
-  // @stylistic/eslint-plugin v6.0.1 (the `@stylistic/*` rules): rules/<rule>/*.test.ts of
+  // @stylistic/eslint-plugin v6.1.1 (the `@stylistic/*` rules): rules/<rule>/*.test.ts of
   // packages/eslint-plugin in eslint-stylistic, run by eslint-vitest-rule-tester 3.1.0 with
   // typescript-eslint's parser without types (`lang: 'ts'`, the default) or espree (`lang: 'js'`),
   // linted as TypeScript in the file.ts (react.tsx with JSX) of typescript-eslint's fixtures, one pass
   // of fixes, and an output checked only when the case gives one.
   '@stylistic/': {
-    label: '@stylistic/eslint-plugin v6.0.1',
+    label: '@stylistic/eslint-plugin v6.1.1',
     stylistic: true,
     clone: STYLISTIC,
     tests: path.join(STYLISTIC, 'packages/eslint-plugin/rules'),
@@ -125,14 +132,14 @@ const SOURCES = {
     modules: path.join(STYLISTIC, 'node_modules'),
     needs: [path.join(STYLISTIC, 'packages/eslint-plugin/rules'), path.join(STYLISTIC, 'shared/test-utils')],
   },
-  // eslint-plugin-perfectionist v5.13.0 (the `perfectionist/*` rules): test/rules/<rule>.test.ts
+  // eslint-plugin-perfectionist v5.14.0 (the `perfectionist/*` rules): test/rules/<rule>.test.ts
   // (and test/rules/<rule>/*.test.ts), whose `it` blocks call `valid` and `invalid` of
   // eslint-vitest-rule-tester 3.1.0's createRuleTester (tools/upstream/perfectionist-test.mjs):
   // espree without a parser, typescript-eslint's parser without types when the case names it, linted
   // as TypeScript in the file.ts (react.tsx with JSX) of typescript-eslint's fixtures; the fixes make
   // up to 11 passes and the output checked is the last one.
   'perfectionist/': {
-    label: 'eslint-plugin-perfectionist v5.13.0',
+    label: 'eslint-plugin-perfectionist v5.14.0',
     perfectionist: true,
     clone: PERFECTIONIST,
     tests: path.join(PERFECTIONIST, 'test/rules'),
@@ -159,7 +166,7 @@ const SOURCES = {
   // eslint-plugin-regexp v3.3.3 (the `regexp/*` rules): tests/lib/rules/<rule>.ts of
   // ota-meshi/eslint-plugin-regexp, run by mocha with eslint-snapshot-rule-tester's SnapshotRuleTester
   // (tools/upstream/regexp-test.mjs records the cases), with the packages of build/upstream/plugins-new
-  // (ESLint 10.15.0, refa, regexp-ast-analysis…) and typescript-eslint's parser and TypeScript of
+  // (ESLint 10.17.0, refa, regexp-ast-analysis…) and typescript-eslint's parser and TypeScript of
   // build/eval in place of the clone's devDependencies. The expectation of an invalid case is its
   // entry of tests/lib/rules/__snapshots__/<rule>.ts.eslintsnap: what ESLint gives with the
   // configuration of the test, checked against the snapshot byte for byte (regexpSnapshotExpectation).
@@ -181,13 +188,13 @@ const SOURCES = {
     stubs: { 'eslint-snapshot-rule-tester': 'regexp-test.mjs' },
     needs: [path.join(REGEXP, 'tests/lib/rules'), path.join(REGEXP, 'lib/rules'), path.join(PLUGINS_NEW, 'eslint'), path.join(PLUGINS_NEW, 'refa')],
   },
-  // @marcrock22/eslintcf 0.0.1 (the `marcrock/*` rules): src/rules/__test__/<rule>.test.ts (the
-  // rule's name in camel case, some with `Rule` after it) of MARCROCK22/eslintcf at 0c25278, run by
+  // @marcrock22/eslintcf 0.0.3 (the `marcrock/*` rules): src/rules/__test__/<rule>.test.ts (the
+  // rule's name in camel case, some with `Rule` after it) of MARCROCK22/eslintcf at v0.0.3, run by
   // bun's test runner with typescript-eslint's RuleTester (`bun:test` is the stub of vitest), linted
   // in the fixtures of typescript-eslint: without types (file.ts), or, with the project service and
   // `allowDefaultProject`, as default-project.ts in the default project, like unicorn's.
   'marcrock/': {
-    label: '@marcrock22/eslintcf 0.0.1 (MARCROCK22/eslintcf 0c25278)',
+    label: '@marcrock22/eslintcf v0.0.3',
     marcrock: true,
     clone: ESLINTCF,
     tests: path.join(ESLINTCF, 'src/rules/__test__'),
@@ -195,7 +202,7 @@ const SOURCES = {
     modules: path.join(ESLINTCF, 'node_modules'),
     needs: [path.join(ESLINTCF, 'src/rules/__test__')],
   },
-  // eslint-plugin-vue v10.12.1 (the `vue/*` rules): tests/lib/rules/<rule>.test.ts (and
+  // eslint-plugin-vue v10.14.0 (the `vue/*` rules): tests/lib/rules/<rule>.test.ts (and
   // tests/lib/rules/<rule>/*.test.ts) of vuejs/eslint-plugin-vue, run by vitest with ESLint 10's
   // RuleTester through tests/eslint-compat.ts (tools/upstream/vue-test.mjs), with the packages of
   // build/upstream/vue-deps in place of the clone's devDependencies. The tests run in the clone's
@@ -204,7 +211,7 @@ const SOURCES = {
   // are Vue files, or JavaScript and TypeScript files parsed by vue-eslint-parser, espree or
   // typescript-eslint's parser: each one names its parsers and says what its script is.
   'vue/': {
-    label: 'eslint-plugin-vue v10.12.1',
+    label: 'eslint-plugin-vue v10.14.0',
     vue: true,
     clone: VUE,
     tests: path.join(VUE, 'tests/lib/rules'),
@@ -233,7 +240,7 @@ const SOURCES = {
   // @eslint-community/eslint-plugin-eslint-comments v4.8.1 (the `@eslint-community/eslint-comments/*`
   // rules): tests/lib/rules/<rule>.js of eslint-community/eslint-plugin-eslint-comments, run by mocha
   // with ESLint's RuleTester (`run` records the cases), with the packages of build/upstream/plugins-new
-  // (ESLint 10.15.0: a test file leaves out by itself the cases of older versions) in place of the
+  // (ESLint 10.17.0: a test file leaves out by itself the cases of older versions) in place of the
   // clone's devDependencies, and @eslint/css stubbed (the cases of its css/css language are skipped).
   // Written for JavaScript and linted, like ESLint core's, as TypeScript in the file.ts of
   // typescript-eslint's fixtures.
@@ -306,7 +313,7 @@ const sourceOf = rule =>
   rule.includes('/') ? Object.entries(SOURCES).find(([prefix]) => prefix && rule.startsWith(prefix)) : ['', SOURCES['']];
 
 // <clone>/node_modules (for @slipher/eslint-plugin, its package's): the packages of build/eval
-// (typescript-eslint 8.72.2, TypeScript 6.0.3), or those of the source's own `dependencies`
+// (typescript-eslint 8.77.0, TypeScript 6.0.3), or those of the source's own `dependencies`
 // (eslint-plugin-vue's), with the two stubs in place of the test framework.
 function overlay(source) {
   const nm = source.modules;
@@ -314,6 +321,8 @@ function overlay(source) {
   fs.mkdirSync(nm);
   const stub = (name, file) => {
     const dir = path.join(nm, name);
+    // In the place of the link to the package, if there is one.
+    fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name, type: 'module', main: 'index.mjs' }));
     fs.symlinkSync(path.join(ROOT, 'tools/upstream', file), path.join(dir, 'index.mjs'));
@@ -400,10 +409,95 @@ function assertPlain(value, where) {
   else if (isObject(value)) for (const [k, v] of Object.entries(value)) assertPlain(v, `${where}.${k}`);
 }
 
+// The regular expressions of the options of a case as JSON: their source and their flags, as
+// eslint_config.v writes those of an eslint.config.* (reviveOptions of tests/rules/import_x_plugin.mjs
+// makes them again).
+const writtenRegexps = value =>
+  value instanceof RegExp
+    ? { regexp: value.source, flags: value.flags }
+    : Array.isArray(value)
+      ? value.map(writtenRegexps)
+      : isObject(value)
+        ? Object.fromEntries(Object.entries(value).map(([key, v]) => [key, writtenRegexps(v)]))
+        : value;
+
+// The parser of the scripts that a case of unicorn's tests gives the Vue or the Svelte parser
+// (`parserOptions.parser`: a parser, or one by language), by name.
+const unicornParserNames = parser =>
+  parser?.meta?.name ?? (isObject(parser) ? Object.fromEntries(Object.entries(parser).map(([lang, p]) => [lang, unicornParserNames(p)])) : parser);
+
+// The tests of unicorn with `allowDefaultProject` that read the types of the DOM: the default project
+// of the project service has them upstream, where no tsconfig.json sets `lib` or the test names a
+// tsconfig.json with them, and that of the fixtures does not: they have the one of lib-dom.
+const UNICORN_DOM_TESTS = new Set([
+  'better-dom-traversing',
+  'no-for-loop',
+  'no-invalid-boolean-attribute-value',
+  'no-invalid-dom-token',
+  'no-invalid-url-protocol-comparison',
+  'no-null',
+  'no-transition-all',
+  'no-unnecessary-fetch-options',
+  'no-unused-iterator-helper',
+  'no-url-in-search-params',
+  'prefer-at',
+  'prefer-direct-iteration',
+  'prefer-dom-node-replace-children',
+  'prefer-modern-dom-apis',
+  'prefer-observer-apis',
+  'prefer-path2d',
+  'prefer-url-href',
+  'require-post-message-target-origin',
+]);
+
+// The rules of unicorn that read the name of the file: a case of their tests keeps the one it gives,
+// as TypeScript (`src/foo/foo_bar.js` is `src/foo/foo_bar.ts`), and so do the patterns of the options
+// of filename-case that name the extension.
+const UNICORN_FILENAME_TESTS = new Set(['filename-case', 'name-replacements']);
+// The rules of unicorn whose cases are linted by the project service in the directory of a fixture of
+// their tests with modules the cases import: here the case is the dummy.ts (component.tsx with JSX)
+// of that fixture's program (unicorn/<rule> of tests/upstream/fixtures).
+const UNICORN_MODULE_TESTS = new Set(['no-non-function-verb-prefix']);
+// The rules of unicorn with more than one test file.
+const UNICORN_MORE_TESTS = { 'consistent-boolean-name': ['consistent-boolean-name-boolean-wrappers.js'] };
+const TYPESCRIPT_EXTENSIONS = { '.ts': '.ts', '.tsx': '.tsx', '.mts': '.mts', '.cts': '.cts', '.jsx': '.tsx', '.mjs': '.mts', '.cjs': '.cts' };
+const typescriptPatterns = value =>
+  value instanceof RegExp
+    ? new RegExp(typescriptPatterns(value.source), value.flags)
+    : typeof value === 'string'
+      ? value.replaceAll('\\.js', '\\.ts')
+      : Array.isArray(value)
+        ? value.map(typescriptPatterns)
+        : value;
+// The case with the name of its file from the working directory, not from the root of the machine;
+// name-replacements reads the last part alone. A directive names the rule as here, not with the
+// plugin of ESLint's RuleTester.
+function unicornFilenameTest(name, test) {
+  const out = { ...test, code: test.code.replaceAll(`rule-to-test/${name}`, `unicorn/${name}`) };
+  if (path.isAbsolute(test.filename)) {
+    out.filename = name === 'filename-case' ? path.relative(process.cwd(), test.filename) : path.basename(test.filename);
+    out.code = out.code.replaceAll(test.filename, out.filename);
+  }
+  if (name === 'filename-case' && isObject(test.options?.[0])) {
+    const { ignore, ...options } = test.options[0];
+    if (ignore) out.options = [{ ...options, ignore: typescriptPatterns(ignore) }];
+  }
+  return out;
+}
+// The TypeScript name of its file, or why there is none.
+function unicornFilename(filename, jsx) {
+  if (filename.startsWith('..')) return { skip: 'a file outside the working directory: ESLint lints none' };
+  const extension = path.extname(filename);
+  if (!extension || extension !== extension.toLowerCase()) return { skip: `a file named ${JSON.stringify(path.basename(filename))}: veslint lints none of that extension` };
+  const typescript = jsx && extension === '.js' ? '.tsx' : (TYPESCRIPT_EXTENSIONS[extension] ?? '.ts');
+  return { filename: filename.slice(0, -extension.length) + typescript };
+}
+
 function normalize(run, raw, kind, index, prefix, source) {
   const fixtures = source.fixtures;
   const fixtureRelative = file => path.relative(fixtures, file).split(path.sep).join('/');
-  const test = typeof raw === 'string' ? { code: raw } : raw;
+  const readsFilename = Boolean(source.unicorn && UNICORN_FILENAME_TESTS.has(prefix.split('/')[0]) && raw.filename);
+  const test = typeof raw === 'string' ? { code: raw } : readsFilename ? unicornFilenameTest(prefix.split('/')[0], raw) : raw;
   const id = `${prefix}/${kind[0]}${index}`;
   const { parser: caseParser, parserOptions: caseParserOptions, ...caseLanguageOptions } = test.languageOptions ?? {};
   // ESLint core: the RuleTester's own languageOptions (ecmaVersion, sourceType, globals) under the
@@ -414,6 +508,19 @@ function normalize(run, raw, kind, index, prefix, source) {
     : {};
   const languageOptions = deepMerge(runLanguageOptions, caseLanguageOptions);
   const parserOptions = deepMerge(run.config.languageOptions?.parserOptions, caseParserOptions);
+  // A case of unicorn's tests with the program of one of their own fixtures
+  // (test/fixtures/<name>/tsconfig.json): unicorn/<name> of tests/upstream/fixtures.
+  const unicornFixture = file => (source?.unicorn && typeof file === 'string' && file.startsWith('test/fixtures/') ? `unicorn/${file.slice('test/fixtures/'.length)}` : null);
+  const unicornModules = Boolean(source.unicorn && parserOptions.projectService && UNICORN_MODULE_TESTS.has(prefix.split('/')[0]));
+  if (unicornModules) {
+    delete parserOptions.projectService;
+    parserOptions.project = `test/fixtures/${prefix.split('/')[0]}/tsconfig.json`;
+  }
+  const unicornProject = unicornFixture(parserOptions.project);
+  if (unicornProject) Object.assign(parserOptions, { project: unicornProject, tsconfigRootDir: fixtures });
+  // A case of perfectionist's tests whose rule reads `emitDecoratorMetadata` in the (mocked) closest
+  // tsconfig.json: one of the fixtures that has it.
+  if (test.emitDecoratorMetadata) Object.assign(parserOptions, { project: './tsconfig.json', tsconfigRootDir: path.join(fixtures, 'withmeta') });
   const root = parserOptions.tsconfigRootDir ?? process.cwd();
   // The cases of ESLint core are JavaScript, linted as TypeScript: file.ts, or react.tsx with JSX
   // (the file name the test gives, a .js one, stays in `filename`).
@@ -424,12 +531,20 @@ function normalize(run, raw, kind, index, prefix, source) {
     : (test.filename ?? (parserOptions.ecmaFeatures?.jsx ? 'react.tsx' : 'file.ts'));
   // A case of unicorn's tests (or of @marcrock22/eslintcf's) with `allowDefaultProject` lints a file
   // of no tsconfig.json, linted by the default project of the project service: the fixtures'
-  // tsconfig.json has file.ts, so it is
-  // default-project.ts here (a file of the fixtures that no tsconfig.json includes), linted with the
-  // options of `defaultProject` (tsconfig.json of the fixtures) like a seyfert one (`via: default`).
+  // tsconfig.json has file.ts and react.tsx, so it is default-project.ts or default-project.tsx here
+  // (files of the fixtures that no tsconfig.json includes), linted with the options of
+  // `defaultProject` (tsconfig.json of the fixtures) like a seyfert one (`via: default`).
   const unicornDefault = Boolean((source?.unicorn || source?.marcrock) && isObject(parserOptions.projectService)
-    && parserOptions.projectService.allowDefaultProject && filename === 'file.ts');
-  if (unicornDefault) filename = 'default-project.ts';
+    && parserOptions.projectService.allowDefaultProject && ['file.ts', 'react.tsx'].includes(filename));
+  if (unicornDefault) filename = `default-project${path.extname(filename)}`;
+  if (unicornDefault && UNICORN_DOM_TESTS.has(prefix.split('/')[0])) {
+    const libDom = { defaultProject: 'lib-dom/tsconfig.json' };
+    parserOptions.projectService = { ...libDom, ...parserOptions.projectService, ...libDom };
+  }
+  if (unicornProject) filename = unicornFixture(test.filename) ?? filename;
+  if (unicornModules) filename = `unicorn/${prefix.split('/')[0]}/${filename.endsWith('x') ? 'component.tsx' : 'dummy.ts'}`;
+  const named = readsFilename ? unicornFilename(test.filename, parserOptions.ecmaFeatures?.jsx) : {};
+  if (named.filename) filename = named.filename;
   // eslint-plugin-regexp's cases with espree, or with typescript-eslint's parser and a `project`,
   // have the program of the fixtures; those with typescript-eslint's parser alone have none.
   const regexpParser = source.regexp ? (caseParser ?? runParser) : null;
@@ -469,6 +584,9 @@ function normalize(run, raw, kind, index, prefix, source) {
   } else if (parserOptions.project) {
     throw new Error(`${id}: project ${JSON.stringify(parserOptions.project)} is not handled`);
   }
+  // unicorn's test/utils/checked-javascript.js: a program of its own, with `checkJs`.
+  const { programs } = parserOptions;
+  if (programs) delete parserOptions.programs;
   const {
     project: _project,
     projectService,
@@ -487,16 +605,18 @@ function normalize(run, raw, kind, index, prefix, source) {
   // tsconfigRootDir, when it is not the fixtures directory itself.
   if (tsconfig && path.resolve(root) !== fixtures && !unicornDefault && !source.regexp) out.root = fixtureRelative(path.resolve(root));
   if (isObject(projectService)) out.projectService = projectService;
-  // An `allowDefaultProject` that names file.ts itself names the renamed file.
+  // An `allowDefaultProject` that names file.ts and file.tsx themselves (or `file.*`) names the renamed
+  // files, both in every case: the project service keeps the patterns of the first one.
   if (unicornDefault && Array.isArray(projectService.allowDefaultProject)) {
     out.projectService = {
       ...projectService,
-      allowDefaultProject: projectService.allowDefaultProject.map(glob => glob === 'file.ts' ? 'default-project.ts' : glob),
+      allowDefaultProject: projectService.allowDefaultProject.map(glob => glob.replace(/^file(?=\.(?:tsx?|\*)$)/, 'default-project')),
     };
   }
+  if (source?.unicorn && otherParserOptions.parser) otherParserOptions.parser = unicornParserNames(otherParserOptions.parser);
   if (Object.keys(otherParserOptions).length) out.parserOptions = otherParserOptions;
   if (Object.keys(languageOptions).length) out.languageOptions = languageOptions;
-  if (jsTests && test.filename) out.filename = test.filename;
+  if (jsTests && test.filename && !programs) out.filename = test.filename;
   // A case of ESLint core with a parser of its own (one of its fixtures, often for TypeScript), or
   // one of unicorn's with the parser of `test.typescript` or `test.vue`.
   if (source.core && caseParser) out.parser = caseParser.meta?.name ?? 'custom';
@@ -547,14 +667,26 @@ function normalize(run, raw, kind, index, prefix, source) {
   if (test.before || test.after) out.hooks = true;
   if (test.only) out.only = true;
   if (test.skip) out.skip = 'skipped upstream';
+  else if (named.skip && !test.language && !run.config.language) out.skip = named.skip;
+  else if (!jsTests && /\.[cm]?jsx?$/.test(filename)) out.skip = 'a JavaScript file: not TypeScript';
+  else if (programs) out.skip = 'types of JavaScript (checkJs): not TypeScript';
+  // A type of JSDoc that only TypeScript reads, and only in JavaScript.
+  else if (source.unicorn && via && /\.[cm]?js$/.test(test.filename) && (unicornModules ? /\/\*\* @(?:param|type)\b/ : /@typedef\b/).test(test.code)) out.skip = 'types of JavaScript (JSDoc): not TypeScript';
   else if (out.parser === 'vue') out.skip = 'vue-eslint-parser: a Vue file, not TypeScript';
   else if (out.parser === 'html' || out.parser === 'svelte') out.skip = `the ${out.parser} parser: not TypeScript`;
   else if (out.parser === 'babel-flow') out.skip = 'Flow (@babel/eslint-parser): not TypeScript';
+  else if (source.perfectionist && parserOptions.nodeTypeToReplace) out.skip = 'a parser of the test that renames the type of a node: no TypeScript gives it';
   else if (source.stylistic && !['ts', 'js'].includes(run.lang)) out.skip = `the ${run.lang} language: not TypeScript`;
   else if (source.stylistic && run.language) out.skip = `the ${run.language} language of the test's configs, not TypeScript`;
   else if (test.language) out.skip = `the ${test.language.name ?? test.language} language of ESLint, not TypeScript`;
+  // unicorn's tests give the language of all the cases in their testerOptions too.
+  else if (source.unicorn && run.config.language) out.skip = `the ${run.config.language.name ?? run.config.language} language of ESLint, not TypeScript`;
   else if (!satisfies(test.dependencyConstraints)) out.skip = `dependencyConstraints ${JSON.stringify(test.dependencyConstraints)}`;
   if (source.react && !out.skip) reactExpectation(out, source);
+  // Written for JavaScript, or with typescript-eslint's parser in a file of another name (the rules
+  // look at the extension): without types.
+  if (source.unicorn && !out.skip && (!out.parser || out.parser === 'typescript') && !out.tsconfig) unicornExpectation(out, run.name);
+  if (source.unicorn && out.options) out.options = writtenRegexps(out.options);
   assertPlain(out, id);
   return out;
 }
@@ -599,8 +731,8 @@ function testFiles(name, source) {
     return fs.existsSync(file) ? [file] : [];
   }
   if (source.unicorn || source.eslintComments || source.promise) {
-    const file = path.join(source.tests, `${name}.js`);
-    return fs.existsSync(file) ? [file] : [];
+    const files = [`${name}.js`, ...(source.unicorn ? (UNICORN_MORE_TESTS[name] ?? []) : [])];
+    return files.map(file => path.join(source.tests, file)).filter(file => fs.existsSync(file));
   }
   if (source.regexp) {
     const file = path.join(source.tests, `${name}.ts`);
@@ -813,7 +945,14 @@ Bun.plugin({
       contents: fs.readFileSync(file, 'utf8').replaceAll(
         /from 'node:test'/g,
         `from ${JSON.stringify(path.join(ROOT, 'tools/upstream/node-test-stub.mjs'))}`,
-      ),
+      )
+        // Only those tests use it, and Bun does not have it.
+        .replaceAll(/import \{stripTypeScriptTypes\} from 'node:module'/g, 'const stripTypeScriptTypes = code => code'),
+      loader: 'js',
+    }));
+    // The plugin itself, which only those tests use: its rules import packages of its own.
+    build.onLoad({ filter: /[\\/]upstream[\\/]unicorn[\\/](?:index|create-plugin)\.js$/ }, () => ({
+      contents: `export { default } from ${JSON.stringify(path.join(ROOT, 'tools/upstream/unicorn-language.mjs'))};`,
       loader: 'js',
     }));
     // scripts/parsers.js, from which the test files of v79 import the parsers: the stub's.
@@ -866,7 +1005,8 @@ Bun.plugin({
       const text = fs.readFileSync(file, 'utf8')
         .replaceAll(/from 'eslint-vitest-rule-tester'/g, `from ${stub}`)
         .replaceAll(/from '(?:\.\.?\/)+(?:rules\/)?build-oxlint-rule-tester'/g, `from ${stub}`)
-        .replaceAll(/from '(?:\.\.?\/)+utils\/validate-rule-json-schema'/g, `from ${stub}`);
+        .replaceAll(/from '(?:\.\.?\/)+utils\/validate-rule-json-schema'/g, `from ${stub}`)
+        .replaceAll(/from '(?:\.\.?\/)+(?:rules\/)?mock-read-closest-ts-config-by-path-with'/g, `from ${stub}`);
       return { contents: text, loader: 'ts' };
     });
     build.onLoad({ filter: /[\\/]perfectionist[\\/]rules[\\/][^\\/]+\.ts$/ }, () => ({ contents: 'export default {};', loader: 'js' }));
@@ -1407,7 +1547,7 @@ async function stylisticPlugin() {
   return stylisticPluginCache;
 }
 
-// The plugin of build/eval (eslint-plugin-unicorn 79.0.0), the one Spider-Byte's configuration uses.
+// The plugin of build/eval (eslint-plugin-unicorn 81.0.2), the one Spider-Byte's configuration uses.
 let unicornPluginCache;
 async function unicornPlugin() {
   unicornPluginCache ??= (await import(pathToFileURL(requireDependency.resolve('eslint-plugin-unicorn')).href)).default;
@@ -1415,7 +1555,7 @@ async function unicornPlugin() {
 }
 
 // What the snapshot of an invalid case of `test.snapshot` holds, as RuleTester expectations: ESLint
-// 10.15.0 run as test/utils/snapshot-rule-tester.js runs it (espree, or typescript-eslint's parser
+// 10.17.0 run as test/utils/snapshot-rule-tester.js runs it (espree, or typescript-eslint's parser
 // for `test.typescript`, and the globals of test/utils/language-options.js): each problem with its
 // message, its range and its suggestions (with the text each one leaves), and the output of one
 // pass of fixes (null when nothing is fixed).
@@ -1425,6 +1565,8 @@ const globals = requireDependency('globals');
 const UNICORN_GLOBALS = { ...globals.builtin, ...globals.node, ...globals.browser };
 const JS_FILES = ['js', 'jsx', 'mjs', 'cjs', 'ts', 'tsx', 'mts', 'cts', 'vue'].map(extension => `**/*.${extension}`);
 const snapshotLinter = new Linter({ configType: 'flat' });
+// The options of typescript-eslint's project service, one for all until its caches are cleared.
+let snapshotProjectService;
 function unicornSnapshotExpectation(run, test, source) {
   const name = run.name;
   const { parser: runParser, ...runLanguageOptions } = run.config.languageOptions ?? {};
@@ -1434,8 +1576,23 @@ function unicornSnapshotExpectation(run, test, source) {
   if (parserName === 'vue' || parserName === 'html' || parserName === 'svelte' || test.language) return { errors: [] };
   const languageOptions = deepMerge(deepMerge({ globals: UNICORN_GLOBALS }, runLanguageOptions), caseLanguageOptions);
   if (parserName === 'typescript') languageOptions.parser = requireDependency('@typescript-eslint/parser');
+  // The projects of its fixtures (`test/fixtures/<name>/tsconfig.json`) are from the clone.
+  if (languageOptions.parserOptions?.project) languageOptions.parserOptions = { tsconfigRootDir: realDir(UNICORN), ...languageOptions.parserOptions };
+  // The default project with the types of the DOM (UNICORN_DOM_TESTS).
+  if (languageOptions.parserOptions?.projectService) {
+    const defaultProject = UNICORN_DOM_TESTS.has(name) ? path.join(ROOT, 'tests/upstream/fixtures/lib-dom/tsconfig.json') : undefined;
+    if (defaultProject) {
+      const { projectService } = languageOptions.parserOptions;
+      languageOptions.parserOptions = { ...languageOptions.parserOptions, projectService: { defaultProject, ...projectService } };
+    }
+    // Its options are those of the first case that asks for one: another for other options
+    // (`defaultProject`, `allowDefaultProject`).
+    const projectService = JSON.stringify(languageOptions.parserOptions.projectService);
+    if (projectService !== snapshotProjectService) languageOptions.parser.clearCaches();
+    snapshotProjectService = projectService;
+  }
   // `parserOptions: {sourceType: 'script'}` of a case: its snapshot was taken with the code parsed as
-  // a script (ESLint 10.15.0 passes languageOptions.sourceType, `module` by default, over it).
+  // a script (ESLint 10.17.0 passes languageOptions.sourceType, `module` by default, over it).
   if (!caseLanguageOptions.sourceType && caseLanguageOptions.parserOptions?.sourceType) {
     languageOptions.sourceType = caseLanguageOptions.parserOptions.sourceType;
   }
@@ -1472,7 +1629,7 @@ function unicornSnapshotExpectation(run, test, source) {
 }
 
 // What the snapshot of an invalid case of eslint-plugin-regexp's tests holds, as RuleTester
-// expectations: ESLint 10.15.0 (build/upstream/plugins-new) run as SnapshotRuleTester runs it (its
+// expectations: ESLint 10.17.0 (build/upstream/plugins-new) run as SnapshotRuleTester runs it (its
 // base configuration with espree, the tester's configuration, the case's other keys as one more
 // configuration, the rule as a warning), each problem with its messageId, message, range and
 // suggestions (with the text each one leaves), and the output of Linter#verifyAndFix (null when the
@@ -1535,7 +1692,7 @@ function regexpSnapshotExpectation(run, test, index, id) {
 
 // What a case of the React plugins expects. Upstream it runs with espree, with Babel's parsers or with
 // the old parser of typescript-eslint too, and some cases are only for those (`features`): here ESLint
-// 10.15.0 lints it as the tests run it (tests/rules/upstream_eslint.mjs: typescript-eslint's parser
+// 10.17.0 lints it as the tests run it (tests/rules/upstream_eslint.mjs: typescript-eslint's parser
 // alone, in react.tsx). A code that parser rejects is not TypeScript: the case is skipped, with the
 // parser's message. When ESLint gives what the test says, the case keeps it; when it does not, the
 // case has what ESLint gives, with `expectation: "eslint"`.
@@ -1568,7 +1725,11 @@ function reactExpectation(out, source) {
   }
   const outputs = fixPasses(reactLinter, out.code, config, out.file, messages, 1);
   const ruleMessages = (tested.startsWith('@typescript-eslint/') ? typescriptPlugin.rules[tested.slice('@typescript-eslint/'.length)] : tested.includes('/') ? reactPluginsCache[source.react].rules[tested.slice(source.react.length + 1)] : requireDependency('eslint/use-at-your-own-risk').builtinRules.get(tested)).meta?.messages ?? {};
-  if (!check(out, messages, outputs, ruleMessages, false).length) return;
+  if (check(out, messages, outputs, ruleMessages, false).length) expectEslint(out, messages, outputs);
+}
+
+// The case expects what ESLint gives (its messages and the texts its passes of fixes left), and says so.
+function expectEslint(out, messages, outputs) {
   out.expectation = 'eslint';
   out.kind = messages.length ? 'invalid' : 'valid';
   delete out.errors;
@@ -1585,6 +1746,39 @@ function reactExpectation(out, source) {
     return error;
   });
   out.output = outputs[0] ?? null;
+}
+
+// What a case of unicorn's tests written for JavaScript expects in TypeScript: many rules of
+// eslint-plugin-unicorn (since v80) look at whether the file is TypeScript, and report less, more or
+// with a suggestion in place of the fix. ESLint lints it as tests/rules/upstream_eslint.mjs does
+// (typescript-eslint's parser alone, in file.ts or react.tsx). As those of the React plugins, the
+// case is skipped when that parser rejects its code, keeps what the test says when ESLint gives it,
+// and has what ESLint gives, with `expectation: "eslint"`, when it does not.
+function unicornExpectation(out, name) {
+  const { globals: caseGlobals, ...languageOptions } = out.languageOptions ?? {};
+  const config = [
+    {
+      files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
+      languageOptions: {
+        ...languageOptions,
+        globals: { ...UNICORN_GLOBALS, ...caseGlobals },
+        parser: requireDependency('@typescript-eslint/parser'),
+        parserOptions: { ecmaVersion: languageOptions.ecmaVersion ?? 'latest', sourceType: languageOptions.sourceType ?? 'module', ...out.parserOptions },
+      },
+      linterOptions: { reportUnusedDisableDirectives: 0 },
+      plugins: { unicorn: unicornPluginCache },
+      rules: { [`unicorn/${name}`]: ['error', ...(out.options ?? [])] },
+      settings: out.settings ?? {},
+    },
+  ];
+  const messages = snapshotLinter.verify(out.code, config, out.file);
+  const fatal = messages.find(m => m.fatal);
+  if (fatal) {
+    out.skip = `typescript-eslint's parser: ${fatal.message.replace(/^Parsing error: /, '')}`;
+    return;
+  }
+  const outputs = fixPasses(snapshotLinter, out.code, config, out.file, messages, 1);
+  if (check(out, messages, outputs, unicornPluginCache.rules[name].meta.messages ?? {}, false).length) expectEslint(out, messages, outputs);
 }
 
 // The cases of the React plugins that run and those that do not, by plugin.
@@ -1642,7 +1836,7 @@ const rules = process.argv.slice(2).length
       .map(file => path.dirname(file).split(path.sep).join('/'));
 const overlaid = new Set();
 let failed = false;
-// eslint-plugin-import-x v4.20.1: node runs its tests (tools/upstream/import-x-cases.mjs) in the
+// eslint-plugin-import-x v4.20.4: node runs its tests (tools/upstream/import-x-cases.mjs) in the
 // directory tests/upstream/import-x/setup.sh makes.
 const importXRules = rules.filter(rule => rule.startsWith('import-x/')).sort();
 if (importXRules.length) {
@@ -1655,7 +1849,7 @@ if (importXRules.length) {
     const totals = { cases: 0, kept: 0, own: 0, skipped: 0, repeated: 0 };
     for (const [name, { files, messages, cases, repeated }] of Object.entries(JSON.parse(output))) {
       const rule = `import-x/${name}`;
-      const head = `{"rule": ${JSON.stringify(rule)}, "upstream": "eslint-plugin-import-x v4.20.1", "files": ${JSON.stringify(files)},\n"messages": ${JSON.stringify(messages)},\n`;
+      const head = `{"rule": ${JSON.stringify(rule)}, "upstream": "eslint-plugin-import-x v4.20.4", "files": ${JSON.stringify(files)},\n"messages": ${JSON.stringify(messages)},\n`;
       fs.mkdirSync(path.join(ROOT, 'tests/rules', rule), { recursive: true });
       fs.writeFileSync(path.join(ROOT, 'tests/rules', rule, 'upstream.json'), `${head}"cases": [\n${cases.map(c => JSON.stringify(c)).join(',\n')}\n]}\n`);
       const skipped = cases.filter(c => c.skip).length;
@@ -1718,6 +1912,7 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
     const before = recorded.length;
     const tests = source === SOURCES['seyfert/'] || source.perfectionist || source.vue || source.svelte ? [] : undefined;
     globalThis.__veslintTests = tests;
+    globalThis.__veslintBeforeEach = source.perfectionist ? [] : undefined;
     globalThis.__veslintSvelteSkipped = source.svelte ? [] : undefined;
     if (source.react) {
       reactTester.loadTestFile(file, source.react, ts);
@@ -1740,6 +1935,7 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
       const start = globalThis.__veslintProjects.length;
       const lintStart = globalThis.__veslintLints.length;
       try {
+        for (const hook of globalThis.__veslintBeforeEach ?? []) if (test.name.startsWith(hook.name)) await hook.fn();
         await test.fn();
       } catch (error) {
         // perfectionist's tests of the schema read the rule, which is not loaded: they make no case.
@@ -1755,6 +1951,7 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
       }
     }
     globalThis.__veslintTests = undefined;
+    globalThis.__veslintBeforeEach = undefined;
     globalThis.__veslintProjects = undefined;
     globalThis.__veslintLints = undefined;
     // eslint-plugin-react-hooks runs its cases once per parser: one run with each case once.
@@ -1790,11 +1987,12 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
     if (source.unicorn) {
       // node's snapshots (test/snapshots/<rule>.js.snapshot, since v79): the first entry of each
       // invalid case, ` 1` (its code), is one case.
-      const snapshotFile = path.join(source.tests, 'snapshots', `${name}.js.snapshot`);
+      const snapshotFile = path.join(source.tests, 'snapshots', `${path.basename(file)}.snapshot`);
       const snapshots = fs.existsSync(snapshotFile)
         ? (fs.readFileSync(snapshotFile, 'utf8').match(/^exports\[`[^\n]* > invalid\(\d+\): [^\n]* 1`\] = `$/gmu) ?? []).length
         : 0;
-      const invalid = runs.filter(r => r.mode === 'snapshot').reduce((n, r) => n + (r.tests.invalid?.length ?? 0), 0);
+      // Two cases with the same code in the same place of two `test.snapshot` share the name.
+      const invalid = new Set(runs.filter(r => r.mode === 'snapshot').flatMap(r => (r.tests.invalid ?? []).map((c, i) => `${i} ${c.code}`))).size;
       if (snapshots !== invalid) {
         console.error(`${rule}: ${invalid} invalid snapshot cases, ${snapshots} in ${path.relative(ROOT, snapshotFile)}`);
         failed = true;
@@ -1817,8 +2015,10 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
       }
     }
     const stem =
-      source === SOURCES['seyfert/'] || source.core || source.unicorn || source.marcrock || source.svelte || source.eslintComments || source.promise
+      source === SOURCES['seyfert/'] || source.core || source.marcrock || source.svelte || source.eslintComments || source.promise
         ? name
+        : source.unicorn
+          ? path.basename(file, '.js')
         // eslint-plugin-regexp has rules named as rules of ESLint core (no-octal, no-invalid-regexp…):
         // the ids of its cases carry the plugin, so that tests/upstream/known.txt tells them apart.
         : source.regexp
@@ -1881,9 +2081,11 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
       } else if (source.react && run.name !== name) {
         console.log(`${rule}: ${stem} runs the rule as ${run.name}`);
       }
-      // indent's JSX tests (indent._jsx_.test.ts) run it under the label `jsx-indent`.
-      const jsxIndent = source.stylistic && name === 'indent' && run.name === 'jsx-indent';
-      if (!run.tested && run.rule !== ruleObject && run.name !== runName && !run.name.startsWith(`${runName} `) && !jsxIndent) {
+      // indent's JSX tests (indent._jsx_.test.ts) run it under the label `jsx-indent`, and those of
+      // jsx-self-closing-comp under the name the rule has in eslint-plugin-react.
+      const labels = { indent: 'jsx-indent', 'jsx-self-closing-comp': 'self-closing-comp' };
+      const isLabeled = source.stylistic && run.name === labels[name];
+      if (!run.tested && run.rule !== ruleObject && run.name !== runName && !run.name.startsWith(`${runName} `) && !isLabeled) {
         console.error(`${rule}: ${stem} runs ${run.name}; left out`);
         return;
       }
@@ -1978,8 +2180,9 @@ for (const rule of rules.filter(rule => !importXRules.includes(rule)).sort()) {
     for (const key of Object.keys(tally)) vueTotals[key] += tally[key];
     continue;
   }
+  const own = cases.filter(c => c.expectation === 'eslint').length;
   console.log(
-    `${rule}: ${count('valid')} valid, ${count('invalid')} invalid${skipped ? `, ${skipped} skipped` : ''}${projects.length ? `, ${projects.length} projects` : ''}`,
+    `${rule}: ${count('valid')} valid, ${count('invalid')} invalid${own ? ` (${own} with the expectation of ESLint with typescript-eslint's parser)` : ''}${skipped ? `, ${skipped} skipped` : ''}${projects.length ? `, ${projects.length} projects` : ''}`,
   );
 }
 if (svelteTotals.rules > 1) {

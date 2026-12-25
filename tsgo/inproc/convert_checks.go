@@ -1,6 +1,6 @@
 // The syntax errors typescript-estree finds in an AST that TypeScript parses without diagnostics:
 // ports of check-syntax-errors.ts, check-modifiers.ts and the errors convert.ts throws, of
-// @typescript-eslint/typescript-estree 8.72.2. tsgo/inproc/build.sh adds this file to TypeScript's
+// @typescript-eslint/typescript-estree 8.77.0. tsgo/inproc/build.sh adds this file to TypeScript's
 // internal/parser with an overlay (as veslint_convert_checks.go).
 //
 // ESLint's "Parsing error" is the first error its conversion reaches: each node is checked before
@@ -30,17 +30,32 @@ type VeslintDiagnostic struct {
 // exportTypeEquals is `export type =`, which TypeScript 6 reads as an export without its names.
 var exportTypeEquals = regexp.MustCompile(`^export\s+type\s*=`)
 
+// What TypeScript 6 takes for a `reference` directive (tripleSlashXMLCommentStartRegEx), and the
+// arguments that make it a valid one (getNamedArgRegEx), with the white space of JavaScript's `\s`.
+const pragmaSpace = `[\s\v\x{a0}\x{feff}\x{2028}\x{2029}\p{Zs}]`
+
+var referenceDirective = regexp.MustCompile(`^///` + pragmaSpace + `*<(?i:reference)` + pragmaSpace + `.*?/>`)
+var referenceArgument = regexp.MustCompile(`(?i)` + pragmaSpace + `(?:(?:types|lib|path)` + pragmaSpace + `*=` + pragmaSpace +
+	`*(?:'[^']*'|"[^"]*")|no-default-lib` + pragmaSpace + `*=` + pragmaSpace + `*(?-i:'true'|"true"))`)
+
 // syntaxErrors are the errors of `file`, the first of which is ESLint's "Parsing error": the parse
 // diagnostics in the order the parser reported them (typescript-estree throws the first, which is
 // not always the first of the text), or else the first error of the conversion to ESTree. None for a
 // file ESLint's parser takes. 7.1's "Use 'with' instead of 'assert'" (2880) for `import … assert
-// {…}` is not one of TypeScript 6 (typescript-estree's), and the AST is the same.
+// {…}` is not one of TypeScript 6 (typescript-estree's), and the AST is the same. Neither is "Invalid
+// 'reference' directive syntax" (1084) for a comment TypeScript 6 does not take for a directive
+// (`/// <reference/>`), or takes for a valid one (`/// <reference a types="b" />`).
 func syntaxErrors(file *ast.SourceFile) []VeslintDiagnostic {
 	var out []VeslintDiagnostic
 	for _, d := range file.Diagnostics() {
 		if d.Code() == 1128 {
 			if at := exportTypeEquals.FindStringIndex(file.Text()[d.Pos():]); at != nil {
 				out = append(out, VeslintDiagnostic{Code: 1005, Pos: d.Pos() + at[1] - 1, Message: "'{' expected."})
+				continue
+			}
+		}
+		if d.Code() == 1084 {
+			if comment := file.Text()[d.Pos():d.End()]; !referenceDirective.MatchString(comment) || referenceArgument.MatchString(comment) {
 				continue
 			}
 		}
@@ -180,9 +195,11 @@ func (c *syntaxChecker) children(node *ast.Node, pattern bool) bool {
 	case ast.KindSwitchStatement:
 		n := node.AsSwitchStatement()
 		return c.list(n.CaseBlock.AsCaseBlock().Clauses) || c.child(n.Expression)
-	case ast.KindCaseClause, ast.KindDefaultClause:
-		n := node.AsCaseOrDefaultClause()
+	case ast.KindCaseClause:
+		n := node.AsCaseClause()
 		return c.list(n.Statements) || c.child(n.Expression)
+	case ast.KindDefaultClause:
+		return c.list(node.AsDefaultClause().Statements)
 	case ast.KindTryStatement:
 		n := node.AsTryStatement()
 		return c.child(n.TryBlock, n.FinallyBlock, n.CatchClause)
@@ -351,7 +368,16 @@ func (c *syntaxChecker) children(node *ast.Node, pattern bool) bool {
 		return c.child(node.Type())
 	case ast.KindImportType:
 		n := node.AsImportTypeNode()
-		return c.importAttributes(n.Attributes) || c.child(n.Argument) || c.typeArguments(n.TypeArguments)
+		// The attributes are converted as the properties of an object, by their name and value: any
+		// expression is a value there.
+		if n.Attributes != nil {
+			for _, attribute := range n.Attributes.AsImportAttributes().Attributes.Nodes {
+				if c.child(attribute.Name(), attribute.AsImportAttribute().Value) {
+					return true
+				}
+			}
+		}
+		return c.child(n.Argument) || c.typeArguments(n.TypeArguments)
 	}
 	return node.ForEachChild(func(child *ast.Node) bool { return c.convert(child, false) })
 }
@@ -420,6 +446,16 @@ func (c *syntaxChecker) check(node *ast.Node, pattern bool) bool {
 			}
 			return c.throw(token, what+" cannot have an exclamation token.")
 		}
+		if node.Kind == ast.KindPropertyAssignment {
+			return pattern && c.destructuringTarget(node.Initializer(), assignmentTargetMessage)
+		}
+		if token := node.AsShorthandPropertyAssignment().EqualsToken; token != nil && !pattern {
+			return c.throw(token, "Did you mean to use a ':'? An '=' can only follow a property name when the containing object literal is part of a destructuring pattern.")
+		}
+	case ast.KindSpreadAssignment:
+		return pattern && c.destructuringTarget(node.Expression(), "The target of an object rest assignment must be a variable or a property access.")
+	case ast.KindArrayLiteralExpression:
+		return pattern && c.arrayPattern(node)
 	case ast.KindPropertyDeclaration:
 		if initializer := node.Initializer(); initializer != nil && ast.HasSyntacticModifier(node, ast.ModifierFlagsAbstract) {
 			return c.throw(initializer, "Abstract property cannot have an initializer.")
@@ -442,7 +478,9 @@ func (c *syntaxChecker) check(node *ast.Node, pattern bool) bool {
 		}
 	case ast.KindBinaryExpression:
 		n := node.AsBinaryExpression()
-		if n.OperatorToken.Kind != ast.KindInKeyword && n.Left.Kind == ast.KindPrivateIdentifier {
+		if ast.IsAssignmentOperator(n.OperatorToken.Kind) && unwrapAssignmentTarget(n.Left).Kind == ast.KindExpressionWithTypeArguments {
+			return c.throw(n.Left, assignmentTargetMessage)
+		} else if n.OperatorToken.Kind != ast.KindInKeyword && n.Left.Kind == ast.KindPrivateIdentifier {
 			return c.throw(n.Left, "Private identifiers cannot appear on the right-hand-side of an 'in' expression.")
 		} else if n.Right.Kind == ast.KindPrivateIdentifier {
 			return c.throw(n.Right, "Private identifiers are only allowed on the left-hand-side of an 'in' expression.")
@@ -523,6 +561,14 @@ func (c *syntaxChecker) check(node *ast.Node, pattern bool) bool {
 			}
 			text := strings.TrimLeft(c.file.Text()[name.Pos():name.End()], " \t\r\n\v\f\u00a0\ufeff\u2028\u2029")
 			return c.throw(name, "Method '"+text+"' cannot have an implementation because it is marked abstract.")
+		}
+		if node.Parent.Kind == ast.KindObjectLiteralExpression {
+			if pattern {
+				return c.throw(node.Name(), "Property assignment expected.")
+			}
+			if token := node.QuestionToken(); token != nil && node.Kind == ast.KindMethodDeclaration {
+				return c.throw(token, "An object member cannot be declared optional.")
+			}
 		}
 	case ast.KindObjectLiteralExpression:
 		if !pattern {
@@ -713,20 +759,68 @@ func (c *syntaxChecker) update(operator ast.Kind, operand *ast.Node) bool {
 	return false
 }
 
-func isValidAssignmentTarget(node *ast.Node) bool {
+const assignmentTargetMessage = "The left-hand side of an assignment expression must be a variable or a property access."
+
+func unwrapAssignmentTarget(node *ast.Node) *ast.Node {
 	for {
 		switch node.Kind {
-		case ast.KindIdentifier:
-			return true
-		case ast.KindPropertyAccessExpression, ast.KindElementAccessExpression:
-			return node.Flags&ast.NodeFlagsOptionalChain == 0
 		case ast.KindParenthesizedExpression, ast.KindTypeAssertionExpression, ast.KindAsExpression,
-			ast.KindSatisfiesExpression, ast.KindExpressionWithTypeArguments, ast.KindNonNullExpression:
+			ast.KindSatisfiesExpression, ast.KindNonNullExpression:
 			node = node.Expression()
 		default:
-			return false
+			return node
 		}
 	}
+}
+
+func isValidAssignmentTarget(node *ast.Node) bool {
+	target := unwrapAssignmentTarget(node)
+	switch target.Kind {
+	case ast.KindIdentifier:
+		return true
+	case ast.KindPropertyAccessExpression, ast.KindElementAccessExpression:
+		return target.Flags&ast.NodeFlagsOptionalChain == 0
+	}
+	return false
+}
+
+// arrayPattern checks the elements of an array destructuring assignment.
+func (c *syntaxChecker) arrayPattern(node *ast.Node) bool {
+	for _, element := range node.AsArrayLiteralExpression().Elements.Nodes {
+		if element.Kind == ast.KindOmittedExpression {
+			continue
+		}
+		if element.Kind != ast.KindSpreadElement {
+			if c.destructuringTarget(element, assignmentTargetMessage) {
+				return true
+			}
+			continue
+		}
+		expression := element.Expression()
+		if isDefaultValue(expression) {
+			return c.throw(expression.AsBinaryExpression().OperatorToken, "A rest element cannot have an initializer.")
+		}
+		if c.destructuringTarget(expression, assignmentTargetMessage) {
+			return true
+		}
+	}
+	return false
+}
+
+// destructuringTarget is checkDestructuringTarget: an element of an object or array destructuring
+// assignment, e.g. `b` in `({ a: b } = x)` or `[b = 1] = x`.
+func (c *syntaxChecker) destructuringTarget(node *ast.Node, message string) bool {
+	target := node
+	if isDefaultValue(node) {
+		target = node.AsBinaryExpression().Left
+	}
+	return !isValidAssignmentTarget(target) && target.Kind != ast.KindObjectLiteralExpression &&
+		target.Kind != ast.KindArrayLiteralExpression && c.throw(target, message)
+}
+
+// isDefaultValue: `b = 1` in `({ a: b = 1 } = x)` or `[b = 1] = x`.
+func isDefaultValue(node *ast.Node) bool {
+	return node.Kind == ast.KindBinaryExpression && node.AsBinaryExpression().OperatorToken.Kind == ast.KindEqualsToken
 }
 
 // moduleSpecifier is assertModuleSpecifier.

@@ -2,7 +2,7 @@ module rules
 
 import treesitter { children, named_children, node_end, node_field, node_kind, node_parent, node_start }
 
-// The tokens and comments of a file as ESLint's SourceCode has them with typescript-estree 8.72.2
+// The tokens and comments of a file as ESLint's SourceCode has them with typescript-estree 8.77.0
 // (convertTokens, convertComments), built from the tree-sitter tree on first use, and what fixers
 // do with them: the token queries of SourceCode, eslint-utils' isParenthesized, and
 // typescript-eslint's getTextWithParentheses, isStartOfExpressionStatement and
@@ -147,6 +147,8 @@ fn (mut c Checker) source_tokens(n C.vt_node) &SourceTokens {
 		c.file_tokens = build_source_tokens(root, c.src)
 		if c.is_vue() {
 			c.file_tokens = c.vue_tag_tokens(c.file_tokens, root)
+		} else if c.is_svelte() {
+			c.file_tokens = c.svelte_tag_tokens(c.file_tokens, root)
 		}
 	}
 	return c.file_tokens
@@ -346,15 +348,44 @@ fn source_tokens_visit(node C.vt_node, src string, mut out []SourceToken) bool {
 	if text[0] == `/` && text[text.len - 1] == `>` && node_kind(node) == '/>' {
 		// TypeScript allows white space and comments in it: `<a / >`.
 		out << SourceToken{start, start + 1, .punctuator, node}
+		source_tokens_comments(node, src, start + 1, end - 1, mut out)
 		out << SourceToken{end - 1, end, .punctuator, node}
 		return false
 	}
 	out << SourceToken{start, end, if source_token_is_name(node, text) {
 		.identifier
+	} else if kind == 'property_identifier' && text == 'with' && source_token_is_import_with(node) {
+		.keyword
 	} else {
 		source_token_kind(kind, text)
 	}, node}
 	return false
+}
+
+// source_tokens_comments appends the comments of a range that has nothing else but white space.
+fn source_tokens_comments(node C.vt_node, src string, start int, end int, mut out []SourceToken) {
+	mut at := start
+	for at + 1 < end {
+		if src[at] != `/` {
+			at++
+			continue
+		}
+		first := at
+		at += 2
+		if src[first + 1] == `*` {
+			for at < end && !(src[at - 1] == `/` && src[at - 2] == `*` && at - first >= 4) {
+				at++
+			}
+			out << SourceToken{first, at, .block_comment, node}
+			continue
+		}
+		// U+2028 and U+2029 end a line comment too.
+		for at < end && src[at] !in [`\n`, `\r`]
+			&& src_view(src, at, if at + 3 < end { at + 3 } else { end }) !in ['\u2028', '\u2029'] {
+			at++
+		}
+		out << SourceToken{first, at, .line_comment, node}
+	}
 }
 
 // source_token_is_name tells the reserved words TypeScript parses as an identifier: the `const`
@@ -375,6 +406,23 @@ fn source_token_is_name(leaf C.vt_node, text string) bool {
 		parent = node_parent(parent) or { return false }
 	}
 	return node_kind(parent) == 'type_query'
+}
+
+// source_token_is_import_with tells whether the key `leaf` is the `with` of the options of an import
+// type (`import('./x', { with: { type: 'json' } })`), a keyword and not a name for TypeScript.
+fn source_token_is_import_with(leaf C.vt_node) bool {
+	mut node := leaf
+	for kind in ['pair', 'object', 'arguments', 'call_expression'] {
+		node = node_parent(node) or { return false }
+		if node_kind(node) != kind {
+			return false
+		}
+	}
+	node = node_parent(node) or { return false }
+	for node_kind(node) == 'member_expression' {
+		node = node_parent(node) or { return false }
+	}
+	return node_kind(node) == 'import_type'
 }
 
 // source_tokens_template appends the tokens of a template: its text up to each `${`, the tokens of
@@ -709,14 +757,14 @@ fn is_start_of_expression_statement(n C.vt_node) bool {
 }
 
 // is_start_of_expression_statement_needing_parentheses ports
-// isStartOfExpressionStatementNeedingParentheses of typescript-eslint 8.72.2: the node starts an
+// isStartOfExpressionStatementNeedingParentheses of typescript-eslint 8.77.0: the node starts an
 // expression statement and its first token (`first`) is `{`, `class` or `function`.
 fn (mut c Checker) is_start_of_expression_statement_needing_parentheses(n C.vt_node, first SourceToken) bool {
 	return c.token_text(first) in ['{', 'class', 'function'] && is_start_of_expression_statement(n)
 }
 
 // is_start_of_arrow_function_body_needing_parentheses ports
-// isStartOfArrowFunctionBodyNeedingParentheses of typescript-eslint 8.72.2: the first token
+// isStartOfArrowFunctionBodyNeedingParentheses of typescript-eslint 8.77.0: the first token
 // (`first`) is `{`, and the node starts the body of an arrow function, with no parentheses around
 // it or around the ancestors in between, which start where it does.
 fn (mut c Checker) is_start_of_arrow_function_body_needing_parentheses(e EsNode, first SourceToken) bool {
@@ -741,7 +789,7 @@ fn (mut c Checker) is_start_of_arrow_function_body_needing_parentheses(e EsNode,
 	return false
 }
 
-// await_token_removal ports getAwaitTokenRemovalRange of typescript-eslint 8.72.2: the fix that
+// await_token_removal ports getAwaitTokenRemovalRange of typescript-eslint 8.77.0: the fix that
 // removes an `await` token and what follows it up to the next token or comment.
 fn (mut c Checker) await_token_removal(n C.vt_node, await_start int, await_end int) Fix {
 	next := c.source_tokens(n).after(await_end, true) or {

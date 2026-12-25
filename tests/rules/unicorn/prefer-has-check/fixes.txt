@@ -1,0 +1,79 @@
+tests/rules/unicorn/prefer-has-check/cases.ts:12:12	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	406	434	parameters.has(key)	end	12	15
+tests/rules/unicorn/prefer-has-check/cases.ts:13:21	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	436	464	!parameters.has(key)	end	13	24
+tests/rules/unicorn/prefer-has-check/cases.ts:14:12	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	466	498	parameters.has(key)	end	14	15
+tests/rules/unicorn/prefer-has-check/cases.ts:15:12	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	500	529	!parameters.has(key)	end	15	15
+tests/rules/unicorn/prefer-has-check/cases.ts:17:13	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	566	615	parameters.has('é😀')	end	17	16
+tests/rules/unicorn/prefer-has-check/cases.ts:18:15	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	617	648	!new Headers().has(key)	end	18	18
+tests/rules/unicorn/prefer-has-check/cases.ts:19:18	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	652	691	!new FormData().has((key, 'b'))	end	19	21
+tests/rules/unicorn/prefer-has-check/cases.ts:21:8	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	736	760	either.has(key)	end	21	11
+tests/rules/unicorn/prefer-has-check/cases.ts:25:5	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	end	25	8
+tests/rules/unicorn/prefer-has-check/cases.ts:26:5	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	911	932	own.has(key)	end	26	8
+tests/rules/unicorn/prefer-has-check/cases.ts:29:5	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	955	981	map.has(key)	end	29	8
+tests/rules/unicorn/prefer-has-check/cases.ts:30:5	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	983	1009	!map.has(key)	end	30	8
+tests/rules/unicorn/prefer-has-check/cases.ts:31:5	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1011	1031	map.has(key)	end	31	8
+tests/rules/unicorn/prefer-has-check/cases.ts:32:5	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1033	1058	!map.has(key)	end	32	8
+tests/rules/unicorn/prefer-has-check/cases.ts:34:5	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1083	1110	map.has(key)	end	34	8
+tests/rules/unicorn/prefer-has-check/cases.ts:35:19	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1112	1138	map.has(key)	end	35	22
+tests/rules/unicorn/prefer-has-check/cases.ts:36:17	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1140	1175	!map.has(key)	end	36	20
+tests/rules/unicorn/prefer-has-check/cases.ts:38:7	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1202	1230	texts.has(key)	end	38	10
+tests/rules/unicorn/prefer-has-check/cases.ts:39:7	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1232	1254	texts.has(key)	end	39	10
+tests/rules/unicorn/prefer-has-check/cases.ts:41:10	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1286	1317	nullable.has(key)	end	41	13
+tests/rules/unicorn/prefer-has-check/cases.ts:44:6	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1378	1404	weak.has({})	end	44	9
+tests/rules/unicorn/prefer-has-check/cases.ts:45:19	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1406	1446	(key ? map : map).has(key)	end	45	22
+tests/rules/unicorn/prefer-has-check/cases.ts:49:27	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1538	1586	!new Map<string, number>().has(key)	end	49	30
+tests/rules/unicorn/prefer-has-check/cases.ts:50:22	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1588	1631	!new Map([[key, {}]]).has(key)	end	50	25
+tests/rules/unicorn/prefer-has-check/cases.ts:52:49	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1697	1767	!new Map<string, number>(Object.entries({a: 1})).has(key)	end	52	52
+tests/rules/unicorn/prefer-has-check/cases.ts:56:9	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1836	1839	has	end	56	12
+tests/rules/unicorn/prefer-has-check/cases.ts:57:11	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1859	1862	has	end	57	14
+tests/rules/unicorn/prefer-has-check/cases.ts:59:17	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1910	1913	has	end	59	20
+tests/rules/unicorn/prefer-has-check/cases.ts:60:30	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1959	1962	has	end	60	33
+tests/rules/unicorn/prefer-has-check/cases.ts:61:24	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	1992	1995	has	end	61	27
+tests/rules/unicorn/prefer-has-check/cases.ts:62:26	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	2026	2029	has	end	62	29
+tests/rules/unicorn/prefer-has-check/cases.ts:63:13	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	2055	2058	has	end	63	16
+tests/rules/unicorn/prefer-has-check/cases.ts:66:27	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	2166	2169	has	end	66	30
+tests/rules/unicorn/prefer-has-check/cases.ts:68:27	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	2243	2246	has	end	68	30
+tests/rules/unicorn/prefer-has-check/cases.ts:73:11	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	2359	2362	has	end	73	14
+tests/rules/unicorn/prefer-has-check/cases.ts:77:13	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	2505	2508	has	end	77	16
+tests/rules/unicorn/prefer-has-check/cases.ts:81:13	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	2638	2641	has	end	81	16
+tests/rules/unicorn/prefer-has-check/cases.ts:85:13	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	2778	2781	has	end	85	16
+tests/rules/unicorn/prefer-has-check/cases.ts:87:11	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	2841	2844	has	end	87	14
+tests/rules/unicorn/prefer-has-check/cases.ts:90:10	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	2926	2957	booleans.has(key)	end	90	13
+tests/rules/unicorn/prefer-has-check/cases.ts:92:18	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	3033	3036	has	end	92	21
+tests/rules/unicorn/prefer-has-check/cases.ts:95:7	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	3109	3137	dates.has(key)	end	95	10
+tests/rules/unicorn/prefer-has-check/cases.ts:97:12	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	3190	3193	has	end	97	15
+tests/rules/unicorn/prefer-has-check/cases.ts:103:8	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	3391	3420	nevers.has(key)	end	103	11
+tests/rules/unicorn/prefer-has-check/cases.ts:109:8	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	3594	3623	colors.has(key)	end	109	11
+tests/rules/unicorn/prefer-has-check/cases.ts:112:11	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	3706	3709	has	end	112	14
+tests/rules/unicorn/prefer-has-check/cases.ts:114:17	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	3815	3818	has	end	114	20
+tests/rules/unicorn/prefer-has-check/cases.ts:116:20	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	3921	3924	has	end	116	23
+tests/rules/unicorn/prefer-has-check/cases.ts:118:19	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	3999	4039	unionOrUndefined!.has(key)	end	118	22
+tests/rules/unicorn/prefer-has-check/cases.ts:120:13	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	4115	4118	has	end	120	16
+tests/rules/unicorn/prefer-has-check/cases.ts:130:4	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	4533	4557	b.has(key)	end	130	7
+tests/rules/unicorn/prefer-has-check/cases.ts:131:8	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	4566	4569	has	end	131	11
+tests/rules/unicorn/prefer-has-check/cases.ts:133:4	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	4607	4631	e.has(key)	end	133	7
+tests/rules/unicorn/prefer-has-check/cases.ts:134:8	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	4640	4643	has	end	134	11
+tests/rules/unicorn/prefer-has-check/cases.ts:136:8	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	4687	4690	has	end	136	11
+tests/rules/unicorn/prefer-has-check/cases.ts:147:14	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	4945	4973	(map).has(key)	end	147	17
+tests/rules/unicorn/prefer-has-check/cases.ts:150:14	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	5005	5031	!map.has(key)	end	150	17
+tests/rules/unicorn/prefer-has-check/cases.ts:152:12	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	5043	5069	!map.has(key)	end	152	15
+tests/rules/unicorn/prefer-has-check/cases.ts:154:23	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	5076	5106	;(parameters).has(key)	end	154	26
+tests/rules/unicorn/prefer-has-check/cases.ts:156:21	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	5111	5139	!(map).has(key)	end	156	24
+tests/rules/unicorn/prefer-has-check/cases.ts:157:5	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	end	157	8
+tests/rules/unicorn/prefer-has-check/cases.ts:158:9	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	5184	5187	has	end	158	12
+tests/rules/unicorn/prefer-has-check/cases.ts:159:5	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	5205	5266	map.has(map.get(key) !== undefined ? 'a' : 'b')	end	159	8
+tests/rules/unicorn/prefer-has-check/cases.ts:159:13	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	5213	5239	map.has(key)	end	159	16
+tests/rules/unicorn/prefer-has-check/cases.ts:160:10	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	5273	5299	map.has(key)	end	160	13
+tests/rules/unicorn/prefer-has-check/cases.ts:161:5	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	5317	5343	map.has(key)	end	161	8
+tests/rules/unicorn/prefer-has-check/cases.ts:162:6	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	5355	5381	map.has(key)	end	162	9
+tests/rules/unicorn/prefer-has-check/svelte/cases.svelte:3:29	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	104	133	shared.has('a')	end	3	32
+tests/rules/unicorn/prefer-has-check/svelte/cases.svelte:8:30	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	231	259	!parameters.has('a')	end	8	33
+tests/rules/unicorn/prefer-has-check/svelte/cases.svelte:10:13	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	318	321	has	end	10	16
+tests/rules/unicorn/prefer-has-check/svelte/cases.svelte:13:29	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	359	387	parameters.has('ñ')	end	13	32
+tests/rules/unicorn/prefer-has-check/svelte/cases.svelte:13:59	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	393	416	!shared.has('b')	end	13	62
+tests/rules/unicorn/prefer-has-check/svelte/cases.svelte:14:12	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	433	436	has	end	14	15
+tests/rules/unicorn/prefer-has-check/svelte/cases.svelte:14:38	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	453	481	lists.has('b')	end	14	41
+tests/rules/unicorn/prefer-has-check/svelte/cases.svelte:15:24	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	506	540	!lists.has(String(x))	end	15	27
+tests/rules/unicorn/prefer-has-check/vue/cases.vue:3:27	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	93	122	shared.has('a')	end	3	30
+tests/rules/unicorn/prefer-has-check/vue/cases.vue:7:28	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	221	249	!parameters.has('a')	end	7	31
+tests/rules/unicorn/prefer-has-check/vue/cases.vue:9:11	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	304	307	has	end	9	14
+tests/rules/unicorn/prefer-has-check/vue/cases.vue:10:22	unicorn/prefer-has-check	prefer-has-check	Prefer `.has(…)` when checking existence.	fix	331	354	!shared.has('b')	end	10	25

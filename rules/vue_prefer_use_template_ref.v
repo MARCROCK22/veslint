@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/prefer-use-template-ref` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/prefer-use-template-ref` rule of eslint-plugin-vue 10.14.0 (no options): a
 // `ref="name"` of the template whose name is a variable of the script initialized with `ref(…)` or
 // `shallowRef(…)` (the first declarator of a declaration in the body of `<script setup>`'s Program
 // or of a component's `setup` function), reported at that call.

@@ -4,7 +4,7 @@ import estree
 import time
 import x.json2
 
-// Port of the `@stylistic/arrow-parens` rule of @stylistic/eslint-plugin 6.0.1, with its options
+// Port of the `@stylistic/arrow-parens` rule of @stylistic/eslint-plugin 6.1.1, with its options
 // (`"always"`, the default, or `"as-needed"` with `requireForBlockBody`) and its fixes: the
 // parentheses around the single parameter of an arrow function.
 
@@ -37,7 +37,8 @@ fn (mut c Checker) lint_stylistic_arrow_parens(root C.vt_node, abs_path string, 
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
 	for step in t.steps() {
-		if step.leave || t.typ(step.node) != .arrow_function_expression {
+		if step.leave || t.typ(step.node) != .arrow_function_expression
+			|| c.svelte_wrapper_function(t, step.node) {
 			continue
 		}
 		params := t.list(step.node, .params) or { continue }
@@ -71,8 +72,7 @@ fn (c &Checker) sap_check(t &estree.EsTree, tokens &SourceTokens, node int, para
 	param_start := t.nodes[param].start
 	param_end := t.nodes[param].end
 	if should_have_parens && !has_parens {
-		has_fix, fix := c.merge_fixes([fix_insert_at(param_start, '('),
-			fix_insert_at(param_end, ')')])!
+		has_fix, fix := c.merge_fixes([fix_insert_at(param_start, '('), fix_insert_at(param_end, ')')])!
 		findings << Finding{
 			stmt:       c.position_range(param_start, param_end)
 			message_id: if options.require_for_block_body {

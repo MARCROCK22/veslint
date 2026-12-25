@@ -3,7 +3,7 @@ module rules
 import estree
 import treesitter { named_children, node_field, node_kind, node_parent }
 
-// The component detection of eslint-plugin-vue 10.12.1's lib/utils/index.ts, for the script
+// The component detection of eslint-plugin-vue 10.14.0's lib/utils/index.ts, for the script
 // rules (executeOnVue, executeOnVueComponent, executeOnVueInstance, executeOnCallVueComponent,
 // defineVueVisitor, getVueObjectType, getVueComponentDefinitionType, isSFCObject…) and the AST
 // helpers they use (findProperty, getStaticPropertyName, getStringLiteralValue,
@@ -82,10 +82,14 @@ fn (mut c Checker) vue_script(root C.vt_node, abs_path string) ?&VueScript {
 	return &c.vue_script_info
 }
 
-// vue_context_filename is context.filename: the rules get the path of a .vue file's twin
-// (vue_file.v), whose name is the .vue's with vue_twin_suffix after it.
+// vue_context_filename is context.filename: the rules get the path of the twin of a .vue or .svelte
+// file (vue_file.v), whose name is the file's with vue_twin_suffix after it.
 fn (c &Checker) vue_context_filename(abs_path string) string {
-	return if c.is_vue() { abs_path.trim_string_right(vue_twin_suffix) } else { abs_path }
+	return if c.is_vue() || c.is_svelte() {
+		abs_path.trim_string_right(vue_twin_suffix)
+	} else {
+		abs_path
+	}
 }
 
 // vue_build_script_setup ports getScriptSetupElement: of two top-level <script> elements the one

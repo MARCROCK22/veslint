@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `import-x/newline-after-import` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/newline-after-import` rule of eslint-plugin-import-x 4.20.4, with its options.
 
 const ix_newline_after_import_messages = {
 	'newline': 'Expected {{count}} empty line{{lineSuffix}} after {{type}} statement not followed by another {{type}}.'
