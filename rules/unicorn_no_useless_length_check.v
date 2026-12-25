@@ -320,7 +320,7 @@ fn (mut c Checker) unulc_for_of(mut ctx UnCtx, node int) ?Finding {
 	start_line, _ := t.line_column(t.nodes[loop].start)
 	end_line, _ := t.line_column(t.nodes[loop].end)
 	can_unindent := start_line == end_line
-		|| (c.unulc_starts_at_line_indent(t, node) && c.unulc_starts_at_line_indent(t, loop))
+		|| (c.un_starts_at_line_indent(t, node) && c.un_starts_at_line_indent(t, loop))
 	if can_unindent && !un_has_multiline_token(t, tokens, loop)
 		&& !un_would_remove_comments(tokens, t.nodes[node].start, t.nodes[node].end, [
 			un_range(t, loop),
@@ -333,11 +333,4 @@ fn (mut c Checker) unulc_for_of(mut ctx UnCtx, node int) ?Finding {
 		}
 	}
 	return finding
-}
-
-// unulc_starts_at_line_indent ports startsAtLineIndent: only white space before the node on its
-// line.
-fn (c &Checker) unulc_starts_at_line_indent(t &estree.EsTree, node int) bool {
-	start := t.nodes[node].start
-	return un_line_start(c.src, start) + c.un_indent_string(t, node).len == start
 }

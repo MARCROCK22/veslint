@@ -147,7 +147,7 @@ fs.writeFileSync(
   path.join(root, 'browserslist/data.v'),
   [
     'module browserslist\n',
-    `// ${generated}: do not edit. The data of ${version('browserslist')},\n// from ${['caniuse-lite', 'electron-to-chromium', 'node-releases', 'baseline-browser-mapping'].map(version).join(',\n// ')}.\n`,
+    `// ${generated}: do not edit. The data of ${version('browserslist')},\n// from ${['caniuse-lite', 'electron-to-chromium', 'node-releases', 'baseline-browser-mapping'].map(version).join(',\n// ')}.\n// The data of caniuse-lite is that of https://caniuse.com, under the license CC BY 4.0.\n`,
     constant('The Firefox ESR.', 'firefox_esr', browserslist.versionAliases.firefox.esr),
     constant('The versions of Node.js, from the oldest.', 'node_versions', browserslist.nodeVersions.join(' ')),
     constant('The major versions of Node.js with the days their support starts and ends.', 'node_schedule', Object.entries(schedule).map(([name, { start, end }]) => {
