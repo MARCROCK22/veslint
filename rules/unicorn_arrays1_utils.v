@@ -45,6 +45,15 @@ fn (mut c Checker) unarrays1_declarator(ctx &UnCtx, def ScopeDefinition) int {
 	return node
 }
 
+// unarrays1_is_in_block: `node.parent` is a Program or a BlockStatement. The statements of a `<script>`
+// of a .svelte file have a SvelteScriptElement as parent, and the blocks veslint wraps the code of
+// its template in are not in ESLint's tree.
+fn (c &Checker) unarrays1_is_in_block(t &estree.EsTree, node int) bool {
+	parent := t.nodes[node].parent
+	return (un_is_type(t, parent, .program) && !c.is_svelte())
+		|| (un_is_type(t, parent, .block_statement) && !c.svelte_wrapper_es_statement(t, parent))
+}
+
 // unarrays1_is_word_byte: the byte is one of \w.
 fn unarrays1_is_word_byte(b u8) bool {
 	return b.is_letter() || b.is_digit() || b == `_`

@@ -66,7 +66,7 @@ fn (mut c Checker) lint_unicorn_no_array_sort_for_min_max(root C.vt_node, abs_pa
 		findings << c.unasmm_problem(ctx, node, source, first)
 	}
 	stats.eval_ms += ms(sw.elapsed())
-	return findings
+	return undom_outer_first(findings)
 }
 
 // unasmm_sorts_ascending ports getSortDirection: `(a, b) => a - b` is ascending, `(a, b) => b - a`

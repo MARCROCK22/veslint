@@ -97,9 +97,8 @@ fn (mut c Checker) ununs_fix(t &estree.EsTree, tokens &SourceTokens, call int, r
 	object := unarrays1_object(t, call)
 	if replacement.message_id == 'no-op' {
 		statement := t.nodes[call].parent
-		parent := t.nodes[statement].parent
 		// isRemovableStatement
-		if !(un_is_type(t, parent, .program) || un_is_type(t, parent, .block_statement))
+		if !c.unarrays1_is_in_block(t, statement)
 			|| ununs_has_comments_inside(t, tokens, statement)
 			|| un_last_trailing_comment_on_same_line(t, tokens, t.nodes[statement].end) != none
 			|| un_has_side_effect(t, object)

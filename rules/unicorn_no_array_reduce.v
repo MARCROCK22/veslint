@@ -170,7 +170,7 @@ struct UnaredNames {
 
 // unared_is_single_declarator_initializer ports isSingleDeclaratorVariableInitializer: the call is
 // the value of `const name = …;` in a block or the program.
-fn unared_is_single_declarator_initializer(t &estree.EsTree, call int) bool {
+fn (c &Checker) unared_is_single_declarator_initializer(t &estree.EsTree, call int) bool {
 	declarator := t.nodes[call].parent
 	if !un_is_type(t, declarator, .variable_declarator)
 		|| t.node(declarator, .init) or { -1 } != call
@@ -183,8 +183,7 @@ fn unared_is_single_declarator_initializer(t &estree.EsTree, call int) bool {
 		|| (t.list(declaration, .declarations) or { []int{} }).len != 1 {
 		return false
 	}
-	parent := t.nodes[declaration].parent
-	return un_is_type(t, parent, .program) || un_is_type(t, parent, .block_statement)
+	return c.unarrays1_is_in_block(t, declaration)
 }
 
 // unared_fix ports getFix.
@@ -192,7 +191,7 @@ fn (mut c Checker) unared_fix(mut ctx UnCtx, call int) ?Fix {
 	t := ctx.t
 	if unarrays1_name(t, unarrays1_property(t, call)) != 'reduce' || unarrays1_flag(t, call, .optional)
 		|| unarrays1_flag(t, t.node(call, .callee)?, .optional)
-		|| !unared_is_single_declarator_initializer(t, call) {
+		|| !c.unared_is_single_declarator_initializer(t, call) {
 		return none
 	}
 	declaration := t.nodes[t.nodes[call].parent].parent

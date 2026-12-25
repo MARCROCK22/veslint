@@ -359,23 +359,21 @@ fn (c &Checker) un_indent_string(t &estree.EsTree, node int) string {
 	return before[i..].string()
 }
 
-// Words getAvailableVariableName never gives: Babel's keywords, its reserved words in strict code
-// and in a module (`await`, `enum`, `eval`, `arguments`), and TypeScript's reserved words.
+// Words getAvailableVariableName never gives: those of identifier-regex (the keywords, the reserved
+// words of strict code and of a module, and the global properties), and TypeScript's reserved words.
 const un_reserved_names = ['break', 'case', 'catch', 'continue', 'debugger', 'default', 'do', 'else',
 	'finally', 'for', 'function', 'if', 'return', 'switch', 'throw', 'try', 'var', 'const', 'while',
 	'with', 'new', 'this', 'super', 'class', 'extends', 'export', 'import', 'null', 'true', 'false',
 	'in', 'instanceof', 'typeof', 'void', 'delete', 'implements', 'interface', 'let', 'package',
 	'private', 'protected', 'public', 'static', 'yield', 'await', 'enum', 'eval', 'arguments',
 	'as', 'any', 'boolean', 'constructor', 'declare', 'get', 'module', 'require', 'number', 'set',
-	'string', 'symbol', 'type', 'from', 'of']
+	'string', 'symbol', 'type', 'from', 'of', 'globalThis', 'Infinity', 'NaN', 'undefined']
 
-// un_valid_identifier ports isValidIdentifier of get-available-variable-name.js for an ASCII name
-// (the names veslint's rules generate).
+// un_valid_identifier ports isValidIdentifier of get-available-variable-name.js.
 fn un_valid_identifier(name string) bool {
-	if name == '' || name in un_reserved_names || name[0].is_digit() {
-		return false
-	}
-	return name.bytes().all(it.is_letter() || it.is_digit() || it in [`_`, `$`])
+	runes := name.runes()
+	return runes.len > 0 && name !in un_reserved_names && un_is_id_start_rune(runes[0])
+		&& runes.all(un_is_id_part_rune(it))
 }
 
 // un_scopes ports getScopes: the scope and all the scopes inside it, depth first.
