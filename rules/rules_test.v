@@ -3972,11 +3972,20 @@ fn test_css_options() {
 	plain, reason := read('{"tolerant": true}')!
 	assert plain.tolerant && plain.plugin == 'css' && reason == ''
 	for text, problem in {
-		'{"customSyntax": {"properties": {"a": "<length>", "b": null}, "units": {"length": ["zz"]}}}':            ''
-		'{"customSyntax": {"atrules": {"x": {"prelude": "<ident>", "descriptors": {"d": "a | b"}}, "y": null}}}': ''
-		'{"customSyntax": {"properties": {"a": true}}}':                                                          'customSyntax.properties.a is a function'
-		'{"customSyntax": {"types": {"a": {"type": "Type"}}}}':                                                   'customSyntax.types.a is not a text'
-		'{"customSyntax": {"atrule": {"x": {"parse": {"prelude": true, "block": null}}}}}':                       'customSyntax.atrule.x.parse.prelude is a function'
+		'{"customSyntax": {"properties": {"a": "<length>", "b": null}, "units": {"length": ["zz"]}}}':                                                                                                 ''
+		'{"customSyntax": {"atrules": {"x": {"prelude": "<ident>", "descriptors": {"d": "a | b"}}, "y": null}}}':                                                                                      ''
+		'{"customSyntax": {"properties": {"a": true}}}':                                                                                                                                               'customSyntax.properties.a is a function'
+		'{"customSyntax": {"types": {"a": {"type": "Type"}}}}':                                                                                                                                        'customSyntax.types.a is not a text'
+		'{"customSyntax": {"atrule": {"x": {"parse": {"prelude": true, "block": null}}}}}':                                                                                                            'customSyntax.atrule.x.parse.prelude is a function'
+		'{"customSyntax": {"atrule": {"x": {"parse": {"prelude": null}}}}}':                                                                                                                           'customSyntax.atrule.x.parse has no function'
+		'{"customSyntax": {"atrule": {"x": {}}, "parseContext": {"default": "StyleSheet", "other": "Value"}}}':                                                                                        ''
+		'{"customSyntax": {"parseContext": {"default": "Value"}}}':                                                                                                                                    'customSyntax.parseContext.default is Value'
+		// The ones of tailwind-csstree, in their places and with the nodes they make.
+		'{"customSyntax": {"types": {"tw-utility-name": {"function": "tailwind-csstree"}}, "atrule": {"theme": {"parse": {"block": {"function": "tailwind-csstree"}}}}}}':                             ''
+		'{"customSyntax": {"atrule": {"x": {"parse": {"block": {"function": "tailwind-csstree"}}}}}}':                                                                                                 'customSyntax.atrule.x.parse.block is a function'
+		'{"customSyntax": {"types": {"x": {"function": "tailwind-csstree"}}}}':                                                                                                                        'customSyntax.types.x is a function'
+		'{"customSyntax": {"scope": {"Value": {"theme": {"function": "tailwind-csstree"}}}}}':                                                                                                         "customSyntax.node has no 'TailwindThemeKey'"
+		'{"customSyntax": {"scope": {"Value": {"theme": {"function": "tailwind-csstree"}}}, "node": {"TailwindThemeKey": {"parse": {"function": "tailwind-csstree"}, "structure": {"name": true}}}}}': ''
 	} {
 		_, found := read(text)!
 		assert found == problem, text

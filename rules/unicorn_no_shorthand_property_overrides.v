@@ -128,7 +128,7 @@ fn (mut f CssFile) uncss_no_shorthand_property_overrides() {
 			}
 			property := unweb_js_lower(declaration.name)
 			prefix := unweb_vendor_prefix(property)
-			important := declaration.important
+			important := declaration.important || declaration.extra != '' // `!ie` too
 			before := declared[property] or { UncssDeclared{} }
 			if important || !before.important {
 				declared[property] = UncssDeclared{declaration.name, important}

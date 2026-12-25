@@ -1,0 +1,9 @@
+a { @apply !flex!; }
+a { @apply ! flex; }
+a { @apply flex!mt-2; }
+a { @apply hover:; }
+a { color: theme(); margin: theme(spacing.); }
+@import "a" source(b c) prefix("d");
+@custom-variant (a);
+@media screen(1px 2px) { }
+@theme { --x-* 1; }

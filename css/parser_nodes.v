@@ -317,6 +317,9 @@ fn (mut p Parser) function(grammar Grammar) !&Node {
 			children << p.operator()
 			children << p.raw(.exclamation_or_semicolon, false)
 		}
+	} else if grammar == .value && p.tailwind.has(.theme) && name.len == 5
+		&& cmp_str(name, 0, 5, 'theme') {
+		children = p.tailwind_theme()!
 	} else {
 		children = p.read_sequence(grammar)!
 	}
@@ -1165,6 +1168,9 @@ fn (mut p Parser) feature_function(kind string) !Maybe {
 		'container' {
 			lowered == 'style'
 		}
+		'media' {
+			lowered == 'screen' && p.tailwind.has(.screen)
+		}
 		else {
 			false
 		}
@@ -1365,15 +1371,19 @@ fn (mut p Parser) container_prelude() ![]&Node {
 
 fn (mut p Parser) atrule_prelude(name string) !&Node {
 	p.skip_sc()
-	children := match name {
-		'container' { p.container_prelude()! }
-		'import' { p.import_prelude()! }
-		'layer' { [p.layer_list()!] }
-		'media' { [p.media_query_list()!] }
-		'nest', 'page' { [p.selector_list()!] }
-		'scope' { [p.scope()!] }
-		'supports' { [p.condition('supports')!] }
-		else { p.read_sequence(.atrule_prelude)! }
+	children := if p.has_tailwind_prelude(name) {
+		p.tailwind_prelude(name)!
+	} else {
+		match name {
+			'container' { p.container_prelude()! }
+			'import' { p.import_prelude()! }
+			'layer' { [p.layer_list()!] }
+			'media' { [p.media_query_list()!] }
+			'nest', 'page' { [p.selector_list()!] }
+			'scope' { [p.scope()!] }
+			'supports' { [p.condition('supports')!] }
+			else { p.read_sequence(.atrule_prelude)! }
+		}
 	}
 	p.skip_sc()
 	if !p.eof && p.typ != .left_curly && p.typ != .semicolon {
@@ -1427,7 +1437,11 @@ fn (mut p Parser) atrule(is_declaration bool, nested_rules bool) !&Node {
 				p.block(is_declaration, nested_rules)!
 			}
 			else {
-				p.block(is_declaration || p.has_declarations(), nested_rules)!
+				if p.has_tailwind_block(lowered) {
+					p.tailwind_block(lowered)!
+				} else {
+					p.block(is_declaration || p.has_declarations(), nested_rules)!
+				}
 			}
 		}
 	}
@@ -1558,6 +1572,10 @@ fn (mut p Parser) read_property() !string {
 	} else {
 		p.eat(.ident)!
 	}
+	if p.tailwind.has(.declaration) && p.is_delim(`*`) && p.to_cursor(start).starts_with('--')
+		&& p.lookup_type_non_sc(1) == .colon {
+		p.next() // `--color-*`
+	}
 	return p.to_cursor(start)
 }
 
@@ -1593,7 +1611,7 @@ fn (mut p Parser) declaration() !&Node {
 		p.skip_sc()
 		important := cmp_str(p.source, p.start, p.end, 'important')
 		text := p.consume(.ident)!
-		if important {
+		if important && (text == 'important' || !p.tailwind.has(.declaration)) {
 			node.important = true
 		} else {
 			node.extra = text

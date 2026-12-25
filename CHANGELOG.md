@@ -4,7 +4,7 @@ Each version is a release on GitHub with the veslint binaries (Linux arm64 and x
 
 ## 0.55.0
 
-**Most of the known differences with ESLint are gone.** There are no new rules: the ones veslint has give now what ESLint gives in cases that the "Limits" of the README, or the lists of the comparisons, left out (#77). A project can get problems it did not get from veslint before: the ones ESLint reports.
+**Most of the known differences with ESLint are gone.** There is one new rule, 1,540 in all: the ones veslint had give now what ESLint gives in cases that the "Limits" of the README, or the lists of the comparisons, left out (#77). A project can get problems it did not get from veslint before: the ones ESLint reports.
 
 - **Vue:**
   - `vue/no-restricted-syntax`, `no-restricted-syntax` and the `ignores` of `vue/html-indent` take selectors of any node of a template (`VElement`, `VAttribute`, `VText`…).
@@ -32,6 +32,17 @@ Each version is a release on GitHub with the veslint binaries (Linux arm64 and x
   - The comments that configure rules read `undefined`, dates between `#` and a quoted `"__proto__"` as ESLint does.
   - The cache of resolved configurations sees the new files of the directories a configuration lists, the modules it looked for and were not there, and the new `tsconfig.json` files of a glob. It does not keep a configuration that runs a command or asks for the date or a random number. `VESLINT_CONFIG_CACHE=0` is no longer needed for those.
   - The patterns of `allowDefaultProject` are the ones of the first configuration with the project service, and a `jsconfig.json` is a project.
+- **CSS:**
+  - A file that the configuration gives `language: "css/css"` is linted as CSS whatever its name (`.pcss`, `.postcss`, `.scss` with `tolerant`…), given by name or found in a directory, also with `--fix`, `--rule`, a JSON configuration and `--server`. The extension for VS Code does it for `.css`, `.pcss`, `.postcss`, `.scss` and `.less`.
+  - Stylesheets with the `customSyntax` of tailwind-csstree (`tailwind3`, `tailwind4`) are linted, with the parsers of its version 0.4.4.
+  - New rule: `@eslint-community/eslint-comments/no-unused-disable`. As with ESLint 10, it reports nothing.
+  - `unicorn/no-shorthand-property-overrides` takes `!ie`, or any other `!word`, for an important declaration, as the rule does.
+  - About 20 % less time on 300 published stylesheets.
+- **Languages and Unicode:**
+  - `eslint-plugin-perfectionist` (`locales`) and `react/jsx-sort-props` (`locale`): the names are sorted in the order of any locale, with its fallbacks and Unicode extensions (`['xx', 'de-u-co-phonebk']`, `kn`, `kf`), as `localeCompare` does in Node 24. An invalid locale stops the run with ESLint's error. The constants that rules evaluate have `localeCompare` with locales too.
+  - The rules that read URLs (`unicorn/prefer-https`, `unicorn/relative-url-style`, `unicorn/no-url-in-search-params`…) read domains outside ASCII and `xn--` domains as Node does (UTS #46).
+  - Letter case, identifiers and halves of a surrogate pair follow JavaScript in every rule: the names of the groups of `unicorn/prefer-string-replace-all` and the `alphabet` of perfectionist, among others.
+  - `unicorn/consistent-compound-words` takes a fifth of the time on small CSS files, and two thirds on TypeScript.
 - **Constants and regular expressions:**
   - The rules that evaluate constants (`prefer-find`, `only-throw-error`, `prefer-includes`…) evaluate also `Date`, `Date.parse` and `Date.UTC`, in the time zone of the machine; symbol keys, the prototype objects and the properties of builtin functions; and the builtin functions that others call (`[x].some(JSON.stringify)`).
   - BigInts and strings can be as large as V8's, and expressions thousands of levels deep. Constants that use other constants many times no longer take minutes.
@@ -41,6 +52,7 @@ Each version is a release on GitHub with the veslint binaries (Linux arm64 and x
   - `no-useless-constructor`: the report of a constructor with type parameters ends after them.
   - `no-unused-vars`: the default value of a rest parameter (an error) no longer counts as an assignment or a use.
   - `--server` no longer fails on a later request after it has read a temporary program.
+  - `bun` gets the script that resolves an `eslint.config.*` through its standard input, not as an argument.
 
 ## 0.54.0
 

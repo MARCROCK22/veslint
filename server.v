@@ -431,8 +431,8 @@ fn (mut s Server) handle(item ServerRequest) ServerAnswer {
 		}
 	}
 	for path, text in texts {
-		// TypeScript does not read a .css file.
-		if !rules.is_css_path(path) {
+		// TypeScript does not read a style sheet.
+		if os.file_ext(path).to_lower() !in style_extensions {
 			s.set_served(path, text)
 		}
 	}
@@ -491,15 +491,6 @@ fn (mut s Server) set_served(path string, text string) {
 // lint lints `files` (as they are given) and answers what the command line would print; `texts`
 // are the unsaved texts of the request, by absolute path, already served.
 fn (mut s Server) lint(id i64, config string, project string, files []string, texts map[string]string, fixes bool) ServerAnswer {
-	for path in files {
-		if !is_typescript_path(path) && !rules.is_css_path(path) {
-			return ServerAnswer{
-				id:     id
-				code:   2
-				stderr: 'veslint: ${path}: ${only_typescript}\n'
-			}
-		}
-	}
 	phase := time.new_stopwatch()
 	loaded := load_config_for(config, files, mut s.config_memo) or {
 		return ServerAnswer{
@@ -591,7 +582,7 @@ fn (mut s Server) lint_loaded(id i64, config string, loaded LoadedConfig, projec
 		if abs_path in loaded.unlinted {
 			continue
 		}
-		css := rules.is_css_path(path)
+		css := loaded.is_css(abs_path)
 		mut src := ''
 		mut has_bom := false
 		if text := texts[abs_path] {
@@ -1224,13 +1215,16 @@ fn (mut s Server) snapshot_for(tsconfigs []string, lazy bool) ! {
 // source_extensions are those of the files whose text a tsconfig.json does not read: what it reads
 // is JSON (itself and the files it extends) and the names of the files in its directories.
 const source_extensions = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs', '.vue',
-	'.svelte', '.css']
+	'.svelte']
+
+// style_extensions are those of the style sheets, which TypeScript does not read.
+const style_extensions = ['.css', '.pcss', '.postcss', '.scss', '.sass', '.less', '.sss', '.styl']
 
 // only_sources_changed: the changes are only of the text of source files (none created, deleted
 // or reset), which leave the parsed tsconfig files as they are.
 fn only_sources_changed(changes tsgo.FileChangeSet) bool {
 	return changes.created.len == 0 && changes.deleted.len == 0 && !changes.invalidate_all
-		&& changes.changed.all(os.file_ext(it).to_lower() in source_extensions)
+		&& changes.changed.map(os.file_ext(it).to_lower()).all(it in source_extensions || it in style_extensions)
 }
 
 // include_twins runs include_twins (vue_files.v) for the twins tsgo has not been looked at for:

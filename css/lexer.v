@@ -1,6 +1,7 @@
 module css
 
 import jsregexp
+import strings
 
 // The lexer of css-tree (lib/lexer/Lexer.js): it checks the value of a property, the prelude of an
 // at-rule or the value of a descriptor against its definition. The definitions are those of
@@ -18,6 +19,7 @@ mut:
 	def       &Def = unsafe { nil }
 	graph     int  = -1
 	reference int  = -1 // the graph when another definition names it
+	expected  string // the text of `def`, once a mismatch tells it
 }
 
 // AtruleSyntax is what is known of an at-rule; the prelude is empty when it takes none.
@@ -38,12 +40,18 @@ mut:
 	units       map[string][]string
 	types       map[string]string
 	properties  map[string]string
-	atrules     map[string]AtruleSyntax
+	functions   map[string]bool // the types that are functions of tailwind-csstree
+	atrules     map[string]&AtruleSyntax
 	has_generic bool = true
 	graph       []&GraphNode
 	built       map[string]&Definition // by a letter for the kind and the name
-	matcher     Matcher
-	locator     &Locator = unsafe { nil }
+	// What match_property found for each name of a property as it is written, and the definition of the
+	// CSS-wide keywords.
+	by_name   map[string]&Definition
+	wide      &Definition = unsafe { nil }
+	generator Generator
+	matcher   Matcher
+	locator   &Locator = unsafe { nil }
 }
 
 // CustomSyntax is the data of `languageOptions.customSyntax`. A null definition is an empty text, and
@@ -56,6 +64,9 @@ pub mut:
 	units         map[string][]string
 	wide_keywords []string
 	generic       bool = true
+	// The functions of tailwind-csstree it has (add_tailwind): the parsers, and the types by their names.
+	tailwind  Tailwind
+	functions map[string]bool
 }
 
 // append_or_set is the definition a custom one leaves: `| x` adds to the one there is.
@@ -82,7 +93,7 @@ pub fn new_lexer(custom ?CustomSyntax) &Lexer {
 	load_table(css_table_types, mut l.types)
 	load_table(css_table_properties, mut l.properties)
 	mut name := ''
-	mut current := AtruleSyntax{}
+	mut current := &AtruleSyntax{}
 	for line in css_table_atrules.split('\n') {
 		if line.starts_with('@') {
 			if name != '' {
@@ -90,14 +101,14 @@ pub fn new_lexer(custom ?CustomSyntax) &Lexer {
 			}
 			tab := line.index_u8(`\t`)
 			name = line[1..tab]
-			current = AtruleSyntax{
+			current = &AtruleSyntax{
 				prelude: line[tab + 1..]
 			}
 			continue
 		}
 		tab := line.index_u8(`\t`)
 		if !current.has_descriptors {
-			current = AtruleSyntax{
+			current = &AtruleSyntax{
 				prelude:         current.prelude
 				has_descriptors: true
 			}
@@ -132,6 +143,7 @@ fn load_table(table string, mut out map[string]string) {
 fn (mut l Lexer) add(custom CustomSyntax) {
 	l.wide_keywords << custom.wide_keywords
 	l.has_generic = custom.generic
+	l.functions = custom.functions.clone()
 	for name, units in custom.units {
 		l.units[name] = units
 	}
@@ -142,12 +154,12 @@ fn (mut l Lexer) add(custom CustomSyntax) {
 		l.properties[name] = append_or_set(l.properties[name], text)
 	}
 	for name, atrule in custom.atrules {
-		base := l.atrules[name]
+		base := l.atrules[name] or { &AtruleSyntax{} }
 		mut descriptors := base.descriptors.clone()
 		for descriptor, text in atrule.descriptors {
 			descriptors[descriptor] = append_or_set(descriptors[descriptor], text)
 		}
-		l.atrules[name] = AtruleSyntax{
+		l.atrules[name] = &AtruleSyntax{
 			prelude:         if atrule.prelude != '' {
 				append_or_set(base.prelude, atrule.prelude)
 			} else {
@@ -223,8 +235,8 @@ pub fn (l &Lexer) property_name(property string) string {
 }
 
 // atrule is what is known of an at-rule.
-pub fn (l &Lexer) atrule(atrule string) ?AtruleSyntax {
-	name := jsregexp.lower_case(atrule)
+pub fn (l &Lexer) atrule(atrule string) ?&AtruleSyntax {
+	name := in_lower_case(atrule)
 	if known := l.atrules[name] {
 		return known
 	}
@@ -295,8 +307,14 @@ fn (mut l Lexer) build(kind GraphKind, prefix string, name string, text string) 
 	return definition
 }
 
-// reference is the graph of the type or the property a node names.
-fn (mut l Lexer) reference(node &GraphNode) !int {
+// reference is the graph of the type or the property a node of the graph names, which stays in it.
+fn (mut l Lexer) reference(id int) !int {
+	target := l.find_reference(l.graph[id])!
+	l.graph[id].target = target
+	return target
+}
+
+fn (mut l Lexer) find_reference(node &GraphNode) !int {
 	name := node.name
 	if node.kind == .property {
 		text := l.properties[name]
@@ -309,23 +327,11 @@ fn (mut l Lexer) reference(node &GraphNode) !int {
 		generic := generic_types[name] or { Generic.nothing }
 		token := generic_token_types[name] or { Tok.eof }
 		if generic != .nothing || token != .eof {
-			if found := l.built['g' + name] {
-				return found.graph
-			}
-			first := l.graph_node(&GraphNode{
-				kind:    .generic
-				generic: if token != .eof { Generic.token_type } else { generic }
-				test:    int(token)
-			})
-			root := l.graph_node(&GraphNode{
-				kind: .root
-				test: first
-			})
-			l.built['g' + name] = &Definition{
-				graph: root
-			}
-			return root
+			return l.generic_graph(if token != .eof { Generic.token_type } else { generic }, token)
 		}
+	}
+	if name in l.functions {
+		return l.generic_graph(tailwind_types[name], .eof)
 	}
 	text := l.types[name]
 	if text == '' {
@@ -334,9 +340,22 @@ fn (mut l Lexer) reference(node &GraphNode) !int {
 	return l.build(.type_, 't', name, text)!.graph
 }
 
+// generic_graph is the graph of a type that is a function.
+fn (mut l Lexer) generic_graph(generic Generic, token Tok) int {
+	first := l.graph_node(&GraphNode{
+		kind:    .generic
+		generic: generic
+		test:    int(token)
+	})
+	return l.graph_node(&GraphNode{
+		kind: .root
+		test: first
+	})
+}
+
 fn (mut l Lexer) match_definition(definition &Definition, operand Operand, wide_keywords bool) !MatchResult {
 	tokens := if operand.node != unsafe { nil } {
-		node_tokens(operand.node)
+		l.generator.node_tokens(operand.node)
 	} else {
 		text_tokens(operand.text)
 	}
@@ -349,15 +368,21 @@ fn (mut l Lexer) match_definition(definition &Definition, operand Operand, wide_
 		}
 	}
 	if wide_keywords {
-		wide := l.build(.type_, 'w', '', l.wide_keywords.join(' |  '))!
-		if l.matcher.match_tokens(tokens, wide.graph)! == .matched {
+		if l.wide == unsafe { nil } {
+			l.wide = l.build(.type_, 'w', '', l.wide_keywords.join(' |  '))!
+		}
+		if l.matcher.match_tokens(tokens, l.wide.graph)! == .matched {
 			return MatchResult{}
 		}
 	}
 	if l.matcher.match_tokens(tokens, definition.graph)! == .matched {
 		return MatchResult{}
 	}
-	return l.mismatch(definition, operand, tokens)
+	mut failed := unsafe { definition }
+	if failed.expected == '' {
+		failed.expected = definition.def.text()
+	}
+	return l.mismatch(failed.expected, operand, tokens)
 }
 
 fn (l &Lexer) place(offset int) Place {
@@ -387,11 +412,12 @@ fn (p Place) after(text string) Place {
 	}
 }
 
-// mismatch is locateMismatch: the part of the value that does not match.
-fn (l &Lexer) mismatch(definition &Definition, operand Operand, tokens []Token) MatchResult {
+// mismatch is locateMismatch: the part of the value that does not match, with the text of the
+// definition.
+fn (l &Lexer) mismatch(syntax string, operand Operand, tokens []Token) MatchResult {
 	none_ := &Node(unsafe { nil })
 	longest := l.matcher.longest
-	bad := if longest < tokens.len && tokens[longest].node != operand.node {
+	bad := if longest < tokens.len && !same_node(tokens[longest].node, operand.node) {
 		tokens[longest].node
 	} else {
 		none_
@@ -399,21 +425,22 @@ fn (l &Lexer) mismatch(definition &Definition, operand Operand, tokens []Token) 
 	mut offset := 0
 	mut length := 0
 	mut entries := 0
-	mut text := ''
+	mut written := strings.new_builder(64)
 	for i, token in tokens {
 		if i == longest {
 			length = token.value.len
-			offset = text.len
+			offset = written.len
 		}
-		if bad != none_ && token.node == bad {
+		if bad != none_ && same_node(token.node, bad) {
 			if i <= longest {
 				entries++
 			} else {
 				entries = 0
 			}
 		}
-		text += token.value
+		written.write_string(token.value)
 	}
+	text := written.str()
 	mut start := Place{1, 1}
 	mut end := start
 	if longest == tokens.len || entries > 1 {
@@ -439,7 +466,7 @@ fn (l &Lexer) mismatch(definition &Definition, operand Operand, tokens []Token) 
 	}
 	return MatchResult{
 		error:           .mismatch
-		syntax:          definition.def.text()
+		syntax:          syntax
 		css:             text
 		mismatch_offset: offset
 		mismatch_length: length
@@ -450,6 +477,9 @@ fn (l &Lexer) mismatch(definition &Definition, operand Operand, tokens []Token) 
 
 // match_property matches the value of a declaration, a node or a text.
 pub fn (mut l Lexer) match_property(property string, value Operand) !MatchResult {
+	if known := l.by_name[property] {
+		return l.match_definition(known, value, true)!
+	}
 	name := l.property_name(property)
 	if name == '' {
 		custom := is_custom_property(property[property_hack(property).len..])
@@ -458,6 +488,7 @@ pub fn (mut l Lexer) match_property(property string, value Operand) !MatchResult
 		}
 	}
 	definition := l.build(.property, 'p', name, l.properties[name])!
+	l.by_name[property] = definition
 	return l.match_definition(definition, value, true)!
 }
 

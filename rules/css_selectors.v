@@ -64,6 +64,25 @@ fn (mut f CssFile) uncss_selector_matches(sources []string) ![]UncssMatch {
 		}
 		open << index
 	}
+	visited := nodes.len
+	// The nodes that the traversal does not enter, which a selector can ask for by the properties that
+	// lead to them.
+	for i := 0; i < nodes.len; i++ {
+		if i < visited && nodes[i].kind !in [.tailwind_theme_key, .tailwind_utility_class] {
+			continue
+		}
+		for child in uncss_hidden_nodes(nodes[i]) {
+			indexes[voidptr(child)] = nodes.len
+			tree.foreign[nodes.len] = child.kind.type_name()
+			nodes << child
+			tree.nodes << estree.EsNode{
+				typ:    .ts_abstract_keyword
+				start:  child.start
+				end:    child.end
+				parent: -1
+			}
+		}
+	}
 	for i, node in nodes {
 		tree.foreign_props[i] = uncss_props(mut tree, node, indexes)
 	}
@@ -74,6 +93,17 @@ fn (mut f CssFile) uncss_selector_matches(sources []string) ![]UncssMatch {
 			selector: m.selector
 			step:     m.step
 			key:      keys[m.selector]
+		}
+	}
+	return out
+}
+
+// uncss_hidden_nodes are the nodes in one of tailwind-csstree, or in one of them.
+fn uncss_hidden_nodes(node &Node) []&Node {
+	mut out := node.children.clone()
+	for child in [node.first, node.second, node.third] {
+		if child != unsafe { nil } {
+			out << child
 		}
 	}
 	return out
@@ -161,6 +191,10 @@ fn uncss_props(mut tree estree.EsTree, node &Node, indexes map[voidptr]int) []es
 		.supports_declaration {
 			props << uncss_node_prop('declaration', node.first, indexes)
 		}
+		.tailwind_utility_class {
+			props << uncss_node_prop('name', node.first, indexes)
+			props << uncss_node_prop('variant', node.second, indexes)
+		}
 		.at_keyword, .class_selector, .combinator, .id_selector, .identifier, .layer,
 		.type_selector,
 		.function, .pseudo_class_selector, .pseudo_element_selector {
@@ -224,5 +258,5 @@ fn uncss_nullable_prop(name string, value string) estree.ForeignProp {
 fn uncss_has_children(kind Kind) bool {
 	return kind in [.atrule_prelude, .block, .brackets, .condition, .declaration_list, .function,
 		.general_enclosed, .layer_list, .media_query_list, .parentheses, .pseudo_class_selector,
-		.pseudo_element_selector, .selector, .selector_list, .style_sheet, .value]
+		.pseudo_element_selector, .selector, .selector_list, .style_sheet, .value, .tailwind_theme_key]
 }

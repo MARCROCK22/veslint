@@ -1,1 +1,21 @@
-a { color: red }
+@import "tailwindcss" source("../src") prefix(tw) layer(base);
+@import "tailwindcss" source(a b);
+@plugin "daisyui" { themes: light --default, dark --prefersdark; }
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant coarse { @media (pointer: coarse) { @slot; } }
+@theme inline { --color-red: #f00; --breakpoint-*: initial; margin: 1zz; }
+@theme { --*: initial; }
+@utility tab-* { tab-size: --value(integer); }
+@utility 2xl { color: nope; }
+@variant dark { a { color: theme(colors.red.500 / 50%); margin: theme(spacing[2.5]); } }
+@source not inline("a");
+@source 10;
+@reference "../app.css";
+@config a;
+@tailwind utilities;
+@tailwind nothing;
+a { @apply hover:flex p-0.5 !mt-2 grid-cols-[200px_auto] max-w-(--w); width: theme(spacing.4); colr: --alpha(red / 50%); height: --spacing(4); }
+b { @apply; @variant hover { color: blu; } }
+c { @apply flex bg-red-500/50 !important; color: theme(colors.red.500) nope; }
+@media screen(sm) { a { color: theme(--c); } }
+@screen md { a { } }

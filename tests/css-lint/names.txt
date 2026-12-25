@@ -39,6 +39,22 @@ options: plain.css:6:17	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@
 options: plain.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
 options: plain.css:8:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	35
 options: plain.css:8:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	49
+options: tailwind.css:6:69	css/no-invalid-at-rules	invalidDescriptor	Invalid value '1zz' for descriptor 'margin' found for at-rule '@theme'. Expected <'margin-top'>{1,4}.	end	6	72
+options: tailwind.css:8:28	css/no-invalid-at-rules	invalidDescriptor	Invalid value '--value(integer)' for descriptor 'tab-size' found for at-rule '@utility'. Expected <integer> | <length> | initial | inherit | unset | revert | revert-layer.	end	8	44
+options: tailwind.css:9:10	css/no-invalid-at-rules	invalidPrelude	Invalid prelude '2xl' found for at-rule '@utility'. Expected '<ident> '*'?'.	end	9	13
+options: tailwind.css:9:23	css/no-invalid-at-rules	invalidDescriptor	Invalid value 'nope' for descriptor 'color' found for at-rule '@utility'. Expected <color> | initial | inherit | unset | revert | revert-layer.	end	9	27
+options: tailwind.css:12:9	css/no-invalid-at-rules	invalidPrelude	Invalid prelude '10' found for at-rule '@source'. Expected 'not? [ <string> | inline( <string> ) ]'.	end	12	11
+options: tailwind.css:14:9	css/no-invalid-at-rules	invalidPrelude	Invalid prelude 'a' found for at-rule '@config'. Expected '<string>'.	end	14	10
+options: tailwind.css:15:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@tailwind' found.	end	15	10
+options: tailwind.css:16:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@tailwind' found.	end	16	10
+options: tailwind.css:17:96	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.	end	17	100
+options: tailwind.css:18:5	css/no-invalid-at-rules	missingPrelude	At-rule '@apply' should contain a prelude.	end	18	11
+options: tailwind.css:18:37	css/no-invalid-at-rules	invalidDescriptor	Invalid value 'blu' for descriptor 'color' found for at-rule '@variant'. Expected <color> | initial | inherit | unset | revert | revert-layer.	end	18	40
+options: tailwind.css:18:37	css/no-invalid-properties	invalidPropertyValue	Invalid value 'blu' for property 'color'. Expected <color>.	end	18	40
+options: tailwind.css:19:72	css/no-invalid-properties	invalidPropertyValue	Invalid value 'theme(colors.red.500) nope' for property 'color'. Expected <color>.	end	19	76
+options: tailwind.css:20:38	css/no-invalid-properties	invalidPropertyValue	Invalid value 'theme(--c)' for property 'color'. Expected <color>.	end	20	41
+options: tailwind.css:21:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@screen' found.	end	21	8
+options: tailwind.css:21:16	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	984	989		end	21	19
 issue: a.css:2:5	css/no-invalid-properties	unknownProperty	Unknown property 'widht' found.	end	2	10
 issue: a.css:3:14	css/no-invalid-properties	invalidPropertyValue	Invalid value 'flexx' for property 'display'. Expected [ <display-outside> || <display-inside> ] | <display-listitem> | <display-internal> | <display-box> | <display-legacy> | <-non-standard-display>.	end	3	19
 issue: a.css:6:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@medai' found.	end	6	7
@@ -61,6 +77,21 @@ languages: nested/f.css:1:3	styles/no-empty-blocks	emptyBlock	Unexpected empty b
 languages: nested/f.css:2:16	styles/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	20	31		end	2	26	warning
 languages: theme/b.css:1:39	styles/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - em.	end	1	43
 languages: theme/b.css:1:39	styles/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - em.	end	1	43
+options: more/strict.css:1:1	eslint	fatal	Parsing error: Important modifier can only appear once per utility in @apply directive
+options: more/strict.css:1:1	eslint	fatal	Parsing error: Expected identifier immediately after '!' in @apply directive
+options: more/strict.css:1:1	eslint	fatal	Parsing error: Expected whitespace or ';' after suffixed '!' in @apply directive
+options: more/strict.css:4:18	eslint	fatal	Parsing error: Identifier is expected
+options: more/strict.css:5:18	eslint	fatal	Parsing error: Identifier is expected
+options: more/strict.css:5:43	eslint	fatal	Parsing error: Expected identifier, square bracket, or number after '.' in theme function.
+options: more/strict.css:6:22	eslint	fatal	Parsing error: Unexpected input
+options: more/strict.css:6:20	eslint	fatal	Parsing error: Unexpected input
+options: more/strict.css:6:32	eslint	fatal	Parsing error: Unexpected input
+options: more/strict.css:1:1	eslint	fatal	Parsing error: Expected variant name identifier after @custom-variant
+options: more/strict.css:8:15	eslint	fatal	Parsing error: Unknown feature screen()
+options: more/strict.css:9:14	eslint	fatal	Parsing error: Colon is expected
+options: more/tailwind.css:2:28	css/no-invalid-properties	invalidPropertyValue	Invalid value 'red' for property 'my-size'. Expected <length>.	end	2	31
+options: more/tailwind.css:3:1	css/no-invalid-at-rules	missingPrelude	At-rule '@apply' should contain a prelude.	end	3	7
+options: more/tailwind.css:4:24	css/no-invalid-at-rules	invalidDescriptor	Invalid value 'nope' for descriptor 'color' found for at-rule '@utility'. Expected <color> | initial | inherit | unset | revert | revert-layer.	end	4	28
 options: plain.css:1:5	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	12
 options: plain.css:1:19	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	26
 options: plain.css:1:32	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	39
@@ -86,3 +117,40 @@ options: plain.css:6:17	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@
 options: plain.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
 options: plain.css:8:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	35
 options: plain.css:8:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	49
+extensions: U.PostCSS:0:0	eslint	warning	File ignored because no matching configuration was supplied.	warning
+extensions: a.css:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+extensions: a.css:2:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	29	34		end	2	6
+extensions: a.min.pcss:0:0	eslint	warning	File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning.	warning
+extensions: a.pcss:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+extensions: a.pcss:2:5	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.	end	2	9
+extensions: b.postcss:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+extensions: c.scss:3:27	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	50	61		end	3	37
+extensions: c.scss:3:48	css/no-invalid-properties	invalidPropertyValue	Invalid value '$size' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	3	49
+extensions: c.scss:3:55	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@include' found.	end	3	63
+extensions: c.scss:4:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@mixin' found.	end	4	7
+extensions: c.scss:4:10	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	93	105		end	4	13
+extensions: c.scss:5:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@if' found.	end	5	4
+extensions: c.scss:5:19	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.	end	5	23
+extensions: d.wxss:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+extensions: e.sss:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+extensions: g.sass:0:0	eslint	warning	File ignored because no matching configuration was supplied.	warning
+extensions: own/m.styl:0:0	eslint	warning	File ignored because no matching configuration was supplied.	warning
+extensions: plain/other:0:0	eslint	warning	File ignored because no matching configuration was supplied.	warning
+extensions: plain/styles.txt:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+extensions: sheet.ts:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+extensions: sheet.ts:2:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	29	34		end	2	6
+extensions: skip/k.pcss:0:0	eslint	warning	File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning.	warning
+extensions: sub/i.sss:0:0	eslint	warning	File ignored because no matching configuration was supplied.	warning
+extensions: sub/j.txt:0:0	eslint	warning	File ignored because no matching configuration was supplied.	warning
+extensions: c.scss:3:27	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	50	61		end	3	37
+extensions: c.scss:3:48	css/no-invalid-properties	invalidPropertyValue	Invalid value '$size' for property 'width'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	3	49
+extensions: c.scss:3:55	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@include' found.	end	3	63
+extensions: c.scss:4:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@mixin' found.	end	4	7
+extensions: c.scss:4:10	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	93	105		end	4	13
+extensions: c.scss:5:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@if' found.	end	5	4
+extensions: c.scss:5:19	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.	end	5	23
+extensions: script.ts:1:1	no-debugger	unexpected	Unexpected 'debugger' statement.	end	1	10
+extensions: plain/styles:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+extensions: plain/styles.txt:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+extensions: sub/h.pcss:1:16	css/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26	warning
+extensions: sub/h.pcss:2:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	29	34		end	2	6

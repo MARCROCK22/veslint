@@ -14,8 +14,9 @@ const uncss_only_rules = [unicorn_indent, unicorn_no_loss_of_precision]
 const uncss_other_rules = [stylistic_eol_last, stylistic_linebreak_style, stylistic_no_trailing_spaces,
 	eslint_comments_disable_enable_pair, eslint_comments_no_aggregating_enable,
 	eslint_comments_no_duplicate_disable, eslint_comments_no_restricted_disable,
-	eslint_comments_no_unlimited_disable, eslint_comments_no_unused_enable, eslint_comments_no_use,
-	eslint_comments_require_description, no_restricted_syntax, import_x_no_extraneous_dependencies]
+	eslint_comments_no_unlimited_disable, eslint_comments_no_unused_disable,
+	eslint_comments_no_unused_enable, eslint_comments_no_use, eslint_comments_require_description,
+	no_restricted_syntax, import_x_no_extraneous_dependencies]
 
 const uncss_directive_labels = ['eslint-disable', 'eslint-enable', 'eslint-disable-line',
 	'eslint-disable-next-line']
@@ -41,6 +42,7 @@ fn (mut f CssFile) uncss_lint_rule() ! {
 		eslint_comments_no_duplicate_disable { f.uncss_no_duplicate_disable() }
 		eslint_comments_no_restricted_disable { f.uncss_no_restricted_disable()! }
 		eslint_comments_no_unlimited_disable { f.uncss_no_unlimited_disable() }
+		eslint_comments_no_unused_disable { f.uncss_created() }
 		eslint_comments_no_unused_enable { f.uncss_no_unused_enable() }
 		eslint_comments_no_use { f.uncss_no_use()! }
 		eslint_comments_require_description { f.uncss_require_description()! }

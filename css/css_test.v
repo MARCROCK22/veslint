@@ -81,6 +81,62 @@ fn test_custom_syntax() {
 	assert custom.match_property('-custom-prop', Operand{ node: value })!.error == .no_error
 }
 
+// The parsers of tailwind-csstree: the classes of an `@apply`, and what each one is made of.
+fn test_tailwind() {
+	mut syntax := CustomSyntax{
+		types:      {
+			'tw-any-spacing': "theme(spacing [ '.' <integer> | <tw-theme-number> ])"
+		}
+		properties: {
+			'margin': '<tw-any-spacing>'
+		}
+	}
+	assert syntax.missing_tailwind() == none
+	assert !syntax.add_tailwind('atrule.media.parse.prelude')
+	for place in ['atrule.apply.parse.prelude', 'atrule.theme.parse.block', 'types.tw-theme-number',
+		'scope.Value.theme'] {
+		assert syntax.add_tailwind(place)
+	}
+	assert syntax.missing_tailwind()? == 'TailwindUtilityClass'
+	for place in ['node.TailwindUtilityClass.parse', 'node.TailwindThemeKey.parse',
+		'node.Declaration.parse'] {
+		assert syntax.add_tailwind(place)
+	}
+	assert syntax.missing_tailwind() == none
+	result := parse_tailwind_style_sheet('a { @apply flex !mt-2 hover:focus:p-0.5 w-[1px]! bg-(--c)/50 !important; margin: theme(spacing.4) theme(spacing[2.5]); }', false,
+		syntax.tailwind)
+	assert result.errors.map(it.message) == []string{}
+	block := result.root.children[0].second
+	classes := block.children[0].first.children.map(if it.kind == .identifier {
+		it.name
+	} else {
+		'${if it.second != unsafe { nil } { it.second.name } else { '-' }} | ${it.first.name}'
+	})
+	assert classes == ['flex', '!mt-2', 'hover:focus | p-0.5', '- | w-[1px]!', '- | bg-(--c)/50']
+	keys := block.children[1].first.children.map(it.children[0])
+	assert keys.map(it.kind) == [Kind.tailwind_theme_key, .tailwind_theme_key]
+	assert keys[0].children.map('${it.kind}:${it.name}${it.value}') == [
+		'identifier:spacing',
+		'operator:.',
+		'number:4',
+	]
+	theme := parse_tailwind_style_sheet('@theme { --c-*: initial; }', false, syntax.tailwind)
+	assert theme.errors.map(it.message) == []string{}
+	assert theme.root.children[0].second.children[0].name == '--c-*'
+	// A rule takes it for a selector.
+	assert parse_tailwind_style_sheet('a { --c-*: 1 }', false, syntax.tailwind).errors.map(it.message) == [
+		'Identifier is expected',
+		'"{" is expected',
+	]
+	mut lexer := new_lexer(syntax)
+	value := parse_tailwind_style_sheet('a { margin: theme(spacing.4) }', false, syntax.tailwind).root.children[0].second.children[0].first
+	assert lexer.match_property('margin', Operand{ node: value })!.error == .no_error
+	// An error of an `@apply` leaves its prelude as a raw text.
+	broken := parse_tailwind_style_sheet('a { @apply !flex!; }', false, syntax.tailwind)
+	assert broken.errors.map(it.message) == ['Important modifier can only appear once per utility in @apply directive']
+	assert broken.root.children[0].second.children[0].first.kind == .raw
+}
+
 fn test_places() {
 	source := 'a {\n  /*test*/\r\n/*test*/\r/*test*/\f/*test*/}'
 	locator := new_locator(source)
@@ -178,4 +234,18 @@ nav a:hover {
 		'5 Operator', '5 Identifier', '1 Rule', '2 SelectorList', '3 Selector', '4 TypeSelector',
 		'4 Combinator', '4 TypeSelector', '4 PseudoClassSelector', '2 Block', '3 Declaration',
 		'4 Value', '5 Hash', '3 Declaration', '4 Value', '5 Dimension', '5 Number']
+}
+
+// kids are the children of a node, in the order of @eslint/css's visitor keys.
+fn (n &Node) kids() []&Node {
+	if n.first == unsafe { nil } && n.second == unsafe { nil } {
+		return n.children
+	}
+	mut kids := []&Node{cap: 3}
+	for child in [n.first, n.second, n.third] {
+		if child != unsafe { nil } {
+			kids << child
+		}
+	}
+	return kids
 }

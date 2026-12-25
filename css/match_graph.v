@@ -41,6 +41,8 @@ mut:
 	terms     []int          // match_once
 	all       bool
 	generic   Generic
+	// type, property: the graph of the definition it names, -1 until a match gets to it.
+	target int = -1
 }
 
 fn (mut l Lexer) graph_node(node &GraphNode) int {

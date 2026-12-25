@@ -3,7 +3,6 @@ module main
 import crypto.sha256
 import json2
 import os
-import rules
 import time
 import tsgo
 
@@ -24,8 +23,8 @@ import tsgo
 //   names in them (input_stamp); the environment variables it read, with their values; and with
 //   lookup, the closest eslint.config.* of the directory of each file (a new one in a subdirectory
 //   changes which applies);
-// - when the configuration has a language that is not JavaScript's, the .css files of the directories
-//   to lint, which are resolved after the files (css_files.v).
+// - when the configuration has a language that is not JavaScript's, the files of the directories to lint
+//   with the names it is for, which are resolved after the files (css_files.v).
 //
 // A resolution ESLint rejects is not saved, nor one that ran a command or whose configuration asked for
 // the date or a random number, which may be another the next time. VESLINT_CONFIG_CACHE=0 turns the
@@ -41,7 +40,7 @@ import tsgo
 // An entry is the JSON object of all that in a line and, in the next one, that of the rules of the
 // plugins that veslint does not have (Resolution.absent_rules), as it is: hardly any lint reads it.
 
-const config_cache_entry_version = 3
+const config_cache_entry_version = 4
 
 // Entries not used for this long are removed when another one is written.
 const config_cache_max_age = 30 * 24 * time.hour
@@ -173,7 +172,7 @@ fn (d &DecodedEntry) valid(files []string, lookup bool) bool {
 			}
 		}
 	}
-	return entry_environment_valid(d.entry, files, []string{}, lookup)
+	return entry_environment_valid(d.entry, files, []OtherFiles{}, lookup)
 }
 
 // keep remembers the resolution of the entry `entry_path` out of `source`.
@@ -236,7 +235,7 @@ fn config_entry_path(dir string, base string, config_path string, files []string
 // resolve_cached is resolve_with_bun through the cache; with `reuse` (and without lookup), out of
 // the entry of more files when there is no entry of these files. With a `memo`, out of a
 // resolution it keeps while it is valid. `others` are load_config_with's.
-fn resolve_cached(config_path string, files []string, others []string, lookup bool, reuse bool, mut memo ResolutionMemo) !Resolution {
+fn resolve_cached(config_path string, files []string, others []OtherFiles, lookup bool, reuse bool, mut memo ResolutionMemo) !Resolution {
 	if os.getenv('VESLINT_CONFIG_CACHE') == '0' {
 		return resolve_with_bun(config_path, files, others, lookup)
 	}
@@ -356,7 +355,7 @@ fn read_entry(entry_path string) ?(map[string]json2.Any, string) {
 
 // entry_valid: nothing the resolution of the entry came from changed (for `files` and `others`, with
 // lookup).
-fn entry_valid(entry map[string]json2.Any, files []string, others []string, lookup bool) bool {
+fn entry_valid(entry map[string]json2.Any, files []string, others []OtherFiles, lookup bool) bool {
 	for item in (entry['inputs'] or { return false }).as_array() {
 		input := item.as_map()
 		path := (input['path'] or { return false }).str()
@@ -369,35 +368,45 @@ fn entry_valid(entry map[string]json2.Any, files []string, others []string, look
 
 // others_valid: the resolution of the entry looked at the same files of another language, if it
 // looked at them.
-fn others_valid(entry map[string]json2.Any, others []string) bool {
+fn others_valid(entry map[string]json2.Any, others []OtherFiles) bool {
 	kept := entry['others'] or { return true }
-	return kept.str() == others_key(others)
+	return kept.str() == others_key(others, entry['ends'] or { json2.Any(json2.null) })
 }
 
-// others_key stands for the files of other languages of a run: the .css files, and the extensions of
-// the rest, of which one says what there is to say.
-fn others_key(others []string) string {
+// others_key stands for the files of other languages of a run: of the ones whose names end with one of
+// `ends` (languageEnds in eslint_resolver), every one that may be CSS, and the first one of the rest for
+// each ending, as one of them says what there is to say.
+fn others_key(others []OtherFiles, ends json2.Any) string {
+	css := json_strings(ends, 'css')
+	other := json_strings(ends, 'other')
 	mut parts := []string{}
-	mut extensions := []string{}
-	for file in others {
-		if rules.is_css_path(file) {
-			parts << file
-			continue
-		}
-		extension := os.file_ext(file).to_lower()
-		if extension !in extensions {
-			extensions << extension
+	mut first := map[string]string{}
+	for group in others {
+		parts << group.matching(css).map(it.abs)
+		for end in other {
+			for file in group.matching([end]) {
+				if end !in first || file.abs < first[end] {
+					first[end] = file.abs
+				}
+			}
 		}
 	}
+	parts << first.values()
 	parts.sort()
-	extensions.sort()
-	parts << extensions
 	return sha256.hexhash(parts.join('\n'))[..32]
+}
+
+// json_strings is the list of texts at `key` of an object.
+fn json_strings(object json2.Any, key string) []string {
+	if object !is map[string]json2.Any {
+		return []string{}
+	}
+	return (object.as_map()[key] or { json2.Any([]json2.Any{}) }).as_array().map(it.str())
 }
 
 // entry_environment_valid: the environment variables the resolution of the entry read have the
 // values they had, and with lookup, the files have the closest configurations they had.
-fn entry_environment_valid(entry map[string]json2.Any, files []string, others []string, lookup bool) bool {
+fn entry_environment_valid(entry map[string]json2.Any, files []string, others []OtherFiles, lookup bool) bool {
 	for name, value in (entry['env'] or { return false }).as_map() {
 		current := os.getenv_opt(name)
 		if value is json2.Null {
@@ -447,7 +456,7 @@ fn subset_resolution(dir string, base string, files []string) ?(Resolution, stri
 				index[file] = i
 			}
 		}
-		if files.any(it !in index) || !entry_valid(entry, files, []string{}, false) {
+		if files.any(it !in index) || !entry_valid(entry, files, []OtherFiles{}, false) {
 			continue
 		}
 		resolved := compose_resolution(entry, index, files) or { continue }
@@ -552,7 +561,7 @@ fn compose_resolution(entry map[string]json2.Any, index map[string]int, files []
 // resolution_entry is the entry of a resolution, with what the resolver says it depends on; none when
 // ESLint rejected the configuration. The second result is false when it depends on something no file
 // tells (a command, the date…): it cannot be saved.
-fn resolution_entry(files []string, others []string, lookup bool, resolved Resolution, inputs_text string) ?(map[string]json2.Any, bool) {
+fn resolution_entry(files []string, others []OtherFiles, lookup bool, resolved Resolution, inputs_text string) ?(map[string]json2.Any, bool) {
 	parsed := json2.decode[json2.Any](resolved.text) or { return none }
 	if parsed !is map[string]json2.Any || 'error' in parsed.as_map() {
 		return none
@@ -602,7 +611,9 @@ fn resolution_entry(files []string, others []string, lookup bool, resolved Resol
 	if found := inputs['others'] {
 		// The ones of `others` that are in the resolution, after the files.
 		listed << found.as_array()
-		entry['others'] = json2.Any(others_key(others))
+		ends := inputs['ends'] or { json2.Any(json2.null) }
+		entry['ends'] = ends
+		entry['others'] = json2.Any(others_key(others, ends))
 	}
 	entry['files'] = json2.Any(listed)
 	entry['parts'] = inputs['parts'] or { json2.Any([]json2.Any{}) }
@@ -872,11 +883,10 @@ fn listing_names(path string, kind InputKind) []string {
 }
 
 // config_lookups is the closest eslint.config.* of the directory of each file, which ESLint
-// finds for it in lookup mode; of the .css files among `others`, only the ones no other file has.
-fn config_lookups(files []string, others []string) string {
+// finds for it in lookup mode; and the ones that only `others` have (FlatConfigs.apart).
+fn config_lookups(files []string, others []OtherFiles) string {
 	mut configs := FlatConfigs{}
 	mut seen := map[string]bool{}
-	mut found := map[string]bool{}
 	mut lines := []string{}
 	for file in files {
 		dir := os.dir(file)
@@ -885,16 +895,10 @@ fn config_lookups(files []string, others []string) string {
 		}
 		seen[dir] = true
 		config := configs.closest(dir)
-		found[config] = true
 		lines << '${dir}\t${config}'
 	}
-	for file in configs.css_apart(files, others) {
-		dir := os.dir(file)
-		config := configs.closest(dir)
-		if config !in found {
-			found[config] = true
-			lines << '${dir}\t${config}'
-		}
+	for file in configs.apart(files, others) {
+		lines << '\t${configs.closest(os.dir(file))}'
 	}
 	return lines.join('\n')
 }

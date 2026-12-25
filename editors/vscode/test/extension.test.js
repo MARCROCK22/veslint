@@ -8,7 +8,7 @@ const os = require('node:os');
 const path = require('node:path');
 const Module = require('node:module');
 const { create, memento } = require('./vscode-stub');
-const { runVeslint, findConfig, isTypeScriptPath, isCssPath } = require('../lib/runner');
+const { runVeslint, findConfig, isTypeScriptPath, isCssPath, isOtherStylesheet } = require('../lib/runner');
 
 const root = path.resolve(__dirname, '../../..');
 const binary = path.join(root, process.platform === 'win32' ? 'veslint.exe' : 'veslint');
@@ -47,7 +47,8 @@ test('which files are TypeScript, and which configuration a folder has', () => {
   assert.ok(isTypeScriptPath('App.vue'));
   assert.ok(isTypeScriptPath('App.svelte'));
   assert.ok(!isTypeScriptPath('a.js') && !isTypeScriptPath('a.jsx') && !isTypeScriptPath('a.json'));
-  assert.ok(isCssPath('a.css') && isCssPath('B.CSS') && !isCssPath('a.scss') && !isTypeScriptPath('a.css'));
+  assert.ok(isCssPath('a.css') && isCssPath('B.CSS') && isCssPath('a.scss') && isCssPath('a.pcss') && !isCssPath('a.sass') && !isTypeScriptPath('a.css'));
+  assert.ok(isOtherStylesheet('a.scss') && isOtherStylesheet('a.PostCSS') && !isOtherStylesheet('a.css') && !isOtherStylesheet('a.ts'));
   assert.equal(findConfig(fixture, ''), path.join(fixture, 'eslint.config.mjs'));
   assert.equal(findConfig(fixture, 'resolved.json'), path.join(fixture, 'resolved.json'));
   assert.equal(findConfig(fixture, 'missing.json'), null);
@@ -301,6 +302,31 @@ test('a CSS file: its problems, the comment that disables one, and its text whil
   vscode.window.activeTextEditor = { document };
   await state.commands['veslint.lintFile']();
   assert.equal(state.diagnostics.get(document.uri.toString()).length, 2);
+});
+
+test('a stylesheet that is not .css is linted where the configuration says it is CSS, and only the status says it elsewhere', { skip: !built }, async t => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'veslint-stylesheets-'));
+  t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(folder, 'a.scss'), 'a { color: red !important; }\n');
+  fs.writeFileSync(path.join(folder, 'css.json'), JSON.stringify({ language: 'css/css', rules: { 'css/no-important': 'error' } }));
+  fs.writeFileSync(path.join(folder, 'typescript.json'), JSON.stringify({ rules: { 'no-debugger': 'error' } }));
+  const lint = async config => {
+    const { state, TextDocument, activate } = loadExtension(t);
+    state.folder = folder;
+    state.settings = { path: binary, config };
+    const document = new TextDocument(path.join(folder, 'a.scss'), 'scss');
+    state.documents.push(document);
+    activate();
+    await state.commands['veslint.lintOpenFiles']();
+    return { codes: (state.diagnostics.get(document.uri.toString()) ?? []).map(diagnostic => diagnostic.code.value), messages: state.messages, status: state.status };
+  };
+  const covered = await lint('css.json');
+  assert.deepEqual(covered.codes, ['css/no-important']);
+  const other = await lint('typescript.json');
+  assert.deepEqual(other.codes, []);
+  assert.deepEqual(other.messages, []);
+  assert.equal(other.status.text, '$(circle-slash) veslint');
+  assert.equal(other.status.tooltip, 'a.scss is not CSS in typescript.json');
 });
 
 test('the unsaved text of a file is seen by the files that import it, until it is saved or reverted', { skip: !built }, async t => {

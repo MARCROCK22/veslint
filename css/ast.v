@@ -52,6 +52,9 @@ pub enum Kind as u8 {
 	url
 	value
 	white_space
+	// The nodes of tailwind-csstree (tailwind.v), whose children a traversal does not enter.
+	tailwind_theme_key
+	tailwind_utility_class
 }
 
 const css_kind_names = ['AnPlusB', 'AtKeyword', 'Atrule', 'AtrulePrelude', 'AttributeSelector',
@@ -61,7 +64,7 @@ const css_kind_names = ['AnPlusB', 'AtKeyword', 'Atrule', 'AtrulePrelude', 'Attr
 	'MediaQuery', 'MediaQueryList', 'NestingSelector', 'Nth', 'Number', 'Operator', 'Parentheses',
 	'Percentage', 'PseudoClassSelector', 'PseudoElementSelector', 'Ratio', 'Raw', 'Rule', 'Scope',
 	'Selector', 'SelectorList', 'String', 'StyleSheet', 'SupportsDeclaration', 'TypeSelector',
-	'UnicodeRange', 'Url', 'Value', 'WhiteSpace']!
+	'UnicodeRange', 'Url', 'Value', 'WhiteSpace', 'TailwindThemeKey', 'TailwindUtilityClass']!
 
 // type_name is the `type` of the node in css-tree.
 pub fn (k Kind) type_name() string {
@@ -88,6 +91,7 @@ pub fn (k Kind) type_name() string {
 //	Rule                   first: prelude, second: block
 //	Scope                  first: root, second: limit
 //	SupportsDeclaration    first: declaration
+//	TailwindUtilityClass   first: name, second: variant
 //	the others             name or value, and children
 @[heap]
 pub struct Node {
@@ -112,20 +116,6 @@ pub mut:
 // text is the text of the node.
 pub fn (n &Node) text(source string) string {
 	return slice(source, n.start, n.end)
-}
-
-// kids are the children of a node, in the order of @eslint/css's visitor keys.
-fn (n &Node) kids() []&Node {
-	if n.first == unsafe { nil } && n.second == unsafe { nil } {
-		return n.children
-	}
-	mut kids := []&Node{cap: 3}
-	for child in [n.first, n.second, n.third] {
-		if child != unsafe { nil } {
-			kids << child
-		}
-	}
-	return kids
 }
 
 // last is the last child of the node, or nil.

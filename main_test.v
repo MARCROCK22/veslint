@@ -5,6 +5,7 @@ import os
 import time
 import treesitter { Ident }
 import offsets
+import rules
 import tsgo
 import svelte
 
@@ -333,7 +334,7 @@ fn test_resolved_svelte_config_runes() {
 	base := os.join_path(os.temp_dir(), 'veslint-runes-${os.getpid()}')
 	text := '{"configs": [{"rules": {"prefer-const": "error"}, "languageOptions": {"parserOptions": {"svelteConfig": {"compilerOptions": {}}}}}], "files": [{"path": "a.svelte", "config": 0, "svelteConfigRunes": true}, {"path": "b.svelte", "config": 0, "svelteConfigRunes": false}, {"path": "c.svelte", "config": 0}]}'
 	files := ['a.svelte', 'b.svelte', 'c.svelte'].map(os.join_path(base, it))
-	loaded := loaded_from_resolved(text, 'veslint.json', base, files, []FilePath{}) or { panic(err) }
+	loaded := loaded_from_resolved(text, 'veslint.json', base, files, []OtherFiles{}) or { panic(err) }
 	assert loaded.svelte_parse_options(files[0]) == svelte.ParseOptions{
 		config: .on
 	}
@@ -465,12 +466,12 @@ fn test_json_configuration_of_css_files() {
 		return os.abs_path(os.join_path(base, file))
 	}
 	root := json2.decode[json2.Any](text) or { panic(err) }
-	loaded := json_configuration(root, path, ['a.ts', 'a.css', 'theme/a.css'].map(in_base(it)), [
-		'b.css',
-		'theme/b.css',
-		'dist/b.css',
-		'theme/b.json',
-	].map(FilePath{it, in_base(it)}))!
+	others := [
+		OtherFiles{base, base, ['b.css', 'b.pcss'], ''},
+		OtherFiles{base, os.join_path(base, 'theme'), ['b.css', 'b.json', 'a.css', 'b.pcss'], ''},
+		OtherFiles{base, os.join_path(base, 'dist'), ['b.css'], ''},
+	]
+	loaded := json_configuration(root, path, ['a.ts', 'a.css', 'theme/a.css'].map(in_base(it)), others)!
 	config_of := fn [loaded, in_base] (file string) ?ConfigEntry {
 		index := loaded.file_config[in_base(file)] or { return none }
 		return loaded.configs[index]
@@ -479,6 +480,7 @@ fn test_json_configuration_of_css_files() {
 	assert config_of('theme/a.css')?.css.plugin == 'css'
 	assert config_of('theme/b.css')?.setup.rules.map(it.name) == ['css/no-important']
 	assert loaded.file_config.len == 3
+	assert loaded.others.map(it.abs) == [in_base('theme/b.css')]
 	assert loaded.file_notes == {
 		in_base('a.css'): no_configuration_note
 	}
@@ -499,6 +501,52 @@ fn test_json_configuration_of_css_files() {
 	}
 }
 
+// Another file is CSS where the JSON says its language: one given by name, and one of a directory where an
+// element of `overrides` is for its name.
+fn test_json_configuration_of_other_extensions() {
+	text := '{"rules": {"no-debugger": "error"}, "overrides": [
+		{"files": ["*.pcss", "sheet.ts"], "language": "css/css", "rules": {"css/no-important": "error"}},
+		{"files": ["**"], "rules": {"css/use-layers": "error"}},
+		{"files": ["js.pcss"], "language": "js/js"}]}'
+	root := json2.decode[json2.Any](text) or { panic(err) }
+	path := os.join_path(os.vtmp_dir(), 'veslint_css_language_${os.getpid()}.json')
+	os.write_file(path, text)!
+	defer {
+		os.rm(path) or {}
+	}
+	base := os.dir(path)
+	at := fn [base] (file string) string {
+		return os.join_path(base, file)
+	}
+	others := [
+		OtherFiles{base, base, ['x.pcss', 'a.pcss', 'b.scss', 'c.md', 'c.css', 'js.pcss'], ''},
+	]
+	loaded := json_configuration(root, path, ['a.ts', 'sheet.ts', 'x.pcss'].map(at(it)), others)!
+	assert loaded.others.map(it.path) == ['a.pcss', 'c.css'].map(at(it))
+	assert ['a.ts', 'sheet.ts', 'x.pcss', 'a.pcss', 'c.css'].map(loaded.is_css(at(it))) == [
+		false,
+		true,
+		true,
+		true,
+		true,
+	]
+	for file in ['b.scss', 'js.pcss', 'c.md'] {
+		json_configuration(root, path, [at(file)], []) or {
+			assert err.msg() == '${at(file)}: ${only_typescript}'
+			continue
+		}
+		assert false, file
+	}
+	// The language of the JSON itself is for every file but the ones of TypeScript, and it says nothing of
+	// which files of a directory there are.
+	whole := json2.decode[json2.Any]('{"language": "css/css", "rules": {"css/no-important": "error"}}') or {
+		panic(err)
+	}
+	named := json_configuration(whole, path, ['a.ts', 'b.scss'].map(at(it)), others)!
+	assert ['a.ts', 'b.scss'].map(named.is_css(at(it))) == [false, true]
+	assert named.others.map(it.path) == [at('c.css')]
+}
+
 fn test_files_of_rule() {
 	files := ['a.ts', 'src/b.css', 'src/c.vue', 'src/d.md']
 	from_dir := {
@@ -506,45 +554,89 @@ fn test_files_of_rule() {
 		os.abs_path('src/c.vue'): 'src'
 		os.abs_path('src/d.md'):  'src'
 	}
-	assert files_of_rule('no-debugger', files, from_dir, ['src'])! == ['a.ts', 'src/c.vue']
-	assert files_of_rule('css/no-important', files[1..], from_dir, ['src'])! == ['src/b.css']
-	kept := files_of_rule('css/no-important', files, from_dir, ['src']) or {
+	none_loaded := LoadedConfig{}
+	assert files_of_rule('no-debugger', files, from_dir, ['src'], none_loaded)! == [
+		'a.ts',
+		'src/c.vue',
+	]
+	assert files_of_rule('css/no-important', files[1..], from_dir, ['src'], none_loaded)! == [
+		'src/b.css',
+	]
+	kept := files_of_rule('css/no-important', files, from_dir, ['src'], none_loaded) or {
 		assert err.msg() == 'a.ts: css/no-important is not a rule for TypeScript files'
-		return
+		['an error']
 	}
 	assert kept == ['an error']
+	// What the configuration says of a file counts more than its name; one it does not lint stays when it
+	// was given by name.
+	loaded := LoadedConfig{
+		configs:     [ConfigEntry{}, ConfigEntry{
+			css: rules.CssOptions{
+				plugin: 'css'
+			}
+		}]
+		file_config: {
+			os.abs_path('a.ts'):     1
+			os.abs_path('src/d.md'): 1
+		}
+		file_notes:  {
+			os.abs_path('src/b.css'): 'ignored'
+			os.abs_path('x.md'):      'ignored'
+		}
+	}
+	mut more := ['x.md']
+	more << files
+	assert files_of_rule('css/no-important', more, from_dir, ['src'], loaded)! == [
+		'x.md',
+		'a.ts',
+		'src/b.css',
+		'src/d.md',
+	]
 }
 
-// The .css files a configuration lints go among the files of their directory, in order.
+// The files that a configuration lints as CSS go among the files of their directory, in order.
 fn test_with_others() {
-	file := fn (path string) FilePath {
-		return FilePath{path, '/p/' + path}
-	}
-	found := [
-		FoundDirectory{'src', 1, 3, ['src/a.css', 'src/b.css', 'src/z.json'].map(file(it))},
-		FoundDirectory{'theme', 3, 3, ['theme/a.css'].map(file(it))},
-	]
+	found := [FoundDirectory{'src', 1, 3}, FoundDirectory{'theme', 3, 3}]
 	files := ['x.ts', 'src/a.ts', 'src/c.ts', 'last.ts']
 	mut from_dir := map[string]string{}
-	assert with_others(files, found, map[string]bool{}, mut from_dir) == files
+	assert with_others(files, found, []FilePath{}, mut from_dir) == files
 	assert from_dir.len == 0
-	kept := {
-		'/p/src/b.css':   true
-		'/p/theme/a.css': true
-	}
-	assert with_others(files, found, kept, mut from_dir) == ['x.ts', 'src/a.ts', 'src/b.css', 'src/c.ts',
-		'theme/a.css', 'last.ts']
+	others := [FilePath{'src/b.css', '/p/src/b.css', 'src'},
+		FilePath{'theme/a.pcss', '/p/theme/a.pcss', 'theme'}]
+	assert with_others(files, found, others, mut from_dir) == ['x.ts', 'src/a.ts', 'src/b.css',
+		'src/c.ts', 'theme/a.pcss', 'last.ts']
 	assert from_dir == {
-		'/p/src/b.css':   'src'
-		'/p/theme/a.css': 'theme'
+		'/p/src/b.css':    'src'
+		'/p/theme/a.pcss': 'theme'
 	}
-	assert found[0].has_any(kept)
-	assert !found[0].has_any({
-		'/p/src/x.css': true
-	})
 }
 
-// The .css files with a configuration of their own, which no other file of the run brings.
+// What a directory brings: its TypeScript files, and the names of the others, with the closest directory
+// that has a configuration.
+fn test_directory_files() {
+	base := os.join_path(os.vtmp_dir(), 'veslint_directory_files_${os.getpid()}')
+	defer {
+		os.rmdir_all(base) or {}
+	}
+	for file in ['a.ts', 'b.css', 'own/eslint.config.mjs', 'own/deep/c.pcss', 'node_modules/d.css',
+		'empty/e.vue'] {
+		os.mkdir_all(os.dir(os.join_path(base, file)))!
+		os.write_file(os.join_path(base, file), '')!
+	}
+	own := os.join_path(base, 'own')
+	found := directory_files(base)
+	assert found.files == [os.join_path(base, 'a.ts'), os.join_path(base, 'empty', 'e.vue')]
+	mut others := found.others.clone()
+	others.sort(a.dir < b.dir)
+	assert others == [OtherFiles{base, base, ['b.css'], ''},
+		OtherFiles{base, own, ['eslint.config.mjs'], own},
+		OtherFiles{base, os.join_path(own, 'deep'), ['c.pcss'], own}]
+	assert css_files(others).map(it.path) == [os.join_path(base, 'b.css')]
+	assert others[2].matching(['.css', '.pcss']).map(it.root) == [base]
+	assert others[2].matching(['.css']).len == 0
+}
+
+// The configurations that only files of other languages have, which no other file of the run brings.
 fn test_flat_configs() {
 	base := os.join_path(os.vtmp_dir(), 'veslint_flat_configs_${os.getpid()}')
 	defer {
@@ -565,16 +657,33 @@ fn test_flat_configs() {
 	assert configs.closest(at('src')) == own
 	assert configs.closest(at('theme/dark')) == theirs
 	assert find_flat_config(at('theme/dark'))? == theirs
-	others := ['theme/z.css', 'theme/dark/a.CSS', 'src/b.css', 'theme/c.json'].map(at(it))
-	assert configs.css_apart([at('src/a.ts')], others) == [at('theme/dark/a.CSS'), at('theme/z.css')]
-	assert configs.css_apart([at('src/a.ts'), at('theme/a.ts')], others).len == 0
+	others := [OtherFiles{base, base, ['x.css'], ''},
+		OtherFiles{base, at('theme/dark'), ['a.css'], at('theme')},
+		OtherFiles{base, at('theme'), ['z.pcss'], at('theme')}]
+	assert configs.apart([at('src/a.ts')], others) == [at('theme/file')]
+	assert configs.apart([at('src/a.ts'), at('theme/a.ts')], others).len == 0
+	assert configs.apart([], others) == [at('file'), at('theme/file')]
+	assert configs.apart([], []).len == 0
 }
 
-// The files of other languages of a run: the .css files, and the extensions of the rest.
+// The files of other languages of a run: all of the ones that may be CSS, and the first one of the rest.
 fn test_others_key() {
-	assert others_key(['/a/x.json', '/a/y.md']) == others_key(['/a/z.md', '/b/x.json', '/b/y.json'])
-	assert others_key(['/a/x.json']) != others_key(['/a/x.json', '/a/y.md'])
-	assert others_key(['/a/x.css']) != others_key(['/a/y.css'])
+	group := fn (names []string) []OtherFiles {
+		return [OtherFiles{'a', 'a', names, ''}]
+	}
+	ends := json2.decode[json2.Any]('{"css": [".css", "x.pcss"], "other": [".md"]}') or { panic(err) }
+	assert others_key(group(['a.css', 'b.md', 'c.md']), ends) == others_key(group([
+		'd.png',
+		'c.md',
+		'e.md',
+		'b.md',
+		'a.css',
+		'y.pcss',
+	]), ends)
+	assert others_key(group(['a.css', 'b.md']), ends) != others_key(group(['a.css', 'a.md', 'b.md']), ends)
+	assert others_key(group(['a.css']), ends) != others_key(group(['a.css', 'x.pcss']), ends)
+	assert others_key(group(['a.css']), ends) != others_key(group(['b.css']), ends)
+	assert others_key(group(['a.css']), json2.Any(json2.null)) == others_key([], ends)
 }
 
 // ---- The components of a project (components.v) ----

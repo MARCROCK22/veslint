@@ -22,50 +22,103 @@ fn is_typescript_path(path string) bool {
 }
 
 // only_typescript is the error for a file veslint does not read.
-const only_typescript = 'veslint only reads TypeScript (.ts, .mts, .cts, .tsx), and Vue and Svelte files with TypeScript scripts (.vue, .svelte); with --rule or --config, also CSS (.css)'
+const only_typescript = 'veslint only reads TypeScript (.ts, .mts, .cts, .tsx), and Vue and Svelte files with TypeScript scripts (.vue, .svelte); with --rule or --config, also CSS (.css, and any other file whose language in the configuration is the one of @eslint/css)'
 
 // DirectoryFiles is what veslint finds under a directory.
 struct DirectoryFiles {
 mut:
-	files []string // the TypeScript files, sorted
-	// The files that ESLint lints only in another language (other_language_extensions), in no order.
-	others []FilePath
+	files  []string     // the TypeScript files, sorted
+	others []OtherFiles // the rest of them, in no order
 }
 
-// FilePath is a file as the run writes it and its absolute path.
+// OtherFiles are the files of a directory that veslint lints only where a configuration says that they
+// are CSS (css_files.v), by their names: there may be many, of no use, and their paths are made for the
+// ones that are looked at.
+struct OtherFiles {
+	root  string // the directory of the command line it is under, as it was given
+	dir   string // as the run writes it
+	names []string
+	// The closest directory from this one up to `root` that has an eslint.config.*; '' for none.
+	config string
+}
+
+// FilePath is a file as the run writes it and its absolute path, with the directory of the command line
+// that brought it.
 struct FilePath {
 	path string
 	abs  string
+	root string
 }
 
-// directory_files lists the TypeScript files under `dir`, and the ones in other languages, each as
-// `dir` joined to its path inside it (`.` is left out: `veslint .` prints `src/a.ts`). The directories
+// matching are the files whose name ends with one of `ends`.
+fn (o &OtherFiles) matching(ends []string) []FilePath {
+	mut out := []FilePath{}
+	mut prefix := '' // the absolute path of the directory and a separator
+	for name in o.names {
+		if !ends.any(name.ends_with(it)) {
+			continue
+		}
+		if prefix == '' {
+			prefix = directory_prefix(o.dir)
+		}
+		out << FilePath{
+			path: if o.dir == '.' { name } else { os.join_path(o.dir, name) }
+			abs:  prefix + name
+			root: o.root
+		}
+	}
+	return out
+}
+
+// css_files are the .css files among `others`.
+fn css_files(others []OtherFiles) []FilePath {
+	mut out := []FilePath{}
+	for group in others {
+		if group.names.any(rules.is_css_path(it)) {
+			out << group.matching([''])
+		}
+	}
+	return out.filter(rules.is_css_path(it.path))
+}
+
+// directory_files lists the TypeScript files under `dir`, each as `dir` joined to its path inside it
+// (`.` is left out: `veslint .` prints `src/a.ts`), and the names of the others. The directories
 // ESLint never enters by default (`node_modules` and `.git`, its default ignores) are not entered, and
-// neither are symbolic links to directories, which could make a cycle. The absolute paths of the files
-// in other languages, which may be many and of no use, come from the one of their directory.
+// neither are symbolic links to directories, which could make a cycle.
 fn directory_files(dir string) DirectoryFiles {
 	mut out := DirectoryFiles{}
-	mut pending := [dir]
+	mut pending := [OtherFiles{
+		root: dir
+		dir:  dir
+	}]
 	for pending.len > 0 {
 		current := pending.pop()
-		entries := os.ls(current) or { continue }
-		mut prefix := '' // the absolute path of `current` and a separator
+		entries := os.ls(current.dir) or { continue }
+		mut names := []string{}
+		config := if entries.any(it in flat_config_names) { current.dir } else { current.config }
 		for name in entries {
-			path := if current == '.' { name } else { os.join_path(current, name) }
+			path := if current.dir == '.' { name } else { os.join_path(current.dir, name) }
 			if os.is_dir(path) {
 				if name !in ['node_modules', '.git'] && !os.is_link(path) {
-					pending << path
+					pending << OtherFiles{
+						root:   dir
+						dir:    path
+						config: config
+					}
 				}
 				continue
 			}
-			extension := os.file_ext(name).to_lower()
-			if extension in typescript_extensions {
+			if is_typescript_path(name) {
 				out.files << path
-			} else if extension in other_language_extensions {
-				if prefix == '' {
-					prefix = directory_prefix(current)
-				}
-				out.others << FilePath{path, prefix + name}
+			} else {
+				names << name
+			}
+		}
+		if names.len > 0 {
+			out.others << OtherFiles{
+				...current
+				names:  names
+				config: config
 			}
 		}
 	}
@@ -85,33 +138,34 @@ fn is_inside(file string, dir string) bool {
 }
 
 // FoundDirectory is a directory of the command line: the TypeScript files it brought are
-// `files[start..end]` of the run, and `others` the ones that a configuration may lint in another
-// language.
+// `files[start..end]` of the run.
 struct FoundDirectory {
-	dir    string
-	start  int
-	end    int
-	others []FilePath
+	dir   string
+	start int
+	end   int
 }
 
-// has_any tells whether one of `others` is in `paths` (absolute paths).
-fn (d &FoundDirectory) has_any(paths map[string]bool) bool {
-	return d.others.any(it.abs in paths)
-}
-
-// with_others is `files`, the ones of the run, with the ones of `others` whose absolute path is in
-// `kept`, each in its place among those of its directory.
-fn with_others(files []string, found []FoundDirectory, kept map[string]bool, mut from_dir map[string]string) []string {
-	if kept.len == 0 {
+// with_others is `files`, the ones of the run, with `others`, files of the directories that are linted in
+// another language, each in its place among those of its directory.
+fn with_others(files []string, found []FoundDirectory, others []FilePath, mut from_dir map[string]string) []string {
+	if others.len == 0 {
 		return files
 	}
-	mut out := []string{cap: files.len + kept.len}
+	mut out := []string{cap: files.len + others.len}
 	mut at := 0
+	// One given by name too is there already.
+	mut named := map[string]bool{}
+	for file in files {
+		abs := os.abs_path(file)
+		if abs !in from_dir {
+			named[abs] = true
+		}
+	}
 	for directory in found {
 		out << files[at..directory.start]
 		mut inside := files[directory.start..directory.end].clone()
-		for file in directory.others {
-			if file.abs in kept {
+		for file in others {
+			if file.root == directory.dir && file.abs !in from_dir && file.abs !in named {
 				inside << file.path
 				from_dir[file.abs] = directory.dir
 			}
@@ -169,17 +223,29 @@ fn (mut f FlatConfigs) closest(dir string) string {
 	return config
 }
 
-// css_apart are the .css files among `others` whose closest configuration is not that of any of
-// `files` (absolute paths), sorted.
-fn (mut f FlatConfigs) css_apart(files []string, others []string) []string {
+// apart is a path (of no file) next to each configuration that is the closest one of some of `others` and
+// of none of `files` (absolute paths): nothing else makes ESLint load it. They are in order.
+fn (mut f FlatConfigs) apart(files []string, others []OtherFiles) []string {
+	if others.len == 0 {
+		return []string{}
+	}
 	mut found := map[string]bool{}
 	for file in files {
 		found[f.closest(os.dir(file))] = true
 	}
+	mut asked := map[string]bool{}
 	mut apart := []string{}
-	for file in others {
-		if rules.is_css_path(file) && f.closest(os.dir(file)) !in found {
-			apart << file
+	for group in others {
+		// Only a directory with a configuration may have another than the one it is in.
+		at := if group.config == '' { group.root } else { group.config }
+		if at in asked {
+			continue
+		}
+		asked[at] = true
+		config := f.closest(os.abs_path(at))
+		if config != '' && config !in found {
+			found[config] = true
+			apart << directory_prefix(at) + 'file'
 		}
 	}
 	apart.sort()
