@@ -1,9 +1,11 @@
 module rules
 
+import json2
 import time
-import treesitter { named_children, node_field, node_kind, node_parent, node_start }
+import treesitter { has_child_kind, named_children, node_field, node_kind, node_parent, node_start }
 
-// Port of the `adjacent-overload-signatures` rule of typescript-eslint 8.72.2 (it has no options).
+// Port of the `adjacent-overload-signatures` rule of typescript-eslint 8.77.0, with its option
+// `ignoreAccessors`.
 
 const aos_messages = {
 	'adjacentSignature': 'All {{name}} signatures should be adjacent.'
@@ -33,8 +35,20 @@ struct AosMethod {
 	static         AosStatic
 }
 
+struct AosOptions {
+	ignore_accessors bool
+}
+
+fn aos_options(options []json2.Any) !AosOptions {
+	o := option_object(adjacent_overload_signatures, options, ['ignoreAccessors'])!
+	return AosOptions{
+		ignore_accessors: o.bool_value('ignoreAccessors')!
+	}
+}
+
 fn (mut c Checker) lint_adjacent_overload_signatures(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
+	o := aos_options(c.rule_options(adjacent_overload_signatures))!
 	mut findings := []Finding{}
 	mut checked := 0
 	// BlockStatement, ClassBody, Program, TSInterfaceBody, TSModuleBlock and TSTypeLiteral. The body
@@ -57,7 +71,7 @@ fn (mut c Checker) lint_adjacent_overload_signatures(root C.vt_node, abs_path st
 			}
 		}
 		checked++
-		c.aos_check_body(members, mut findings)
+		c.aos_check_body(members, o, mut findings)
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	stats.checked += checked
@@ -65,11 +79,11 @@ fn (mut c Checker) lint_adjacent_overload_signatures(root C.vt_node, abs_path st
 }
 
 // aos_check_body ports checkBodyForOverloadMethods.
-fn (mut c Checker) aos_check_body(members []C.vt_node, mut findings []Finding) {
+fn (mut c Checker) aos_check_body(members []C.vt_node, o AosOptions, mut findings []Finding) {
 	mut last_method := ?AosMethod(none)
 	mut seen_methods := []AosMethod{}
 	for member in members {
-		method := c.aos_member_method(member) or {
+		method := c.aos_member_method(member, o) or {
 			last_method = none
 			continue
 		}
@@ -110,17 +124,17 @@ fn aos_same(method AosMethod, other ?AosMethod) bool {
 }
 
 // aos_member_method ports getMemberMethod: none for a member that is not relevant to the rule.
-fn (mut c Checker) aos_member_method(member C.vt_node) ?AosMethod {
+fn (mut c Checker) aos_member_method(member C.vt_node, o AosOptions) ?AosMethod {
 	match node_kind(member) {
 		'export_statement' {
 			// `export { a }`, `export default a` and `export = a` have no declaration.
-			return c.aos_member_method(node_field(member, 'declaration')?)
+			return c.aos_member_method(node_field(member, 'declaration')?, o)
 		}
 		'ambient_declaration' {
 			// `declare function f()` is a TSDeclareFunction.
 			for child in named_children(member) {
 				if node_kind(child) == 'function_signature' {
-					return c.aos_member_method(child)
+					return c.aos_member_method(child, o)
 				}
 			}
 			return none
@@ -134,6 +148,9 @@ fn (mut c Checker) aos_member_method(member C.vt_node) ?AosMethod {
 		}
 		'method_definition', 'method_signature' {
 			// A MethodDefinition in a class, a TSMethodSignature in a type.
+			if o.ignore_accessors && (has_child_kind(member, 'get') || has_child_kind(member, 'set')) {
+				return none
+			}
 			name, type := c.aos_name_from_member(node_field(member, 'name')?)
 			return AosMethod{
 				name:   name

@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/no-non-null-assertion", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/no-non-null-assertion.test.ts"],
+{"rule": "@typescript-eslint/no-non-null-assertion", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/no-non-null-assertion.test.ts"],
 "messages": {"noNonNull":"Forbidden non-null assertion.","suggestOptionalChain":"Consider using the optional chain operator `?.` instead. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator."},
 "cases": [
 {"id":"no-non-null-assertion/v0","kind":"valid","code":"x;","file":"file.ts","tsconfig":null},

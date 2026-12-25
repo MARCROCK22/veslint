@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `method-signature-style` rule of typescript-eslint 8.72.2, with its option
+// Port of the `method-signature-style` rule of typescript-eslint 8.77.0, with its option
 // ('property' or 'method'), its fixes and its suggestion (for a `readonly` property), on the
 // ESTree.
 

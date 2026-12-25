@@ -233,7 +233,7 @@ func (p *InProcess) typeContains(ctx context.Context, worker int, params []byte)
 	return RawBinary("false"), nil
 }
 
-// nutaMaxTypeContainsDepth is MAX_TYPE_CONTAINS_DEPTH (nuta_max_type_contains_depth).
+// nutaMaxTypeContainsDepth is MAX_TYPE_DEPTH (nuta_max_type_depth).
 const nutaMaxTypeContainsDepth = 50
 
 // nutaContains: a type seen in this walk or past the depth does not count; a type counts when its
@@ -358,10 +358,12 @@ func nbtsToStringLikeFromObject(c *checker.Checker, program *compiler.Program, t
 	return nbtsUnknown
 }
 
-// nbtsIsSymbolToPrimitiveMethod ports isSymbolToPrimitiveMethod: a method signature named
+// nbtsIsSymbolToPrimitiveMethod ports isSymbolToPrimitiveMethod: a method or property named
 // `[Symbol.toPrimitive]` whose `Symbol` is declared in a default library.
 func nbtsIsSymbolToPrimitiveMethod(c *checker.Checker, program *compiler.Program, declaration *ast.Node) bool {
-	if declaration.Kind != ast.KindMethodSignature {
+	switch declaration.Kind {
+	case ast.KindMethodSignature, ast.KindMethodDeclaration, ast.KindPropertySignature, ast.KindPropertyDeclaration:
+	default:
 		return false
 	}
 	name := declaration.Name()

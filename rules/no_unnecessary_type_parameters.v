@@ -4,7 +4,7 @@ import time
 import tsgo { SignatureResponse, TypeResponse }
 import treesitter { named_children, node_end, node_field, node_kind, node_parent, node_start, nodes_of_kinds, position_of }
 
-// Port of the `no-unnecessary-type-parameters` rule of typescript-eslint 8.72.2 (it has no
+// Port of the `no-unnecessary-type-parameters` rule of typescript-eslint 8.77.0 (it has no
 // options), with its suggestion.
 //
 // The original walks the types with TypeScript's own objects. veslint takes some of their parts
@@ -324,11 +324,14 @@ fn (mut c Checker) nutp_visit_signature(signature SignatureResponse, mut walk Nu
 			c.nutp_visit_type(type_parameter, false, false, mut walk, mut counts)!
 		}
 	}
+	// The return type is asked first: a type predicate inferred from the body before it turns the
+	// return type of a recursive function into `any`.
+	return_type := c.return_type(signature.id)!
 	predicate := c.type_predicate(signature.id)!
 	returned := if predicate.found && !predicate.typ.is_null() {
 		predicate.typ
 	} else {
-		c.return_type(signature.id)!
+		return_type
 	}
 	c.nutp_visit_type(returned, false, true, mut walk, mut counts)!
 }

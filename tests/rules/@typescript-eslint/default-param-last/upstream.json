@@ -1,4 +1,4 @@
-{"rule": "@typescript-eslint/default-param-last", "upstream": "typescript-eslint v8.72.2", "files": ["packages/eslint-plugin/tests/rules/default-param-last.test.ts"],
+{"rule": "@typescript-eslint/default-param-last", "upstream": "typescript-eslint v8.77.0", "files": ["packages/eslint-plugin/tests/rules/default-param-last.test.ts"],
 "messages": {"shouldBeLast":"Default parameters should be last."},
 "cases": [
 {"id":"default-param-last/v0","kind":"valid","code":"function foo() {}","file":"file.ts","tsconfig":null},

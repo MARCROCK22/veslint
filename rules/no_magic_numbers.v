@@ -5,7 +5,7 @@ import json2
 import math
 import time
 
-// Port of the `@typescript-eslint/no-magic-numbers` rule of typescript-eslint 8.72.2, which extends
+// Port of the `@typescript-eslint/no-magic-numbers` rule of typescript-eslint 8.77.0, which extends
 // the `no-magic-numbers` rule of ESLint 10.17.0 (ported here as nmag_core_literal, the base rule's
 // Literal listener) with its options `ignoreEnums`, `ignoreNumericLiteralTypes`,
 // `ignoreReadonlyClassProperties` and `ignoreTypeIndexes`.

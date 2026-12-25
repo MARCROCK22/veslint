@@ -47,6 +47,7 @@ pub:
 	exact_optional_property_types           ?bool @[json: 'exactOptionalPropertyTypes']
 	lib                                     ?[]string
 	target                                  ?int
+	jsx                                     ?int
 	jsx_factory                             ?string @[json: 'jsxFactory']
 	jsx_fragment_factory                    ?string @[json: 'jsxFragmentFactory']
 	emit_decorator_metadata                 ?bool   @[json: 'emitDecoratorMetadata']
@@ -57,6 +58,15 @@ pub:
 const script_target_es2015 = 2
 const script_target_es2025 = 12
 const script_target_esnext = 99
+
+// Values of TypeScript's JsxEmit.
+const jsx_emit_react_jsx = 4
+const jsx_emit_react_jsx_dev = 5
+
+// jsx_automatic: JSX goes through the automatic runtime, which imports its own factory.
+pub fn (o CompilerOptions) jsx_automatic() bool {
+	return o.jsx or { 0 } in [jsx_emit_react_jsx, jsx_emit_react_jsx_dev]
+}
 
 // lib_names ports typescript-eslint's getLib: the libs its scope manager takes the global names
 // from. They are those of `lib` (which TypeScript keeps as file names, `lib.es2022.d.ts`) or else
@@ -339,6 +349,9 @@ pub:
 	// them (part_of_type gives the types).
 	check_type   int @[json: 'checkType']
 	extends_type int @[json: 'extendsType']
+	// In a template literal type, the texts around its placeholders (types_of_type gives their
+	// types): one more than them.
+	texts []string
 	// Value of a literal type: a string, a number, or a BigInt as a decimal string. json2 leaves an
 	// empty array when it is absent (see has_value).
 	value json2.Any

@@ -63,6 +63,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		triple_slash_reference { tsr_options(options)! }
 		consistent_generic_constructors { cgc_option(options)! }
 		consistent_type_assertions { cta_options(options)! }
+		adjacent_overload_signatures { aos_options(options)! }
 		consistent_type_definitions { ctd_option(options)! }
 		unified_signatures { us_options(options)! }
 		no_require_imports { nri_options(options)! }
