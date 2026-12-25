@@ -1,7 +1,6 @@
 module rules
 
 import estree
-import json2
 import jsregexp
 import os
 import tsgo
@@ -57,12 +56,13 @@ fn svpc_config_without_plugins(from string) bool {
 			}
 			src := os.read_file(path) or { return false }
 			if name == 'package.json' {
-				fields := json2.decode[json2.Any](src) or { return false }
-				config := sv_json_path(fields, ['postcss']) or { continue }
-				if config is json2.Null {
+				fields := js_json_parse(utf16_units(src)) or { return false }
+				mut realm := JsRealm{}
+				config := realm.get(fields, 'postcss') or { continue }
+				if stv_is_nullish(config) {
 					continue
 				}
-				return svpc_plain(svpc_json_value(config))
+				return svpc_plain(config)
 			}
 			if js_trim(src) == '' {
 				continue
@@ -77,8 +77,7 @@ fn svpc_config_without_plugins(from string) bool {
 				}
 				else {
 					// YAML has JSON in it; the rest of YAML is not read.
-					config := json2.decode[json2.Any](src) or { return false }
-					svpc_plain(svpc_json_value(config))
+					svpc_plain(js_json_parse(utf16_units(src)) or { return false })
 				}
 			}
 		}
@@ -95,89 +94,35 @@ fn svpc_config_without_plugins(from string) bool {
 }
 
 // svpc_plain tells whether a configuration has nothing PostCSS needs to run.
-fn svpc_plain(config SvcfgValue) bool {
-	if config.kind == .string {
+fn svpc_plain(config JsAny) bool {
+	if !stv_is_object(config) {
 		// Object.assign({}, 'text'): its characters.
 		return true
 	}
+	mut realm := JsRealm{}
 	for name in ['parser', 'syntax', 'stringifier'] {
-		if value := config.get(name) {
-			if value.truthy() {
-				return false
-			}
+		if stv_to_boolean(realm.get(config, name) or { return false }) {
+			return false
 		}
 	}
-	plugins := config.get('plugins') or { return true }
-	if !plugins.truthy() {
+	plugins := realm.get(config, 'plugins') or { return false }
+	if !stv_to_boolean(plugins) {
 		return true
 	}
+	if !stv_is_object(plugins) {
+		return false
+	}
 	// An array without the falsy ones, or an object without those that are `false`.
-	return plugins.kind == .object && plugins.values.all(it.kind == .boolean && !it.b)
-}
-
-fn svpc_json_value(value json2.Any) SvcfgValue {
-	return match value {
-		map[string]json2.Any {
-			mut keys := []string{}
-			mut values := []SvcfgValue{}
-			for key, item in value {
-				keys << key
-				values << svpc_json_value(item)
-			}
-			SvcfgValue{
-				kind:   .object
-				keys:   keys
-				values: values
-			}
-		}
-		[]json2.Any {
-			svpc_array(value.map(svpc_json_value(it)))
-		}
-		string {
-			SvcfgValue{
-				kind: .string
-				s:    value
-			}
-		}
-		bool {
-			SvcfgValue{
-				kind: .boolean
-				b:    value
-			}
-		}
-		json2.Null {
-			SvcfgValue{
-				kind: .null
-			}
-		}
-		else {
-			SvcfgValue{
-				kind: .number
-				n:    value.f64()
-			}
-		}
+	_, values := realm.enumerable(plugins) or { return false }
+	if plugins.kind == .array_ {
+		return values.all(!stv_to_boolean(it))
 	}
-}
-
-// svpc_array is an array of a configuration as svpc_plain reads it: its falsy items, which are the ones
-// it skips, are `false`.
-fn svpc_array(items []SvcfgValue) SvcfgValue {
-	return SvcfgValue{
-		kind:   .object
-		keys:   []string{len: items.len, init: index.str()}
-		values: items.map(if it.truthy() {
-			it
-		} else {
-			SvcfgValue{
-				kind: .boolean
-			}
-		})
-	}
+	return values.all(it.kind == .boolean_ && !it.boolean)
 }
 
 // svpc_module_value is what a module exports (`module.exports = …` or `export default …`) when it only
 // has that and declarations, and its `plugins`, `parser`, `syntax` and `stringifier` are literals.
-fn svpc_module_value(path string, src string) ?SvcfgValue {
+fn svpc_module_value(path string, src string) ?JsAny {
 	parser := treesitter.new_parser() or { return none }
 	defer {
 		parser.close()
@@ -231,10 +176,9 @@ fn svpc_module_value(path string, src string) ?SvcfgValue {
 	config := ev.expression(exported)?
 	if !config.is_object {
 		// `module.exports = null` is `{}`.
-		return if config.value.truthy() { none } else { config.value }
+		return if stv_to_boolean(config.value) { none } else { config.value }
 	}
-	mut keys := []string{}
-	mut values := []SvcfgValue{}
+	read := js_new_object()
 	for name in ['plugins', 'parser', 'syntax', 'stringifier'] {
 		found := ev.find_property(config, name)
 		value := match found.state {
@@ -251,18 +195,13 @@ fn svpc_module_value(path string, src string) ?SvcfgValue {
 				svpc_array_value(mut ev, config.node, name)?
 			}
 		}
-		keys << name
-		values << value
+		ev.realm.put(read, name, value)?
 	}
-	return SvcfgValue{
-		kind:   .object
-		keys:   keys
-		values: values
-	}
+	return read
 }
 
 // svpc_array_value is the array literal of a property, of literals.
-fn svpc_array_value(mut ev SvcfgEvaluator, object int, name string) ?SvcfgValue {
+fn svpc_array_value(mut ev SvcfgEvaluator, object int, name string) ?JsAny {
 	t := ev.t
 	properties := t.list(object, .properties)?
 	for k := properties.len - 1; k >= 0; k-- {
@@ -273,15 +212,15 @@ fn svpc_array_value(mut ev SvcfgEvaluator, object int, name string) ?SvcfgValue 
 		if t.typ(value) != .array_expression {
 			return none
 		}
-		mut items := []SvcfgValue{}
+		mut items := []JsAny{}
 		for item in t.list(value, .elements)? {
 			if item < 0 {
-				items << SvcfgValue{}
+				items << js_any_hole()
 				continue
 			}
 			items << ev.static_of(ev.expression(item)?)?
 		}
-		return svpc_array(items)
+		return js_new_array(items)
 	}
 	return none
 }
