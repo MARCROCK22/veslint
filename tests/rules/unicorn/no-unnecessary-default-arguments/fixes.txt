@@ -194,7 +194,7 @@ tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:8:44	un
 tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:12:17	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.	fix	372	376		end	12	21
 tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:12:34	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.	fix	389	392		end	12	37
 tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:12:62	unicorn/no-unnecessary-default-arguments	property	Property `size` matches its destructuring default.	fix	417	424	 	end	12	69
-tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:13:37	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.	fix	469	472		end	13	40
+tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:13:50	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.	fix	482	485		end	13	53
 tests/rules/unicorn/no-unnecessary-default-arguments/vue/cases.vue:3:7	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.	fix	121	124		end	3	10
 tests/rules/unicorn/no-unnecessary-default-arguments/vue/cases.vue:3:26	unicorn/no-unnecessary-default-arguments	property	Property `size` matches its destructuring default.	fix	140	147	 	end	3	33
 tests/rules/unicorn/no-unnecessary-default-arguments/vue/cases.vue:7:21	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.	fix	244	248		end	7	25

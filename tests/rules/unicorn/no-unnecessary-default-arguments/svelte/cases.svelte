@@ -10,7 +10,7 @@
 </script>
 
 <p title={inner('😀')}>😀 {outer('ñ')} {first} {outer('a', { size: 1 })}</p>
-{#each items as inner}{inner}{outer('ñ')}{/each}
+{#each items as inner}{inner}{inner('😀')}{outer('ñ')}{/each}
 {#each items as item}{@const local = (value = 1) => value + item}{local(1)}{/each}
 {#snippet row(cell = 1)}{cell}{/snippet}
 {@render row(1)}
