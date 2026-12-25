@@ -633,6 +633,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_logical_assignment_operators { lao_options(options)! }
 		unicorn_operator_assignment { oa_never(options)! }
 		unicorn_no_break_in_nested_loop { unbinl_options(options)! }
+		unicorn_consistent_conditional_object_spread { unccos_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)
