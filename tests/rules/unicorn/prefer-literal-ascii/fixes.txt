@@ -31,3 +31,21 @@ tests/rules/unicorn/prefer-literal-ascii/directives/cases.ts:3:1	unicorn/prefer-
 tests/rules/unicorn/prefer-literal-ascii/jsx/cases.tsx:3:40	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	149	155	'A'	end	3	46
 tests/rules/unicorn/prefer-literal-ascii/jsx/cases.tsx:3:56	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	166	170	A	end	3	62
 tests/rules/unicorn/prefer-literal-ascii/jsx/cases.tsx:3:70	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	179	185	"A"	end	3	76
+tests/rules/unicorn/prefer-literal-ascii/svelte/cases.svelte:26:51	eslint	fatal	Parsing error: Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:2:26	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	44	50	'A'	end	2	32
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:2:34	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	52	64	'D\\\\'	end	2	46
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:2:63	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	81	87	'\\''	end	2	69
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:2:71	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	90	94	\\`	end	2	77
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:8:14	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	233	239	'A'	end	8	20
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:8:22	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	242	247	B 	end	8	30
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:8:34	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	254	260	C	end	8	42
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:8:44	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	263	275	'D\\\\'	end	8	56
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:8:73	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	292	298	'\\''	end	8	79
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:8:81	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	301	305	\\`	end	8	87
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:12:23	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	394	400	'A'	end	12	29
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:13:7	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	410	416	'A'	end	13	13
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:13:15	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	419	424	B 	end	13	23
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:13:27	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	431	437	C	end	13	35
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:13:37	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	440	452	'D\\\\'	end	13	49
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:13:66	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	469	475	'\\''	end	13	72
+tests/rules/unicorn/prefer-literal-ascii/vue/cases.vue:13:74	unicorn/prefer-literal-ascii	prefer-literal-ascii	Prefer literal printable ASCII characters over escape sequences.	fix	478	482	\\`	end	13	80

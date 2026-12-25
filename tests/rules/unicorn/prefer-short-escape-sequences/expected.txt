@@ -19,3 +19,16 @@ tests/rules/unicorn/prefer-short-escape-sequences/cases.ts:19:1	unicorn/prefer-s
 tests/rules/unicorn/prefer-short-escape-sequences/jsx/cases.tsx:3:42	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
 tests/rules/unicorn/prefer-short-escape-sequences/jsx/cases.tsx:3:60	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
 tests/rules/unicorn/prefer-short-escape-sequences/jsx/cases.tsx:3:78	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/svelte/cases.svelte:25:55	eslint	fatal	Parsing error: Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:2:26	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:2:53	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:2:75	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:8:14	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:8:24	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:8:58	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:8:80	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:12:23	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:13:7	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:13:17	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:13:51	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.
+tests/rules/unicorn/prefer-short-escape-sequences/vue/cases.vue:13:73	unicorn/prefer-short-escape-sequences	prefer-short-escape-sequences	Prefer shorter alternatives to Unicode escape sequences.

@@ -40,3 +40,21 @@ tests/rules/unicorn/prefer-unicode-code-point-escapes/crlf/cases.ts:4:18	unicorn
 tests/rules/unicorn/prefer-unicode-code-point-escapes/jsx/cases.tsx:1:42	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
 tests/rules/unicorn/prefer-unicode-code-point-escapes/jsx/cases.tsx:1:60	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
 tests/rules/unicorn/prefer-unicode-code-point-escapes/jsx/cases.tsx:1:69	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/svelte/cases.svelte:25:57	eslint	fatal	Parsing error: Unexpected block closing tag\nhttps://svelte.dev/e/block_unexpected_close
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:2:26	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:2:36	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:2:54	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:2:71	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:8:14	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:8:24	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:8:36	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:8:52	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:8:70	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:8:87	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:12:23	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:13:7	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:13:17	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:13:29	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:13:45	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:13:63	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
+tests/rules/unicorn/prefer-unicode-code-point-escapes/vue/cases.vue:13:80	unicorn/prefer-unicode-code-point-escapes	prefer-unicode-code-point-escapes	Prefer Unicode code point escapes.
