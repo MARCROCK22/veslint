@@ -1895,7 +1895,15 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_try_complexity, unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
 	unicorn_no_invalid_argument_count, unicorn_prefer_options_parameter,
 	unicorn_no_object_as_default_parameter, unicorn_no_unnecessary_parameters,
-	unicorn_no_unnecessary_default_arguments, unicorn_no_unnecessary_nested_ternary, unicorn_prefer_minimal_ternary, unicorn_logical_assignment_operators, unicorn_operator_assignment, unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment, unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator, unicorn_prefer_unary_minus, unicorn_prefer_math_abs, unicorn_prefer_math_constants, unicorn_prefer_global_number_constants, unicorn_prefer_number_coercion, unicorn_prefer_number_is_safe_integer, unicorn_no_nonstandard_builtin_properties, unicorn_prefer_while_loop_condition, unicorn_no_break_in_nested_loop, unicorn_no_unused_builtin_method_return]
+	unicorn_no_unnecessary_default_arguments, unicorn_no_unnecessary_nested_ternary,
+	unicorn_prefer_minimal_ternary, unicorn_logical_assignment_operators, unicorn_operator_assignment,
+	unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment,
+	unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator,
+	unicorn_prefer_unary_minus, unicorn_prefer_math_abs, unicorn_prefer_math_constants,
+	unicorn_prefer_global_number_constants, unicorn_prefer_number_coercion,
+	unicorn_prefer_number_is_safe_integer, unicorn_no_nonstandard_builtin_properties,
+	unicorn_prefer_while_loop_condition, unicorn_no_break_in_nested_loop,
+	unicorn_no_unused_builtin_method_return]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2278,7 +2286,14 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
 	unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
 	unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
-	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter, unicorn_logical_assignment_operators, unicorn_operator_assignment, unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment, unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator, unicorn_prefer_math_constants, unicorn_prefer_global_number_constants, unicorn_prefer_number_coercion, unicorn_prefer_number_is_safe_integer, unicorn_no_nonstandard_builtin_properties, unicorn_prefer_while_loop_condition, unicorn_no_break_in_nested_loop]
+	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter,
+	unicorn_logical_assignment_operators, unicorn_operator_assignment,
+	unicorn_no_misrefactored_assignment, unicorn_no_useless_compound_assignment,
+	unicorn_no_xor_as_exponentiation, unicorn_no_accidental_bitwise_operator,
+	unicorn_prefer_math_constants, unicorn_prefer_global_number_constants,
+	unicorn_prefer_number_coercion, unicorn_prefer_number_is_safe_integer,
+	unicorn_no_nonstandard_builtin_properties, unicorn_prefer_while_loop_condition,
+	unicorn_no_break_in_nested_loop]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3697,24 +3712,24 @@ pub const default_options = {
 	unicorn_no_object_as_default_parameter:                 '[]'
 	unicorn_no_unnecessary_parameters:                      '[{"minimumCallCount":2}]'
 	unicorn_no_unnecessary_default_arguments:               '[]'
-	unicorn_no_unnecessary_nested_ternary: '[]'
-	unicorn_prefer_minimal_ternary: '[{"checkVaryingBase":false,"checkComputedMemberAccess":false}]'
-	unicorn_logical_assignment_operators: '["always"]'
-	unicorn_operator_assignment: '["always"]'
-	unicorn_no_misrefactored_assignment: '[]'
-	unicorn_no_useless_compound_assignment: '[]'
-	unicorn_no_xor_as_exponentiation: '[]'
-	unicorn_no_accidental_bitwise_operator: '[]'
-	unicorn_prefer_unary_minus: '[]'
-	unicorn_prefer_math_abs: '[]'
-	unicorn_prefer_math_constants: '[]'
-	unicorn_prefer_global_number_constants: '[]'
-	unicorn_prefer_number_coercion: '[]'
-	unicorn_prefer_number_is_safe_integer: '[]'
-	unicorn_no_nonstandard_builtin_properties: '[]'
-	unicorn_prefer_while_loop_condition: '[]'
-	unicorn_no_break_in_nested_loop: '[{"checkContinue":false}]'
-	unicorn_no_unused_builtin_method_return: '[]'
+	unicorn_no_unnecessary_nested_ternary:                  '[]'
+	unicorn_prefer_minimal_ternary:                         '[{"checkVaryingBase":false,"checkComputedMemberAccess":false}]'
+	unicorn_logical_assignment_operators:                   '["always"]'
+	unicorn_operator_assignment:                            '["always"]'
+	unicorn_no_misrefactored_assignment:                    '[]'
+	unicorn_no_useless_compound_assignment:                 '[]'
+	unicorn_no_xor_as_exponentiation:                       '[]'
+	unicorn_no_accidental_bitwise_operator:                 '[]'
+	unicorn_prefer_unary_minus:                             '[]'
+	unicorn_prefer_math_abs:                                '[]'
+	unicorn_prefer_math_constants:                          '[]'
+	unicorn_prefer_global_number_constants:                 '[]'
+	unicorn_prefer_number_coercion:                         '[]'
+	unicorn_prefer_number_is_safe_integer:                  '[]'
+	unicorn_no_nonstandard_builtin_properties:              '[]'
+	unicorn_prefer_while_loop_condition:                    '[]'
+	unicorn_no_break_in_nested_loop:                        '[{"checkContinue":false}]'
+	unicorn_no_unused_builtin_method_return:                '[]'
 }
 
 // Finding is a problem a rule found at a node.
