@@ -1,3 +1,9 @@
+tests/rules/@typescript-eslint/no-unsafe-assignment/annotated-elements/cases.ts:4:7	@typescript-eslint/no-unsafe-assignment	unsafeAssignment	Unsafe assignment of type `any[]` to a variable of type `string[]`.	end	4	27
+tests/rules/@typescript-eslint/no-unsafe-assignment/annotated-elements/cases.ts:5:7	@typescript-eslint/no-unsafe-assignment	unsafeAssignment	Unsafe assignment of type `[any, any]` to a variable of type `[string, string]`.	end	5	35
+tests/rules/@typescript-eslint/no-unsafe-assignment/annotated-elements/cases.ts:6:16	@typescript-eslint/no-unsafe-assignment	unsafeAssignment	Unsafe assignment of type `any[]` to a variable of type `string[]`.	end	6	36
+tests/rules/@typescript-eslint/no-unsafe-assignment/annotated-elements/cases.ts:6:38	@typescript-eslint/no-unsafe-assignment	unsafeAssignment	Unsafe assignment of type `[any, any]` to a variable of type `[string, string]`.	end	6	66
+tests/rules/@typescript-eslint/no-unsafe-assignment/annotated-elements/cases.ts:9:16	@typescript-eslint/no-unsafe-assignment	unsafeArrayPattern	Unsafe array destructuring of an `any` array value.	end	9	19
+tests/rules/@typescript-eslint/no-unsafe-assignment/annotated-elements/cases.ts:9:47	@typescript-eslint/no-unsafe-assignment	unsafeAssignment	Unsafe assignment of type `any[]` to a variable of type `string[]`.	end	9	58
 tests/rules/@typescript-eslint/no-unsafe-assignment/cases.ts:7:7	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.	end	7	20
 tests/rules/@typescript-eslint/no-unsafe-assignment/cases.ts:10:1	@typescript-eslint/no-unsafe-assignment	anyAssignment	Unsafe assignment of an `any` value.	end	10	14
 tests/rules/@typescript-eslint/no-unsafe-assignment/cases.ts:11:7	@typescript-eslint/no-unsafe-assignment	unsafeAssignment	Unsafe assignment of type `Set<any>` to a variable of type `Set<string>`.	end	11	39

@@ -1,7 +1,7 @@
 module rules
 
 import time
-import treesitter { node_field, node_kind, position_of }
+import treesitter { has_child_kind, node_field, node_kind, position_of }
 
 // Port of the `no-import-assign` rule of ESLint 10.17.0 (it has no options).
 
@@ -14,6 +14,10 @@ fn (mut c Checker) lint_no_import_assign(root C.vt_node, abs_path string, mut st
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	for node in c.nodes_of_kinds(root, ['import_statement'], []) {
+		// `import x = require()` is a TSImportEqualsDeclaration, which the rule does not listen to.
+		if has_child_kind(node, 'import_require_clause') {
+			continue
+		}
 		stats.checked++
 		tree := c.scope_tree(root)
 		for v in c.es_declared_variables(root, node) {
@@ -23,10 +27,11 @@ fn (mut c Checker) lint_no_import_assign(root C.vt_node, abs_path string, mut st
 			for r in variable.references {
 				reference := tree.references[r]
 				id := reference.identifier
-				if node_key(id) == previous {
+				// The reference of a .svelte's prop (`export { a }`) has a copy of the identifier.
+				if node_key(id) == previous && !reference.virtual {
 					continue
 				}
-				previous = node_key(id)
+				previous = if reference.virtual { u64(0) } else { node_key(id) }
 				mut message_id := ''
 				if reference.write {
 					message_id = 'readonly'

@@ -391,3 +391,5 @@ tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:151:1	@stylistic
 tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:152:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.
 tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:152:3	@stylistic/multiline-comment-style	endNewline	Expected a linebreak before '*/'.
 tests/rules/@stylistic/multiline-comment-style/starred/cases.ts:156:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/vue/cases.vue:3:1	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.
+tests/rules/@stylistic/multiline-comment-style/vue/cases.vue:6:3	@stylistic/multiline-comment-style	expectedBlock	Expected a block comment instead of consecutive line comments.

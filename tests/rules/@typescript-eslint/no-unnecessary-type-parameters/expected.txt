@@ -81,6 +81,9 @@ tests/rules/@typescript-eslint/no-unnecessary-type-parameters/cases.ts:253:30	@t
 tests/rules/@typescript-eslint/no-unnecessary-type-parameters/cases.ts:254:29	@typescript-eslint/no-unnecessary-type-parameters	sole	Type parameter T is used only once in the function signature.
 tests/rules/@typescript-eslint/no-unnecessary-type-parameters/cases.ts:255:29	@typescript-eslint/no-unnecessary-type-parameters	sole	Type parameter T is used only once in the function signature.
 tests/rules/@typescript-eslint/no-unnecessary-type-parameters/cases.ts:256:32	@typescript-eslint/no-unnecessary-type-parameters	sole	Type parameter T is used only once in the function signature.
+tests/rules/@typescript-eslint/no-unnecessary-type-parameters/generic-usage/cases.ts:2:24	@typescript-eslint/no-unnecessary-type-parameters	sole	Type parameter Readonly is never used in the function signature.
+tests/rules/@typescript-eslint/no-unnecessary-type-parameters/generic-usage/cases.ts:3:24	@typescript-eslint/no-unnecessary-type-parameters	sole	Type parameter Box is never used in the function signature.
+tests/rules/@typescript-eslint/no-unnecessary-type-parameters/generic-usage/cases.ts:4:29	@typescript-eslint/no-unnecessary-type-parameters	sole	Type parameter T is never used in the function signature.
 tests/rules/@typescript-eslint/no-unnecessary-type-parameters/mapped-instances/cases.ts:48:23	@typescript-eslint/no-unnecessary-type-parameters	sole	Type parameter T is used only once in the function signature.
 tests/rules/@typescript-eslint/no-unnecessary-type-parameters/mapped-instances/cases.ts:51:34	@typescript-eslint/no-unnecessary-type-parameters	sole	Type parameter W is used only once in the function signature.
 tests/rules/@typescript-eslint/no-unnecessary-type-parameters/mapped-instances/cases.ts:89:16	@typescript-eslint/no-unnecessary-type-parameters	sole	Type parameter T is used only once in the function signature.

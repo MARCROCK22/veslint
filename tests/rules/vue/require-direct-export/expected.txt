@@ -2,3 +2,11 @@ tests/rules/vue/require-direct-export/cases.tsx:2:1	vue/require-direct-export	ex
 tests/rules/vue/require-direct-export/cases.vue:3:1	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
 tests/rules/vue/require-direct-export/functional-ok/disallow/cases.vue:2:1	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
 tests/rules/vue/require-direct-export/functional/cases.vue:2:1	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
+tests/rules/vue/require-direct-export/modules-functional/cases.vue:2:1	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
+tests/rules/vue/require-direct-export/modules-functional/cases.vue:11:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
+tests/rules/vue/require-direct-export/modules-functional/cases.vue:11:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
+tests/rules/vue/require-direct-export/modules-functional/cases.vue:14:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
+tests/rules/vue/require-direct-export/modules-functional/cases.vue:14:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
+tests/rules/vue/require-direct-export/modules/cases.vue:6:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
+tests/rules/vue/require-direct-export/modules/cases.vue:9:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
+tests/rules/vue/require-direct-export/modules/cases.vue:12:3	vue/require-direct-export	expectedDirectExport	Expected the component literal to be directly exported.
