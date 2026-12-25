@@ -210,6 +210,7 @@ lint_cases() { # rule files...
 		if [[ -n $group_key || -n $linter ]]; then
 			local options=']'
 			[[ -n $group_key ]] && options=", $(< "$group_key")" && options=", ${options#, \[}"
+			[[ $options != ', ]' ]] || options=']' # an options.json without any: []
 			printf '{%s"rules": {"%s": ["error"%s}}' "$linter" "$rule" "$options" > "$TMP/$out.config.json"
 			args=(--config "$TMP/$out.config.json")
 		fi
@@ -1376,7 +1377,7 @@ cat > "$TMP/all.json" << 'JSON'
   "@typescript-eslint/return-await": [2, "in-try-catch"], "@typescript-eslint/no-misused-promises": [2],
   "@typescript-eslint/no-unsafe-argument": [2], "@typescript-eslint/no-unsafe-assignment": [2],
   "@typescript-eslint/no-unsafe-call": [2], "@typescript-eslint/no-unsafe-member-access": [2, {"allowOptionalChaining": false}],
-  "@typescript-eslint/no-unsafe-return": [2], "semi": [2, "always"], "@stylistic/indent-binary-ops": [1, 2]
+  "@typescript-eslint/no-unsafe-return": [2], "semi": [2, "always"], "quotes": [1, "double"]
 JSON
 # A rule whose schema needs options (tests/rules/required_options.json) gets those.
 python3 -c 'import json; [print(f", \"{r}\": {json.dumps([2, *o])}") for r, o in json.load(open("tests/rules/required_options.json")).items()]' >> "$TMP/all.json"
@@ -1464,7 +1465,7 @@ for ((n = 0; n < jobs_started; n++)); do
 	fi
 done
 if [[ $jobs_started -eq 0 ]]; then
-	if [[ $code -eq 1 && $rerun_failed -eq 0 && -s "$TMP/all.out" ]] && grep -q 'ignores them: semi, @stylistic/indent-binary-ops$' "$TMP/all.err"; then
+	if [[ $code -eq 1 && $rerun_failed -eq 0 && -s "$TMP/all.out" ]] && grep -q 'ignores them: semi, quotes$' "$TMP/all.err"; then
 		ok "--config with every rule on every fixture ($(wc -l < "$TMP/all.out") findings; each rule alone on them with VESLINT_MATRIX=1)"
 	else
 		ko "--config with every rule on every fixture (code $code)"
@@ -1477,7 +1478,7 @@ fi
 if [[ $jobs_started -eq 0 ]]; then
 	:
 elif [[ $code -eq 1 && $rerun_failed -eq 0 ]] && diff <(sort "$TMP/all.out") <(grep -vxF -f <(grep -v '^#' tests/rules/every.known.txt) "$TMP/per-rule.out" | sort) > /dev/null &&
-	grep -q 'ignores them: semi, @stylistic/indent-binary-ops$' "$TMP/all.err"; then
+	grep -q 'ignores them: semi, quotes$' "$TMP/all.err"; then
 	ok "--config with every rule: the same findings as each --rule ($(wc -l < "$TMP/all.out"))"
 else
 	ko "--config with every rule (code $code)"
@@ -1514,9 +1515,10 @@ printf '{"rules": {"@typescript-eslint/no-for-in-array": ["error", {"anything": 
 # tests/config-errors below).
 expect_usage_error "--config rejects options for a rule that has none" \
 	'Value [{"anything":true}] should NOT have more than 0 items.' --config "$TMP/options.json" app.ts
-printf '{"rules": {"@typescript-eslint/restrict-template-expressions": ["error", {"allow": [{"from": "package", "name": "x"}]}]}}' > "$TMP/package.json"
+# Not package.json: the rules that read the closest one of a file would find it above the fixtures.
+printf '{"rules": {"@typescript-eslint/restrict-template-expressions": ["error", {"allow": [{"from": "package", "name": "x"}]}]}}' > "$TMP/package-specifier.json"
 expect_usage_error "--config rejects a package type specifier without its package" \
-	"Value {\"from\":\"package\",\"name\":\"x\"} should have required property 'package'." --config "$TMP/package.json" app.ts
+	"Value {\"from\":\"package\",\"name\":\"x\"} should have required property 'package'." --config "$TMP/package-specifier.json" app.ts
 printf '{"rules": {"@typescript-eslint/restrict-template-expressions": ["error", {"allowStrings": true}]}}' > "$TMP/unknown.json"
 expect_usage_error "--config rejects unknown options" \
 	'Unexpected property "allowStrings". Expected properties: "allowAny", "allowArray", "allowBoolean", "allowNullish", "allowNumber", "allowRegExp", "allowNever", "allow".' --config "$TMP/unknown.json" app.ts
