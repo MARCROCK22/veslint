@@ -612,9 +612,14 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_explicit_timer_delay { unevetd_options(options)! }
 		unicorn_prefer_queue_microtask { unevpqm_options(options)! }
 		unicorn_consistent_json_file_read { ucjfr_options(options)! }
+		unicorn_prefer_array_find { uafind_options(options)! }
+		unicorn_prefer_at { upat_options(options)! }
+		unicorn_prefer_includes_over_repeated_comparisons { uincrep_options(options)! }
+		unicorn_iteration_fallback_style { uifs_options(options)! }
 		unicorn_prefer_continue { upcon_options(options)! }
 		unicorn_prefer_early_return { upear_options(options)! }
 		unicorn_prefer_combined_guards { upcog_options(options)! }
+		unicorn_prefer_set_has { upsethas_options(options)! }
 		unicorn_consistent_function_style { ucfst_options(options)! }
 		unicorn_default_export_style { udes_options(options)! }
 		unicorn_prefer_short_arrow_method { upsam_options(options)! }

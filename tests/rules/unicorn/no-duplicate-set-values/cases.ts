@@ -1,0 +1,47 @@
+export {};
+declare const a: any;
+declare const b: any;
+new Set([1, 1, 2, 1]);
+new Set(['a', 'a', "a", `a`]);
+new Set(['é😀', 'é😀', '\u{1f600}', '\ud83d\ude00']);
+new Set([0, -0, +0]);
+new Set([NaN, NaN, Number.NaN]);
+new Set([1, 1n, '1', 1.0, 0x1]);
+new Set([1n, 1n, BigInt(1)]);
+new Set([null, null, undefined, void 0]);
+new Set([, , undefined]);
+new Set([undefined, , 1]);
+new Set([true, true, !0]);
+new Set([a, a, b, a]);
+new Set([a.b, a.b, a['b'], a?.b]);
+new Set([a.b, a.c, a[b], a[b]]);
+new Set([a(), a(), {}, {}, [], []]);
+new Set([/a/, /a/]);
+new Set([a as string, a!, <number>a]);
+new Set([this, this]);
+new Set([...a, ...a, 1, 1]);
+new Set([1, 1] as const);
+new Set(([1, 1] satisfies number[])!);
+new Set<number>([1, 1]);
+new Set(([1, 1]));
+new Set([[1, 1]]);
+new Set([1, 1], 2 as never);
+new Set(a);
+new Set();
+new Set;
+new WeakSet([a, a]);
+new Map([[1, 1], [1, 1]]);
+new globalThis.Set([1, 1]);
+Set([1, 1]);
+const one = 1;
+new Set([one, 1, one]);
+new Set([1, one]);
+let two = 2;
+new Set([two, 2, two]);
+new Set([Symbol.iterator, Symbol.iterator, Symbol('a'), Symbol('a')]);
+new Set([/* a */ 1, /* b */ 1 /* c */]);
+new Set([Math.PI, Math.PI, Math.max(1, 2), 2]);
+{
+	class Set { constructor(values: number[]) {} }
+	new Set([1, 1]);
+}

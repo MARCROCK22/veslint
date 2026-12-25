@@ -1,0 +1,51 @@
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:12:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:13:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#some()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:14:5	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#every()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:14:52	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#forEach()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:15:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#reduce()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:16:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#reduce()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:17:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:19:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#some()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:20:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:21:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:24:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:27:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:28:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:29:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:31:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:33:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:34:12	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:35:21	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:36:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:42:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:55:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:58:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:59:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:60:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:62:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:65:1	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:72:20	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:73:20	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1).take(2)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:74:20	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `take(3)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:75:20	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `take(0)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:82:20	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(8).take(8)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:84:20	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(5)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:85:20	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(5).take(5)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:86:20	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:90:29	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:91:15	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:93:26	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1).take(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:95:27	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:96:27	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:97:29	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:98:20	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:100:15	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/cases.ts:105:25	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/svelte/cases.svelte:3:25	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/svelte/cases.svelte:8:24	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#some()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/svelte/cases.svelte:10:44	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1).take(2)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/svelte/cases.svelte:13:11	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/svelte/cases.svelte:13:65	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/svelte/cases.svelte:14:29	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(2)` before materializing the iterator instead of slicing the array.
+tests/rules/unicorn/prefer-iterator-helpers/vue/cases.vue:3:23	unicorn/prefer-iterator-helpers	prefer-iterator-helpers	Prefer `Iterator#find()` over materializing an array.
+tests/rules/unicorn/prefer-iterator-helpers/vue/cases.vue:9:39	unicorn/prefer-iterator-helpers	prefer-iterator-helpers/slice	Prefer `drop(1).take(2)` before materializing the iterator instead of slicing the array.

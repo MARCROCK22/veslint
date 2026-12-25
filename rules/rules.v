@@ -1346,6 +1346,23 @@ pub const unicorn_no_blob_to_file = 'unicorn/no-blob-to-file'
 pub const unicorn_prefer_observer_apis = 'unicorn/prefer-observer-apis'
 pub const unicorn_require_post_message_target_origin = 'unicorn/require-post-message-target-origin'
 pub const unicorn_prefer_path2d = 'unicorn/prefer-path2d'
+pub const unicorn_prefer_array_find = 'unicorn/prefer-array-find'
+pub const unicorn_prefer_array_from_async = 'unicorn/prefer-array-from-async'
+pub const unicorn_prefer_array_from_map = 'unicorn/prefer-array-from-map'
+pub const unicorn_prefer_array_from_range = 'unicorn/prefer-array-from-range'
+pub const unicorn_prefer_array_iterable_methods = 'unicorn/prefer-array-iterable-methods'
+pub const unicorn_prefer_array_last_methods = 'unicorn/prefer-array-last-methods'
+pub const unicorn_prefer_array_slice = 'unicorn/prefer-array-slice'
+pub const unicorn_prefer_at = 'unicorn/prefer-at'
+pub const unicorn_prefer_includes = 'unicorn/prefer-includes'
+pub const unicorn_prefer_includes_over_repeated_comparisons = 'unicorn/prefer-includes-over-repeated-comparisons'
+pub const unicorn_prefer_split_limit = 'unicorn/prefer-split-limit'
+pub const unicorn_no_duplicate_loops = 'unicorn/no-duplicate-loops'
+pub const unicorn_no_unreadable_for_of_expression = 'unicorn/no-unreadable-for-of-expression'
+pub const unicorn_iteration_fallback_style = 'unicorn/iteration-fallback-style'
+pub const unicorn_prefer_direct_iteration = 'unicorn/prefer-direct-iteration'
+pub const unicorn_no_for_loop = 'unicorn/no-for-loop'
+pub const unicorn_prefer_group_by = 'unicorn/prefer-group-by'
 pub const unicorn_no_useless_else = 'unicorn/no-useless-else'
 pub const unicorn_no_useless_continue = 'unicorn/no-useless-continue'
 pub const unicorn_prefer_continue = 'unicorn/prefer-continue'
@@ -1357,6 +1374,27 @@ pub const unicorn_no_loop_iterable_mutation = 'unicorn/no-loop-iterable-mutation
 pub const unicorn_no_unsafe_promise_all_settled_values = 'unicorn/no-unsafe-promise-all-settled-values'
 pub const unicorn_prefer_else_if = 'unicorn/prefer-else-if'
 pub const unicorn_no_multiple_promise_resolver_calls = 'unicorn/no-multiple-promise-resolver-calls'
+pub const unicorn_no_collection_bracket_access = 'unicorn/no-collection-bracket-access'
+pub const unicorn_no_computed_property_existence_check = 'unicorn/no-computed-property-existence-check'
+pub const unicorn_no_mismatched_map_key = 'unicorn/no-mismatched-map-key'
+pub const unicorn_no_object_methods_with_collections = 'unicorn/no-object-methods-with-collections'
+pub const unicorn_no_useless_set_construction = 'unicorn/no-useless-set-construction'
+pub const unicorn_prefer_set_methods = 'unicorn/prefer-set-methods'
+pub const unicorn_prefer_set_has = 'unicorn/prefer-set-has'
+pub const unicorn_prefer_has_check = 'unicorn/prefer-has-check'
+pub const unicorn_prefer_map_get = 'unicorn/prefer-map-get'
+pub const unicorn_prefer_get_or_insert_computed = 'unicorn/prefer-get-or-insert-computed'
+pub const unicorn_prefer_map_from_entries = 'unicorn/prefer-map-from-entries'
+pub const unicorn_no_useless_delete_check = 'unicorn/no-useless-delete-check'
+pub const unicorn_no_duplicate_set_values = 'unicorn/no-duplicate-set-values'
+pub const unicorn_prefer_iterable_in_constructor = 'unicorn/prefer-iterable-in-constructor'
+pub const unicorn_prefer_iterator_concat = 'unicorn/prefer-iterator-concat'
+pub const unicorn_prefer_iterator_helpers = 'unicorn/prefer-iterator-helpers'
+pub const unicorn_prefer_iterator_to_array = 'unicorn/prefer-iterator-to-array'
+pub const unicorn_prefer_iterator_to_array_at_end = 'unicorn/prefer-iterator-to-array-at-end'
+pub const unicorn_prefer_iterator_zip = 'unicorn/prefer-iterator-zip'
+pub const unicorn_no_unused_iterator_helper = 'unicorn/no-unused-iterator-helper'
+pub const unicorn_prefer_object_iterable_methods = 'unicorn/prefer-object-iterable-methods'
 pub const unicorn_consistent_function_style = 'unicorn/consistent-function-style'
 pub const unicorn_default_export_style = 'unicorn/default-export-style'
 pub const unicorn_prefer_short_arrow_method = 'unicorn/prefer-short-arrow-method'
@@ -1806,7 +1844,14 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_invalid_url_protocol_comparison, unicorn_prefer_url_can_parse,
 	unicorn_prefer_url_search_parameters, unicorn_no_unsafe_json_serialization,
 	unicorn_consistent_json_file_read, unicorn_prefer_json_import,
-	unicorn_no_unsafe_sqlite_interpolation, unicorn_comment_content, unicorn_expiring_todo_comments,
+	unicorn_no_unsafe_sqlite_interpolation, unicorn_prefer_array_find, unicorn_prefer_array_from_async,
+	unicorn_prefer_array_from_map, unicorn_prefer_array_from_range,
+	unicorn_prefer_array_iterable_methods, unicorn_prefer_array_last_methods,
+	unicorn_prefer_array_slice, unicorn_prefer_at, unicorn_prefer_includes,
+	unicorn_prefer_includes_over_repeated_comparisons, unicorn_prefer_split_limit,
+	unicorn_no_duplicate_loops, unicorn_no_unreadable_for_of_expression,
+	unicorn_iteration_fallback_style, unicorn_prefer_direct_iteration, unicorn_no_for_loop,
+	unicorn_prefer_group_by, unicorn_comment_content, unicorn_expiring_todo_comments,
 	unicorn_no_manually_wrapped_comments, unicorn_no_adjacent_block_comments,
 	unicorn_single_line_block_comment_style, unicorn_no_asterisk_prefix_in_documentation_comments,
 	unicorn_no_abusive_eslint_disable, unicorn_no_empty_file, unicorn_no_leading_empty_lines,
@@ -1816,11 +1861,21 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_combined_guards, unicorn_require_proxy_trap_boolean_return,
 	unicorn_no_declarations_before_early_exit, unicorn_no_loop_iterable_mutation,
 	unicorn_no_unsafe_promise_all_settled_values, unicorn_prefer_else_if,
-	unicorn_no_multiple_promise_resolver_calls, unicorn_consistent_function_style,
-	unicorn_default_export_style, unicorn_prefer_short_arrow_method,
-	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
-	unicorn_no_uncalled_method, unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife,
-	unicorn_try_complexity, unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
+	unicorn_no_multiple_promise_resolver_calls, unicorn_no_collection_bracket_access,
+	unicorn_no_computed_property_existence_check, unicorn_no_mismatched_map_key,
+	unicorn_no_object_methods_with_collections, unicorn_no_useless_set_construction,
+	unicorn_prefer_set_methods, unicorn_prefer_set_has, unicorn_prefer_has_check,
+	unicorn_prefer_map_get, unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
+	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
+	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_concat,
+	unicorn_prefer_iterator_helpers, unicorn_prefer_iterator_to_array,
+	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_iterator_zip,
+	unicorn_no_unused_iterator_helper, unicorn_prefer_object_iterable_methods,
+	unicorn_consistent_function_style, unicorn_default_export_style,
+	unicorn_prefer_short_arrow_method, unicorn_consistent_arrow_return_style,
+	unicorn_no_repeated_call_wrappers, unicorn_no_uncalled_method, unicorn_no_useless_recursion,
+	unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
+	unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
 	unicorn_no_invalid_argument_count, unicorn_prefer_options_parameter,
 	unicorn_no_object_as_default_parameter, unicorn_no_unnecessary_parameters,
 	unicorn_no_unnecessary_default_arguments]
@@ -2188,7 +2243,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_no_invalid_file_input_accept, unicorn_no_invalid_integrity,
 	unicorn_no_conflicting_constraints, unicorn_no_shorthand_property_overrides,
 	unicorn_prefer_url_can_parse, unicorn_consistent_json_file_read, unicorn_prefer_json_import,
-	unicorn_no_unsafe_sqlite_interpolation, unicorn_comment_content, unicorn_expiring_todo_comments,
+	unicorn_no_unsafe_sqlite_interpolation, unicorn_prefer_split_limit,
+	unicorn_iteration_fallback_style, unicorn_comment_content, unicorn_expiring_todo_comments,
 	unicorn_no_manually_wrapped_comments, unicorn_no_adjacent_block_comments,
 	unicorn_single_line_block_comment_style, unicorn_no_asterisk_prefix_in_documentation_comments,
 	unicorn_no_abusive_eslint_disable, unicorn_no_empty_file, unicorn_no_leading_empty_lines,
@@ -2196,10 +2252,15 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_no_useless_else,
 	unicorn_no_useless_continue, unicorn_prefer_continue, unicorn_prefer_early_return,
 	unicorn_require_proxy_trap_boolean_return, unicorn_no_declarations_before_early_exit,
-	unicorn_no_multiple_promise_resolver_calls, unicorn_consistent_function_style,
-	unicorn_default_export_style, unicorn_prefer_short_arrow_method,
-	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
-	unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
+	unicorn_no_multiple_promise_resolver_calls, unicorn_prefer_set_has,
+	unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
+	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values,
+	unicorn_prefer_iterable_in_constructor, unicorn_prefer_iterator_to_array,
+	unicorn_prefer_iterator_to_array_at_end, unicorn_prefer_object_iterable_methods,
+	unicorn_consistent_function_style, unicorn_default_export_style,
+	unicorn_prefer_short_arrow_method, unicorn_consistent_arrow_return_style,
+	unicorn_no_repeated_call_wrappers, unicorn_no_useless_recursion,
+	unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
 	unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
 	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter]
 
@@ -3555,6 +3616,23 @@ pub const default_options = {
 	unicorn_prefer_observer_apis:                           '[]'
 	unicorn_require_post_message_target_origin:             '[]'
 	unicorn_prefer_path2d:                                  '[]'
+	unicorn_prefer_array_find:                              '[{"checkFromLast":true}]'
+	unicorn_prefer_array_from_async:                        '[]'
+	unicorn_prefer_array_from_map:                          '[]'
+	unicorn_prefer_array_from_range:                        '[]'
+	unicorn_prefer_array_iterable_methods:                  '[]'
+	unicorn_prefer_array_last_methods:                      '[]'
+	unicorn_prefer_array_slice:                             '[]'
+	unicorn_prefer_at:                                      '[{"getLastElementFunctions":[],"checkAllIndexAccess":false}]'
+	unicorn_prefer_includes:                                '[]'
+	unicorn_prefer_includes_over_repeated_comparisons:      '[{"minimumComparisons":3}]'
+	unicorn_prefer_split_limit:                             '[]'
+	unicorn_no_duplicate_loops:                             '[]'
+	unicorn_no_unreadable_for_of_expression:                '[]'
+	unicorn_iteration_fallback_style:                       '["guard"]'
+	unicorn_prefer_direct_iteration:                        '[]'
+	unicorn_no_for_loop:                                    '[]'
+	unicorn_prefer_group_by:                                '[]'
 	unicorn_no_useless_else:                                '[]'
 	unicorn_no_useless_continue:                            '[]'
 	unicorn_prefer_continue:                                '[{"maximumStatements":1,"checkShortBodies":false}]'
@@ -3566,6 +3644,27 @@ pub const default_options = {
 	unicorn_no_unsafe_promise_all_settled_values:           '[]'
 	unicorn_prefer_else_if:                                 '[]'
 	unicorn_no_multiple_promise_resolver_calls:             '[]'
+	unicorn_no_collection_bracket_access:                   '[]'
+	unicorn_no_computed_property_existence_check:           '[]'
+	unicorn_no_mismatched_map_key:                          '[]'
+	unicorn_no_object_methods_with_collections:             '[]'
+	unicorn_no_useless_set_construction:                    '[]'
+	unicorn_prefer_set_methods:                             '[]'
+	unicorn_prefer_set_has:                                 '[{"minimumItems":0}]'
+	unicorn_prefer_has_check:                               '[]'
+	unicorn_prefer_map_get:                                 '[]'
+	unicorn_prefer_get_or_insert_computed:                  '[]'
+	unicorn_prefer_map_from_entries:                        '[]'
+	unicorn_no_useless_delete_check:                        '[]'
+	unicorn_no_duplicate_set_values:                        '[]'
+	unicorn_prefer_iterable_in_constructor:                 '[]'
+	unicorn_prefer_iterator_concat:                         '[]'
+	unicorn_prefer_iterator_helpers:                        '[]'
+	unicorn_prefer_iterator_to_array:                       '[]'
+	unicorn_prefer_iterator_to_array_at_end:                '[]'
+	unicorn_prefer_iterator_zip:                            '[]'
+	unicorn_no_unused_iterator_helper:                      '[]'
+	unicorn_prefer_object_iterable_methods:                 '[]'
 	unicorn_consistent_function_style:                      '[{"default":"ignore","namedFunctions":"ignore","namedExports":"ignore","callbacks":"ignore","objectProperties":"ignore","reassignedVariables":"ignore","typedVariables":"ignore"}]'
 	unicorn_default_export_style:                           '[{"functions":"inline","classes":"inline"}]'
 	unicorn_prefer_short_arrow_method:                      '["always"]'
@@ -5142,6 +5241,23 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_observer_apis { unevpoa_messages }
 		unicorn_require_post_message_target_origin { unevpmto_messages }
 		unicorn_prefer_path2d { unevp2d_messages }
+		unicorn_prefer_array_find { uafind_messages }
+		unicorn_prefer_array_from_async { uaasync_messages }
+		unicorn_prefer_array_from_map { uamap_messages }
+		unicorn_prefer_array_from_range { uarange_messages }
+		unicorn_prefer_array_iterable_methods { uaiter_messages }
+		unicorn_prefer_array_last_methods { ualast_messages }
+		unicorn_prefer_array_slice { uaslice_messages }
+		unicorn_prefer_at { upat_messages }
+		unicorn_prefer_includes { upincl_messages }
+		unicorn_prefer_includes_over_repeated_comparisons { uincrep_messages }
+		unicorn_prefer_split_limit { usplim_messages }
+		unicorn_no_duplicate_loops { undl_messages }
+		unicorn_no_unreadable_for_of_expression { unfoe_messages }
+		unicorn_iteration_fallback_style { uifs_messages }
+		unicorn_prefer_direct_iteration { updi_messages }
+		unicorn_no_for_loop { unfl_messages }
+		unicorn_prefer_group_by { ugroup_messages }
 		unicorn_no_useless_else { unuel_messages }
 		unicorn_no_useless_continue { unuco_messages }
 		unicorn_prefer_continue { upcon_messages }
@@ -5153,6 +5269,27 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_unsafe_promise_all_settled_values { unupas_messages }
 		unicorn_prefer_else_if { upei_messages }
 		unicorn_no_multiple_promise_resolver_calls { unmprc_messages }
+		unicorn_no_collection_bracket_access { uncolba_messages }
+		unicorn_no_computed_property_existence_check { uncompexist_messages }
+		unicorn_no_mismatched_map_key { unmismap_messages }
+		unicorn_no_object_methods_with_collections { unobjcol_messages }
+		unicorn_no_useless_set_construction { unusetcon_messages }
+		unicorn_prefer_set_methods { upsetmeth_messages }
+		unicorn_prefer_set_has { upsethas_messages }
+		unicorn_prefer_has_check { uphascheck_messages }
+		unicorn_prefer_map_get { upmapget_messages }
+		unicorn_prefer_get_or_insert_computed { upgoic_messages }
+		unicorn_prefer_map_from_entries { upmapfe_messages }
+		unicorn_no_useless_delete_check { unudelchk_messages }
+		unicorn_no_duplicate_set_values { undupset_messages }
+		unicorn_prefer_iterable_in_constructor { upiterctor_messages }
+		unicorn_prefer_iterator_concat { upiterconcat_messages }
+		unicorn_prefer_iterator_helpers { upiterhelp_messages }
+		unicorn_prefer_iterator_to_array { upitertoarr_messages }
+		unicorn_prefer_iterator_to_array_at_end { upitertoend_messages }
+		unicorn_prefer_iterator_zip { upiterzip_messages }
+		unicorn_no_unused_iterator_helper { ununusediter_messages }
+		unicorn_prefer_object_iterable_methods { upobjiter_messages }
 		unicorn_consistent_function_style { ucfst_messages }
 		unicorn_default_export_style { udes_messages }
 		unicorn_prefer_short_arrow_method { upsam_messages }
@@ -9504,6 +9641,57 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		unicorn_prefer_path2d {
 			return c.lint_unicorn_prefer_path2d(root, abs_path, mut stats)!
 		}
+		unicorn_prefer_array_find {
+			return c.lint_unicorn_prefer_array_find(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_from_async {
+			return c.lint_unicorn_prefer_array_from_async(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_from_map {
+			return c.lint_unicorn_prefer_array_from_map(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_from_range {
+			return c.lint_unicorn_prefer_array_from_range(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_iterable_methods {
+			return c.lint_unicorn_prefer_array_iterable_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_last_methods {
+			return c.lint_unicorn_prefer_array_last_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_array_slice {
+			return c.lint_unicorn_prefer_array_slice(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_at {
+			return c.lint_unicorn_prefer_at(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_includes {
+			return c.lint_unicorn_prefer_includes(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_includes_over_repeated_comparisons {
+			return c.lint_unicorn_prefer_includes_over_repeated_comparisons(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_split_limit {
+			return c.lint_unicorn_prefer_split_limit(root, abs_path, mut stats)!
+		}
+		unicorn_no_duplicate_loops {
+			return c.lint_unicorn_no_duplicate_loops(root, abs_path, mut stats)!
+		}
+		unicorn_no_unreadable_for_of_expression {
+			return c.lint_unicorn_no_unreadable_for_of_expression(root, abs_path, mut stats)!
+		}
+		unicorn_iteration_fallback_style {
+			return c.lint_unicorn_iteration_fallback_style(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_direct_iteration {
+			return c.lint_unicorn_prefer_direct_iteration(root, abs_path, mut stats)!
+		}
+		unicorn_no_for_loop {
+			return c.lint_unicorn_no_for_loop(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_group_by {
+			return c.lint_unicorn_prefer_group_by(root, abs_path, mut stats)!
+		}
 		unicorn_no_useless_else {
 			return c.lint_unicorn_no_useless_else(root, abs_path, mut stats)!
 		}
@@ -9536,6 +9724,69 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_no_multiple_promise_resolver_calls {
 			return c.lint_unicorn_no_multiple_promise_resolver_calls(root, abs_path, mut stats)!
+		}
+		unicorn_no_collection_bracket_access {
+			return c.lint_unicorn_no_collection_bracket_access(root, abs_path, mut stats)!
+		}
+		unicorn_no_computed_property_existence_check {
+			return c.lint_unicorn_no_computed_property_existence_check(root, abs_path, mut stats)!
+		}
+		unicorn_no_mismatched_map_key {
+			return c.lint_unicorn_no_mismatched_map_key(root, abs_path, mut stats)!
+		}
+		unicorn_no_object_methods_with_collections {
+			return c.lint_unicorn_no_object_methods_with_collections(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_set_construction {
+			return c.lint_unicorn_no_useless_set_construction(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_set_methods {
+			return c.lint_unicorn_prefer_set_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_set_has {
+			return c.lint_unicorn_prefer_set_has(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_has_check {
+			return c.lint_unicorn_prefer_has_check(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_map_get {
+			return c.lint_unicorn_prefer_map_get(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_get_or_insert_computed {
+			return c.lint_unicorn_prefer_get_or_insert_computed(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_map_from_entries {
+			return c.lint_unicorn_prefer_map_from_entries(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_delete_check {
+			return c.lint_unicorn_no_useless_delete_check(root, abs_path, mut stats)!
+		}
+		unicorn_no_duplicate_set_values {
+			return c.lint_unicorn_no_duplicate_set_values(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterable_in_constructor {
+			return c.lint_unicorn_prefer_iterable_in_constructor(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_concat {
+			return c.lint_unicorn_prefer_iterator_concat(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_helpers {
+			return c.lint_unicorn_prefer_iterator_helpers(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_to_array {
+			return c.lint_unicorn_prefer_iterator_to_array(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_to_array_at_end {
+			return c.lint_unicorn_prefer_iterator_to_array_at_end(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_iterator_zip {
+			return c.lint_unicorn_prefer_iterator_zip(root, abs_path, mut stats)!
+		}
+		unicorn_no_unused_iterator_helper {
+			return c.lint_unicorn_no_unused_iterator_helper(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_object_iterable_methods {
+			return c.lint_unicorn_prefer_object_iterable_methods(root, abs_path, mut stats)!
 		}
 		unicorn_consistent_function_style {
 			return c.lint_unicorn_consistent_function_style(root, abs_path, mut stats)!
