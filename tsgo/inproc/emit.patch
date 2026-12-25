@@ -1,0 +1,165 @@
+--- a/printer.go
++++ b/printer.go
+@@ -1216,7 +1216,12 @@
+ func (p *Printer) emitComputedPropertyName(node *ast.ComputedPropertyName) {
+ 	state := p.enterNode(node.AsNode())
+ 	p.writePunctuation("[")
+-	p.emitExpression(node.Expression, ast.OperatorPrecedenceDisallowComma)
++	// veslint: `[a, b]: 1`, an error, is printed as it is by TypeScript 6 when it does not make it again.
++	precedence := ast.OperatorPrecedenceDisallowComma
++	if p.emitContext.Original(node.AsNode()) == nil {
++		precedence = ast.OperatorPrecedenceComma
++	}
++	p.emitExpression(node.Expression, precedence)
+ 	p.writePunctuation("]")
+ 	p.exitNode(node.AsNode(), state)
+ }
+@@ -2862,7 +2867,7 @@
+ 		rightPrec = ast.OperatorPrecedenceExponentiation
+ 	case ast.OperatorPrecedenceExponentiation:
+ 		// exponentiation is right-associative
+-		leftPrec = ast.OperatorPrecedenceUpdate
++		leftPrec = ast.OperatorPrecedenceUnary // veslint: `(-a as any) ** b` is `-a ** b` for TypeScript 6
+ 	default:
+ 		panic(fmt.Sprintf("unhandled precedence: %v", precedence))
+ 	}
+@@ -2871,10 +2876,13 @@
+ 
+ func (p *Printer) emitBinaryExpression(node *ast.BinaryExpression) {
+ 	leftPrec, rightPrec := p.getBinaryExpressionPrecedence(node)
+-	if emittedLeft := ast.SkipPartiallyEmittedExpressions(node.Left); isSynthesizedForEmit(emittedLeft) && emittedLeft.Kind == ast.KindBinaryExpression && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, emittedLeft.AsBinaryExpression().OperatorToken.Kind) {
++	// veslint: `a ?? (b as any) || c` is `(a ?? b) || c` for TypeScript 6, which looks at the operands of an
++	// expression it makes again.
++	made := p.emitContext.Original(node.AsNode()) != nil
++	if emittedLeft := ast.SkipPartiallyEmittedExpressions(node.Left); (made || isSynthesizedForEmit(emittedLeft)) && emittedLeft.Kind == ast.KindBinaryExpression && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, emittedLeft.AsBinaryExpression().OperatorToken.Kind) {
+ 		leftPrec = ast.OperatorPrecedenceHighest
+ 	}
+-	if emittedRight := ast.SkipPartiallyEmittedExpressions(node.Right); isSynthesizedForEmit(emittedRight) && emittedRight.Kind == ast.KindBinaryExpression && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, emittedRight.AsBinaryExpression().OperatorToken.Kind) {
++	if emittedRight := ast.SkipPartiallyEmittedExpressions(node.Right); (made || isSynthesizedForEmit(emittedRight)) && emittedRight.Kind == ast.KindBinaryExpression && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, emittedRight.AsBinaryExpression().OperatorToken.Kind) {
+ 		rightPrec = ast.OperatorPrecedenceHighest
+ 	}
+ 	state := p.enterNode(node.AsNode())
+@@ -5977,11 +5985,30 @@
+ 
+ 	if !ast.IsNotEmittedStatement(node) &&
+ 		emitFlags&EFNoTrailingSourceMap == 0 &&
++		!p.isClassWithStaticField(node) &&
+ 		!ast.PositionIsSynthesized(loc.End()) {
+ 		p.emitSourcePos(p.sourceMapSource, loc.End())
+ 	}
+ }
+ 
++// veslint: TypeScript 6 has no mapping for the end of a class declaration with a static field that has
++// a value (visitClassDeclaration of its transformers/ts.ts).
++func (p *Printer) isClassWithStaticField(node *ast.Node) bool {
++	if node.Kind != ast.KindClassDeclaration && node.Kind != ast.KindClassExpression {
++		return false
++	}
++	original := p.emitContext.MostOriginal(node)
++	if original.Kind != ast.KindClassDeclaration {
++		return false
++	}
++	for _, member := range original.Members() {
++		if ast.IsPropertyDeclaration(member) && member.Initializer() != nil && ast.HasStaticModifier(member) {
++			return true
++		}
++	}
++	return false
++}
++
+ func (p *Printer) emitSourceMapsBeforeToken(token ast.Kind, pos int, contextNode *ast.Node, flags tokenEmitFlags) *sourceMapState {
+ 	if !p.shouldEmitTokenSourceMaps(token, pos, contextNode, flags) {
+ 		return nil
+--- a/typeeraser.go
++++ b/typeeraser.go
+@@ -40,8 +40,28 @@
+ 	return tx.EmitContext().NewNotEmittedStatement(node.AsNode())
+ }
+ 
++// veslint: for TypeScript 6 the return type and the type parameters of a constructor, which are errors,
++// do not make a class one with TypeScript.
++func hasTypeScriptBesidesConstructorTypes(class *ast.Node) bool {
++	return class != nil && class.ForEachChild(func(child *ast.Node) bool {
++		if child.Kind != ast.KindConstructor {
++			return child.SubtreeFacts()&ast.SubtreeContainsTypeScript != 0 ||
++				ast.IsPropertyDeclaration(child) && child.Initializer() != nil && ast.HasStaticModifier(child)
++		}
++		n := child.AsConstructorDeclaration()
++		if n.Body == nil {
++			return true
++		}
++		return child.ForEachChild(func(part *ast.Node) bool {
++			return part != n.Type && part.Kind != ast.KindTypeParameter && part.SubtreeFacts()&ast.SubtreeContainsTypeScript != 0
++		})
++	})
++}
++
+ func (tx *TypeEraserTransformer) visit(node *ast.Node) *ast.Node {
+-	if node.SubtreeFacts()&ast.SubtreeContainsTypeScript == 0 {
++	// veslint: a constructor of a class with TypeScript loses its modifiers for TypeScript 6, an
++	// erroneous `static` too.
++	if node.SubtreeFacts()&ast.SubtreeContainsTypeScript == 0 && node.Kind != ast.KindConstructor {
+ 		return node
+ 	}
+ 
+@@ -162,7 +182,11 @@
+ 			// TypeScript overloads are elided
+ 			return nil
+ 		}
+-		return tx.Factory().UpdateConstructorDeclaration(n, nil, nil, tx.Visitor().VisitNodes(n.Parameters), nil, nil, tx.Visitor().VisitNode(n.Body))
++		if ast.HasStaticModifier(node) && !hasTypeScriptBesidesConstructorTypes(node.Parent) {
++			return node
++		}
++		// veslint: TypeScript 6 prints the type parameters and the return type, which are errors.
++		return tx.Factory().UpdateConstructorDeclaration(n, nil, n.TypeParameters, tx.Visitor().VisitNodes(n.Parameters), n.Type, nil, tx.Visitor().VisitNode(n.Body))
+ 
+ 	case ast.KindMethodDeclaration:
+ 		n := node.AsMethodDeclaration()
+--- a/runtimesyntax.go
++++ b/runtimesyntax.go
+@@ -83,6 +83,12 @@
+ 	savedCurrentScope, savedCurrentScopeFirstDeclarationsOfName := tx.pushScope(node)
+ 	defer tx.popScope(savedCurrentScope, savedCurrentScopeFirstDeclarationsOfName)
+ 
++	// veslint: `export {}` and `import 'a'` go away in a namespace, as for TypeScript 6 (see below).
++	if tx.currentNamespace != nil && (node.Kind == ast.KindExportDeclaration || node.Kind == ast.KindImportDeclaration) &&
++		tx.currentScope != nil && tx.currentScope.Kind != ast.KindBlock {
++		return nil
++	}
++
+ 	if node.SubtreeFacts()&ast.SubtreeContainsTypeScript == 0 && (tx.currentNamespace == nil && tx.currentEnum == nil || node.SubtreeFacts()&ast.SubtreeContainsIdentifier == 0) {
+ 		return node
+ 	}
+@@ -759,7 +765,8 @@
+ 	modifiers := tx.Visitor().VisitModifiers(node.Modifiers())
+ 	parameters := tx.EmitContext().VisitParameters(node.ParameterList(), tx.Visitor())
+ 	body := tx.visitConstructorBody(node.Body.AsBlock(), node.AsNode())
+-	return tx.Factory().UpdateConstructorDeclaration(node, modifiers, nil /*typeParameters*/, parameters, nil /*returnType*/, nil /*fullSignature*/, body)
++	// veslint: TypeScript 6 prints the type parameters and the return type, which are errors.
++	return tx.Factory().UpdateConstructorDeclaration(node, modifiers, node.TypeParameters, parameters, node.Type, nil /*fullSignature*/, body)
+ }
+ 
+ func (tx *RuntimeSyntaxTransformer) visitConstructorBody(body *ast.Block, constructor *ast.Node) *ast.Node {
+--- a/using.go
++++ b/using.go
+@@ -617,6 +617,8 @@
+ 	name := node
+ 	if !transformers.IsGeneratedIdentifier(tx.EmitContext(), node) {
+ 		name = name.Clone(tx.Factory())
++		// veslint: the name has no place in the source map of TypeScript 6.
++		tx.EmitContext().AddEmitFlags(name, printer.EFNoSourceMap)
+ 	}
+ 	if isExport {
+ 		if exportAlias == nil && !transformers.IsLocalName(tx.EmitContext(), name) {
+--- a/classfields.go
++++ b/classfields.go
+@@ -1998,7 +1998,8 @@
+ 
+ 	if len(statements) > 0 && isExport && isDefault {
+ 		modifiers = transformers.ExtractModifiers(tx.EmitContext(), modifiers, ^ast.ModifierFlagsExportDefault)
+-		exportAssignment := tx.Factory().NewExportAssignment(nil, false /*isExportEquals*/, nil /*typeNode*/, tx.Factory().GetLocalName(node))
++		// veslint: the name has a place in the source map of TypeScript 6.
++		exportAssignment := tx.Factory().NewExportAssignment(nil, false /*isExportEquals*/, nil /*typeNode*/, tx.Factory().GetLocalNameEx(node, printer.AssignedNameOptions{AllowSourceMaps: true}))
+ 		statements = append(statements, exportAssignment)
+ 	}
+ 

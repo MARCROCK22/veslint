@@ -37,6 +37,7 @@ extern void veslint_tsgo_serve(long long handle, char* path, size_t path_len, ch
 extern void veslint_tsgo_stop_serving(long long handle, char* path, size_t path_len);
 extern void veslint_tsgo_set_virtual(long long handle, char* path, size_t path_len, int on);
 extern void veslint_tsgo_close(long long handle);
+extern int veslint_tsgo_transpile(int target, char* text, size_t text_len, char** out, size_t* out_len);
 extern void veslint_tsgo_free(char* p);
 
 // The converter from TypeScript's AST to the rows of tree-sitter's tree (tsgo/inproc/convert.go):
@@ -121,6 +122,7 @@ enum {
 	veslint_tsgo_op_convert_language,
 	veslint_tsgo_op_convert,
 	veslint_tsgo_op_convert_file,
+	veslint_tsgo_op_transpile,
 };
 
 static void* veslint_tsgo_run(void* data) {
@@ -161,6 +163,10 @@ static void* veslint_tsgo_run(void* data) {
 	case veslint_tsgo_op_convert_file:
 		call->result = veslint_tsgo_convert_file(call->handle, call->b, call->b_len, call->flag, call->a, call->a_len,
 			(veslint_tsgo_row**)&call->out, &call->out_len);
+		break;
+	// a: the text, flag: the target.
+	case veslint_tsgo_op_transpile:
+		call->result = veslint_tsgo_transpile(call->flag, call->a, call->a_len, &call->out, &call->out_len);
 		break;
 	}
 	return NULL;
