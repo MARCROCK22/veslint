@@ -1,8 +1,6 @@
 # Files of tools/svelte_compile_diff.mjs's corpus (path in DIR/corpus) where svelte_compiler cannot
 # give what compile() gives, with the reason. eslint-plugin-svelte transpiles a TypeScript script
 # with TypeScript before compiling it, so acorn-typescript's own checks never reach compile() there.
-7d54708037b1.svelte	`let` on a line of its own then the name on the next: veslint's grammar takes `let` for an identifier (tests/svelte/known.txt)
-6d1e849c3608.svelte	`let` on a line of its own then the name on the next: veslint's grammar takes `let` for an identifier (tests/svelte/known.txt)
 c181387e779d.svelte	acorn-typescript: `import type Foo` twice declares the type twice (TypeScript removes both imports before eslint-plugin-svelte compiles)
 ea127487a93b.svelte	acorn-typescript: `import type Foo` twice declares the type twice (TypeScript removes both imports before eslint-plugin-svelte compiles)
 ee23016ebce3.svelte	acorn-typescript: a type alias declared twice (TypeScript removes it before eslint-plugin-svelte compiles)
@@ -11,4 +9,14 @@ a529abaa77ce.svelte	acorn-typescript: a type alias declared twice (TypeScript re
 c32087955876.svelte	acorn-typescript: a type alias declared twice (TypeScript removes it before eslint-plugin-svelte compiles)
 472528194ec5.svelte	acorn-typescript: `override` in a class without `extends` (TypeScript removes the modifier before eslint-plugin-svelte compiles)
 ceb4fdb9dd69.svelte	acorn-typescript: `override` in a class without `extends` (TypeScript removes the modifier before eslint-plugin-svelte compiles)
+c790f7763570.svelte	acorn-typescript: `abstract` in a class that is not abstract (TypeScript removes it before eslint-plugin-svelte compiles)
+1575130936bd.svelte	acorn-typescript: `abstract` in a class that is not abstract (TypeScript removes it before eslint-plugin-svelte compiles)
+6f5d4caaf56c.svelte	acorn-typescript: the order of `readonly protected` (TypeScript removes the modifiers before eslint-plugin-svelte compiles)
+337cd27e44be.svelte	acorn-typescript: the order of `readonly protected` (TypeScript removes the modifiers before eslint-plugin-svelte compiles)
+65dd0e21f3a0.svelte	acorn-typescript: a decorator before `export` (TypeScript removes the decorators before eslint-plugin-svelte compiles)
+890248f7c207.svelte	acorn-typescript: a decorator before `export` (TypeScript removes the decorators before eslint-plugin-svelte compiles)
+8d0cc61b194f.svelte	acorn-typescript: the JSDoc type `T!` (TypeScript removes it before eslint-plugin-svelte compiles)
+ffb42f2ef178.svelte	acorn-typescript: the JSDoc type `T!` (TypeScript removes it before eslint-plugin-svelte compiles)
 5236bb05a946.svelte	<template lang="pug">: svelte-eslint-parser skips its content, the compiler parses it as markup
+4b274f7d41d6.svelte	<template lang="pug">: svelte-eslint-parser skips its content, the compiler parses it as markup
+5f5ec2a80685.svelte	TypeScript in a script without lang="ts" (TypeScript removes it before eslint-plugin-svelte compiles; veslint skips such a script)

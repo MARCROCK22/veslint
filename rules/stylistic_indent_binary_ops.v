@@ -54,8 +54,7 @@ mut:
 fn (mut c Checker) lint_stylistic_indent_binary_ops(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	options := sibo_options(c.rule_options(stylistic_indent_binary_ops))!
-	t := c.es_tree(root, abs_path) or { return []Finding{} }
-	tokens := c.un_tokens(t)
+	t, tokens := c.file_view(c.es_tree(root, abs_path) or { return []Finding{} })
 	mut first := map[int]int{}
 	mut last := map[int]int{}
 	for i, token in tokens.all {
@@ -168,7 +167,7 @@ fn (x &SiboCtx) is_type_keyword_of_node(token SourceToken, node int) bool {
 // check ports handler.
 fn (mut x SiboCtx) check(node int, right int) {
 	t := x.t
-	if slay_is_single_line(t, node) {
+	if t.nodes[node].start < 0 || t.nodes[right].start < 0 || slay_is_single_line(t, node) {
 		return
 	}
 	all := x.tokens.tokens

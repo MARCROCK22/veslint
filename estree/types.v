@@ -73,8 +73,55 @@ pub mut:
 	visit []bool
 	// foreign are the types of the nodes that are not ESTree's, by index: the Svelte nodes a
 	// .svelte file's template expressions are under (`SvelteIfBlock`…), whose `typ` is a
-	// placeholder no rule handles (rules/svelte_file.v).
+	// placeholder no rule handles (rules/svelte_file.v), and the parent of the expressions of a
+	// snippet of a Vue template (`VExpressionContainer`, `VOnExpression`…; rules/vue_wrap.v).
 	foreign map[int]string
+	// foreign_props are the properties of the nodes of `foreign` a selector may read (esquery), by
+	// index: they are named by the parser of the file, not by Key (rules/svelte_selectors.v).
+	foreign_props map[int][]ForeignProp
+	// statement_owners say, in the tree of a .svelte file, what ESLint has the statements of the
+	// Program in, by index: a number for each SvelteScriptElement, which has the statements of its
+	// <script>, and -1 for the ones that wrap the template's code, which are in no list. So are the
+	// ones of a block that is a wrapper too (rules/svelte_statements.v). Empty in any other tree.
+	statement_owners map[int]int
+}
+
+const no_foreign_props = []ForeignProp{}
+
+// ForeignProp is a property of a node that is not ESTree's (its `prop.key` says nothing).
+pub struct ForeignProp {
+pub:
+	name string
+	prop Prop
+}
+
+// foreign_props_of are the properties of a node that is not ESTree's (EsTree.foreign_props).
+pub fn (t &EsTree) foreign_props_of(i int) []ForeignProp {
+	return if t.foreign_props.len == 0 {
+		no_foreign_props
+	} else {
+		t.foreign_props[i] or { no_foreign_props }
+	}
+}
+
+// type_name is the `type` of a node, that of a node that is not ESTree's included (EsTree.foreign).
+pub fn (t &EsTree) type_name(i int) string {
+	if t.foreign.len > 0 {
+		if name := t.foreign[i] {
+			return name
+		}
+	}
+	return t.nodes[i].typ.type_name()
+}
+
+// in_one_list: the statements `a` and `b` of a list of the tree are in one list for ESLint too (see
+// EsTree.statement_owners).
+pub fn (t &EsTree) in_one_list(a int, b int) bool {
+	if t.statement_owners.len == 0 {
+		return true
+	}
+	owner := t.statement_owners[a] or { return b !in t.statement_owners }
+	return owner >= 0 && (t.statement_owners[b] or { -1 }) == owner
 }
 
 // visits: a rule's listeners get the node (see EsTree.visit).

@@ -5,4 +5,6 @@ tests/rules/unicorn/consistent-function-scoping/cases.ts:19:33	unicorn/consisten
 tests/rules/unicorn/consistent-function-scoping/cases.ts:26:29	unicorn/consistent-function-scoping	consistent-function-scoping	Move arrow function 'helper' to the outer scope.	end	26	31
 tests/rules/unicorn/consistent-function-scoping/cases.ts:32:2	unicorn/consistent-function-scoping	consistent-function-scoping	Move function 'identity' to the outer scope.	end	32	22
 tests/rules/unicorn/consistent-function-scoping/cases.ts:70:2	unicorn/consistent-function-scoping	consistent-function-scoping	Move function 'b' to the outer scope.	end	70	12
+tests/rules/unicorn/consistent-function-scoping/cases.ts:120:2	unicorn/consistent-function-scoping	consistent-function-scoping	Move function 'indirect' to the outer scope.	end	120	19
+tests/rules/unicorn/consistent-function-scoping/cases.ts:121:2	unicorn/consistent-function-scoping	consistent-function-scoping	Move function 'free' to the outer scope.	end	121	15
 tests/rules/unicorn/consistent-function-scoping/no-arrows/cases.ts:3:2	unicorn/consistent-function-scoping	consistent-function-scoping	Move function 'inner' to the outer scope.	end	3	16

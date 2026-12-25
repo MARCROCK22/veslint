@@ -13,7 +13,7 @@ const tryHref = (input, base) => {
     return null;
   }
 };
-// isSafeToAddDotSlashToUrl of eslint-plugin-unicorn 79.0.0 (rules/relative-url-style.js).
+// isSafeToAddDotSlashToUrl of eslint-plugin-unicorn 81.0.2 (rules/relative-url-style.js).
 const isSafeToAddDotSlashToUrl = (url, base) => {
   try {
     return new URL(url, base).href === new URL('./' + url, base).href;

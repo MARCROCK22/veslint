@@ -1,5 +1,5 @@
 // Every rule veslint has, with its default options, on .svelte files as a Svelte project lints
-// them: svelte-eslint-parser 1.10.1 with typescript-eslint's parser (an object: every file is
+// them: svelte-eslint-parser 1.13.0 with typescript-eslint's parser (an object: every file is
 // TypeScript) and the types of the project service (extraFileExtensions ['.svelte']), or of
 // `parserOptions.project` with SVELTE_LINT_PROJECT=1. For tests/svelte-lint/compare.sh and pin.sh,
 // which run ESLint in the directory of the files (the tsconfigRootDir). The rules are the

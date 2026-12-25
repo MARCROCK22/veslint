@@ -289,7 +289,7 @@ fn (mut c Checker) unepa_object_assign_problems(root C.vt_node, t &estree.EsTree
 			if t.typ(property) != .property {
 				continue
 			}
-			name := c.unclasses_static_property_name(t, property) or { continue }
+			name := c.unc_static_property_name(t, property) or { continue }
 			if finding := c.unepa_problem(t, unclasses_child(t, property, .key), constructor, name) {
 				findings << finding
 			}
@@ -313,7 +313,7 @@ fn (mut c Checker) unepa_direct_problem(root C.vt_node, t &estree.EsTree, frames
 	if constructor == '' {
 		return none
 	}
-	name := c.unclasses_static_property_name(t, target)?
+	name := c.unc_static_property_name(t, target)?
 	return c.unepa_problem(t, unclasses_child(t, target, .property), constructor, name)
 }
 

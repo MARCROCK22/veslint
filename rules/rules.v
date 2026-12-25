@@ -1170,6 +1170,12 @@ pub const stylistic_padded_blocks = '@stylistic/padded-blocks'
 pub const stylistic_padding_line_between_statements = '@stylistic/padding-line-between-statements'
 pub const stylistic_wrap_iife = '@stylistic/wrap-iife'
 pub const stylistic_wrap_regex = '@stylistic/wrap-regex'
+pub const unicorn_no_array_concat_in_loop = 'unicorn/no-array-concat-in-loop'
+pub const unicorn_no_array_fill_with_reference_type = 'unicorn/no-array-fill-with-reference-type'
+pub const unicorn_no_array_from_fill = 'unicorn/no-array-from-fill'
+pub const unicorn_no_array_front_mutation = 'unicorn/no-array-front-mutation'
+pub const unicorn_no_array_reduce = 'unicorn/no-array-reduce'
+pub const unicorn_no_array_sort_for_min_max = 'unicorn/no-array-sort-for-min-max'
 pub const stylistic_jsx_child_element_spacing = '@stylistic/jsx-child-element-spacing'
 pub const stylistic_jsx_closing_bracket_location = '@stylistic/jsx-closing-bracket-location'
 pub const stylistic_jsx_closing_tag_location = '@stylistic/jsx-closing-tag-location'
@@ -1293,6 +1299,20 @@ pub const css_relative_font_units = 'css/relative-font-units'
 pub const css_selector_complexity = 'css/selector-complexity'
 pub const css_use_baseline = 'css/use-baseline'
 pub const css_use_layers = 'css/use-layers'
+pub const unicorn_no_array_splice = 'unicorn/no-array-splice'
+pub const unicorn_no_unnecessary_splice = 'unicorn/no-unnecessary-splice'
+pub const unicorn_no_confusing_array_splice = 'unicorn/no-confusing-array-splice'
+pub const unicorn_no_confusing_array_with = 'unicorn/no-confusing-array-with'
+pub const unicorn_no_return_array_push = 'unicorn/no-return-array-push'
+pub const unicorn_no_magic_array_flat_depth = 'unicorn/no-magic-array-flat-depth'
+pub const unicorn_no_negated_array_predicate = 'unicorn/no-negated-array-predicate'
+pub const unicorn_no_unnecessary_array_flat_map = 'unicorn/no-unnecessary-array-flat-map'
+pub const unicorn_no_boolean_sort_comparator = 'unicorn/no-boolean-sort-comparator'
+pub const unicorn_require_array_sort_compare = 'unicorn/require-array-sort-compare'
+pub const unicorn_prefer_simple_sort_comparator = 'unicorn/prefer-simple-sort-comparator'
+pub const unicorn_prefer_single_array_predicate = 'unicorn/prefer-single-array-predicate'
+pub const unicorn_prefer_flat_math_min_max = 'unicorn/prefer-flat-math-min-max'
+pub const unicorn_no_two_element_array_literal_loop = 'unicorn/no-two-element-array-literal-loop'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1710,7 +1730,16 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	css_no_duplicate_keyframe_selectors, css_no_empty_blocks, css_no_important,
 	css_no_invalid_at_rule_placement, css_no_invalid_at_rules, css_no_invalid_named_grid_areas,
 	css_no_invalid_properties, css_no_unmatchable_selectors, css_prefer_logical_properties,
-	css_relative_font_units, css_selector_complexity, css_use_baseline, css_use_layers]
+	css_relative_font_units, css_selector_complexity, css_use_baseline, css_use_layers,
+	unicorn_no_array_concat_in_loop, unicorn_no_array_fill_with_reference_type,
+	unicorn_no_array_from_fill, unicorn_no_array_front_mutation, unicorn_no_array_reduce,
+	unicorn_no_array_sort_for_min_max, unicorn_no_array_splice, unicorn_no_unnecessary_splice,
+	unicorn_no_confusing_array_splice, unicorn_no_confusing_array_with, unicorn_no_return_array_push,
+	unicorn_no_magic_array_flat_depth, unicorn_no_negated_array_predicate,
+	unicorn_no_unnecessary_array_flat_map, unicorn_no_boolean_sort_comparator,
+	unicorn_require_array_sort_compare, unicorn_prefer_simple_sort_comparator,
+	unicorn_prefer_single_array_predicate, unicorn_prefer_flat_math_min_max,
+	unicorn_no_two_element_array_literal_loop]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1765,18 +1794,14 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_custom_error_definition, unicorn_no_instanceof_builtins, unicorn_new_for_builtins,
 	unicorn_no_hex_escape, unicorn_escape_case, unicorn_consistent_template_literal_escape,
 	unicorn_no_console_spaces, unicorn_prefer_code_point, unicorn_text_encoding_identifier_case,
-	unicorn_no_zero_fractions, unicorn_prefer_bigint_literals,
-	unicorn_require_number_to_fixed_digits_argument, unicorn_prefer_math_trunc,
-	unicorn_prefer_modern_math_apis, unicorn_prefer_native_coercion_functions, unicorn_no_new_array,
-	unicorn_prefer_negative_index, unicorn_consistent_existence_index_check,
-	unicorn_explicit_length_check, unicorn_no_unnecessary_slice_end, array_callback_return,
-	no_lonely_if, no_negated_condition, no_throw_literal, require_atomic_updates,
-	class_methods_use_this, no_explicit_any, unicorn_consistent_empty_array_spread,
-	unicorn_no_useless_fallback_in_spread, unicorn_no_useless_collection_argument,
+	unicorn_no_zero_fractions, unicorn_prefer_bigint_literals, unicorn_prefer_modern_math_apis,
+	unicorn_no_new_array, unicorn_prefer_negative_index, unicorn_explicit_length_check,
+	array_callback_return, no_lonely_if, no_negated_condition, no_throw_literal,
+	require_atomic_updates, class_methods_use_this, no_explicit_any,
+	unicorn_consistent_empty_array_spread, unicorn_no_useless_fallback_in_spread,
 	unicorn_no_useless_iterator_to_array, unicorn_no_immediate_mutation,
 	unicorn_prefer_blob_reading_methods, unicorn_prefer_response_static_json,
-	unicorn_no_await_expression_member, unicorn_no_await_in_promise_methods,
-	unicorn_no_invalid_fetch_options, unicorn_no_unnecessary_await, unicorn_no_thenable,
+	unicorn_no_await_in_promise_methods, unicorn_no_unnecessary_await, unicorn_no_thenable,
 	unicorn_no_single_promise_in_promise_methods, unicorn_no_useless_promise_resolve_reject,
 	unicorn_prefer_node_protocol, unicorn_no_process_exit, unicorn_no_named_default,
 	unicorn_require_module_attributes, unicorn_require_module_specifiers,
@@ -2072,7 +2097,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	css_no_duplicate_keyframe_selectors, css_no_empty_blocks, css_no_important,
 	css_no_invalid_at_rule_placement, css_no_invalid_at_rules, css_no_invalid_named_grid_areas,
 	css_no_invalid_properties, css_no_unmatchable_selectors, css_prefer_logical_properties,
-	css_relative_font_units, css_selector_complexity, css_use_baseline, css_use_layers]
+	css_relative_font_units, css_selector_complexity, css_use_baseline, css_use_layers,
+	unicorn_no_array_concat_in_loop, unicorn_no_array_from_fill, unicorn_prefer_flat_math_min_max, unicorn_no_two_element_array_literal_loop]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -2360,7 +2386,7 @@ pub const default_options = {
 	unicorn_no_nested_ternary:                              '[]'
 	unicorn_no_typeof_undefined:                            '[{"checkGlobalVariables":false}]'
 	unicorn_prefer_logical_operator_over_ternary:           '[]'
-	unicorn_prefer_ternary:                                 '["always",{"checkVaryingBase":false,"checkComputedMemberAccess":false}]'
+	unicorn_prefer_ternary:                                 '["always",{"checkVaryingBase":false,"checkComputedMemberAccess":false,"checkNestedTernaries":false}]'
 	unicorn_prefer_switch:                                  '[{"minimumCases":3,"emptyDefaultCase":"no-default-comment"}]'
 	unicorn_switch_case_braces:                             '["always"]'
 	unicorn_switch_case_break_position:                     '[]'
@@ -2375,7 +2401,7 @@ pub const default_options = {
 	unicorn_prefer_type_error:                              '[]'
 	unicorn_no_useless_error_capture_stack_trace:           '[]'
 	unicorn_prefer_structured_clone:                        '[{"functions":[]}]'
-	unicorn_custom_error_definition:                        '[]'
+	unicorn_custom_error_definition:                        '[{"checkNamePlacement":false}]'
 	unicorn_no_instanceof_builtins:                         '[{"useErrorIsError":false,"strategy":"loose","include":[],"exclude":[]}]'
 	unicorn_new_for_builtins:                               '[]'
 	unicorn_no_hex_escape:                                  '[]'
@@ -2427,9 +2453,9 @@ pub const default_options = {
 	unicorn_no_useless_fallback_in_spread:                  '[]'
 	unicorn_no_useless_collection_argument:                 '[]'
 	unicorn_no_useless_iterator_to_array:                   '[]'
-	unicorn_no_useless_spread:                              '[]'
+	unicorn_no_useless_spread:                              '[{"checkConditionalPushSpreads":false}]'
 	unicorn_prefer_single_call:                             '[{"ignore":[]}]'
-	unicorn_no_immediate_mutation:                          '[{"checkConditionals":false}]'
+	unicorn_no_immediate_mutation:                          '[{"checkCollections":true,"checkConditionals":false}]'
 	unicorn_prefer_blob_reading_methods:                    '[]'
 	unicorn_prefer_response_static_json:                    '[]'
 	unicorn_no_await_expression_member:                     '[]'
@@ -2462,7 +2488,7 @@ pub const default_options = {
 	unicorn_consistent_function_scoping:                    '[{"checkArrowFunctions":true}]'
 	unicorn_isolated_functions:                             '[{"functions":["makeSynchronous","workerize"],"selectors":[],"comments":["@isolated"],"overrideGlobals":{}}]'
 	unicorn_no_useless_undefined:                           '[{"checkArguments":true,"checkArrowFunctionBody":true}]'
-	unicorn_no_keyword_prefix:                              '[{}]'
+	unicorn_no_keyword_prefix:                              '[{"disallowedPrefixes":["new","class"],"checkProperties":true,"onlyCamelCase":true}]'
 	unicorn_prefer_object_from_entries:                     '[{"functions":[]}]'
 	unicorn_prefer_default_parameters:                      '[{"checkFallbackExpressions":true}]'
 	unicorn_no_unused_properties:                           '[]'
@@ -3250,6 +3276,12 @@ pub const default_options = {
 	stylistic_padding_line_between_statements:              '[]'
 	stylistic_wrap_iife:                                    '["outside",{"functionPrototypeMethods":false}]'
 	stylistic_wrap_regex:                                   '[]'
+	unicorn_no_array_concat_in_loop:                        '[]'
+	unicorn_no_array_fill_with_reference_type:              '[]'
+	unicorn_no_array_from_fill:                             '[]'
+	unicorn_no_array_front_mutation:                        '[]'
+	unicorn_no_array_reduce:                                '[{"allowSimpleOperations":true}]'
+	unicorn_no_array_sort_for_min_max:                      '[]'
 	stylistic_jsx_child_element_spacing:                    '[]'
 	stylistic_jsx_closing_bracket_location:                 '["tag-aligned"]'
 	stylistic_jsx_closing_tag_location:                     '["tag-aligned"]'
@@ -3373,6 +3405,20 @@ pub const default_options = {
 	css_selector_complexity:                                '[{"maxIds":1.7976931348623157e+308,"maxClasses":1.7976931348623157e+308,"maxTypes":1.7976931348623157e+308,"maxAttributes":1.7976931348623157e+308,"maxPseudoClasses":1.7976931348623157e+308,"maxUniversals":1.7976931348623157e+308,"maxCompounds":1.7976931348623157e+308,"maxCombinators":1.7976931348623157e+308,"disallowCombinators":[],"disallowPseudoClasses":[],"disallowPseudoElements":[],"disallowAttributes":[],"disallowAttributeMatchers":[]}]'
 	css_use_baseline:                                       '[{"available":"widely","allowAtRules":[],"allowFunctions":[],"allowMediaConditions":[],"allowProperties":[],"allowPropertyValues":{},"allowSelectors":[],"allowUnits":[]}]'
 	css_use_layers:                                         '[{"allowUnnamedLayers":false,"requireImportLayers":true,"layerNamePattern":""}]'
+	unicorn_no_array_splice:                                '[]'
+	unicorn_no_unnecessary_splice:                          '[]'
+	unicorn_no_confusing_array_splice:                      '[]'
+	unicorn_no_confusing_array_with:                        '[]'
+	unicorn_no_return_array_push:                           '[]'
+	unicorn_no_magic_array_flat_depth:                      '[]'
+	unicorn_no_negated_array_predicate:                     '[]'
+	unicorn_no_unnecessary_array_flat_map:                  '[]'
+	unicorn_no_boolean_sort_comparator:                     '[]'
+	unicorn_require_array_sort_compare:                     '[]'
+	unicorn_prefer_simple_sort_comparator:                  '[]'
+	unicorn_prefer_single_array_predicate:                  '[]'
+	unicorn_prefer_flat_math_min_max:                       '[]'
+	unicorn_no_two_element_array_literal_loop:              '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4757,6 +4803,12 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_padding_line_between_statements { spls_messages }
 		stylistic_wrap_iife { swif_messages }
 		stylistic_wrap_regex { swrx_messages }
+		unicorn_no_array_concat_in_loop { unacil_messages }
+		unicorn_no_array_fill_with_reference_type { unafrt_messages }
+		unicorn_no_array_from_fill { unaff_messages }
+		unicorn_no_array_front_mutation { unafm_messages }
+		unicorn_no_array_reduce { unared_messages }
+		unicorn_no_array_sort_for_min_max { unasmm_messages }
 		stylistic_jsx_child_element_spacing { sjces_messages }
 		stylistic_jsx_closing_bracket_location { sjcbl_messages }
 		stylistic_jsx_closing_tag_location { sjctl_messages }
@@ -4880,6 +4932,20 @@ pub fn message(rule string, finding Finding) string {
 		css_selector_complexity { css_sc_messages }
 		css_use_baseline { css_ub_messages }
 		css_use_layers { css_ul_messages }
+		unicorn_no_array_splice { unaspl_messages }
+		unicorn_no_unnecessary_splice { ununs_messages }
+		unicorn_no_confusing_array_splice { uncas_messages }
+		unicorn_no_confusing_array_with { uncaw_messages }
+		unicorn_no_return_array_push { unrap_messages }
+		unicorn_no_magic_array_flat_depth { unmafd_messages }
+		unicorn_no_negated_array_predicate { unnap_messages }
+		unicorn_no_unnecessary_array_flat_map { unuafm_messages }
+		unicorn_no_boolean_sort_comparator { unbsc_messages }
+		unicorn_require_array_sort_compare { unrasc_messages }
+		unicorn_prefer_simple_sort_comparator { unpssc_messages }
+		unicorn_prefer_single_array_predicate { unpsap_messages }
+		unicorn_prefer_flat_math_min_max { unpfmm_messages }
+		unicorn_no_two_element_array_literal_loop { unteal_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -5400,6 +5466,10 @@ const max_rule_rank = 100_000
 
 // lint_rule applies a rule to the tree of the file prepared by lint_file.
 fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
+	// The rules of @eslint/css run on the .css files (css_file.v).
+	if is_css_rule(rule) {
+		return []Finding{}
+	}
 	match rule {
 		no_floating_promises { return c.lint_no_floating_promises(root, abs_path, mut stats)! }
 		await_thenable { return c.lint_await_thenable(root, abs_path, mut stats)! }
@@ -8728,6 +8798,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		stylistic_wrap_regex {
 			return c.lint_stylistic_wrap_regex(root, abs_path, mut stats)!
 		}
+		unicorn_no_array_concat_in_loop {
+			return c.lint_unicorn_no_array_concat_in_loop(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_fill_with_reference_type {
+			return c.lint_unicorn_no_array_fill_with_reference_type(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_from_fill {
+			return c.lint_unicorn_no_array_from_fill(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_front_mutation {
+			return c.lint_unicorn_no_array_front_mutation(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_reduce {
+			return c.lint_unicorn_no_array_reduce(root, abs_path, mut stats)!
+		}
+		unicorn_no_array_sort_for_min_max {
+			return c.lint_unicorn_no_array_sort_for_min_max(root, abs_path, mut stats)!
+		}
 		stylistic_jsx_child_element_spacing {
 			return c.lint_stylistic_jsx_child_element_spacing(root, abs_path, mut stats)!
 		}
@@ -9052,13 +9140,49 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		unicorn_no_unsafe_sqlite_interpolation {
 			return c.lint_unicorn_no_unsafe_sqlite_interpolation(root, abs_path, mut stats)!
 		}
-		else {
-			// The rules of @eslint/css run on the .css files (css_file.v).
-			if is_css_rule(rule) {
-				return []Finding{}
-			}
-			return error('unknown rule: ${rule}')
+		unicorn_no_array_splice {
+			return c.lint_unicorn_no_array_splice(root, abs_path, mut stats)!
 		}
+		unicorn_no_unnecessary_splice {
+			return c.lint_unicorn_no_unnecessary_splice(root, abs_path, mut stats)!
+		}
+		unicorn_no_confusing_array_splice {
+			return c.lint_unicorn_no_confusing_array_splice(root, abs_path, mut stats)!
+		}
+		unicorn_no_confusing_array_with {
+			return c.lint_unicorn_no_confusing_array_with(root, abs_path, mut stats)!
+		}
+		unicorn_no_return_array_push {
+			return c.lint_unicorn_no_return_array_push(root, abs_path, mut stats)!
+		}
+		unicorn_no_magic_array_flat_depth {
+			return c.lint_unicorn_no_magic_array_flat_depth(root, abs_path, mut stats)!
+		}
+		unicorn_no_negated_array_predicate {
+			return c.lint_unicorn_no_negated_array_predicate(root, abs_path, mut stats)!
+		}
+		unicorn_no_unnecessary_array_flat_map {
+			return c.lint_unicorn_no_unnecessary_array_flat_map(root, abs_path, mut stats)!
+		}
+		unicorn_no_boolean_sort_comparator {
+			return c.lint_unicorn_no_boolean_sort_comparator(root, abs_path, mut stats)!
+		}
+		unicorn_require_array_sort_compare {
+			return c.lint_unicorn_require_array_sort_compare(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_simple_sort_comparator {
+			return c.lint_unicorn_prefer_simple_sort_comparator(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_single_array_predicate {
+			return c.lint_unicorn_prefer_single_array_predicate(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_flat_math_min_max {
+			return c.lint_unicorn_prefer_flat_math_min_max(root, abs_path, mut stats)!
+		}
+		unicorn_no_two_element_array_literal_loop {
+			return c.lint_unicorn_no_two_element_array_literal_loop(root, abs_path, mut stats)!
+		}
+		else { return error('unknown rule: ${rule}') }
 	}
 }
 

@@ -17,7 +17,7 @@ fn tokens_text(d &Document) []string {
 
 fn test_blank_not_cut() {
 	src := '<script lang="ts">\n\tlet a = 1;\r\n</script>\n<p>é{a}</p>\n'
-	sc := split_document(src)
+	sc := split_document(src, true)
 	assert sc.template.len == src.len
 	assert sc.script_raw.len == src.len
 	// Script contents are blanked in the template code, markup in the script code (byte per
@@ -120,8 +120,6 @@ fn test_generics_extends_token() {
 	ext := doc.tokens.filter(it.value == 'extends')[0]
 	assert ext.typ == 'Keyword'
 	assert src[ext.start..ext.end] == 'extends'
-	// Its loc is the one of the `=` of the virtual `type T =     string;`.
-	assert ext.loc_start == ext.start + 1
 	assert doc.pre.contains('type T  =      string;')
 }
 

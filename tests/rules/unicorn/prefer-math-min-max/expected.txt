@@ -12,3 +12,7 @@ tests/rules/unicorn/prefer-math-min-max/cases.ts:46:12	unicorn/prefer-math-min-m
 tests/rules/unicorn/prefer-math-min-max/cases.ts:47:12	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.
 tests/rules/unicorn/prefer-math-min-max/cases.ts:48:12	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.
 tests/rules/unicorn/prefer-math-min-max/cases.ts:54:12	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.
+tests/rules/unicorn/prefer-math-min-max/cases.ts:61:67	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.max()` to simplify ternary expressions.
+tests/rules/unicorn/prefer-math-min-max/cases.ts:64:10	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.max()` to simplify ternary expressions.
+tests/rules/unicorn/prefer-math-min-max/cases.ts:64:54	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.max()` to simplify ternary expressions.
+tests/rules/unicorn/prefer-math-min-max/cases.ts:64:93	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.max()` to simplify ternary expressions.

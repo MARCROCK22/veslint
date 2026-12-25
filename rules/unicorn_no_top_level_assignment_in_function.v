@@ -37,7 +37,7 @@ fn (mut c Checker) lint_unicorn_no_top_level_assignment_in_function(root C.vt_no
 					continue
 				}
 				identifier := c.un_reference_node(t, reference.identifier) or { continue }
-				if untla_is_inside_function(t, identifier) {
+				if c.untla_is_inside_function(t, identifier) {
 					findings << Finding{
 						stmt:       c.es_tree_position(t, identifier)
 						message_id: 'no-top-level-assignment-in-function'
@@ -53,11 +53,11 @@ fn (mut c Checker) lint_unicorn_no_top_level_assignment_in_function(root C.vt_no
 	return findings
 }
 
-// untla_is_inside_function ports isInsideFunction.
-fn untla_is_inside_function(t &estree.EsTree, node int) bool {
+// untla_is_inside_function ports isInsideFunction (a block of a .svelte file's template is no function).
+fn (c &Checker) untla_is_inside_function(t &estree.EsTree, node int) bool {
 	mut current := t.nodes[node].parent
 	for current >= 0 {
-		if unb_is_function(t, current) {
+		if unb_is_function(t, current) && !c.svelte_wrapper_function(t, current) {
 			return true
 		}
 		current = t.nodes[current].parent

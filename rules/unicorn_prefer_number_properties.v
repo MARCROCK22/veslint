@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/prefer-number-properties` rule of eslint-plugin-unicorn 79.0.0, with its
+// Port of the `unicorn/prefer-number-properties` rule of eslint-plugin-unicorn 81.0.2, with its
 // fixes and suggestions, on the ReferenceTracker of eslint_utils.v (GlobalReferenceTracker's
 // mergeTraceMap gives the same trace here: the six names are distinct globals).
 

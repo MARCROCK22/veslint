@@ -123,5 +123,6 @@ if diff -u <(grep -v '^#' "$KNOWN" | LC_ALL=C sort) <(LC_ALL=C sort "$WORK/diff.
 	echo "ok     every rule on $count SFCs ($mode): $(grep -v '^#' "$KNOWN" | grep -vc '^not compared') known differences, $(grep -c '^not compared' "$KNOWN") files not compared"
 else
 	echo "FAIL   the differences are not those of ${KNOWN#"$ROOT"/} (see $WORK/known.diff)"
+	head -n 400 "$WORK/known.diff"
 	exit 1
 fi

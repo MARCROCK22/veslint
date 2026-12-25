@@ -79,10 +79,10 @@ fn (mut v VirtualCtx) unique_id(base string) string {
 struct Transform {
 	start int
 	end   int
-	kind  u8  // 0 reactive var, 1 reactive statement, 2 $derived, 3 bindable props
-	node  int // the ESTree node (pre)
-	left  int // reactive var: the left side; bindable: unused
-	keys  []string
+	kind  u8       // 0 reactive var, 1 reactive statement, 2 $derived, 3 bindable props, 4 legacy props
+	node  int      // the ESTree node (pre)
+	left  int      // reactive var: the left side
+	keys  []string // bindable props: their keys; legacy props: the names of the variables
 }
 
 // Virt is the analysis state.
@@ -98,6 +98,10 @@ mut:
 	// through: the names of the global scope's unresolved references, in order, with their
 	// identifiers.
 	through []int
+	// declared: the names the virtual code declares, in that order.
+	declared []string
+	// any_id: the name of the variable of type `any` the legacy props are assigned.
+	any_id string
 }
 
 // RunesMode is svelteParseContext.runes while parsing: unknown (undefined), on or off.
@@ -150,17 +154,20 @@ fn (mut c Conv) build_virtual(toks []SnipToken, comms []SnipToken) {
 	x.store_references()
 	x.dollar_dollar_variables(c.slots)
 	x.rune_variables()
+	legacy := x.legacy_props_transforms(c)
 	lang := doc.lang
 	is_js := lang == '' || lang == 'js' || lang == 'javascript'
 	if is_js {
 		x.v.append_virtual('\n')
 	}
 	mut script_tr := x.reactive_transforms()
+	script_tr << legacy
+	// Only `$derived(…)` of the scripts: a declaration tag of the template keeps the narrowing of the
+	// blocks around it.
+	script_tr << x.derived_transforms().filter(it.start < script_len)
 	mut render_tr := []Transform{}
 	mut root_tr := []Transform{}
-	mut others := x.derived_transforms()
-	others << x.bindable_transforms()
-	for t in others {
+	for t in x.bindable_transforms() {
 		if t.start < script_len {
 			script_tr << t
 		} else if t.start < script_len + render_len {
@@ -172,7 +179,8 @@ fn (mut c Conv) build_virtual(toks []SnipToken, comms []SnipToken) {
 	x.apply(mut script_tr)
 	x.v.append_original(script_len)
 	render_name := x.v.unique_id('render')
-	x.v.append_virtual('export function ${render_name}(){')
+	// On a new line: the last statement of the script must not go on into it.
+	x.v.append_virtual('\nexport function ${render_name}(){')
 	x.apply(mut render_tr)
 	x.v.append_original(script_len + render_len)
 	x.v.append_virtual('}')
@@ -183,6 +191,8 @@ fn (mut c Conv) build_virtual(toks []SnipToken, comms []SnipToken) {
 	x.v.append_original(x.v.oindex.u16_len)
 	x.component_default_export(c)
 	c.an = x.an
+	c.declared_names = x.declared
+	c.merged_functions = x.merged_functions(script_tr, c)
 	doc.virtual_code = x.v.script.bytestr()
 	doc.virtual_offsets = x.v.offsets
 	doc.virtual_fragments = x.v.fragments
@@ -264,6 +274,7 @@ fn (mut x Virt) store_references() {
 	for nm in names {
 		x.v.append_virtual('declare let ${nm}: ${t}<typeof ${nm[1..]}>;')
 	}
+	x.declared << names
 }
 
 // dollar_dollar_variables is analyzeDollarDollarVariables.
@@ -272,6 +283,7 @@ fn (mut x Virt) dollar_dollar_variables(slots []int) {
 		if !x.through_has(g) {
 			continue
 		}
+		x.declared << g
 		if g == '\$\$slots' {
 			mut types := []string{}
 			for slot in slots {
@@ -333,6 +345,7 @@ fn (mut x Virt) rune_variables() {
 			continue
 		}
 		x.v.append_virtual(rune_declarations(g))
+		x.declared << g
 	}
 }
 
@@ -635,17 +648,165 @@ fn (x &Virt) static_property_key(prop int) ?string {
 	}
 }
 
-fn js_number_string(f f64) string {
-	if f == f64(i64(f)) && f < 1e21 && f > -1e21 {
-		return i64(f).str()
-	}
-	return f.str()
+// MergedFunction is a function of the virtual code around code of the component, whose scope the restore
+// merges into the one it is in: the range of that code (of the pre-virtual code) and the scope.
+struct MergedFunction {
+	start int
+	end   int
+	scope int
 }
 
-// apply is applyTransforms: by start, skipping a transform that starts inside the previous one.
+// merged_functions are those functions in the order they are removed: the ones of the `$:`
+// statements, the render function, then the ones of the `$derived` arguments.
+fn (x &Virt) merged_functions(transforms []Transform, c &Conv) []MergedFunction {
+	mut out := []MergedFunction{}
+	for t in transforms {
+		if t.kind > 1 {
+			continue
+		}
+		body := x.node(t.node, .body)
+		code := if t.kind == 0 { x.node(x.node(body, .expression), .right) } else { body }
+		if code >= 0 {
+			out << MergedFunction{x.es.nodes[code].start, x.es.nodes[code].end, 1}
+		}
+	}
+	if c.started {
+		out << MergedFunction{c.trimmed_len + 2, c.code.len + c.render.len, 1}
+	}
+	for t in transforms {
+		if t.kind != 2 {
+			continue
+		}
+		callee := x.node(t.node, .callee)
+		arg := x.list(t.node, .arguments)[0]
+		for r in x.an.refs {
+			if r.id == callee {
+				out << MergedFunction{x.es.nodes[arg].start, x.es.nodes[arg].end, r.from}
+				break
+			}
+		}
+	}
+	return out
+}
+
+// legacy_props_transforms is analyzeLegacyProps: TypeScript narrows a prop to the type of its default
+// value, but the parent gives any value of the declared type, so a value of type `any` is
+// assigned to the prop right after its declaration.
+fn (mut x Virt) legacy_props_transforms(c &Conv) []Transform {
+	mut out := []Transform{}
+	if x.runes == .on {
+		return out
+	}
+	statements := x.instance_statements(c)
+	// The variables of `let x; export { x as y }`.
+	mut exported_locals := map[string]bool{}
+	for st in statements {
+		if x.typ(st) != .export_named_declaration || x.node(st, .declaration) >= 0
+			|| x.node(st, .source) >= 0 || x.kind_of(st, .export_kind) == 'type' {
+			continue
+		}
+		for sp in x.list(st, .specifiers) {
+			local := x.node(sp, .local)
+			if x.typ(local) == .identifier {
+				exported_locals[x.name(local)] = true
+			}
+		}
+	}
+	for st in statements {
+		exported := x.typ(st) == .export_named_declaration
+		declaration := if exported { x.node(st, .declaration) } else { st }
+		if declaration < 0 || x.typ(declaration) != .variable_declaration
+			|| x.kind_of(declaration, .kind) !in ['let', 'var'] {
+			continue
+		}
+		mut keys := []string{}
+		for declarator in x.list(declaration, .declarations) {
+			mut declared := []string{}
+			x.pattern_names(x.node(declarator, .id), mut declared)
+			if exported {
+				keys << declared
+			} else if !x.is_auto_typed(declarator) {
+				keys << declared.filter(it in exported_locals)
+			}
+		}
+		if keys.len > 0 {
+			// At the end of the declaration, after the transforms inside it.
+			out << Transform{
+				start: x.e(st)
+				end:   x.e(st)
+				kind:  4
+				node:  st
+				keys:  keys
+			}
+		}
+	}
+	if out.len > 0 {
+		x.any_id = x.v.unique_id('any')
+		x.v.append_virtual('declare const ${x.any_id}: any;')
+	}
+	return out
+}
+
+// is_auto_typed is isAutoTypedDeclarator: TypeScript types the variable from its assignments.
+fn (x &Virt) is_auto_typed(declarator int) bool {
+	id := x.node(declarator, .id)
+	if x.typ(id) != .identifier || x.node(id, .type_annotation) >= 0 {
+		return false
+	}
+	init := x.node(declarator, .init)
+	if init < 0 {
+		return true
+	}
+	return match x.typ(init) {
+		.literal { (x.es.string_of(init, .raw) or { '' }) == 'null' }
+		.identifier { x.name(init) == 'undefined' }
+		.array_expression { x.list(init, .elements).len == 0 }
+		else { false }
+	}
+}
+
+// pattern_names is extractIdentifierNames.
+fn (x &Virt) pattern_names(n int, mut out []string) {
+	if n < 0 {
+		return
+	}
+	match x.typ(n) {
+		.identifier {
+			out << x.name(n)
+		}
+		.object_pattern {
+			for prop in x.list(n, .properties) {
+				x.pattern_names(if x.typ(prop) == .property { x.node(prop, .value) } else { prop }, mut
+					out)
+			}
+		}
+		.array_pattern {
+			for element in x.list(n, .elements) {
+				x.pattern_names(element, mut out)
+			}
+		}
+		.assignment_pattern {
+			x.pattern_names(x.node(n, .left), mut out)
+		}
+		.rest_element {
+			x.pattern_names(x.node(n, .argument), mut out)
+		}
+		else {}
+	}
+}
+
+// transform_legacy_props assigns the props of a statement: `a = b = $_any1;`.
+fn (mut x Virt) transform_legacy_props(t Transform) {
+	x.v.append_original(t.start)
+	separator := if x.v.script.len > 0 && x.v.script[x.v.script.len - 1] == `;` { '' } else { ';' }
+	x.v.append_virtual('${separator}${t.keys.join(' = ')} = ${x.any_id};')
+}
+
+// apply is applyTransforms: by start (one of no width first), skipping a transform that starts inside
+// the previous one.
 fn (mut x Virt) apply(mut list []Transform) {
 	list.sort_with_compare(fn (a &Transform, b &Transform) int {
-		return a.start - b.start
+		return if a.start != b.start { a.start - b.start } else { a.end - b.end }
 	})
 	mut offset := 0
 	for t in list {
@@ -654,7 +815,8 @@ fn (mut x Virt) apply(mut list []Transform) {
 				0 { x.transform_reactive_var(t) }
 				1 { x.transform_reactive_statement(t) }
 				2 { x.transform_derived(t) }
-				else { x.transform_bindable(t) }
+				3 { x.transform_bindable(t) }
+				else { x.transform_legacy_props(t) }
 			}
 		}
 		offset = t.end

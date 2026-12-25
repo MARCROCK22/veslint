@@ -191,8 +191,8 @@ fn (mut c Checker) lint_stylistic_spaced_comment(root C.vt_node, abs_path string
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	options := sspc_options(c.rule_options(stylistic_spaced_comment))!
-	t := c.es_tree(root, abs_path) or { return findings }
-	for comment in c.un_tokens(t).comments {
+	_, tokens := c.file_view(c.es_tree(root, abs_path) or { return findings })
+	for comment in tokens.comments {
 		if comment.kind == .shebang_comment {
 			continue
 		}

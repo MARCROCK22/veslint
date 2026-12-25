@@ -96,7 +96,7 @@ fn (mut c Checker) lint_stylistic_comma_dangle(root C.vt_node, abs_path string, 
 		is_tsx: c.language.jsx && abs_path.ends_with('.tsx')
 	}
 	for step in t.steps() {
-		if step.leave {
+		if step.leave || c.svelte_wrapper_function(t, step.node) {
 			continue
 		}
 		node := step.node

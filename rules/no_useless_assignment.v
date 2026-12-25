@@ -52,6 +52,8 @@ fn (mut c Checker) lint_no_useless_assignment(root C.vt_node, abs_path string, m
 	mut findings := []Finding{}
 	an := c.code_path_analysis(root, abs_path) or { return findings }
 	t := c.es_tree(root, abs_path) or { return findings }
+	// The places compared are those of the file: a component's template may come before its script.
+	f := if c.is_svelte() { c.svelte_file_tree(t) } else { t }
 	scopes := c.scope_tree(root)
 	// typescript-eslint's naming-convention runs collectUnusedVariables when it is created, before
 	// the traversal, and that marks variables of the shared scope manager as used (eslintUsed):
@@ -75,7 +77,7 @@ fn (mut c Checker) lint_no_useless_assignment(root C.vt_node, abs_path string, m
 			}
 			.code_path_end {
 				target := stack.pop()
-				c.nuas_verify(t, an, scopes, code_path_start_scopes, target, mut findings)
+				c.nuas_verify(f, an, scopes, code_path_start_scopes, target, mut findings)
 			}
 			.segment_start {
 				top := stack.len - 1
@@ -99,10 +101,15 @@ fn (mut c Checker) lint_no_useless_assignment(root C.vt_node, abs_path string, m
 				} else if typ in [.identifier, .jsx_identifier] {
 					for segment in stack[top].current_segments {
 						mut info := stack[top].segments[segment] or { NuasSegmentInfo{} }
-						if info.first < 0 {
+						// The traversal of a component is in the order of the file.
+						if info.first < 0 || (c.is_svelte()
+							&& f.nodes[ev.node].start < f.nodes[info.first].start) {
 							info.first = ev.node
 						}
-						info.last = ev.node
+						if info.last < 0 || !c.is_svelte()
+							|| f.nodes[ev.node].start >= f.nodes[info.last].start {
+							info.last = ev.node
+						}
 						stack[top].segments[segment] = info
 					}
 				}
@@ -370,8 +377,8 @@ fn (c &Checker) nuas_is_unused(t &estree.EsTree, an &codepath.Analysis, scopes &
 		if target.scope != nuas_code_path_start_scope(scopes, starts, reference.from) {
 			return false
 		}
-		r_start := node_start(reference.identifier)
-		r_end := node_end(reference.identifier)
+		r_start := c.file_offset(node_start(reference.identifier), false)
+		r_end := c.file_offset(node_end(reference.identifier), true)
 		if nuas_evaluated_after(t, a, r_start, r_end) && (nuas_used_between(t, a, r_start, r_end)
 			|| a.segments.any(nuas_used_in_segment(t, target, it, r_start, r_end))) {
 			if other >= 0 && nuas_evaluated_after(t, all[other], r_start, r_end) {

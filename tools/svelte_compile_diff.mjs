@@ -1,4 +1,4 @@
-// Differential test of svelte_compiler/ (veslint's port of the Svelte 5.56.0 compiler's analysis)
+// Differential test of svelte_compiler/ (veslint's port of the Svelte 5.63.0 compiler's analysis)
 // against svelte's compile():
 //
 //   node tools/svelte_compile_diff.mjs --out DIR [--v BIN] [--keep] [file.svelte...]
@@ -6,7 +6,7 @@
 // Without files the corpus is every `.svelte` code of tests/rules/svelte/*/upstream.json and the
 // .svelte files of eslint-plugin-svelte's and svelte-eslint-parser's fixtures, of svelte's own
 // tests (build/upstream/svelte-repo/packages/svelte/tests, a clone of sveltejs/svelte at the
-// svelte@5.56.0 tag, when present), the fixtures of tests/rules/svelte and tests/svelte-compile,
+// svelte@5.63.0 tag, when present), the fixtures of tests/rules/svelte, tests/svelte and tests/svelte-compile,
 // deduplicated, written to
 // DIR/corpus. Each file is compiled as eslint-plugin-svelte compiles it, without its source
 // transformations: compile(code, {generate: false, customElement: true when <svelte:options> has
@@ -67,6 +67,7 @@ function buildCorpus(dir) {
     'build/upstream/svelte-eslint-parser/tests/fixtures',
     'build/upstream/svelte-repo/packages/svelte/tests',
     'tests/rules/svelte',
+    'tests/svelte',
     'tests/svelte-compile',
   ])
     walk(path.resolve(ROOT, d), extra);
@@ -103,7 +104,7 @@ function oracle(file) {
       runes: r.metadata.runes,
     };
   } catch (e) {
-    return { warnings: null, error: { code: e.code ?? 'internal', message: e.message, start: LOC(e.start), end: LOC(e.end) } };
+    return { warnings: null, error: { code: e.code ?? '', message: e.message, start: LOC(e.start), end: LOC(e.end) } };
   }
 }
 

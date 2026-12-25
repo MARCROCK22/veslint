@@ -7,3 +7,7 @@ tests/rules/unicorn/no-useless-fallback-in-spread/cases.ts:10:26	unicorn/no-usel
 tests/rules/unicorn/no-useless-fallback-in-spread/cases.ts:11:24	unicorn/no-useless-fallback-in-spread	no-useless-fallback-in-spread	The empty object is useless.	fix	333	339		end	11	26
 tests/rules/unicorn/no-useless-fallback-in-spread/cases.ts:14:33	unicorn/no-useless-fallback-in-spread	no-useless-fallback-in-spread	The empty object is useless.	end	14	35
 tests/rules/unicorn/no-useless-fallback-in-spread/cases.ts:15:25	unicorn/no-useless-fallback-in-spread	no-useless-fallback-in-spread	The empty object is useless.	end	15	34
+tests/rules/unicorn/no-useless-fallback-in-spread/cases.ts:28:21	unicorn/no-useless-fallback-in-spread	no-useless-fallback-in-spread	The empty object is useless.	fix	918	935	(maybe81)	end	28	23
+tests/rules/unicorn/no-useless-fallback-in-spread/cases.ts:29:30	unicorn/no-useless-fallback-in-spread	no-useless-fallback-in-spread	The empty object is useless.	fix	945	971	(other81, maybe81)	end	29	32
+tests/rules/unicorn/no-useless-fallback-in-spread/cases.ts:30:29	unicorn/no-useless-fallback-in-spread	no-useless-fallback-in-spread	The empty object is useless.	fix	991	1006	maybe81	end	30	31
+tests/rules/unicorn/no-useless-fallback-in-spread/cases.ts:31:30	unicorn/no-useless-fallback-in-spread	no-useless-fallback-in-spread	The empty object is useless.	end	31	32

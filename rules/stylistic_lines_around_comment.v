@@ -79,8 +79,7 @@ fn (mut c Checker) lint_stylistic_lines_around_comment(root C.vt_node, abs_path 
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	options := slac_options(c.rule_options(stylistic_lines_around_comment))!
-	t := c.es_tree(root, abs_path) or { return findings }
-	tokens := c.un_tokens(t)
+	t, tokens := c.file_view(c.es_tree(root, abs_path) or { return findings })
 	if tokens.comments.len == 0 {
 		return findings
 	}

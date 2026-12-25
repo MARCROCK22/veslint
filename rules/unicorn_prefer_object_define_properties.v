@@ -25,7 +25,7 @@ fn (mut c Checker) lint_unicorn_prefer_object_define_properties(root C.vt_node, 
 			continue
 		}
 		first_target := unclasses_list(t, first_call, .arguments)[0]
-		previous_call := c.unpodp_call(t, c.unclasses_sibling(t, statement, -1))
+		previous_call := c.unpodp_call(t, unb_sibling(t, statement, -1))
 		if previous_call >= 0
 			&& c.unb_is_same_reference(t, unclasses_list(t, previous_call, .arguments)[0], first_target) {
 			continue
@@ -33,7 +33,7 @@ fn (mut c Checker) lint_unicorn_prefer_object_define_properties(root C.vt_node, 
 		mut calls := [first_call]
 		mut last := statement
 		for {
-			next := c.unclasses_sibling(t, last, 1)
+			next := unb_sibling(t, last, 1)
 			call := c.unpodp_call(t, next)
 			if call < 0
 				|| !c.unb_is_same_reference(t, first_target, unclasses_list(t, call, .arguments)[0]) {

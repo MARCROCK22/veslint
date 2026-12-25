@@ -586,21 +586,39 @@ veslint	prefer-readonly-parameter-types/i12	a JavaScript file; veslint lints onl
 eslint	prefer-readonly-parameter-types/i13	a JavaScript file, which the program of the fixtures does not have: no types, no problem
 veslint	prefer-readonly-parameter-types/i13	a JavaScript file; veslint lints only TypeScript
 
-# no-anonymous-default-export names the function or class after the file (its name in camelCase): the cases of its test
-# lint files of other names (`foo.js`, `/path/to/foo-bar.js`…) or check the error a missing file gives, where the fixtures
-# lint `file.ts` in both tools. (no-anonymous-default-export/r0/i47 is also a syntax error for veslint: tree-sitter does
-# not read `export` and `default` on separate lines.)
-# require-module-specifiers leaves a bare `export {}` of a declaration file alone: these cases lint `index.d.ts`
-# (`.d.mts`, `.d.cts`), where the fixtures lint `file.ts` in both tools.
-# prefer-module: the `.mjs` and `.cjs` cases lint a file of another name, the fixtures `file.ts` in both tools; the
-# `new __filename.constructor()` cases of the JavaScript parser get the parentheses TypeScript needs.
-# isolated-functions: `/* global Array:off */` declares no global, but as TypeScript the lib's `Array` is a global
-# variable all the same, so the read of a readonly global is allowed (with espree `Array` is unresolved).
-# no-useless-undefined: the rule ends before its check of call arguments (`checkArguments`) on a TypeScript file, and
-# its fix of a parameter default (`a = undefined`) makes the parameter optional (`a?`) in one; the JavaScript cases
-# expect neither. r6/i13 lints `foo.MTs`, the fixtures `file.ts`.
+# prefer-default-parameters: the test uses TypeScript 6's order of types (by creation), the fixtures TypeScript 7's
+# (stableTypeOrdering, the only one of tsgo): of the two equal types of `value ?? fallback` the union keeps the other one,
+# which is not a member of the type of `value`, and the rule skips the parameter in both tools.
+eslint	prefer-default-parameters/r20/i12	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+veslint	prefer-default-parameters/r20/i12	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+eslint	prefer-default-parameters/r20/i14	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+veslint	prefer-default-parameters/r20/i14	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+eslint	prefer-default-parameters/r20/i19	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+veslint	prefer-default-parameters/r20/i19	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+eslint	prefer-default-parameters/r20/i20	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+veslint	prefer-default-parameters/r20/i20	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+eslint	prefer-default-parameters/r21/i2	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+veslint	prefer-default-parameters/r21/i2	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+eslint	prefer-default-parameters/r22/i1	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+veslint	prefer-default-parameters/r22/i1	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+eslint	prefer-default-parameters/r22/i2	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
+veslint	prefer-default-parameters/r22/i2	the fixtures order types as TypeScript 7 (stableTypeOrdering): the union keeps the type of the fallback
 # prefer-default-parameters: a `file.js` case reads its parameter types from JSDoc, which TypeScript does not do in the
-# fixture `default-project.ts` (the parameters are `any`); a setter is checked only with a parser of JavaScript.
+# fixture `default-project.ts` (the parameters are `any`).
+eslint	prefer-default-parameters/r30/i0	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
+veslint	prefer-default-parameters/r30/i0	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
+eslint	prefer-default-parameters/r30/i1	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
+veslint	prefer-default-parameters/r30/i1	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
+eslint	prefer-default-parameters/r30/i2	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
+veslint	prefer-default-parameters/r30/i2	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
+# prefer-default-parameters: the generator recorded this JSX case without types (a suggestion); in the fixtures the file has
+# its program, and both tools give the fix the test of the plugin has.
+eslint	prefer-default-parameters/r8/i52	recorded without types; the fixtures have them, and the problem has the fix of the plugin's test
+veslint	prefer-default-parameters/r8/i52	recorded without types; the fixtures have them, and the problem has the fix of the plugin's test
+# no-useless-spread: the disable comment of this case names `rule-to-test/no-useless-spread`, the name RuleTester gives the
+# rule. ESLint also reports that it has no definition; veslint without a list of plugins takes the rules of a plugin it
+# does not know as defined. The problem of the rule is the same in both.
+veslint	no-useless-spread/r0/v24	disables rule-to-test/no-useless-spread, the name RuleTester gives the rule
 # no-whitespace-before-property: JavaScript cases with a decimal with leading zeros or a legacy octal literal, which
 # typescript-eslint's parser rejects, and TypeScript's parser in veslint too.
 eslint	no-whitespace-before-property._js_/i82	typescript-eslint's parser: Decimals with leading zeros are not allowed.

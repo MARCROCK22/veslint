@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/no-negation-in-equality-check` rule of eslint-plugin-unicorn 79.0.0 (it has
+// Port of the `unicorn/no-negation-in-equality-check` rule of eslint-plugin-unicorn 81.0.2 (it has
 // no options), with its suggestion.
 
 const unnec_messages = {

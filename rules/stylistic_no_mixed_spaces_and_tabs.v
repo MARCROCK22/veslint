@@ -26,12 +26,12 @@ fn (mut c Checker) lint_stylistic_no_mixed_spaces_and_tabs(root C.vt_node, abs_p
 	sw := time.new_stopwatch()
 	mut findings := []Finding{}
 	smart_tabs := snmst_options(c.rule_options(stylistic_no_mixed_spaces_and_tabs))!
-	t := c.es_tree(root, abs_path) or { return findings }
+	t, tokens := c.file_view(c.es_tree(root, abs_path) or { return findings })
 	stats.checked++
-	src := c.src
+	src := c.file_text()
 	// The lines of the comments but their first ones.
 	mut ignored_lines := map[int]bool{}
-	for comment in c.un_tokens(t).comments {
+	for comment in tokens.comments {
 		start_line, _ := t.line_column(comment.start)
 		end_line, _ := t.line_column(comment.end)
 		for line in start_line + 1 .. end_line + 1 {

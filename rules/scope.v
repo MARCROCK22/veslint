@@ -243,6 +243,16 @@ fn (mut c Checker) scope_tree(root C.vt_node) &ScopeTree {
 		if c.scope_setup.libs == unsafe { nil } {
 			c.scope_setup = default_scope_setup()
 		}
+		if c.vue_wrap_text.global_scope {
+			c.file_scopes = build_scope_tree_with(root, c.src, c.tokens, ScopeSetup{
+				...c.scope_setup
+				outside:       true
+				global_return: false
+				vue:           VueScopeSetup{}
+				svelte:        SvelteScopeSetup{}
+			})
+			return c.file_scopes
+		}
 		c.file_scopes = build_scope_tree_with(root, c.src, c.tokens, c.scope_setup)
 		// vue/jsx-uses-vars marks the variables of JSX element names as used for the other rules.
 		if vue_jsx_uses_vars in c.file_rules {
@@ -717,6 +727,9 @@ pub:
 	svelte SvelteScopeSetup
 	// The rows are TypeScript's parse (parser_source.v): an await expression is one.
 	typescript_rows bool
+	// outside: the code is none of the program (an expression of a Vue template, vue_wrap.v): the
+	// scope manager has no scope for it, and sourceCode.getScope gives the global one.
+	outside bool
 }
 
 // ScopeLibs are the implicit variables a list of libs gives the global scope
@@ -1344,10 +1357,12 @@ fn build_scope_tree_with(root C.vt_node, src string, tokens TokenEnds, setup Sco
 		b.nest_function(.function, root, start, src.len, -1)
 		b.define_variable(b.current, 'arguments')
 	}
-	if !setup.script {
+	if !setup.script && !setup.outside {
 		b.nest(.esmodule, root, start, src.len)
 	}
-	b.visit_children(root)
+	if !setup.outside {
+		b.visit_children(root)
+	}
 	for b.current >= 0 {
 		b.close()
 	}

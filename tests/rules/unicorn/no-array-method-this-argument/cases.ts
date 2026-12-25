@@ -35,3 +35,9 @@ const k8 = list.map(callback, context /* keep */);
 set.map(x => x, context);
 const k9 = Array.from(list, x => x, context);
 const k10 = Array.from(list, callback, context.toString);
+
+// 81.0.2: a callback in TypeScript's wrappers is the arrow function it holds.
+declare const context81: object;
+[1].map(((value: number) => value) satisfies (value: number) => number, context81);
+Array.from([1], ((value: number) => value) as (value: number) => number, context81);
+Array.fromAsync([1], ((value: number) => value)!, context81);

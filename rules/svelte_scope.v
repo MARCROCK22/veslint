@@ -7,6 +7,7 @@ import treesitter { named_children, node_field, node_kind, node_parent, node_sta
 // addGlobalVariables of src/parser/index.ts), before ESLint adds the globals of the configuration,
 // on the scope tree of the lint code (whose template statements are at the module level, as the
 // render function is merged into the module scope upstream):
+//   - the key of an {#each} does not see the declarations of its body;
 //   - a `$x` reference whose `x` is a module variable reads `x` (stores; twice, around the next);
 //   - `$: x = …` at the top level defines `x` in the module scope (a ComputedVariable);
 //   - the name of a snippet given to a component is dropped, or used when referenced;
@@ -31,6 +32,8 @@ pub:
 	snippet_names []int
 	// bindings are the lint code offsets of the names given to bind: directives.
 	bindings []int
+	// each_keys are the lint code ranges of the keys of the {#each} blocks.
+	each_keys [][2]int
 	// const_tags are the lint code offsets of the declarators of the `{@const}` tags.
 	const_tags []int
 }
@@ -43,6 +46,8 @@ fn (c &Checker) svelte_scope_setup() SvelteScopeSetup {
 		scripts:       doc.script_ranges()
 		snippet_names: doc.component_snippet_names().map(c.svelte_file_to_lint(it, false)).filter(it >= 0)
 		bindings:      doc.lint_bindings.map(c.svelte_file_to_lint(it, false)).filter(it >= 0)
+		each_keys:     doc.each_key_ranges().map([c.svelte_file_to_lint(it[0], false),
+			c.svelte_file_to_lint(it[1], true)]!).filter(it[0] >= 0)
 		const_tags:    doc.lint_const_tags
 	}
 }
@@ -57,6 +62,7 @@ fn (mut b ScopeBuilder) svelte_scope(setup SvelteScopeSetup) {
 		b.svelte_add_globals(svelte_rune_globals)
 		return
 	}
+	b.svelte_each_keys_scope(setup.each_keys)
 	module := b.svelte_module_scope()
 	if module >= 0 {
 		b.svelte_store_scope(module, globals)
@@ -69,11 +75,65 @@ fn (mut b ScopeBuilder) svelte_scope(setup SvelteScopeSetup) {
 	b.svelte_add_globals(globals)
 	if module >= 0 {
 		for script in setup.scripts {
-			if !script.context_module {
+			if script.instance {
 				b.svelte_props_scope(module, script, setup.runes_off)
 			}
 		}
 	}
+}
+
+// svelte_each_keys_scope is what addEachBlockKey does to the scopes: the key of an {#each} sees the
+// item and the index, but not the declarations of the body, such as {@const}: a reference to one of
+// them is resolved in the scopes above.
+fn (mut b ScopeBuilder) svelte_each_keys_scope(keys [][2]int) {
+	for key in keys {
+		for r in 0 .. b.tree.references.len {
+			ref := b.tree.references[r]
+			at := node_start(ref.identifier)
+			if ref.virtual || ref.resolved < 0 || at < key[0] || at >= key[1] {
+				continue
+			}
+			// The scope of the block: the first around the key.
+			mut scope := ref.from
+			for scope >= 0 && b.tree.scopes[scope].start >= key[0] {
+				scope = b.tree.scopes[scope].upper
+			}
+			variable := b.tree.variables[ref.resolved]
+			if scope < 0 || variable.scope != scope || variable.defs.any(it.kind == .parameter) {
+				continue
+			}
+			b.tree.variables[ref.resolved].references = variable.references.filter(it != r)
+			b.tree.references[r].resolved = -1
+			b.svelte_add_through_sorted(scope, r)
+			mut upper := b.tree.scopes[scope].upper
+			for upper >= 0 {
+				if b.resolve_in(upper, r) {
+					v := b.tree.references[r].resolved
+					b.tree.variables[v].references = b.tree.variables[v].references.filter(it != r)
+					b.svelte_add_reference_sorted(v, r)
+					break
+				}
+				b.svelte_add_through_sorted(upper, r)
+				upper = b.tree.scopes[upper].upper
+			}
+			b.tree.through = b.tree.scopes[0].through.clone()
+		}
+	}
+}
+
+// svelte_add_through_sorted adds a reference to the `through` of a scope, by its position.
+fn (mut b ScopeBuilder) svelte_add_through_sorted(scope int, r int) {
+	start := node_start(b.tree.references[r].identifier)
+	mut through := b.tree.scopes[scope].through.clone()
+	mut at := through.len
+	for k, x in through {
+		if node_start(b.tree.references[x].identifier) > start {
+			at = k
+			break
+		}
+	}
+	through.insert(at, r)
+	b.tree.scopes[scope].through = through
 }
 
 // svelte_binding_references marks the references of the names given to bind: directives

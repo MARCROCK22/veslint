@@ -184,6 +184,10 @@ fn (c &Checker) nuea_span(t &estree.EsTree, node int) ?Span {
 		&& t.typ(parent) in [.method_definition, .ts_abstract_method_definition] {
 		return member_span(ts)
 	}
+	if t.typ(node) in [.function_declaration, .function_expression] {
+		// With the `export` of a declaration.
+		return function_span(ts)
+	}
 	if nuea_is_type_node(t, node) {
 		return c.type_node_span(ts)
 	}

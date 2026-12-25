@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/prefer-structured-clone` rule of eslint-plugin-unicorn 79.0.0, with its
+// Port of the `unicorn/prefer-structured-clone` rule of eslint-plugin-unicorn 81.0.2, with its
 // suggestions.
 
 const upsc_messages = {

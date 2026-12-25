@@ -44,3 +44,14 @@ s.add(2);
 list?.push(1);
 list?.push(2);
 export {};
+
+// 81.0.2: an invalid token of `classList` throws after the valid ones of the calls before it.
+declare const element81: Element, token81: string;
+element81.classList.add('ready');
+element81.classList.add('invalid token');
+element81.classList.remove('ready');
+element81.classList.remove('');
+element81.classList.add('ready');
+element81.classList.add(token81);
+element81.classList.add('ready');
+element81.classList.add('valid');

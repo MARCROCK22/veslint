@@ -61,12 +61,13 @@ fn nlb_statements(n C.vt_node) []C.vt_node {
 	return out
 }
 
-// nlb_is_lone_block ports isLoneBlock.
-fn nlb_is_lone_block(node C.vt_node) bool {
+// nlb_is_lone_block ports isLoneBlock (the parent of a statement of a .svelte file's script is its
+// SvelteScriptElement, not the Program).
+fn (c &Checker) nlb_is_lone_block(node C.vt_node) bool {
 	parent := node_parent(node) or { return false }
 	match node_kind(parent) {
 		'program' {
-			return true
+			return !c.is_svelte()
 		}
 		'statement_block' {
 			return nlb_kind(parent) != .other
@@ -107,7 +108,7 @@ fn (mut c Checker) nlb_visit(root C.vt_node, n C.vt_node, mut st NlbState, mut s
 	is_block := kind == 'statement_block' && nlb_kind(n) == .block
 	if is_block {
 		stats.checked++
-		if nlb_is_lone_block(n) {
+		if c.nlb_is_lone_block(n) {
 			if st.es6 {
 				st.lone << node_key(n)
 			} else {

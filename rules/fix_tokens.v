@@ -147,6 +147,8 @@ fn (mut c Checker) source_tokens(n C.vt_node) &SourceTokens {
 		c.file_tokens = build_source_tokens(root, c.src)
 		if c.is_vue() {
 			c.file_tokens = c.vue_tag_tokens(c.file_tokens, root)
+		} else if c.is_svelte() {
+			c.file_tokens = c.svelte_tag_tokens(c.file_tokens, root)
 		}
 	}
 	return c.file_tokens

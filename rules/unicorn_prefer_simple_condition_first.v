@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-simple-condition-first` rule of eslint-plugin-unicorn 79.0.0 (it has
+// Port of the `unicorn/prefer-simple-condition-first` rule of eslint-plugin-unicorn 81.0.2 (it has
 // no options), with its fix.
 
 const upscf_messages = {
@@ -61,7 +61,7 @@ fn (c &Checker) upscf_simple(t &estree.EsTree, n int) bool {
 				return (t.typ(left) == .identifier && c.unb_is_null_literal(t, right))
 					|| (c.unb_is_null_literal(t, left) && t.typ(right) == .identifier)
 					|| (upscf_is_typeof_identifier(t, left) && (unb_has_static_string(t, right)
-					|| upscf_is_typeof_identifier(t, right)))
+						|| upscf_is_typeof_identifier(t, right)))
 					|| (unb_has_static_string(t, left) && upscf_is_typeof_identifier(t, right))
 			}
 			return upscf_simple_operand(t, left) && upscf_simple_operand(t, right)
@@ -102,8 +102,8 @@ fn upscf_is_typeof_guard(t &estree.EsTree, n int, name string, logical_operator 
 	return upscf_is_typeof_identifier(t, typeof_expression)
 		&& (unb_static_string_value(t, undefined_literal) or { '' }) == 'undefined'
 		&& (t.string_of(unb_unwrap_ts(t, t.node(typeof_expression, .argument) or { return false }), .name) or {
-		''
-	}) == name
+			''
+		}) == name
 }
 
 fn upscf_has_earlier_typeof_guard(t &estree.EsTree, operands []int, index int, logical_operator string) bool {
@@ -143,7 +143,7 @@ fn upscf_has_ts_wrapped_logical(t &estree.EsTree, node int, operator string) boo
 	}
 	return t.typ(node) == .logical_expression && (t.string_of(node, .operator) or { '' }) == operator
 		&& (upscf_has_ts_wrapped_logical(t, t.node(node, .left) or { return false }, operator)
-		|| upscf_has_ts_wrapped_logical(t, t.node(node, .right) or { return false }, operator))
+			|| upscf_has_ts_wrapped_logical(t, t.node(node, .right) or { return false }, operator))
 }
 
 // upscf_has_comments_that_prevent_fix ports hasCommentsThatPreventFix: a comment between the

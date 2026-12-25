@@ -37,6 +37,14 @@ struct JsScanner {
 mut:
 	// comments collected by the last scan (in order).
 	comments []CComment
+	// What acorn says of the last invalid token or comment, and where.
+	bad_message string
+	bad_at      int
+}
+
+fn (mut s JsScanner) bad(message string, at int) {
+	s.bad_message = message
+	s.bad_at = at
 }
 
 fn is_ident_start_byte(c u8) bool {
@@ -82,7 +90,10 @@ fn (mut s JsScanner) skip_trivia(i0 int) int {
 				continue
 			}
 			if src[i + 1] == `*` {
-				e := src.index_after('*/', i + 2) or { return -1 }
+				e := src.index_after('*/', i + 2) or {
+					s.bad('Unterminated comment', i)
+					return -1
+				}
 				s.comments << CComment{
 					block: true
 					start: i
@@ -204,6 +215,7 @@ fn (mut s JsScanner) scan(i int, regex_ok bool) Tok {
 			}
 			e++
 		}
+		s.bad('Unterminated string constant', i)
 		return Tok{.invalid, i, if e > src.len { src.len } else { e }}
 	}
 	if c == `\`` {
@@ -223,7 +235,7 @@ fn (mut s JsScanner) scan(i int, regex_ok bool) Tok {
 				continue
 			}
 			if b == `\n` || b == `\r` {
-				return Tok{.invalid, i, e}
+				break
 			}
 			if in_class {
 				if b == `]` {
@@ -240,6 +252,7 @@ fn (mut s JsScanner) scan(i int, regex_ok bool) Tok {
 			}
 			e++
 		}
+		s.bad('Unterminated regular expression', i + 1)
 		return Tok{.invalid, i, src.len}
 	}
 	for p in js_puncts {
@@ -258,6 +271,7 @@ fn (mut s JsScanner) scan(i int, regex_ok bool) Tok {
 fn (mut s JsScanner) template_end(i0 int) int {
 	src := s.src
 	mut i := i0
+	mut chunk := i0
 	for i < src.len {
 		c := src[i]
 		if c == `\\` {
@@ -275,7 +289,11 @@ fn (mut s JsScanner) template_end(i0 int) int {
 			for {
 				j = s.skip_trivia(j)
 				t := s.scan(j, regex_allowed(src, prev))
-				if t.kind == .eof || t.kind == .invalid {
+				if t.kind == .eof {
+					s.bad('Unexpected token', src.len)
+					return -1
+				}
+				if t.kind == .invalid {
 					return -1
 				}
 				if t.kind == .punct {
@@ -286,8 +304,10 @@ fn (mut s JsScanner) template_end(i0 int) int {
 						if depth == 0 {
 							if ch == `}` {
 								i = t.end
+								chunk = i
 								break
 							}
+							s.bad('Unexpected token', t.start)
 							return -1
 						}
 						depth--
@@ -300,6 +320,7 @@ fn (mut s JsScanner) template_end(i0 int) int {
 		}
 		i++
 	}
+	s.bad('Unterminated template', chunk)
 	return -1
 }
 
@@ -341,9 +362,13 @@ struct ExprScan {
 	keywords []int
 	// commas at depth 0 (indexes in tokens).
 	commas []int
-	// invalid: an unterminated token or comment, or brackets that do not match.
+	// invalid: an unterminated token or comment, or brackets that do not match: acorn's message
+	// and where.
 	invalid    bool
 	invalid_at int
+	message    string
+	// open: the source ends inside brackets.
+	open bool
 }
 
 // scan_expression scans the tokens of an expression from i: up to a closing bracket at depth
@@ -370,7 +395,8 @@ fn (mut s JsScanner) scan_expression(i0 int, stop_words []string, track []string
 				keywords:   keywords
 				commas:     commas
 				invalid:    true
-				invalid_at: src.len
+				invalid_at: s.bad_at
+				message:    s.bad_message
 			}
 		}
 		t := s.scan(i, !have_prev || regex_allowed(src, prev))
@@ -382,6 +408,7 @@ fn (mut s JsScanner) scan_expression(i0 int, stop_words []string, track []string
 				comments: s.comments
 				keywords: keywords
 				commas:   commas
+				open:     stack.len > 0
 			}
 		}
 		if t.kind == .invalid {
@@ -393,7 +420,8 @@ fn (mut s JsScanner) scan_expression(i0 int, stop_words []string, track []string
 				keywords:   keywords
 				commas:     commas
 				invalid:    true
-				invalid_at: t.start
+				invalid_at: s.bad_at
+				message:    s.bad_message
 			}
 		}
 		if t.kind == .punct && t.end - t.start == 1 {
@@ -423,6 +451,7 @@ fn (mut s JsScanner) scan_expression(i0 int, stop_words []string, track []string
 						commas:     commas
 						invalid:    true
 						invalid_at: t.start
+						message:    'Unexpected token'
 					}
 				}
 			} else if ch == `,` && stack.len == 0 {
@@ -478,93 +507,164 @@ fn tok_is(src string, t Tok, text string) bool {
 	return t.end - t.start == text.len && src[t.start..t.end] == text
 }
 
-// find_matching_bracket is the compiler's utils/bracket.js find_matching_bracket: the index of
-// the bracket closing the one before `index`, ignoring brackets in strings, comments and
-// regular expressions (any `/` not starting a comment starts one); -1 if none.
-fn find_matching_bracket(template string, index int, open u8) int {
-	close := match open {
-		`{` { u8(`}`) }
-		`(` { u8(`)`) }
-		else { u8(`]`) }
-	}
-	mut brackets := 1
-	mut i := index
-	for brackets > 0 && i < template.len {
-		c := template[i]
-		match c {
-			`'`, `"`, `\`` {
-				i = find_string_end(template, i + 1, c) + 1
-				continue
+// tok_at is tok_is of the token at index k, if there is one.
+fn tok_at(src string, tokens []Tok, k int, text string) bool {
+	return k < tokens.len && tok_is(src, tokens[k], text)
+}
+
+// close_angle gives the index after the token that closes the `<` at tokens[open]: type
+// arguments or parameters (-1 if none). A `>>` closes two.
+fn close_angle(src string, tokens []Tok, open int) int {
+	mut depth := 0
+	mut k := open
+	for k < tokens.len {
+		t := tokens[k]
+		if t.kind == .punct {
+			match src[t.start..t.end] {
+				'<' {
+					depth++
+				}
+				'<<' {
+					depth += 2
+				}
+				'>', '>=' {
+					depth--
+				}
+				'>>', '>>=' {
+					depth -= 2
+				}
+				'>>>', '>>>=' {
+					depth -= 3
+				}
+				'(', '[', '{' {
+					k = matching_close(src, tokens, k)
+					if k < 0 {
+						return -1
+					}
+				}
+				else {}
 			}
-			`/` {
-				if i + 1 >= template.len {
-					// `if (!next_char) continue;` loops forever upstream; never reached as the
-					// template is trimmed and ends with the closing tag.
-					return -1
-				}
-				next := template[i + 1]
-				if next == `/` {
-					nl := template.index_after('\n', i + 1) or { return -1 }
-					i = nl + 1
-					continue
-				}
-				if next == `*` {
-					e := template.index_after('*/', i + 1) or { return -1 }
-					i = e + 2
-					continue
-				}
-				e := find_unescaped(template, i + 1, `/`, template.len)
-				if e < 0 {
-					return -1
-				}
-				i = e + 1
-				continue
-			}
-			else {
-				if c == open {
-					brackets++
-				} else if c == close {
-					brackets--
-				}
-				if brackets == 0 {
-					return i
-				}
-				i++
+			if depth <= 0 {
+				return k + 1
 			}
 		}
+		k++
 	}
 	return -1
 }
 
-// find_string_end: the closing quote of a string (on its line, except for a template);
-// a very large number when not found.
-fn find_string_end(s string, from int, quote u8) int {
-	mut limit := s.len
-	if quote != `\`` {
-		nl := s.index_after('\n', from) or { -1 }
-		if nl >= 0 {
-			limit = nl
+// type_end gives the index after the last token of the TypeScript type that starts at
+// tokens[from] (tsParseType), or -1 when no type is there.
+fn type_end(src string, tokens []Tok, from int) int {
+	mut k := from
+	if tok_at(src, tokens, k, '|') || tok_at(src, tokens, k, '&') {
+		k++
+	}
+	for {
+		k = type_operand_end(src, tokens, k)
+		if k < 0 {
+			return -1
+		}
+		if !tok_at(src, tokens, k, '|') && !tok_at(src, tokens, k, '&') {
+			break
+		}
+		k++
+	}
+	if tok_at(src, tokens, k, 'extends') {
+		// A conditional type.
+		for sep in ['extends', '?', ':'] {
+			if !tok_at(src, tokens, k, sep) {
+				return -1
+			}
+			k = type_end(src, tokens, k + 1)
+			if k < 0 {
+				return -1
+			}
 		}
 	}
-	e := find_unescaped(s, from, quote, limit)
-	return if e < 0 { s.len + 1 } else { e }
+	return k
 }
 
-fn find_unescaped(s string, from int, ch u8, limit int) int {
-	mut i := from
-	for i < limit {
-		if s[i] == ch {
-			mut k := i - 1
-			mut count := 0
-			for k >= 0 && s[k] == `\\` {
-				count++
-				k--
+// type_operand_end is type_end of an operand of `|` and `&` (a function type takes the rest).
+fn type_operand_end(src string, tokens []Tok, from int) int {
+	mut k := from
+	for k + 1 < tokens.len && tokens[k].kind == .ident
+		&& src[tokens[k].start..tokens[k].end] in ['keyof', 'unique', 'readonly', 'infer', 'asserts',
+			'abstract']
+		&& (tokens[k + 1].kind != .punct || src[tokens[k + 1].start] in [`(`, `[`, `{`]) {
+		k++
+	}
+	if tok_at(src, tokens, k, 'new') {
+		k++
+	}
+	if k >= tokens.len {
+		return -1
+	}
+	t := tokens[k]
+	if t.kind == .punct {
+		text := src[t.start..t.end]
+		if text == '<' {
+			// A generic function type.
+			k = close_angle(src, tokens, k)
+			if k < 0 || !tok_at(src, tokens, k, '(') {
+				return -1
 			}
-			if count % 2 == 0 {
-				return i
+			k = matching_close(src, tokens, k)
+			if k < 0 || !tok_at(src, tokens, k + 1, '=>') {
+				return -1
+			}
+			return type_end(src, tokens, k + 2)
+		}
+		if text == '-' && k + 1 < tokens.len && tokens[k + 1].kind == .number {
+			k += 2
+		} else if text in ['(', '[', '{'] {
+			k = matching_close(src, tokens, k)
+			if k < 0 {
+				return -1
+			}
+			k++
+			if text == '(' && tok_at(src, tokens, k, '=>') {
+				return type_end(src, tokens, k + 1)
+			}
+		} else {
+			return -1
+		}
+	} else if t.kind == .ident {
+		if (tok_is(src, t, 'typeof') || tok_is(src, t, 'import')) && k + 1 < tokens.len {
+			k++
+			if tok_is(src, tokens[k], 'import') {
+				k++
+			}
+			if tok_at(src, tokens, k, '(') {
+				k = matching_close(src, tokens, k)
+				if k < 0 {
+					return -1
+				}
 			}
 		}
-		i++
+		k++
+		for tok_at(src, tokens, k, '.') && k + 1 < tokens.len {
+			k += 2
+		}
+		if tok_at(src, tokens, k, '<') {
+			k = close_angle(src, tokens, k)
+			if k < 0 {
+				return -1
+			}
+		}
+		if tok_at(src, tokens, k, 'is') {
+			// A type predicate.
+			return type_end(src, tokens, k + 1)
+		}
+	} else {
+		k++
 	}
-	return -1
+	for tok_at(src, tokens, k, '[') {
+		k = matching_close(src, tokens, k)
+		if k < 0 {
+			return -1
+		}
+		k++
+	}
+	return k
 }

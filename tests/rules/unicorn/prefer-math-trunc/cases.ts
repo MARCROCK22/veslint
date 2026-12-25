@@ -38,3 +38,16 @@ const t9 = ((num)) | 0;
 function shadow(parseInt: (s: string, r: number) => number) {
   return parseInt(String(num), 10);
 }
+
+// 81.0.2: the operators on a BigInt do not truncate.
+function bigInts81(value: bigint, either: bigint | number, any: any) {
+	~~42n;
+	~~value;
+	value | 0n;
+	~~(either as number);
+	~~any;
+	let shifted = 42n;
+	shifted >>= 0n;
+	Number.parseInt(String(value), 10);
+	return shifted;
+}
