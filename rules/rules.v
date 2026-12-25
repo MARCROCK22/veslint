@@ -1819,9 +1819,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_multiple_promise_resolver_calls, unicorn_consistent_function_style,
 	unicorn_default_export_style, unicorn_prefer_short_arrow_method,
 	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
-	unicorn_no_uncalled_method, unicorn_no_useless_recursion,
-	unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
-	unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
+	unicorn_no_uncalled_method, unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife,
+	unicorn_try_complexity, unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
 	unicorn_no_invalid_argument_count, unicorn_prefer_options_parameter,
 	unicorn_no_object_as_default_parameter, unicorn_no_unnecessary_parameters,
 	unicorn_no_unnecessary_default_arguments]

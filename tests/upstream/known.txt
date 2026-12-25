@@ -611,6 +611,12 @@ eslint	prefer-default-parameters/r30/i1	a JavaScript file with the types in JSDo
 veslint	prefer-default-parameters/r30/i1	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
 eslint	prefer-default-parameters/r30/i2	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
 veslint	prefer-default-parameters/r30/i2	a JavaScript file with the types in JSDoc, which a TypeScript file does not read
+# prefer-options-parameter: the default project the generator records with resolves neither RequestInit nor the package
+# typescript, so it records no problem; in the fixtures both resolve, and both tools give the problem of the plugin's snapshot.
+eslint	prefer-options-parameter/r1/i7	the default project of the generator does not resolve the type; the fixtures do, and the problem is the one of the plugin's snapshot
+veslint	prefer-options-parameter/r1/i7	the default project of the generator does not resolve the type; the fixtures do, and the problem is the one of the plugin's snapshot
+eslint	prefer-options-parameter/r1/i9	the default project of the generator does not resolve the type; the fixtures do, and the problem is the one of the plugin's snapshot
+veslint	prefer-options-parameter/r1/i9	the default project of the generator does not resolve the type; the fixtures do, and the problem is the one of the plugin's snapshot
 # no-useless-spread: the disable comment of this case names `rule-to-test/no-useless-spread`, the name RuleTester gives the
 # rule. ESLint also reports that it has no definition; veslint without a list of plugins takes the rules of a plugin it
 # does not know as defined. The problem of the rule is the same in both.
