@@ -92,6 +92,8 @@ pub mut:
 	// lint_parents: the Svelte node (index of nodes) of the template expression that starts at
 	// that offset of the lint code.
 	lint_parents map[int]int
+	// lint_const_tags: where the declarators of the `{@const}` tags are in the lint code.
+	lint_const_tags []int
 }
 
 // Parsers are the tree-sitter parsers parse_svelte_with reuses from file to file.

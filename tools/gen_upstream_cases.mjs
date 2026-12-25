@@ -1428,6 +1428,8 @@ const globals = requireDependency('globals');
 const UNICORN_GLOBALS = { ...globals.builtin, ...globals.node, ...globals.browser };
 const JS_FILES = ['js', 'jsx', 'mjs', 'cjs', 'ts', 'tsx', 'mts', 'cts', 'vue'].map(extension => `**/*.${extension}`);
 const snapshotLinter = new Linter({ configType: 'flat' });
+// The default project of typescript-eslint's project service, one for all until its caches are cleared.
+let snapshotDefaultProject;
 function unicornSnapshotExpectation(run, test, source) {
   const name = run.name;
   const { parser: runParser, ...runLanguageOptions } = run.config.languageOptions ?? {};
@@ -1439,6 +1441,16 @@ function unicornSnapshotExpectation(run, test, source) {
   if (parserName === 'typescript') languageOptions.parser = requireDependency('@typescript-eslint/parser');
   // The projects of its fixtures (`test/fixtures/<name>/tsconfig.json`) are from the clone.
   if (languageOptions.parserOptions?.project) languageOptions.parserOptions = { tsconfigRootDir: realDir(UNICORN), ...languageOptions.parserOptions };
+  // The default project with the types of the DOM (UNICORN_DOM_TESTS).
+  if (languageOptions.parserOptions?.projectService) {
+    const defaultProject = UNICORN_DOM_TESTS.has(name) ? path.join(ROOT, 'tests/upstream/fixtures/lib-dom/tsconfig.json') : undefined;
+    if (defaultProject !== snapshotDefaultProject) languageOptions.parser.clearCaches();
+    snapshotDefaultProject = defaultProject;
+    if (defaultProject) {
+      const { projectService } = languageOptions.parserOptions;
+      languageOptions.parserOptions = { ...languageOptions.parserOptions, projectService: { defaultProject, ...projectService } };
+    }
+  }
   // `parserOptions: {sourceType: 'script'}` of a case: its snapshot was taken with the code parsed as
   // a script (ESLint 10.17.0 passes languageOptions.sourceType, `module` by default, over it).
   if (!caseLanguageOptions.sourceType && caseLanguageOptions.parserOptions?.sourceType) {
