@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import jsregexp
 import time
 
 // Port of the `unicorn/no-invalid-fetch-options` rule of eslint-plugin-unicorn 81.0.2 (it has no
