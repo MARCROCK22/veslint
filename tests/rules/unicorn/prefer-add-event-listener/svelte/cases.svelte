@@ -13,5 +13,6 @@
 <button onclick={() => (button.onclick = () => {})}>a</button>
 {#if button}
   {@const last = [button.onkeyup = () => {}]}
-  {last} {button.onfocus = () => {}}
+  {@const parenthesized = (button.onkeypress = () => {})}
+  {last} {parenthesized} {button.onfocus = () => {}}
 {/if}

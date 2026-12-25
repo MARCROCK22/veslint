@@ -29,17 +29,15 @@ fn (mut c Checker) lint_unicorn_no_blob_to_file(root C.vt_node, abs_path string,
 	return findings
 }
 
-// unevbtf_is_standalone ports isStandaloneConstDeclaration. (A statement of a script of a .svelte
-// file is in a SvelteScriptElement, not in the Program.)
+// unevbtf_is_standalone ports isStandaloneConstDeclaration.
 fn (c &Checker) unevbtf_is_standalone(t &estree.EsTree, declarator int) bool {
 	declaration := t.nodes[declarator].parent
 	if !c.unevents_is_const_declaration(t, declaration)
 		|| (t.list(declaration, .declarations) or { []int{} }).len != 1 {
 		return false
 	}
-	parent := t.nodes[declaration].parent
-	return un_is_type(t, parent, .block_statement)
-		|| (un_is_type(t, parent, .program) && !c.is_svelte())
+	return un_is_type(t, t.nodes[declaration].parent, .block_statement)
+		|| unb_is_in_program(t, declaration)
 }
 
 // unevbtf_problem ports getProblem.

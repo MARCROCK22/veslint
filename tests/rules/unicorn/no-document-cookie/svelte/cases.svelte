@@ -10,5 +10,6 @@
 <button onclick={() => (document.cookie = 'a=b')}>{document.cookie}</button>
 {#if page}
   {@const last = [document.cookie = 'a=b']}
-  {last}
+  {@const parenthesized = (document.cookie = 'a=b')}
+  {last} {parenthesized}
 {/if}
