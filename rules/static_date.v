@@ -440,6 +440,12 @@ fn (p &JsDateParser) char() u16 {
 	return if p.at < p.text.len { p.text[p.at] } else { u16(0) }
 }
 
+// js_date_letter: a character of a word. The two line terminators of Unicode are no white space there
+// (IsWhiteSpace), only between words (IsWhiteSpaceOrLineTerminator).
+fn js_date_letter(c u16) bool {
+	return c >= `A` && (!is_js_space(rune(c)) || c in [u16(0x2028), 0x2029])
+}
+
 // scan reads a token.
 fn (mut p JsDateParser) scan() JsDateToken {
 	start := p.at
@@ -470,10 +476,10 @@ fn (mut p JsDateParser) scan() JsDateToken {
 		p.at++
 		return JsDateToken{.symbol, int(c), 1}
 	}
-	if c >= `A` && !is_js_space(rune(c)) {
+	if js_date_letter(c) {
 		mut word := []u8{}
 		mut known := true
-		for p.char() >= `A` && !is_js_space(rune(p.char())) {
+		for js_date_letter(p.char()) {
 			if word.len < 3 {
 				letter := p.char()
 				known = known && letter < 0x80

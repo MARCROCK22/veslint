@@ -410,18 +410,8 @@ fn pf_natural_parse_date(value string) ?f64 {
 	if !(pf_re_date.test(utf16_units(value)) or { false }) {
 		return none
 	}
-	return js_date_parse(value)
-}
-
-// pf_days_from_civil: the days from 1970-01-01 to the date (proleptic Gregorian).
-fn pf_days_from_civil(year int, month int, day int) i64 {
-	y := i64(if month <= 2 { year - 1 } else { year })
-	era := (if y >= 0 { y } else { y - 399 }) / 400
-	yoe := y - era * 400
-	m := i64(month)
-	doy := (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + i64(day) - 1
-	doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
-	return era * 146097 + doe - 719468
+	time := js_parse_date(utf16_units(value))
+	return if math.is_nan(time) { none } else { time }
 }
 
 // pf_natural_chunk_maps ports createChunkMaps.

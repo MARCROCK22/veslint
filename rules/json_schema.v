@@ -127,7 +127,7 @@ fn schema_fill_defaults(schema json2.Any, data json2.Any) json2.Any {
 					}
 				}
 				for key, value in out {
-					if key == js_class || key == js_data || js_is_undefined(value) {
+					if key == js_class || key == js_data || json_is_undefined(value) {
 						continue
 					}
 					if sub := properties[key] {
@@ -158,7 +158,7 @@ fn schema_fill_defaults(schema json2.Any, data json2.Any) json2.Any {
 				} else {
 					items
 				}
-				given := if items is []json2.Any && js_is_undefined(item) && sub is map[string]json2.Any {
+				given := if items is []json2.Any && json_is_undefined(item) && sub is map[string]json2.Any {
 					sub['default'] or { item }
 				} else {
 					item
@@ -1089,7 +1089,7 @@ fn json_kind(value json2.Any) JsonKind {
 		string { .string }
 		[]json2.Any { .array }
 		map[string]json2.Any {
-			if js_is_undefined(value) { .undefined } else { .object }
+			if json_is_undefined(value) { .undefined } else { .object }
 		}
 		else { .number }
 	}
@@ -1262,7 +1262,7 @@ fn js_json_stringify(value json2.Any) string {
 			return js_json_quote(value.str())
 		}
 		.array {
-			return '[' + value.as_array().map(if js_is_undefined(it) {
+			return '[' + value.as_array().map(if json_is_undefined(it) {
 				'null'
 			} else {
 				js_json_stringify(it)
@@ -1277,7 +1277,7 @@ fn js_json_stringify(value json2.Any) string {
 			mut parts := []string{cap: object.len}
 			for key in js_object_keys(object) {
 				item := object[key] or { json2.Any(json2.null) }
-				if !js_is_undefined(item) {
+				if !json_is_undefined(item) {
 					parts << js_json_quote(key) + ':' + js_json_stringify(item)
 				}
 			}

@@ -322,13 +322,13 @@ fn levn_cast_text(text string) !json2.Any {
 		// new Date(+date || date)
 		date := text[1..text.len - 1]
 		milliseconds := js_string_to_number(date)
-		read := if math.is_nan(milliseconds) || milliseconds == 0 {
-			js_date_parse(date)
+		time := if math.is_nan(milliseconds) || milliseconds == 0 {
+			js_parse_date(utf16_units(date))
 		} else {
 			js_time_clip(milliseconds)
 		}
-		if ms := read {
-			return js_marked('Date', json2.Any(js_date_iso_text(ms)))
+		if !math.is_nan(time) {
+			return js_marked('Date', json2.Any(js_iso_string(time)))
 		}
 	}
 	if text.len >= 2 && text[0] == `/` {

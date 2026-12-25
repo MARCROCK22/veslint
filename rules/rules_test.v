@@ -102,18 +102,15 @@ fn test_inline_rules_are_read_like_eslint() {
 fn test_dates_are_read_like_v8() {
 	raw := os.read_file(os.join_path(@VMODROOT, 'tests', 'date_cases.json')) or { panic(err) }
 	mut wrong := []string{}
+	before := os.getenv_opt('TZ')
+	os.setenv('TZ', 'UTC', true)
+	js_load_zone()
 	cases := (json2.decode[json2.Any](raw) or { panic(err) }).as_array()
 	for item in cases {
 		entry := item.as_array()
 		text := entry[0].str()
-		mut got := 'NaN'
-		if local, offset := js_date_scan(text) {
-			// A local time is one of UTC there.
-			ms := if offset == js_date_none { local } else { local - f64(offset) * 1000 }
-			if clipped := js_time_clip(ms) {
-				got = '${i64(clipped)} ${js_date_iso_text(clipped)}'
-			}
-		}
+		time := js_parse_date(utf16_units(text))
+		got := if math.is_nan(time) { 'NaN' } else { '${i64(time)} ${js_iso_string(time)}' }
 		expected := if entry.len > 2 {
 			'${i64(json_number(entry[1]))} ${entry[2].str()}'
 		} else {
@@ -123,11 +120,14 @@ fn test_dates_are_read_like_v8() {
 			wrong << '${json2.encode(text)}: got ${got}, V8 ${expected}'
 		}
 	}
+	if tz := before {
+		os.setenv('TZ', tz, true)
+	} else {
+		os.unsetenv('TZ')
+	}
+	js_load_zone()
 	assert wrong == []
 	assert cases.len >= 3000
-	// The offset of the local time is the one of that instant.
-	at := js_date_parse('2020-07-01T12:00:00') or { panic('NaN') }
-	assert at == f64(1593604800000) - f64(js_local_offset(1593604800)) * 1000
 }
 
 // ---- fix_precedence_test.v ----

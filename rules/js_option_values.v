@@ -34,13 +34,13 @@ fn js_class_of(value json2.Any) string {
 	return ''
 }
 
-fn js_is_undefined(value json2.Any) bool {
+fn json_is_undefined(value json2.Any) bool {
 	return js_class_of(value) == 'undefined'
 }
 
 // js_is_object is isObjectNotArray: a Date and a RegExp are objects too.
 fn js_is_object(value json2.Any) bool {
-	return value is map[string]json2.Any && !js_is_undefined(value)
+	return value is map[string]json2.Any && !json_is_undefined(value)
 }
 
 // js_own_properties are the properties the object itself has.
@@ -69,14 +69,14 @@ fn js_prototype(value json2.Any) ?json2.Any {
 // js_property is `value[key]`, with the ones of the prototype; none for undefined.
 fn js_property(value json2.Any, key string) ?json2.Any {
 	if value is []json2.Any {
-		if is_array_index_key(key) && key.int() < value.len && !js_is_undefined(value[key.int()]) {
+		if is_array_index_key(key) && key.int() < value.len && !json_is_undefined(value[key.int()]) {
 			return value[key.int()]
 		}
 		return none
 	}
 	if value is map[string]json2.Any {
 		if own := value[key] {
-			if js_is_undefined(own) {
+			if json_is_undefined(own) {
 				return none
 			}
 			return own
@@ -256,7 +256,7 @@ fn js_hiding(value json2.Any, hidden map[string]json2.Any, parents []string) jso
 		for i, item in value {
 			mut path := parents.clone()
 			path << i.str()
-			items << if js_is_undefined(item) {
+			items << if json_is_undefined(item) {
 				js_hidden_value(hidden, path) or { item }
 			} else {
 				js_hiding(item, hidden, path)
@@ -271,7 +271,7 @@ fn js_hiding(value json2.Any, hidden map[string]json2.Any, parents []string) jso
 	for key, item in value.as_map() {
 		mut path := parents.clone()
 		path << key
-		out[key] = if js_is_undefined(item) {
+		out[key] = if json_is_undefined(item) {
 			js_hidden_value(hidden, path) or { item }
 		} else {
 			js_hiding(item, hidden, path)
@@ -309,7 +309,7 @@ fn js_rule_options(name string, options []json2.Any) []json2.Any {
 	hidden := js_hidden_defaults_of(name)
 	given := if hidden.len > 0 { options.map(js_hiding(it, hidden, [])) } else { options }
 	mut merged := options_over_meta_defaults(vue_wrap_schema_name(name), given)
-	for merged.len > 0 && js_is_undefined(merged.last()) {
+	for merged.len > 0 && json_is_undefined(merged.last()) {
 		merged.pop()
 	}
 	mut out := []json2.Any{cap: merged.len}
@@ -321,7 +321,7 @@ fn js_rule_options(name string, options []json2.Any) []json2.Any {
 		|| name.starts_with('@stylistic/')
 	for i, option in merged {
 		over := if i < defaults.len { defaults[i] } else { json2.Any(json2.null) }
-		if js_is_undefined(option) {
+		if json_is_undefined(option) {
 			out << over
 		} else if created && js_is_object(option) && over is map[string]json2.Any {
 			out << js_plain_over(option, over)
