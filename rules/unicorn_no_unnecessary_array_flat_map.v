@@ -274,7 +274,7 @@ fn (mut c Checker) unuafm_is_supported_call(mut ctx UnCtx, call int) bool {
 	if kind != .target {
 		mut visited := map[int]bool{}
 		mut visited_sources := map[int]bool{}
-		if c.unuafm_is_iterator_expression(mut ctx, receiver, mut visited)
+		if c.unuita_is_iterator_expression(mut ctx, receiver, mut visited)
 			|| c.unuafm_has_possible_iterator_source(mut ctx, receiver, mut visited_sources)
 			|| unuafm_ends_with_to_array(t, call) {
 			return false
@@ -306,7 +306,7 @@ fn (mut c Checker) unuafm_has_possible_iterator_source(mut ctx UnCtx, expression
 		for key in keys {
 			branch := t.node(node, key) or { continue }
 			mut fresh := map[int]bool{}
-			if c.unuafm_is_iterator_expression(mut ctx, branch, mut fresh)
+			if c.unuita_is_iterator_expression(mut ctx, branch, mut fresh)
 				|| c.unuafm_has_possible_iterator_source(mut ctx, branch, mut visited) {
 				return true
 			}
@@ -321,10 +321,10 @@ fn (mut c Checker) unuafm_has_possible_iterator_source(mut ctx UnCtx, expression
 			}
 		}
 	}
-	if unuafm_is_iterator_helper_method_call(t, node, computed_name) {
+	if unuita_is_iterator_helper_method_call(t, node, computed_name) {
 		object := unarrays1_object(t, node)
 		mut fresh := map[int]bool{}
-		return (computed_call && c.unuafm_is_iterator_expression(mut ctx, object, mut fresh))
+		return (computed_call && c.unuita_is_iterator_expression(mut ctx, object, mut fresh))
 			|| c.unuafm_has_possible_iterator_source(mut ctx, object, mut visited)
 	}
 	initializer := c.un_const_initializer(ctx.root, t, node) or { return false }
@@ -348,151 +348,9 @@ fn unuafm_ends_with_to_array(t &estree.EsTree, from int) bool {
 		if un_is_method_call(t, node, methods: ['toArray'], arguments_length: 0, computed: false) {
 			return true
 		}
-		if !unuafm_is_iterator_helper_method_call(t, node, '') {
+		if !unuita_is_iterator_helper_method_call(t, node, '') {
 			return false
 		}
 	}
 	return false
-}
-
-// ---- shared/iterator-helpers.js
-
-const unuafm_iterator_types = ['ArrayIterator', 'Generator', 'IterableIterator', 'Iterator',
-	'IteratorObject', 'MapIterator', 'RegExpStringIterator', 'SetIterator', 'StringIterator']
-
-const unuafm_iterator_helpers = ['drop', 'filter', 'flatMap', 'map', 'take']
-
-// unuafm_is_global_iterator ports isGlobalIteratorReference: `Iterator` or `globalThis.Iterator`.
-fn (mut c Checker) unuafm_is_global_iterator(ctx &UnCtx, from int) bool {
-	t := ctx.t
-	node := unuita_unwrap(t, from)
-	if un_is_type(t, node, .identifier) {
-		return unarrays1_name(t, node) == 'Iterator'
-			&& c.es_is_global_reference(ctx.root, t.ts_node(node) or { return false })
-	}
-	if !un_is_member(t, node, properties: ['Iterator'], optional: false, computed: false) {
-		return false
-	}
-	object := unuita_unwrap(t, t.node(node, .object) or { return false })
-	return unarrays1_name(t, object) == 'globalThis'
-		&& c.es_is_global_reference(ctx.root, t.ts_node(object) or { return false })
-}
-
-// unuafm_is_iterator_helper_method_call ports isIteratorHelperMethodCall; `computed_name` is the name
-// of a computed property, '' for none.
-fn unuafm_is_iterator_helper_method_call(t &estree.EsTree, node int, computed_name string) bool {
-	return un_is_method_call(t, node,
-		methods:           unuafm_iterator_helpers
-		minimum_arguments: 1
-		computed:          false
-	) || (computed_name in unuafm_iterator_helpers
-		&& un_is_method_call(t, node, minimum_arguments: 1, computed: true))
-}
-
-// unuafm_immutable_value ports getImmutableValue: the function declaration, or the initializer of the
-// plain `const` without a type annotation, an identifier refers to; -1 for none.
-fn (mut c Checker) unuafm_immutable_value(ctx &UnCtx, node int) int {
-	t := ctx.t
-	if !un_is_type(t, node, .identifier) {
-		return -1
-	}
-	v := c.unb_find_variable(ctx.root, t, node)
-	tree := c.scope_tree(ctx.root)
-	if v < 0 || tree.variables[v].defs.len != 1 || unb_has_write_after_initialization(tree, v) {
-		return -1
-	}
-	def := tree.variables[v].defs[0]
-	if def.kind == .function_name {
-		function := c.es_index_of(t, def.node) or { return -1 }
-		return if t.typ(function) == .function_declaration { function } else { -1 }
-	}
-	if def.kind == .variable {
-		if name := c.es_index_of(t, def.name) {
-			if t.node(name, .type_annotation) != none {
-				return -1
-			}
-		}
-	}
-	return c.un_const_initializer(ctx.root, t, node) or { -1 }
-}
-
-// unuafm_is_generator_function ports isSynchronousGeneratorFunction.
-fn (mut c Checker) unuafm_is_generator_function(ctx &UnCtx, from int, mut visited map[int]bool) bool {
-	t := ctx.t
-	mut node := from
-	for node >= 0 {
-		node = unuita_unwrap(t, node)
-		if node < 0 || node in visited {
-			return false
-		}
-		visited[node] = true
-		if t.typ(node) in [.function_declaration, .function_expression] {
-			return unarrays1_flag(t, node, .generator) && !unarrays1_flag(t, node, .async)
-		}
-		node = c.unuafm_immutable_value(ctx, node)
-	}
-	return false
-}
-
-// unuafm_has_iterator_type ports isKnownIteratorTypeExpression: the type of the expression is an
-// iterator of the libs (a name the file declares is another type).
-fn (mut c Checker) unuafm_has_iterator_type(mut ctx UnCtx, node int) bool {
-	if c.un_is_array(mut ctx, node) {
-		return false
-	}
-	mut type_names := unuafm_iterator_types.clone()
-	tree := c.scope_tree(ctx.root)
-	for scope := c.unb_scope_of(ctx.root, ctx.t, node); scope >= 0; scope = tree.scopes[scope].upper {
-		mut left := []string{}
-		for name in type_names {
-			v := tree.set_get(scope, name) or { -1 }
-			if v < 0 || tree.variables[v].defs.len == 0 {
-				left << name
-			}
-		}
-		type_names = left.clone()
-	}
-	return c.unb_is_target(ctx.t, node, UnbTypeOptions{
-		allow_nullish_in_mixed_union:      true
-		prefer_type_reference_definitions: true
-		target_type_names:                 type_names
-	}, mut ctx.types)
-}
-
-// unuafm_is_iterator_expression ports isIteratorExpression; `visited` starts empty.
-fn (mut c Checker) unuafm_is_iterator_expression(mut ctx UnCtx, expression int, mut visited map[int]bool) bool {
-	t := ctx.t
-	node := unuita_unwrap(t, expression)
-	if node < 0 || node in visited {
-		return false
-	}
-	visited[node] = true
-	// isGlobalIteratorMethodCall
-	if un_is_method_call(t, node, methods: ['concat', 'from', 'zip', 'zipKeyed'], computed: false)
-		&& c.unuafm_is_global_iterator(ctx, unarrays1_object(t, node)) {
-		return true
-	}
-	// isIteratorMethodCall
-	if un_is_method_call(t, node,
-		methods:          ['entries', 'keys', 'values']
-		arguments_length: 0
-		computed:         false
-	) || un_is_method_call(t, node, methods: ['matchAll'], maximum_arguments: 1, computed: false) {
-		return true
-	}
-	// isLazyIteratorHelperCall
-	if unuafm_is_iterator_helper_method_call(t, node, '')
-		&& c.unuafm_is_iterator_expression(mut ctx, unarrays1_object(t, node), mut visited) {
-		return true
-	}
-	immutable_value := c.unuafm_immutable_value(ctx, node)
-	if immutable_value >= 0
-		&& c.unuafm_is_iterator_expression(mut ctx, immutable_value, mut visited) {
-		return true
-	}
-	if t.typ(node) == .call_expression && !unarrays1_flag(t, node, .optional)
-		&& c.unuafm_is_generator_function(ctx, t.node(node, .callee) or { -1 }, mut visited) {
-		return true
-	}
-	return c.unuafm_has_iterator_type(mut ctx, expression)
 }

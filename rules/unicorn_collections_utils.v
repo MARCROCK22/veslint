@@ -1,5 +1,6 @@
 module rules
 
+import estree
 import tsgo { TypeResponse, handle_path }
 
 // The helpers of eslint-plugin-unicorn 81.0.2 that only its rules about collections and iterators use

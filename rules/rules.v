@@ -1320,6 +1320,13 @@ pub const unicorn_no_mismatched_map_key = 'unicorn/no-mismatched-map-key'
 pub const unicorn_no_object_methods_with_collections = 'unicorn/no-object-methods-with-collections'
 pub const unicorn_no_useless_set_construction = 'unicorn/no-useless-set-construction'
 pub const unicorn_prefer_set_methods = 'unicorn/prefer-set-methods'
+pub const unicorn_prefer_set_has = 'unicorn/prefer-set-has'
+pub const unicorn_prefer_has_check = 'unicorn/prefer-has-check'
+pub const unicorn_prefer_map_get = 'unicorn/prefer-map-get'
+pub const unicorn_prefer_get_or_insert_computed = 'unicorn/prefer-get-or-insert-computed'
+pub const unicorn_prefer_map_from_entries = 'unicorn/prefer-map-from-entries'
+pub const unicorn_no_useless_delete_check = 'unicorn/no-useless-delete-check'
+pub const unicorn_no_duplicate_set_values = 'unicorn/no-duplicate-set-values'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1747,7 +1754,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_observer_apis, unicorn_require_post_message_target_origin, unicorn_prefer_path2d,
 	unicorn_no_collection_bracket_access, unicorn_no_computed_property_existence_check,
 	unicorn_no_mismatched_map_key, unicorn_no_object_methods_with_collections,
-	unicorn_no_useless_set_construction, unicorn_prefer_set_methods]
+	unicorn_no_useless_set_construction, unicorn_prefer_set_methods, unicorn_prefer_set_has,
+	unicorn_prefer_has_check, unicorn_prefer_map_get, unicorn_prefer_get_or_insert_computed,
+	unicorn_prefer_map_from_entries, unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2107,7 +2116,9 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_no_invalid_remove_event_listener, unicorn_no_prevent_default_in_passive_listener,
 	unicorn_require_passive_events, unicorn_prefer_abort_signal_timeout, unicorn_prefer_event_target,
 	unicorn_explicit_timer_delay, unicorn_prefer_queue_microtask, unicorn_prefer_location_assign,
-	unicorn_no_document_cookie, unicorn_no_canvas_to_image, unicorn_no_blob_to_file]
+	unicorn_no_document_cookie, unicorn_no_canvas_to_image, unicorn_no_blob_to_file,
+	unicorn_prefer_set_has, unicorn_prefer_get_or_insert_computed, unicorn_prefer_map_from_entries,
+	unicorn_no_useless_delete_check, unicorn_no_duplicate_set_values]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3435,6 +3446,13 @@ pub const default_options = {
 	unicorn_no_object_methods_with_collections:             '[]'
 	unicorn_no_useless_set_construction:                    '[]'
 	unicorn_prefer_set_methods:                             '[]'
+	unicorn_prefer_set_has:                                 '[{"minimumItems":0}]'
+	unicorn_prefer_has_check:                               '[]'
+	unicorn_prefer_map_get:                                 '[]'
+	unicorn_prefer_get_or_insert_computed:                  '[]'
+	unicorn_prefer_map_from_entries:                        '[]'
+	unicorn_no_useless_delete_check:                        '[]'
+	unicorn_no_duplicate_set_values:                        '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4969,6 +4987,13 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_no_object_methods_with_collections { unobjcol_messages }
 		unicorn_no_useless_set_construction { unusetcon_messages }
 		unicorn_prefer_set_methods { upsetmeth_messages }
+		unicorn_prefer_set_has { upsethas_messages }
+		unicorn_prefer_has_check { uphascheck_messages }
+		unicorn_prefer_map_get { upmapget_messages }
+		unicorn_prefer_get_or_insert_computed { upgoic_messages }
+		unicorn_prefer_map_from_entries { upmapfe_messages }
+		unicorn_no_useless_delete_check { unudelchk_messages }
+		unicorn_no_duplicate_set_values { undupset_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9225,6 +9250,27 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_prefer_set_methods {
 			return c.lint_unicorn_prefer_set_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_set_has {
+			return c.lint_unicorn_prefer_set_has(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_has_check {
+			return c.lint_unicorn_prefer_has_check(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_map_get {
+			return c.lint_unicorn_prefer_map_get(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_get_or_insert_computed {
+			return c.lint_unicorn_prefer_get_or_insert_computed(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_map_from_entries {
+			return c.lint_unicorn_prefer_map_from_entries(root, abs_path, mut stats)!
+		}
+		unicorn_no_useless_delete_check {
+			return c.lint_unicorn_no_useless_delete_check(root, abs_path, mut stats)!
+		}
+		unicorn_no_duplicate_set_values {
+			return c.lint_unicorn_no_duplicate_set_values(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
