@@ -1,4 +1,66 @@
-tests/rules/unicorn/no-useless-concat/cases.ts:7:42	eslint	fatal	Parsing error: Octal escape sequences are not allowed. Use the syntax '\\x01'.
+tests/rules/unicorn/no-useless-concat/cases.ts:3:23	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	117	126	'ab'	end	3	24
+tests/rules/unicorn/no-useless-concat/cases.ts:3:34	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	128	137	'ab'	end	3	35
+tests/rules/unicorn/no-useless-concat/cases.ts:3:45	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	139	150	'ab\\'c'	end	3	46
+tests/rules/unicorn/no-useless-concat/cases.ts:3:58	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	152	161	'ab'	end	3	59
+tests/rules/unicorn/no-useless-concat/cases.ts:3:69	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	163	172	'ab'	end	3	70
+tests/rules/unicorn/no-useless-concat/cases.ts:3:80	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	174	182	'a'	end	3	81
+tests/rules/unicorn/no-useless-concat/cases.ts:3:89	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	184	191	''	end	3	90
+tests/rules/unicorn/no-useless-concat/cases.ts:4:27	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	216	225	'ab'	end	4	28
+tests/rules/unicorn/no-useless-concat/cases.ts:4:33	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	222	231	'bc'	end	4	34
+tests/rules/unicorn/no-useless-concat/cases.ts:4:50	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	239	248	'ab'	end	4	51
+tests/rules/unicorn/no-useless-concat/cases.ts:4:67	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	256	265	'ab'	end	4	68
+tests/rules/unicorn/no-useless-concat/cases.ts:4:73	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	262	271	'bc'	end	4	74
+tests/rules/unicorn/no-useless-concat/cases.ts:5:36	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	end	5	37
+tests/rules/unicorn/no-useless-concat/cases.ts:5:55	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	358	371	'ab'	end	5	56
+tests/rules/unicorn/no-useless-concat/cases.ts:5:70	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	373	386	'ab'	end	5	71
+tests/rules/unicorn/no-useless-concat/cases.ts:5:86	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	389	400	'ab'	end	5	87
+tests/rules/unicorn/no-useless-concat/cases.ts:5:99	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	404	413	'ab'	end	5	100
+tests/rules/unicorn/no-useless-concat/cases.ts:5:106	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	end	5	107
+tests/rules/unicorn/no-useless-concat/cases.ts:5:124	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	429	438	'bc'	end	5	125
+tests/rules/unicorn/no-useless-concat/cases.ts:6:36	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	468	482	`${foo}b`	end	6	37
+tests/rules/unicorn/no-useless-concat/cases.ts:6:47	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	484	498	`a${foo}`	end	6	48
+tests/rules/unicorn/no-useless-concat/cases.ts:6:69	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	500	521	`a${foo}b${foo}`	end	6	70
+tests/rules/unicorn/no-useless-concat/cases.ts:6:98	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	529	544	`a${foo}b`	end	6	99
+tests/rules/unicorn/no-useless-concat/cases.ts:6:115	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	end	6	116
+tests/rules/unicorn/no-useless-concat/cases.ts:7:30	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	590	609	`a\\n\\`\\${${foo}`	end	7	31
+tests/rules/unicorn/no-useless-concat/cases.ts:7:47	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	611	626	`\\0${foo}`	end	7	48
+tests/rules/unicorn/no-useless-concat/cases.ts:7:68	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	628	646	`${foo}a\\\\\\`b`	end	7	69
+tests/rules/unicorn/no-useless-concat/cases.ts:7:88	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	648	666	`${foo}\\${a}`	end	7	89
+tests/rules/unicorn/no-useless-concat/cases.ts:8:42	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	706	716	'${}'	end	8	43
+tests/rules/unicorn/no-useless-concat/cases.ts:8:126	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	790	802	'${foo'	end	8	127
+tests/rules/unicorn/no-useless-concat/cases.ts:9:38	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	end	9	39
+tests/rules/unicorn/no-useless-concat/cases.ts:9:49	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	end	9	50
+tests/rules/unicorn/no-useless-concat/cases.ts:9:68	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	884	893	'ab'	end	9	69
+tests/rules/unicorn/no-useless-concat/cases.ts:9:95	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	911	920	'ab'	end	9	96
+tests/rules/unicorn/no-useless-concat/cases.ts:9:120	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	936	945	'ab'	end	9	121
+tests/rules/unicorn/no-useless-concat/cases.ts:9:141	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	end	9	142
+tests/rules/unicorn/no-useless-concat/cases.ts:13:4	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1015	1026	'a\\nbc'	end	13	5
+tests/rules/unicorn/no-useless-concat/cases.ts:13:15	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1028	1039	'ab\\nc'	end	13	16
+tests/rules/unicorn/no-useless-concat/cases.ts:15:6	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1048	1057	'ab'	end	15	7
+tests/rules/unicorn/no-useless-concat/cases.ts:16:74	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1129	1138	'ab'	end	16	75
+tests/rules/unicorn/no-useless-concat/cases.ts:16:97	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1152	1161	'ab'	end	16	98
+tests/rules/unicorn/no-useless-concat/cases.ts:16:119	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1174	1183	'ab'	end	16	120
+tests/rules/unicorn/no-useless-concat/cases.ts:17:67	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1247	1265	'é😀\\u{2028}\\t'	end	17	68
+tests/rules/unicorn/no-useless-concat/cases.ts:18:33	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1338	1347	'ab'	end	18	34
+tests/rules/unicorn/no-useless-concat/cases.ts:18:44	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1349	1358	'éb'	end	18	45
+tests/rules/unicorn/no-useless-concat/cases.ts:20:25	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1402	1411	'ab'	end	20	26
+tests/rules/unicorn/no-useless-concat/cases.ts:20:40	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1417	1426	'ab'	end	20	41
+tests/rules/unicorn/no-useless-concat/cases.ts:22:7	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1430	1447	('use strict')	end	22	8
+tests/rules/unicorn/no-useless-concat/cases.ts:23:8	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1450	1467	'use strict'	end	23	9
+tests/rules/unicorn/no-useless-concat/cases.ts:24:5	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1470	1479	('ab')	end	24	6
+tests/rules/unicorn/no-useless-concat/cases.ts:25:5	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1491	1500	('ab')	end	25	6
+tests/rules/unicorn/no-useless-concat/cases.ts:27:5	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1506	1515	;('ab')	end	27	6
+tests/rules/unicorn/no-useless-concat/cases.ts:31:11	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1540	1554	`${foo}b`	end	31	12
+tests/rules/unicorn/no-useless-concat/cases.ts:33:8	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1571	1588	('use strict')	end	33	9
+tests/rules/unicorn/no-useless-concat/cases.ts:34:17	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1597	1611	 `${foo}b`	end	34	18
+tests/rules/unicorn/no-useless-concat/cases.ts:37:17	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1637	1652	 `a${foo}b`	end	37	18
+tests/rules/unicorn/no-useless-concat/cases.ts:39:15	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1687	1696	'ab'	end	39	16
+tests/rules/unicorn/no-useless-concat/cases.ts:40:8	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1701	1710	'ab'	end	40	9
+tests/rules/unicorn/no-useless-concat/cases.ts:41:20	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1729	1738	'ab'	end	41	21
+tests/rules/unicorn/no-useless-concat/cases.ts:41:32	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1741	1750	'cd'	end	41	33
+tests/rules/unicorn/no-useless-concat/cases.ts:43:23	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1773	1782	'ab'	end	43	24
+tests/rules/unicorn/no-useless-concat/cases.ts:43:36	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1786	1795	'cd'	end	43	37
+tests/rules/unicorn/no-useless-concat/cases.ts:43:56	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	1806	1815	'ab'	end	43	57
 tests/rules/unicorn/no-useless-concat/crlf/cases.ts:3:9	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	45	62	`é\r\n${foo}b`	end	3	10
 tests/rules/unicorn/no-useless-concat/crlf/cases.ts:4:22	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	82	98	`c\r\n${foo}`	end	4	23
 tests/rules/unicorn/no-useless-concat/crlf/cases.ts:6:22	unicorn/no-useless-concat	no-useless-concat	Do not concatenate two literals, combine them into one.	fix	118	127	'ab'	end	6	23

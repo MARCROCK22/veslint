@@ -136,8 +136,24 @@ fn untext_is_declaration_file(path string) bool {
 	return path.ends_with('.ts') && path.replace('\\', '/').all_after_last('/').contains('.d.')
 }
 
-// untext_kind is the `kind` of the declaration of a VariableDeclarator (`const`, `let`…), '' for
+// untext_declarator_kind is the `kind` of the declaration of a VariableDeclarator (`const`, `let`…), '' for
 // another node.
 fn untext_declarator_kind(t &estree.EsTree, declarator int) string {
 	return t.string_of(t.nodes[declarator].parent, .kind) or { '' }
+}
+
+// untext_import_specifier is the specifier of the import declaration that a definition comes from;
+// none for another definition (`import fs = require('fs')` is not a declaration with a source).
+fn (mut c Checker) untext_import_specifier(t &estree.EsTree, def ScopeDefinition) ?int {
+	if def.kind != .import_binding {
+		return none
+	}
+	mut node := c.es_index_of(t, def.name)?
+	for t.typ(node) !in [.import_specifier, .import_default_specifier, .import_namespace_specifier] {
+		node = t.nodes[node].parent
+		if node < 0 {
+			return none
+		}
+	}
+	return node
 }
