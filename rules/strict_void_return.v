@@ -605,7 +605,7 @@ fn (mut c Checker) svr_wrap_in_async_iife_fixes(function C.vt_node, body C.vt_no
 		fixes << fix_insert_at(c.es_end(function), ')()')
 	} else {
 		fixes << fix_insert_before(body, '{ (async () => ')
-		fixes << fix_insert_after(body, ')(); }')
+		fixes << fix_insert_at(c.es_end(body), ')(); }')
 	}
 	return fixes
 }

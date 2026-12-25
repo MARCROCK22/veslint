@@ -1,0 +1,1 @@
+[{"ignore": ["value", "^completed$", {"regexp": "^IS", "flags": "i"}, {"regexp": "ready", "flags": "i"}], "checkFields": "always"}]

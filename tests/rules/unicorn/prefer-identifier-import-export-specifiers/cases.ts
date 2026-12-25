@@ -1,0 +1,52 @@
+// unicorn/prefer-identifier-import-export-specifiers
+
+import { 'a' as a } from './a';
+import { "b" as b } from './a';
+import { 'c d' as c } from './a';
+import { 'default' as d } from './a';
+import { 'e'as e } from './a';
+import { type 'f' as f } from './a';
+import { type'g'as g } from './a';
+import { '\u0068' as h } from './a';
+import { 'é' as i } from './a';
+import { '𠮷' as j } from './a';
+import { '1' as k } from './a';
+import { '' as l } from './a';
+import { '$' as m, '_' as n, 'class' as o, p } from './a';
+import { 'await' as q, 'let' as r } from './a';
+import { /* a */ 's' /* b */ as s } from './a';
+import t, { 't' as t2 } from './a';
+import type { 'u' as u } from './a';
+import v from './a' with { 'type': 'json' };
+import w from './a' with { "type": "json", 'resolution-mode': 'import', mode: 'a' };
+import './a' with { 'type': 'json' };
+import x from './a' with {'type':'json'};
+
+export { a as 'a1' };
+export { a as'a2' };
+export { a as 'a 3' };
+export { a as 'default' };
+export { type u as 'u1' };
+export { a as "a4", b as 'b4' };
+export { 'a5' } from './a';
+export { 'a6' as a6 } from './a';
+export { 'a7' as 'a7' } from './a';
+export { 'a 8' as 'a8' } from './a';
+export { a9 as 'a9' } from './a';
+export { 'a10'as'b10' } from './a';
+export { type 'a11' } from './a';
+export { type'a12'as'b12' } from './a';
+export type { 'a13', 'a14' as 'b14' } from './a';
+export { 'default' } from './a';
+export { 'default' as 'a15' } from './a';
+export { 'a 16' } from './a';
+export * as 'a17' from './a';
+export * as'a18'from './a';
+export * as 'a 19' from './a';
+export * as a20 from './a';
+export * from './a' with { 'type': 'json' };
+export { a21 } from './a' with { 'type': 'json' };
+
+type Imported = import('./a', { with: { 'resolution-mode': 'import' } }).A;
+const loaded = import('./a', { with: { 'type': 'json' } });
+const object = { 'a': 1 };

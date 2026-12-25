@@ -619,6 +619,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_continue { upcon_options(options)! }
 		unicorn_prefer_early_return { upear_options(options)! }
 		unicorn_prefer_combined_guards { upcog_options(options)! }
+		unicorn_import_style { unis_check_options(options)! }
 		unicorn_prefer_set_has { upsethas_options(options)! }
 		unicorn_consistent_function_style { ucfst_options(options)! }
 		unicorn_default_export_style { udes_options(options)! }
@@ -627,10 +628,23 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_no_invalid_argument_count { uniac_options(options)! }
 		unicorn_prefer_options_parameter { upopp_options(options)! }
 		unicorn_no_unnecessary_parameters { unparams_options(options)! }
+		unicorn_no_unnecessary_polyfills { unnup_check_options(options)! }
 		unicorn_prefer_minimal_ternary { upmint_options(options)! }
 		unicorn_logical_assignment_operators { lao_options(options)! }
 		unicorn_operator_assignment { oa_never(options)! }
 		unicorn_no_break_in_nested_loop { unbinl_options(options)! }
+		unicorn_consistent_conditional_object_spread { unccos_options(options)! }
+		unicorn_catch_error_name { uncen_options(options)! }
+		unicorn_consistent_compound_words { unccw_options(options)! }
+		unicorn_name_replacements { unnr_options(options)! }
+		unicorn_id_match { unidm_options(options)! }
+		unicorn_filename_case { unfnc_options(options)! }
+		unicorn_no_non_function_verb_prefix { unnfv_options(options)! }
+		unicorn_max_nested_calls { unmnc_options(options)! }
+		unicorn_consistent_boolean_name { uncbn_options(options)! }
+		unicorn_prefer_simplified_conditions { unpsc_options(options)! }
+		unicorn_no_negated_comparison { unnnc_options(options)! }
+		unicorn_no_null { unnull_options(options)! }
 		unicorn_prefer_temporal { uptemp_options(options)! }
 		unicorn_prefer_uint8array_base64 { uu8b_options(options)! }
 		unicorn_prefer_uint8array_hex { uu8h_options(options)! }

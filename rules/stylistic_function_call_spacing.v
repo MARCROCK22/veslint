@@ -210,7 +210,7 @@ fn (c &Checker) sfcs_report(left SourceToken, right SourceToken, message_id stri
 // sfcs_check_spacing ports checkSpacing.
 fn (c &Checker) sfcs_check_spacing(t &estree.EsTree, tokens &SourceTokens, node int, left SourceToken, right SourceToken, options SfcsOptions, mut findings []Finding) {
 	is_optional_call := t.typ(node) == .call_expression && (t.flag(node, .optional) or { false })
-	text_between := sfcs_strip_comments(c.src[left.end..right.start])
+	text_between := sfcs_strip_comments(c.vue_wrap_source(left.end, right.start))
 	has_whitespace := sfcs_has_space(text_between)
 	has_newline := has_whitespace && sfcs_has_line_terminator(text_between)
 	if c.vue_wrap_core {
@@ -288,7 +288,8 @@ fn (c &Checker) sfcs_check_spacing_core(tokens &SourceTokens, left SourceToken, 
 			}
 		}
 		findings << Finding{
-			stmt:       c.position_range(left.end, c.sfcs_previous_char(right.start))
+			stmt:       c.position_range(left.end, right.start)
+			end_shift:  -1
 			message_id: 'unexpectedWhitespace'
 			has_fix:    fix != none
 			fix:        fix or { Fix{} }

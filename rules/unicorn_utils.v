@@ -358,17 +358,33 @@ fn un_enter_order(t &estree.EsTree) []int {
 
 // un_indent_string ports getIndentString: the white space right before the node on its line.
 fn (c &Checker) un_indent_string(t &estree.EsTree, node int) string {
-	start := t.nodes[node].start
-	mut line_start := start
-	for line_start > 0 && c.src[line_start - 1] !in [`\n`, `\r`] {
-		line_start--
+	src, start := c.un_place_in_file(t.nodes[node].start)
+	line_start := un_line_start(src, start)
+	mut before := src[line_start..start].runes()
+	if c.is_vue() && c.parser_line_start(start) != line_start {
+		// `lines[line - 1].slice(0, column)` of another line.
+		before = c.un_parser_line_before(start)
 	}
-	before := c.src[line_start..start].runes()
 	mut i := before.len
 	for i > 0 && is_js_space(before[i - 1]) {
 		i--
 	}
 	return before[i..].string()
+}
+
+// un_parser_line_before is `sourceCode.lines[line - 1].slice(0, column)` for the place of a node of a
+// .vue file (parser_line_start).
+fn (c &Checker) un_parser_line_before(offset int) []rune {
+	mut left := c.vue.doc.loc(offset).column
+	mut out := []rune{}
+	for r in c.src[c.parser_line_start(offset)..].runes() {
+		if left <= 0 || uncomments_is_line_ending(r) {
+			break
+		}
+		out << r
+		left -= if r > 0xffff { 2 } else { 1 }
+	}
+	return out
 }
 
 // Words getAvailableVariableName never gives: those of identifier-regex (the keywords, the reserved
@@ -383,16 +399,14 @@ const un_reserved_names = ['break', 'case', 'catch', 'continue', 'debugger', 'de
 
 // un_valid_identifier ports isValidIdentifier of get-available-variable-name.js.
 fn un_valid_identifier(name string) bool {
-	runes := name.runes()
-	return runes.len > 0 && name !in un_reserved_names && un_is_id_start_rune(runes[0])
-		&& runes.all(un_is_id_part_rune(it))
+	return name !in un_reserved_names && unb_is_identifier(name)
 }
 
-// un_scopes ports getScopes: the scope and all the scopes inside it, depth first.
+// un_scopes ports getScopes: the scope and all the scopes inside it, level by level.
 fn un_scopes(tree &ScopeTree, scope int) []int {
 	mut out := [scope]
-	for child in tree.scopes[scope].children {
-		out << un_scopes(tree, child)
+	for i := 0; i < out.len; i++ {
+		out << tree.scopes[out[i]].children
 	}
 	return out
 }
@@ -1084,12 +1098,24 @@ fn (mut c Checker) un_reference_node(t &estree.EsTree, ts C.vt_node) ?int {
 	parent := t.nodes[node].parent
 	if parent >= 0 && t.typ(parent) == .property && (t.flag(parent, .shorthand) or { false })
 		&& t.node(parent, .key) or { -1 } == node {
-		return t.node(parent, .value) or { node }
+		value := t.node(parent, .value) or { return node }
+		// `{ a = 1 }`: the name is the left side of the value.
+		return if t.typ(value) == .assignment_pattern {
+			t.node(value, .left) or { value }
+		} else {
+			value
+		}
 	}
 	// `export { a }`: `local` and `exported` have the same range; the reference is `local`.
 	if parent >= 0 && t.typ(parent) == .export_specifier
 		&& t.node(parent, .exported) or { -1 } == node {
 		return t.node(parent, .local) or { node }
+	}
+	// `import { a }`: so do `imported` and `local`.
+	if parent >= 0 && t.typ(parent) == .import_specifier
+		&& t.node(parent, .imported) or { -1 } == node {
+		local := t.node(parent, .local) or { return node }
+		return if t.nodes[local].start == t.nodes[node].start { local } else { node }
 	}
 	return node
 }
@@ -1152,12 +1178,30 @@ fn (c &Checker) un_replace_reference_identifier(t &estree.EsTree, node int, repl
 		&& un_same_range(t, node, t.node(parent, .exported) or { -1 }) {
 		return fix_replace_range(start, end, '${replacement} as ${name}')
 	}
-	if annotation := t.node(node, .type_annotation) {
-		optional := t.flag(node, .optional) or { false }
-		return fix_replace_range(start, t.nodes[annotation].start, replacement +
-			if optional { '?' } else { '' })
+	// The first token of an Identifier, which may have a `?` and a type annotation after it.
+	return fix_replace_range(start, if t.typ(node) == .identifier {
+		c.un_name_end(start, end)
+	} else {
+		end
+	}, replacement)
+}
+
+// un_name_end is the end of the name that starts at `start`, `end` at most.
+fn (c &Checker) un_name_end(start int, end int) int {
+	mut at := start
+	for at < end {
+		ch := c.src[at]
+		if ch == `\\` && at + 2 < end && c.src[at + 2] == `{` {
+			// `\u{61}`
+			for at < end && c.src[at] != `}` {
+				at++
+			}
+		} else if ch != `\\` && ch != `_` && ch != `$` && ch < 0x80 && !ch.is_alnum() {
+			break
+		}
+		at++
 	}
-	return fix_replace_range(start, end, replacement)
+	return if at > end { end } else { at }
 }
 
 // un_string_if_constant ports getStringIfConstant(node) of eslint-utils without a scope: the
@@ -1898,19 +1942,34 @@ fn un_line_start(src string, offset int) int {
 	return start
 }
 
-// un_line_indent ports getLineIndent: the leading tabs and spaces of the line where `offset` is. The
-// lint code of a .svelte file has the expressions of the template in other lines than the file.
-fn (c &Checker) un_line_indent(offset int) string {
-	mut src := c.src
-	mut at := offset
+// un_place_in_file is the text whose lines have the place `offset` of the tree, and where it is there:
+// the file for the template of a .svelte file, whose expressions the lint code has after the scripts.
+fn (c &Checker) un_place_in_file(offset int) (string, int) {
 	if c.is_svelte() {
 		in_file := c.svelte.doc.lint_to_file(offset, false)
 		if in_file >= 0 {
-			src = c.svelte.doc.src
-			at = in_file
+			return c.svelte.doc.src, in_file
 		}
 	}
-	start := un_line_start(src, at)
+	return c.src, offset
+}
+
+// un_starts_at_line_indent: only white space goes before the node on its line, which is
+// `getIndentString(node, context).length === sourceCode.getLoc(node).start.column`.
+fn (c &Checker) un_starts_at_line_indent(t &estree.EsTree, node int) bool {
+	indent := c.un_indent_string(t, node)
+	if c.is_vue() {
+		return utf16_length_of(indent) == c.vue.doc.loc(t.nodes[node].start).column
+	}
+	src, at := c.un_place_in_file(t.nodes[node].start)
+	return un_line_start(src, at) + indent.len == at
+}
+
+// un_line_indent ports getLineIndent: the leading tabs and spaces of the line where `offset` is. The
+// lint code of a .svelte file has the expressions of the template in other lines than the file.
+fn (c &Checker) un_line_indent(offset int) string {
+	src, at := c.un_place_in_file(offset)
+	start := if c.is_vue() { c.parser_line_start(at) } else { un_line_start(src, at) }
 	mut end := start
 	for end < src.len && src[end] in [` `, `\t`] {
 		end++

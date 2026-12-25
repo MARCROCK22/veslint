@@ -1,0 +1,58 @@
+tests/rules/unicorn/prefer-boolean-return/cases.ts:6:24	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	158	204	return Boolean(a);	end	6	70
+tests/rules/unicorn/prefer-boolean-return/cases.ts:7:24	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	230	276	return !a;	end	7	70
+tests/rules/unicorn/prefer-boolean-return/cases.ts:8:24	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	302	335	return Boolean(a);	end	8	43
+tests/rules/unicorn/prefer-boolean-return/cases.ts:9:24	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	361	394	return !a;	end	9	44
+tests/rules/unicorn/prefer-boolean-return/cases.ts:10:24	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	420	461	return a > b;	end	10	51
+tests/rules/unicorn/prefer-boolean-return/cases.ts:11:24	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	487	528	return !(a > b);	end	11	52
+tests/rules/unicorn/prefer-boolean-return/cases.ts:12:24	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	554	592	return !a;	end	12	48
+tests/rules/unicorn/prefer-boolean-return/cases.ts:13:24	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	618	656	return !!a;	end	13	49
+tests/rules/unicorn/prefer-boolean-return/cases.ts:14:24	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	682	732	return a > 1 && b < 1;	end	14	60
+tests/rules/unicorn/prefer-boolean-return/cases.ts:15:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	759	805	return Boolean(a > 1 || b);	end	15	57
+tests/rules/unicorn/prefer-boolean-return/cases.ts:16:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	832	878	return !(a > 1 || b);	end	16	58
+tests/rules/unicorn/prefer-boolean-return/cases.ts:17:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	905	947	return Boolean(a);	end	17	53
+tests/rules/unicorn/prefer-boolean-return/cases.ts:18:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	974	1022	return Array.isArray(a);	end	18	59
+tests/rules/unicorn/prefer-boolean-return/cases.ts:19:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	1049	1098	return Boolean(Array?.isArray(a));	end	19	60
+tests/rules/unicorn/prefer-boolean-return/cases.ts:20:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	1125	1169	return 'x' in value;	end	20	55
+tests/rules/unicorn/prefer-boolean-return/cases.ts:21:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	1196	1256	return value instanceof Object;	end	21	85
+tests/rules/unicorn/prefer-boolean-return/cases.ts:22:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	1283	1319	return Boolean((a, b));	end	22	47
+tests/rules/unicorn/prefer-boolean-return/cases.ts:23:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	1346	1384	return Boolean((a, b));	end	23	49
+tests/rules/unicorn/prefer-boolean-return/cases.ts:24:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	1411	1446	return Boolean(a);	end	24	46
+tests/rules/unicorn/prefer-boolean-return/cases.ts:25:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	1473	1512	return (a > b);	end	25	50
+tests/rules/unicorn/prefer-boolean-return/cases.ts:28:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	1666	1711	return Boolean(a);	end	28	55
+tests/rules/unicorn/prefer-boolean-return/cases.ts:29:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	1738	1800	return Boolean(a);	end	29	87
+tests/rules/unicorn/prefer-boolean-return/cases.ts:30:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	1827	1881	return Boolean(a);	end	30	79
+tests/rules/unicorn/prefer-boolean-return/cases.ts:35:46	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	2204	2237	return Boolean(b);	end	35	65
+tests/rules/unicorn/prefer-boolean-return/cases.ts:36:57	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	2296	2329	return Boolean(b);	end	36	76
+tests/rules/unicorn/prefer-boolean-return/cases.ts:37:50	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	2381	2419	return Boolean(b);	end	37	88
+tests/rules/unicorn/prefer-boolean-return/cases.ts:39:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	2531	2583	return Boolean(read(/* keep */));	end	39	63
+tests/rules/unicorn/prefer-boolean-return/cases.ts:40:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	2610	2662	return !read(/* keep */);	end	40	64
+tests/rules/unicorn/prefer-boolean-return/cases.ts:41:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	2689	2754	return read(/* keep */) > 0;	end	41	90
+tests/rules/unicorn/prefer-boolean-return/cases.ts:42:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	end	42	59
+tests/rules/unicorn/prefer-boolean-return/cases.ts:43:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	end	43	48
+tests/rules/unicorn/prefer-boolean-return/cases.ts:44:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	end	44	48
+tests/rules/unicorn/prefer-boolean-return/cases.ts:45:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	end	45	48
+tests/rules/unicorn/prefer-boolean-return/cases.ts:47:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	3086	3123	return Boolean(a);	end	47	48
+tests/rules/unicorn/prefer-boolean-return/cases.ts:50:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	end	50	55
+tests/rules/unicorn/prefer-boolean-return/cases.ts:51:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	3235	3281	return Boolean((/* keep */ a));	end	51	57
+tests/rules/unicorn/prefer-boolean-return/cases.ts:53:44	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	end	53	63
+tests/rules/unicorn/prefer-boolean-return/cases.ts:54:44	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	3503	3536	return !a;	end	54	64
+tests/rules/unicorn/prefer-boolean-return/cases.ts:55:44	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	3582	3619	return a > 1;	end	55	67
+tests/rules/unicorn/prefer-boolean-return/cases.ts:56:56	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	end	56	103
+tests/rules/unicorn/prefer-boolean-return/cases.ts:57:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	3751	3817	return delete (value as { x?: number }).x;	end	57	77
+tests/rules/unicorn/prefer-boolean-return/cases.ts:58:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	3844	3880	return true;	end	58	47
+tests/rules/unicorn/prefer-boolean-return/cases.ts:59:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	3907	3945	return Boolean(a ?? b);	end	59	49
+tests/rules/unicorn/prefer-boolean-return/cases.ts:60:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	3972	4029	return a > 1 && Array.isArray(b);	end	60	68
+tests/rules/unicorn/prefer-boolean-return/cases.ts:61:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	4056	4111	return Boolean(a as unknown as boolean);	end	61	66
+tests/rules/unicorn/prefer-boolean-return/cases.ts:62:25	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	4138	4193	return !(a as unknown as boolean);	end	62	67
+tests/rules/unicorn/prefer-boolean-return/cases.ts:63:31	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	4226	4270	return !await read();	end	63	62
+tests/rules/unicorn/prefer-boolean-return/cases.ts:64:55	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	4327	4360	return Boolean(a);	end	64	74
+tests/rules/unicorn/prefer-boolean-return/cases.ts:64:98	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	4370	4403	return !b;	end	64	118
+tests/rules/unicorn/prefer-boolean-return/cases.ts:66:2	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	4433	4472	return Boolean(a);	end	68	3
+tests/rules/unicorn/prefer-boolean-return/cases.ts:72:46	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	4601	4639	return !b;	end	72	84
+tests/rules/unicorn/prefer-boolean-return/cases.ts:73:30	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	4671	4710	return Boolean(() => 1);	end	73	55
+tests/rules/unicorn/prefer-boolean-return/cases.ts:74:42	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	4755	4792	return !(x = 1);	end	74	66
+tests/rules/unicorn/prefer-boolean-return/svelte/cases.svelte:3:28	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	82	120	return Boolean(shared);	end	3	52
+tests/rules/unicorn/prefer-boolean-return/svelte/cases.svelte:9:3	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	220	278	return !(value === 'é');	end	9	61
+tests/rules/unicorn/prefer-boolean-return/svelte/cases.svelte:13:26	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	318	359	return Boolean(value);	end	13	53
+tests/rules/unicorn/prefer-boolean-return/vue/cases.vue:2:41	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	59	97	return Boolean(shared);	end	2	65
+tests/rules/unicorn/prefer-boolean-return/vue/cases.vue:7:2	unicorn/prefer-boolean-return	prefer-boolean-return	Return the boolean expression directly.	fix	202	266	return !(props.value === 'é');	end	7	66

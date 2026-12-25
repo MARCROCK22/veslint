@@ -323,9 +323,11 @@ rule() {
 
 tables() {
 	build
-	local code=0 script
+	local code=0 script arguments
 	for script in gen_rule_schemas gen_eslint_rule_names gen_config_schema gen_rule_phases gen_rule_option_cases; do
-		step "$script" node "tools/$script.mjs" > "$tmp/$script" 2>&1 || {
+		arguments=()
+		[[ $script != gen_rule_phases ]] || arguments=("$JOBS")
+		step "$script" node "tools/$script.mjs" "${arguments[@]}" > "$tmp/$script" 2>&1 || {
 			code=1
 			echo "FAIL   $script"
 		}

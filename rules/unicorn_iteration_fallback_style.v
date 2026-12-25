@@ -147,15 +147,13 @@ fn uifs_can_fix_for_of(t &estree.EsTree, tokens &SourceTokens, node int, info Ui
 
 // uifs_can_fix_fallback ports canFixFallback.
 fn (c &Checker) uifs_can_fix_fallback(t &estree.EsTree, tokens &SourceTokens, node int, info UifsGuard) bool {
-	start := t.nodes[node].start
-	is_first := c.un_indent_string(t, node).len == start - un_line_start(c.src, start)
 	return !c.unb_would_remove_comments(tokens, unb_node_range(t, node), [
 		unb_node_range(t, info.loop),
 	], false)
 		&& !un_has_multiline_token(t, tokens, node) && unarrays2_is_reference(t, info.source)
 		&& info.source == info.source_node && !un_has_side_effect(t, info.source)
 		&& !(t.flag(info.loop, .await_) or { false })
-		&& uifs_parent_type(t, node) != .labeled_statement && is_first
+		&& uifs_parent_type(t, node) != .labeled_statement && c.un_starts_at_line_indent(t, node)
 }
 
 fn (c &Checker) uifs_for_of_fix(t &estree.EsTree, tokens &SourceTokens, node int, info UifsFallback) ?Fix {

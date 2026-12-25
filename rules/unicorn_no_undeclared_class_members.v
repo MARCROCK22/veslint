@@ -175,5 +175,5 @@ fn (c &Checker) unucm_declaration(t &estree.EsTree, tokens &SourceTokens, class_
 	if t.line_of(target) == t.line_of(brace.start) {
 		return none
 	}
-	return fix_insert_at(un_line_start(c.src, target), '${indent}${name};${c.unb_linebreak()}')
+	return fix_insert_at(c.parser_line_start(target), '${indent}${name};${c.unb_linebreak()}')
 }

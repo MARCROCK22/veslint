@@ -1,0 +1,159 @@
+tests/rules/unicorn/prefer-regexp-test/cases.ts:12:9	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	461	465	test	end	12	13
+tests/rules/unicorn/prefer-regexp-test/cases.ts:13:14	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	515	519	test	end	13	18
+tests/rules/unicorn/prefer-regexp-test/cases.ts:13:33	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	534	538	test	end	13	37
+tests/rules/unicorn/prefer-regexp-test/cases.ts:14:13	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	565	569	test	end	14	17
+tests/rules/unicorn/prefer-regexp-test/cases.ts:19:17	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	697	701	test	end	19	21
+tests/rules/unicorn/prefer-regexp-test/cases.ts:19:39	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	719	723	test	end	19	43
+tests/rules/unicorn/prefer-regexp-test/cases.ts:19:56	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	736	740	test	end	19	60
+tests/rules/unicorn/prefer-regexp-test/cases.ts:19:90	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	770	774	test	end	19	94
+tests/rules/unicorn/prefer-regexp-test/cases.ts:19:111	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	791	795	test	end	19	115
+tests/rules/unicorn/prefer-regexp-test/cases.ts:20:28	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	830	834	test	end	20	32
+tests/rules/unicorn/prefer-regexp-test/cases.ts:20:48	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	850	854	test	end	20	52
+tests/rules/unicorn/prefer-regexp-test/cases.ts:20:92	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	894	898	test	end	20	96
+tests/rules/unicorn/prefer-regexp-test/cases.ts:21:11	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	944	948	test	end	21	15
+tests/rules/unicorn/prefer-regexp-test/cases.ts:21:31	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	964	968	test	end	21	35
+tests/rules/unicorn/prefer-regexp-test/cases.ts:22:10	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	1069	1073	test	end	22	14
+tests/rules/unicorn/prefer-regexp-test/cases.ts:22:80	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	1139	1143	test	end	22	84
+tests/rules/unicorn/prefer-regexp-test/cases.ts:22:114	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	1173	1177	test	end	22	118
+tests/rules/unicorn/prefer-regexp-test/cases.ts:26:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1205	1219	/a/.test(text	end	26	20
+tests/rules/unicorn/prefer-regexp-test/cases.ts:27:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1248	1264	known.test(text	end	27	22
+tests/rules/unicorn/prefer-regexp-test/cases.ts:27:26	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	1269	1286	global.test(text	end	27	44
+tests/rules/unicorn/prefer-regexp-test/cases.ts:27:48	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1291	1306	copy.test(text	end	27	64
+tests/rules/unicorn/prefer-regexp-test/cases.ts:29:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	1342	1360	pattern.test(text	end	29	23
+tests/rules/unicorn/prefer-regexp-test/cases.ts:29:65	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1403	1420	/a/.test(unknown	end	29	83
+tests/rules/unicorn/prefer-regexp-test/cases.ts:29:86	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	1424	1445	unknown.test(unknown	end	29	108
+tests/rules/unicorn/prefer-regexp-test/cases.ts:30:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1471	1492	/a/.test(text.trim()	end	30	26
+tests/rules/unicorn/prefer-regexp-test/cases.ts:30:29	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1497	1518	/a/).test(text + 'b'	end	30	52
+tests/rules/unicorn/prefer-regexp-test/cases.ts:30:55	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1523	1545	/a/).test((log(), text)	end	30	79
+tests/rules/unicorn/prefer-regexp-test/cases.ts:30:82	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	1549	1571	(log(), /a/).test((text	end	30	106
+tests/rules/unicorn/prefer-regexp-test/cases.ts:31:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1599	1621	/a/).test(maybe ?? ''	end	31	28
+tests/rules/unicorn/prefer-regexp-test/cases.ts:31:31	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	1625	1652	/a/.test((optional?.text)!	end	31	59
+tests/rules/unicorn/prefer-regexp-test/cases.ts:31:62	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	1657	1692	/a/).test(optional?.text as string	end	31	99
+tests/rules/unicorn/prefer-regexp-test/cases.ts:31:102	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	1696	1723	new RegExp(text).test(text	end	31	130
+tests/rules/unicorn/prefer-regexp-test/cases.ts:32:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1729	1753	/a/.test(/* one */ text	end	32	39
+tests/rules/unicorn/prefer-regexp-test/cases.ts:32:42	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1767	1792	/a/ /* one */ .test(text	end	32	68
+tests/rules/unicorn/prefer-regexp-test/cases.ts:32:71	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1796	1819	{ a: /a/ }.a.test(text	end	32	95
+tests/rules/unicorn/prefer-regexp-test/cases.ts:32:98	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1823	1843	/a/.test(`a${text}`	end	32	119
+tests/rules/unicorn/prefer-regexp-test/cases.ts:34:8	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1856	1870	/a/.test(text	end	34	23
+tests/rules/unicorn/prefer-regexp-test/cases.ts:35:18	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1899	1913	/a/.test(text	end	35	33
+tests/rules/unicorn/prefer-regexp-test/cases.ts:39:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	1957	1980	/a/.test(text)	end	39	19
+tests/rules/unicorn/prefer-regexp-test/cases.ts:39:28	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	1982	2004	/a/.test(text)	end	39	44
+tests/rules/unicorn/prefer-regexp-test/cases.ts:39:52	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2006	2027	/a/.test(text)	end	39	68
+tests/rules/unicorn/prefer-regexp-test/cases.ts:39:75	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2029	2050	/a/.test(text)	end	39	91
+tests/rules/unicorn/prefer-regexp-test/cases.ts:39:98	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2052	2075	!/a/.test(text)	end	39	114
+tests/rules/unicorn/prefer-regexp-test/cases.ts:40:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2079	2101	!/a/.test(text)	end	40	19
+tests/rules/unicorn/prefer-regexp-test/cases.ts:40:27	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2103	2123	!/a/.test(text)	end	40	43
+tests/rules/unicorn/prefer-regexp-test/cases.ts:41:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	suggestion	suggestion	Switch to `RegExp#test(…)`.	2198	2225	pattern.test(text)	end	41	23
+tests/rules/unicorn/prefer-regexp-test/cases.ts:41:32	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2227	2252	!known.test(text)	end	41	50
+tests/rules/unicorn/prefer-regexp-test/cases.ts:41:59	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	suggestion	suggestion	Switch to `RegExp#test(…)`.	2254	2278	/a/g.test(text)	end	41	76
+tests/rules/unicorn/prefer-regexp-test/cases.ts:41:85	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	suggestion	suggestion	Switch to `RegExp#test(…)`.	2280	2304	/a/y.test(text)	end	41	102
+tests/rules/unicorn/prefer-regexp-test/cases.ts:42:4	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2334	2358	/a/.test(text))	end	42	20
+tests/rules/unicorn/prefer-regexp-test/cases.ts:42:30	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2360	2385	!(/a/).test(text)	end	42	48
+tests/rules/unicorn/prefer-regexp-test/cases.ts:42:57	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	end	42	73
+tests/rules/unicorn/prefer-regexp-test/cases.ts:42:92	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2422	2455	/a/.test(/* one */ text)	end	42	118
+tests/rules/unicorn/prefer-regexp-test/cases.ts:43:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2459	2485	/a/.test(unknown)	end	43	22
+tests/rules/unicorn/prefer-regexp-test/cases.ts:43:58	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	suggestion	suggestion	Switch to `RegExp#test(…)`.	2514	2550	/a/.test((optional?.text)!)	end	43	87
+tests/rules/unicorn/prefer-regexp-test/cases.ts:43:96	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2552	2584	!{ a: /a/ }.a.test(text)	end	43	121
+tests/rules/unicorn/prefer-regexp-test/cases.ts:44:11	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2596	2619	!/a/.test(text)	end	44	27
+tests/rules/unicorn/prefer-regexp-test/cases.ts:44:39	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2624	2647	!/a/.test(text)	end	44	55
+tests/rules/unicorn/prefer-regexp-test/cases.ts:44:65	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2650	2674	/a/.test(text)	end	44	81
+tests/rules/unicorn/prefer-regexp-test/cases.ts:47:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2689	2712	;/a/.test(text)	end	47	17
+tests/rules/unicorn/prefer-regexp-test/cases.ts:49:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2723	2746	;!/a/.test(text)	end	49	17
+tests/rules/unicorn/prefer-regexp-test/cases.ts:51:20	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2795	2818	!/a/.test(text)	end	51	36
+tests/rules/unicorn/prefer-regexp-test/cases.ts:52:20	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	2839	2864	 !(/a/).test(text)	end	52	38
+tests/rules/unicorn/prefer-regexp-test/cases.ts:53:40	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	2905	2919	/a/.test(text	end	53	55
+tests/rules/unicorn/prefer-regexp-test/cases.ts:58:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	2993	3016	/a/.test(text)	end	58	20
+tests/rules/unicorn/prefer-regexp-test/cases.ts:61:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	3123	3152	/a/.test(unknown)	end	61	23
+tests/rules/unicorn/prefer-regexp-test/cases.ts:62:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	3165	3195	/a/.test(unknown)	end	62	23
+tests/rules/unicorn/prefer-regexp-test/cases.ts:63:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	3208	3233	/a/.test(unknown)	end	63	23
+tests/rules/unicorn/prefer-regexp-test/cases.ts:64:6	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	3247	3278	/a/.test(unknown))	end	64	24
+tests/rules/unicorn/prefer-regexp-test/cases.ts:64:45	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	3286	3306	test(unknown)	end	64	49
+tests/rules/unicorn/prefer-regexp-test/cases.ts:68:13	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	3467	3492	/a/.test(unknown)	end	68	31
+tests/rules/unicorn/prefer-regexp-test/cases.ts:70:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	end	70	23
+tests/rules/unicorn/prefer-regexp-test/cases.ts:71:5	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	end	71	23
+tests/rules/unicorn/prefer-regexp-test/cases.ts:83:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	4196	4205	p.test(t	end	83	22
+tests/rules/unicorn/prefer-regexp-test/cases.ts:83:27	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	4211	4215	test	end	83	31
+tests/rules/unicorn/prefer-regexp-test/cases.ts:83:37	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	4221	4232	/a/.test(u	end	83	49
+tests/rules/unicorn/prefer-regexp-test/cases.ts:83:56	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	4240	4244	test	end	83	60
+tests/rules/unicorn/prefer-regexp-test/cases.ts:83:68	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	4252	4256	test	end	83	72
+tests/rules/unicorn/prefer-regexp-test/cases.ts:86:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	4290	4310	extended.test(alias	end	86	25
+tests/rules/unicorn/prefer-regexp-test/cases.ts:86:35	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	4321	4325	test	end	86	39
+tests/rules/unicorn/prefer-regexp-test/cases.ts:86:49	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	4335	4352	/a/.test(literal	end	86	67
+tests/rules/unicorn/prefer-regexp-test/cases.ts:86:92	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	4378	4392	/a/.test(both	end	86	107
+tests/rules/unicorn/prefer-regexp-test/cases.ts:88:26	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	4436	4440	test	end	88	30
+tests/rules/unicorn/prefer-regexp-test/cases.ts:88:44	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	4454	4458	test	end	88	48
+tests/rules/unicorn/prefer-regexp-test/cases.ts:92:8	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	4685	4689	test	end	92	12
+tests/rules/unicorn/prefer-regexp-test/cases.ts:92:36	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	4713	4717	test	end	92	40
+tests/rules/unicorn/prefer-regexp-test/cases.ts:92:65	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	4742	4746	test	end	92	69
+tests/rules/unicorn/prefer-regexp-test/cases.ts:92:107	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	4784	4788	test	end	92	111
+tests/rules/unicorn/prefer-regexp-test/cases.ts:94:4	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	4819	4846	(text ? /a/ : /b/).test(text	end	94	32
+tests/rules/unicorn/prefer-regexp-test/cases.ts:94:85	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	4900	4927	(either as RegExp).test(text	end	94	113
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:14	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	5094	5098	test	end	98	18
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:26	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	5106	5110	test	end	98	30
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:50	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	5130	5134	test	end	98	54
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:74	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	5154	5158	test	end	98	78
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:86	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	5166	5170	test	end	98	90
+tests/rules/unicorn/prefer-regexp-test/cases.ts:98:96	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	5176	5185	b.test(a	end	98	106
+tests/rules/unicorn/prefer-regexp-test/cases.ts:104:34	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	5365	5369	test	end	104	38
+tests/rules/unicorn/prefer-regexp-test/cases.ts:104:61	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	5392	5396	test	end	104	65
+tests/rules/unicorn/prefer-regexp-test/cases.ts:104:83	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	5414	5418	test	end	104	87
+tests/rules/unicorn/prefer-regexp-test/cases.ts:104:96	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	5427	5445	changed.test(text	end	104	115
+tests/rules/unicorn/prefer-regexp-test/node-tests/cases.ts:8:9	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	239	281	RegExp(Object.freeze(regexp)).test(read()	end	8	52
+tests/rules/unicorn/prefer-regexp-test/node-tests/cases.ts:14:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	410	430	/b/.test(foo)	end	14	16
+tests/rules/unicorn/prefer-regexp-test/node-tests/cases.ts:15:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	434	454	/b/.test(foo)	end	15	18
+tests/rules/unicorn/prefer-regexp-test/node-tests/cases.ts:16:14	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	469	489	/b/.test(foo)	end	16	29
+tests/rules/unicorn/prefer-regexp-test/node-tests/cases.ts:18:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	505	525	/b/.test(foo)	end	18	16
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:3:25	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	81	96	/a/.test(other	end	3	41
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:8:27	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	243	261	/ñ 😀/.test(value	end	8	46
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:14:2	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	342	366	(/x/).test(value)	end	14	19
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:15:7	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	381	396	(/x/).test(value	end	15	23
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:16:13	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	432	456	(/x/).test(value)	end	16	30
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:17:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	465	489	(/x/).test(value)	end	17	20
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:18:13	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	503	527	/x/.test(value)	end	18	30
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:19:8	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	536	560	/x/.test(value)	end	19	25
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:20:19	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	580	604	/x/.test(value)	end	20	36
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:21:3	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	659	683	/x/.test(value)	end	21	20
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:22:2	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	687	711	!/x/.test(value)	end	22	19
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:23:20	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	732	756	/x/.test(value)	end	23	37
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:23:57	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	769	788	pattern.test(value	end	23	77
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:24:6	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	803	827	/x/.test(value)	end	24	23
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:24:44	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	841	856	/x/.test(value	end	24	60
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:25:10	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	875	879	test	end	25	14
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:26:6	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	899	924	/x/.test(any)	end	26	20
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:27:6	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	937	958	/x/.test(any)	end	27	20
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:28:24	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	989	1013	/x/.test(value)	end	28	41
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:29:30	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1058	1073	/x/.test(value	end	29	46
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:30:2	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	1102	1137	(/x/).test(/* keep */ value)	end	30	30
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:31:8	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1146	1161	/x/.test(value	end	31	24
+tests/rules/unicorn/prefer-regexp-test/svelte/cases.svelte:31:55	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1193	1207	/x/.test(item	end	31	70
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:3:23	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	70	85	/a/.test(other	end	3	39
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:7:16	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	229	246	/ñ 😀/.test(text	end	7	34
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:8:15	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	263	286	/a/.test(text)	end	8	31
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:14:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	379	393	/a/.test(text	end	14	27
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:14:41	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	408	412	test	end	14	45
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:14:68	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	435	458	!/a/.test(text)	end	14	84
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:15:17	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	509	534	/a/.test(any)	end	15	31
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:15:47	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	539	562	/a/.test(text)	end	15	63
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:15:85	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	577	581	test	end	15	89
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:16:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	606	624	pattern.test(text	end	16	31
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:16:43	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	637	655	/&amp;/.test(text	end	16	62
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:16:67	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	suggestion	suggestion	Switch to `RegExp#test(…)`.	661	689	pattern.test(text)	end	16	87
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:18:23	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	end	18	38
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:18:56	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	807	811	test	end	18	60
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:19:25	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	fix	861	884	/a/.test(text)	end	19	41
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:20:31	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	end	20	51
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:20:70	unicorn/prefer-regexp-test	regexp-exec	Prefer `.test(…)` over `.exec(…)`.	fix	965	969	test	end	20	74
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:21:25	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	end	21	43
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:22:22	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1073	1087	/a/.test(text	end	22	37
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:22:70	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1121	1135	/a/.test(item	end	22	85
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:22:91	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	end	22	107
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:23:20	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	fix	1202	1216	/a/.test(text	end	23	35
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:23:67	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	1249	1271	/a/.test(any)	end	23	81
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:24:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	suggestion	suggestion	Switch to `RegExp#test(…)`.	1301	1322	/a/.test(any)	end	24	26
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:26:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	end	26	17
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:28:1	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	end	28	16
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:30:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	end	30	17
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:32:1	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	end	32	17
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:33:12	unicorn/prefer-regexp-test	string-search	Prefer `RegExp#test(…)` over `String#search(…)` when checking for existence.	end	33	28
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:34:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	end	34	26
+tests/rules/unicorn/prefer-regexp-test/vue/cases.vue:35:12	unicorn/prefer-regexp-test	string-match	Prefer `RegExp#test(…)` over `String#match(…)`.	end	35	26

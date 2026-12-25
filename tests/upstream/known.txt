@@ -1428,6 +1428,27 @@ eslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc c
 eslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
 veslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+# unicorn/no-null: two groups import parse5, and a `file.js` case has a finding only in a JavaScript file.
+eslint	no-null/r3/v8	the fixtures do not have parse5, whose types the case reads
+eslint	no-null/r7/v2	the fixtures do not have parse5, whose types the case reads
+eslint	no-null/r7/v3	the fixtures do not have parse5, whose types the case reads
+eslint	no-null/r5/i0	the case is a JavaScript file, linted here as TypeScript
+veslint	no-null/r3/v8	the fixtures do not have parse5, whose types the case reads
+veslint	no-null/r7/v2	the fixtures do not have parse5, whose types the case reads
+veslint	no-null/r7/v3	the fixtures do not have parse5, whose types the case reads
+veslint	no-null/r5/i0	the case is a JavaScript file, linted here as TypeScript
+# unicorn/no-unsafe-string-replacement: a case with DOMTokenList, linted upstream with the DOM library, which the fixtures'
+# tsconfig.json leaves out: the type is an error there. tests/rules/unicorn/no-unsafe-string-replacement/cases.ts has it with the library.
+eslint	no-unsafe-string-replacement/v58	the fixtures have no DOM library: DOMTokenList has no type
+veslint	no-unsafe-string-replacement/v58	the fixtures have no DOM library: DOMTokenList has no type
+# unicorn/prefer-includes: TypeScript 7.1's lib.esnext.iterator.d.ts has `IteratorObject.includes`, TypeScript 6's does not.
+veslint	prefer-includes/r10/v5	the union of an array and an iterator has `includes` with TypeScript 7.1's lib, so the rule reports `some`
+
+# unicorn/prefer-await: a parameter named `await` in a script, which TypeScript 7.1's parser reads as an await expression
+# without its operand and typescript-eslint's TypeScript 6 parser accepts.
+veslint	prefer-await/r5/i4	TypeScript 7.1 rejects a parameter named `await`
+# unicorn/filename-case: a file whose name has a line break, which the list of the files of the harness cannot say.
+veslint	filename-case/r3/i64	the name of the file has a line break
 # unicorn/no-unsafe-buffer-conversion: the cases that declare their own `interface Buffer` in the default project, where the
 # fixtures have @types/node (unicorn's repository gives its tests none): the declaration adds to Node's Buffer, a Uint8Array.
 eslint	no-unsafe-buffer-conversion/v46	its interface Buffer merges with the one of @types/node, which the fixtures have

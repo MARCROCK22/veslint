@@ -1,0 +1,1 @@
+[{"extendDefaultReplacements": false, "extendDefaultAllowList": false, "replacements": {"props": {"properties": true}, "cases": {"events": true}}, "allowList": {"myProps": true}}]

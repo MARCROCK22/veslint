@@ -1,0 +1,104 @@
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:9:25	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	251	263	text	end	9	29
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:9:39	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	265	278	false	end	9	44
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:9:54	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	280	292	true	end	9	58
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:9:68	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	294	307	text	end	9	73
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:9:83	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	309	326	a && text	end	9	87
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:9:102	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	328	350	text || maybe	end	9	107
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:10:32	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	376	397	text && maybe	end	10	36
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:10:55	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	399	421	text || maybe	end	10	60
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:10:76	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	423	437	a && b	end	10	80
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:11:27	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	508	517	a	end	11	31
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:11:38	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	519	529	a	end	11	43
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:11:86	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	560	576	a && b	end	11	90
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:11:103	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	578	594	a && b	end	11	107
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:11:133	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	596	624	a || (text === 'x')	end	11	138
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:12:22	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	648	660	true	end	12	26
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:12:36	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	662	676	false	end	12	41
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:12:52	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	678	698	true	end	12	56
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:12:74	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	700	713	true	end	12	78
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:12:89	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	715	728	false	end	12	94
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:13:26	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	755	780	text	end	13	41
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:13:52	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	782	795	text	end	13	57
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:13:68	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	797	823	text	end	13	84
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:13:101	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	825	845	a	end	13	114
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:14:23	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	870	893	(text || maybe)	end	14	27
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:14:48	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	895	919	(text && maybe)	end	14	53
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:14:74	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	921	944	(text ?? maybe)	end	14	78
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:14:105	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	947	957	a	end	14	110
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:14:119	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	966	975	a	end	14	123
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:14:136	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	983	992	a	end	14	140
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:14:149	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	983	1001	(true && a)	end	14	154
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:16:2	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1031	1062	read(/* keep */ 'left')	end	16	6
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:17:29	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1065	1113	read(/* keep */ 'left') && read('right')	end	17	33
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:18:2	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	1116	1167	read(/* keep */ 'left') || read('right')	end	18	7
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:19:14	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1170	1205	(/* keep */ false)	end	19	19
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:20:2	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	end	20	6
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:21:2	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	end	21	6
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:22:21	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	end	22	25
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:25:9	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1332	1358	 read(/* keep */)	end	25	13
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:28:9	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1401	1425	 read() && text	end	28	13
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:31:8	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1462	1496	 read(/* keep */) && text	end	31	12
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:33:13	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1504	1516	text	end	33	17
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:34:13	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	1531	1544	text	end	34	18
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:35:19	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1564	1577	maybe	end	35	23
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:36:36	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1616	1628	text	end	36	40
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:37:35	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1664	1676	text	end	37	39
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:37:58	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1687	1699	text	end	37	62
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:37:76	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	1705	1718	text	end	37	81
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:37:86	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1723	1735	text	end	37	90
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:40:33	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	end	40	37
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:40:63	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	1982	1994	text	end	40	67
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:40:86	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	end	40	91
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:40:128	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2047	2068	notDeclared.x	end	40	132
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:41:30	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2101	2111	({})	end	41	34
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:41:49	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2120	2130	({})	end	41	53
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:41:68	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2139	2157	({ a }) && b	end	41	72
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:41:94	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	2165	2188	(function () {})	end	41	99
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:44:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2213	2236	;(index, read)()	end	44	5
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:46:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2245	2268	;[1].includes(1)	end	46	5
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:48:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2277	2301	;(() => 1)() && a	end	48	5
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:49:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	2302	2325	;/x/.test(text)	end	49	6
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:50:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2326	2348	;(function () {})	end	50	5
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:51:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2349	2365	;(class {})	end	51	5
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:52:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2366	2381	;({ a }.a)	end	52	5
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:53:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2382	2400	;({ a }) && b	end	53	5
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:54:16	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2416	2432	(class {})	end	54	20
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:55:28	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2461	2480	(a ? 1 : 2)	end	55	32
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:55:49	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2482	2501	(index = 1)	end	55	53
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:55:70	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2503	2520	(() => 1)	end	55	74
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:55:90	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2523	2532	a	end	55	94
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:55:109	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2542	2555	index	end	55	113
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:55:126	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2559	2573	read()	end	55	130
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:55:154	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2587	2599	read	end	55	158
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:55:171	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2604	2616	text	end	55	175
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:55:194	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2627	2636	a	end	55	198
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:56:25	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2671	2687	(text)	end	56	29
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:56:44	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2691	2703	text	end	56	48
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:56:61	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2707	2726	text && a	end	56	65
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:56:87	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2728	2747	a && text	end	56	91
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:56:108	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2755	2767	text	end	56	112
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:59:9	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2830	2841	'x'	end	59	13
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:61:6	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2850	2869	(index = 0)	end	61	10
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:61:27	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2871	2888	(index < 1)	end	61	31
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:61:46	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	2890	2906	(index++)	end	61	51
+tests/rules/unicorn/no-useless-logical-operand/cases.ts:62:19	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	2934	2947	['a']	end	62	23
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:2:17	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	42	60	'é'.length	end	2	21
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:7:15	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	153	175	String(value)	end	7	20
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:8:2	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	177	200	;[1].includes(1)	end	8	6
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:11:2	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	213	224	(/x/)	end	11	6
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:12:7	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	232	252	(/x/) && value	end	12	11
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:13:3	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	262	273	(/x/)	end	13	7
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:14:3	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	277	288	/x/	end	14	7
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:15:2	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	292	305	(/x/)	end	15	6
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:16:13	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	319	330	/x/	end	16	17
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:17:23	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	352	365	value	end	17	27
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:17:30	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	368	383	shared	end	17	35
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:18:15	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	408	421	value	end	18	19
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:18:31	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	433	445	text	end	18	35
+tests/rules/unicorn/no-useless-logical-operand/svelte/cases.svelte:19:24	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	481	494	value	end	19	28
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:2:22	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	40	58	'é'.length	end	2	26
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:6:14	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	170	198	String(props.value)	end	6	19
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:7:1	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	199	222	;[1].includes(1)	end	7	5
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:11:42	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	392	406	typed	end	11	47
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:11:67	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `||` expression.	fix	408	422	typed	end	11	72
+tests/rules/unicorn/no-useless-logical-operand/vue/cases.vue:11:74	unicorn/no-useless-logical-operand	no-useless-logical-operand	Simplify this `&&` expression.	fix	424	437	typed	end	11	78

@@ -1,0 +1,10 @@
+import metaData, { callBack, plain as payLoad } from '../values';
+import * as nameSpace from '../values';
+import passWord, { existsSync as workFlow } from 'node:fs';
+import * as webSite from 'node:fs';
+import { type PayLoad } from '../values';
+import timeOut = require('../values');
+const { userName, sideBar = 1, subTree: { subType }, ...webHooks } = {} as any;
+const f = ({ toolTip }: any) => ({ toolTip });
+console.log(metaData, callBack, payLoad, nameSpace, passWord, workFlow, webSite, timeOut, userName, sideBar, subType, webHooks, f);
+let p: PayLoad;

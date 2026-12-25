@@ -266,13 +266,16 @@ fn (mut p RxLegacyParser) set_node(ranges []u32, negated bool) RxNode {
 	if !p.icase {
 		return rx_set(ranges, negated)
 	}
+	set := rx_normalize(ranges)
+	if set.len == 0 || set.last() < 128 {
+		return rx_set(rx_ascii_case_closure(set), negated)
+	}
 	if p.canon.len == 0 {
 		p.canon = []u16{len: 0x10000}
 		for unit in 0 .. 0x10000 {
 			p.canon[unit] = rx_legacy_canonicalize(u16(unit))
 		}
 	}
-	set := rx_normalize(ranges)
 	mut wanted := []bool{len: 0x10000}
 	for unit in 0 .. 0x10000 {
 		if rx_in_ranges(set, u32(unit)) {
@@ -286,6 +289,19 @@ fn (mut p RxLegacyParser) set_node(ranges []u32, negated bool) RxNode {
 		}
 	}
 	return rx_set(closure, negated)
+}
+
+// rx_ascii_case_closure adds to a set of ASCII units those with the canonical form of a member: the
+// other case of a letter, as the canonical form of a unit that is not ASCII never is.
+fn rx_ascii_case_closure(set []u32) []u32 {
+	mut closure := set.clone()
+	for upper in u32(`A`) .. u32(`Z`) + 1 {
+		lower := upper + 32
+		if rx_in_ranges(set, upper) || rx_in_ranges(set, lower) {
+			closure << [upper, upper, lower, lower]
+		}
+	}
+	return closure
 }
 
 // rx_legacy_canonicalize ports Canonicalize of the specification for a pattern that ignores case

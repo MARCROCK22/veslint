@@ -114,7 +114,7 @@ import collections, sys
 tmp = sys.argv[1]
 def read(name):
     out = []
-    for line in open(f'{tmp}/{name}', encoding='utf-8', errors='replace').read().splitlines():
+    for line in open(f'{tmp}/{name}', encoding='utf-8', errors='replace', newline='\n').read().split('\n'):
         parts = line.split('\t')
         if len(parts) >= 4:
             # Position, rule, messageId, message, then what `--fixes` adds, and `warning` for one of severity 1.
@@ -126,6 +126,9 @@ part = set(open(f'{tmp}/part.txt', encoding='utf-8').read().splitlines())
 eslint, veslint = read('eslint.txt'), [f for f in read('veslint.txt') if path_of(f) in part]
 with open(f'{tmp}/known.txt', 'w', encoding='utf-8') as out:
     for line in open('tests/rules/cross.known.txt', encoding='utf-8'):
+        # A line with `#` says why the ones after it are there.
+        if line.startswith('#'):
+            continue
         kind, place = line.split('\t')[:2]
         if (place if kind == 'not compared' else place.rsplit(':', 2)[0]) in part:
             out.write(line)
@@ -138,15 +141,18 @@ e, v = collections.Counter(eslint), collections.Counter(veslint)
 with open(f'{tmp}/diff.txt', 'w') as out:
     for path in sorted(skipped):
         out.write(f'not compared\t{path}\t{skipped[path][1]}\t{skipped[path][3]}\n')
+    thrown = collections.defaultdict(list)
     for path, rule in sorted(crashed):
-        out.write(f'not compared\t{path}\t{rule}\t{crashed[path, rule][3].split(": ", 1)[1]}\n')
+        thrown[path, crashed[path, rule][3].split(': ', 1)[1]].append(rule)
+    for (path, message), rules in thrown.items():
+        out.write(f'not compared\t{path}\t{", ".join(rules)}\t{message}\n')
     for f in sorted((e - v).elements()):
         out.write('only eslint\t' + '\t'.join(f) + '\n')
     for f in sorted((v - e).elements()):
         out.write('only veslint\t' + '\t'.join(f) + '\n')
 print(f'{len(eslint)} ESLint findings, {len(veslint)} of veslint, {sum((e & v).values())} identical, in {len({path_of(f) for f in eslint + veslint})} files')
 PY
-if diff -u "$TMP/known.txt" "$TMP/diff.txt" > "$TMP/known.diff"; then
+if diff -u <(LC_ALL=C sort "$TMP/known.txt") <(LC_ALL=C sort "$TMP/diff.txt") > "$TMP/known.diff"; then
 	echo "ok     every rule on every fixture: $(wc -l < "$TMP/known.txt") known differences"
 else
 	echo "FAIL   the differences are not those of tests/rules/cross.known.txt"

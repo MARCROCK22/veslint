@@ -46,8 +46,7 @@ function only(...arguments_) {
   return { ...normalizeTestCase(arguments_[0]), only: true };
 }
 
-export function getTester(importMeta) {
-  const ruleId = path.basename(url.fileURLToPath(importMeta.url), '.js');
+export function getTester(importMeta, ruleId = path.basename(url.fileURLToPath(importMeta.url), '.js')) {
   const record = (mode, tests, parser) => {
     const { testerOptions = {}, valid = [], invalid = [] } = tests;
     const languageOptions = { ...testerOptions.languageOptions };
