@@ -14,6 +14,9 @@ const vue_require_direct_export_messages = {
 	'expectedDirectExport': 'Expected the component literal to be directly exported.'
 }
 
+const vrde_function_types = [estree.NodeType.function_expression, .function_declaration,
+	.arrow_function_expression]
+
 fn vue_require_direct_export_options(options []json2.Any) !bool {
 	o := option_object(vue_require_direct_export, options, ['disallowFunctionalComponentFunction'])!
 	value := o.values['disallowFunctionalComponentFunction'] or { return false }
@@ -29,27 +32,54 @@ fn (mut c Checker) lint_vue_require_direct_export(root C.vt_node, abs_path strin
 		return findings
 	}
 	t := c.es_tree(root, abs_path) or { return findings }
-	for statement in t.list(t.root, .body) or { []int{} } {
-		if t.typ(statement) != .export_default_declaration {
+	// The body of the last function an `export default` had (maybeVue3Functional), and whether it
+	// returns something: they stay for the exports after it, in a namespace or a module.
+	mut functional_body := -1
+	mut has_return_argument := false
+	mut bodies := []int{}
+	for step in t.steps() {
+		node := step.node
+		parent := t.nodes[node].parent
+		typ := t.typ(node)
+		is_function_body := !disallow_functional && typ == .block_statement && parent >= 0
+			&& t.typ(parent) in vrde_function_types && (t.node(parent, .body) or { -1 }) == node
+		if step.leave {
+			if is_function_body && bodies.len > 0 {
+				bodies.pop()
+			} else if typ == .export_default_declaration && functional_body >= 0
+				&& !has_return_argument {
+				findings << Finding{
+					stmt:       c.es_tree_position(t, node)
+					message_id: 'expectedDirectExport'
+				}
+			}
+			continue
+		}
+		if is_function_body && functional_body >= 0 {
+			bodies << node
+		} else if typ == .return_statement && bodies.len > 0 && bodies.last() == functional_body
+			&& t.node(node, .argument) != none {
+			has_return_argument = true
+		}
+		if parent < 0 || t.typ(parent) != .export_default_declaration {
 			continue
 		}
 		stats.checked++
-		node := t.node(statement, .declaration) or { continue }
-		if t.typ(node) == .object_expression || vrde_is_component_call(t, node) {
+		if typ == .object_expression || vrde_is_component_call(t, node) {
 			continue
 		}
-		is_function := t.typ(node) in [.function_expression, .function_declaration,
-			.arrow_function_expression]
-		if !disallow_functional && is_function {
+		if !disallow_functional && typ in vrde_function_types {
 			body := t.node(node, .body) or { -1 }
 			// An arrow function with an expression body is allowed; another function must return
-			// something ('ExportDefaultDeclaration:exit').
-			if body < 0 || t.typ(body) != .block_statement || vrde_has_return_argument(t, node) {
-				continue
+			// something (`ExportDefaultDeclaration:exit`).
+			if typ != .arrow_function_expression || (body >= 0 && t.typ(body) == .block_statement) {
+				functional_body = body
+				has_return_argument = false
 			}
+			continue
 		}
 		findings << Finding{
-			stmt:       c.es_tree_position(t, statement)
+			stmt:       c.es_tree_position(t, parent)
 			message_id: 'expectedDirectExport'
 		}
 	}
@@ -75,28 +105,6 @@ fn vrde_is_component_call(t &estree.EsTree, node int) bool {
 		property := t.node(callee, .property) or { return false }
 		return t.typ(object) == .identifier && (t.string_of(object, .name) or { '' }) == 'Vue'
 			&& t.typ(property) == .identifier && (t.string_of(property, .name) or { '' }) == 'extend'
-	}
-	return false
-}
-
-// vrde_has_return_argument: a `return` with an argument whose function is `function` (the
-// ReturnStatement listener while the innermost `:function > BlockStatement` is its body).
-fn vrde_has_return_argument(t &estree.EsTree, function int) bool {
-	start := t.nodes[function].start
-	end := t.nodes[function].end
-	for i in 0 .. t.nodes.len {
-		if t.typ(i) != .return_statement || t.nodes[i].start < start || t.nodes[i].end > end {
-			continue
-		}
-		_ := t.node(i, .argument) or { continue }
-		mut p := t.nodes[i].parent
-		for p >= 0 && t.typ(p) !in [.function_expression, .function_declaration,
-			.arrow_function_expression] {
-			p = t.nodes[p].parent
-		}
-		if p == function {
-			return true
-		}
 	}
 	return false
 }

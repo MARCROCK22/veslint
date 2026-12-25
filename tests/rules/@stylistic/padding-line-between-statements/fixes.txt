@@ -375,6 +375,7 @@ tests/rules/@stylistic/padding-line-between-statements/singleline/cases.ts:117:3
 tests/rules/@stylistic/padding-line-between-statements/singleline/cases.ts:154:30	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	1782	1782	\n\n	end	154	35
 tests/rules/@stylistic/padding-line-between-statements/statements/cases.ts:56:3	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	730	730	\n	end	56	8
 tests/rules/@stylistic/padding-line-between-statements/statements/cases.ts:84:1	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	994	994	\n	end	84	12
+tests/rules/@stylistic/padding-line-between-statements/svelte-selectors/cases.svelte:17:3	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	179	179	\n	end	17	16
 tests/rules/@stylistic/padding-line-between-statements/ts-method/cases.ts:98:3	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	1148	1148	\n	end	98	16
 tests/rules/@stylistic/padding-line-between-statements/ts-method/cases.ts:102:3	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	1181	1181	\n	end	102	12
 tests/rules/@stylistic/padding-line-between-statements/ts-method/cases.ts:107:3	@stylistic/padding-line-between-statements	expectedBlankLine	Expected blank line before this statement.	fix	1238	1238	\n	end	107	12

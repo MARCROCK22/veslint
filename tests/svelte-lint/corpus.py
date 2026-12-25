@@ -10,7 +10,10 @@ stay small. The virtual code of a component is always a module, but typescript-e
 has the other .svelte files of the project as their raw text (only the linted file gets its
 virtual code), and the raw text of a file whose script has no import or export declares its
 names as globals, which the other files see: such a file is a project alone, WORK/sNNNN/src/
-<name>.svelte. Prints the number of files."""
+<name>.svelte. Prints the number of files.
+
+With SVELTE_LINT_CORPUS=rules the corpus is instead the TypeScript cases of every rule
+(tests/rules/*/*/cases.ts, but for svelte's), each as the <script lang="ts"> of a component."""
 import glob, hashlib, json, os, re, shutil, sys
 
 GROUPS = 16
@@ -84,6 +87,18 @@ def safe(name):
     return re.sub(r"[^A-Za-z0-9_.-]", "_", name)
 
 
+def rule_cases():
+    """The cases.ts of every rule as the script of a file: (name, code)."""
+    folder = os.path.join(ROOT, "tests/rules")
+    found = glob.glob(os.path.join(folder, "*/cases.ts")) + glob.glob(os.path.join(folder, "*/*/cases.ts"))
+    for path in sorted(found):
+        rule = os.path.relpath(os.path.dirname(path), folder)
+        code = open(path, encoding="utf-8", newline="").read()
+        if not os.path.isfile(os.path.join(folder, rule, "expected.txt")) or "</script" in code.lower():
+            continue
+        yield rule.replace("/", "_"), '<script lang="ts">\n' + code + "\n</script>\n"
+
+
 def main():
     work = os.path.abspath(sys.argv[1])
     if os.path.isdir(work):
@@ -104,8 +119,12 @@ def main():
         seen.add(code)
         files[safe(name)] = code
 
+    rules = os.environ.get("SVELTE_LINT_CORPUS") == "rules"
+    if rules:
+        for name, code in rule_cases():
+            add(name, code)
     cases = []
-    for path in sorted(glob.glob(os.path.join(ROOT, "tests/rules/svelte/*/upstream.json"))):
+    for path in [] if rules else sorted(glob.glob(os.path.join(ROOT, "tests/rules/svelte/*/upstream.json"))):
         for case in json.load(open(path, encoding="utf-8"))["cases"]:
             if not case.get("svelte") or not case.get("file", "").endswith(".svelte"):
                 continue
@@ -113,12 +132,12 @@ def main():
     for case_id, code in sorted(cases):
         add(case_id, as_typescript(code))
     parser_fixtures = os.path.join(ROOT, "build/upstream/svelte-eslint-parser/tests/fixtures")
-    for path in sorted(glob.glob(os.path.join(parser_fixtures, "**/*.svelte"), recursive=True)):
+    for path in [] if rules else sorted(glob.glob(os.path.join(parser_fixtures, "**/*.svelte"), recursive=True)):
         rel = os.path.relpath(path, parser_fixtures)
         code = open(path, encoding="utf-8", newline="").read()
         add("parser_" + rel[: -len(".svelte")], as_typescript(code))
     fixtures = os.path.join(ROOT, "tests/svelte-lint/fixtures")
-    for name in sorted(os.listdir(fixtures)):
+    for name in [] if rules else sorted(os.listdir(fixtures)):
         if name.endswith(".svelte"):
             code = open(os.path.join(fixtures, name), encoding="utf-8", newline="").read()
             files["fixture_" + name[: -len(".svelte")]] = code

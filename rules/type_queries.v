@@ -556,8 +556,12 @@ fn (mut c Checker) resolve_new(spans []Span, abs_path string, mut stats Stats) !
 			found = true
 		}
 		// An expression-like node inside a type query (`typeof import('./x')['default']`) is not an
-		// expression for TypeScript: it has no counterpart and nothing to analyze.
-		if !found && !optional && !inside_type_query(variants[starts[g]].first) {
+		// expression for TypeScript: it has no counterpart and nothing to analyze. Nor have the
+		// options of an import type, nor what the script of a Vue file leaves out (as the `as b` of
+		// `export { a as b }` in a <script setup>), which vue-eslint-parser does not give TypeScript.
+		if !found && !optional && !inside_type_query(variants[starts[g]].first)
+			&& !inside_import_options(variants[starts[g]].first)
+			&& !(c.is_vue() && ranges[3 * starts[g]] < 0) {
 			stats.unmatched++
 		}
 	}
@@ -865,6 +869,22 @@ fn range_span(first C.vt_node, last C.vt_node) Span {
 		first: first
 		end:   node_end(last)
 	}
+}
+
+// inside_import_options: the node is part of the options of an import type (`import('./x', { with:
+// { 'resolution-mode': 'import' } })`): an object for the grammar and for ESTree, the import
+// attributes for TypeScript.
+fn inside_import_options(n C.vt_node) bool {
+	mut node := n
+	for _ in 0 .. max_expression_depth {
+		node = node_parent(node) or { return false }
+		match node_kind(node) {
+			'import_type' { return true }
+			'object', 'pair', 'arguments', 'call_expression', 'member_expression' {}
+			else { return false }
+		}
+	}
+	return false
 }
 
 // inside_type_query: the node is part of the operand of a `typeof` in a type.

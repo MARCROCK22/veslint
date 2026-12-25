@@ -70,6 +70,9 @@ pub mut:
 	virtual_code      string
 	virtual_offsets   []VOffset
 	virtual_fragments []VRange
+	// before_script: the virtual code has declarations before the first statement of the script, so
+	// a 'use strict' there is no directive for typescript-estree.
+	before_script bool
 	// scope: the scope manager (see scope_info.v).
 	scope ScopeInfo
 	// runes: svelteParseContext.runes while parsing (parserOptions.svelteFeatures.runes, else

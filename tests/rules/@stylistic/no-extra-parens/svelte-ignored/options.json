@@ -1,0 +1,1 @@
+["all", {"ignoredNodes": ["SvelteMustacheTag > *", "SvelteScriptElement > VariableDeclaration > VariableDeclarator > .init", "Program > ExpressionStatement > *", "SvelteIfBlock > BinaryExpression"]}]

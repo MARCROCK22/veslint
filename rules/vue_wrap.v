@@ -100,6 +100,18 @@ fn (c &Checker) vue_wrap_source(start int, end int) string {
 	return if to > from { c.vue_wrap_text.file[from..to] } else { '' }
 }
 
+// vue_wrap_html_token_at tells whether what follows the snippet's last token, right at that offset,
+// is a token that is no Punctuator: the `}}` of a mustache (VExpressionEnd), or the `>` of the tag
+// after an attribute value without quotes (HTMLTagClose).
+fn (c &Checker) vue_wrap_html_token_at(offset int) bool {
+	s := c.vue_wrap_text.snippet
+	if s == unsafe { nil } {
+		return false
+	}
+	rest := c.vue_wrap_text.file[s.file_offset(offset)..]
+	return rest.starts_with('}}') || rest.starts_with('>')
+}
+
 // vue_wrap_merge_fixes is merge_fixes on a snippet: the text between the fixes is the file's too.
 fn (c &Checker) vue_wrap_merge_fixes(fixes []Fix) !(bool, Fix) {
 	s := c.vue_wrap_text.snippet

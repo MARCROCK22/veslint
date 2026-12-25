@@ -33,21 +33,22 @@ comments.svelte:1:27	import-x/no-named-export	noAllowed	Named exports are not al
 comments.svelte:1:27	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	51
 comments.svelte:1:52	@stylistic/line-comment-position	above	Expected comment to be above code.	end	1	67
 comments.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	2
-comments.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	21	2
-comments.svelte:21:15	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	21	17
-comments.svelte:23:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	23	3
+comments.svelte:20:15	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	20	17
+comments.svelte:22:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	22	3
+comments.svelte:22:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	22	2
 comments.svelte:23:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	23	2
 comments.svelte:24:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	24	2
+comments.svelte:25:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	25	3
 comments.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	25	2
+comments.svelte:25:6	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `clicks` from inside a function.	end	25	12
+comments.svelte:26:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	26	3
 comments.svelte:26:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	26	2
-comments.svelte:27:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	27	3
-comments.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
-comments.svelte:27:6	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `clicks` from inside a function.	end	27	12
-comments.svelte:28:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	28	3
+comments.svelte:26:6	@typescript-eslint/no-unsafe-call	unsafeCall	Unsafe call of an `any` typed value.	end	26	22
+comments.svelte:26:8	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .preventDefault on an `any` value.	end	26	22
 comments.svelte:28:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	28	2
-comments.svelte:28:6	@typescript-eslint/no-unsafe-call	unsafeCall	Unsafe call of an `any` typed value.	end	28	22
-comments.svelte:28:8	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .preventDefault on an `any` value.	end	28	22
-comments.svelte:30:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	30	2
+comments.svelte:32:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	32	2
+comments.svelte:32:2	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	576	592	/**\n\tget\n\t*/	end	34	5
+comments.svelte:33:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	33	2
 comments.svelte:34:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	34	2
 comments.svelte:35:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	35	2
 comments.svelte:35:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	35	7
@@ -85,22 +86,22 @@ continued.svelte:6:3	@typescript-eslint/explicit-function-return-type	missingRet
 continued.svelte:6:3	@typescript-eslint/no-confusing-void-expression	invalidVoidExpr	Placing a void expression inside another expression is forbidden. Move it to its own statement instead.	end	10	5
 continued.svelte:8:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	8	3
 continued.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
-counter.svelte.ts:10:11	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	10	17
-counter.svelte.ts:13:20	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	339	339	\n	end	13	21
-counter.svelte.ts:13:27	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	345	347	===	end	13	29
-counter.svelte.ts:13:30	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	13	31
-counter.svelte.ts:13:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'doubled'	fix	350	351		end	14	1
-counter.svelte.ts:14:1	@stylistic/indent	wrongIndentation	Expected indentation of 12 spaces but found 0.	fix	351	351	            	end	14	1
-counter.svelte.ts:14:8	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	358	358	\n	end	14	9
-counter.svelte.ts:18:9	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	18	21
-counter.svelte.ts:23:9	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	23	22
-counter.svelte.ts:3:1	@stylistic/max-len	max	This line has a length of 89. Maximum allowed is 80.	end	3	90
-counter.svelte.ts:3:81	vue/max-len	max	This line has a length of 89. Maximum allowed is 80.	end	3	90
-counter.svelte.ts:6:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	26	2
-counter.svelte.ts:6:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	26	2
-counter.svelte.ts:6:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	6	31
-counter.svelte.ts:6:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	6	31
-counter.svelte.ts:9:38	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	9	39
+counter.svelte.ts:11:20	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	335	335	\n	end	11	21
+counter.svelte.ts:11:27	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	341	343	===	end	11	29
+counter.svelte.ts:11:30	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	11	31
+counter.svelte.ts:11:32	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'doubled'	fix	346	347		end	12	1
+counter.svelte.ts:12:1	@stylistic/indent	wrongIndentation	Expected indentation of 12 spaces but found 0.	fix	347	347	            	end	12	1
+counter.svelte.ts:12:8	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	354	354	\n	end	12	9
+counter.svelte.ts:16:9	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	21
+counter.svelte.ts:21:9	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	21	22
+counter.svelte.ts:2:1	@stylistic/max-len	max	This line has a length of 129. Maximum allowed is 80.	end	2	130
+counter.svelte.ts:2:81	vue/max-len	max	This line has a length of 129. Maximum allowed is 80.	end	2	130
+counter.svelte.ts:4:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	24	2
+counter.svelte.ts:4:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	24	2
+counter.svelte.ts:4:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	4	31
+counter.svelte.ts:4:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	4	31
+counter.svelte.ts:7:38	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	7	39
+counter.svelte.ts:8:11	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	8	17
 crlf.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
 crlf.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 crlf.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
@@ -127,6 +128,7 @@ directives.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.
 directives.svelte:7:0	@eslint-community/eslint-comments/no-unlimited-disable	unexpected	Unexpected unlimited 'eslint-disable-line' comment. Specify some rule names to disable.	end	7	50
 directives.svelte:7:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	7	50
 directives.svelte:7:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	7	50
+directives.svelte:7:0	unicorn/no-abusive-eslint-disable	no-abusive-eslint-disable	Specify the rules you want to disable.	end	7	50
 directives.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 each.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
 each.svelte:13:1	@stylistic/max-len	max	This line has a length of 97. Maximum allowed is 80.	end	13	95
@@ -339,42 +341,46 @@ same-line.svelte:5:5	unicorn/no-top-level-assignment-in-function	no-top-level-as
 same-line.svelte:6:5	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	6	10
 same-line.svelte:9:28	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	9	30
 tag-comments.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
-tag-comments.svelte:11:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	11	21
-tag-comments.svelte:11:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	11	21
 tag-comments.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
 tag-comments.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
-tag-comments.svelte:12:2	@typescript-eslint/ban-ts-comment	tsIgnoreInsteadOfExpectError	Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free.	suggestion	replaceTsIgnoreWithTsExpectError	Replace "@ts-ignore" with "@ts-expect-error".	261	274	// @ts-expect-error	end	12	15
+tag-comments.svelte:13:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	13	21
+tag-comments.svelte:13:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	13	21
 tag-comments.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
-tag-comments.svelte:13:7	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	13	8
-tag-comments.svelte:13:7	vue/no-irregular-whitespace	disallow	Irregular whitespace not allowed.	end	13	8
+tag-comments.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
+tag-comments.svelte:14:2	@typescript-eslint/ban-ts-comment	tsIgnoreInsteadOfExpectError	Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free.	suggestion	replaceTsIgnoreWithTsExpectError	Replace "@ts-ignore" with "@ts-expect-error".	268	281	// @ts-expect-error	end	14	15
 tag-comments.svelte:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	2
-tag-comments.svelte:15:14	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	15	16
-tag-comments.svelte:17:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	17	3
+tag-comments.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
+tag-comments.svelte:16:7	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	16	8
+tag-comments.svelte:16:7	vue/no-irregular-whitespace	disallow	Irregular whitespace not allowed.	end	16	8
 tag-comments.svelte:17:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	17	2
 tag-comments.svelte:19:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	19	2
-tag-comments.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	42	1
+tag-comments.svelte:19:14	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	19	16
+tag-comments.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	46	1
+tag-comments.svelte:21:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	21	3
 tag-comments.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	21	2
-tag-comments.svelte:21:14	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	21	16
-tag-comments.svelte:23:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	23	3
 tag-comments.svelte:23:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	23	2
-tag-comments.svelte:23:20	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{A0}` into a named constant.	end	23	26
 tag-comments.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	25	2
+tag-comments.svelte:25:14	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	25	16
+tag-comments.svelte:27:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	27	3
 tag-comments.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
-tag-comments.svelte:27:13	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	27	15
-tag-comments.svelte:29:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	29	3
+tag-comments.svelte:27:20	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{A0}` into a named constant.	end	27	26
 tag-comments.svelte:29:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	29	2
 tag-comments.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 tag-comments.svelte:31:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	31	2
-tag-comments.svelte:32:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	32	2
-tag-comments.svelte:35:2	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	35	3
-tag-comments.svelte:35:4	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	35	5
+tag-comments.svelte:31:13	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	31	15
+tag-comments.svelte:33:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	33	3
+tag-comments.svelte:33:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	33	2
+tag-comments.svelte:35:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	35	2
+tag-comments.svelte:36:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	36	2
+tag-comments.svelte:39:2	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	39	3
+tag-comments.svelte:39:4	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	39	5
 tag-comments.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 tag-comments.svelte:3:13	@stylistic/list-style	shouldSpacing	Should have space between 'name' and '}'	fix	87	87	 	end	3	13
 tag-comments.svelte:3:17	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'name'	fix	91	91	 	end	3	17
 tag-comments.svelte:3:17	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	91	95	"name"	end	3	29
 tag-comments.svelte:3:29	@stylistic/list-style	shouldSpacing	Should have space between 'string' and '}'	fix	103	103	 	end	3	29
 tag-comments.svelte:3:9	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'name'	fix	83	83	 	end	3	9
-tag-comments.svelte:41:31	no-warning-comments	unexpectedComment	Unexpected 'fixme' comment: 'FIXME'.	end	41	42
+tag-comments.svelte:45:31	no-warning-comments	unexpectedComment	Unexpected 'fixme' comment: 'FIXME'.	end	45	42
 tag-comments.svelte:4:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	4	63
 tag-comments.svelte:4:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	4	63
 tag-comments.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
@@ -408,3 +414,114 @@ unicode.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	en
 unicode.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 unicode.svelte:3:16	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always false, since `"naïve 😀" == "😀"` is false.	end	3	28
 unicode.svelte:3:21	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	65	67	===	end	3	23
+unicorn-jsdoc-types.svelte:10:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	10	51
+unicorn-jsdoc-types.svelte:10:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	10	51
+unicorn-jsdoc-types.svelte:12:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	12	26
+unicorn-jsdoc-types.svelte:12:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	12	26
+unicorn-jsdoc-types.svelte:12:27	unicorn/prefer-default-parameters	preferDefaultParameterOverFallback	Prefer a default parameter over fallback expressions.	suggestion	moveDefaultToDeclaration	Move the default value to the declaration. This changes fallback behavior to apply only to undefined.	268	395	: number = 0) {\n\n\n      /**\n      @type {typeof size}\n      */\n      const previous = undefined;\n      return [previous, size	end	12	40
+unicorn-jsdoc-types.svelte:12:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	21	4
+unicorn-jsdoc-types.svelte:12:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	21	4
+unicorn-jsdoc-types.svelte:16:1	@stylistic/multiline-comment-style	missingStar	Expected a '*' at the start of this line.	fix	293	299	       * 	end	16	26
+unicorn-jsdoc-types.svelte:17:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.	fix	319	326	       *	end	17	9
+unicorn-jsdoc-types.svelte:19:33	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	19	34
+unicorn-jsdoc-types.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	35	1
+unicorn-jsdoc-types.svelte:22:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	22	25
+unicorn-jsdoc-types.svelte:22:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	22	25
+unicorn-jsdoc-types.svelte:22:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	31	4
+unicorn-jsdoc-types.svelte:22:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	31	4
+unicorn-jsdoc-types.svelte:22:33	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	22	34
+unicorn-jsdoc-types.svelte:25:7	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	448	491	/**\n      @type {typeof sizes}\n      */	end	27	10
+unicorn-jsdoc-types.svelte:34:5	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	577	583	' '.repeat(4)	end	34	11
+unicorn-jsdoc-types.svelte:3:3	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	29	58	/**\n  @type {number}\n  */	end	5	6
+unicorn-jsdoc-types.svelte:6:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	6	26
+unicorn-jsdoc-types.svelte:6:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	6	26
+unicorn-jsdoc-types.svelte:8:26	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	111	117	' '.repeat(4)	end	8	32
+unicorn-jsdoc-types.svelte:8:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	8	44
+unicorn-jsdoc-types.svelte:8:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	8	44
+unicorn-jsdoc-types.svelte:8:34	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	119	127	'\\t'.repeat(3)	end	8	42
+unicorn-script-kind.svelte:102:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	102	25
+unicorn-script-kind.svelte:102:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	102	25
+unicorn-script-kind.svelte:102:26	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	102	46
+unicorn-script-kind.svelte:102:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	106	4
+unicorn-script-kind.svelte:102:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	106	4
+unicorn-script-kind.svelte:102:33	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'size'	fix	1750	1750	 	end	102	33
+unicorn-script-kind.svelte:102:33	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	1750	1754	"size"	end	102	45
+unicorn-script-kind.svelte:102:45	@stylistic/list-style	shouldSpacing	Should have space between 'number' and '}'	fix	1762	1762	 	end	102	45
+unicorn-script-kind.svelte:109:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 4.	end	109	17
+unicorn-script-kind.svelte:10:7	@typescript-eslint/class-methods-use-this	missingThis	Expected 'this' to be used by class method 'same'.	end	10	12
+unicorn-script-kind.svelte:10:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	10	12
+unicorn-script-kind.svelte:10:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition same.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	290	290	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	290	290	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	290	290	protected 	end	10	11
+unicorn-script-kind.svelte:16:7	@typescript-eslint/class-methods-use-this	missingThis	Expected 'this' to be used by class method 'hidden'.	end	16	24
+unicorn-script-kind.svelte:16:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	16	24
+unicorn-script-kind.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	110	1
+unicorn-script-kind.svelte:24:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	38	4
+unicorn-script-kind.svelte:24:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	38	4
+unicorn-script-kind.svelte:26:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	26	14
+unicorn-script-kind.svelte:26:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition hidden.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	472	472	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	472	472	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	472	472	protected 	end	26	13
+unicorn-script-kind.svelte:26:7	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	26	14
+unicorn-script-kind.svelte:32:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	32	12
+unicorn-script-kind.svelte:32:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition same.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	552	552	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	552	552	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	552	552	protected 	end	32	11
+unicorn-script-kind.svelte:32:7	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	32	12
+unicorn-script-kind.svelte:42:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	42	66
+unicorn-script-kind.svelte:42:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	42	66
+unicorn-script-kind.svelte:44:23	@stylistic/list-style	shouldSpacing	Should have space between '{' and '"size"'	fix	816	816	 	end	44	23
+unicorn-script-kind.svelte:44:37	@stylistic/semi-spacing	missingWhitespaceAfter	Missing whitespace after semicolon.	fix	831	831	 	end	44	38
+unicorn-script-kind.svelte:44:38	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	831	831	\n	end	44	42
+unicorn-script-kind.svelte:44:38	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'text' found.	fix	831	835	"text"	end	44	51
+unicorn-script-kind.svelte:44:52	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	844	845	\n	end	44	59
+unicorn-script-kind.svelte:44:61	@typescript-eslint/no-explicit-any	unexpectedAny	Unexpected any. Specify a different type.	suggestion	suggestUnknown	Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct.	854	857	unknown	suggestion	suggestNever	Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of.	854	857	never	end	44	64
+unicorn-script-kind.svelte:44:65	@stylistic/list-style	shouldSpacing	Should have space between ';' and '}'	fix	858	858	 	end	44	65
+unicorn-script-kind.svelte:44:65	@stylistic/member-delimiter-style	unexpectedSemi	Unexpected separator (;).	fix	857	858		end	44	65
+unicorn-script-kind.svelte:45:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	55	5
+unicorn-script-kind.svelte:45:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	55	5
+unicorn-script-kind.svelte:46:18	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	46	20
+unicorn-script-kind.svelte:46:7	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.	suggestion	replace-with-math-min-max	Replace with `Math.min()`.	892	941	Math.min(box.size, 50)	end	48	21
+unicorn-script-kind.svelte:47:13	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	47	15
+unicorn-script-kind.svelte:4:1	@stylistic/max-len	max	This line has a length of 171. Maximum allowed is 80.	end	4	172
+unicorn-script-kind.svelte:4:81	vue/max-len	max	This line has a length of 171. Maximum allowed is 80.	end	4	172
+unicorn-script-kind.svelte:52:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	52	21
+unicorn-script-kind.svelte:52:7	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `>` operator.	end	52	16
+unicorn-script-kind.svelte:52:7	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.	suggestion	replace-with-math-min-max	Replace with `Math.min()`.	1008	1059	Math.min(box.value, 50)	end	54	22
+unicorn-script-kind.svelte:53:13	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	53	15
+unicorn-script-kind.svelte:57:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	67	4
+unicorn-script-kind.svelte:57:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	67	4
+unicorn-script-kind.svelte:59:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property name.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1115	1115	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1115	1115	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1115	1115	protected 	end	59	11
+unicorn-script-kind.svelte:61:20	@typescript-eslint/explicit-module-boundary-types	missingArgType	Argument 'message' should be typed.	end	61	27
+unicorn-script-kind.svelte:61:29	@typescript-eslint/explicit-module-boundary-types	missingArgType	Argument 'options' should be typed.	end	61	36
+unicorn-script-kind.svelte:61:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition constructor.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1143	1143	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1143	1143	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1143	1143	protected 	end	61	18
+unicorn-script-kind.svelte:61:7	@typescript-eslint/no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1143	1220		end	61	18
+unicorn-script-kind.svelte:63:17	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `string | undefined`.	end	63	24
+unicorn-script-kind.svelte:63:25	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1201	1202	\n	end	63	26
+unicorn-script-kind.svelte:63:26	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ErrorOptions | undefined`.	end	63	33
+unicorn-script-kind.svelte:68:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	78	4
+unicorn-script-kind.svelte:68:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	78	4
+unicorn-script-kind.svelte:6:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	6	57
+unicorn-script-kind.svelte:6:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	6	57
+unicorn-script-kind.svelte:6:37	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 4.	end	6	38
+unicorn-script-kind.svelte:6:53	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	6	54
+unicorn-script-kind.svelte:70:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property name.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1275	1275	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1275	1275	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1275	1275	protected 	end	70	11
+unicorn-script-kind.svelte:72:37	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	72	59
+unicorn-script-kind.svelte:72:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition constructor.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1303	1303	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1303	1303	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1303	1303	protected 	end	72	18
+unicorn-script-kind.svelte:72:7	@typescript-eslint/no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1303	1403		end	72	18
+unicorn-script-kind.svelte:74:25	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1384	1385	\n	end	74	26
+unicorn-script-kind.svelte:80:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	96	4
+unicorn-script-kind.svelte:80:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	96	4
+unicorn-script-kind.svelte:82:14	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	82	15
+unicorn-script-kind.svelte:82:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property size.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1439	1439	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1439	1439	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1439	1439	protected 	end	82	11
+unicorn-script-kind.svelte:84:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	84	13
+unicorn-script-kind.svelte:84:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition plain.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1456	1456	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1456	1456	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1456	1456	protected 	end	84	12
+unicorn-script-kind.svelte:84:7	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	84	13
+unicorn-script-kind.svelte:90:13	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	90	23
+unicorn-script-kind.svelte:90:7	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	90	12
+unicorn-script-kind.svelte:90:7	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition read.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1533	1533	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1533	1533	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1533	1533	protected 	end	90	11
+unicorn-script-kind.svelte:90:7	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	90	12
+unicorn-script-kind.svelte:97:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	97	28
+unicorn-script-kind.svelte:97:10	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	97	28
+unicorn-script-kind.svelte:97:29	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	97	54
+unicorn-script-kind.svelte:97:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	101	4
+unicorn-script-kind.svelte:97:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	101	4
+unicorn-ts-check.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
+unicorn-ts-check.svelte:3:25	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	65	71	' '.repeat(4)	end	3	31
+unicorn-ts-check.svelte:3:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	3	32
+unicorn-ts-check.svelte:3:3	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	3	32
+unicorn-ts-check.svelte:6:5	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	88	94	' '.repeat(4)	end	6	11

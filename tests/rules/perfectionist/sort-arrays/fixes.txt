@@ -9,3 +9,7 @@ tests/rules/perfectionist/sort-arrays/selector/cases.ts:7:44	perfectionist/sort-
 tests/rules/perfectionist/sort-arrays/selector/cases.ts:9:29	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "3" to come before "2".	fix	355	359	3, 2	end	9	30
 tests/rules/perfectionist/sort-arrays/selector/cases.ts:13:3	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "a" to come before "b".	fix	408	508	// a\n  'a',\n  'b', // b\n  'c',\n  // eslint-disable-next-line perfectionist/sort-arrays\n  'z',\n  'zz'	end	13	6
 tests/rules/perfectionist/sort-arrays/selector/cases.ts:17:3	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "c" to come before "z".	fix	408	508	// a\n  'a',\n  'b', // b\n  'c',\n  // eslint-disable-next-line perfectionist/sort-arrays\n  'z',\n  'zz'	end	17	6
+tests/rules/perfectionist/sort-arrays/svelte-selectors/cases.svelte:6:26	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "alpha" to come before "delta".	fix	109	136	'alpha', 'charlie', 'delta'	end	6	33
+tests/rules/perfectionist/sort-arrays/svelte-selectors/cases.svelte:16:14	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "b" to come before "a".	fix	332	345	'c', 'b', 'a'	end	16	17
+tests/rules/perfectionist/sort-arrays/svelte-selectors/cases.svelte:16:19	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "c" to come before "b".	fix	332	345	'c', 'b', 'a'	end	16	22
+tests/rules/perfectionist/sort-arrays/svelte-selectors/cases.svelte:18:36	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "b" to come before "a".	fix	458	466	'b', 'a'	end	18	39

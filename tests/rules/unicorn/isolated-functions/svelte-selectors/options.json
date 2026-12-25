@@ -1,0 +1,1 @@
+[{"functions": [], "comments": [], "selectors": ["SvelteScriptElement > FunctionDeclaration", "SvelteDirective > ArrowFunctionExpression", "Program > VariableDeclaration ArrowFunctionExpression", "SvelteEachBlock ArrowFunctionExpression"]}]

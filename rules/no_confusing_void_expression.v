@@ -301,7 +301,8 @@ fn (c &Checker) ncve_invalid_ancestor(node C.vt_node, o NcveOptions, depth int) 
 			}
 		}
 		'expression_statement' {
-			return none
+			// An expression of a .svelte file's template is in a Svelte node, not in a statement.
+			return if c.svelte_wrapper_statement(parent) { parent } else { none }
 		}
 		'binary_expression' {
 			if estree_binary_kind(parent) == 'LogicalExpression' {

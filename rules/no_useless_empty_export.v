@@ -18,7 +18,11 @@ fn (mut c Checker) lint_no_useless_empty_export(root C.vt_node, abs_path string,
 		return findings
 	}
 	// Only the Program is checked: the rule also visits TSModuleDeclaration, but its body is a
-	// TSModuleBlock and not a list of statements.
+	// TSModuleBlock and not a list of statements. The statements of a .svelte file are in the
+	// SvelteScriptElement of their script.
+	if c.is_svelte() {
+		return findings
+	}
 	mut empty_exports := []C.vt_node{}
 	mut found_other_export := false
 	for statement in named_children(root) {

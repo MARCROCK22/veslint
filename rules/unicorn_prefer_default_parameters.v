@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import jsregexp
 import time
 import x.json2
 import tsgo { TypeResponse }
@@ -866,9 +867,19 @@ fn (mut c Checker) updp_is_immediate_read(ctx &UnCtx, root int, expression int, 
 		}
 	}
 	is_this := t.typ(root) == .this_expression
-	// TypeScript cannot infer an object method's contextual `this` in a parameter initializer.
-	if is_this && unc_class_or_explicit_this_binding(t, root) < 0 {
-		return false
+	if is_this {
+		// TypeScript cannot infer an object method's contextual `this` in a parameter initializer.
+		bound := unc_class_or_explicit_this_binding(t, root)
+		if bound < 0 {
+			return false
+		}
+		// Outside TypeScript source: a signature with a `this` parameter (JSDoc's `@this` only applies
+		// inside the body).
+		if c.scope_setup.type_information && !c.is_typescript_source() && unb_is_function(t, bound)
+			&& (t.list(bound, .params) or { []int{} }).any(un_is_type(t, it, .identifier)
+				&& t.string_of(it, .name) or { '' } == 'this') {
+			return false
+		}
 	}
 	// TypeScript can emit field initializers between parameter defaults and the first constructor
 	// statement.
@@ -1037,7 +1048,7 @@ fn (mut c Checker) updp_typed_action(mut ctx UnCtx, v int, binding int, default_
 	}
 	preserves_null := is_guard || (is_null_fallback && !can_fallback_be_missing)
 	if !updp_can_autofix_binding_type(is_parameter, binding_types, expression_types)
-		|| !c.updp_can_autofix_binding(mut ctx, definition, binding, expression, declared_type)!
+		|| !c.updp_can_autofix_binding(mut ctx, v, binding, expression, declared_type)!
 		|| !c.unc_has_strict_null_checks()
 		|| !(preserves_null || c.updp_is_never_null(binding_type)!) {
 		return .suggest
@@ -1362,9 +1373,50 @@ fn (mut c Checker) updp_can_autofix_parameter(mut ctx UnCtx, definition ScopeDef
 	return signature.id != 0 && c.return_type(signature.id)!.id != boolean_type.id
 }
 
+// updp_has_jsdoc_typeof: a JSDoc comment in the scope of the variable has `typeof name`, which the
+// scope analysis does not see.
+fn (mut c Checker) updp_has_jsdoc_typeof(ctx &UnCtx, v int) !bool {
+	tree := c.scope_tree(ctx.root)
+	name := tree.variables[v].name
+	block := c.updp_scope_block(ctx, tree.variables[v].scope)
+	if block < 0 {
+		return false
+	}
+	comments := ctx.tokens.comments_inside(ctx.t.nodes[block].start, ctx.t.nodes[block].end).filter(it.kind == .block_comment)
+	if comments.len == 0 {
+		return false
+	}
+	reads := jsregexp.js_regex_new(r'\btypeof\s+([\p{ID_Continue}\p{Join_Control}$]+)', 'v')!
+	for comment in comments {
+		value := c.unb_comment_value(comment)
+		if !value.starts_with('*') {
+			continue
+		}
+		units := utf16_units(value)
+		points := jsregexp.utf16_code_points(units)
+		mut from := 0
+		for {
+			found, _, end, slots := reads.exec(units, from)!
+			if !found {
+				break
+			}
+			if points[slots[2]..slots[3]].map(rune(it)).string() == name {
+				return true
+			}
+			from = end
+		}
+	}
+	return false
+}
+
 // updp_can_autofix_binding ports canAutofixBinding.
-fn (mut c Checker) updp_can_autofix_binding(mut ctx UnCtx, definition ScopeDefinition, binding int, expression int, declared_type TypeResponse) !bool {
+fn (mut c Checker) updp_can_autofix_binding(mut ctx UnCtx, v int, binding int, expression int, declared_type TypeResponse) !bool {
 	t := ctx.t
+	definition := c.scope_tree(ctx.root).variables[v].defs[0]
+	// A default can narrow the type `typeof binding` has in JSDoc.
+	if !c.is_typescript_source() && c.updp_has_jsdoc_typeof(ctx, v)! {
+		return false
+	}
 	node := updp_definition_node(t, binding)
 	if definition.kind == .parameter && t.nodes[binding].parent == node {
 		return c.updp_can_autofix_parameter(mut ctx, definition, binding, declared_type)!

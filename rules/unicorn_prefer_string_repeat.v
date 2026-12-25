@@ -4,8 +4,9 @@ import json2
 import math
 import time
 
-// Port of the `unicorn/prefer-string-repeat` rule of eslint-plugin-unicorn 81.0.2, with its option and
-// its suggestion (in a TypeScript file the replacement is never a fix: it widens a literal type).
+// Port of the `unicorn/prefer-string-repeat` rule of eslint-plugin-unicorn 81.0.2, with its option, its
+// suggestion (in TypeScript source: the replacement widens a literal type) and its fix (elsewhere, a
+// .vue or .svelte file whose SourceFile has another ScriptKind).
 
 const untxsr_messages = {
 	'prefer-string-repeat': 'Use `String#repeat()` for repeated whitespace.'
@@ -43,6 +44,7 @@ fn (mut c Checker) lint_unicorn_prefer_string_repeat(root C.vt_node, abs_path st
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
+	needs_type_review := c.is_typescript_source() || c.unc_has_javascript_type_checking(tokens)!
 	for node in 0 .. t.nodes.len {
 		if t.typ(node) !in [.literal, .template_literal] {
 			continue
@@ -69,7 +71,16 @@ fn (mut c Checker) lint_unicorn_prefer_string_repeat(root C.vt_node, abs_path st
 		}
 		mut fixes := c.unb_fix_space_around_keyword(t, tokens, node)
 		fixes << fix_replace_range(t.nodes[node].start, t.nodes[node].end, replacement)
-		_, fix := c.merge_fixes(fixes)!
+		has_fix, fix := c.merge_fixes(fixes)!
+		if !needs_type_review {
+			findings << Finding{
+				stmt:       c.es_tree_position(t, node)
+				message_id: 'prefer-string-repeat'
+				has_fix:    has_fix
+				fix:        fix
+			}
+			continue
+		}
 		findings << Finding{
 			stmt:        c.es_tree_position(t, node)
 			message_id:  'prefer-string-repeat'

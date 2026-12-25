@@ -354,9 +354,14 @@ fn ucedf_has_this_or_super(t &estree.EsTree, node int) bool {
 	return t.children(node).any(ucedf_has_this_or_super(t, it))
 }
 
-// ucedf_options_parameter is the text of the parameter a fix adds (getOptionsParameterText in a
-// TypeScript file).
-const ucedf_options_parameter = 'options?: ErrorOptions'
+// ucedf_options_parameter ports getOptionsParameterText: the text of the parameter a fix adds.
+fn (c &Checker) ucedf_options_parameter(t &estree.EsTree, first int) string {
+	if c.is_typescript_file()
+		|| t.node(ucedf_parameter_identifier(t, first), .type_annotation) != none {
+		return 'options?: ErrorOptions'
+	}
+	return 'options'
+}
 
 // ucedf_can_add_options ports canAddOptionsParameter: neither the constructor nor what is outside it
 // has another `options` its code uses.
@@ -529,7 +534,7 @@ fn (mut c Checker) ucedf_options_problem(root C.vt_node, t &estree.EsTree, token
 		if c.ucedf_can_add_options(root, t, tokens, value) {
 			if super_fix := c.ucedf_super_options_fix(t, tokens, call, message_text) {
 				has_fix, fix := c.merge_fixes([
-					fix_insert_at(t.nodes[first].end, ', ' + ucedf_options_parameter),
+					fix_insert_at(t.nodes[first].end, ', ' + c.ucedf_options_parameter(t, first)),
 					super_fix,
 				]) or { return none }
 				finding = Finding{
@@ -1084,7 +1089,7 @@ fn (mut c Checker) ucedf_message_fix(root C.vt_node, t &estree.EsTree, tokens &S
 		fixes << fix_insert_at(t.nodes[args[0]].end, ', options')
 	}
 	if add_options_parameter {
-		fixes << fix_insert_at(t.nodes[first].end, ', ' + ucedf_options_parameter)
+		fixes << fix_insert_at(t.nodes[first].end, ', ' + c.ucedf_options_parameter(t, first))
 	}
 	replacement := if c.un_needs_semicolon(t, tokens, tokens.before(t.nodes[expression].start,
 		false), none)

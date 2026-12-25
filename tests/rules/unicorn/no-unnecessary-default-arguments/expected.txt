@@ -1,0 +1,201 @@
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:5:5	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:5:26	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:5:50	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:5:63	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:5:81	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:5:99	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:5:132	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:5:149	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:6:7	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:6:21	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:6:78	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:8:12	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:8:121	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:11	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:17	unicorn/no-unnecessary-default-arguments	property	Property `b` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:23	unicorn/no-unnecessary-default-arguments	property	Property `3` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:48	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:54	unicorn/no-unnecessary-default-arguments	property	Property `b` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:73	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:102	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:127	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:259	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:279	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:12:305	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:14:14	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:14:22	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:14:39	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:14:48	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:14:65	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:14:126	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:14:134	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:19:158	unicorn/no-unnecessary-default-arguments	property	Property `e` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:20:165	unicorn/no-unnecessary-default-arguments	property	Property `e` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:20:171	unicorn/no-unnecessary-default-arguments	property	Property `f-g` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:22:144	unicorn/no-unnecessary-default-arguments	property	Property `T` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:23:61	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:24:108	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:25:39	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:25:48	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:26:83	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:27:17	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:27:59	unicorn/no-unnecessary-default-arguments	property	Property `a` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:29:64	unicorn/no-unnecessary-default-arguments	property	Property `one` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:29:86	unicorn/no-unnecessary-default-arguments	property	Property `two` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:29:97	unicorn/no-unnecessary-default-arguments	property	Property `three` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:30:73	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:31:133	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:31:156	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:32:132	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:33:52	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:34:109	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:34:127	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/cases.ts:35:85	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/crlf/cases.ts:6:3	unicorn/no-unnecessary-default-arguments	property	Property `flag` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/crlf/cases.ts:8:2	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/crlf/cases.ts:10:12	unicorn/no-unnecessary-default-arguments	property	Property `flag` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:98:23	unicorn/no-unnecessary-default-arguments	property	Property `flag` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:98:37	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:99:31	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:99:66	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:103:20	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:104:22	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:178:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:179:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:180:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:181:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:182:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:183:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:184:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:185:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:186:13	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:187:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:188:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:189:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:190:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:191:10	unicorn/no-unnecessary-default-arguments	property	Property `1` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:192:10	unicorn/no-unnecessary-default-arguments	property	Property `value` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:193:10	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:194:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:195:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:196:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:197:18	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:198:23	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:199:10	unicorn/no-unnecessary-default-arguments	property	Property `value` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:200:10	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:201:10	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:202:10	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:203:10	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:204:16	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:205:24	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:206:153	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:207:24	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:208:155	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:209:24	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:210:10	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:211:185	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:212:24	unicorn/no-unnecessary-default-arguments	property	Property `dense` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:213:10	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:218:10	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:219:10	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:220:11	unicorn/no-unnecessary-default-arguments	property	Property `value` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:221:98	unicorn/no-unnecessary-default-arguments	property	Property `first` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:221:111	unicorn/no-unnecessary-default-arguments	property	Property `second` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:222:88	unicorn/no-unnecessary-default-arguments	property	Property `one` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:222:110	unicorn/no-unnecessary-default-arguments	property	Property `two` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:223:43	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:224:74	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:225:59	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:226:57	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:227:93	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:228:107	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:229:81	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:230:44	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:231:62	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:232:45	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:233:94	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:234:148	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:235:132	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:236:78	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:236:91	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:237:102	unicorn/no-unnecessary-default-arguments	property	Property `one` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:237:113	unicorn/no-unnecessary-default-arguments	property	Property `two` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:237:126	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:238:13	unicorn/no-unnecessary-default-arguments	property	Property `value` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:239:79	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:240:73	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:241:107	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:242:118	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:243:118	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:244:87	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:245:78	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:246:92	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:247:110	unicorn/no-unnecessary-default-arguments	property	Property `value` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:248:149	unicorn/no-unnecessary-default-arguments	property	Property `value` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:249:61	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:250:143	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:251:150	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:252:107	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:253:108	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:254:141	unicorn/no-unnecessary-default-arguments	property	Property `kind` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:255:112	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:256:85	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:257:63	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:258:63	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:259:63	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:260:61	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:261:63	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:262:63	unicorn/no-unnecessary-default-arguments	property	Property `unit` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:263:101	unicorn/no-unnecessary-default-arguments	property	Property `one` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:263:112	unicorn/no-unnecessary-default-arguments	property	Property `two` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:263:125	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:263:140	unicorn/no-unnecessary-default-arguments	property	Property `one` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:263:151	unicorn/no-unnecessary-default-arguments	property	Property `two` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/imports/cases.ts:263:164	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:5:78	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:6:19	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:8:94	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:9:92	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:10:11	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:11:11	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:16:77	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:19:10	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:20:102	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:21:144	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:22:136	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:23:134	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:27:10	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx-components/cases.tsx:32:10	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mode` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:5:25	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `color` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:5:38	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `size` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:5:47	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `big` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:5:51	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mark` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:5:68	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `required` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:5:81	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `data-x` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:6:25	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `color` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:6:47	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `big` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:6:58	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mark` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:6:85	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `children` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:7:25	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mark` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:7:52	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `color` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:12:38	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `color` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:14:38	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `color` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:14:61	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `size` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:14:79	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `mark` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:17:41	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `gray` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:20:111	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `color` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:23:103	unicorn/no-unnecessary-default-arguments	jsx-prop	Prop `color` matches the component’s destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:25:9	unicorn/no-unnecessary-default-arguments	property	Property `color` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/jsx/cases.tsx:25:24	unicorn/no-unnecessary-default-arguments	property	Property `required` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:3:9	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:3:28	unicorn/no-unnecessary-default-arguments	property	Property `size` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:8:23	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:8:44	unicorn/no-unnecessary-default-arguments	property	Property `size` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:12:17	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:12:34	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:12:62	unicorn/no-unnecessary-default-arguments	property	Property `size` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/svelte/cases.svelte:13:50	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/vue/cases.vue:3:7	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/vue/cases.vue:3:26	unicorn/no-unnecessary-default-arguments	property	Property `size` matches its destructuring default.
+tests/rules/unicorn/no-unnecessary-default-arguments/vue/cases.vue:7:21	unicorn/no-unnecessary-default-arguments	arguments	Omit trailing arguments that match their parameter defaults.
+tests/rules/unicorn/no-unnecessary-default-arguments/vue/cases.vue:7:42	unicorn/no-unnecessary-default-arguments	property	Property `size` matches its destructuring default.

@@ -1,0 +1,1 @@
+[{"blankLine": "always", "prev": [{"selector": "SvelteScriptElement > ExpressionStatement"}, {"selector": "Program > VariableDeclaration"}], "next": ["*"]}, {"blankLine": "always", "prev": ["*"], "next": [{"selector": "SvelteDirective ReturnStatement"}]}]

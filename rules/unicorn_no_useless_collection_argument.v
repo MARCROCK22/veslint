@@ -105,7 +105,9 @@ fn (mut c Checker) unuca_useless_argument(t &estree.EsTree, new_expression int, 
 		node = t.node(iterable, .right)?
 	}
 	// Only the array overload of TypeScript's `WeakSet` constructor accepts nullish values.
-	if node != iterable && (t.string_of(t.node(new_expression, .callee)?, .name) or { '' }) == 'WeakSet' {
+	if node != iterable && (t.string_of(t.node(new_expression, .callee)?, .name) or { '' }) == 'WeakSet'
+		&& (c.is_typescript_source()
+			|| c.unc_has_javascript_type_checking(c.un_tokens(t)) or { true }) {
 		left := t.node(iterable, .left)?
 		if !c.unb_is_target(t, left, UnbTypeOptions{
 			...unb_array_options()
