@@ -583,6 +583,15 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		perfectionist_sort_objects { pf_options(options)! }
 		perfectionist_sort_modules { pf_options(options)! }
 		vue_no_deprecated_html_elements { vndhe_options(options)! }
+		unicorn_class_reference_in_static_methods { uncrs_options(options)! }
+		unicorn_consistent_class_member_order { unccm_options(options)! }
+		unicorn_prefer_smaller_scope { unpss_options(options)! }
+		unicorn_no_top_level_side_effects { untse_options(options)! }
+		unicorn_string_content { untxsc_options(options)! }
+		unicorn_prefer_named_character_references { untxnc_options(options)! }
+		unicorn_number_literal_case { untxnl_options(options)! }
+		unicorn_numeric_separators_style { untxns_options(options)! }
+		unicorn_prefer_string_repeat { untxsr_options(options)! }
 		else { return false }
 	}
 	return true
