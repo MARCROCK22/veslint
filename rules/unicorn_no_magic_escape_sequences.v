@@ -54,10 +54,28 @@ fn (c &Checker) untxme_finding(start int, escape string) Finding {
 	}
 }
 
-// untxme_string_problems ports getStringProblems: each run of numeric escapes of the raw text that
-// starts at `start` in the file.
-fn (c &Checker) untxme_string_problems(start int, raw string, is_constant_initializer bool) []Finding {
+// untxme_is_decoded: the text of the node in the file, without its delimiters (`open` and `close` bytes),
+// is not the one the parser read, whose character references vue-eslint-parser decodes in an expression
+// of the template (its line endings are `\n`). The delimiters may be references too.
+fn (c &Checker) untxme_is_decoded(t &estree.EsTree, node int, open int, close int) bool {
+	if c.vue_wrap_text.snippet == unsafe { nil } {
+		return false
+	}
+	start, end := t.nodes[node].start, t.nodes[node].end
+	text := c.vue_wrap_source(start, end)
+	inner := if text.len >= open + close { text[open..text.len - close] } else { '' }
+	return untext_line_endings(inner) != untext_line_endings(c.src[start + open..end - close])
+}
+
+// untxme_string_problems ports getStringProblems: each run of numeric escapes of the raw text of a string
+// or of a piece of a template, whose closing delimiter has `close` bytes.
+fn (c &Checker) untxme_string_problems(t &estree.EsTree, node int, close int, is_constant_initializer bool) []Finding {
 	mut out := []Finding{}
+	if c.untxme_is_decoded(t, node, 1, close) {
+		return out
+	}
+	start := t.nodes[node].start + 1
+	raw := c.src[start..t.nodes[node].end - close]
 	// The matches of stringEscapePattern: they may cover the whole text.
 	mut covered := 0
 	mut i := 0
@@ -93,6 +111,9 @@ fn (c &Checker) untxme_string_problems(start int, raw string, is_constant_initia
 // needs escaped.
 fn (c &Checker) untxme_jsx_problems(t &estree.EsTree, node int) []Finding {
 	raw := c.un_text(t, node)
+	if c.untxme_is_decoded(t, node, 0, 0) {
+		return []
+	}
 	delimiters := if t.typ(node) == .jsx_text { '<>{}' } else { raw[..1] }
 	mut out := []Finding{}
 	for reference in unc_numeric_character_references(raw) {
@@ -107,13 +128,16 @@ fn (c &Checker) untxme_jsx_problems(t &estree.EsTree, node int) []Finding {
 
 fn (mut c Checker) lint_unicorn_no_magic_escape_sequences(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
-	mut findings := []Finding{}
 	// TypeScript may need literal initializers in a declaration file.
 	if untext_is_declaration_file(abs_path) {
-		return findings
+		return []
 	}
+	mut findings := c.vue_wrap_template(unicorn_no_magic_escape_sequences, abs_path, mut stats)!
 	t := c.es_tree(root, abs_path) or { return findings }
 	for node in 0 .. t.nodes.len {
+		if !t.visits(node) {
+			continue
+		}
 		match t.typ(node) {
 			.jsx_text {
 				stats.checked++
@@ -134,8 +158,8 @@ fn (mut c Checker) lint_unicorn_no_magic_escape_sequences(root C.vt_node, abs_pa
 				}
 				expression := unb_outermost_ts(t, node)
 				if !untxme_should_skip(t, node, expression) {
-					findings << c.untxme_string_problems(t.nodes[node].start + 1, raw[1..raw.len - 1],
-						untxme_is_constant_initializer(t, expression))
+					findings << c.untxme_string_problems(t, node, 1, untxme_is_constant_initializer(t,
+						expression))
 				}
 			}
 			.template_literal {
@@ -147,8 +171,9 @@ fn (mut c Checker) lint_unicorn_no_magic_escape_sequences(root C.vt_node, abs_pa
 				is_constant := (t.list(node, .expressions) or { []int{} }).len == 0
 					&& untxme_is_constant_initializer(t, expression)
 				for quasi in t.list(node, .quasis) or { []int{} } {
-					findings << c.untxme_string_problems(t.nodes[quasi].start + 1, c.unb_template_element_raw(t,
-						quasi), is_constant)
+					tail := t.flag(quasi, .tail) or { false }
+					findings << c.untxme_string_problems(t, quasi, if tail { 1 } else { 2 },
+						is_constant)
 				}
 			}
 			else {}
