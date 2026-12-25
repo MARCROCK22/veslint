@@ -370,6 +370,7 @@ fn others_key(others []string) string {
 			extensions << extension
 		}
 	}
+	parts.sort()
 	extensions.sort()
 	parts << extensions
 	return sha256.hexhash(parts.join('\n'))[..32]
@@ -770,12 +771,8 @@ fn config_lookups(files []string, others []string) string {
 		found[config] = true
 		lines << '${dir}\t${config}'
 	}
-	for file in others {
+	for file in configs.css_apart(files, others) {
 		dir := os.dir(file)
-		if dir in seen || !rules.is_css_path(file) {
-			continue
-		}
-		seen[dir] = true
 		config := configs.closest(dir)
 		if config !in found {
 			found[config] = true

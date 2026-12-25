@@ -23,9 +23,10 @@ import tsgo
 // file as the eslint command does (the closest eslint.config.* from the file's directory up), and
 // the given file is only where `eslint` and typescript-eslint are resolved from. The JSON may have
 // `others` too, the files of the directories that ESLint lints only in a language of their own (CSS,
-// JSON, Markdown…): they are looked at only when the configuration has a language that is not
-// JavaScript's, and the .css files in the language of @eslint/css are then in the result, after the
-// files (css_files.v). A configuration
+// JSON, Markdown…), as one text: they are looked at only when the configuration has a language that is
+// not JavaScript's, and the .css files in the language of @eslint/css are then in the result, after the
+// files (css_files.v). `apart` are the .css files among them whose closest eslint.config.* is not that
+// of any of the files (with `lookup`): only looking at them loads it. A configuration
 // ESLint does not take gives `error`: what the eslint command prints for it (getErrorMessage of
 // bin/eslint.js), which is the text of the message template of the error or, without one, its
 // message (the command prints the stack too).
@@ -43,7 +44,9 @@ const [, cwd, configPath, listPath, mode, inputsPath] = process.argv;
 const writeResult = process.stdout.write.bind(process.stdout);
 console.log = console.info = console.debug = console.error;
 process.stdout.write = process.stderr.write.bind(process.stderr);
-const { files, others = [] } = JSON.parse(fs.readFileSync(listPath, 'utf8'));
+const { files, others: [list] = [], apart = [] } = JSON.parse(fs.readFileSync(listPath, 'utf8'));
+// A project may have thousands of them and no language for them: the text is not even split then.
+const others = () => (list === undefined ? [] : list.split('\\0').sort());
 // With `inputsPath`, what the resolution read is written there for the cache of resolved
 // configurations (config_cache.v): the files read through fs, the modules loaded (in bun,
 // require.cache has the ES modules too) and the environment variables read, with their values.
@@ -474,11 +477,9 @@ for (const file of files) {
   addPart(part);
 }
 // The files of a directory with a language of their own: only when some configuration has a language
-// that is not JavaScript's (or there is no way to know), or, with `lookup`, the .css files under an
-// eslint.config.* that no other file uses, which nothing has loaded yet.
+// that is not JavaScript's (or there is no way to know), or the .css files `apart`, whose
+// configuration nothing has loaded yet.
 const isCss = file => file.toLowerCase().endsWith('.css');
-const used = new Set(mode === 'lookup' ? files.map(file => closestConfig(path.dirname(file))) : []);
-const known = file => mode !== 'lookup' || used.has(closestConfig(path.dirname(file)));
 const searched = files.length === 0 || configArrays.length === 0 || otherLanguages().size > 0;
 const found = [];
 const seenLanguages = new Set();
@@ -488,14 +489,14 @@ const addFound = async file => {
   found.push(file);
   seenLanguages.add(addOther(file, config));
 };
-for (const file of others.filter(file => isCss(file) && (searched || !known(file)))) {
-  used.add(closestConfig(path.dirname(file)));
-  await addFound(file);
-}
+for (const file of searched ? others().filter(isCss) : apart) await addFound(file);
 // Of the files in a language veslint does not have, one of each language is enough to say so.
 const languages = otherLanguages();
 if (languages.size > 0) {
-  for (const file of others.filter(file => !isCss(file) && known(file))) {
+  const looked = [...files, ...(searched ? others().filter(isCss) : apart)];
+  const used = new Set(mode === 'lookup' ? looked.map(file => closestConfig(path.dirname(file))) : []);
+  const known = file => mode !== 'lookup' || used.has(closestConfig(path.dirname(file)));
+  for (const file of others().filter(file => !isCss(file) && known(file))) {
     if ([...languages].every(name => name.endsWith('/css') || seenLanguages.has(name))) break;
     const count = seenLanguages.size;
     await addFound(file);
@@ -1055,7 +1056,11 @@ fn resolve_with_bun_inputs(config_path string, files []string, others []string, 
 		'files': files
 	}
 	if others.len > 0 {
-		request['others'] = others
+		request['others'] = [others.join('\0')]
+		if lookup {
+			mut lookups := FlatConfigs{}
+			request['apart'] = lookups.css_apart(files, others)
+		}
 	}
 	os.write_file(list_path, json2.encode(request)) or {
 		return error('cannot write ${list_path}: ${err.msg()}')
@@ -1149,7 +1154,12 @@ fn loaded_from_resolved(text string, path string, base_dir string, files []strin
 	mut default_project := map[string]bool{}
 	mut unlinted := Unlinted{}
 	mut all := files.map(FilePath{it, os.abs_path(it)})
-	all << others
+	if others.len > 0 && (configs.any(it.css.plugin != '')
+		|| by_path.values().any('language' in it.as_map())) {
+		mut listed := others.clone()
+		listed.sort(a.path < b.path)
+		all << listed
+	}
 	for i, given in all {
 		file, abs := given.path, given.abs
 		item := by_path[abs] or {

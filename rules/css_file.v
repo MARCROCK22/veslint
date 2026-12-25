@@ -15,7 +15,7 @@ pub const css_prefix = 'css/'
 
 // is_css_path: the file has the extension of the language.
 pub fn is_css_path(path string) bool {
-	return path.to_lower().ends_with('.css')
+	return path.len >= 4 && path[path.len - 4] == `.` && path[path.len - 3..].to_lower() == 'css'
 }
 
 // is_css_rule: the rule is one of @eslint/css's.

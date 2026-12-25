@@ -1,6 +1,7 @@
 module main
 
 import os
+import rules
 import tsgo
 
 // Directories on the command line (`veslint .`, `veslint src`): veslint lists the TypeScript, Vue
@@ -27,7 +28,7 @@ const only_typescript = 'veslint only reads TypeScript (.ts, .mts, .cts, .tsx), 
 struct DirectoryFiles {
 mut:
 	files []string // the TypeScript files, sorted
-	// The files that ESLint lints only in another language (other_language_extensions), sorted.
+	// The files that ESLint lints only in another language (other_language_extensions), in no order.
 	others []FilePath
 }
 
@@ -69,7 +70,6 @@ fn directory_files(dir string) DirectoryFiles {
 		}
 	}
 	out.files.sort()
-	out.others.sort(a.path < b.path)
 	return out
 }
 
@@ -167,4 +167,21 @@ fn (mut f FlatConfigs) closest(dir string) string {
 	}
 	f.found[dir] = config
 	return config
+}
+
+// css_apart are the .css files among `others` whose closest configuration is not that of any of
+// `files` (absolute paths), sorted.
+fn (mut f FlatConfigs) css_apart(files []string, others []string) []string {
+	mut found := map[string]bool{}
+	for file in files {
+		found[f.closest(os.dir(file))] = true
+	}
+	mut apart := []string{}
+	for file in others {
+		if rules.is_css_path(file) && f.closest(os.dir(file)) !in found {
+			apart << file
+		}
+	}
+	apart.sort()
+	return apart
 }

@@ -544,6 +544,32 @@ fn test_with_others() {
 	})
 }
 
+// The .css files with a configuration of their own, which no other file of the run brings.
+fn test_flat_configs() {
+	base := os.join_path(os.vtmp_dir(), 'veslint_flat_configs_${os.getpid()}')
+	defer {
+		os.rmdir_all(base) or {}
+	}
+	for dir in ['src/deep', 'theme/dark'] {
+		os.mkdir_all(os.join_path(base, dir))!
+	}
+	own := os.join_path(base, 'eslint.config.mjs')
+	theirs := os.join_path(base, 'theme', 'eslint.config.ts')
+	os.write_file(own, '')!
+	os.write_file(theirs, '')!
+	at := fn [base] (path string) string {
+		return os.join_path(base, path)
+	}
+	mut configs := FlatConfigs{}
+	assert configs.closest(at('src/deep')) == own
+	assert configs.closest(at('src')) == own
+	assert configs.closest(at('theme/dark')) == theirs
+	assert find_flat_config(at('theme/dark'))? == theirs
+	others := ['theme/z.css', 'theme/dark/a.CSS', 'src/b.css', 'theme/c.json'].map(at(it))
+	assert configs.css_apart([at('src/a.ts')], others) == [at('theme/dark/a.CSS'), at('theme/z.css')]
+	assert configs.css_apart([at('src/a.ts'), at('theme/a.ts')], others).len == 0
+}
+
 // The files of other languages of a run: the .css files, and the extensions of the rest.
 fn test_others_key() {
 	assert others_key(['/a/x.json', '/a/y.md']) == others_key(['/a/z.md', '/b/x.json', '/b/y.json'])

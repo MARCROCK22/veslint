@@ -44,7 +44,9 @@ fn json_configuration(root json2.Any, path string, files []string, others []File
 	mut unlinted := Unlinted{}
 	mut all := files.map(FilePath{it, os.abs_path(it)})
 	if json_css_plugin(object) != '' || overrides.any(json_css_plugin(it.config) != '') {
-		all << others.filter(rules.is_css_path(it.path))
+		mut listed := others.filter(rules.is_css_path(it.path))
+		listed.sort(a.path < b.path)
+		all << listed
 	}
 	for position, given in all {
 		file, abs := given.path, given.abs
