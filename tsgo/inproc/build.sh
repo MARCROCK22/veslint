@@ -2,8 +2,9 @@
 # build.sh builds tsgo/inproc/out/libveslint_tsgo.a: TypeScript's API session as a C archive that
 # veslint links (tsgo/inproc.c.v). It compiles the Go module `tsc` of the TypeScript checkout at the
 # commit of the npm package veslint uses, with this directory's files added by `-overlay`
-# (api_inprocess.go, api_fastjson.go and api_rules.go into internal/api, convert.go,
-# convert_kinds.go and convert_checks.go into internal/parser, main.go as cmd/veslint_tsgo) and internal/api/session.go
+# (api_inprocess.go, api_fastjson.go and api_rules.go into internal/api, checker_types.go into
+# internal/checker, program_packages.go into internal/compiler, convert.go, convert_kinds.go and
+# convert_checks.go into internal/parser, main.go as cmd/veslint_tsgo) and internal/api/session.go
 # and internal/parser/parser.go replaced by copies with session.patch and parser.patch applied:
 # the checkout is only read.
 #
@@ -66,6 +67,8 @@ cat > "$out/overlay.json" <<JSON
 "$module/internal/api/veslint_fastjson.go": "$here/api_fastjson.go",
 "$module/internal/api/veslint_rules.go": "$here/api_rules.go",
 "$module/internal/api/session.go": "$out/session.go",
+"$module/internal/checker/veslint_types.go": "$here/checker_types.go",
+"$module/internal/compiler/veslint_packages.go": "$here/program_packages.go",
 "$module/internal/parser/parser.go": "$out/parser.go",
 "$module/internal/parser/veslint_convert.go": "$here/convert.go",
 "$module/internal/parser/veslint_convert_kinds.go": "$here/convert_kinds.go",

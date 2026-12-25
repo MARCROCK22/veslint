@@ -21,7 +21,9 @@ import (
 // work it asks for. The methods `veslint/…` run such a walk here, on the checker of the worker,
 // with the same calls of the checker in the same order as the rule's code in V, which stays the
 // reference (and what veslint runs with `tsc --api` in a process of its own). They are not part
-// of TypeScript's API.
+// of TypeScript's API. The last ones, modifiersTypeOfMappedType and packageName, are not walks:
+// they give what TypeScript 6 has and the API does not, exactly (checker_types.go and
+// program_packages.go); with a process of its own the rules work it out as far as they can.
 
 const veslintMethodPrefix = "veslint/"
 
@@ -46,6 +48,10 @@ func (p *InProcess) veslintRequest(ctx context.Context, worker int, method strin
 		return p.nodesAtRanges(worker, params)
 	case "typesOfType", "typesOfTypeChecked":
 		return p.typesOfType(ctx, worker, params, strings.HasSuffix(method, "Checked"))
+	case "modifiersTypeOfMappedType":
+		return p.modifiersTypeOfMappedType(ctx, worker, params)
+	case "packageName":
+		return p.packageName(params)
 	}
 	return nil, fmt.Errorf("%w: unknown method %s", ErrInvalidRequest, method)
 }
@@ -483,4 +489,56 @@ func (p *InProcess) builtinSymbolLeaf(ctx context.Context, worker int, params []
 		}
 	}
 	return RawBinary(append(out, ']')), nil
+}
+
+// modifiersTypeOfMappedType answers the modifiersType of a mapped type as a TypeResponse, null for
+// a type that is not one.
+func (p *InProcess) modifiersTypeOfMappedType(ctx context.Context, worker int, params []byte) (any, error) {
+	var in veslintTypeParams
+	if err := json.Unmarshal(params, &in); err != nil {
+		return nil, fmt.Errorf("%w: %w", ErrInvalidRequest, err)
+	}
+	setup, err := p.veslintSetup(ctx, worker, in.Snapshot, in.Project)
+	if err != nil {
+		return nil, err
+	}
+	defer setup.done()
+	t, err := setup.resolveTypeHandle(in.Type)
+	if err != nil {
+		return nil, err
+	}
+	modifiers := setup.checker.VeslintModifiersTypeOfMappedType(t)
+	if modifiers == nil {
+		return RawBinary("null"), nil
+	}
+	return setup.sd.newTypeResponse(setup.projectID, modifiers, setup.checker), nil
+}
+
+// packageNameParams: a file of the program.
+type packageNameParams struct {
+	Snapshot SnapshotID         `json:"snapshot"`
+	Project  project.Handle     `json:"project"`
+	File     DocumentIdentifier `json:"file"`
+}
+
+// packageName answers the name TypeScript 6 has for a file of a package
+// (program.sourceFileToPackageName), "" without one.
+func (p *InProcess) packageName(params []byte) (any, error) {
+	var in packageNameParams
+	if err := json.Unmarshal(params, &in); err != nil {
+		return nil, fmt.Errorf("%w: %w", ErrInvalidRequest, err)
+	}
+	sd, err := p.session.getSnapshotData(in.Snapshot)
+	if err != nil {
+		return nil, err
+	}
+	program, err := sd.getProgram(in.Project)
+	if err != nil {
+		return nil, err
+	}
+	name := ""
+	if sourceFile := program.GetSourceFile(in.File.ToFileName(program.BaseDirectory())); sourceFile != nil {
+		name = program.VeslintPackageName(sourceFile.PathKey())
+	}
+	return RawBinary(appendJSONString(nil, name)), nil
 }

@@ -2,21 +2,13 @@ module rules
 
 import tsgo { SymbolResponse, TypeResponse }
 
-// Where a type comes from, to find the declaration of a conditional type.
-//
-// isTypeReadonly looks at the branches of a conditional type as its declaration writes them
-// (`type.root.node` in TypeScript 6), and the tsgo API of 7.0.2 has no `root`
-// (microsoft/TypeScript#64740). TypeScript gives a conditional type its root in getConditionalType
-// (checker.go): the conditional type node the type was asked from or, when a condition is decided,
-// the root of the conditional type in the branch taken, and so on. So the root is one of the
-// conditional type nodes reachable from the type node the type comes from, through the branches of
-// conditional types, the members of unions and intersections, the bodies of the aliases named and
-// the type arguments the type parameters stand for. veslint follows the type from a node it knows
-// (the annotation of the parameter, the alias of the type, the declaration of the property or
-// index signature a type is that of, the element of an array or tuple type) and collects those
-// nodes; a node whose check, extends and branch types cannot become those of the type is not the
-// root. When what is left answers the same, that is the answer; otherwise the declaration is not
-// known and the caller looks at the branches of the type itself, as before.
+// Where a type comes from, to find what an instance of a mapped type maps over (mapped_parts.v)
+// with TypeScript in a process of its own: its API does not give the modifiersType. veslint
+// follows the type from a node it knows (the annotation of the parameter, the alias of the type,
+// the declaration of the property or index signature a type is that of, the element of an array or
+// tuple type) through the branches of conditional types, the members of unions and intersections,
+// the bodies of the aliases named and the type arguments the type parameters stand for, until the
+// declaration of the mapped type. When it cannot be followed, nothing is known.
 
 // TypeSource: a type is that of the type node `node` (a tsgo handle) with its type parameters
 // replaced as the environment `env` says, or a member of that type when it is a union or an
@@ -56,8 +48,8 @@ enum TypeOriginKind {
 	index_value // the type of the index signature `declaration` of `owner`
 }
 
-// TypeOrigin is where a type of the walk comes from. Its sources are only computed when a
-// conditional type asks for them (origin_sources): most types never do.
+// TypeOrigin is where a type of the walk comes from. Its sources are only computed when a mapped
+// type asks for them (origin_sources): most types never do.
 struct TypeOrigin {
 	kind        TypeOriginKind
 	parent      int // the origin of `owner`
@@ -147,7 +139,6 @@ fn (mut state SourceState) new_env(bindings map[int]TypeBinding) int {
 }
 
 enum SourceGoal {
-	roots     // the conditional type nodes
 	elements  // the nodes of the element `position` of the array and tuple types
 	container // the object type literal or mapped type node `container`
 }
@@ -195,9 +186,6 @@ fn (mut c Checker) search_source(source TypeSource, mut search SourceSearch, mut
 		syntax_kind_conditional_type {
 			// The type is this conditional type or, when its condition is decided, what the branch
 			// taken gives.
-			if search.goal == .roots {
-				search.found << TypeSource{tree.node_handle(node), source.env}
-			}
 			for property in ['trueType', 'falseType'] {
 				branch := tree.node_child(node, property)
 				if branch == 0 || !c.search_source(TypeSource{tree.node_handle(branch), source.env}, mut
@@ -570,28 +558,6 @@ fn (mut c Checker) source_type(source TypeSource, mut state SourceState, depth i
 	}
 	declared := c.declared_type_node(source.node)!
 	return if type_is_fixed(declared) { declared } else { TypeResponse{} }
-}
-
-// request_type_nodes asks for the types of the type nodes type_from_type_node does not have yet,
-// in one request (the type at a type node is the one getTypeFromTypeNode gives).
-fn (mut c Checker) request_type_nodes(handles []string) ! {
-	missing := handles.filter(it !in c.type_node_cache && tsgo.handle_index(it) != 0)
-	if missing.len < 2 {
-		return
-	}
-	types := c.client.types_at_locations(c.snapshot, c.project, missing) or {
-		// A node tsgo panics on (7.0.2 did on microsoft/TypeScript#63869): they are asked one by one.
-		if !tsgo.is_panic(err) {
-			return err
-		}
-		return
-	}
-	if types.len != missing.len {
-		return
-	}
-	for i, handle in missing {
-		c.type_node_cache[handle] = types[i]
-	}
 }
 
 // declared_type_node is type_from_type_node for the nodes only this file looks at: the null type

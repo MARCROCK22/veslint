@@ -15,6 +15,13 @@ pub fn (c &Client) in_process() bool {
 	return c.inproc != 0 && !c.no_helpers
 }
 
+// linked tells whether TypeScript runs in this process, whatever VESLINT_TSGO_HELPERS says: the
+// methods that give what TypeScript's API does not have (modifiers_type_of_mapped_type and
+// package_name_of_file) are answered.
+pub fn (c &Client) linked() bool {
+	return c.inproc != 0
+}
+
 // UnboundMethodStep is a check of unbound-method: the property `name` of the type `typ`, of each
 // of its parts (`walk`, checkUnionConstituentsAndReport) or of the type itself.
 pub struct UnboundMethodStep {
@@ -125,5 +132,27 @@ pub fn (mut c Client) builtin_symbol_leaf(snapshot int, project u64, type_id int
 				fast_types)!
 			return 2, c.intern_types(snapshot, mut bases)
 		}
+	}
+}
+
+// modifiers_type_of_mapped_type is the modifiersType of a mapped type (the `T` of its `keyof T`,
+// the unknown type without one); the null type for another type. Only with TypeScript in this
+// process (linked).
+pub fn (mut c Client) modifiers_type_of_mapped_type(snapshot int, project u64, type_id int) !TypeResponse {
+	return c.type_request(snapshot, 'veslint/modifiersTypeOfMappedType', type_params(snapshot,
+		project, type_id))!
+}
+
+// package_name_of_file is program.sourceFileToPackageName of TypeScript 6 for a file of the program:
+// the name of the package it was resolved in and its path there, '' without one. Only with
+// TypeScript in this process (linked).
+pub fn (mut c Client) package_name_of_file(snapshot int, project u64, file string) !string {
+	answer := c.request('veslint/packageName', json2.encode(SourceFileParams{
+		snapshot: snapshot
+		project:  project
+		file:     file
+	}))!
+	return json2.decode[string](answer) or {
+		return error('invalid response from `veslint/packageName`: ${answer}')
 	}
 }
