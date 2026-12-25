@@ -60,5 +60,5 @@ fn (mut c Checker) lint_promise_valid_params(root C.vt_node, abs_path string, mu
 		}
 	}
 	stats.eval_ms += ms(sw.elapsed())
-	return findings
+	return outer_first(findings)
 }

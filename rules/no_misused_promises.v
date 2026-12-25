@@ -502,6 +502,27 @@ fn compare_findings(a &Finding, b &Finding) int {
 	return if key_a < key_b { -1 } else { 1 }
 }
 
+// outer_first are the findings of nodes in the order the traversal enters them: by position and, of two
+// that start together, the one around the other first. Those of one range stay as the rule gave them.
+fn outer_first(findings []Finding) []Finding {
+	if findings.len < 2 {
+		return findings
+	}
+	mut order := []int{len: findings.len, init: index}
+	order.sort_with_compare(fn [findings] (a &int, b &int) int {
+		x := findings[*a].stmt
+		y := findings[*b].stmt
+		if x.start_byte != y.start_byte {
+			return if x.start_byte < y.start_byte { -1 } else { 1 }
+		}
+		if x.end_byte != y.end_byte {
+			return if x.end_byte > y.end_byte { -1 } else { 1 }
+		}
+		return *a - *b
+	})
+	return order.map(findings[it])
+}
+
 // conditional_operands ports the checksConditionals handlers (checkTestConditional and
 // checkConditional): the values used as a condition, without repeating any.
 fn (mut c Checker) conditional_operands(root C.vt_node) []C.vt_node {

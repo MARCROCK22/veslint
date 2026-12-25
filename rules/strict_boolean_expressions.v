@@ -204,7 +204,6 @@ fn (mut c Checker) lint_strict_boolean_expressions(root C.vt_node, abs_path stri
 	for predicate in predicates {
 		findings << c.sbe_check_predicate(predicate, options)!
 	}
-	findings.sort_with_compare(compare_findings)
 	stats.eval_ms += ms(sw.elapsed())
 	stats.checked += state.checks.len + predicates.len
 	return findings

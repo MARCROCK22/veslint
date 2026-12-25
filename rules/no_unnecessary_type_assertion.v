@@ -147,7 +147,7 @@ fn (mut c Checker) lint_no_unnecessary_type_assertion(root C.vt_node, abs_path s
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	stats.checked += non_nulls.len + assertions.len
-	return findings
+	return outer_first(findings)
 }
 
 // nuta_assertion reads `x as T` or `<T>x`.

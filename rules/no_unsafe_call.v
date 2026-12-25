@@ -129,7 +129,7 @@ fn (mut c Checker) lint_no_unsafe_call(root C.vt_node, abs_path string, mut stat
 			}
 		}
 	}
-	findings.sort_with_compare(compare_findings)
+	findings = outer_first(findings)
 	stats.eval_ms += ms(sw.elapsed())
 	stats.checked += calls.len
 	return findings
