@@ -552,6 +552,8 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		stylistic_padded_blocks { spbl_options(options)! }
 		stylistic_padding_line_between_statements { spls_options(options)! }
 		stylistic_wrap_iife { swif_options(options)! }
+		unicorn_dom_node_dataset { udnd_options(options)! }
+		unicorn_prefer_dom_node_html_methods { updnh_options(options)! }
 		else { return false }
 	}
 	return true

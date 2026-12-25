@@ -861,14 +861,18 @@ fn unc_weak_set_options() UnbTypeOptions {
 
 // unc_dom_node_options are the options of isKnownNonDomNode (unb_is_known_non_target).
 fn unc_dom_node_options() UnbTypeOptions {
-	return unb_named_type_options(['CharacterData', 'Document', 'DocumentFragment', 'Element',
-		'HTMLElement', 'Node', 'SVGElement', 'Text'])
+	return UnbTypeOptions{
+		family:            .builtin
+		target_type_names: ['CharacterData', 'Document', 'DocumentFragment', 'Element', 'HTMLElement',
+			'Node', 'SVGElement', 'Text']
+	}
 }
 
 // unc_keyboard_event_options are the options of isKnownNonKeyboardEvent (unb_is_known_non_target).
 fn unc_keyboard_event_options() UnbTypeOptions {
 	return UnbTypeOptions{
-		...unb_named_type_options(['KeyboardEvent', 'React.KeyboardEvent'])
+		family:                .builtin
+		target_type_names:     ['KeyboardEvent', 'React.KeyboardEvent']
 		non_target_type_names: ['Event', 'MouseEvent', 'PointerEvent', 'React.MouseEvent',
 			'React.PointerEvent']
 	}

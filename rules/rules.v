@@ -1171,6 +1171,13 @@ pub const stylistic_padded_blocks = '@stylistic/padded-blocks'
 pub const stylistic_padding_line_between_statements = '@stylistic/padding-line-between-statements'
 pub const stylistic_wrap_iife = '@stylistic/wrap-iife'
 pub const stylistic_wrap_regex = '@stylistic/wrap-regex'
+pub const unicorn_better_dom_traversing = 'unicorn/better-dom-traversing'
+pub const unicorn_dom_node_dataset = 'unicorn/dom-node-dataset'
+pub const unicorn_prefer_dom_node_append = 'unicorn/prefer-dom-node-append'
+pub const unicorn_prefer_dom_node_html_methods = 'unicorn/prefer-dom-node-html-methods'
+pub const unicorn_prefer_dom_node_remove = 'unicorn/prefer-dom-node-remove'
+pub const unicorn_prefer_dom_node_replace_children = 'unicorn/prefer-dom-node-replace-children'
+pub const unicorn_prefer_dom_node_text_content = 'unicorn/prefer-dom-node-text-content'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1539,7 +1546,10 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex]
+	stylistic_wrap_regex, unicorn_better_dom_traversing, unicorn_dom_node_dataset,
+	unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods,
+	unicorn_prefer_dom_node_remove, unicorn_prefer_dom_node_replace_children,
+	unicorn_prefer_dom_node_text_content]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -1865,7 +1875,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	stylistic_newline_per_chained_call, stylistic_no_confusing_arrow, stylistic_no_mixed_operators,
 	stylistic_no_multiple_empty_lines, stylistic_no_tabs, stylistic_operator_linebreak,
 	stylistic_padded_blocks, stylistic_padding_line_between_statements, stylistic_wrap_iife,
-	stylistic_wrap_regex]
+	stylistic_wrap_regex, unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods,
+	unicorn_prefer_dom_node_remove]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3043,6 +3054,13 @@ pub const default_options = {
 	stylistic_padding_line_between_statements:              '[]'
 	stylistic_wrap_iife:                                    '["outside",{"functionPrototypeMethods":false}]'
 	stylistic_wrap_regex:                                   '[]'
+	unicorn_better_dom_traversing:                          '[]'
+	unicorn_dom_node_dataset:                               '[{"preferAttributes":false}]'
+	unicorn_prefer_dom_node_append:                         '[]'
+	unicorn_prefer_dom_node_html_methods:                   '[{"checkGetHTML":true,"checkSetHTML":false}]'
+	unicorn_prefer_dom_node_remove:                         '[]'
+	unicorn_prefer_dom_node_replace_children:               '[]'
+	unicorn_prefer_dom_node_text_content:                   '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -4414,6 +4432,13 @@ pub fn message(rule string, finding Finding) string {
 		stylistic_padding_line_between_statements { spls_messages }
 		stylistic_wrap_iife { swif_messages }
 		stylistic_wrap_regex { swrx_messages }
+		unicorn_better_dom_traversing { ubdt_messages }
+		unicorn_dom_node_dataset { udnd_messages }
+		unicorn_prefer_dom_node_append { updna_messages }
+		unicorn_prefer_dom_node_html_methods { updnh_messages }
+		unicorn_prefer_dom_node_remove { updnr_messages }
+		unicorn_prefer_dom_node_replace_children { updnc_messages }
+		unicorn_prefer_dom_node_text_content { updnt_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -8255,6 +8280,27 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		stylistic_wrap_regex {
 			return c.lint_stylistic_wrap_regex(root, abs_path, mut stats)!
+		}
+		unicorn_better_dom_traversing {
+			return c.lint_unicorn_better_dom_traversing(root, abs_path, mut stats)!
+		}
+		unicorn_dom_node_dataset {
+			return c.lint_unicorn_dom_node_dataset(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_append {
+			return c.lint_unicorn_prefer_dom_node_append(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_html_methods {
+			return c.lint_unicorn_prefer_dom_node_html_methods(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_remove {
+			return c.lint_unicorn_prefer_dom_node_remove(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_replace_children {
+			return c.lint_unicorn_prefer_dom_node_replace_children(root, abs_path, mut stats)!
+		}
+		unicorn_prefer_dom_node_text_content {
+			return c.lint_unicorn_prefer_dom_node_text_content(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
