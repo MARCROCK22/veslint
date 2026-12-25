@@ -137,6 +137,7 @@ fn (mut c Checker) ema_report(t &estree.EsTree, tokens &SourceTokens, node int, 
 		keyword_start, keyword_end, remove_end := c.ema_find_public_keyword(t, tokens, node)
 		findings << Finding{
 			stmt:       c.position_range(keyword_start, keyword_end)
+			text_loc:   true
 			message_id: 'unwantedPublicAccessibility'
 			data:       data
 			has_fix:    true
@@ -170,10 +171,11 @@ fn (mut c Checker) ema_check_parameter_property(t &estree.EsTree, tokens &Source
 		'explicit' {
 			if accessibility == '' {
 				findings << Finding{
-					stmt:        c.tsm_parameter_property_head(t, tokens, node, node_name)
-					message_id:  'missingAccessibility'
-					data:        data
-					suggestions: ema_missing_accessibility_suggestions(t, tokens, node)
+					stmt:         c.tsm_parameter_property_head(t, tokens, node, node_name)
+					text_loc_end: true
+					message_id:   'missingAccessibility'
+					data:         data
+					suggestions:  ema_missing_accessibility_suggestions(t, tokens, node)
 				}
 			}
 		}
@@ -183,6 +185,7 @@ fn (mut c Checker) ema_check_parameter_property(t &estree.EsTree, tokens &Source
 					node)
 				findings << Finding{
 					stmt:       c.position_range(keyword_start, keyword_end)
+					text_loc:   true
 					message_id: 'unwantedPublicAccessibility'
 					data:       data
 					has_fix:    true

@@ -180,7 +180,7 @@ fn (mut c Checker) abs_block_fixes(root C.vt_node, arrow C.vt_node, body C.vt_no
 		&& c.src[second.start..second.end] == '{' && node_kind(second.node) == '{'
 		&& node_kind(node_parent(second.node) or { second.node }) == 'object' {
 		object := node_parent(second.node) or { return []Fix{} }
-		if !es_has_line_break(c.src[first.start..second.start]) {
+		if !c.parser_breaks_line(c.src[first.start..second.start]) {
 			fixes << fix_replace_range(first.start, first.end, '{return ')
 		} else {
 			fixes << fix_replace_range(first.start, first.end, '{')

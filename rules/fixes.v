@@ -108,16 +108,24 @@ fn merge_fixes_in(src string, fixes []Fix) !(bool, Fix) {
 		if fix.start < last {
 			return error('fix objects must not be overlapped in a report')
 		}
-		text << src[last..fix.start].bytes()
+		text << fix_slice(src, start, last, fix.start).bytes()
 		text << fix.text.bytes()
 		last = fix.end
 	}
-	text << src[last..if end > src.len { src.len } else { end }].bytes()
+	text << fix_slice(src, start, last, end).bytes()
 	return true, Fix{
 		start: start
 		end:   end
 		text:  text.bytestr()
 	}
+}
+
+// fix_slice is `text.slice(Math.max(start, last), end)`: nothing when a fix ends before it starts, which a
+// rule may give in a .vue file (Checker.parser_line_start).
+fn fix_slice(src string, start int, last int, end int) string {
+	from := if last > start { last } else { start }
+	to := if end > src.len { src.len } else { end }
+	return if from < to { src[from..to] } else { '' }
 }
 
 // apply_fixes ports ESLint's SourceCodeFixer.applyFixes: the source with the fixes of the findings

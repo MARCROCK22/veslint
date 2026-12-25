@@ -555,7 +555,7 @@ fn (mut c Checker) vue_wrap_cached(snippet int, top C.vt_node) VueWrapCached {
 		return cached
 	}
 	s := &c.vue.doc.snippets[snippet]
-	es := estree.convert_with(top, s.code, s.tsx, estree.Options{
+	mut es := estree.convert_with(top, s.code, s.tsx, estree.Options{
 		module:       true
 		regexp_valid: fn (pattern string, flags string) bool {
 			return jsregexp.regexp_new(estree.utf16_units(pattern), flags) != none
@@ -563,6 +563,10 @@ fn (mut c Checker) vue_wrap_cached(snippet int, top C.vt_node) VueWrapCached {
 	}) or {
 		c.vue.wrap_cache[snippet] = VueWrapCached{}
 		return VueWrapCached{}
+	}
+	if c.vue.shifted {
+		es.text_lines = es.line_starts
+		es.line_starts, es.line_units = estree.line_feed_index(s.code)
 	}
 	tokens, code := vue_wrap_tokens(c.vue.doc, s, top)
 	cached := VueWrapCached{
@@ -676,7 +680,9 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 		c.file_code_paths_built = false
 		c.file_scopes = unsafe { nil }
 		c.file_unb = UnbFile{}
-		c.vue = VueView{}
+		c.vue = VueView{
+			line_feeds: saved.vue.line_feeds
+		}
 		c.vue_wrap_core = core
 		c.vue_wrap_roots = roots
 		c.vue_wrap_text = VueWrapText{

@@ -46,7 +46,7 @@ fn (mut c Checker) nnnn_remove_new_fixes(root C.vt_node, call C.vt_node, id C.vt
 	new_token := tokens.after(start, false) or { return []Fix{} }
 	next := tokens.after(new_token.end, true) or { return []Fix{} }
 	if next.kind in [.block_comment, .line_comment]
-		&& es_has_line_break(c.src[new_token.end..node_start(id)]) {
+		&& c.parser_breaks_line(c.src[new_token.end..node_start(id)]) {
 		return []Fix{}
 	}
 	semicolon := c.es_is_parenthesised(id) && is_start_of_expression_statement(call)

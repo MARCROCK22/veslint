@@ -108,6 +108,7 @@ fn (mut c Checker) lint_core_no_unused_vars(root C.vt_node, abs_path string, mut
 			for start, end in c.tsnr_global_comment_locations(root, variable.name) {
 				findings << Finding{
 					stmt:       c.position_range(start, end)
+					text_loc:   true
 					message_id: 'unusedVar'
 					data:       x.state.nuv_message_data(v, 'defined')
 				}

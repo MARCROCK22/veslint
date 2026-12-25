@@ -160,13 +160,9 @@ fn (mut c Checker) unus_conditional_push_spread(mut ctx UnCtx, conditional int) 
 	}
 	start := t.nodes[statement].start
 	end := t.nodes[statement].end
-	mut line_end := end
-	for line_end < c.src.len && !un_is_line_break_at(c.src, line_end) {
-		line_end++
-	}
-	indent := c.src[un_line_start(c.src, start)..start]
+	indent := c.parser_line_before(start)
 	// Splitting the call across lines can change which code comments and directives apply to.
-	if js_trim(indent) != '' || js_trim(c.src[end..line_end]) != ''
+	if js_trim(indent) != '' || js_trim(c.parser_line_after(end)) != ''
 		|| tokens.comments_before(start).len > 0 || tokens.comments_inside(start, end).len > 0 {
 		return finding
 	}

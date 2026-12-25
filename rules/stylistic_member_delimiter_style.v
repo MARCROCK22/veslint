@@ -168,7 +168,11 @@ fn (c &Checker) smds_check_last_token(t &estree.EsTree, tokens &SourceTokens, me
 		return
 	}
 	// makeFixFunction.
-	line_length := smds_line_length(t, last_token.start)
+	line_length := if c.is_vue() {
+		utf16_length_of(c.parser_line_text(last_token.start))
+	} else {
+		smds_line_length(t, last_token.start)
+	}
 	_, start_column := t.line_column(last_token.start)
 	is_last_token_end_of_line := start_column == line_length - 1
 	mut is_comments_end_of_line := false

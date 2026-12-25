@@ -1345,6 +1345,7 @@ fn (mut c Checker) poc_report(logical PocLogical, chain []PocOperand, has_last b
 	fix := c.poc_fix(logical.node, start, end, new_code)
 	finding := Finding{
 		stmt:       c.position_range(start, end)
+		text_loc:   true
 		message_id: 'preferOptionalChain'
 	}
 	if use_suggestion {

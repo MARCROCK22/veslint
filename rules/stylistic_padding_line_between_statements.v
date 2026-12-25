@@ -557,13 +557,14 @@ fn (x &SplsCtx) report(node int, message_id string, fix ?Fix) Finding {
 	if !single_line {
 		end, _ = sntr_line_end(x.c.src, n.start)
 	}
-	return Finding{
+	finding := Finding{
 		stmt:         x.c.position_range(n.start, end)
 		message_id:   message_id
 		text_loc_end: !single_line
 		has_fix:      fix != none
 		fix:          fix or { Fix{} }
 	}
+	return if single_line { finding } else { x.c.ends_with_parser_line(finding, n.start) }
 }
 
 // verify_never ports verifyForNever.

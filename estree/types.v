@@ -66,6 +66,9 @@ pub mut:
 	src         string
 	line_starts []int
 	line_units  []int
+	// text_lines are the starts of the lines of ESLint's `sourceCode.lines` when they are not those of the
+	// locations (line_starts): in a .vue file with a line that does not end at a line feed. Empty in any other.
+	text_lines []int
 	// visit, when not empty, are the nodes a rule's listeners get (by index): the others are
 	// still in the tree, but a traversal (steps) does not stop at them. A rule of ESLint run on the
 	// expressions of a Vue template gets only the nodes vue-eslint-parser's traversal visits, and
