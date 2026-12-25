@@ -1,0 +1,1 @@
+[{"allowWarningComments": false, "ignore": ["ISSUE-\\d+", {"regexp": "todo keep", "flags": "i"}]}]

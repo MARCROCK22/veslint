@@ -3,11 +3,16 @@ name: Lab
 # The commands of tools/lab.sh, in a machine with everything the tests compare veslint with: ESLint
 # and its plugins, their sources and their tests (tests/oracles/setup.sh all). A push to labs/<name>
 # runs the commands in the message of its last commit (tools/lab/run.sh), and the files they change
-# go back in the artifact `lab`. On main it only fills the caches, which every branch reads.
+# go back in the artifact `lab`. On main it only fills the caches, which every branch reads: its own,
+# or with `gh workflow run lab.yml -f ref=labs/<name>` those of a branch with other versions.
 on:
   push:
     branches: ['labs/**']
   workflow_dispatch:
+    inputs:
+      ref:
+        description: The branch to fill the caches for, before it is merged (main's caches are the ones every branch reads)
+        required: false
 
 permissions:
   contents: read
@@ -25,6 +30,8 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - uses: ./.github/actions/toolchain
         with:
           cache: 'true'
