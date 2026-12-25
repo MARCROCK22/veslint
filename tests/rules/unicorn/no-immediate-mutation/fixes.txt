@@ -43,3 +43,6 @@ tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:9:3	unicorn/no-imm
 tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:11:3	unicorn/no-immediate-mutation	initialization	Combine this initialization with the preceding declaration.	fix	194	232	\n  let later: number[] = [3];	end	11	14
 tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:12:3	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.	fix	230	249	, 4];	end	12	13
 tests/rules/unicorn/no-immediate-mutation/svelte/cases.svelte:15:45	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.	fix	317	334	, 2]; 	end	15	55
+tests/rules/unicorn/no-immediate-mutation/vue-lines/cases.vue:5:1	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.	fix	172	188	, 3];\n	end	5	10
+tests/rules/unicorn/no-immediate-mutation/vue-lines/cases.vue:6:1	unicorn/no-immediate-mutation	error	Immediate mutation on array is not allowed.	fix	204	225	0, 1];\n	end	6	14
+tests/rules/unicorn/no-immediate-mutation/vue-lines/cases.vue:7:34	unicorn/no-immediate-mutation	error	Immediate mutation on `Map` is not allowed.	fix	253	273	, [3, 4]]);   	end	7	41
