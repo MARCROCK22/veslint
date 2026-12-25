@@ -168,9 +168,11 @@ fn (mut c Checker) svelte_es_tree(top C.vt_node) {
 		return
 	}
 	// A template expression's parent is its Svelte node for ESLint, not the wrapper's statement:
-	// a node of a placeholder type (named in `foreign`) the traversal never reaches.
+	// a node of a placeholder type (named in `foreign`) the traversal never reaches. So is it in a
+	// block of the template (`{#if}`, `{#each}`…).
 	doc := c.svelte.doc
-	for st in tree.list(tree.root, .body) or { []int{} } {
+	count := tree.nodes.len
+	for st in 0 .. count {
 		if tree.nodes[st].typ != .expression_statement || tree.nodes[st].start < doc.lint_start
 			|| doc.lint_to_file(tree.nodes[st].start, false) >= 0 {
 			continue
@@ -188,7 +190,7 @@ fn (mut c Checker) svelte_es_tree(top C.vt_node) {
 		tree.foreign[parent] = doc.nodes[target].typ.type_name()
 	}
 	c.svelte_extend_last_statement(mut tree)
-	c.svelte_statement_parents(mut tree)
+	tree.statement_owners = c.svelte_statement_owners(tree)
 	c.file_es = tree
 	c.file_es_state = .built
 }
