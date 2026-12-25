@@ -204,7 +204,13 @@ fn get_prop(t &estree.EsTree, obj JVal, key string) JVal {
 		}
 		.position {
 			n := t.nodes[obj.idx]
-			line, column := t.line_column(if obj.aux == 0 { n.start } else { n.end })
+			mut offset := if obj.aux == 0 { n.start } else { n.end }
+			if t.locs.len > 0 {
+				if loc := t.locs[obj.idx] {
+					offset = loc[obj.aux]
+				}
+			}
+			line, column := t.line_column(offset)
 			return match key {
 				'line' {
 					num_value(line)
@@ -357,6 +363,17 @@ fn node_prop(t &estree.EsTree, i int, key string) JVal {
 	n := t.nodes[i]
 	if t.css {
 		return uncss_node_prop(t, i, key)
+	}
+	if t.foreign.len > 0 && key in ['type', 'parent', 'range', 'loc'] {
+		// An object that is no node has not all of them.
+		has := match key {
+			'type' { t.type_name(i) != '' }
+			'parent' { n.parent != estree.no_parent }
+			else { n.start >= 0 }
+		}
+		if !has {
+			return undefined_value
+		}
 	}
 	match key {
 		'type' {
@@ -613,7 +630,7 @@ fn js_string(t &estree.EsTree, v JVal) string {
 		.list {
 			mut parts := []string{}
 			for item in t.lists[v.idx] {
-				parts << if item < 0 { '' } else { '[object Object]' }
+				parts << if item < 0 { '' } else { js_string(t, node_value(item)) }
 			}
 			parts.join(',')
 		}
@@ -630,6 +647,15 @@ fn js_string(t &estree.EsTree, v JVal) string {
 		}
 		.function {
 			'function ${v.s}() { [native code] }'
+		}
+		.node {
+			mut text := '[object Object]'
+			for p in t.foreign_props_of(v.idx) {
+				if p.name == '' {
+					text = p.prop.str
+				}
+			}
+			text
 		}
 		else {
 			'[object Object]'

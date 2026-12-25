@@ -907,9 +907,9 @@ fn vue_wrap_of(rule string) VueWrap {
 			}
 		}
 		vue_no_restricted_syntax {
+			// It has an implementation of its own (vue_selectors.v).
 			VueWrap{
-				base:           no_restricted_syntax
-				apply_document: true
+				base: no_restricted_syntax
 			}
 		}
 		vue_no_useless_concat {
