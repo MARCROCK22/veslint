@@ -1,0 +1,9 @@
+issue a.css a.ts
+languages a.css ignored/c.css d.min.css theme/b.css
+nested a.ts b.css
+options plain.css tailwind.css
+issue . a.ts a.ts
+languages theme a.css
+languages . theme
+languages theme/b.css theme
+options more plain.css

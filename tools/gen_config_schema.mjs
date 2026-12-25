@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { portedRules, seyfertPlugin, unicornPlugin, stylisticPlugin, perfectionistPlugin, marcrockPlugin, promisePlugin, regexpPlugin, vuePlugin, sveltePlugin, eslintCommentsPlugin, pluginOf, jsonInfinity } from './rule_schema_support.mjs';
+import { portedRules, seyfertPlugin, unicornPlugin, stylisticPlugin, perfectionistPlugin, marcrockPlugin, promisePlugin, regexpPlugin, vuePlugin, sveltePlugin, cssPlugin, eslintCommentsPlugin, pluginOf, jsonInfinity } from './rule_schema_support.mjs';
 import { importX } from '../tests/rules/import_x_plugin.mjs';
 import { reactPlugins } from '../tests/rules/react_plugins.mjs';
 
@@ -18,7 +18,7 @@ const modules = path.join(root, 'build/eval/spider-byte/node_modules');
 const require = createRequire(path.join(root, 'build/eval/spider-byte/package.json'));
 const { builtinRules } = require('eslint/use-at-your-own-risk');
 const { Config } = require(path.join(modules, 'eslint/lib/config/config.js'));
-const plugins = { '': { rules: Object.fromEntries(builtinRules) }, '@typescript-eslint': require('@typescript-eslint/eslint-plugin'), seyfert: seyfertPlugin(root), unicorn: unicornPlugin(root), '@stylistic': stylisticPlugin(root), perfectionist: await perfectionistPlugin(root), marcrock: await marcrockPlugin(root), promise: promisePlugin(root), regexp: regexpPlugin(root), vue: vuePlugin(root), svelte: sveltePlugin(root), '@eslint-community/eslint-comments': eslintCommentsPlugin(root), 'import-x': importX, ...reactPlugins };
+const plugins = { '': { rules: Object.fromEntries(builtinRules) }, '@typescript-eslint': require('@typescript-eslint/eslint-plugin'), seyfert: seyfertPlugin(root), unicorn: unicornPlugin(root), '@stylistic': stylisticPlugin(root), perfectionist: await perfectionistPlugin(root), marcrock: await marcrockPlugin(root), promise: promisePlugin(root), regexp: regexpPlugin(root), vue: vuePlugin(root), svelte: sveltePlugin(root), css: await cssPlugin(root), '@eslint-community/eslint-comments': eslintCommentsPlugin(root), 'import-x': importX, ...reactPlugins };
 
 const severity = { $ref: '#/definitions/severity' };
 
@@ -88,6 +88,28 @@ function afterSeverity(schema, resolve) {
   return out;
 }
 
+// smallBaseline is the schema of css/use-baseline without what repeats in it, and without the current
+// year, the highest `available`: most properties take the same values, the keywords of all of them.
+function smallBaseline(schema) {
+  const { maximum, ...year } = schema.items[0].properties.available.anyOf[1];
+  const { allowPropertyValues, ...rest } = schema.items[0].properties;
+  const lists = Object.entries(allowPropertyValues.properties);
+  const keywords = lists.map(([, list]) => list).reduce((a, b) => (a.items.enum.length <= b.items.enum.length ? a : b));
+  const values = Object.fromEntries(lists.map(([property, list]) =>
+    [property, JSON.stringify(list) === JSON.stringify(keywords) ? { $ref: '#/definitions/keywords' } : list]));
+  return {
+    ...schema,
+    items: [{ $ref: '#/definitions/options' }],
+    definitions: {
+      keywords,
+      options: {
+        ...schema.items[0],
+        properties: { ...rest, available: { anyOf: [rest.available.anyOf[0], year] }, allowPropertyValues: { ...allowPropertyValues, properties: values } },
+      },
+    },
+  };
+}
+
 const definitions = {
   severity: { description: 'Off ("off", 0), a warning ("warn", 1) or an error ("error", 2).', enum: ['off', 'warn', 'error', 0, 1, 2] },
   off: { anyOf: [{ enum: ['off', 0] }, { type: 'array', items: [{ enum: ['off', 0] }], minItems: 1 }] },
@@ -97,6 +119,7 @@ for (const id of portedRules(root)) {
   const [, owner, name] = pluginOf(id, plugins);
   const rule = owner.rules[name];
   let options = withDefaultsInIf(asDraft7(Config.getRuleOptionsSchema(rule) ?? {}));
+  if (id === 'css/use-baseline') options = smallBaseline(options);
   if (JSON.stringify(options).includes('"$ref":')) {
     // The schema of the options stays whole, for its references.
     const key = id.replace(/[^\w-]+/g, '-').replace(/^-/, '');
@@ -146,6 +169,7 @@ const rulesSection = {
 };
 // The sections that are for every file and for those of an element of `overrides`.
 const sections = {
+  language: { type: 'string', description: 'The language of the files, `css/css` for .css files. A configuration that turns on a rule of @eslint/css (`css/...`) needs none: those rules are for the .css files and the others for the rest.' },
   languageOptions: {
     type: 'object',
     properties: {
@@ -153,6 +177,8 @@ const sections = {
       sourceType: { enum: ['module', 'script', 'commonjs'] },
       globals: { description: 'The global variables: whether each one can be written.', type: 'object', additionalProperties: { enum: [true, false, 'true', 'false', 'writable', 'writeable', 'readonly', 'readable', 'off', null] } },
       parserOptions,
+      tolerant: { type: 'boolean', description: 'For .css files: a syntax error the parser recovers from is not reported.' },
+      customSyntax: { type: 'object', description: 'For .css files: what @eslint/css adds to the syntax of CSS (properties, types, at-rules, units), as data.' },
     },
   },
   linterOptions: {
@@ -194,7 +220,6 @@ const schema = {
     ...sections,
     // What else the output of `eslint --print-config` has.
     plugins: { ...strings, description: 'The plugins of the configuration, as `eslint --print-config` lists them.' },
-    language: { type: 'string' },
     processor: {},
   },
   additionalProperties: false,

@@ -1,0 +1,23 @@
+/* rule config comments */
+/* eslint css/no-duplicate-selectors: error */
+.foo .bar {}
+
+/* eslint-disable css/no-duplicate-selectors -- ok here */
+/* eslint-enable */
+
+/* invalid rule config comments */
+/* eslint css/no-duplicate-selectors: [error */
+/*eslint css/no-duplicate-selectors: [1, { allow: ["foo"] ]*/
+
+/* eslint-disable-next-line css/no-duplicate-selectors */
+
+/* eslint-disable-line css/no-duplicate-selectors -- ok here */
+
+/* invalid disable directives */
+/* eslint-disable-line css/no-duplicate-selectors
+*/
+
+/* not disable directives */
+/*eslint-disable-*/
+
+/* eslint css/no-empty: [1] */

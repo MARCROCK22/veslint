@@ -2,11 +2,12 @@ module rules
 
 import strings
 
-// Port of decodeHTMLAttribute of the `entities` package 8.1.0 (decodeWithTrie of src/decode.ts,
-// not strict, in an attribute), which eslint-plugin-unicorn imports: the character references
-// of an HTML attribute value decoded. A named reference is the longest name of html_entities
-// followed by `;`, or of html_legacy_entities without it; one without `;` followed by `=` or an
-// ASCII letter or digit stays as it is. A numeric reference (`&#65`, `&#x41;`) is always decoded.
+// Port of decodeHTMLAttribute and decodeHTML of the `entities` package 8.1.0 (decodeWithTrie of
+// src/decode.ts, not strict), which eslint-plugin-unicorn imports: the character references of an
+// HTML attribute value or of a text decoded. A named reference is the longest name of html_entities
+// followed by `;`, or of html_legacy_entities without it; in an attribute, one without `;` followed
+// by `=` or an ASCII letter or digit stays as it is. A numeric reference (`&#65`, `&#x41;`) is
+// always decoded.
 // tools/gen_html_entities.mjs checks it (tests/html_attribute_cases.json).
 
 // html_c1 are the characters of the numeric references 0x80 to 0x9F (0: the code point itself).
@@ -100,6 +101,15 @@ fn html_named_reference(input string, start int) (int, string) {
 
 // html_decode_attribute ports decodeHTMLAttribute.
 fn html_decode_attribute(input string) string {
+	return html_decode(input, true)
+}
+
+// html_decode_text ports decodeHTML.
+fn html_decode_text(input string) string {
+	return html_decode(input, false)
+}
+
+fn html_decode(input string, attribute bool) string {
 	mut offset := input.index_u8(`&`)
 	if offset < 0 {
 		return input
@@ -116,7 +126,7 @@ fn html_decode_attribute(input string) string {
 		} else if html_is_alpha(first) {
 			consumed, value = html_named_reference(input, entity_start)
 		}
-		if consumed == 0 || (first != `#` && input[entity_start + consumed - 1] != `;`
+		if consumed == 0 || (attribute && first != `#` && input[entity_start + consumed - 1] != `;`
 			&& entity_start + consumed < input.len
 			&& (input[entity_start + consumed] == `=`
 				|| html_is_alphanumeric(input[entity_start + consumed]))) {

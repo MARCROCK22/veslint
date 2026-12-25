@@ -1,0 +1,8 @@
+a.css:1:16	styles/no-important	unexpectedImportant	Unexpected !important flag found.	suggestion	removeImportant	Remove !important flag.	14	25		end	1	26
+a.css:4:3	styles/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	89	94		end	4	6
+a.css:5:1	css/no-empty-blocks	error	Definition for rule 'css/no-empty-blocks' was not found.	end	5	92
+a.css:5:1	styles/nope	error	Definition for rule 'styles/nope' was not found.	end	5	92
+a.css:6:1	css/no-empty-blocks	error	Definition for rule 'css/no-empty-blocks' was not found.	end	6	51
+a.css:7:3	styles/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	238	243		end	7	6
+nested/f.css:1:3	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	0	5		end	1	6
+theme/b.css:1:39	styles/relative-font-units	allowedFontUnits	Use only allowed relative units for 'font-size' - em.	end	1	43

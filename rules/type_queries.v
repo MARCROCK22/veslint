@@ -534,15 +534,18 @@ fn (mut c Checker) resolve_new(spans []Span, abs_path string, mut stats Stats) !
 		for s in variants[starts[g]..starts[g + 1]] {
 			node := found_nodes[i]
 			i++
+			// The `import.defer` of `import.defer(…)`, an `import` as the one of `import(…)` for the
+			// grammar and for ESTree: TypeScript has no type nor symbol for it, and panics when asked.
+			deferred := node.kind == syntax_kind_meta_property && node_kind(s.first) == 'import'
 			// A wrapper of a .svelte file's lint code is no node of ESLint's: it has nothing to
 			// analyze.
-			optional = optional && (s.optional || c.svelte_wrapper_node(s.first))
+			optional = optional && (s.optional || deferred || c.svelte_wrapper_node(s.first))
 			if found {
 				continue
 			}
 			// The kind of the node found is the span's when it has one, else the innermost node's
 			// with the range.
-			if node.index == 0 {
+			if node.index == 0 || deferred {
 				continue
 			}
 			c.nodes.set_node(key, node.index, node.kind)
@@ -761,6 +764,7 @@ fn (mut c Checker) contextual_type(n C.vt_node) !TypeResponse {
 // decorator and the opening of a JSX element. tsgo panics on a node of another kind.
 const resolvable_kinds = [u32(171), 214, 215, 216, 286, 287]
 const syntax_kind_import_type = u32(206)
+const syntax_kind_meta_property = u32(237)
 
 // resolved_signature ports checker.getResolvedSignature for a call of the file: asked once,
 // whichever rules ask. Without a tsgo node for the call, a signature with id 0. The same when

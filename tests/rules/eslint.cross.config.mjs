@@ -17,6 +17,8 @@ import './svelte/typescript6.mjs';
 import { importX } from './import_x_plugin.mjs';
 // eslint-plugin-react, eslint-plugin-react-hooks and eslint-plugin-jsx-a11y (build/upstream/react-plugins).
 import { reactPlugins } from './react_plugins.mjs';
+// @eslint/css 2.0.1 (build/upstream/css-deps).
+import css from '../../build/upstream/css-deps/node_modules/@eslint/css/dist/index.js';
 
 const { plugin: seyfert } = createRequire(import.meta.url)(
   '../../build/upstream/seyfert/node_modules/@slipher/eslint-plugin',
@@ -37,12 +39,16 @@ const root = import.meta.dirname;
 // of the packages in a node_modules do not count.
 // The options of the rules whose schema needs some (tests/rules/required_options.json).
 const required = JSON.parse(fs.readFileSync(path.join(root, 'required_options.json'), 'utf8'));
-const ported = fs
+const isCss = rule => rule.startsWith('css/');
+const all = fs
   .readdirSync(root, { recursive: true })
   .filter(file => path.basename(file) === 'expected.txt' && !file.split(path.sep).includes('node_modules'))
   .map(file => path.dirname(file))
   .sort();
+// The rules of @eslint/css are for the language css/css alone, and the others for JavaScript's.
+const ported = all.filter(rule => !isCss(rule));
 export default [
+  { files: ['**/cases.css'], plugins: { css }, language: 'css/css', rules: Object.fromEntries(all.filter(isCss).map(rule => [rule, 'error'])) },
   {
     files: ['**/cases.ts', '**/cases.tsx'],
     languageOptions: {

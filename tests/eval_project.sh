@@ -188,7 +188,8 @@ CFG
 python3 -I - "$OUT/$NAME.rules.json" tests/rules << 'PY'
 import json, os, sys
 # The directory of a rule is the one with an expected.txt, and its path is the rule's id.
-rules = sorted(os.path.relpath(d, sys.argv[2]) for d, _, files in os.walk(sys.argv[2]) if 'expected.txt' in files)
+rules = sorted(os.path.relpath(d, sys.argv[2]) for d, _, files in os.walk(sys.argv[2]) if 'expected.txt' in files
+               and not os.path.relpath(d, sys.argv[2]).startswith('css/'))
 json.dump({"rules": {rule: "error" for rule in rules}}, open(sys.argv[1], "w"))
 print(f"rules: {len(rules)}")
 PY

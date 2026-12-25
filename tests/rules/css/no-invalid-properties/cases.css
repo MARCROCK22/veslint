@@ -1,0 +1,31 @@
+:root { --a: red; --b: 1px; --c: var(--a); --d: var(--missing); --list: 1px solid; }
+a { color: red; colr: red; COLOR: RED; -webkit-foo: 1; -moz-appearance: none; }
+a { color: foo; width: 10; width: 10px 20px; height: calc(1px + 2em); margin: 1px 2px 3px 4px 5px; }
+a { color: var(--a); color: var(--b); color: var(--c); width: var(--b); width: var(--a); }
+a { color: var(--undefined); color: var(--undefined, red); color: var(--undefined, 1px); }
+a { border: 1px solid var(--a); border: var(--b) solid var(--a); border: var(--list) var(--a); }
+a { border: 1px var(--nope) red; border: var(--nope, 1px) solid red; }
+a { color: inherit; width: initial; color: revert-layer; color: initial red; }
+a { display: grid; display: gird; grid-template-columns: [a] 1fr repeat(2, minmax(0, 1fr)); }
+a { transform: translate(1px, 2px) rotate(10deg); transform: translate(red); }
+a { background: url(x.png) no-repeat center / cover, linear-gradient(red, blue); background: 1px red blue; }
+a { font: 12px/1.5 "Helvetica Neue", sans-serif; font: bold; font-family: a b, c; }
+a { *zoom: 1; _height: 1px; $x: 1; }
+a { transition: opacity .3s ease-in-out, color 1s; transition: opacity 3px; }
+a { width: attr(data-x px); width: env(safe-area-inset-top); width: min(1px, 2vw); width: max(red); }
+a { content: "a" counter(x) attr(title); quotes: "«" "»"; }
+@media print { a { colour: red; & b { widht: 1px; } } }
+@font-face { font-family: x; foo: bar; }
+@keyframes k { from { opacity: 0; opacitty: 1; } }
+@supports (foo: bar) { a { foo: bar } }
+/* 😀 */ a { content: "😀"; colr: "😀"; color: 😀; }
+a { color: var(--a) !important; color: red blue !important; }
+a {
+	margin:
+		var(--b)
+		var(--a)
+		1px;
+}
+b { --local: 2px; width: var(--local); }
+a { width: var(--local); width: var( --b ); width: var(--b,); width: var(--b, var(--a)); }
+a { color: ; }

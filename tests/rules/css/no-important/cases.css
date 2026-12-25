@@ -1,0 +1,23 @@
+/* A flag, with the ways to write it. */
+a { color: red !important; }
+a { color: red!important }
+a { color: red ! important; }
+a { color: red !/* why */important; }
+a { color: red /* !important */ !important; }
+a { color: red /* !important */; }
+a { color: red !IMPORTANT; }
+a { color: red !im\portant; }
+a { color: red
+	!important
+	; }
+@media (min-width: 1px) { a { color: red !important; & b { margin: 0 !important; } } }
+:root { --x: red !important; --y: {a:b} !important; --empty: !important; }
+@supports (color: red !important) { a { color: red; } }
+@font-face { src: url(a.woff) !important; }
+@keyframes k { from { color: red !important; } }
+/* 😀 */ a { content: "😀 !important" !important; } b { color: blue !important; }
+a { color: "!important"; background: url(!important.png); }
+/* eslint-disable-next-line css/no-important -- wanted here */
+a { color: red !important; }
+a { color: red !important; } /* eslint-disable-line css/no-important */
+/* eslint css/no-important: "error" */
