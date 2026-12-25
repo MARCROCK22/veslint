@@ -1,3 +1,33 @@
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:6:8	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	141	147	 a&&b	end	6	9
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:6:22	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	155	158	a	end	6	23
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:6:30	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	163	168	'x'	end	6	31
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:6:36	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	169	172	a 	end	6	37
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:6:44	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	177	182	`x`	end	6	45
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:6:51	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	184	188	.5 	end	6	52
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:6:60	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	193	197	.5	end	6	61
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:6:65	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	198	201	a 	end	6	66
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:6:73	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	206	216	/* c */a	end	6	74
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:6:88	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	221	231	a/* c */	end	6	89
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:7:9	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	246	252	a&&b	end	7	10
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:7:26	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	263	269	a&&b 	end	7	27
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:7:39	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	276	282	a&&b	end	7	40
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:7:51	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	288	291	a	end	7	52
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:7:56	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	293	296	b 	end	7	57
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:7:63	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	300	304	-1	end	7	64
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:7:71	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	308	313	[a]	end	7	72
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:7:80	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	317	324	{ a }	end	7	81
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:8:13	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	343	349	 a&&b	end	8	14
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:10:11	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	408	411	b	end	10	12
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:10:19	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	416	419	b	end	10	20
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:10:28	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	425	428	b	end	10	29
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:11:12	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	444	447	b	end	11	13
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:11:17	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	449	452	c	end	11	18
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:11:29	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	461	464	 g	end	11	30
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:12:14	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	483	486	b 	end	12	15
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:12:20	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	489	498	props.a	end	12	21
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:13:14	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	520	523	b	end	13	15
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:13:25	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	531	534	b	end	13	26
+tests/rules/vue/no-extra-parens/beside-html/cases.vue:13:37	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	543	546	b	end	13	38
 tests/rules/vue/no-extra-parens/cases.vue:2:9	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	19	22	a	end	2	10
 tests/rules/vue/no-extra-parens/cases.vue:3:12	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	41	48	b + c	end	3	13
 tests/rules/vue/no-extra-parens/cases.vue:4:13	vue/no-extra-parens	unexpected	Unnecessary parentheses around expression.	fix	65	68	d	end	4	14

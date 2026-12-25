@@ -103,7 +103,7 @@ fi
 python3 - "$ESLINT_LINES" "$WORK/veslint.txt" "$WORK/diff.txt" <<'PY'
 import collections, sys
 def read(name):
-    return [line for line in open(name, encoding='utf-8', errors='replace').read().splitlines() if line.count('\t') >= 3]
+    return [line for line in open(name, encoding='utf-8', errors='replace', newline='\n').read().split('\n') if line.count('\t') >= 3]
 def path_of(line):
     return line.split('\t', 1)[0].rsplit(':', 2)[0]
 eslint, veslint = read(sys.argv[1]), read(sys.argv[2])
