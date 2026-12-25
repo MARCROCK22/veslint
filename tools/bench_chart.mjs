@@ -1,15 +1,27 @@
-// Dev-time only: `node tools/bench_chart.mjs [build/bench/results.json]` draws the README's speed
-// charts from the results of tests/bench/run.sh: docs/bench/<set>.svg, one per set of rules, and
-// docs/bench/editor-<set>.svg for the editor case; a
-// panel per project (each with its own scale), a bar per tool. veslint's bar is the accent, the
-// others gray; the value is at the tip of each bar. The SVGs follow the viewer's color scheme.
+// Dev-time only: `node tools/bench_chart.mjs [build/bench/results.json...]` puts together the results of
+// runs of tests/bench/run.sh, with the machine of each project, in docs/bench/results.json, and draws the
+// README's speed charts from them: docs/bench/<set>.svg, one per set of rules, and
+// docs/bench/editor-<set>.svg for the editor case; a panel per project (each with its own scale), a bar
+// per tool. veslint's bar is the accent, the others gray; the value is at the tip of each bar. The SVGs
+// follow the viewer's color scheme. It also writes the table of every measure in the README.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root = path.join(import.meta.dirname, '..');
-const results = JSON.parse(fs.readFileSync(process.argv[2] ?? path.join(root, 'build/bench/results.json'), 'utf8'));
+const files = process.argv.length > 2 ? process.argv.slice(2) : [path.join(root, 'build/bench/results.json')];
+const runs = files.map(file => JSON.parse(fs.readFileSync(file, 'utf8')));
 const outDir = path.join(root, 'docs/bench');
+const results = {
+  date: runs.map(run => run.date).sort().at(-1),
+  versions: runs[0].versions,
+  projects: Object.assign({}, ...runs.map(run => Object.fromEntries(Object.entries(run.projects).map(([name, info]) => [name, { machine: run.machine, ...info }])))),
+  results: runs.flatMap(run => run.results),
+};
+for (const run of runs) {
+  if (JSON.stringify(run.versions) !== JSON.stringify(results.versions)) throw new Error('the runs are of different versions');
+}
 fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, 'results.json'), JSON.stringify(results, null, 1) + '\n');
 
 const TOOLS = [
   ['eslint', 'ESLint'],
@@ -21,6 +33,7 @@ const PROJECTS = [
   ['zod', 'zod'],
   ['recharts', 'recharts'],
   ['typescript', 'TypeScript compiler'],
+  ['stylesheets', 'Published stylesheets'],
 ];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const seconds = s => (s < 1 ? s.toFixed(2) : s < 10 ? s.toFixed(1) : s.toFixed(0)) + ' s';
@@ -29,7 +42,9 @@ const SETS = {
   syntactic: 'Rules without types: 56 rules of @eslint/js and typescript-eslint recommended',
   floating: 'Type-aware linting: no-floating-promises',
   typed: 'Type-aware linting: the 23 type-aware rules of recommendedTypeChecked',
+  css: 'CSS: the recommended rules of @eslint/css',
 };
+const machineName = m => `${m.cpu.replace(/\s+@.*/, '').replace(/\(R\)|\(TM\)/g, '')}, ${m.cpus} CPUs, ${m.os.split(' ')[0]}`;
 // The charts: the command line on the whole project (one per set), and the editor case (a large
 // file re-linted after each edit by the long-lived process) for the sets it runs.
 const CHARTS = [
@@ -39,12 +54,12 @@ const CHARTS = [
     rowOf: r => r,
     parity: true,
   })),
-  ...['syntactic', 'typed'].map(set => ({
+  ...['syntactic', 'typed', 'css'].map(set => ({
     file: `editor-${set}`, set, title: `In the editor: ${SETS[set].replace(/^[^:]+: /, '')}`,
     value: r => r.server.editMedianMs, format: ms => `${ms < 10 ? ms.toFixed(1) : ms.toFixed(0)} ms`,
     sub: () => [
       'Median time to re-lint one large file after an edit, in a long-lived process (less is better):',
-      'veslint --server, ESLint kept alive as its VS Code extension does, oxlint --lsp, Biome lsp-proxy.',
+      `veslint --server, ESLint kept alive as its VS Code extension does${{ syntactic: ', oxlint --lsp, Biome lsp-proxy', typed: ', oxlint --lsp', css: '' }[set]}.`,
     ],
     rowOf: r => (r.server ? r : undefined),
     panelInfo: info => `${info.edited}, ${thousands(info.editedLines)} lines`,
@@ -72,18 +87,18 @@ for (const chart of CHARTS) {
   let y = PAD;
   parts.push(`<text class="title" x="${PAD}" y="${y + 14}">${esc(title)}</text>`);
   y += 22;
-  const m = results.machine;
+  const machines = [...new Set(PROJECTS.filter(([project]) => rows.some(r => r.project === project)).map(([project]) => machineName(results.projects[project].machine)))];
   for (const line of chart.sub(rows[0].runs)) {
     parts.push(`<text class="sub" x="${PAD}" y="${y + 12}">${esc(line)}</text>`);
     y += 16;
   }
-  parts.push(`<text class="sub" x="${PAD}" y="${y + 12}">${esc(`${m.cpu.replace(/\s+@.*/, '').replace(/\(R\)|\(TM\)/g, '')}, ${m.cpus} CPUs, ${m.os.split(' ')[0]}. Each panel has its own scale.`)}</text>`);
+  parts.push(`<text class="sub" x="${PAD}" y="${y + 12}">${esc(`${machines.length === 1 ? `${machines[0]}. ` : ''}${set === 'css' ? '' : 'Each panel has its own scale.'}`)}</text>`);
   y += 30;
   for (const [project, projectName] of PROJECTS) {
     const projectRows = TOOLS.map(([tool, name]) => [name, rows.find(r => r.project === project && r.tool === tool)]).filter(([, r]) => r);
     if (projectRows.length === 0) continue;
     const info = results.projects[project];
-    const panelInfo = chart.panelInfo ? chart.panelInfo(info) : `${thousands(info.files)} files, ${thousands(info.lines)} lines`;
+    const panelInfo = (chart.panelInfo ? chart.panelInfo(info) : `${thousands(info.files)} files, ${thousands(info.lines)} lines`) + (machines.length === 1 ? '' : ` (${machineName(info.machine)})`);
     parts.push(`<text class="panel" x="${PAD}" y="${y + 13}">${esc(projectName)}<tspan class="sub" dx="8">${esc(panelInfo)}</tspan></text>`);
     y += 24;
     const max = Math.max(...projectRows.map(([, r]) => chart.value(r)));
@@ -148,5 +163,10 @@ for (const [set, title] of Object.entries(SETS)) {
   }
   lines.push('');
 }
-fs.writeFileSync(path.join(root, 'build/bench/table.md'), lines.join('\n'));
-console.log('build/bench/table.md');
+const readme = path.join(root, 'README.md');
+const [before, after] = ['<summary>Every measure</summary>\n\n', '\n</details>'];
+const text = fs.readFileSync(readme, 'utf8');
+const start = text.indexOf(before) + before.length;
+if (start < before.length) throw new Error('README.md has no table of the measures');
+fs.writeFileSync(readme, text.slice(0, start) + lines.join('\n') + text.slice(text.indexOf(after, start)));
+console.log('README.md');
