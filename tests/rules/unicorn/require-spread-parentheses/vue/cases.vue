@@ -18,4 +18,5 @@ function read(...all: unknown[]) {
     // @ts-ignore
     list ?? other)"></button>
   <i v-for="item of [...list ?? other]" :key="item">{{ read(...item + 'a') }}</i>
+  <i :title="read([...&#40;list || other&#41;])" :class="[...&#40;list&#41; || other]"></i>
 </template>

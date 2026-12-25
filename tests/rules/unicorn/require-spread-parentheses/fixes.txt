@@ -53,3 +53,4 @@ tests/rules/unicorn/require-spread-parentheses/vue/cases.vue:17:37	unicorn/requi
 tests/rules/unicorn/require-spread-parentheses/vue/cases.vue:19:5	unicorn/require-spread-parentheses	require-spread-parentheses	Wrap the spread argument in parentheses.	end	19	18
 tests/rules/unicorn/require-spread-parentheses/vue/cases.vue:20:25	unicorn/require-spread-parentheses	require-spread-parentheses	Wrap the spread argument in parentheses.	fix	865	878	(list ?? other)	end	20	38
 tests/rules/unicorn/require-spread-parentheses/vue/cases.vue:20:64	unicorn/require-spread-parentheses	require-spread-parentheses	Wrap the spread argument in parentheses.	fix	904	914	(item + 'a')	end	20	74
+tests/rules/unicorn/require-spread-parentheses/vue/cases.vue:21:62	unicorn/require-spread-parentheses	require-spread-parentheses	Wrap the spread argument in parentheses.	fix	984	1007	(&#40;list&#41; || other)	end	21	85

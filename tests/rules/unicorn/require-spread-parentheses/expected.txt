@@ -53,3 +53,4 @@ tests/rules/unicorn/require-spread-parentheses/vue/cases.vue:17:37	unicorn/requi
 tests/rules/unicorn/require-spread-parentheses/vue/cases.vue:19:5	unicorn/require-spread-parentheses	require-spread-parentheses	Wrap the spread argument in parentheses.
 tests/rules/unicorn/require-spread-parentheses/vue/cases.vue:20:25	unicorn/require-spread-parentheses	require-spread-parentheses	Wrap the spread argument in parentheses.
 tests/rules/unicorn/require-spread-parentheses/vue/cases.vue:20:64	unicorn/require-spread-parentheses	require-spread-parentheses	Wrap the spread argument in parentheses.
+tests/rules/unicorn/require-spread-parentheses/vue/cases.vue:21:62	unicorn/require-spread-parentheses	require-spread-parentheses	Wrap the spread argument in parentheses.
