@@ -659,6 +659,14 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		core_default_case { dfc_options(options)! }
 		no_bitwise { nbw_options(options)! }
 		no_console { nocs_options(options)! }
+		no_eval { neval_options(options)! }
+		no_multi_assign { nmas_options(options)! }
+		no_param_reassign { npr_options(options)! }
+		no_plusplus { npp_options(options)! }
+		no_undef { nundef_options(options)! }
+		no_unneeded_ternary { nunt_options(options)! }
+		no_void { nvoid_options(options)! }
+		require_unicode_regexp { rur_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

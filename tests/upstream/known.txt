@@ -1469,3 +1469,11 @@ eslint	accessor-pairs/r0/v79	typescript-eslint's lib declares `Object`, which `g
 veslint	accessor-pairs/r0/v79	typescript-eslint's lib declares `Object`, which `globals: {Object: "off"}` does not remove
 eslint	no-await-in-loop/v4	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
 veslint	no-await-in-loop/v4	typescript-eslint's parser: The variable declaration of a 'for...in' statement cannot have an initializer.
+# no-eval and no-undef of ESLint core: typescript-eslint's parser does not give ecmaFeatures.impliedStrict to its scope
+# manager, which reads a 'use strict' directive in ECMAScript 3 too, and whose lib declares Intl with any ecmaVersion.
+eslint	no-eval/v21	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+veslint	no-eval/v21	typescript-eslint's scope manager ignores ecmaFeatures.impliedStrict
+eslint	no-eval/i39	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+veslint	no-eval/i39	typescript-eslint's scope manager reads 'use strict' in ECMAScript 3
+eslint	no-undef/i5	typescript-eslint's lib declares the global, which `off` or the ecmaVersion does not remove
+veslint	no-undef/i5	typescript-eslint's lib declares the global, which `off` or the ecmaVersion does not remove
