@@ -97,13 +97,14 @@ fn test_tailwind() {
 		assert syntax.add_tailwind(place)
 	}
 	assert syntax.missing_tailwind()? == 'TailwindUtilityClass'
-	for place in ['node.TailwindUtilityClass.parse', 'node.TailwindThemeKey.parse', 'node.Declaration.parse'] {
+	for place in ['node.TailwindUtilityClass.parse', 'node.TailwindThemeKey.parse',
+		'node.Declaration.parse'] {
 		assert syntax.add_tailwind(place)
 	}
 	assert syntax.missing_tailwind() == none
 	result := parse_tailwind_style_sheet('a { @apply flex !mt-2 hover:focus:p-0.5 w-[1px]! bg-(--c)/50 !important; margin: theme(spacing.4) theme(spacing[2.5]); --c-*: 1 }', false,
 		syntax.tailwind)
-	assert result.errors.len == 0
+	assert result.errors.map(it.message) == []string{}
 	block := result.root.children[0].second
 	classes := block.children[0].first.children.map(if it.kind == .identifier {
 		it.name
@@ -113,8 +114,11 @@ fn test_tailwind() {
 	assert classes == ['flex', '!mt-2', 'hover:focus | p-0.5', '- | w-[1px]!', '- | bg-(--c)/50']
 	keys := block.children[1].first.children.map(it.children[0])
 	assert keys.map(it.kind) == [Kind.tailwind_theme_key, .tailwind_theme_key]
-	assert keys[0].children.map('${it.kind}:${it.name}${it.value}') == ['identifier:spacing', 'operator:.',
-		'number:4']
+	assert keys[0].children.map('${it.kind}:${it.name}${it.value}') == [
+		'identifier:spacing',
+		'operator:.',
+		'number:4',
+	]
 	assert block.children[2].name == '--c-*'
 	mut lexer := new_lexer(syntax)
 	value := parse_tailwind_style_sheet('a { margin: theme(spacing.4) }', false, syntax.tailwind).root.children[0].second.children[0].first

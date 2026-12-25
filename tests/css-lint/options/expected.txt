@@ -36,6 +36,18 @@ function.css:6:17	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' 
 function.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
 function.css:8:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	35
 function.css:8:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	49
+more/strict.css:1:1	eslint	fatal	Parsing error: Important modifier can only appear once per utility in @apply directive
+more/strict.css:1:1	eslint	fatal	Parsing error: Expected identifier immediately after '!' in @apply directive
+more/strict.css:1:1	eslint	fatal	Parsing error: Expected whitespace or ';' after suffixed '!' in @apply directive
+more/strict.css:4:18	eslint	fatal	Parsing error: Identifier is expected
+more/strict.css:5:18	eslint	fatal	Parsing error: Identifier is expected
+more/strict.css:5:43	eslint	fatal	Parsing error: Expected identifier, square bracket, or number after '.' in theme function.
+more/strict.css:6:22	eslint	fatal	Parsing error: Unexpected input
+more/strict.css:6:20	eslint	fatal	Parsing error: Unexpected input
+more/strict.css:6:32	eslint	fatal	Parsing error: Unexpected input
+more/strict.css:1:1	eslint	fatal	Parsing error: Expected variant name identifier after @custom-variant
+more/strict.css:8:15	eslint	fatal	Parsing error: Unknown feature screen()
+more/strict.css:9:14	eslint	fatal	Parsing error: Colon is expected
 more/tailwind.css:2:28	css/no-invalid-properties	invalidPropertyValue	Invalid value 'red' for property 'my-size'. Expected <length>.	end	2	31
 more/tailwind.css:3:1	css/no-invalid-at-rules	missingPrelude	At-rule '@apply' should contain a prelude.	end	3	7
 more/tailwind.css:4:24	css/no-invalid-at-rules	invalidDescriptor	Invalid value 'nope' for descriptor 'color' found for at-rule '@utility'. Expected <color> | initial | inherit | unset | revert | revert-layer.	end	4	28
@@ -64,11 +76,48 @@ plain.css:6:17	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' fou
 plain.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
 plain.css:8:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	35
 plain.css:8:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	49
-tailwind.css:2:32	eslint	fatal	Parsing error: Unexpected input
-tailwind.css:2:30	eslint	fatal	Parsing error: Unexpected input
-tailwind.css:20:15	eslint	fatal	Parsing error: Unknown feature screen()
-tailwind3.css:1:23	eslint	fatal	Parsing error: Semicolon or block is expected
-tailwind3.css:2:23	eslint	fatal	Parsing error: Semicolon or block is expected
-tailwind3.css:4:23	eslint	fatal	Parsing error: ")" is expected
-tailwind3.css:6:49	eslint	fatal	Parsing error: Colon is expected
-tailwind3.css:7:12	eslint	fatal	Parsing error: Colon is expected
+tailwind.css:6:69	css/no-invalid-at-rules	invalidDescriptor	Invalid value '1zz' for descriptor 'margin' found for at-rule '@theme'. Expected <'margin-top'>{1,4}.	end	6	72
+tailwind.css:8:28	css/no-invalid-at-rules	invalidDescriptor	Invalid value '--value(integer)' for descriptor 'tab-size' found for at-rule '@utility'. Expected <integer> | <length> | initial | inherit | unset | revert | revert-layer.	end	8	44
+tailwind.css:9:10	css/no-invalid-at-rules	invalidPrelude	Invalid prelude '2xl' found for at-rule '@utility'. Expected '<ident> '*'?'.	end	9	13
+tailwind.css:9:23	css/no-invalid-at-rules	invalidDescriptor	Invalid value 'nope' for descriptor 'color' found for at-rule '@utility'. Expected <color> | initial | inherit | unset | revert | revert-layer.	end	9	27
+tailwind.css:12:9	css/no-invalid-at-rules	invalidPrelude	Invalid prelude '10' found for at-rule '@source'. Expected 'not? [ <string> | inline( <string> ) ]'.	end	12	11
+tailwind.css:14:9	css/no-invalid-at-rules	invalidPrelude	Invalid prelude 'a' found for at-rule '@config'. Expected '<string>'.	end	14	10
+tailwind.css:15:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@tailwind' found.	end	15	10
+tailwind.css:16:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@tailwind' found.	end	16	10
+tailwind.css:17:96	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.	end	17	100
+tailwind.css:18:5	css/no-invalid-at-rules	missingPrelude	At-rule '@apply' should contain a prelude.	end	18	11
+tailwind.css:18:37	css/no-invalid-at-rules	invalidDescriptor	Invalid value 'blu' for descriptor 'color' found for at-rule '@variant'. Expected <color> | initial | inherit | unset | revert | revert-layer.	end	18	40
+tailwind.css:18:37	css/no-invalid-properties	invalidPropertyValue	Invalid value 'blu' for property 'color'. Expected <color>.	end	18	40
+tailwind.css:19:72	css/no-invalid-properties	invalidPropertyValue	Invalid value 'theme(colors.red.500) nope' for property 'color'. Expected <color>.	end	19	76
+tailwind.css:20:38	css/no-invalid-properties	invalidPropertyValue	Invalid value 'theme(--c)' for property 'color'. Expected <color>.	end	20	41
+tailwind.css:21:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@screen' found.	end	21	8
+tailwind.css:21:16	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	984	989		end	21	19
+tailwind3.css:1:40	css/no-invalid-at-rules	invalidPrelude	Invalid prelude '"tailwindcss" source("../src") prefix(tw) layer(base)' found for at-rule '@import'. Expected '[ <string> | <url> ] [ layer | layer( <layer-name> ) ]? [ supports( [ <supports-condition> | <declaration> ] ) ]? <media-query-list>?'.	end	1	47
+tailwind3.css:3:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@plugin' found.	end	3	8
+tailwind3.css:3:21	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'themes' found for at-rule '@plugin'.	end	3	27
+tailwind3.css:4:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@custom-variant' found.	end	4	16
+tailwind3.css:5:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@custom-variant' found.	end	5	16
+tailwind3.css:5:53	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@slot' found.	end	5	58
+tailwind3.css:6:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@theme' found.	end	6	7
+tailwind3.css:6:61	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'margin' found for at-rule '@theme'.	end	6	67
+tailwind3.css:7:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@theme' found.	end	7	7
+tailwind3.css:8:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@utility' found.	end	8	9
+tailwind3.css:8:18	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'tab-size' found for at-rule '@utility'.	end	8	26
+tailwind3.css:9:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@utility' found.	end	9	9
+tailwind3.css:9:16	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'color' found for at-rule '@utility'.	end	9	21
+tailwind3.css:10:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@variant' found.	end	10	9
+tailwind3.css:11:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@source' found.	end	11	8
+tailwind3.css:12:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@source' found.	end	12	8
+tailwind3.css:13:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@reference' found.	end	13	11
+tailwind3.css:14:9	css/no-invalid-at-rules	invalidPrelude	Invalid prelude 'a' found for at-rule '@config'. Expected '<string>'.	end	14	10
+tailwind3.css:16:11	css/no-invalid-at-rules	invalidPrelude	Invalid prelude 'nothing' found for at-rule '@tailwind'. Expected 'base | components | utilities | variants'.	end	16	18
+tailwind3.css:17:96	css/no-invalid-properties	unknownProperty	Unknown property 'colr' found.	end	17	100
+tailwind3.css:17:130	css/no-invalid-properties	invalidPropertyValue	Invalid value '--spacing(4)' for property 'height'. Expected auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content( <length-percentage [0,∞]> ) | <calc-size()> | <anchor-size()> | stretch | <-non-standard-size>.	end	17	142
+tailwind3.css:18:5	css/no-invalid-at-rules	missingPrelude	At-rule '@apply' should contain a prelude.	end	18	11
+tailwind3.css:18:13	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@variant' found.	end	18	21
+tailwind3.css:18:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'color' found for at-rule '@variant'.	end	18	35
+tailwind3.css:18:37	css/no-invalid-properties	invalidPropertyValue	Invalid value 'blu' for property 'color'. Expected <color>.	end	18	40
+tailwind3.css:19:72	css/no-invalid-properties	invalidPropertyValue	Invalid value 'theme(colors.red.500) nope' for property 'color'. Expected <color>.	end	19	76
+tailwind3.css:20:38	css/no-invalid-properties	invalidPropertyValue	Invalid value 'theme(--c)' for property 'color'. Expected <color>.	end	20	41
+tailwind3.css:21:1	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@screen' found.	end	21	8
+tailwind3.css:21:16	css/no-empty-blocks	emptyBlock	Unexpected empty block found.	suggestion	removeRule	Remove the empty rule.	984	989		end	21	19
