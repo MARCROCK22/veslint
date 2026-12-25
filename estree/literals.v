@@ -421,6 +421,13 @@ fn number_literal(raw string) NumberLiteral {
 	}
 }
 
+// js_number is the value of a numeric literal: a double, or the decimal digits of a BigInt ('' for the
+// others).
+pub fn js_number(raw string) (f64, string) {
+	lit := number_literal(raw)
+	return lit.value, lit.decimal
+}
+
 // number_value is Number(text) of a numeric literal without separators.
 fn number_value(t string) f64 {
 	if t.len > 1 && t[0] == `0` {
