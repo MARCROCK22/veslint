@@ -45,6 +45,7 @@ pub:
 	no_unchecked_indexed_access             ?bool @[json: 'noUncheckedIndexedAccess']
 	no_property_access_from_index_signature ?bool @[json: 'noPropertyAccessFromIndexSignature']
 	exact_optional_property_types           ?bool @[json: 'exactOptionalPropertyTypes']
+	check_js                                ?bool @[json: 'checkJs']
 	lib                                     ?[]string
 	target                                  ?int
 	jsx                                     ?int

@@ -13,6 +13,8 @@
 #   tests/svelte-lint/compare.sh                       # the project service
 #   SVELTE_LINT_PROJECT=1 tests/svelte-lint/compare.sh # parserOptions.project, on the groups only:
 #                                                      # known-project.txt
+#   SVELTE_LINT_CORPUS=rules tests/svelte-lint/compare.sh # the TypeScript cases of every rule, each as
+#                                                      # the script of a component: known-rules.txt
 #   JOBS=2 tests/svelte-lint/compare.sh /some/dir      # ESLint in 2 processes, the corpus in /some/dir
 #
 # ESLint's lines are kept in WORK under a key of the corpus, the configuration, the versions and
@@ -35,6 +37,8 @@ mode=service
 if [[ ${SVELTE_LINT_PROJECT:-} == 1 ]]; then
 	mode=project
 	KNOWN=$ROOT/tests/svelte-lint/known-project.txt
+elif [[ ${SVELTE_LINT_CORPUS:-} == rules ]]; then
+	KNOWN=$ROOT/tests/svelte-lint/known-rules.txt
 fi
 for needed in "$ESLINT_PACKAGE" build/upstream/svelte-deps/node_modules/svelte-eslint-parser build/upstream/vue-deps/node_modules/eslint-plugin-vue build/upstream/seyfert/node_modules; do
 	[[ -e $needed ]] || { echo "missing $needed (see the header of $0)" >&2; exit 2; }

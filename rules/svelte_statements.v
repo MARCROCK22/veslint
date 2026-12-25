@@ -1,6 +1,7 @@
 module rules
 
 import estree
+import treesitter { node_kind, node_parent }
 
 // svelte_statement_owners makes EsTree.statement_owners: what ESLint has the statements of a .svelte
 // file in, where the tree of the lint code has one Program. Each <script> is a SvelteScriptElement with
@@ -28,4 +29,14 @@ fn (c &Checker) svelte_statement_owners(tree &estree.EsTree) map[int]int {
 		}
 	}
 	return owners
+}
+
+// svelte_in_script_body: the node is a statement at the top of a <script> of a .svelte file, whose
+// parent is a SvelteScriptElement for ESLint, where the tree of the lint code has it in the program.
+fn (c &Checker) svelte_in_script_body(statement C.vt_node) bool {
+	if !c.is_svelte() {
+		return false
+	}
+	parent := node_parent(statement) or { return false }
+	return node_kind(parent) == 'program'
 }

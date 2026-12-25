@@ -128,8 +128,7 @@ fn (mut c Checker) lint_unicorn_prefer_math_min_max(root C.vt_node, abs_path str
 		} else {
 			continue
 		}
-		// isTypeScriptSource: in TypeScript both have to be known numbers.
-		if !c.un_is_number(mut ctx, left) || !c.un_is_number(mut ctx, right)
+		if !c.upmmm_can_be_numbers(mut ctx, [left, right])
 			|| !c.upmmm_numbers(mut ctx, [left, right], bigint_options) {
 			continue
 		}
@@ -169,6 +168,23 @@ fn (mut c Checker) lint_unicorn_prefer_math_min_max(root C.vt_node, abs_path str
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// upmmm_can_be_numbers: in TypeScript source both operands have to be known numbers; elsewhere (a .vue
+// or .svelte file whose SourceFile has another ScriptKind) neither is known not to be one.
+fn (mut c Checker) upmmm_can_be_numbers(mut ctx UnCtx, operands []int) bool {
+	is_typescript := c.is_typescript_source()
+	number_options := upmmm_number_check_options()
+	for node in operands {
+		if is_typescript {
+			if !c.un_is_number(mut ctx, node) {
+				return false
+			}
+		} else if c.unb_is_known_non_target(ctx.t, node, number_options, mut ctx.types) {
+			return false
+		}
+	}
+	return true
 }
 
 // upmmm_numbers: neither operand is asserted or declared to be something other than a number

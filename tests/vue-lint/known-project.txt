@@ -7,22 +7,11 @@ not compared	g04/src/fixture_type-export-only.vue	eslint	Parsing error: ')' expe
 not compared	g14/src/fixture_syntax-error-script.vue	eslint	Parsing error: Property destructuring pattern expected.
 not compared	g14/src/fixture_syntax-error-setup.vue	eslint	Parsing error: Variable declaration expected.
 #
-# The same difference on a .ts file with the code of the script.
-only eslint	g00/src/no-use-computed-property-like-method_i10.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	11	25
-only eslint	g07/src/no-use-computed-property-like-method_v13.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	11	25
-only eslint	g15/src/no-use-computed-property-like-method_i9.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	10	25
-only veslint	g00/src/no-use-computed-property-like-method_i10.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	11	25
-only veslint	g03/src/script-indent_v91.vue:4:3	no-import-assign	readonly	'foo' is read-only.	end	4	6
-only veslint	g07/src/no-use-computed-property-like-method_v13.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	11	25
-only veslint	g08/src/no-undef-properties_v21.vue:3:22	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	3	34
-only veslint	g08/src/script-indent_i90.vue:4:1	no-import-assign	readonly	'foo' is read-only.	end	4	4
-only veslint	g14/src/no-undef-properties_i16.vue:3:22	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	3	35
-only veslint	g15/src/no-use-computed-property-like-method_i9.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	10	25
-#
 # Types the two compilers give differently, depending on the program and the order of the queries.
 only eslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:13	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	8	32
 only eslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:20	@typescript-eslint/no-unsafe-call	unsafeCall	Unsafe call of an `any` typed value.	end	8	25
 only eslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:22	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .foo on an `any` value.	end	8	25
+only eslint	g00/src/no-use-computed-property-like-method_i10.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	11	25
 only eslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:13	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	9	35
 only eslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:20	@typescript-eslint/no-unsafe-call	unsafeCall	Unsafe call of an `any` typed value.	end	9	28
 only eslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:25	@typescript-eslint/no-unsafe-member-access	unsafeMemberExpression	Unsafe member access .foo on an `any` value.	end	9	28
@@ -30,9 +19,12 @@ only eslint	g02/src/no-undef-components_i7.vue:4:21	@typescript-eslint/no-unsafe
 only eslint	g03/src/no-deprecated-dollar-listeners-api_i3.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	10	26
 only eslint	g03/src/valid-define-options_v4.vue:5:21	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `(ComponentOptionsBase<{}, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions> & { ...; }) | undefined`.	end	5	24
 only eslint	g04/src/require-slots-as-functions_i0.vue:8:28	@typescript-eslint/no-unsafe-assignment	unsafeArraySpread	Unsafe spread of an `any` value in an array.	end	8	39
+only eslint	g07/src/no-use-computed-property-like-method_v13.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	11	25
+only eslint	g15/src/no-use-computed-property-like-method_i9.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type `any`.	end	10	25
 only veslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:13	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	8	32
 only veslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:20	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	8	25
 only veslint	g00/src/no-deprecated-dollar-scopedslots-api_i4.vue:8:22	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .foo on a type that cannot be resolved.	end	8	25
+only veslint	g00/src/no-use-computed-property-like-method_i10.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	11	25
 only veslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:13	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	9	35
 only veslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:20	@typescript-eslint/no-unsafe-call	errorCall	Unsafe call of a type that could not be resolved.	end	9	28
 only veslint	g02/src/no-deprecated-dollar-scopedslots-api_i3.vue:9:25	@typescript-eslint/no-unsafe-member-access	errorMemberExpression	Unsafe member access .foo on a type that cannot be resolved.	end	9	28
@@ -40,22 +32,5 @@ only veslint	g02/src/no-undef-components_i7.vue:4:21	@typescript-eslint/no-unsaf
 only veslint	g03/src/no-deprecated-dollar-listeners-api_i3.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	10	26
 only veslint	g03/src/valid-define-options_v4.vue:5:21	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `(ComponentOptionsBase<{}, {}, {}, {}, {}, ComponentOptionsMixin, ComponentOptionsMixin, {}, string, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions> & ...) | undefined`.	end	5	24
 only veslint	g04/src/require-slots-as-functions_i0.vue:8:28	@typescript-eslint/no-unsafe-assignment	unsafeArraySpread	Unsafe spread of an error typed value in an array.	end	8	39
-#
-# vue/dot-notation's fix of `this['x']` at the end of a mustache: ESLint core's adds a space when
-# the token after the bracket cannot follow the property name.
-only eslint	g00/src/this-in-template_v27.vue:1:39	vue/dot-notation	useDot	["x"] is better written in dot notation.	fix	37	42	.x 	end	1	42
-only eslint	g01/src/this-in-template_v40.vue:1:44	vue/dot-notation	useDot	["x"] is better written in dot notation.	fix	42	47	.x 	end	1	47
-only eslint	g02/src/this-in-template_v14.vue:1:39	vue/dot-notation	useDot	["x"] is better written in dot notation.	fix	37	42	.x 	end	1	42
-only eslint	g11/src/this-in-template_v52.vue:1:47	vue/dot-notation	useDot	["foo"] is better written in dot notation.	fix	45	52	.foo 	end	1	52
-only eslint	g12/src/this-in-template_v53.vue:1:45	vue/dot-notation	useDot	["x"] is better written in dot notation.	fix	43	48	.x 	end	1	48
-only eslint	g13/src/this-in-template_v26.vue:1:41	vue/dot-notation	useDot	["foo"] is better written in dot notation.	fix	39	46	.foo 	end	1	46
-only eslint	g14/src/this-in-template_v13.vue:1:41	vue/dot-notation	useDot	["foo"] is better written in dot notation.	fix	39	46	.foo 	end	1	46
-only eslint	g15/src/this-in-template_v39.vue:1:46	vue/dot-notation	useDot	["foo"] is better written in dot notation.	fix	44	51	.foo 	end	1	51
-only veslint	g00/src/this-in-template_v27.vue:1:39	vue/dot-notation	useDot	["x"] is better written in dot notation.	fix	37	42	.x	end	1	42
-only veslint	g01/src/this-in-template_v40.vue:1:44	vue/dot-notation	useDot	["x"] is better written in dot notation.	fix	42	47	.x	end	1	47
-only veslint	g02/src/this-in-template_v14.vue:1:39	vue/dot-notation	useDot	["x"] is better written in dot notation.	fix	37	42	.x	end	1	42
-only veslint	g11/src/this-in-template_v52.vue:1:47	vue/dot-notation	useDot	["foo"] is better written in dot notation.	fix	45	52	.foo	end	1	52
-only veslint	g12/src/this-in-template_v53.vue:1:45	vue/dot-notation	useDot	["x"] is better written in dot notation.	fix	43	48	.x	end	1	48
-only veslint	g13/src/this-in-template_v26.vue:1:41	vue/dot-notation	useDot	["foo"] is better written in dot notation.	fix	39	46	.foo	end	1	46
-only veslint	g14/src/this-in-template_v13.vue:1:41	vue/dot-notation	useDot	["foo"] is better written in dot notation.	fix	39	46	.foo	end	1	46
-only veslint	g15/src/this-in-template_v39.vue:1:46	vue/dot-notation	useDot	["foo"] is better written in dot notation.	fix	44	51	.foo	end	1	51
+only veslint	g07/src/no-use-computed-property-like-method_v13.vue:11:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	11	25
+only veslint	g15/src/no-use-computed-property-like-method_i9.vue:10:15	@typescript-eslint/no-unsafe-return	unsafeReturn	Unsafe return of a value of type error.	end	10	25

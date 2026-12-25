@@ -102,10 +102,10 @@ lang-upper.vue:1:25	import-x/unambiguous	module	This module could be parsed as a
 lang-upper.vue:2:1	@stylistic/max-len	max	This line has a length of 90. Maximum allowed is 80.	end	2	91
 lang-upper.vue:2:81	vue/max-len	max	This line has a length of 90. Maximum allowed is 80.	end	2	91
 line-separator.vue:11:1	import-x/no-anonymous-default-export	assign	Assign object to a variable before exporting as module default	end	11	20
-line-separator.vue:11:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	128	128	\nexpose: [],	end	11	19
-line-separator.vue:11:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	128	128	name: 'line-separator',\n	end	11	19
-line-separator.vue:11:17	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'y'	fix	128	128	 	end	11	17
-line-separator.vue:11:18	@stylistic/list-style	shouldSpacing	Should have space between 'y' and '}'	fix	129	129	 	end	11	18
+line-separator.vue:11:16	vue/require-expose	requireExpose	The public properties of the component must be explicitly declared using `expose`. If the component does not have public properties, declare it empty.	suggestion	addExposeOptionForEmpty	Add the `expose` option to give an empty array.	125	125	\nexpose: [],	end	11	19
+line-separator.vue:11:16	vue/require-name-property	missingName	Required name property is not set.	suggestion	addName	Add name property to component.	125	125	name: 'line-separator',\n	end	11	19
+line-separator.vue:11:17	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'y'	fix	125	125	 	end	11	17
+line-separator.vue:11:18	@stylistic/list-style	shouldSpacing	Should have space between 'y' and '}'	fix	126	126	 	end	11	18
 line-separator.vue:11:8	import-x/no-default-export	preferNamed	Prefer named exports.	end	11	15
 line-separator.vue:2:6	vue/no-bare-strings-in-template	unexpected	Unexpected non-translated string used.	end	5	3
 line-separator.vue:8:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	8	18
@@ -267,8 +267,8 @@ types.vue:8:1	vue/no-export-in-script-setup	forbidden	`<script setup>` cannot co
 types.vue:8:23	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	8	38
 types.vue:8:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	8	22
 types.vue:8:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	8	22
-unicode.vue:10:14	no-misleading-character-class	surrogatePairWithoutUFlag	Unexpected surrogate pair in character class. Use 'u' flag.	suggestion	suggestUnicodeFlag	Add unicode 'u' flag to regex.	194	194	u	end	10	16
-unicode.vue:10:14	regexp/no-misleading-unicode-character	characterClass	The character(s) '👍' are all represented using multiple char codes. Use the `u` flag.	suggestion	fixCharacterClass	Move the character(s) '👍' outside the character class.	189	193	👍	end	10	16
+unicode.vue:10:14	no-misleading-character-class	surrogatePairWithoutUFlag	Unexpected surrogate pair in character class. Use 'u' flag.	suggestion	suggestUnicodeFlag	Add unicode 'u' flag to regex.	189	189	u	end	10	16
+unicode.vue:10:14	regexp/no-misleading-unicode-character	characterClass	The character(s) '👍' are all represented using multiple char codes. Use the `u` flag.	suggestion	fixCharacterClass	Move the character(s) '👍' outside the character class.	184	188	👍	end	10	16
 unicode.vue:10:17	regexp/require-unicode-regexp	require	Use the 'u' flag.	end	10	18
 unicode.vue:10:17	regexp/require-unicode-sets-regexp	require	Use the 'v' flag.	end	10	18
 unicode.vue:10:7	@typescript-eslint/no-unused-vars	unusedVar	're' is assigned a value but never used.	end	10	9
@@ -277,8 +277,41 @@ unicode.vue:2:13	vue/no-bare-strings-in-template	unexpectedInAttr	Unexpected non
 unicode.vue:2:24	vue/no-bare-strings-in-template	unexpected	Unexpected non-translated string used.	end	3	17
 unicode.vue:7:15	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	7	24
 unicode.vue:7:25	import-x/unambiguous	module	This module could be parsed as a valid script.	end	11	1
-unicode.vue:8:29	no-useless-concat	unexpectedConcat	Unexpected string concatenation of literals.	end	8	30
 unicode.vue:9:7	@typescript-eslint/no-unused-vars	unusedVar	'unusedEmoji' is assigned a value but never used.	end	9	18
+unicorn-jsdoc-types.vue:10:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	19	2
+unicorn-jsdoc-types.vue:10:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	19	2
+unicorn-jsdoc-types.vue:10:25	unicorn/prefer-default-parameters	preferDefaultParameterOverFallback	Prefer a default parameter over fallback expressions.	suggestion	moveDefaultToDeclaration	Move the default value to the declaration. This changes fallback behavior to apply only to undefined.	241	356	: number = 0) {\n\n\n  /**\n   * @type {typeof size}\n   */\n    const previous = undefined;\n    return [previous, size	end	10	38
+unicorn-jsdoc-types.vue:10:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	10	24
+unicorn-jsdoc-types.vue:10:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	10	24
+unicorn-jsdoc-types.vue:13:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	256	258	    	end	13	3
+unicorn-jsdoc-types.vue:13:3	unicorn/no-asterisk-prefix-in-documentation-comments	no-asterisk-prefix-in-documentation-comments	Remove asterisk prefixes and shared indentation from this comment.	fix	258	292	/**\n  @type {typeof size}\n  */	end	15	6
+unicorn-jsdoc-types.vue:16:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	293	297	  	end	16	5
+unicorn-jsdoc-types.vue:17:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	325	329	  	end	17	5
+unicorn-jsdoc-types.vue:17:31	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	17	32
+unicorn-jsdoc-types.vue:1:19	vue/block-tag-newline	expectedOpeningLinebreak	Expected 1 line break after '<script>', but 2 line breaks found.	fix	18	20	\n	end	3	1
+unicorn-jsdoc-types.vue:1:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	18
+unicorn-jsdoc-types.vue:20:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	29	2
+unicorn-jsdoc-types.vue:20:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	29	2
+unicorn-jsdoc-types.vue:20:31	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	20	32
+unicorn-jsdoc-types.vue:20:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	20	23
+unicorn-jsdoc-types.vue:20:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	20	23
+unicorn-jsdoc-types.vue:23:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	399	438	  /**\n   * @type {typeof sizes}\n   */	end	23	5
+unicorn-jsdoc-types.vue:24:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.	fix	407	411	     *	end	24	26
+unicorn-jsdoc-types.vue:25:1	@stylistic/multiline-comment-style	alignment	Expected this line to be aligned with the start of the comment.	fix	433	437	     *	end	25	6
+unicorn-jsdoc-types.vue:26:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	439	441	    	end	26	3
+unicorn-jsdoc-types.vue:27:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	469	471	    	end	27	3
+unicorn-jsdoc-types.vue:30:1	vue/require-default-export	missing	Missing default export.	end	30	10
+unicorn-jsdoc-types.vue:3:1	unicorn/single-line-block-comment-style	single-line-block-comment-style	Use a multiline block comment.	fix	20	41	/**\n@type {number}\n*/	end	3	22
+unicorn-jsdoc-types.vue:4:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	4	24
+unicorn-jsdoc-types.vue:4:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	4	24
+unicorn-jsdoc-types.vue:4:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	4	24
+unicorn-jsdoc-types.vue:6:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	6	42
+unicorn-jsdoc-types.vue:6:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	6	42
+unicorn-jsdoc-types.vue:6:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	6	42
+unicorn-jsdoc-types.vue:6:24	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	90	96	' '.repeat(4)	end	6	30
+unicorn-jsdoc-types.vue:6:32	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	98	106	'\\t'.repeat(3)	end	6	40
+unicorn-jsdoc-types.vue:8:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	8	49
+unicorn-jsdoc-types.vue:8:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	8	49
 unicorn-not-typescript.vue:10:1	react-hooks/rules-of-hooks	error	React Hook "use" cannot be called at the top level. React Hooks must be called in a React function component or a custom React Hook function.	end	10	4
 unicorn-not-typescript.vue:11:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	11	17
 unicorn-not-typescript.vue:11:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	11	20
@@ -311,14 +344,155 @@ unicorn-not-typescript.vue:8:7	@stylistic/list-style	shouldNotWrap	Should not ha
 unicorn-not-typescript.vue:9:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	112	112	    	end	9	1
 unicorn-not-typescript.vue:9:1	vue/script-indent	error	Expected indentation of 4 spaces but found 0 spaces.	fix	112	112	    	end	9	1
 unicorn-not-typescript.vue:9:10	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	121	121	\n	end	9	11
-vapor-both.vue:2:21	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	2	30
-vapor-both.vue:3:12	@stylistic/list-style	shouldSpacing	Should have space between 'ref' and '}'	fix	43	43	 	end	3	12
-vapor-both.vue:3:19	import-x/no-unresolved	unresolved	Unable to resolve path to module 'vue'.	end	3	24
-vapor-both.vue:3:9	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'ref'	fix	40	40	 	end	3	9
-vapor-both.vue:5:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	5	25
-vapor-both.vue:5:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	5	25
-vapor-both.vue:5:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	5	25
-vapor-both.vue:5:1	vue/no-export-in-script-setup	forbidden	`<script setup>` cannot contain ES module exports.	end	5	7
+unicorn-script-kind.vue:10:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	267	269	    	end	10	3
+unicorn-script-kind.vue:10:3	@typescript-eslint/class-methods-use-this	missingThis	Expected 'this' to be used by class method 'hidden'.	end	10	20
+unicorn-script-kind.vue:10:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	10	20
+unicorn-script-kind.vue:12:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	305	309	        	end	12	5
+unicorn-script-kind.vue:12:18	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	325	325	\n	end	13	3
+unicorn-script-kind.vue:13:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	323	325	    	end	13	3
+unicorn-script-kind.vue:15:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	328	330	    	end	15	3
+unicorn-script-kind.vue:15:3	@typescript-eslint/class-methods-use-this	missingThis	Expected 'this' to be used by class method 'same'.	end	15	8
+unicorn-script-kind.vue:15:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	15	8
+unicorn-script-kind.vue:15:3	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition same.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	330	330	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	330	330	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	330	330	protected 	end	15	7
+unicorn-script-kind.vue:15:3	@typescript-eslint/member-ordering	incorrectGroupOrder	Member same should be declared before all protected instance method definitions.	end	18	4
+unicorn-script-kind.vue:15:3	perfectionist/sort-classes	unexpectedClassesGroupOrder	Expected "same" (method) to come before "hidden" (protected-method).	fix	269	375	same (value: number) {\n\n    return value;\n  }\n\n  protected hidden (value: number) {\n\n    return value;\n  }	end	18	4
+unicorn-script-kind.vue:17:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	354	358	        	end	17	5
+unicorn-script-kind.vue:17:18	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	374	374	\n	end	18	3
+unicorn-script-kind.vue:18:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	372	374	    	end	18	3
+unicorn-script-kind.vue:1:19	vue/block-tag-newline	expectedOpeningLinebreak	Expected 1 line break after '<script>', but 2 line breaks found.	fix	18	20	\n	end	3	1
+unicorn-script-kind.vue:1:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	18
+unicorn-script-kind.vue:22:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	34	2
+unicorn-script-kind.vue:22:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	34	2
+unicorn-script-kind.vue:22:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	34	2
+unicorn-script-kind.vue:24:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	415	417	    	end	24	3
+unicorn-script-kind.vue:24:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	24	10
+unicorn-script-kind.vue:24:3	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition hidden.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	417	417	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	417	417	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	417	417	protected 	end	24	9
+unicorn-script-kind.vue:24:3	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	24	10
+unicorn-script-kind.vue:26:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	443	447	        	end	26	5
+unicorn-script-kind.vue:26:32	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	477	477	\n	end	27	3
+unicorn-script-kind.vue:27:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	475	477	    	end	27	3
+unicorn-script-kind.vue:29:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	480	482	    	end	29	3
+unicorn-script-kind.vue:29:3	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	29	8
+unicorn-script-kind.vue:29:3	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition same.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	482	482	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	482	482	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	482	482	protected 	end	29	7
+unicorn-script-kind.vue:29:3	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	29	8
+unicorn-script-kind.vue:31:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	506	510	        	end	31	5
+unicorn-script-kind.vue:31:30	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	538	538	\n	end	32	3
+unicorn-script-kind.vue:32:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	536	538	    	end	32	3
+unicorn-script-kind.vue:38:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	38	64
+unicorn-script-kind.vue:38:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	38	64
+unicorn-script-kind.vue:38:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	38	64
+unicorn-script-kind.vue:40:21	@stylistic/list-style	shouldSpacing	Should have space between '{' and '"size"'	fix	725	725	 	end	40	21
+unicorn-script-kind.vue:40:35	@stylistic/semi-spacing	missingWhitespaceAfter	Missing whitespace after semicolon.	fix	740	740	 	end	40	36
+unicorn-script-kind.vue:40:36	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	740	740	\n	end	40	40
+unicorn-script-kind.vue:40:36	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'text' found.	fix	740	744	"text"	end	40	49
+unicorn-script-kind.vue:40:50	@stylistic/object-property-newline	propertiesOnNewline	Object properties must go on a new line.	fix	753	754	\n	end	40	57
+unicorn-script-kind.vue:40:59	@typescript-eslint/no-explicit-any	unexpectedAny	Unexpected any. Specify a different type.	suggestion	suggestUnknown	Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct.	763	766	unknown	suggestion	suggestNever	Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of.	763	766	never	end	40	62
+unicorn-script-kind.vue:40:63	@stylistic/list-style	shouldSpacing	Should have space between ';' and '}'	fix	767	767	 	end	40	63
+unicorn-script-kind.vue:40:63	@stylistic/member-delimiter-style	unexpectedSemi	Unexpected separator (;).	fix	766	767		end	40	63
+unicorn-script-kind.vue:41:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	51	3
+unicorn-script-kind.vue:41:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	51	3
+unicorn-script-kind.vue:42:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	793	795	    	end	42	3
+unicorn-script-kind.vue:42:15	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	42	17
+unicorn-script-kind.vue:42:3	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `>` operator.	end	42	12
+unicorn-script-kind.vue:42:3	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.	suggestion	replace-with-math-min-max	Replace with `Math.min()`.	795	842	Math.min(box.value, 50)	end	44	20
+unicorn-script-kind.vue:43:1	vue/script-indent	error	Expected indentation of 4 spaces but found 8 spaces.	fix	810	818	    	end	43	9
+unicorn-script-kind.vue:43:11	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	43	13
+unicorn-script-kind.vue:44:1	vue/script-indent	error	Expected indentation of 4 spaces but found 8 spaces.	fix	823	831	    	end	44	9
+unicorn-script-kind.vue:45:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	844	846	    	end	45	3
+unicorn-script-kind.vue:45:3	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "box.text > "a" ? "a" : box.text" to come before "box.value > 50 ? 50 : box.value".	fix	795	934	box.size > 50\n        ? 50\n        : box.size,\n  box.text > "a"\n    ? "a"\n    : box.text,\n  box.value > 50\n        ? 50\n        : box.value	end	47	15
+unicorn-script-kind.vue:46:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	861	865	        	end	46	5
+unicorn-script-kind.vue:47:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	871	875	        	end	47	5
+unicorn-script-kind.vue:48:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	887	889	    	end	48	3
+unicorn-script-kind.vue:48:14	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	48	16
+unicorn-script-kind.vue:48:3	perfectionist/sort-arrays	unexpectedArraysOrder	Expected "box.size > 50 ? 50 : box.size" to come before "box.text > "a" ? "a" : box.text".	fix	795	934	box.size > 50\n        ? 50\n        : box.size,\n  box.text > "a"\n    ? "a"\n    : box.text,\n  box.value > 50\n        ? 50\n        : box.value	end	50	19
+unicorn-script-kind.vue:48:3	unicorn/prefer-math-min-max	prefer-math-min-max	Prefer `Math.min()` to simplify ternary expressions.	suggestion	replace-with-math-min-max	Replace with `Math.min()`.	889	934	Math.min(box.size, 50)	end	50	19
+unicorn-script-kind.vue:49:1	vue/script-indent	error	Expected indentation of 4 spaces but found 8 spaces.	fix	903	911	    	end	49	9
+unicorn-script-kind.vue:49:11	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 50.	end	49	13
+unicorn-script-kind.vue:4:1	@stylistic/max-len	max	This line has a length of 169. Maximum allowed is 80.	end	4	170
+unicorn-script-kind.vue:4:81	vue/max-len	max	This line has a length of 169. Maximum allowed is 80.	end	4	170
+unicorn-script-kind.vue:50:1	vue/script-indent	error	Expected indentation of 4 spaces but found 8 spaces.	fix	916	924	    	end	50	9
+unicorn-script-kind.vue:53:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	62	2
+unicorn-script-kind.vue:53:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	62	2
+unicorn-script-kind.vue:55:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	980	982	    	end	55	3
+unicorn-script-kind.vue:55:3	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property name.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	982	982	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	982	982	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	982	982	protected 	end	55	7
+unicorn-script-kind.vue:57:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	1004	1006	    	end	57	3
+unicorn-script-kind.vue:57:16	@typescript-eslint/explicit-module-boundary-types	missingArgType	Argument 'message' should be typed.	end	57	23
+unicorn-script-kind.vue:57:25	@typescript-eslint/explicit-module-boundary-types	missingArgType	Argument 'options' should be typed.	end	57	32
+unicorn-script-kind.vue:57:3	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition constructor.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1006	1006	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1006	1006	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1006	1006	protected 	end	57	14
+unicorn-script-kind.vue:57:3	@typescript-eslint/no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1006	1076		end	57	14
+unicorn-script-kind.vue:59:1	vue/script-indent	error	Expected indentation of 4 spaces but found 8 spaces.	fix	1040	1048	    	end	59	9
+unicorn-script-kind.vue:59:15	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `string | undefined`.	end	59	22
+unicorn-script-kind.vue:59:23	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1062	1063	\n	end	59	24
+unicorn-script-kind.vue:59:24	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ErrorOptions | undefined`.	end	59	31
+unicorn-script-kind.vue:59:33	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1075	1075	\n	end	60	3
+unicorn-script-kind.vue:60:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	1073	1075	    	end	60	3
+unicorn-script-kind.vue:63:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	72	2
+unicorn-script-kind.vue:63:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	72	2
+unicorn-script-kind.vue:65:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	1121	1123	    	end	65	3
+unicorn-script-kind.vue:65:3	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property name.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1123	1123	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1123	1123	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1123	1123	protected 	end	65	7
+unicorn-script-kind.vue:67:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	1145	1147	    	end	67	3
+unicorn-script-kind.vue:67:3	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition constructor.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1147	1147	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1147	1147	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1147	1147	protected 	end	67	14
+unicorn-script-kind.vue:67:3	@typescript-eslint/no-useless-constructor	noUselessConstructor	Useless constructor.	suggestion	removeConstructor	Remove the constructor.	1147	1240		end	67	14
+unicorn-script-kind.vue:67:33	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	67	55
+unicorn-script-kind.vue:69:1	vue/script-indent	error	Expected indentation of 4 spaces but found 8 spaces.	fix	1204	1212	    	end	69	9
+unicorn-script-kind.vue:69:23	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	1226	1227	\n	end	69	24
+unicorn-script-kind.vue:69:33	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1239	1239	\n	end	70	3
+unicorn-script-kind.vue:6:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	6	55
+unicorn-script-kind.vue:6:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	6	55
+unicorn-script-kind.vue:6:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	6	55
+unicorn-script-kind.vue:6:35	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 4.	end	6	36
+unicorn-script-kind.vue:6:51	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	6	52
+unicorn-script-kind.vue:70:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 2.	fix	1237	1239	    	end	70	3
+unicorn-script-kind.vue:74:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	88	2
+unicorn-script-kind.vue:74:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	88	2
+unicorn-script-kind.vue:76:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	1266	1270	  	end	76	5
+unicorn-script-kind.vue:76:12	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	76	13
+unicorn-script-kind.vue:76:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on class property size.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1270	1270	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1270	1270	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1270	1270	protected 	end	76	9
+unicorn-script-kind.vue:78:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	1281	1285	  	end	78	5
+unicorn-script-kind.vue:78:11	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	78	21
+unicorn-script-kind.vue:78:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	78	10
+unicorn-script-kind.vue:78:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition read.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1285	1285	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1285	1285	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1285	1285	protected 	end	78	9
+unicorn-script-kind.vue:78:5	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	78	10
+unicorn-script-kind.vue:80:1	vue/script-indent	error	Expected indentation of 4 spaces but found 8 spaces.	fix	1322	1330	    	end	80	9
+unicorn-script-kind.vue:80:35	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1361	1361	\n	end	81	5
+unicorn-script-kind.vue:81:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	1357	1361	  	end	81	5
+unicorn-script-kind.vue:83:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	1364	1368	  	end	83	5
+unicorn-script-kind.vue:83:5	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	83	11
+unicorn-script-kind.vue:83:5	@typescript-eslint/explicit-member-accessibility	missingAccessibility	Missing accessibility modifier on method definition plain.	suggestion	addExplicitAccessibility	Add 'public' accessibility modifier	1368	1368	public 	suggestion	addExplicitAccessibility	Add 'private' accessibility modifier	1368	1368	private 	suggestion	addExplicitAccessibility	Add 'protected' accessibility modifier	1368	1368	protected 	end	83	10
+unicorn-script-kind.vue:83:5	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	83	11
+unicorn-script-kind.vue:83:5	perfectionist/sort-classes	unexpectedClassesOrder	Expected "plain" to come before "read".	fix	1285	1428	plain (count: number = this.size) {\n\n    return count;\n    }\n\n    read (this: View, count?: number) {\n\n        return count ?? this.size;\n    }	end	86	6
+unicorn-script-kind.vue:85:1	@stylistic/indent	wrongIndentation	Expected indentation of 8 spaces but found 4.	fix	1405	1409	        	end	85	5
+unicorn-script-kind.vue:85:18	@stylistic/padded-blocks	missingPadBlock	Block must be padded by blank lines.	fix	1427	1427	\n	end	86	5
+unicorn-script-kind.vue:86:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	1423	1427	  	end	86	5
+unicorn-script-kind.vue:89:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	93	2
+unicorn-script-kind.vue:89:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	93	2
+unicorn-script-kind.vue:89:27	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	89	52
+unicorn-script-kind.vue:89:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	89	26
+unicorn-script-kind.vue:89:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	89	26
+unicorn-script-kind.vue:91:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	1488	1492	  	end	91	5
+unicorn-script-kind.vue:94:1	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	98	2
+unicorn-script-kind.vue:94:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	98	2
+unicorn-script-kind.vue:94:24	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	94	44
+unicorn-script-kind.vue:94:31	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'size'	fix	1553	1553	 	end	94	31
+unicorn-script-kind.vue:94:31	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'size' found.	fix	1553	1557	"size"	end	94	43
+unicorn-script-kind.vue:94:43	@stylistic/list-style	shouldSpacing	Should have space between 'number' and '}'	fix	1565	1565	 	end	94	43
+unicorn-script-kind.vue:94:8	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	94	23
+unicorn-script-kind.vue:94:8	@typescript-eslint/explicit-module-boundary-types	missingReturnType	Missing return type on function.	end	94	23
+unicorn-script-kind.vue:96:1	vue/script-indent	error	Expected indentation of 2 spaces but found 4 spaces.	fix	1587	1591	  	end	96	5
+unicorn-script-kind.vue:99:1	vue/require-default-export	missing	Missing default export.	end	99	10
+unicorn-ts-check.vue:1:9	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	18
+unicorn-ts-check.vue:3:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	3	30
+unicorn-ts-check.vue:3:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	3	30
+unicorn-ts-check.vue:3:23	unicorn/prefer-string-repeat	prefer-string-repeat	Use `String#repeat()` for repeated whitespace.	suggestion	replace	Replace the literal with `String#repeat()`.	54	60	' '.repeat(4)	end	3	29
+unicorn-ts-check.vue:4:1	vue/require-default-export	missing	Missing default export.	end	4	10
+vapor-both.vue:1:21	vue/block-lang	unexpected	Do not specify the 'lang' attribute of '<script>'.	end	1	30
+vapor-both.vue:2:13	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	43	44		end	2	14
+vapor-both.vue:2:21	import-x/no-unresolved	unresolved	Unable to resolve path to module 'vue'.	end	2	26
+vapor-both.vue:2:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	39	40		end	2	10
+vapor-both.vue:4:1	import-x/exports-last	end	Export statements should appear at the end of the file	end	4	25
+vapor-both.vue:4:1	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	4	25
+vapor-both.vue:4:1	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	4	25
+vapor-both.vue:4:1	vue/no-export-in-script-setup	forbidden	`<script setup>` cannot contain ES module exports.	end	4	7
 vapor.vue:10:8	@typescript-eslint/no-unused-vars	unusedVar	'Unused' is defined but never used.	suggestion	removeUnusedImportDeclaration	Remove unused import declaration.	118	159		end	10	14
 vapor.vue:13:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	13	20
 vapor.vue:14:7	@typescript-eslint/no-unused-vars	unusedVar	'unused' is assigned a value but never used.	end	14	13

@@ -5,3 +5,10 @@ tests/rules/no-import-assign/cases.ts:13:1	no-import-assign	readonlyMember	The m
 tests/rules/no-import-assign/cases.ts:15:1	no-import-assign	readonlyMember	The members of 'path' are read-only.
 tests/rules/no-import-assign/cases.ts:16:1	no-import-assign	readonlyMember	The members of 'path' are read-only.
 tests/rules/no-import-assign/cases.ts:18:1	no-import-assign	readonlyMember	The members of 'path' are read-only.
+tests/rules/no-import-assign/import-require/cases.ts:11:1	no-import-assign	readonly	'sep' is read-only.
+tests/rules/no-import-assign/svelte/cases.svelte:10:12	no-import-assign	readonly	'a' is read-only.
+tests/rules/no-import-assign/svelte/cases.svelte:10:15	no-import-assign	readonly	'renamed' is read-only.
+tests/rules/no-import-assign/svelte/cases.svelte:10:33	no-import-assign	readonly	'all' is read-only.
+tests/rules/no-import-assign/svelte/cases.svelte:12:17	no-import-assign	readonly	'T' is read-only.
+tests/rules/no-import-assign/svelte/cases.svelte:15:3	no-import-assign	readonlyMember	The members of 'all' are read-only.
+tests/rules/no-import-assign/svelte/cases.svelte:16:3	no-import-assign	readonly	'a' is read-only.

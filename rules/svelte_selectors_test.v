@@ -15,33 +15,38 @@ const svsel_source = '<script lang="ts">
 <button class="x" id="y" on:click={() => f(a)}>{@html a}</button>
 {#if a}<br />{/if}
 <input bind:value={() => a, (v) => f(v)} />
+<hr on:click|once|preventDefault={f} />
 '
 
 const svsel_cases = {
-	'Program > ExpressionStatement':                 []string{}
-	'SvelteScriptElement > ExpressionStatement':     ['a;', 'f(a);']
-	'ExpressionStatement + ExpressionStatement':     ['f(a);']
-	'SvelteScriptElement > :first-child':            ['let a = 1;']
-	'SvelteReactiveStatement':                       ['\$: b = a;']
-	'LabeledStatement':                              []string{}
-	'Program CallExpression':                        ['f(a)', 'f(a)', 'f(v)']
-	'SvelteElement CallExpression':                  ['f(a)', 'f(v)']
-	'SvelteMustacheTag[kind="raw"]':                 ['{@html a}']
-	'SvelteMustacheTag > Identifier':                ['a']
-	'Identifier[parent.type="SvelteIfBlock"]':       ['a']
-	'SvelteElement[name.name="br"]':                 ['<br />']
-	'SvelteElement[startTag.selfClosing=false]':     [
+	'Program > ExpressionStatement':                       []string{}
+	'SvelteScriptElement > ExpressionStatement':           ['a;', 'f(a);']
+	'ExpressionStatement + ExpressionStatement':           ['f(a);']
+	'SvelteScriptElement > :first-child':                  ['let a = 1;']
+	'SvelteReactiveStatement':                             ['\$: b = a;']
+	'LabeledStatement':                                    []string{}
+	'Program CallExpression':                              ['f(a)', 'f(a)', 'f(v)']
+	'SvelteElement CallExpression':                        ['f(a)', 'f(v)']
+	'SvelteMustacheTag[kind="raw"]':                       ['{@html a}']
+	'SvelteMustacheTag > Identifier':                      ['a']
+	'Identifier[parent.type="SvelteIfBlock"]':             ['a']
+	'SvelteElement[name.name="br"]':                       ['<br />']
+	'SvelteElement[startTag.selfClosing=false]':           [
 		'<button class="x" id="y" on:click={() => f(a)}>{@html a}</button>',
 	]
-	'SvelteElement:has(SvelteMustacheTag)':          [
+	'SvelteElement:has(SvelteMustacheTag)':                [
 		'<button class="x" id="y" on:click={() => f(a)}>{@html a}</button>',
 	]
-	'SvelteAttribute:nth-child(2)':                  ['id="y"']
-	'SvelteAttribute ~ SvelteDirective':             ['on:click={() => f(a)}']
-	'SvelteDirective[kind="Binding"] > :expression': ['() => a, (v) => f(v)']
-	'SequenceExpression':                            []string{}
-	'SvelteHTMLComment[value=/note/]':               ['<!-- note -->']
-	'SvelteIfBlock[else=null]:exit':                 ['{#if a}<br />{/if}']
+	'SvelteAttribute:nth-child(2)':                        ['id="y"']
+	'SvelteAttribute ~ SvelteDirective':                   ['on:click={() => f(a)}']
+	'SvelteDirective[kind="Binding"] > :expression':       ['() => a, (v) => f(v)']
+	'SvelteDirectiveKey[modifiers.length=0]':              ['on:click', 'bind:value']
+	'SvelteDirectiveKey[modifiers.1="preventDefault"]':    ['on:click|once|preventDefault']
+	'SvelteDirectiveKey[modifiers="once,preventDefault"]': ['on:click|once|preventDefault']
+	'SvelteDirectiveKey[modifiers=/once/]':                []string{}
+	'SequenceExpression':                                  []string{}
+	'SvelteHTMLComment[value=/note/]':                     ['<!-- note -->']
+	'SvelteIfBlock[else=null]:exit':                       ['{#if a}<br />{/if}']
 }
 
 fn test_svelte_selectors() {

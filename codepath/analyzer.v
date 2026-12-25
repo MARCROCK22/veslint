@@ -353,7 +353,9 @@ fn (mut a Analyzer) process_code_path_to_enter(node int) {
 			a.start_code_path(.program, node)
 		}
 		.function_declaration, .function_expression, .arrow_function_expression {
-			a.start_code_path(.function, node)
+			if node !in a.t.wrapper_functions {
+				a.start_code_path(.function, node)
+			}
 		}
 		.static_block {
 			a.start_code_path(.class_static_block, node)
@@ -515,7 +517,9 @@ fn (mut a Analyzer) postprocess(node int) {
 	match a.t.typ(node) {
 		.program, .function_declaration, .function_expression, .arrow_function_expression,
 		.static_block {
-			a.end_code_path(node)
+			if node !in a.t.wrapper_functions {
+				a.end_code_path(node)
+			}
 		}
 		.call_expression {
 			// `a?.()`: the optional call has no argument to make its right side.

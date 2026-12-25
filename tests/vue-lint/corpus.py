@@ -8,7 +8,10 @@ own (tsconfig.json, a `*.vue` shim, node_modules with vue's types) so that types
 programs stay small. A script that is not a module (no import or export) declares globals, which
 the other files of its program see: ESLint's program has the other .vue files as the text of the
 file (or as the code of the ones it linted before), veslint's has the code of all of them. Such an
-SFC is a project alone, WORK/sNNNN/src/<case id>.vue. Prints the number of files."""
+SFC is a project alone, WORK/sNNNN/src/<case id>.vue. Prints the number of files.
+
+With VUE_LINT_CORPUS=rules the corpus is instead the TypeScript cases of every rule
+(tests/rules/*/*/cases.ts, but for vue's), each as the <script lang="ts"> of an SFC."""
 import glob, hashlib, json, os, re, shutil, sys
 
 GROUPS = 16
@@ -77,6 +80,18 @@ def write_project(d, vue_types):
     os.symlink(vue_types, os.path.join(d, "node_modules"))
 
 
+def rule_cases():
+    """The cases.ts of every rule as the script of a file: (name, code)."""
+    folder = os.path.join(ROOT, "tests/rules")
+    found = glob.glob(os.path.join(folder, "*/cases.ts")) + glob.glob(os.path.join(folder, "*/*/cases.ts"))
+    for path in sorted(found):
+        rule = os.path.relpath(os.path.dirname(path), folder)
+        code = open(path, encoding="utf-8", newline="").read()
+        if not os.path.isfile(os.path.join(folder, rule, "expected.txt")) or "</script" in code.lower():
+            continue
+        yield rule.replace("/", "_"), '<script lang="ts">\n' + code + "\n</script>\n"
+
+
 def main():
     work = os.path.abspath(sys.argv[1])
     if os.path.isdir(work):
@@ -85,8 +100,9 @@ def main():
                 shutil.rmtree(os.path.join(work, entry))
     files = {}  # name -> code
     seen = set()
-    cases = []
-    for path in sorted(glob.glob(os.path.join(ROOT, "tests/rules/vue/*/upstream.json"))):
+    rules = os.environ.get("VUE_LINT_CORPUS") == "rules"
+    cases = list(rule_cases()) if rules else []
+    for path in [] if rules else sorted(glob.glob(os.path.join(ROOT, "tests/rules/vue/*/upstream.json"))):
         for case in json.load(open(path, encoding="utf-8"))["cases"]:
             if not case.get("sfc"):
                 continue
@@ -108,7 +124,7 @@ def main():
         seen.add(code)
         files[re.sub(r"[^A-Za-z0-9_.-]", "_", case_id)] = code
     fixtures = os.path.join(ROOT, "tests/vue-lint/fixtures")
-    for name in sorted(os.listdir(fixtures)):
+    for name in [] if rules else sorted(os.listdir(fixtures)):
         if name.endswith(".vue"):
             code = open(os.path.join(fixtures, name), encoding="utf-8", newline="").read()
             files["fixture_" + name[:-4]] = code

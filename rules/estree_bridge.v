@@ -63,7 +63,11 @@ fn (c &Checker) es_options() estree.Options {
 fn (mut c Checker) code_path_analysis(root C.vt_node, abs_path string) ?&codepath.Analysis {
 	t := c.es_tree(root, abs_path)?
 	if !c.file_code_paths_built {
-		c.file_code_paths = codepath.analyze(t)
+		c.file_code_paths = codepath.analyze(if c.is_svelte() {
+			c.svelte_tree_in_file_order(t)
+		} else {
+			t
+		})
 		c.file_code_paths_built = true
 	}
 	return &c.file_code_paths

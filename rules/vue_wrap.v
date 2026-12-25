@@ -73,6 +73,8 @@ struct VueWrapText {
 	// container is the first byte of the VExpressionContainer the snippet is in: the quote of an
 	// attribute's value, or the `{` of a `{{ }}`.
 	container u8
+	// in_attribute: that container is in a VAttribute (its value or the dynamic argument of its key).
+	in_attribute bool
 	// global_scope: the rule sees the scopes ESLint has for a node of the template, only the global
 	// one (scope_tree).
 	global_scope bool
@@ -96,6 +98,18 @@ fn (c &Checker) vue_wrap_source(start int, end int) string {
 	from := s.file_offset(start)
 	to := s.file_offset(end)
 	return if to > from { c.vue_wrap_text.file[from..to] } else { '' }
+}
+
+// vue_wrap_html_token_at tells whether what follows the snippet's last token, right at that offset,
+// is a token that is no Punctuator: the `}}` of a mustache (VExpressionEnd), or the `>` of the tag
+// after an attribute value without quotes (HTMLTagClose).
+fn (c &Checker) vue_wrap_html_token_at(offset int) bool {
+	s := c.vue_wrap_text.snippet
+	if s == unsafe { nil } {
+		return false
+	}
+	rest := c.vue_wrap_text.file[s.file_offset(offset)..]
+	return rest.starts_with('}}') || rest.starts_with('>')
 }
 
 // vue_wrap_merge_fixes is merge_fixes on a snippet: the text between the fixes is the file's too.
@@ -161,6 +175,18 @@ fn vue_wrap_parent_type(doc &vue.Document, container int) string {
 		}
 	}
 	return node.typ.type_name()
+}
+
+// vue_wrap_in_attribute: the container of a snippet has a VAttribute among its ancestors.
+fn vue_wrap_in_attribute(doc &vue.Document, container int) bool {
+	mut node := container
+	for node >= 0 {
+		if doc.nodes[node].typ == .v_attribute {
+			return true
+		}
+		node = doc.nodes[node].parent
+	}
+	return false
 }
 
 // VueWrapSaved is the Checker's file state while a base rule runs on a snippet.
@@ -630,6 +656,7 @@ fn (mut c Checker) vue_wrap_lint(rule string, w VueWrap, abs_path string, mut st
 			file:          doc.src
 			snippet:       s
 			container:     if container >= 0 { doc.src[doc.nodes[container].start] } else { u8(0) }
+			in_attribute:  vue_wrap_in_attribute(doc, container)
 			global_scope:  own
 			program_start: doc.script.program_start
 			program_end:   doc.script.program_end

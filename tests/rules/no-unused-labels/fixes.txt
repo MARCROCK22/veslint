@@ -13,3 +13,7 @@ tests/rules/no-unused-labels/cases.ts:45:3	no-unused-labels	unused	'L4:' is defi
 tests/rules/no-unused-labels/cases.ts:47:3	no-unused-labels	unused	'L5:' is defined but never used.	fix	563	567		end	47	5
 tests/rules/no-unused-labels/cases.ts:49:5	no-unused-labels	unused	'L6:' is defined but never used.	fix	591	595		end	49	7
 tests/rules/no-unused-labels/cases.ts:52:3	no-unused-labels	unused	'L7:' is defined but never used.	fix	612	616		end	52	5
+tests/rules/no-unused-labels/svelte/cases.svelte:3:3	no-unused-labels	unused	'A:' is defined but never used.	fix	105	108		end	3	4
+tests/rules/no-unused-labels/svelte/cases.svelte:4:3	no-unused-labels	unused	'B:' is defined but never used.	fix	122	125		end	4	4
+tests/rules/no-unused-labels/svelte/cases.svelte:5:3	no-unused-labels	unused	'C:' is defined but never used.	fix	141	144		end	5	4
+tests/rules/no-unused-labels/svelte/cases.svelte:7:5	no-unused-labels	unused	'D:' is defined but never used.	end	7	6

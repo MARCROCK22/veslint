@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-const greeting = "héllo 🎉" + "wörld";
+const greeting = "héllo 🎉wörld";
 const unusedEmoji = "😀";
 const re = /[👍]/;
 </script>

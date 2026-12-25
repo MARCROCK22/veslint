@@ -185,8 +185,8 @@ fn (mut c Checker) lint_strict_void_return(root C.vt_node, abs_path string, mut 
 					name := node_field(member, 'name') or { continue }
 					match node_kind(member) {
 						'method_definition' {
-							// A constructor has no name in TypeScript.
-							if c.pfa_is_constructor(member) {
+							// A constructor has no name in TypeScript, for which a static one is a constructor too.
+							if c.svr_is_ts_constructor(member) {
 								continue
 							}
 							members << SvrMember{
@@ -667,5 +667,21 @@ fn svr_walk_statements(body []C.vt_node, mut out []C.vt_node) {
 				out << statement
 			}
 		}
+	}
+}
+
+// svr_is_ts_constructor: TypeScript parses the member as a constructor (parseConstructorName):
+// it is named `constructor` or `'constructor'`, with any modifiers.
+fn (c &Checker) svr_is_ts_constructor(member C.vt_node) bool {
+	for token in ['get', 'set', '*'] {
+		if has_child_kind(member, token) {
+			return false
+		}
+	}
+	name := node_field(member, 'name') or { return false }
+	return match node_kind(name) {
+		'property_identifier' { c.identifier_name(name) == 'constructor' }
+		'string' { (c.literal_name(name) or { '' }) == 'constructor' }
+		else { false }
 	}
 }

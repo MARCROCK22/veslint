@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs the ported rules together, with their default options, on every fixture of tests/rules, with
 # ESLint 10.17.0 + typescript-eslint 8.77.0 (and @slipher/eslint-plugin 1.1.0 for the `seyfert/*`
-# rules) and with veslint, and compares the findings (position, rule, messageId and message).
+# rules) and with veslint, and compares the findings (position, rule, messageId, message, fix,
+# suggestions and end).
 # reference.sh only runs each rule on its own fixtures; this also tells what a rule reports on the
 # code written for the others. ESLint lints each file on its own (cross_eslint.mjs), since a rule that
 # throws stops a whole run: such a file is compared without that rule, and one ESLint cannot parse is
@@ -31,7 +32,7 @@ PY
 # ESLint's lines of a rule directory are kept in build/eslint-cache/cross under the key of its files,
 # the rules that run (rules.json), this configuration and the versions of ESLint and its plugins
 # (tests/rules/eslint_cache.mjs): ESLint lints only the cases of the directories without them.
-CROSS_CACHE=build/eslint-cache/cross
+CROSS_CACHE=build/eslint-cache/cross-fixes
 all_cases=("${cases[@]}")
 node tests/rules/eslint_cache.mjs plan "$TMP/rules.json" tests/rules/eslint.cross.config.mjs tests/rules/cross_eslint.mjs \
 	tests/eslint_lines.py tests/rules/eslint_cache.mjs -- "${all_cases[@]}" > "$TMP/plan.tsv" || exit 2
@@ -65,7 +66,7 @@ while IFS=$'\t' read -r file dir key; do
 done < "$TMP/plan.tsv"
 echo "ESLint lints ${#cases[@]} of the $(wc -l < "$TMP/part.txt") fixtures of part $CROSS_PART (the others: $CROSS_CACHE)"
 # veslint goes first: it takes a fraction of ESLint's time.
-./veslint --config "$TMP/rules.json" "${all_cases[@]}" 2> "$TMP/veslint.err" > "$TMP/veslint.out"
+./veslint --fixes --config "$TMP/rules.json" "${all_cases[@]}" 2> "$TMP/veslint.err" > "$TMP/veslint.out"
 code=$?
 if [[ $code -gt 1 ]] || grep -q '^V panic\|^veslint: ' "$TMP/veslint.err"; then
 	echo "FAIL   veslint ends with the code $code on all the fixtures, after $(tail -n 1 "$TMP/veslint.out" | cut -f1,2)"
@@ -100,7 +101,7 @@ for k in "${!pids[@]}"; do
 	fi
 done
 for k in "${!pids[@]}"; do
-	python3 tests/eslint_lines.py < "$TMP/eslint.$k.json" || { touch "$TMP/eslint.bad"; break; }
+	python3 tests/eslint_lines.py fixes < "$TMP/eslint.$k.json" || { touch "$TMP/eslint.bad"; break; }
 done | python3 tests/own_paths.py > "$TMP/eslint.linted"
 if [[ -f "$TMP/eslint.bad" ]]; then
 	echo "FAIL   ESLint's results are not JSON"
@@ -116,8 +117,8 @@ def read(name):
     for line in open(f'{tmp}/{name}', encoding='utf-8', errors='replace').read().splitlines():
         parts = line.split('\t')
         if len(parts) >= 4:
-            # Position, rule, messageId, message, and the `warning` field of a problem of severity 1.
-            out.append(tuple(parts[:4]) + (('warning',) if parts[4:] == ['warning'] else ()))
+            # Position, rule, messageId, message, then what `--fixes` adds, and `warning` for one of severity 1.
+            out.append(tuple(parts))
     return out
 def path_of(finding):
     return finding[0].rsplit(':', 2)[0]

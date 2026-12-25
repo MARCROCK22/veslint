@@ -15,14 +15,12 @@ value?: string } = $props();
 	type="button"
 
 	/*
-	 * a block
-	 * comment
+	 * a block comment
 	 */
 	onclick={(e) => {
 
 	    /*
-	     * e.detail is a number
-	     * and so is this
+	     * e.detail is a number and so is this
 	     */
 	    clicks++;
 	    e.preventDefault();
@@ -31,7 +29,9 @@ value?: string } = $props();
 >{clicks}</button>
 <input bind:value={
 
-	/** get */
+	/**
+	 * get
+	 */
 	() => value,
 	// set
 	(v) => value = v

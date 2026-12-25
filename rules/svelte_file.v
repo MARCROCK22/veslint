@@ -179,6 +179,11 @@ fn (mut c Checker) svelte_es_tree(top C.vt_node) {
 		c.file_es_state = .failed
 		return
 	}
+	if doc.before_script {
+		for st in tree.list(tree.root, .body) or { []int{} } {
+			tree.nodes[st].props = tree.nodes[st].props.filter(it.key != .directive)
+		}
+	}
 	if doc.lint_blocks.len > 0 {
 		// The empty blocks between two scripts are no statements of the file.
 		for prop in tree.nodes[tree.root].props {
@@ -214,6 +219,11 @@ fn (mut c Checker) svelte_es_tree(top C.vt_node) {
 	}
 	c.svelte_extend_last_statement(mut tree)
 	tree.statement_owners = c.svelte_statement_owners(tree)
+	for i, node in tree.nodes {
+		if node.start >= doc.lint_start && c.svelte_wrapper_function(tree, i) {
+			tree.wrapper_functions[i] = true
+		}
+	}
 	c.file_es = tree
 	c.file_es_state = .built
 }
@@ -309,10 +319,12 @@ fn (c &Checker) svelte_move_findings(findings []Finding) []Finding {
 	mut out := []Finding{cap: findings.len}
 	mut seen := map[string]bool{} // whether the report kept is of the template's copy
 	for f in findings {
-		// The svelte/* rules report on the document (svelte_template.v): offsets of the file; so
-		// do @stylistic/indent and no-restricted-syntax, which run on the document as ESLint does
-		// (stylistic_indent.v, svelte_selectors.v).
-		if f.rule.starts_with(svelte_rule_prefix)
+		// The svelte/* rules report on the document (svelte_template.v): offsets of the file, but for
+		// the two that are a rule of ESLint's on the lint code; so do @stylistic/indent and
+		// no-restricted-syntax, which run on the document as ESLint does (stylistic_indent.v,
+		// svelte_selectors.v).
+		if (f.rule.starts_with(svelte_rule_prefix)
+			&& f.rule !in [svelte_prefer_const, svelte_no_inner_declarations])
 			|| f.rule in [stylistic_indent, no_restricted_syntax] {
 			out << f
 			continue
@@ -762,6 +774,46 @@ fn (c &Checker) file_offset(offset int, end bool) int {
 	}
 	at := c.svelte.doc.lint_to_file(offset, end)
 	return if at < 0 { offset } else { at }
+}
+
+// svelte_tree_in_file_order is the lint tree with the statements of its Program in the order ESLint's
+// traversal visits them, that of the file: what the template has before a script comes before it.
+fn (mut c Checker) svelte_tree_in_file_order(t &estree.EsTree) &estree.EsTree {
+	body := t.prop(t.root, .body) or { return t }
+	statements := t.lists[body.idx]
+	f := c.svelte_file_tree(t)
+	mut places := []int{cap: statements.len}
+	mut ordered := true
+	for st in statements {
+		// A block that ends a script is after it.
+		previous := if places.len > 0 { places.last() } else { 0 }
+		places << if f.nodes[st].start < 0 { previous } else { f.nodes[st].start }
+		if places.last() < previous {
+			ordered = false
+		}
+	}
+	if ordered {
+		return t
+	}
+	mut order := []int{len: statements.len, init: index}
+	order.sort_with_compare(fn [places] (a &int, b &int) int {
+		return if places[*a] != places[*b] { places[*a] - places[*b] } else { *a - *b }
+	})
+	mut lists := t.lists.clone()
+	lists[body.idx] = order.map(statements[it])
+	return &estree.EsTree{
+		nodes:             t.nodes
+		lists:             lists
+		root:              t.root
+		src:               t.src
+		line_starts:       t.line_starts
+		line_units:        t.line_units
+		visit:             t.visit
+		foreign:           t.foreign
+		foreign_props:     t.foreign_props
+		statement_owners:  t.statement_owners
+		wrapper_functions: t.wrapper_functions
+	}
 }
 
 // svelte_file_fixes are the fixes of a report at the file's offsets, when the file has them all: ESLint
