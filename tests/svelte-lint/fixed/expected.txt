@@ -1,3 +1,20 @@
+blocks.svelte:15:1	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	15	13
+blocks.svelte:15:1	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	15	13
+blocks.svelte:16:10	@typescript-eslint/naming-convention	doesNotMatchFormat	Function name `Not_camel` must match one of the following formats: camelCase	end	16	19
+blocks.svelte:16:21	@typescript-eslint/naming-convention	doesNotMatchFormat	Parameter name `Some_arg` must match one of the following formats: camelCase	end	16	37
+blocks.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	35	1
+blocks.svelte:24:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	24	2
+blocks.svelte:26:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	26	20
+blocks.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
+blocks.svelte:28:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	28	2
+blocks.svelte:28:38	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	28	40
+blocks.svelte:28:47	@typescript-eslint/naming-convention	doesNotMatchFormat	Parameter name `New_value` must match one of the following formats: camelCase	end	28	56
+blocks.svelte:28:58	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	28	60
+blocks.svelte:30:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	30	3
+blocks.svelte:30:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	30	2
+blocks.svelte:30:6	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `old` from inside a function.	end	30	9
+blocks.svelte:32:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	32	2
+blocks.svelte:8:23	no-lone-blocks	redundantNestedBlock	Nested block is redundant.	end	12	6
 bom.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	6	1
 bom.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 bom.svelte:5:12	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	5	13
@@ -25,6 +42,7 @@ comments.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	
 comments.svelte:26:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	26	2
 comments.svelte:27:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	27	3
 comments.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
+comments.svelte:27:6	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `clicks` from inside a function.	end	27	12
 comments.svelte:28:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	28	3
 comments.svelte:28:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	28	2
 comments.svelte:28:6	@typescript-eslint/no-unsafe-call	unsafeCall	Unsafe call of an `any` typed value.	end	28	22
@@ -37,6 +55,7 @@ comments.svelte:36:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	
 comments.svelte:37:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	37	2
 comments.svelte:37:2	no-return-assign	arrowAssignment	Arrow function should not return assignment.	end	37	18
 comments.svelte:37:6	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	37	8
+comments.svelte:37:9	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `value` from inside a function.	end	37	14
 comments.svelte:3:5	@stylistic/line-comment-position	above	Expected comment to be above code.	end	3	15
 comments.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
 comments.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
@@ -110,11 +129,18 @@ directives.svelte:7:0	@eslint-community/eslint-comments/no-use	disallowEslint	Un
 directives.svelte:7:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	7	50
 directives.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 each.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
-each.svelte:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	2
-each.svelte:15:27	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	15	28
+each.svelte:13:1	@stylistic/max-len	max	This line has a length of 97. Maximum allowed is 80.	end	13	95
+each.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
+each.svelte:13:71	no-return-assign	arrowAssignment	Arrow function should not return assignment.	end	13	91
+each.svelte:13:74	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	13	76
+each.svelte:13:77	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `last` from inside a function.	end	13	81
+each.svelte:13:81	vue/max-len	max	This line has a length of 95. Maximum allowed is 80.	end	13	96
 each.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
-each.svelte:18:22	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	443	444	\n	end	18	23
-each.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	19	1
+each.svelte:19:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	19	2
+each.svelte:19:27	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	19	28
+each.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	23	1
+each.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	2
+each.svelte:22:22	@stylistic/function-call-argument-newline	missingLineBreak	There should be a line break after this argument.	fix	617	618	\n	end	22	23
 each.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 each.svelte:2:22	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	40	41		end	2	23
 each.svelte:2:50	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ';' and 'name'	fix	68	69		end	3	1
@@ -129,7 +155,10 @@ each.svelte:4:1	@stylistic/quote-props	unquotedPropertyFound	Unquoted property '
 each.svelte:4:26	@stylistic/member-delimiter-style	expectedSemi	Expected a semicolon.	fix	112	112	;	end	4	26
 each.svelte:4:26	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	112	113		end	4	27
 each.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
-each.svelte:9:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	9	2
+each.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
+each.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
+each.svelte:7:20	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	7	21
+each.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 generics.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	11	1
 generics.svelte:1:40	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	39	40		end	1	41
 generics.svelte:1:41	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'id' found.	fix	40	42	"id"	end	1	51
@@ -147,6 +176,7 @@ generics.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	e
 generics.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 generics.svelte:8:20	no-return-assign	arrowAssignment	Arrow function should not return assignment.	end	8	40
 generics.svelte:8:23	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	8	25
+generics.svelte:8:26	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `selected` from inside a function.	end	8	34
 lang-mixed.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	8	1
 lang-mixed.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 lang-mixed.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
@@ -163,6 +193,7 @@ lang-upper.svelte:2:81	vue/max-len	max	This line has a length of 95. Maximum all
 lang-upper.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 lang-upper.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
 lang-upper.svelte:7:22	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	7	24
+lang-upper.svelte:7:25	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	7	30
 legacy.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
 legacy.svelte:10:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	10	25
 legacy.svelte:11:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	11	2
@@ -179,6 +210,7 @@ legacy.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a v
 legacy.svelte:20:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	20	3
 legacy.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	2
 legacy.svelte:20:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	20	17
+legacy.svelte:20:6	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `clicks` from inside a function.	end	20	12
 legacy.svelte:21:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	21	3
 legacy.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	21	2
 legacy.svelte:23:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	23	2
@@ -248,6 +280,7 @@ runes.svelte:2:27	import-x/no-unresolved	unresolved	Unable to resolve path to mo
 runes.svelte:31:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	31	3
 runes.svelte:31:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	31	2
 runes.svelte:31:15	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	31	16
+runes.svelte:31:6	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	31	11
 runes.svelte:32:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	32	3
 runes.svelte:32:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	32	2
 runes.svelte:32:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	32	17
@@ -292,6 +325,7 @@ runes.svelte:9:42	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There sh
 runes.svelte:9:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	159	160		end	9	8
 runes.svelte:9:8	prefer-const	useConst	'title' is never reassigned. Use 'const' instead.	end	9	13
 same-line.svelte:11:13	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	11	14
+same-line.svelte:11:5	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	11	10
 same-line.svelte:1:1	@stylistic/max-len	max	This line has a length of 113. Maximum allowed is 80.	end	1	114
 same-line.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	14	1
 same-line.svelte:1:39	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	1	40
@@ -301,6 +335,8 @@ same-line.svelte:1:81	vue/max-len	max	This line has a length of 113. Maximum all
 same-line.svelte:1:82	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	1	104
 same-line.svelte:1:82	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	104
 same-line.svelte:3:21	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	3	23
+same-line.svelte:5:5	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	5	10
+same-line.svelte:6:5	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	6	10
 same-line.svelte:9:28	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	9	30
 tag-comments.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
 tag-comments.svelte:11:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	11	21
@@ -321,6 +357,7 @@ tag-comments.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab charact
 tag-comments.svelte:21:14	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	21	16
 tag-comments.svelte:23:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	23	3
 tag-comments.svelte:23:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	23	2
+tag-comments.svelte:23:20	unicorn/no-magic-escape-sequences	no-magic-escape-sequences	Extract `\\u{A0}` into a named constant.	end	23	26
 tag-comments.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	25	2
 tag-comments.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
 tag-comments.svelte:27:13	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	27	15

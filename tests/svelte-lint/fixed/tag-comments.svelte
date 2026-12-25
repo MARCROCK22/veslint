@@ -20,7 +20,7 @@
 
 	onfocus={() => {
 
-	    console.log("a b");
+	    console.log("a\u{A0}b");
 
 	}}
 
