@@ -25,7 +25,7 @@ fn test_regexp_test_matches_v8() {
 		if _ := regexp_compile(pattern) {
 			assert false, '/${pattern}/u should be invalid'
 		} else {
-			assert err.msg().starts_with('invalid regular expression'), pattern
+			assert err.msg().starts_with('Invalid regular expression: /${pattern}/u: '), pattern
 		}
 	}
 }
