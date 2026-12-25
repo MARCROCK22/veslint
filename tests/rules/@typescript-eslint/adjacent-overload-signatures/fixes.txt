@@ -33,3 +33,5 @@ tests/rules/@typescript-eslint/adjacent-overload-signatures/ignore-accessors/cas
 tests/rules/@typescript-eslint/adjacent-overload-signatures/ignore-accessors/cases.ts:18:3	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All b signatures should be adjacent.	end	18	22
 tests/rules/@typescript-eslint/adjacent-overload-signatures/ignore-accessors/cases.ts:21:3	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All a signatures should be adjacent.	end	21	24
 tests/rules/@typescript-eslint/adjacent-overload-signatures/ignore-accessors/cases.ts:23:86	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All c signatures should be adjacent.	end	23	104
+tests/rules/@typescript-eslint/adjacent-overload-signatures/svelte/cases.svelte:11:5	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All m signatures should be adjacent.	end	11	24
+tests/rules/@typescript-eslint/adjacent-overload-signatures/svelte/cases.svelte:16:5	@typescript-eslint/adjacent-overload-signatures	adjacentSignature	All h signatures should be adjacent.	end	16	33

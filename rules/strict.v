@@ -56,7 +56,8 @@ fn (mut c Checker) lint_strict(root C.vt_node, abs_path string, mut stats Stats)
 		mode: mode
 	}
 	statements := strict_statements(root)
-	directives := c.strict_directives(statements)
+	// The Program of a .svelte file has its elements, not the statements of its scripts.
+	directives := if c.is_svelte() { []C.vt_node{} } else { c.strict_directives(statements) }
 	if mode == 'global' {
 		if statements.len > 0 && directives.len == 0 {
 			st.findings << Finding{

@@ -160,6 +160,7 @@ fn (mut c Conv) build_virtual(toks []SnipToken, comms []SnipToken) {
 	if is_js {
 		x.v.append_virtual('\n')
 	}
+	doc.before_script = x.v.fragments.len > 0
 	mut script_tr := x.reactive_transforms()
 	script_tr << legacy
 	// Only `$derived(…)` of the scripts: a declaration tag of the template keeps the narrowing of the

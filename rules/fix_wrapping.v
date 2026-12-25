@@ -139,8 +139,9 @@ fn (mut c Checker) is_missing_semicolon_before(e EsNode) bool {
 	for _ in 0 .. max_expression_depth {
 		parent := node.parent() or { return false }
 		if !parent.chain && node_kind(parent.node) == 'expression_statement' {
-			// A template expression of a .svelte file is in no statement for ESLint.
-			if c.svelte_wrapper_statement(parent.node) {
+			// A template expression of a .svelte file is in no statement for ESLint, and a
+			// statement of its scripts is in a SvelteScriptElement, not in the Program.
+			if c.svelte_wrapper_statement(parent.node) || c.svelte_in_script_body(parent.node) {
 				return false
 			}
 			if previous := wrapping_previous_statement(parent.node) {
