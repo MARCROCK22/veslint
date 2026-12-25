@@ -132,82 +132,107 @@ fn has_js_marks(value json2.Any) bool {
 // spread: an option that is undefined hides the default one there. At each place of the options (`*` is
 // any property), the value that does the same as undefined.
 const js_hidden_defaults = {
-	'@stylistic/curly-newline':            {
+	'@stylistic/curly-newline':               {
 		'*': json2.Any(json2.null)
 	}
-	'@stylistic/generator-star-spacing':   {
-		'before':   json2.Any(false)
-		'after':    json2.Any(false)
-		'*.before': json2.Any(false)
-		'*.after':  json2.Any(false)
+	'@stylistic/generator-star-spacing':      {
+		'*.before': json2.Any(json2.null)
+		'*.after':  json2.Any(json2.null)
 	}
-	'@stylistic/member-delimiter-style':   {
+	'@stylistic/member-delimiter-style':      {
+		'overrides.*.*':   json2.Any(json2.null)
 		'overrides.*.*.*': json2.Any(json2.null)
 	}
-	'@stylistic/space-before-blocks':      {
+	'@stylistic/space-before-blocks':         {
 		'*': json2.Any('')
 	}
-	'@stylistic/type-annotation-spacing':  {
+	'@stylistic/type-annotation-spacing':     {
 		'before':             json2.Any(false)
 		'after':              json2.Any(false)
 		'overrides.*.before': json2.Any(false)
 		'overrides.*.after':  json2.Any(false)
 	}
-	'@typescript-eslint/max-params':       {
+	'@typescript-eslint/array-type':          {
+		'default': json2.Any('undefined')
+	}
+	'@typescript-eslint/max-params':          {
 		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'complexity':                          {
+	'@typescript-eslint/no-misused-promises': {
+		'checksConditionals': json2.Any(false)
+	}
+	'complexity':                             {
 		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'max-depth':                           {
+	'import-x/*':                             {
+		'esmodule': json2.Any(false)
+		'commonjs': json2.Any(false)
+	}
+	'import-x/newline-after-import':          {
+		'count': json2.Any(-1)
+	}
+	'max-depth':                              {
 		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'max-nested-callbacks':                {
+	'max-lines':                              {
+		'max': json2.Any(js_no_limit)
+	}
+	'max-nested-callbacks':                   {
 		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'max-params':                          {
+	'max-params':                             {
 		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'max-statements':                      {
+	'max-statements':                         {
 		'max':     json2.Any(js_no_limit)
 		'maximum': json2.Any(js_no_limit)
 	}
-	'perfectionist/*':                     {
+	'perfectionist/*':                        {
 		'ignoreCase': json2.Any(false)
 	}
-	'react/jsx-closing-bracket-location':  {
+	'react/jsx-closing-bracket-location':     {
 		'*': json2.Any(false)
 	}
-	'react/jsx-curly-brace-presence':      {
+	'react/jsx-curly-brace-presence':         {
 		'*': json2.Any('ignore')
 	}
-	'react/jsx-curly-spacing':             {
+	'react/jsx-curly-spacing':                {
 		'attributes':       json2.Any(false)
 		'allowMultiline':   json2.Any(false)
 		'*.allowMultiline': json2.Any(false)
 	}
-	'react/jsx-tag-spacing':               {
+	'react/jsx-max-depth':                    {
+		'max': json2.Any(js_no_limit)
+	}
+	'react/jsx-tag-spacing':                  {
 		'*': json2.Any('allow')
 	}
-	'react/jsx-wrap-multilines':           {
+	'react/jsx-wrap-multilines':              {
 		'*': json2.Any(false)
 	}
-	'react/no-unused-prop-types':          {
+	'react/no-unused-prop-types':             {
 		'skipShapeProps': json2.Any(false)
 	}
-	'svelte/button-has-type':              {
+	'svelte/button-has-type':                 {
 		'*': json2.Any(false)
 	}
-	'svelte/html-closing-bracket-spacing': {
+	'svelte/html-closing-bracket-spacing':    {
 		'*': json2.Any('ignore')
 	}
-	'svelte/html-self-closing':            {
+	'svelte/html-self-closing':               {
 		'*': json2.Any('never')
+	}
+	'unicorn/consistent-boolean-name':        {
+		'ignore.*': json2.Any('')
+	}
+	'vue/html-comment-content-newline':       {
+		'singleline': json2.Any('always')
+		'multiline':  json2.Any('always')
 	}
 }
 
@@ -226,6 +251,19 @@ fn js_hidden_defaults_of(name string) map[string]json2.Any {
 
 // js_hiding is an option with those values in the place of the properties that are undefined.
 fn js_hiding(value json2.Any, hidden map[string]json2.Any, parents []string) json2.Any {
+	if value is []json2.Any {
+		mut items := []json2.Any{cap: value.len}
+		for i, item in value {
+			mut path := parents.clone()
+			path << i.str()
+			items << if js_is_undefined(item) {
+				js_hidden_value(hidden, path) or { item }
+			} else {
+				js_hiding(item, hidden, path)
+			}
+		}
+		return json2.Any(items)
+	}
 	if !js_is_object(value) || js_class_of(value) != '' {
 		return value
 	}
@@ -294,13 +332,22 @@ fn js_rule_options(name string, options []json2.Any) []json2.Any {
 	return out
 }
 
-// js_plain is a value without marks.
+// js_regexp_option is a RegExp as a configuration gives one to a rule: `{"regexp": source, "flags": flags}`.
+fn js_regexp_option(value json2.Any) json2.Any {
+	text := (value.as_map()[js_data] or { json2.Any('//') }).str()
+	return json2.Any({
+		'regexp': json2.Any(text[1..].all_before_last('/'))
+		'flags':  json2.Any(text.all_after_last('/'))
+	})
+}
+
+// js_plain is a value without marks. A RegExp is one only in a list, where the rules that take one read it.
 fn js_plain(value json2.Any) json2.Any {
 	if value is []json2.Any {
-		return json2.Any(value.map(if js_is_undefined(it) {
-			json2.Any(json2.null)
-		} else {
-			js_plain(it)
+		return json2.Any(value.map(match js_class_of(it) {
+			'undefined' { json2.Any(json2.null) }
+			'RegExp' { js_regexp_option(it) }
+			else { js_plain(it) }
 		}))
 	}
 	if value is map[string]json2.Any {

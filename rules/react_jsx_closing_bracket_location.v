@@ -21,6 +21,11 @@ const rjcb_locations = {
 // rjcb_option is the location of an option, '' for false.
 fn rjcb_option(options []json2.Any, key string) string {
 	given := rea_options(options)
+	if location := given['location'] {
+		if location is bool && key !in given {
+			return '' // `location: undefined` in a comment (js_hidden_defaults)
+		}
+	}
 	default_value := rea_text_option(given, 'location', rea_first_text(options, 'tag-aligned'))
 	return rea_json_string(given[key] or { json2.Any(default_value) })
 }
