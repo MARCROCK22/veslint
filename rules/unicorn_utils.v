@@ -326,7 +326,7 @@ fn (mut c Checker) un_is_same_reference(t &estree.EsTree, left_node int, right_n
 
 // un_text is sourceCode.getText(node).
 fn (c &Checker) un_text(t &estree.EsTree, node int) string {
-	return c.src[t.nodes[node].start..t.nodes[node].end]
+	return c.vue_wrap_source(t.nodes[node].start, t.nodes[node].end)
 }
 
 // un_logical_child_needs_parens ports shouldAddParenthesesToLogicalExpressionChild.
