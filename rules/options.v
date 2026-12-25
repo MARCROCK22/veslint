@@ -608,6 +608,10 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_no_missing_local_resource { unnmlr_check_options(options)! }
 		unicorn_template_indent { unti_check_options(options)! }
 		unicorn_consistent_export_decorator_position { uncedp_check_options(options)! }
+		unicorn_prefer_add_event_listener { unevael_options(options)! }
+		unicorn_explicit_timer_delay { unevetd_options(options)! }
+		unicorn_prefer_queue_microtask { unevpqm_options(options)! }
+		unicorn_consistent_json_file_read { ucjfr_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

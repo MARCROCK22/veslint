@@ -46,6 +46,35 @@ fn svelte_selector_matches(doc &svelte.Document, traversal []SvelteStep, sources
 	return out
 }
 
+// svelte_selected are the nodes of the types a rule's selectors match in a .svelte file, once each, as
+// nodes of the tree of the lint code.
+fn (mut c Checker) svelte_selected(t &estree.EsTree, selectors []string, types []estree.NodeType) ![]int {
+	doc := c.svelte.doc
+	mut by_range := map[u64]int{}
+	for i, node in t.nodes {
+		if node.typ in types {
+			start := doc.lint_to_file(node.start, false)
+			end := doc.lint_to_file(node.end, true)
+			if start >= 0 && end >= 0 {
+				by_range[u64(start) << 32 | u64(end)] = i
+			}
+		}
+	}
+	mut out := []int{}
+	mut seen := map[int]bool{}
+	for m in svelte_selector_matches(doc, c.sv_steps(), selectors)! {
+		if !m.node.es || m.node.idx in seen {
+			continue
+		}
+		seen[m.node.idx] = true
+		node := doc.es.nodes[m.node.idx]
+		if node.typ in types {
+			out << by_range[u64(node.start) << 32 | u64(node.end)] or { continue }
+		}
+	}
+	return out
+}
+
 fn svelte_selector_tree(doc &svelte.Document) SvelteSelectorTree {
 	base := doc.es.nodes.len
 	mut tree := SvelteSelectorTree{

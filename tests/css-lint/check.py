@@ -13,6 +13,7 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8', newline='\n')
 veslint, work = os.path.abspath(sys.argv[1]), os.path.realpath(sys.argv[2])
+os.makedirs(work, exist_ok=True)
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(os.path.dirname(here))
 env = {**os.environ, 'VESLINT_CONFIG_CACHE': '0', 'VESLINT_ESLINT_DIR': os.path.join(root, 'build/upstream/css-deps')}
@@ -141,7 +142,7 @@ got = [[answer['stdout'], answer['stderr'], answer['code']] for answer in answer
 changed = got[1][0].split('\n')[:-1] if len(got) == 3 else served.stderr.decode('utf-8', 'replace')
 check('CSS files: --server answers what the command line prints, and lints the text it is given',
       (as_answer(absolute), got[0] if got else None), (as_answer(absolute[:1]), got[-1] if got else None),
-      ([f'<cwd>/{names[0]}:2:16\tcss/no-important\tunexpectedImportant\tUnexpected !important flag found.\tsuggestion\tremoveImportant\tRemove !important flag.\t53\t64\t\tend\t2\t26'], changed))
+      ([f'<cwd>{os.sep}{names[0]}:2:16\tcss/no-important\tunexpectedImportant\tUnexpected !important flag found.\tsuggestion\tremoveImportant\tRemove !important flag.\t53\t64\t\tend\t2\t26'], changed))
 
 # The cache of resolved configurations (config_cache.v) knows the .css files a resolution was for; a
 # project without CSS in its configuration does not depend on the ones it has.

@@ -176,7 +176,7 @@ fn (mut c Checker) lint_no_misused_promises(root C.vt_node, abs_path string, mut
 		t.assignments << c.nodes_of_kind(root, c'augmented_assignment_expression')
 	}
 	if o.properties {
-		for object in c.nodes_of_kind(root, c'object') {
+		for object in c.nodes_of_kind(root, c'object').filter(!is_import_attributes(it)) {
 			for prop in named_children(object) {
 				if node_kind(prop) in ['pair', 'shorthand_property_identifier', 'method_definition'] {
 					t.properties << prop
