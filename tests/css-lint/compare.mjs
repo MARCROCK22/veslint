@@ -3,8 +3,9 @@
 // positions, fixes and suggestions. TEXTS is a JSON list of stylesheets (`TEXTS=<file> node
 // tools/css_diff.mjs`: the published ones of build/upstream/css-corpus, css-tree's fixtures, the cases of
 // the rules, and pieces of them mixed). Each is linted with the default options and `tolerant`, and with
-// other options without it (SET, `tolerant` or `strict`: only one of them). The ones some rule crashes on
-// in ESLint are left out. It is not part of `make test`: it needs build/upstream/css-deps,
+// other options without it; and one of every four of them and the ones of tailwind.mjs with the two
+// customSyntax of tailwind-csstree, with and without `tolerant` (SET, the name of one of `sets`: only it).
+// The ones some rule crashes on in ESLint are left out. It is not part of `make test`: it needs build/upstream/css-deps,
 // build/upstream/plugins-new, build/eval and bun.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -12,14 +13,22 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { tailwindTexts } from './tailwind.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
 const deps = path.join(root, 'build/upstream/css-deps/node_modules');
 const evaluated = path.join(root, 'build/eval/spider-byte/node_modules');
-const sets = { tolerant: true, strict: false };
+const sets = {
+  tolerant: { tolerant: true },
+  strict: { tolerant: false },
+  tailwind4: { tolerant: false, syntax: 'tailwind4' },
+  'tailwind4-tolerant': { tolerant: true, syntax: 'tailwind4' },
+  tailwind3: { tolerant: false, syntax: 'tailwind3' },
+  'tailwind3-tolerant': { tolerant: true, syntax: 'tailwind3' },
+};
 
-function configuration(tolerant) {
+function configuration({ tolerant, syntax }) {
   const options = file => JSON.parse(fs.readFileSync(path.join(root, 'tests/rules/css', file, 'options.json'), 'utf8'));
   const others = {
     'no-invalid-properties': options('no-invalid-properties/unknown-variables'),
@@ -40,6 +49,10 @@ function configuration(tolerant) {
     '@stylistic/no-trailing-spaces': ['error', tolerant ? {} : { skipBlankLines: true, ignoreComments: true }],
     'no-restricted-syntax': ['error', ...(tolerant ? ['Raw', 'Atrule > AtrulePrelude'] : ['Function[name="url"]', 'Declaration[important=true]:exit', 'Rule:has(NestingSelector)', 'Selector > :first-child'])],
   });
+  if (syntax) {
+    // Their nodes, whose children ESLint's traversal does not enter.
+    rules['no-restricted-syntax'] = ['error', 'TailwindThemeKey', 'TailwindUtilityClass[variant]', 'TailwindUtilityClass[name.name=/x|p-/]', 'TailwindUtilityClass[variant.name="hover"]:exit', 'TailwindThemeKey[children.0.name="spacing"]', 'AtrulePrelude > Identifier', 'TailwindUtilityClass > Identifier', 'Function[name="theme"] *'];
+  }
   const unicorn = {
     'unicorn/indent': [{ indent: 2 }],
     'unicorn/string-content': [{ patterns: { a: 'b', '\\s+': { suggest: ' ', fix: false } } }],
@@ -58,13 +71,14 @@ function configuration(tolerant) {
 import css from ${plugin(path.join(deps, '@eslint/css/dist/index.js'))};
 import stylistic from ${plugin(path.join(evaluated, '@stylistic/eslint-plugin/dist/index.js'))};
 import unicorn from ${plugin(path.join(evaluated, 'eslint-plugin-unicorn/dist/index.js'))};
+${syntax ? `import { ${syntax} } from ${plugin(path.join(deps, 'tailwind-csstree/dist/index.js'))};` : ''}
 const comments = createRequire(import.meta.url)(${JSON.stringify(path.join(root, 'build/upstream/plugins-new/node_modules/@eslint-community/eslint-plugin-eslint-comments'))});
 const options = ${JSON.stringify(tolerant ? {} : unicorn)};
 const rules = ${JSON.stringify(rules)};
 for (const [name, { meta }] of Object.entries(unicorn.rules)) {
   if (['*', 'css/css'].some(language => meta.languages?.includes(language))) rules['unicorn/' + name] = ['error', ...(options['unicorn/' + name] ?? [])];
 }
-export default [{ files: ['**/*.css'], plugins: { css, '@stylistic': stylistic, ${JSON.stringify(comments)}: comments, unicorn }, language: 'css/css', languageOptions: { tolerant: ${tolerant} }, rules }];
+export default [{ files: ['**/*.css'], plugins: { css, '@stylistic': stylistic, ${JSON.stringify(comments)}: comments, unicorn }, language: 'css/css', languageOptions: { tolerant: ${tolerant}${syntax ? `, customSyntax: ${syntax}` : ''} }, rules }];
 `;
 }
 
@@ -106,18 +120,19 @@ const byFile = lines => {
 };
 
 const veslint = path.resolve(process.argv[2]);
-const texts = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+const allTexts = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 const work = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'css-compare-'));
 let failed = false;
-for (const [set, tolerant] of Object.entries(sets)) {
+for (const [set, given] of Object.entries(sets)) {
   if (process.argv[4] !== undefined && process.argv[4] !== set) continue;
   const dir = path.join(work, set);
+  const texts = given.syntax ? [...tailwindTexts(4000), ...allTexts.filter((_, i) => i % 4 === 0)] : allTexts;
   texts.forEach((text, i) => {
     const folder = path.join(dir, String(Math.floor(i / 1000)).padStart(3, '0'));
     if (i % 1000 === 0) fs.mkdirSync(folder, { recursive: true });
     fs.writeFileSync(path.join(folder, `${String(i).padStart(6, '0')}.css`), text);
   });
-  fs.writeFileSync(path.join(dir, 'eslint.config.mjs'), configuration(tolerant));
+  fs.writeFileSync(path.join(dir, 'eslint.config.mjs'), configuration(given));
   const count = os.availableParallelism();
   const started = Date.now();
   await Promise.all(Array.from({ length: count }, (_, number) => new Promise((resolve, reject) => {

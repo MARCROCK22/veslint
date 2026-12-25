@@ -1,1 +1,4 @@
-a { color: red }
+/* customSyntax: a function of the configuration over the one of tailwind-csstree. */
+a { my-size: 1px; my-size: red; @apply flex p-0.5; color: theme(colors.red.500); }
+@apply;
+@utility x- * { color: nope; }

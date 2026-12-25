@@ -204,6 +204,16 @@ fn equals_lowered(text string, reference string) bool {
 	return text.len == reference.len && cmp_str(text, 0, text.len, reference)
 }
 
+// in_lower_case is the text in lower case: itself when it is, as almost every text of a style sheet.
+pub fn in_lower_case(text string) string {
+	for c in text {
+		if (c >= `A` && c <= `Z`) || c >= 0x80 {
+			return text.to_lower()
+		}
+	}
+	return text
+}
+
 // without_hack is a text without what follows the first `\0` or `\9`.
 fn without_hack(text string) string {
 	for i := 0; i + 1 < text.len; i++ {
@@ -310,7 +320,7 @@ fn (mut m Matcher) match_tokens(tokens []Token, start int) !MatchEnd {
 			.enum_ {
 				state = graph_mismatch
 				if m.index < m.tokens.len {
-					name := without_hack(m.tokens[m.index].value.to_lower())
+					name := without_hack(in_lower_case(m.tokens[m.index].value))
 					state = node.names[name] or { graph_mismatch }
 				}
 			}
@@ -331,7 +341,7 @@ fn (mut m Matcher) match_tokens(tokens []Token, start int) !MatchEnd {
 				}
 			}
 			.type_, .property {
-				next := lexer.reference(node)!
+				next := if node.target != -1 { node.target } else { lexer.reference(state)! }
 				if m.stash_enabled && node.kind == .type_ && m.index < m.tokens.len {
 					token := m.tokens[m.index]
 					if (node.name == 'custom-ident' && token.typ == .ident)

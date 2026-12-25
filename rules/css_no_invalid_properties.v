@@ -14,6 +14,8 @@ const css_nip_messages = {
 
 // CssNipDeclaration is what is known of a declaration while the traversal is inside it.
 struct CssNipDeclaration {
+	// plain: its value has no `var()`, so it is matched as it is and what follows is not needed.
+	plain bool
 mut:
 	value_parts    []string
 	function_parts [][]string
@@ -49,7 +51,9 @@ fn (mut f CssFile) no_invalid_properties() ! {
 				continue
 			}
 			if !step.leaves {
-				declarations << &CssNipDeclaration{}
+				declarations << &CssNipDeclaration{
+					plain: !f.nip_has_var(i)
+				}
 				continue
 			}
 			f.at(i, '03Rule > Block Declaration')
@@ -60,6 +64,9 @@ fn (mut f CssFile) no_invalid_properties() ! {
 			continue
 		}
 		mut state := declarations[declarations.len - 1]
+		if state.plain {
+			continue
+		}
 		if node.kind == .function {
 			if !step.leaves {
 				state.function_parts << []string{}
@@ -107,6 +114,18 @@ fn (mut f CssFile) no_invalid_properties() ! {
 			state.segments[text] = node
 		}
 	}
+}
+
+// nip_has_var: there is a `var()` in the declaration the traversal enters at a step.
+fn (f &CssFile) nip_has_var(step int) bool {
+	declaration := f.steps[step].node
+	for i := step + 1; f.steps[i].node != declaration; i++ {
+		node := f.steps[i].node
+		if node.kind == .function && node.name.len == 3 && node.name.to_lower() == 'var' {
+			return true
+		}
+	}
+	return false
 }
 
 // nip_var ports processVarFunction: the value a `var()` stands for ('' when there is none to use),

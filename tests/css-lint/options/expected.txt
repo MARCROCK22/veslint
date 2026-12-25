@@ -36,6 +36,9 @@ function.css:6:17	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' 
 function.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
 function.css:8:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	35
 function.css:8:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	49
+more/tailwind.css:2:28	css/no-invalid-properties	invalidPropertyValue	Invalid value 'red' for property 'my-size'. Expected <length>.	end	2	31
+more/tailwind.css:3:1	css/no-invalid-at-rules	missingPrelude	At-rule '@apply' should contain a prelude.	end	3	7
+more/tailwind.css:4:24	css/no-invalid-at-rules	invalidDescriptor	Invalid value 'nope' for descriptor 'color' found for at-rule '@utility'. Expected <color> | initial | inherit | unset | revert | revert-layer.	end	4	28
 plain.css:1:5	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	12
 plain.css:1:19	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	26
 plain.css:1:32	css/no-invalid-properties	unknownProperty	Unknown property 'my-size' found.	end	1	39
@@ -61,3 +64,11 @@ plain.css:6:17	css/no-invalid-at-rules	unknownAtRule	Unknown at-rule '@bare' fou
 plain.css:6:25	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'x' found for at-rule '@bare'.	end	6	26
 plain.css:8:30	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	35
 plain.css:8:44	css/no-invalid-at-rules	unknownDescriptor	Unknown descriptor 'shade' found for at-rule '@font-face'.	end	8	49
+tailwind.css:2:32	eslint	fatal	Parsing error: Unexpected input
+tailwind.css:2:30	eslint	fatal	Parsing error: Unexpected input
+tailwind.css:20:15	eslint	fatal	Parsing error: Unknown feature screen()
+tailwind3.css:1:23	eslint	fatal	Parsing error: Semicolon or block is expected
+tailwind3.css:2:23	eslint	fatal	Parsing error: Semicolon or block is expected
+tailwind3.css:4:23	eslint	fatal	Parsing error: ")" is expected
+tailwind3.css:6:49	eslint	fatal	Parsing error: Colon is expected
+tailwind3.css:7:12	eslint	fatal	Parsing error: Colon is expected

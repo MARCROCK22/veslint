@@ -4,7 +4,8 @@
 // stylesheets of build/upstream/css-corpus, css-tree's own fixtures (build/upstream/csstree, whose
 // declarations, values, selectors… are put in a stylesheet), the cases of the css/* rules and the ones of
 // other rules on .css files, with their fixtures, a list of odd ones, and pieces of all of them cut and
-// mixed with a fixed seed.
+// mixed with a fixed seed. And with the two customSyntax of tailwind-csstree, the texts of tests/css-lint/
+// tailwind.mjs and one of every eight of those stylesheets.
 // `V=<path to v> node tools/css_diff.mjs [number of mixed texts]`; with TEXTS=<file> it only writes there
 // the stylesheets, for tests/css-lint/compare.mjs.
 import fs from 'node:fs';
@@ -13,21 +14,27 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
+import { tailwindSyntax, tailwindTexts } from '../tests/css-lint/tailwind.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const upstream = path.join(root, 'build/upstream');
 const require = createRequire(path.join(upstream, 'css-deps/x.js'));
-const { parse, toPlainObject, tokenTypes, lexer, walk } = await import(pathToFileURL(require.resolve('@eslint/css-tree')));
+const { fork, parse, toPlainObject, tokenTypes, lexer, walk } = await import(pathToFileURL(require.resolve('@eslint/css-tree')));
+const { default: definitions } = await import(pathToFileURL(require.resolve('@eslint/css-tree/definition-syntax-data')));
+const tailwind = await import(pathToFileURL(path.join(upstream, 'css-deps/node_modules/tailwind-csstree/dist/index.js')));
+// The languages by name: css-tree's, and with the customSyntax as CSSLanguage takes it.
+const languages = { '': { parse, toPlainObject, lexer } };
+for (const name of ['tailwind3', 'tailwind4']) languages[name] = fork(tailwind[name](definitions));
 
 const inputs = [];
 const seen = new Set();
-const add = (mode, css, property) => {
+const add = (mode, css, property, syntax) => {
   // JSON goes to the port as UTF-8: a text with half a surrogate pair cannot.
   if (!css.isWellFormed()) return;
-  const key = mode + '\0' + css + '\0' + property;
+  const key = mode + '\0' + css + '\0' + property + '\0' + syntax;
   if (seen.has(key)) return;
   seen.add(key);
-  inputs.push({ mode, css, property });
+  inputs.push({ mode, css, property, syntax });
 };
 const walkFiles = (dir, ext, each) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -119,6 +126,13 @@ if (process.env.TEXTS) {
   fs.writeFileSync(process.env.TEXTS, JSON.stringify(inputs.filter(input => input.mode === 'sheet').map(input => input.css)));
   process.exit();
 }
+const some = inputs.filter((input, index) => input.mode === 'sheet' && index % 8 === 0).map(input => input.css);
+for (const css of [...tailwindTexts(mixed / 4), ...some]) {
+  for (const name of ['tailwind3', 'tailwind4']) {
+    add('sheet', css, undefined, name);
+    add('match', css, undefined, name);
+  }
+}
 
 // Every property with values of its own and of others: those of the corpus, and of css-tree's tests of
 // its definitions.
@@ -161,7 +175,7 @@ const nodeJson = node => {
   return out;
 };
 const names = new Map([[tokenTypes.Function, '()'], [tokenTypes.LeftCurlyBracket, '{}'], [tokenTypes.LeftParenthesis, '()'], [tokenTypes.LeftSquareBracket, '[]'], [tokenTypes.RightCurlyBracket, '{}'], [tokenTypes.RightParenthesis, '()'], [tokenTypes.RightSquareBracket, '[]']]);
-const sheet = css => {
+const sheet = (css, { parse, toPlainObject }) => {
   const errors = [];
   const comments = [];
   try {
@@ -207,7 +221,7 @@ const resultJson = (label, { error }) => {
   const { start, end } = error.loc;
   return [label, kind, error.syntax, error.css, error.mismatchOffset, error.mismatchLength, start.line, start.column, end.line, end.column];
 };
-const matches = css => {
+const matches = (css, { parse, toPlainObject, lexer }) => {
   let tree;
   try {
     tree = toPlainObject(parse(css, { positions: true }));
@@ -223,7 +237,7 @@ const matches = css => {
       if (!match.error && node.property === 'font' && node.value.type === 'Value') out.push(node.value.children.findIndex(child => match.isProperty(child, 'font-size')));
     }
     if (node.type === 'Atrule') out.push(resultJson(`@${node.name}`, lexer.matchAtrulePrelude(node.name, node.prelude)));
-    for (const key of ['prelude', 'condition', 'left', 'middle', 'right', 'root', 'limit', 'nth', 'selector', 'declaration', 'name', 'value', 'block', 'children']) {
+    for (const key of ['prelude', 'condition', 'left', 'middle', 'right', 'root', 'limit', 'nth', 'selector', 'declaration', 'name', 'variant', 'value', 'block', 'children']) {
       const child = node[key];
       if (Array.isArray(child)) for (const c of child) visit(c, node, parent);
       else if (child && typeof child === 'object' && child.type) visit(child, node, parent);
@@ -236,16 +250,17 @@ const matches = css => {
   }
   return out;
 };
-const expectedOf = ({ mode, css, property }) => {
-  if (mode === 'sheet') return sheet(css);
+const expectedOf = ({ mode, css, property, syntax = '' }) => {
+  if (mode === 'sheet') return sheet(css, languages[syntax]);
   if (mode === 'value') return value(css);
-  if (mode === 'match') return matches(css);
+  if (mode === 'match') return matches(css, languages[syntax]);
   return [resultJson(property, lexer.matchProperty(property, css))];
 };
 console.warn = () => {}; // [csstree-match] BREAK after 150000 iterations
 
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'css-diff-'));
-fs.writeFileSync(path.join(work, 'inputs.jsonl'), inputs.map(i => JSON.stringify(i)).join('\n') + '\n');
+const syntaxes = ['tailwind3', 'tailwind4'].map(name => ({ mode: 'syntax', name, syntax: tailwindSyntax(tailwind[name], definitions) }));
+fs.writeFileSync(path.join(work, 'inputs.jsonl'), [...syntaxes, ...inputs].map(i => JSON.stringify(i)).join('\n') + '\n');
 const v = process.env.V ?? 'v';
 // A V built from its C sources has no libgc.a: V compiles the collector.
 const libgc = path.join(path.dirname(v), 'thirdparty/tcc/lib/libgc.a');
@@ -274,7 +289,7 @@ inputs.forEach((input, i) => {
   failures++;
   if (failures > 25) return;
   const at = first(a, e);
-  console.log(`DIFF ${input.mode} ${input.property ?? ''} ${JSON.stringify(input.css).slice(0, 300)}\n  port:     ${a.slice(at, at + 400)}\n  css-tree: ${e.slice(at, at + 400)}`);
+  console.log(`DIFF ${input.mode} ${input.property ?? input.syntax ?? ''} ${JSON.stringify(input.css).slice(0, 300)}\n  port:     ${a.slice(at, at + 400)}\n  css-tree: ${e.slice(at, at + 400)}`);
 });
 console.log(`css-tree: ${Date.now() - start} ms`);
 console.log(`${inputs.length} texts ${JSON.stringify(counts)} (${files} stylesheets, ${withErrors} with errors, ${mismatches} values that do not match): ${failures} different`);

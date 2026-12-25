@@ -50,6 +50,8 @@ const regexp = createRequire(path.join(ROOT, 'build/upstream/plugins-new/package
 // @eslint/css 2.0.1, outside build/eval (tests/upstream/README.md).
 const CSS_PLUGIN = path.join(ROOT, 'build/upstream/css-deps/node_modules/@eslint/css/dist/index.js');
 const css = fs.existsSync(CSS_PLUGIN) ? (await import(CSS_PLUGIN)).default : null;
+const TAILWIND = path.join(ROOT, 'build/upstream/css-deps/node_modules/tailwind-csstree/dist/index.js');
+const tailwindSyntaxes = fs.existsSync(TAILWIND) ? await import(TAILWIND) : {};
 
 const { builtinRules } = require('eslint/use-at-your-own-risk');
 
@@ -148,7 +150,8 @@ function configOf(rule, c, root, defaults = {}) {
         files: ['**/*.css'],
         plugins: { css, [prefix]: plugin },
         language: 'css/css',
-        languageOptions: c.languageOptions ?? {},
+        // `tailwind`: the function of tailwind-csstree the customSyntax of the case is.
+        languageOptions: c.tailwind ? { ...c.languageOptions, customSyntax: tailwindSyntaxes[c.tailwind] } : (c.languageOptions ?? {}),
         linterOptions: { reportUnusedDisableDirectives: 0 },
         rules: { [rule]: ['error', ...reviveOptions(c.options ?? [])] },
       },

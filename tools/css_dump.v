@@ -7,6 +7,8 @@ module main
 //	{"mode": "value", "css": …}                  the tree of a value
 //	{"mode": "match", "css": …}                  what the lexer says of each declaration and at-rule
 //	{"mode": "text", "css": …, "property": …}    what it says of a value given as a text
+//	{"mode": "syntax", "name": …, "syntax": …}   a customSyntax, for the texts after it whose `syntax` is
+//	                                             its name
 //
 // The nodes, the fields and the errors are in the order css-tree gives them. A location is
 // [start offset, line, column, end offset, line, column].
@@ -136,7 +138,7 @@ fn (mut d Dump) node(n &css.Node) {
 			d.child('block', n.second)
 		}
 		.atrule_prelude, .block, .brackets, .declaration_list, .layer_list, .media_query_list,
-		.parentheses, .selector, .selector_list, .style_sheet, .value {
+		.parentheses, .selector, .selector_list, .style_sheet, .tailwind_theme_key, .value {
 			d.children(n)
 		}
 		.attribute_selector {
@@ -218,6 +220,10 @@ fn (mut d Dump) node(n &css.Node) {
 		.supports_declaration {
 			d.child('declaration', n.first)
 		}
+		.tailwind_utility_class {
+			d.child('name', n.first)
+			d.child('variant', n.second)
+		}
 	}
 	d.b.write_u8(`}`)
 }
@@ -237,9 +243,9 @@ fn (mut d Dump) errors(errors []css.ParseError) {
 	d.b.write_u8(`]`)
 }
 
-fn sheet(source string) string {
+fn sheet(source string, syntax css.CustomSyntax) string {
 	mut d := new_dump(source)
-	result := css.parse_style_sheet(source, false)
+	result := css.parse_tailwind_style_sheet(source, false, syntax.tailwind)
 	d.b.write_u8(`{`)
 	d.errors(result.errors)
 	if !result.failed {
@@ -322,9 +328,9 @@ fn (mut d Dump) matches(mut lexer css.Lexer, n &css.Node, parent &css.Node, gran
 	}
 }
 
-fn matches(source string, mut lexer css.Lexer) string {
+fn matches(source string, syntax css.CustomSyntax, mut lexer css.Lexer) string {
 	mut d := new_dump(source)
-	result := css.parse_style_sheet(source, true)
+	result := css.parse_tailwind_style_sheet(source, true, syntax.tailwind)
 	d.b.write_u8(`[`)
 	if !result.failed {
 		lexer.set_locator(&d.locator)
@@ -347,19 +353,87 @@ fn text_match(property string, value string, mut lexer css.Lexer) string {
 	return d.b.str()
 }
 
+// custom_syntax reads a customSyntax of tailwind-csstree as tailwindSyntax (tests/css-lint/tailwind.mjs)
+// writes it.
+fn custom_syntax(given map[string]json2.Any) css.CustomSyntax {
+	mut syntax := css.CustomSyntax{}
+	for key, value in given {
+		match key {
+			'types', 'properties' {
+				for name, definition in value.as_map() {
+					if definition !is string {
+						add_function(definition, '${key}.${name}', mut syntax)
+					} else if key == 'types' {
+						syntax.types[name] = definition.str()
+					} else {
+						syntax.properties[name] = definition.str()
+					}
+				}
+			}
+			'atrules' {
+				for name, atrule in value.as_map() {
+					prelude := atrule.as_map()['prelude'] or { json2.Any('') }
+					mut own := css.AtruleSyntax{
+						prelude: if prelude is string { prelude } else { '' }
+					}
+					if descriptors := atrule.as_map()['descriptors'] {
+						for descriptor, definition in descriptors.as_map() {
+							own.descriptors[descriptor] = definition.str()
+						}
+					}
+					syntax.atrules[name] = own
+				}
+			}
+			else {
+				add_function(value, key, mut syntax)
+			}
+		}
+	}
+	return syntax
+}
+
+fn add_function(value json2.Any, place string, mut syntax css.CustomSyntax) {
+	if value is map[string]json2.Any {
+		if 'function' in value {
+			if !syntax.add_tailwind(place) {
+				panic('${place} is not a place of tailwind-csstree')
+			}
+			return
+		}
+		for name, item in value {
+			// The structure of a node has the types of its fields.
+			if name != 'structure' {
+				add_function(item, '${place}.${name}', mut syntax)
+			}
+		}
+	}
+}
+
 fn main() {
-	mut lexer := css.new_lexer(none)
+	mut syntaxes := map[string]css.CustomSyntax{}
+	mut lexers := map[string]&css.Lexer{}
+	syntaxes[''] = css.CustomSyntax{}
+	lexers[''] = css.new_lexer(none)
 	mut out := os.stdout()
 	for line in os.read_lines(os.args[1])! {
 		if line == '' {
 			continue
 		}
 		input := json2.decode[json2.Any](line)!.as_map()
+		if input['mode']!.str() == 'syntax' {
+			name := input['name']!.str()
+			syntaxes[name] = custom_syntax(input['syntax']!.as_map())
+			lexers[name] = css.new_lexer(syntaxes[name])
+			continue
+		}
+		name := (input['syntax'] or { json2.Any('') }).str()
+		syntax := syntaxes[name]
+		mut lexer := lexers[name] or { panic('unknown syntax') }
 		text := input['css']!.str()
 		dumped := match input['mode']!.str() {
-			'sheet' { sheet(text) }
+			'sheet' { sheet(text, syntax) }
 			'value' { value(text) }
-			'match' { matches(text, mut lexer) }
+			'match' { matches(text, syntax, mut lexer) }
 			'text' { text_match(input['property']!.str(), text, mut lexer) }
 			else { panic('unknown mode') }
 		}

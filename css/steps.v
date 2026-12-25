@@ -21,8 +21,23 @@ fn add_steps(mut out []Step, node &Node, parent &Node) {
 	out << Step{
 		node: node
 	}
-	for child in node.kids() {
-		add_steps(mut out, child, node)
+	// The children in the order of @eslint/css's visitor keys, which has none for the nodes of
+	// tailwind-csstree: the nodes that are fields, or the list.
+	if node.kind in [.tailwind_theme_key, .tailwind_utility_class] {
+	} else if node.first == unsafe { nil } && node.second == unsafe { nil } {
+		for child in node.children {
+			add_steps(mut out, child, node)
+		}
+	} else {
+		if node.first != unsafe { nil } {
+			add_steps(mut out, node.first, node)
+		}
+		if node.second != unsafe { nil } {
+			add_steps(mut out, node.second, node)
+		}
+		if node.third != unsafe { nil } {
+			add_steps(mut out, node.third, node)
+		}
 	}
 	out << Step{
 		node:   node

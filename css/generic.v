@@ -29,6 +29,8 @@ enum Generic as u8 {
 	semitones
 	time
 	attr_unit
+	tailwind_number
+	tailwind_utility
 }
 
 const generic_token_types = {
@@ -96,20 +98,20 @@ fn is_math(generic Generic, name string) bool {
 	if name.len < 4 || name.len > 13 {
 		return false
 	}
-	lowered := name[..name.len - 1].to_lower()
-	if lowered in ['calc', '-moz-calc', '-webkit-calc', 'min', 'max', 'clamp', 'round', 'mod',
+	function := in_lower_case(name[..name.len - 1])
+	if function in ['calc', '-moz-calc', '-webkit-calc', 'min', 'max', 'clamp', 'round', 'mod',
 		'rem', 'hypot', 'abs'] {
 		return true
 	}
 	return match generic {
 		.number, .integer {
-			lowered in ['sin', 'cos', 'tan', 'pow', 'sqrt', 'log', 'exp', 'sign']
+			function in ['sin', 'cos', 'tan', 'pow', 'sqrt', 'log', 'exp', 'sign']
 		}
 		.percentage {
 			false
 		}
 		else {
-			lowered in ['asin', 'acos', 'atan', 'atan2']
+			function in ['asin', 'acos', 'atan', 'atan2']
 		}
 	}
 }
@@ -154,8 +156,8 @@ fn (m &Matcher) generic(node &GraphNode, range &Def) int {
 			token.typ == .number && is_integer(value) && !out_of_range(range, value, value.len)
 		}
 		.custom_ident {
-			token.typ == .ident && value.to_lower() !in css_wide_keywords
-				&& !(value.len == 7 && value.to_lower() == 'default')
+			token.typ == .ident && in_lower_case(value) !in css_wide_keywords
+				&& !(value.len == 7 && in_lower_case(value) == 'default')
 		}
 		.dashed_ident {
 			token.typ == .ident && is_custom_property(value)
@@ -196,6 +198,9 @@ fn (m &Matcher) generic(node &GraphNode, range &Def) int {
 		.angle, .decibel, .frequency, .flex, .resolution, .semitones, .time {
 			token.typ == .dimension && m.dimension(value, kind.str(), range)
 		}
+		.tailwind_number, .tailwind_utility {
+			return m.tailwind_generic(kind)
+		}
 		.token_type, .nothing {
 			false
 		}
@@ -211,7 +216,7 @@ fn (m &Matcher) dimension(value string, group string, range &Def) bool {
 		if slash != -1 && is_ie_hack(value, end + slash) {
 			unit = unit[..slash]
 		}
-		if unit.to_lower() !in m.lexer.units[group] {
+		if in_lower_case(unit) !in m.lexer.units[group] {
 			return false
 		}
 	}

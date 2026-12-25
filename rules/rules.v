@@ -8,6 +8,7 @@ import importx
 import json2
 import jsregexp
 import refa
+import strings
 import time
 import tsparse
 import tsgo { Client, ParameterResponse, SignatureResponse, SourceFileAst, SymbolResponse, TypeResponse }
@@ -3133,7 +3134,7 @@ pub const default_options = {
 	core_no_unused_vars:                                    '[{"vars":"all","args":"after-used","ignoreRestSiblings":false,"caughtErrors":"all","ignoreClassWithStaticInitBlock":false,"ignoreUsingDeclarations":false,"reportUsedIgnorePattern":false}]'
 	unicorn_indent:                                         '[{"indent":"tab","tabWidth":4}]'
 	unicorn_no_loss_of_precision:                           '[]'
-	eslint_comments_no_unused_disable: '[]'
+	eslint_comments_no_unused_disable:                      '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -3351,11 +3352,44 @@ pub mut:
 	rule_ms              map[string]f64 // the time of each rule, for --bench
 }
 
-// message returns the text of a finding of a rule.
-pub fn message(rule string, finding Finding) string {
+// Messages gives the texts of the findings of a file. It keeps the messages of each rule, which are
+// found by comparing its name with those of all the others.
+pub struct Messages {
+mut:
+	of map[string]map[string]string
+}
+
+// message is the text of a finding of `rule`.
+pub fn (mut m Messages) message(rule string, finding Finding) string {
 	if finding.text != '' {
 		return finding.text
 	}
+	if rule !in m.of {
+		m.of[rule] = rule_messages(rule)
+	}
+	messages := unsafe { m.of[rule] }
+	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
+}
+
+// suggestion is the text of a suggestion of `rule` (ESLint's `desc`).
+pub fn (mut m Messages) suggestion(rule string, suggestion Suggestion) string {
+	if suggestion.desc != '' {
+		return suggestion.desc
+	}
+	return m.message(rule, Finding{
+		message_id: suggestion.message_id
+		data:       suggestion.data
+	})
+}
+
+// message is the text of one finding of `rule`.
+pub fn message(rule string, finding Finding) string {
+	mut messages := Messages{}
+	return messages.message(rule, finding)
+}
+
+// rule_messages are the messages of a rule by their id.
+fn rule_messages(rule string) map[string]string {
 	messages := match rule {
 		no_floating_promises { nfp_messages }
 		await_thenable { at_messages }
@@ -4917,46 +4951,40 @@ pub fn message(rule string, finding Finding) string {
 		eslint_comments_no_unused_disable { map[string]string{} }
 		else { map[string]string{} }
 	}
-	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
-}
-
-// suggestion_message is the text of a suggestion of `rule` (ESLint's `desc`).
-pub fn suggestion_message(rule string, suggestion Suggestion) string {
-	if suggestion.desc != '' {
-		return suggestion.desc
-	}
-	return message(rule, Finding{
-		message_id: suggestion.message_id
-		data:       suggestion.data
-	})
+	return messages
 }
 
 // interpolate ports ESLint's interpolate: every `{{ key }}` (whitespace allowed around the key)
 // whose key is in `data` becomes its value; any other placeholder stays as it is.
 fn interpolate(template string, data map[string]string) string {
-	mut out := []u8{cap: template.len}
-	mut i := 0
-	for i < template.len {
-		if i + 1 < template.len && template[i] == `{` && template[i + 1] == `{` {
-			mut j := i + 2
-			for j < template.len && template[j] != `{` && template[j] != `}` {
-				j++
-			}
-			if j > i + 2 && j + 1 < template.len && template[j] == `}` && template[j + 1] == `}` {
-				key := template[i + 2..j].trim_space()
-				if value := data[key] {
-					out << value.bytes()
-				} else {
-					out << template[i..j + 2].bytes()
-				}
-				i = j + 2
-				continue
-			}
+	mut i := template.index_('{{')
+	if i == -1 {
+		return template
+	}
+	mut out := strings.new_builder(template.len + 32)
+	mut written := 0 // how much of the template is in `out`
+	for i + 1 < template.len {
+		if template[i] != `{` || template[i + 1] != `{` {
+			i++
+			continue
 		}
-		out << template[i]
+		mut j := i + 2
+		for j < template.len && template[j] != `{` && template[j] != `}` {
+			j++
+		}
+		if j > i + 2 && j + 1 < template.len && template[j] == `}` && template[j + 1] == `}` {
+			if value := data[template[i + 2..j].trim_space()] {
+				unsafe { out.write_ptr(template.str + written, i - written) }
+				out.write_string(value)
+				written = j + 2
+			}
+			i = j + 2
+			continue
+		}
 		i++
 	}
-	return out.bytestr()
+	unsafe { out.write_ptr(template.str + written, template.len - written) }
+	return out.str()
 }
 
 fn ms(d time.Duration) f64 {

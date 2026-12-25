@@ -112,7 +112,7 @@ fn (mut f CssFile) use_baseline() {
 	for i, step in f.steps {
 		node := step.node
 		if step.leaves {
-			if node.kind == .atrule && node.name.to_lower() == 'supports' {
+			if node.kind == .atrule && css.in_lower_case(node.name) == 'supports' {
 				check.supports.pop()
 			}
 			continue
@@ -120,7 +120,7 @@ fn (mut f CssFile) use_baseline() {
 		match node.kind {
 			.atrule {
 				f.at(i, '01Atrule')
-				name := node.name.to_lower()
+				name := css.in_lower_case(node.name)
 				if check.is_missing(check.baseline.at_rules, name, check.at_rules)
 					&& !check.supports.any(name in it.at_rules) {
 					f.report_name(node, css_units(node.name) + 1, check.problem('notBaselineAtRule',
@@ -148,7 +148,7 @@ fn (mut f CssFile) use_baseline() {
 			}
 			.pseudo_class_selector, .pseudo_element_selector {
 				f.at(i, '01PseudoClassSelector,PseudoElementSelector')
-				name := node.name.to_lower()
+				name := css.in_lower_case(node.name)
 				if check.is_missing(check.baseline.selectors, name, check.selectors)
 					&& !check.supports.any(name in it.selectors) {
 					colons := if node.kind == .pseudo_class_selector { 1 } else { 2 }
@@ -249,7 +249,7 @@ fn css_ub_add_supports(mut supports CssUbSupports, node &Node) {
 fn (mut f CssFile) ub_media_condition(node &Node, check &CssUbCheck) {
 	for child in node.children {
 		if child.kind != .feature || !check.is_missing(check.baseline.media_conditions,
-			child.name.to_lower(), check.media_conditions) {
+			css.in_lower_case(child.name), check.media_conditions) {
 			continue
 		}
 		place := f.locator.place(child.start)
@@ -258,7 +258,7 @@ fn (mut f CssFile) ub_media_condition(node &Node, check &CssUbCheck) {
 }
 
 fn (mut f CssFile) ub_declaration(node &Node, check &CssUbCheck) {
-	property := node.name.to_lower()
+	property := css.in_lower_case(node.name)
 	if property !in check.baseline.properties || property in check.properties {
 		return
 	}
@@ -279,20 +279,20 @@ fn (mut f CssFile) ub_declaration(node &Node, check &CssUbCheck) {
 	for child in node.first.children {
 		match child.kind {
 			.identifier {
-				name := child.name.to_lower()
+				name := css.in_lower_case(child.name)
 				if !tested.any(name in it.identifiers) {
 					f.ub_value(node, child, property, name, check)
 				}
 			}
 			.dimension {
-				unit := child.extra.to_lower()
+				unit := css.in_lower_case(child.extra)
 				if !tested.any(unit in it.units)
 					&& check.is_missing(check.baseline.units, unit, check.units) {
 					f.report_node(child, check.problem('notBaselineUnit', 'unit', child.extra))
 				}
 			}
 			.function {
-				name := child.name.to_lower()
+				name := css.in_lower_case(child.name)
 				if !tested.any(name in it.functions)
 					&& check.is_missing(check.baseline.functions, name, check.functions) {
 					f.report_node(child, check.problem('notBaselineFunction', 'function', child.name))
