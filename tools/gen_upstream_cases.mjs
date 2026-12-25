@@ -424,10 +424,11 @@ const unicornParserNames = parser =>
   parser?.meta?.name ?? (isObject(parser) ? Object.fromEntries(Object.entries(parser).map(([lang, p]) => [lang, unicornParserNames(p)])) : parser);
 
 // The tests of unicorn with `allowDefaultProject` that read the types of the DOM: the default project
-// of the project service has them upstream, where no tsconfig.json sets `lib`, and that of the
-// fixtures does not: they have the one of lib-dom.
+// of the project service has them upstream, where no tsconfig.json sets `lib` or the test names a
+// tsconfig.json with them, and that of the fixtures does not: they have the one of lib-dom.
 const UNICORN_DOM_TESTS = new Set([
   'better-dom-traversing',
+  'no-for-loop',
   'no-invalid-boolean-attribute-value',
   'no-invalid-dom-token',
   'no-invalid-url-protocol-comparison',
@@ -435,6 +436,8 @@ const UNICORN_DOM_TESTS = new Set([
   'no-unnecessary-fetch-options',
   'no-unused-iterator-helper',
   'no-url-in-search-params',
+  'prefer-at',
+  'prefer-direct-iteration',
   'prefer-dom-node-replace-children',
   'prefer-modern-dom-apis',
   'prefer-observer-apis',
@@ -482,7 +485,8 @@ function normalize(run, raw, kind, index, prefix, source) {
     && parserOptions.projectService.allowDefaultProject && ['file.ts', 'react.tsx'].includes(filename));
   if (unicornDefault) filename = `default-project${path.extname(filename)}`;
   if (unicornDefault && UNICORN_DOM_TESTS.has(prefix.split('/')[0])) {
-    parserOptions.projectService = { defaultProject: 'lib-dom/tsconfig.json', ...parserOptions.projectService };
+    const libDom = { defaultProject: 'lib-dom/tsconfig.json' };
+    parserOptions.projectService = { ...libDom, ...parserOptions.projectService, ...libDom };
   }
   if (unicornProject) filename = unicornFixture(test.filename) ?? filename;
   // eslint-plugin-regexp's cases with espree, or with typescript-eslint's parser and a `project`,
@@ -545,12 +549,12 @@ function normalize(run, raw, kind, index, prefix, source) {
   // tsconfigRootDir, when it is not the fixtures directory itself.
   if (tsconfig && path.resolve(root) !== fixtures && !unicornDefault && !source.regexp) out.root = fixtureRelative(path.resolve(root));
   if (isObject(projectService)) out.projectService = projectService;
-  // An `allowDefaultProject` that names file.ts and file.tsx themselves names the renamed files, both in
-  // every case: the project service keeps the patterns of the first one.
+  // An `allowDefaultProject` that names file.ts and file.tsx themselves (or `file.*`) names the renamed
+  // files, both in every case: the project service keeps the patterns of the first one.
   if (unicornDefault && Array.isArray(projectService.allowDefaultProject)) {
     out.projectService = {
       ...projectService,
-      allowDefaultProject: projectService.allowDefaultProject.map(glob => glob.replace(/^file(?=\.tsx?$)/, 'default-project')),
+      allowDefaultProject: projectService.allowDefaultProject.map(glob => glob.replace(/^file(?=\.(?:tsx?|\*)$)/, 'default-project')),
     };
   }
   if (source?.unicorn && otherParserOptions.parser) otherParserOptions.parser = unicornParserNames(otherParserOptions.parser);

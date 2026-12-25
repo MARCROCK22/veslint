@@ -1417,3 +1417,8 @@ eslint	no-empty-file/r0/i60	the snapshot has ESLint's message for a .gitignore w
 veslint	no-empty-file/r0/i60	the snapshot has ESLint's message for a .gitignore without a configuration
 eslint	no-empty-file/r0/i61	the snapshot has ESLint's message for a .gitignore without a configuration
 veslint	no-empty-file/r0/i61	the snapshot has ESLint's message for a .gitignore without a configuration
+# unicorn/prefer-includes-over-repeated-comparisons: the `file.js` cases whose parameter has its type only in a JSDoc comment.
+eslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+eslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+veslint	prefer-includes-over-repeated-comparisons/r1/v26	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
+veslint	prefer-includes-over-repeated-comparisons/r1/i40	the type is in a JSDoc comment, which TypeScript ignores in a TypeScript file
