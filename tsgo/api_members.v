@@ -20,6 +20,13 @@ pub fn (mut c Client) exports_of_symbol(snapshot int, project u64, symbol_id int
 	return c.symbols_request(snapshot, 'getExportsOfSymbol', c.symbol_property_params(symbol_id)!)!
 }
 
+// fully_qualified_name ports checker.getFullyQualifiedName: the name of the symbol after those of the
+// namespaces and modules that hold it (`Temporal.PlainDate`, `"/a/b".Temporal.PlainDate`).
+pub fn (mut c Client) fully_qualified_name(snapshot int, project u64, symbol_id int) !string {
+	return decode_response[string]('getFullyQualifiedName', c.request('getFullyQualifiedName', c.symbol_params(snapshot,
+		project, symbol_id)!)!)!
+}
+
 struct ParameterTypeParams {
 	snapshot  int
 	project   u64
