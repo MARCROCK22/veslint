@@ -28,7 +28,6 @@ fn (mut c Checker) lint_unicorn_no_unnecessary_splice(root C.vt_node, abs_path s
 		stats.checked++
 		if !un_is_method_call(t, node,
 			methods:         ['splice']
-			allow_spread:    false
 			optional_call:   false
 			optional_member: false
 			computed:        false
@@ -36,10 +35,6 @@ fn (mut c Checker) lint_unicorn_no_unnecessary_splice(root C.vt_node, abs_path s
 			continue
 		}
 		arguments := unarrays1_arguments(t, node)
-		// `minimumArguments: 0` is given: no spread argument.
-		if arguments.any(t.typ(it) == .spread_element) {
-			continue
-		}
 		object := unarrays1_object(t, node)
 		if un_has_optional_chain_element(t, object)
 			|| ununs_has_optional_chain_in_computed_property(t, object) {

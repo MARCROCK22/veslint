@@ -2,6 +2,7 @@ module rules
 
 import estree
 import time
+import tsgo { TypeResponse }
 
 // Port of the `unicorn/no-array-splice` rule of eslint-plugin-unicorn 81.0.2 (it has no options),
 // with its suggestion.
@@ -93,11 +94,11 @@ fn (mut c Checker) unaspl_is_fresh_local_array(ctx &UnCtx, v int) bool {
 	return t.typ(init) == .array_expression
 		|| un_is_call_or_new(t, init, names: ['Array'], optional: false)
 		|| un_is_method_call(t, init,
-		objects:         ['Array']
-		methods:         ['from', 'of']
-		optional_call:   false
-		optional_member: false
-	) || un_is_method_call(t, init,
+			objects:         ['Array']
+			methods:         ['from', 'of']
+			optional_call:   false
+			optional_member: false
+		) || un_is_method_call(t, init,
 		methods:         unaspl_new_array_methods
 		optional_call:   false
 		optional_member: false
@@ -207,7 +208,7 @@ fn (mut c Checker) unaspl_has_unsafe_reference(mut ctx UnCtx, v int, receiver in
 			&& t.node(parent, .object) or { -1 } == identifier
 			&& c.unaspl_is_local_member_use(mut ctx, parent))
 			|| (un_is_type(t, parent, .spread_element)
-			&& t.node(parent, .argument) or { -1 } == identifier) {
+				&& t.node(parent, .argument) or { -1 } == identifier) {
 			continue
 		}
 		return true
