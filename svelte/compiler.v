@@ -402,11 +402,12 @@ fn decode_character_references(html string, is_attr bool) string {
 		}
 		mut matched := false
 		mut code := i64(0)
+		mut second := 0
 		mut mend := 0
 		j := i + 1
 		if j < html.len && html[j] == `#` {
 			mut k := j + 1
-			if k < html.len && html[k] == `x` && k + 1 < html.len && is_hex(html[k + 1]) {
+			if k < html.len && html[k] in [`x`, `X`] && k + 1 < html.len && is_hex(html[k + 1]) {
 				k++
 				ds := k
 				for k < html.len && is_hex(html[k]) {
@@ -443,24 +444,22 @@ fn decode_character_references(html string, is_attr bool) string {
 				}
 				matched = true
 				code = entity_codes[e]
+				second = entity_second_codes[name] or { 0 }
 				mend = j + name.len
 				break
 			}
 		}
-		if !matched || code == 0 {
+		if !matched {
 			out << c
 			i++
-			if matched {
-				// The whole match is kept as it is.
-				for i < mend {
-					out << html[i]
-					i++
-				}
-			}
 			continue
 		}
-		cp := validate_code(code)
-		out << utf8_of(cp).bytes()
+		if second > 0 {
+			out << rune(code).str().bytes()
+			out << rune(second).str().bytes()
+		} else {
+			out << rune(validate_code(code, is_attr)).str().bytes()
+		}
 		i = mend
 	}
 	return out.bytestr()
@@ -492,42 +491,22 @@ fn parse_int_saturated(digits string, base int) i64 {
 	return v
 }
 
-fn validate_code(code i64) u32 {
-	if code == 10 {
+// validate_code replaces the code points HTML does not allow in a numeric character reference.
+fn validate_code(code i64, is_attr bool) u32 {
+	// A line feed is white space in the content, but counts in an attribute's value.
+	if code == 10 && !is_attr {
 		return 32
 	}
-	if code < 128 {
-		return u32(code)
+	if code == 0 {
+		return 0xfffd
 	}
-	if code <= 159 {
+	if code >= 128 && code <= 159 {
 		return u32(windows_1252[code - 128])
 	}
-	if code < 55296 {
-		return u32(code)
+	if (code >= 55296 && code <= 57343) || code > 0x10ffff {
+		return 0xfffd
 	}
-	if code <= 57343 {
-		return 0
-	}
-	if code <= 65535 {
-		return u32(code)
-	}
-	if code >= 65536 && code <= 131071 {
-		return u32(code)
-	}
-	if code >= 131072 && code <= 196607 {
-		return u32(code)
-	}
-	if (code >= 917504 && code <= 917631) || (code >= 917760 && code <= 917999) {
-		return u32(code)
-	}
-	return 0
-}
-
-fn utf8_of(cp u32) string {
-	if cp == 0 {
-		return '\0'
-	}
-	return rune(cp).str()
+	return u32(code)
 }
 
 // ---------------------------------------------------------------------------------------------
