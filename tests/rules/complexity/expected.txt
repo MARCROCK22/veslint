@@ -1,0 +1,169 @@
+tests/rules/complexity/cases.ts:3:1	complexity	complex	Function 'many' has a complexity of 21. Maximum allowed is 20.
+tests/rules/complexity/maximum/cases.ts:8:1	complexity	complex	Function 'loops' has a complexity of 6. Maximum allowed is 3.
+tests/rules/complexity/maximum/cases.ts:21:1	complexity	complex	Function 'assigned' has a complexity of 4. Maximum allowed is 3.
+tests/rules/complexity/maximum/cases.ts:58:1	complexity	complex	Function 'defaults' has a complexity of 8. Maximum allowed is 3.
+tests/rules/complexity/maximum/cases.ts:60:3	complexity	complex	Constructor has a complexity of 4. Maximum allowed is 3.
+tests/rules/complexity/maximum/cases.ts:62:1	complexity	complex	Function 'optional' has a complexity of 4. Maximum allowed is 3.
+tests/rules/complexity/maximum/cases.ts:65:1	complexity	complex	Function 'asserted' has a complexity of 4. Maximum allowed is 3.
+tests/rules/complexity/maximum/cases.ts:105:1	complexity	complex	Function 'aroundClass' has a complexity of 4. Maximum allowed is 3.
+tests/rules/complexity/modified/cases.ts:3:1	complexity	complex	Function 'branches' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:8:1	complexity	complex	Function 'loops' has a complexity of 6. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:15:1	complexity	complex	Async function 'waits' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:18:1	complexity	complex	Function 'logical' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:21:1	complexity	complex	Function 'assigned' has a complexity of 4. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:28:1	complexity	complex	Function 'ternary' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:31:1	complexity	complex	Function 'caught' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:40:1	complexity	complex	Function 'chosen' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:49:1	complexity	complex	Function 'onlyDefault' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:54:1	complexity	complex	Function 'none' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:58:1	complexity	complex	Function 'defaults' has a complexity of 8. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:60:3	complexity	complex	Constructor has a complexity of 4. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:62:1	complexity	complex	Function 'optional' has a complexity of 4. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:65:1	complexity	complex	Function 'asserted' has a complexity of 4. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:71:1	complexity	complex	Function 'enumerated' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:82:20	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:83:10	complexity	complex	Function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:88:7	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:89:14	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:91:3	complexity	complex	Method 'z1' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:92:9	complexity	complex	Function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:94:3	complexity	complex	Class static block has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:95:3	complexity	complex	Class static block has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:99:29	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:100:3	complexity	complex	Method 'method' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:102:13	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:105:1	complexity	complex	Function 'aroundClass' has a complexity of 4. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:108:9	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:109:25	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:111:5	complexity	complex	Class static block has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:112:5	complexity	complex	Method 'method' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:118:3	complexity	complex	Method 'overload' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:122:10	complexity	complex	Function 'inside' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:124:21	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:125:19	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:127:1	complexity	complex	Function 'withLabel' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/modified/cases.ts:128:28	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:3:1	complexity	complex	Function 'branches' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:8:1	complexity	complex	Function 'loops' has a complexity of 6. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:15:1	complexity	complex	Async function 'waits' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:18:1	complexity	complex	Function 'logical' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:21:1	complexity	complex	Function 'assigned' has a complexity of 4. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:28:1	complexity	complex	Function 'ternary' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:31:1	complexity	complex	Function 'caught' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:40:1	complexity	complex	Function 'chosen' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:58:1	complexity	complex	Function 'defaults' has a complexity of 8. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:60:3	complexity	complex	Constructor has a complexity of 4. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:62:1	complexity	complex	Function 'optional' has a complexity of 4. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:65:1	complexity	complex	Function 'asserted' has a complexity of 4. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:71:1	complexity	complex	Function 'enumerated' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:82:20	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:83:10	complexity	complex	Function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:88:7	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:89:14	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:91:3	complexity	complex	Method 'z1' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:92:9	complexity	complex	Function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:94:3	complexity	complex	Class static block has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:95:3	complexity	complex	Class static block has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:99:29	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:100:3	complexity	complex	Method 'method' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:102:13	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:105:1	complexity	complex	Function 'aroundClass' has a complexity of 4. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:108:9	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:109:25	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:111:5	complexity	complex	Class static block has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:112:5	complexity	complex	Method 'method' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:118:3	complexity	complex	Method 'overload' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:122:10	complexity	complex	Function 'inside' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:124:21	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:125:19	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:127:1	complexity	complex	Function 'withLabel' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/one/cases.ts:128:28	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/svelte/cases.svelte:3:37	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/svelte/cases.svelte:8:3	complexity	complex	Function 'pick' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/svelte/cases.svelte:13:13	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/svelte/cases.svelte:14:5	complexity	complex	Class static block has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/svelte/cases.svelte:16:14	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/svelte/cases.svelte:21:23	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/svelte/cases.svelte:23:22	complexity	complex	Function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/svelte/cases.svelte:25:23	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/svelte/cases.svelte:30:41	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/tsx/cases.tsx:2:25	complexity	complex	Arrow function has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/tsx/cases.tsx:3:8	complexity	complex	Function 'Component' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/tsx/cases.tsx:4:39	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/tsx/cases.tsx:7:11	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/tsx/cases.tsx:8:3	complexity	complex	Method 'render' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/tsx/cases.tsx:9:27	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/variant/cases.ts:2:1	complexity	complex	Function 'many' has a complexity of 21. Maximum allowed is 20.
+tests/rules/complexity/vue/cases.vue:2:30	complexity	complex	Arrow function has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/vue/cases.vue:5:5	complexity	complex	Method 'choose' has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/vue/cases.vue:13:1	complexity	complex	Function 'pick' has a complexity of 3. Maximum allowed is 1.
+tests/rules/complexity/vue/cases.vue:18:11	complexity	complex	Class field initializer has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/vue/cases.vue:19:3	complexity	complex	Class static block has a complexity of 2. Maximum allowed is 1.
+tests/rules/complexity/zero/cases.ts:7:8	complexity	complex	Function 'declared' has a complexity of 2. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:10:16	complexity	complex	Function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:13:8	complexity	complex	Async generator function 'generated' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:18:8	complexity	complex	Function 'overloaded' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:21:33	complexity	complex	Arrow function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:22:45	complexity	complex	Async arrow function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:25:41	complexity	complex	Async arrow function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:26:31	complexity	complex	Arrow function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:27:22	complexity	complex	Function 'inner' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:30:24	complexity	complex	Function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:33:57	complexity	complex	Arrow function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:34:22	complexity	complex	Function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:35:28	complexity	complex	Arrow function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:36:25	complexity	complex	Arrow function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:47:3	complexity	complex	Private method #secret has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:47:13	complexity	complex	Class field initializer has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:48:3	complexity	complex	Static private method #hidden has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:48:20	complexity	complex	Class field initializer has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:51:3	complexity	complex	Method 'level' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:52:3	complexity	complex	Static method 'shared' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:55:11	complexity	complex	Class field initializer has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:57:38	complexity	complex	Class field initializer has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:59:3	complexity	complex	Method has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:59:22	complexity	complex	Class field initializer has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:60:3	complexity	complex	Method 'template' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:60:18	complexity	complex	Class field initializer has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:61:3	complexity	complex	Method '42' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:61:8	complexity	complex	Class field initializer has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:62:3	complexity	complex	Static async method 'async' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:62:18	complexity	complex	Class field initializer has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:63:12	complexity	complex	Class field initializer has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:63:13	complexity	complex	Function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:66:3	complexity	complex	Constructor has a complexity of 2. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:70:3	complexity	complex	Getter 'size' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:73:3	complexity	complex	Setter 'size' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:74:3	complexity	complex	Static async method 'load' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:75:3	complexity	complex	Static generator method 'all' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:76:3	complexity	complex	Async generator method 'stream' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:77:3	complexity	complex	Private method #private has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:78:3	complexity	complex	Static private method #privateStatic has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:79:3	complexity	complex	Private getter #x has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:82:3	complexity	complex	Private setter #x has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:83:3	complexity	complex	Method 'quoted name' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:84:3	complexity	complex	Method has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:85:3	complexity	complex	Method has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:92:3	complexity	complex	Method 'overload' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:93:3	complexity	complex	Class static block has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:97:3	complexity	complex	Method 'decorated' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:98:3	complexity	complex	Static method 'override' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:99:29	complexity	complex	Class field initializer has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:100:3	complexity	complex	Static method 'constructor' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:103:3	complexity	complex	Method 'method' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:104:3	complexity	complex	Async method 'am' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:105:3	complexity	complex	Generator method 'gen' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:106:3	complexity	complex	Getter 'g' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:109:3	complexity	complex	Setter 'g' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:110:3	complexity	complex	Method 'arrow' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:111:3	complexity	complex	Method 'fn' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:112:3	complexity	complex	Method 'named' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:113:3	complexity	complex	Method has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:114:3	complexity	complex	Method has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:115:3	complexity	complex	Method 'str' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:116:3	complexity	complex	Method '1' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:117:3	complexity	complex	Async generator method has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:119:3	complexity	complex	Async generator method 'with "quotes"' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:120:3	complexity	complex	Method 'constructor' has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:123:11	complexity	complex	Arrow function has a complexity of 1. Maximum allowed is 0.
+tests/rules/complexity/zero/cases.ts:126:10	complexity	complex	Function 'inside' has a complexity of 1. Maximum allowed is 0.

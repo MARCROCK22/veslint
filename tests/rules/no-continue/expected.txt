@@ -1,0 +1,14 @@
+tests/rules/no-continue/cases.ts:2:20	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/cases.ts:3:22	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/cases.ts:4:22	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/cases.ts:5:4	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/cases.ts:6:30	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/cases.ts:7:30	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/cases.ts:8:33	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/cases.ts:9:33	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/cases.ts:9:65	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/cases.ts:10:30	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/svelte/cases.svelte:3:27	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/svelte/cases.svelte:5:48	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/vue/cases.vue:2:22	no-continue	unexpected	Unexpected use of continue statement.
+tests/rules/no-continue/vue/cases.vue:5:24	no-continue	unexpected	Unexpected use of continue statement.

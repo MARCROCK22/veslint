@@ -1497,6 +1497,21 @@ pub const unicorn_prefer_uint8array_base64 = 'unicorn/prefer-uint8array-base64'
 pub const unicorn_prefer_uint8array_hex = 'unicorn/prefer-uint8array-hex'
 pub const unicorn_no_unsafe_buffer_conversion = 'unicorn/no-unsafe-buffer-conversion'
 pub const unicorn_require_text_decoder_streaming = 'unicorn/require-text-decoder-streaming'
+pub const core_complexity = 'complexity'
+pub const max_classes_per_file = 'max-classes-per-file'
+pub const core_max_depth = 'max-depth'
+pub const max_lines = 'max-lines'
+pub const max_lines_per_function = 'max-lines-per-function'
+pub const max_nested_callbacks = 'max-nested-callbacks'
+pub const max_statements = 'max-statements'
+pub const accessor_pairs = 'accessor-pairs'
+pub const core_default_case = 'default-case'
+pub const guard_for_in = 'guard-for-in'
+pub const no_alert = 'no-alert'
+pub const no_await_in_loop = 'no-await-in-loop'
+pub const no_bitwise = 'no-bitwise'
+pub const no_console = 'no-console'
+pub const no_continue = 'no-continue'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2000,7 +2015,9 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_invalid_intl_options, unicorn_no_invalid_temporal_arithmetic, unicorn_prefer_temporal,
 	unicorn_prefer_temporal_conversion, unicorn_prefer_uint8array_base64,
 	unicorn_prefer_uint8array_hex, unicorn_no_unsafe_buffer_conversion,
-	unicorn_require_text_decoder_streaming]
+	unicorn_require_text_decoder_streaming, core_complexity, max_classes_per_file, core_max_depth,
+	max_lines, max_lines_per_function, max_nested_callbacks, max_statements, accessor_pairs,
+	core_default_case, guard_for_in, no_alert, no_await_in_loop, no_bitwise, no_console, no_continue]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2404,7 +2421,10 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_filename_case, unicorn_max_nested_calls, unicorn_no_negated_comparison,
 	unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches,
 	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
-	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming]
+	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming, core_complexity,
+	max_classes_per_file, core_max_depth, max_lines, max_lines_per_function, max_nested_callbacks,
+	max_statements, accessor_pairs, core_default_case, guard_for_in, no_alert, no_await_in_loop,
+	no_bitwise, no_console, no_continue]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3909,6 +3929,21 @@ pub const default_options = {
 	unicorn_prefer_uint8array_hex:                          '[{"checkBufferDecoding":true}]'
 	unicorn_no_unsafe_buffer_conversion:                    '[]'
 	unicorn_require_text_decoder_streaming:                 '[]'
+	core_complexity:                                        '[20]'
+	max_classes_per_file:                                   '[1]'
+	core_max_depth:                                         '[4]'
+	max_lines:                                              '[300]'
+	max_lines_per_function:                                 '[50]'
+	max_nested_callbacks:                                   '[10]'
+	max_statements:                                         '[10]'
+	accessor_pairs:                                         '[{"enforceForTSTypes":false,"enforceForClassMembers":true,"getWithoutSet":false,"setWithoutGet":true}]'
+	core_default_case:                                      '[{}]'
+	guard_for_in:                                           '[]'
+	no_alert:                                               '[]'
+	no_await_in_loop:                                       '[]'
+	no_bitwise:                                             '[{"allow":[],"int32Hint":false}]'
+	no_console:                                             '[{}]'
+	no_continue:                                            '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5623,6 +5658,21 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_uint8array_hex { uu8h_messages }
 		unicorn_no_unsafe_buffer_conversion { unubuf_messages }
 		unicorn_require_text_decoder_streaming { urtds_messages }
+		core_complexity { cplx_messages }
+		max_classes_per_file { mcpf_messages }
+		core_max_depth { mxd_messages }
+		max_lines { mxl_messages }
+		max_lines_per_function { mxlf_messages }
+		max_nested_callbacks { mxnc_messages }
+		max_statements { mxs_messages }
+		accessor_pairs { acp_messages }
+		core_default_case { dfc_messages }
+		guard_for_in { gfi_messages }
+		no_alert { noal_messages }
+		no_await_in_loop { nail_messages }
+		no_bitwise { nbw_messages }
+		no_console { nocs_messages }
+		no_continue { nocn_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -10410,6 +10460,51 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_require_text_decoder_streaming {
 			return c.lint_unicorn_require_text_decoder_streaming(root, abs_path, mut stats)!
+		}
+		core_complexity {
+			return c.lint_complexity(root, abs_path, mut stats)!
+		}
+		max_classes_per_file {
+			return c.lint_max_classes_per_file(root, abs_path, mut stats)!
+		}
+		core_max_depth {
+			return c.lint_core_max_depth(root, abs_path, mut stats)!
+		}
+		max_lines {
+			return c.lint_max_lines(root, abs_path, mut stats)!
+		}
+		max_lines_per_function {
+			return c.lint_max_lines_per_function(root, abs_path, mut stats)!
+		}
+		max_nested_callbacks {
+			return c.lint_max_nested_callbacks(root, abs_path, mut stats)!
+		}
+		max_statements {
+			return c.lint_max_statements(root, abs_path, mut stats)!
+		}
+		accessor_pairs {
+			return c.lint_accessor_pairs(root, abs_path, mut stats)!
+		}
+		core_default_case {
+			return c.lint_core_default_case(root, abs_path, mut stats)!
+		}
+		guard_for_in {
+			return c.lint_guard_for_in(root, abs_path, mut stats)!
+		}
+		no_alert {
+			return c.lint_no_alert(root, abs_path, mut stats)!
+		}
+		no_await_in_loop {
+			return c.lint_no_await_in_loop(root, abs_path, mut stats)!
+		}
+		no_bitwise {
+			return c.lint_no_bitwise(root, abs_path, mut stats)!
+		}
+		no_console {
+			return c.lint_no_console(root, abs_path, mut stats)!
+		}
+		no_continue {
+			return c.lint_no_continue(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
