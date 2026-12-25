@@ -1911,10 +1911,10 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_global_number_constants, unicorn_prefer_number_coercion,
 	unicorn_prefer_number_is_safe_integer, unicorn_no_nonstandard_builtin_properties,
 	unicorn_prefer_while_loop_condition, unicorn_no_break_in_nested_loop,
-	unicorn_no_unused_builtin_method_return,
-	unicorn_catch_error_name, unicorn_consistent_compound_words, unicorn_name_replacements,
-	unicorn_id_match, unicorn_filename_case, unicorn_no_non_function_verb_prefix,
-	unicorn_max_nested_calls, unicorn_consistent_boolean_name]
+	unicorn_no_unused_builtin_method_return, unicorn_catch_error_name,
+	unicorn_consistent_compound_words, unicorn_name_replacements, unicorn_id_match,
+	unicorn_filename_case, unicorn_no_non_function_verb_prefix, unicorn_max_nested_calls,
+	unicorn_consistent_boolean_name]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2304,9 +2304,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_math_constants, unicorn_prefer_global_number_constants,
 	unicorn_prefer_number_coercion, unicorn_prefer_number_is_safe_integer,
 	unicorn_no_nonstandard_builtin_properties, unicorn_prefer_while_loop_condition,
-	unicorn_no_break_in_nested_loop,
-	unicorn_catch_error_name, unicorn_consistent_compound_words, unicorn_name_replacements,
-	unicorn_id_match, unicorn_filename_case, unicorn_max_nested_calls]
+	unicorn_no_break_in_nested_loop, unicorn_catch_error_name, unicorn_consistent_compound_words,
+	unicorn_name_replacements, unicorn_id_match, unicorn_filename_case, unicorn_max_nested_calls]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
