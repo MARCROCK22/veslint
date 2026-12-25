@@ -40,6 +40,9 @@ pub struct Collator {
 	is_root bool
 	// The element of each code point below latin_limit that has one alone, max_u64 for the others.
 	latin []u64
+pub:
+	// The message of the RangeError that V8 throws instead, when a locale is not a language tag.
+	range_error string
 }
 
 // compare is `Math.sign(a.localeCompare(b, locales))`, or that of Intl.Collator's compare: -1, 0 or 1.
@@ -64,6 +67,11 @@ fn (c &Collator) compare_text(a string, b string) int {
 	// accents from the end, with the digits that are not of the prefix, and where what is ignored after a
 	// variable character starts there.
 	from := c.equal_prefix(left, right)
+	if c.hides_a_mark(left, from) || c.hides_a_mark(right, from) {
+		if result := c.compare_fast_latin(left, right, from) {
+			return result
+		}
+	}
 	mut ca := left[..from].clone()
 	ca << t.fcd(left[from..])
 	mut cb := right[..from].clone()
@@ -116,6 +124,131 @@ fn (c &Collator) is_unsafe_backward(cp u32) bool {
 @[inline]
 fn first_unit(cp u32) u32 {
 	return if cp >= 0x10000 { 0xd800 + ((cp - 0x10000) >> 10) } else { cp }
+}
+
+// The characters of ICU's table for Latin (CollationFastLatin): up to latin_limit, and these ones.
+const fast_punctuation_start = u32(0x2000)
+const fast_punctuation_end = u32(0x203f)
+
+// hides_a_mark tells whether a precomposed Latin letter has a mark after it: put in order, the mark may go
+// before the one of the letter and make a letter of the locale with its base (`ć` and a cedilla, in Turkish).
+fn (c &Collator) hides_a_mark(cps []u32, from int) bool {
+	for i in from + 1 .. cps.len {
+		if cps[i] >= 0x300 && cps[i - 1] >= 0xc0 && cps[i - 1] < latin_limit
+			&& tables().lccc(cps[i]) != 0 && tables().tccc(cps[i - 1]) != 0 {
+			return true
+		}
+	}
+	return false
+}
+
+// compare_fast_latin ports the primary level of CollationFastLatin::compareUTF16, which ICU tries first when
+// both texts go on with a Latin letter: the first primary that is not the same decides, before the marks that
+// follow are seen. None when it gets to a character that is not in its table, a mark among them: the texts
+// are compared with all their elements.
+fn (c &Collator) compare_fast_latin(a []u32, b []u32, from int) ?int {
+	if (from < a.len && a[from] >= latin_limit) || (from < b.len && b[from] >= latin_limit) {
+		return none
+	}
+	mut i := from
+	mut j := from
+	mut left := []u64{}
+	mut right := []u64{}
+	for {
+		for left.len == 0 && i < a.len {
+			left, i = c.fast_primaries(a, i)?
+		}
+		for right.len == 0 && j < b.len {
+			right, j = c.fast_primaries(b, j)?
+		}
+		if left.len == 0 && right.len == 0 {
+			return none
+		}
+		first := if left.len > 0 { left[0] } else { 0 }
+		second := if right.len > 0 { right[0] } else { 0 }
+		if first != second {
+			return if first < second { -1 } else { 1 }
+		}
+		left.delete(0)
+		right.delete(0)
+	}
+	return none
+}
+
+// fast_primaries is the primaries of what a text has at a place that ICU's table for Latin holds, and where
+// the text goes on (CollationFastLatin::nextPair).
+fn (c &Collator) fast_primaries(cps []u32, at int) ?([]u64, int) {
+	cp := cps[at]
+	next := at + 1
+	if cp == 0xfffe {
+		return [merge_separator_primary], next
+	}
+	if cp == 0xffff {
+		return [max_u64], next
+	}
+	if !is_fast_latin(cp) || (c.numeric && cp >= `0` && cp <= `9`) {
+		return none
+	}
+	t := tables()
+	k := if isnil(c.tailoring) { -1 } else { c.tailoring.find(cp) }
+	if k >= 0 && c.tailoring.at[k] >= 0 {
+		return c.fast_mapping([c.tailoring.elements[c.tailoring.at[k]]])?, next
+	}
+	if k < 0 && cp !in t.contexts {
+		return c.fast_mapping(t.single(cp))?, next
+	}
+	contexts := if k >= 0 { c.tailoring.contexts[-c.tailoring.at[k] - 1] } else { t.contexts[cp] }
+	if contexts.len != 1 || contexts[0].prefix.len > 0 {
+		return none
+	}
+	if next < cps.len && contexts[0].suffixes.len > 0 && cps[next] !in [u32(0xfffe), 0xffff] {
+		if !is_fast_latin(cps[next]) {
+			return none
+		}
+		suffixes := contexts[0].suffixes.filter(it.points[0] == cps[next])
+		if suffixes.len > 0 {
+			if suffixes.len > 1 || suffixes[0].points.len > 1 {
+				return none
+			}
+			return c.fast_mapping(suffixes[0].elements)?, next + 1
+		}
+	}
+	return c.fast_mapping(contexts[0].alone)?, next
+}
+
+@[inline]
+fn is_fast_latin(cp u32) bool {
+	return cp < latin_limit || (cp >= fast_punctuation_start && cp <= fast_punctuation_end)
+}
+
+// fast_mapping is the primaries of the elements that ICU's table for Latin can have
+// (CollationFastLatinBuilder::getCEsFromCE32), without those that `alternate=shifted` ignores.
+fn (c &Collator) fast_mapping(elements []u64) ?[]u64 {
+	used := elements.filter(it != 0)
+	if used.len == 0 {
+		return []u64{}
+	}
+	if used.len > 2 || used[0] >> primary_shift == 0 {
+		return none
+	}
+	mut primaries := []u64{cap: 2}
+	for element in used {
+		primary := element >> primary_shift
+		// The table ends with the Latin letters.
+		if primary >= tables().single(0x3b1)[0] >> primary_shift {
+			return none
+		}
+		if primary < numeric_primary && (element & 0xffffc000) != (common_st & 0xffffc000) {
+			return none
+		}
+		if primary != 0 {
+			primaries << primary
+		}
+	}
+	if primaries.len == 2 && (primaries[0] < numeric_primary) != (primaries[1] < numeric_primary) {
+		return none
+	}
+	return if c.shifted && primaries[0] <= variable_top { []u64{} } else { primaries }
 }
 
 // elements are the collation elements of the code points of a string (fcd) from one on, as ICU's

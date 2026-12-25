@@ -43,7 +43,7 @@ fn locale_tag(text string) ?LocaleTag {
 		return none
 	}
 	parts := text.to_lower_ascii().split('-')
-	if parts.any(!is_alphanumeric(it) || it.len > 8) || !is_language(parts[0]) {
+	if parts.any(it.len == 0 || !is_alphanumeric(it) || it.len > 8) || !is_language(parts[0]) {
 		return none
 	}
 	mut tag := LocaleTag{
@@ -60,6 +60,7 @@ fn locale_tag(text string) ?LocaleTag {
 	}
 	i = tag.read_variants(parts, i)?
 	mut singletons := []string{}
+	mut keywords := []string{}
 	for i < parts.len {
 		singleton := parts[i]
 		i++
@@ -94,7 +95,7 @@ fn locale_tag(text string) ?LocaleTag {
 		}
 		values := parts[start..i]
 		match singleton {
-			'u' { tag.read_keywords(values)? }
+			'u' { keywords = values.clone() }
 			't' { check_transform(values)? }
 			else {}
 		}
@@ -102,6 +103,8 @@ fn locale_tag(text string) ?LocaleTag {
 			tag.rest << '${singleton}-${values.join('-')}'
 		}
 	}
+	// After the variants, those of `x-lvariant` too: `va-posix` is one when there are no others.
+	tag.read_keywords(keywords)?
 	tag.replace_aliases()
 	tag.variants.sort()
 	tag.rest.sort()
@@ -136,6 +139,9 @@ fn (mut t LocaleTag) read_keywords(values []string) ? {
 			} else {
 				keys << key
 			}
+		} else if key == '-' {
+			// What follows a key that does not count is not checked.
+			continue
 		} else if value.len < 3 {
 			return none
 		} else if key == '' {
@@ -441,8 +447,36 @@ fn resolve(tags []LocaleTag) ResolvedLocale {
 	return ResolvedLocale{}
 }
 
-// locale_error is the message of the RangeError V8 throws for a locale that is not a language tag.
-pub const locale_error = 'Incorrect locale information provided'
+// locale_error is the message of the RangeError V8 throws for a text that is not a language tag, as the V8 of
+// Node 24 writes it: another one when the text does not start with a language, a script and a region
+// (JSLocale::StartsWithUnicodeLanguageId).
+fn locale_error(text string) string {
+	mut parts := text.split('-')
+	if parts.last() == '' {
+		parts.delete_last()
+	}
+	if parts.len == 0 || !is_language(parts[0]) || parts[0].len > 8 {
+		return 'Incorrect locale information provided'
+	}
+	mut i := 1
+	if i < parts.len && is_script(parts[i]) {
+		i++
+	}
+	if i < parts.len && is_region(parts[i]) {
+		i++
+	}
+	for i < parts.len && !(parts[i].len == 1 && is_alphanumeric(parts[i])) {
+		if parts[i].len > 8 || !is_alphanumeric(parts[i]) || !is_variant(parts[i]) {
+			return 'Incorrect locale information provided'
+		}
+		i++
+	}
+	if !is_ascii(text) {
+		// V8 reads the bytes of its UTF-8 as characters.
+		return 'Invalid language tag: ' + text.bytes().map(rune(it)).string()
+	}
+	return 'Invalid language tag: ' + text.to_lower_ascii()
+}
 
 // is_language_tag tells whether `Intl.getCanonicalLocales(text)` takes a text.
 pub fn is_language_tag(text string) bool {
@@ -464,8 +498,8 @@ const root_collator = &Collator{
 }
 
 // new_collator is `Intl.Collator(locales)`, with its default options: the one of `a.localeCompare(b, locales)`.
-// It fails with locale_error for one that is not a language tag.
-pub fn new_collator(locales []string) !&Collator {
+// Its range_error is not empty when a locale is not a language tag.
+pub fn new_collator(locales []string) &Collator {
 	if locales.len == 0 || (locales.len == 1 && locales[0] == 'en-US') {
 		return root_collator
 	}
@@ -477,7 +511,7 @@ pub fn new_collator(locales []string) !&Collator {
 	if !isnil(found) {
 		return found
 	}
-	collator := make_collator(locales)!
+	collator := make_collator(locales)
 	cache.mutex.lock()
 	unsafe {
 		cache.collators[key] = collator
@@ -486,11 +520,15 @@ pub fn new_collator(locales []string) !&Collator {
 	return collator
 }
 
-fn make_collator(locales []string) !&Collator {
+fn make_collator(locales []string) &Collator {
 	mut tags := []LocaleTag{cap: locales.len}
 	mut seen := []string{}
 	for text in locales {
-		tag := locale_tag(text) or { return error(locale_error) }
+		tag := locale_tag(text) or {
+			return &Collator{
+				range_error: locale_error(text)
+			}
+		}
 		if tag.str() !in seen {
 			seen << tag.str()
 			tags << tag

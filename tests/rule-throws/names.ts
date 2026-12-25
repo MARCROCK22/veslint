@@ -10,3 +10,11 @@ export const settings = {
   },
 };
 export enum Name { b = 'b', a = 'a' }
+export interface Second {
+  b: string;
+}
+export interface First {
+  a: string;
+}
+export { sep } from 'node:path';
+export { EOL } from 'node:os';

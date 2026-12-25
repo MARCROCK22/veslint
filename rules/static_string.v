@@ -234,7 +234,7 @@ fn (mut r JsRealm) string_method(name string, this JsAny, args []JsAny) ?JsAny {
 		}
 		'localeCompare' {
 			other := r.to_string(a)?
-			collator := collation.new_collator(r.locale_tags(b)?) or { return none }
+			collator := collation.new_collator(r.locale_tags(b)?)
 			return js_any_number(collator.compare(stv_key_string(js_units(s)), stv_key_string(js_units(other))))
 		}
 		'trim' {

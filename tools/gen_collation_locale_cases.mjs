@@ -10,7 +10,7 @@
 //   strings of collation_cases.txt first.
 // - `l`: a choice of the locale. The locales, with a space between them, and the language, the script and the
 //   region of the one that was chosen, its collation, whether it is numeric and its order of the case; or
-//   `RangeError`.
+//   the message of the RangeError.
 //
 // Node runs this script at development time only; veslint never runs Node.
 //
@@ -207,7 +207,7 @@ for (const list of chosen) {
     result = `${own.filter(Boolean).join('-')} ${collation} ${numeric} ${caseFirst}`;
   } catch (error) {
     if (!(error instanceof RangeError)) throw error;
-    result = 'RangeError';
+    result = error.message;
   }
   lines.push(`l\t${list}\t${result}`);
 }

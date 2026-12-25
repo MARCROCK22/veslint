@@ -30,7 +30,7 @@ struct RjsoOptions {
 	reserved_first  bool
 	reserved        []string
 	locale          string // of localeCompare, '' for the one of the system
-	collator        &collation.Collator // the one of the locale, nil when it is not a language tag
+	collator        &collation.Collator // the one of the locale
 	error_id        string // of a list of reserved props that is not valid
 	unreserved      string
 }
@@ -70,7 +70,7 @@ fn rjso_options(options []json2.Any) RjsoOptions {
 			[]string{}
 		} else {
 			[locale]
-		}) or { unsafe { nil } }
+		})
 		ignore_case:     rea_flag(given, 'ignoreCase', false)
 		callbacks_last:  rea_flag(given, 'callbacksLast', false)
 		shorthand_first: rea_flag(given, 'shorthandFirst', false)
@@ -361,7 +361,7 @@ fn (mut c Checker) lint_react_jsx_sort_props(root C.vt_node, abs_path string, mu
 	options := rjso_options(c.rule_options(react_jsx_sort_props))
 	f := c.rea_file(root, abs_path) or { return [] }
 	sw := time.new_stopwatch()
-	throws := isnil(options.collator) && options.error_id == '' && !options.no_alphabetical
+	throws := options.collator.range_error != '' && options.error_id == '' && !options.no_alphabetical
 	mut r := RjsoRule{
 		f:       f
 		options: options
@@ -374,7 +374,7 @@ fn (mut c Checker) lint_react_jsx_sort_props(root C.vt_node, abs_path string, mu
 				// The first attribute is compared with itself.
 				c.visiting(f.t.nodes[step.node].ts)
 				return IError(NodeThrow{
-					message: collation.locale_error
+					message: options.collator.range_error
 				})
 			}
 			r.rjso_check(c, step.node)

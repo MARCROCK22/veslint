@@ -203,7 +203,7 @@ fn test_orders_like_node() {
 			strings << base[i]
 		}
 		strings << fields[5..].map(unescape(it))
-		collator := new_collator([locale]) or { panic(err) }
+		collator := new_collator([locale])
 		places := sorted_places(collator, strings)
 		mut digests := []string{}
 		eighth := (places.len + 7) / 8
@@ -257,13 +257,18 @@ fn test_choices_like_node() {
 }
 
 fn chosen_locale(locales []string) string {
+	collator := new_collator(locales)
+	if collator.range_error != '' {
+		return collator.range_error
+	}
 	mut tags := []LocaleTag{}
 	for locale in locales {
-		tags << locale_tag(locale) or { return 'RangeError' }
+		tags << locale_tag(locale) or { panic(err) }
 	}
 	resolved := resolve(tags)
-	collator := new_collator(locales) or { return 'RangeError' }
-	kind := if resolved.collation == 'standard' { 'default' } else { resolved.collation }
+	// Node says `default` too of the type that is the one of the locale without it.
+	plain := resolve([locale_tag(resolved.locale) or { panic(err) }])
+	kind := if resolved.tailoring == plain.tailoring { 'default' } else { resolved.collation }
 	case_first := match collator.case_first {
 		.off { 'false' }
 		.lower { 'lower' }
@@ -273,12 +278,26 @@ fn chosen_locale(locales []string) string {
 }
 
 fn test_the_default_locale() {
-	collator := new_collator([])!
+	collator := new_collator([])
 	assert collator.compare('résumé', 'Resume') == 1
 	assert collator.compare('a', 'B') == -1
-	if _ := new_collator(['en', 'not a locale']) {
-		assert false
-	} else {
-		assert err.msg() == 'Incorrect locale information provided'
+}
+
+fn test_the_error_of_a_locale() {
+	for locales, message in {
+		'':              'Incorrect locale information provided'
+		'e':             'Incorrect locale information provided'
+		'en_US':         'Incorrect locale information provided'
+		'en,not a one':  'Incorrect locale information provided'
+		'de--x':         'Incorrect locale information provided'
+		'de-latn-de-abc': 'Incorrect locale information provided'
+		'de-':           'Invalid language tag: de-'
+		'en-US-':        'Invalid language tag: en-us-'
+		'de-DE,DE-u':    'Invalid language tag: de-u'
+		'de-1996-1996':  'Invalid language tag: de-1996-1996'
+		'de-X-é':        'Invalid language tag: de-X-Ã©'
+		'de-x-a':        ''
+	} {
+		assert new_collator(locales.split(',')).range_error == message, locales
 	}
 }

@@ -117,7 +117,7 @@ struct PfCompareSettings {
 	ignore_case        bool
 	special_characters string
 	alphabet           string
-	// Of the `locales`, nil when they are not language tags. natural-orderby reads '' as no locale.
+	// Of the `locales`. natural-orderby reads '' as no locale.
 	collator         &collation.Collator
 	natural_collator &collation.Collator
 }
@@ -129,13 +129,13 @@ fn pf_collator(locales json2.Any) &collation.Collator {
 		[]json2.Any { pf_string_list(locales) }
 		else { []string{} }
 	}
-	return collation.new_collator(list) or { unsafe { nil } }
+	return collation.new_collator(list)
 }
 
 // pf_locales_throw is what localeCompare throws with a locale that is not a language tag.
-fn pf_locales_throw() IError {
+fn pf_locales_throw(collator &collation.Collator) IError {
 	return IError(NodeThrow{
-		message: collation.locale_error
+		message: collator.range_error
 	})
 }
 
@@ -313,8 +313,8 @@ fn pf_remove_match(_ []u16) []u16 {
 
 // pf_compare_alphabetically ports compareAlphabetically.
 fn pf_compare_alphabetically(a string, b string, settings PfCompareSettings) !int {
-	if isnil(settings.collator) {
-		return pf_locales_throw()
+	if settings.collator.range_error != '' {
+		return pf_locales_throw(settings.collator)
 	}
 	result := settings.collator.compare(pf_format_string(a, settings.ignore_case, settings.special_characters),
 		pf_format_string(b, settings.ignore_case, settings.special_characters))
@@ -587,8 +587,8 @@ fn pf_natural_compare_chunks(chunks_a []PfNaturalChunk, chunks_b []PfNaturalChun
 			// RE_UNICODE_CHARACTERS: a character past U+0080 makes it localeCompare.
 			both := chunk_a.normalized + chunk_b.normalized
 			if utf16_units(both).any(it > 0x80) {
-				if isnil(collator) {
-					return pf_locales_throw()
+				if collator.range_error != '' {
+					return pf_locales_throw(collator)
 				}
 				return collator.compare(chunk_a.normalized, chunk_b.normalized)
 			}
