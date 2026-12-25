@@ -37,11 +37,11 @@ fn (mut c Checker) lint_core_no_unused_vars(root C.vt_node, abs_path string, mut
 	t := c.es_tree(root, abs_path) or { return findings }
 	tree := c.scope_tree(root)
 	x := &CenuvCtx{
-		t:      t
-		tree:   tree
-		tokens: c.un_tokens(t)
-		o:      o
-		state:  NuvState{
+		t:          t
+		tree:       tree
+		tokens:     c.un_tokens(t)
+		o:          o
+		state:      NuvState{
 			tree: tree
 			o:    o
 		}

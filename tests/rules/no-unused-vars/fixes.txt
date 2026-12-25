@@ -2711,6 +2711,10 @@ tests/rules/no-unused-vars/svelte-blocks/cases.svelte:22:11	no-unused-vars	unuse
 tests/rules/no-unused-vars/svelte-blocks/cases.svelte:24:42	no-unused-vars	unusedVar	'w' is defined but never used.	end	24	43
 tests/rules/no-unused-vars/svelte-blocks/cases.svelte:24:64	no-unused-vars	unusedVar	'message' is defined but never used.	end	24	71
 tests/rules/no-unused-vars/svelte-blocks/cases.svelte:25:24	no-unused-vars	unusedVar	'z' is assigned a value but never used.	end	25	25
+tests/rules/no-unused-vars/svelte-const-tags/cases.svelte:1:9	no-unused-vars	unusedVar	'first' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'first'.	0	18		end	1	14
+tests/rules/no-unused-vars/svelte-const-tags/cases.svelte:3:19	no-unused-vars	unusedVar	'middle' is assigned a value but never used.	end	3	25
+tests/rules/no-unused-vars/svelte-const-tags/cases.svelte:4:31	no-unused-vars	unusedVar	'deep' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'deep'.	86	103		end	4	35
+tests/rules/no-unused-vars/svelte-const-tags/cases.svelte:5:11	no-unused-vars	unusedVar	'last' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'last'.	159	190		end	5	15
 tests/rules/no-unused-vars/svelte/cases.svelte:2:12	no-unused-vars	unusedVar	'moduleUnused' is defined but never used.	suggestion	removeVar	Remove unused variable 'moduleUnused'.	37	50		end	2	24
 tests/rules/no-unused-vars/svelte/cases.svelte:3:9	no-unused-vars	unusedVar	'inModule' is assigned a value but never used.	suggestion	removeVar	Remove unused variable 'inModule'.	78	97		end	3	17
 tests/rules/no-unused-vars/svelte/cases.svelte:9:10	no-unused-vars	unusedVar	'Unused' is defined but never used.	suggestion	removeVar	Remove unused variable 'Unused'.	263	275		end	9	16
