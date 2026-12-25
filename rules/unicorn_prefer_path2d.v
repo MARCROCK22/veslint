@@ -280,7 +280,8 @@ fn unevp2d_root_identifier(t &estree.EsTree, from int) int {
 			.member_expression {
 				node = t.node(node, .object) or { return -1 }
 			}
-			.ts_as_expression, .ts_satisfies_expression, .ts_type_assertion, .ts_non_null_expression,
+			.ts_as_expression, .ts_satisfies_expression, .ts_type_assertion,
+			.ts_non_null_expression,
 			.chain_expression {
 				node = t.node(node, .expression) or { return -1 }
 			}

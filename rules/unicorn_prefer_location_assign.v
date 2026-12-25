@@ -42,10 +42,12 @@ fn (mut c Checker) lint_unicorn_prefer_location_assign(root C.vt_node, abs_path 
 		right_start, right_end := c.un_parenthesized_range(t, tokens, right)
 		if (t.string_of(assignment, .operator) or { '' }) == '='
 			&& unc_is_value_not_usable(t, assignment) && is_direct
-			&& !c.unb_would_remove_comments(tokens, unb_node_range(t, assignment), [unb_node_range(t, object), UnbRange{right_start, right_end}], false) {
+			&& !c.unb_would_remove_comments(tokens, unb_node_range(t, assignment), [
+				unb_node_range(t, object),
+				UnbRange{right_start, right_end},
+			], false) {
 			mut fixes := [
-				fix_replace_range(t.nodes[assignment].start, t.nodes[assignment].end, '${c.un_text(t,
-					object)}.assign(${c.un_parenthesized_text(t, tokens, right)})'),
+				fix_replace_range(t.nodes[assignment].start, t.nodes[assignment].end, '${c.un_text(t, object)}.assign(${c.un_parenthesized_text(t, tokens, right)})'),
 			]
 			fixes << c.unb_fix_space_around_keyword(t, tokens, assignment)
 			has_fix, fix := c.merge_fixes(fixes) or { false, Fix{} }

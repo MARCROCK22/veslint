@@ -2,7 +2,7 @@ module rules
 
 import estree
 import time
-import tsgo { SignatureResponse, TypeResponse }
+import tsgo { SignatureResponse, TypeResponse, handle_path }
 
 // Port of the `unicorn/require-post-message-target-origin` rule of eslint-plugin-unicorn 81.0.2 (it
 // has no options), with its suggestion.

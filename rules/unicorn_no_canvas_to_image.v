@@ -27,7 +27,8 @@ fn (mut c Checker) lint_unicorn_no_canvas_to_image(root C.vt_node, abs_path stri
 			continue
 		}
 		source := c.unevcti_source(root, t, image)
-		if (is_draw && unevcti_is_load_image(t, source)) || (!is_draw && un_is_method_call(t, source,
+		if (is_draw && unevcti_is_load_image(t, source)) || (!is_draw && un_is_method_call(t,
+			source,
 			methods:         ['getImageData']
 			optional_call:   false
 			optional_member: false

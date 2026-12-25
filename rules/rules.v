@@ -1687,7 +1687,10 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_prefer_classlist_toggle, unicorn_no_incorrect_query_selector,
 	unicorn_no_selector_as_dom_name, unicorn_no_invalid_dom_token, unicorn_require_css_escape,
 	unicorn_no_invalid_boolean_attribute_value, unicorn_no_unsafe_dom_html,
-	unicorn_prefer_keyboard_event_key, unicorn_prefer_abort_signal_any, unicorn_prefer_event_target, unicorn_explicit_timer_delay, unicorn_prefer_queue_microtask, unicorn_prefer_location_assign, unicorn_no_document_cookie, unicorn_no_canvas_to_image, unicorn_no_blob_to_file, unicorn_prefer_observer_apis, unicorn_require_post_message_target_origin, unicorn_prefer_path2d]
+	unicorn_prefer_keyboard_event_key, unicorn_prefer_abort_signal_any, unicorn_prefer_event_target,
+	unicorn_explicit_timer_delay, unicorn_prefer_queue_microtask, unicorn_prefer_location_assign,
+	unicorn_no_document_cookie, unicorn_no_canvas_to_image, unicorn_no_blob_to_file,
+	unicorn_prefer_observer_apis, unicorn_require_post_message_target_origin, unicorn_prefer_path2d]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2043,7 +2046,10 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_prefer_dom_node_append, unicorn_prefer_dom_node_html_methods,
 	unicorn_prefer_dom_node_remove, unicorn_prefer_query_selector, unicorn_prefer_scoped_selector,
 	unicorn_prefer_classlist_toggle, unicorn_no_incorrect_query_selector,
-	unicorn_no_selector_as_dom_name, unicorn_require_css_escape, unicorn_no_unsafe_dom_html, unicorn_prefer_event_target, unicorn_explicit_timer_delay, unicorn_prefer_queue_microtask, unicorn_prefer_location_assign, unicorn_no_document_cookie, unicorn_no_canvas_to_image, unicorn_no_blob_to_file]
+	unicorn_no_selector_as_dom_name, unicorn_require_css_escape, unicorn_no_unsafe_dom_html,
+	unicorn_prefer_event_target, unicorn_explicit_timer_delay, unicorn_prefer_queue_microtask,
+	unicorn_prefer_location_assign, unicorn_no_document_cookie, unicorn_no_canvas_to_image,
+	unicorn_no_blob_to_file]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3320,16 +3326,16 @@ pub const default_options = {
 	unicorn_no_unsafe_dom_html:                             '[]'
 	unicorn_prefer_keyboard_event_key:                      '[]'
 	unicorn_prefer_abort_signal_any:                        '[]'
-	unicorn_prefer_event_target: '[]'
-	unicorn_explicit_timer_delay: '["always"]'
-	unicorn_prefer_queue_microtask: '[{"checkSetImmediate":false,"checkSetTimeout":false}]'
-	unicorn_prefer_location_assign: '[]'
-	unicorn_no_document_cookie: '[]'
-	unicorn_no_canvas_to_image: '[]'
-	unicorn_no_blob_to_file: '[]'
-	unicorn_prefer_observer_apis: '[]'
-	unicorn_require_post_message_target_origin: '[]'
-	unicorn_prefer_path2d: '[]'
+	unicorn_prefer_event_target:                            '[]'
+	unicorn_explicit_timer_delay:                           '["always"]'
+	unicorn_prefer_queue_microtask:                         '[{"checkSetImmediate":false,"checkSetTimeout":false}]'
+	unicorn_prefer_location_assign:                         '[]'
+	unicorn_no_document_cookie:                             '[]'
+	unicorn_no_canvas_to_image:                             '[]'
+	unicorn_no_blob_to_file:                                '[]'
+	unicorn_prefer_observer_apis:                           '[]'
+	unicorn_require_post_message_target_origin:             '[]'
+	unicorn_prefer_path2d:                                  '[]'
 }
 
 // Finding is a problem a rule found at a node.

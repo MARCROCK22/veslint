@@ -24,8 +24,8 @@ const unevpoa_viewport_properties = ['innerHeight', 'innerWidth']
 
 const unevpoa_visual_viewport_properties = ['height', 'width']
 
-const unevpoa_dom_types = ['Document', 'Element', 'HTMLElement', 'Node', 'SVGElement',
-	'VisualViewport', 'Window']
+const unevpoa_dom_types = ['Document', 'Element', 'HTMLElement', 'Node', 'SVGElement', 'VisualViewport',
+	'Window']
 
 // UnevpoaContext is what the checks need from the rule: the file and its counters.
 struct UnevpoaContext {
@@ -224,8 +224,8 @@ fn unevpoa_is_write_only(t &estree.EsTree, from int) bool {
 	parent := t.nodes[node].parent
 	return un_is_left_hand_side(t, node) && t.typ(parent) != .update_expression
 		&& (!(t.typ(parent) == .assignment_expression
-		&& t.node(parent, .left) or { -1 } == node)
-		|| (t.string_of(parent, .operator) or { '' }) == '=')
+			&& t.node(parent, .left) or { -1 } == node)
+			|| (t.string_of(parent, .operator) or { '' }) == '=')
 }
 
 // unevpoa_is_viewport_read ports the two viewport checks of isViewportPropertyRead and
@@ -235,7 +235,7 @@ fn (mut c Checker) unevpoa_is_viewport_read(t &estree.EsTree, source int, viewpo
 	return (viewport && (c.unevpoa_is_global_object(t, object, ctx)
 		|| c.unevpoa_is_library_node(t, source, 'Window', mut ctx)))
 		|| (visual && (c.unevpoa_is_global(t, object, 'visualViewport', ctx)
-		|| c.unevpoa_is_library_node(t, source, 'VisualViewport', mut ctx)))
+			|| c.unevpoa_is_library_node(t, source, 'VisualViewport', mut ctx)))
 }
 
 // unevpoa_is_non_element ports isNonElementLayoutObject.
@@ -314,8 +314,8 @@ fn (mut c Checker) unevpoa_is_layout_pattern(t &estree.EsTree, pattern int, sour
 	visual := c.unevpoa_has_property(t, pattern, unevpoa_visual_viewport_properties)
 	return c.unevpoa_is_viewport_read(t, source, viewport, visual, mut ctx)
 		|| (c.unevpoa_has_property(t, pattern, unevpoa_element_properties)
-		&& !c.unevpoa_is_non_element(t, source, ctx)
-		&& !c.unevpoa_is_non_dom_node(t, source, mut ctx))
+			&& !c.unevpoa_is_non_element(t, source, ctx)
+			&& !c.unevpoa_is_non_dom_node(t, source, mut ctx))
 }
 
 // unevpoa_contains_layout_read ports containsLayoutRead: not in the functions inside.

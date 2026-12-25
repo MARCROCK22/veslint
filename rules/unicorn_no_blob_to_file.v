@@ -61,10 +61,11 @@ fn (mut c Checker) unevbtf_problem(root C.vt_node, t &estree.EsTree, tokens &Sou
 	}
 	reference := references[0]
 	call, is_form_data := c.unevbtf_supported_call(root, t, reference)?
-	// isSameBindingAtUse
+	// isSameBindingAtUse (findVariable takes the position of the name of the blob)
 	name := t.string_of(blob, .name)?
-	if c.unb_find_variable(root, t, blob) != c.scope_tree(root).find_variable(c.unb_scope_of(root, t,
-		reference), name, t.nodes[reference].start) {
+	scope := c.unb_scope_of(root, t, reference)
+	if c.unb_find_variable(root, t, blob) != c.scope_tree(root).find_variable(scope, name,
+		t.nodes[blob].start) {
 		return none
 	}
 	problem := Finding{

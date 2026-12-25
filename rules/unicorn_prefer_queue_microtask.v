@@ -17,8 +17,7 @@ struct UnevpqmOptions {
 }
 
 fn unevpqm_options(options []json2.Any) !UnevpqmOptions {
-	o := option_object(unicorn_prefer_queue_microtask, options, ['checkSetImmediate',
-		'checkSetTimeout'])!
+	o := option_object(unicorn_prefer_queue_microtask, options, ['checkSetImmediate', 'checkSetTimeout'])!
 	return UnevpqmOptions{
 		check_set_immediate: o.bool_value('checkSetImmediate')!
 		check_set_timeout:   o.bool_value('checkSetTimeout')!

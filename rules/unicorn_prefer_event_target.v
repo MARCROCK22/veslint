@@ -24,7 +24,7 @@ fn (mut c Checker) lint_unicorn_prefer_event_target(root C.vt_node, abs_path str
 		if !((un_is_type(t, parent, .class_declaration) || un_is_type(t, parent, .class_expression))
 			&& t.node(parent, .super_class) or { -1 } == node)
 			&& !(un_is_type(t, parent, .new_expression)
-			&& t.node(parent, .callee) or { -1 } == node) {
+				&& t.node(parent, .callee) or { -1 } == node) {
 			continue
 		}
 		if c.unevpet_is_from_ignored_package(t, c.unevpet_variable_node(root, t, node)) {
