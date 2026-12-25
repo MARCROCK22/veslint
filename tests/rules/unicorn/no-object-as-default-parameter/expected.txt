@@ -1,0 +1,21 @@
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:2:19	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `x`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:4:19	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `x`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:4:50	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `y`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:4:74	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `z`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:4:96	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `w`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:4:127	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `v`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:5:27	unicorn/no-object-as-default-parameter	non-identifier	Do not use an object literal as default.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:6:42	unicorn/no-object-as-default-parameter	non-identifier	Do not use an object literal as default.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:6:63	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `名前`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:7:37	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `x`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:7:68	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `y`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:7:124	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `x`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:7:153	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `x`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:8:27	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `x`.
+tests/rules/unicorn/no-object-as-default-parameter/cases.ts:8:86	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `x`.
+tests/rules/unicorn/no-object-as-default-parameter/svelte/cases.svelte:2:25	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `options`.
+tests/rules/unicorn/no-object-as-default-parameter/svelte/cases.svelte:6:29	unicorn/no-object-as-default-parameter	non-identifier	Do not use an object literal as default.
+tests/rules/unicorn/no-object-as-default-parameter/svelte/cases.svelte:10:13	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `x`.
+tests/rules/unicorn/no-object-as-default-parameter/svelte/cases.svelte:10:70	unicorn/no-object-as-default-parameter	non-identifier	Do not use an object literal as default.
+tests/rules/unicorn/no-object-as-default-parameter/vue/cases.vue:2:23	unicorn/no-object-as-default-parameter	identifier	Do not use an object literal as default for parameter `options`.
+tests/rules/unicorn/no-object-as-default-parameter/vue/cases.vue:5:27	unicorn/no-object-as-default-parameter	non-identifier	Do not use an object literal as default.
