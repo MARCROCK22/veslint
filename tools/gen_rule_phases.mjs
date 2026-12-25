@@ -4,7 +4,9 @@
 // an event the one of the rule the configuration has first (sort_rule_findings). Each rule runs in
 // ESLint on its own fixtures (tests/rules, with tests/rules/eslint.reference.config.mjs), with its
 // listeners wrapped to know which one calls `context.report`. The event of a rule that reports in
-// several is the one with more reports.
+// several is the one with more reports. Those of .vue and .svelte files count only for the rules of
+// their plugins and for a rule with no other: a rule that runs on a template too does it at the end of
+// the program.
 //   node tools/gen_rule_phases.mjs [JOBS]
 // All the rules take about 20 minutes of two CPUs: what ESLint gives for the fixtures of a rule is
 // kept in build/rule-phases, under the key of their text. It needs what tests/rules/reference.sh
@@ -39,13 +41,18 @@ async function lint(files) {
   const { builtinRules } = require('eslint/use-at-your-own-risk');
   const config = (await import(path.join(root, 'tests/rules/eslint.reference.config.mjs'))).default;
   const counts = {};
+  const otherCounts = {};
   // The sizes of the nodes of each type: how many, and the sum of the logarithms of their lengths.
   const allSizes = {};
   const wrap = (id, rule) => {
     const create = rule.create;
     rule.create = function (context) {
       let event;
-      const count = (counts[id] ??= {});
+      counts[id] ??= {};
+      const isOther =
+        (context.filename.endsWith('.vue') && !id.startsWith('vue/')) ||
+        (context.filename.endsWith('.svelte') && !id.startsWith('svelte/'));
+      const count = ((isOther ? otherCounts : counts)[id] ??= {});
       const sizes = (allSizes[id] ??= {});
       const own = Object.create(context, {
         report: {
@@ -98,7 +105,7 @@ async function lint(files) {
       console.error(`${file}: ${String(error?.message ?? error).split('\n')[0]}`);
     }
   }
-  process.stdout.write(`\n@@${JSON.stringify(Object.fromEntries(Object.keys(counts).map(id => [id, { count: counts[id], sizes: allSizes[id] }])))}`);
+  process.stdout.write(`\n@@${JSON.stringify(Object.fromEntries(Object.keys(counts).map(id => [id, { count: counts[id], otherCount: otherCounts[id] ?? {}, sizes: allSizes[id] }])))}`);
 }
 
 async function generate(jobs) {
@@ -162,7 +169,8 @@ async function generate(jobs) {
   }
   const events = {};
   const order = Object.keys(types).sort((a, b) => types[b][1] / types[b][0] - types[a][1] / types[a][0] || (a < b ? -1 : 1));
-  for (const [id, { count }] of Object.entries(results)) {
+  for (const [id, { count: own, otherCount = {} }] of Object.entries(results)) {
+    const count = Object.keys(own).length > 0 ? own : otherCount;
     // A selector that matches the program too (`*:exit`).
     for (const [event, as] of [['enter Program', 'start'], ['exit Program', 'end']]) {
       if (event in count) count[as] = (count[as] ?? 0) + count[event];
@@ -171,6 +179,8 @@ async function generate(jobs) {
     const most = Math.max(...Object.values(count), 0);
     if (most > 0) events[id] = Object.keys(count).sort().find(event => count[event] === most);
   }
+  // The rules of the React Compiler all report when they are made, the ones without findings here too.
+  for (const id of rules) if (id.startsWith('react-hooks/')) events[id] ??= 'start';
   const used = new Set(Object.values(events).map(event => event.split(' ')[1]));
   const lines = Object.keys(events).sort().map(id => `\t'${id}': '${events[id]}'`);
   fs.writeFileSync(

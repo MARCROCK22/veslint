@@ -1,7 +1,7 @@
 blocks.svelte:15:1	no-var	unexpectedVar	Unexpected var, use let or const instead.	end	15	13
 blocks.svelte:15:1	vars-on-top	top	All 'var' declarations must be at the top of the function scope.	end	15	13
 blocks.svelte:16:10	@typescript-eslint/naming-convention	doesNotMatchFormat	Function name `Not_camel` must match one of the following formats: camelCase	end	16	19
-blocks.svelte:16:21	@typescript-eslint/naming-convention	doesNotMatchFormat	Parameter name `Some_arg` must match one of the following formats: camelCase	end	16	37
+blocks.svelte:16:21	@typescript-eslint/naming-convention	doesNotMatchFormat	Parameter name `Some_argument` must match one of the following formats: camelCase	end	16	42
 blocks.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	35	1
 blocks.svelte:24:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	24	2
 blocks.svelte:26:19	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 2.	end	26	20
@@ -33,6 +33,7 @@ comments.svelte:1:27	import-x/no-named-export	noAllowed	Named exports are not al
 comments.svelte:1:27	import-x/prefer-default-export	single	Prefer default export on a file with single export.	end	1	51
 comments.svelte:1:52	@stylistic/line-comment-position	above	Expected comment to be above code.	end	1	67
 comments.svelte:20:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	20	2
+comments.svelte:20:12	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.	suggestion	rename	Rename to `error`.	420	511	error) => {\n\n\t    /*\n\t     * e.detail is a number and so is this\n\t     */\n\t    clicks++;\n\t    error	suggestion	rename	Rename to `event`.	420	511	event) => {\n\n\t    /*\n\t     * e.detail is a number and so is this\n\t     */\n\t    clicks++;\n\t    event	end	20	13
 comments.svelte:20:15	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	20	17
 comments.svelte:22:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	22	3
 comments.svelte:22:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	22	2
@@ -105,12 +106,12 @@ counter.svelte.ts:8:11	@typescript-eslint/no-unused-vars	unusedVar	'unused' is a
 crlf.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
 crlf.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 crlf.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
-crlf.svelte:3:16	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always true, since `1 == 1` is true.	end	3	25
-crlf.svelte:3:21	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	56	58	===	end	3	23
-crlf.svelte:3:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	3	25
-directives.svelte:12:20	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always true, since `3 == 3` is true.	end	12	30
-directives.svelte:12:26	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	292	294	===	end	12	28
-directives.svelte:12:29	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	12	30
+crlf.svelte:3:18	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always true, since `1 == 1` is true.	end	3	27
+crlf.svelte:3:23	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	58	60	===	end	3	25
+crlf.svelte:3:26	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	3	27
+directives.svelte:12:22	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always true, since `3 == 3` is true.	end	12	32
+directives.svelte:12:28	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	296	298	===	end	12	30
+directives.svelte:12:31	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 3.	end	12	32
 directives.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	13	1
 directives.svelte:2:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	2	36
 directives.svelte:2:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	2	36
@@ -121,7 +122,7 @@ directives.svelte:4:0	@eslint-community/eslint-comments/no-use	disallowEslint	Un
 directives.svelte:4:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	4	29
 directives.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
 directives.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
-directives.svelte:5:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	5	25
+directives.svelte:5:26	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	5	27
 directives.svelte:6:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	6	28
 directives.svelte:6:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	6	28
 directives.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
@@ -258,20 +259,20 @@ runes.svelte:14:25	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 
 runes.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
 runes.svelte:18:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	18	3
 runes.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	2
-runes.svelte:18:17	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	440	440	\n	end	18	18
-runes.svelte:18:24	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'total'	fix	446	447		end	19	1
-runes.svelte:19:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 0.	fix	447	447	\t        	end	19	1
-runes.svelte:19:6	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	452	452	\n	end	19	7
+runes.svelte:18:17	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	448	448	\n	end	18	18
+runes.svelte:18:24	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and 'total'	fix	454	455		end	19	1
+runes.svelte:19:1	@stylistic/indent	wrongIndentation	Expected indentation of 9 spaces but found 0.	fix	455	455	\t        	end	19	1
+runes.svelte:19:6	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	460	460	\n	end	19	7
 runes.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	64	1
 runes.svelte:21:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	21	2
 runes.svelte:23:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	23	2
 runes.svelte:23:2	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	23	22
-runes.svelte:23:2	@typescript-eslint/require-await	missingAwait	Async function 'load' has no 'await' expression.	suggestion	removeAsync	Remove 'async'.	463	469		end	23	22
+runes.svelte:23:2	@typescript-eslint/require-await	missingAwait	Async function 'load' has no 'await' expression.	suggestion	removeAsync	Remove 'async'.	471	477		end	23	22
 runes.svelte:25:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	25	3
 runes.svelte:25:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	25	2
-runes.svelte:25:14	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'status'	fix	502	502	 	end	25	14
-runes.svelte:25:14	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'status' found.	fix	502	508	"status"	end	25	25
-runes.svelte:25:25	@stylistic/list-style	shouldSpacing	Should have space between '200' and '}'	fix	513	513	 	end	25	25
+runes.svelte:25:14	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'status'	fix	510	510	 	end	25	14
+runes.svelte:25:14	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'status' found.	fix	510	516	"status"	end	25	25
+runes.svelte:25:25	@stylistic/list-style	shouldSpacing	Should have space between '200' and '}'	fix	521	521	 	end	25	25
 runes.svelte:27:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	27	2
 runes.svelte:29:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	29	2
 runes.svelte:29:20	@typescript-eslint/prefer-readonly-parameter-types	shouldBeReadonly	Parameter should be a read only type.	end	29	37
@@ -288,7 +289,7 @@ runes.svelte:32:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end
 runes.svelte:32:16	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	32	17
 runes.svelte:33:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	33	3
 runes.svelte:33:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	33	2
-runes.svelte:33:31	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	633	635	===	end	33	33
+runes.svelte:33:31	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	641	643	===	end	33	33
 runes.svelte:33:34	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	33	35
 runes.svelte:35:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	35	2
 runes.svelte:38:24	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 10.	end	38	26
@@ -299,7 +300,7 @@ runes.svelte:45:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end
 runes.svelte:47:14	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	47	15
 runes.svelte:47:27	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 5.	end	47	28
 runes.svelte:48:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	48	2
-runes.svelte:49:17	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	1011	1013	===	end	49	19
+runes.svelte:49:17	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	1019	1021	===	end	49	19
 runes.svelte:49:20	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 5.	end	49	21
 runes.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
 runes.svelte:50:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	50	2
@@ -309,23 +310,23 @@ runes.svelte:57:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end
 runes.svelte:5:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	5	3
 runes.svelte:5:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	5	2
 runes.svelte:60:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	60	2
-runes.svelte:62:13	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	1260	1260	\n	end	62	14
-runes.svelte:62:18	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '1'	fix	1264	1265		end	63	1
-runes.svelte:63:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	1265	1265	    	end	63	1
+runes.svelte:62:13	@stylistic/function-paren-newline	expectedAfter	Expected newline after '('.	fix	1268	1268	\n	end	62	14
+runes.svelte:62:18	@stylistic/list-style	shouldNotWrap	Should not have line break(s) between ',' and '1'	fix	1272	1273		end	63	1
+runes.svelte:63:1	@stylistic/indent	wrongIndentation	Expected indentation of 4 spaces but found 0.	fix	1273	1273	    	end	63	1
 runes.svelte:63:1	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 1.	end	63	2
-runes.svelte:63:2	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	1266	1266	\n	end	63	3
+runes.svelte:63:2	@stylistic/function-paren-newline	expectedBefore	Expected newline before ')'.	fix	1274	1274	\n	end	63	3
 runes.svelte:6:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	6	3
 runes.svelte:6:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	6	2
 runes.svelte:7:1	@stylistic/no-mixed-spaces-and-tabs	mixedSpacesAndTabs	Mixed spaces and tabs.	end	7	3
 runes.svelte:7:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	7	2
 runes.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 runes.svelte:9:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	9	2
-runes.svelte:9:15	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "count" to come before "title".	fix	160	194	count = $bindable(0), items, title	end	9	35
-runes.svelte:9:33	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	9	34
-runes.svelte:9:37	prefer-const	useConst	'items' is never reassigned. Use 'const' instead.	end	9	42
-runes.svelte:9:42	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	194	195		end	9	43
-runes.svelte:9:7	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	159	160		end	9	8
-runes.svelte:9:8	prefer-const	useConst	'title' is never reassigned. Use 'const' instead.	end	9	13
+runes.svelte:9:14	perfectionist/sort-objects	unexpectedObjectsOrder	Expected "count" to come before "title".	fix	164	198	count = $bindable(0), items, title	end	9	34
+runes.svelte:9:32	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	9	33
+runes.svelte:9:36	prefer-const	useConst	'items' is never reassigned. Use 'const' instead.	end	9	41
+runes.svelte:9:41	@stylistic/list-style	shouldSpacing	Should have space between 'items' and '}'	fix	198	198	 	end	9	41
+runes.svelte:9:7	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'title'	fix	164	164	 	end	9	7
+runes.svelte:9:7	prefer-const	useConst	'title' is never reassigned. Use 'const' instead.	end	9	12
 same-line.svelte:11:13	@typescript-eslint/no-magic-numbers	noMagic	No magic number: 0.	end	11	14
 same-line.svelte:11:5	unicorn/no-top-level-assignment-in-function	no-top-level-assignment-in-function	Do not assign to top-level variable `count` from inside a function.	end	11	10
 same-line.svelte:1:1	@stylistic/max-len	max	This line has a length of 113. Maximum allowed is 80.	end	1	114
@@ -347,7 +348,7 @@ tag-comments.svelte:13:0	@eslint-community/eslint-comments/no-use	disallowEslint
 tag-comments.svelte:13:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	13	21
 tag-comments.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
 tag-comments.svelte:14:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	14	2
-tag-comments.svelte:14:2	@typescript-eslint/ban-ts-comment	tsIgnoreInsteadOfExpectError	Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free.	suggestion	replaceTsIgnoreWithTsExpectError	Replace "@ts-ignore" with "@ts-expect-error".	268	281	// @ts-expect-error	end	14	15
+tag-comments.svelte:14:2	@typescript-eslint/ban-ts-comment	tsIgnoreInsteadOfExpectError	Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free.	suggestion	replaceTsIgnoreWithTsExpectError	Replace "@ts-ignore" with "@ts-expect-error".	274	287	// @ts-expect-error	end	14	15
 tag-comments.svelte:15:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	15	2
 tag-comments.svelte:16:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	16	2
 tag-comments.svelte:16:7	no-irregular-whitespace	noIrregularWhitespace	Irregular whitespace not allowed.	end	16	8
@@ -375,22 +376,22 @@ tag-comments.svelte:36:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab charact
 tag-comments.svelte:39:2	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	39	3
 tag-comments.svelte:39:4	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	39	5
 tag-comments.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
-tag-comments.svelte:3:13	@stylistic/list-style	shouldSpacing	Should have space between 'name' and '}'	fix	87	87	 	end	3	13
-tag-comments.svelte:3:17	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'name'	fix	91	91	 	end	3	17
-tag-comments.svelte:3:17	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	91	95	"name"	end	3	29
-tag-comments.svelte:3:29	@stylistic/list-style	shouldSpacing	Should have space between 'string' and '}'	fix	103	103	 	end	3	29
-tag-comments.svelte:3:9	@stylistic/list-style	shouldSpacing	Should have space between '{' and 'name'	fix	83	83	 	end	3	9
+tag-comments.svelte:3:14	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	88	89		end	3	15
+tag-comments.svelte:3:19	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	93	94		end	3	20
+tag-comments.svelte:3:20	@stylistic/quote-props	unquotedPropertyFound	Unquoted property 'name' found.	fix	94	98	"name"	end	3	32
+tag-comments.svelte:3:32	@stylistic/object-curly-spacing	unexpectedSpaceBefore	There should be no space before '}'.	fix	106	107		end	3	33
+tag-comments.svelte:3:9	@stylistic/object-curly-spacing	unexpectedSpaceAfter	There should be no space after '{'.	fix	83	84		end	3	10
 tag-comments.svelte:45:31	no-warning-comments	unexpectedComment	Unexpected 'fixme' comment: 'FIXME'.	end	45	42
-tag-comments.svelte:4:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	4	63
-tag-comments.svelte:4:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	4	63
+tag-comments.svelte:4:0	@eslint-community/eslint-comments/no-use	disallowEslint	Unexpected ESLint directive comment.	end	4	65
+tag-comments.svelte:4:0	@eslint-community/eslint-comments/require-description	missingDescription	Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary.	end	4	65
 tag-comments.svelte:4:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	4	2
 tag-comments.svelte:8:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	8	2
 tag-comments.svelte:8:2	no-warning-comments	unexpectedComment	Unexpected 'todo' comment: 'TODO: a label'.	end	8	18
 tag-comments.svelte:9:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	9	2
 template-first.svelte:10:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	10	2
-template-first.svelte:10:24	import-x/no-unresolved	unresolved	Unable to resolve path to module './util'.	end	10	32
-template-first.svelte:10:9	import-x/avoid-namespace-import	avoidNamespace	Avoid namespace imports, it leads to unused imports and prevents treeshaking.	end	10	18
-template-first.svelte:10:9	import-x/no-namespace	noNamespace	Unexpected namespace import.	end	10	18
+template-first.svelte:10:27	import-x/no-unresolved	unresolved	Unable to resolve path to module './util'.	end	10	35
+template-first.svelte:10:9	import-x/avoid-namespace-import	avoidNamespace	Avoid namespace imports, it leads to unused imports and prevents treeshaking.	end	10	21
+template-first.svelte:10:9	import-x/no-namespace	noNamespace	Unexpected namespace import.	end	10	21
 template-first.svelte:12:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	12	2
 template-first.svelte:12:6	no-useless-assignment	unnecessaryAssignment	The value assigned to 'first' is not used in subsequent statements.	end	12	11
 template-first.svelte:13:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	13	2
@@ -401,19 +402,19 @@ template-first.svelte:16:6	no-useless-assignment	unnecessaryAssignment	The value
 template-first.svelte:18:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	18	2
 template-first.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	20	1
 template-first.svelte:1:5	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'first' was used before it was defined.	end	1	10
-template-first.svelte:2:20	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'util' was used before it was defined.	end	2	24
+template-first.svelte:2:20	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'utility' was used before it was defined.	end	2	27
 template-first.svelte:4:2	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'first' was used before it was defined.	end	4	7
 template-first.svelte:5:3	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'second' was used before it was defined.	end	5	9
 template-first.svelte:6:3	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'second' was used before it was defined.	end	6	9
-template-first.svelte:8:2	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'util' was used before it was defined.	end	8	6
+template-first.svelte:8:2	@typescript-eslint/no-use-before-define	noUseBeforeDefine	'utility' was used before it was defined.	end	8	9
 template-only.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	5	1
 template-only.svelte:1:22	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	21	23	===	end	1	24
 template-only.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
 unicode.svelte:1:1	import-x/unambiguous	module	This module could be parsed as a valid script.	end	7	1
 unicode.svelte:2:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	2	2
 unicode.svelte:3:1	@stylistic/no-tabs	unexpectedTab	Unexpected tab character.	end	3	2
-unicode.svelte:3:16	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always false, since `"naïve 😀" == "😀"` is false.	end	3	28
-unicode.svelte:3:21	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	65	67	===	end	3	23
+unicode.svelte:3:18	@typescript-eslint/no-unnecessary-condition	comparisonBetweenLiteralTypes	Unnecessary conditional, comparison is always false, since `"naïve 😀" == "😀"` is false.	end	3	30
+unicode.svelte:3:23	eqeqeq	unexpected	Expected '===' and instead saw '=='.	suggestion	replaceOperator	Use '===' instead of '=='.	67	69	===	end	3	25
 unicorn-jsdoc-types.svelte:10:3	import-x/group-exports	ExportNamedDeclaration	Multiple named export declarations; consolidate all named exports into a single export declaration	end	10	51
 unicorn-jsdoc-types.svelte:10:3	import-x/no-named-export	noAllowed	Named exports are not allowed.	end	10	51
 unicorn-jsdoc-types.svelte:12:10	@typescript-eslint/explicit-function-return-type	missingReturnType	Missing return type on function.	end	12	26

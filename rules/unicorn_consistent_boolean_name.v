@@ -570,7 +570,7 @@ fn (mut c Checker) uncbn_classify(typ TypeResponse, functions bool, active []int
 
 // uncbn_promised ports checker.getPromisedTypeOfPromise: the parts of the type a promise gives, none
 // when the type is no promise.
-fn (mut c Checker) uncbn_promised(typ TypeResponse, at SymbolLocation) ![]TypeResponse {
+fn (mut c Checker) uncbn_promised(typ TypeResponse) ![]TypeResponse {
 	if typ.flags & type_flag_object != 0 && typ.object_flags & object_flag_reference != 0
 		&& typ.symbol != 0 {
 		symbol := c.symbol_of(typ)!
@@ -579,24 +579,13 @@ fn (mut c Checker) uncbn_promised(typ TypeResponse, at SymbolLocation) ![]TypeRe
 			return if arguments.len > 0 { [arguments[0]] } else { [] }
 		}
 	}
-	if !c.unc_has_promised_type(typ, at)! {
-		return []
-	}
-	then := c.property(c.apparent_of(typ)!, 'then')!
 	mut out := []TypeResponse{}
-	for signature in c.signatures_of(c.symbol_type_at(then, at)!, signature_kind_call)! {
-		parameters := c.signature_parameters(signature)!
-		if parameters.len == 0 {
-			continue
-		}
-		callback := c.unc_non_nullable_type(c.parameter_type_at(parameters[0], at)!)!
-		for part in c.constituents(callback)! {
-			for fulfilled in c.signatures_of(part, signature_kind_call)! {
-				if c.signature_parameters(fulfilled)!.len > 0 {
-					promised := c.client.parameter_type(c.snapshot, c.project, fulfilled.id, 0)!
-					if !out.any(it.id == promised.id) {
-						out << promised
-					}
+	for callback in c.unc_promise_callbacks(typ)! {
+		for fulfilled in c.signatures_of(callback, signature_kind_call)! {
+			if c.signature_parameters(fulfilled)!.len > 0 {
+				promised := c.client.parameter_type(c.snapshot, c.project, fulfilled.id, 0)!
+				if !out.any(it.id == promised.id) {
+					out << promised
 				}
 			}
 		}
@@ -605,7 +594,7 @@ fn (mut c Checker) uncbn_promised(typ TypeResponse, at SymbolLocation) ![]TypeRe
 }
 
 // uncbn_possibly_promised ports getPossiblyPromisedTypeBooleanState.
-fn (mut c Checker) uncbn_possibly_promised(typ TypeResponse, nullish bool, at SymbolLocation) !string {
+fn (mut c Checker) uncbn_possibly_promised(typ TypeResponse, nullish bool) !string {
 	mut parts := []TypeResponse{}
 	if typ.flags & type_flag_union != 0 {
 		awaited := c.awaited_type(typ)!
@@ -613,7 +602,7 @@ fn (mut c Checker) uncbn_possibly_promised(typ TypeResponse, nullish bool, at Sy
 			parts << awaited.typ
 		}
 	} else {
-		parts = c.uncbn_promised(typ, at)!
+		parts = c.uncbn_promised(typ)!
 	}
 	mut states := []string{}
 	for part in parts {
@@ -651,12 +640,11 @@ fn (mut c Checker) uncbn_has_nullable_type(mut x UncbnContext, node int) bool {
 		return true
 	}
 	typ := c.uncbn_type(mut x, node) or { return false }
-	at := c.symbol_location(x.t.ts_node(node) or { return false })
 	mut visited := map[int]bool{}
-	return c.uncbn_has_nullish(typ, at, mut visited) or { false }
+	return c.uncbn_has_nullish(typ, mut visited) or { false }
 }
 
-fn (mut c Checker) uncbn_has_nullish(typ TypeResponse, at SymbolLocation, mut visited map[int]bool) !bool {
+fn (mut c Checker) uncbn_has_nullish(typ TypeResponse, mut visited map[int]bool) !bool {
 	if typ.is_null() || visited[typ.id] {
 		return false
 	}
@@ -666,18 +654,18 @@ fn (mut c Checker) uncbn_has_nullish(typ TypeResponse, at SymbolLocation, mut vi
 	}
 	if typ.flags & type_flag_union != 0 {
 		for member in c.members_of(typ)! {
-			if c.uncbn_has_nullish(member, at, mut visited)! {
+			if c.uncbn_has_nullish(member, mut visited)! {
 				return true
 			}
 		}
 	}
-	for promised in c.uncbn_promised(typ, at)! {
-		if c.uncbn_has_nullish(promised, at, mut visited)! {
+	for promised in c.uncbn_promised(typ)! {
+		if c.uncbn_has_nullish(promised, mut visited)! {
 			return true
 		}
 	}
 	for signature in c.signatures_of(typ, signature_kind_call)! {
-		if c.uncbn_has_nullish(c.return_type(signature.id)!, at, mut visited)! {
+		if c.uncbn_has_nullish(c.return_type(signature.id)!, mut visited)! {
 			return true
 		}
 	}
@@ -691,8 +679,7 @@ fn (mut c Checker) uncbn_promised_information(mut x UncbnContext, node int, null
 	if !nullish && (non_nullable.id != typ.id || c.uncbn_has_nullable_type(mut x, node)) {
 		return uncbn_unknown
 	}
-	at := c.symbol_location(x.t.ts_node(node) or { return uncbn_unknown })
-	return c.uncbn_possibly_promised(non_nullable, nullish, at) or { uncbn_unknown }
+	return c.uncbn_possibly_promised(non_nullable, nullish) or { uncbn_unknown }
 }
 
 // uncbn_return_information ports getFunctionReturnTypeInformationBooleanState.
@@ -732,7 +719,6 @@ fn (mut c Checker) uncbn_ask_return(mut x UncbnContext, node int, nullish bool) 
 		typ := c.uncbn_type(mut x, node) or { return uncbn_unknown }
 		signatures = c.signatures_of(typ, signature_kind_call)!.clone()
 	}
-	at := c.symbol_location(x.t.ts_node(node) or { return uncbn_unknown })
 	mut states := []string{}
 	for signature in signatures {
 		return_type := c.return_type(signature.id)!
@@ -749,7 +735,7 @@ fn (mut c Checker) uncbn_ask_return(mut x UncbnContext, node int, nullish bool) 
 			true), c.unb_scope_of(x.root, x.t, node), false) {
 			return uncbn_unknown
 		}
-		states << c.uncbn_possibly_promised(non_nullable, nullish, at)!
+		states << c.uncbn_possibly_promised(non_nullable, nullish)!
 	}
 	return unb_combine_boolean_states(states)
 }
@@ -2496,10 +2482,10 @@ fn (mut c Checker) uncbn_member_name(x &UncbnContext, typ TypeResponse, mut visi
 }
 
 // uncbn_wrapped_value_state ports getBooleanValueState.
-fn (mut c Checker) uncbn_wrapped_value_state(typ TypeResponse, at SymbolLocation) !string {
+fn (mut c Checker) uncbn_wrapped_value_state(typ TypeResponse) !string {
 	non_nullable := c.uncbn_non_nullable(typ)!
 	mut states := [c.uncbn_classify(non_nullable, false, [])!]
-	promised := c.uncbn_promised(non_nullable, at)!
+	promised := c.uncbn_promised(non_nullable)!
 	mut promised_states := []string{}
 	for part in promised {
 		if promised.len == 1 || !unc_is_nullish_type(part) {
@@ -2517,15 +2503,15 @@ fn (mut c Checker) uncbn_wrapped_value_state(typ TypeResponse, at SymbolLocation
 }
 
 // uncbn_wrapper_state ports getBooleanWrapperTypeState and getBooleanWrapperMemberState.
-fn (mut c Checker) uncbn_wrapper_state(x &UncbnContext, typ TypeResponse, at SymbolLocation) !string {
+fn (mut c Checker) uncbn_wrapper_state(x &UncbnContext, typ TypeResponse) !string {
 	non_nullable := c.uncbn_non_nullable(typ)!
 	if non_nullable.id != typ.id {
-		return c.uncbn_wrapper_state(x, non_nullable, at)
+		return c.uncbn_wrapper_state(x, non_nullable)
 	}
 	if typ.flags & type_flag_union != 0 {
 		mut states := []string{}
 		for member in c.members_of(typ)! {
-			states << c.uncbn_wrapper_state(x, member, at)!
+			states << c.uncbn_wrapper_state(x, member)!
 		}
 		return unb_combine_boolean_states(states)
 	}
@@ -2541,11 +2527,11 @@ fn (mut c Checker) uncbn_wrapper_state(x &UncbnContext, typ TypeResponse, at Sym
 	member_type := c.symbol_type(property.id)!
 	signatures := c.signatures_of(member_type, signature_kind_call)!
 	if signatures.len == 0 {
-		return c.uncbn_wrapped_value_state(member_type, at)
+		return c.uncbn_wrapped_value_state(member_type)
 	}
 	mut states := []string{}
 	for signature in signatures {
-		states << c.uncbn_wrapped_value_state(c.return_type(signature.id)!, at)!
+		states << c.uncbn_wrapped_value_state(c.return_type(signature.id)!)!
 	}
 	return unb_combine_boolean_states(states)
 }
@@ -2558,8 +2544,7 @@ fn (mut c Checker) uncbn_wrapper_variable_state(mut x UncbnContext, v int, defin
 		return uncbn_unknown
 	}
 	typ := c.uncbn_type(mut x, definition.name) or { return uncbn_unknown }
-	at := c.symbol_location(x.t.ts_node(definition.name) or { return uncbn_unknown })
-	return c.uncbn_wrapper_state(x, typ, at) or { uncbn_unknown }
+	return c.uncbn_wrapper_state(x, typ) or { uncbn_unknown }
 }
 
 // ---- members

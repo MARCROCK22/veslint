@@ -1,0 +1,119 @@
+# ESLint throws in that rule there: the file is compared without it.
+not compared	g00/src/_typescript-eslint_non-nullable-type-assertion-style.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g00/src/no-useless-rename.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g01/src/_stylistic_semi-style.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g01/src/_typescript-eslint_no-duplicate-type-constituents.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g01/src/_typescript-eslint_no-unsafe-function-type.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g01/src/_typescript-eslint_no-wrapper-object-types.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g01/src/no-invalid-regexp.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g01/src/regexp_no-useless-backreference.svelte	crash	regexp/confusing-quantifier: The two nodes are not part of the same tree.
+not compared	g02/src/_stylistic_no-multi-spaces.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g02/src/import-x_no-unresolved.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g02/src/no-control-regex.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g02/src/unicorn_no-null.svelte	crash	react-hooks/rules-of-hooks: Cannot read properties of undefined (reading 'reachable')
+not compared	g02/src/unicorn_prefer-prototype-methods.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g03/src/_stylistic_template-curly-spacing.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g03/src/promise_no-new-statics.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g03/src/unicorn_no-useless-undefined.svelte	crash	@typescript-eslint/no-deprecated: Cannot read properties of undefined (reading 'kind')
+not compared	g04/src/_stylistic_comma-dangle.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g04/src/_typescript-eslint_array-type.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g04/src/_typescript-eslint_consistent-indexed-object-style.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g04/src/_typescript-eslint_no-explicit-any.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g04/src/import-x_no-mutable-exports.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g04/src/no-invalid-this.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g04/src/unicorn_id-match.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g05/src/_typescript-eslint_no-extraneous-class.svelte	crash	@stylistic/keyword-spacing: Cannot read properties of undefined (reading 'before')
+not compared	g05/src/_typescript-eslint_no-unnecessary-type-assertion.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g05/src/unicorn_dom-node-dataset.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g05/src/unicorn_prefer-import-meta-properties.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g05/src/unicorn_prefer-node-protocol.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g06/src/_typescript-eslint_no-unnecessary-template-expression.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g06/src/import-x_no-duplicates.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g06/src/no-regex-spaces.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g06/src/no-useless-escape.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g06/src/prefer-regex-literals.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g06/src/seyfert_no-deep-imports.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g06/src/unicorn_consistent-boolean-name.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g07/src/import-x_avoid-namespace-import.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g07/src/import-x_no-absolute-path.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g07/src/import-x_no-self-package-import.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g07/src/no-misleading-character-class.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g07/src/regexp_prefer-named-backreference.svelte	crash	regexp/confusing-quantifier: The two nodes are not part of the same tree.
+not compared	g07/src/unicorn_no-immediate-mutation.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g08/src/_stylistic_array-bracket-spacing.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g08/src/_typescript-eslint_explicit-module-boundary-types.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g08/src/_typescript-eslint_prefer-as-const.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g08/src/import-x_no-self-import.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g08/src/sort-vars.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g08/src/unicorn_no-incorrect-query-selector.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g09/src/_typescript-eslint_no-unnecessary-boolean-literal-compare.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g09/src/_typescript-eslint_no-unnecessary-type-constraint.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g09/src/import-x_extensions.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g09/src/marcrock_numeric-separators.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g09/src/unicorn_no-negated-array-predicate.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g09/src/unicorn_no-useless-spread.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g10/src/_stylistic_indent.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g10/src/_stylistic_no-trailing-spaces.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g10/src/_stylistic_no-whitespace-before-property.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g10/src/_typescript-eslint_no-redundant-type-constituents.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g10/src/_typescript-eslint_no-unnecessary-type-conversion.svelte	crash	unicorn/consistent-boolean-name: Fix objects must not be overlapped in a report.
+not compared	g10/src/no-empty-character-class.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g10/src/no-useless-backreference.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g10/src/unicorn_name-replacements.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g11/src/_stylistic_template-tag-spacing.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g11/src/import-x_consistent-type-specifier-style.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g11/src/import-x_no-useless-path-segments.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g11/src/unicorn_no-object-as-default-parameter.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g12/src/import-x_no-unassigned-import.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g13/src/_typescript-eslint_no-require-imports.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g13/src/import-x_no-internal-modules.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g13/src/unicorn_consistent-compound-words.svelte	crash	unicorn/consistent-compound-words: Fix objects must not be overlapped in a report.
+not compared	g14/src/_stylistic_list-style.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g14/src/_stylistic_no-extra-parens.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g14/src/_stylistic_space-in-parens.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g14/src/_typescript-eslint_no-unused-vars.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g14/src/promise_prefer-await-to-callbacks.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g14/src/unicorn_require-module-attributes.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g15/src/import-x_default.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+not compared	g15/src/promise_avoid-new.svelte	crash	unicorn/name-replacements: Fix objects must not be overlapped in a report.
+# Where a type is a union, TypeScript 7 writes its members in another order than TypeScript 6.
+only eslint	g01/src/unicorn_prefer-uint8array-hex.svelte:34:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `Iterable<any> | ArrayLike<any>`.	end	34	33
+only eslint	g01/src/unicorn_prefer-uint8array-hex.svelte:35:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `Iterable<any> | ArrayLike<any>`.	end	35	24
+only eslint	g06/src/unicorn_no-unnecessary-fetch-options.svelte:81:13	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `RequestInfo | URL`.	end	81	21
+only eslint	g07/src/unicorn_no-useless-iterator-to-array.svelte:16:23	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `Iterable<unknown> | ArrayLike<unknown>`.	end	16	35
+only eslint	g07/src/unicorn_no-useless-iterator-to-array.svelte:9:23	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `Iterable<unknown> | ArrayLike<unknown>`.	end	9	35
+only eslint	g07/src/unicorn_prefer-iterable-in-constructor.svelte:110:36	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `{ [s: string]: string; } | ArrayLike<string>`.	end	110	52
+only eslint	g07/src/unicorn_prefer-iterable-in-constructor.svelte:27:45	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `{ [s: string]: unknown; } | ArrayLike<unknown>`.	end	27	58
+only eslint	g08/src/unicorn_prefer-type-literal-last.svelte:21:38	@typescript-eslint/no-redundant-type-constituents	literalOverridden	"length" | "toString" | "toLocaleString" | "pop" | "push" | "concat" | "join" | "reverse" | "shift" | "slice" | "sort" | "splice" | "unshift" | "indexOf" | "lastIndexOf" | "every" | "some" | "forEach" | "map" | "filter" | "reduce" | "reduceRight" | "find" | "findIndex" | "fill" | "copyWithin" | "entries" | "keys" | "values" | "includes" | "flatMap" | "flat" | "at" is overridden by string in this union type.	end	21	49
+only eslint	g14/src/unicorn_class-reference-in-static-methods.svelte:56:10	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type 'typeof Foo | Foo | 1' is more narrow than the original type.	end	56	37
+only eslint	g14/src/unicorn_no-useless-boolean-cast.svelte:36:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { ...; } | undefined; }[]) => unknown`.	end	36	19
+only eslint	g14/src/unicorn_no-useless-boolean-cast.svelte:44:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { ...; } | undefined; }[]) => unknown`.	end	44	46
+only eslint	s0268/src/unicorn_prefer-spread.svelte:254:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `Iterable<unknown> | ArrayLike<unknown>`.	end	254	27
+only veslint	g01/src/unicorn_prefer-uint8array-hex.svelte:34:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<any> | Iterable<any>`.	end	34	33
+only veslint	g01/src/unicorn_prefer-uint8array-hex.svelte:35:12	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<any> | Iterable<any>`.	end	35	24
+only veslint	g06/src/unicorn_no-unnecessary-fetch-options.svelte:81:13	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `URL | RequestInfo`.	end	81	21
+only veslint	g07/src/unicorn_no-useless-iterator-to-array.svelte:16:23	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `ArrayLike<unknown> | Iterable<unknown>`.	end	16	35
+only veslint	g07/src/unicorn_no-useless-iterator-to-array.svelte:9:23	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type error typed assigned to a parameter of type `ArrayLike<unknown> | Iterable<unknown>`.	end	9	35
+only veslint	g07/src/unicorn_prefer-iterable-in-constructor.svelte:110:36	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<string> | { [s: string]: string; }`.	end	110	52
+only veslint	g07/src/unicorn_prefer-iterable-in-constructor.svelte:27:45	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<unknown> | { [s: string]: unknown; }`.	end	27	58
+only veslint	g08/src/unicorn_prefer-type-literal-last.svelte:21:38	@typescript-eslint/no-redundant-type-constituents	literalOverridden	"at" | "concat" | "copyWithin" | "entries" | "every" | "fill" | "filter" | "find" | "findIndex" | "flat" | "flatMap" | "forEach" | "includes" | "indexOf" | "join" | "keys" | "lastIndexOf" | "length" | "map" | "pop" | "push" | "reduce" | "reduceRight" | "reverse" | "shift" | "slice" | "some" | "sort" | "splice" | "toLocaleString" | "toString" | "unshift" | "values" is overridden by string in this union type.	end	21	49
+only veslint	g14/src/unicorn_class-reference-in-static-methods.svelte:56:10	@typescript-eslint/no-unsafe-type-assertion	unsafeTypeAssertion	Unsafe type assertion: type '1 | Foo | typeof Foo' is more narrow than the original type.	end	56	37
+only veslint	g14/src/unicorn_no-useless-boolean-cast.svelte:36:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: ... | undefined; }[]) => unknown`.	end	36	19
+only veslint	g14/src/unicorn_no-useless-boolean-cast.svelte:44:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `(value: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: { on: boolean; } | undefined; }, index: number, array: { name: string; label?: string | undefined; active: boolean; count: number; flag: boolean | null; nested?: ... | undefined; }[]) => unknown`.	end	44	46
+only veslint	s0268/src/unicorn_prefer-spread.svelte:254:14	@typescript-eslint/no-unsafe-argument	unsafeArgument	Unsafe argument of type `any` assigned to a parameter of type `ArrayLike<unknown> | Iterable<unknown>`.	end	254	27
+# On purpose: a case moves with the cases that fall through to it (fixes.known.txt of the rule).
+only eslint	g01/src/perfectionist_sort-switch-case.svelte:163:3	perfectionist/sort-switch-case	unexpectedSwitchCaseOrder	Expected "b" to come before "z".	fix	2353	2450	case 'b': {\n    log('b');\n    break;\n  }\n  case 'y':\n\n  case 'z': {\n    log('yz');\n    break;\n  }	end	166	4
+only veslint	g01/src/perfectionist_sort-switch-case.svelte:163:3	perfectionist/sort-switch-case	unexpectedSwitchCaseOrder	Expected "b" to come before "z".	fix	2353	2450	case 'b': {\n    log('b');\n    break;\n  }\n\n  case 'y':\n  case 'z': {\n    log('yz');\n    break;\n  }	end	166	4
+# A fix that leaves half of a surrogate pair, which UTF-8 cannot have: veslint takes the whole pair.
+only eslint	g10/src/regexp_prefer-character-class.svelte:44:29	regexp/no-dupe-disjunctions	nestedSubset	Unexpected useless element. All paths of '[煉󠄁獄]' that go through '�' (U+db40) are a strict subset of '[竈󠄀豆]'. This element can be removed.	suggestion	remove	Remove the '�' (U+db40) element.	1368	1369		end	44	30
+only eslint	g10/src/regexp_prefer-character-class.svelte:45:28	regexp/no-dupe-disjunctions	nestedSubset	Unexpected useless element. All paths of '[👎b]' that go through '�' (U+d83d) are a strict subset of '[👍]'. This element can be removed.	suggestion	remove	Remove the '�' (U+d83d) element.	1402	1403		end	45	29
+only eslint	g14/src/regexp_no-misleading-unicode-character.svelte:18:22	regexp/no-useless-escape	unnecessary	Unnecessary escape character: \\�.	fix	616	618	�	end	18	23
+only eslint	g14/src/regexp_no-misleading-unicode-character.svelte:18:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	616	618	�	end	18	24
+only eslint	g14/src/regexp_no-misleading-unicode-character.svelte:9:28	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate '�' (U+d83c).	fix	336	337		end	9	29
+only eslint	g14/src/regexp_no-misleading-unicode-character.svelte:9:28	regexp/sort-character-class-elements	sortElements	Expected character class elements to be in ascending order. '�' should be before '�'.	fix	335	337	🇯	end	9	29
+only veslint	g10/src/regexp_prefer-character-class.svelte:44:29	regexp/no-dupe-disjunctions	nestedSubset	Unexpected useless element. All paths of '[煉󠄁獄]' that go through '�' (U+db40) are a strict subset of '[竈󠄀豆]'. This element can be removed.	suggestion	remove	Remove the '�' (U+db40) element.	1368	1370	�	end	44	30
+only veslint	g10/src/regexp_prefer-character-class.svelte:45:28	regexp/no-dupe-disjunctions	nestedSubset	Unexpected useless element. All paths of '[👎b]' that go through '�' (U+d83d) are a strict subset of '[👍]'. This element can be removed.	suggestion	remove	Remove the '�' (U+d83d) element.	1402	1404	�	end	45	29
+only veslint	g14/src/regexp_no-misleading-unicode-character.svelte:18:22	regexp/no-useless-escape	unnecessary	Unnecessary escape character: \\�.	fix	616	619	👍	end	18	23
+only veslint	g14/src/regexp_no-misleading-unicode-character.svelte:18:22	regexp/strict	uselessEscape	Useless identity escapes with non-syntax characters are forbidden.	fix	616	619	👍	end	18	24
+only veslint	g14/src/regexp_no-misleading-unicode-character.svelte:9:28	regexp/no-dupe-characters-character-class	duplicate	Unexpected duplicate '�' (U+d83c).	fix	336	338	�	end	9	29
+only veslint	g14/src/regexp_no-misleading-unicode-character.svelte:9:28	regexp/sort-character-class-elements	sortElements	Expected character class elements to be in ascending order. '�' should be before '�'.	fix	334	338	�🇯�	end	9	29
