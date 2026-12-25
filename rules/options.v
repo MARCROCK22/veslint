@@ -660,6 +660,7 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		core_no_use_before_define { cenubd_options(options)! }
 		core_prefer_destructuring { cepd_options(options)! }
 		core_prefer_promise_reject_errors { ceppre_options(options)! }
+		core_no_unused_vars { cenuv_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

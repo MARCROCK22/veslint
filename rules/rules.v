@@ -1514,6 +1514,8 @@ pub const core_no_useless_constructor = 'no-useless-constructor'
 pub const core_prefer_destructuring = 'prefer-destructuring'
 pub const core_prefer_promise_reject_errors = 'prefer-promise-reject-errors'
 pub const core_require_await = 'require-await'
+pub const core_no_unused_private_class_members = 'no-unused-private-class-members'
+pub const core_no_unused_vars = 'no-unused-vars'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2021,7 +2023,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	core_default_param_last, core_init_declarations, core_max_params, core_no_array_constructor,
 	core_no_dupe_class_members, core_no_empty_function, core_no_magic_numbers, core_no_redeclare,
 	core_no_shadow, core_no_unused_expressions, core_no_use_before_define, core_no_useless_constructor,
-	core_prefer_destructuring, core_prefer_promise_reject_errors, core_require_await]
+	core_prefer_destructuring, core_prefer_promise_reject_errors, core_require_await,
+	core_no_unused_private_class_members, core_no_unused_vars]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2430,7 +2433,8 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	core_init_declarations, core_max_params, core_no_array_constructor, core_no_dupe_class_members,
 	core_no_empty_function, core_no_magic_numbers, core_no_redeclare, core_no_shadow,
 	core_no_unused_expressions, core_no_use_before_define, core_no_useless_constructor,
-	core_prefer_destructuring, core_prefer_promise_reject_errors, core_require_await]
+	core_prefer_destructuring, core_prefer_promise_reject_errors, core_require_await,
+	core_no_unused_private_class_members, core_no_unused_vars]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3952,6 +3956,8 @@ pub const default_options = {
 	core_prefer_destructuring:                              '[]'
 	core_prefer_promise_reject_errors:                      '[{"allowEmptyReject":false}]'
 	core_require_await:                                     '[]'
+	core_no_unused_private_class_members:                   '[]'
+	core_no_unused_vars:                                    '[{"vars":"all","args":"after-used","ignoreRestSiblings":false,"caughtErrors":"all","ignoreClassWithStaticInitBlock":false,"ignoreUsingDeclarations":false,"reportUsedIgnorePattern":false}]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5683,6 +5689,8 @@ pub fn message(rule string, finding Finding) string {
 		core_prefer_destructuring { pd_messages }
 		core_prefer_promise_reject_errors { ppre_messages }
 		core_require_await { ra_messages }
+		core_no_unused_private_class_members { cenupcm_messages }
+		core_no_unused_vars { cenuv_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -10521,6 +10529,12 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		core_require_await {
 			return c.lint_core_require_await(root, abs_path, mut stats)!
+		}
+		core_no_unused_private_class_members {
+			return c.lint_core_no_unused_private_class_members(root, abs_path, mut stats)!
+		}
+		core_no_unused_vars {
+			return c.lint_core_no_unused_vars(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}
