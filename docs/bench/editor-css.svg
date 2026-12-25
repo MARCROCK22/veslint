@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="212" viewBox="0 0 760 212" role="img" aria-label="In the editor: the recommended rules of @eslint/css">
+<style>
+  svg { --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --axis: #c3c2b7; --accent: #2a78d6; --rest: #898781; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --axis: #383835; --accent: #3987e5; --rest: #898781; }
+  }
+  .bg { fill: var(--surface); }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .title { font-size: 16px; font-weight: 600; }
+  .sub { font-size: 12px; fill: var(--ink2); font-weight: 400; }
+  .panel { font-size: 14px; font-weight: 600; }
+  .tool { font-size: 13px; }
+  .accent-text { font-weight: 700; }
+  .value { font-size: 13px; fill: var(--ink2); font-variant-numeric: tabular-nums; }
+  .parity { font-size: 12px; fill: var(--ink2); }
+  .accent { fill: var(--accent); }
+  .rest { fill: var(--rest); }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect class="bg" width="760" height="212" rx="8"/>
+<text class="title" x="24" y="38">In the editor: the recommended rules of @eslint/css</text>
+<text class="sub" x="24" y="58">Median time to re-lint one large file after an edit, in a long-lived process (less is better):</text>
+<text class="sub" x="24" y="74">veslint --server, ESLint kept alive as its VS Code extension does.</text>
+<text class="sub" x="24" y="90">AMD EPYC 7763, 4 CPUs, Linux. </text>
+<text class="panel" x="24" y="121">Published stylesheets<tspan class="sub" dx="8">src/bootstrap/dist/css/bootstrap.css, 12,047 lines</tspan></text>
+<text class="tool" x="106" y="146" text-anchor="end">ESLint</text>
+<path class="rest" d="M116,132h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
+<text class="value" x="494" y="146">175 ms</text>
+<text class="tool accent-text" x="106" y="174" text-anchor="end">veslint</text>
+<path class="accent" d="M116,160h107.48656375071471a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-107.48656375071471z"/>
+<text class="value" x="235.4865637507147" y="174">53 ms</text>
+<line class="axis" x1="116" y1="128" x2="116" y2="182"/>
+</svg>

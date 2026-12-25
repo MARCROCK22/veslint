@@ -20,39 +20,39 @@
 <rect class="bg" width="760" height="488" rx="8"/>
 <text class="title" x="24" y="38">In the editor: the 23 type-aware rules of recommendedTypeChecked</text>
 <text class="sub" x="24" y="58">Median time to re-lint one large file after an edit, in a long-lived process (less is better):</text>
-<text class="sub" x="24" y="74">veslint --server, ESLint kept alive as its VS Code extension does, oxlint --lsp, Biome lsp-proxy.</text>
-<text class="sub" x="24" y="90">Intel Core i3-4150T CPU, 4 CPUs, Linux. Each panel has its own scale.</text>
-<text class="panel" x="24" y="121">zod<tspan class="sub" dx="8">src/v4/core/schemas.ts, 5,226 lines</tspan></text>
+<text class="sub" x="24" y="74">veslint --server, ESLint kept alive as its VS Code extension does, oxlint --lsp.</text>
+<text class="sub" x="24" y="90">Each panel has its own scale.</text>
+<text class="panel" x="24" y="121">zod<tspan class="sub" dx="8">src/v4/core/schemas.ts, 5,226 lines (AMD EPYC 7763, 4 CPUs, Linux)</tspan></text>
 <text class="tool" x="106" y="146" text-anchor="end">ESLint</text>
 <path class="rest" d="M116,132h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
-<text class="value" x="494" y="146">1105 ms</text>
+<text class="value" x="494" y="146">724 ms</text>
 <text class="tool accent-text" x="106" y="174" text-anchor="end">veslint</text>
-<path class="accent" d="M116,160h72.08884465755905a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-72.08884465755905z"/>
-<text class="value" x="200.08884465755904" y="174">227 ms</text>
+<path class="accent" d="M116,160h79.61437456807187a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-79.61437456807187z"/>
+<text class="value" x="207.61437456807187" y="174">164 ms</text>
 <text class="tool" x="106" y="202" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,188h147.173437075907a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-147.173437075907z"/>
-<text class="value" x="275.17343707590703" y="202">452 ms</text>
+<path class="rest" d="M116,188h93.72909467864548a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-93.72909467864548z"/>
+<text class="value" x="221.72909467864548" y="202">191 ms</text>
 <line class="axis" x1="116" y1="128" x2="116" y2="210"/>
-<text class="panel" x="24" y="245">recharts<tspan class="sub" dx="8">src/state/selectors/axisSelectors.ts, 2,417 lines</tspan></text>
+<text class="panel" x="24" y="245">recharts<tspan class="sub" dx="8">src/state/selectors/axisSelectors.ts, 2,417 lines (AMD EPYC 9V45, 4 CPUs, Linux)</tspan></text>
 <text class="tool" x="106" y="270" text-anchor="end">ESLint</text>
 <path class="rest" d="M116,256h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
-<text class="value" x="494" y="270">1204 ms</text>
+<text class="value" x="494" y="270">511 ms</text>
 <text class="tool accent-text" x="106" y="298" text-anchor="end">veslint</text>
-<path class="accent" d="M116,284h70.56554244891177a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-70.56554244891177z"/>
-<text class="value" x="198.56554244891177" y="298">243 ms</text>
+<path class="accent" d="M116,284h55.023292229399104a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-55.023292229399104z"/>
+<text class="value" x="183.0232922293991" y="298">82 ms</text>
 <text class="tool" x="106" y="326" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,312h161.236750290746a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-161.236750290746z"/>
-<text class="value" x="289.236750290746" y="326">538 ms</text>
+<path class="rest" d="M116,312h120.92660011743982a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-120.92660011743982z"/>
+<text class="value" x="248.92660011743982" y="326">173 ms</text>
 <line class="axis" x1="116" y1="252" x2="116" y2="334"/>
-<text class="panel" x="24" y="369">TypeScript compiler<tspan class="sub" dx="8">src/compiler/parser.ts, 10,823 lines</tspan></text>
+<text class="panel" x="24" y="369">TypeScript compiler<tspan class="sub" dx="8">src/compiler/parser.ts, 10,823 lines (AMD EPYC 7763, 4 CPUs, Linux)</tspan></text>
 <text class="tool" x="106" y="394" text-anchor="end">ESLint</text>
 <path class="rest" d="M116,380h366a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-366z"/>
-<text class="value" x="494" y="394">2489 ms</text>
+<text class="value" x="494" y="394">1533 ms</text>
 <text class="tool accent-text" x="106" y="422" text-anchor="end">veslint</text>
-<path class="accent" d="M116,408h79.75843780135004a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-79.75843780135004z"/>
-<text class="value" x="207.75843780135006" y="422">563 ms</text>
+<path class="accent" d="M116,408h86.94958586056218a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-86.94958586056218z"/>
+<text class="value" x="214.9495858605622" y="422">377 ms</text>
 <text class="tool" x="106" y="450" text-anchor="end">oxlint</text>
-<path class="rest" d="M116,436h226.47693667630983a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-226.47693667630983z"/>
-<text class="value" x="354.47693667630983" y="450">1550 ms</text>
+<path class="rest" d="M116,436h159.99399986956237a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-159.99399986956237z"/>
+<text class="value" x="287.99399986956234" y="450">680 ms</text>
 <line class="axis" x1="116" y1="376" x2="116" y2="458"/>
 </svg>
