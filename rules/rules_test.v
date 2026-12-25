@@ -821,17 +821,31 @@ fn first_differences(wrong []string) string {
 	return '${wrong.len} differences; the first ones:\n' + wrong#[..5].join('\n')
 }
 
+// css_ub_year is the year the schema of css/use-baseline has: that of the day the cases were made.
+fn css_ub_year(schema json2.Any) int {
+	options := schema.as_map()['items'] or { panic('no items') }.as_array()[0]
+	available := options.as_map()['properties'] or { panic('no properties') }.as_map()['available'] or {
+		panic('no available')
+	}
+	year := available.as_map()['anyOf'] or { panic('no anyOf') }.as_array()[1]
+	return year.as_map()['maximum'] or { panic('no maximum') }.int()
+}
+
 // rule_schemas.v has the schemas ESLint has for the ported rules and the default options of its
 // rules and typescript-eslint's, with the properties in the same order.
 fn test_rule_schemas_are_those_of_eslint() {
 	data := option_cases()
 	schemas := data['schemas'] or { panic('no schemas') }.as_map()
 	assert schemas.len == names.len
-	assert rule_option_schemas.len == names.len
+	// The one of css/use-baseline has the current year: css_ub_schema makes it.
+	assert rule_option_schemas.len == names.len - 1
 	for name in names {
-		table := json2.decode[json2.Any](rule_option_schemas[name] or { panic('no schema of ${name}') }) or {
-			panic(err)
+		text := if name == css_use_baseline {
+			css_ub_schema(css_ub_year(schemas[name] or { panic('ESLint has no schema of ${name}') }))
+		} else {
+			rule_option_schemas[name] or { panic('no schema of ${name}') }
 		}
+		table := json2.decode[json2.Any](text) or { panic(err) }
 		// The cases name the typescript-eslint rules without their prefix.
 		// The rules of ESLint core are `core/<id>` (dot-notation is also a typescript-eslint name).
 		// (A wrapper of another plugin, like svelte/@typescript-eslint/…, keeps its whole name.)
@@ -884,14 +898,18 @@ fn test_rule_options_are_validated_like_eslint() {
 				panic(case.comment)
 			}
 			assert label == 'eslint'
-			mut checker := Checker{}
 			mut result := InlineConfig{
 				comments: [DirectiveComment{
 					label: label
 					value: value
 				}]
 			}
-			checker.apply_inline_rules(mut result, LintConfig{})
+			// The rules of @eslint/css are for the files of its language.
+			apply_inline_rules(mut result, LintConfig{
+				css: CssOptions{
+					plugin: if is_css_rule(id) { 'css' } else { '' }
+				}
+			})
 			inline := if result.problems.len == 0 { '' } else { result.problems[0].text }
 			if inline != case.inline || result.problems.len > 1 {
 				wrong << '/* eslint ${case.comment} */:\n  got ${json2.encode(inline)}\n  ESLint gives ${json2.encode(case.inline)}'
@@ -955,7 +973,6 @@ fn test_schemas_are_validated_like_ajv() {
 // A pattern that is not a regular expression fits the schema (a string): in ESLint the rule
 // throws when it starts; veslint says so in the place of the comment.
 fn test_inline_options_veslint_cannot_take() {
-	mut checker := Checker{}
 	mut result := InlineConfig{
 		comments: [
 			DirectiveComment{
@@ -964,7 +981,7 @@ fn test_inline_options_veslint_cannot_take() {
 			},
 		]
 	}
-	checker.apply_inline_rules(mut result, LintConfig{})
+	apply_inline_rules(mut result, LintConfig{})
 	assert result.problems.len == 1
 	assert result.problems[0].text.starts_with('Inline configuration for rule "@typescript-eslint/dot-notation" is invalid:\n\t`@typescript-eslint/dot-notation`: option `allowPattern`')
 	// Turned off, the rule never starts.
@@ -976,7 +993,7 @@ fn test_inline_options_veslint_cannot_take() {
 			},
 		]
 	}
-	checker.apply_inline_rules(mut off, LintConfig{})
+	apply_inline_rules(mut off, LintConfig{})
 	assert off.problems.len == 0
 }
 
@@ -3755,4 +3772,48 @@ fn test_sort_rule_findings() {
 	}), [])
 	assert exports.map(it.rule) == [import_x_avoid_re_export_all, import_x_no_named_export,
 		import_x_no_unused_modules, import_x_group_exports]
+}
+
+// The rules of a configuration of .css files where the plugin of @eslint/css has another name.
+fn test_css_rule_name() {
+	assert css_rule_name('css/no-important', 'css') == 'css/no-important'
+	assert css_rule_name('styles/no-important', 'styles') == 'css/no-important'
+	assert css_rule_name('css/no-important', 'styles') == ''
+	assert css_rule_name('mine/x', 'styles') == 'mine/x'
+	section := json2.decode[json2.Any]('{"mine/x": 1, "styles/use-layers": 2, "styles/no-important": 0}')!.as_map()
+	assert css_rule_places(section, 'styles') == {
+		'mine/x':           0
+		'css/use-layers':   1
+		'css/no-important': 2
+	}
+}
+
+// languageOptions of a .css file: what veslint reads of a customSyntax, and the first part of it that
+// is a function (`true`), which it does not lint with.
+fn test_css_options() {
+	read := fn (text string) !(CssOptions, string) {
+		return css_options(json2.decode[json2.Any](text)!, 'css')
+	}
+	plain, reason := read('{"tolerant": true}')!
+	assert plain.tolerant && plain.plugin == 'css' && reason == ''
+	for text, problem in {
+		'{"customSyntax": {"properties": {"a": "<length>", "b": null}, "units": {"length": ["zz"]}}}':            ''
+		'{"customSyntax": {"atrules": {"x": {"prelude": "<ident>", "descriptors": {"d": "a | b"}}, "y": null}}}': ''
+		'{"customSyntax": {"properties": {"a": true}}}':                                                          'customSyntax.properties.a is a function'
+		'{"customSyntax": {"types": {"a": {"type": "Type"}}}}':                                                   'customSyntax.types.a is not a text'
+		'{"customSyntax": {"atrule": {"x": {"parse": {"prelude": true, "block": null}}}}}':                       'customSyntax.atrule.x.parse.prelude is a function'
+	} {
+		_, found := read(text)!
+		assert found == problem, text
+	}
+	for text, message in {
+		'{"tolerant": "yes"}': 'Key "languageOptions": Expected a boolean value for \'tolerant\' option.'
+		'{"customSyntax": 1}': 'Key "languageOptions": Expected an object or function value for \'customSyntax\' option.'
+	} {
+		options, _ := read(text) or {
+			assert err.msg() == message
+			continue
+		}
+		assert options.plugin == 'an error', text
+	}
 }

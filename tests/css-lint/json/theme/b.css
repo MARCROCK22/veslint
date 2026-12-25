@@ -1,0 +1,4 @@
+a { color: red !important; foo; }
+@layer { b { color: red } }
+/* eslint css/use-layers: ["warn", { "allowUnnamedLayers": true }] */
+/* eslint css/no-important: "off" */

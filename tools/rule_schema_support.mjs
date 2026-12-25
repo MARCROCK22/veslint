@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 export function portedRules(root) {
   const source = fs.readFileSync(path.join(root, 'rules/rules.v'), 'utf8');
   // A rule id with a plugin, or without one (ESLint core).
-  const byConst = new Map([...source.matchAll(/^pub const (\w+) = '((?:(?:@typescript-eslint|@stylistic|@eslint-community\/eslint-comments|perfectionist|marcrock|promise|regexp|import-x|react|react-hooks|jsx-a11y|seyfert|unicorn|vue|svelte)\/)?(?:@typescript-eslint\/)?[a-z0-9-]+)'$/gm)].map(m => [m[1], m[2]]));
+  const byConst = new Map([...source.matchAll(/^pub const (\w+) = '((?:(?:@typescript-eslint|@stylistic|@eslint-community\/eslint-comments|perfectionist|marcrock|promise|regexp|import-x|react|react-hooks|jsx-a11y|seyfert|unicorn|vue|svelte|css)\/)?(?:@typescript-eslint\/)?[a-z0-9-]+)'$/gm)].map(m => [m[1], m[2]]));
   const list = /^pub const names = \[([^\]]+)\]/m.exec(source);
   if (!list) {
     throw new Error('rules/rules.v: `names` not found');
@@ -221,6 +221,12 @@ export function eslintCommentsPlugin(root) {
   return require('@eslint-community/eslint-plugin-eslint-comments');
 }
 
+// cssPlugin is @eslint/css 2.0.1, the plugin of the `css/*` rules, from build/upstream/css-deps (an ES
+// module: imported).
+export async function cssPlugin(root) {
+  return (await import(path.join(root, 'build/upstream/css-deps/node_modules/@eslint/css/dist/index.js'))).default;
+}
+
 // pluginOf is the namespace, the plugin and the name in it of a ported rule.
 export function pluginOf(id, plugins) {
   // ESLint core: a rule id without a plugin; plugins[''] holds its rules.
@@ -243,6 +249,8 @@ export function pluginOf(id, plugins) {
               ? 'import-x'
             : /^(?:react|react-hooks|jsx-a11y)\//.test(id)
               ? id.slice(0, id.indexOf('/'))
+            : id.startsWith('css/')
+              ? 'css'
             : id.startsWith('vue/')
               ? 'vue'
               : id.startsWith('svelte/')

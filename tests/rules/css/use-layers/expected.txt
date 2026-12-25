@@ -1,0 +1,20 @@
+tests/rules/css/use-layers/cases.css:1:1	css/use-layers	missingImportLayer	Expected import to be within a layer.
+tests/rules/css/use-layers/cases.css:2:17	css/use-layers	missingLayerName	Expected layer to have a name.
+tests/rules/css/use-layers/cases.css:5:1	css/use-layers	missingImportLayer	Expected import to be within a layer.
+tests/rules/css/use-layers/cases.css:6:1	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/cases.css:8:1	css/use-layers	missingLayerName	Expected layer to have a name.
+tests/rules/css/use-layers/cases.css:10:16	css/use-layers	missingLayerName	Expected layer to have a name.
+tests/rules/css/use-layers/cases.css:11:16	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/cases.css:13:29	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/cases.css:15:16	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/cases.css:17:10	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/cases.css:18:14	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/options/cases.css:6:1	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/options/cases.css:9:26	css/use-layers	layerNameMismatch	Expected layer name 'Bad_Name' to match pattern '^[a-z]+$'.
+tests/rules/css/use-layers/options/cases.css:11:16	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/options/cases.css:13:29	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/options/cases.css:15:16	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/options/cases.css:17:10	css/use-layers	missingLayer	Expected rule to be within a layer.
+tests/rules/css/use-layers/options/cases.css:17:34	css/use-layers	layerNameMismatch	Expected layer name 'é' to match pattern '^[a-z]+$'.
+tests/rules/css/use-layers/options/cases.css:17:39	css/use-layers	layerNameMismatch	Expected layer name 'Bad' to match pattern '^[a-z]+$'.
+tests/rules/css/use-layers/options/cases.css:18:14	css/use-layers	missingLayer	Expected rule to be within a layer.

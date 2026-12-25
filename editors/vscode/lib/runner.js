@@ -8,9 +8,14 @@ const { parseOutput, parseStderr } = require('./parse');
 const configNames = ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts'].map(extension => `eslint.config.${extension}`);
 const typescriptExtensions = ['.ts', '.mts', '.cts', '.tsx', '.vue', '.svelte'];
 
-/** veslint only reads TypeScript files, and Vue and Svelte files (it lints their TypeScript scripts). */
+/** veslint reads TypeScript files, and Vue and Svelte files (it lints their TypeScript scripts). */
 function isTypeScriptPath(file) {
   return typescriptExtensions.includes(path.extname(file).toLowerCase());
+}
+
+/** It also reads CSS files, which TypeScript has nothing to say about. */
+function isCssPath(file) {
+  return path.extname(file).toLowerCase() === '.css';
 }
 
 /**
@@ -132,4 +137,4 @@ function splitResolved(resolved, configFile) {
   return byFile;
 }
 
-module.exports = { runVeslint, printConfig, splitResolved, spawnVeslint, findConfig, isTypeScriptPath, configNames };
+module.exports = { runVeslint, printConfig, splitResolved, spawnVeslint, findConfig, isTypeScriptPath, isCssPath, configNames };

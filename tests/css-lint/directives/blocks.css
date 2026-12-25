@@ -1,0 +1,21 @@
+a { }
+/* eslint-disable */
+a { color: red !important; }
+/* eslint-enable css/no-important */
+a { color: red !important; } b { }
+/* eslint-enable */
+b { } /* eslint-disable-line */ c { }
+/* eslint-disable css/no-empty-blocks, css/no-important, css/nope, no-undef -- two of them are used */
+c { color: red !important; } d { }
+/* eslint-enable css/nope, css/no-empty-blocks */
+d { } /* eslint-disable-line css/no-important */
+/* 😀 */ e { } /* eslint-disable-line css/no-important, css/no-empty-blocks */ f { }
+/* eslint-disable-next-line
+   css/no-empty-blocks */
+g { }
+@media print { /* eslint-disable-next-line css/no-empty-blocks */ h { }
+i { } }
+j { color: /* eslint-disable-line css/no-important */ red !important; }
+k { content: "/* eslint-disable-line */"; color: red !important }
+/* eslint-enable */
+/* eslint-disable css/no-empty-blocks */

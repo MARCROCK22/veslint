@@ -86,7 +86,7 @@ build() {
 }
 
 fixtures_of() { # rule: its cases files
-	find "tests/rules/$1" \( -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte \) \
+	find "tests/rules/$1" \( -name cases.ts -o -name cases.tsx -o -name cases.vue -o -name cases.svelte -o -name cases.css \) \
 		-not -path '*/node_modules/*' | LC_ALL=C sort
 }
 
@@ -239,6 +239,12 @@ upstream_fixtures() { # rule: makes the directory its upstream cases are linted 
 		vue/*) setup=tests/upstream/vue/setup.sh ;;
 		svelte/*)
 			echo build/upstream/svelte/packages/eslint-plugin-svelte/tests/fixtures/rules
+			return
+			;;
+		css/*)
+			dir=$(mktemp -d -p "$tmp")/fixtures
+			mkdir -p "$dir"
+			echo "$dir"
 			return
 			;;
 	esac
