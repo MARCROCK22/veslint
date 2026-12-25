@@ -1097,6 +1097,12 @@ fn (mut c Checker) un_reference_node(t &estree.EsTree, ts C.vt_node) ?int {
 		&& t.node(parent, .exported) or { -1 } == node {
 		return t.node(parent, .local) or { node }
 	}
+	// `import { a }`: so do `imported` and `local`.
+	if parent >= 0 && t.typ(parent) == .import_specifier
+		&& t.node(parent, .imported) or { -1 } == node {
+		local := t.node(parent, .local) or { return node }
+		return if t.nodes[local].start == t.nodes[node].start { local } else { node }
+	}
 	return node
 }
 

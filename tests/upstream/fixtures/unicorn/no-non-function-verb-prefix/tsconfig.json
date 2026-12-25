@@ -1,0 +1,14 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"strictNullChecks": true,
+		"lib": [
+			"ESNext"
+		]
+	},
+	"include": [
+		"dummy.ts",
+		"dummy.tsx",
+		"module.ts"
+	]
+}

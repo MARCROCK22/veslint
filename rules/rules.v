@@ -1346,6 +1346,14 @@ pub const unicorn_no_blob_to_file = 'unicorn/no-blob-to-file'
 pub const unicorn_prefer_observer_apis = 'unicorn/prefer-observer-apis'
 pub const unicorn_require_post_message_target_origin = 'unicorn/require-post-message-target-origin'
 pub const unicorn_prefer_path2d = 'unicorn/prefer-path2d'
+pub const unicorn_catch_error_name = 'unicorn/catch-error-name'
+pub const unicorn_consistent_compound_words = 'unicorn/consistent-compound-words'
+pub const unicorn_name_replacements = 'unicorn/name-replacements'
+pub const unicorn_id_match = 'unicorn/id-match'
+pub const unicorn_filename_case = 'unicorn/filename-case'
+pub const unicorn_no_non_function_verb_prefix = 'unicorn/no-non-function-verb-prefix'
+pub const unicorn_max_nested_calls = 'unicorn/max-nested-calls'
+pub const unicorn_consistent_boolean_name = 'unicorn/consistent-boolean-name'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -1784,7 +1792,10 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_single_line_block_comment_style, unicorn_no_asterisk_prefix_in_documentation_comments,
 	unicorn_no_abusive_eslint_disable, unicorn_no_empty_file, unicorn_no_leading_empty_lines,
 	unicorn_empty_brace_spaces, unicorn_prefer_https, unicorn_no_missing_local_resource,
-	unicorn_template_indent, unicorn_consistent_export_decorator_position]
+	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_catch_error_name,
+	unicorn_consistent_compound_words, unicorn_name_replacements, unicorn_id_match,
+	unicorn_filename_case, unicorn_no_non_function_verb_prefix, unicorn_max_nested_calls,
+	unicorn_consistent_boolean_name]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2154,7 +2165,9 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_single_line_block_comment_style, unicorn_no_asterisk_prefix_in_documentation_comments,
 	unicorn_no_abusive_eslint_disable, unicorn_no_empty_file, unicorn_no_leading_empty_lines,
 	unicorn_empty_brace_spaces, unicorn_prefer_https, unicorn_no_missing_local_resource,
-	unicorn_template_indent, unicorn_consistent_export_decorator_position]
+	unicorn_template_indent, unicorn_consistent_export_decorator_position, unicorn_catch_error_name,
+	unicorn_consistent_compound_words, unicorn_name_replacements, unicorn_id_match,
+	unicorn_filename_case, unicorn_max_nested_calls]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3508,6 +3521,14 @@ pub const default_options = {
 	unicorn_prefer_observer_apis:                           '[]'
 	unicorn_require_post_message_target_origin:             '[]'
 	unicorn_prefer_path2d:                                  '[]'
+	unicorn_catch_error_name:                               '[{"name":"error","ignore":[]}]'
+	unicorn_consistent_compound_words:                      '[{}]'
+	unicorn_name_replacements:                              '[{}]'
+	unicorn_id_match:                                       '["^.+$",{"classFields":false,"ignoreDestructuring":false,"onlyDeclarations":false,"properties":false,"checkNamedSpecifiers":true}]'
+	unicorn_filename_case:                                  '[{}]'
+	unicorn_no_non_function_verb_prefix:                    '[{"verbs":["get","set","unset","delete","add","remove","destroy","create"],"ignore":[]}]'
+	unicorn_max_nested_calls:                               '[{"max":3}]'
+	unicorn_consistent_boolean_name:                        '[{"checkVariables":"always","checkArguments":"always","checkFunctions":"always","checkMethods":"never","checkFields":"never","ignore":[],"wrappers":{}}]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5068,6 +5089,14 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_observer_apis { unevpoa_messages }
 		unicorn_require_post_message_target_origin { unevpmto_messages }
 		unicorn_prefer_path2d { unevp2d_messages }
+		unicorn_catch_error_name { uncen_messages }
+		unicorn_consistent_compound_words { unccw_messages }
+		unicorn_name_replacements { unnr_messages }
+		unicorn_id_match { unidm_messages }
+		unicorn_filename_case { unfnc_messages }
+		unicorn_no_non_function_verb_prefix { unnfv_messages }
+		unicorn_max_nested_calls { unmnc_messages }
+		unicorn_consistent_boolean_name { uncbn_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -9402,6 +9431,30 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_prefer_path2d {
 			return c.lint_unicorn_prefer_path2d(root, abs_path, mut stats)!
+		}
+		unicorn_catch_error_name {
+			return c.lint_unicorn_catch_error_name(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_compound_words {
+			return c.lint_unicorn_consistent_compound_words(root, abs_path, mut stats)!
+		}
+		unicorn_name_replacements {
+			return c.lint_unicorn_name_replacements(root, abs_path, mut stats)!
+		}
+		unicorn_id_match {
+			return c.lint_unicorn_id_match(root, abs_path, mut stats)!
+		}
+		unicorn_filename_case {
+			return c.lint_unicorn_filename_case(root, abs_path, mut stats)!
+		}
+		unicorn_no_non_function_verb_prefix {
+			return c.lint_unicorn_no_non_function_verb_prefix(root, abs_path, mut stats)!
+		}
+		unicorn_max_nested_calls {
+			return c.lint_unicorn_max_nested_calls(root, abs_path, mut stats)!
+		}
+		unicorn_consistent_boolean_name {
+			return c.lint_unicorn_consistent_boolean_name(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

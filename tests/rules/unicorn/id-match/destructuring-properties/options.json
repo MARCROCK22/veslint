@@ -1,0 +1,1 @@
+["^[^_]+$", {"ignoreDestructuring": true, "properties": true, "onlyDeclarations": true}]

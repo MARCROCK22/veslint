@@ -1,7 +1,10 @@
 module rules
 
 import estree
+import json2
 import jsregexp
+import treesitter { node_kind }
+import tsgo { TypeResponse }
 
 // What the rules about names of eslint-plugin-unicorn 81.0.2 share: shared/identifier-checks.js,
 // utils/string-cases.js, and the case conversions of change-case 5.4.4 that filename-case uses.
@@ -87,6 +90,49 @@ fn unnames_is_ascii_letters(text string, ignore_case bool) bool {
 		}
 	}
 	return true
+}
+
+// unnames_matches tells whether a character of a name is of a Unicode class, `pattern` being
+// `^\p{Lu}` and the like.
+fn (mut c Checker) unnames_matches(pattern string, text string) bool {
+	re := c.unc_regexp(pattern, 'u') or { return false }
+	return unc_matches_any_regexp(text, [re])
+}
+
+// unnames_is_identifier_name ports isIdentifierName, fast for the ASCII names.
+fn unnames_is_identifier_name(name string) bool {
+	if !unnames_is_ascii(name) {
+		return un_is_identifier_name(name)
+	}
+	return name != '' && !name[0].is_digit() && name.bytes().all(it.is_alnum() || it in [
+		`_`,
+		`$`,
+	])
+}
+
+// ---- options
+
+// unnames_text reads a text option, `missing` without it.
+fn unnames_text(o OptionObject, key string, missing string) !string {
+	value := o.values[key] or { return missing }
+	if value is string {
+		return value
+	}
+	return error('option `${key}` of `${o.rule}` must be a text')
+}
+
+// unnames_bool reads a boolean option, `missing` without it.
+fn unnames_bool(o OptionObject, key string, missing bool) !bool {
+	return if key in o.values { o.bool_value(key)! } else { missing }
+}
+
+// unnames_object reads an option whose value is an object, an empty one without it.
+fn unnames_object(o OptionObject, key string) !map[string]json2.Any {
+	value := o.values[key] or { return map[string]json2.Any{} }
+	if value is map[string]json2.Any {
+		return value
+	}
+	return error('option `${key}` of `${o.rule}` must be an object')
 }
 
 // ---- the AST
@@ -215,6 +261,11 @@ fn unnames_reference_scopes(tree &ScopeTree, variable UnnamesVariable) []int {
 // unnames_should_rename ports shouldRenameVariable: no exported name and no JSX tag among them.
 fn unnames_should_rename(t &estree.EsTree, identifiers []int) bool {
 	return identifiers.all(!unnames_is_exported_identifier(t, it) && t.typ(it) != .jsx_identifier)
+}
+
+// unnames_rename ports renameVariable for the identifiers of a variable of getAllVariables.
+fn (c &Checker) unnames_rename(t &estree.EsTree, identifiers []int, name string) []Fix {
+	return identifiers.map(c.un_replace_reference_identifier(t, it, name))
 }
 
 // unnames_is_used_in_vue_template tells whether vue-eslint-parser gave the variable a reference with
@@ -365,8 +416,8 @@ fn unnames_should_report_as_property(t &estree.EsTree, identifier int) bool {
 		.member_expression {
 			return unnames_child(t, parent, .property) == identifier && !computed
 				&& ((un_is_type(t, grandparent, .assignment_expression)
-				&& unnames_child(t, grandparent, .left) == parent)
-				|| un_is_type(t, grandparent, .update_expression))
+					&& unnames_child(t, grandparent, .left) == parent)
+					|| un_is_type(t, grandparent, .update_expression))
 		}
 		.property {
 			return unnames_child(t, parent, .key) == identifier && !computed
@@ -420,4 +471,62 @@ fn unnames_change_case(value string, target UnnamesCase) string {
 		.snake { '_' }
 		else { '' }
 	})
+}
+
+// ---- the types and the file
+
+const unnames_functions = [estree.NodeType.arrow_function_expression, .function_declaration,
+	.function_expression, .ts_declare_function]
+
+const unnames_property_definitions = [estree.NodeType.property_definition, .accessor_property,
+	.ts_abstract_property_definition, .ts_abstract_accessor_property]
+
+// unnames_span is the TypeScript node of an ESTree node, for the declarations, the functions and the
+// types too (unb_type_of asks for expressions and names).
+fn (c &Checker) unnames_span(t &estree.EsTree, node int) ?Span {
+	ts := t.ts_node(node)?
+	typ := t.typ(node)
+	if typ in unnames_property_definitions {
+		return member_span(ts)
+	}
+	if typ in unnames_functions || typ == .ts_empty_body_function_expression {
+		return if node_kind(ts) in ['method_definition', 'method_signature', 'abstract_method_signature'] {
+			member_span(ts)
+		} else {
+			c.nutp_node_span(ts)
+		}
+	}
+	return c.type_node_span(ts)
+}
+
+// unnames_has_own_span: the type of the node is that of unnames_span, not of unb_type_of.
+fn unnames_has_own_span(typ estree.NodeType) bool {
+	return typ in unnames_property_definitions || typ in unnames_functions || typ in [
+		.ts_empty_body_function_expression,
+		.ts_type_reference,
+		.ts_union_type,
+		.ts_intersection_type,
+		.ts_function_type,
+		.ts_type_literal,
+	]
+}
+
+// unnames_type_of is getTypeAtLocation(node) for any node with a counterpart in TypeScript.
+fn (mut c Checker) unnames_type_of(t &estree.EsTree, node int, abs_path string, mut stats Stats) ?TypeResponse {
+	if !unnames_has_own_span(t.typ(node)) {
+		return c.unb_type_of(t, node, abs_path, mut stats)
+	}
+	span := c.unnames_span(t, node)?
+	c.resolve_spans([span], abs_path, mut stats) or { return none }
+	return c.span_type(span)
+}
+
+// unnames_file_path is context.physicalFilename: the rules get the path of the twin of a .vue or a
+// .svelte file, with one more extension.
+fn (c &Checker) unnames_file_path(abs_path string) string {
+	return if c.is_vue() || c.is_svelte() {
+		abs_path.trim_string_right(vue_twin_suffix)
+	} else {
+		abs_path
+	}
 }

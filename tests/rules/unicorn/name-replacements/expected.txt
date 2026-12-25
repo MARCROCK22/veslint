@@ -1,0 +1,249 @@
+tests/rules/unicorn/name-replacements/cases.ts:1:8	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:2:13	unicorn/name-replacements	replace	The variable `utils` should be named `utilities`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:3:10	unicorn/name-replacements	replace	The variable `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:4:19	unicorn/name-replacements	replace	The variable `btn` should be named `button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:5:16	unicorn/name-replacements	replace	The variable `cb2` should be named `callback2`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:5:28	unicorn/name-replacements	replace	The variable `myErr` should be named `myError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:5:40	unicorn/name-replacements	replace	The variable `Opts` should be named `Options`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:6:23	unicorn/name-replacements	replace	The variable `Opts2` should be named `Options2`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:7:28	unicorn/name-replacements	suggestion	Please rename the variable `existsDir`. Suggested names are: `existsDirection`, `existsDirectory`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:12:7	unicorn/name-replacements	replace	The variable `errCb` should be named `errorCallback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:13:5	unicorn/name-replacements	replace	The variable `ErrCb` should be named `ErrorCallback_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:7	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error_`, `event`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:14	unicorn/name-replacements	suggestion	Please rename the variable `res`. Suggested names are: `resource`, `response`, `result`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:23	unicorn/name-replacements	replace	The variable `req` should be named `request`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:32	unicorn/name-replacements	replace	The variable `i` should be named `index`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:39	unicorn/name-replacements	replace	The variable `j` should be named `index_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:46	unicorn/name-replacements	replace	The variable `idx` should be named `index__`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:55	unicorn/name-replacements	replace	The variable `prop` should be named `property`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:65	unicorn/name-replacements	replace	The variable `props` should be named `properties`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:76	unicorn/name-replacements	replace	The variable `dev` should be named `development`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:85	unicorn/name-replacements	replace	The variable `doc` should be named `document`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:95	unicorn/name-replacements	replace	The variable `ref` should be named `reference`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:105	unicorn/name-replacements	replace	The variable `args` should be named `arguments_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:116	unicorn/name-replacements	replace	The variable `params` should be named `parameters`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:15:129	unicorn/name-replacements	replace	The variable `env` should be named `environment`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:7	unicorn/name-replacements	suggestion	Please rename the variable `resE`. Suggested names are: `resourceE`, `responseE`, `resultE`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:17	unicorn/name-replacements	suggestion	Please rename the variable `reqResE`. Suggested names are: `requestResourceE`, `requestResponseE`, `requestResultE`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:30	unicorn/name-replacements	suggestion	Please rename the variable `eResDocDocDoc`. Suggested names are: `errorResourceDocument`, `errorResponseDocument`, `errorResultDocument`, ... (3 more omitted). A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:49	unicorn/name-replacements	suggestion	Please rename the variable `e_at_start`. Suggested names are: `error_at_start`, `event_at_start`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:65	unicorn/name-replacements	suggestion	Please rename the variable `end_with_e`. Suggested names are: `end_with_error`, `end_with_event`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:81	unicorn/name-replacements	replace	The variable `$err` should be named `$error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:91	unicorn/name-replacements	replace	The variable `_err` should be named `_error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:101	unicorn/name-replacements	replace	The variable `__err__` should be named `__error__`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:114	unicorn/name-replacements	replace	The variable `err$` should be named `error$`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:124	unicorn/name-replacements	replace	The variable `err1` should be named `error1`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:135	unicorn/name-replacements	replace	The variable `errÉ` should be named `errorÉ`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:16:146	unicorn/name-replacements	replace	The variable `éErr` should be named `éError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:17:7	unicorn/name-replacements	replace	The variable `retVal` should be named `returnValue`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:17:19	unicorn/name-replacements	replace	The variable `tmpStr` should be named `temporaryString`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:19:39	unicorn/name-replacements	replace	The variable `proto` should be named `prototype`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:27:10	unicorn/name-replacements	replace	The variable `errFn` should be named `errorFunction`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:27:16	unicorn/name-replacements	replace	The variable `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:27:45	unicorn/name-replacements	replace	The variable `src2` should be named `source2`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:27:87	unicorn/name-replacements	replace	The variable `args` should be named `arguments_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:31:14	unicorn/name-replacements	replace	The variable `acc` should be named `accumulator`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:31:24	unicorn/name-replacements	replace	The variable `cur` should be named `current`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:31:38	unicorn/name-replacements	replace	The variable `msg` should be named `message`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:31:60	unicorn/name-replacements	replace	The variable `el1` should be named `element1`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:32:7	unicorn/name-replacements	replace	The variable `BtnErr` should be named `ButtonError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:32:148	unicorn/name-replacements	replace	The variable `num` should be named `number_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:32:157	unicorn/name-replacements	replace	The variable `len` should be named `length`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:33:7	unicorn/name-replacements	replace	The variable `SubBtn` should be named `SubButton`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:34:26	unicorn/name-replacements	replace	The variable `PkgBtn` should be named `PackageButton`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:35:11	unicorn/name-replacements	replace	The variable `ErrOpts` should be named `ErrorOptions_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:35:37	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:35:62	unicorn/name-replacements	replace	The variable `el` should be named `element`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:36:6	unicorn/name-replacements	replace	The variable `Cb` should be named `Callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:36:9	unicorn/name-replacements	replace	The variable `Val` should be named `Value`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:36:17	unicorn/name-replacements	replace	The variable `msg` should be named `message`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:37:18	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:38:6	unicorn/name-replacements	replace	The variable `ErrKind` should be named `ErrorKind`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:39:11	unicorn/name-replacements	replace	The variable `Pkg` should be named `Package`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:39:30	unicorn/name-replacements	replace	The variable `btn` should be named `button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:40:42	unicorn/name-replacements	replace	The variable `btn` should be named `button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:41:18	unicorn/name-replacements	replace	The variable `getErr` should be named `getError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:41:25	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:42:13	unicorn/name-replacements	replace	The variable `ctx` should be named `context`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:43:54	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:44:10	unicorn/name-replacements	replace	The variable `isErr` should be named `isError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:44:16	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:45:18	unicorn/name-replacements	suggestion	Please rename the variable `Dir`. Suggested names are: `Direction`, `Directory`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:45:80	unicorn/name-replacements	replace	The variable `Val` should be named `Value`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:52:21	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:52:33	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:54:26	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:56:20	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:58:16	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:61:15	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:65:18	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:68:9	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:70:29	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:72:11	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:73:33	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:73:45	unicorn/name-replacements	replace	The variable `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:73:51	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:77:35	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:79:17	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:81:19	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:84:3	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:86:9	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:88:13	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:92:9	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:94:13	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:95:28	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:99:13	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:100:24	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:105:19	unicorn/name-replacements	replace	The variable `err` should be named `error__`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:107:8	unicorn/name-replacements	replace	The variable `errCb` should be named `errorCallback_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:107:19	unicorn/name-replacements	replace	The variable `errorCb` should be named `errorCallback__`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:109:8	unicorn/name-replacements	replace	The variable `btn` should be named `button_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:112:8	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error___`, `event_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:115:14	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:115:37	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:116:26	unicorn/name-replacements	replace	The variable `errCb` should be named `errorCallback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:116:37	unicorn/name-replacements	replace	The variable `ErrCb` should be named `ErrorCallback_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:116:48	unicorn/name-replacements	replace	The variable `errCb_` should be named `errorCallback_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:117:12	unicorn/name-replacements	replace	The variable `idx` should be named `index`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:118:10	unicorn/name-replacements	replace	The variable `i` should be named `index`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:119:10	unicorn/name-replacements	suggestion	Please rename the variable `dir`. Suggested names are: `direction`, `directory`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:120:15	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:122:19	unicorn/name-replacements	replace	The variable `src` should be named `source`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:123:26	unicorn/name-replacements	replace	The variable `arr` should be named `array`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:129:14	unicorn/name-replacements	replace	The variable `err2` should be named `error2`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:129:27	unicorn/name-replacements	replace	The variable `errCb2` should be named `errorCallback2`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:129:55	unicorn/name-replacements	replace	The variable `len` should be named `length`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:133:14	unicorn/name-replacements	replace	The variable `btnErr` should be named `buttonError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:134:17	unicorn/name-replacements	replace	The variable `errHandler` should be named `errorHandler`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:135:14	unicorn/name-replacements	replace	The variable `Btn` should be named `Button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:136:13	unicorn/name-replacements	replace	The variable `Msg` should be named `Message`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:144:15	unicorn/name-replacements	replace	The variable `unknownErr` should be named `unknownError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/cases.ts:145:57	unicorn/name-replacements	replace	The variable `globalErr` should be named `globalError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/filename-off/cases.ts:1:14	unicorn/name-replacements	replace	The variable `cases` should be named `events`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/filename-off/cases.ts:1:25	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/filename-svelte/cases.svelte:1:1	unicorn/name-replacements	suggestion	Please rename the filename `cases.svelte`. Suggested names are: `events.svelte`, `situations.svelte`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/filename-two/cases.ts:1:1	unicorn/name-replacements	suggestion	Please rename the filename `cases.ts`. Suggested names are: `events.ts`, `situations.ts`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/filename-vue/cases.vue:1:1	unicorn/name-replacements	replace	The filename `cases.vue` should be named `events.vue`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/filename/cases.ts:1:1	unicorn/name-replacements	replace	The filename `cases.ts` should be named `events.ts`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/filename/cases.ts:2:14	unicorn/name-replacements	replace	The variable `cases` should be named `events`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/ignore/cases.ts:1:58	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/ignore/cases.ts:2:69	unicorn/name-replacements	replace	The property `myErr` should be named `myError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-off/cases.ts:1:28	unicorn/name-replacements	replace	The variable `msg` should be named `message`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-off/cases.ts:3:29	unicorn/name-replacements	replace	The variable `btn` should be named `button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-off/cases.ts:6:8	unicorn/name-replacements	suggestion	Please rename the variable `dir`. Suggested names are: `direction`, `directory`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-off/cases.ts:7:16	unicorn/name-replacements	replace	The variable `num` should be named `number_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:1:8	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:1:15	unicorn/name-replacements	replace	The variable `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:1:28	unicorn/name-replacements	replace	The variable `msg` should be named `message`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:2:13	unicorn/name-replacements	replace	The variable `utils` should be named `utilities`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:3:8	unicorn/name-replacements	replace	The variable `pkg` should be named `package_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:3:29	unicorn/name-replacements	replace	The variable `btn` should be named `button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:4:13	unicorn/name-replacements	replace	The variable `src` should be named `source`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:5:15	unicorn/name-replacements	replace	The variable `Opts` should be named `Options`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:6:8	unicorn/name-replacements	suggestion	Please rename the variable `dir`. Suggested names are: `direction`, `directory`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:7:9	unicorn/name-replacements	replace	The variable `errCb` should be named `errorCallback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:7:16	unicorn/name-replacements	replace	The variable `num` should be named `number_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:7:32	unicorn/name-replacements	replace	The variable `str` should be named `string_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:8:14	unicorn/name-replacements	replace	The variable `el` should be named `element`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:9:9	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error_`, `event`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/imports-on/cases.ts:9:12	unicorn/name-replacements	suggestion	Please rename the variable `res`. Suggested names are: `resource`, `response`, `result`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/jsx/cases.tsx:2:7	unicorn/name-replacements	replace	The variable `Btn` should be named `Button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/jsx/cases.tsx:2:14	unicorn/name-replacements	replace	The variable `props` should be named `properties`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/jsx/cases.tsx:3:7	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/jsx/cases.tsx:3:18	unicorn/name-replacements	replace	The variable `ref` should be named `reference`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/jsx/cases.tsx:4:7	unicorn/name-replacements	replace	The variable `Pkg` should be named `Package`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/jsx/cases.tsx:6:50	unicorn/name-replacements	replace	The variable `el` should be named `element`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/jsx/cases.tsx:6:54	unicorn/name-replacements	replace	The variable `idx` should be named `index`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/jsx/cases.tsx:7:24	unicorn/name-replacements	replace	The variable `btn` should be named `button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/only/cases.ts:1:1	unicorn/name-replacements	replace	The filename `cases.ts` should be named `events.ts`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/only/cases.ts:1:7	unicorn/name-replacements	replace	The variable `defaultProps` should be named `defaultProperties`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/only/cases.ts:1:47	unicorn/name-replacements	replace	The variable `props` should be named `properties`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties-only/cases.ts:2:18	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties-only/cases.ts:3:8	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties-only/cases.ts:4:13	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties-only/cases.ts:6:10	unicorn/name-replacements	replace	The property `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties-only/cases.ts:6:14	unicorn/name-replacements	replace	The property `Btn` should be named `Button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:2:18	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:2:26	unicorn/name-replacements	replace	The property `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:2:39	unicorn/name-replacements	replace	The property `val` should be named `value`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:2:115	unicorn/name-replacements	suggestion	Please rename the property `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:2:121	unicorn/name-replacements	replace	The property `errCb` should be named `errorCallback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:2:131	unicorn/name-replacements	suggestion	Please rename the property `resE`. Suggested names are: `resourceE`, `responseE`, `resultE`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:3:8	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:4:8	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:5:8	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:6:9	unicorn/name-replacements	replace	The property `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:13:6	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:15:7	unicorn/name-replacements	replace	The variable `CheckBtn` should be named `CheckButton`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:15:18	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:15:44	unicorn/name-replacements	replace	The property `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:15:56	unicorn/name-replacements	replace	The property `val` should be named `value`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:15:124	unicorn/name-replacements	replace	The variable `num` should be named `number_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:15:140	unicorn/name-replacements	replace	The property `val` should be named `value`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:15:176	unicorn/name-replacements	suggestion	Please rename the property `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:16:29	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:16:51	unicorn/name-replacements	replace	The property `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:16:72	unicorn/name-replacements	replace	The property `num` should be named `number`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:16:89	unicorn/name-replacements	replace	The property `str` should be named `string`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:17:11	unicorn/name-replacements	replace	The variable `ErrOpts` should be named `ErrorOptions_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:17:21	unicorn/name-replacements	replace	The property `msg` should be named `message`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:17:34	unicorn/name-replacements	replace	The property `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:17:37	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:17:66	unicorn/name-replacements	replace	The property `len` should be named `length`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:18:12	unicorn/name-replacements	replace	The property `msg` should be named `message`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:18:25	unicorn/name-replacements	replace	The property `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:19:6	unicorn/name-replacements	replace	The variable `ErrKind` should be named `ErrorKind`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:20:21	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:21:18	unicorn/name-replacements	replace	The property `btn` should be named `button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:21:32	unicorn/name-replacements	replace	The property `CheckBtn` should be named `CheckButton`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:21:45	unicorn/name-replacements	replace	The property `ErrKind` should be named `ErrorKind`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:22:18	unicorn/name-replacements	suggestion	Please rename the property `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/properties/cases.ts:23:10	unicorn/name-replacements	replace	The property `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:2:7	unicorn/name-replacements	replace	The variable `e` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:3:7	unicorn/name-replacements	replace	The variable `cmd` should be named `command`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:3:36	unicorn/name-replacements	replace	The variable `errCb` should be named `handleError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:3:47	unicorn/name-replacements	replace	The variable `ErrCb` should be named `HandleError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:3:58	unicorn/name-replacements	suggestion	Please rename the variable `resErr`. Suggested names are: `resourceErr`, `responseErr`, `resultErr`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:4:7	unicorn/name-replacements	replace	The variable `c` should be named `custom`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:4:14	unicorn/name-replacements	replace	The variable `cb` should be named `circuitBreacker`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:4:22	unicorn/name-replacements	replace	The variable `myCb` should be named `myCircuitBreacker`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:5:7	unicorn/name-replacements	suggestion	Please rename the variable `y`. Suggested names are: `yes`, `yield_`, ... (1 more omitted). A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:5:14	unicorn/name-replacements	replace	The variable `z` should be named `class_`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:5:41	unicorn/name-replacements	replace	The variable `upper` should be named `lower`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:5:52	unicorn/name-replacements	replace	The variable `Upper` should be named `Lower`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:6:7	unicorn/name-replacements	suggestion	Please rename the variable `many`. Suggested names are: `a`, `b`, `c2`, ... (3 more omitted). A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:6:17	unicorn/name-replacements	suggestion	Please rename the variable `manyMany`. Suggested names are: `aA`, `aB`, `aC2`, ... (33 more omitted). A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:6:31	unicorn/name-replacements	suggestion	Please rename the variable `Many`. Suggested names are: `A`, `B`, `C2`, ... (3 more omitted). A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:6:41	unicorn/name-replacements	suggestion	Please rename the variable `manyManyManyMany`. Suggested names are: `aA`, `aAB`, `aAC2`, ... (99+ more omitted). A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:7:7	unicorn/name-replacements	replace	The variable `propTypes` should be named `propertyTypes`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:7:31	unicorn/name-replacements	replace	The variable `Tmp` should be named `Temporary`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/replacements/cases.ts:7:40	unicorn/name-replacements	replace	The variable `tmpMsg` should be named `tmpMessage`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:2:15	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:3:8	unicorn/name-replacements	replace	The variable `db` should be named `database`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:8:18	unicorn/name-replacements	replace	The variable `num2` should be named `number2`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:9:8	unicorn/name-replacements	replace	The variable `btn` should be named `button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:9:17	unicorn/name-replacements	replace	The variable `src` should be named `source`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:9:36	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:9:43	unicorn/name-replacements	replace	The variable `props` should be named `properties`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:10:6	unicorn/name-replacements	replace	The variable `el` should be named `element`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:11:11	unicorn/name-replacements	replace	The variable `cb` should be named `callback`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:11:14	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:13:22	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:18:15	unicorn/name-replacements	replace	The variable `msg` should be named `message`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:18:20	unicorn/name-replacements	replace	The variable `idx` should be named `index`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:18:43	unicorn/name-replacements	replace	The variable `val` should be named `value`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:20:33	unicorn/name-replacements	suggestion	Please rename the variable `res`. Suggested names are: `resource`, `response`, `result`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:20:50	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:21:15	unicorn/name-replacements	suggestion	Please rename the variable `dir`. Suggested names are: `direction`, `directory`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:23:19	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error`, `event`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/svelte/cases.svelte:23:33	unicorn/name-replacements	replace	The variable `len` should be named `length`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:2:7	unicorn/name-replacements	replace	The variable `err` should be named `error`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:7:7	unicorn/name-replacements	replace	The variable `props` should be named `properties`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:8:7	unicorn/name-replacements	replace	The variable `btn` should be named `button`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:8:16	unicorn/name-replacements	suggestion	Please rename the variable `res`. Suggested names are: `resource`, `response`, `result`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:8:25	unicorn/name-replacements	replace	The variable `src` should be named `source`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:8:34	unicorn/name-replacements	replace	The variable `vErr` should be named `vError`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:8:45	unicorn/name-replacements	suggestion	Please rename the variable `e`. Suggested names are: `error_`, `event`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:8:52	unicorn/name-replacements	replace	The variable `ErrBtn` should be named `ErrorButton`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:9:5	unicorn/name-replacements	replace	The variable `el` should be named `element`. A more descriptive name will do too.
+tests/rules/unicorn/name-replacements/vue/cases.vue:10:10	unicorn/name-replacements	replace	The variable `cb` should be named `callback`. A more descriptive name will do too.

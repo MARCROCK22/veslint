@@ -1,0 +1,1 @@
+[{"case": "kebabCase", "directoryRoots": [{"regexp": "^tests/.*/roots$", "flags": "g"}]}]
