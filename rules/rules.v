@@ -1895,7 +1895,14 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_try_complexity, unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
 	unicorn_no_invalid_argument_count, unicorn_prefer_options_parameter,
 	unicorn_no_object_as_default_parameter, unicorn_no_unnecessary_parameters,
-	unicorn_no_unnecessary_default_arguments, unicorn_no_unnecessary_boolean_comparison, unicorn_no_useless_coercion, unicorn_no_useless_logical_operand, unicorn_prefer_simplified_conditions, unicorn_no_negated_comparison, unicorn_no_double_comparison, unicorn_no_chained_comparison, unicorn_no_subtraction_comparison, unicorn_no_redundant_comparison, unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches, unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return, unicorn_no_impossible_length_comparison, unicorn_no_constant_zero_expression, unicorn_consistent_optional_chaining, unicorn_no_null, unicorn_no_useless_boolean_cast]
+	unicorn_no_unnecessary_default_arguments, unicorn_no_unnecessary_boolean_comparison,
+	unicorn_no_useless_coercion, unicorn_no_useless_logical_operand,
+	unicorn_prefer_simplified_conditions, unicorn_no_negated_comparison, unicorn_no_double_comparison,
+	unicorn_no_chained_comparison, unicorn_no_subtraction_comparison, unicorn_no_redundant_comparison,
+	unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches,
+	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
+	unicorn_no_impossible_length_comparison, unicorn_no_constant_zero_expression,
+	unicorn_consistent_optional_chaining, unicorn_no_null, unicorn_no_useless_boolean_cast]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2278,7 +2285,10 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_consistent_arrow_return_style, unicorn_no_repeated_call_wrappers,
 	unicorn_no_useless_recursion, unicorn_prefer_block_statement_over_iife, unicorn_try_complexity,
 	unicorn_prefer_optional_catch_binding, unicorn_consistent_tuple_labels,
-	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter, unicorn_no_negated_comparison, unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches, unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return, unicorn_consistent_optional_chaining]
+	unicorn_no_invalid_argument_count, unicorn_no_object_as_default_parameter,
+	unicorn_no_negated_comparison, unicorn_no_duplicate_logical_operands,
+	unicorn_no_duplicate_if_branches, unicorn_prefer_hoisting_branch_code,
+	unicorn_prefer_boolean_return, unicorn_consistent_optional_chaining]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3697,24 +3707,24 @@ pub const default_options = {
 	unicorn_no_object_as_default_parameter:                 '[]'
 	unicorn_no_unnecessary_parameters:                      '[{"minimumCallCount":2}]'
 	unicorn_no_unnecessary_default_arguments:               '[]'
-	unicorn_no_unnecessary_boolean_comparison: '[]'
-	unicorn_no_useless_coercion: '[]'
-	unicorn_no_useless_logical_operand: '[]'
-	unicorn_prefer_simplified_conditions: '[{"negatedConditions":"simplify"}]'
-	unicorn_no_negated_comparison: '[{"checkLogicalExpressions":false}]'
-	unicorn_no_double_comparison: '[]'
-	unicorn_no_chained_comparison: '[]'
-	unicorn_no_subtraction_comparison: '[]'
-	unicorn_no_redundant_comparison: '[]'
-	unicorn_no_duplicate_logical_operands: '[]'
-	unicorn_no_duplicate_if_branches: '[]'
-	unicorn_prefer_hoisting_branch_code: '[]'
-	unicorn_prefer_boolean_return: '[]'
-	unicorn_no_impossible_length_comparison: '[]'
-	unicorn_no_constant_zero_expression: '[]'
-	unicorn_consistent_optional_chaining: '[]'
-	unicorn_no_null: '[{"checkArguments":true,"checkStrictEquality":false}]'
-	unicorn_no_useless_boolean_cast: '[]'
+	unicorn_no_unnecessary_boolean_comparison:              '[]'
+	unicorn_no_useless_coercion:                            '[]'
+	unicorn_no_useless_logical_operand:                     '[]'
+	unicorn_prefer_simplified_conditions:                   '[{"negatedConditions":"simplify"}]'
+	unicorn_no_negated_comparison:                          '[{"checkLogicalExpressions":false}]'
+	unicorn_no_double_comparison:                           '[]'
+	unicorn_no_chained_comparison:                          '[]'
+	unicorn_no_subtraction_comparison:                      '[]'
+	unicorn_no_redundant_comparison:                        '[]'
+	unicorn_no_duplicate_logical_operands:                  '[]'
+	unicorn_no_duplicate_if_branches:                       '[]'
+	unicorn_prefer_hoisting_branch_code:                    '[]'
+	unicorn_prefer_boolean_return:                          '[]'
+	unicorn_no_impossible_length_comparison:                '[]'
+	unicorn_no_constant_zero_expression:                    '[]'
+	unicorn_consistent_optional_chaining:                   '[]'
+	unicorn_no_null:                                        '[{"checkArguments":true,"checkStrictEquality":false}]'
+	unicorn_no_useless_boolean_cast:                        '[]'
 }
 
 // Finding is a problem a rule found at a node.

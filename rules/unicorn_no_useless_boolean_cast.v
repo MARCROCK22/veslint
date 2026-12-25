@@ -47,7 +47,7 @@ fn unnubca_is_optional_chain_result(t &estree.EsTree, from int) bool {
 		.logical_expression {
 			return unnubca_is_optional_chain_result(t, unconditions_right(t, node))
 				|| (unconditions_operator(t, node) == '&&'
-				&& unnubca_is_optional_chain_result(t, unconditions_left(t, node)))
+					&& unnubca_is_optional_chain_result(t, unconditions_left(t, node)))
 		}
 		.conditional_expression {
 			return unnubca_is_optional_chain_result(t, t.node(node, .consequent) or { -1 })
@@ -139,7 +139,7 @@ fn (mut c Checker) unnubca_edit(mut ctx UnCtx, callback int, cast int, argument 
 		return .keep
 	}
 	// For TypeScript a `@returns` is a type only in a JavaScript file.
-	if t.node(callback, .return_type) != none || (!c.is_typescript_source()
+	if t.node(callback, .return_type) != none || (!c.unconditions_is_typescript_program()
 		&& c.unb_jsdoc_return_type(ctx.root, t, callback) != none) {
 		return if c.unnubca_has_boolean_result(mut ctx, argument)! {
 			UnnubcaEdit.fix

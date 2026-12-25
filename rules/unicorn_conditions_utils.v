@@ -87,3 +87,10 @@ fn unconditions_is_tagged_template(t &estree.EsTree, node int) bool {
 fn unconditions_has_effect(t &estree.EsTree, node int) bool {
 	return un_has_side_effect(t, node) || unc_contains_node(t, node, unconditions_is_tagged_template)
 }
+
+// unconditions_is_typescript_program ports what no-null and no-useless-boolean-cast do instead of
+// isTypeScriptSource: they look for the ScriptKind in the SourceFile of the Program, and the Program of
+// svelte-eslint-parser is not in esTreeNodeToTSNodeMap.
+fn (c &Checker) unconditions_is_typescript_program() bool {
+	return !c.is_svelte() && c.is_typescript_source()
+}

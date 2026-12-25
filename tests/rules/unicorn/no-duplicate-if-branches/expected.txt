@@ -25,6 +25,6 @@ tests/rules/unicorn/no-duplicate-if-branches/cases.ts:44:52	unicorn/no-duplicate
 tests/rules/unicorn/no-duplicate-if-branches/svelte/cases.svelte:3:35	unicorn/no-duplicate-if-branches	no-duplicate-if-branches	This branch has the same body as the branch on line 3.
 tests/rules/unicorn/no-duplicate-if-branches/svelte/cases.svelte:9:47	unicorn/no-duplicate-if-branches	no-duplicate-if-branches	This branch has the same body as the branch on line 9.
 tests/rules/unicorn/no-duplicate-if-branches/svelte/cases.svelte:12:7	unicorn/no-duplicate-if-branches	no-duplicate-if-branches	This branch has the same body as the branch on line 11.
-tests/rules/unicorn/no-duplicate-if-branches/svelte/cases.svelte:15:54	unicorn/no-duplicate-if-branches	no-duplicate-if-branches	This branch has the same body as the branch on line 17.
+tests/rules/unicorn/no-duplicate-if-branches/svelte/cases.svelte:15:54	unicorn/no-duplicate-if-branches	no-duplicate-if-branches	This branch has the same body as the branch on line 15.
 tests/rules/unicorn/no-duplicate-if-branches/vue/cases.vue:3:34	unicorn/no-duplicate-if-branches	no-duplicate-if-branches	This branch has the same body as the branch on line 3.
 tests/rules/unicorn/no-duplicate-if-branches/vue/cases.vue:8:52	unicorn/no-duplicate-if-branches	no-duplicate-if-branches	This branch has the same body as the branch on line 8.

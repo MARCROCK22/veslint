@@ -3,6 +3,7 @@ module rules
 import estree
 import json2
 import time
+import tsgo { handle_path }
 
 // Port of the `unicorn/no-null` rule of eslint-plugin-unicorn 81.0.2, with its options, its fix and its
 // suggestions.
@@ -47,12 +48,12 @@ fn unnull_argument_index(t &estree.EsTree, node int) int {
 fn unnull_is_use_ref(t &estree.EsTree, node int) bool {
 	return un_is_call(t, node, names: ['useRef'], arguments_length: 1, optional: false)
 		|| un_is_method_call(t, node,
-		objects:          ['React']
-		methods:          ['useRef']
-		arguments_length: 1
-		optional_call:    false
-		optional_member:  false
-	)
+			objects:          ['React']
+			methods:          ['useRef']
+			arguments_length: 1
+			optional_call:    false
+			optional_member:  false
+		)
 }
 
 // unnull_is_browser_argument ports isBrowserNullArgument: `null` in the place of a method of the DOM, of
@@ -64,12 +65,16 @@ fn unnull_is_browser_argument(t &estree.EsTree, call int, index int) bool {
 				'removeAttributeNS', 'hasAttributeNS', 'getElementsByTagNameNS']
 			arguments_length: 2
 		)
-			|| un_is_method_call(t, call, methods: ['createElementNS'], minimum_arguments: 2, maximum_arguments: 3)
+			|| un_is_method_call(t, call,
+				methods:           ['createElementNS']
+				minimum_arguments: 2
+				maximum_arguments: 3
+			)
 			|| un_is_method_call(t, call, methods: ['setAttributeNS'], arguments_length: 3)
 			|| un_is_method_call(t, call,
-			methods:          ['lookupNamespaceURI', 'useProgram', 'bindVertexArray', 'replaceTrack']
-			arguments_length: 1
-		)
+				methods:          ['lookupNamespaceURI', 'useProgram', 'bindVertexArray', 'replaceTrack']
+				arguments_length: 1
+			)
 	}
 	return index == 1 && un_is_method_call(t, call,
 		methods:          ['bindBuffer', 'bindFramebuffer', 'bindRenderbuffer', 'bindTexture']
@@ -240,7 +245,10 @@ fn (mut c Checker) unnull_literal(ctx &UnCtx, node int, o UnnullOptions, is_type
 		replacement << fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'undefined')
 	}
 	parent := t.nodes[node].parent
-	if un_is_type(t, parent, .binary_expression) && unconditions_operator(t, parent) in ['==', '!='] {
+	if un_is_type(t, parent, .binary_expression) && unconditions_operator(t, parent) in [
+		'==',
+		'!=',
+	] {
 		return [c.unarrays2_with_fixes(finding, replacement)]
 	}
 	mut found := finding
@@ -283,7 +291,7 @@ fn (mut c Checker) lint_unicorn_no_null(root C.vt_node, abs_path string, mut sta
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	ctx := c.un_ctx(root, t, c.un_tokens(t), abs_path)
-	is_typescript := c.is_typescript_source()
+	is_typescript := c.unconditions_is_typescript_program()
 	for node in 0 .. t.nodes.len {
 		if t.typ(node) == .ts_null_keyword {
 			stats.checked++
