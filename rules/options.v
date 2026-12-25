@@ -648,6 +648,10 @@ pub fn check_options(rule string, options []json2.Any) !bool {
 		unicorn_prefer_temporal { uptemp_options(options)! }
 		unicorn_prefer_uint8array_base64 { uu8b_options(options)! }
 		unicorn_prefer_uint8array_hex { uu8h_options(options)! }
+		core_class_methods_use_this { cecmut_options(options)! }
+		core_consistent_return { cecr_options(options)! }
+		core_init_declarations { ceid_options(options)! }
+		core_max_params { cemp_options(options)! }
 		else {
 			// The options of the rules of @eslint/css are read in the .css files (effective_options).
 			return is_css_rule(rule)

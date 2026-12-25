@@ -1497,6 +1497,12 @@ pub const unicorn_prefer_uint8array_base64 = 'unicorn/prefer-uint8array-base64'
 pub const unicorn_prefer_uint8array_hex = 'unicorn/prefer-uint8array-hex'
 pub const unicorn_no_unsafe_buffer_conversion = 'unicorn/no-unsafe-buffer-conversion'
 pub const unicorn_require_text_decoder_streaming = 'unicorn/require-text-decoder-streaming'
+pub const core_class_methods_use_this = 'class-methods-use-this'
+pub const core_consistent_return = 'consistent-return'
+pub const core_default_param_last = 'default-param-last'
+pub const core_init_declarations = 'init-declarations'
+pub const core_max_params = 'max-params'
+pub const core_no_array_constructor = 'no-array-constructor'
 pub const names = [no_floating_promises, await_thenable, require_await, return_await,
 	no_misused_promises, no_unsafe_call, no_unsafe_member_access, no_unsafe_return,
 	no_unsafe_assignment, no_unsafe_argument, restrict_template_expressions,
@@ -2000,7 +2006,8 @@ pub const names = [no_floating_promises, await_thenable, require_await, return_a
 	unicorn_no_invalid_intl_options, unicorn_no_invalid_temporal_arithmetic, unicorn_prefer_temporal,
 	unicorn_prefer_temporal_conversion, unicorn_prefer_uint8array_base64,
 	unicorn_prefer_uint8array_hex, unicorn_no_unsafe_buffer_conversion,
-	unicorn_require_text_decoder_streaming]
+	unicorn_require_text_decoder_streaming, core_class_methods_use_this, core_consistent_return,
+	core_default_param_last, core_init_declarations, core_max_params, core_no_array_constructor]
 
 // untyped_rules are the ported rules that need no types (`meta.docs.requiresTypeChecking` is false
 // in typescript-eslint; the eslint-plugin-unicorn rules that read the types when the parser has a
@@ -2404,7 +2411,9 @@ pub const untyped_rules = [adjacent_overload_signatures, array_type, class_liter
 	unicorn_filename_case, unicorn_max_nested_calls, unicorn_no_negated_comparison,
 	unicorn_no_duplicate_logical_operands, unicorn_no_duplicate_if_branches,
 	unicorn_prefer_hoisting_branch_code, unicorn_prefer_boolean_return,
-	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming]
+	unicorn_consistent_optional_chaining, unicorn_require_text_decoder_streaming,
+	core_class_methods_use_this, core_consistent_return, core_default_param_last,
+	core_init_declarations, core_max_params, core_no_array_constructor]
 
 // needs_types tells whether a rule asks tsgo for the types of the program.
 pub fn needs_types(rule string) bool {
@@ -3909,6 +3918,12 @@ pub const default_options = {
 	unicorn_prefer_uint8array_hex:                          '[{"checkBufferDecoding":true}]'
 	unicorn_no_unsafe_buffer_conversion:                    '[]'
 	unicorn_require_text_decoder_streaming:                 '[]'
+	core_class_methods_use_this:                            '[{"enforceForClassFields":true,"exceptMethods":[],"ignoreOverrideMethods":false}]'
+	core_consistent_return:                                 '[{"treatUndefinedAsUnspecified":false}]'
+	core_default_param_last:                                '[]'
+	core_init_declarations:                                 '["always"]'
+	core_max_params:                                        '[3]'
+	core_no_array_constructor:                              '[]'
 }
 
 // Finding is a problem a rule found at a node.
@@ -5623,6 +5638,12 @@ pub fn message(rule string, finding Finding) string {
 		unicorn_prefer_uint8array_hex { uu8h_messages }
 		unicorn_no_unsafe_buffer_conversion { unubuf_messages }
 		unicorn_require_text_decoder_streaming { urtds_messages }
+		core_class_methods_use_this { cecmut_messages }
+		core_consistent_return { cecr_messages }
+		core_default_param_last { cedpl_messages }
+		core_init_declarations { ceid_messages }
+		core_max_params { cemp_messages }
+		core_no_array_constructor { cenac_messages }
 		else { map[string]string{} }
 	}
 	return interpolate(messages[finding.message_id] or { finding.message_id }, finding.data)
@@ -10410,6 +10431,24 @@ fn (mut c Checker) lint_rule(rule string, root C.vt_node, abs_path string, mut s
 		}
 		unicorn_require_text_decoder_streaming {
 			return c.lint_unicorn_require_text_decoder_streaming(root, abs_path, mut stats)!
+		}
+		core_class_methods_use_this {
+			return c.lint_core_class_methods_use_this(root, abs_path, mut stats)!
+		}
+		core_consistent_return {
+			return c.lint_core_consistent_return(root, abs_path, mut stats)!
+		}
+		core_default_param_last {
+			return c.lint_core_default_param_last(root, abs_path, mut stats)!
+		}
+		core_init_declarations {
+			return c.lint_core_init_declarations(root, abs_path, mut stats)!
+		}
+		core_max_params {
+			return c.lint_core_max_params(root, abs_path, mut stats)!
+		}
+		core_no_array_constructor {
+			return c.lint_core_no_array_constructor(root, abs_path, mut stats)!
 		}
 		else { return error('unknown rule: ${rule}') }
 	}

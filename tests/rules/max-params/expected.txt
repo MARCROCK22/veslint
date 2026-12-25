@@ -1,0 +1,142 @@
+tests/rules/max-params/always/cases.ts:2:1	max-params	exceed	Function 'a' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:4:1	max-params	exceed	Function 'c' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:5:1	max-params	exceed	Function 'd' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:6:1	max-params	exceed	Function 'e' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:7:1	max-params	exceed	Function 'f' has too many parameters (5). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:8:1	max-params	exceed	Function 'g' has too many parameters (5). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:9:1	max-params	exceed	Function 'h' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:10:32	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:11:43	max-params	exceed	Async arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:12:36	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:13:49	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:14:20	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:15:15	max-params	exceed	Function 'name' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:16:19	max-params	exceed	Generator function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:17:1	max-params	exceed	Function 'overload' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:18:1	max-params	exceed	Function 'overload' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:19:1	max-params	exceed	Function 'declared' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:20:1	max-params	exceed	Function 'declaredThis' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:21:38	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:22:50	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:23:79	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:27:30	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:32:3	max-params	exceed	Constructor has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:33:3	max-params	exceed	Method 'method' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:34:3	max-params	exceed	Async generator method 'asyncGenerator' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:35:3	max-params	exceed	Static method 'staticMethod' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:36:3	max-params	exceed	Private method #hidden has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:37:3	max-params	exceed	Method 'computed' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:38:3	max-params	exceed	Method has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:39:3	max-params	exceed	Method 'quoted name' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:40:3	max-params	exceed	Method 'decorated' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:42:3	max-params	exceed	Method 'overloaded' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:43:3	max-params	exceed	Method 'field' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:44:3	max-params	exceed	Method 'functionField' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:45:3	max-params	exceed	Method 'acc' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:46:27	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:50:3	max-params	exceed	Method 'method' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:51:3	max-params	exceed	Method 'property' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:52:3	max-params	exceed	Method 'arrow' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:53:3	max-params	exceed	Method 'ñ 😀' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:55:16	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:56:1	max-params	exceed	Function 'commented' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:57:36	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:58:46	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/always/cases.ts:59:32	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:2:1	max-params	exceed	Function 'a' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:5:1	max-params	exceed	Function 'd' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:6:1	max-params	exceed	Function 'e' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:7:1	max-params	exceed	Function 'f' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:8:1	max-params	exceed	Function 'g' has too many parameters (5). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:9:1	max-params	exceed	Function 'h' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:10:32	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:11:43	max-params	exceed	Async arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:12:36	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:13:49	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:14:20	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:15:15	max-params	exceed	Function 'name' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:16:19	max-params	exceed	Generator function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:17:1	max-params	exceed	Function 'overload' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:18:1	max-params	exceed	Function 'overload' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:19:1	max-params	exceed	Function 'declared' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:21:38	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:23:79	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:27:30	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:32:3	max-params	exceed	Constructor has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:33:3	max-params	exceed	Method 'method' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:34:3	max-params	exceed	Async generator method 'asyncGenerator' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:35:3	max-params	exceed	Static method 'staticMethod' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:36:3	max-params	exceed	Private method #hidden has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:37:3	max-params	exceed	Method 'computed' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:38:3	max-params	exceed	Method has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:39:3	max-params	exceed	Method 'quoted name' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:40:3	max-params	exceed	Method 'decorated' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:42:3	max-params	exceed	Method 'overloaded' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:43:3	max-params	exceed	Method 'field' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:44:3	max-params	exceed	Method 'functionField' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:45:3	max-params	exceed	Method 'acc' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:46:27	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:50:3	max-params	exceed	Method 'method' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:51:3	max-params	exceed	Method 'property' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:52:3	max-params	exceed	Method 'arrow' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:53:3	max-params	exceed	Method 'ñ 😀' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:55:16	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:56:1	max-params	exceed	Function 'commented' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:57:36	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:58:46	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/cases.ts:59:32	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/max/cases.ts:7:1	max-params	exceed	Function 'f' has too many parameters (5). Maximum allowed is 4.
+tests/rules/max-params/max/cases.ts:8:1	max-params	exceed	Function 'g' has too many parameters (5). Maximum allowed is 4.
+tests/rules/max-params/never/cases.ts:2:1	max-params	exceed	Function 'a' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:7:1	max-params	exceed	Function 'f' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:8:1	max-params	exceed	Function 'g' has too many parameters (5). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:9:1	max-params	exceed	Function 'h' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:10:32	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:11:43	max-params	exceed	Async arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:12:36	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:13:49	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:14:20	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:15:15	max-params	exceed	Function 'name' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:16:19	max-params	exceed	Generator function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:17:1	max-params	exceed	Function 'overload' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:18:1	max-params	exceed	Function 'overload' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:19:1	max-params	exceed	Function 'declared' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:21:38	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:23:79	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:27:30	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:32:3	max-params	exceed	Constructor has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:33:3	max-params	exceed	Method 'method' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:34:3	max-params	exceed	Async generator method 'asyncGenerator' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:35:3	max-params	exceed	Static method 'staticMethod' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:36:3	max-params	exceed	Private method #hidden has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:37:3	max-params	exceed	Method 'computed' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:38:3	max-params	exceed	Method has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:39:3	max-params	exceed	Method 'quoted name' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:40:3	max-params	exceed	Method 'decorated' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:42:3	max-params	exceed	Method 'overloaded' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:43:3	max-params	exceed	Method 'field' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:44:3	max-params	exceed	Method 'functionField' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:45:3	max-params	exceed	Method 'acc' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:46:27	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:50:3	max-params	exceed	Method 'method' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:51:3	max-params	exceed	Method 'property' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:52:3	max-params	exceed	Method 'arrow' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:53:3	max-params	exceed	Method 'ñ 😀' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:55:16	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:56:1	max-params	exceed	Function 'commented' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:57:36	max-params	exceed	Function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:58:46	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/never/cases.ts:59:32	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/svelte/cases.svelte:2:10	max-params	exceed	Function 'outer' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/svelte/cases.svelte:5:62	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/svelte/cases.svelte:7:31	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/svelte/cases.svelte:8:86	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/vue/cases.vue:2:8	max-params	exceed	Function 'outer' has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/vue/cases.vue:5:60	max-params	exceed	Arrow function has too many parameters (4). Maximum allowed is 3.
+tests/rules/max-params/zero/cases.ts:3:1	max-params	exceed	Function 'c' has too many parameters (1). Maximum allowed is 0.
+tests/rules/max-params/zero/cases.ts:4:13	max-params	exceed	Arrow function has too many parameters (1). Maximum allowed is 0.
+tests/rules/max-params/zero/cases.ts:5:19	max-params	exceed	Async arrow function has too many parameters (1). Maximum allowed is 0.
+tests/rules/max-params/zero/cases.ts:6:15	max-params	exceed	Arrow function has too many parameters (1). Maximum allowed is 0.
+tests/rules/max-params/zero/cases.ts:7:22	max-params	exceed	Function has too many parameters (1). Maximum allowed is 0.
+tests/rules/max-params/zero/cases.ts:8:11	max-params	exceed	Setter 'value' has too many parameters (1). Maximum allowed is 0.
+tests/rules/max-params/zero/cases.ts:8:35	max-params	exceed	Constructor has too many parameters (1). Maximum allowed is 0.
