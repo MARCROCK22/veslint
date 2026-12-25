@@ -62,7 +62,8 @@ struct WholeReference {
 
 // SymbolTable interns the references tsgo sends: an int per symbol (from 1, so 0 is no symbol),
 // what its full reference needs to send it back (none while only compact references of it
-// arrived) and the newest snapshot it arrived in, to forget it once that snapshot is released.
+// arrived) and the newest snapshot it arrived in, to forget it once that snapshot and those before it
+// are released.
 struct SymbolTable {
 mut:
 	ids    map[string]int
@@ -72,6 +73,9 @@ mut:
 	files    map[string]string
 	last_use map[int]int
 	next     int
+	// The snapshots symbols arrived in that are not released, and the one of the last symbol.
+	in_use  map[int]bool
+	current int = -1
 }
 
 fn file_symbol_key(node_id string, id i64) string {
@@ -83,6 +87,10 @@ fn snapshot_symbol_key(snapshot int, id i64) string {
 }
 
 fn (mut t SymbolTable) intern(key string, snapshot int) int {
+	if snapshot != t.current {
+		t.current = snapshot
+		t.in_use[snapshot] = true
+	}
 	if id := t.ids[key] {
 		if snapshot > t.last_use[id] {
 			t.last_use[id] = snapshot
@@ -148,12 +156,22 @@ fn (t &SymbolTable) reference(id int) !string {
 	return error('symbol ${id} is unknown to the client (0 is no symbol, and a released snapshot forgets its symbols)')
 }
 
-// forget drops the symbols last seen in `snapshot` or before: once it is released, the requests
-// are of newer snapshots, which intern again what they receive.
+// forget drops, when `snapshot` is released, the symbols last seen before any snapshot still in use:
+// the requests that follow are of those, or of newer ones, which intern again what they receive. A
+// snapshot made for one question while an older one is in use (the texts of the components of a project,
+// components.v) is released first: what may be a symbol of the older one stays.
 fn (mut t SymbolTable) forget(snapshot int) {
+	t.in_use.delete(snapshot)
+	t.current = -1
+	mut oldest := max_int
+	for other, _ in t.in_use {
+		if other < oldest {
+			oldest = other
+		}
+	}
 	mut stale := []int{}
 	for id, last in t.last_use {
-		if last <= snapshot {
+		if last < oldest {
 			stale << id
 		}
 	}
