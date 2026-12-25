@@ -67,7 +67,6 @@ tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:39:2	unicorn/prefer
 tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:40:2	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.	fix	918	975	if ((first && second) || second) { return; }	end	40	25
 tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:42:2	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.	end	42	24
 tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:43:2	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.	end	43	24
-tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:46:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-console').	fix	1091	1129	 	warning
 tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:47:1	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.	end	47	19
 tests/rules/unicorn/prefer-combined-guards/crlf/cases.ts:7:2	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.	fix	59	118	if (a || b) {\r\n\t\treturn "ñ";\r\n\t}	end	9	3
 tests/rules/unicorn/prefer-combined-guards/jsx/cases.tsx:7:2	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.	fix	253	341	if (a || b) return <div title="ñ">{value}</div>;	end	7	45

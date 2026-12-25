@@ -67,7 +67,6 @@ tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:39:2	unicorn/prefer
 tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:40:2	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.
 tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:42:2	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.
 tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:43:2	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.
-tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:46:1	eslint	warning	Unused eslint-disable directive (no problems were reported from 'no-console').	warning
 tests/rules/unicorn/prefer-combined-guards/compound/cases.ts:47:1	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.
 tests/rules/unicorn/prefer-combined-guards/crlf/cases.ts:7:2	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.
 tests/rules/unicorn/prefer-combined-guards/jsx/cases.tsx:7:2	unicorn/prefer-combined-guards	prefer-combined-guards	Combine this guard with the previous one using `||`.
