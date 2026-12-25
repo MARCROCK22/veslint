@@ -20,23 +20,28 @@ fn untxnl_options(options []json2.Any) !bool {
 // untxnl_fix ports fix: everything in lower case but the digits of a hexadecimal number.
 fn untxnl_fix(raw string, lowercase bool) string {
 	fixed := raw.to_lower_ascii()
-	if lowercase || !fixed.starts_with('0x') {
+	start := fixed.index('0x') or { return fixed }
+	if lowercase {
 		return fixed
 	}
-	return '0x' + fixed[2..].to_upper_ascii()
+	mut end := start + 2
+	for end < fixed.len && (fixed[end].is_hex_digit() || fixed[end] == `_`) {
+		end++
+	}
+	return fixed[..start + 2] + fixed[start + 2..end].to_upper_ascii() + fixed[end..]
 }
 
 fn (mut c Checker) lint_unicorn_number_literal_case(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
 	lowercase := untxnl_options(c.rule_options(unicorn_number_literal_case))!
-	mut findings := []Finding{}
+	mut findings := c.vue_wrap_template(unicorn_number_literal_case, abs_path, mut stats)!
 	t := c.es_tree(root, abs_path) or { return findings }
 	for node in 0 .. t.nodes.len {
-		if t.typ(node) != .literal {
+		if t.typ(node) != .literal || !t.visits(node) {
 			continue
 		}
 		stats.checked++
-		raw := un_raw(t, node)
+		raw := c.vue_wrap_source(t.nodes[node].start, t.nodes[node].end)
 		fixed := if unc_is_numeric_literal(t, node) {
 			untxnl_fix(raw, lowercase)
 		} else if unb_is_bigint_literal(t, node) {

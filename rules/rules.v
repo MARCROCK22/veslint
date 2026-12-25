@@ -9054,6 +9054,9 @@ mut:
 	// from its V* nodes, while a wrapper rule runs on a snippet: their parent is none of the
 	// snippet's.
 	vue_wrap_roots map[u64]bool
+	// vue_wrap_text is where that snippet is in the file (vue_wrap.v), for the rules that compare the
+	// code with the text of the file.
+	vue_wrap_text VueWrapText
 	// regex_cache: the regular expressions a rule compiles from its options, by flags and pattern,
 	// compiled once for the whole run (cached_js_regex)
 	regex_cache map[string]jsregexp.JsRegex

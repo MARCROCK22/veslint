@@ -74,3 +74,94 @@ tests/rules/unicorn/string-content/surrogates/cases.ts:3:19	unicorn/string-conte
 tests/rules/unicorn/string-content/surrogates/cases.ts:4:19	unicorn/string-content	error	Prefer `�` over `x`.	fix	158	168	'\\u{dd84} \\u{d83e}'	end	4	29
 tests/rules/unicorn/string-content/surrogates/cases.ts:5:19	unicorn/string-content	error	Prefer `🦄 ` over `xy`.	fix	188	192	'🦄\\u{2028}'	end	5	23
 tests/rules/unicorn/string-content/surrogates/cases.ts:6:19	unicorn/string-content	error	Prefer `🦄 ` over `xy`.	fix	213	215	🦄 	end	6	23
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:4:50	unicorn/string-content	error	Prefer `yes` over `no`.	fix	99	103	'yes'	end	4	54
+tests/rules/unicorn/string-content/svelte/cases.svelte:2:28	unicorn/string-content	error	Prefer `yes` over `no`.	fix	53	57	'yes'	end	2	32
+tests/rules/unicorn/string-content/svelte/cases.svelte:2:34	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	59	68	'wait…'	end	2	43
+tests/rules/unicorn/string-content/svelte/cases.svelte:2:45	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	70	79	'🦄'	end	2	54
+tests/rules/unicorn/string-content/svelte/cases.svelte:2:56	unicorn/string-content	error	Prefer `yes` over `no`.	fix	82	85	yes 	end	2	62
+tests/rules/unicorn/string-content/svelte/cases.svelte:2:62	unicorn/string-content	error	Prefer `yes` over `no`.	fix	87	91	'yes'	end	2	66
+tests/rules/unicorn/string-content/svelte/cases.svelte:8:25	unicorn/string-content	error	Prefer `yes` over `no`.	fix	326	330	'yes'	end	8	29
+tests/rules/unicorn/string-content/svelte/cases.svelte:8:31	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	332	341	'wait…'	end	8	40
+tests/rules/unicorn/string-content/svelte/cases.svelte:8:42	unicorn/string-content	error	Prefer `→` over `->`.	suggestion	replace	Replace `->` with `→`.	344	349	a → 	end	8	50
+tests/rules/unicorn/string-content/svelte/cases.svelte:8:58	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	359	368	'🦄'	end	8	67
+tests/rules/unicorn/string-content/svelte/cases.svelte:8:69	unicorn/string-content	error	Prefer `yes` over `no`.	fix	371	374	yes 	end	8	75
+tests/rules/unicorn/string-content/svelte/cases.svelte:8:75	unicorn/string-content	error	Prefer `yes` over `no`.	fix	376	380	'yes'	end	8	79
+tests/rules/unicorn/string-content/svelte/cases.svelte:8:86	unicorn/string-content	error	Prefer `yes` over `no`.	fix	388	391	yes 	end	8	92
+tests/rules/unicorn/string-content/svelte/cases.svelte:8:96	unicorn/string-content	error	Prefer `yes` over `no`.	fix	398	400	yes	end	8	100
+tests/rules/unicorn/string-content/svelte/cases.svelte:12:25	unicorn/string-content	error	Prefer `yes` over `no`.	fix	509	513	'yes'	end	12	29
+tests/rules/unicorn/string-content/svelte/cases.svelte:13:9	unicorn/string-content	error	Prefer `yes` over `no`.	fix	525	529	'yes'	end	13	13
+tests/rules/unicorn/string-content/svelte/cases.svelte:13:15	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	531	540	'wait…'	end	13	24
+tests/rules/unicorn/string-content/svelte/cases.svelte:13:26	unicorn/string-content	error	Prefer `→` over `->`.	suggestion	replace	Replace `->` with `→`.	543	548	a → 	end	13	34
+tests/rules/unicorn/string-content/svelte/cases.svelte:13:42	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	558	567	'🦄'	end	13	51
+tests/rules/unicorn/string-content/svelte/cases.svelte:13:53	unicorn/string-content	error	Prefer `yes` over `no`.	fix	570	573	yes 	end	13	59
+tests/rules/unicorn/string-content/svelte/cases.svelte:13:59	unicorn/string-content	error	Prefer `yes` over `no`.	fix	575	579	'yes'	end	13	63
+tests/rules/unicorn/string-content/svelte/cases.svelte:13:70	unicorn/string-content	error	Prefer `yes` over `no`.	fix	587	590	yes 	end	13	76
+tests/rules/unicorn/string-content/svelte/cases.svelte:13:80	unicorn/string-content	error	Prefer `yes` over `no`.	fix	597	599	yes	end	13	84
+tests/rules/unicorn/string-content/svelte/cases.svelte:18:19	unicorn/string-content	error	Prefer `yes` over `no`.	fix	654	658	'yes'	end	18	23
+tests/rules/unicorn/string-content/svelte/cases.svelte:19:19	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	679	688	'wait…'	end	19	28
+tests/rules/unicorn/string-content/svelte/cases.svelte:20:13	unicorn/string-content	error	Prefer `→` over `->`.	suggestion	replace	Replace `->` with `→`.	703	708	a → 	end	20	21
+tests/rules/unicorn/string-content/svelte/cases.svelte:20:40	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	729	738	'🦄'	end	20	49
+tests/rules/unicorn/string-content/svelte/cases.svelte:20:68	unicorn/string-content	error	Prefer `yes` over `no`.	fix	758	761	yes 	end	20	74
+tests/rules/unicorn/string-content/svelte/cases.svelte:20:74	unicorn/string-content	error	Prefer `yes` over `no`.	fix	763	767	'yes'	end	20	78
+tests/rules/unicorn/string-content/svelte/cases.svelte:20:103	unicorn/string-content	error	Prefer `yes` over `no`.	fix	793	796	yes 	end	20	109
+tests/rules/unicorn/string-content/svelte/cases.svelte:20:113	unicorn/string-content	error	Prefer `yes` over `no`.	fix	803	805	yes	end	20	117
+tests/rules/unicorn/string-content/svelte/cases.svelte:20:136	unicorn/string-content	error	Prefer `yes` over `no`.	fix	825	829	'yes'	end	20	140
+tests/rules/unicorn/string-content/svelte/cases.svelte:22:40	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	882	891	'wait…'	end	22	49
+tests/rules/unicorn/string-content/svelte/cases.svelte:22:60	unicorn/string-content	error	Prefer `→` over `->`.	suggestion	replace	Replace `->` with `→`.	903	908	a → 	end	22	68
+tests/rules/unicorn/string-content/svelte/cases.svelte:24:11	unicorn/string-content	error	Prefer `yes` over `no`.	fix	944	948	'yes'	end	24	15
+tests/rules/unicorn/string-content/svelte/cases.svelte:24:26	unicorn/string-content	error	Prefer `yes` over `no`.	fix	959	963	'yes'	end	24	30
+tests/rules/unicorn/string-content/svelte/cases.svelte:24:34	unicorn/string-content	error	Prefer `yes` over `no`.	fix	967	971	'yes'	end	24	38
+tests/rules/unicorn/string-content/svelte/cases.svelte:25:11	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	987	996	'wait…'	end	25	20
+tests/rules/unicorn/string-content/svelte/cases.svelte:25:31	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	1007	1016	'wait…'	end	25	40
+tests/rules/unicorn/string-content/svelte/cases.svelte:25:44	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	1020	1029	'wait…'	end	25	53
+tests/rules/unicorn/string-content/svelte/cases.svelte:26:11	unicorn/string-content	error	Prefer `→` over `->`.	suggestion	replace	Replace `->` with `→`.	1046	1051	a → 	end	26	19
+tests/rules/unicorn/string-content/svelte/cases.svelte:26:36	unicorn/string-content	error	Prefer `→` over `->`.	suggestion	replace	Replace `->` with `→`.	1071	1076	a → 	end	26	44
+tests/rules/unicorn/string-content/svelte/cases.svelte:26:54	unicorn/string-content	error	Prefer `→` over `->`.	suggestion	replace	Replace `->` with `→`.	1089	1094	a → 	end	26	62
+tests/rules/unicorn/string-content/svelte/cases.svelte:27:11	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	1118	1127	'🦄'	end	27	20
+tests/rules/unicorn/string-content/svelte/cases.svelte:27:31	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	1138	1147	'🦄'	end	27	40
+tests/rules/unicorn/string-content/svelte/cases.svelte:27:44	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	1151	1160	'🦄'	end	27	53
+tests/rules/unicorn/string-content/svelte/cases.svelte:28:11	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1177	1180	yes 	end	28	17
+tests/rules/unicorn/string-content/svelte/cases.svelte:28:17	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1182	1186	'yes'	end	28	21
+tests/rules/unicorn/string-content/svelte/cases.svelte:28:34	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1200	1203	yes 	end	28	40
+tests/rules/unicorn/string-content/svelte/cases.svelte:28:40	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1205	1209	'yes'	end	28	44
+tests/rules/unicorn/string-content/svelte/cases.svelte:28:50	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1216	1219	yes 	end	28	56
+tests/rules/unicorn/string-content/svelte/cases.svelte:28:56	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1221	1225	'yes'	end	28	60
+tests/rules/unicorn/string-content/svelte/cases.svelte:29:14	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1247	1250	yes 	end	29	20
+tests/rules/unicorn/string-content/svelte/cases.svelte:29:24	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1257	1259	yes	end	29	28
+tests/rules/unicorn/string-content/svelte/cases.svelte:29:42	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1275	1278	yes 	end	29	48
+tests/rules/unicorn/string-content/svelte/cases.svelte:29:52	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1285	1287	yes	end	29	56
+tests/rules/unicorn/string-content/svelte/cases.svelte:29:63	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1296	1299	yes 	end	29	69
+tests/rules/unicorn/string-content/svelte/cases.svelte:29:73	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1306	1308	yes	end	29	77
+tests/rules/unicorn/string-content/svelte/cases.svelte:30:9	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	1323	1332	'🦄'	end	30	18
+tests/rules/unicorn/string-content/svelte/cases.svelte:30:39	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1354	1357	yes 	end	30	45
+tests/rules/unicorn/string-content/svelte/cases.svelte:30:45	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1359	1363	'yes'	end	30	49
+tests/rules/unicorn/string-content/svelte/cases.svelte:33:10	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1396	1399	yes 	end	33	16
+tests/rules/unicorn/string-content/svelte/cases.svelte:33:20	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1406	1408	yes	end	33	24
+tests/rules/unicorn/string-content/svelte/cases.svelte:34:25	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1448	1452	'yes'	end	34	29
+tests/rules/unicorn/string-content/svelte/cases.svelte:35:38	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	1520	1529	'wait…'	end	35	47
+tests/rules/unicorn/string-content/svelte/cases.svelte:36:14	unicorn/string-content	error	Prefer `→` over `->`.	suggestion	replace	Replace `->` with `→`.	1569	1574	a → 	end	36	22
+tests/rules/unicorn/string-content/svelte/cases.svelte:37:8	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	1592	1601	'🦄'	end	37	17
+tests/rules/unicorn/string-content/svelte/cases.svelte:38:24	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1627	1630	yes 	end	38	30
+tests/rules/unicorn/string-content/svelte/cases.svelte:38:30	unicorn/string-content	error	Prefer `yes` over `no`.	fix	1632	1636	'yes'	end	38	34
+tests/rules/unicorn/string-content/vue/cases.vue:2:26	unicorn/string-content	error	Prefer `yes` over `no`.	fix	44	48	'yes'	end	2	30
+tests/rules/unicorn/string-content/vue/cases.vue:2:32	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	50	59	'wait…'	end	2	41
+tests/rules/unicorn/string-content/vue/cases.vue:2:43	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	61	70	'🦄'	end	2	52
+tests/rules/unicorn/string-content/vue/cases.vue:2:54	unicorn/string-content	error	Prefer `yes` over `no`.	fix	73	76	yes 	end	2	60
+tests/rules/unicorn/string-content/vue/cases.vue:2:60	unicorn/string-content	error	Prefer `yes` over `no`.	fix	78	82	'yes'	end	2	64
+tests/rules/unicorn/string-content/vue/cases.vue:9:14	unicorn/string-content	error	Prefer `yes` over `no`.	fix	329	333	'yes'	end	9	18
+tests/rules/unicorn/string-content/vue/cases.vue:9:20	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	335	344	'wait…'	end	9	29
+tests/rules/unicorn/string-content/vue/cases.vue:9:31	unicorn/string-content	error	Prefer `→` over `->`.	suggestion	replace	Replace `->` with `→`.	347	352	a → 	end	9	39
+tests/rules/unicorn/string-content/vue/cases.vue:9:47	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	362	371	'🦄'	end	9	56
+tests/rules/unicorn/string-content/vue/cases.vue:9:58	unicorn/string-content	error	Prefer `yes` over `no`.	fix	374	377	yes 	end	9	64
+tests/rules/unicorn/string-content/vue/cases.vue:9:64	unicorn/string-content	error	Prefer `yes` over `no`.	fix	379	383	'yes'	end	9	68
+tests/rules/unicorn/string-content/vue/cases.vue:9:75	unicorn/string-content	error	Prefer `yes` over `no`.	fix	391	394	yes 	end	9	81
+tests/rules/unicorn/string-content/vue/cases.vue:9:85	unicorn/string-content	error	Prefer `yes` over `no`.	fix	401	403	yes	end	9	89
+tests/rules/unicorn/string-content/vue/cases.vue:13:23	unicorn/string-content	error	Prefer `yes` over `no`.	fix	492	496	'yes'	end	13	27
+tests/rules/unicorn/string-content/vue/cases.vue:14:7	unicorn/string-content	error	Prefer `yes` over `no`.	fix	506	510	'yes'	end	14	11
+tests/rules/unicorn/string-content/vue/cases.vue:14:13	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	512	521	'wait…'	end	14	22
+tests/rules/unicorn/string-content/vue/cases.vue:14:24	unicorn/string-content	error	Prefer `→` over `->`.	suggestion	replace	Replace `->` with `→`.	524	529	a → 	end	14	32
+tests/rules/unicorn/string-content/vue/cases.vue:14:40	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	539	548	'🦄'	end	14	49
+tests/rules/unicorn/string-content/vue/cases.vue:14:51	unicorn/string-content	error	Prefer `yes` over `no`.	fix	551	554	yes 	end	14	57
+tests/rules/unicorn/string-content/vue/cases.vue:14:57	unicorn/string-content	error	Prefer `yes` over `no`.	fix	556	560	'yes'	end	14	61
+tests/rules/unicorn/string-content/vue/cases.vue:14:68	unicorn/string-content	error	Prefer `yes` over `no`.	fix	568	571	yes 	end	14	74
+tests/rules/unicorn/string-content/vue/cases.vue:14:78	unicorn/string-content	error	Prefer `yes` over `no`.	fix	578	580	yes	end	14	82
