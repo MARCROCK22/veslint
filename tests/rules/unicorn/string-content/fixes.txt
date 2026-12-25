@@ -74,7 +74,21 @@ tests/rules/unicorn/string-content/surrogates/cases.ts:3:19	unicorn/string-conte
 tests/rules/unicorn/string-content/surrogates/cases.ts:4:19	unicorn/string-content	error	Prefer `�` over `x`.	fix	158	168	'\\u{dd84} \\u{d83e}'	end	4	29
 tests/rules/unicorn/string-content/surrogates/cases.ts:5:19	unicorn/string-content	error	Prefer `🦄 ` over `xy`.	fix	188	192	'🦄\\u{2028}'	end	5	23
 tests/rules/unicorn/string-content/surrogates/cases.ts:6:19	unicorn/string-content	error	Prefer `🦄 ` over `xy`.	fix	213	215	🦄 	end	6	23
-tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:4:50	unicorn/string-content	error	Prefer `yes` over `no`.	fix	99	103	'yes'	end	4	54
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:2:27	unicorn/string-content	error	Prefer `yes` over `no`.	fix	52	56	'yes'	end	2	31
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:6:22	unicorn/string-content	error	Prefer `yes` over `no`.	fix	135	139	'yes'	end	6	26
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:8:11	unicorn/string-content	error	Prefer `yes` over `no`.	fix	161	165	'yes'	end	8	15
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:8:29	unicorn/string-content	error	Prefer `yes` over `no`.	fix	179	183	'yes'	end	8	33
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:8:50	unicorn/string-content	error	Prefer `yes` over `no`.	fix	200	204	'yes'	end	8	54
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:9:13	unicorn/string-content	error	Prefer `yes` over `no`.	fix	224	228	'yes'	end	9	17
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:9:22	unicorn/string-content	error	Prefer `yes` over `no`.	fix	234	237	yes 	end	9	28
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:9:31	unicorn/string-content	error	Prefer `yes` over `no`.	fix	243	246	 yes	end	9	36
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:10:33	unicorn/string-content	error	Prefer `yes` over `no`.	fix	281	285	'yes'	end	10	37
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:10:46	unicorn/string-content	error	Prefer `yes` over `no`.	fix	295	297	yes	end	10	50
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:10:69	unicorn/string-content	error	Prefer `yes` over `no`.	fix	318	321	yes 	end	10	75
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:10:82	unicorn/string-content	error	Prefer `yes` over `no`.	fix	330	334	'yes'	end	10	86
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:12:9	unicorn/string-content	error	Prefer `yes` over `no`.	fix	361	365	'yes'	end	12	13
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:12:15	unicorn/string-content	error	Prefer `yes` over `no`.	fix	367	371	'yes'	end	12	19
+tests/rules/unicorn/string-content/svelte-selectors/cases.svelte:12:37	unicorn/string-content	error	Prefer `yes` over `no`.	fix	389	393	'yes'	end	12	41
 tests/rules/unicorn/string-content/svelte/cases.svelte:2:28	unicorn/string-content	error	Prefer `yes` over `no`.	fix	53	57	'yes'	end	2	32
 tests/rules/unicorn/string-content/svelte/cases.svelte:2:34	unicorn/string-content	error	Prefer `…` over `\\.\\.\\.`.	fix	59	68	'wait…'	end	2	43
 tests/rules/unicorn/string-content/svelte/cases.svelte:2:45	unicorn/string-content	error	Prefer `🦄` over `unicorn`.	fix	70	79	'🦄'	end	2	54

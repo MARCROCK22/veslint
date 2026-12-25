@@ -1,0 +1,40 @@
+tests/rules/unicorn/prefer-url-href/cases.ts:21:16	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	611	621	href	end	21	24
+tests/rules/unicorn/prefer-url-href/cases.ts:22:20	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	642	652	href	end	22	28
+tests/rules/unicorn/prefer-url-href/cases.ts:23:18	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	671	681	href	end	23	26
+tests/rules/unicorn/prefer-url-href/cases.ts:24:48	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	730	740	href	end	24	56
+tests/rules/unicorn/prefer-url-href/cases.ts:25:25	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	766	776	href	end	25	33
+tests/rules/unicorn/prefer-url-href/cases.ts:26:25	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	802	812	href	end	26	33
+tests/rules/unicorn/prefer-url-href/cases.ts:27:17	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	830	840	href	end	27	25
+tests/rules/unicorn/prefer-url-href/cases.ts:28:25	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	866	876	href	end	28	33
+tests/rules/unicorn/prefer-url-href/cases.ts:29:16	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	29	24
+tests/rules/unicorn/prefer-url-href/cases.ts:30:17	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	30	25
+tests/rules/unicorn/prefer-url-href/cases.ts:32:5	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	32	13
+tests/rules/unicorn/prefer-url-href/cases.ts:33:7	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	33	15
+tests/rules/unicorn/prefer-url-href/cases.ts:34:6	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	34	14
+tests/rules/unicorn/prefer-url-href/cases.ts:35:10	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	35	18
+tests/rules/unicorn/prefer-url-href/cases.ts:36:7	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	36	15
+tests/rules/unicorn/prefer-url-href/cases.ts:38:8	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	38	16
+tests/rules/unicorn/prefer-url-href/cases.ts:39:8	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	39	16
+tests/rules/unicorn/prefer-url-href/cases.ts:51:1	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	51	7
+tests/rules/unicorn/prefer-url-href/cases.ts:52:1	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	1324	1346	new URL(input).href	end	52	7
+tests/rules/unicorn/prefer-url-href/cases.ts:53:1	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	1348	1372	(new URL(input)).href	end	53	7
+tests/rules/unicorn/prefer-url-href/cases.ts:54:1	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	1374	1405	(input, new URL(input)).href	end	54	7
+tests/rules/unicorn/prefer-url-href/cases.ts:55:1	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	1407	1454	(input ? new URL(input) : new URL(input)).href	end	55	7
+tests/rules/unicorn/prefer-url-href/cases.ts:56:1	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	1456	1485	(new URL(input) as URL).href	end	56	7
+tests/rules/unicorn/prefer-url-href/cases.ts:57:1	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	1487	1518	new URL /* a */ (input).href	end	57	7
+tests/rules/unicorn/prefer-url-href/cases.ts:58:1	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	58	7
+tests/rules/unicorn/prefer-url-href/cases.ts:66:1	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	1663	1694	;(input, new URL(input)).href	end	66	7
+tests/rules/unicorn/prefer-url-href/cases.ts:67:18	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	1712	1734	new URL(input).href	end	67	24
+tests/rules/unicorn/prefer-url-href/cases.ts:68:33	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	1751	1777	 (new URL(input).href	end	68	41
+tests/rules/unicorn/prefer-url-href/cases.ts:81:24	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	81	32
+tests/rules/unicorn/prefer-url-href/cases.ts:83:25	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	83	33
+tests/rules/unicorn/prefer-url-href/svelte/cases.svelte:2:57	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	82	92	href	end	2	65
+tests/rules/unicorn/prefer-url-href/svelte/cases.svelte:7:16	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	7	22
+tests/rules/unicorn/prefer-url-href/svelte/cases.svelte:7:30	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	199	237	new URL('https://example.com').href	end	7	36
+tests/rules/unicorn/prefer-url-href/svelte/cases.svelte:10:41	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	290	300	href	end	10	49
+tests/rules/unicorn/prefer-url-href/svelte/cases.svelte:11:11	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	11	17
+tests/rules/unicorn/prefer-url-href/svelte/cases.svelte:11:29	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	11	37
+tests/rules/unicorn/prefer-url-href/svelte/cases.svelte:11:42	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	344	382	new URL('https://example.com').href	end	11	48
+tests/rules/unicorn/prefer-url-href/vue/cases.vue:2:55	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	73	83	href	end	2	63
+tests/rules/unicorn/prefer-url-href/vue/cases.vue:7:14	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	end	7	20
+tests/rules/unicorn/prefer-url-href/vue/cases.vue:7:28	unicorn/prefer-url-href	prefer-url-href	Prefer `URL#href` over stringifying a `URL`.	fix	192	230	new URL('https://example.com').href	end	7	34

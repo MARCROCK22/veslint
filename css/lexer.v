@@ -204,6 +204,12 @@ fn lookup(table map[string]string, name string) string {
 	return if basename != '' && table[basename] != '' { basename } else { '' }
 }
 
+// is_property: css-tree knows a property of exactly this name.
+pub fn is_property(name string) bool {
+	return name != '' && (css_table_properties.starts_with(name + '\t')
+		|| css_table_properties.contains('\n' + name + '\t'))
+}
+
 // property_name is the name of the known property that a name stands for, or an empty text.
 pub fn (l &Lexer) property_name(property string) string {
 	name := property[property_hack(property).len..]

@@ -134,6 +134,9 @@ fn (mut c Checker) lint_strict_void_return(root C.vt_node, abs_path string, mut 
 				}
 			}
 			'object' {
+				if is_import_attributes(node) {
+					continue
+				}
 				for property in named_children(node) {
 					match node_kind(property) {
 						'pair' {

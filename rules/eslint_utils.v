@@ -330,6 +330,12 @@ fn (c &Checker) es_declaration_position(n C.vt_node) Ident {
 	return c.position_range(node_start(n), end)
 }
 
+// is_import_attributes: an `object` that is the `{ type: 'json' }` of an import or an export, a list of
+// ImportAttribute nodes in ESTree and not an ObjectExpression.
+fn is_import_attributes(object C.vt_node) bool {
+	return node_kind(node_parent(object) or { return false }) == 'import_attribute'
+}
+
 // es_text ports sourceCode.getText(node): the text of the node without a trailing comment.
 fn (c &Checker) es_text(n C.vt_node) string {
 	return c.src[node_start(n)..c.es_end(n)]
