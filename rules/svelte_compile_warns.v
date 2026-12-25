@@ -6,7 +6,7 @@ import svelte_compiler
 // Port of eslint-plugin-svelte 3.24.1's shared/svelte-compile-warns (index.ts, ignore-comment.ts,
 // extract-leading-comments.ts): the Svelte compiler's warnings for the file, with the
 // svelte-ignore comments applied as eslint-plugin-svelte applies them, for svelte/valid-compile
-// and svelte/no-unused-svelte-ignore. The compiler is svelte_compiler (a port of Svelte 5.56.0's
+// and svelte/no-unused-svelte-ignore. The compiler is svelte_compiler (a port of Svelte 5.63.0's
 // analysis): no JavaScript engine runs.
 //
 // What eslint-plugin-svelte compiles is the file with the svelte-ignore comments that name codes
@@ -15,7 +15,8 @@ import svelte_compiler
 // ported), and every <script> transpiled by TypeScript (the parser services have a program):
 // svelte_compiler reads TypeScript as the transpiled JavaScript would read for the warnings
 // (svelte_compiler.Options.transpiled), and positions in a script map back to themselves.
-// svelte.config.js is not read (no onwarn, warningFilter, compilerOptions.runes).
+// Of svelte.config.js, compilerOptions.runes and compilerOptions.experimental.async are read
+// (svelte_config.v), not onwarn nor warningFilter.
 
 // SvcIgnoreItem is an IgnoreItem: a code of a svelte-ignore comment (`missing` for a comment
 // without one), its range (bytes) and its comment (token).

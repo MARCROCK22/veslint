@@ -2,9 +2,9 @@ module rules
 
 import json2
 import time
-import treesitter { node_field, node_kind, node_parent }
+import treesitter { node_field, node_kind, node_parent, node_start }
 
-// Port of the `no-sequences` rule of ESLint 10.15.0, with its option.
+// Port of the `no-sequences` rule of ESLint 10.17.0, with its option.
 
 const nseq_messages = {
 	'unexpectedCommaExpression': 'Unexpected use of comma operator.'
@@ -20,10 +20,20 @@ fn (mut c Checker) lint_no_sequences(root C.vt_node, abs_path string, mut stats 
 	sw := time.new_stopwatch()
 	allow_parentheses := nseq_allow_parentheses(c.rule_options(no_sequences))!
 	mut findings := []Finding{}
+	mut bindings := []int{}
+	if c.is_svelte() {
+		if t := c.es_tree(root, abs_path) {
+			bindings = c.svelte.function_bindings.map(t.nodes[it].start)
+		}
+	}
 	for node in c.nodes_of_kinds(root, ['sequence_expression'], []) {
 		// The SequenceExpression is the outermost of the commas tree-sitter nests.
 		direct := node_parent(node) or { continue }
 		if node_kind(direct) == 'sequence_expression' {
+			continue
+		}
+		if node_start(node) in bindings {
+			// The functions of a `bind:` directive (a SvelteFunctionBindingsExpression).
 			continue
 		}
 		stats.checked++

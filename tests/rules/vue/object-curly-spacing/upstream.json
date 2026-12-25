@@ -1,4 +1,4 @@
-{"rule": "vue/object-curly-spacing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/object-curly-spacing.test.ts"],
+{"rule": "vue/object-curly-spacing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/object-curly-spacing.test.ts"],
 "messages": {"requireSpaceBefore":"A space is required before '{{token}}'.","requireSpaceAfter":"A space is required after '{{token}}'.","unexpectedSpaceBefore":"There should be no space before '{{token}}'.","unexpectedSpaceAfter":"There should be no space after '{{token}}'.","requiredSpaceInEmptyObject":"A space is required in empty '{{node}}'.","unexpectedSpaceInEmptyObject":"There should be no space in empty '{{node}}'."},
 "cases": [
 {"id":"object-curly-spacing/v0","kind":"valid","code":"<template><div :attr=\"{a: 1}\" /></template>","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

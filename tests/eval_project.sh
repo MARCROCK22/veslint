@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Evaluation of veslint on the sources of a real project (pinned commit): the ported rules with their
-# default options, against typescript-eslint 8.72.2 (and @slipher/eslint-plugin 1.1.0 for the
-# `seyfert/*` rules) run by ESLint 10.15.0, both through the same eslint.config, message by message.
+# default options, against typescript-eslint 8.77.0 (and @slipher/eslint-plugin 1.1.0 for the
+# `seyfert/*` rules) run by ESLint 10.17.0, both through the same eslint.config, message by message.
 # Everything stays in build/eval/. It is not part of `make test`.
 #
 #   tests/eval_project.sh zod               # a library with heavy types (.ts)
@@ -188,7 +188,8 @@ CFG
 python3 -I - "$OUT/$NAME.rules.json" tests/rules << 'PY'
 import json, os, sys
 # The directory of a rule is the one with an expected.txt, and its path is the rule's id.
-rules = sorted(os.path.relpath(d, sys.argv[2]) for d, _, files in os.walk(sys.argv[2]) if 'expected.txt' in files)
+rules = sorted(os.path.relpath(d, sys.argv[2]) for d, _, files in os.walk(sys.argv[2]) if 'expected.txt' in files
+               and not os.path.relpath(d, sys.argv[2]).startswith('css/'))
 json.dump({"rules": {rule: "error" for rule in rules}}, open(sys.argv[1], "w"))
 print(f"rules: {len(rules)}")
 PY

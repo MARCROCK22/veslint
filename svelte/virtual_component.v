@@ -16,14 +16,7 @@ fn (mut x Virt) component_default_export(c &Conv) {
 		range_start = x.doc.utf16(inst.content_start)
 		range_end = x.doc.utf16(inst.content_end)
 	}
-	mut statements := []int{}
-	if range_start >= 0 {
-		for st in x.list(x.es.root, .body) {
-			if range_start <= x.s(st) && x.e(st) <= range_end {
-				statements << st
-			}
-		}
-	}
+	statements := x.instance_statements(c)
 	mut names := []string{}
 	mut code := '\n'
 	mut props_type := ''
@@ -71,19 +64,70 @@ fn (mut x Virt) component_default_export(c &Conv) {
 	} else {
 		'{ [key: string]: any }'
 	}
+	mut method := ''
+	mut alias_params := ''
+	mut instance_props := props_type
+	if generics := c.instance_generics {
+		// At the top level the generics are placeholder aliases: the types of the script are copied
+		// into a generic function, where they see its type parameters.
+		scope_name := x.v.unique_id('genericPropsScope')
+		mut declarations := ''
+		for st in statements {
+			n := if x.typ(st) == .export_named_declaration { x.node(st, .declaration) } else { st }
+			if n >= 0 && x.typ(n) in [.ts_interface_declaration, .ts_type_alias_declaration] {
+				declarations += '${x.text(n)};'
+			}
+		}
+		code += 'function ${scope_name}<${generics.text}>() {${declarations}return null as any as ${props_type};}'
+		instance_props = 'ReturnType<typeof ${scope_name}<${generics.params.map(it.name).join(', ')}>>'
+		method = '{ ${generic_props_key}<${generics.text}>(props: Partial<${instance_props}>): ${instance_props} }'
+		mut params := []string{}
+		for param in generics.params {
+			mut default_type := param.default_
+			if default_type == '' && param.reads_later {
+				default_type = 'any'
+			} else if default_type == '' {
+				default_type = x.v.unique_id('generic${param.name}')
+				code += 'type ${default_type} = ${param.name};'
+			}
+			constraint := if param.constraint == '' { '' } else { ' extends ${param.constraint}' }
+			params << '${param.name}${constraint} = ${default_type}'
+		}
+		alias_params = '<${params.join(', ')}>'
+	}
 	name := x.v.unique_id('svelteComponent')
 	exports := x.instance_exports_type(statements)
-	value_type := if exports == '' {
+	mut value_type := if exports == '' {
 		"import('svelte').Component<${props_type}>"
 	} else {
 		"import('svelte').Component<${props_type}, ${exports}>"
 	}
-	mut type_type := "import('svelte').SvelteComponent<${props_type}, ${events}, ${slots}>"
+	if method != '' {
+		value_type += ' & ${method}'
+	}
+	mut type_type := "import('svelte').SvelteComponent<${instance_props}, ${events}, ${slots}>"
 	if exports != '' {
 		type_type += ' & ${exports}'
 	}
-	code += 'declare const ${name}: ${value_type};type ${name} = ${type_type};export { ${name} as default };'
+	code += 'declare const ${name}: ${value_type};type ${name}${alias_params} = ${type_type};export { ${name} as default };'
 	x.v.append_virtual(code)
+}
+
+// instance_statements is getInstanceStatements: the top-level statements of the instance script.
+fn (x &Virt) instance_statements(c &Conv) []int {
+	mut out := []int{}
+	if c.ca.instance < 0 {
+		return out
+	}
+	inst := c.ca.nodes[c.ca.instance]
+	start := x.doc.utf16(inst.content_start)
+	end := x.doc.utf16(inst.content_end)
+	for st in x.list(x.es.root, .body) {
+		if start <= x.s(st) && x.e(st) <= end {
+			out << st
+		}
+	}
+	return out
 }
 
 fn (x &Virt) export_name(n int) string {

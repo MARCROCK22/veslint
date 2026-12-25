@@ -1,4 +1,4 @@
-{"rule": "marcrock/prefer-at", "upstream": "@marcrock22/eslintcf 0.0.1 (MARCROCK22/eslintcf 0c25278)", "files": ["src/rules/__test__/preferAt.test.ts"],
+{"rule": "marcrock/prefer-at", "upstream": "@marcrock22/eslintcf v0.0.3", "files": ["src/rules/__test__/preferAt.test.ts"],
 "messages": {"negativeIndex":"Prefer `.at(…)` over `[….length - index]`.","index":"Prefer `.at(…)` over index access.","stringCharAtNegative":"Prefer `String#at(…)` over `String#charAt(….length - index)`.","stringCharAt":"Prefer `String#at(…)` over `String#charAt(…)`.","slice":"Prefer `.at(…)` over the first element from `.slice(…)`.","splitIndexAccess":"Prefer `[0]` over `.at(0)`: `String#split(…)` with a non-empty separator always has a first element, so `[0]` is `string`, not `string | undefined`.","getLastFunction":"Prefer `.at(-1)` over `{{description}}(…)` to get the last element.","useAt":"Use `.at(…)`."},
 "cases": [
 {"id":"prefer-at/v0","kind":"valid","code":"array.at(-1)","file":"default-project.ts","tsconfig":"tsconfig.json","via":"default","projectService":{"allowDefaultProject":["*.ts*"]}},

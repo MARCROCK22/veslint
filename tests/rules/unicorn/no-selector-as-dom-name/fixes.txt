@@ -1,0 +1,47 @@
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:6:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	122	123		end	6	27
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:7:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	151	152		end	7	27
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:7:29	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	157	158		end	7	33
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:8:26	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	194	195		end	8	30
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:8:45	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	213	214		end	8	49
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:9:28	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	247	248		end	9	32
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:10:26	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	279	280		end	10	30
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:11:27	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	327	328		end	11	31
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:11:33	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	333	334		end	11	37
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:12:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	362	363		end	12	27
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:13:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	391	392		end	13	27
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:14:24	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	431	432		end	14	28
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:15:24	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	462	463		end	15	28
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:16:24	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	492	493		end	16	28
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:17:25	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	523	524		end	17	29
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:18:31	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	560	561		end	18	35
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:19:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	597	598		end	19	33
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:20:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	632	633		end	20	30
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:21:25	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	666	667		end	21	29
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:22:25	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	697	698		end	22	35
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:23:33	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	742	743		end	23	37
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:24:32	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	780	781		end	24	36
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:27:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	27	27
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:28:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	28	29
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:29:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	29	29
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:30:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	30	26
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:31:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	31	27
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:32:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	32	27
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:33:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	33	32
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:34:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	34	34
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:35:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	35	34
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:36:23	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	36	40
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:37:25	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	37	29
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:38:33	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	38	37
+tests/rules/unicorn/no-selector-as-dom-name/cases.ts:39:33	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	39	40
+tests/rules/unicorn/no-selector-as-dom-name/svelte/cases.svelte:2:31	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	57	58		end	2	35
+tests/rules/unicorn/no-selector-as-dom-name/svelte/cases.svelte:7:28	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	169	170		end	7	38
+tests/rules/unicorn/no-selector-as-dom-name/svelte/cases.svelte:8:41	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	222	223		end	8	45
+tests/rules/unicorn/no-selector-as-dom-name/svelte/cases.svelte:10:46	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	284	285		end	10	50
+tests/rules/unicorn/no-selector-as-dom-name/svelte/cases.svelte:10:52	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	end	10	56
+tests/rules/unicorn/no-selector-as-dom-name/svelte/cases.svelte:11:51	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	358	359		end	11	55
+tests/rules/unicorn/no-selector-as-dom-name/svelte/cases.svelte:12:33	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	411	412		end	12	37
+tests/rules/unicorn/no-selector-as-dom-name/svelte/cases.svelte:13:50	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	467	468		end	13	54
+tests/rules/unicorn/no-selector-as-dom-name/svelte/cases.svelte:14:36	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	509	510		end	14	46
+tests/rules/unicorn/no-selector-as-dom-name/vue/cases.vue:2:29	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	48	49		end	2	33
+tests/rules/unicorn/no-selector-as-dom-name/vue/cases.vue:7:26	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	160	161		end	7	36
+tests/rules/unicorn/no-selector-as-dom-name/vue/cases.vue:8:39	unicorn/no-selector-as-dom-name	no-selector-as-dom-name	Do not use selector syntax in DOM names.	fix	211	212		end	8	43

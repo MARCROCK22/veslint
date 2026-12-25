@@ -5,85 +5,23 @@ import json2
 import math
 import time
 
-// Port of the `unicorn/no-useless-undefined` rule of eslint-plugin-unicorn 79.0.0, with its
-// options, fixes and suggestions. Its check of call arguments (`checkArguments`) only runs for files
-// that are not TypeScript (`isTypeScriptFile(context.physicalFilename)` ends the rule before it):
-// of the files veslint lints, the .vue files.
+// Port of the `unicorn/no-useless-undefined` rule of eslint-plugin-unicorn 81.0.2, with its fixes and
+// suggestions. Its checks of the arguments of calls (`checkArguments`), of the bodies of arrow
+// functions (`checkArrowFunctionBody`) and of initializers are only for untyped JavaScript
+// (`isTypedSource`), which veslint does not lint: a TypeScript file, or a .vue or .svelte file whose
+// script typescript-eslint parses.
 
 const unuu_messages = {
 	'no-useless-undefined':            'Do not use useless `undefined`.'
 	'no-useless-undefined/suggestion': 'Use the indexed access directly.'
 }
 
-// unuu_options gives checkArguments and checkArrowFunctionBody.
-fn unuu_options(options []json2.Any) !(bool, bool) {
+// unuu_options checks the options, which only change what is reported in untyped JavaScript.
+fn unuu_options(options []json2.Any) ! {
 	o := option_object(unicorn_no_useless_undefined, options, ['checkArguments',
 		'checkArrowFunctionBody'])!
-	return o.bool_value('checkArguments')!, o.bool_value('checkArrowFunctionBody')!
-}
-
-// unuu_compare_function_names are compareFunctionNames, and unuu_methods_with_undefined_argument
-// methodsWithUndefinedArgument: a trailing `undefined` is not the same as no argument for them.
-const unuu_compare_function_names = ['is', 'equal', 'notEqual', 'strictEqual', 'notStrictEqual',
-	'propertyVal', 'notPropertyVal', 'not', 'include', 'property', 'toBe', 'toHaveBeenCalledWith',
-	'toContain', 'toContainEqual', 'toEqual', 'same', 'notSame', 'strictSame', 'strictNotSame']
-const unuu_methods_with_undefined_argument = ['push', 'unshift', 'includes', 'concat', 'splice',
-	'toSpliced', 'lastIndexOf', 'reduce', 'reduceRight', 'String', 'fromCharCode', 'fromCodePoint',
-	'Number', 'max', 'min', 'hypot', 'Array', 'of', 'from', 'structuredClone', 'add', 'has', 'delete',
-	'set', 'createContext', 'useRef', 'ref']
-
-// unuu_should_ignore ports shouldIgnore: the callee's name (an identifier, or the property of a
-// non-computed member) is one of those, or `set` followed by a capital letter (`setState`).
-fn unuu_should_ignore(t &estree.EsTree, callee int) bool {
-	name := match t.typ(callee) {
-		.identifier {
-			t.string_of(callee, .name) or { '' }
-		}
-		.member_expression {
-			property := t.node(callee, .property) or { return false }
-			if (t.flag(callee, .computed) or { false }) || t.typ(property) != .identifier {
-				''
-			} else {
-				t.string_of(property, .name) or { '' }
-			}
-		}
-		else {
-			''
-		}
-	}
-	return name in unuu_compare_function_names || name in unuu_methods_with_undefined_argument
-		|| (name.len > 3 && name.starts_with('set') && name[3] >= `A` && name[3] <= `Z`)
-}
-
-// unuu_call ports the CallExpression listener of checkArguments: a trailing `undefined` argument.
-fn (mut c Checker) unuu_call(t &estree.EsTree, tokens &SourceTokens, node int) ![]Finding {
-	arguments := t.list(node, .arguments) or { return [] }
-	if arguments.len == 0 {
-		return []
-	}
-	last := arguments.last()
-	callee := t.node(node, .callee) or { return [] }
-	if !un_is_undefined(t, last) || unuu_should_ignore(t, callee) {
-		return []
-	}
-	// Function#bind(): only its `this` argument.
-	if !(t.flag(node, .optional) or { false }) && t.typ(callee) == .member_expression
-		&& !(t.flag(callee, .computed) or { false }) && arguments.len != 1 {
-		property := t.node(callee, .property) or { return [] }
-		if t.typ(property) == .identifier && (t.string_of(property, .name) or { '' }) == 'bind' {
-			return []
-		}
-	}
-	finding := Finding{
-		stmt:       c.es_tree_position(t, last)
-		message_id: 'no-useless-undefined'
-	}
-	removal := c.unb_argument_removal_range(t, tokens, last) or { return [finding] }
-	if un_has_comment_in_range(tokens, removal.start, removal.end) {
-		return [finding]
-	}
-	fix := c.unb_remove_argument(t, tokens, last) or { return [finding] }
-	return [c.with_fixes(finding, [fix])!]
+	o.bool_value('checkArguments')!
+	o.bool_value('checkArrowFunctionBody')!
 }
 
 // UnuuIndex is the result of getIndexAccess: the index without a positive constant subtracted from
@@ -154,18 +92,14 @@ fn unuu_is_safe_integer(value ?f64) bool {
 
 fn (mut c Checker) lint_unicorn_no_useless_undefined(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	sw := time.new_stopwatch()
-	check_arguments, check_arrow_function_body := unuu_options(c.rule_options(unicorn_no_useless_undefined))!
+	unuu_options(c.rule_options(unicorn_no_useless_undefined))!
 	mut findings := []Finding{}
 	t := c.es_tree(root, abs_path) or { return findings }
 	tokens := c.un_tokens(t)
-	calls := check_arguments && !c.is_typescript_file()
 	for node in 0 .. t.nodes.len {
 		f := match t.typ(node) {
-			.identifier { c.unuu_identifier(t, tokens, node, check_arrow_function_body)! }
-			.conditional_expression { c.unuu_conditional(t, tokens, node)! }
-			.call_expression {
-				if calls { c.unuu_call(t, tokens, node)! } else { continue }
-			}
+			.identifier { c.unuu_identifier(root, t, tokens, node)! }
+			.conditional_expression { c.unuu_conditional(root, t, tokens, node)! }
 			else { continue }
 		}
 		stats.checked++
@@ -175,124 +109,52 @@ fn (mut c Checker) lint_unicorn_no_useless_undefined(root C.vt_node, abs_path st
 	return findings
 }
 
-// unuu_function ports getFunction(sourceCode.getScope(node)): the block of the closest function
-// scope around the node, that is the closest function around it (a `return`, a `yield` and the
-// body of an arrow function are never directly in a class field or a static block).
-fn unuu_function(t &estree.EsTree, node int) int {
-	for n := t.nodes[node].parent; n >= 0; n = t.nodes[n].parent {
-		if t.typ(n) in [.function_declaration, .function_expression, .arrow_function_expression] {
-			return n
-		}
-	}
-	return -1
+// unuu_is_global_undefined ports isGlobalUndefined.
+fn (mut c Checker) unuu_is_global_undefined(root C.vt_node, t &estree.EsTree, node int) bool {
+	return un_is_undefined(t, node) && c.unb_is_global_identifier(root, t, node)
 }
 
-// unuu_return_type_kind is functionNode.returnType?.typeAnnotation?.type; none without one.
-fn unuu_return_type(t &estree.EsTree, function int) ?estree.NodeType {
+// unuu_keep_return ports shouldKeepReturnUndefined in a typed source: only a function with the
+// return type `undefined` or `void` can lose it. Removing `undefined` can change an inferred return
+// type to `void`, and a getter must return a value.
+fn unuu_keep_return(t &estree.EsTree, statement int) bool {
+	mut function := t.nodes[statement].parent
+	for function >= 0 && !unb_is_function(t, function) {
+		function = t.nodes[function].parent
+	}
 	if function < 0 {
-		return none
+		return true
 	}
-	return_type := t.node(function, .return_type)?
-	return t.typ(t.node(return_type, .type_annotation)?)
+	parent := t.nodes[function].parent
+	if parent >= 0 && (t.string_of(parent, .kind) or { '' }) == 'get' {
+		return true
+	}
+	return_type := t.node(function, .return_type) or { return true }
+	annotation := t.node(return_type, .type_annotation) or { return true }
+	return t.typ(annotation) !in [.ts_undefined_keyword, .ts_void_keyword]
 }
 
-fn (mut c Checker) unuu_identifier(t &estree.EsTree, tokens &SourceTokens, node int, check_arrow_function_body bool) ![]Finding {
-	if !un_is_undefined(t, node) {
-		return []
-	}
+// unuu_identifier is the Identifier listener: `return undefined` and `yield undefined`.
+fn (mut c Checker) unuu_identifier(root C.vt_node, t &estree.EsTree, tokens &SourceTokens, node int) ![]Finding {
 	parent := t.nodes[node].parent
-	if parent < 0 {
+	if parent < 0 || t.typ(parent) !in [.return_statement, .yield_expression]
+		|| (t.node(parent, .argument) or { -1 }) != node
+		|| !c.unuu_is_global_undefined(root, t, node) {
 		return []
 	}
-	finding := Finding{
-		stmt:       c.es_tree_position(t, node)
-		message_id: 'no-useless-undefined'
-	}
-	match t.typ(parent) {
-		.return_statement {
-			// `return undefined`
-			if t.node(parent, .argument) or { -1 } != node {
-				return []
-			}
-			function := unuu_function(t, node)
-			if function >= 0 && t.node(function, .return_type) != none {
-				typ := unuu_return_type(t, function) or { estree.NodeType.program }
-				if typ !in [.ts_undefined_keyword, .ts_void_keyword] {
-					return []
-				}
-			}
-			return [c.with_fixes(finding, c.un_replace_node_and_spaces_before(t, tokens, node,
-				''))!]
-		}
-		.yield_expression {
-			// `yield undefined`
-			if t.flag(parent, .delegate) or { false } || t.node(parent, .argument) or { -1 } != node {
-				return []
-			}
-			return [c.with_fixes(finding, c.un_replace_node_and_spaces_before(t, tokens, node,
-				''))!]
-		}
-		.arrow_function_expression {
-			// `() => undefined`
-			if !check_arrow_function_body || t.node(parent, .body) or { -1 } != node {
-				return []
-			}
-			function := unuu_function(t, node)
-			if function >= 0 && t.node(function, .return_type) != none {
-				return []
-			}
-			return [c.with_fixes(finding, c.un_replace_node_and_spaces_before(t, tokens, node,
-				' {}'))!]
-		}
-		.variable_declarator {
-			// `let foo = undefined`; a `var` initializer can reset an existing binding.
-			if t.node(parent, .init) or { -1 } != node {
-				return []
-			}
-			declaration := t.nodes[parent].parent
-			if declaration < 0 || (t.string_of(declaration, .kind) or { '' }) != 'let' {
-				return []
-			}
-			id := t.node(parent, .id) or { return [] }
-			if t.typ(id) != .identifier {
-				return []
-			}
-			start := t.nodes[id].end
-			_, end := c.un_parenthesized_range(t, tokens, node)
-			// A comment in the removed range would go: no fix.
-			if un_has_comment_in_range(tokens, start, end) {
-				return [finding]
-			}
-			return [c.with_fixes(finding, [fix_remove_range(start, end)])!]
-		}
-		.assignment_pattern {
-			// `const {foo = undefined} = {}`
-			if t.node(parent, .right) or { -1 } != node {
-				return []
-			}
-			left := t.node(parent, .left) or { return [] }
-			start := t.nodes[left].end
-			_, end := c.un_parenthesized_range(t, tokens, node)
-			if un_has_comment_in_range(tokens, start, end) {
-				return [finding]
-			}
-			mut fixes := [fix_remove_range(start, end)]
-			grand := t.nodes[parent].parent
-			if (t.node(left, .type_annotation) != none || c.is_typescript_file())
-				&& !(t.flag(left, .optional) or { false }) && unb_is_function(t, grand)
-				&& parent in (t.list(grand, .params) or { []int{} }) {
-				if annotation := t.node(left, .type_annotation) {
-					fixes << fix_insert_at(t.nodes[annotation].start, '?')
-				} else {
-					fixes << fix_insert_at(t.nodes[left].end, '?')
-				}
-			}
-			return [c.with_fixes(finding, fixes)!]
-		}
-		else {
+	if t.typ(parent) == .return_statement {
+		if unuu_keep_return(t, parent) {
 			return []
 		}
+	} else if t.flag(parent, .delegate) or { false } {
+		return []
 	}
+	return [
+		c.with_fixes(Finding{
+			stmt:       c.es_tree_position(t, node)
+			message_id: 'no-useless-undefined'
+		}, c.un_replace_node_and_spaces_before(t, tokens, node, ''))!,
+	]
 }
 
 // unuu_contains_optional_chain ports containsOptionalChain of utils/comparison.js: a `?.` anywhere
@@ -444,12 +306,12 @@ fn unuu_is_reference_context(t &estree.EsTree, node int) bool {
 	}
 }
 
-fn (mut c Checker) unuu_conditional(t &estree.EsTree, tokens &SourceTokens, node int) ![]Finding {
+fn (mut c Checker) unuu_conditional(root C.vt_node, t &estree.EsTree, tokens &SourceTokens, node int) ![]Finding {
 	consequent := t.node(node, .consequent) or { return [] }
 	alternate := t.node(node, .alternate) or { return [] }
 	test := t.node(node, .test) or { return [] }
-	is_consequent_undefined := un_is_undefined(t, consequent)
-	if is_consequent_undefined == un_is_undefined(t, alternate) {
+	is_consequent_undefined := c.unuu_is_global_undefined(root, t, consequent)
+	if is_consequent_undefined == c.unuu_is_global_undefined(root, t, alternate) {
 		return []
 	}
 	indexed_access_node := if is_consequent_undefined { alternate } else { consequent }

@@ -36,3 +36,6 @@ tests/rules/vue/attribute-hyphenation/options-97252a20/cases.vue:19:21	vue/attri
 tests/rules/vue/attribute-hyphenation/options-bd611955/cases.vue:2:43	vue/attribute-hyphenation	cannotBeHyphenated	Attribute ':second-prop' can't be hyphenated.
 tests/rules/vue/attribute-hyphenation/options-c1fd4126/cases.vue:2:21	vue/attribute-hyphenation	mustBeHyphenated	Attribute 'v-bind:myProp' must be hyphenated.
 tests/rules/vue/attribute-hyphenation/options-e7549cbc/cases.vue:3:17	vue/attribute-hyphenation	cannotBeHyphenated	Attribute 'my-prop' can't be hyphenated.
+tests/rules/vue/attribute-hyphenation/v10-14/cases.vue:6:13	vue/attribute-hyphenation	mustBeHyphenated	Attribute ':innerHtml.camel' must be hyphenated.
+tests/rules/vue/attribute-hyphenation/v10-14/cases.vue:8:13	vue/attribute-hyphenation	mustBeHyphenated	Attribute 'v-model:innerHtml.trim' must be hyphenated.
+tests/rules/vue/attribute-hyphenation/v10-14/cases.vue:9:13	vue/attribute-hyphenation	mustBeHyphenated	Attribute ':innerHtml' must be hyphenated.

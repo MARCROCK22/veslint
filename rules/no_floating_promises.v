@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse }
 import treesitter { first_named_child, has_child_kind, named_children, node_end, node_field, node_kind, node_start, nodes_of_kind, position_of }
 
-// Port of the `no-floating-promises` rule of typescript-eslint 8.72.2, with all its options and its
+// Port of the `no-floating-promises` rule of typescript-eslint 8.77.0, with all its options and its
 // `floatingFixVoid` and `floatingFixAwait` suggestions.
 // Limits of the port: internals.md, "Rules" section.
 

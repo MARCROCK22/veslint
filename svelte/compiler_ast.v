@@ -1,7 +1,7 @@
 module svelte
 
-// The AST the Svelte 5.56.0 compiler's parser builds (`parse(code, {modern: true})`), as far as
-// svelte-eslint-parser 1.10.1 reads it, in an arena: CAst.nodes are the template nodes,
+// The AST the Svelte 5.63.0 compiler's parser builds (`parse(code, {modern: true})`), as far as
+// svelte-eslint-parser 1.13.0 reads it, in an arena: CAst.nodes are the template nodes,
 // attributes and directives, CAst.exprs the JavaScript expressions and patterns (only their
 // extent, kind and comments: svelte-eslint-parser re-parses their text with the script
 // parser). Offsets are bytes of the template code (the file with the contents of <script> and
@@ -209,6 +209,8 @@ pub mut:
 	// warnings: the warnings of the parse phase (element_implicitly_closed,
 	// svelte_element_invalid_this, script_unknown_attribute), in the order they are emitted.
 	warnings []CWarning
+	// snippet_error: the error at the type parameters of a snippet of a component without `lang="ts"`.
+	snippet_error ?CompileError
 }
 
 // CWarning is a warning of the compiler's parser: its code, range and message arguments.
@@ -235,6 +237,35 @@ fn (mut a CAst) add_expr(e CExpr) int {
 	return a.exprs.len - 1
 }
 
+// starts_in is hasTemplateNodeIn: a node of the template, or a top-level block, starts strictly inside
+// one of the ranges (sorted, without overlaps).
+fn (a &CAst) starts_in(ranges [][2]int) bool {
+	inside := fn [ranges] (at int) bool {
+		return ranges.any(it[0] < at && at < it[1])
+	}
+	for block in [a.instance, a.module, a.css, a.options] {
+		if block >= 0 && inside(a.nodes[block].start) {
+			return true
+		}
+	}
+	mut fragments := [a.fragment]
+	for fragments.len > 0 {
+		f := fragments.pop()
+		if f < 0 {
+			continue
+		}
+		for n in a.fragments[f] {
+			node := a.nodes[n]
+			if inside(node.start) {
+				return true
+			}
+			fragments << [node.fragment, node.consequent, node.alternate, node.body, node.fallback,
+				node.pending, node.then, node.catch_]
+		}
+	}
+	return false
+}
+
 // CompileError is a parse error of the compiler: `code`, `message` (ending with
 // `\nhttps://svelte.dev/e/<code>`) and the start of its position (a byte offset).
 pub struct CompileError {
@@ -250,6 +281,10 @@ pub fn (e CompileError) msg() string {
 }
 
 fn compile_error(code string, message string, pos int) IError {
+	return IError(new_compile_error(code, message, pos))
+}
+
+fn new_compile_error(code string, message string, pos int) CompileError {
 	return CompileError{
 		code:    code
 		message: '${message}\nhttps://svelte.dev/e/${code}'

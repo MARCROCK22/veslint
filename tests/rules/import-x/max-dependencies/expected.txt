@@ -1,3 +1,4 @@
 tests/rules/import-x/max-dependencies/cases.ts:14:24	import-x/max-dependencies	max	Maximum number of dependencies (10) exceeded.
-tests/rules/import-x/max-dependencies/ignore-type-imports/cases.ts:5:19	import-x/max-dependencies	max	Maximum number of dependencies (1) exceeded.
+tests/rules/import-x/max-dependencies/ignore-type-imports/cases.ts:8:27	import-x/max-dependencies	max	Maximum number of dependencies (1) exceeded.
 tests/rules/import-x/max-dependencies/max/cases.ts:3:56	import-x/max-dependencies	max	Maximum number of dependencies (1) exceeded.
+tests/rules/import-x/max-dependencies/negative/cases.ts:1:1	import-x/max-dependencies	max	Maximum number of dependencies (-1) exceeded.

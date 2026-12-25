@@ -5,7 +5,7 @@ import time
 import tsgo { TypeResponse, handle_kind }
 import treesitter { named_children, node_kind, node_parent, nodes_of_kind, position_of }
 
-// Port of the `no-misused-spread` rule of typescript-eslint 8.72.2, with its `allow` option (bare
+// Port of the `no-misused-spread` rule of typescript-eslint 8.77.0, with its `allow` option (bare
 // names and `from: "lib"` specifiers) and its `addAwait` and `replaceMapSpreadInObject` suggestions.
 
 const nms_messages = {
@@ -21,7 +21,7 @@ const nms_messages = {
 	'replaceMapSpreadInObject':         'Replace map spread in object with `Object.fromEntries()`'
 }
 
-// ObjectFlags.InstantiationExpressionType of TypeScript 7.1.0-beta.
+// ObjectFlags.InstantiationExpressionType of TypeScript 7.1.2.
 const nms_instantiation_expression_type = u32(16777216)
 
 // The global symbols of isBuiltinSymbolLike(…, ['Map', 'ReadonlyMap', 'WeakMap']) (isMap).

@@ -1,4 +1,4 @@
-{"rule": "vue/no-potential-component-option-typo", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/no-potential-component-option-typo.test.ts"],
+{"rule": "vue/no-potential-component-option-typo", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/no-potential-component-option-typo.test.ts"],
 "messages": {"potentialTypo":"'{{name}}' may be a typo, which is similar to option [{{option}}]."},
 "cases": [
 {"id":"no-potential-component-option-typo/v0","kind":"valid","code":"\n      <script>\n      export default {\n        dat: {},\n        method: {}\n      }\n      </script>\n      ","options":[{"presets":[]}],"filename":"test.vue","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":true,"script":"js"},

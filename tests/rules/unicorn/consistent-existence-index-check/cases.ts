@@ -47,3 +47,16 @@ pi < 0 < 1
 foo()
 pi < 0 as boolean
 pi < 0 satisfies boolean;
+
+// 81.0.2: a method that may not give a number is left alone; the one of a string literal is not.
+function existence81(use: (value: unknown) => void, collection: { findIndex(callback: () => boolean): number | undefined }) {
+	const position = collection.findIndex(() => true);
+	if (position >= 0) use(position);
+	const own = { indexOf(_key: string) { return undefined; } };
+	const missing = own.indexOf('key');
+	if (missing! >= 0) use(missing);
+	const letter = 'unicorn'.indexOf('c');
+	if (letter >= 0) use(letter);
+	const list = [1, 2].findLastIndex(value => value > 1);
+	return list < 0;
+}

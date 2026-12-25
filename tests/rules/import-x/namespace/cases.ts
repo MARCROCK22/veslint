@@ -51,3 +51,7 @@ let typed: ns.Missing | typeof ns.missing | typeNs.Missing;
 console.log(v1, m1, inner, m2, last, m3, computed, text, rest, withDefault, wrapped, first, fromDeep, plain);
 console.log(shadowed, hoisted, A, D, typed!);
 export { B, C };
+// A default wraps the pattern, and a computed key reads what nobody knows (4.20.4).
+const { deep: { inner: inner2, missing: m4 } = {} as any, deep: { deeper: { missing: m5 } = {} as any } } = ns;
+const { [value]: byValue, deep: { ['inner']: byText, [`inner`]: byTemplate } } = ns;
+console.log(inner2, m4, m5, byValue, byText, byTemplate, ns.deep.deeper[value], ns.deep['deeper'].last);

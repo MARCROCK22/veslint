@@ -1,6 +1,6 @@
 module vue
 
-// Unit tests of the corners of vue-eslint-parser 10.4.2 that .claude/vue-parser-spec.md flags.
+// Unit tests of the corners of vue-eslint-parser 10.5.1 that .claude/vue-parser-spec.md flags.
 // tools/vue_parse_diff.mjs compares the whole output with the real parser; these pin the
 // behaviours one by one.
 

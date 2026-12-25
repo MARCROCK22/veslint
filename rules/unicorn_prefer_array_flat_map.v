@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-array-flat-map` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-array-flat-map` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its fixes and suggestions.
 
 const upafm_messages = {
@@ -96,8 +96,7 @@ fn (mut c Checker) upafm_filter_flat_map(t &estree.EsTree, tokens &SourceTokens,
 	}
 	array_text := c.unb_member_object_text(t, tokens, array, node)
 	predicate := c.upafm_conditional_test_text(t, tokens, t.node(filter_callback, .body)?)
-	text := '${array_text}.flatMap(${c.un_text(t, filter_parameter)} => ${predicate} ? ${c.un_text(t,
-		body)} : [])'
+	text := '${array_text}.flatMap(${c.un_text(t, filter_parameter)} => ${predicate} ? ${c.un_text(t, body)} : [])'
 	property := t.node(callee, .property)?
 	mut finding := Finding{
 		stmt:       c.es_tree_position(t, property)
@@ -137,7 +136,11 @@ fn (mut c Checker) lint_unicorn_prefer_array_flat_map(root C.vt_node, abs_path s
 			findings << finding
 			continue
 		}
-		if !un_is_method_call(t, node, methods: ['flat'], optional_call: false, optional_member: false) {
+		if !un_is_method_call(t, node,
+			methods:         ['flat']
+			optional_call:   false
+			optional_member: false
+		) {
 			continue
 		}
 		arguments := t.list(node, .arguments) or { []int{} }
@@ -172,7 +175,11 @@ fn (mut c Checker) lint_unicorn_prefer_array_flat_map(root C.vt_node, abs_path s
 			// `flatMap()` flattens each result at once while `.map().flat()` waits for every
 			// callback, so a callback with side effects only gets a suggestion.
 			map_arguments := t.list(map_call, .arguments) or { []int{} }
-			if upafm_is_safe_map_callback(t, if map_arguments.len > 0 { map_arguments[0] } else { -1 }) {
+			if upafm_is_safe_map_callback(t, if map_arguments.len > 0 {
+				map_arguments[0]
+			} else {
+				-1
+			}) {
 				finding = Finding{
 					...finding
 					has_fix: has_fix

@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/no-duplicate-class-names` rule of eslint-plugin-vue 10.12.1 (no options): a
+// Port of the `vue/no-duplicate-class-names` rule of eslint-plugin-vue 10.14.0 (no options): a
 // class name twice in a static `class`, in a string or a template element of a `:class` (both
 // fixed), in a `:class` and the static `class`, and in two parts of a `:class` that can apply
 // together.
@@ -12,7 +12,8 @@ const vndcn_messages = {
 	'duplicateClassNames': 'Duplicate class name{{plural}} {{names}}.'
 }
 
-// VndcnClass is a node extractClassNodes yields: a Literal or a TemplateElement of the snippet,
+// VndcnClass is a node extractClassNodes yields: a Literal, a TemplateLiteral without expressions (a
+// key) or a TemplateElement of the snippet,
 // whether it always applies, and the expression that combines it (-1 for none).
 struct VndcnClass {
 	node          int
@@ -35,7 +36,7 @@ fn vndcn_extract(t &estree.EsTree, expr int, unconditional bool, parent_expr int
 					continue
 				}
 				key := t.node(prop, .key) or { continue }
-				if t.typ(key) == .literal && t.get(key, .value) is string {
+				if vue_is_string_literal(t, key) {
 					out << VndcnClass{key, false, expr}
 				}
 			}
@@ -74,10 +75,15 @@ fn vndcn_extract(t &estree.EsTree, expr int, unconditional bool, parent_expr int
 	}
 }
 
-// vndcn_raw_value is getRawValue of a Literal or a TemplateElement: a string Literal's value, a
-// TemplateElement's raw text (none for anything else, and for an empty or falsy value).
+// vndcn_raw_value is getRawValue: a string Literal's value, the raw text of a TemplateElement or of
+// the first one of a TemplateLiteral (none for anything else, and for an empty or falsy value).
 fn vndcn_raw_value(t &estree.EsTree, node int) ?string {
-	v := t.get(node, .value)
+	element := if t.typ(node) == .template_literal {
+		(t.list(node, .quasis) or { []int{} })[0] or { return none }
+	} else {
+		node
+	}
+	v := t.get(element, .value)
 	if v is estree.TemplateValue {
 		return v.raw
 	}

@@ -26,7 +26,7 @@ fn test_virtual_file_is_in_the_project() {
 	}) or { panic(err) }
 	c.initialize() or { panic(err) }
 	snap := c.create_snapshot([tsconfig]) or { panic(err) }
-	project := snap.projects[0].id
+	project := snap.projects[0].handle
 	pos := text.index('count') or { 0 }
 	symbols := c.symbols_at(snap.snapshot, project, twin, [pos]) or { panic(err) }
 	types := c.types_at(snap.snapshot, project, twin, [pos]) or { panic(err) }

@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-v-for-template-key` rule of eslint-plugin-vue 10.12.1 (deprecated; no
+// Port of the `vue/no-v-for-template-key` rule of eslint-plugin-vue 10.14.0 (deprecated; no
 // options): the `key` (or `:key`) of a <template> with a `v-for`, once per `v-for`.
 
 const vnvftk_messages = {

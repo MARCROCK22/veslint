@@ -1,4 +1,4 @@
-{"rule": "marcrock/uppercase-first-class-letter", "upstream": "@marcrock22/eslintcf 0.0.1 (MARCROCK22/eslintcf 0c25278)", "files": ["src/rules/__test__/uppercaseFirstClassLetterRule.test.ts"],
+{"rule": "marcrock/uppercase-first-class-letter", "upstream": "@marcrock22/eslintcf v0.0.3", "files": ["src/rules/__test__/uppercaseFirstClassLetterRule.test.ts"],
 "messages": {"uppercaseFirstClassLeter":"Start this name with an upper-case letter."},
 "cases": [
 {"id":"uppercase-first-class-letter/v0","kind":"valid","code":"class Foo {}","file":"file.ts","tsconfig":null},

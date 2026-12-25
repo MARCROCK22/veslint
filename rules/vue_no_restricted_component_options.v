@@ -5,7 +5,7 @@ import json2
 import jsregexp
 import time
 
-// Port of the `vue/no-restricted-component-options` rule of eslint-plugin-vue 10.12.1 (options:
+// Port of the `vue/no-restricted-component-options` rule of eslint-plugin-vue 10.14.0 (options:
 // paths of option names, as a string, a list or `{name, message}`; `*` matches any property, a
 // `/…/` name is a regular expression): a property of a Vue object or of defineOptions at the
 // end of a restricted path.

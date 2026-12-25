@@ -1,4 +1,4 @@
-{"rule": "import-x/extensions", "upstream": "eslint-plugin-import-x v4.20.1", "files": ["test/rules/extensions.spec.ts"],
+{"rule": "import-x/extensions", "upstream": "eslint-plugin-import-x v4.20.4", "files": ["test/rules/extensions.spec.ts"],
 "messages": {"missing":"Missing file extension for \"{{importPath}}\", but it cannot be determined automatically. Add the extension manually or configure an import resolver.","missingKnown":"Missing file extension \"{{extension}}\" for \"{{importPath}}\"","unexpected":"Unexpected use of file extension \"{{extension}}\" for \"{{importPath}}\"","addMissing":"Add \"{{extension}}\" file extension from \"{{importPath}}\" into \"{{fixedImportPath}}\"","removeUnexpected":"Remove unexpected \"{{extension}}\" file extension from \"{{importPath}}\" into \"{{fixedImportPath}}\""},
 "cases": [
 {"id":"import-x/extensions/r1/v0","kind":"valid","code":"import a from \"@/a\"","file":"repo/test/fixtures/foo.ts","tsconfig":null,"filename":"repo/test/fixtures/foo.js"},

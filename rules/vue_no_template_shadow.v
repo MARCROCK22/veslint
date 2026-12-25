@@ -3,11 +3,11 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-template-shadow` rule of eslint-plugin-vue 10.12.1 (option allow: names):
+// Port of the `vue/no-template-shadow` rule of eslint-plugin-vue 10.14.0 (option allow: names):
 // a variable of an element of the template (v-for, slot scope) named like a variable of an
 // enclosing element or a name of the script (with `<script setup>`, the variables of the global
-// and module scopes that have definitions; the props of defineProps; the props, computed, data,
-// asyncData, methods and setup names of the Vue objects).
+// and module scopes that have definitions and are not only types; the props of defineProps; the
+// props, computed, data, asyncData, methods, inject and setup names of the Vue objects).
 
 const vue_no_template_shadow_messages = {
 	'alreadyDeclaredInUpperScope': "Variable '{{name}}' is already declared in the upper scope."
@@ -18,7 +18,7 @@ fn vnts_options(options []json2.Any) ![]string {
 	return o.string_list('allow')!
 }
 
-const vnts_group_names = ['props', 'computed', 'data', 'asyncData', 'methods', 'setup']
+const vnts_group_names = ['props', 'computed', 'data', 'asyncData', 'methods', 'inject', 'setup']
 
 fn (mut c Checker) lint_vue_no_template_shadow(root C.vt_node, abs_path string, mut stats Stats) ![]Finding {
 	if !c.vue_has_template() {
@@ -33,8 +33,9 @@ fn (mut c Checker) lint_vue_no_template_shadow(root C.vt_node, abs_path string, 
 		if s.has_setup {
 			tree := c.scope_tree(root)
 			for v in tree.scopes[0].variables {
-				if tree.variables[v].defs.len > 0 {
-					js_vars[tree.variables[v].name] = true
+				variable := tree.variables[v]
+				if variable.defs.len > 0 && !c.vue_is_type_only_variable(t, variable) {
+					js_vars[variable.name] = true
 				}
 			}
 			for child in tree.scopes[0].children {
@@ -42,8 +43,9 @@ fn (mut c Checker) lint_vue_no_template_shadow(root C.vt_node, abs_path string, 
 					continue
 				}
 				for v in tree.scopes[child].variables {
-					if tree.variables[v].defs.len > 0 {
-						js_vars[tree.variables[v].name] = true
+					variable := tree.variables[v]
+					if variable.defs.len > 0 && !c.vue_is_type_only_variable(t, variable) {
+						js_vars[variable.name] = true
 					}
 				}
 				break

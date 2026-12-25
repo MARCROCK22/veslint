@@ -1,0 +1,1 @@
+{#each a as string[] as b}{b}{/each}

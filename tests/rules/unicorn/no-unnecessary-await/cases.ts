@@ -25,3 +25,16 @@ async function k1() { await foo(); }
 async function k2() { await Promise.resolve(1); }
 async function k3() { await count; }
 export { a1, a2, a3, a4, a5, a6, a7, b1, b2, b3, b4, b5, k1, k2, k3 };
+
+// 81.0.2: a string alone in a statement would become a directive.
+declare function work81(): void;
+export async function directive81() { await 'use strict'; }
+export async function parameters81(value = 0) { await ('use strict'); return value; }
+export async function commented81() { await /* keep */ 'use strict'; }
+export async function branch81(value: number) { if (value) await 'use strict'; }
+export async function later81() { work81(); await 'use strict'; }
+export async function assertion81() { type Local = string; await <Local>'use strict'; }
+export async function lines81() {
+	work81()
+	await 'value';
+}

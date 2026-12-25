@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/prefer-math-min-max` rule of eslint-plugin-unicorn 79.0.0 (it has no
+// Port of the `unicorn/prefer-math-min-max` rule of eslint-plugin-unicorn 81.0.2 (it has no
 // options), with its suggestion.
 
 const upmmm_messages = {
@@ -40,31 +40,34 @@ fn upmmm_unwrap(t &estree.EsTree, node int) int {
 	return n
 }
 
-// upmmm_type_annotation ports getTypeAnnotation: the type of an `as` or `<T>`, through `!`.
-fn upmmm_type_annotation(t &estree.EsTree, node int) ?int {
-	return match t.typ(node) {
-		.ts_non_null_expression { upmmm_type_annotation(t, t.node(node, .expression)?) }
-		.ts_as_expression, .ts_type_assertion { t.node(node, .type_annotation) }
-		else { none }
-	}
+// upmmm_simple_operand_types are simpleOperandTypes: the source can evaluate an operand twice where the
+// rewrite evaluates it once. Reading a property off a plain object is the common case.
+const upmmm_simple_operand_types = [estree.NodeType.identifier, .private_identifier, .literal,
+	.this_expression, .super, .member_expression, .chain_expression, .binary_expression,
+	.logical_expression, .conditional_expression, .sequence_expression, .unary_expression]
+
+// upmmm_is_simple_operand ports isSimpleOperand: the node and everything in it are simple.
+fn upmmm_is_simple_operand(t &estree.EsTree, from int) bool {
+	node := un_unwrap_ts_expression(t, from)
+	return t.typ(node) in upmmm_simple_operand_types
+		&& t.children(node).all(upmmm_is_simple_operand(t, it))
 }
 
-// upmmm_is_effect_free ports isEffectFreeOperand: reading the operand runs no code and writes
-// nothing (a member access is allowed), so reading it once instead of twice is the same.
-fn upmmm_is_effect_free(t &estree.EsTree, from int) bool {
-	node := upmmm_unwrap(t, from)
-	if t.typ(node) in [.assignment_expression, .await_expression, .call_expression, .import_expression,
-		.new_expression, .tagged_template_expression, .update_expression, .yield_expression] {
-		return false
+// upmmm_number_check_options are numberCheckOptions, of isKnownNonNumber.
+fn upmmm_number_check_options() UnbTypeOptions {
+	return UnbTypeOptions{
+		...unb_number_options()
+		treat_mixed_union_as_non_target: true
+		non_target_type_names:           ['Date']
+		non_target_node_hook:            fn (mut c Checker, t &estree.EsTree, node int, mut ctx UnbTypeContext) bool {
+			return (t.typ(node) == .literal && t.get(node, .value) !is f64)
+				|| t.typ(node) in [.object_expression, .new_expression, .arrow_function_expression,
+					.function_expression, .class_expression]
+				|| unb_is_undefined_value(t, node) || c.unb_is_string(t, node, mut ctx)
+				|| c.unb_is_boolean(t, node, mut ctx) or { false }
+				|| c.unb_is_target(t, node, unb_array_options(), mut ctx)
+		}
 	}
-	if t.typ(node) == .template_literal {
-		return (t.list(node, .expressions) or { []int{} }).len == 0
-	}
-	if t.typ(node) in [.arrow_function_expression, .class_declaration, .class_expression,
-		.function_declaration, .function_expression] {
-		return true
-	}
-	return t.children(node).all(upmmm_is_effect_free(t, it))
 }
 
 // upmmm_call_argument_text ports getCallArgumentText: the text of the node as one argument of a
@@ -125,7 +128,9 @@ fn (mut c Checker) lint_unicorn_prefer_math_min_max(root C.vt_node, abs_path str
 		} else {
 			continue
 		}
-		if !c.upmmm_numbers(mut ctx, [left, right], bigint_options) {
+		// isTypeScriptSource: in TypeScript both have to be known numbers.
+		if !c.un_is_number(mut ctx, left) || !c.un_is_number(mut ctx, right)
+			|| !c.upmmm_numbers(mut ctx, [left, right], bigint_options) {
 			continue
 		}
 		mut finding := Finding{
@@ -142,7 +147,7 @@ fn (mut c Checker) lint_unicorn_prefer_math_min_max(root C.vt_node, abs_path str
 		if !un_would_remove_comments(tokens, t.nodes[node].start, t.nodes[node].end, [
 			UnRange{left_start, left_end},
 			UnRange{right_start, right_end},
-		]) && upmmm_is_effect_free(t, left) && upmmm_is_effect_free(t, right) {
+		]) && [left, right].all(upmmm_is_simple_operand(t, it) && !unb_has_side_effect(t, it, false)) {
 			mut fixes := c.un_fix_space_around_keyword(t, tokens, node)
 			texts := [left, right].map(c.upmmm_call_argument_text(t, tokens, it))
 			fixes << fix_replace_range(t.nodes[node].start, t.nodes[node].end, 'Math.${method}(${texts.join(', ')})')
@@ -170,14 +175,13 @@ fn (mut c Checker) lint_unicorn_prefer_math_min_max(root C.vt_node, abs_path str
 // (the checks of the loop over `[left, right]`).
 fn (mut c Checker) upmmm_numbers(mut ctx UnCtx, operands []int, bigint_options UnbTypeOptions) bool {
 	t := ctx.t
+	number_options := upmmm_number_check_options()
 	for node in operands {
 		expression := upmmm_unwrap(t, node)
-		if node != expression {
-			if annotation := upmmm_type_annotation(t, node) {
-				if !upmmm_number_annotation(t, annotation) {
-					return false
-				}
-			}
+		assertion := unb_unwrap_non_null(t, node)
+		if unb_is_type_assertion(t, assertion)
+			&& !upmmm_number_annotation(t, t.node(assertion, .type_annotation) or { return false }) {
+			return false
 		}
 		if t.typ(expression) != .identifier {
 			continue
@@ -201,8 +205,7 @@ fn (mut c Checker) upmmm_numbers(mut ctx UnCtx, operands []int, bigint_options U
 					parent := t.nodes[identifier].parent
 					if t.typ(parent) == .assignment_pattern {
 						default_value := t.node(parent, .right) or { continue }
-						if (t.typ(default_value) == .literal && t.get(default_value, .value) !is f64)
-							|| un_static_string_value(t, default_value) != none
+						if c.unb_is_known_non_target(t, default_value, number_options, mut ctx.types)
 							|| c.un_is_bigint(mut ctx, default_value, bigint_options) {
 							return false
 						}
@@ -214,6 +217,9 @@ fn (mut c Checker) upmmm_numbers(mut ctx UnCtx, operands []int, bigint_options U
 						continue
 					}
 					id := t.node(declarator, .id) or { continue }
+					if (c.es_index_of(t, def.name) or { -1 }) != id {
+						continue
+					}
 					if annotation := t.node(id, .type_annotation) {
 						if t.typ(annotation) == .ts_type_annotation
 							&& !upmmm_number_annotation(t, annotation) {
@@ -221,8 +227,7 @@ fn (mut c Checker) upmmm_numbers(mut ctx UnCtx, operands []int, bigint_options U
 						}
 					}
 					if init := t.node(declarator, .init) {
-						if (t.typ(init) == .literal && t.get(init, .value) !is f64)
-							|| un_static_string_value(t, init) != none {
+						if c.unb_is_known_non_target(t, init, number_options, mut ctx.types) {
 							return false
 						}
 						if c.un_is_bigint(mut ctx, init, bigint_options) {

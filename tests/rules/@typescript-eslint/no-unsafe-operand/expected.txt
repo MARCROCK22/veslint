@@ -1,0 +1,70 @@
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:11:28	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:11:39	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:11:50	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `/` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:11:61	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `%` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:11:72	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `**` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:11:88	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:11:100	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `**` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:12:25	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `&` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:12:36	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `|` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:12:47	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `^` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:12:58	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `<<` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:12:70	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `>>` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:12:82	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `>>>` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:12:96	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `~` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:13:29	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `<` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:13:40	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `<=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:13:52	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `>` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:13:63	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `>=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:13:79	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `<` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:14:22	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:14:30	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:14:37	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:14:49	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:21:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:22:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:22:11	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:23:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `/=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:24:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `%=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:25:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `**=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:26:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `&=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:27:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `|=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:28:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `^=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:29:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `<<=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:30:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `>>=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:31:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `>>>=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:37:10	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:39:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:40:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `++` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:43:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `++` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:44:3	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `++` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:45:1	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `--` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:46:3	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `--` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:47:24	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:47:33	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:47:43	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `~` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:51:13	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:51:32	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:57:12	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:60:22	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:61:21	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:62:52	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:63:66	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:64:25	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:64:52	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:65:45	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:67:26	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:68:29	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `*` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:69:28	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:72:25	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `-` operator. Its type could not be resolved.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:72:43	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `-` operator. Its type could not be resolved.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:72:56	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `*` operator. Its type could not be resolved.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:72:83	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `~` operator. Its type could not be resolved.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:73:1	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `++` operator. Its type could not be resolved.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:74:1	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `-=` operator. Its type could not be resolved.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:74:16	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:76:25	@typescript-eslint/no-unsafe-operand	errorOperand	Unsafe operand of the `-` operator. Its type could not be resolved.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:78:17	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:78:43	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-=` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:79:39	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.
+tests/rules/@typescript-eslint/no-unsafe-operand/cases.ts:79:50	@typescript-eslint/no-unsafe-operand	unsafeOperand	Unsafe `any` typed operand of the `-` operator.

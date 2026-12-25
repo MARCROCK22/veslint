@@ -1,0 +1,61 @@
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:11:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:13:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:14:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:15:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:16:25	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:17:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:18:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:19:18	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:21:8	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:24:15	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:25:11	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:26:7	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:27:7	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:28:9	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:29:21	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:30:23	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:31:21	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:32:7	unicorn/no-unnecessary-splice	unshift	Prefer `.unshift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:33:7	unicorn/no-unnecessary-splice	unshift	Prefer `.unshift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:34:7	unicorn/no-unnecessary-splice	unshift	Prefer `.unshift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:35:7	unicorn/no-unnecessary-splice	pop	Prefer `.pop()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:36:7	unicorn/no-unnecessary-splice	pop	Prefer `.pop()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:37:7	unicorn/no-unnecessary-splice	pop	Prefer `.pop()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:38:11	unicorn/no-unnecessary-splice	pop	Prefer `.pop()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:39:7	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:40:7	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:41:7	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:42:7	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:43:7	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:44:7	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:45:8	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:50:14	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:51:14	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:52:14	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:53:21	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:56:10	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:57:14	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:58:5	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:59:7	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:60:15	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:61:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:62:6	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/cases.ts:63:34	unicorn/no-unnecessary-splice	unshift	Prefer `.unshift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:3:10	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:4:10	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:9:9	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:10:9	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:12:11	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:14:9	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:17:17	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:17:40	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:18:33	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:18:54	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:19:12	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/svelte/cases.svelte:19:35	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:3:8	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:4:8	unicorn/no-unnecessary-splice	empty	Prefer setting `.length = 0` over `.splice()` to empty an array.
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:8:7	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:9:7	unicorn/no-unnecessary-splice	shift	Prefer `.shift()` over `.splice()`.
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:11:8	unicorn/no-unnecessary-splice	no-op	This `splice()` call does not change the array.
+tests/rules/unicorn/no-unnecessary-splice/vue/cases.vue:13:7	unicorn/no-unnecessary-splice	push	Prefer `.push()` over `.splice()`.

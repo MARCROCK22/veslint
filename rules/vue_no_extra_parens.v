@@ -2,7 +2,7 @@ module rules
 
 import vue
 
-// The listeners vue/no-extra-parens (eslint-plugin-vue 10.12.1) adds to the rule it wraps
+// The listeners vue/no-extra-parens (eslint-plugin-vue 10.14.0) adds to the rule it wraps
 // (createForVueSyntax): the parentheses around the whole expression of a v-bind or of a mustache
 // (or of a v-bind() of a <style>), which the wrapped rule does not see. On the document's tokens
 // (the template token store), in file offsets.

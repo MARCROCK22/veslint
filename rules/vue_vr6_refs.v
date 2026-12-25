@@ -3,7 +3,7 @@ module rules
 import estree
 import treesitter { node_kind }
 
-// lib/utils/ref-object-references.ts of eslint-plugin-vue 10.12.1 (iterateDefineRefs,
+// lib/utils/ref-object-references.ts of eslint-plugin-vue 10.14.0 (iterateDefineRefs,
 // extractRefObjectReferences); the destructuring of `toRefs(…)` is read with
 // vue_property_references.v (extractFromPattern, allProperties and getNestNodes). Nodes are
 // ESTree indexes.

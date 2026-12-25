@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-negated-v-if-condition` rule of eslint-plugin-vue 10.12.1: a `v-if` or
+// Port of the `vue/no-negated-v-if-condition` rule of eslint-plugin-vue 10.14.0: a `v-if` or
 // `v-else-if` whose condition is `!x`, `a != b` or `a !== b` on an element the next sibling
 // element of which has `v-else`, fixed by swapping the two elements, the condition turned around
 // and the directives exchanged.

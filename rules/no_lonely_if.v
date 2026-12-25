@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `no-lonely-if` rule of ESLint 10.15.0 (it has no options), with its fix.
+// Port of the `no-lonely-if` rule of ESLint 10.17.0 (it has no options), with its fix.
 
 const nli_messages = {
 	'unexpectedLonelyIf': 'Unexpected if as the only statement in an else block.'

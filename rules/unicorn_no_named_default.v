@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `unicorn/no-named-default` rule of eslint-plugin-unicorn 79.0.0 (it has no options),
+// Port of the `unicorn/no-named-default` rule of eslint-plugin-unicorn 81.0.2 (it has no options),
 // with its fix.
 
 const unnd_messages = {
@@ -54,7 +54,8 @@ fn (mut c Checker) lint_unicorn_no_named_default(root C.vt_node, abs_path string
 			} else {
 				node
 			}
-			if tokens.comments_inside(t.nodes[removal].start, t.nodes[removal].end).len > 0 {
+			if !unnd_can_snapshot_export(t, node)
+				|| tokens.comments_inside(t.nodes[removal].start, t.nodes[removal].end).len > 0 {
 				[]Fix{}
 			} else {
 				c.unnd_fix_export(t, tokens, node)
@@ -72,6 +73,25 @@ fn (mut c Checker) lint_unicorn_no_named_default(root C.vt_node, abs_path string
 	}
 	stats.eval_ms += ms(sw.elapsed())
 	return findings
+}
+
+// unnd_can_snapshot_export ports canSnapshotExport: a single adjacent `const` has no opportunity to
+// change or be observed before `export default` reads it.
+fn unnd_can_snapshot_export(t &estree.EsTree, specifier int) bool {
+	declaration := unc_previous_node(t, t.nodes[specifier].parent)
+	if !un_is_type(t, declaration, .variable_declaration)
+		|| (t.string_of(declaration, .kind) or { '' }) != 'const' {
+		return false
+	}
+	declarations := t.list(declaration, .declarations) or { return false }
+	if declarations.len != 1 {
+		return false
+	}
+	id := t.node(declarations[0], .id) or { return false }
+	local := t.node(specifier, .local) or { return false }
+	return t.typ(id) == .identifier && t.typ(local) == .identifier
+		&& (t.string_of(id, .name) or { '' }) == (t.string_of(local, .name) or { '' })
+		&& t.node(declarations[0], .init) != none
 }
 
 // unnd_is_value ports isValueImport and isValueExport: no `type` kind.

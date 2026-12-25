@@ -1,0 +1,15 @@
+tests/rules/css/no-unmatchable-selectors/cases.css:1:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(0)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:2:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(0n)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:3:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(0n+0)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:4:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(-n)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:5:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(-2n-1)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:9:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(0 of .x)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:10:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-last-child(-1)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:11:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-of-type(+0)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:12:2	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':NTH-LAST-OF-TYPE(0)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:12:25	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(-n + 0)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:13:18	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(-3)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:15:7	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(0)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:16:23	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(0)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:17:11	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(0)'.
+tests/rules/css/no-unmatchable-selectors/cases.css:17:27	css/no-unmatchable-selectors	unmatchableSelector	Unexpected unmatchable selector ':nth-child(-0n-0)'.

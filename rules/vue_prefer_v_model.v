@@ -4,7 +4,7 @@ import estree
 import time
 import vue
 
-// Port of the `vue/prefer-v-model` rule of eslint-plugin-vue 10.12.1: on a custom component, a
+// Port of the `vue/prefer-v-model` rule of eslint-plugin-vue 10.14.0: on a custom component, a
 // `:prop="x"` (static argument, no modifiers) with a `@update:prop` (the same name in camel case)
 // whose handler only assigns the event to `x` (`x = $event` or `(v) => x = v`), with a suggestion
 // that writes `v-model:prop="x"` (`v-model` for modelValue) and removes the `@update:` with the

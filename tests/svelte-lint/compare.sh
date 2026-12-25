@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # compare.sh [WORK]: every rule veslint has, with its default options and the types on, on
-# thousands of .svelte files, with ESLint 10.15.0 + svelte-eslint-parser 1.10.1 + typescript-eslint's
-# parser 8.72.2 (an object, so every file is TypeScript; projectService, extraFileExtensions
+# thousands of .svelte files, with ESLint 10.17.0 + svelte-eslint-parser 1.13.0 + typescript-eslint's
+# parser 8.77.0 (an object, so every file is TypeScript; projectService, extraFileExtensions
 # ['.svelte']) and with veslint, compared finding by finding: position, rule, messageId, message,
 # fix, suggestions and end (`--fixes` lines). The corpus (tests/svelte-lint/corpus.py, written to
 # WORK, build/svelte-lint by default) is the .svelte files of the tests of eslint-plugin-svelte
@@ -44,7 +44,7 @@ mkdir -p "$WORK/node_modules"
 count=$(python3 tests/svelte-lint/corpus.py "$WORK") || exit 2
 # ESLint runs in WORK, with `typescript` in its node_modules, as in a project: svelte-eslint-parser
 # makes the JavaScript program of a file without `lang` with the newest `typescript` it reaches from
-# the current directory, which, without it, can be veslint's own (7.1.0-beta in the node_modules of
+# the current directory, which, without it, can be veslint's own (7.1.2 in the node_modules of
 # the checkout, the native compiler, without the JavaScript API: "Cannot read properties of
 # undefined (reading 'JavaScriptFile')" on every such file when WORK is under build/).
 ln -sfn "$ROOT/build/upstream/svelte-deps/node_modules/typescript" "$WORK/node_modules/typescript"
@@ -62,10 +62,11 @@ for ((k = 0; k < ${#alone[@]}; k += 100)); do
 	batch=("${alone[@]:k:100}")
 	jobs_files+=("${batch[*]/%//src/*.svelte}")
 done
-# Every rule veslint has: the directories of tests/rules with an expected.txt (not eslint-plugin-svelte's).
+# Every rule veslint has: the directories of tests/rules with an expected.txt (not eslint-plugin-svelte's nor
+# @eslint/css's).
 python3 - > "$WORK/rules.json" <<'PY'
 import json, os
-rules = sorted(os.path.relpath(d, 'tests/rules') for d, _, files in os.walk('tests/rules') if 'expected.txt' in files and 'node_modules' not in d and not d.startswith('tests/rules/svelte/'))
+rules = sorted(os.path.relpath(d, 'tests/rules') for d, _, files in os.walk('tests/rules') if 'expected.txt' in files and 'node_modules' not in d and not d.startswith(('tests/rules/svelte/', 'tests/rules/css/')))
 required = json.load(open('tests/rules/required_options.json', encoding='utf-8'))
 print(json.dumps({'rules': {r: ['error', *required[r]] if r in required else 'error' for r in rules}}))
 PY

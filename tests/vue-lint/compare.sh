@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # compare.sh [WORK]: every rule veslint has, with its default options and the types on, on the
-# script of thousands of .vue files, with ESLint 10.15.0 + vue-eslint-parser 10.4.2 +
-# typescript-eslint's parser 8.72.2 (projectService, extraFileExtensions ['.vue']) and with
+# script of thousands of .vue files, with ESLint 10.17.0 + vue-eslint-parser 10.5.1 +
+# typescript-eslint's parser 8.77.0 (projectService, extraFileExtensions ['.vue']) and with
 # veslint, compared finding by finding: position, rule, messageId, message, fix, suggestions and
 # end (`--fixes` lines). The corpus (tests/vue-lint/corpus.py, written to WORK, build/vue-lint by
 # default) is the SFCs of the tests of eslint-plugin-vue (tests/rules/vue/*/upstream.json; the
@@ -60,8 +60,8 @@ done
 python3 - > "$WORK/rules.json" <<'PY'
 import json, os
 rules = sorted(os.path.relpath(d, 'tests/rules') for d, _, files in os.walk('tests/rules') if 'expected.txt' in files and 'node_modules' not in d
-         # The svelte/* rules belong to another plugin, which the Vue configuration of ESLint does not load.
-         and not os.path.relpath(d, 'tests/rules').startswith('svelte/'))
+         # The svelte/* and css/* rules belong to other plugins, which the Vue configuration of ESLint does not load.
+         and not os.path.relpath(d, 'tests/rules').startswith(('svelte/', 'css/')))
 required = json.load(open('tests/rules/required_options.json', encoding='utf-8'))
 print(json.dumps({'rules': {r: ['error', *required[r]] if r in required else 'error' for r in rules}}))
 PY

@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `perfectionist/sort-import-attributes` rule of eslint-plugin-perfectionist 5.13.0: the
+// Port of the `perfectionist/sort-import-attributes` rule of eslint-plugin-perfectionist 5.14.0: the
 // attributes of an ImportDeclaration (`with { … }`) sorted by their keys with the shared engine
 // (perfectionist_utils*.v, perfectionist_sort_import_or_export_attributes.v), with all its
 // options, the `perfectionist` settings and the fixes.

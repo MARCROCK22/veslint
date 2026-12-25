@@ -219,7 +219,7 @@ fn (mut w Worker) drop_checkers() {
 fn (mut w Worker) mark_last_files(plan &LintPlan) {
 	if !plan.fix {
 		for index, f in w.files {
-			if f.note == '' && f.fatal == '' {
+			if f.note == '' && f.fatal == '' && !f.css {
 				w.last_of_project[w.projects[f.tsconfig]] = index
 			}
 		}
@@ -296,7 +296,7 @@ fn (mut w Worker) lint(plan &LintPlan, index int) !FileOutcome {
 		}
 		project := w.projects[f.tsconfig]
 		if project !in w.checkers {
-			mut new_checker := rules.new_checker(w.client, w.snap.snapshot, project, project_options(w.snap,
+			mut new_checker := rules.new_checker(w.client, w.snap.snapshot, project_of(w.snap,
 				project))!
 			new_checker.set_project_directory(os.dir(f.tsconfig))
 			new_checker.share_modules(w.modules)
@@ -457,7 +457,7 @@ fn (mut q FileQueue) split(count int) {
 	}
 	mut total := u64(0)
 	for f in q.files {
-		total += u64(f.src.len)
+		total += f.weight()
 	}
 	q.starts = []int{len: count + 1}
 	q.ends = []int{len: count + 1}
@@ -467,11 +467,16 @@ fn (mut q FileQueue) split(count int) {
 		q.starts[w] = at
 		// The run ends where the bytes so far reach this worker's share of the total.
 		for at < q.files.len && (w == count || sum * u64(count) < total * u64(w)) {
-			sum += u64(q.files[at].src.len)
+			sum += q.files[at].weight()
 			at++
 		}
 		q.ends[w] = at
 	}
+}
+
+// weight is how many bytes a worker reads of the file: a .css file is not for them (css_files.v).
+fn (f &RuleFile) weight() u64 {
+	return if f.css { u64(0) } else { u64(f.src.len) }
 }
 
 // take is the index of the next file `worker` lints, or -1 when there is none or a worker failed.
@@ -500,7 +505,7 @@ fn (mut q FileQueue) take(worker int) int {
 			index = q.ends[most]
 		}
 		// A file without a tsconfig has its parsing error already (run_rules).
-		if q.files[index].note == '' && q.files[index].fatal == '' {
+		if q.files[index].note == '' && q.files[index].fatal == '' && !q.files[index].css {
 			return index
 		}
 	}

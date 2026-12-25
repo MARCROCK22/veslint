@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/no-spaces-around-equal-signs-in-attribute` rule of eslint-plugin-vue 10.12.1 (no
+// Port of the `vue/no-spaces-around-equal-signs-in-attribute` rule of eslint-plugin-vue 10.14.0 (no
 // options): an attribute with a value whose `=` has white space around it (the text between the
 // key and the value, trimmed as String#trim does), fixed to the bare `=`.
 

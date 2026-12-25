@@ -1,4 +1,4 @@
-// unicorn/prefer-string-replace-all 79.0.0: escapes as regjsparser reads them, split().join(),
+// unicorn/prefer-string-replace-all 81.0.2: escapes as regjsparser reads them, split().join(),
 // getStaticRegExp, the hand-written RegExp.escape() and receivers that are not strings.
 declare const foo: string;
 declare const _: string;

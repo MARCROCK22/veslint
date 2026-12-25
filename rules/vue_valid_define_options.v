@@ -2,7 +2,7 @@ module rules
 
 import time
 
-// Port of the `vue/valid-define-options` rule of eslint-plugin-vue 10.12.1 (no options): in
+// Port of the `vue/valid-define-options` rule of eslint-plugin-vue 10.14.0 (no options): in
 // `<script setup>`, a defineOptions without an argument, with type arguments, that declares
 // `props`, `emits`, `expose` or `slots`, whose argument uses a variable `<script setup>` declares
 // (but a `const` initialized with a literal), or called more than once.

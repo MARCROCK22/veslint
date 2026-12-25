@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-useless-mustaches` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-useless-mustaches` rule of eslint-plugin-vue 10.14.0 (options
 // `ignoreIncludesComment`, `ignoreStringEscape`): a mustache of an element's content whose
 // expression is a string literal (or a template literal without expressions), fixed to the text
 // itself unless it holds a comment or a useful escape, starts or ends with white space, holds a

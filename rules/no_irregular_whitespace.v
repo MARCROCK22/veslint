@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { children, node_end, node_kind, node_start }
 
-// Port of the `no-irregular-whitespace` rule of ESLint 10.15.0, with its options.
+// Port of the `no-irregular-whitespace` rule of ESLint 10.17.0, with its options.
 
 const niw_messages = {
 	'noIrregularWhitespace': 'Irregular whitespace not allowed.'
@@ -69,7 +69,8 @@ fn (mut c Checker) lint_no_irregular_whitespace(root C.vt_node, abs_path string,
 	o := niw_options(c.rule_options(no_irregular_whitespace))!
 	mut findings := []Finding{}
 	stats.checked++
-	if !niw_has_irregular(c.src) {
+	src := c.file_text()
+	if !niw_has_irregular(src) {
 		stats.eval_ms += ms(sw.elapsed())
 		return findings
 	}
@@ -78,8 +79,8 @@ fn (mut c Checker) lint_no_irregular_whitespace(root C.vt_node, abs_path string,
 	mut errors := [][]int{}
 	mut i := 0
 	mut in_run := false
-	for i < c.src.len {
-		r, size := niw_rune_at(c.src, i)
+	for i < src.len {
+		r, size := niw_rune_at(src, i)
 		if r in niw_spaces {
 			if !in_run {
 				errors << [i, i + size]
@@ -93,8 +94,8 @@ fn (mut c Checker) lint_no_irregular_whitespace(root C.vt_node, abs_path string,
 		i += size
 	}
 	i = 0
-	for i < c.src.len {
-		r, size := niw_rune_at(c.src, i)
+	for i < src.len {
+		r, size := niw_rune_at(src, i)
 		if r in niw_terminators {
 			errors << [i, i + size]
 		}
@@ -145,8 +146,12 @@ fn (mut c Checker) lint_no_irregular_whitespace(root C.vt_node, abs_path string,
 			}
 		}
 	}
+	for mut range in allowed {
+		range[0] = c.file_offset(range[0], false)
+		range[1] = c.file_offset(range[1], true)
+	}
 	if o.skip_comments {
-		for comment in c.source_tokens(root).comments {
+		for comment in c.file_comments(root) {
 			text := c.src[comment.start..comment.end]
 			value := if text.starts_with('//') { text[2..] } else { text[2..text.len - 2] }
 			if niw_has_irregular(value) {

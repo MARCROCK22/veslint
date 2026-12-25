@@ -4,7 +4,7 @@ import json2
 import time
 import treesitter { node_field, node_kind, position_of }
 
-// Port of the `radix` rule of ESLint 10.15.0, with its suggestion (its option, "always" or
+// Port of the `radix` rule of ESLint 10.17.0, with its suggestion (its option, "always" or
 // "as-needed", changes nothing).
 
 const radix_messages = {
@@ -93,7 +93,10 @@ fn (mut c Checker) radix_check(root C.vt_node, call C.vt_node, mut findings []Fi
 			radix_arg := unwrap_parens(args[1])
 			mut invalid := false
 			mut signed := radix_arg
-			if node_kind(radix_arg) == 'unary_expression' && operator_of(radix_arg) in ['-', '+'] {
+			if node_kind(radix_arg) == 'unary_expression' && operator_of(radix_arg) in [
+				'-',
+				'+',
+			] {
 				signed = unwrap_parens(node_field(radix_arg, 'argument') or { radix_arg })
 			}
 			if node_key(signed) != node_key(radix_arg) && node_kind(signed) == 'number'

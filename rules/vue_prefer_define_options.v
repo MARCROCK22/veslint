@@ -3,7 +3,7 @@ module rules
 import estree
 import time
 
-// Port of the `vue/prefer-define-options` rule of eslint-plugin-vue 10.12.1 (no options): in a
+// Port of the `vue/prefer-define-options` rule of eslint-plugin-vue 10.14.0 (no options): in a
 // file with `<script setup>`, an `export default`, with the fix that moves its declaration into
 // a `defineOptions(…)` of `<script setup>` (none when the file calls defineOptions already).
 

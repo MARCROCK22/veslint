@@ -1,0 +1,20 @@
+import config, {defineConfig, builders, other} from '@company/config';
+import * as all from '@company/config';
+import {custom, memo} from 'react';
+import {create} from 'constructor';
+import {defineComponent} from 'vue';
+declare function init(): any;
+
+export default defineConfig({a: init()});
+defineConfig({});
+builders.create({});
+builders.other({});
+other({});
+config({});
+all.default({});
+all.builders.create({});
+const {create: build} = builders;
+build({});
+custom(memo(init));
+create({});
+defineComponent({});

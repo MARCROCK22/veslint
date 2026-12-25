@@ -4,7 +4,7 @@ import time
 import tsgo { TypeResponse }
 
 // Port of the `@typescript-eslint/no-generated-empty-object-type` rule of typescript-eslint
-// 8.72.2 (it has no options): the types of the intersection types and of the type references with
+// 8.77.0 (it has no options): the types of the intersection types and of the type references with
 // type arguments, as getTypeAtLocation gives them (getTypeFromTypeNode).
 
 const ngeo_messages = {

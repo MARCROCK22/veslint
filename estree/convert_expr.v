@@ -105,8 +105,12 @@ fn (mut c Converter) expr(n C.vt_node) int {
 			}
 			if callee.kind == 'import' {
 				i := c.mkn(.import_expression, n)
-				// `import.defer(…)` ('defer') is not in the grammar: always null.
-				c.pnull(i, .phase)
+				// `import.defer(…)`: the `import` node has the three tokens.
+				if c.kids(callee.n).len > 1 {
+					c.pstr(i, .phase, 'defer')
+				} else {
+					c.pnull(i, .phase)
+				}
 				list := c.named(args.n)
 				if list.len > 1 {
 					c.pnode(i, .options, c.expr(list[1].n))

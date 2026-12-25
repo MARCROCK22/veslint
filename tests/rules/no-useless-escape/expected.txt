@@ -12,3 +12,6 @@ tests/rules/no-useless-escape/cases.ts:5:12	no-useless-escape	unnecessaryEscape	
 tests/rules/no-useless-escape/cases.ts:6:13	no-useless-escape	unnecessaryEscape	Unnecessary escape character: \\..
 tests/rules/no-useless-escape/cases.ts:7:13	no-useless-escape	unnecessaryEscape	Unnecessary escape character: \\-.
 tests/rules/no-useless-escape/cases.ts:13:13	no-useless-escape	unnecessaryEscape	Unnecessary escape character: \\-.
+tests/rules/no-useless-escape/cases.ts:18:19	no-useless-escape	unnecessaryEscape	Unnecessary escape character: \\😀.
+tests/rules/no-useless-escape/cases.ts:19:20	no-useless-escape	unnecessaryEscape	Unnecessary escape character: \\😀.
+tests/rules/no-useless-escape/cases.ts:20:19	no-useless-escape	unnecessaryEscape	Unnecessary escape character: \\😀.

@@ -4,7 +4,7 @@ import jsregexp
 import json2
 import time
 
-// Port of the `vue/no-bare-strings-in-template` rule of eslint-plugin-vue 10.12.1 (options
+// Port of the `vue/no-bare-strings-in-template` rule of eslint-plugin-vue 10.14.0 (options
 // `allowlist`, strings or `/regexps/`; `attributes`, the attributes to check by element name or
 // `/regexp/`; `directives`): a text of the template, a checked attribute's value or a checked
 // directive's string literal that is more than white space and allowed strings.
@@ -263,16 +263,14 @@ fn (mut c Checker) lint_vue_no_bare_strings_in_template(root C.vt_node, abs_path
 					continue
 				}
 				t := c.vue_expr_es(e)
-				if t.typ(e.node) != .literal {
+				if !vue_is_string_literal(t, e.node) {
 					continue
 				}
-				v := t.get(e.node, .value)
-				if v is string {
-					if v != '' && vnbs_bare(v, &opts) != '' {
-						findings << c.vue_report_vnode(node.value, 'unexpectedInAttr', {
-							'attr': directive
-						})
-					}
+				v := vue_string_literal_value(t, e.node, false) or { continue }
+				if v != '' && vnbs_bare(v, &opts) != '' {
+					findings << c.vue_report_vnode(node.value, 'unexpectedInAttr', {
+						'attr': directive
+					})
 				}
 			}
 			else {}

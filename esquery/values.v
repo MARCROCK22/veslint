@@ -329,7 +329,7 @@ fn node_prop(t &estree.EsTree, i int, key string) JVal {
 	n := t.nodes[i]
 	match key {
 		'type' {
-			return str_value(n.typ.type_name())
+			return str_value(t.type_name(i))
 		}
 		'parent' {
 			return node_value(n.parent)
@@ -347,6 +347,11 @@ fn node_prop(t &estree.EsTree, i int, key string) JVal {
 			}
 		}
 		else {}
+	}
+	for p in t.foreign_props_of(i) {
+		if p.name == key {
+			return prop_value(i, p.prop)
+		}
 	}
 	if k := estree.key_from_name(key) {
 		if p := t.prop(i, k) {

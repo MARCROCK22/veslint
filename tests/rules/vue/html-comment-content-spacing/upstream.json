@@ -1,4 +1,4 @@
-{"rule": "vue/html-comment-content-spacing", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/html-comment-content-spacing.test.ts"],
+{"rule": "vue/html-comment-content-spacing", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/html-comment-content-spacing.test.ts"],
 "messages": {"expectedAfterHTMLCommentOpen":"Expected space after '<!--'.","expectedBeforeHTMLCommentOpen":"Expected space before '-->'.","expectedAfterExceptionBlock":"Expected space after exception block.","expectedBeforeExceptionBlock":"Expected space before exception block.","unexpectedAfterHTMLCommentOpen":"Unexpected space after '<!--'.","unexpectedBeforeHTMLCommentOpen":"Unexpected space before '-->'."},
 "cases": [
 {"id":"html-comment-content-spacing/v0","kind":"valid","code":"\n      <template>\n        <!-- comment -->\n      </template>\n    ","parser":"vue-eslint-parser","languageOptions":{"ecmaVersion":2015},"sfc":true,"script":"none"},

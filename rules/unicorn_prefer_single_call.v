@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `unicorn/prefer-single-call` rule of eslint-plugin-unicorn 79.0.0, with its option
+// Port of the `unicorn/prefer-single-call` rule of eslint-plugin-unicorn 81.0.2, with its option
 // `ignore`, its fix and its suggestion.
 
 const upsg_messages = {
@@ -225,6 +225,24 @@ fn (mut c Checker) upsg_should_use_suggestion(mut ctx UnCtx, first int, second i
 		arguments << t.list(second, .arguments) or { []int{} }
 		for argument in arguments {
 			if c.un_static_value_if_no_side_effects(mut ctx, argument) == none {
+				return true
+			}
+		}
+		return false
+	}
+	// DOMTokenList validates every token before mutating, so a later invalid token can prevent an
+	// earlier update.
+	callee := t.node(second, .callee) or { return false }
+	if t.typ(callee) == .member_expression
+		&& un_is_member(t, t.node(callee, .object) or { -1 }, UnMember{
+			properties: ['classList']
+			computed:   false
+		}) {
+		for argument in t.list(second, .arguments) or { []int{} } {
+			// isValidClassListToken
+			result := c.un_static_value_if_no_side_effects(mut ctx, argument) or { return true }
+			if result.value.kind != .string_ || result.value.units.len == 0
+				|| result.value.units.any(it in [u16(`\t`), `\n`, 0x0C, `\r`, ` `]) {
 				return true
 			}
 		}

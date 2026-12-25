@@ -4,7 +4,7 @@ import estree
 import json2
 import time
 
-// Port of the `vue/no-deprecated-model-definition` rule of eslint-plugin-vue 10.12.1 (option
+// Port of the `vue/no-deprecated-model-definition` rule of eslint-plugin-vue 10.14.0 (option
 // `allowVue3Compat`): the `model` option of a Vue object (with `allowVue3Compat`, unless its
 // `prop` and `event` are Vue 3's `modelValue`/`update:modelValue`, with suggestions to make them
 // so).

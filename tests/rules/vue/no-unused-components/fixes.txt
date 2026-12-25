@@ -1,4 +1,15 @@
 tests/rules/vue/no-unused-components/binding-off/cases.vue:5:32	vue/no-unused-components	unused	The "Unused" component has been registered but not used.	end	5	42
+tests/rules/vue/no-unused-components/cases.vue:17:5	vue/no-unused-components	unused	The "theCard" component has been registered but not used.	end	17	16
 tests/rules/vue/no-unused-components/cases.vue:19:5	vue/no-unused-components	unused	The "Unused" component has been registered but not used.	end	19	15
 tests/rules/vue/no-unused-components/cases.vue:24:5	vue/no-unused-components	unused	The "kebab-unused" component has been registered but not used.	end	24	23
 tests/rules/vue/no-unused-components/cases.vue:25:5	vue/no-unused-components	unused	The "Computed" component has been registered but not used.	end	25	21
+tests/rules/vue/no-unused-components/v10-14-dynamic-off/cases.vue:19:5	vue/no-unused-components	unused	The "otherComp" component has been registered but not used.	end	19	17
+tests/rules/vue/no-unused-components/v10-14-dynamic-off/cases.vue:21:5	vue/no-unused-components	unused	The "other-comp" component has been registered but not used.	end	21	20
+tests/rules/vue/no-unused-components/v10-14-dynamic-off/cases.vue:22:5	vue/no-unused-components	unused	The "underScore" component has been registered but not used.	end	22	18
+tests/rules/vue/no-unused-components/v10-14-dynamic-off/cases.vue:23:5	vue/no-unused-components	unused	The "UnderScore" component has been registered but not used.	end	23	18
+tests/rules/vue/no-unused-components/v10-14-dynamic-off/cases.vue:28:5	vue/no-unused-components	unused	The "never" component has been registered but not used.	end	28	13
+tests/rules/vue/no-unused-components/v10-14/cases.vue:18:5	vue/no-unused-components	unused	The "otherComp" component has been registered but not used.	end	18	17
+tests/rules/vue/no-unused-components/v10-14/cases.vue:20:5	vue/no-unused-components	unused	The "other-comp" component has been registered but not used.	end	20	20
+tests/rules/vue/no-unused-components/v10-14/cases.vue:21:5	vue/no-unused-components	unused	The "underScore" component has been registered but not used.	end	21	18
+tests/rules/vue/no-unused-components/v10-14/cases.vue:22:5	vue/no-unused-components	unused	The "UnderScore" component has been registered but not used.	end	22	18
+tests/rules/vue/no-unused-components/v10-14/cases.vue:27:5	vue/no-unused-components	unused	The "never" component has been registered but not used.	end	27	13

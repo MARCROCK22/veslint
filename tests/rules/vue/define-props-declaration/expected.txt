@@ -1,2 +1,10 @@
 tests/rules/vue/define-props-declaration/cases.vue:2:15	vue/define-props-declaration	hasArg	Use type-based declaration instead of runtime declaration.
 tests/rules/vue/define-props-declaration/options-runtime/cases.vue:2:15	vue/define-props-declaration	hasTypeArg	Use runtime declaration instead of type-based declaration.
+tests/rules/vue/define-props-declaration/v10-14-model-runtime/cases.vue:6:11	vue/define-props-declaration	hasTypeArg	Use runtime declaration instead of type-based declaration.
+tests/rules/vue/define-props-declaration/v10-14-model-runtime/cases.vue:7:11	vue/define-props-declaration	hasTypeArg	Use runtime declaration instead of type-based declaration.
+tests/rules/vue/define-props-declaration/v10-14-model-runtime/cases.vue:8:24	vue/define-props-declaration	hasTypeArg	Use runtime declaration instead of type-based declaration.
+tests/rules/vue/define-props-declaration/v10-14-model/cases.vue:2:11	vue/define-props-declaration	hasNoTypeArg	Use type-based declaration with a type argument.
+tests/rules/vue/define-props-declaration/v10-14-model/cases.vue:3:11	vue/define-props-declaration	hasNoTypeArg	Use type-based declaration with a type argument.
+tests/rules/vue/define-props-declaration/v10-14-model/cases.vue:4:11	vue/define-props-declaration	hasArg	Use type-based declaration instead of runtime declaration.
+tests/rules/vue/define-props-declaration/v10-14-model/cases.vue:5:11	vue/define-props-declaration	hasArg	Use type-based declaration instead of runtime declaration.
+tests/rules/vue/define-props-declaration/v10-14-model/cases.vue:9:15	vue/define-props-declaration	hasArg	Use type-based declaration instead of runtime declaration.

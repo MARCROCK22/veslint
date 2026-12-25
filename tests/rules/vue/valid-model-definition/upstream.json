@@ -1,4 +1,4 @@
-{"rule": "vue/valid-model-definition", "upstream": "eslint-plugin-vue v10.12.1", "files": ["tests/lib/rules/valid-model-definition.test.ts"],
+{"rule": "vue/valid-model-definition", "upstream": "eslint-plugin-vue v10.14.0", "files": ["tests/lib/rules/valid-model-definition.test.ts"],
 "messages": {"invalidKey":"Invalid key '{{name}}' in model option."},
 "cases": [
 {"id":"valid-model-definition/v0","kind":"valid","code":"\n        export default {\n          model: {\n            prop: 'list'\n          }\n        }\n      ","filename":"test.vue","parser":"espree","languageOptions":{"ecmaVersion":2018,"sourceType":"module"},"sfc":false,"script":"js"},

@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `vue/no-reserved-props` rule of eslint-plugin-vue 10.12.1 (option `vueVersion`, 3
+// Port of the `vue/no-reserved-props` rule of eslint-plugin-vue 10.14.0 (option `vueVersion`, 3
 // by default): a prop named like an attribute Vue reserves (`key`, `ref`; in Vue 2 also `is`,
 // `slot`, `slot-scope`, `slotScope`, `class`, `style`), of the options or of `defineProps`.
 

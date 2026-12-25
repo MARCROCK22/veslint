@@ -3,7 +3,7 @@ module rules
 import json2
 import time
 
-// Port of the `import-x/max-dependencies` rule of eslint-plugin-import-x 4.20.1, with its options.
+// Port of the `import-x/max-dependencies` rule of eslint-plugin-import-x 4.20.4, with its options.
 
 const ix_max_dependencies_messages = {
 	'max': 'Maximum number of dependencies ({{max}}) exceeded.'
@@ -31,16 +31,19 @@ fn (mut c Checker) lint_import_x_max_dependencies(root C.vt_node, abs_path strin
 	mut last := -1
 	for source in c.ix_sources(t, commonjs: true) {
 		stats.checked++
-		// `'importKind' in node && node.importKind !== 'type'`: only an import has an importKind.
-		kind := t.string_of(source.importer, .import_kind) or { '' }
-		if !o.ignore_type_imports || (kind != '' && kind != 'type') {
+		if !o.ignore_type_imports || !ix_is_type_only(t, source.importer) {
 			dependencies[source.value] = true
+			last = source.source
 		}
-		last = source.source
 	}
-	if last >= 0 && f64(dependencies.len) > o.max {
+	if f64(dependencies.len) > o.max {
 		findings << Finding{
-			stmt:       c.es_tree_position(t, last)
+			// Only a negative `max` is exceeded by nothing.
+			stmt:       if last >= 0 {
+				c.es_tree_position(t, last)
+			} else {
+				c.ix_program_position(t)
+			}
 			message_id: 'max'
 			data:       {
 				'max': js_number_to_string(o.max)

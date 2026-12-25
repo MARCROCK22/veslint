@@ -25,3 +25,6 @@ const y1 = tagged`\xa9`;
 const y2 = tagged`\u{00b1} ${1} \xa9`;
 const y3 = `\xa9
 \xa9 ${1} \ud834`;
+
+// 81.0.2: strings of a class of the `v` flag; an escape of a pattern without `u` or `v` is no code point.
+const classes81 = [/[\u{AaAa}]/v, /\u{abcd}/g, /[\q{\xa9|\u{1f600}}]/v, /[[\xa9]--[\ud83d]]/v];
