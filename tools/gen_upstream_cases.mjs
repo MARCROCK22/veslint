@@ -430,10 +430,15 @@ const UNICORN_DOM_TESTS = new Set([
   'better-dom-traversing',
   'no-invalid-boolean-attribute-value',
   'no-invalid-dom-token',
+  'no-invalid-url-protocol-comparison',
+  'no-transition-all',
+  'no-unnecessary-fetch-options',
+  'no-url-in-search-params',
   'prefer-dom-node-replace-children',
   'prefer-modern-dom-apis',
   'prefer-observer-apis',
   'prefer-path2d',
+  'prefer-url-href',
   'require-post-message-target-origin',
 ]);
 
